@@ -16,7 +16,7 @@ class AGUISoundFactory;
 class AGUIInputContext;
 class AGUIRenderObject;
 class TNullResource;
-class TUnkGUIElement;
+class T2GUIElement;
 
 // The game's GUI system (0xDC bytes, at AApplication+0x5C): OpenJPOG's and
 // OpenBarnyard's AGUISystem. It owns the TGUI screen with the game's
@@ -56,7 +56,7 @@ public:
     static TBOOL OnScreenPaint(void *a_pCaller, void *a_pOwner, void *a_pData);
     // The GUI elements' visibility hook: an element shows when one of its
     // bits at 0x44 is set in m_uiVisibleMask.
-    static TBOOL IsElementVisible(TUnkGUIElement *a_pElement);
+    static TBOOL IsElementVisible(T2GUIElement *a_pElement);
 
     TGUIScreen *m_pScreen;                      // 0x4
     TINT m_iUnk8;                               // 0x8
@@ -77,9 +77,9 @@ public:
     TArray<Unk8> m_aUnkA0;                      // 0xA0
     TINT m_aUnkB0[5];                           // 0xB0
     AGUIRenderObject *m_apRenderObjects[2];     // 0xC4
-    TUnkGUIElement *m_pRootElement;             // 0xCC
+    T2GUIElement *m_pRootElement;             // 0xCC
     TUINT32 m_uiVisibleMask;                    // 0xD0: 0xF at first
-    TUnkGUIElement *m_pUnkD4;                   // 0xD4
+    T2GUIElement *m_pUnkD4;                   // 0xD4
 };
 
 #endif

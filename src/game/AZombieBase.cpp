@@ -14,7 +14,7 @@
 #include "game/ARandom.h"
 #include "game/AZombieBehaviour.h"
 #include "game/AZombieSchedule.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F16C240.h"
 #include "game/TUnk7F1E5D34.h"
@@ -22,7 +22,7 @@
 #include "game/TUnk80195B88.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195D88.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
@@ -119,19 +119,19 @@ void AZombieBase::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AZombieBase::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AZombieBase::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntityAnimated::Unk7F0828CC(a_pProperties);
     Unk7F1A4A48(a_pProperties);
 }
 
-void AZombieBase::Unk7F1A4A48(TUnk7F069E78 *a_pProperties)
+void AZombieBase::Unk7F1A4A48(AEntityParams *a_pProperties)
 {
     TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
     if (pList == TNULL)
         return;
 
-    TUnk7F069E78 *pDesc = pList->m_pEntries;
+    AEntityParams *pDesc = pList->m_pEntries;
     {
         // The original builds an empty pooled string here and never uses
         // it: the constructor's folded increment test ends a CSE block, so
@@ -376,7 +376,7 @@ TBOOL AZombieBase::Unk7F1A5BB0()
         // two loop pointers in the original (`stfs f30,0(r28)`).
         (avPoints + i)->w = 0.5f;
         TFLOAT fValue;
-        if (TUnk801958E8::ms_pSingleton->Unk7F064424(&avPoints[i], &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
+        if (ACollisionManager2::ms_pSingleton->Unk7F064424(&avPoints[i], &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
             return TFALSE;
     }
     return TTRUE;

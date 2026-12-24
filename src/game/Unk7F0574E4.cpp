@@ -46,7 +46,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShaderHAL.h"
@@ -76,7 +76,7 @@ extern TTRB *lbl_80195860 __asm__("lbl_80195860");
 
 // Loads the level's lighting file (its "Main" symbol is the lighting
 // object) and applies it; if the load fails the file is dropped again.
-void TUnk7F055728::Unk7F0574E4(const TCHAR *a_szPath)
+void ARenderer::Unk7F0574E4(const TCHAR *a_szPath)
 {
     Unk7F0578B0();
     lbl_80195860 = new TTRB;
@@ -92,7 +92,7 @@ void TUnk7F055728::Unk7F0574E4(const TCHAR *a_szPath)
 }
 
 // Sets the context's ambient colour from the first packed colour.
-void TUnk7F055728::Unk7F057580()
+void ARenderer::Unk7F057580()
 {
     Unk7F057650();
     TINT iR = lbl_80195864->m_aucSource0[0];
@@ -106,7 +106,7 @@ void TUnk7F055728::Unk7F057580()
 }
 
 // Hands the lighting object's sun direction and colour to the renderer.
-void TUnk7F055728::Unk7F057650()
+void ARenderer::Unk7F057650()
 {
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TMatrix44 mDirection = TMatrix44::ZERO;
@@ -125,7 +125,7 @@ void TUnk7F055728::Unk7F057650()
 }
 
 // Drops the lighting file and points the lighting object at the defaults.
-void TUnk7F055728::Unk7F0578B0()
+void ARenderer::Unk7F0578B0()
 {
     if (lbl_80195860)
         delete lbl_80195860;

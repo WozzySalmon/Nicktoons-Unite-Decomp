@@ -9,7 +9,7 @@
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TPString8.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // One 8-byte entry of the damage-timer vector at APropBreakable+0x270: an
 // attack kind and its remaining lifetime.
@@ -40,7 +40,7 @@ public:
 // drop a pickup, and spawns debris when it finally breaks. Its unit is
 // game/APropBreakable.cpp. The overrides are the ones in lbl_80087978 that
 // differ from APropPickupable's vtable (tools/vtdiff.py); the destructor is
-// also in TObject's and TUnk7F13ED24's vtables.
+// also in TObject's and ATriggerUtil's vtables.
 class APropBreakable : public APropPickupable {
     TDECLARE_CLASS();
 
@@ -50,7 +50,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual TINT Unk7F084688(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47

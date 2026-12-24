@@ -23,7 +23,7 @@
 #include "game/AEnemy.h"
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 extern T2GlobalAllocator lbl_80197624;
@@ -128,7 +128,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     // uses this vector in the same place.
     TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits, pFilter,
+    if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
         m_vUnk40 = a_rStart + vDirection * fLength;
     }
@@ -240,13 +240,13 @@ void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
     TUnk7F063540Hits oHits;
-    TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitB = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitB = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
         vLeft, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitC = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitC = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
         vRight, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
 
     if (pHitA != TNULL) {

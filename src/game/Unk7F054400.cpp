@@ -181,7 +181,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
             mDirection.SetBasisVector4(BASISVECTOR_RIGHT, vDirection);
             pRenderer->SetLightDirectionMatrix(mDirection);
         } else {
-            TUnk7F055728::Unk7F057650();
+            ARenderer::Unk7F057650();
             bSun = TFALSE;
         }
 

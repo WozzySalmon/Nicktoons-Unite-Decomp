@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 void Unk7F211C00(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY);
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
@@ -90,7 +90,7 @@ TUnk7F21171CStyle TUnk7F21171CStyle::operator=(const TUnk7F21171CRecord &a_rReco
 void TUnk7F21171C::Unk7F211828(const TUnk7F21171CRecord *a_pRecord)
 {
     m_oStyle = *a_pRecord;
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     m_oStyle.m_fUnk24 = a_pRecord->m_fUnk24;
     pText->SetFont(m_oStyle.m_pFont, m_oStyle.m_fUnk24);
     pText->SetText(a_pRecord->m_wszText);
@@ -100,7 +100,7 @@ void TUnk7F21171C::Unk7F211828(const TUnk7F21171CRecord *a_pRecord)
 
 void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
 {
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->m_iUnk5C = 1;
     pText->m_pUnk4C = (void *)a_wszText;
     TFree(m_oStyle.m_wszText);
@@ -110,7 +110,7 @@ void TUnk7F21171C::SetText(const TWCHAR *a_wszText)
 void TUnk7F21171C::Unk11()
 {
     if (m_bEnabled != 0) {
-        TUnk7F2AE940 *pText = &m_oText;
+        T2GUITextBox *pText = &m_oText;
         pText->SetScale(m_oStyle.m_fUnk10);
         if (m_iUnkC0 == 1) {
             m_oText.SetColour(m_oStyle.m_uiUnk20);
@@ -124,7 +124,7 @@ void TUnk7F21171C::Unk11()
 
 void TUnk7F21171C::Unk12()
 {
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->SetScale(m_oStyle.m_fUnk0C);
     pText->SetLayoutWidth(m_oStyle.m_fUnk24);
     pText->m_iUnk3C = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
@@ -150,7 +150,7 @@ void TUnk7F21171C::Unk7F211A80(TINT a_iUnk)
 
 void TUnk7F21171C::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
     if (m_iUnkBC != 0 && m_iUnkEC == 0) {
         m_oText.Unk7F2AEAB8((void *)Unk7F211C00);
         return;
@@ -177,7 +177,7 @@ void TUnk7F21171C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 void TUnk7F21171C::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_oText.SetLayoutWidth(a_fWidth * m_oStyle.m_fUnk10);
-    TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
 void TUnk7F21171C::Unk13(TFLOAT a_fUnk)

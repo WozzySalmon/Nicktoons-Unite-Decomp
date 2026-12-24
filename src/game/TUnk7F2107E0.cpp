@@ -102,7 +102,7 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
     }
     m_pUnk74->SetAttachment(5, 5);
 
-    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68 = new T2GUIRectangle();
     m_pUnk68->Unk7F2AE640(a_rEntry.m_fUnk24, a_rEntry.m_pFont->GetLineHeight());
     m_pUnk68->SetAttachment(5, 5);
     m_pUnk68->m_iUnk3C = 0;
@@ -126,7 +126,7 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
     m_pUnk6C->SetAttachment(3, 3);
     m_pUnk6C->m_oText.SetUnk58(0);
 
-    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64 = new T2GUIRectangle();
     m_pUnk64->Unk7F2AE640(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
     m_pUnk64->SetAttachment(4, 4);
     m_pUnk64->m_iUnk3C = 0;
@@ -141,7 +141,7 @@ void TUnk7F2107E0::Unk7F2109F4(const TUnk7F20F818 &a_rEntry)
 void TUnk7F2107E0::Unk11()
 {
     TUnk7F211480::Unk11();
-    TUnkGUIElement *pPicture = m_pUnk64;
+    T2GUIElement *pPicture = m_pUnk64;
     pPicture->RemoveFromParent();
     AddChildTail(m_pUnk64);
     m_iUnk80 = 1;

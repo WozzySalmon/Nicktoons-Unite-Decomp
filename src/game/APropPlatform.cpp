@@ -5,11 +5,11 @@
 #include "game/APropPlatform.h"
 #include "game/APropInteractable.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F28FEA4.h"
 #include "game/ASoundManager.h"
 #include "game/AAnimatableObject.h"
@@ -53,10 +53,10 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
     m_ucUnkB8 |= 0x80;
 
     if (a_iUnk == 1) {
-        m_pUnk20 = new TUnk7F068444(this, -1);
-        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+        m_pUnk20 = new ACollisionObject(this, -1);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
-            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            ACollisionModelInstance *pList = new ACollisionModelInstance();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         }
@@ -72,7 +72,7 @@ APropPlatform::~APropPlatform()
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
 
-void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPlatform::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -232,8 +232,8 @@ void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
 
     TVector4 vHit;
     TINT iHitCount;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
+    ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(
         Unk7F0847A8(), *Unk7F084640(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
         m_pUnk20, TNULL, 2, -1, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1) {

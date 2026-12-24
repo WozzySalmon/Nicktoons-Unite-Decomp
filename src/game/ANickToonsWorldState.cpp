@@ -23,7 +23,7 @@
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195670.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/APlayerEntity.h"
 #include "game/AFlyThroughState.h"
@@ -57,8 +57,8 @@ void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 void Unk7F03E060(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
 // The message box's Unk7F218080 (game/TUnk7F215A70.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
-void Unk7F218080(TUnk7F215A70 *a_pMessageBox, TUnkGUIElement *a_pElement)
-    __asm__("Unk7F218080__12TUnk7F215A70P14TUnkGUIElement");
+void Unk7F218080(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
+    __asm__("Unk7F218080__12TUnk7F215A70P12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
 TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
@@ -112,8 +112,8 @@ void ANickToonsWorldState::OnDeactivate()
     }
 
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
-    TUnk801956B8::ms_pSingleton->Unk7F02F654();
-    AGameState *pState = TUnk7F0115C4::ms_pSingleton->m_pCurrentState;
+    AVibrationManager::ms_pSingleton->Unk7F02F654();
+    AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
         // Leaving for anything but a fly-through (or the in-game menu in
         // kinds 7 and 8) clears the music value and pauses the "Music"
@@ -187,7 +187,7 @@ void ANickToonsWorldState::OnInsertion()
 void ANickToonsWorldState::OnRemoval()
 {
     TUnk80195710::ms_pSingleton->Unk7F03A2AC(0.0f);
-    TUnk801956B8::ms_pSingleton->Unk7F02F654();
+    AVibrationManager::ms_pSingleton->Unk7F02F654();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 2;
     lbl_80195F34 = 0;
     g_oTheApp.SetUnk74(0);
@@ -240,10 +240,10 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (m_iUnk88 != 0) {
         if (m_iUnkA4 == 0) {
-            TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk13();
+            AGameStateController::ms_pSingleton->GetUnk()->Unk13();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
             pMenu->SetInputEvent(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+            AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iUnkA4 = 1;
             return TTRUE;
         }
@@ -251,7 +251,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iUnkA0 == 0) {
             g_oTheApp.m_pUnk6C->Unk7F24091C(iCmd);
             if (m_iUnk90 != 0)
-                TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
+                AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
             m_iUnkA0 = 1;
         } else {
             g_oTheApp.SetUnk74(0);
@@ -347,7 +347,7 @@ TBOOL TUnk80195958::Unk7F06E42C(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
     pMenu->SetInputEvent(a_pDevice);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+    AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
     return TTRUE;
 }
 
@@ -359,10 +359,10 @@ TBOOL ANickToonsWorldState::Unk7F06E48C(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             TUnk80195D14::ms_pSingleton->Unk7F1C7568();
-        TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(2);
         pMenu->SetInputEvent(a_pDevice);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
     }
     return TTRUE;
 }
@@ -375,10 +375,10 @@ TBOOL ANickToonsWorldState::Unk7F06E538(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             TUnk80195D14::ms_pSingleton->Unk7F1C7568();
-        TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(4);
         pMenu->SetInputEvent(a_pDevice);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
     }
     return TTRUE;
 }
@@ -391,10 +391,10 @@ TBOOL ANickToonsWorldState::Unk7F06E5E4(TInputDevice *a_pDevice)
             bUnk = 0;
         if (bUnk == 1)
             TUnk80195D14::ms_pSingleton->Unk7F1C7568();
-        TUnk7F0115C4::ms_pSingleton->GetUnk()->Unk13();
+        AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(3);
         pMenu->SetInputEvent(a_pDevice);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
     }
     return TTRUE;
 }
@@ -480,7 +480,7 @@ void ANickToonsWorldState::Unk7F06E96C(TFLOAT a_fDeltaTime)
     m_fUnk7C = fValue;
     if (fValue <= 0.0f) {
         m_iUnk80 = 0;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
         return;
     }
     AGameState::SetColour(1, (TINT)(fValue * 255.0f));
@@ -534,7 +534,7 @@ void ANickToonsWorldState::Unk7F06EB10()
     case 7: pState = new ASSeqState(TString8("L8_CS1"), 0); break;
     }
     if (pState != TNULL)
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+        AGameStateController::ms_pSingleton->Unk7F011918(pState);
 }
 
 void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
@@ -569,7 +569,7 @@ void ANickToonsWorldState::Unk7F06EF64()
 
 void ANickToonsWorldState::HideMessage()
 {
-    TUnk7F2AE5C0 *pUnk = &m_oUnkB4;
+    T2GUIRectangle *pUnk = &m_oUnkB4;
     pUnk->m_uiFlags &= ~1U;
     AGameState::HideMessage();
 }

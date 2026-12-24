@@ -10,7 +10,7 @@
 #include "game/ASBL1RebelFindingState.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 // The three mini-game names, followed by one more string in another unit.
 extern const TCHAR *lbl_800B81B4[4];
@@ -46,7 +46,7 @@ void APropMiniGameTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropMiniGameTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropMiniGameTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
 

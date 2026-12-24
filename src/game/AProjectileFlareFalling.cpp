@@ -8,7 +8,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TColor.h"
 #include "game/AProjectileFlareFalling.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AEnemy.h"
 #include "game/ARandom.h"
 #include "game/APropIgnitableBreakable.h"
@@ -81,7 +81,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fMagnitude = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMagnitude);
 
-    if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
+    if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
         m_vUnk10 = vOld;
         Unk06();

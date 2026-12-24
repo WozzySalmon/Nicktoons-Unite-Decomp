@@ -10,7 +10,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ARandom.h"
 #include "game/TUnk80195C20.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1E147C.h"
 
 TDEFINE_CLASS(ADripEmitter, ANTWorldEntity, 0x10000, 16);
@@ -31,7 +31,7 @@ ADripEmitter::~ADripEmitter()
 {
 }
 
-void ADripEmitter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ADripEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
 

@@ -1,16 +1,16 @@
-// Unit 0x7F0115C4-0x7F0123BC: the game state controller (TUnk7F0115C4,
+// Unit 0x7F0115C4-0x7F0123BC: the game state controller (AGameStateController,
 // OpenBarnyard's AGameStateController) and its global event
-// (include/game/TUnk7F0115C4.h).
+// (include/game/AGameStateController.h).
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F0115C4.h"
+#include "game/AGameStateController.h"
 #include "toshi/TMath.h"
 #include "toshi/TApplication.h"
 
 // The out-of-line instance lives in src/toshi/TGlobalEmitter.cpp.
 extern template void TGlobalEmitter<TGenericGlobalEvent>::Throw(const TGenericGlobalEvent &);
 
-template <> TUnk7F0115C4 *TSingleton<TUnk7F0115C4>::ms_pSingleton = TNULL;
+template <> AGameStateController *TSingleton<AGameStateController>::ms_pSingleton = TNULL;
 
 extern TApplication g_oTheApp;
 
@@ -49,38 +49,38 @@ inline AInputCommandArray::AInputCommandArray(TINT *a_pBuffer, TINT a_iSize) : m
 {
 }
 
-TUnk7F0115C4::TUnk7F0115C4() : m_oCommands(m_aCommandBuffer, 5)
+AGameStateController::AGameStateController() : m_oCommands(m_aCommandBuffer, 5)
 {
     m_pPushedState = TNULL;
 }
 
-TUnk7F0115C4::~TUnk7F0115C4()
+AGameStateController::~AGameStateController()
 {
 }
 
-TBOOL TUnk7F0115C4::Init()
+TBOOL AGameStateController::Init()
 {
     PushState(new AGameState);
     return TTRUE;
 }
 
-void TUnk7F0115C4::Update(TFLOAT a_fDeltaTime)
+void AGameStateController::Update(TFLOAT a_fDeltaTime)
 {
     a_fDeltaTime = TMath::Min(a_fDeltaTime, 0.1f);
     GetCurrentState()->OnUpdate(a_fDeltaTime);
 }
 
-void TUnk7F0115C4::Unk21()
+void AGameStateController::Unk21()
 {
     GetCurrentState()->Unk21();
 }
 
-void TUnk7F0115C4::Unk22()
+void AGameStateController::Unk22()
 {
     GetCurrentState()->Unk22();
 }
 
-void TUnk7F0115C4::DestroyCurrentState()
+void AGameStateController::DestroyCurrentState()
 {
     AGameState *pState = m_oStates.Back();
     m_oStates.PopBack();
@@ -99,7 +99,7 @@ void TUnk7F0115C4::DestroyCurrentState()
     delete pState;
 }
 
-void TUnk7F0115C4::PushState(AGameState *a_pState)
+void AGameStateController::PushState(AGameState *a_pState)
 {
     m_pPushedState = a_pState;
 
@@ -130,14 +130,14 @@ void TUnk7F0115C4::PushState(AGameState *a_pState)
     }
 }
 
-void TUnk7F0115C4::PopCurrentState()
+void AGameStateController::PopCurrentState()
 {
     AGameState *pState = GetCurrentState();
     if (m_oStates.Size() > 1)
         PopState(pState);
 }
 
-void TUnk7F0115C4::PopState(AGameState *a_pState)
+void AGameStateController::PopState(AGameState *a_pState)
 {
     AGameState *pState = m_oStates.Back();
     m_oStates.PopBack();
@@ -171,12 +171,12 @@ void TUnk7F0115C4::PopState(AGameState *a_pState)
     delete pState;
 }
 
-AGameState *TUnk7F0115C4::GetCurrentState()
+AGameState *AGameStateController::GetCurrentState()
 {
     return m_oStates.Back();
 }
 
-TBOOL TUnk7F0115C4::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
+TBOOL AGameStateController::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 {
     AGameState *pState = GetCurrentState();
     pState->Unk4(a_pEvent);
@@ -195,12 +195,12 @@ TBOOL TUnk7F0115C4::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
     return pState->ProcessInput(a_pEvent) == TTRUE;
 }
 
-TBOOL TUnk7F0115C4::Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent)
+TBOOL AGameStateController::Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent)
 {
     return GetCurrentState()->Unk5(a_pEvent) == TTRUE;
 }
 
-void TUnk7F0115C4::Shutdown()
+void AGameStateController::Shutdown()
 {
     TBOOL bCurrent = TTRUE;
 
@@ -226,7 +226,7 @@ void TUnk7F0115C4::Shutdown()
     }
 }
 
-void TUnk7F0115C4::Unk7F012120()
+void AGameStateController::Unk7F012120()
 {
 }
 

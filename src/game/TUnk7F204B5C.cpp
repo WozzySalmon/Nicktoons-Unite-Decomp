@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,13 +54,13 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F204B5C: an animated picture from a material ----
 
 TUnk7F204B5C::TUnk7F204B5C(const TCHAR *a_szName)
 {
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(a_szName);
+    T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
     Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_iUnk2C = 0;
     m_iUnk30 = 4;

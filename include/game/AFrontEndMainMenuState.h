@@ -4,7 +4,7 @@
 #include "game/AFrontEndState.h"
 #include "game/TUnk7F00B270.h"
 #include "game/TUnk7F2029D8.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The Nicktoons main menu (0x78 bytes). The code is in
 // src/game/AFrontEndMainMenuState.cpp. The functions keep their addresses'

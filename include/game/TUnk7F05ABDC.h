@@ -11,7 +11,7 @@
 
 class TManagedModel;
 class TUnk7F0674F8;
-class TUnk7F067434;
+class ACollisionModelSet;
 
 // A loaded model with its list of AModelInstance references (0x58 bytes,
 // vtable at 0x54), made from a model file name. Its code is in
@@ -47,7 +47,7 @@ public:
     RefVector m_oRefs;                 // 0x14: vptr at 0x28
     TVector3 m_vUnk2C;                 // 0x2C
     TVector3 m_vUnk38;                 // 0x38
-    TUnk7F067434 *m_pCollision;        // 0x44: the 0x94-byte collision set
+    ACollisionModelSet *m_pCollision;        // 0x44: the 0x94-byte collision set
     TINT m_iUnk48;                     // 0x48
     TINT m_iUnk4C;                     // 0x4C
     TINT m_iUnk50;                     // 0x50

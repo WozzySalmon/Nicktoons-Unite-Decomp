@@ -6,7 +6,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F2458BC.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnk801956C0.h"
 
 // The font code (game/T2GUIFont.cpp): the height of the text in the width.
@@ -21,7 +21,7 @@ TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0
     TFLOAT fWidth = 0.0f;
     TFLOAT fHeight = 0.0f;
 
-    m_pFPSText = new TUnk7F2AE940();
+    m_pFPSText = new T2GUITextBox();
     m_pFPSText->SetFont(TUnk801956C0::ms_pSingleton, 0.0f);
     m_pFPSText->SetScale(1.0f);
     m_pFPSText->SetText(s_wszFPSSize);
@@ -32,7 +32,7 @@ TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0
     fWidth = TMath::Max(fWidth, fFPSWidth);
     fHeight = Unk7F2AD2C0(TUnk801956C0::ms_pSingleton, s_wszFPSSize, fFPSWidth, 1.0f);
 
-    m_pMemText = new TUnk7F2AE940();
+    m_pMemText = new T2GUITextBox();
     m_pMemText->SetFont(TUnk801956C0::ms_pSingleton, 0.0f);
     m_pMemText->SetScale(1.0f);
     m_pMemText->SetText(s_wszMemSize);
@@ -43,7 +43,7 @@ TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0
     fWidth = TMath::Max(fWidth, fMemWidth);
     fHeight += Unk7F2AD2C0(TUnk801956C0::ms_pSingleton, s_wszMemSize, fMemWidth, 1.0f);
 
-    TUnkGUIElement::SetDimensions(fWidth, fHeight);
+    T2GUIElement::SetDimensions(fWidth, fHeight);
 }
 
 TUnk7F2458BC::~TUnk7F2458BC()

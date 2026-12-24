@@ -9,7 +9,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TTextureFactory.h"
 
@@ -27,10 +27,10 @@ TUnk7F00BD3C::TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TB
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
-        TUnkGUIElement *pElement = new TUnkGUIElement();
+        T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
         pElement->m_iUnk2C = 4;
         pElement->m_iUnk30 = 4;
@@ -75,7 +75,7 @@ void TUnk7F00BD3C::OnInsertion()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    m_pPanel = new TUnk7F2AE5C0();
+    m_pPanel = new T2GUIRectangle();
     m_pPanel->Unk7F2AE640(fWidth, fHeight);
     m_pPanel->SetAttachment(4, 4);
     m_pPanel->m_iUnk3C = 0xFF;
@@ -131,13 +131,13 @@ TBOOL TUnk7F00BD3C::OnUpdate(TFLOAT a_fDeltaTime)
     TINT iAnswer = m_iAnswer;
     switch (iAnswer) {
     case 0:
-        TUnk7F055728::ms_pSingleton->m_iUnk58 = 1;
+        ARenderer::ms_pSingleton->m_iUnk58 = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
         Unk7F0111E8();
         return TTRUE;
     case 1:
-        TUnk7F055728::ms_pSingleton->m_iUnk58 = 1;
+        ARenderer::ms_pSingleton->m_iUnk58 = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
         Unk7F0111E8();
@@ -157,7 +157,7 @@ void TUnk7F00BD3C::OnActivate()
 {
     m_pPanel->RemoveFromParent();
     m_pElement->RemoveFromParent();
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->AddChildTail(m_pPanel);
     pRoot->AddChildTail(m_pElement);
     AFrontEndState::OnActivate();

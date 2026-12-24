@@ -3,7 +3,7 @@
 
 #include "game/AHudElement.h"
 #include "game/TUnk24.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 class ANTCharEntity;
 

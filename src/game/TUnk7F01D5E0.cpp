@@ -21,7 +21,7 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeig
     : AHudElement(2), m_pElement(TNULL)
 {
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     TUnk7F20A894 *pElement = new TUnk7F20A894();
     m_pElement = pElement;
     pElement->m_iUnk2C = 0;

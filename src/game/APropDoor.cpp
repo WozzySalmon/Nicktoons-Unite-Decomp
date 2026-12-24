@@ -9,7 +9,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F02496C.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/ACameraCollisionEdge.h"
@@ -181,7 +181,7 @@ void APropDoor::Unk7F082B04(const TVector4 &a_rcColour)
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropDoor::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropDoor::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 

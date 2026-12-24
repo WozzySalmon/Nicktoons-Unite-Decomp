@@ -15,7 +15,7 @@ public:
     AWaypointEntity();
     virtual ~AWaypointEntity();
 
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
 
     AWaypointEntity *m_pUnkD0; // 0xD0

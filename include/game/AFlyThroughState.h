@@ -7,7 +7,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ANTGameState.h"
 #include "game/TUnk7F0154C0.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195670.h"

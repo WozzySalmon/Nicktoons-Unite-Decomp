@@ -5,7 +5,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## game/Unk7F055728.cpp, round eight (vector instances, destructors, AModelInstance base)
 
 <!-- archive: L12359-L12359 -->
-- `TUnk7F05ABDC`'s 0x44 field is a `TUnk7F067434 *` (the collision set from `ACameraCollisionEdge.h`, virtual destructor through its vtable at 0x90). With it the cache's destructor (`_._12TUnk7F05ABDC`) verifies. `fn_7F05AF44` (make the collision set) returns `TFALSE` and verifies.
+- `TUnk7F05ABDC`'s 0x44 field is a `ACollisionModelSet *` (the collision set from `ACameraCollisionEdge.h`, virtual destructor through its vtable at 0x90). With it the cache's destructor (`_._12TUnk7F05ABDC`) verifies. `fn_7F05AF44` (make the collision set) returns `TFALSE` and verifies.
 
 <!-- archive: L12360-L12360 -->
 - Second part of round eight. Verified: both constructors (`fn_7F05ABDC`, `fn_7F05AD30`: the counter and `m_pModel(TNULL)` go in the initialiser list, and the four fields are written `m_pCollision`, `m_iUnk48`, `m_iUnk4C`, `m_iUnk50`), `fn_7F05AFAC`, `fn_7F05B034`, `fn_7F05B3CC` (searches for the `'\\'` character, with one position variable set to 0 before the path copy and reused by both loops) and `fn_7F05B68C`. `fn_7F05B3CC` and `fn_7F05B4E8` are non-static members (the callers pass `this` in r3), and `fn_7F05B4E8` returns the `TString8` by value.

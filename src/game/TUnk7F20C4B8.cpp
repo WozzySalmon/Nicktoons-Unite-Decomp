@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20C4B8: a player's HUD icon ----
 
@@ -79,7 +79,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkB8->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
     m_pUnkB8->m_oText.SetUnk58(0);
 
-    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(a_pPlayer->m_pUnk318);
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(a_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkBC->SetAttachment(4, 7);
@@ -97,7 +97,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkC0->m_oTransform.Scale(a_fScale, a_fScale);
     m_pUnkC0->m_oPicture.m_iUnk3C = 0xFF;
 
-    TUnk7F2AECAC *pArrow = Unk7F2AECAC("SelectArrow");
+    T2GUITextureSection *pArrow = Unk7F2AECAC("SelectArrow");
     m_pUnkC4 = new TUnk7F20E260();
     m_pUnkC4->Unk7F20E338((TFLOAT)(pArrow->m_iUnk10 - pArrow->m_iUnk08), (TFLOAT)(pArrow->m_iUnk14 - pArrow->m_iUnk0C));
     m_pUnkC4->m_iUnk30 = m_pUnkC4->m_iUnk2C = 7;
@@ -107,7 +107,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     TFLOAT fWidth, fHeight;
     m_pUnkC4->GetDimensions(fWidth, fHeight);
 
-    m_pUnkC8 = new TUnk7F2AE5C0();
+    m_pUnkC8 = new T2GUIRectangle();
     m_pUnkC8->Unk7F2AE640(fWidth, fHeight);
     m_pUnkC8->m_iUnk30 = m_pUnkC8->m_iUnk2C = 6;
     m_pUnkC8->m_uiFlags |= 1;

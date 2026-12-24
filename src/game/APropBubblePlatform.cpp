@@ -72,7 +72,7 @@ void APropBubblePlatform::Unk7F150928()
     }
 }
 
-void APropBubblePlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropBubblePlatform::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropPlatform::Unk7F0828CC(a_pProperties);
 

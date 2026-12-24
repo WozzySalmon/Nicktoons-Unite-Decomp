@@ -2,7 +2,7 @@
 #define GAME_AGNDMOTORCOMPONENT_H
 
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
@@ -144,7 +144,7 @@ public:
     TVector4 m_vUnkA0;            // 0xA0
     TFLOAT m_fUnkB0;              // 0xB0: m_vUnkA0's time
     TUINT8 m_aUnkB4[0xC0 - 0xB4]; // 0xB4
-    TUnk7F1ACC00 m_oJump;         // 0xC0: the jump's trajectory
+    AAIJumpTrajectory m_oJump;         // 0xC0: the jump's trajectory
     TINT m_iUnk100;               // 0x100
     TFLOAT m_fUnk104;             // 0x104: 1
     TINT m_iUnk108;               // 0x108: -1

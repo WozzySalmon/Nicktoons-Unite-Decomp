@@ -13,7 +13,7 @@
 #include "game/APropInteractable.h"
 #include "game/APropPickupable.h"
 #include "game/APlayerInputComponent.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk8019599C.h"
 #include "game/ANTEntityManager.h"
@@ -38,7 +38,7 @@ ADeathZone::ADeathZone()
     : m_iState1C8(3)
     , m_fUnk1CC(0.5f)
 {
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
     for (TINT i = 14; i >= 0; i--)
         m_apUnk184[i] = TNULL;
 }
@@ -66,7 +66,7 @@ void ADeathZone::Unk7F15E88C()
     s_aADeathZoneFreeList80197404.Unk7F15F9A8();
 }
 
-void ADeathZone::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ADeathZone::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     TVector4 oVector;

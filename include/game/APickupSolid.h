@@ -31,7 +31,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F1428AC(); // slot 72
-    virtual void Unk7F1429D8(class TUnk801958E8 *a_pUnk, const TVector4 &a_rOffset); // slot 74
+    virtual void Unk7F1429D8(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74
     virtual void Unk7F142F50(); // slot 75
     virtual void Unk7F142384(); // slot 77
 

@@ -7,14 +7,14 @@
 #include "game/TUnk801956C0.h"
 #include "toshi/T2Locale.h"
 #include "game/TUnk8009A1E8.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F21A4EC.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F1CEFE4.h"
 
-// TUnk7F2AE940, TUnk7F2AE5C0 and their GUI functions are declared in
+// T2GUITextBox, T2GUIRectangle and their GUI functions are declared in
 // include/game/ALoadingScreenState.h.
 
 // The save-or-load prompt over the weapon upgrade screen (0xA4 bytes; code in
@@ -55,7 +55,7 @@ public:
     TINT m_iUnk50;             // 0x50
     TINT m_iUnk54;             // 0x54: 13
     TUnk7F21A4EC *m_pUnk58;    // 0x58
-    TUnk7F2AE940 *m_pUnk5C;    // 0x5C
+    T2GUITextBox *m_pUnk5C;    // 0x5C
     TUnk7F203B2C *m_pUnk60;    // 0x60
     TUnk7F203B2C *m_pUnk64;    // 0x64
     TINT m_iUnk68;             // 0x68
@@ -81,9 +81,9 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     TINT m_iUnk58;               // 0x58
-    TUnk7F2AE940 *m_pUnk5C;      // 0x5C
-    TUnk7F2AE5C0 *m_pUnk60;      // 0x60
-    TUnk7F2AE5C0 *m_pUnk64;      // 0x64
+    T2GUITextBox *m_pUnk5C;      // 0x5C
+    T2GUIRectangle *m_pUnk60;      // 0x60
+    T2GUIRectangle *m_pUnk64;      // 0x64
     TUnk7F21A4EC *m_pUnk68;      // 0x68
     TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
     TINT m_iUnk2C4;              // 0x2C4: the upgrade shown

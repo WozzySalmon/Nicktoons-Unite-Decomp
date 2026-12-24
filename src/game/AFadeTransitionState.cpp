@@ -81,12 +81,12 @@ void AFadeTransitionState::OnInsertion()
     m_fUnk5C = 0.0f;
     g_oTheApp.SetUnk78(1);
     AGameState::OnInsertion();
-    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+    AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
 }
 
 void AFadeTransitionState::OnRemoval()
 {
-    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+    AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
     g_oTheApp.SetUnk78(0);
     AGameState::OnRemoval();
 }

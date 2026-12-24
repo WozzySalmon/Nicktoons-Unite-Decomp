@@ -31,7 +31,7 @@ public:
     // Inline (the stack copies end with only the vtable store).
     virtual ~TUnk7F168320() TUNK7F168320_COPY;
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual TBOOL Unk5(ACollisionObject *a_pHit);
 
     TUnk7F168064 *m_pOwner; // 0x4: the prop (APropInteractable or APropPickupable)
     ANTWorldEntity *m_pUnk8;   // 0x8

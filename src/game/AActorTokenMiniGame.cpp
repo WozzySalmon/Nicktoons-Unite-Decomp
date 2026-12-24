@@ -12,7 +12,7 @@
 #include "game/AAnimatableObject.h"
 #include "game/APlayerEntity.h"
 #include "game/ATriggerCounter.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1C9FA4.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
@@ -57,7 +57,7 @@ AActorTokenMiniGame::~AActorTokenMiniGame()
 {
 }
 
-void AActorTokenMiniGame::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AActorTokenMiniGame::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -268,7 +268,7 @@ void AActorTokenMiniGame::Unk7F1A2044(TINT a_iString, TINT a_iUnk)
 
     m_iUnk4B0 = 0;
     TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(8);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+    AGameStateController::ms_pSingleton->Unk7F011918(pState);
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
     TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;

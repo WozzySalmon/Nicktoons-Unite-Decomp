@@ -16,7 +16,7 @@
 #include "game/TUnk7F219FDC.h"
 #include "game/TUnk7F20E4B0.h"
 #include "game/TUnk7F20E260.h"
-#include "game/TUnk7F2AE5C0.h"
+#include "game/T2GUIRectangle.h"
 #include "game/TUnk80195DE0.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/APlayerEntity.h"
@@ -68,14 +68,14 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     TFLOAT fNameWidth, fNameHeight;
     m_pUnkB4->GetDimensions(fNameWidth, fNameHeight);
 
-    m_pUnkB8 = new TUnk7F2AE5C0();
+    m_pUnkB8 = new T2GUIRectangle();
     m_pUnkB8->Unk7F2AE640(pData->m_fUnk110, pFont->GetLineHeight());
     m_pUnkB8->SetAttachment(3, 3);
     m_pUnkB8->Show();
     m_pUnkB8->m_iUnk3C = 0;
 
     // The character's picture.
-    TUnk7F2AECAC *pSection = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(m_pPlayer->m_pUnk318);
+    T2GUITextureSection *pSection = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(m_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -86,7 +86,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     TFLOAT fPictureWidth, fPictureHeight;
     m_pUnkBC->GetDimensions(fPictureWidth, fPictureHeight);
 
-    m_pUnkC0 = new TUnk7F2AE5C0();
+    m_pUnkC0 = new T2GUIRectangle();
     m_pUnkC0->Unk7F2AE640(pData->m_fUnk170, fPictureHeight);
     m_pUnkC0->SetAttachment(5, 3);
     m_pUnkC0->Show();
@@ -116,7 +116,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     TFLOAT fTokenWidth, fTokenHeight;
     m_pUnkCC->GetDimensions(fTokenWidth, fTokenHeight);
 
-    m_pUnkC4 = new TUnk7F2AE5C0();
+    m_pUnkC4 = new T2GUIRectangle();
     m_pUnkC4->Unk7F2AE640(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
     m_pUnkC4->SetAttachment(5, 3);
     m_pUnkC4->Show();
@@ -133,7 +133,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     TFLOAT fStarWidth, fStarHeight;
     m_pUnkD0->GetDimensions(fStarWidth, fStarHeight);
 
-    m_pUnkD4 = new TUnk7F2AE5C0();
+    m_pUnkD4 = new T2GUIRectangle();
     m_pUnkD4->Unk7F2AE640(pData->m_fUnk168, fStarHeight);
     m_pUnkD4->SetAttachment(5, 3);
     m_pUnkD4->Show();
@@ -215,15 +215,15 @@ void TUnk7F219740::Tick(TFLOAT a_fDeltaTime)
         m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)TUnk8019565C::ms_pSingleton->m_pUnk2C->m_iUnk124 + m_oCounter.m_fShown;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
-        TUnk7F2AE940 *pText = (TUnk7F2AE940 *)((TUINT8 *)m_pUnkC8 + 0xB8);
+        T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
         pText->m_pUnk4C = m_oCounter.m_awszText;
         pText->m_iUnk5C = 1;
         if (m_oCounter.m_pFont) {
             TFLOAT fUnused, fHeight;
-            TUnk7F2AE940 *pBoxText = (TUnk7F2AE940 *)((TUINT8 *)m_pUnkC8 + 0xB8);
+            T2GUITextBox *pBoxText = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
             pBoxText->GetDimensions(fUnused, fHeight);
             m_pUnkC8->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            TUnk7F2AE940 *pText2 = (TUnk7F2AE940 *)((TUINT8 *)m_pUnkC8 + 0xB8);
+            T2GUITextBox *pText2 = (T2GUITextBox *)((TUINT8 *)m_pUnkC8 + 0xB8);
             pText2->m_fUnk34 = m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f);
             pText2->m_iUnk5C = 1;
         }
@@ -250,5 +250,5 @@ void TUnk7F219740::SetSound(TINT a_iOn)
 
 void TUnk7F219740::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }

@@ -106,7 +106,7 @@ public:
 // in the same order as the inherited slots (AGameState's, then
 // ANTGameState's); GetClass and the destructor come from TDECLARE_CLASS and
 // ANTWorldGameState.
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 class ANickToonsWorldState : public ANTWorldGameState, public TSingleton<ANickToonsWorldState> {
     TDECLARE_CLASS();
 
@@ -177,9 +177,9 @@ public:
     void *m_pUnkAC;         // 0xAC
     void *m_pUnkB0;         // 0xB0
 #ifdef ANICKTOONSWORLDSTATE_SOURCE
-    TUnk7F2AE5C0 m_oUnkB4; // 0xB4
+    T2GUIRectangle m_oUnkB4; // 0xB4
 #else
-    TUINT8 m_aUnkB4[0x70]; // 0xB4: TUnk7F2AE5C0
+    TUINT8 m_aUnkB4[0x70]; // 0xB4: T2GUIRectangle
 #endif
     TINT m_iUnk124;        // 0x124
     TUINT8 m_aUnk128[4];   // 0x128..0x12B

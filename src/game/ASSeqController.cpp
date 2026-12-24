@@ -75,7 +75,7 @@ void ASSeqController::Unk7F23A4AC(TFLOAT a_fDeltaTime)
 {
     if (m_bUnk60) {
         m_bUnk60 = TFALSE;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(m_strUnk64, 0));
+        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(m_strUnk64, 0));
         return;
     }
     if (!m_vecUnk20.IsEmpty()) {

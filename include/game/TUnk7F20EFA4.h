@@ -3,12 +3,12 @@
 
 #include "toshi/TInputInterface.h"
 #include "toshi/TColor.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F211480.h"
 #include "game/TUnk7F21171C.h"
 #include "game/TUnk801956C0.h"
 #include "game/TLevelEntry.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnk7F21A4EC.h"
 #include "toshi/TString16.h"
 #include "toshi/T2Vector.h"
@@ -22,7 +22,7 @@
 // the units that include that (game/Unk7F00E174.cpp has the first only).
 
 class PPropertyValue;
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 // The huddata colour block at TUnk8019565C+0x3C.
 class TUnk8019565C3C {
@@ -52,7 +52,7 @@ struct TUnk7F20EFA4Slot {
     TUnk7F038B90 *m_pEntry;      // 0x8
 };
 
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 
 // What fn_7F20F818 builds a menu's on/off entry from (0x30 bytes). The
 // empty texts are a 4-byte L"" in the original's .rodata (GCC's wchar_t),
@@ -74,7 +74,7 @@ struct TUnk7F20F818 {
     }
 
     TUnk801956C0 *m_pFont;     // 0x0
-    TUnk7F2AECAC *m_pMaterial; // 0x4
+    T2GUITextureSection *m_pMaterial; // 0x4
     TUINT32 m_uiColour;        // 0x8
     const TWCHAR *m_wszTitle;  // 0xC
     const TWCHAR *m_wszOn;     // 0x10
@@ -109,8 +109,8 @@ public:
     // Sets the value (0 or 1).
     void Unk7F21130C(TINT a_iValue, TINT a_iUnk);
 
-    TUnk7F2AE5C0 *m_pUnk64;    // 0x64: the frame of the title and values
-    TUnk7F2AE5C0 *m_pUnk68;    // 0x68: the frame of the two values
+    T2GUIRectangle *m_pUnk64;    // 0x64: the frame of the title and values
+    T2GUIRectangle *m_pUnk68;    // 0x68: the frame of the two values
     TUnk7F21171C *m_pUnk6C;    // 0x6C: the title text
     TUnk7F21171C *m_pUnk70;    // 0x70: the text of the 0 value
     TUnk7F21171C *m_pUnk74;    // 0x74: the text of the 1 value
@@ -147,11 +147,11 @@ struct TUnk7F213EE8Record {
         m_fScale = 1.2f;
     }
 
-    TUnk7F2AECAC *m_pSection00; // 0x00: the bar
-    TUnk7F2AECAC *m_pSection04; // 0x04
-    TUnk7F2AECAC *m_pSection08; // 0x08: the track's pictures
-    TUnk7F2AECAC *m_pSection0C; // 0x0C
-    TUnk7F2AECAC *m_pSection10; // 0x10
+    T2GUITextureSection *m_pSection00; // 0x00: the bar
+    T2GUITextureSection *m_pSection04; // 0x04
+    T2GUITextureSection *m_pSection08; // 0x08: the track's pictures
+    T2GUITextureSection *m_pSection0C; // 0x0C
+    T2GUITextureSection *m_pSection10; // 0x10
     TFLOAT m_fUnk14;            // 0x14: the slider's 0x8C
     TUINT32 m_uiUnk18;          // 0x18
     TUINT32 m_uiUnk1C;          // 0x1C: the knob's when not selected
@@ -183,7 +183,7 @@ struct TUnk7F20EFA4Unk18 {
 
 class TUnk7F20EFA4 {
 public:
-    TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
+    TUnk7F20EFA4(TINT a_iUnk0, T2GUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
                  TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
                  TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
     virtual ~TUnk7F20EFA4();
@@ -228,16 +228,16 @@ public:
     TFLOAT m_fUnk20;            // 0x20
     TFLOAT m_fUnk24;            // 0x24
     TFLOAT m_fUnk28;            // 0x28
-    TUnk7F2AE940 *m_pUnk2C;     // 0x2C
-    TUnk7F2AE940 *m_pUnk30;     // 0x30
-    TUnk7F2AE5C0 *m_pUnk34;     // 0x34
+    T2GUITextBox *m_pUnk2C;     // 0x2C
+    T2GUITextBox *m_pUnk30;     // 0x30
+    T2GUIRectangle *m_pUnk34;     // 0x34
     TUnk7F21A4EC *m_pUnk38;     // 0x38: the title
     TString16 m_oUnk3C;         // 0x3C
     TString16 m_oUnk48;         // 0x48
-    TUnk7F2AE940 *m_pUnk54;     // 0x54
-    TUnk7F2AE5C0 *m_pUnk58;     // 0x58
+    T2GUITextBox *m_pUnk54;     // 0x54
+    T2GUIRectangle *m_pUnk58;     // 0x58
     TString16 m_oUnk5C;         // 0x5C
-    TUnkGUIElement *m_pUnk68;   // 0x68: the text record (TUnk7F2034D0)
+    T2GUIElement *m_pUnk68;   // 0x68: the text record (TUnk7F2034D0)
     TINT m_iUnk6C;              // 0x6C
 };
 
@@ -277,7 +277,7 @@ struct TUnk7F1D7E78 {
     }
 
     TUnk801956C0 *m_p00, *m_p04, *m_p08, *m_p0C; // fonts
-    TUnk7F2AECAC *m_p10, *m_p14, *m_p18;         // materials
+    T2GUITextureSection *m_p10, *m_p14, *m_p18;         // materials
     TUINT32 m_ui1C, m_ui20, m_ui24, m_ui28, m_ui2C;
     const TWCHAR *m_wsz30, *m_wsz34, *m_wsz38, *m_wsz3C, *m_wsz40, *m_wsz44;
     TFLOAT m_f48, m_f4C, m_f50, m_f54, m_f58, m_f5C, m_f60, m_f64;
@@ -290,6 +290,6 @@ void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("FormatTa
 // A level's name text and icon material name (game/Unk7F00E674.cpp).
 TINT Unk7F00F0B8(TINT a_iLevel);
 const TCHAR *Unk7F00F0F0(TINT a_iLevel);
-TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
+T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 #endif

@@ -7,7 +7,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world entity (0xF0 bytes, alignment 16) that makes a flame and a smoke
 // particle effect at its position while it is switched on, and plays a
@@ -20,7 +20,7 @@ public:
     AFxTorch();
     virtual ~AFxTorch();
 
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11

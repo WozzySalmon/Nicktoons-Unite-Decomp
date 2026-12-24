@@ -9,7 +9,7 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TUtil.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F2132F0.h"
 
 
@@ -33,10 +33,10 @@ AGoddardSlotSelect::AGoddardSlotSelect()
 
     TFLOAT fWidth, fHeight;
     const TFLOAT fScale = 1.0f;
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
 
-    TUnkGUIElement *pElement = new TUnkGUIElement();
+    T2GUIElement *pElement = new T2GUIElement();
     m_pElement14C = pElement;
     pElement->m_iUnk2C = 4;
     pElement->m_iUnk30 = 4;
@@ -113,7 +113,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             g_oTheApp.m_unk70 = m_iSlot64;
             TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
             pMenu->Unk33();
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+            AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iStep144 = 4;
         }
         break;

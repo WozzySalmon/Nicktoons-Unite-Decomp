@@ -16,7 +16,7 @@
 
 extern TUnk7F013380 *lbl_80195FFC;
 
-void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
+void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("Unk7F2AC944__12T2GUIElementfff");
 void Unk7F012460(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
 void Unk7F0124B0(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void Unk7F1CAAEC(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
@@ -104,16 +104,16 @@ void AControllerRemovedState::Unk7F013AA0()
 
 void AControllerRemovedState::OnInsertion()
 {
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_pUnk58 = new TUnk7F21863C();
     m_pUnk58->Unk7F218894((const TWCHAR *)L"", 0);
     m_pUnk58->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
-    m_pUnk5C = new TUnk7F2AE5C0();
+    m_pUnk5C = new T2GUIRectangle();
     m_pUnk5C->m_iUnk3C = 0xFF;
     m_pUnk5C->SetDimensions(f0, f1);
-    pRoot->AddChildTail((TUnkGUIElement *)m_pUnk5C);
+    pRoot->AddChildTail((T2GUIElement *)m_pUnk5C);
     pRoot->AddChildTail(m_pUnk58);
     AGameState::OnInsertion();
     m_iUnk64 = g_oTheApp.m_unk74;

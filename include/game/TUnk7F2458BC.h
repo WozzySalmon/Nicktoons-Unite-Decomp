@@ -1,15 +1,15 @@
 #ifndef GAME_TUNK7F2458BC_H
 #define GAME_TUNK7F2458BC_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
-class TUnk7F2AE940;
+class T2GUITextBox;
 
 // The debug display of the frame rate and the free memory (0x460 bytes,
 // AApplication+0xD0): two text elements, one under the other, updated
 // every second (frames counted) and every half second (memory). Code in
 // game/Unk7F2458BC.cpp.
-class TUnk7F2458BC : public TUnkGUIElement {
+class TUnk7F2458BC : public T2GUIElement {
 public:
     TUnk7F2458BC();
     virtual ~TUnk7F2458BC();
@@ -20,8 +20,8 @@ public:
     // Twice a second shows the global memory block's statistics.
     void UpdateMemInfo(TFLOAT a_fDeltaTime);
 
-    TUnk7F2AE940 *m_pFPSText;     // 0x4C
-    TUnk7F2AE940 *m_pMemText;     // 0x50
+    T2GUITextBox *m_pFPSText;     // 0x4C
+    T2GUITextBox *m_pMemText;     // 0x50
     TINT m_iFrames;               // 0x54
     TFLOAT m_fFPSTime;            // 0x58: time to the next frame rate update
     TWCHAR m_wszFPS[256];         // 0x5C

@@ -19,7 +19,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk7F063540.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195B1C.h"
 #include "toshi/TMath.h"
@@ -122,7 +122,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
         if (pHit != TNULL) {
             if ((!pHit->m_pUnk34->IsA(&AEnemy::ms_oClass) ||

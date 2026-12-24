@@ -36,8 +36,8 @@ struct TUnk7F1C2378Pair {
 // The manager object AAISchedule keeps at 0x18, built by fn_7F1C2810 (0x14
 // bytes: it has a vtable pointer at 0x10). Its task override is the pair at
 // m_iUnk0 in m_pUnk4, and m_fUnkC is the current task's time.
-struct TUnk7F1C2810 {
-    TUnk7F1C2810();
+struct AAIScheduleManager {
+    AAIScheduleManager();
     // Slot 0 of its vtable (lbl_80098388): adds to the current task's time.
     virtual void Unk7F1C2844(TFLOAT a_fDelta);
 
@@ -69,27 +69,27 @@ struct TUnk7F1C2810 {
     void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
 };
 
-inline TFLOAT TUnk7F1C2810::Unk7F0E8438() const
+inline TFLOAT AAIScheduleManager::Unk7F0E8438() const
 {
     return m_fUnkC;
 }
 
-inline TINT TUnk7F1C2810::GetCurrentTask() const
+inline TINT AAIScheduleManager::GetCurrentTask() const
 {
     return m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_iUnk0 : -1;
 }
 
-inline TINT TUnk7F1C2810::GetSchedule() const
+inline TINT AAIScheduleManager::GetSchedule() const
 {
     return m_pUnk4 != TNULL ? m_iUnk8 : -1;
 }
 
-inline const TINT *TUnk7F1C2810::GetRecord() const
+inline const TINT *AAIScheduleManager::GetRecord() const
 {
     return (const TINT *)m_pUnk4;
 }
 
-inline TBOOL TUnk7F1C2810::IsLastTask() const
+inline TBOOL AAIScheduleManager::IsLastTask() const
 {
     return m_pUnk4 != TNULL ? m_iUnk0 == ((const TINT *)m_pUnk4)[1] - 1 : TFALSE;
 }

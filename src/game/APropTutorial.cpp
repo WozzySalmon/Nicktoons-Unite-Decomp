@@ -20,7 +20,7 @@
 #include "toshi/T2Locale.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AParticle.h"
 #include "toshi/TMatrix44.h"
@@ -197,7 +197,7 @@ void APropTutorial::Unk7F13AD58()
     m_fUnk220 = TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64;
 }
 
-void APropTutorial::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTutorial::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 

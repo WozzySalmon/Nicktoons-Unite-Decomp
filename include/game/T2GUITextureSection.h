@@ -1,8 +1,8 @@
-#ifndef GAME_TUNK7F2AECAC_H
-#define GAME_TUNK7F2AECAC_H
+#ifndef GAME_T2GUITEXTURESECTION_H
+#define GAME_T2GUITEXTURESECTION_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The renderer's material of a texture (what CreateMaterial makes). Only the
 // slot the GUI code calls is known: it sets the way the texture is blended
@@ -22,7 +22,7 @@ public:
 // A record of the texture table (OpenBarnyard's T2GUITextureSection, 0x3C
 // bytes): the objects returned by T2GUITextureSectionManager::GetTextureSection
 // (Unk7F2AECAC). The four corners' texture coordinates are at 0x1C.
-class TUnk7F2AECAC {
+class T2GUITextureSection {
 public:
     // OpenBarnyard's (without its Abs).
     T2GUIMaterial *GetMaterial() const { return m_pUnk18; }

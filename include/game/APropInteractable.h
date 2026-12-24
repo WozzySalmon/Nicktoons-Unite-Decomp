@@ -13,8 +13,8 @@
 #include "toshi/TQuaternion.h"
 
 class TUnk7F022F6C;
-class TUnk7F069E78;
-class TUnk7F068444;
+class AEntityParams;
+class ACollisionObject;
 class AModelInstance;
 class TUnk7F1610D0;
 
@@ -75,7 +75,7 @@ public:
     virtual void Unk7F083C50(); // slot 22
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F164BF8"); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void Unk7F084654(); // slot 35
     virtual TFLOAT Unk7F082CE0(); // slot 36
     virtual TINT Unk7F084664(); // slot 40
@@ -170,8 +170,8 @@ public:
     TFLOAT m_fUnk1EC; // 0x1EC
     TFLOAT m_fUnk1F0; // 0x1F0: shrink timer
     TRef<AModelInstance> m_pFilter1F4; // 0x1F4
-    TUnk7F068444 *m_pFilter1F8; // 0x1F8
-    TUnk7F068444 *m_pUnk1FC; // 0x1FC: the collision object to put back at 0x20
+    ACollisionObject *m_pFilter1F8; // 0x1F8
+    ACollisionObject *m_pUnk1FC; // 0x1FC: the collision object to put back at 0x20
     TINT m_iUnk200; // 0x200: shrink state
     TUINT8 m_aUnk204[0xC]; // 0x204..0x20F
     TVector4 m_vUnk210; // 0x210: shrink scale

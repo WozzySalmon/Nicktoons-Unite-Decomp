@@ -95,7 +95,7 @@ public:
 
 class TUnk7F218EAC;
 class TUnk7F20E668;
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 
 // The quit screen (0x7F1C976C, 0x134 bytes; AInGameMainMenuState builds
 // it): one entry, a highlight bar and a controller picture. Its only
@@ -116,7 +116,7 @@ public:
 
     TUnk7F1C976C *m_pSelf;    // 0x120
     TUnk7F218EAC *m_pUnk124;  // 0x124: the picture row
-    TUnk7F2AE5C0 *m_pUnk128;  // 0x128: the highlight bar
+    T2GUIRectangle *m_pUnk128;  // 0x128: the highlight bar
     TFLOAT m_fUnk12C;         // 0x12C: the time shown
     TUnk7F20E668 *m_pUnk130;  // 0x130: the controller picture
 };

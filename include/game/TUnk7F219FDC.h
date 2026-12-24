@@ -1,19 +1,19 @@
 #ifndef GAME_TUNK7F219FDC_H
 #define GAME_TUNK7F219FDC_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 class APlayerEntity;
 class TUnk7F20E4B0;
 class TUnk7F20E260;
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
 // code is at the start of game/Unk7F21863C.cpp). Its base TUnk7F20DA24
 // (code in game/TUnk7F20DA24.cpp) is a colour and alpha animation: it fades
 // the colour from m_uiColourCurrent towards what Unk12 returns, and the
 // alpha up or down by a speed. It adds slots 11 to 17.
-class TUnk7F20DA24 : public TUnkGUIElement {
+class TUnk7F20DA24 : public T2GUIElement {
 public:
     TUnk7F20DA24();
     virtual ~TUnk7F20DA24();
@@ -105,14 +105,14 @@ public:
     void SetSound(TINT a_iOn);
 
     TUnk7F20E4B0 *m_pUnkB4; // 0xB4: the name
-    TUnk7F2AE5C0 *m_pUnkB8; // 0xB8: a frame around the name and the rest
+    T2GUIRectangle *m_pUnkB8; // 0xB8: a frame around the name and the rest
     TUnk7F20E260 *m_pUnkBC; // 0xBC: the character picture
-    TUnk7F2AE5C0 *m_pUnkC0; // 0xC0: a frame after the picture
-    TUnk7F2AE5C0 *m_pUnkC4; // 0xC4: a frame after the counter
+    T2GUIRectangle *m_pUnkC0; // 0xC0: a frame after the picture
+    T2GUIRectangle *m_pUnkC4; // 0xC4: a frame after the counter
     TUnk7F20E4B0 *m_pUnkC8; // 0xC8: the counter
     TUnk7F20E260 *m_pUnkCC; // 0xCC: the token picture
     TUnk7F20E260 *m_pUnkD0; // 0xD0: the star picture
-    TUnk7F2AE5C0 *m_pUnkD4; // 0xD4: a frame after the star
+    T2GUIRectangle *m_pUnkD4; // 0xD4: a frame after the star
     APlayerEntity *m_pPlayer;  // 0xD8
     TUnk7F20E668Counter m_oCounter; // 0xDC
 };

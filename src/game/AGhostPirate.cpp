@@ -22,7 +22,7 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 #include "game/AProjectileGhostRageVortex.h"
 #include "game/AShield.h"
 #include "game/ATriggerCounter.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195B34.h"
 #include "game/TUnk80195C20.h"
 #include "game/ACameraCollisionEdge.h"
@@ -326,7 +326,7 @@ void AGhostPirate::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void AGhostPirate::Unk7F0BE470()
 {
     if (m_iUnk470 != 0) {
-        TUnk7F13ED24 *pList = static_cast<TUnk7F13ED24 *>(static_cast<AEnemy *>(this));
+        ATriggerUtil *pList = static_cast<ATriggerUtil *>(static_cast<AEnemy *>(this));
         if (pList->Unk7F13F218() != TNULL) {
             pList->Unk7F13F218()->Unk7F08467C(TNULL, TNULL);
             FindComponent<AGhostSchedule>()->Unk7F1C1548(0x37);

@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F2029D8: the plasma background ----
 
@@ -90,7 +90,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     // The pictures are filled in order through a running index (the
     // original indexes m_apPicture with a register holding 0, 4 and 8).
     TINT iPicture = 0;
-    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture] = new T2GUIPolygon();
     m_apPicture[iPicture]->Unk7F2AE3F0(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
@@ -100,7 +100,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     AddChildTail(m_apPicture[iPicture]);
 
     iPicture++;
-    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture] = new T2GUIPolygon();
     m_apPicture[iPicture]->Unk7F2AE3F0(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloud = Unk7F2AECAC(a_szCloud)->GetMaterial();
@@ -110,7 +110,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     AddChildTail(m_apPicture[iPicture]);
 
     iPicture++;
-    m_apPicture[iPicture] = new TUnk7F2AE338();
+    m_apPicture[iPicture] = new T2GUIPolygon();
     m_apPicture[iPicture]->Unk7F2AE3F0(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloudAdditive = Unk7F2AECAC(a_szCloudAdditive)->GetMaterial();
@@ -122,7 +122,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
 
 void TUnk7F2029D8::Clear()
 {
-    TUnk7F2AE338 **ppPicture = m_apPicture;
+    T2GUIPolygon **ppPicture = m_apPicture;
     for (TINT i = 3; i != 0; i--) {
         if (*ppPicture) {
             (*ppPicture)->RemoveFromParent();
@@ -192,9 +192,9 @@ void TUnk7F2029D8::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
 
 void TUnk7F2029D8::Unk7F202FE0(TFLOAT a_fAlpha)
 {
-    TUnk7F2AE338 **ppPicture = m_apPicture;
+    T2GUIPolygon **ppPicture = m_apPicture;
     for (TINT i = 3; i != 0; i--) {
-        TUnk7F2AE338 *pPicture = *ppPicture++;
+        T2GUIPolygon *pPicture = *ppPicture++;
         if (pPicture)
             pPicture->SetAlpha(a_fAlpha);
     }

@@ -26,7 +26,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F082814(TBOOL a_bOn); // slot 19
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     AParticleSystemGeneric *m_pUnkD0;      // 0xD0: the running effect

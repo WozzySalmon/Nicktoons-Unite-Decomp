@@ -1,10 +1,10 @@
 // Unit 0x7F138780-0x7F139F50: APropStamper (constructor, setup, sound, collision, stamper logic).
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/APropStamper.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk801958E8.h"
+#include "game/AEntityParams.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195C20.h"
 #include "game/APropTransporter.h"
 #include "game/AModelInstance.h"
@@ -108,7 +108,7 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropStamper::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropStamper::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -256,10 +256,10 @@ void APropStamper::Unk7F139444()
     oQuery.m_iMask = m_iUnk24;
     oQuery.m_iFlags = 0;
     oQuery.m_pIgnored = m_pUnk20;
-    TUnk801958E8::ms_pSingleton->Unk7F064734(&m_oUnk1D0, &oQuery, 0x27);
+    ACollisionManager2::ms_pSingleton->Unk7F064734(&m_oUnk1D0, &oQuery, 0x27);
 
     for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
-        TUnk7F068444 *pObject = (TUnk7F068444 *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
+        ACollisionObject *pObject = (ACollisionObject *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
         if (pObject && (TUINT32)(pObject->m_iUnk3C - 1) <= 1U) {
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pUnk34 - 0x18);
             if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {

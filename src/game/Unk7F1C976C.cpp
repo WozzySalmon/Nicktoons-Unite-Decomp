@@ -10,8 +10,8 @@
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F20E668.h"
 #include "game/TUnk7F218EAC.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk80195710.h"
 #include "game/TUnk80195D0C.h"
 #include "game/TUnk80195D14.h"
@@ -61,8 +61,8 @@ void TUnk7F1C976C::Unk01()
                          1);
     TUINT32 uiBar = (TINT)(pColours->m_afUnk134[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk134[1] * 255.0f) << 16 |
                     (TINT)(pColours->m_afUnk134[2] * 255.0f) << 8 | (TINT)(pColours->m_afUnk134[3] * 255.0f);
-    TUnk7F2AECAC *pBar = Unk7F2AECAC("HighlightBar");
-    m_pUnk128 = new TUnk7F2AE5C0();
+    T2GUITextureSection *pBar = Unk7F2AECAC("HighlightBar");
+    m_pUnk128 = new T2GUIRectangle();
     m_pUnk128->Unk7F2AE640((TFLOAT)(pBar->m_iUnk10 - pBar->m_iUnk08), (TFLOAT)(pBar->m_iUnk14 - pBar->m_iUnk0C));
     m_pUnk128->Unk7F2AE710(pBar);
     m_pUnk128->m_iUnk30 = m_pUnk128->m_iUnk2C = 4;

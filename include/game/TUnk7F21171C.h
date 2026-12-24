@@ -1,8 +1,8 @@
 #ifndef GAME_TUNK7F21171C_H
 #define GAME_TUNK7F21171C_H
 
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUITextBox.h"
 #include "toshi/TColor.h"
 
 class TUnk801956C0;
@@ -62,7 +62,7 @@ struct TUnk7F21171CStyle {
 };
 
 // A menu entry with a text (0xF0 bytes, code in
-// game/TUnk7F21171C.cpp; vtable lbl_800A4588): the text is a TUnk7F2AE940 at
+// game/TUnk7F21171C.cpp; vtable lbl_800A4588): the text is a T2GUITextBox at
 // 0x58, its style (font, sizes, colours) is at 0xC4.
 class TUnk7F21171C : public TUnk7F038B90 {
 public:
@@ -85,7 +85,7 @@ public:
     void SetText(const TWCHAR *a_wszText);
     void Unk7F211A80(TINT a_iUnk);
 
-    TUnk7F2AE940 m_oText;    // 0x58
+    T2GUITextBox m_oText;    // 0x58
     TINT m_iUnkBC;           // 0xBC
     TINT m_iUnkC0;           // 0xC0
     TUnk7F21171CStyle m_oStyle; // 0xC4: the text is a copy

@@ -3,14 +3,14 @@
 
 #include "game/TUnk7F211480.h"
 #include "game/TUnk7F038C88.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk7F21171C.h"
 #include "game/TUnk7F037D6C.h"
 
-#include "game/TUnk7F2AE5C0.h"
+#include "game/T2GUIRectangle.h"
 
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 // Three menu entries whose small functions are written (code in
 // game/TUnk7F211DF8.cpp); only the members those functions use are declared.
@@ -48,12 +48,12 @@ public:
     // Scales the entry by a_fScale about its position.
     void Unk7F2131D8(TFLOAT a_fScale);
 
-    TUnk7F2AE5C0 *m_pUnk64;    // 0x64
-    TUnk7F2AE5C0 *m_pUnk68;    // 0x68
-    TUnk7F2AE5C0 *m_pUnk6C;    // 0x6C
-    TUnk7F2AE5C0 *m_pUnk70;    // 0x70
-    TUnk7F2AE5C0 *m_pUnk74;    // 0x74
-    TUnk7F2AE5C0 *m_pUnk78;    // 0x78
+    T2GUIRectangle *m_pUnk64;    // 0x64
+    T2GUIRectangle *m_pUnk68;    // 0x68
+    T2GUIRectangle *m_pUnk6C;    // 0x6C
+    T2GUIRectangle *m_pUnk70;    // 0x70
+    T2GUIRectangle *m_pUnk74;    // 0x74
+    T2GUIRectangle *m_pUnk78;    // 0x78
     TUnk7F2132F0 *m_pUnk7C;    // 0x7C
     TUnk7F2132F0 *m_pUnk80;    // 0x80
     TUnk7F21171C *m_pUnk84;    // 0x84
@@ -62,7 +62,7 @@ public:
     TFLOAT m_fUnk90;           // 0x90
     TINT m_iUnk94;             // 0x94: selected
     TFLOAT m_fAlpha;           // 0x98: the alpha when not selected
-    TUnk7F2AE5C0 *m_pUnk9C;    // 0x9C
+    T2GUIRectangle *m_pUnk9C;    // 0x9C
     TUnk7F21A4EC *m_pUnkA0;    // 0xA0: the frame
     TWCHAR *m_wszUnkA4;        // 0xA4: text copies
     TWCHAR *m_wszUnkA8;        // 0xA8
@@ -86,7 +86,7 @@ struct TUnk7F2132F0Record {
         m_fUnk20 = 0.0f;
     }
 
-    const TUnk7F2AECAC *m_pSection; // 0x00: a picture beside the texts (or none)
+    const T2GUITextureSection *m_pSection; // 0x00: a picture beside the texts (or none)
     TUnk801956C0 *m_pFont;          // 0x04: the first text's font
     TUnk801956C0 *m_pFont2;         // 0x08: the second text's
     TUINT32 m_uiUnk0C;              // 0x0C: the texts' colours
@@ -122,9 +122,9 @@ public:
     // Stops the picture turning and puts it back upright.
     void Unk7F213DBC();
 
-    TUnk7F2AE5C0 *m_pUnk58;   // 0x58: holds the rest
-    TUnk7F2AE5C0 *m_pUnk5C;   // 0x5C: the picture
-    TUnk7F2AE5C0 *m_pUnk60;   // 0x60: a clear box of its size
+    T2GUIRectangle *m_pUnk58;   // 0x58: holds the rest
+    T2GUIRectangle *m_pUnk5C;   // 0x5C: the picture
+    T2GUIRectangle *m_pUnk60;   // 0x60: a clear box of its size
     TUnk7F21171C *m_pUnk64;   // 0x64: the first text
     TUnk7F21171C *m_pUnk68;   // 0x68: the second
     TFLOAT m_fUnk6C;          // 0x6C
@@ -165,12 +165,12 @@ public:
     // Writes the value as a percentage into the value text.
     void Unk7F214F24();
 
-    TUnk7F2AE5C0 *m_pUnk64;    // 0x64: holds 0x68 and 0x6C
-    TUnk7F2AE5C0 *m_pUnk68;    // 0x68: holds the label
-    TUnk7F2AE5C0 *m_pUnk6C;    // 0x6C: holds the track and the value
+    T2GUIRectangle *m_pUnk64;    // 0x64: holds 0x68 and 0x6C
+    T2GUIRectangle *m_pUnk68;    // 0x68: holds the label
+    T2GUIRectangle *m_pUnk6C;    // 0x6C: holds the track and the value
     TUnk7F21171C *m_pUnk70;    // 0x70: the label
     TUnk7F21171C *m_pUnk74;    // 0x74: the value text
-    TUnk7F2AE5C0 *m_pUnk78;    // 0x78: holds the track
+    T2GUIRectangle *m_pUnk78;    // 0x78: holds the track
     TUnk7F038C88 *m_pUnk7C;    // 0x7C: the knob
     TUnk7F038C88 *m_pUnk80;    // 0x80: the track
     TUnk7F038C88 *m_pUnk84;    // 0x84: the track's ends
@@ -214,8 +214,8 @@ public:
     void Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed);
 
     TUnk801956C0 *m_pFont;            // 0x58
-    TUnk7F2AE5C0 *m_apKnob[2];        // 0x5C
-    TUnk7F2AE940 m_oText;             // 0x64
+    T2GUIRectangle *m_apKnob[2];        // 0x5C
+    T2GUITextBox m_oText;             // 0x64
     TUnk7F037D6C *m_pFrame;           // 0xC8
     TINT m_iUnkCC;                    // 0xCC: selected
     TFLOAT m_fUnkD0;                  // 0xD0

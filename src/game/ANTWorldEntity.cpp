@@ -15,11 +15,11 @@
 #include "game/ANTCharEntity.h"
 #include "game/ASSeq.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0882E4.h"
 #include "game/TUnk7F28FEA4.h"
 #include "game/TUnk8019599C.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
 
@@ -156,7 +156,7 @@ void ANTWorldEntity::Unk7F082814(TBOOL a_bOn)
         m_ucUnkB8 &= ~0x10;
 }
 
-void ANTWorldEntity::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ANTWorldEntity::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     if (a_pProperties->Unk7F069F8C(m_strUnkB4, "Name")) {
         if (m_strUnkB4.GetString8().Length() != 0)

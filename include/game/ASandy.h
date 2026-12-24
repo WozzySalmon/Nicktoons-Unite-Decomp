@@ -20,7 +20,7 @@ public:
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     void *Unk7F079730();
     virtual void Unk7F0797A4(); // slot 136: adds the escort schedule

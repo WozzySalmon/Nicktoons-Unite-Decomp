@@ -7,7 +7,7 @@
 #include "toshi/TTransformObject.h"
 #include "toshi/TVector2.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 
 extern TMatrix44 lbl_80126A10;
 extern const TFLOAT lbl_801984C8;
@@ -60,30 +60,30 @@ public:
 };
 
 // An entry of the collision set: one collision mesh of a model.
-class TUnk7F067DE0;
+class ACollisionModelInstance;
 class TUnk7F06741C {
 public:
     // The model's collision mesh (fn_7F06741C).
-    TModelCollisionData *Unk7F06741C() __asm__("Unk7F06741C__12TUnk7F064C68");
+    TModelCollisionData *Unk7F06741C() __asm__("Unk7F06741C__15ACollisionModel");
     // The searches of one mesh (OPCODE unit): the list is the one being
     // searched, then the caller's arguments.
-    TBOOL Unk7F0650D0(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
-    TBOOL Unk7F065414(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
-    TBOOL Unk7F065644(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
-    TBOOL Unk7F066200(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
-    TBOOL Unk7F066A50(TUnk7F067DE0 *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
-    TBOOL Unk7F065F5C(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
-    void Unk7F065CCC(TUnk7F067DE0 *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
+    TBOOL Unk7F0650D0(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
+    TBOOL Unk7F065414(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
+    TBOOL Unk7F065644(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
+    TBOOL Unk7F066200(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
+    TBOOL Unk7F066A50(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
+    TBOOL Unk7F065F5C(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
+    void Unk7F065CCC(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
 };
 
 // The 0x94-byte collision set built by fn_7F067434; its only virtual
 // function (vtable pointer at +0x90) is the destructor, fn_7F06745C.
-class TUnk7F067434 {
+class ACollisionModelSet {
 public:
-    TUnk7F067434() __asm__("fn_7F067434");
-    void Unk7F0674F8(TModel *a_pModel) __asm__("Unk7F0674F8__12TUnk7F067434P6TModel");
+    ACollisionModelSet() __asm__("fn_7F067434");
+    void Unk7F0674F8(TModel *a_pModel) __asm__("Unk7F0674F8__18ACollisionModelSetP6TModel");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
-    virtual ~TUnk7F067434(); // fn_7F06745C
+    virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
     TUnk7F06741C **GetMeshes() { return m_apMeshes04; }
@@ -96,10 +96,10 @@ public:
 // The 0x10-byte list built by fn_7F067DE0. Its set's meshes are searched by
 // the functions below, which add up their meshes' answers (fn_7F0650D0 and
 // the others are the meshes' own searches, in the OPCODE unit).
-class TUnk7F067DE0 : public T2GenericDList::Node {
+class ACollisionModelInstance : public T2GenericDList::Node {
 public:
-    TUnk7F067DE0();
-    void Unk7F067E24(TUnk7F067434 *a_pSet, TUnk7F0674F8 *a_pEntity);
+    ACollisionModelInstance();
+    void Unk7F067E24(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
     void Unk7F067DFC(TINT a_iMode);
     // The set's collision mesh a_iIndex.
     TModelCollisionData *Unk7F067E30(TINT a_iIndex) __asm__("fn_7F067E30");
@@ -113,7 +113,7 @@ public:
     TBOOL Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7);
     TBOOL Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     void Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
-    TUnk7F067434 *m_pSet;       // 0x8: set by Unk7F067E24
+    ACollisionModelSet *m_pSet;       // 0x8: set by Unk7F067E24
     TUnk7F0674F8 *m_pEntity;    // 0xC: set by Unk7F067E24
 };
 
@@ -121,10 +121,10 @@ public:
 // ACameraCollisionEdge's filter. It declares no destructor: the one the
 // compiler writes (fn_7F06FA48, in its vtable lbl_80052B78) only calls the
 // base destructor.
-class TUnk7F06FA48 : public TUnk7F068444 {
+class TUnk7F06FA48 : public ACollisionObject {
 public:
     TUnk7F06FA48(TObject *a_pOwner, TINT a_iUnk)
-        : TUnk7F068444(a_pOwner, a_iUnk)
+        : ACollisionObject(a_pOwner, a_iUnk)
     {
     }
 };
@@ -139,8 +139,8 @@ public:
     TUnk7F05F25C *m_pObject;     // 0x04
     TINT m_iUnk08;               // 0x08
     TUnk7F06FA48 *m_pFilter;     // 0x0C
-    TUnk7F067434 *m_pSet;        // 0x10
-    TUnk7F067DE0 *m_pList;       // 0x14
+    ACollisionModelSet *m_pSet;        // 0x10
+    ACollisionModelInstance *m_pList;       // 0x14
 };
 
 

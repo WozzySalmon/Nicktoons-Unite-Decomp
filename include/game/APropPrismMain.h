@@ -6,7 +6,7 @@
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A static prism prop (0x150 bytes). Its two models ("tt_clprisin" and
 // "tt_clprisfl") and two animated values drive a prism effect. The code is
@@ -21,7 +21,7 @@ public:
     // The names are those of the shared slots in ANTWorldEntity.h: fncmp
     // pairs this unit's functions at slots 11, 34 and 35.
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
 
     // Starts or stops the sound at 0x144 (an address name: the function at

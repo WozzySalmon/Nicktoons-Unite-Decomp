@@ -8,8 +8,8 @@
 #include "toshi/TVector4.h"
 
 class TPString8;
-class TUnk7F068444;
-class TUnk7F067DE0;
+class ACollisionObject;
+class ACollisionModelInstance;
 class APlankton;
 
 // A bubble bomb (0x290 bytes), created for APropCalamitousBarrier and thrown

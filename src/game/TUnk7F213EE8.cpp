@@ -157,7 +157,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     TFLOAT fWidth, fBarHeight;
     m_pUnk80->GetDimensions(fWidth, fBarHeight);
 
-    m_pUnk78 = new TUnk7F2AE5C0();
+    m_pUnk78 = new T2GUIRectangle();
     m_pUnk78->Unk7F2AE640(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
     TFLOAT fKnobStart = 0.0f;
     m_pUnk78->SetAttachment(3, 3);
@@ -169,7 +169,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_fUnkA0 = fWidth;
 
     TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
-    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68 = new T2GUIRectangle();
     m_pUnk68->Unk7F2AE640(fLabelWidth, fHeight);
     m_pUnk68->m_iUnk3C = 0;
     m_pUnk68->SetAttachment(3, 3);
@@ -194,7 +194,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk70->m_oText.SetUnk58(0);
     m_pUnk68->AddChildTail(m_pUnk70);
 
-    m_pUnk6C = new TUnk7F2AE5C0();
+    m_pUnk6C = new T2GUIRectangle();
     m_pUnk6C->Unk7F2AE640(a_pRecord->m_fUnk30 * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
     m_pUnk6C->m_iUnk3C = 0;
     m_pUnk6C->SetAttachment(5, 5);
@@ -220,7 +220,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk6C->AddChildTail(m_pUnk78);
     m_pUnk6C->AddChildTail(m_pUnk74);
 
-    m_pUnk64 = new TUnk7F2AE5C0();
+    m_pUnk64 = new T2GUIRectangle();
     m_pUnk64->Unk7F2AE640(a_pRecord->m_fUnk30, fHeight);
     m_pUnk64->SetAttachment(4, 4);
     m_pUnk64->m_uiFlags |= 1;
@@ -235,7 +235,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
 void TUnk7F213EE8::Unk11()
 {
     TUnk7F211480::Unk11();
-    TUnkGUIElement *pPicture = m_pUnk64;
+    T2GUIElement *pPicture = m_pUnk64;
     m_iUnk90 = 1;
     pPicture->RemoveFromParent();
     AddChildTail(m_pUnk64);

@@ -26,7 +26,7 @@ TUnk7F211480::~TUnk7F211480()
 void TUnk7F211480::Unk7F211560(const TUnk7F211560Record *a_pRecord)
 {
     m_fUnk60 = a_pRecord->m_fUnkC;
-    m_pPicture = new TUnk7F2AE5C0();
+    m_pPicture = new T2GUIRectangle();
     m_pPicture->Unk7F2AE640(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
     Unk7F2AE710(m_pPicture, a_pRecord->m_pMaterial);
     m_pPicture->m_iUnk3C = a_pRecord->m_uiColour;
@@ -36,7 +36,7 @@ void TUnk7F211480::Unk7F211560(const TUnk7F211560Record *a_pRecord)
 
 void TUnk7F211480::Unk11()
 {
-    TUnk7F2AE5C0 *pPicture = m_pPicture;
+    T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
     AddChildTail(m_pPicture);
     m_iUnk5C = 1;
@@ -44,7 +44,7 @@ void TUnk7F211480::Unk11()
 
 void TUnk7F211480::Unk12()
 {
-    TUnk7F2AE5C0 *pPicture = m_pPicture;
+    T2GUIRectangle *pPicture = m_pPicture;
     pPicture->RemoveFromParent();
     m_iUnk5C = 0;
 }
@@ -56,7 +56,7 @@ void TUnk7F211480::SetEnabled(TBOOL a_bEnabled)
 
 void TUnk7F211480::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 TFLOAT TUnk7F211480::Unk17()

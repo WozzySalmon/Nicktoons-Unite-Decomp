@@ -37,7 +37,7 @@ void APropTriggerAnimation::Unk7F082B5C(TFLOAT a_fDeltaTime)
     APropTrigger::Unk7F082B5C(a_fDeltaTime);
 }
 
-void APropTriggerAnimation::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTriggerAnimation::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F06A0D4(m_strAnimationName, "AnimationName");
@@ -49,7 +49,7 @@ void APropTriggerAnimation::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
 void APropTriggerAnimation::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    TUnk7F13ED24 *pList = this;
+    ATriggerUtil *pList = this;
     if (pList->Unk7F13F218() == TNULL)
         return;
     AWorldPropAnimated *pProp = (AWorldPropAnimated *)pList->Unk7F13F218();

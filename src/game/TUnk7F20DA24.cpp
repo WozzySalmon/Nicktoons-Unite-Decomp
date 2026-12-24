@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 TUnk7F20DA24::TUnk7F20DA24()
 {
@@ -93,7 +93,7 @@ TUnk7F20DA24::~TUnk7F20DA24()
 
 void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnkGUIElement::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
     if (m_iUnk4C == 1) {
         if (m_iUnk6C == 1) {
             if (m_fUnk64 < m_fUnk68)

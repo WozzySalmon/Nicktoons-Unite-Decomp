@@ -47,7 +47,7 @@ void TUnk7F1D0750::Unk7F1D0874()
     AGoddardSaveState *pState = new AGoddardSaveState();
     m_pUnk9C = pState;
     pState->Unk7F1D77BC((TINT)this);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(m_pUnk9C);
+    AGameStateController::ms_pSingleton->Unk7F011918(m_pUnk9C);
 }
 
 TBOOL TUnk7F1D0750::Unk11(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)

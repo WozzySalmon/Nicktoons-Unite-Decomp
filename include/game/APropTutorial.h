@@ -6,7 +6,7 @@
 #include "game/TUnk7F1E8F14.h"
 #include "game/TUnk80195D88.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // TObject is at +0x18 in an ANTWorldEntity; the reference cast has no null
 // check, unlike a pointer cast.
@@ -20,7 +20,7 @@ class AParticleEmitter;
 // "?" over the player when the game is showing a tutorial hint. Its code is
 // in src/game/APropTutorial.cpp. The overrides are the slots tools/vtdiff.py
 // prints for lbl_80079398 against AWorldPropAnimated's lbl_8007A1A8; slot
-// 34's function is also TUnk7F13ED24's slot 2 (lbl_80079378).
+// 34's function is also ATriggerUtil's slot 2 (lbl_80079378).
 class APropTutorial : public AWorldPropAnimated {
     TDECLARE_CLASS();
 
@@ -32,7 +32,7 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F082814(TBOOL a_bOn); // slot 19
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual TBOOL Unk7F08469C(); // slot 48, inline after the class
 
     void Unk7F13AA34();

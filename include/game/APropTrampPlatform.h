@@ -8,7 +8,7 @@
 // A lift that carries a separate trampoline prop (0x290 bytes). The code is
 // in src/game/APropTrampPlatform.cpp. Its main vtable differs from APropLift's
 // in slots 1, 11, 12, 14, 32, 34, 43, 85, with slot 90 new; slot 34 is also
-// TUnk7F13ED24's slot 2 and slot 1 is in the other two vtables too.
+// ATriggerUtil's slot 2 and slot 1 is in the other two vtables too.
 class APropTrampPlatform : public APropLift {
     TDECLARE_CLASS();
 
@@ -20,7 +20,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F150928(); // slot 85
     virtual void Unk7F1515E0(); // slot 90

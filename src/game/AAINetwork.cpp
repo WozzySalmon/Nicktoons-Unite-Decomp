@@ -13,7 +13,7 @@
 #include "game/AAIMoveProbe.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80196104.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -803,7 +803,7 @@ void AAINetwork::Unk7F1AFD24()
     oNearby.ppNodes = new AAINode *[oNearby.iMaxNodes];
 
     AAINetworkGroundFilter oFilter;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
 
     T2SList<AAINode>::Iterator itNode = m_pNodes->Begin();
     T2SList<AAINode>::Iterator itEnd = m_pNodes->End();
@@ -1118,7 +1118,7 @@ void AAINetwork::Unk7F1B0C34()
         if (g_cvNetworkBuildSegment.m_iValue != -1 && iSection != g_cvNetworkBuildSegment.m_iValue)
             continue;
 
-        TUnk7F067DE0 *pList = &itSection->m_oList28E4;
+        ACollisionModelInstance *pList = &itSection->m_oList28E4;
         if (pList->m_pSet == TNULL)
             continue;
 

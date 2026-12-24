@@ -52,7 +52,7 @@ void TUnk7F0873E0::Unk7F08750C(TINT a_iUnk)
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     if (pSound->Unk7F03E3D0(m_iUnk08) == 0) {
-        if (!TUnk7F0115C4::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
+        if (!AGameStateController::ms_pSingleton->GetCurrentState()->IsA(&ASSeqState::ms_oClass)) {
             m_iUnk08 = pSound->Unk7F03CE84(a_iUnk, ((ANTWorldEntity *)m_pUnk00)->m_vTranslation.AsVector3(), -1.0f);
             pSound->Unk7F03CFA8(m_iUnk08, 1, Unk7F087738, this);
         }

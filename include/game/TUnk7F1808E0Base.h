@@ -25,7 +25,7 @@ public:
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("Unk4__18TUnk7F069724FilterRC8TVector4");
     // The base's slots 5 and 7 return TFALSE (fn_7F069938, fn_7F069940;
     // game/Unk7F069938.cpp): AAIMoveProbe's vtables keep them.
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP12TUnk7F068444");
+    virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
     // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
     // base does nothing, AAIMoveProbe's step filters keep the name).
     virtual void Unk6(const TPString8 &a_rName) __asm__("Unk6__18TUnk7F069724FilterRC9TPString8");
@@ -40,7 +40,7 @@ public:
 class TUnk8004FF50 : public TUnk7F1808E0Base {
 public:
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) __asm__("Unk4__19TUnk8004FF50DeleterRC8TVector4");
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP12TUnk7F068444");
+    virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity) __asm__("Unk7__19TUnk8004FF50DeleterP14ANTWorldEntity");
 };
 

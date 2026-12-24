@@ -14,7 +14,7 @@
 #include "game/APropSwitchPressure.h"
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk7F12AB84.h"
@@ -180,9 +180,9 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TFLOAT fDistance = TVector4::Distance(vPrev, m_vUnk10);
-        TUnk7F068444 *pHit = TNULL;
+        ACollisionObject *pHit = TNULL;
         TUnk7F063540Hits oHits;
-        pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
+        pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
                                                         0x27);
         if (pHit) {
             m_vUnk90 = vPrev + vDirection * fDistance;

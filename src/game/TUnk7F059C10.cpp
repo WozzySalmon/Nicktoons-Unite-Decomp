@@ -45,7 +45,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/ASkinShaderHAL.h"
 #include "game/ASysShaderHAL.h"

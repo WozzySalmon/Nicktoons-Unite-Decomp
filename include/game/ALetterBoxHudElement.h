@@ -4,7 +4,7 @@
 #include "game/AHudElement.h"
 #include "game/TUnk24.h"
 #include "game/TUnk7F018898.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TEvent.h"
@@ -79,12 +79,12 @@ public:
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x54];
-    // 0xC4: two render objects (TUnk7F055728::Unk7F0566D0 draws one).
+    // 0xC4: two render objects (ARenderer::Unk7F0566D0 draws one).
     AGUIRenderObject *m_apUnkC4[2];
     TGUIDisplayContext *m_pUnkCC; // 0xCC
     // Other units (AFrontEndSplashState, AGameState) use the same pointer as
-    // the root TUnkGUIElement.
-    TUnkGUIElement *GetRootElement() const { return (TUnkGUIElement *)m_pUnkCC; }
+    // the root T2GUIElement.
+    T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
     TINT m_iUnkD0;                 // 0xD0
 
     static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");

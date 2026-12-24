@@ -3,7 +3,7 @@
 
 #include "game/AInGameMainMenuState.h"
 class TUnk7F20EFA4;
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TInputInterface.h"
 
 // The base of the in-game menu's screens (game/Unk7F1CAEC0.cpp): the front
@@ -26,7 +26,7 @@ public:
     AInGameMainMenuState *m_pState; // 0x0
     TUnk7F20EFA4 *m_pMenu;          // 0x4
     TINT m_iUnk08;                  // 0x8
-    TUnkGUIElement *m_pElement;     // 0xC
+    T2GUIElement *m_pElement;     // 0xC
     TInputDevice *m_pDevice;        // 0x10
     const TWCHAR *m_wszName;        // 0x14
     TWCHAR m_wszUnk18[0x40];        // 0x18

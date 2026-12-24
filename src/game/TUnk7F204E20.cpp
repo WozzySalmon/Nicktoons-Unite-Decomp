@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F204E20: the HUD of a character ----
 
@@ -85,14 +85,14 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     TFLOAT fW, fH;
     m_pUnk54->GetDimensions(fW, fH);
 
-    m_pUnk50 = new TUnk7F2AE5C0();
+    m_pUnk50 = new T2GUIRectangle();
     m_pUnk50->Unk7F2AE640(fW, fH);
     m_pUnk50->SetAttachment(4, 4);
     m_pUnk50->Show();
     m_pUnk50->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
 
     const TCHAR *szBar = "Bar";
-    m_pUnk60 = new TUnk7F2AE5C0();
+    m_pUnk60 = new T2GUIRectangle();
     m_pUnk60->Unk7F2AE640(fW * pBlock->m_fUnk70, fH);
     m_pUnk60->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pUnk60->SetAttachment(5, 5);
@@ -110,7 +110,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pUnk60->AddChildTail(m_pUnk58);
     m_pUnk60->AddChildTail(m_pUnk5C);
 
-    m_pUnk68 = new TUnk7F2AE5C0();
+    m_pUnk68 = new T2GUIRectangle();
     m_pUnk68->Unk7F2AE640(fW * pBlock->m_fUnk78, fH);
     m_pUnk68->SetAttachment(3, 3);
     m_pUnk68->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
@@ -199,7 +199,7 @@ TUnk7F204E20::~TUnk7F204E20()
 
 void TUnk7F204E20::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnkGUIElement::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F204E20::Unk7F2056E4()

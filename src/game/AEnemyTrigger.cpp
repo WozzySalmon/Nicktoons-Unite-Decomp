@@ -20,7 +20,7 @@ static TPString8Static s_strAEnemyTrigger = "";
 TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);
 
 AEnemyTrigger::AEnemyTrigger()
-    : TUnk7F13ED24()
+    : ATriggerUtil()
     , m_oWaves(&lbl_80197624, 0xA, 0xA)
     , m_bUnkF8(1)
     , m_strUnkFC()
@@ -85,7 +85,7 @@ void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk100 = 1;
             } else if (m_bUnkF8 == 1) {
                 m_iUnk100 = 3;
-                TUnk7F13ED24::Unk7F13F230(this);
+                ATriggerUtil::Unk7F13F230(this);
             }
         }
     }
@@ -178,9 +178,9 @@ void AEnemyTrigger::Unk7F0C7E1C(AEnemy *a_pEnemy)
     }
 }
 
-void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AEnemyTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
 {
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
     TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
     if (pList == TNULL)
         return;
@@ -190,7 +190,7 @@ void AEnemyTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TINT iIndex;
     for (iIndex = 0; iIndex < pList->m_iCount && iIndex <= 0x13; iIndex++) {
-        TUnk7F069E78 *pDesc = &pList->m_pEntries[iIndex];
+        AEntityParams *pDesc = &pList->m_pEntries[iIndex];
         TPString8 strUnused(TNULL);
         const TClass *pClass = TClass::Find(pDesc->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (pClass == TNULL)

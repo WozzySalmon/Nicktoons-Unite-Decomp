@@ -204,7 +204,7 @@ void ASSeq::Stop(TBOOL a_bUnk)
     if (m_bPlaying == TFALSE || m_bUnk4C != 0)
         return;
     m_bUnk4C = TTRUE;
-    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
+    AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
     m_pController->m_pFade->FadeOut(TTRUE, 1.0f, 0.0f);
     if (ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 1) {
         m_fUnk5C = 1.0f;
@@ -328,7 +328,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
         m_iSound = ASoundManager::ms_pSingleton->Unk7F040FB4(pVoice->m_iSound);
         m_fUnk5C = ASoundManager::ms_pSingleton->Unk7F03CAC4(pVoice->m_iSound);
         if (pVoice->m_iUnk1C != 0 && pVoice->m_szName != TNULL) {
-            AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+            AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
             pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
                                     TUnk80195F28::ms_pSingleton->Unk7F245634(pVoice->m_szName)),
                                 50.0f, -1000);
@@ -339,7 +339,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
 void ASSeq::Unk7F239590(TINT a_iTrack)
 {
     MessageInstruction *pMsg = (MessageInstruction *)m_ppTracks[a_iTrack];
-    AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+    AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
                             TUnk80195F28::ms_pSingleton->Unk7F245634(pMsg->m_szName)),
                         pMsg->m_fTime, -1000);
@@ -382,7 +382,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
         TFLOAT f2 = TStringManager::String8ToFloat(pInst->m_szArg2);
         TUnk80195960::ms_pSingleton->Unk7F071F60(1, f1, f2);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "popUp", -1) == 0) {
-        ((ASSeqState *)TUnk7F0115C4::ms_pSingleton->GetCurrentState())->Unk7F23E46C(1);
+        ((ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState())->Unk7F23E46C(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "fog", -1) == 0) {
         TFLOAT fStart = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT fEnd = TStringManager::String8ToFloat(pInst->m_szArg2);
@@ -417,7 +417,7 @@ void ASSeq::StartEnd(TINT a_iUnk)
 void ASSeq::Unk7F2399A0(TINT a_iTrack)
 {
     SubtitleInstruction *pSub = (SubtitleInstruction *)m_ppTracks[a_iTrack];
-    AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+    AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
                             TUnk80195F28::ms_pSingleton->Unk7F245634(pSub->m_szName)),
                         pSub->m_iUnk48 == 0 ? pSub->m_fTime : 500.0f, -1000);
@@ -425,7 +425,7 @@ void ASSeq::Unk7F2399A0(TINT a_iTrack)
         m_iSound = ASoundManager::ms_pSingleton->Unk7F040FB4(pSub->m_iUnk4C);
         m_fUnk5C = ASoundManager::ms_pSingleton->Unk7F03CAC4(pSub->m_iUnk4C);
     }
-    ASSeqState *pSeqState = (ASSeqState *)TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+    ASSeqState *pSeqState = (ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState();
     for (TINT i = 0; i < 4; i++) {
         if (pSub->m_aUnk18[i] != 0)
             pSeqState->Unk7F23E474(pSub->m_aUnk18[i], (TINT)pSub->m_apUnk30[i]);
@@ -448,7 +448,7 @@ TBOOL ASSeq::UpdateReturnTrue(TINT a_iUnk, TFLOAT a_fDeltaTime)
 
 TBOOL ASSeq::Unk7F239B40(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    if (TUnk7F0115C4::ms_pSingleton->GetCurrentState()->IsMessageShown() == TTRUE)
+    if (AGameStateController::ms_pSingleton->GetCurrentState()->IsMessageShown() == TTRUE)
         return TFALSE;
     return TTRUE;
 }
@@ -494,7 +494,7 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
     if (pVoice->m_iSoundType == 0) {
         if (m_fUnk5C <= 0.0f && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0) {
             if (pVoice->m_iUnk1C != 0)
-                TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
+                AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
             return TTRUE;
         }
         return TFALSE;
@@ -539,7 +539,7 @@ TBOOL ASSeq::Unk7F239F24(TINT a_iTrack, TFLOAT a_fDeltaTime)
     if (pVoice->m_iUnk48 != 0) {
         if (m_fUnk5C <= 0.0f && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0 &&
             ASoundManager::ms_pSingleton->Unk7F03E370(m_iSound) == 0)
-            TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
+            AGameStateController::ms_pSingleton->GetCurrentState()->HideMessage();
     }
-    return !TUnk7F0115C4::ms_pSingleton->GetCurrentState()->IsMessageShown();
+    return !AGameStateController::ms_pSingleton->GetCurrentState()->IsMessageShown();
 }

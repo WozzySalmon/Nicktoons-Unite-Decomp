@@ -32,7 +32,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
 #include "game/TUnk7F02FA7C.h"
@@ -275,7 +275,7 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
             Unk7F1CD124(0);
             TUnk7F1CBA30 *pSave = new TUnk7F1CBA30(this);
             pSave->Unk29();
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
+            AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             return;
         }
         break;
@@ -450,7 +450,7 @@ void TUnk7F1CBB30::Unk7F1CD3A8()
         else
             m_pUnk130->Unk7F21130C(1, 0);
     } else {
-        TUnk7F2ABEBCEntry *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
+        TVibrator *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
         if (pCommand) {
             if (pCommand->m_uiFlags & 1)
                 m_pUnk130->Unk7F21130C(0, 0);

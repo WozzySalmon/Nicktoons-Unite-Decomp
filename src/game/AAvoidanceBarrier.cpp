@@ -15,7 +15,7 @@ TFLOAT AAvoidanceBarrier::UnkStripped1(TFLOAT a_fValue)
 
 AAvoidanceBarrier::AAvoidanceBarrier()
 {
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 4);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 4);
 }
 
 AAvoidanceBarrier::~AAvoidanceBarrier()

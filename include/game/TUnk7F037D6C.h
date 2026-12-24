@@ -1,10 +1,10 @@
 #ifndef GAME_TUNK7F037D6C_H
 #define GAME_TUNK7F037D6C_H
 
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F2AE5C0.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUIRectangle.h"
 
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 // An animated picture (0xDC bytes, vtable lbl_80049118, code in
 // game/Unk7F037D6C.cpp): a menu element showing one of a_iNumFrames
@@ -26,10 +26,10 @@ public:
     // Sets the picture's size.
     void Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Sets frame a_iIndex (frame 0 is shown at once).
-    void Unk7F037E74(TINT a_iIndex, TUnk7F2AECAC *a_pEntry);
+    void Unk7F037E74(TINT a_iIndex, T2GUITextureSection *a_pEntry);
 
-    TUnk7F2AE5C0 m_oPicture;     // 0x58
-    TUnk7F2AECAC **m_ppFrames;   // 0xC8
+    T2GUIRectangle m_oPicture;     // 0x58
+    T2GUITextureSection **m_ppFrames;   // 0xC8
     TINT m_iNumFrames;           // 0xCC
     TINT m_iFrame;               // 0xD0: the next frame
     TFLOAT m_fFrameTime;         // 0xD4

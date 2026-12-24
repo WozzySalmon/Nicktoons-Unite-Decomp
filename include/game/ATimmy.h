@@ -16,7 +16,7 @@
 
 class AModelInstance;
 class AAnimationBreakpoint;
-class TUnk7F069E78;
+class AEntityParams;
 class APropValve;
 
 // Timmy's player entity (0x5B0 bytes). Its main vtable is lbl_80059B18

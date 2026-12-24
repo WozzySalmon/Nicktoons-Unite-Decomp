@@ -139,7 +139,7 @@ TBOOL AWeaponBubbleWand::Unk7F18D4F8(TVector4 &a_rOut)
 {
     a_rOut.w = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54;
     TVector4 oNegY = TVector4::VEC_NEGY;
-    return TUnk801958E8::ms_pSingleton->Unk7F064424(
+    return ACollisionManager2::ms_pSingleton->Unk7F064424(
         &a_rOut,
         &TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54,
         &oNegY,

@@ -1,10 +1,10 @@
-#ifndef GAME_TUNK801958E8_H
-#define GAME_TUNK801958E8_H
+#ifndef GAME_ACOLLISIONMANAGER2_H
+#define GAME_ACOLLISIONMANAGER2_H
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 
 // The object the flare keeps at +0x40: the collision query reads its 0x20.
 class TUnk7F0649ListData {
@@ -38,7 +38,7 @@ struct TUnk801958E8BoxQuery {
     TINT m_iFlags;            // 0x30
     TINT m_iMask;             // 0x34
     TINT m_iUnk38;            // 0x38
-    TUnk7F068444 *m_pIgnored; // 0x3C
+    ACollisionObject *m_pIgnored; // 0x3C
     void *m_pUnk40;           // 0x40
     TINT m_iUnk44;            // 0x44
     TFLOAT m_fUnk48;          // 0x48
@@ -48,7 +48,7 @@ struct TUnk801958E8BoxQuery {
 
 // The OPCODE collision world in lbl_801958E8 (game/Unk7F062D44.cpp), still
 // the original's code. Only the trace called by the projectiles is declared.
-class TUnk7F068444;
+class ACollisionObject;
 
 class TObject;
 class ANTWorldEntity;
@@ -64,15 +64,15 @@ public:
         ~Iterator() {}
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
         void operator++(int) { m_pNode = m_pNode->m_pNext; }
-        TUnk7F068444 *operator*() const { return (TUnk7F068444 *)m_pNode; }
+        ACollisionObject *operator*() const { return (ACollisionObject *)m_pNode; }
         T2GenericDList::Node *m_pNode;
     };
     Iterator Begin() const;
     Iterator End() const;
-    void PushBack(TUnk7F068444 *a_pItem);
+    void PushBack(ACollisionObject *a_pItem);
 };
 
-class TUnk801958E8;
+class ACollisionManager2;
 
 // The empty base that stores the object in lbl_801958E8 before the vtable
 // pointer is set (the address-named static can't be TSingleton's own).
@@ -81,12 +81,12 @@ public:
     TUnk801958E8Singleton();
 };
 
-class TUnk801958E8 : public TUnk801958E8Singleton {
+class ACollisionManager2 : public TUnk801958E8Singleton {
 public:
-    TUnk801958E8();
-    virtual ~TUnk801958E8();
+    ACollisionManager2();
+    virtual ~ACollisionManager2();
 
-    void Unk7F064710(TUnk7F068444 *a_pFilter);
+    void Unk7F064710(ACollisionObject *a_pFilter);
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
     void Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
@@ -103,25 +103,25 @@ public:
                       TINT a_iMask, TINT a_iUnk);
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).
-    TUnk7F068444 *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
+    ACollisionObject *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5);
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
-    TUnk7F068444 *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+    ACollisionObject *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
     // The projectile trace: the entity hit, or TNULL. Its callers (AirBlast,
     // DoomsdayLaser, GhostWail) read its type at 0x3C and the TObject it
     // belongs to at 0x34, with no adjust on the returned pointer.
-    TUnk7F068444 *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+    ACollisionObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                 TINT a_iUnk3);
     // The swept sphere test (fn_7F0640D8): the first hit, or TNULL. Called by
     // AProjectilePocketPoofer and the AI units.
-    TUnk7F068444 *Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
+    ACollisionObject *Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
                               TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
                               void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType);
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
-    TUnk7F068444 *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+    ACollisionObject *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk);
     // AProjectileCleft's wider enemy search. It reads r4..r8 only; the
@@ -129,20 +129,20 @@ public:
     TBOOL Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter,
                       TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled) __asm__("fn_7F063950");
 
-    static TUnk801958E8 *ms_pSingleton __asm__("lbl_801958E8");
+    static ACollisionManager2 *ms_pSingleton __asm__("lbl_801958E8");
     // Inline everywhere; the original writes no copy of it (defined after
     // the class: GCC ignores the section attribute on an in-class body).
-    static TSTRIPPED TUnk801958E8 *GetSingleton();
+    static TSTRIPPED ACollisionManager2 *GetSingleton();
 };
 
-inline TUnk801958E8 *TUnk801958E8::GetSingleton()
+inline ACollisionManager2 *ACollisionManager2::GetSingleton()
 {
     return ms_pSingleton;
 }
 
 inline TUnk801958E8Singleton::TUnk801958E8Singleton()
 {
-    TUnk801958E8::ms_pSingleton = static_cast<TUnk801958E8 *>(this);
+    ACollisionManager2::ms_pSingleton = static_cast<ACollisionManager2 *>(this);
 }
 
 

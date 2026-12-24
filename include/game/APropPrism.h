@@ -6,7 +6,7 @@
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A static prism prop (0x180 bytes). The "PrismType" property names the
 // eleven prism models and the beam model, built from "<type>prism",
@@ -23,7 +23,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);     // slot 11
     virtual TINT Unk7F084614();                        // slot 17
     virtual void Unk7F083C50();                        // slot 22
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654();                        // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 

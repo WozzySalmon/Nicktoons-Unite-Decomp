@@ -18,7 +18,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/ATerrainInterface.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TFile.h"
@@ -67,7 +67,7 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
 
-    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, 1, -0xB1, 0x27);
     if (pResult && pResult->m_iUnk3C == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;
@@ -77,7 +77,7 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AModelViewState::OnInsertion()
 {
-    new TUnk801958E8;
+    new ACollisionManager2;
     new ANTEntityManager;
     m_iMaterialLibrary = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/worldmodel.ttl");
     AKeyFrameLibraryManager::GetSingleton()->LoadLibrary("data/worldmodel");
@@ -115,7 +115,7 @@ void AModelViewState::OnRemoval()
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iMaterialLibrary);
     m_iMaterialLibrary = 0;
-    delete TUnk801958E8::ms_pSingleton;
+    delete ACollisionManager2::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;
     AGameState::OnRemoval();
 }

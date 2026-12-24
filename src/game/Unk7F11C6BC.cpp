@@ -16,7 +16,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1C9FA4.h"
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk7F1E6E18.h"
@@ -178,10 +178,10 @@ void AAbilityPod::Unk7F11EE58()
     TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
     Unk7F11FAC4(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
     Unk7F11FAC4(&s_strAnimClose.m_oString, m_pAnimD0, 0);
-    m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
-    TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
+    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     if (pSet) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
@@ -311,7 +311,7 @@ void AAbilityPod::Unk7F11FFF4()
 
     TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(7);
     pState->Unk7F1CAAEC(TUnk80195D14::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+    AGameStateController::ms_pSingleton->Unk7F011918(pState);
 
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
@@ -320,7 +320,7 @@ void AAbilityPod::Unk7F11FFF4()
     pUnk5C->Unk7F1CE6C4(pText, it->m_Value);
 }
 
-void AAbilityPod::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AAbilityPod::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     const char *pAbility;
     a_pProperties->Unk7F06A0F4(pAbility, "Ability");

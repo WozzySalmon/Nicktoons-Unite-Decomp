@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F069E78_H
-#define GAME_TUNK7F069E78_H
+#ifndef GAME_AENTITYPARAMS_H
+#define GAME_AENTITYPARAMS_H
 
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
@@ -12,7 +12,7 @@
 class TPString8;
 class TUnk7F069A64List;
 
-class TUnk7F069E78 {
+class AEntityParams {
 public:
     TBOOL Unk7F069E78(TFLOAT &a_rValue, const char *a_pName) const;
     // Each writes the value of the property a_pName to a_rValue (an int and
@@ -58,7 +58,7 @@ public:
     TVector4 *m_pVector;       // 0x10
 };
 
-// One entry returned by TUnk7F069E78::Unk7F0699C0. Type 7 holds an array of
+// One entry returned by AEntityParams::Unk7F0699C0. Type 7 holds an array of
 // string pointers at 0x10, counted at 0xC; the other types hold one string.
 class TUnk7F0699C0 {
 public:

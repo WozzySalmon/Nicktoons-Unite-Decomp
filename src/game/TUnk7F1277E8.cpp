@@ -12,7 +12,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/APropCalamitousBarrier.h"
 #include "game/ACameraCollisionEdge.h"
 

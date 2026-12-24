@@ -16,7 +16,7 @@
 #include "game/TUnk7F2A7624.h"
 #include "toshi/TMemory.h"
 #include "game/ARandom.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 #include "toshi/TSkeleton.h"
@@ -24,7 +24,7 @@
 #include "game/AApplication.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "game/TUnk80195D14.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TGUIScreen.h"
 
 extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
@@ -75,8 +75,8 @@ extern const TFLOAT lbl_801984EC;
 
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 
-// TUnk801956B8::Unk7F02F6F4, which returns the rumble handle.
-TINT Unk7F02F6F4Handle(TUnk801956B8 *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("Unk7F02F6F4__12TUnk801956B8iiiii");
+// AVibrationManager::Unk7F02F6F4, which returns the rumble handle.
+TINT Unk7F02F6F4Handle(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("Unk7F02F6F4__17AVibrationManageriiiii");
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -730,13 +730,13 @@ void TUnk80195960::Unk7F071FC8()
         ((ACamera *)m_pUnk164)->SetShakeMatrix(oMatrix);
         for (TINT j = 0; j <= 3; j++) {
             if (m_aiUnk550[j] == -1)
-                m_aiUnk550[j] = Unk7F02F6F4Handle(TUnk801956B8::ms_pSingleton, j, 2, 2, 1, 1);
+                m_aiUnk550[j] = Unk7F02F6F4Handle(AVibrationManager::ms_pSingleton, j, 2, 2, 1, 1);
         }
         return;
     }
     for (TINT i = 0; i < 4; i++) {
         if (m_aiUnk550[i] != -1) {
-            TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_aiUnk550[i]);
+            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_aiUnk550[i]);
             m_aiUnk550[i] = -1;
         }
     }
@@ -759,7 +759,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         itNode->SetUnk10(0);
 
     TUnk7F063540Hits oHits;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TFLOAT fRange = TMath::Max(1.0f, TVector4::Distance(m_vUnk190, m_vUnk1A0));
     const TFLOAT fFade = 1.0f;
     ACamera *pCamera = (ACamera *)m_pUnk164;

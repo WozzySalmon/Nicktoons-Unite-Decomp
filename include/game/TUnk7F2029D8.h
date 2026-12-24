@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F2029D8_H
 #define GAME_TUNK7F2029D8_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
-class TUnk7F2AE338;
+class T2GUIPolygon;
 
 // The plasma background (0x64 bytes, game/TUnk7F2029D8.cpp): a material
 // library and three of its materials, a gradient and two clouds (one
 // drifting round, one scrolling).
-class TUnk7F2029D8 : public TUnkGUIElement {
+class TUnk7F2029D8 : public T2GUIElement {
 public:
     TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
     virtual ~TUnk7F2029D8();
@@ -23,7 +23,7 @@ public:
     void Unk7F202FE0(TFLOAT a_fAlpha);
     TFLOAT Unk7F20303C(TINT a_iIndex);
 
-    TUnk7F2AE338 *m_apPicture[3]; // 0x4C
+    T2GUIPolygon *m_apPicture[3]; // 0x4C
     TFLOAT m_fUnk58;              // 0x58: the turning cloud's angle
     TFLOAT m_fUnk5C;              // 0x5C: the scrolling cloud's offset
     TINT m_iUnk60;                // 0x60: the material library

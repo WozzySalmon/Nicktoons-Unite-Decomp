@@ -9,10 +9,10 @@
 // array of four 0x18-byte entries allocated with TMalloc.
 
 // One pad's rumble: a list of steps (a time and a motor command each) played
-// in turn on the pad's motor (0x18 bytes, code in game/TUnk7F2ABEBCEntry.cpp).
-class TUnk7F2ABEBCEntry {
+// in turn on the pad's motor (0x18 bytes, code in game/TVibrator.cpp).
+class TVibrator {
 public:
-    TUnk7F2ABEBCEntry();
+    TVibrator();
     // Stops the motor and lets go of the pad.
     void Unk7F2ABF2C();
     // Gives the entry its pad and turns it on; returns TTRUE.
@@ -27,7 +27,7 @@ public:
     // Starts a_iNumSteps steps if it has a pad and has finished the last ones.
     TBOOL Unk7F2AC144(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps);
 
-    ~TUnk7F2ABEBCEntry();
+    ~TVibrator();
 
     TUINT32 m_uiFlags;                        // 0x0: 1 on, 2 paused
     TInputGCDeviceController *m_pController;  // 0x4
@@ -47,12 +47,12 @@ public:
     void Unk7F02FBFC();
     void Unk7F02FC78(TINT a_iValue);
     void Unk7F02FCFC(TINT a_iValue);
-    TUnk7F2ABEBCEntry *Unk7F02FDA0();
+    TVibrator *Unk7F02FDA0();
     TBOOL Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     static TUnk7F02FA7C *ms_pSingleton; // lbl_801956BC, this unit's .sdata
 
-    TUnk7F2ABEBCEntry *m_pEntries; // 0x00: four entries (new[] cookie before them)
+    TVibrator *m_pEntries; // 0x00: four entries (new[] cookie before them)
     TINT m_iCount;               // 0x04
     TINT m_iFlags;               // 0x08
 };

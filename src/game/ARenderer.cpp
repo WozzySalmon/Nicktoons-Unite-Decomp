@@ -1,4 +1,4 @@
-// Unit 0x7F055728-0x7F0574E4: TUnk7F055728.
+// Unit 0x7F055728-0x7F0574E4: ARenderer.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
@@ -46,7 +46,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShaderHAL.h"
@@ -65,7 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1ACA78.h"
 
-TBOOL Unk7F062284(TUnk7F055728 *) __asm__("fn_7F062284");
+TBOOL Unk7F062284(ARenderer *) __asm__("fn_7F062284");
 
 // The movie player's slots up to the one this unit calls.
 class AMoviePlayerSlots {
@@ -179,7 +179,7 @@ extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
 
 extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
 
-TUnk7F055728::TUnk7F055728()
+ARenderer::ARenderer()
     : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fUnk14(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
@@ -190,7 +190,7 @@ TUnk7F055728::TUnk7F055728()
     m_iUnk58 = 0;
 }
 
-TUnk7F055728::~TUnk7F055728()
+ARenderer::~ARenderer()
 {
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
@@ -201,7 +201,7 @@ TUnk7F055728::~TUnk7F055728()
 
 // Hands the camera's frustum planes (turned around) to the entity manager
 // and the model manager.
-void TUnk7F055728::Unk7F055888()
+void ARenderer::Unk7F055888()
 {
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     TPlane aPlanes[6];
@@ -224,7 +224,7 @@ void TUnk7F055728::Unk7F055888()
 
 // The per-frame update: renders the world through the camera (or the
 // split-screen viewports) and the GUI.
-void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
+void ARenderer::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk58 != 0) {
         m_iUnk58 = 0;
@@ -289,7 +289,7 @@ void TUnk7F055728::Update(TFLOAT a_fDeltaTime)
     pRenderer->Unk07();
 }
 
-TBOOL TUnk7F055728::Init()
+TBOOL ARenderer::Init()
 {
     TOrderTable::CreateStaticData(0x244, 0x7D0);
     return Unk7F062284(this) == 1;
@@ -303,7 +303,7 @@ static inline void SetFogColour(TRenderContext *a_pContext, TINT a_iR, TINT a_iG
 
 // Creates the shaders, the model loader and the keyframe library manager,
 // then sets the fog and the ambient colour from the lighting object.
-TBOOL TUnk7F055728::Unk55CD0()
+TBOOL ARenderer::Unk55CD0()
 {
     (new AWorldShaderHAL)->Create();
     (new ASkinShaderHAL)->Create();
@@ -332,13 +332,13 @@ TBOOL TUnk7F055728::Unk55CD0()
     return TTRUE;
 }
 
-void TUnk7F055728::Unk7F055F20(const TCHAR *a_szUnk)
+void ARenderer::Unk7F055F20(const TCHAR *a_szUnk)
 {
     m_pUnk4C = new TUnk7F057970;
     m_pUnk4C->Init(a_szUnk);
 }
 
-void TUnk7F055728::Unk7F055F70()
+void ARenderer::Unk7F055F70()
 {
     if (m_pUnk4C)
         delete m_pUnk4C;
@@ -347,7 +347,7 @@ void TUnk7F055728::Unk7F055F70()
 
 // Frees everything the render manager owns: the viewports, the camera
 // object, the model loader, the keyframe library manager and the shaders.
-void TUnk7F055728::Shutdown()
+void ARenderer::Shutdown()
 {
     TFree(m_pUnk48);
     if (m_pUnk4C)
@@ -373,7 +373,7 @@ void TUnk7F055728::Shutdown()
     DestroyShader(ASpriteShader::ms_pSingleton);
 }
 
-void TUnk7F055728::Unk7F056314()
+void ARenderer::Unk7F056314()
 {
     TINT iData;
     m_oEmitter.Throw(&iData);
@@ -381,21 +381,21 @@ void TUnk7F055728::Unk7F056314()
 
 // Two stripped functions' constants (1/30, 0.1, 0; 0.1, 0) sit here in the
 // original's .rodata.
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedStep(TFLOAT a_fTime)
+static TSTRIPPED TFLOAT ARenderer_StrippedStep(TFLOAT a_fTime)
 {
     if (a_fTime > 1.0f / 30.0f)
         return 0.1f;
     return 0.0f;
 }
 
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedStep2(TBOOL a_bOn)
+static TSTRIPPED TFLOAT ARenderer_StrippedStep2(TBOOL a_bOn)
 {
     return a_bOn ? 0.1f : 0.0f;
 }
 
 // Renders the world through the camera object into the main viewport:
 // sets the camera and the fog up, then lets the managers draw.
-void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
+void ARenderer::Unk7F05633C(TFLOAT a_fDeltaTime)
 {
     Unk7F2B2580(m_pUnk8, 1);
     if (g_oTheApp.m_unk78 == 0) {
@@ -488,7 +488,7 @@ void TUnk7F055728::Unk7F05633C(TFLOAT a_fDeltaTime)
 }
 
 // Draws one of the GUI manager's render objects (a_iIndex picks it).
-void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
+void ARenderer::Unk7F0566D0(TINT a_iIndex, TFLOAT)
 {
     AGUIRenderObject *pObject = TUnk801956D8::ms_pSingleton->m_apUnkC4[a_iIndex];
     TViewport *pViewport = pObject->Unk7F0351C4();
@@ -507,7 +507,7 @@ void TUnk7F055728::Unk7F0566D0(TINT a_iIndex, TFLOAT)
     pRenderer->SetCurrentContext(pOld);
 }
 
-void TUnk7F055728::Unk7F0567A8(TFLOAT a_fDeltaTime)
+void ARenderer::Unk7F0567A8(TFLOAT a_fDeltaTime)
 {
     TBOOL bPlayer = AMoviePlayerSlots::ms_pSingleton != TNULL;
     AMoviePlayerSlots *pPlayer = TNULL;
@@ -517,10 +517,10 @@ void TUnk7F055728::Unk7F0567A8(TFLOAT a_fDeltaTime)
         pPlayer->Unk10(a_fDeltaTime);
 }
 
-void TUnk7F055728::Unk7F056808(TFLOAT) {}
+void ARenderer::Unk7F056808(TFLOAT) {}
 
 // Sets the camera object up from a camera's matrix and projection settings.
-void TUnk7F055728::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
+void ARenderer::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
 {
     m_pUnkC->SetProjectionCentreX(a_pCamera->m_oMatrix.m_fProjectionCentreX);
     m_pUnkC->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
@@ -530,7 +530,7 @@ void TUnk7F055728::Unk7F05680C(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
     m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
 }
 
-void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
+void ARenderer::Unk7F056888(TFLOAT *a_pOut)
 {
     TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
     a_pOut[0] = pParams[2];
@@ -538,20 +538,20 @@ void TUnk7F055728::Unk7F056888(TFLOAT *a_pOut)
 }
 
 // Two stripped functions' constants (the int-to-float double, 0; 0).
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedToFloat(TINT a_iValue)
+static TSTRIPPED TFLOAT ARenderer_StrippedToFloat(TINT a_iValue)
 {
     TFLOAT fValue = (TFLOAT)a_iValue;
     return fValue > 0.0f ? fValue : 0.0f;
 }
 
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedZero()
+static TSTRIPPED TFLOAT ARenderer_StrippedZero()
 {
     return 0.0f;
 }
 
 // Projects a view-space point to the screen (x and y of the point are
 // replaced; both are 0 if it is in front of the near plane).
-void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
+void ARenderer::Unk7F0568A8(TVector3 *a_pPoint)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
     TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
@@ -577,7 +577,7 @@ void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
 
 // The screen position of a world point, as seen from a camera; TFALSE if it
 // is behind the near plane.
-TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pOut)
+TBOOL ARenderer::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pOut)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
     TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
@@ -596,14 +596,14 @@ TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a
     return TTRUE;
 }
 
-TBOOL TUnk7F055728::Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2)
+TBOOL ARenderer::Unk7F056AE4(TVector4 *a_pUnk1, TVector4 *a_pUnk2)
 {
     return Unk7F056B20(a_pUnk1, a_pUnk2, 0.0f, 0.0f, 0.0f, 0.0f) == 0;
 }
 
 // The side codes: 1/2 off the left/right edge, 3/4 off the top/bottom, 5-8
 // the corners (top left, top right, bottom left, bottom right).
-TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
+TINT ARenderer::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
                                TFLOAT a_fBottom)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
@@ -700,7 +700,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
 
 // A ray from a camera through a screen position: the origin and the
 // direction in world space.
-void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
+void ARenderer::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
 {
     TQuaternion oRot;
     TQuaternion *pRot = &oRot;
@@ -709,7 +709,7 @@ void TUnk7F055728::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TV
     Unk7F0570F4(pPos, pRot, a_pScreen, a_pOrigin, a_pDir);
 }
 
-void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
+void ARenderer::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
                                TVector3 *a_pOrigin, TVector3 *a_pDir)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
@@ -732,13 +732,13 @@ void TUnk7F055728::Unk7F0570F4(const TVector3 *a_pPos, const TQuaternion *a_pRot
 }
 
 // A stripped function's constants (4, 0.5).
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedScale(TBOOL a_bOn)
+static TSTRIPPED TFLOAT ARenderer_StrippedScale(TBOOL a_bOn)
 {
     return a_bOn ? 4.0f : 0.5f;
 }
 
 // Makes the two viewports and the camera object.
-void TUnk7F055728::Unk7F05724C()
+void ARenderer::Unk7F05724C()
 {
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     m_pUnk8 = new TViewport(TTRUE);
@@ -770,7 +770,7 @@ void TUnk7F055728::Unk7F05724C()
     m_pUnk10->EnableDefaultBeginRender(TTRUE);
 }
 
-void TUnk7F055728::Unk7F057484()
+void ARenderer::Unk7F057484()
 {
     m_pUnk10->Unk01();
     m_pUnk8->Unk01();
@@ -778,4 +778,4 @@ void TUnk7F055728::Unk7F057484()
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).
-static TSTRIPPED TFLOAT TUnk7F055728_StrippedMinusOne() { return -1.0f; }
+static TSTRIPPED TFLOAT ARenderer_StrippedMinusOne() { return -1.0f; }

@@ -6,11 +6,11 @@
 #include "toshi/TStringManager.h"
 #include "game/APropTriggerWaypoint.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(APropTriggerWaypoint, APropTrigger, 0x10000, 16);
 
-void APropTriggerWaypoint::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTriggerWaypoint::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069ED8(m_szWaypoint, "Waypoint");

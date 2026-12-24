@@ -6,7 +6,7 @@
 #include "toshi/T2DList.h"
 #include "game/AAIWaypoint.h"
 #include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ACameraCollisionEdge.h"
 
 void T2GenericDList::PushBack(Node *a_pNode)
@@ -47,7 +47,7 @@ TUnk7F0649Hit *TUnk7F063540Hits::Unk7F00FCAC()
     return &m_aHits[m_iCount++];
 }
 
-TINT TUnk7F067434::Unk7F00FCC8()
+TINT ACollisionModelSet::Unk7F00FCC8()
 {
     return m_iCount;
 }

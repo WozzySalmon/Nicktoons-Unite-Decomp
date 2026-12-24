@@ -18,9 +18,9 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F20E260.h"
 #include "game/TUnk7F038DD8.h"
-#include "game/TUnk7F2AE940.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextBox.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk80195D08.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
@@ -158,7 +158,7 @@ void AFloatHudElement::Unk7F01BE10()
     if (g_oTheApp.m_unk78 == 1)
         fDeltaTime = 0.0f;
 
-    TUnk7F055728 *pViewport = TUnk7F055728::ms_pSingleton;
+    ARenderer *pViewport = ARenderer::ms_pSingleton;
     TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;
     AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
     TVector3 vCameraPos = GetRow3(pCamera->GetMatrix(), BASISVECTOR_TRANSLATION);

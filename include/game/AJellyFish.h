@@ -3,7 +3,7 @@
 
 #include "game/APropPlatform.h"
 #include "game/AJellyFishSchedule.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 class ANTWorldEntity;
 class TPString8Static;
@@ -12,7 +12,7 @@ class TUnk7F129738;
 // A jellyfish (0x280 bytes, aligned to 16): a platform prop that swims
 // between the entries of a table at 0x230. Its main vtable is
 // lbl_800635B0, its TObject vtable lbl_800638D8 and the
-// TUnk7F13ED24 one lbl_80063590. The code is in src/game/AJellyFish.cpp.
+// ATriggerUtil one lbl_80063590. The code is in src/game/AJellyFish.cpp.
 class AJellyFish : public APropPlatform {
     TDECLARE_CLASS();
 
@@ -32,7 +32,7 @@ public:
     virtual void Unk7F084810(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F15092C(ANTWorldEntity *a_pEntity); // slot 89
     virtual void Unk7F0D3BCC(); // slot 90
     virtual TObject *Unk7F0D3C04(); // slot 91

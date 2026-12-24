@@ -6,8 +6,8 @@
 #include "game/AConsoleVar.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk7F19D954.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F1808E0Base.h"
 #include "game/TUnkRecordArray.h"
 #include "game/AModelInstance.h"
@@ -141,7 +141,7 @@ const TFLOAT g_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 // storing it: a by-value setter.
 static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vUnk2D0 = a_vPosition; }
 
-static inline void SetCentre(TUnk7F068444 *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vUnk10 = a_vCentre; }
+static inline void SetCentre(ACollisionObject *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vUnk10 = a_vCentre; }
 
 // The entity whose TObject (at 0x18) a_pUnk points to.
 static inline ANTWorldEntity *SenderEntity(void *a_pUnk) { return (ANTWorldEntity *)((TUINT8 *)a_pUnk - 0x18); }
@@ -206,7 +206,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
 {
     TUtil::MemClear(m_apUnk298.GetArray(), 8);
     TUtil::MemClear(m_apUnk2A0.GetArray(), 8);
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), lbl_80197CF8);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
 
     TINT iSet;
     {
@@ -214,10 +214,10 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
         iSet = (TINT)oModel1->m_pUnk18->m_pCollision;
     }
     if (iSet != 0) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
-            pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);
+            pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);
         }
         m_pUnk20->m_pList = pList;
     }
@@ -1028,7 +1028,7 @@ TINT ANTCharEntity::Unk7F07CC04()
     TVector4 *pExtent = &m_vUnk250;
     TUnk8004FF50Deleter oFilter;
     vStart.y -= pExtent->y;
-    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vStart, pExtent, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vStart, pExtent, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
 
 // The scripted sequence instructions (slot 5): 0 places the character, 2

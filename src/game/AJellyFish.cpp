@@ -22,7 +22,7 @@
 #include "game/APropTramp.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 // Pooled strings built by this unit's static initialiser (in this order).
 static TPString8Static s_strAJellyFishName = "jellyfish";
@@ -69,7 +69,7 @@ AJellyFish::~AJellyFish()
     delete m_pTramp;
 }
 
-void AJellyFish::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AJellyFish::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropPlatform::Unk7F0828CC(a_pProperties);
     m_iUnk1D0 = 0;
@@ -156,7 +156,7 @@ void AJellyFish::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 void AJellyFish::Unk7F0D3F80()
 {
-    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F062DA0(m_vTranslation, Unk7F084640(), m_pUnk20, TNULL, 0, -0x93, 0x27);
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F062DA0(m_vTranslation, Unk7F084640(), m_pUnk20, TNULL, 0, -0x93, 0x27);
     if (pResult == TNULL)
         return;
 

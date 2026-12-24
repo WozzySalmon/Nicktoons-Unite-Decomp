@@ -7,7 +7,7 @@
 
 class AFrontEndMainMenuState;
 class TUnk7F20EFA4;
-class TUnkGUIElement;
+class T2GUIElement;
 
 // The base of the front end's menu screens (code in game/Unk7F00B270.cpp;
 // each screen is a source file of its own before game/AGameLoader.cpp).
@@ -35,7 +35,7 @@ public:
     AFrontEndMainMenuState *m_pState; // 0x0
     TUnk7F20EFA4 *m_pMenu;            // 0x4
     TINT m_iUnk08;                    // 0x8: -1 at first (slot 10 sets it)
-    TUnkGUIElement *m_pElement;       // 0xC: the menu's GUI element
+    T2GUIElement *m_pElement;       // 0xC: the menu's GUI element
     TINT m_iUnk10;                    // 0x10: 2 at first (the menu's text set)
 
     virtual ~TUnk7F00B270();

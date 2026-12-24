@@ -1,9 +1,9 @@
-// Unit 0x7F2AE940-0x7F2AEBC4: TUnk7F2AE940 (include/game/TUnk7F2AE940.h), the
+// Unit 0x7F2AE940-0x7F2AEBC4: T2GUITextBox (include/game/T2GUITextBox.h), the
 // text of the GUI.
 
 #include <new>
-#include "game/TUnk7F2AE940.h"
-#include "game/TUnk7F2AE894.h"
+#include "game/T2GUITextBox.h"
+#include "game/T2GUIRenderer.h"
 #include "toshi/TVector2.h"
 #include "toshi/T2GUITransform.h"
 
@@ -13,15 +13,15 @@ TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScal
 void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
                  TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
 
-TUnk7F2AE940::TUnk7F2AE940() : m_pUnk4C(TNULL), m_iUnk50(0), m_fUnk54(1.0f), m_iUnk58(1), m_iUnk60(0)
+T2GUITextBox::T2GUITextBox() : m_pUnk4C(TNULL), m_iUnk50(0), m_fUnk54(1.0f), m_iUnk58(1), m_iUnk60(0)
 {
 }
 
-TUnk7F2AE940::~TUnk7F2AE940()
+T2GUITextBox::~T2GUITextBox()
 {
 }
 
-void TUnk7F2AE940::SetFont(void *a_pFont, TFLOAT a_fWidth)
+void T2GUITextBox::SetFont(void *a_pFont, TFLOAT a_fWidth)
 {
     m_iUnk50 = (TINT)a_pFont;
     m_fUnk34 = a_fWidth;
@@ -29,7 +29,7 @@ void TUnk7F2AE940::SetFont(void *a_pFont, TFLOAT a_fWidth)
     m_iUnk60 = 0;
 }
 
-void TUnk7F2AE940::SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUITextBox::SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_iUnk60 = a_iFixed;
     if (a_iFixed != 0) {
@@ -42,7 +42,7 @@ void TUnk7F2AE940::SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight
     }
 }
 
-void TUnk7F2AE940::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     if (m_iUnk60 == 0 && m_iUnk5C) {
         if (m_pUnk4C && m_iUnk50) {
@@ -57,7 +57,7 @@ void TUnk7F2AE940::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = m_fUnk38;
 }
 
-void TUnk7F2AE940::Unk7F2AEAB8(void *a_pUnk)
+void T2GUITextBox::Unk7F2AEAB8(void *a_pUnk)
 {
     if (m_iUnk50 && m_pUnk4C) {
         TVector2 vecPos;
@@ -71,12 +71,12 @@ void TUnk7F2AE940::Unk7F2AEAB8(void *a_pUnk)
     }
 }
 
-void TUnk7F2AE940::Render()
+void T2GUITextBox::Render()
 {
     Unk7F2AEAB8(TNULL);
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
-void TUnk7F2AE940::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUITextBox::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
 }

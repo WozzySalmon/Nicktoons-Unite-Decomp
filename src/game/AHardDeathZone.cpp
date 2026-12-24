@@ -62,7 +62,7 @@ void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_p
         m_pEntity1D4 = pVictim;
         m_iState1C8 = 2;
         pVictim->m_uiFlags528 = 1;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
 
@@ -75,7 +75,7 @@ void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     }
 
-    AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+    AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (m_iState1C8 == 2) {
         m_fUnk1D0 += a_fDeltaTime * 5.0f;
         if (m_fUnk1D0 >= 1.0f)

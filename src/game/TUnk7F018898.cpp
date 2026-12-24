@@ -16,9 +16,9 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F20E260.h"
 #include "game/TUnk7F038DD8.h"
-#include "game/TUnk7F2AE940.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextBox.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk80195D08.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
@@ -147,7 +147,7 @@ void TUnk7F018898::Update(TFLOAT a_fDeltaTime)
 
 void TUnk7F018898::Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
 {
-    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     TUnk7F20E260 *pPicture = new TUnk7F20E260();
     pPicture->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -156,7 +156,7 @@ void TUnk7F018898::Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
     pPicture->SetFlag(1, TFALSE);
     pPicture->RemoveFromParent();
     pPicture->SetAttachment(0, 0);
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     pRoot->AddChildTail(pPicture);
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
@@ -199,11 +199,11 @@ void TUnk7F018898::Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT
     oPair.m_pShadow->SetFlag(1, TFALSE);
 
     oPair.m_pShadow->RemoveFromParent();
-    TUnkGUIElement *pParent = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pParent = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     oPair.m_pShadow->SetAttachment(0, 0);
     pParent->AddChildTail(oPair.m_pShadow);
     oPair.m_pText->RemoveFromParent();
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     oPair.m_pText->SetAttachment(0, 0);
     pRoot->AddChildTail(oPair.m_pText);
 
@@ -242,7 +242,7 @@ void TUnk7F018898::Unk7F0199BC(TINT a_iIndex)
 // game/ALetterBoxHudElement.h, with the label).
 TBOOL TUnk7F01C4FC::Unk7F019B70()
 {
-    return TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&ASSeqState::ms_oClass) == TFALSE;
+    return AGameStateController::ms_pSingleton->GetUnk()->IsA(&ASSeqState::ms_oClass) == TFALSE;
 }
 
 void *TUnk7F018898::Unk7F019BCC()

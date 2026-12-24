@@ -5,7 +5,7 @@
 #include "toshi/TString16.h"
 
 class TUnk7F20EFA4;
-class TUnkGUIElement;
+class T2GUIElement;
 
 // A question dialog state (0x88 bytes, game/TUnk7F0147DC.cpp), like the
 // main menu's TUnk7F00BD3C but a plain AGameState without the dark panel:
@@ -31,7 +31,7 @@ public:
     TUnk7F0147DC *m_pSelf;      // 0x58: the entries' callbacks get its address
     TINT m_iAnswer;             // 0x5C: 2 until an answer is chosen
     TUnk7F20EFA4 *m_pMenu;      // 0x60
-    TUnkGUIElement *m_pElement; // 0x64: the menu's element
+    T2GUIElement *m_pElement; // 0x64: the menu's element
     TINT m_iStyle;              // 0x68: the menu's text style (3)
     TINT m_iNumAnswers;         // 0x6C
     TINT *m_pAnswer;            // 0x70

@@ -2,16 +2,16 @@
 #define GAME_ATIMER_H
 
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/AEntityParams.h"
+#include "game/ATriggerUtil.h"
 
 // A world entity that counts down when another entity reaches its slot 43.
 // vtdiff.py lbl_80079E78 lbl_80054DD8 gives four overrides (slots 1, 11, 34
 // and 43), all with the names of the parent's slots. Its later base is the
-// shared TUnk7F13ED24 at 0xD0 (vtable pointer at 0xD4, this-delta -0xD0):
+// shared ATriggerUtil at 0xD0 (vtable pointer at 0xD4, this-delta -0xD0):
 // the constructor calls fn_7F13ED24, slot 34 calls its slot 2, and slot 43
 // starts the countdown on the entity the caller passes.
-class ATimer : public ANTWorldEntity, public TUnk7F13ED24 {
+class ATimer : public ANTWorldEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -19,7 +19,7 @@ public:
     virtual ~ATimer();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     // Slot 43 starts the countdown on the entity addressed by the caller.
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 

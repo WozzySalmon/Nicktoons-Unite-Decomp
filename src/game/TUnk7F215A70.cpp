@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // Two colours the message box's set-up (Unk7F215C34) copies: the text's
 // and the background's. TColor has a constructor, so the unit's static
@@ -94,7 +94,7 @@ void TUnk7F215A70::Unk7F215B94()
 
 void TUnk7F215A70::Unk7F215C34(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TINT a_iUnk)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fWidth = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
@@ -208,7 +208,7 @@ void TUnk7F215A70::Unk7F216604(TUnk7F215A70Piece *a_pPiece)
 void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
 {
     if (a_pBack->m_pElement == TNULL) {
-        a_pBack->m_pElement = new TUnk7F2AE338();
+        a_pBack->m_pElement = new T2GUIPolygon();
         a_pBack->m_pElement->Unk7F2AE3F0(4);
         a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->GetMaterial();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
@@ -270,7 +270,7 @@ void TUnk7F215A70::Unk7F2168E8()
     pPositions[2] = v2;
     pPositions[3] = v3;
 
-    TUnk7F2AECAC *pSection = m_oFrame.m_oBack.m_pSection;
+    T2GUITextureSection *pSection = m_oFrame.m_oBack.m_pSection;
     TFLOAT *pUVs = m_oFrame.m_oBack.m_pElement->m_pFloats58;
     pUVs[0] = pSection->m_fUnk1C;
     pUVs[1] = pSection->m_fUnk20;
@@ -344,7 +344,7 @@ void TUnk7F215A70::Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
 
 void TUnk7F215A70::Unk7F2171B4(TUnk7F215A70Piece a_oPiece)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     a_oPiece.m_pElement->RemoveFromParent();
     a_oPiece.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oPiece.m_pElement);
@@ -353,7 +353,7 @@ void TUnk7F215A70::Unk7F2171B4(TUnk7F215A70Piece a_oPiece)
 
 void TUnk7F215A70::Unk7F217220(TUnk7F215A70Back a_oBack)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     a_oBack.m_pElement->RemoveFromParent();
     a_oBack.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oBack.m_pElement);
@@ -520,7 +520,7 @@ TBOOL TUnk7F215A70::Unk7F218078(void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
-void TUnk7F215A70::Unk7F218080(TUnkGUIElement *a_pElement)
+void TUnk7F215A70::Unk7F218080(T2GUIElement *a_pElement)
 {
     m_oFrame.m_oCorner0.m_pElement->AddChildTail(a_pElement);
     a_pElement->m_uiUnk44 = 9;

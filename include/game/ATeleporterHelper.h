@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "game/ANTWorldEntity.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // The second argument the helper passes to slot 43 of the target entity in
 // fn_7F1AB474: a word 2, then the destination entity.
@@ -25,7 +25,7 @@ public:
     ATeleporterHelper();
     virtual ~ATeleporterHelper();
 
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 

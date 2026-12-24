@@ -12,7 +12,7 @@
 #include "game/AFrontEndPreLevelMovieState.h"
 #include "game/AGameLoader.h"
 #include "game/ANTGameState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TLevelEntry.h"
 #include "game/TUnk7F0147DC.h"
 
@@ -21,7 +21,7 @@
 
 // The plasma background (0x64 bytes, game/TUnk7F2029D8.cpp): a material
 // library and three of its materials.
-class TUnk7F2029D8 : public TUnkGUIElement {
+class TUnk7F2029D8 : public T2GUIElement {
 public:
     TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
 
@@ -53,13 +53,13 @@ public:
     static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
-// The render manager (AApplication.h's TUnk7F055728).
-class TUnk7F055728 {
+// The render manager (AApplication.h's ARenderer).
+class ARenderer {
 public:
     TUINT8 m_aUnk00[0x50];
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
 
-    static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
+    static ARenderer *ms_pSingleton __asm__("lbl_80195858");
 };
 
 // The input map manager (AApplication.cpp's TUnk801956AC).
@@ -70,15 +70,15 @@ public:
     static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
-// The game state controller (AApplication.h's TUnk7F0115C4, OpenBarnyard's
+// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
 // AGameStateController).
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
-    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
+    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
     // Removes the states (AApplication.h's Shutdown).
-    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");
+    void Shutdown() __asm__("Shutdown__20AGameStateController");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 // g_oTheApp (AApplication, include/game/AApplication.h), with only its
@@ -87,7 +87,7 @@ public:
 class TUnkApp {
 public:
     TUINT8 m_aUnk00[0x58];
-    TUnk7F0115C4 *m_pStateController; // 0x58
+    AGameStateController *m_pStateController; // 0x58
 };
 extern TUnkApp g_oTheApp;
 
@@ -180,11 +180,11 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
                 m_bSkip = TFALSE;
                 PlayMovie(m_iMovie++);
             } else {
-                TUnk7F055728::ms_pSingleton->m_bUnk50 = TTRUE;
+                ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
 
                 if (m_iLevel == 3) {
-                    TUnk7F0115C4::ms_pSingleton->Shutdown();
-                    TUnk7F0115C4::ms_pSingleton->PushState(new AFrontEndMainMenuState(TTRUE));
+                    AGameStateController::ms_pSingleton->Shutdown();
+                    AGameStateController::ms_pSingleton->PushState(new AFrontEndMainMenuState(TTRUE));
                 } else {
                     AGameLoader::Unk7F00FD48(Unk7F06D3C0(ms_aiLevels[m_iLevel]));
                 }
@@ -216,7 +216,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFrontEndPreLevelMovieState::PlayMovie(TINT a_iIndex)
 {
-    TUnk7F055728::ms_pSingleton->m_bUnk50 = TFALSE;
+    ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
 
     const TCHAR *szRegion = "_NTSC";
     TString8 strName;
@@ -235,7 +235,7 @@ void AFrontEndPreLevelMovieState::OnActivate()
 
     AddChildState(new TUnk7F0147DC(0x125, &m_iAnswer, 2, 0));
 
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 

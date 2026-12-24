@@ -101,7 +101,7 @@ void AVladSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     if (a_iUnk == 0x10) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         pEnemy->Unk7F0C07D8();
-        TUnk7F0115C4 *pSingleton = TUnk7F0115C4::ms_pSingleton;
+        AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         pSingleton->Unk7F011918(new ASSeqState(
             *(s_strL4CS2.m_oString.GetPtr()
                   ? &s_strL4CS2.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty),
@@ -144,7 +144,7 @@ void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x7A: {
-        TUnk7F1C2810 *pManager = m_pUnk18;
+        AAIScheduleManager *pManager = m_pUnk18;
         TFLOAT fTime = pManager->m_fUnkC;
         TFLOAT fDelta = pManager->m_pUnk4 != TNULL
             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_fUnk4 : 0.0f;

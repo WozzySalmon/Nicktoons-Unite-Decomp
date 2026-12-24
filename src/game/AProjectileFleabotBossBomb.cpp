@@ -14,7 +14,7 @@
 #include "game/AShield.h"
 #include "game/TUnk80195B1C.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
@@ -194,7 +194,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         TINT iMask = -0x93;
         TUnk7F063540Hits oHits;
 
-        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;

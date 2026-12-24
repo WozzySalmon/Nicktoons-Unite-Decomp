@@ -28,7 +28,7 @@ public:
     TUnk7F20E260 *m_pUnkBC;      // 0xBC: the portrait
     TUnk7F20E260 *m_pUnkC0;      // 0xC0: the portrait again, offset
     TUnk7F20E260 *m_pUnkC4;      // 0xC4: the arrow
-    TUnk7F2AE5C0 *m_pUnkC8;      // 0xC8: holds the pictures
+    T2GUIRectangle *m_pUnkC8;      // 0xC8: holds the pictures
     TINT m_iUnkCC;               // 0xCC: the number
     APlayerEntity *m_pPlayer;    // 0xD0
     TINT m_iUnkD4;               // 0xD4: the controller last seen

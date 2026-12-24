@@ -27,7 +27,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AGhost
 
 <!-- archive: L1142-L1142 -->
-- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `TUnk7F068444 *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`, APickup2 `Unk7F142A1C`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`, APickup2 `Unk7F142A1C`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 
 ## Findings from AEnemyBehaviour
 
@@ -426,7 +426,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   120 differing. A temporary in the call (`Load(TString8(...))`) does not.
 - **A block around a test's locals:** a ray-sphere test's centre vector and
   near/far floats in their own `{ }` let later temporaries (an iterator, a
-  call's by-value return) reuse the slots (TUnk7F064C68 `fn_7F0650D0`,
+  call's by-value return) reuse the slots (ACollisionModel `fn_7F0650D0`,
   frame 208 to the original's 200). `tools`: compare `stwu r1,-N` of ours and
   the original to find these.
 - **Ten inlined sorted inserts, frame 32 bytes too big:** `Push(Entry(n,

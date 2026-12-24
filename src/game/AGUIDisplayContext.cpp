@@ -4,8 +4,8 @@
 #include "game/AGUIDisplayContext.h"
 #include "game/AGUITextureFactory.h"
 #include "game/ASpriteShader.h"
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/T2GUIElement.h"
+#include "game/A2GUIRenderer.h"
 #include "toshi/TGUIFormattedText.h"
 #include "toshi/TRenderContext.h"
 #include "toshi/TGUITextureSection.h"
@@ -433,7 +433,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
     if (a_wszLabel) {
-        TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
+        A2GUIRenderer *pFactory = lbl_80196140->GetUnk00();
         TINT iY = a_pRect->m_iY;
         // Filled (opaque black) and never used, as in the original.
         TGUIColour oShadow(0, 0, 0, 255);
@@ -481,7 +481,7 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
                                    const TGUIRectangle *a_pOffset)
 {
-    TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
+    A2GUIRenderer *pFactory = lbl_80196140->GetUnk00();
     TINT iX = a_pRect->m_iX;
     TINT iY = a_pRect->m_iY;
     TGUIColour oShadow(0, 0, 0, 255);

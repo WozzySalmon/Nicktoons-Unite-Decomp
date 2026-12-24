@@ -3,7 +3,7 @@
 
 #include "game/ANTWorldEntityStaticMesh.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A glowing world entity (0x110 bytes, 16-aligned). "GlowOffset",
 // "GlowSize", "AABBDimensions" and "StartOn" are read from the properties;
@@ -17,7 +17,7 @@ public:
     virtual ~AFxGlow();
 
     // Primary vtable slot 34 (the properties callback).
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
     // Primary vtable slot 43: toggles StartOn and passes it on.
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 

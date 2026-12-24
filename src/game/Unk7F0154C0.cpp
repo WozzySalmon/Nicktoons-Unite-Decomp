@@ -26,7 +26,7 @@ void TUnk7F0154C0::Shutdown()
 
 void TUnk7F0154C0::Update(TFLOAT a_fDeltaTime)
 {
-    TUINT32 *pHudMask = &TUnk7F0115C4::ms_pSingleton->GetCurrentState()->m_HUDParams.m_uiFlags;
+    TUINT32 *pHudMask = &AGameStateController::ms_pSingleton->GetCurrentState()->m_HUDParams.m_uiFlags;
     T2DList<AHudElement>::Iterator it;
     for (it = Begin(&m_List); it != End(&m_List); ++it) {
         AHudElement *pElement = it;

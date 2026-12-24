@@ -3,13 +3,13 @@
 #include <new>
 #include "game/ABarrier.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(ABarrier, ANTWorldEntity, 0x10000, 16);
 
 ABarrier::ABarrier()
 {
-    m_pUnk20 = new TUnk7F068444(this, 0);
+    m_pUnk20 = new ACollisionObject(this, 0);
 }
 
 ABarrier::~ABarrier()
@@ -17,7 +17,7 @@ ABarrier::~ABarrier()
     delete m_pUnk20;
 }
 
-void ABarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ABarrier::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
     a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");

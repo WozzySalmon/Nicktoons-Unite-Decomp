@@ -15,7 +15,7 @@
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk8019599C.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195C20.h"
 
 // Pooled names and the debug globals the collision query takes.
@@ -155,7 +155,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     TINT iFlags = m_iUnkC8 == 100 ? 0x42 : 0xC1;
     TUnk7F063540Hits oHits;
 
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
         vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();

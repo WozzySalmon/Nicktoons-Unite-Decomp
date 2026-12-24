@@ -40,11 +40,11 @@
 #include "game/TUnk7F14BA28.h"
 #include "game/TUnk80195D08.h"
 #include "game/AMultiViewportManager.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
@@ -244,7 +244,7 @@ TUnk7F06A114::~TUnk7F06A114()
     delete TUnk80195D14::ms_pSingleton;
     TUnk7F14A874::ms_pSingleton->Unk7F14A9E8();
     delete TUnk7F14A874::ms_pSingleton;
-    TUnk7F055728::ms_pSingleton->Unk7F055F70();
+    ARenderer::ms_pSingleton->Unk7F055F70();
     delete TUnk80195D08::ms_pSingleton;
     delete TUnk7F14BA28::ms_pSingleton;
     delete AMultiViewportManager::ms_pSingleton;
@@ -255,7 +255,7 @@ TUnk7F06A114::~TUnk7F06A114()
     delete AAINetwork::ms_pSingleton;
     delete TUnk7F015928::ms_pSingleton;
     delete TUnk80195D30::ms_pSingleton;
-    TUnk7F055728::Unk7F0578B0();
+    ARenderer::Unk7F0578B0();
     TUnk80195870::ms_pSingleton->Unk7F059E74();
     Unk7F06CC6C();
     if (m_iUnk20C != 0) {
@@ -287,7 +287,7 @@ TUnk7F06A114::~TUnk7F06A114()
         TUnk7F05A498::ms_pSingleton->Unk7F05A778((TINT)m_oLists.m_oUnk30.At(i));
     m_oLists.m_oUnk30.Clear();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
-    delete TUnk801958E8::ms_pSingleton;
+    delete ACollisionManager2::ms_pSingleton;
     AGUISystem::ms_pSingleton->Shutdown();
     AGUISystem::ms_pSingleton->m_pTextureFactory->Unk7F037080();
     if (m_pTRB != TNULL) {
@@ -643,7 +643,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
     switch (m_iUnkD4) {
     case LOADINGSTATE_Collision:
         m_oUnk218.Unk7F028164();
-        new TUnk801958E8();
+        new ACollisionManager2();
         PrintMemInfo("LOADINGSTATE_Collision", TNULL);
         break;
     case LOADINGSTATE_NTARead1a:
@@ -695,7 +695,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
     case LOADINGSTATE_LoadWorld:
         Unk7F06AE7C(&m_oParams, m_oLists.m_oUnk48.Size() > 0 ? &m_oLists.m_oUnk48 : TNULL);
         if (m_oParams.m_szUnk44 != TNULL)
-            TUnk7F055728::Unk7F0574E4(m_oParams.m_szUnk44);
+            ARenderer::Unk7F0574E4(m_oParams.m_szUnk44);
         if (m_oParams.m_szUnk08 != TNULL)
             m_iUnk210 = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(m_oParams.m_szUnk08);
         if (m_pUnk58 != TNULL)
@@ -757,7 +757,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
             Unk7F06A2F8();
         new AMultiViewportManager();
         new TUnk80195D08();
-        TUnk7F055728::ms_pSingleton->Unk7F055F20(m_oParams.m_szUnk2C);
+        ARenderer::ms_pSingleton->Unk7F055F20(m_oParams.m_szUnk2C);
         Unk7F006B28(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
         (new TUnk7F14A874())->Unk7F14A8BC();
         m_oUnk218.Unk7F02816C();

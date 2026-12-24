@@ -3,7 +3,7 @@
 
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeInfoState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F1D0668.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TString16.h"
@@ -23,7 +23,7 @@ class TUnk7F1D08E0;
 // TUnk7F1D2778 comes first: the unit writes the vtables in the reverse
 // order of the class definitions, and the original has the list's first.
 // One entry of the list (0xBC bytes).
-class TUnk7F1D2778 : public TUnkGUIElement {
+class TUnk7F1D2778 : public T2GUIElement {
 public:
     TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner) __asm__("fn_7F1D2778");
     virtual ~TUnk7F1D2778();
@@ -37,12 +37,12 @@ public:
     void Unk7F1D3588(TBOOL a_bSelected, TUINT32 a_uiColour);
     TBOOL Unk7F1D39B8();
 
-    TUnk7F2AE940 *m_pUnk4C;        // 0x4C: the name
-    TUnk7F2AE940 *m_pUnk50;        // 0x50: the level text
-    TUnk7F2AE5C0 *m_pUnk54;        // 0x54: the picture
-    TUnk7F2AE5C0 *m_pUnk58;        // 0x58
-    TUnk7F2AE5C0 *m_apUnk5C[3];    // 0x5C
-    TUnk7F2AE5C0 *m_apUnk68[3];    // 0x68
+    T2GUITextBox *m_pUnk4C;        // 0x4C: the name
+    T2GUITextBox *m_pUnk50;        // 0x50: the level text
+    T2GUIRectangle *m_pUnk54;        // 0x54: the picture
+    T2GUIRectangle *m_pUnk58;        // 0x58
+    T2GUIRectangle *m_apUnk5C[3];    // 0x5C
+    T2GUIRectangle *m_apUnk68[3];    // 0x68
     TVector2 m_aUnk74[3];          // 0x74
     TFLOAT m_fUnk8C;               // 0x8C
     TString16 m_strUnk90;          // 0x90
@@ -71,7 +71,7 @@ public:
     virtual const TCHAR *GetPictureName() = 0;
     virtual const TWCHAR *GetTitle() = 0;
 
-    void Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
+    void Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
     void SetTitle(const TWCHAR *a_wszText);
     void SetHint(const TWCHAR *a_wszText);
     void SetCaption(const TWCHAR *a_wszText);
@@ -98,16 +98,16 @@ public:
     TINT m_iUnk6C;                 // 0x6C
     TINT m_iUnk70;                 // 0x70
     TUnk7F21A4EC *m_pUnk74;        // 0x74
-    TUnkGUIElement *m_pUnk78;      // 0x78
-    TUnkGUIElement *m_pUnk7C;      // 0x7C
-    TUnkGUIElement *m_pUnk80;      // 0x80
-    TUnk7F2AE5C0 *m_pUnk84;        // 0x84
-    TUnk7F2AE940 *m_pUnk88;        // 0x88
-    TUnk7F2AE940 *m_pUnk8C;        // 0x8C
-    TUnk7F2AE5C0 *m_apUnk90[2];    // 0x90
-    TUnk7F2AE940 *m_pUnk98;        // 0x98
+    T2GUIElement *m_pUnk78;      // 0x78
+    T2GUIElement *m_pUnk7C;      // 0x7C
+    T2GUIElement *m_pUnk80;      // 0x80
+    T2GUIRectangle *m_pUnk84;        // 0x84
+    T2GUITextBox *m_pUnk88;        // 0x88
+    T2GUITextBox *m_pUnk8C;        // 0x8C
+    T2GUIRectangle *m_apUnk90[2];    // 0x90
+    T2GUITextBox *m_pUnk98;        // 0x98
     TINT m_iUnk9C;                 // 0x9C
-    TUnk7F2AE940 *m_pUnkA0;        // 0xA0
+    T2GUITextBox *m_pUnkA0;        // 0xA0
     TString16 m_strUnkA4;          // 0xA4
     TINT m_iUnkB0;                 // 0xB0
     TINT m_iUnkB4;                 // 0xB4

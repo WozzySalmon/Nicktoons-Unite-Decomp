@@ -16,7 +16,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk7F14A874.h"
 #include "game/AGhost.h"
@@ -93,7 +93,7 @@ APropShakable::~APropShakable()
     m_oVector.Clear();
 }
 
-void APropShakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropShakable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
     Unk7F16AE70();
@@ -114,13 +114,13 @@ void APropShakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F16A690(a_pProperties);
 }
 
-void APropShakable::Unk7F16A690(TUnk7F069E78 *a_pProperties)
+void APropShakable::Unk7F16A690(AEntityParams *a_pProperties)
 {
     TUnk7F069A64List *pTargets = a_pProperties->Unk7F069A64();
     if (!pTargets)
         return;
     for (TINT i = 0; i < pTargets->m_iCount; i++) {
-        TUnk7F069E78 *pTarget = &pTargets->m_pEntries[i];
+        AEntityParams *pTarget = &pTargets->m_pEntries[i];
         TClass *pClass = (TClass *)TClass::Find(pTarget->m_szClassName, &ANTWorldEntity::ms_oClass);
         if (!pClass)
             continue;
@@ -184,7 +184,7 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pSpawned) {
                 pSpawned->Unk7F084118(m_vTranslation);
                 pSpawned->Unk7F083FF4(Unk7F083F24());
-                pSpawned->Unk7F1429D8((TUnk801958E8 *)this, vecTo);
+                pSpawned->Unk7F1429D8((ACollisionManager2 *)this, vecTo);
             }
         }
         m_iUnk17C = 1;

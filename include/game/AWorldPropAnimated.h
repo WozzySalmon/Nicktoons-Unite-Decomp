@@ -2,19 +2,19 @@
 #define GAME_AWORLDPROPANIMATED_H
 
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/ATriggerUtil.h"
 
 #include "toshi/TPString8.h"
 
 class TUnk7F022F6C;
 
-// An animated world prop (0x170 bytes), with TUnk7F13ED24 at 0x150: the doors
+// An animated world prop (0x170 bytes), with ATriggerUtil at 0x150: the doors
 // derive from it. Its source is src/game/AWorldPropAnimated.cpp. Its main
 // vtable is lbl_8007A1A8: the slots below are the ones whose function differs
 // from ANTWorldEntityAnimated's (tools/vtdecl.py wrote them), then its new
-// slots, 81-83. lbl_8007A188 is its table for TUnk7F13ED24, whose second
+// slots, 81-83. lbl_8007A188 is its table for ATriggerUtil, whose second
 // slot is slot 34's function.
-class AWorldPropAnimated : public ANTWorldEntityAnimated, public TUnk7F13ED24 {
+class AWorldPropAnimated : public ANTWorldEntityAnimated, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -39,7 +39,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
     // Reads "AABBDimensions", "Phaseable" and "Solid".
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
 
     // Creates the prop at a transform with an AABB and a model name. No
     // fourth argument: neither this nor APropTramp's override reads r7,

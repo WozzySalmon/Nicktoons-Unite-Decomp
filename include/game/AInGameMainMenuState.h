@@ -6,7 +6,7 @@
 
 class TUnk7F1CAEC0;
 class TUnk7F2029D8;
-class TUnk7F2AE338;
+class T2GUIPolygon;
 
 // The in-game (pause) menu state (game/AInGameMainMenuState.cpp, 0xA4
 // bytes). It shows one screen at a time (a TUnk7F1CAEC0 at 0x5C, chosen by
@@ -80,8 +80,8 @@ public:
     TINT m_iUnk8C;                // 0x8C: 1 while it fades in
     TINT m_iUnk90;                // 0x90
     TFLOAT m_fUnk94;              // 0x94: the time before the fade
-    TUnk7F2AE338 *m_pUnk98;       // 0x98
-    TUnk7F2AE338 *m_pUnk9C;       // 0x9C: the pulsing picture
+    T2GUIPolygon *m_pUnk98;       // 0x98
+    T2GUIPolygon *m_pUnk9C;       // 0x9C: the pulsing picture
     TFLOAT m_fUnkA0;              // 0xA0: its pulse angle
 };
 

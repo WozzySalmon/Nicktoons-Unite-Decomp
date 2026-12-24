@@ -4,7 +4,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TPString8.h"
 
-class TUnk7F068444;
+class ACollisionObject;
 
 // A collision hit (0x30 bytes): the collision object hit, the surface
 // normal and the collision group. fn_7F0777E4 (game/ANTCharEntity.cpp)
@@ -15,7 +15,7 @@ class TUnk7F068444;
 // initialiser (GCC clears all 0x30 bytes with memset, then stores them).
 class TUnkRecord {
 public:
-    TUnk7F068444 *m_pHit;                         // 0x0
+    ACollisionObject *m_pHit;                         // 0x0
     TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
     TPString8 m_strGroup;                         // 0x20
 };
@@ -24,7 +24,7 @@ public:
 // the same three fields and the distance to the ground after the group.
 class TUnkGroundHit {
 public:
-    TUnk7F068444 *m_pHit;                         // 0x0
+    ACollisionObject *m_pHit;                         // 0x0
     TVector4 m_vNormal __attribute__((aligned(16))); // 0x10
     TPString8 m_strGroup;                         // 0x20
     TFLOAT m_fDistance;                           // 0x24
@@ -44,7 +44,7 @@ public:
     TINT GetCapacity();
     void Add(const TUnkRecord &a_rcRecord);
     // Adds a record for a_pHit unless the array is full or already holds it.
-    void Unk7F077F10(TUnk7F068444 *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
+    void Unk7F077F10(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup);
 
     TINT m_iCount; // 0x0
     TUnkRecord m_aRecords[5]; // 0x10

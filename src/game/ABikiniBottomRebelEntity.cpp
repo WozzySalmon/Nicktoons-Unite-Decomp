@@ -9,7 +9,7 @@
 #include "game/AMotorComponent.h"
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AAINavigator.h"
@@ -94,9 +94,9 @@ void ABikiniBottomRebelEntity::Unk7F0797A4()
 }
 
 // fn_7F121A50
-void ABikiniBottomRebelEntity::Unk7F0828CC(TUnk7F069E78 *a_pUnk)
+void ABikiniBottomRebelEntity::Unk7F0828CC(AEntityParams *a_pUnk)
 {
-    TUnk7F069E78 *pProps = a_pUnk;
+    AEntityParams *pProps = a_pUnk;
     ANTWorldEntity::Unk7F0828CC(a_pUnk);
 
     pProps->Unk7F069F8C(m_strUnk2F4, "TargetPath");

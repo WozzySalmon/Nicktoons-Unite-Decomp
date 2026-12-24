@@ -21,7 +21,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void Unk7F084654(); // slot 35
     virtual TBOOL Unk7F08469C(); // slot 48
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49

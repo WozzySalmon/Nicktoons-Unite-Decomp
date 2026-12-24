@@ -216,7 +216,7 @@ TFLOAT ABarHudElement::Unk7F0169D4()
     TVector4 vPos = m_pUnkAC->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->Unk7F084640()->y * 2.2f);
     TVector4 vOut;
-    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.x;
     return 0.0f;
 }
@@ -226,7 +226,7 @@ TFLOAT ABarHudElement::Unk7F016B0C()
     TVector4 vPos = m_pUnkAC->GetTranslation();
     TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->Unk7F084640()->y * 2.2f);
     TVector4 vOut;
-    if (TUnk7F055728::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
+    if (ARenderer::ms_pSingleton->Unk7F056984(TUnk80195670::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.y;
     return 0.0f;
 }

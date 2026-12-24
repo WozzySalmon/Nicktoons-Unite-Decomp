@@ -9,7 +9,7 @@
 
 // The 0x240-byte parent of APickupSmall and APickupMega. Its unit has its real
 // source in src/game/APickupSphere.cpp. The main vtable is lbl_8007F3A0, the
-// TUnk7F13ED24 table lbl_8007F380 and the TObject table lbl_8007F640.
+// ATriggerUtil table lbl_8007F380 and the TObject table lbl_8007F640.
 class APickupSphere : public APickup2 {
     TDECLARE_CLASS();
 

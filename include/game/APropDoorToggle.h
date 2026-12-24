@@ -7,7 +7,7 @@
 // (the stub's APropDoorToggle::ms_oClass is built from APropDoor::ms_oClass).
 // Its main vtable is lbl_8007B348: tools/vtdiff.py against APropDoor's
 // lbl_8007A940 shows only slots 1, 11 and 43 changed, with no new slots.
-// APropDoor already carries TUnk7F13ED24 at 0x150 (vtable pointer at 0x154)
+// APropDoor already carries ATriggerUtil at 0x150 (vtable pointer at 0x154)
 // and APropDoor's override of that base's second virtual covers the second
 // vtable; no extra bases or padding are needed here.
 class APropDoorToggle : public APropDoor {

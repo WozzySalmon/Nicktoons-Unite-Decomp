@@ -3,7 +3,7 @@
 
 #include "game/ANTWorldEntity.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world entity (0xE0 bytes, alignment 16) whose two properties control
 // teleporting into and out of its box. Slot 34 reads the box from the
@@ -17,7 +17,7 @@ public:
     ATeleportBlocker();
     virtual ~ATeleportBlocker();
 
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
 
     // Stand-ins for inline members the original linker removed. Their

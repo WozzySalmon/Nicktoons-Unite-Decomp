@@ -40,7 +40,7 @@ AIceCube::AIceCube()
     : ANTWorldEntityStaticMesh(lbl_8019700C), m_oUnk100(0.0f), m_oUnk144(1.0f), m_oUnk188(0.0f), m_oUnk1CC(1.0f),
       m_pUnk210(TNULL), m_vUnk220(1.0f, 1.0f, 1.0f, 1.0f), m_iUnk230(-1), m_fUnk234(0.0f)
 {
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     m_oUnk100.Unk7F1E4F90(4.0f, 1.0f);
     m_oUnk100.Unk7F1E4F90(-2.5f, 0.8f);

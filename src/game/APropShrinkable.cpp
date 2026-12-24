@@ -10,12 +10,12 @@
 #include "toshi/TVector4.h"
 #include "toshi/TMath.h"
 #include "game/APropShrinkable.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195870.h"
 #include "game/AModelInstance.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 TDEFINE_CLASS(APropShrinkable, AWorldPropStatic, 0x10000, 16);
 
@@ -33,7 +33,7 @@ APropShrinkable::APropShrinkable()
     pScale->w = 1.0f;
     m_iUnk180 = 0;
     m_fUnk184 = 0.0f;
-    m_pFilter = new TUnk7F068444(this, -1);
+    m_pFilter = new ACollisionObject(this, -1);
     m_pUnk144 = m_pUnk20;
 }
 
@@ -50,7 +50,7 @@ APropShrinkable::~APropShrinkable()
     delete m_pFilter;
 }
 
-void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropShrinkable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::Unk7F0828CC(a_pProperties);
 
@@ -63,8 +63,8 @@ void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     }
 
     m_oUnk110.m_iUnk20 = 0;
-    TUnk7F067434 *pSet = m_oUnk110.GetModel()->m_pUnk18->m_pCollision;
-    TUnk7F067DE0 *pList = new TUnk7F067DE0();
+    ACollisionModelSet *pSet = m_oUnk110.GetModel()->m_pUnk18->m_pCollision;
+    ACollisionModelInstance *pList = new ACollisionModelInstance();
     pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_oUnk110.GetModel()->m_pUnk04);
     m_pFilter->m_pList = pList;
 
@@ -148,7 +148,7 @@ void APropShrinkable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 4:
     case 5:
         if (m_iUnk160 == 0) {
-            TUnk7F068444 *pFilter = m_pFilter;
+            ACollisionObject *pFilter = m_pFilter;
             m_fUnk164 = m_fUnk168;
             m_iUnk160 = 1;
             m_pUnk20 = pFilter;
@@ -175,7 +175,7 @@ TBOOL APropShrinkable::Unk7F16BDA4()
 {
     TVector4 vStart = m_vTranslation;
     vStart.y -= m_vUnk150.y;
-    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vStart, &m_vUnk150, m_pUnk20, TNULL, 2, 1, 0x27) == 0;
+    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vStart, &m_vUnk150, m_pUnk20, TNULL, 2, 1, 0x27) == 0;
 }
 
 TVector4 APropShrinkable::ms_vUnk(1.0f, 1.0f, 1.0f, 1.0f);

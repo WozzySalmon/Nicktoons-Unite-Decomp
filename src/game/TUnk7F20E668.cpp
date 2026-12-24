@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20E668: a HUD icon with six children ----
 
@@ -89,7 +89,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     TFLOAT fW1, fH1;
     m_pUnkB4->GetDimensions(fW1, fH1);
 
-    m_pUnkB8 = new TUnk7F2AE5C0();
+    m_pUnkB8 = new T2GUIRectangle();
     m_pUnkB8->Unk7F2AE640(pBlock->m_fUnk180, Unk7F2AD1B8(pFont));
     m_pUnkB8->SetAttachment(3, 3);
     m_pUnkB8->SetFlag(1, TTRUE);
@@ -106,13 +106,13 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
 
-    m_pUnkC0 = new TUnk7F2AE5C0();
+    m_pUnkC0 = new T2GUIRectangle();
     m_pUnkC0->Unk7F2AE640(pBlock->m_fUnk184, fH);
     m_pUnkC0->SetAttachment(3, 5);
     m_pUnkC0->SetFlag(1, TTRUE);
     m_pUnkC0->m_iUnk3C = 0;
 
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC("LivesBg");
+    T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBg");
     m_pUnkC4 = new TUnk7F20E260();
     m_pUnkC4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkC4->SetAttachment(4, 4);
@@ -122,7 +122,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     TFLOAT fW2, fH2;
     m_pUnkC4->GetDimensions(fW2, fH2);
 
-    m_pUnkC8 = new TUnk7F2AE5C0();
+    m_pUnkC8 = new T2GUIRectangle();
     m_pUnkC8->Unk7F2AE640(fW2, fH2);
     m_pUnkC8->SetAttachment(5, 5);
     m_pUnkC8->SetFlag(1, TTRUE);
@@ -206,7 +206,7 @@ void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F20E668::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F20E668::Unk7F20EF38(TINT a_iOn)

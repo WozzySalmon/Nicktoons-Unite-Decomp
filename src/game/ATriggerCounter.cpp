@@ -33,10 +33,10 @@ ATriggerCounter::~ATriggerCounter()
 {
 }
 
-void ATriggerCounter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ATriggerCounter::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strActivator, "Activator");
     a_pProperties->Unk7F069AA8(m_iCounter, "Counter");
     m_iUnkE4 = m_iCounter;
@@ -113,7 +113,7 @@ void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         if (m_bShowCounterHud)
             TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
         if (m_iCounter == 0) {
-            TUnk7F13ED24::Unk7F13F230(this);
+            ATriggerUtil::Unk7F13F230(this);
             if (!Unk7F156304())
                 Unk7F156338(0);
             else if (m_bShowCounterHud)

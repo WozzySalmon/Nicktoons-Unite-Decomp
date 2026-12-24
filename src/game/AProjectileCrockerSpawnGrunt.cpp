@@ -8,7 +8,7 @@
 #include "game/AProjectileCrockerSpawnGrunt.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195AE0.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TString8.h"
@@ -67,7 +67,7 @@ static inline TINT GetGruntType(TUnk7F170758 *a_pOwner)
 
 void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ACC00 *pPlanner = &m_oUnk50;
+    AAIJumpTrajectory *pPlanner = &m_oUnk50;
     pPlanner->Unk7F1ACF14(a_fDeltaTime);
     TVector4 vPredict;
     pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
@@ -82,7 +82,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
 
         TUnk7F063540Hits oHits;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);

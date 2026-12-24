@@ -20,7 +20,7 @@
 #include "game/AEntityHash.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
@@ -398,10 +398,10 @@ void AAIBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a
 void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
 {
     T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TVector4 vEye = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     vEye.y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F084640()->y;
-    TUnk7F068444 *pIgnore = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
+    ACollisionObject *pIgnore = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
     TVector4 vDir;
     TVector4 vTarget;
     TUnk7F0AEBDCNodeList oSorted;
@@ -422,7 +422,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
         vDir = vTarget - vEye;
         TFLOAT fRange = vDir.Magnitude();
         vDir.Divide(fRange);
-        TUnk7F068444 *pHit = pWorld->Unk7F063D0C(vEye, vDir, fRange, pIgnore, Unk7F1B9C5C(), 0, -0xB1, 0x27);
+        ACollisionObject *pHit = pWorld->Unk7F063D0C(vEye, vDir, fRange, pIgnore, Unk7F1B9C5C(), 0, -0xB1, 0x27);
         if (fRange > Unk7F1B9C14() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (pEnemy->m_fLostTime > 10.0f) {

@@ -18,7 +18,7 @@
 #include "game/AAISchedule.h"
 #include "game/AAIBehaviour.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/AMotorComponent.h"
 #include "game/AAIPathFinder.h"
 #include "game/AGndMotorComponent.h"

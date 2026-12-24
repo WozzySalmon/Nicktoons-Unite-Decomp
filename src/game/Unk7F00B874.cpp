@@ -47,7 +47,7 @@ public:
 
         m_pScreen->Unk10(6);
         TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(0);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+        AGameStateController::ms_pSingleton->Unk7F011918(pState);
     }
 
     TUnk7F00B874 *m_pScreen; // 0xAC
@@ -106,7 +106,7 @@ void TUnk7F00B874::Unk06(TFLOAT a_fDeltaTime)
         TUnk7F00BC4C *pSaveLoad = new TUnk7F00BC4C(this);
         pSaveLoad->Unk28();
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSaveLoad);
+        AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 4;
         break;
     }

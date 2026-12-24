@@ -52,7 +52,7 @@ void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_iCommand2 = a_iCommand2;
     m_iChoice = 0;
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
@@ -106,7 +106,7 @@ void GCSaveLoadState::Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_iCommand2 = a_iCommand2;
     m_iChoice = 0;
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
@@ -172,7 +172,7 @@ void GCSaveLoadState::Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_iCommand4 = a_iCommand4;
     m_iChoice = 0;
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;

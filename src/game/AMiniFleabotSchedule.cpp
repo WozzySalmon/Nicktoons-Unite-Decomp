@@ -112,7 +112,7 @@ void AMiniFleabotSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C0C58(a_iUnk, 0);
         return;
     case 0xF: {
-        TUnk7F1C2810 *pManager = m_pUnk18;
+        AAIScheduleManager *pManager = m_pUnk18;
         if (pManager->m_fUnkC > m_fUnk58) {
             Unk7F1C0C58(pManager->m_pUnk4 != TNULL
                             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_iUnk0 : -1, 0);

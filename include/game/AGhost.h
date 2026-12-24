@@ -15,7 +15,7 @@ class AAnimationBreakpointFrame;
 // parent of the ghost enemies. Its code is in src/game/AGhost.cpp. The
 // overrides and new slots come from tools/vtdecl.py on lbl_80063FB0 against
 // AEnemy's lbl_8005C838; the TObject vtable is lbl_80064578 and the
-// TUnk7F13ED24 base's is lbl_80063F90. Slot 55 is pure in this class.
+// ATriggerUtil base's is lbl_80063F90. Slot 55 is pure in this class.
 class AGhost : public AEnemy {
     TDECLARE_CLASS();
 
@@ -24,7 +24,7 @@ public:
     virtual ~AGhost();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084610(class TUnk7F068444 *a_pUnk); // slot 16
+    virtual void Unk7F084610(class ACollisionObject *a_pUnk); // slot 16
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual void Unk7F084708() = 0; // slot 55: pure here

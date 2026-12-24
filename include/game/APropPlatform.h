@@ -37,7 +37,7 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TINT Unk7F0846CC() { return m_iUnk198 == 1; } // slot 54

@@ -6,7 +6,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 
 class TMatrix44;
-class TUnk7F069E78;
+class AEntityParams;
 
 // The water crater prop (0x120 bytes). It reads its water properties in slot
 // 34 and creates the nozzle effects in slot 11. Its code is in
@@ -24,7 +24,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform);
     virtual void Unk7F084118(const TVector4 &a_rcPosition);
     virtual void Unk7F08461C(TINT a_iUnk);
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
 
     void Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rColour, const TCHAR *a_szCreator,
                      const TVector4 &a_rUnk2, const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,

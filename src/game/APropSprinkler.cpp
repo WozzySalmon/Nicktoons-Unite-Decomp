@@ -8,22 +8,22 @@
 #include "game/TUnk7F19D954.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(APropSprinkler, AWorldPropAnimated, 0x10000, 16);
 
 APropSprinkler::APropSprinkler()
     : AWorldPropAnimated(g_strSplashShieldImpact)
 {
-    TUnk7F067434 *pSet;
-    TUnk7F067DE0 *pList;
+    ACollisionModelSet *pSet;
+    ACollisionModelInstance *pList;
     m_iUnk188 = 1;
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     pList = TNULL;
     if (pSet) {
-        pList = new TUnk7F067DE0();
+        pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
@@ -72,12 +72,12 @@ void APropSprinkler::Unk7F082B04(const TVector4 &a_rcColour)
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropSprinkler::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSprinkler::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
 
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
 
     a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
     TVector4 *pVec = &oVec;

@@ -52,11 +52,11 @@ void APropDoorElectric::Unk7F141C54()
 
 TSTRIPPED TFLOAT APropDoorElectric::UnkStripped() { return -1.0f; }
 
-void APropDoorElectric::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropDoorElectric::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24 *pBase = static_cast<TUnk7F13ED24 *>(this);
-    pBase->TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil *pBase = static_cast<ATriggerUtil *>(this);
+    pBase->ATriggerUtil::Unk7F0828CC(a_pProperties);
 }
 
 void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)

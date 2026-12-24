@@ -11,14 +11,14 @@ class TVector4;
 // The base of the bosses (0x410 bytes), parent AEnemy: it keeps a small
 // health value at 0x400, a HUD walk-bar at 0x404, a 0x20-byte helper at
 // 0x408 and a flag at 0x40C. Its main vtable is lbl_8005D2D0 (AEnemy's
-// 178 slots plus one), its table for TUnk7F13ED24 lbl_8005D2B0 and its
+// 178 slots plus one), its table for ATriggerUtil lbl_8005D2B0 and its
 // TObject table lbl_8005D878. The code is in src/game/AEnemyBoss.cpp.
 class AEnemyBoss : public AEnemy {
     TDECLARE_CLASS();
 
 public:
     AEnemyBoss(const TPString8 &a_rName);
-    virtual ~AEnemyBoss(); // slot 1, and slot 1 of TUnk7F13ED24
+    virtual ~AEnemyBoss(); // slot 1, and slot 1 of ATriggerUtil
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20

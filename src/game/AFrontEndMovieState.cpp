@@ -10,7 +10,7 @@
 #include "toshi/TStringManager.h"
 #include "game/AFrontEndMovieState.h"
 #include "game/AFrontEndSplashState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The classes AFrontEndMovieState uses, named after their constructors or
 // their instance pointers, with only what it uses.
@@ -42,13 +42,13 @@ public:
     static ASoundManager *ms_pSingleton __asm__("_t10TSingleton1Z13ASoundManager.ms_pSingleton");
 };
 
-// The render manager (AApplication.h's TUnk7F055728).
-class TUnk7F055728 {
+// The render manager (AApplication.h's ARenderer).
+class ARenderer {
 public:
     TUINT8 m_aUnk00[0x50];
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays
 
-    static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
+    static ARenderer *ms_pSingleton __asm__("lbl_80195858");
 };
 
 // The input map manager (AApplication.cpp's TUnk801956AC).
@@ -59,16 +59,16 @@ public:
     static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
-// The game state controller (AApplication.h's TUnk7F0115C4, OpenBarnyard's
+// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
 // AGameStateController).
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
-    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
+    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
     // AApplication calls it on shutdown (AApplication.h's Shutdown); here it
     // removes the states before the splash state is pushed.
-    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");
+    void Shutdown() __asm__("Shutdown__20AGameStateController");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 // The pictures and movies, in the order they are shown. One array: six
@@ -126,7 +126,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_bSkip = TFALSE;
         m_iStep = 1;
         m_pPicture->m_uiFlags &= ~1;
-        TUnk7F055728::ms_pSingleton->m_bUnk50 = TFALSE;
+        ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
         AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->Unk7F03D688(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
         break;
     case 1:
@@ -153,7 +153,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pPicture->Unk7F038488();
         m_pPicture->SetTexture(s_apszNames[3]);
         m_pPicture->m_uiFlags |= 1;
-        TUnk7F055728::ms_pSingleton->m_bUnk50 = TTRUE;
+        ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
         break;
     case 3:
         m_fTimer -= a_fDeltaTime;
@@ -183,8 +183,8 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             break;
 
         m_bSkip = TFALSE;
-        TUnk7F0115C4::ms_pSingleton->Shutdown();
-        TUnk7F0115C4::ms_pSingleton->PushState(new AFrontEndSplashState());
+        AGameStateController::ms_pSingleton->Shutdown();
+        AGameStateController::ms_pSingleton->PushState(new AFrontEndSplashState());
         return TTRUE;
     }
 
@@ -195,7 +195,7 @@ void AFrontEndMovieState::OnActivate()
 {
     AFrontEndState::OnActivate();
 
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_pPicture = new TUnk7F03800C();
     pRoot->AddChildHead(m_pPicture);
     m_pPicture->SetTexture(s_apszNames[0]);
@@ -209,7 +209,7 @@ void AFrontEndMovieState::OnDeactivate()
 {
     AFrontEndState::OnDeactivate();
 
-    TUnk7F055728::ms_pSingleton->m_bUnk50 = TTRUE;
+    ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
     AMoviePlayer::ms_pSingleton->StopMovie();
 
     TUnk7F03800C *pPicture = m_pPicture;

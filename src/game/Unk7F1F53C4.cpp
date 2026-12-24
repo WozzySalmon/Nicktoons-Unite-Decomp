@@ -8,9 +8,9 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/ARandom.h"
-#include "game/TUnk801956B8.h"
-#include "game/TUnk801958E8.h"
-#include "game/TUnk7F068444.h"
+#include "game/AVibrationManager.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -96,7 +96,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
             it->m_iUnk6C = iOffset + (TINT)m_pMatrices;
         m_pRingEmitter->Unk7F233FCC();
     }
-    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pOwner->m_pUnk318, 0, 2, 2, 0);
+    AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pOwner->m_pUnk318, 0, 2, 2, 0);
 }
 
 void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
@@ -141,7 +141,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
         vSphere.w = m_fTime * m_fRadius;
         TFLOAT fDistance = 0.0f;
         TUINT8 aUnk[0x10];
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F064424(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F064424(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
         if (pHit && pHit->m_pUnk34->IsA(&AEnemy::ms_oClass)) {
             TObject &oObject = *pHit->m_pUnk34;
             static_cast<ANTWorldEntity &>(oObject).Unk7F084650(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);

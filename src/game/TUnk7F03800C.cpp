@@ -1,9 +1,9 @@
 // Unit 0x7F03800C-0x7F038698: TUnk7F03800C.
 #include <new>
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ASpriteMaterial.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/AFreeCamera.h"
 
 // The picture's offsets (1.0 each; their use is unknown).
@@ -56,7 +56,7 @@ void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
         for (TINT iColumn = 0; iColumn < 3; iColumn++) {
             TINT iWidth = TMath::Round(fWidth * (s_aiTUnk7F03800CColumnWidths[iColumn] / fTotalWidth));
             strName.Format("%s_%d.tga", a_szName, iTile + 1);
-            m_apUnk50[iTile] = new TUnk7F2AE338();
+            m_apUnk50[iTile] = new T2GUIPolygon();
             m_apUnk50[iTile]->Unk7F2AE3F0(4);
             m_apUnk50[iTile]->SetAttachment(0, 0);
             ASpriteMaterial *pMaterial =

@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 #include "game/TUnk80195D60.h"
 #include "game/AProjectileDrip.h"
@@ -46,7 +46,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hits oHits;
 
-    if (TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->Unk7F03CE84(100, m_vUnk10.AsVector3(), -1.0f);
 
         TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);

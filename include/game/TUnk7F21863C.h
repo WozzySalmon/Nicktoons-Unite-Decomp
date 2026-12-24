@@ -9,7 +9,7 @@
 // code in game/Unk7F21863C.cpp): the glowing picture of TUnk7F21A4EC with a
 // text next to it. The text is the first key the front-end input map has
 // for a command.
-class TUnk7F2AE940;
+class T2GUITextBox;
 class TUnk7F038DD8;
 class TUnk7F21863C : public TUnk7F21A4EC {
 public:
@@ -30,7 +30,7 @@ public:
     TINT m_iEnabled;             // 0xC0
     TFLOAT m_fTime;              // 0xC4
     TString16 m_strUnkC8;        // 0xC8
-    TUnk7F2AE940 *m_pText;       // 0xD4
+    T2GUITextBox *m_pText;       // 0xD4
     TINT m_iUnkD8;               // 0xD8
 };
 

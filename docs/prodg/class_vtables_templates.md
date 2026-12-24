@@ -84,7 +84,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   non-virtual member added to a header class whose vtable another unit
   emits (an `IsSceneObject()` in `TResource.h`) got an out-of-line copy in
   every unit with a `TResource`-derived vtable and shifted all `.vmtext`
-  code. Static members count too: the unit that emits TUnk7F068444's
+  code. Static members count too: the unit that emits ACollisionObject's
   vtable got a 0x30-byte copy of its in-class `operator new` at its end,
   which the original doesn't have. Declaring it `TSTRIPPED` in the class
   and defining it `inline` after the class drops the copy and still
@@ -222,7 +222,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores the singleton before it writes the vtable pointer (so a plain `ms_pSingleton = this` in the body is the wrong shape).
 
 <!-- archive: L1061-L1061 -->
-- `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
+- `TVector4::Negate3()` for a flipped direction and `T2GUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
 
 <!-- archive: L1062-L1062 -->
 - **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `TUnk7F1F8870`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.

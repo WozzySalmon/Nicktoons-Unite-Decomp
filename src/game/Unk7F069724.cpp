@@ -2,7 +2,7 @@
 #include <new>
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F1808E0Base.h"
 
 // Accepts the collision objects of the characters of one team (fn_7F069724
@@ -17,7 +17,7 @@ public:
     virtual TBOOL Unk2(const TVector4 &a_rcNormal);
     virtual TBOOL Unk3(const TVector4 &a_rcNormal);
     virtual TBOOL Unk4(const TVector4 &a_rcNormal);
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    virtual TBOOL Unk5(ACollisionObject *a_pHit);
     virtual void Unk6(const TPString8 &a_rName);
     virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
     virtual ~TUnk7F069724Filter();
@@ -51,11 +51,11 @@ static inline void *GetCharTeam(TObject &a_rObject)
     return rChar.Unk7F0803B8();
 }
 
-// Takes the collision object (TUnk7F068444) where the base's declaration has
+// Takes the collision object (ACollisionObject) where the base's declaration has
 // the entity: it reads the owner at 0x34.
 TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
 {
-    TObject &rObject = *((TUnk7F068444 *)a_pEntity)->m_pUnk34;
+    TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pUnk34;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (!rEntity.Unk7F084614() || rObject.IsA(&APropPlatform::ms_oClass))
@@ -66,7 +66,7 @@ TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
     return TFALSE;
 }
 
-TBOOL TUnk7F069724Filter::Unk5(TUnk7F068444 *a_pHit)
+TBOOL TUnk7F069724Filter::Unk5(ACollisionObject *a_pHit)
 {
     TObject *pObject;
     if (a_pHit != TNULL && (pObject = a_pHit->m_pUnk34, pObject->IsA(&ANTCharEntity::ms_oClass)) &&

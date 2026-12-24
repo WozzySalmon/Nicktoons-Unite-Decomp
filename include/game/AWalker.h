@@ -16,7 +16,7 @@ class TUnk7F0F5A7C;
 // The walking boss (0xB20 bytes, align 16, TClass parent AEnemyBoss). It
 // owns two shockwaves, a shield, a movement helper, an attack state block
 // and a camera/search effect. Its main vtable is lbl_8006ABF0, the
-// TUnk7F13ED24 base's lbl_8006ABD0 and its TObject vtable lbl_8006B198.
+// ATriggerUtil base's lbl_8006ABD0 and its TObject vtable lbl_8006B198.
 // The code is in src/game/AWalker.cpp (was game/Unk7F0F25A8.cpp).
 class AWalker : public AEnemyBoss {
     TDECLARE_CLASS();

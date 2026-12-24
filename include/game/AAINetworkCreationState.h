@@ -2,13 +2,13 @@
 #define GAME_AAINETWORKCREATIONSTATE_H
 
 #include "game/AGameState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F21A4EC.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TString16.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F2AE940;
+class T2GUITextBox;
 class AFreeCamera;
 class AAINode;
 class AAILink;
@@ -35,7 +35,7 @@ public:
     void SetVisible(TBOOL a_bVisible);
     void SetCallback(t_Callback a_pfnCallback, void *a_pUserData) TSTRIPPED;
 
-    TUnk7F2AE940 *m_pText;      // 0xB4
+    T2GUITextBox *m_pText;      // 0xB4
     t_Callback m_pfnCallback;   // 0xB8
     void *m_pUserData;          // 0xBC
     void *m_pFont;              // 0xC0

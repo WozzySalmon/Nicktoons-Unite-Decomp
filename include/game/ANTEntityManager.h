@@ -13,7 +13,7 @@
 
 #include "game/ANTWorldEntity.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // ANTEntityManager's TObject sits at 0x18 in ANTWorldEntity; a static_cast
 // performs that subtraction without a hand-written byte-offset cast.

@@ -24,7 +24,7 @@ class AMotorComponent;
 class APlayerBehaviour;
 class ASSeq;
 class TUnk7F0882E4;
-class TUnk7F069E78;
+class AEntityParams;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
@@ -136,7 +136,7 @@ public:
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual TBOOL Unk7F084608() { return TFALSE; } // slot 15
-    virtual void Unk7F084610(class TUnk7F068444 *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
+    virtual void Unk7F084610(class ACollisionObject *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
     virtual TINT Unk7F084614() { return 0; } // slot 17: APropSnapTo's override returns 1
     virtual void Unk7F08461C(TINT a_iUnk) {} // slot 18: AActorCarl passes 1
     // Called by APropSeesaw's slot 34 after it has set up the animation.
@@ -173,7 +173,7 @@ public:
     // damage) and a_pUnk is passed on to its slot 33.
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {} // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34: reads the entity's properties
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34: reads the entity's properties
     virtual void Unk7F084654() {} // slot 35
     virtual TFLOAT Unk7F082CE0(); // slot 36: the float at 0x74 times 1.9
     virtual void Unk7F084658() {} // slot 37
@@ -249,7 +249,7 @@ public:
     // from a derived class whose ANTWorldEntity part isn't at offset 0, the
     // base address is shared with the virtual calls' `this` (AMiniFleabot
     // fn_7F0FB6CC); the members written directly add the full offset.
-    class TUnk7F068444 *GetUnk20() const TSTRIPPED;
+    class ACollisionObject *GetUnk20() const TSTRIPPED;
     TFLOAT GetUnk80() const TSTRIPPED;
 
     // The first component of class T (TNULL if none). Inline: the
@@ -273,7 +273,7 @@ public:
 
     static NameMap ms_oNameMap;
 
-    class TUnk7F068444 *m_pUnk20;  // 0x20
+    class ACollisionObject *m_pUnk20;  // 0x20
     TINT m_iUnk24;                 // 0x24: flags (| 0xA in ACalamitousCollisionEntity)
     T2SList<ANTEntityComponent> m_oComponentList; // 0x28: the components
     // 0x2C: the ASSeqController slot that keeps the entity's state while a
@@ -337,7 +337,7 @@ public:
 
 inline const TVector4 &ANTWorldEntity::GetTranslation() const { return m_vTranslation; }
 inline TINT ANTWorldEntity::GetUnk24() const { return m_iUnk24; }
-inline TUnk7F068444 *ANTWorldEntity::GetUnk20() const { return m_pUnk20; }
+inline ACollisionObject *ANTWorldEntity::GetUnk20() const { return m_pUnk20; }
 inline TFLOAT ANTWorldEntity::GetUnk80() const { return m_fUnk80; }
 
 inline T2SList<ANTWorldEntity>::Node *ANTWorldEntity::GetEntityNode() { return this; }

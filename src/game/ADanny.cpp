@@ -22,7 +22,7 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ADannyBehaviour.h"
 #include "game/APlayerSchedule.h"
 #include "game/TUnk7F074AB4.h"
@@ -865,7 +865,7 @@ void ADanny::Unk7F09B9C8(TINT a_iUnk)
     TVector4 vPos = m_pUnk44C->m_vTranslation;
     TVector4 *pOther = m_pUnk44C->Unk7F084640();
     vPos.y -= pOther->y + pOther->y + Unk7F084640()->y + g_cvCollisionVerticalPushback.m_fValue;
-    if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, Unk7F084640(), m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL) {
+    if (ACollisionManager2::ms_pSingleton->Unk7F062DA0(vPos, Unk7F084640(), m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL) {
         if (m_pUnk44C == TNULL || m_iUnk454 == 0)
             Unk7F0A5E1C();
     }

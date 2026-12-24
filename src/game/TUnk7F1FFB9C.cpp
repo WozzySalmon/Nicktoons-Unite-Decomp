@@ -4,7 +4,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1FFB9C.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 
@@ -156,7 +156,7 @@ void TUnk7F1FFB9C::Unk7F1FFE94()
 
         TFLOAT fDistance = 50.0f;
         TUnk7F063540Hits oHits;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063540(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
+        if (ACollisionManager2::ms_pSingleton->Unk7F063540(vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27) &&
             oHits.Begin() != oHits.End()) {
             vPosition = vPosition + TVector4::VEC_POSY * fDistance;
             Unk7F2002F0(vPosition);

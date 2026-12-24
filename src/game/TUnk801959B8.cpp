@@ -16,9 +16,9 @@
 #include "toshi/TMemory.h"
 #include "game/TUnk7F20E260.h"
 #include "game/TUnk7F038DD8.h"
-#include "game/TUnk7F2AE940.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextBox.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk80195D08.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
@@ -47,23 +47,23 @@ TBOOL TUnk801959B8::OnAttach()
 {
     m_oStyle.m_pFont = (T2GUIFont *)TUnk801956C4::ms_pValue;
 
-    m_pUnk28 = new TUnk7F2AE940();
+    m_pUnk28 = new T2GUITextBox();
     m_pUnk28->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
     m_pUnk28->SetText(m_wszText);
     m_pUnk28->SetFlag(1, TFALSE);
 
-    m_pUnk2C = new TUnk7F2AE940();
+    m_pUnk2C = new T2GUITextBox();
     m_pUnk2C->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
     m_pUnk2C->SetText(m_wszText);
     m_pUnk2C->m_iUnk3C = 0xFF;
     TFLOAT fZero = 0.0f;
     m_pUnk2C->SetFlag(1, TFALSE);
 
-    m_pUnk20 = new TUnk7F2AE5C0();
+    m_pUnk20 = new T2GUIRectangle();
     m_pUnk20->Unk7F2AE640(1.0f, 1.0f);
     m_pUnk20->SetFlag(1, TFALSE);
 
-    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
     m_pUnk24 = new TUnk7F20E260();
     m_pUnk24->Unk7F20E338((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -86,12 +86,12 @@ TBOOL TUnk801959B8::OnAttach()
     m_pUnk2C->RemoveFromParent();
     m_pUnk2C->SetAttachment(3, 3);
     m_pUnk28->RemoveFromParent();
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     m_pUnk28->SetAttachment(3, 3);
     m_pUnk20->RemoveFromParent();
     m_pUnk20->SetAttachment(2, 2);
 
-    m_pUnk1C = new TUnk7F2AE5C0();
+    m_pUnk1C = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
     Unk7F01B0E8(fWidth, fHeight);
     m_pUnk1C->Unk7F2AE640(fWidth, fHeight);
@@ -297,7 +297,7 @@ void TUnk801959B8::Unk7F01B0E8(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fX1, fY1, fX2, fY2;
     m_pUnk28->GetDimensions(fX1, fY1);
-    ((TUnk7F2AE940 *)m_pUnk20)->GetDimensions(fX2, fY2);
+    ((T2GUITextBox *)m_pUnk20)->GetDimensions(fX2, fY2);
     a_rfX = fX1 + fX2 + 4.0f;
     a_rfY = fY2;
 }

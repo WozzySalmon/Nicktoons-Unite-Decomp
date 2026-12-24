@@ -34,7 +34,7 @@ void AFlyingDutchman::Unk7F084654()
     AActorTokenMiniGame::Unk7F084654();
 
     Unk7F082B04(TVector4(1.0f, 1.7f, 1.0f, 1.0f));
-    TUnk7F068444 *pFilter = m_pUnk20;
+    ACollisionObject *pFilter = m_pUnk20;
     pFilter->m_vUnk20 = *Unk7F084640();
     Unk7F0827A0();
 }
@@ -76,7 +76,7 @@ void AFlyingDutchman::Unk7F084724(TVector4 &a_rOut)
 void AFlyingDutchman::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TString8 oName("L6_CS2", 0);
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(oName, 1));
+    AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(oName, 1));
 }
 
 TFLOAT AFlyingDutchman::UnkStripped() { return -1.0f; }

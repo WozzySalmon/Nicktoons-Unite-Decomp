@@ -15,7 +15,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
@@ -76,7 +76,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
             {
                 TFLOAT fDistance = 3.0f;
                 TUnk7F063540Hits oHits;
-                TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
                     if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
@@ -100,7 +100,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
             if (bClear == TTRUE) {
                 TFLOAT fDistance = 3.0f;
                 TUnk7F063540Hits oHits;
-                TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
                 if (pHit != TNULL) {
                     TUnk7F063540HitsIterator oCur = oHits.Begin();

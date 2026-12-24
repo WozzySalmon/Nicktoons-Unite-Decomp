@@ -29,9 +29,9 @@ public:
 };
 
 // The section's collision list. Its destructor releases the list with mode 2.
-class TUnk7F0468D0 : public TUnk7F067DE0 {
+class TUnk7F0468D0 : public ACollisionModelInstance {
 public:
-    TUnk7F0468D0() : TUnk7F067DE0() {}
+    TUnk7F0468D0() : ACollisionModelInstance() {}
     ~TUnk7F0468D0() { Unk7F067DFC(2); }
 };
 
@@ -52,10 +52,10 @@ public:
     TUnk7F2A7E70 m_oUnkC;              // 0xC
     TCHAR m_sName28D0[0xF];              // 0x28D0
     TUINT8 m_uiFlags28DF;              // 0x28DF
-    TUnk7F067434 *m_pCollisionSet28E0; // 0x28E0
+    ACollisionModelSet *m_pCollisionSet28E0; // 0x28E0
     TUnk7F0468D0 m_oList28E4;    // 0x28E4
     TUINT8 m_aUnk28F4[0xC];            // 0x28F4
-    TUnk7F068444 m_oFilter2900;        // 0x2900
+    ACollisionObject m_oFilter2900;        // 0x2900
     TUINT8 m_aUnk2944[0xC];            // 0x2944
     T2GenericSList::Node *m_pNode2950; // 0x2950
     TUINT8 m_aUnk2954[0xC];            // 0x2954

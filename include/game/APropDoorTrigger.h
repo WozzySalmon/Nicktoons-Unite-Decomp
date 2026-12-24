@@ -17,7 +17,7 @@ public:
     virtual ~APropDoorTrigger();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     TFLOAT m_fUnk1A0;     // 0x1A0, the property "Delay"

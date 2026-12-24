@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20DA24: the base of the animated front-end elements ----
 
@@ -91,17 +91,17 @@ TUnk80195DE0::TUnk80195DE0()
     m_aiUnk30[3] = 0;
     m_aiUnk30[2] = 0;
 
-    TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk24 = new TUnkGUIElement();
+    m_pUnk24 = new T2GUIElement();
     m_pUnk24->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk13C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk140);
     m_pUnk24->SetAttachment(6, 6);
     m_pUnk24->m_uiUnk44 = 1;
     pRoot->AddChildTail(m_pUnk24);
 
-    m_pUnk28 = new TUnkGUIElement();
+    m_pUnk28 = new T2GUIElement();
     m_pUnk28->SetDimensions(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk21C, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk220);
     m_pUnk28->SetAttachment(2, 2);
     m_pUnk28->m_uiUnk44 = 1;
@@ -162,31 +162,31 @@ void TUnk80195DE0::Unk7F208C7C()
     m_oUnk14.Add(2, TUnk80195DE0Names("Bob", "BobBad"));
 }
 
-TUnk7F2AECAC *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
 {
     TUnk80195DE0Icons::Iterator itEnd = m_oUnk04.End();
     TUnk80195DE0Icons::Iterator it = m_oUnk04.FindKey(a_iKey);
-    TUnk7F2AECAC *pSection = TNULL;
+    T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value);
     return pSection;
 }
 
-TUnk7F2AECAC *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
 {
     TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
-    TUnk7F2AECAC *pSection = TNULL;
+    T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName);
     return pSection;
 }
 
-TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
 {
     TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
-    TUnk7F2AECAC *pSection = TNULL;
+    T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName2);
     return pSection;
@@ -196,7 +196,7 @@ TUnk7F2AECAC *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
 
 // The colour's parts, 0 to 1 (each divided by the int 255, converted at run
 // time).
-void TUnkGUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
+void T2GUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
 {
     TUINT32 uiColour = m_iUnk3C;
     TINT iMax = 0xFF;
@@ -206,21 +206,21 @@ void TUnkGUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLO
     *a_pfA = (TFLOAT)(TINT)(uiColour & 0xFF) / (TFLOAT)iMax;
 }
 
-void TUnkGUIElement::SetAlpha(TFLOAT a_fAlpha)
+void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
     m_iUnk3C = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
 }
 
-TFLOAT TUnkGUIElement::GetAlpha()
+TFLOAT T2GUIElement::GetAlpha()
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
     return fA;
 }
 
-void TUnkGUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
+void T2GUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
@@ -407,7 +407,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
 // TTRUE while a fly-through plays (the pushed state, else the current one).
 TBOOL TUnk80195DE0::Unk7F20A7EC()
 {
-    TUnk7F0115C4 *pStates = TUnk7F0115C4::ms_pSingleton;
+    AGameStateController *pStates = AGameStateController::ms_pSingleton;
     if (pStates->m_pCurrentState) {
         if (pStates->m_pCurrentState->IsA(&g_oFlyThroughStateClass) == TTRUE)
             return TTRUE;

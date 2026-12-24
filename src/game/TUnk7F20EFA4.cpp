@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20EFA4: the front-end menu ----
 
@@ -75,7 +75,7 @@ static inline void GetComponents(TUINT32 a_uiColour, TINT &a_riR, TINT &a_riG, T
     a_riA = a_uiColour & 0xFF;
 }
 
-TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, TUnkGUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
+TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
     : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk20(a_fUnk6), m_fUnk24(0.9f), m_fUnk28(1.0f),
@@ -95,13 +95,13 @@ TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, TUnkGUIElement *a_pParent, TINT a_i
                                 1, 0, (const TCHAR **)lbl_800A5004);
     m_pUnk38->Unk7F21B3FC();
     m_pUnk38->m_fUnkA8 = 0.2f;
-    m_pUnk2C = new TUnk7F2AE940();
+    m_pUnk2C = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk2C, TUnk801956C0::ms_pUnk801956CC, 0.0f);
-    m_pUnk30 = new TUnk7F2AE940();
+    m_pUnk30 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk30, TUnk801956C0::ms_pSingleton, 0.0f);
-    m_pUnk34 = new TUnk7F2AE5C0();
-    m_pUnk58 = new TUnk7F2AE5C0();
-    m_pUnk54 = new TUnk7F2AE940();
+    m_pUnk34 = new T2GUIRectangle();
+    m_pUnk58 = new T2GUIRectangle();
+    m_pUnk54 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk54, TUnk801956C0::ms_pSingleton, 0.0f);
     a_pParent->AddChildTail(m_pUnkC);
     a_pParent->AddChildTail(m_pUnk38);
@@ -446,11 +446,11 @@ void TUnk7F20EFA4::Unk7F2102EC(const TWCHAR *a_wszText)
 {
     m_oUnk3C = a_wszText;
     const TWCHAR *wszString = m_oUnk3C.GetString(0);
-    TUnk7F2AE940 *pText = m_pUnk2C;
+    T2GUITextBox *pText = m_pUnk2C;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f);
-    TUnk7F2AE940 *pText2 = m_pUnk2C;
+    T2GUITextBox *pText2 = m_pUnk2C;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
     m_pUnk2C->m_iUnk30 = m_pUnk2C->m_iUnk2C = 4;
@@ -481,11 +481,11 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
 {
     m_oUnk5C = a_wszText;
     const TWCHAR *wszString = m_oUnk5C.GetString(0);
-    TUnk7F2AE940 *pText = m_pUnk54;
+    T2GUITextBox *pText = m_pUnk54;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
     TFLOAT fTextWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
-    TUnk7F2AE940 *pText2 = m_pUnk54;
+    T2GUITextBox *pText2 = m_pUnk54;
     pText2->m_fUnk34 = fTextWidth;
     pText2->m_iUnk5C = 1;
     m_pUnk54->m_iUnk30 = m_pUnk54->m_iUnk2C = 4;
@@ -495,7 +495,7 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_pUnk58->Unk7F2AE640(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk44);
     m_pUnk58->AddChildTail(m_pUnk54);
     m_pUnk58->m_iUnk3C = 0;
-    TUnk7F2AE5C0 *pPicture = m_pUnk58;
+    T2GUIRectangle *pPicture = m_pUnk58;
     pPicture->m_iUnk2C = 7;
     pPicture->m_iUnk30 = 1;
     m_pUnk58->m_uiFlags |= 1;
@@ -515,11 +515,11 @@ void TUnk7F20EFA4::Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLO
 {
     m_oUnk48 = a_wszText;
     const TWCHAR *wszString = m_oUnk48.GetString(0);
-    TUnk7F2AE940 *pText = m_pUnk30;
+    T2GUITextBox *pText = m_pUnk30;
     pText->m_pUnk4C = (void *)wszString;
     pText->m_iUnk5C = 1;
     TFLOAT fTextWidth = TUnk801956C0::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
-    TUnk7F2AE940 *pText2 = m_pUnk30;
+    T2GUITextBox *pText2 = m_pUnk30;
     pText2->m_fUnk34 = fTextWidth;
     pText2->m_iUnk5C = 1;
     m_pUnk30->m_iUnk30 = m_pUnk30->m_iUnk2C = 4;

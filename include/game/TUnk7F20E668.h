@@ -18,11 +18,11 @@ public:
     void Unk7F20EF38(TINT a_iOn);
 
     TUnk7F20E4B0 *m_pUnkB4;    // 0xB4
-    TUnk7F2AE5C0 *m_pUnkB8;    // 0xB8
+    T2GUIRectangle *m_pUnkB8;    // 0xB8
     TUnk7F20E4B0 *m_pUnkBC;    // 0xBC
-    TUnk7F2AE5C0 *m_pUnkC0;    // 0xC0
+    T2GUIRectangle *m_pUnkC0;    // 0xC0
     TUnk7F20E260 *m_pUnkC4;    // 0xC4
-    TUnk7F2AE5C0 *m_pUnkC8;    // 0xC8
+    T2GUIRectangle *m_pUnkC8;    // 0xC8
     TUnk7F20E668Counter m_oCounter; // 0xCC
 };
 

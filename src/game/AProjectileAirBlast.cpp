@@ -10,7 +10,7 @@
 #include "toshi/TString8.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/AProjectileAirBlast.h"
 
@@ -167,7 +167,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vPos = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     vPos.w = fRadius;
 
-    TUnk7F068444 *pEntity = TUnk801958E8::ms_pSingleton->Unk7F064424(
+    ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->Unk7F064424(
         &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {

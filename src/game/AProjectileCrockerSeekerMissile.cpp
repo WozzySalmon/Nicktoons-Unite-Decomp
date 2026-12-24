@@ -7,7 +7,7 @@
 #include "game/AProjectileCrockerSeekerMissile.h"
 #include "game/ACalamitous.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 #include "game/TUnk7F16DD94.h"
 
@@ -95,7 +95,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     if (lbl_801984F0 < fDistance) {
         TUnk7F063540Hits oHits;
 
-        TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
             TNULL, 0, iMask, lbl_80198068);
         if (pRayHit) {

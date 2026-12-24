@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20B2E8: a character's HUD icon ----
 
@@ -71,8 +71,8 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkD0 = TNULL;
     m_uiUnkD4 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
-    TUnk7F2AECAC *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
+    T2GUITextureSection *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
     TFLOAT fW = pSection->GetWidth();
     TFLOAT fH = pSection->GetHeight();
 
@@ -84,7 +84,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkBC->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkD8;
 
-    m_pUnkC0 = new TUnk7F2AE5C0();
+    m_pUnkC0 = new T2GUIRectangle();
     m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk150, fH);
     m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
@@ -107,7 +107,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkC4->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkC4->m_fUnk80 = pBlock->m_fUnkD8;
 
-    TUnk7F2AECAC *pBar = T2GUITextureSectionManager::GetTextureSection("BarBack");
+    T2GUITextureSection *pBar = T2GUITextureSectionManager::GetTextureSection("BarBack");
     fW = pBar->GetWidth();
     fH = pBar->GetHeight();
     m_pUnkC8 = new TUnk7F20E260();
@@ -119,14 +119,14 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkC8->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkC8->m_fUnk80 = pBlock->m_fUnkD8;
 
-    m_pUnkCC = new TUnk7F2AE5C0();
+    m_pUnkCC = new T2GUIRectangle();
     m_pUnkCC->Unk7F2AE640(fW * pBlock->m_fUnk154, fH);
     m_pUnkCC->SetAttachment(5, 5);
     m_pUnkCC->m_iUnk3C = 0;
     m_pUnkCC->Show();
     m_pUnkCC->AddChildTail(m_pUnkC8);
 
-    TUnk7F2AECAC *pCircle = T2GUITextureSectionManager::GetTextureSection("CircleBlob");
+    T2GUITextureSection *pCircle = T2GUITextureSectionManager::GetTextureSection("CircleBlob");
     fW = pCircle->GetWidth();
     fH = pCircle->GetHeight();
     m_pUnkD0 = new TUnk7F20E260();

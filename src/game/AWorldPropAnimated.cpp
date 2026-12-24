@@ -10,8 +10,8 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AApplication.h"
 #include "game/TUnk7F022F6C.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk7F069E78.h"
+#include "game/ACollisionObject.h"
+#include "game/AEntityParams.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk8019599C.h"
@@ -52,10 +52,10 @@ AWorldPropAnimated::~AWorldPropAnimated()
     }
 }
 
-void AWorldPropAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AWorldPropAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntityAnimated::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
 
     TVector4 oVec;
     if (a_pProperties->Unk7F069D88(oVec, "AABBDimensions")) {
@@ -64,10 +64,10 @@ void AWorldPropAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     }
 
     if (m_pUnk20 == TNULL) {
-        m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
-        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+        m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
-            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            ACollisionModelInstance *pList = new ACollisionModelInstance();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
@@ -114,10 +114,10 @@ void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVecto
     Unk7F0827A0();
 
     if (m_pUnk20 == TNULL) {
-        m_pUnk20 = new TUnk7F068444(this, lbl_80197CF8);
-        TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+        m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (pSet) {
-            TUnk7F067DE0 *pList = new TUnk7F067DE0();
+            ACollisionModelInstance *pList = new ACollisionModelInstance();
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {

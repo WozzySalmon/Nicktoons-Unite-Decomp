@@ -26,7 +26,7 @@ public:
 class ASysMaterial;
 class TUnk7F05A510;
 
-// The sky (0x1B0 bytes) the render manager (TUnk7F055728) owns at 0x4C; its
+// The sky (0x1B0 bytes) the render manager (ARenderer) owns at 0x4C; its
 // four texture names are "data/sky/skysunny.ppm", "skylrain.ppm",
 // "skyhrain.ppm" and "skyheat.ppm". vtable at 0x1A8. The constructor is
 // fn_7F057970 and the destructor fn_7F057C4C (game/Unk7F055728.cpp); the

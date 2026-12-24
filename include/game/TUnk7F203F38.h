@@ -29,8 +29,8 @@ public:
     TUnk7F20E260 *m_pUnkB8;      // 0xB8
     TUnk7F20E260 *m_pUnkBC;      // 0xBC
     TUINT32 m_uiUnkC0;           // 0xC0
-    TUnk7F2AE5C0 *m_pUnkC4;      // 0xC4
-    TUnk7F2AE5C0 *m_pUnkC8;      // 0xC8
+    T2GUIRectangle *m_pUnkC4;      // 0xC4
+    T2GUIRectangle *m_pUnkC8;      // 0xC8
 };
 
 #endif

@@ -9,7 +9,7 @@
 #include "game/TUnk7F1D4124.h"
 #include "game/TUnk7F1D3A94.h"
 #include "game/TUnk7F1E20F8.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "game/ARandom.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956D8.h"
@@ -33,7 +33,7 @@ inline void Unk7F1D5004(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
     *a_pfY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(-1.0f, 1.0f);
 }
 
-class TUnk7F1D4F50 : public TUnk7F2AE940 {
+class TUnk7F1D4F50 : public T2GUITextBox {
 public:
     TUnk7F1D4F50() {}
     virtual void Render() { Unk7F2AEAB8((void *)Unk7F1D5004); }
@@ -61,7 +61,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_iUnk78 = 13;
     m_iUnk7C = 0;
 
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     // The margin comes from the screen height before scaling (0.05f is the
@@ -105,7 +105,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TFLOAT fListY = m_apUnk50[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
     m_apUnk50[3]->m_pUnk78->GetDimensions(fWidth, fHeight);
 
-    m_pUnk74 = new TUnkGUIElement();
+    m_pUnk74 = new T2GUIElement();
     m_pUnk74->SetDimensions(fWidth * 1.9f, 48.0f);
     m_pUnk74->SetAttachment(4, 4);
     TFLOAT fGap = 10.0f;
@@ -209,7 +209,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
         m_pUnk4C->Unk7F1D6B78(0);
     } else {
         m_apUnk60[1]->SetFlag(1, bAnySelected);
-        TUnkGUIElement::Tick(a_fDeltaTime);
+        T2GUIElement::Tick(a_fDeltaTime);
     }
 }
 

@@ -50,8 +50,8 @@ public:
     }
 };
 
-class TUnk7F2AECAC;
-TUnk7F2AECAC *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
+class T2GUITextureSection;
+T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 // The object in lbl_80195D08 (0x1C bytes): the table of the ten items
 // (the names "GhostRat", "zombie", ... that fn_7F1C305C adds) and the
@@ -67,7 +67,7 @@ public:
     TINT Unk7F1C5084();
     void Unk7F1C50C4();
     // The icon of the current item, and its colour.
-    TUnk7F2AECAC *Unk7F1C5104();
+    T2GUITextureSection *Unk7F1C5104();
     TINT Unk7F1C5268();
 
     typedef TUnk80195D08Table::Iterator Iterator;

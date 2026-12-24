@@ -14,7 +14,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`!(a <= b)` and `!(a >= b)` give `cror un,eq,lt` / `cror un,eq,gt` and `bso`**; `a > b` and `a < b` give a plain `ble`/`bge`. A min/max loop whose results are unused still compiles in the original.
 
 <!-- archive: L833-L833 -->
-- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`TUnk7F2AE940::Unk7F2AEAB8`).
+- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`T2GUITextBox::Unk7F2AEAB8`).
 
 <!-- archive: L834-L834 -->
 - **Inline helpers with reference parameters change the scheduling:** the same arithmetic written inline (`vec.x *= -0.5f`) loads the source vector after the stores to the local one; through `static inline void F(TVector2 &dst, const TVector2 &src)` the compiler can't tell the two apart, and the loads stay before the stores (the picture's `Render`).

@@ -63,10 +63,10 @@ void AWeaponUpgradeInfoState::OnInsertion()
     AGameState::OnInsertion();
 
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk5C = new TUnk7F2AE940();
+    m_pUnk5C = new T2GUITextBox();
     TINT iIndex = m_iUnk2C4;
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
@@ -90,15 +90,15 @@ void AWeaponUpgradeInfoState::OnInsertion()
 
     TFLOAT fWidth2, fHeight2;
     m_pUnk5C->GetDimensions(fWidth2, fHeight2);
-    m_pUnk60 = new TUnk7F2AE5C0();
+    m_pUnk60 = new T2GUIRectangle();
     Unk7F2AE640(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
     m_pUnk60->SetAttachment(4, 4);
     m_pUnk60->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pUnk60->m_uiFlags |= 1;
 
     m_pUnk68 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
-    TUnk7F2AECAC *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
-    m_pUnk64 = new TUnk7F2AE5C0();
+    T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
+    m_pUnk64 = new T2GUIRectangle();
     Unk7F2AE640(m_pUnk64, 48.0f, 48.0f);
     m_pUnk64->SetAttachment(1, 1);
     Unk7F2AE710(m_pUnk64, pSection);

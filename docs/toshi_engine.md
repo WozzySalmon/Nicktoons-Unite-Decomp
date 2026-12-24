@@ -354,3 +354,21 @@ The sets are passed by reference (`PropertySet *&`).
   after the count.
 - **`TPString8(TNULL)`** isn't the same as `TPString8()`: it goes through `TRef`'s
   pointer constructor, whose null test ends CSE's path (LexerT's tokens).
+
+## Class names taken from Volcano Island, OpenToshi and OpenBarnyard
+
+These classes had address names. Each is the same class as the one that has the
+name there: the same members at the same offsets and the same functions in the
+same order, most of them the same code (proof per class in Volcano Island's
+`docs/toshi_engine.md`).
+
+| Class | Was |
+|---|---|
+| `AGameStateController`, `ARenderer`, `AVibrationManager`, `AEntityParams` | `TUnk7F0115C4`, `TUnk7F055728`, `TUnk801956B8`, `TUnk7F069E78` |
+| `ATriggerUtil`, `ATriggerUtilNode`, `AAIJumpTrajectory`, `AAIScheduleManager` | `TUnk7F13ED24`, `TUnk7F13F218Node`, `TUnk7F1ACC00`, `TUnk7F1C2810` |
+| `ACollisionManager2`, `ACollisionObject`, `ACollisionModel`, `ACollisionModelSet`, `ACollisionModelInstance` | `TUnk801958E8`, `TUnk7F068444`, `TUnk7F064C68`, `TUnk7F067434`, `TUnk7F067DE0` |
+| `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `T2GUIRenderer`, `T2GUITextureSection`, `A2GUIRenderer` | `TUnkGUIElement`, `TUnkGUIElementNode`, `TUnk7F2AE338`, `TUnk7F2AE5C0`, `TUnk7F2AE940`, `TUnk7F2AE894`, `TUnk7F2AECAC`, `TUnk7F038FFC` |
+| `TVibrator` | `TUnk7F2ABEBCEntry` |
+
+Similar only in role, so they keep their address: `TUnk7F02132C` (the model
+factory there) and `TUnk7F062758` (the entity factory).

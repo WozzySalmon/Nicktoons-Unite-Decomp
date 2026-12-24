@@ -137,7 +137,7 @@ void APropGoddard::Unk7F130000(TINT a_iState)
         break;
     case 4:
         m_fTimer18C = 0.1f;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
+        AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
         break;
     case 6:
         m_pAnimD0->PlayAnimation(m_apAnimation170[5]->m_oName);

@@ -31,7 +31,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
 #include "game/TUnk7F02FA7C.h"
@@ -42,7 +42,7 @@ TUnk7F1CE810::TUnk7F1CE810(AInGameMainMenuState *a_pState)
     : TUnk7F1CEA3C(a_pState)
 {
     m_pUnk138 = TNULL;
-    m_pUnk138 = new TUnk7F2AE5C0();
+    m_pUnk138 = new T2GUIRectangle();
     m_pUnk138->SetAttachment(0, 6);
     m_pUnk138->m_uiFlags &= ~1;
     m_pUnk12C->AddChildTail(m_pUnk138);
@@ -62,7 +62,7 @@ void TUnk7F1CE810::Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter)
 {
     Unk7F1CEDF4(a_wszText);
     if (a_iCharacter) {
-        TUnk7F2AECAC *pSection = ASSeqState::Unk7F23E918(a_iCharacter);
+        T2GUITextureSection *pSection = ASSeqState::Unk7F23E918(a_iCharacter);
         m_pUnk138->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
         // The material is read first; each corner's UV pair is copied
         // through TVector2's array constructor (a load and a store per float).

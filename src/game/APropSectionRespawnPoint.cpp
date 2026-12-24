@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/APropSectionRespawnPoint.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195D14.h"
 #include "game/APlayerEntity.h"
 
@@ -30,7 +30,7 @@ void APropSectionRespawnPoint::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
     }
 }
 
-void APropSectionRespawnPoint::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSectionRespawnPoint::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069EB8(m_vecUnk110, "RespawnPoint");

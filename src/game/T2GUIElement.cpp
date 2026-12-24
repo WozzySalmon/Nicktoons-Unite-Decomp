@@ -1,8 +1,8 @@
-// Unit 0x7F2AC190-0x7F2AD0B0: TUnkGUIElementNode and TUnkGUIElement, the GUI
-// element tree (include/game/TUnkGUIElement.h).
+// Unit 0x7F2AC190-0x7F2AD0B0: T2GUIElementNode and T2GUIElement, the GUI
+// element tree (include/game/T2GUIElement.h).
 #include <new>
 #include "game/TUnk7F02FA7C.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2GUITransform.h"
 #include "toshi/TVector2.h"
 #include "toshi/TMemory.h"
@@ -11,20 +11,20 @@
 #include "toshi/TUnk7F26245C.h"
 #include <string.h>
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F2AE894.h"
+#include "game/T2GUIRenderer.h"
 
-TUnkGUIElementNode::TUnkGUIElementNode()
+T2GUIElementNode::T2GUIElementNode()
 {
     m_pNext = this;
     m_pPrev = this;
 }
 
-TUnkGUIElementNode::~TUnkGUIElementNode()
+T2GUIElementNode::~T2GUIElementNode()
 {
     Unlink();
 }
 
-void TUnkGUIElementNode::LinkBefore(TUnkGUIElementNode &a_rNode)
+void T2GUIElementNode::LinkBefore(T2GUIElementNode &a_rNode)
 {
     m_pNext = a_rNode.m_pNext;
     m_pPrev = &a_rNode;
@@ -32,7 +32,7 @@ void TUnkGUIElementNode::LinkBefore(TUnkGUIElementNode &a_rNode)
     m_pPrev->m_pNext = this;
 }
 
-void TUnkGUIElementNode::LinkAfter(TUnkGUIElementNode &a_rNode)
+void T2GUIElementNode::LinkAfter(T2GUIElementNode &a_rNode)
 {
     m_pNext = &a_rNode;
     m_pPrev = a_rNode.m_pPrev;
@@ -40,7 +40,7 @@ void TUnkGUIElementNode::LinkAfter(TUnkGUIElementNode &a_rNode)
     m_pPrev->m_pNext = this;
 }
 
-void TUnkGUIElementNode::Unlink()
+void T2GUIElementNode::Unlink()
 {
     m_pNext->m_pPrev = m_pPrev;
     m_pPrev->m_pNext = m_pNext;
@@ -48,9 +48,9 @@ void TUnkGUIElementNode::Unlink()
     m_pPrev = this;
 }
 
-TBOOL (*TUnkGUIElement::ms_pfnIsVisible)(TUnkGUIElement *a_pElement) = TNULL;
+TBOOL (*T2GUIElement::ms_pfnIsVisible)(T2GUIElement *a_pElement) = TNULL;
 
-TUnkGUIElement::TUnkGUIElement() : m_pParent(TNULL)
+T2GUIElement::T2GUIElement() : m_pParent(TNULL)
 {
     m_iUnk2C = 4;
     m_iUnk30 = 4;
@@ -61,59 +61,59 @@ TUnkGUIElement::TUnkGUIElement() : m_pParent(TNULL)
     m_uiUnk44 = -1;
 }
 
-TUnkGUIElement::~TUnkGUIElement()
+T2GUIElement::~T2GUIElement()
 {
 }
 
-void TUnkGUIElement::AddChildHead(TUnkGUIElement *a_pChild)
+void T2GUIElement::AddChildHead(T2GUIElement *a_pChild)
 {
     a_pChild->Unlink();
     a_pChild->m_pParent = this;
     a_pChild->LinkAfter(m_oChildren);
 }
 
-void TUnkGUIElement::AddChildTail(TUnkGUIElement *a_pChild)
+void T2GUIElement::AddChildTail(T2GUIElement *a_pChild)
 {
     a_pChild->Unlink();
     a_pChild->m_pParent = this;
     a_pChild->LinkBefore(m_oChildren);
 }
 
-void TUnkGUIElement::Unk7F2AC398(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2)
+void T2GUIElement::Unk7F2AC398(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
 {
     a_pChild1->LinkBefore(*a_pChild2);
 }
 
-void TUnkGUIElement::Unk7F2AC3C0(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2)
+void T2GUIElement::Unk7F2AC3C0(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
 {
     a_pChild1->LinkAfter(*a_pChild2);
 }
 
-TUnkGUIElement *TUnkGUIElement::GetFirstChild()
+T2GUIElement *T2GUIElement::GetFirstChild()
 {
     if (m_oChildren.m_pPrev == &m_oChildren)
         return TNULL;
-    return (TUnkGUIElement *)m_oChildren.m_pPrev;
+    return (T2GUIElement *)m_oChildren.m_pPrev;
 }
 
-TUnkGUIElement *TUnkGUIElement::GetNextChild(TUnkGUIElement *a_pChild)
+T2GUIElement *T2GUIElement::GetNextChild(T2GUIElement *a_pChild)
 {
     if (a_pChild->m_pPrev == &m_oChildren)
         return TNULL;
-    return (TUnkGUIElement *)a_pChild->m_pPrev;
+    return (T2GUIElement *)a_pChild->m_pPrev;
 }
 
-void TUnkGUIElement::Tick(TFLOAT a_fDeltaTime)
+void T2GUIElement::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnkGUIElement *pChild = GetFirstChild();
+    T2GUIElement *pChild = GetFirstChild();
     while (pChild) {
-        TUnkGUIElement *pNext = GetNextChild(pChild);
+        T2GUIElement *pNext = GetNextChild(pChild);
         pChild->Tick(a_fDeltaTime);
         pChild = pNext;
     }
 }
 
-void TUnkGUIElement::Unk2()
+void T2GUIElement::Unk2()
 {
     TVector2 vecAnchorPos(0.0f, 0.0f);
     TVector2 vecPivotPos(0.0f, 0.0f);
@@ -189,9 +189,9 @@ void TUnkGUIElement::Unk2()
     lbl_80196140->PushTransform(m_oTransform, vecAnchorPos, vecPivotPos);
 }
 
-void TUnkGUIElement::Render()
+void T2GUIElement::Render()
 {
-    TUnkGUIElement *pChild = GetFirstChild();
+    T2GUIElement *pChild = GetFirstChild();
     while (pChild) {
         if (pChild->IsVisible()) {
             pChild->Unk2();
@@ -202,12 +202,12 @@ void TUnkGUIElement::Render()
     }
 }
 
-void TUnkGUIElement::Unk4()
+void T2GUIElement::Unk4()
 {
     lbl_80196140->PopTransform();
 }
 
-void TUnkGUIElement::Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+void T2GUIElement::Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     T2GUITransform *pTransform = &m_oTransform;
     pTransform->SetIdentity();
@@ -216,19 +216,19 @@ void TUnkGUIElement::Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
     pTransform->m_aVectors[2].y = a_fY;
 }
 
-void TUnkGUIElement::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void T2GUIElement::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfWidth = m_fUnk34;
     a_rfHeight = m_fUnk38;
 }
 
-void TUnkGUIElement::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUIElement::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fUnk34 = a_fWidth;
     m_fUnk38 = a_fHeight;
 }
 
-void TUnkGUIElement::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void T2GUIElement::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -236,7 +236,7 @@ void TUnkGUIElement::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY = fHeight * -0.5f;
 }
 
-void TUnkGUIElement::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void T2GUIElement::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fWidth, fHeight;
     GetDimensions(fWidth, fHeight);
@@ -244,7 +244,7 @@ void TUnkGUIElement::GetMaxs(TFLOAT &a_rfX, TFLOAT &a_rfY)
     a_rfY = fHeight * 0.5f;
 }
 
-void TUnkGUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
+void T2GUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
 {
     TVector2 vecAnchorPos(0.0f, 0.0f);
     TVector2 vecPivotPos(0.0f, 0.0f);
@@ -336,14 +336,14 @@ void TUnkGUIElement::Unk7F2ACABC(T2GUITransform &a_rOutTransform)
     T2GUITransform::Multiply(a_rOutTransform, transform1, transform2);
 }
 
-void TUnkGUIElement::Unk7F2ACF88(T2GUITransform &a_rOutTransform)
+void T2GUIElement::Unk7F2ACF88(T2GUITransform &a_rOutTransform)
 {
     T2GUITransform transform;
     Unk7F2ACABC(transform);
     transform.GetInverse(a_rOutTransform);
 }
 
-TBOOL TUnkGUIElement::Unk10(const TFLOAT *a_pfPoint)
+TBOOL T2GUIElement::Unk10(const TFLOAT *a_pfPoint)
 {
     TFLOAT fMinX, fMinY;
     TFLOAT fMaxX, fMaxY;
@@ -358,7 +358,7 @@ TBOOL TUnkGUIElement::Unk10(const TFLOAT *a_pfPoint)
     return a_pfPoint[1] <= fMaxY;
 }
 
-void TUnkGUIElement::SetFocus(TBOOL a_bFocused)
+void T2GUIElement::SetFocus(TBOOL a_bFocused)
 {
     if (a_bFocused == TTRUE)
         m_uiFlags |= 2;
@@ -366,7 +366,7 @@ void TUnkGUIElement::SetFocus(TBOOL a_bFocused)
         m_uiFlags &= ~2;
 }
 
-TFLOAT TUnkGUIElement::UnkStripped()
+TFLOAT T2GUIElement::UnkStripped()
 {
     return 0.5f;
 }

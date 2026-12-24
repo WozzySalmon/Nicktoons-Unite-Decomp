@@ -74,7 +74,7 @@ TPString8Static s_strL8CS2 = "L8_CS2";
 
 TDEFINE_CLASS(APlankton, AEnemyBoss, 0x10000, 16);
 
-extern TUnk7F0115C4 *lbl_80195650 __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+extern AGameStateController *lbl_80195650 __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
 extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
@@ -620,7 +620,7 @@ void APlankton::Unk7F084690()
     m_vUnk3C0 = vForward;
     Unk7F106ED4();
     if (!ASSeqController::ms_pSingleton->Unk7F23AC6C(((const TString8 *)s_strL8CS2.m_oString)->m_pBuffer)->m_bUnk3C)
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
+        AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(*(const TString8 *)s_strL8CS2.m_oString, 1));
 }
 
 // Animation frame events.

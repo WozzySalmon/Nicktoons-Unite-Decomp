@@ -6,7 +6,7 @@
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 class TUnk7F1337D8;
 
 // A portal that opens and closes (0x1A0 bytes, 16-aligned). The "fx_portal"
@@ -24,7 +24,7 @@ public:
     virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 2 of TUnk7F13ED24's table
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table
     virtual void Unk7F084654(); // slot 35
 
     void Unk7F1336C4(TFLOAT a_fScale);

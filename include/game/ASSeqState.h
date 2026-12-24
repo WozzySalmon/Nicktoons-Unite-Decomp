@@ -7,15 +7,15 @@
 #include "game/ANTGameState.h"
 #include "game/TUnk7F21863C.h"
 #include "game/TUnk7F218C84.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/ASSeq.h"
 #include "toshi/TString8.h"
 
 class TPString8;
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 extern TPString8 lbl_80196C1C __asm__("lbl_80196C1C");
-extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
+extern TBOOL (*g_pfnIsVisible)(void *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
 // The scripted-sequence state (0x3AC bytes). Its constructor takes the
 // sequence's name and a flag; the code is in src/game/ASSeqState.cpp (was
@@ -46,7 +46,7 @@ public:
     void Unk7F23E46C(TINT a_iMode);
     // Adds a character's portrait and the chapter title to the letterbox.
     void Unk7F23E474(TINT a_iCharacter, TINT a_iUnk);
-    static TUnk7F2AECAC *Unk7F23E918(TINT a_iCharacter);
+    static T2GUITextureSection *Unk7F23E918(TINT a_iCharacter);
     const TCHAR *Unk7F23EC34(TINT a_iCharacter);
     void Unk7F23EE44(TINT a_iValue);
 
@@ -61,12 +61,12 @@ public:
     TFLOAT m_fUnkCC;                // 0xCC
     TUnk7F218C84 m_oUnkD0;          // 0xD0
     TINT m_iUnk12C;                 // 0x12C: the sequence mode (0 or 1)
-    TUnkGUIElement *m_pUnk130;      // 0x130
-    TUnkGUIElement *m_pUnk134;      // 0x134
+    T2GUIElement *m_pUnk130;      // 0x130
+    T2GUIElement *m_pUnk134;      // 0x134
     TINT m_aiUnk138[4];             // 0x138
     TINT m_aiUnk148[4];             // 0x148
-    TUnk7F2AE5C0 m_aUnk158[4];      // 0x158
-    TUnk7F2AE5C0 m_oUnk318;         // 0x318
+    T2GUIRectangle m_aUnk158[4];      // 0x158
+    T2GUIRectangle m_oUnk318;         // 0x318
     TINT m_iUnk388;                 // 0x388
     TUnk7F21863C *m_pUnk38C;        // 0x38C
     TINT m_iUnk390;                 // 0x390

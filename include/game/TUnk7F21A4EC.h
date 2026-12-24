@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F21A4EC_H
 #define GAME_TUNK7F21A4EC_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Array.h"
 
 // A picture GUI element (0xB4 bytes: new fn_7F21A4EC). A glow made of two
 // pictures (0x90 and 0x94) and eight icons (0x50), with a child element
 // (0x9C) that holds the position. The code is in game/Unk7F21863C.cpp.
-class TUnk7F2AE338;
-class TUnk7F2AECAC;
+class T2GUIPolygon;
+class T2GUITextureSection;
 
 // The look of a TUnk7F21A4EC (its constructor's a_ppNames): the texture
 // section names of the frame's four edges and four corners, the cells of
@@ -23,7 +23,7 @@ struct TUnk7F21A4ECStyle {
     TFLOAT m_fBorder;             // 0x48
 };
 
-class TUnk7F21A4EC : public TUnkGUIElement {
+class TUnk7F21A4EC : public T2GUIElement {
 public:
     TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                  const TCHAR **a_ppNames) __asm__("fn_7F21A4EC");
@@ -49,12 +49,12 @@ public:
     void SetShown(TINT a_iShown);
 
     TUINT8 m_aUnk4C[0x4];
-    T2Array<TUnk7F2AE338 *, 8> m_apIcon;  // 0x50
-    T2Array<TUnk7F2AECAC *, 8> m_apEntry; // 0x70
-    TUnk7F2AE338 *m_pUnk90;      // 0x90: the glow
-    TUnk7F2AE338 *m_pUnk94;      // 0x94
+    T2Array<T2GUIPolygon *, 8> m_apIcon;  // 0x50
+    T2Array<T2GUITextureSection *, 8> m_apEntry; // 0x70
+    T2GUIPolygon *m_pUnk90;      // 0x90: the glow
+    T2GUIPolygon *m_pUnk94;      // 0x94
     TINT m_iUnk98;               // 0x98
-    TUnkGUIElement *m_pUnk9C; // 0x9C: this picture's children
+    T2GUIElement *m_pUnk9C; // 0x9C: this picture's children
     TINT m_iUnkA0;
     // The callers pass the style as its name table (lbl_800A5004).
     const TUnk7F21A4ECStyle *GetStyle() const TSTRIPPED;

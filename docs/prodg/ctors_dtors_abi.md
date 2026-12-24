@@ -229,10 +229,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L955-L959 -->
 - **A member object of a class with a renamed destructor:** `fn_7F2AE610` is
-  the destructor of the picture `TUnk7F2AE5C0`. Calling it by hand in a derived
+  the destructor of the picture `T2GUIRectangle`. Calling it by hand in a derived
   class's destructor adds a second call for the member; renaming the symbol
-  to `_._12TUnk7F2AE5C0` and declaring `virtual ~TUnk7F2AE5C0();` makes the
-  compiler emit the one call (`bl _._12TUnk7F2AE5C0` with r4 = 2).
+  to `_._14T2GUIRectangle` and declaring `virtual ~T2GUIRectangle();` makes the
+  compiler emit the one call (`bl _._14T2GUIRectangle` with r4 = 2).
 
 <!-- archive: L960-L966 -->
 - **Drafts show the automatic destructor calls; don't write them:** an m2c

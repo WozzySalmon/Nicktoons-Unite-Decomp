@@ -1,10 +1,10 @@
 #ifndef GAME_TUNK7F211480_H
 #define GAME_TUNK7F211480_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TColor.h"
 
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 
 
 // What fn_7F211560 builds a picture entry from (0x14 bytes). The default
@@ -48,7 +48,7 @@ public:
 
     void Unk7F211560(const TUnk7F211560Record *a_pRecord);
 
-    TUnk7F2AE5C0 *m_pPicture; // 0x58
+    T2GUIRectangle *m_pPicture; // 0x58
     TINT m_iUnk5C;            // 0x5C
     TFLOAT m_fUnk60;          // 0x60
 };

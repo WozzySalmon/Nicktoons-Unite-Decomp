@@ -12,10 +12,10 @@
 #include "game/ATimer.h"
 #include "game/ATriggerCounter.h"
 #include "game/APickup2.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F053798.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/ATriggerUtil.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195AE0.h"
 #include "game/TUnk80195C50.h"
@@ -148,7 +148,7 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
     {
         TPString8 strUnk;
         for (TINT i = 0; i < pTable->m_iCount;) {
-            TUnk7F069E78 &rEntry = pTable->m_pEntries[i];
+            AEntityParams &rEntry = pTable->m_pEntries[i];
             // DEADLOCAL: 32 bytes of the original's frame that no instruction
             // touches; the function matches only with an unused local here.
             // Its type and name are guesses.
@@ -251,7 +251,7 @@ void ANTEntityManager::Unk7F0811DC()
             it->IsA(&AEnemyTrigger::ms_oClass) == TTRUE ||
             it->IsA(&ATimer::ms_oClass) == TTRUE ||
             it->IsA(&ATriggerCounter::ms_oClass) == TTRUE) {
-            TUnk7F13ED24 *pList;
+            ATriggerUtil *pList;
             if (it->IsA(&AWorldPropStatic::ms_oClass) == TTRUE)
                 pList = static_cast<AWorldPropStatic *>((ANTWorldEntity *)it);
             else if (it->IsA(&AWorldPropAnimated::ms_oClass) == TTRUE)

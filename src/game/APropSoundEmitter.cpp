@@ -4,7 +4,7 @@
 #include <new>
 #include "game/APropSoundEmitter.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(APropSoundEmitter, ANTWorldEntity, 0x10000, 16);
 
@@ -28,7 +28,7 @@ APropSoundEmitter::~APropSoundEmitter()
 {
 }
 
-void APropSoundEmitter::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSoundEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TINT iSoundEffect;
 

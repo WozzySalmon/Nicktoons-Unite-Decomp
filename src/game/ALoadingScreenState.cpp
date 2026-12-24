@@ -53,7 +53,7 @@ void ALoadingScreenState::OnInsertion()
     AGameState::OnInsertion();
 
     TINT iZero = 0;
-    TUnkGUIElement *pRoot;
+    T2GUIElement *pRoot;
     TFLOAT fHeight, fWidth;
     TINT iGroup;
     TINT iSeven;
@@ -69,7 +69,7 @@ void ALoadingScreenState::OnInsertion()
     TUnk7F03800C *pPicture = m_pPictureB4;
     if (pPicture) {
         pPicture->Unk7F2AC218();
-        pPicture->m_pParent = (TUnkGUIElement *)iZero;
+        pPicture->m_pParent = (T2GUIElement *)iZero;
         delete m_pPictureB4;
     }
 
@@ -122,24 +122,24 @@ void ALoadingScreenState::OnInsertion()
     Unk7F2AEFB4();
 
     // The icons and texts go under the GUI system's root element.
-    TUnkGUIElement *pParent = AGUISystem::ms_pSingleton->m_pRootElement;
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(pGroup[0]);
+    T2GUIElement *pParent = AGUISystem::ms_pSingleton->m_pRootElement;
+    T2GUITextureSection *pEntry = Unk7F2AECAC(pGroup[0]);
     m_pEntryCC = pEntry;
     const TFLOAT fOne = 1.0f;
-    m_pIconB8 = new TUnk7F2AE5C0();
+    m_pIconB8 = new T2GUIRectangle();
     m_pIconB8->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconB8, pEntry);
     m_pIconB8->m_iUnk30 = m_pIconB8->m_iUnk2C = (iSeven = 7);
 
     pEntry = Unk7F2AECAC(pGroup[1]);
     m_pEntryC8 = pEntry;
-    m_pIconBC = new TUnk7F2AE5C0();
+    m_pIconBC = new T2GUIRectangle();
     m_pIconBC->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconBC, pEntry);
     m_pIconBC->m_iUnk30 = m_pIconBC->m_iUnk2C = iSeven;
 
     pEntry = Unk7F2AECAC(pGroup[2]);
-    m_pIconC0 = new TUnk7F2AE5C0();
+    m_pIconC0 = new T2GUIRectangle();
     m_pIconC0->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconC0, pEntry);
     m_pIconC0->m_iUnk30 = m_pIconC0->m_iUnk2C = iSeven;
@@ -150,7 +150,7 @@ void ALoadingScreenState::OnInsertion()
 
     void *pName = Unk7F06D544(*((TINT *)&m_oUnk5C));
     TUnk801956CC *pFontCC = TUnk801956CC::ms_pSingleton;
-    TUnk7F2AE940 *pText = new TUnk7F2AE940();
+    T2GUITextBox *pText = new T2GUITextBox();
     m_pTextD0 = pText;
     Unk7F2AE9D0(pText, pFontCC, Unk7F2AD250(pFontCC, pName, fOne));
     m_pTextD0->SetText((const TWCHAR *)pName);
@@ -161,7 +161,7 @@ void ALoadingScreenState::OnInsertion()
 
     TFLOAT fScale = Unk7F2AD1B8(pFontCC);
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
-    TUnk7F2AE940 *pText2 = new TUnk7F2AE940();
+    T2GUITextBox *pText2 = new T2GUITextBox();
     TUnk801956C0 *pFontC0 = TUnk801956C0::ms_pSingleton;
     m_pTextD4 = pText2;
     Unk7F2AE9D0(pText2, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
@@ -259,8 +259,8 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk7F009CF8 *pNew = (TUnk7F009CF8 *)m_pClassB0->CreateObject();
         pNew->m_pUnk58 = m_pUnk58;
         m_pUnk58 = TNULL;
-        TUnk7F0115C4::ms_pSingleton->Shutdown();
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pNew);
+        AGameStateController::ms_pSingleton->Shutdown();
+        AGameStateController::ms_pSingleton->Unk7F011918(pNew);
         return TFALSE;
     }
 

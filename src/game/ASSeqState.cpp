@@ -14,7 +14,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/ASSeqFade.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk80195960.h"
 #include "game/ANTEntityManager.h"
@@ -113,7 +113,7 @@ void ASSeqState::OnInsertion()
     TUnk80195958::ms_pSingleton->HideMessage();
     m_iUnk3A0 = m_HUDParams.m_uiFlags;
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
     m_oUnkD0.SetAttachment(7, 7);
     m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
@@ -349,7 +349,7 @@ void ASSeqState::Unk7F23E46C(TINT a_iMode)
 void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
 {
     const TFLOAT fIconOffset = 25.0f;
-    TUnk7F2AE5C0 *pIcon = TNULL;
+    T2GUIRectangle *pIcon = TNULL;
     TINT iSlot;
     for (iSlot = 0; iSlot < 4; iSlot++) {
         if (m_aiUnk148[iSlot] == 0) {
@@ -362,7 +362,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         m_aiUnk138[iSlot] = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4(Unk7F23EC34(a_iCharacter));
         Unk7F2AEFB4();
     }
-    TUnk7F2AECAC *pEntry = Unk7F23E918(a_iCharacter);
+    T2GUITextureSection *pEntry = Unk7F23E918(a_iCharacter);
     pIcon->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     // As in TUnk7F1CE810::Unk7F1CE928: the material is read first and each
@@ -427,7 +427,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
             TVector2 vUV3(&pEntry->m_fUnk2C);
             m_oUnk318.Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
-        TUnk7F2AE5C0 *pHair = &m_oUnk318;
+        T2GUIRectangle *pHair = &m_oUnk318;
         pHair->m_iUnk2C = 1;
         pHair->m_iUnk30 = 7;
         pHair->m_uiFlags |= 1u;
@@ -439,7 +439,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     }
 }
 
-TUnk7F2AECAC *ASSeqState::Unk7F23E918(TINT a_iCharacter)
+T2GUITextureSection *ASSeqState::Unk7F23E918(TINT a_iCharacter)
 {
     switch (a_iCharacter) {
     case 1: return Unk7F2AECAC("BobHappy");
@@ -510,8 +510,8 @@ const TCHAR *ASSeqState::Unk7F23EC34(TINT a_iCharacter)
 
 void ASSeqState::Unk7F23EE44(TINT a_iValue)
 {
-    if (TUnk801956B8::IsSingletonCreated() == TTRUE)
-        TUnk801956B8::ms_pSingleton->m_iUnk408 = a_iValue;
+    if (AVibrationManager::IsSingletonCreated() == TTRUE)
+        AVibrationManager::ms_pSingleton->m_iUnk408 = a_iValue;
 }
 
 TBOOL ASSeqState::Unk7(void *a_pUnk)

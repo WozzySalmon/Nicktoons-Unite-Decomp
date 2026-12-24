@@ -10,7 +10,7 @@
 #include "game/APlayerEntity.h"
 #include "game/APlayerInputComponent.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/TUnk7F02496C.h"
 #include "game/ASoundManager.h"
@@ -39,10 +39,10 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
       m_pUnk194(TNULL), m_pUnk198(a_pOwner), m_iUnk19C(0x46)
 {
     m_ucUnkB8 |= 0x80;
-    m_pUnk20 = new TUnk7F068444(this, -1);
-    TUnk7F067434 *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    m_pUnk20 = new ACollisionObject(this, -1);
+    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
     if (pSet) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
@@ -162,7 +162,7 @@ void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
     }
 }
 
-void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTramp::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -174,7 +174,7 @@ void APropTramp::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F07DB8C();
     TVector4 v;
     const TCHAR *szDims = "AABBDimensions";
-    TUnk7F069E78 *pProps = a_pProperties;
+    AEntityParams *pProps = a_pProperties;
     pProps->Unk7F069EB8(v, szDims);
     Unk7F082B04(v);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;

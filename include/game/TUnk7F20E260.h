@@ -6,7 +6,7 @@
 
 // A picture element (0x124 bytes, constructor fn_7F20E260, code in
 // game/TUnk7F20E260.cpp): a colour and alpha animation (TUnk7F20DA24) that
-// passes everything to its picture, a TUnk7F2AE5C0 at 0xB4.
+// passes everything to its picture, a T2GUIRectangle at 0xB4.
 class TUnk7F20E260 : public TUnk7F20DA24 {
 public:
     TUnk7F20E260();
@@ -21,9 +21,9 @@ public:
     virtual TFLOAT Unk16();
 
     void Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight);
-    void Unk7F20E35C(TUnk7F2AECAC *a_pMaterial);
+    void Unk7F20E35C(T2GUITextureSection *a_pMaterial);
 
-    TUnk7F2AE5C0 m_oPicture; // 0xB4
+    T2GUIRectangle m_oPicture; // 0xB4
 };
 
 #endif

@@ -7,11 +7,11 @@
 #include "game/AEntityHash.h"
 #include "toshi/TRef.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world entity (0xE0 bytes) that reads the "Model" and "AABBDimensions"
 // properties, looks up its model in the model manager and keeps a collision
-// filter TUnk7F068444 at 0x20. Slot 43 and fn_7F15E184 switch its enabled
+// filter ACollisionObject at 0x20. Slot 43 and fn_7F15E184 switch its enabled
 // state at 0xD0; the counted model pointer is at 0xD4. vtdiff.py
 // lbl_80086D28 lbl_80054DD8 lists the overrides: slots 1, 11, 12, 14, 32,
 // 34, 35 and 43, all keeping the names of ANTWorldEntity's slots.
@@ -26,7 +26,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition);   // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);   // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);   // slot 34
     virtual void Unk7F084654();                               // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 

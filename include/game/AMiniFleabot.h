@@ -2,7 +2,7 @@
 #define GAME_AMINIFLEABOT_H
 
 #include "game/AEnemy.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "game/TUnk7F1E6E18.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
@@ -16,7 +16,7 @@ class AProjectileFleabotBomb;
 
 // The mini fleabot enemy (0x510 bytes, align 16; TClass parent AEnemy), in
 // src/game/AMiniFleabot.cpp. Its main vtable is lbl_8006CED8, its
-// TUnk7F13ED24 base's lbl_8006CEB8 and its TObject base's lbl_8006D480.
+// ATriggerUtil base's lbl_8006CEB8 and its TObject base's lbl_8006D480.
 // The ANTEntityComponent owner pointer is the AEnemy part at +0x10. The
 // four floats at 0x470..0x48C are its attack timers, the two model refs at
 // 0x47C/0x480 are the shockwave and volume light, and the projectile it is
@@ -64,7 +64,7 @@ public:
     TINT m_iUnk410; // 0x410: the "c_r_foot" locator
     TINT m_iUnk414; // 0x414: the "ch_locator_gun" locator
     TUINT8 m_aUnk418[0x8]; // 0x418..0x41F
-    TUnk7F1ACC00 m_oUnk420; // 0x420..0x45F: the flight planner
+    AAIJumpTrajectory m_oUnk420; // 0x420..0x45F: the flight planner
     TVector4 m_vUnk460;     // 0x460..0x46F: where the jump started
     TFLOAT m_fUnk470;       // 0x470: the attack timer
     TFLOAT m_fUnk474;       // 0x474: how long the attack has been running

@@ -48,8 +48,8 @@
 #include "game/ASyndicateGruntSchedule.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk80195B7C.h"
-#include "game/TUnk801958E8.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195D40.h"
@@ -91,8 +91,8 @@ TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 // Other units' functions called here. Every callee keeps its address name.
 void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
 void Unk7F079918(ANTWorldEntity *, TINT) __asm__("Unk7F079918__13ANTCharEntityi");
-TObject *Unk7F063110(TUnk801958E8 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
-    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("Unk7F063110__12TUnk801958E8RC8TVector4N21PfP8TVector4fPiPvT8iii");
+TObject *Unk7F063110(ACollisionManager2 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
+    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("Unk7F063110__18ACollisionManager2RC8TVector4N21PfP8TVector4fPiPvT8iii");
 void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorldEntityAnimatedRC9TMatrix44");
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
@@ -200,7 +200,7 @@ void ASyndicateGrunt::Unk7F0C9760()
     TVector4 vNormal;
     TINT iOut;
     TFLOAT fDelta = 0.05f;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
         oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)

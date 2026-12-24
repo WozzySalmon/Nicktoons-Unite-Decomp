@@ -11,7 +11,7 @@
 #include "game/ACalamitous.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195B1C.h"
 #include "toshi/TPString8.h"
@@ -62,7 +62,7 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
-        TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
             if (!pResult->m_pUnk34->IsA(&AJellyFishHarvester::ms_oClass)) {
@@ -105,7 +105,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TVector4 vHit;
     TVector4 vNormal;
     TFLOAT fDistance = 3.0f;
-    TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
     TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
     if (pCollision->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
         if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {

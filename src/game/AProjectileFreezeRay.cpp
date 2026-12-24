@@ -45,7 +45,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
 
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
         if (pHit != TNULL || m_iUnk478) {
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
@@ -153,7 +153,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         TUnk7F063540Hits oHits;
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f &&
@@ -168,7 +168,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         TUnk7F063540Hits oHits;
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance,
+        if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance,
                         &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
             TUnk7F063540Hits *pHits = &oHits;
             TUnk7F063540HitsIterator oCur = pHits->Begin();
@@ -187,7 +187,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
 // the constant of a function the linker removed.
 static TSTRIPPED TFLOAT AProjectileFreezeRay_StrippedNegOne() { return -1.0f; }
 
-inline TBOOL TUnk7F182EBC::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F182EBC::Unk5(ACollisionObject *a_pHit)
 {
     if ((TUINT)(a_pHit->m_iUnk3C - 1) <= 1U) {
         TObject &rObject = *a_pHit->m_pUnk34;

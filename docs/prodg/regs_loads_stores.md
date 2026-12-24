@@ -828,7 +828,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`addi r29,r1,8` once, then `mr r3,r29` at each call). With a declared
   destructor (even empty `~T() {}`) the object is an ordinary stack slot and
   every call forms `addi r3,r1,8` again (Nicktoons Unite!'s
-  TUnk7F055728::Unk7F0566D0 and its 8-byte GUI walker).
+  ARenderer::Unk7F0566D0 and its 8-byte GUI walker).
 
 <!-- archive: L2394-L2400 -->
 - **A constant held in a saved register across a call means an extra
@@ -1092,7 +1092,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   into a local first.** The local allocator gives the copy's four words
   registers in order of priority, which is higher for a shorter life
   counted in insns after the first scheduling pass. With
-  `TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;` before the
+  `ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;` before the
   copied vector's declaration, the `pCollision -> r3` move for the call
   lands between the loads of words 1 and 2, so words 2 and 3 live one insn
   shorter and are allocated first. The move itself is deleted later
@@ -1161,7 +1161,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   ranks below a shorter-lived one (here `pBlock`) and gives the lower
   register (`r28` for the entry, `r29` for `pBlock`, the original the other
   way round). A second local for the second lookup
-  (`TUnk7F2AECAC *pKeyEntry = ...`) gave the original's order
+  (`T2GUITextureSection *pKeyEntry = ...`) gave the original's order
   (TUnk7F20CD9C `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
   owner's store, written before the black colour's).
 - **A permuter result that takes a local's address for nothing

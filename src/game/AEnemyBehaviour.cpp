@@ -14,9 +14,9 @@
 #include "game/AAINavigator.h"
 #include "game/AGndMotorComponent.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D48.h"
@@ -464,10 +464,10 @@ TBOOL AEnemyBehaviour::Unk7F0C2374(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iInde
         vPoint = *a_pOut + vTry;
         if (a_bUnk2 && !Unk7F0C28C0(pTarget, &vPoint, &vUnk))
             continue;
-        TUnk7F068444 *pHit;
+        ACollisionObject *pHit;
         TINT iHit;
         if (a_bUnk3)
-            pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+            pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
                 vPoint, vUnk, TVector4::VEC_NEGY, &fRayDist, &vHit, 0.0f, &iHit, GetOwner()->m_pUnk20, TNULL, 0,
                 -0x93, 0x27);
         else
@@ -498,7 +498,7 @@ TBOOL AEnemyBehaviour::Unk7F0C28C0(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint
     TFLOAT fDown = a_pUnk->y + a_pUnk->y;
     TVector4 vStart = *a_pPoint;
     vStart.y -= fDown;
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vStart, TVector4::VEC_POSY, fDist,
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vStart, TVector4::VEC_POSY, fDist,
                                                                   GetOwner()->m_pUnk20, TNULL, 0, -0xB1, 0x27);
     if (pHit == TNULL || pHit->m_iUnk3C != 0)
         return TFALSE;
@@ -511,7 +511,7 @@ TBOOL AEnemyBehaviour::Unk7F0C28C0(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint
     TFLOAT fLength = vDir.Magnitude();
     vDir.Normalise();
     void *pFilter = GetOwner()->m_pUnk20;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     return pWorld->Unk7F063D0C(vFrom, vDir, fLength, pFilter, Unk7F1B9C5C(), 0, -0xB1, 0x27) == TNULL;
 }
 
@@ -542,7 +542,7 @@ TVector4 AEnemyBehaviour::Unk7F0C2BFC(ANTWorldEntity *a_pTarget)
         bOnGround = a_pTarget->m_oComponents.m_pMotor->m_iUnk80 == 2;
     if (!bOnGround) {
         TFLOAT fDist = 6.0f;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vPos, TVector4::VEC_POSY, fDist,
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vPos, TVector4::VEC_POSY, fDist,
                                                                       GetOwner()->m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit != TNULL && pHit->m_iUnk3C == 0)
             vPos.y += fDist;

@@ -40,7 +40,7 @@ ABikiniBottomRebelSchedule::~ABikiniBottomRebelSchedule() {}
 TBOOL ABikiniBottomRebelSchedule::Unk7F1C0EC0(TINT a_iUnk)
 {
     if (a_iUnk == 0x93) {
-        TUnk7F1C2810 *pManager = m_pUnk18;
+        AAIScheduleManager *pManager = m_pUnk18;
         return m_pUnk20->Unk7F1B9C20(pManager->m_pUnk4 != TNULL ? pManager->m_iUnk8 : -1, 0x93);
     }
     return AAISchedule::Unk7F1C0EC0(a_iUnk);

@@ -247,7 +247,7 @@ void TUnk7F00C614::Unk7F00CF20()
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnk48[0], pColours->m_afUnk48[1], pColours->m_afUnk48[2], 1.0f);
 
-    TUnk7F2AECAC *pMaterial = Unk7F2AECAC("LocationIcon");
+    T2GUITextureSection *pMaterial = Unk7F2AECAC("LocationIcon");
 
     // The up arrow: the picture upside down.
     m_apArrows[0] = new TUnk7F20E260();
@@ -318,7 +318,7 @@ void TUnk7F00C614::Unk7F00D33C()
 void Unk7F00D3BC()
 {
     g_oTheApp.m_pUnk6C->m_aUnk00[2] = 0xF;
-    AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
+    AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (pState->IsA(&AFrontEndMainMenuState::ms_oClass) == TTRUE)
         static_cast<TUnk7F00C614 *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->Unk7F00CDE4(0, TTRUE);
 }

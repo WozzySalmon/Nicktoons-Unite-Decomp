@@ -60,8 +60,8 @@ void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk224 == 0)
         Unk7F14FC98(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
 
-    if (m_iUnk198 == 0 && TUnk7F13ED24::Unk7F13F218() != TNULL) {
-        TUnk7F13ED24::Unk7F13F218()->Unk7F08467C(this, TNULL);
+    if (m_iUnk198 == 0 && ATriggerUtil::Unk7F13F218() != TNULL) {
+        ATriggerUtil::Unk7F13F218()->Unk7F08467C(this, TNULL);
         m_iUnk170 = 0;
     }
 }

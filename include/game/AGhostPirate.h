@@ -13,7 +13,7 @@ class TUnk7F16D7CC;
 class TUnk7F0DDBACEntity;
 
 // The ghost pirate (0x4B0 bytes, align 16; TClass parent AGhost). Its main
-// vtable is lbl_80065530, the TUnk7F13ED24 base's lbl_80065510 and the
+// vtable is lbl_80065530, the ATriggerUtil base's lbl_80065510 and the
 // TObject base's lbl_80065AF8. Its own data starts at 0x470: a trigger flag,
 // a timer, and the swing/rage attack, with the last known target and its
 // distance at 0x480. The code is in src/game/AGhostPirate.cpp.

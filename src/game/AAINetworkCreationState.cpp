@@ -12,7 +12,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk801956C8.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk801956D8.h"
 #include "game/TUnk80195C50.h"
 #include "toshi/TGUIScreen.h"
@@ -679,7 +679,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iUnk3C == 0) {
         a_rOut = vStart + vDirection * fDistance;
         if (m_bSnapToGrid)
@@ -824,9 +824,9 @@ void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
     // Onto the ground above, or else below.
     TVector4 vDirection = TVector4::VEC_POSY;
     TFLOAT fDistance = 5.0f;
-    if (!TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
+    if (!ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
         vDirection = TVector4::VEC_NEGY;
-        if (!TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
+        if (!ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
             return;
     }
     a_rPosition.Add(vDirection * fDistance);

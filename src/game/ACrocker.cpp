@@ -1025,14 +1025,14 @@ void ACrocker::Unk7F10E594()
     switch (m_iUnk410) {
     case 0:
     case 1:
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(
+        AGameStateController::ms_pSingleton->Unk7F011918(
             new TUnk7F110EBC(this));
         break;
     case 2:
         if (m_iUnk638 == 0) {
             m_iUnk638 = 1;
             TString8 sName("L11_CS2");
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
+            AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
             Unk7F1104A4(TFALSE);
         }
         break;

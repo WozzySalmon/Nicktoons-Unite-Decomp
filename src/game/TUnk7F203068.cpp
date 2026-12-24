@@ -5,7 +5,7 @@
 #include "game/AApplication.h"
 #include "game/AAINetworkCreationState.h"
 #include "toshi/TGUIScreen.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F203068: the AI network editor's debug button ----
 
@@ -22,7 +22,7 @@ TUnk7F203068::TUnk7F203068(const void *a_pStyle, void *a_pFont)
     m_bUnkD0 = 0;
     m_bPressed = 0;
     m_bUnkD4 = 1;
-    m_pText = new TUnk7F2AE940();
+    m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, m_pFont, 0.0f);
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 1;
     AddChildTail(m_pText);
@@ -99,5 +99,5 @@ void TUnk7F203068::Tick(TFLOAT a_fDeltaTime)
         }
         }
     }
-    TUnkGUIElement::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }

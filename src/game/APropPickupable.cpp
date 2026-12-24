@@ -16,16 +16,16 @@
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80197CFC.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk7F168320.h"
 #include "game/APropSnapTo.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0A7C68.h"
 #include "game/ANTEntityManager.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
@@ -107,7 +107,7 @@ APropPickupable::~APropPickupable()
 {
 }
 
-void APropPickupable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPickupable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -213,7 +213,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oCallback.m_pUnk8 = m_pUnk194;
 
     TINT iOut;
-    TUnk7F068444 *pHit = static_cast<TUnk7F068444 *>(TUnk801958E8::GetSingleton()->Unk7F063110(
+    ACollisionObject *pHit = static_cast<ACollisionObject *>(ACollisionManager2::GetSingleton()->Unk7F063110(
         Unk7F0847A8(), *Unk7F084640(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetUnk20(), &oCallback, 0,
         GetUnk24(), 0x27));
     if (m_iUnk19C == 1 && oCallback.m_iUnkC == 0)
@@ -455,7 +455,7 @@ TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_p
 
 void APropPickupable::Unk7F169F20(TObject &a_rObject)
 {
-    Unk7F169CE0(*((TUnk7F068444 *)&a_rObject)->m_pUnk34);
+    Unk7F169CE0(*((ACollisionObject *)&a_rObject)->m_pUnk34);
     Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
     m_pUnk208 = TNULL;
 }

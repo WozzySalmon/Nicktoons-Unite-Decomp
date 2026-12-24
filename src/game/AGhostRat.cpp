@@ -13,7 +13,7 @@
 #include "game/AGhostRat.h"
 #include "game/AMotorComponent.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AGhostRatBehaviour.h"
 #include "game/AGhostRatSchedule.h"
 #include "game/AAIPathFinder.h"

@@ -28,7 +28,7 @@ public:
 class TUnk801956D8 {
 public:
     TUINT8 m_aUnk00[0xCC];
-    TUnkGUIElement *m_pUnkCC; // 0xCC
+    T2GUIElement *m_pUnkCC; // 0xCC
 
     static TUnk801956D8 *ms_pSingleton __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 };
@@ -69,15 +69,15 @@ public:
     static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
-// The game state controller (AApplication.h's TUnk7F0115C4, OpenBarnyard's
+// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
 // AGameStateController).
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
-    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
+    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
     // Removes the states (AApplication.h's Shutdown).
-    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");
+    void Shutdown() __asm__("Shutdown__20AGameStateController");
 
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 // The main menu (game/Unk7F006B28.cpp, 0x78 bytes).
@@ -193,8 +193,8 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void AFrontEndSplashState::Unk7F008D84()
 {
-    TUnk7F0115C4::ms_pSingleton->Shutdown();
-    TUnk7F0115C4::ms_pSingleton->PushState(new AFrontEndMainMenuState(TFALSE));
+    AGameStateController::ms_pSingleton->Shutdown();
+    AGameStateController::ms_pSingleton->PushState(new AFrontEndMainMenuState(TFALSE));
 }
 
 void AFrontEndSplashState::OnActivate()
@@ -203,7 +203,7 @@ void AFrontEndSplashState::OnActivate()
 
     m_pText->RemoveFromParent();
     // The parent is read before the stores: a local.
-    TUnkGUIElement *pParent = TUnk801956D8::ms_pSingleton->m_pUnkCC;
+    T2GUIElement *pParent = TUnk801956D8::ms_pSingleton->m_pUnkCC;
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 7;
     pParent->AddChildTail(m_pText);
 }

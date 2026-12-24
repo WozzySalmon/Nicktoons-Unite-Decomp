@@ -4,7 +4,7 @@
 #include <new>
 // TTextureFactory's strings are in this unit's .rodata, before its floats.
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AProjectileVladFastAttackMissile.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F1DFF10.h"
@@ -145,7 +145,7 @@ void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
     TFLOAT fLength = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fLength);
 
-    if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.Unk7F1E6A38(vHit, 0, 1.0f);

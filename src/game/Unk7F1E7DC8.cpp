@@ -10,7 +10,7 @@
 #include "game/AShield.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195B1C.h"
 #include "game/TUnk80195D14.h"
 #include "toshi/TMath.h"
@@ -63,7 +63,7 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         TFLOAT fDistance = 5.0f;
         TVector4 vHit;
         TVector4 vNormal;
-        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
         if (pCollision->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
             if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {

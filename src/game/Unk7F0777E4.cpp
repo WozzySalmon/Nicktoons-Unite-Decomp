@@ -6,8 +6,8 @@
 #include "game/AConsoleVar.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk7F19D954.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F1808E0Base.h"
 #include "game/TUnkRecordArray.h"
 #include "game/AModelInstance.h"
@@ -135,7 +135,7 @@ class TUnk800543D8 : public TUnk7F1808E0Base {
 public:
     virtual ~TUnk800543D8() {}
     virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
@@ -154,7 +154,7 @@ public:
 class TUnk80054388 : public TUnk7F1808E0Base {
 public:
     virtual ~TUnk80054388() {}
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
@@ -193,7 +193,7 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     TFLOAT fRadius = Unk7F084634();
     TUnk80054388 oHitFilter;
     oHitFilter.m_pHits = a_pHits;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
         vStart, *Unk7F084640(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
         Unk7F078B88(this, vEnd, a_rvPosition);
@@ -214,13 +214,13 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
         vStart.y -= fRadius;
         vEnd.y -= fRadius;
         fDist = fLength;
-        pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+        pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
             vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
         if (pHit == TNULL) {
             TUnk800543D8 oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
             fRadius += g_fUnk801959A8;
-            pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+            pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
                 vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
                 m_iUnk24, 4);
             if (pHit != TNULL) {
@@ -269,7 +269,7 @@ public:
         return TFALSE;
     }
     virtual void Unk6(const TPString8 &a_rName) { m_strGroup = a_rName; }
-    virtual TBOOL Unk5(TUnk7F068444 *a_pHit)
+    virtual TBOOL Unk5(ACollisionObject *a_pHit)
     {
         if (m_pHits)
             m_pHits->Unk7F077F10(a_pHit, TVector4::VEC_ZERO, TPString8());
@@ -281,7 +281,7 @@ public:
     TUnkRecordArray *m_pHits;   // 0xC4
 };
 
-void TUnkRecordArray::Unk7F077F10(TUnk7F068444 *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
+void TUnkRecordArray::Unk7F077F10(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
 {
     if (GetCount() < GetCapacity()) {
         for (TINT i = 0; i < GetCount(); i++) {
@@ -330,7 +330,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         vDir = a_rvMove;
         vDir /= fLength;
         oFilter.m_oNormals.Clear();
-        TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::GetSingleton()->Unk7F063110(
+        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
             a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
         if (pHit == TNULL)
             return TTRUE;
@@ -370,7 +370,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
     vDir = a_rvMove;
     fDist = fLength;
     vDir /= fLength;
-    return TUnk801958E8::GetSingleton()->Unk7F063110(a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
+    return ACollisionManager2::GetSingleton()->Unk7F063110(a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
                                                      m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
 }
 

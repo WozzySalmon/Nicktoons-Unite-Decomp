@@ -14,7 +14,7 @@ TUnk7F01D234::TUnk7F01D234(TINT a_i0, TUnkHudPair a_oPos, TUnkHudPair a_oSize,
                            TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
     : AHudElement(2), m_pElement(TNULL)
 {
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     TUnk7F204E20 *pElement = new TUnk7F204E20(a_i0, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
     m_pElement = pElement;
     pElement->m_iUnk2C = 0;

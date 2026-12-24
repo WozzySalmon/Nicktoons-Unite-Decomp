@@ -99,7 +99,7 @@ TFLOAT TUnk7F1F6434::GetSize()
 
 TFLOAT TUnk7F1F6434::GetScreenWidth()
 {
-    TUnk7F055728 *pRender = TUnk7F055728::ms_pSingleton;
+    ARenderer *pRender = ARenderer::ms_pSingleton;
     TFLOAT fWidth = 0.0f;
     TVector2 vScreenSize;
     pRender->Unk7F056888((TFLOAT *)&vScreenSize);

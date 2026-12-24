@@ -5,7 +5,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(ADamageBarrier, ANTWorldEntity, 0x10000, 16);
 
@@ -28,7 +28,7 @@ ADamageBarrier::~ADamageBarrier()
     }
 }
 
-void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ADamageBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
 
@@ -42,7 +42,7 @@ void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         }
     }
 
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), -1);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
 
     TVector4 oVec;
     a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
@@ -50,9 +50,9 @@ void ADamageBarrier::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     Unk7F0827A0();
 
     TINT iUnk44 = (TINT)m_pModel.Get()->m_pUnk18->m_pCollision;
-    TUnk7F067434 *pSet = (TUnk7F067434 *)(TUINT)iUnk44;
+    ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
     if (pSet != TNULL) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pModel.Get()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     } else {

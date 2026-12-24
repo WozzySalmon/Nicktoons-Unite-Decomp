@@ -2,11 +2,11 @@
 #define GAME_TUNK7F20E4B0_H
 
 #include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 
 // A text element (0x11C bytes, constructor fn_7F20E4B0, code in
 // game/TUnk7F20E4B0.cpp): a colour and alpha animation (TUnk7F20DA24) that
-// passes everything to its text, a TUnk7F2AE940 at 0xB8.
+// passes everything to its text, a T2GUITextBox at 0xB8.
 class TUnk7F20E4B0 : public TUnk7F20DA24 {
 public:
     TUnk7F20E4B0();
@@ -21,13 +21,13 @@ public:
     // Sets the font, the text and the scale.
     void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
-    TUnk7F2AE940 *GetText() TSTRIPPED;
+    T2GUITextBox *GetText() TSTRIPPED;
 
     TINT m_iFont;          // 0xB4
-    TUnk7F2AE940 m_oText;  // 0xB8
+    T2GUITextBox m_oText;  // 0xB8
 };
 
-inline TUnk7F2AE940 *TUnk7F20E4B0::GetText()
+inline T2GUITextBox *TUnk7F20E4B0::GetText()
 {
     return &m_oText;
 }

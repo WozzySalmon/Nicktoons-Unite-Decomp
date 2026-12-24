@@ -18,7 +18,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
 
@@ -60,7 +60,7 @@ AFairy::~AFairy()
     }
 }
 
-void AFairy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AFairy::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 
@@ -109,7 +109,7 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_pUnk178)
             m_pUnk178->Unk7F05C010(0);
         Unk7F08461C(0);
-        TUnk7F13ED24::Unk7F13F230(this);
+        ATriggerUtil::Unk7F13F230(this);
         Unk7F0823C4(TFALSE);
 
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);

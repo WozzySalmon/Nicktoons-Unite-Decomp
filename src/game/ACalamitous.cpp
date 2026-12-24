@@ -46,7 +46,7 @@
 #include "game/TUnk80195960.h"
 #include "toshi/TBitField.h"
 #include "game/TUnk7F0958F0.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/AApplication.h"
 #include "game/AFloatHudElement.h"
 #include "game/APropDoorManual.h"

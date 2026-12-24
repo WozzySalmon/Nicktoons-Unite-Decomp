@@ -38,8 +38,8 @@ ACameraCollisionEdge::ACameraCollisionEdge()
         m_pObject = pManager->Unk7F05F25C(oName);
     }
 
-    m_pSet = new TUnk7F067434();
-    m_pList = new TUnk7F067DE0();
+    m_pSet = new ACollisionModelSet();
+    m_pList = new ACollisionModelInstance();
     m_pFilter = new TUnk7F06FA48(this, 8);
 
     m_pSet->Unk7F0674F8(*m_pObject->m_pEntity->m_ppModel);

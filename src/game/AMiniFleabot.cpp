@@ -25,7 +25,7 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "game/TUnk7F1E6E18.h"
 #include "game/TUnk7F1F6E64.h"
 #include "game/TUnk80195B58.h"
@@ -33,7 +33,7 @@
 #include "game/AAINetwork.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195DB8.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/AProjectileFleabotBomb.h"
 #include "game/AProjectile.h"
@@ -44,7 +44,7 @@
 #include "game/AShield.h"
 #include "game/APropInteractable.h"
 #include "game/AIceCube.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/AAINode.h"
 #include "game/AAnimationBreakpointParticles.h"
 
@@ -174,7 +174,7 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
 {
     TFLOAT fLookAhead = 0.0f;
     TVector4 vTarget;
-    TUnk7F1ACC00 *pPlanner = &m_oUnk420;
+    AAIJumpTrajectory *pPlanner = &m_oUnk420;
     pPlanner->Unk7F1ACF14(a_fDeltaTime);
     pPlanner->Unk7F1ACF3C(vTarget, fLookAhead);
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
@@ -190,10 +190,10 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hits oHits;
 
-    TUnk7F068444 *pHit1 = TUnk801958E8::GetSingleton()->Unk7F063540(Unk7F0847A8(), vDirection, fDistance, &oHits,
+    ACollisionObject *pHit1 = ACollisionManager2::GetSingleton()->Unk7F063540(Unk7F0847A8(), vDirection, fDistance, &oHits,
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
     fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
-    TUnk7F068444 *pHit2 = TUnk801958E8::GetSingleton()->Unk7F063540(vStart, vDirection, fDistance, &oHits,
+    ACollisionObject *pHit2 = ACollisionManager2::GetSingleton()->Unk7F063540(vStart, vDirection, fDistance, &oHits,
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
     if (pHit1 != TNULL || pHit2 != TNULL || !Unk7F1B713C(&vTarget)) {
         Unk7F084810(0x63, -1.0f);
@@ -451,7 +451,7 @@ void AMiniFleabot::Unk7F0FC574()
 
             TFLOAT fLength = 0.1f;
             TUnk7F063540Hits oHits;
-            if (TUnk801958E8::GetSingleton()->Unk7F063540(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
+            if (ACollisionManager2::GetSingleton()->Unk7F063540(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
                                                           TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL, 1, 0x40,
                                                           0x27) != TNULL)
                 bGround = TTRUE;
@@ -479,7 +479,7 @@ void AMiniFleabot::Unk7F0FC574()
                 fLength = TVector4::Distance(vStart, vNext);
                 fLength += GetUnk80();
                 TUnk7F063540Hits oPathHits;
-                TUnk7F068444 *pHit = TUnk801958E8::GetSingleton()->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F063540(
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
                 if (pHit != TNULL) {
                     TObject *pObject = pHit->m_pUnk34;
@@ -556,7 +556,7 @@ void AMiniFleabot::Unk7F0FD15C()
         TVector4 vNormal;
         TFLOAT fDistance = 5.0f;
         void *pFilter = m_pUnk20;
-        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
         if (pCollision->Unk7F063950(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
             if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {

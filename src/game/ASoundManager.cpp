@@ -6,8 +6,8 @@
 #include "toshi/TStringManager.h"
 #include "game/TUnk80195710.h"
 #include "game/ARandom.h"
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/T2GUIElement.h"
+#include "game/A2GUIRenderer.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -21,7 +21,7 @@
 #include "toshi/TRenderInterface.h"
 #include "toshi/TMaterial.h"
 #include "game/ASpriteMaterial.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
 #include "game/AFreeCamera.h"
@@ -32,7 +32,7 @@
 #include "toshi/TFile.h"
 #include "game/TUnk80195718.h"
 #include "game/Unk7F28E5DC.h"
-#include "game/TUnk7F2AE5C0.h"
+#include "game/T2GUIRectangle.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
 extern "C" {

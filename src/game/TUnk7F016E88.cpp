@@ -11,8 +11,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F016E88.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "toshi/TColor.h"
 
 TUnk7F016E88::TUnk7F016E88(void *a_pUnk)
@@ -48,12 +48,12 @@ void TUnk7F016E88::Unk16(TINT a_iColour)
 
 TBOOL TUnk7F016E88::OnAttach()
 {
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     TINT iRootW = (TINT)fRootW;
 
-    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
     m_pUnk84 = new TUnk7F038C88();
     m_pUnk84->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                       (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -63,7 +63,7 @@ TBOOL TUnk7F016E88::OnAttach()
     m_pUnk84->m_uiUnk44 = 1;
     m_pUnk84->m_uiFlags &= ~1;
 
-    TUnk7F2AECAC *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
+    T2GUITextureSection *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnk80 = new TUnk7F038C88();
     m_pUnk80->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
                       (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
@@ -153,7 +153,7 @@ void TUnk7F016E88::Update(TFLOAT a_fDeltaTime)
 
 void TUnk7F016E88::Unk7F017674(TFLOAT a_fFraction)
 {
-    TUnk7F2AE5C0 *pPicture = m_pUnk80->GetPicture();
+    T2GUIRectangle *pPicture = m_pUnk80->GetPicture();
     TVector2 vUV0, vUV1, vUV2, vUV3;
     pPicture->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vOffset(m_vUnk90.x * a_fFraction, m_vUnk90.y * a_fFraction);

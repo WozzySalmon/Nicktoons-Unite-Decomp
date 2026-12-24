@@ -3,7 +3,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "toshi/TString16.h"
 #include "game/AInputMapManager.h"
 #include "game/AApplication.h"
@@ -37,7 +37,7 @@ TUnk7F203B2C::~TUnk7F203B2C()
 
 void TUnk7F203B2C::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnkGUIElement::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
     TINT iValue = m_iUnk3C;
     m_pText->m_iUnk3C = iValue;
 }
@@ -48,7 +48,7 @@ void TUnk7F203B2C::Unk7F203D2C()
     TINT iPushed = 0;
     if (pManager->m_pActiveInputMap == TNULL) {
         iPushed = 1;
-        pManager->PushInputMap((AInputMap *)TUnk7F0115C4::ms_pSingleton->GetCurrentState()->m_pInputMap);
+        pManager->PushInputMap((AInputMap *)AGameStateController::ms_pSingleton->GetCurrentState()->m_pInputMap);
     }
     TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(m_iCommand);
     if (iPushed != 0)
@@ -66,9 +66,9 @@ void TUnk7F203B2C::Unk7F203D2C()
         m_strLabel += m_strText;
     }
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C4->GetWidth(m_strLabel.GetString(0), m_fScale);
-    m_pText = new TUnk7F2AE940();
+    m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, TUnk801956C0::ms_pUnk801956C4, fWidth);
-    TUnk7F2AE940 *pText = m_pText;
+    T2GUITextBox *pText = m_pText;
     pText->m_iUnk30 = pText->m_iUnk2C = 0;
     m_pText->SetText(m_strLabel.GetString(0));
     m_pText->SetScale(m_fScale);

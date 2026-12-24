@@ -3,7 +3,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/AShieldBob.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/AModelInstance.h"
 #include "toshi/TPString8Static.h"
 #include "game/ABob.h"
@@ -38,7 +38,7 @@
 #include "game/ASSeqController.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/AAIMoveProbe.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk80195960.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
@@ -403,7 +403,7 @@ void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pUnk560->PlayAnimation(s_strSoak.m_oString);
             bHandled = TTRUE;
             if (m_iUnk5B0 == -1)
-                m_iUnk5B0 = TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 1);
+                m_iUnk5B0 = AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 1);
         } else if (s_strSpatulaCharging.m_oString == pFrame->m_strName) {
             if (m_iUnk380 == 0) {
                 Unk7F084810(0x84, -1.0f);
@@ -499,7 +499,7 @@ void ABob::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_fUnk15C = 2.1f;
             Unk7F084810(2, -1.0f);
             if (m_iUnk5B0 != -1) {
-                TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
                 m_iUnk5B0 = -1;
             }
         } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
@@ -744,7 +744,7 @@ void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         Unk7F08E640(0);
         m_fUnk15C = 3.0f;
         if (m_iUnk5B0 != -1) {
-            TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
             m_iUnk5B0 = -1;
         }
     }
@@ -1005,7 +1005,7 @@ void ABob::Unk7F084690()
         m_iUnk31C = 0;
         m_iUnk380 = 0;
         if (m_iUnk5B0 != -1) {
-            TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
             m_iUnk5B0 = -1;
         }
     } else if (m_iUnk55C == 0) {
@@ -1242,7 +1242,7 @@ TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 Unk7F08E640(0);
                 m_fUnk15C = 3.0f;
                 if (m_iUnk5B0 != -1) {
-                    TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                    AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
                     m_iUnk5B0 = -1;
                 }
             }

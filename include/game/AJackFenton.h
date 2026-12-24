@@ -14,7 +14,7 @@ class TVector4;
 
 // Jack Fenton (0x450 bytes), an enemy with two glove models whose bones are
 // driven by two animated values. Its main vtable is lbl_8006C458 (AEnemy's
-// 178 slots with the overrides below), its TUnk7F13ED24 table lbl_8006C438
+// 178 slots with the overrides below), its ATriggerUtil table lbl_8006C438
 // and its TObject table lbl_8006C9F8. The code is in src/game/AJackFenton.cpp.
 class AJackFenton : public AEnemy {
     TDECLARE_CLASS();

@@ -26,7 +26,7 @@ TUnk7F1CD46C::TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag)
 
 TUnk7F1CD46C::~TUnk7F1CD46C()
 {
-    TUnkGUIElement *pElement = m_pUnk128;
+    T2GUIElement *pElement = m_pUnk128;
     if (pElement) {
         pElement->RemoveFromParent();
         delete m_pUnk128;
@@ -106,7 +106,7 @@ void TUnk7F1CD46C::Unk01()
     m_iUnk118 = 3;
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
     m_pUnk128 = new TUnk7F20E4B0();
     m_pUnk128->Unk7F20E544((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));

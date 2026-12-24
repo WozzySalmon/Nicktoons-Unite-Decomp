@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F2034D0_H
 #define GAME_TUNK7F2034D0_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F2103A4.h"
 #include "game/TUnk7F203B2C.h"
 #include "toshi/T2Vector.h"
@@ -10,7 +10,7 @@
 // code in game/TUnk7F2034D0.cpp): one menu line (TUnk7F203B2C) per record
 // line, in a row, each line the child of the one before; the concept-art
 // gallery puts its caption in one.
-class TUnk7F2034D0 : public TUnkGUIElement {
+class TUnk7F2034D0 : public T2GUIElement {
 public:
     typedef T2Vector<TUnk7F203B2C *, 5> LineVector;
 

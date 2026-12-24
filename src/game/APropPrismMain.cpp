@@ -64,10 +64,10 @@ APropPrismMain::~APropPrismMain()
     }
 }
 
-void APropPrismMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPrismMain::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
 
     TVector4 vUnk(1.0f, 1.0f, 1.0f, 1.0f);
     Unk7F082B04(vUnk);

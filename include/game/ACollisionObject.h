@@ -1,33 +1,33 @@
-#ifndef GAME_TUNK7F068444_H
-#define GAME_TUNK7F068444_H
+#ifndef GAME_ACOLLISIONOBJECT_H
+#define GAME_ACOLLISIONOBJECT_H
 
 #include "toshi/T2DList.h"
 #include "toshi/TMemory.h"
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F067DE0;
+class ACollisionModelInstance;
 
 // The collision object built by fn_7F068444: every world entity owns one at
-// its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in TUnk801958E8
+// its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in ACollisionManager2
 // return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
 // The original allocates 0x50 bytes for it, more than the 0x44 this
 // layout gives, hence the class's own operator new (defined after the
 // class, as TestUnk38 is: the original has no copy of it).
-class TUnk7F068444 {
+class ACollisionObject {
 public:
     static void *operator new(unsigned int) TSTRIPPED;
-    TUnk7F068444(TObject *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
-    virtual ~TUnk7F068444();
+    ACollisionObject(TObject *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
+    virtual ~ACollisionObject();
 
-    T2DList<TUnk7F068444>::Node m_oNode; // 0x0
+    T2DList<ACollisionObject>::Node m_oNode; // 0x0
     TUINT8 m_aUnk08[0x8];               // 0x8
     TVector4 m_vUnk10;     // 0x10: ACalamitousCollisionEntity copies slot 29 here
     TVector4 m_vUnk20;     // 0x20: AActorJorgen writes its colour vector here
-    TUnk7F067DE0 *m_pList; // 0x30
+    ACollisionModelInstance *m_pList; // 0x30
     // The owner given to the constructor: the TObject part of the entity
     // (or terrain section) this collision object belongs to. The ray casts
-    // (TUnk801958E8) return collision objects, so their callers read the
+    // (ACollisionManager2) return collision objects, so their callers read the
     // entity hit here.
     TObject *m_pUnk34;     // 0x34
     TINT m_iUnk38;         // 0x38: flags (the constructor's second argument; APropGlowStatic sets 0x10)
@@ -72,9 +72,9 @@ public:
 TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
                   TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
 
-inline void *TUnk7F068444::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
-inline void TUnk7F068444::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
-inline void TUnk7F068444::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-inline TBOOL TUnk7F068444::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
+inline void *ACollisionObject::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
+inline void ACollisionObject::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
+inline void ACollisionObject::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
+inline TBOOL ACollisionObject::TestUnk38(TINT a_iMask) const { return (m_iUnk38 & a_iMask) ? TTRUE : TFALSE; }
 
 #endif

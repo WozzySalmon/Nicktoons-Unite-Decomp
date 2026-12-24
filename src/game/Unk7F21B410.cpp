@@ -22,7 +22,7 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F218C84.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AFreeCamera.h"
 
 extern const TFLOAT lbl_801984C8;
@@ -40,9 +40,9 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_fUnk68 = 0.1f;
     m_uiUnk44 = 1;
 
-    m_pFrame = new TUnk7F2AE338();
+    m_pFrame = new T2GUIPolygon();
     m_pFrame->Unk7F2AE3F0(4);
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC("LocationIcon");
+    T2GUITextureSection *pEntry = Unk7F2AECAC("LocationIcon");
     m_pFrame->m_pUnk4C = pEntry->m_pUnk18;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
@@ -55,7 +55,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     pEntry = Unk7F2AECAC(a_szName);
     m_fUnk54 = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.6f;
     m_fUnk58 = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.6f;
-    m_pIcon = new TUnk7F2AE5C0();
+    m_pIcon = new T2GUIRectangle();
     m_pIcon->Unk7F2AE640(m_fUnk54, m_fUnk58);
     Unk7F2AE710(m_pIcon, pEntry);
     AddChildTail(m_pIcon);
@@ -117,7 +117,7 @@ void TUnk7F21B410::Unk7F21B964()
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->Unk7F082C48();
     vPos.y -= 0.5f;
-    TINT iRegion = TUnk7F055728::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
+    TINT iRegion = ARenderer::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
                                                            m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);
     static TFLOAT s_fUnk = lbl_801984CC * 0.5f;
     switch (iRegion) {
@@ -178,7 +178,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
     if (m_fUnk68 <= 0.0f) {
         m_fUnk68 = 0.1f;
         TUnk7F063540Hits oHits;
-        TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
         const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
         const TVector4 &rPos = m_pOwner->Unk7F082C48();
         TVector4 vDir = rPos - rCamera;
@@ -212,7 +212,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
 
 void TUnk7F21B410::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F21B410::Unk7F21BED8(TINT a_iUnk)

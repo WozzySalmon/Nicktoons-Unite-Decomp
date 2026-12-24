@@ -8,7 +8,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMath.h"
 #include "game/APickupSolid.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk800A6170.h"
 
 inline const TCHAR *TUnk800A6170::UnkStripped1() { return "ribbon_particles"; }
@@ -75,7 +75,7 @@ void APickupSolid::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F148004();
 }
 
-void APickupSolid::Unk7F1429D8(TUnk801958E8 *a_pUnk, const TVector4 &a_rOffset)
+void APickupSolid::Unk7F1429D8(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
     APickup2::Unk7F1429D8(a_pUnk, a_rOffset);
     Unk7F148100();

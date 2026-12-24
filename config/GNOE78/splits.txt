@@ -611,7 +611,7 @@ game/TUnk7F038FAC.cpp:
 	.vmtext     start:0x7F038FAC end:0x7F038FFC
 	.rodata     start:0x80049658 end:0x80049708
 
-game/TUnk7F038FFC.cpp:
+game/A2GUIRenderer.cpp:
 	.vmtext     start:0x7F038FFC end:0x7F039648
 	.rodata     start:0x80049708 end:0x80049820
 
@@ -815,7 +815,7 @@ game/AMultiViewportManager.cpp:
 	.bss        start:0x8010DA10 end:0x8010DA40
 	.sdata      start:0x80195850 end:0x80195854 align:4
 
-game/TUnk7F055728.cpp:
+game/ARenderer.cpp:
 	.vmtext     start:0x7F055728 end:0x7F0574E4
 	.rodata     start:0x8004ECA8 end:0x8004EDD0
 
@@ -3401,7 +3401,7 @@ game/TUnk7F1C27E4Record.cpp:
 	.vmtext     start:0x7F1C27E4 end:0x7F1C2810
 	.rodata     start:0x80098358 end:0x80098368
 
-game/TUnk7F1C2810.cpp:
+game/AAIScheduleManager.cpp:
 	.vmtext     start:0x7F1C2810 end:0x7F1C2928
 	.rodata     start:0x80098368 end:0x800983A0
 
@@ -5332,11 +5332,11 @@ toshi/TInputGCInterface.cpp:
 	.rodata     start:0x800B0700 end:0x800B0798
 	.bss        start:0x80133500 end:0x80133530
 
-game/TUnk7F2ABEBCEntry.cpp:
+game/TVibrator.cpp:
 	.vmtext     start:0x7F2ABEBC end:0x7F2AC190
 	.rodata     start:0x800B0798 end:0x800B07B0
 
-game/TUnkGUIElement.cpp:
+game/T2GUIElement.cpp:
 	.vmtext     start:0x7F2AC190 end:0x7F2AD0B0
 	.rodata     start:0x800B07B0 end:0x800B0850
 	.sdata      start:0x801960F0 end:0x801960F4

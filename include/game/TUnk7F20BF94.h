@@ -1,13 +1,13 @@
 #ifndef GAME_TUNK7F20BF94_H
 #define GAME_TUNK7F20BF94_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F20C4B8.h"
 #include "toshi/T2Vector.h"
 
 // A row of the four players' HUD icons (0x84 bytes, vtable lbl_800A3B30,
 // code in game/TUnk7F20BF94.cpp), each icon the child of the one before.
-class TUnk7F20BF94 : public TUnkGUIElement {
+class TUnk7F20BF94 : public T2GUIElement {
 public:
     typedef T2Vector<TUnk7F20C4B8 *, 4> IconVector;
 

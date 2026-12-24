@@ -4,12 +4,12 @@
 #include "game/AHudElement.h"
 #include "game/TUnk7F038C88.h"
 #include "game/TUnk7F038DD8.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "toshi/TColor.h"
 #include "toshi/TEvent.h"
 #include "toshi/TVector2.h"
 
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 class TUnk801956C0;
 
 // One of the eight metal pieces of the message box's frame (0x48 bytes):
@@ -51,7 +51,7 @@ struct TUnk7F215A70Piece {
     TUnk7F215A70Piece(const TUnk7F215A70Piece &a_rOther) { *this = a_rOther; }
 
     TUnk7F038C88 *m_pElement;  // 0x00
-    TUnk7F2AECAC *m_pSection;  // 0x04
+    T2GUITextureSection *m_pSection;  // 0x04
     TFLOAT m_fUnk08;           // 0x08: the angle (the layout sets it)
     TVector2 m_vUnk0C;         // 0x0C: the offset in the box
     TINT m_iUnk14;             // 0x14: 1: the whole section; 0: the corners below
@@ -103,8 +103,8 @@ struct TUnk7F215A70Back {
     // Defined at the end of game/TUnk7F215A70.cpp, after its users.
     TUnk7F215A70Back(const TUnk7F215A70Back &a_rOther);
 
-    TUnk7F2AE338 *m_pElement;  // 0x00
-    TUnk7F2AECAC *m_pSection;  // 0x04
+    T2GUIPolygon *m_pElement;  // 0x00
+    T2GUITextureSection *m_pSection;  // 0x04
     TFLOAT m_fUnk08;           // 0x08
     TVector2 m_vUnk0C;         // 0x0C
     TINT m_iUnk14;             // 0x14
@@ -178,7 +178,7 @@ public:
     TBOOL Unk7F218078(void *a_pOwner, void *a_pData);
     // Attaches an element to the frame's first corner piece (the world
     // state's 0xB4 element).
-    void Unk7F218080(TUnkGUIElement *a_pElement);
+    void Unk7F218080(T2GUIElement *a_pElement);
 
     TGenericListener m_oListener;   // 0x18
     TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given

@@ -22,10 +22,10 @@
 #include "game/ARandom.h"
 #include "game/TUnk80195DB8.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F1FE320.h"
@@ -264,7 +264,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
     rFlags.Set(24, a_iUnk1);
     rFlags.Set(25, a_iUnk2);
     rFlags.m_au[0] = 2;
-    m_pFilter1F8 = new TUnk7F068444(this, -1);
+    m_pFilter1F8 = new ACollisionObject(this, -1);
     for (TINT i = 4; i >= 0; i--)
         m_apAnimations2F0[i] = TNULL;
 }
@@ -295,7 +295,7 @@ APropInteractable::~APropInteractable()
 // Reads the prop's properties. Not matched (155 differ, same 983
 // instructions): the original keeps &m_oFlags1D0 in r29 (here r31), and its
 // first flag store also goes through it.
-void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropInteractable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
     if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
@@ -451,8 +451,8 @@ void APropInteractable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
         m_pFilter1F4 = lbl_801958A0->Unk7F05F25C(TString8(strModel.GetString()));
         m_pFilter1F4->Unk7F05C010(0);
-        TUnk7F067434 *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelSet *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pFilter1F8->m_pList = pList;
         TFLOAT fScale;
@@ -692,8 +692,8 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
     if (m_oFlags1D0.IsBitSet(27))
         oCallback.m_pUnk8 = m_pUnk184;
     TINT iOut;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
+    ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(
         Unk7F0847A8(), *Unk7F084640(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pUnk20, &oCallback, 0,
         m_iUnk24, 0x27);
     if (m_oFlags1D0.IsBitSet(27) == TTRUE && oCallback.m_iUnkC == 0)
@@ -1016,7 +1016,7 @@ void APropInteractable::Unk7F165860(TINT a_iUnk)
                     }
                     pPickup->Unk7F084118(m_vTranslation);
                     pPickup->Unk7F083FF4(Unk7F083F24());
-                    pPickup->Unk7F1429D8((TUnk801958E8 *)this, vTo);
+                    pPickup->Unk7F1429D8((ACollisionManager2 *)this, vTo);
                 }
             }
         }
@@ -1449,7 +1449,7 @@ TBOOL APropInteractable::Unk7F16770C()
         return TFALSE;
     TVector4 vPos = m_vTranslation;
     vPos.y -= m_vUnk210.y;
-    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
 }
 
 void APropInteractable::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
@@ -1608,7 +1608,7 @@ TFLOAT APropInteractable::Unk7F08479C()
 // The collision callback's slot 7: a_pEntity is the collision object hit.
 inline TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
 {
-    TUnk7F068444 *pHit = (TUnk7F068444 *)a_pEntity;
+    ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34 == m_pUnk8) {
         m_iUnkC = 1;
         return TTRUE;
@@ -1618,7 +1618,7 @@ inline TBOOL TUnk7F168320::Unk7(ANTWorldEntity *a_pEntity)
 
 // The collision callback's slot 5: tells the entity that owns the object hit
 // that the prop touched it.
-inline TBOOL TUnk7F168320::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F168320::Unk5(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
         TVector4 vZero = TVector4::VEC_ZERO;

@@ -9,7 +9,7 @@ class APlayerEntity;
 class TPooledString8;
 class TVector4;
 class ANTCharEntity;
-class TUnk7F069E78;
+class AEntityParams;
 
 // An entry in a death zone's list (0x18 bytes), as allocated by
 // fn_7F15E834. Its first two words are a T2DList node.
@@ -64,7 +64,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
 
     static void Unk7F15E834();

@@ -13,7 +13,7 @@
 // game/APropFleabossGenerator.cpp. The virtual functions are the ones whose
 // addresses appear in lbl_800757D8 (tools/vtdiff.py against
 // AWorldPropStatic's lbl_8007A528); the destructor is also the TObject and
-// TUnk7F13ED24 destructor slot.
+// ATriggerUtil destructor slot.
 class APropFleabossGenerator : public AWorldPropStatic {
     TDECLARE_CLASS();
 
@@ -24,7 +24,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                  // slot 11
     virtual void Unk7F082814(TBOOL a_bOn);                          // slot 19
     virtual void Unk7F083C50();                                     // slot 22
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);          // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);          // slot 34 and ATriggerUtil slot 2
     virtual void Unk7F084654();                                     // slot 35
 
     TRef<AModelInstance> m_oUnk110;      // 0x110

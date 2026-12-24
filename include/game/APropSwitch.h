@@ -17,7 +17,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F156E9C
     virtual void Unk7F083C50(); // slot 22: fn_7F157188
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F1571A8
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34: fn_7F156D34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34: fn_7F156D34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F156E90
     virtual TBOOL Unk7F08469C(); // slot 48: fn_7F156E48
     void Unk7F156F48(TFLOAT a_fDeltaTime); // fn_7F156F48

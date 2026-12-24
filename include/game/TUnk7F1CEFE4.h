@@ -3,7 +3,7 @@
 
 #pragma interface
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TInputInterface.h"
 
 class AWeaponUpgradeState;
@@ -14,7 +14,7 @@ class AWeaponUpgradeState;
 // has one global copy of the compiler-written destructor and Unk12, after
 // the constructor, which the derived classes' vtables in other units use:
 // #pragma interface here and #pragma implementation in that unit give that.
-class TUnk7F1CEFE4 : public TUnkGUIElement {
+class TUnk7F1CEFE4 : public T2GUIElement {
 public:
     TUnk7F1CEFE4(void *a_pUnk);
 

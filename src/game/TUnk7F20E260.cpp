@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20E260: an animated picture ----
 
@@ -69,7 +69,7 @@ TUnk7F20E260::~TUnk7F20E260()
 void TUnk7F20E260::Tick(TFLOAT a_fDeltaTime)
 {
     TUnk7F20DA24::Tick(a_fDeltaTime);
-    m_oPicture.TUnkGUIElement::Tick(a_fDeltaTime);
+    m_oPicture.T2GUIElement::Tick(a_fDeltaTime);
 }
 
 void TUnk7F20E260::Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight)
@@ -77,7 +77,7 @@ void TUnk7F20E260::Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
 }
 
-void TUnk7F20E260::Unk7F20E35C(TUnk7F2AECAC *a_pMaterial)
+void TUnk7F20E260::Unk7F20E35C(T2GUITextureSection *a_pMaterial)
 {
     m_oPicture.Unk7F2AE710(a_pMaterial);
 }
@@ -96,7 +96,7 @@ void TUnk7F20E260::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void TUnk7F20E260::Render()
 {
     m_oPicture.Render();
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F20E260::Unk11(TUINT32 a_uiColour)

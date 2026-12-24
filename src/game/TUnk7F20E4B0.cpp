@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20E4B0: an animated text ----
 
@@ -69,7 +69,7 @@ TUnk7F20E4B0::~TUnk7F20E4B0()
 void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale)
 {
     m_iFont = a_iFont;
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     Unk7F2AE9D0(pText, (void *)m_iFont, a_fScale);
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
@@ -78,12 +78,12 @@ void TUnk7F20E4B0::Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_f
 void TUnk7F20E4B0::Render()
 {
     m_oText.Unk7F2AEAB8(TNULL);
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F20E4B0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_oText.TUnk7F2AE940::GetDimensions(a_rfWidth, a_rfHeight);
+    m_oText.T2GUITextBox::GetDimensions(a_rfWidth, a_rfHeight);
 }
 
 void TUnk7F20E4B0::Unk11(TUINT32 a_uiColour)

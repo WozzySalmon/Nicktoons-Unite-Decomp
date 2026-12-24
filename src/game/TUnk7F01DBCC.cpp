@@ -57,7 +57,7 @@ TBOOL TUnk7F01DBCC::OnAttach()
     m_pElement48 = new TUnk7F038C88();
     m_pElement44->SetEnabled(TTRUE);
     m_pElement48->SetEnabled(TTRUE);
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     m_pElement44->RemoveFromParent();
     m_pElement44->SetAttachment(0, 0);
     m_pElement48->RemoveFromParent();
@@ -203,7 +203,7 @@ TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
     TVector4 vOffset = TVector4::VEC_NEGY * (pChar->Unk7F084640()->y * m_fUnk20);
     TUnkHudPair vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
-    if (TUnk7F055728::ms_pSingleton->Unk7F056B20(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
+    if (ARenderer::ms_pSingleton->Unk7F056B20(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
         Unk7F01E7E4(1);
     else
         Unk7F01E7E4(0);
@@ -315,7 +315,7 @@ void TUnk7F01DBCC::Unk7F01ECC8(TINT &a_rValue, TFLOAT a_fUnk)
 
 TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iValue = *a_pValue;
@@ -336,7 +336,7 @@ TBOOL TUnk7F01DBCC::Unk7F01EE08(TINT *a_pValue, TINT a_iUnk)
 
 TBOOL TUnk7F01DBCC::Unk7F01EF0C(TINT *a_pValue, TINT a_iUnk)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     TINT iHeight = (TINT)f1;

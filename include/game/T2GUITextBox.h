@@ -1,16 +1,16 @@
-#ifndef GAME_TUNK7F2AE940_H
-#define GAME_TUNK7F2AE940_H
+#ifndef GAME_T2GUITEXTBOX_H
+#define GAME_T2GUITEXTBOX_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // A text element made by the GUI functions (0x64 bytes, code in
 // game/Unk7F2AE940.cpp). The width at 0x34 is the width the text is laid out
 // in and the height at 0x38 is what that takes.
-class TUnk7F2AE940 : public TUnkGUIElement {
+class T2GUITextBox : public T2GUIElement {
 public:
-    TUnk7F2AE940();
+    T2GUITextBox();
     // fn_7F2AE9A0, renamed so derived classes can call it.
-    virtual ~TUnk7F2AE940();
+    virtual ~T2GUITextBox();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
@@ -37,24 +37,24 @@ public:
     TINT m_iUnk60;   // 0x60: 1 if the size is the given one
 };
 
-inline void TUnk7F2AE940::SetUnk58(TINT a_iUnk)
+inline void T2GUITextBox::SetUnk58(TINT a_iUnk)
 {
     m_iUnk58 = a_iUnk;
 }
 
-inline void TUnk7F2AE940::SetText(const TWCHAR *a_wszText)
+inline void T2GUITextBox::SetText(const TWCHAR *a_wszText)
 {
     m_pUnk4C = (void *)a_wszText;
     m_iUnk5C = 1;
 }
 
-inline void TUnk7F2AE940::SetScale(TFLOAT a_fScale)
+inline void T2GUITextBox::SetScale(TFLOAT a_fScale)
 {
     m_fUnk54 = a_fScale;
     m_iUnk5C = 1;
 }
 
-inline void TUnk7F2AE940::SetLayoutWidth(TFLOAT a_fWidth)
+inline void T2GUITextBox::SetLayoutWidth(TFLOAT a_fWidth)
 {
     m_fUnk34 = a_fWidth;
     m_iUnk5C = 1;

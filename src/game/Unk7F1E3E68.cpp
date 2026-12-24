@@ -7,7 +7,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195B1C.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk8019599C.h"
@@ -96,7 +96,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
         TVector4 vHit;
         TVector4 vNormal;
         TFLOAT fDistance = 5.0f;
-        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
         if (pCollision->Unk7F063950(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
             if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {

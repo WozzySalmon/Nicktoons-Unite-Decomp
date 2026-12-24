@@ -8,7 +8,7 @@
 #include "game/TUnk801956D8.h"
 #include "game/TUnk80195710.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TRenderName.h"
 
 // The style (TUnk7F00A524::m_aStyles) of each of the 251 credit lines. It
@@ -69,7 +69,7 @@ void TUnk7F00A524::Unk01()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fRootWidth, fRootHeight;
     pRoot->GetDimensions(fRootWidth, fRootHeight);
 

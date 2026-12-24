@@ -17,7 +17,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195AE0.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk80195D40.h"

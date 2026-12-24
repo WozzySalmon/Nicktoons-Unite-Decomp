@@ -7,7 +7,7 @@
 #include "game/TUnk7F16B0DC.h"
 #include "toshi/T2DynamicVector.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 class TUnk7F16A9E8;
 class TUnk7F022F6C;
 
@@ -23,7 +23,7 @@ public:
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F16A9A8
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F16A9E8
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34: fn_7F16A584
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34: fn_7F16A584
     virtual void Unk7F084654(); // slot 35: fn_7F16A890
     virtual TINT Unk7F084688(); // slot 45: fn_7F16B2A8
     virtual TBOOL Unk7F084694(); // slot 47: fn_7F16B2A0
@@ -35,7 +35,7 @@ public:
     // Stand-in for the empty string the original keeps just after
     // "bad_alloc" (an inline member whose caller was linked away).
     const TCHAR *UnkStripped() TSTRIPPED;
-    void Unk7F16A690(TUnk7F069E78 *a_pProperties); // fn_7F16A690
+    void Unk7F16A690(AEntityParams *a_pProperties); // fn_7F16A690
 
     TUnk7F022F6C *m_pUnk170;            // 0x170: the named animation
     TPString8 m_strUnk174;              // 0x174: "Type"

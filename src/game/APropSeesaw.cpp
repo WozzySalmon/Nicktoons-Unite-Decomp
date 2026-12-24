@@ -260,7 +260,7 @@ void APropSeesaw::Unk7F082B04(const TVector4 &a_rcColour)
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropSeesaw::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSeesaw::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
     Unk7F15BD04();

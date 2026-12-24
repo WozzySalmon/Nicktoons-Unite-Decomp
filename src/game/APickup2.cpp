@@ -11,9 +11,9 @@
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195870.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195D14.h"
 #include "game/ANickToonsWorldState.h"
@@ -80,10 +80,10 @@ void APickup2::Unk7F1423E4()
     m_iUnk130 = 1;
 }
 
-void APickup2::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APickup2::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069C10(m_fUnk154, "Respawn");
 }
 
@@ -146,7 +146,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
-            TUnk7F068444 *pCollision = m_pUnk164->m_pUnk20;
+            ACollisionObject *pCollision = m_pUnk164->m_pUnk20;
             if (pCollision->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 Unk7F1427D0();
@@ -179,13 +179,13 @@ void APickup2::Unk7F084118(const TVector4 &a_rcPosition)
 
 void APickup2::Unk7F1428AC()
 {
-    TUnk7F13ED24 *pBase;
+    ATriggerUtil *pBase;
     if (m_uiUnk15C == 0xFFFFFFFF)
         Unk7F142E34(1);
     else
         TUnk80195730::ms_pSingleton->Unk7F03CBE8(m_uiUnk15C);
 
-    pBase = static_cast<TUnk7F13ED24 *>(this);
+    pBase = static_cast<ATriggerUtil *>(this);
     if (pBase->Unk7F13F218() != TNULL) {
         ANTWorldEntity *pOther = pBase->Unk7F13F218();
         pOther->Unk7F08467C(this, TNULL);
@@ -204,7 +204,7 @@ void APickup2::Unk7F1428AC()
     }
 }
 
-void APickup2::Unk7F1429D8(TUnk801958E8 *a_pUnk, const TVector4 &a_rOffset)
+void APickup2::Unk7F1429D8(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
     m_pUnk170 = a_pUnk;
     m_iUnk130 = 2;
@@ -221,7 +221,7 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     TVector4 vScaled = m_vUnk120 * a_fDeltaTime;
     TFLOAT fMag = vScaled.Magnitude();
     vScaled.Normalise();
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TVector4 vResult;
     TINT iOut;
 

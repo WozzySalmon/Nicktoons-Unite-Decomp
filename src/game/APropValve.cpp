@@ -67,7 +67,7 @@ void APropValve::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
     }
 }
 
-void APropValve::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropValve::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropSwitch::Unk7F0828CC(a_pProperties);
     Unk7F159944();

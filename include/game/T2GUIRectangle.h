@@ -1,19 +1,19 @@
-#ifndef GAME_TUNK7F2AE5C0_H
-#define GAME_TUNK7F2AE5C0_H
+#ifndef GAME_T2GUIRECTANGLE_H
+#define GAME_T2GUIRECTANGLE_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TVector2.h"
 
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 // A picture: the GUI element that draws one textured rectangle (0x70 bytes;
 // the picture of the texture table's records, game/Unk7F2AE5C0.cpp). The
 // vtable pointer is at 0x48.
-class TUnk7F2AE5C0 : public TUnkGUIElement {
+class T2GUIRectangle : public T2GUIElement {
 public:
-    TUnk7F2AE5C0();
+    T2GUIRectangle();
     // The constructor above and this destructor are what member objects call.
-    virtual ~TUnk7F2AE5C0();
+    virtual ~T2GUIRectangle();
     virtual void Render();
 
     // Sets the width and height (stored at 0x34 and 0x38).
@@ -26,7 +26,7 @@ public:
     void Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
                      const TVector2 *a_pUV3);
     // Takes the texture and the four corners from a record of the texture table.
-    void Unk7F2AE710(const TUnk7F2AECAC *a_pEntry);
+    void Unk7F2AE710(const T2GUITextureSection *a_pEntry);
     void Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3);
 
     void *m_pUnk4C;       // 0x4C: the texture (a record's 0x18)

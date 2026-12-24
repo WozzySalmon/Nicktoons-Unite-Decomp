@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F20A894: a HUD counter ----
 
@@ -96,7 +96,7 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkB8->m_fUnkAC = pBlock->m_fUnk18C;
     m_pUnkB8->m_iUnk98 = 1;
 
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC("LivesBit");
+    T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkBC->SetAttachment(4, 4);
@@ -108,7 +108,7 @@ TUnk7F20A894::TUnk7F20A894()
     m_pUnkBC->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
 
-    m_pUnkC0 = new TUnk7F2AE5C0();
+    m_pUnkC0 = new T2GUIRectangle();
     m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk194, fH);
     m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
@@ -203,7 +203,7 @@ void TUnk7F20A894::Unk7F20AF50()
 
 void TUnk7F20A894::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F20A894::Unk13()

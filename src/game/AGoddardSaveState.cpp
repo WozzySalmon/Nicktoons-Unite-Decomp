@@ -78,7 +78,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pUnk5C = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
         TUnk7F1D7108 *pList = new TUnk7F1D7108(this, m_pUnk5C);
         pList->Unk32();
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pList);
+        AGameStateController::ms_pSingleton->Unk7F011918(pList);
         m_iStep = 1;
         break;
     }
@@ -106,7 +106,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         m_pUnk5C = TNULL;
         TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);
         pMenu->Unk33();
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMenu);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
         m_iStep = 3;
         break;
     }

@@ -13,7 +13,7 @@
 #include "game/TUnk7F016E88.h"
 #include "game/TUnk7F01B398.h"
 #include "game/TUnk801959B8.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk80195DE0.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TEvent.h"
@@ -56,7 +56,7 @@ public:
 
 // The display context is TGUIDisplayContext (toshi/TGUIDisplayContext.h).
 
-void Unk7F0568A8(void *a_pUnk, TFLOAT *a_pfValue) __asm__("Unk7F0568A8__12TUnk7F055728P8TVector3");
+void Unk7F0568A8(void *a_pUnk, TFLOAT *a_pfValue) __asm__("Unk7F0568A8__9ARendererP8TVector3");
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (fn_7F019BD4, vtable lbl_80046810).
@@ -80,10 +80,10 @@ public:
     TINT m_iUnkD8;                    // 0xD8
 };
 
-void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("Unk7F2AC944__14TUnkGUIElementfff");
+void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("Unk7F2AC944__12T2GUIElementfff");
 // Formats text a_iText of the locale into a_wszOut (as in TUnk7F20EFA4.h).
 void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
-void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__14TUnkGUIElementf");
+void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");
 void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("__14T2GUITransform");
 void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 

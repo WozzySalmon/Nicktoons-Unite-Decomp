@@ -5,8 +5,8 @@
 #include "game/AEnemy.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F069A64.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/AEntityParams.h"
+#include "game/ATriggerUtil.h"
 #include "game/ANTEntityManager.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/T2DynamicVector.h"
@@ -56,8 +56,8 @@ public:
 
 // A world entity that spawns enemy waves from its properties. Its main
 // vtable is lbl_8005E058: vtdiff against ANTWorldEntity gives the overrides
-// of slots 1, 11, 34, 35 and 43. The later base TUnk7F13ED24 is at 0xD0.
-class AEnemyTrigger : public ANTWorldEntity, public TUnk7F13ED24 {
+// of slots 1, 11, 34, 35 and 43. The later base ATriggerUtil is at 0xD0.
+class AEnemyTrigger : public ANTWorldEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -65,7 +65,7 @@ public:
     virtual ~AEnemyTrigger();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 

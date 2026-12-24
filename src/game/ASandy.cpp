@@ -17,7 +17,7 @@
 #include "game/ASanyEscortSchedule.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D40.h"
@@ -143,7 +143,7 @@ void ASandy::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void ASandy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ASandy::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strUnk2F8, "TargetPath");

@@ -18,7 +18,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/ASSeq.h"
 #include "game/TUnk7F022F6C.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F2A7624.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -157,7 +157,7 @@ void ANTWorldEntityAnimated::Unk7F085164(const TVector4 &a_rcDirection)
         m_pAnimD0->GetModelRef()->Unk7F05BF78(a_rcDirection);
 }
 
-void ANTWorldEntityAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ANTWorldEntityAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TPString8 strModel;
     if (a_pProperties->Unk7F069F8C(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {

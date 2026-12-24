@@ -6,7 +6,7 @@
 #include "toshi/TClass.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 
 class AMotorComponent;
 class TUnk7F0628F4;
@@ -19,7 +19,7 @@ struct AAIObstruction {
     // Records an obstruction (CheckJumpMove: its distance call comes before
     // every store and the normal is read through a register; the other
     // probes write the fields themselves, each in its own order).
-    void Set(TUnk7F068444 *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fUnk20, TFLOAT a_fUnk24)
+    void Set(ACollisionObject *a_pObject, const TVector4 &a_rvNormal, TFLOAT a_fUnk20, TFLOAT a_fUnk24)
     {
         m_vNormal = a_rvNormal;
         m_fUnk20 = a_fUnk20;
@@ -29,7 +29,7 @@ struct AAIObstruction {
 
     // 0x0: the collision object of the obstruction; its owner (0x34) is the
     // entity, its owner kind (0x3C) 2 for a moving one.
-    TUnk7F068444 *m_pObject;
+    ACollisionObject *m_pObject;
     TUINT8 m_aUnk04[0xC];  // 0x4..0xF
     // 0x10: the obstruction's normal, zero when there is none (AAISteer).
     TVector4 m_vNormal;
@@ -47,7 +47,7 @@ struct AAIObstruction {
 // with the base's function.
 class TUnk80097BC0 : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP12TUnk7F068444");
+    inline virtual TBOOL Unk5(ACollisionObject *a_pHit) __asm__("Unk5__19TUnk8004FF50DeleterP16ACollisionObject");
 };
 
 // AAIMoveProbe (OpenToshi's class of the same name, 0x50 bytes): tests
@@ -85,7 +85,7 @@ public:
     TINT TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_rvDirection, TVector4 &a_rvPosition,
                         TFLOAT a_fUnk, TFLOAT a_fStepHeight, TUINT &a_ruiFlags, TUnk7F0628F4 *a_pCache);
     // The obstruction's PROBERESULT: 0 terrain, PushableObject or Object.
-    TINT ProbeResult(TUnk7F068444 *a_pObject);
+    TINT ProbeResult(ACollisionObject *a_pObject);
     // Sweeps the box down from a_rvPosition; a_rfProbeDst is the distance
     // to the ground. TFALSE when nothing is hit.
     TBOOL ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPosition, const TVector4 &a_rvHalfExtents,

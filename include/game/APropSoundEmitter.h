@@ -3,7 +3,7 @@
 
 #include "game/ANTWorldEntity.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world entity (0xF0 bytes, alignment 16) that plays a positional sound
 // when its "StartPlaying" property is set. The property names are the strings
@@ -16,7 +16,7 @@ public:
     virtual ~APropSoundEmitter();
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 
     // Stand-ins for inline members removed by the linker (TSTRIPPED): their

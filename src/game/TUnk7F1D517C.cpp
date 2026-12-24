@@ -30,7 +30,7 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
                                 0, 1, (const TCHAR **)lbl_800A5004);
     AddChildTail(m_pUnk58);
 
-    m_pUnk5C = new TUnk7F2AE940();
+    m_pUnk5C = new T2GUITextBox();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     m_pUnk5C->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
     m_pUnk5C->SetText(a_wszText);
@@ -90,7 +90,7 @@ void TUnk7F1D517C::Unk12()
     TFLOAT fWidth;
     TFLOAT fUnk;
     m_pUnk58->Unk7F21AF44(fWidth, fUnk);
-    TUnk7F2AE940 *pText = m_pUnk5C;
+    T2GUITextBox *pText = m_pUnk5C;
     TINT iShown = 1;
     TFLOAT fNewWidth = fX - (fWidth + fWidth);
     fX = fNewWidth;

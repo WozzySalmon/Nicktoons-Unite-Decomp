@@ -21,7 +21,7 @@
 #include "game/AEnemy.h"
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 extern T2GlobalAllocator lbl_80197624;

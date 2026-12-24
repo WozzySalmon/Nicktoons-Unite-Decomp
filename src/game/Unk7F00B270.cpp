@@ -10,7 +10,7 @@
 #include "game/TUnk801956D8.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk80195710.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 TUnk7F00B270::TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
 {
@@ -23,10 +23,10 @@ TUnk7F00B270::TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
     if (a_iNumItems != 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
-        TUnkGUIElement *pElement = new TUnkGUIElement();
+        T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
         pElement->m_iUnk2C = 4;
         pElement->m_iUnk30 = 4;
@@ -84,7 +84,7 @@ void TUnk7F00B270::Unk01()
                                      (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
     }
 
-    TUnkGUIElement *pBar = m_pMenu->m_pUnk2C;
+    T2GUIElement *pBar = m_pMenu->m_pUnk2C;
     if (pBar != TNULL) {
         TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
         pBar->m_iUnk3C = (TINT)(pColours->m_afUnk38[0] * 255.0f) << 24 |

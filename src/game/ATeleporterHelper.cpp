@@ -5,7 +5,7 @@
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "game/ATeleporterHelper.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(ATeleporterHelper, ANTWorldEntity, 0, 16);
 
@@ -26,7 +26,7 @@ ATeleporterHelper::~ATeleporterHelper()
 {
 }
 
-void ATeleporterHelper::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ATeleporterHelper::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F06A0F4(m_szTargetEntity, "TargetEntity");

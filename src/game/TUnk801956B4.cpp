@@ -3,7 +3,7 @@
 #include "game/TUnk7F20EFA4.h"
 #include "toshi/TObject.h"
 #include "game/TUnk801956B4.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk7F02FA7C.h"
 #include "game/AGUIAudioContext.h"
 #include "game/TUnk80195D14.h"

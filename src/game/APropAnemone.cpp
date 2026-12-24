@@ -9,7 +9,7 @@
 #include "game/AModelInstance.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AProjectileWaterSpray.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
@@ -105,7 +105,7 @@ void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void APropAnemone::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropAnemone::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069CC4(m_iUnk1AC, "Alive");
     APropTramp::Unk7F0828CC(a_pProperties);

@@ -15,7 +15,7 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector2.h"
@@ -102,7 +102,7 @@ void TUnk7F089CDC::Unk7(TFLOAT a_fDeltaTime)
 
 // The sweep of a ray against the world (fn_7F069444), as game/Unk7F062D44.cpp
 // declares it.
-TBOOL Unk7F069444(TUnk7F068444 *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
+TBOOL Unk7F069444(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
                   TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
                   void *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
 
@@ -123,7 +123,7 @@ void TUnk7F089CDC::Unk8()
         m_iUnk4C = 0;
     }
 
-    TINT iResult = TUnk7F055728::ms_pSingleton->Unk7F056B20(&m_vPos, (TVector4 *)&vScreen, 40.0f, 40.0f, 40.0f, 40.0f);
+    TINT iResult = ARenderer::ms_pSingleton->Unk7F056B20(&m_vPos, (TVector4 *)&vScreen, 40.0f, 40.0f, 40.0f, 40.0f);
     if (iResult == 0) {
         vPos = m_vPos;
     } else if (iResult != 9) {
@@ -133,7 +133,7 @@ void TUnk7F089CDC::Unk8()
         TVector3 vOrigin;
         TVector3 vDirection;
         GetRotation(qCamera, pCamera->GetMatrix());
-        TUnk7F055728::ms_pSingleton->Unk7F0570F4(&vCamera.AsVector3(), &qCamera, &vScreen, &vOrigin, &vDirection);
+        ARenderer::ms_pSingleton->Unk7F0570F4(&vCamera.AsVector3(), &qCamera, &vScreen, &vOrigin, &vDirection);
 
         TVector4 vRayStart;
         vRayStart.Set(vOrigin);

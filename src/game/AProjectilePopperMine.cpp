@@ -16,7 +16,7 @@
 #include "game/AShieldPopper.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195B70.h"
@@ -123,7 +123,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vNormal;
         TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
         TINT iOut;
-        TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
             vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
             m_pUnk7C->m_pUnk20, TNULL, 0, iMask, 0x27);
         if (pHit) {
@@ -134,7 +134,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vHit;
                 TVector4 vHitNormal;
-                if (TUnk801958E8::ms_pSingleton->Unk7F063950(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
+                if (ACollisionManager2::ms_pSingleton->Unk7F063950(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
                                                              &vHitNormal)) {
                     TMatrix44 oMatrix = TMatrix44::IDENTITY;
                     if (TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) < 0.9f) {

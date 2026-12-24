@@ -8,7 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/APropSnapTo.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(APropSnapTo, ANTWorldEntity, 0x10000, 16);
 
@@ -20,7 +20,7 @@ APropSnapTo::~APropSnapTo()
 {
 }
 
-void APropSnapTo::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSnapTo::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
 

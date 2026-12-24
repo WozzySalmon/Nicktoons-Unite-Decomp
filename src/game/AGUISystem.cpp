@@ -20,7 +20,7 @@
 #include "game/AGUIInputContext.h"
 #include "game/AGUIRenderObject.h"
 #include "game/AGUIGameHudChange.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // game/AGUITextureFactory.h, as far as it is used here: the header would add
 // TTextureFactory.h's two strings, which this unit's .rodata doesn't have.
@@ -49,16 +49,16 @@ public:
     void *m_pUnk20;        // 0x20
 };
 
-// The game state manager (AApplication.h's TUnk7F0115C4): only what the
+// The game state manager (AApplication.h's AGameStateController): only what the
 // paint callback calls.
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 
     TINT m_unk00[0x60 / 4];
-    virtual ~TUnk7F0115C4();
-    virtual void Unk7F011778() __asm__("Unk21__12TUnk7F0115C4");
+    virtual ~AGameStateController();
+    virtual void Unk7F011778() __asm__("Unk21__20AGameStateController");
 };
 
 // The top of a TStack's items (an instance in game/AApplication.cpp).
@@ -146,14 +146,14 @@ TBOOL AGUISystem::Init()
         m_apRenderObjects[i]->Unk7F035288((TUnk7F035288 *)m_pScreen);
     }
 
-    m_pRootElement = new TUnkGUIElement;
+    m_pRootElement = new T2GUIElement;
     m_pRootElement->SetAttachment(4, 4);
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pRootElement->SetDimensions(fWidth - lbl_801956E0 - lbl_801956E4, fHeight - lbl_801956DC - lbl_801956E8);
     pRoot->AddChildTail(m_pRootElement);
-    TUnkGUIElement::ms_pfnIsVisible = IsElementVisible;
+    T2GUIElement::ms_pfnIsVisible = IsElementVisible;
     return TTRUE;
 }
 
@@ -166,7 +166,7 @@ TSTRIPPED const TCHAR *AGUISystem_LoadMain()
 
 void AGUISystem::Destroy()
 {
-    TUnkGUIElement::ms_pfnIsVisible = TNULL;
+    T2GUIElement::ms_pfnIsVisible = TNULL;
     if (m_pUnkD4) {
         m_pUnkD4->RemoveFromParent();
         delete m_pUnkD4;
@@ -262,11 +262,11 @@ TBOOL AGUISystem::OnScreenPaint(void *a_pCaller, void *a_pOwner, void *a_pData)
     if (s_iPaintDisabled != 1) {
         TINT iEvent = *(TINT *)a_pData;
         if (iEvent == 0) {
-            if (TUnk7F0115C4::IsSingletonCreated())
-                TUnk7F0115C4::ms_pSingleton->Unk7F011778();
+            if (AGameStateController::IsSingletonCreated())
+                AGameStateController::ms_pSingleton->Unk7F011778();
         } else if (iEvent == 1) {
-            if (TUnk7F0115C4::IsSingletonCreated())
-                TUnk7F0115C4::ms_pSingleton->Unk7F011778();
+            if (AGameStateController::IsSingletonCreated())
+                AGameStateController::ms_pSingleton->Unk7F011778();
         }
     }
     return TTRUE;
@@ -277,7 +277,7 @@ void AGUISystem::ApplyHUDParams()
     m_pInputContext->UpdateStatusDisplay();
 }
 
-TBOOL AGUISystem::IsElementVisible(TUnkGUIElement *a_pElement)
+TBOOL AGUISystem::IsElementVisible(T2GUIElement *a_pElement)
 {
     return (a_pElement->m_uiUnk44 & ms_pSingleton->m_uiVisibleMask) != 0;
 }

@@ -36,14 +36,14 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
     case 1: {
         TUnk7F00BD3C *pQuestion = new TUnk7F00BD3C(0x3D8, &m_iAnswer, 2, 0);
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         m_iUnk08 = 3;
         break;
     }
     case 2: {
         TUnk7F00BD3C *pQuestion = new TUnk7F00BD3C(0x3D9, &m_iAnswer, 2, 0);
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         m_iUnk08 = 3;
         break;
     }
@@ -69,7 +69,7 @@ void TUnk7F00F7F0::Unk06(TFLOAT a_fDeltaTime)
             TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
             pSave->Unk33();
             m_pState->m_iUnk74 = 0;
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
+            AGameStateController::ms_pSingleton->Unk7F011918(pSave);
             m_iUnk08 = 4;
         }
         break;

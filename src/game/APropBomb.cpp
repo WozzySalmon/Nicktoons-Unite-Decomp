@@ -17,9 +17,9 @@
 #include "game/APlankton.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/TUnk8019599C.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195D14.h"
@@ -274,7 +274,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = 3.0f;
         void *pFilter = m_pUnk20;
         TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
+        if (ACollisionManager2::ms_pSingleton->Unk7F063950(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
             if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 vNormal.Negate3(vNormal);
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -314,7 +314,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             for (TINT i = 0; i < 4; i++) {
                 APlayerEntity *pPlayer = pManager->m_apPlayers[i];
                 if (pPlayer)
-                    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(pPlayer->m_pUnk318, 0, 2, 1, 0);
+                    AVibrationManager::ms_pSingleton->Unk7F02F6F4(pPlayer->m_pUnk318, 0, 2, 1, 0);
             }
         }
         // A cast, not AsVector3: through the inline the address goes into a
@@ -394,11 +394,11 @@ void APropBomb::Unk7F126804()
 void APropBomb::Unk7F126998()
 {
     if (!m_pUnk20) {
-        m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
+        m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), TUnk80197CFC::ms_iFlags);
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
-            TUnk7F067DE0 *pList = new TUnk7F067DE0();
-            pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            ACollisionModelInstance *pList = new ACollisionModelInstance();
+            pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *Unk7F084640();

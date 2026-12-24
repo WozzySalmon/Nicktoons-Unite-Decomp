@@ -5,7 +5,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F0AFAF8.h"
 #include "game/AJackFenton.h"
 #include "game/APlayerBehaviour.h"
@@ -34,7 +34,7 @@
 #include "game/ATeleportBlocker.h"
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195960.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AAINetwork.h"
@@ -198,7 +198,7 @@ TINT APlayerBehaviour::Unk7F0AFDF0()
     oFilter.m_bUnk04 = TFALSE;
     oFilter.m_iUnk08 = 1;
     oFilter.m_iUnk0C = 0;
-    TUnk801958E8::ms_pSingleton->Unk7F062DA0(((ANTWorldEntity *)m_pUnk0C)->Unk7F0847A8(),
+    ACollisionManager2::ms_pSingleton->Unk7F062DA0(((ANTWorldEntity *)m_pUnk0C)->Unk7F0847A8(),
                                              ((ANTWorldEntity *)m_pUnk0C)->Unk7F084640(),
                                              ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, &oFilter, 2, -0xB1, 0x27);
     if (oFilter.m_bUnk04)
@@ -754,7 +754,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
     vDir.NormaliseXZ();
     TINT iCount = 0;
     TVector4 vDelta;
-    TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
     TUnk7F0B2760 oFilter;
     for (; m_itCandidate != itEnd; ++m_itCandidate, iCount++) {
         if (iCount >= s_iAPlayerBehaviourMaxNodes)
@@ -776,7 +776,7 @@ TBOOL TUnk7F0B2034::Unk7F0B21B0()
         oFilter.m_bUnk04 = TFALSE;
         oFilter.m_iUnk08 = 0;
         oFilter.m_iUnk0C = 1;
-        TUnk7F068444 *pHit = pCollision->Unk7F062DA0(pCandidate->m_vPosition,
+        ACollisionObject *pHit = pCollision->Unk7F062DA0(pCandidate->m_vPosition,
                                                 ((ANTWorldEntity *)m_pUnkFB4)->Unk7F084640(),
                                                 ((ANTWorldEntity *)m_pUnkFB4)->m_pUnk20, &oFilter, 2, -0xB1, 0x27);
         if (!oFilter.m_bUnk04 && pHit == TNULL) {
@@ -800,7 +800,7 @@ TUnk7F1C2928 s_aAPlayerBehaviourList;
 
 // Inline (only the vtable needs it), so GCC writes it after the static
 // initialiser, as in the original unit.
-inline TBOOL TUnk7F0B2760::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F0B2760::Unk5(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsExactly(&ATeleportBlocker::ms_oClass)) {
         ATeleportBlocker *pBlocker = static_cast<ATeleportBlocker *>(

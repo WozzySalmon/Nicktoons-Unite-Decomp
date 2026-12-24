@@ -7,7 +7,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk7F129738.h"
 #include "game/TUnk7F12AB84.h"

@@ -14,7 +14,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
 
@@ -203,7 +203,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                 return;
             }
 
-            TUnk7F068444 *pHit;
+            ACollisionObject *pHit;
             if (m_iUnkC0 == 0) {
                 pHit = Unk7F17ECD4(iType);
             }
@@ -250,7 +250,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
     }
 }
 
-TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
+ACollisionObject *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
 {
     // The sphere's radius goes in w; declared first, as its constant comes
     // before 0.5f in the original's pool.
@@ -260,7 +260,7 @@ TUnk7F068444 *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
     TUINT8 aUnk20[0x10];
     vPos.w = fRadius;
 
-    return TUnk801958E8::ms_pSingleton->Unk7F064424(
+    return ACollisionManager2::ms_pSingleton->Unk7F064424(
         &vPos,
         &fUnk30,
         aUnk20,

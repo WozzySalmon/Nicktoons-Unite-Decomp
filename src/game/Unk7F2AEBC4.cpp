@@ -3,15 +3,15 @@
 
 #include <new>
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F2AE894.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIRenderer.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TMemory.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TVector2.h"
 
 TTRB *T2GUITextureSectionManager::g_trb = TNULL;
 T2GUITextureSectionManager::TRBHeader *T2GUITextureSectionManager::g_defblock = TNULL;
-TUnk7F2AECAC *T2GUITextureSectionManager::g_sections = TNULL;
+T2GUITextureSection *T2GUITextureSectionManager::g_sections = TNULL;
 
 TBOOL T2GUITextureSectionManager::Open(const TCHAR *a_szFileName)
 {
@@ -36,10 +36,10 @@ void T2GUITextureSectionManager::Close()
     }
 }
 
-TUnk7F2AECAC *T2GUITextureSectionManager::GetTextureSection(const TCHAR *a_szSectionName)
+T2GUITextureSection *T2GUITextureSectionManager::GetTextureSection(const TCHAR *a_szSectionName)
 {
     if (g_sections) {
-        TUnk7F2AECAC *pSection = g_sections;
+        T2GUITextureSection *pSection = g_sections;
         for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
             if (TStringManager::String8Compare(a_szSectionName, pSection->m_szName, -1) == 0)
                 return pSection;
@@ -53,8 +53,8 @@ extern TUnk7F2BA68C *lbl_80196140;
 
 void T2GUITextureSectionManager::CreateMaterials()
 {
-    TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
-    TUnk7F2AECAC *pSection = g_sections;
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
+    T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
         if (pSection->m_pUnk18 == TNULL) {
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);
@@ -79,8 +79,8 @@ void T2GUITextureSectionManager::CreateMaterials()
 
 void T2GUITextureSectionManager::DestroyMaterials()
 {
-    TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
-    TUnk7F2AECAC *pSection = g_sections;
+    T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
+    T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
         if (pSection->m_pUnk18) {
             pRenderer->DestroyMaterial(pSection->m_pUnk18);
@@ -93,8 +93,8 @@ void T2GUITextureSectionManager::DestroyMaterials()
 void T2GUITextureSectionManager::UpdateMaterials()
 {
     if (g_sections) {
-        TUnk7F2AE894 *pRenderer = (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
-        TUnk7F2AECAC *pSection = g_sections;
+        T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
+        T2GUITextureSection *pSection = g_sections;
         for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);
             if (pSection->m_pUnk18 != TNULL) {

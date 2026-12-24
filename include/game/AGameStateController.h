@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F0115C4_H
-#define GAME_TUNK7F0115C4_H
+#ifndef GAME_AGAMESTATECONTROLLER_H
+#define GAME_AGAMESTATECONTROLLER_H
 
 #include "toshi/TSingleton.h"
 #include "toshi/T2Vector.h"
@@ -13,10 +13,10 @@
 // and the commands of the current input event. AApplication creates it.
 // This is the full class; AApplication.h and several units declare only
 // the parts they use. The code is in src/game/Unk7F0115C4.cpp.
-class TUnk7F0115C4 : public TSingleton<TUnk7F0115C4> {
+class AGameStateController : public TSingleton<AGameStateController> {
 public:
-    TUnk7F0115C4();
-    virtual ~TUnk7F0115C4();
+    AGameStateController();
+    virtual ~AGameStateController();
     // They forward to the current state's Unk21 and Unk22.
     virtual void Unk21();
     virtual void Unk22();

@@ -18,7 +18,7 @@
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195DA0.h"
 #include "game/TUnk8008BBF0.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TString8.h"
@@ -164,7 +164,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hits oHits;
 
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
         vStart, vDirection, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();

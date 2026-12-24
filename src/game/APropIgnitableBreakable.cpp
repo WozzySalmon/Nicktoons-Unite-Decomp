@@ -11,8 +11,8 @@
 #include "game/AAnimatableObject.h"
 #include "game/TUnk7F021524.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F069E78.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/AEntityParams.h"
+#include "game/ATriggerUtil.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ASoundManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -96,7 +96,7 @@ void APropIgnitableBreakable::Unk7F083C50()
         m_pUnk2C8->Unk7F05D8B4();
 }
 
-void APropIgnitableBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropIgnitableBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TPString8 oIgniteType;
     a_pProperties->Unk7F069F8C(oIgniteType, "IgniteType");

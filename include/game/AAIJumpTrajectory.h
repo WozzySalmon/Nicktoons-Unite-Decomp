@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1ACC00_H
-#define GAME_TUNK7F1ACC00_H
+#ifndef GAME_AAIJUMPTRAJECTORY_H
+#define GAME_AAIJUMPTRAJECTORY_H
 
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
@@ -7,12 +7,12 @@
 // A 0x40-byte trajectory/planner helper whose unit (game/Unk7F1ACA78.cpp) is
 // still the original's code. The functions here are the ones the crocker
 // projectiles call; the class keeps their addresses as names.
-class TUnk7F1ACC00 {
+class AAIJumpTrajectory {
 public:
-    TUnk7F1ACC00();
+    AAIJumpTrajectory();
     // Sets up and then plans the flight (fn_7F1ACCA8).
-    TUnk7F1ACC00(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
-    ~TUnk7F1ACC00(); // fn_7F1ACD68
+    AAIJumpTrajectory(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue);
+    ~AAIJumpTrajectory(); // fn_7F1ACD68
 
     // Advances the time and tells whether the flight is still going.
     TBOOL Unk7F1ACF14(TFLOAT a_fDeltaTime);

@@ -104,7 +104,7 @@ void TUnk7F1C8B04::Unk09()
     m_pBox->RemoveFromParent();
     m_pText->RemoveFromParent();
     m_pBackground->RemoveFromParent();
-    TUnkGUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->AddChildTail(m_pBackground);
     m_pBox->AddChildTail(m_pGlow);
     pRoot->AddChildTail(m_pBox);

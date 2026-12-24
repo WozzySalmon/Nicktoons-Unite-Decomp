@@ -16,7 +16,7 @@
 #include "game/TUnk7F1972ACObject.h"
 #include "game/AWeaponWaterSpray.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TModel.h"
 #include "toshi/TStringManager.h"
 

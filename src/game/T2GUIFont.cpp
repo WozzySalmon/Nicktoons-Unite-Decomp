@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/TUnk7F02FA7C.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2GUITransform.h"
 #include "toshi/TVector2.h"
 #include "toshi/TMemory.h"
@@ -11,7 +11,7 @@
 #include "toshi/TUnk7F26245C.h"
 #include <string.h>
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F2AE894.h"
+#include "game/T2GUIRenderer.h"
 
 // ---- The font ----
 
@@ -20,9 +20,9 @@
 // 0 or 1 first.
 #define IS_SPACE(C) ((((C)&0xFF) - 9 <= 4u || ((C)&0xFF) == 0x20) && ((C)&~0xFF) == 0)
 
-static inline TUnk7F2AE894 *GetRenderer()
+static inline T2GUIRenderer *GetRenderer()
 {
-    return (TUnk7F2AE894 *)lbl_80196140->GetUnk00();
+    return (T2GUIRenderer *)lbl_80196140->GetUnk00();
 }
 
 T2GUIFont::T2GUIFont()
@@ -211,7 +211,7 @@ void T2GUIFont::DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, 
 {
     TFLOAT fOffsetX = 0.0f;
     TFLOAT fOffsetY = 0.0f;
-    TUnk7F2AE894 *pRenderer = GetRenderer();
+    T2GUIRenderer *pRenderer = GetRenderer();
     TFLOAT fX = a_fX;
     pRenderer->SetMaterial(m_pMaterial);
     pRenderer->Unk11(a_iColour);

@@ -1,5 +1,5 @@
 // game/Unk7F1ACA78.cpp (0x7F1ACA78-0x7F1AD0C0): a box with a list of names
-// and the trajectory helper TUnk7F1ACC00. AIMoveGoal_t's reset after it is
+// and the trajectory helper AAIJumpTrajectory. AIMoveGoal_t's reset after it is
 // in game/Unk7F1AD0C0.cpp.
 
 #include <new>
@@ -8,7 +8,7 @@
 // names), so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
 #include "game/TUnk7F1ACA78.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRenderContext.h"
 
@@ -52,7 +52,7 @@ void TUnk7F1ACBStack::PushBack(const TString8 &a_rString)
         new (pSlot) TString8(a_rString, TNULL);
 }
 
-TUnk7F1ACC00::TUnk7F1ACC00()
+AAIJumpTrajectory::AAIJumpTrajectory()
 {
     m_vUnk00 = TVector4::VEC_ZERO;
     m_vUnk10 = TVector4::VEC_ZERO;
@@ -62,7 +62,7 @@ TUnk7F1ACC00::TUnk7F1ACC00()
     m_iUnk3C = 0;
 }
 
-TUnk7F1ACC00::TUnk7F1ACC00(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
+AAIJumpTrajectory::AAIJumpTrajectory(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
 {
     m_vUnk00 = TVector4::VEC_ZERO;
     m_vUnk10 = TVector4::VEC_ZERO;
@@ -73,11 +73,11 @@ TUnk7F1ACC00::TUnk7F1ACC00(TVector4 &a_rOut, const TVector4 &a_rStart, const TVe
     Unk7F1ACD90(a_rOut, a_rStart, a_rEnd, a_fValue);
 }
 
-TUnk7F1ACC00::~TUnk7F1ACC00()
+AAIJumpTrajectory::~AAIJumpTrajectory()
 {
 }
 
-void TUnk7F1ACC00::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
+void AAIJumpTrajectory::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
 {
     m_fUnk30 = 0.0f;
     TFLOAT fA = a_rOut.y * (a_rStart.y - a_fValue);
@@ -99,13 +99,13 @@ void TUnk7F1ACC00::Unk7F1ACD90(TVector4 &a_rOut, const TVector4 &a_rStart, const
     m_iUnk3C = 1;
 }
 
-TBOOL TUnk7F1ACC00::Unk7F1ACF14(TFLOAT a_fDeltaTime)
+TBOOL AAIJumpTrajectory::Unk7F1ACF14(TFLOAT a_fDeltaTime)
 {
     m_fUnk30 = m_fUnk30 + a_fDeltaTime * m_fUnk38;
     return m_fUnk30 <= m_fUnk34;
 }
 
-void TUnk7F1ACC00::Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue)
+void AAIJumpTrajectory::Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue)
 {
     TFLOAT fTime = m_fUnk30 + a_fValue;
     if (fTime > m_fUnk34)

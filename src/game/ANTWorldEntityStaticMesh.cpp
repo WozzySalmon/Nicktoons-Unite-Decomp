@@ -8,7 +8,7 @@
 #include <new>
 #include "game/TUnk7F20EFA4.h"
 #include "game/ANTWorldEntityStaticMesh.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/TUnk80195670.h"
@@ -36,7 +36,7 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
     ANTWorldEntityStaticMesh::Unk7F08461C(1);
 }
 
-void ANTWorldEntityStaticMesh::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void ANTWorldEntityStaticMesh::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
 

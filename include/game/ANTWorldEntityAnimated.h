@@ -61,7 +61,7 @@ public:
     virtual void Unk7F083C50(); // slot 22
     virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
     // Reads "Model", "Animation" and "Speed" from the properties.
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F084708(); // slot 55
 

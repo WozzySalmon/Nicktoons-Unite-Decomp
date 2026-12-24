@@ -120,7 +120,7 @@ public:
     static TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
 
     TUnk7F1CDE44 *m_pSelf;       // 0x120
-    TUnkGUIElement *m_pUnk124;   // 0x124
+    T2GUIElement *m_pUnk124;   // 0x124
 };
 
 #endif

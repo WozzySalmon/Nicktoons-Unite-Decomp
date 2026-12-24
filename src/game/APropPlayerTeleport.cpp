@@ -7,7 +7,7 @@
 #include "game/ADanny.h"
 #include "game/APropPlayerTeleport.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk7F2913C4.h"
@@ -34,7 +34,7 @@ TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 APropPlayerTeleport::APropPlayerTeleport()
     : m_vUnkD0(TVector4::VEC_ZERO), m_iUnk124(1), m_iUnk128(0), m_iUnk12C(1), m_fUnk130(1.0f)
 {
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 }
 
 APropPlayerTeleport::~APropPlayerTeleport()
@@ -72,10 +72,10 @@ void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void
     }
 }
 
-void APropPlayerTeleport::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPlayerTeleport::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TVector4 vDimensions;
-    TUnk7F069E78 *pProperties = a_pProperties;
+    AEntityParams *pProperties = a_pProperties;
 
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069D88(vDimensions, "AABBDimensions");

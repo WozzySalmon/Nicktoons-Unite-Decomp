@@ -51,18 +51,18 @@ void AGameLoader::Unk7F00FCF8()
 
 void AGameLoader::Unk7F00FCFC()
 {
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AFrontEndMovieState());
+    AGameStateController::ms_pSingleton->Unk7F011918(new AFrontEndMovieState());
 }
 
 void AGameLoader::Unk7F00FD48(const void *a_pLevel)
 {
-    TUnk7F0115C4::ms_pSingleton->Shutdown();
+    AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
     Unk7F00FDDC();
     TUnk80195C40::ms_pSingleton->Unk7F1967B8(g_oTheApp.m_pUnk6C);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
     TUnk801956D8::ms_pSingleton->m_pUnk38->Unk7F037188();
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pState);
+    AGameStateController::ms_pSingleton->Unk7F011918(pState);
 }
 
 void AGameLoader::Unk7F00FDDC()
@@ -103,7 +103,7 @@ void AGameLoader::Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk)
     while (pUnk->Unk7F1ABFCC())
         ;
 
-    TUnk7F0115C4::ms_pSingleton->Shutdown();
+    AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
     TUnk801956D8::ms_pSingleton->Shutdown();
 
@@ -116,26 +116,26 @@ void AGameLoader::Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk)
     TRenderInterface::ms_pSingleton->FlushDyingResources();
 
     Unk7F00FE10();
-    TUnk7F055728::ms_pSingleton->Unk7F057484();
+    ARenderer::ms_pSingleton->Unk7F057484();
     TUnk801956D8::ms_pSingleton->m_pUnk38->Unk7F037188();
 
     if (a_bUnk) {
         g_oTheApp.m_pUnk6C->m_aUnk00[3] |= 1;
         AFrontEndPreLevelMovieState *pMovie = new AFrontEndPreLevelMovieState(TTRUE);
         pMovie->SetLevel(0x12);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMovie);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMovie);
         return;
     }
 
     switch (a_iLevel) {
     case 0x12:
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(new AFrontEndMainMenuState());
+        AGameStateController::ms_pSingleton->Unk7F011918(new AFrontEndMainMenuState());
         break;
     case 0x11:
     case 4: {
         AFrontEndPreLevelMovieState *pMovie = new AFrontEndPreLevelMovieState(TFALSE);
         pMovie->SetLevel(a_iLevel);
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMovie);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMovie);
         break;
     }
     default:

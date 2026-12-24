@@ -3,7 +3,7 @@
 
 #include "game/ANTGameState.h"
 #include "game/AGoddardSaveState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk801956C0.h"
 #include "game/ALetterBoxHudElement.h"
 #include "toshi/T2Locale.h"
@@ -14,7 +14,7 @@
 #include "game/AApplication.h"
 
 class PPropertyValue;
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 class TUnk7F00F70C;
 
 class TUnk7F0147DC;
@@ -60,7 +60,7 @@ public:
     AGoddardSaveState *m_pState140;   // 0x140
     TINT m_iStep144;                  // 0x144
     TUnk7F20EFA4 *m_pMenu148;         // 0x148
-    TUnkGUIElement *m_pElement14C;    // 0x14C
+    T2GUIElement *m_pElement14C;    // 0x14C
     TUnk7F0124B0 m_oProp150;          // 0x150
     TUnk7F0124B0 m_oProp1D0;          // 0x1D0
     TUnk7F0124B0 m_oProp250;          // 0x250

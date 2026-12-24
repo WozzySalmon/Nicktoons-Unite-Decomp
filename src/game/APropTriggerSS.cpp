@@ -7,11 +7,11 @@
 #include "game/ASSeq.h"
 #include "game/AApplication.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 
 TDEFINE_CLASS(APropTriggerSS, APropTrigger, 0x10000, 16);
 
-void APropTriggerSS::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTriggerSS::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strSequence, "Sequence");
@@ -36,14 +36,14 @@ void APropTriggerSS::Unk7F154D98()
     if (!bNoName && m_iUnk104 == 0
         && !ASSeqController::ms_pSingleton->Unk7F23AC40()) {
         m_iUnk104 = 1;
-        TUnk7F13ED24::Unk7F13F230(this);
+        ATriggerUtil::Unk7F13F230(this);
 
         if (!ASSeqController::ms_pSingleton->Unk7F23AC40()) {
             if (ASSeqController::ms_pSingleton->Unk7F23AC6C(
                     ((const TString8 *)m_strSequence)->m_pBuffer) == TNULL
                 || ASSeqController::ms_pSingleton->Unk7F23AC6C(
                     ((const TString8 *)m_strSequence)->m_pBuffer)->m_bUnk3C != 1) {
-                TUnk7F0115C4::ms_pSingleton->Unk7F011918(
+                AGameStateController::ms_pSingleton->Unk7F011918(
                     new ASSeqState(*(const TString8 *)m_strSequence, m_iUnk100));
             }
         }

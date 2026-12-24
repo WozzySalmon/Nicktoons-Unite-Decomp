@@ -37,7 +37,7 @@ void ASSeqFade::Reset(TBOOL a_bOpaque)
     if (a_bOpaque) {
         m_bFadingIn = 0;
         m_fAlpha = 1.0f;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     } else {
         m_bFadingIn = 1;
         m_fAlpha = 0.0f;
@@ -56,7 +56,7 @@ void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk)
         m_fDuration = a_fDuration;
         m_fUnk10 = a_fUnk;
         m_fUnk18 = m_fAlpha;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
 
@@ -74,7 +74,7 @@ void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk)
         m_bFadingIn = 0;
         m_fUnk10 = a_fUnk;
         m_fUnk18 = m_fAlpha;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     }
 }
 
@@ -87,7 +87,7 @@ void ASSeqFade::Update(TFLOAT a_fDeltaTime)
     if (m_bFadingIn != 0) {
         m_fTime = m_fDuration = 0.0f;
         if (m_fUnk10 == 1.0f)
-            TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+            AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
         return;
     } else {
         m_fTime = m_fDuration;

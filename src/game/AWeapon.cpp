@@ -10,7 +10,7 @@
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195C40.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 
 TDEFINE_CLASS(AWeapon, TObject, 0x10000, 4);
 
@@ -132,7 +132,7 @@ void AWeapon::Unk7F18B8E0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
-        TUnk801956B8::ms_pSingleton->Unk7F02F6F4(((APlayerEntity *)m_pEntity)->m_pUnk318,
+        AVibrationManager::ms_pSingleton->Unk7F02F6F4(((APlayerEntity *)m_pEntity)->m_pUnk318,
                                                   a_iUnk1, a_iUnk2, a_iUnk3, 0);
     }
 }

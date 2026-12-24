@@ -5,7 +5,7 @@
 #include "game/TUnk7F059C10.h"
 #include "toshi/TPString8.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world entity with a static mesh (0x100 bytes, 16-byte aligned). Its
 // constructor builds the 0x30-byte mesh object at 0xD0 from the owner's
@@ -28,7 +28,7 @@ public:
     virtual TINT Unk7F084614(); // slot 17
     virtual void Unk7F08461C(TINT a_iUnk); // slot 18
     virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
 
     virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23

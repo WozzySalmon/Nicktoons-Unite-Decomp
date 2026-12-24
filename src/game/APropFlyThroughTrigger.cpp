@@ -7,12 +7,12 @@
 #include "game/AApplication.h"
 #include "game/TUnk80195F00.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TMemory.h"
 
 TDEFINE_CLASS(APropFlyThroughTrigger, APropTrigger, 0x10000, 16);
 
-void APropFlyThroughTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropFlyThroughTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strCameraAnim, "CameraAnim");
@@ -24,7 +24,7 @@ void APropFlyThroughTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, v
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
         if (Unk7F153FCC(a_rObject) != 0) {
-            TUnk7F13ED24::Unk7F13F230(this);
+            ATriggerUtil::Unk7F13F230(this);
             Unk7F151A98();
             m_iUnkE0 = 1;
         }
@@ -36,7 +36,7 @@ void APropFlyThroughTrigger::Unk7F151A98()
     TPooledString8 *pString = m_strCameraAnim.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
-        TUnk7F0115C4 *pManager = TUnk7F0115C4::ms_pSingleton;
+        AGameStateController *pManager = AGameStateController::ms_pSingleton;
         AFlyThroughState *pState = new AFlyThroughState(this, m_strCameraAnim, m_oUnk100.m_fDuration);
         pManager->Unk7F011918(pState);
     }
@@ -45,7 +45,7 @@ void APropFlyThroughTrigger::Unk7F151A98()
 void APropFlyThroughTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
-        TUnk7F13ED24::Unk7F13F230(this);
+        ATriggerUtil::Unk7F13F230(this);
         Unk7F151A98();
         m_iUnkE0 = 1;
     }

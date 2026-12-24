@@ -9,7 +9,7 @@
 #include "game/AProjectileWaterSpray.h"
 #include "game/TUnk8008C780.h"
 #include "game/TUnk7F063540.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195D60.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
@@ -52,12 +52,12 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
     oCallback.m_pUnk04 = this;
     TUnk7F063540Hits oHits;
 
-    TUnk801958E8 *pManager = TUnk801958E8::GetSingleton();
+    ACollisionManager2 *pManager = ACollisionManager2::GetSingleton();
     TObject *pIgnore = TNULL;
     if (m_pUnk40 != TNULL)
         pIgnore = m_pUnk40->m_pUnk20;
 
-    TUnk7F068444 *pResult = pManager->Unk7F063540(
+    ACollisionObject *pResult = pManager->Unk7F063540(
         vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
     if (pResult != TNULL) {
         TVector4 vHit = vStart + vDir * fDistance;
@@ -131,7 +131,7 @@ void AProjectileWaterSpray::Unk7F18AB18(AParticle *a_pParticle, void *a_pEntity,
 }
 
 
-inline TBOOL TUnk8008C780Obj::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk8008C780Obj::Unk5(ACollisionObject *a_pHit)
 {
     if (a_pHit->m_pUnk34->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;

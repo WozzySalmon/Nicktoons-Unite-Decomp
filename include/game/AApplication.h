@@ -48,7 +48,7 @@ public:
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
-// Returned by TUnk7F0115C4::GetUnk. A Toshi TObject (GetClass is its first virtual).
+// Returned by AGameStateController::GetUnk. A Toshi TObject (GetClass is its first virtual).
 class TUnk7F011E50Object {
 public:
     TBOOL IsA(TClass *a_pClass) { return GetClass()->IsA(a_pClass); }
@@ -69,32 +69,32 @@ public:
     virtual TBOOL Unk14();
 };
 
-class TUnk7F0115C4 { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
+class AGameStateController { // 0x64 bytes, at AApplication+0x58; vtable at 0x60
 public:
-    TUnk7F0115C4() __asm__("__12TUnk7F0115C4");
-    TUnk7F011E50Object *GetUnk() __asm__("GetCurrentState__12TUnk7F0115C4");      // fn_7F011E50
+    AGameStateController() __asm__("__20AGameStateController");
+    TUnk7F011E50Object *GetUnk() __asm__("GetCurrentState__20AGameStateController");      // fn_7F011E50
     // The object at +4 is the current game state: callers of
     // fn_7F011E50 use it with AGameState's fn_7F011158 (ASSeqFade).
-    AGameState *GetCurrentState() __asm__("GetCurrentState__12TUnk7F0115C4");
-    TBOOL Init() __asm__("Init__12TUnk7F0115C4");                     // fn_7F0116BC
-    void Update(TFLOAT a_fDeltaTime) __asm__("Update__12TUnk7F0115C4f"); // fn_7F01170C
-    void Unk7F011918(void *a_pUnk) __asm__("PushState__12TUnk7F0115C4P10AGameState");   // fn_7F011918
-    void Unk7F012120() __asm__("Unk7F012120__12TUnk7F0115C4");               // fn_7F012120
-    void Unk7F0117E8() __asm__("DestroyCurrentState__12TUnk7F0115C4");               // fn_7F0117E8
-    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__12TUnk7F0115C4PCQ215TInputInterface10InputEvent");
-    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("Unk7F011F7C__12TUnk7F0115C4PCQ215TInputInterface10InputEvent");
-    void Shutdown() __asm__("Shutdown__12TUnk7F0115C4");                  // fn_7F011FD0
+    AGameState *GetCurrentState() __asm__("GetCurrentState__20AGameStateController");
+    TBOOL Init() __asm__("Init__20AGameStateController");                     // fn_7F0116BC
+    void Update(TFLOAT a_fDeltaTime) __asm__("Update__20AGameStateControllerf"); // fn_7F01170C
+    void Unk7F011918(void *a_pUnk) __asm__("PushState__20AGameStateControllerP10AGameState");   // fn_7F011918
+    void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");               // fn_7F012120
+    void Unk7F0117E8() __asm__("DestroyCurrentState__20AGameStateController");               // fn_7F0117E8
+    void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
+    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("Unk7F011F7C__20AGameStateControllerPCQ215TInputInterface10InputEvent");
+    void Shutdown() __asm__("Shutdown__20AGameStateController");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 
     TINT m_unk00[0x5C / 4];
     AGameState *m_pCurrentState; // 0x5C
-    virtual ~TUnk7F0115C4();
+    virtual ~AGameStateController();
 };
 
 #include "game/TUnk7F0154C0.h"
 #include "game/TUnk7F02FA7C.h"  // at AApplication+0x28
-#include "game/TUnk801956B8.h"  // at AApplication+0x2C
+#include "game/AVibrationManager.h"  // at AApplication+0x2C
 // The particle effect manager (0x160 bytes, at AApplication+0x30), in
 // AAnimationBreakpointParticles.h.
 class TUnk7F21D4E8;
@@ -262,7 +262,7 @@ public:
     TUnk7F240314_C *m_pUnkC;    // 0x0C
 };
 
-class TUnk7F055728;
+class ARenderer;
 class TUnk7F057970;
 class TViewport;
 class TCameraObject;
@@ -280,9 +280,9 @@ public:
     inline ~TUnk7F055728Singleton();
 };
 
-class TUnk7F055728 : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
+class ARenderer : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
-    TUnk7F055728();
+    ARenderer();
     void Update(TFLOAT a_fDeltaTime); // fn_7F055958
     TBOOL Init();                     // fn_7F055C88
     TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
@@ -316,7 +316,7 @@ public:
     // margins when it is off screen.
     TINT Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
                      TFLOAT a_fBottom) __asm__("fn_7F056B20");
-    static TUnk7F055728 *ms_pSingleton __asm__("lbl_80195858");
+    static ARenderer *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;
     TViewport *m_pUnk8;     // 0x08
     TCameraObject *m_pUnkC; // 0x0C
@@ -335,22 +335,22 @@ public:
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
     TINT m_iUnk54;
     TINT m_iUnk58; // 0x58: the front end's question dialog sets it to 1 when answered
-    virtual ~TUnk7F055728();
+    virtual ~ARenderer();
 };
 
-inline TUnk7F055728Singleton::TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = static_cast<TUnk7F055728 *>(this); }
-inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { TUnk7F055728::ms_pSingleton = TNULL; }
+inline TUnk7F055728Singleton::TUnk7F055728Singleton() { ARenderer::ms_pSingleton = static_cast<ARenderer *>(this); }
+inline TUnk7F055728Singleton::~TUnk7F055728Singleton() { ARenderer::ms_pSingleton = TNULL; }
 
 
 // The loading icon (code in game/Unk7F013380.cpp): a black picture over the
 // whole screen and a spinning "LoadIcon.tga" picture in the corner.
-class TUnk7F2AE5C0;
+class T2GUIRectangle;
 class TUnk7F013380 { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
 public:
     TUnk7F013380();
     TBOOL Update(TFLOAT a_fDeltaTime); // fn_7F01361C
-    TUnk7F2AE5C0 *m_pBackground; // 0x0
-    TUnk7F2AE5C0 *m_pIcon;       // 0x4
+    T2GUIRectangle *m_pBackground; // 0x0
+    T2GUIRectangle *m_pIcon;       // 0x4
     TINT m_iFrame;               // 0x8: Update's frame count
     TINT m_iUnk0C;               // 0xC: the "LoadIcon.ttl" texture library
     void *m_pMaterial;           // 0x10: the "LoadIcon.tga" material
@@ -387,9 +387,9 @@ public:
 
     TINT m_unk1C;
     TUnk7F013380 *m_pUnk20;
-    TUnk7F055728 *m_pUnk24;
+    ARenderer *m_pUnk24;
     TUnk7F02FA7C *m_pUnk28;
-    TUnk801956B8 *m_pUnk2C;
+    AVibrationManager *m_pUnk2C;
     TUnk7F21D4E8 *m_pUnk30;
     TUnk7F01FCE8 *m_pUnk34;
     ARandom *m_pRandom;
@@ -400,7 +400,7 @@ public:
     TUnk7F039648 *m_pUnk4C;
     TUnk7F02132C *m_pUnk50;
     TUnk7F0154C0 *m_pUnk54;
-    TUnk7F0115C4 *m_pUnk58;
+    AGameStateController *m_pUnk58;
     AGUISystem *m_pUnk5C;
     TUnk801956A0 *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;

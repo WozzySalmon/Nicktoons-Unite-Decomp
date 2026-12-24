@@ -27,10 +27,10 @@ public:
     APlayerEntity *m_pUnkB4;     // 0xB4
     TINT m_iUnkB8;               // 0xB8
     TUnk7F20E260 *m_pUnkBC;      // 0xBC
-    TUnk7F2AE5C0 *m_pUnkC0;      // 0xC0
+    T2GUIRectangle *m_pUnkC0;      // 0xC0
     TUnk7F20E260 *m_pUnkC4;      // 0xC4
     TUnk7F20E260 *m_pUnkC8;      // 0xC8
-    TUnk7F2AE5C0 *m_pUnkCC;      // 0xCC
+    T2GUIRectangle *m_pUnkCC;      // 0xCC
     TUnk7F20E260 *m_pUnkD0;      // 0xD0
     TUINT32 m_uiUnkD4;           // 0xD4
 };

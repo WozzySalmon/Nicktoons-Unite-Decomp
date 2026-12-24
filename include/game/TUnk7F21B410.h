@@ -2,17 +2,17 @@
 #define GAME_TUNK7F21B410_H
 
 #include "toshi/Defines.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The "LocationIcon" object created by fn_7F21B410 and stored in characters
 // at +0x2F0: a picture that follows its owner on the screen (code in
 // game/Unk7F21863C.cpp). GCC puts its vtable pointer after the 0x48 bytes
 // of the base's data. APatrick and ASandy clear the flag at 0x6C.
 class ANTWorldEntity;
-class TUnk7F2AE338;
-class TUnk7F2AE5C0;
+class T2GUIPolygon;
+class T2GUIRectangle;
 
-class TUnk7F21B410 : public TUnkGUIElement {
+class TUnk7F21B410 : public T2GUIElement {
 public:
     TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName);
     virtual ~TUnk7F21B410();
@@ -29,8 +29,8 @@ public:
     void Unk7F21B964() __asm__("fn_7F21B964");
     void Unk7F21BC04(TFLOAT a_fDeltaTime) __asm__("fn_7F21BC04");
 
-    TUnk7F2AE338 *m_pFrame;   // 0x4C
-    TUnk7F2AE5C0 *m_pIcon;    // 0x50
+    T2GUIPolygon *m_pFrame;   // 0x4C
+    T2GUIRectangle *m_pIcon;    // 0x50
     TFLOAT m_fUnk54;          // 0x54
     TFLOAT m_fUnk58;          // 0x58
     ANTWorldEntity *m_pOwner; // 0x5C

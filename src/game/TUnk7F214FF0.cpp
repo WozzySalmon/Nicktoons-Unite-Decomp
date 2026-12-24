@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 TFLOAT Unk7F2AD200(void *a_pFont) __asm__("GetLinesMargin__9T2GUIFont");
 
@@ -96,23 +96,23 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
     m_fUnkD0 = a_fMargin;
     m_fUnkDC = a_fWidth;
     m_pFont = a_pFont;
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     Unk7F2AE9D0(pText, a_pFont, a_fWidth);
     pText->SetColour(Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f));
     pText->SetText(a_wszText);
     pText->SetScale(m_fUnkE0);
     m_pFrame = new TUnk7F037D6C(3, 0.05f);
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC("zap1");
+    T2GUITextureSection *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->Unk7F037E50((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pFrame->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk194);
     m_pFrame->Unk7F037E74(0, pEntry);
-    TUnk7F2AECAC *pZap2 = Unk7F2AECAC("zap2");
+    T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
     m_pFrame->Unk7F037E74(1, pZap2);
-    TUnk7F2AECAC *pZap3 = Unk7F2AECAC("zap3");
+    T2GUITextureSection *pZap3 = Unk7F2AECAC("zap3");
     m_pFrame->Unk7F037E74(2, pZap3);
     for (TINT i = 0; i < 2; i++) {
         pEntry = Unk7F2AECAC("MenuKnob");
-        m_apKnob[i] = new TUnk7F2AE5C0();
+        m_apKnob[i] = new T2GUIRectangle();
         m_apKnob[i]->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         Unk7F2AE710(m_apKnob[i], pEntry);
     }
@@ -128,7 +128,7 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
 
 void TUnk7F214FF0::Unk11()
 {
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->m_fUnk54 = m_fUnkE4;
     pText->m_iUnk5C = 1;
     if (m_iUnkD8 == 0)
@@ -140,12 +140,12 @@ void TUnk7F214FF0::Unk11()
     pFrame->m_iUnk30 = pFrame->m_iUnk2C = 4;
     AddChildTail(m_pFrame);
     m_apKnob[0]->RemoveFromParent();
-    TUnk7F2AE5C0 *pKnob0 = m_apKnob[0];
+    T2GUIRectangle *pKnob0 = m_apKnob[0];
     pKnob0->m_iUnk2C = 3;
     pKnob0->m_iUnk30 = 4;
     AddChildTail(m_apKnob[0]);
     m_apKnob[1]->RemoveFromParent();
-    TUnk7F2AE5C0 *pKnob1 = m_apKnob[1];
+    T2GUIRectangle *pKnob1 = m_apKnob[1];
     pKnob1->m_iUnk2C = 5;
     pKnob1->m_iUnk30 = 4;
     AddChildTail(m_apKnob[1]);
@@ -157,7 +157,7 @@ void TUnk7F214FF0::Unk12()
     m_pFrame->RemoveFromParent();
     for (TINT i = 0; i < 2; i++)
         m_apKnob[i]->RemoveFromParent();
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->m_fUnk54 = m_fUnkE0;
     pText->m_iUnk5C = 1;
     pText->m_fUnk34 = m_fUnkDC;
@@ -186,7 +186,7 @@ void TUnk7F214FF0::Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed)
 
 void TUnk7F214FF0::Render()
 {
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
     if (m_iUnkCC != 0)
         m_oText.Unk7F2AEAB8((void *)Unk7F2156A0);
     else
@@ -211,7 +211,7 @@ TFLOAT TUnk7F214FF0::Unk18()
 
 void TUnk7F214FF0::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    m_oText.TUnk7F2AE940::GetDimensions(a_rfWidth, a_rfHeight);
+    m_oText.T2GUITextBox::GetDimensions(a_rfWidth, a_rfHeight);
     a_rfWidth *= m_fUnkE4;
     TFLOAT fFrameWidth, fFrameHeight;
     m_pFrame->GetDimensions(fFrameWidth, fFrameHeight);

@@ -14,7 +14,7 @@ class APlayerEntity;
 class TPString8;
 class TPooledString8;
 class TPString8Static;
-class TUnk7F069E78;
+class AEntityParams;
 
 // The hints shown when a player gets an ability: the ability id and its
 // localised text, sorted by id.
@@ -41,7 +41,7 @@ public:
     virtual void Unk7F084654();
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);                            // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);                            // slot 34
     virtual TBOOL Unk7F08469C();                         // slot 48
     virtual TINT Unk7F0846CC();                          // slot 54
     virtual TFLOAT Unk7F08479C();                        // slot 69
@@ -59,7 +59,7 @@ public:
     AAnimatableObject *Unk7F11FC60(TPString8 *a_pName);
     void Unk7F11FD24(TINT a_iState);
     void Unk7F11FFF4();
-    void Unk7F1201BC(TUnk7F069E78 *a_pProperties);
+    void Unk7F1201BC(AEntityParams *a_pProperties);
     TBOOL Unk7F120FA8();
     TBOOL Unk7F120FF0();
     TINT Unk7F121038();

@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK801956B8_H
-#define GAME_TUNK801956B8_H
+#ifndef GAME_AVIBRATIONMANAGER_H
+#define GAME_AVIBRATIONMANAGER_H
 
 #include "game/TUnk7F02F74CEntry.h"
 #include "game/TUnk800B7048.h"
@@ -7,14 +7,14 @@
 #include "toshi/TSingleton.h"
 
 // A TSingleton (pointer at lbl_801956B8). Its vtable is at 0x40C.
-class TUnk801956B8;
+class AVibrationManager;
 
-class TUnk801956B8 : public TSingleton<TUnk801956B8> {
+class AVibrationManager : public TSingleton<AVibrationManager> {
 public:
     TINT Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
 
-    TUnk801956B8();
-    virtual ~TUnk801956B8();
+    AVibrationManager();
+    virtual ~AVibrationManager();
 
     void Unk7F02F408(TFLOAT a_fDeltaTime);
     void Unk7F02F654();

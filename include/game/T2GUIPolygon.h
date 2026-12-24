@@ -1,15 +1,15 @@
-#ifndef GAME_TUNK7F2AE338_H
-#define GAME_TUNK7F2AE338_H
+#ifndef GAME_T2GUIPOLYGON_H
+#define GAME_T2GUIPOLYGON_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The GUI element made by fn_7F2AE338 (0x60 bytes). fn_7F2AE338 calls
-// TUnkGUIElement's constructor (fn_7F2AC23C) and overwrites the vptr at 0x48,
-// so this derives from TUnkGUIElement.
-class TUnk7F2AE338 : public TUnkGUIElement {
+// T2GUIElement's constructor (fn_7F2AC23C) and overwrites the vptr at 0x48,
+// so this derives from T2GUIElement.
+class T2GUIPolygon : public T2GUIElement {
 public:
-    TUnk7F2AE338();
-    virtual ~TUnk7F2AE338();
+    T2GUIPolygon();
+    virtual ~T2GUIPolygon();
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);

@@ -4,7 +4,7 @@
 #include "game/AProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F170758.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "toshi/TRef.h"
 
 // A 0xA0-byte projectile named by the unit's class string: it fires two
@@ -27,7 +27,7 @@ public:    AProjectileCrockerSpawnGrunt(); // fn_7F1703B4
 
     TUnk7F170758 *m_pUnk40;       // 0x40
     TUINT8 m_aUnk44[0xC];         // 0x44..0x4F
-    TUnk7F1ACC00 m_oUnk50;        // 0x50
+    AAIJumpTrajectory m_oUnk50;        // 0x50
     TRef<AModelInstance> m_pUnk90; // 0x90
     TRef<AModelInstance> m_pUnk94; // 0x94
     TUINT8 m_aUnk98[8];           // 0x98..0x9F

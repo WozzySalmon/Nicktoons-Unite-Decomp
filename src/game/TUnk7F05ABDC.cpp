@@ -46,7 +46,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
 #include "game/ASkinShaderHAL.h"
@@ -147,7 +147,7 @@ void TUnk7F05ABDC::Unk7F05AF0C()
 TBOOL TUnk7F05ABDC::Unk7F05AF44()
 {
     if (*(TINT *)((TUINT8 *)*(TINT **)m_pModel + 0xD0) > 0) {
-        m_pCollision = new TUnk7F067434;
+        m_pCollision = new ACollisionModelSet;
         m_pCollision->Unk7F0674F8(*(TModel **)m_pModel);
     }
     return TFALSE;
@@ -191,7 +191,7 @@ TRef<AModelInstance> TUnk7F05ABDC::Unk7F05B10C()
     TUnk7F2A40E0 *pScene = Unk7F2A498C(pModel, Unk7F05B4E8(m_oName));
     TRef<AModelInstance> oRef(new AModelInstance(this, (TUnk7F2A7624 *)pScene, 0));
     m_oRefs.PushBack(oRef);
-    TFLOAT fFar = TUnk7F055728::ms_pSingleton->m_fUnk14;
+    TFLOAT fFar = ARenderer::ms_pSingleton->m_fUnk14;
     pScene->SetFadeDistances(fFar * 0.7f, fFar * 0.8f);
     pScene->EnableDistanceCulling();
     return oRef;

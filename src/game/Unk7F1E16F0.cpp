@@ -13,7 +13,7 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 extern const TFLOAT lbl_801984CC;
@@ -107,7 +107,7 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
         // constructor's loop in the original.
         TFLOAT fDistance = a_fDistance;
         TUnk7F063540Hits oHits;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
             vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
         if (pHit != TNULL) {
             TUnk7F063540HitsIterator oCur = oHits.Begin();

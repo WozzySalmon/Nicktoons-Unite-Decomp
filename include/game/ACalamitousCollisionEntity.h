@@ -5,7 +5,7 @@
 #include "game/ANTWorldEntity.h"
 
 // A world entity (0xd0 bytes, no data of its own). Its constructor builds a
-// 0x50-byte TUnk7F068444 collision filter at 0x20 and passes it the TObject
+// 0x50-byte ACollisionObject collision filter at 0x20 and passes it the TObject
 // at 0x18; slot 14 copies the vector from slot 29 into the filter at 0x10,
 // and slot 66 copies its argument into the filter at 0x20. The main vtable
 // differs from ANTWorldEntity's in slots 1, 14 and 66.

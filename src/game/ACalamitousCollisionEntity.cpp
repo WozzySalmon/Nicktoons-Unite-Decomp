@@ -11,7 +11,7 @@ TDEFINE_CLASS(ACalamitousCollisionEntity, ANTWorldEntity, 0x10000, 16);
 
 ACalamitousCollisionEntity::ACalamitousCollisionEntity()
 {
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), lbl_80197CF8);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
 
     TVector4 oVector(3.5f, 10.0f, 3.0f, 1.0f);
     ACalamitousCollisionEntity::Unk7F082B04(oVector);

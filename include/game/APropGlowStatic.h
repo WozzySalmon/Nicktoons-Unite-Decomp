@@ -4,7 +4,7 @@
 #include "game/AWorldPropStatic.h"
 #include "game/TUnk7F1E6CA0.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A world prop whose glow fades in and out over time (0x130 bytes). The
 // "MinGlow", "MaxGlow" and "GlowChangeAcc" properties set the glow's range
@@ -19,7 +19,7 @@ public:
 
     // Virtual slots 34 and 11 of AWorldPropStatic (addresses' names from
     // include/game/ANTWorldEntity.h).
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
     virtual void Unk7F082B5C(TFLOAT a_fDelta);
 
     static TFLOAT UnkStripped() TSTRIPPED;

@@ -47,7 +47,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `class_vtables_templates.md:216` (L1058-L1058) — The in-class (inline) virtual functions of several classes, and their implicit destructors, are emit
 - `class_vtables_templates.md:219` (L1059-L1059) — A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of
 - `class_vtables_templates.md:222` (L1060-L1060) — A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores
-- `class_vtables_templates.md:225` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `TUnkGUIElement::SetFlag(flag, bool)` (the shared
+- `class_vtables_templates.md:225` (L1061-L1061) — `TVector4::Negate3()` for a flipped direction and `T2GUIElement::SetFlag(flag, bool)` (the shared
 - `class_vtables_templates.md:228` (L1062-L1062) — A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).
 - `class_vtables_templates.md:231` (L1063-L1063) — A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree
 - `class_vtables_templates.md:234` (L1064-L1064) — A static `const float` array walked by a loop is one `.sdata2` object

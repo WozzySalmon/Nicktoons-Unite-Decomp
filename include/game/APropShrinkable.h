@@ -7,7 +7,7 @@
 #include "toshi/TVector4.h"
 
 // 0x190 bytes. APropShrinkable's TClass parent is AWorldPropStatic, whose
-// shared header already has the 0x110-byte base with TUnk7F13ED24 at +0x100.
+// shared header already has the 0x110-byte base with ATriggerUtil at +0x100.
 // The overrides are the slots tools/vtdecl.py prints for lbl_80089860 against
 // lbl_8007A528, plus the new slot 72. The code is in
 // src/game/APropShrinkable.cpp.
@@ -22,7 +22,7 @@ public:
     virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual TINT Unk7F084664() { return 1; } // slot 40
     virtual bool Unk7F08466C() { return m_iUnk160 == 1; } // slot 41
     virtual TINT Unk7F084674() { return m_iUnk160 == 3; } // slot 42
@@ -41,8 +41,8 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
 
     TUnk7F059C10 m_oUnk110;      // 0x110
-    TUnk7F068444 *m_pFilter;     // 0x140
-    TUnk7F068444 *m_pUnk144;     // 0x144: the entity's original filter
+    ACollisionObject *m_pFilter;     // 0x140
+    ACollisionObject *m_pUnk144;     // 0x144: the entity's original filter
     TUINT8 m_aUnk148[0x8];       // 0x148..0x14F
     TVector4 m_vUnk150;          // 0x150
     TINT m_iUnk160;              // 0x160: the state read by slot 11
@@ -56,7 +56,7 @@ public:
 };
 
 // 0x1A0 bytes. It overrides three inherited vtables: the 73-slot one at
-// +0x14 (slots 1 and 11), TUnk7F13ED24's at +0x104 (slot 2, the same function
+// +0x14 (slots 1 and 11), ATriggerUtil's at +0x104 (slot 2, the same function
 // as slot 34) and TObject's at +0x18 (GetClass and the destructor).
 class APropShrinkableWithTrigger : public APropShrinkable {
     TDECLARE_CLASS();
@@ -65,7 +65,7 @@ public:
     APropShrinkableWithTrigger();
     virtual ~APropShrinkableWithTrigger();
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34 and TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     TINT m_iUnk190;        // 0x190: set the first time the slot is used
     TUINT8 m_aUnk194[0xC]; // 0x194

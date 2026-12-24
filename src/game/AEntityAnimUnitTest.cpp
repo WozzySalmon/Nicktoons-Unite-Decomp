@@ -17,8 +17,8 @@
 #include "game/AMotorComponent.h"
 #include "game/AEntityAnimUnitTest.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 
 TDEFINE_CLASS(AEntityAnimUnitTest, ANTWorldEntity, 0x10000, 16);
 
@@ -30,7 +30,7 @@ AEntityAnimUnitTest::AEntityAnimUnitTest()
     TFLOAT fOne = 1.0f;
     TFLOAT fHalf = 0.5f;
     Unk7F082B04(TVector4(fOne, fHalf, fOne, fOne));
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), -1);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
     m_pUnk20->m_vUnk20 = TVector4(fOne, fHalf, fOne, fOne);
 }
 
@@ -47,7 +47,7 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TVector4 oOut18;
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)TUnk801958E8::ms_pSingleton->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
         m_pUnk20->m_vUnk10, m_pUnk20->m_vUnk20, TVector4::VEC_NEGY,
         &fDistance, &oOut18, 0.0f, &iOut4C, m_pUnk20, 0, 0, -0xB1, 0x27);
 

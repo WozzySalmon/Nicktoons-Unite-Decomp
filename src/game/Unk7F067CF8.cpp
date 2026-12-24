@@ -1,10 +1,10 @@
-// Unit 0x7F067CF8-0x7F068444: the collision mesh list (TUnk7F067DE0).
+// Unit 0x7F067CF8-0x7F068444: the collision mesh list (ACollisionModelInstance).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/TUnk7F2A2D4C.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TModel.h"
 #include "toshi/TSkeleton.h"
@@ -24,12 +24,12 @@ static inline void Multiply(TMatrix44 &a_rMatrix, const TMatrix44 &a_rcRight)
 
 // Left out by the original linker: only their constants are in the file's
 // .rodata, after the render-name strings.
-TSTRIPPED static TFLOAT TUnk7F067DE0_StrippedFloats1(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
+TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats1(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
 {
     return (a_f1 + 1.0f) * a_f2 * 0.01f + (a_f3 > 0.0f ? a_f4 * 0.1f : a_f5 * 0.004f);
 }
 
-TSTRIPPED static TFLOAT TUnk7F067DE0_StrippedFloats2(TFLOAT a_fValue)
+TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
 {
     return a_fValue < 1.0f ? -1.0f : a_fValue;
 }
@@ -39,7 +39,7 @@ TSTRIPPED static TFLOAT TUnk7F067DE0_StrippedFloats2(TFLOAT a_fValue)
 void Unk7F067CF8(const TUnk7F0649Hit *a_pHit, void **a_ppVertices) __asm__("fn_7F067CF8");
 void Unk7F067CF8(const TUnk7F0649Hit *a_pHit, void **a_ppVertices)
 {
-    ((TUnk7F067DE0 *)a_pHit->m_iUnk0)->Unk7F067E30(a_pHit->m_iUnk4)->Unk7F2A4F5C(a_pHit->m_iUnk8, a_ppVertices);
+    ((ACollisionModelInstance *)a_pHit->m_iUnk0)->Unk7F067E30(a_pHit->m_iUnk4)->Unk7F2A4F5C(a_pHit->m_iUnk8, a_ppVertices);
 }
 
 // The normal of the triangle a hit names, in world space.
@@ -52,36 +52,36 @@ TVector4 Unk7F067D3C(void *a_pHit)
     TMath::TriangleUnscaledNormalCounterClockwise(vNormal, apVertices);
     vNormal.Normalise();
     TMatrix44 oMatrix;
-    TINT iBone = ((TUnk7F067DE0 *)pHit->m_iUnk0)->Unk7F067E30(pHit->m_iUnk4)->m_iBoneID;
-    ((TUnk7F067DE0 *)pHit->m_iUnk0)->Unk7F068230(iBone, &oMatrix);
+    TINT iBone = ((ACollisionModelInstance *)pHit->m_iUnk0)->Unk7F067E30(pHit->m_iUnk4)->m_iBoneID;
+    ((ACollisionModelInstance *)pHit->m_iUnk0)->Unk7F068230(iBone, &oMatrix);
     TMatrix44::RotateVector(vNormal, oMatrix, vNormal);
     return vNormal;
 }
 
-TUnk7F067DE0::TUnk7F067DE0()
+ACollisionModelInstance::ACollisionModelInstance()
     : m_pSet(TNULL), m_pEntity(TNULL)
 {
 }
 
-void TUnk7F067DE0::Unk7F067DFC(TINT a_iMode)
+void ACollisionModelInstance::Unk7F067DFC(TINT a_iMode)
 {
     if (a_iMode & 1)
         TFree(this);
 }
 
-void TUnk7F067DE0::Unk7F067E24(TUnk7F067434 *a_pSet, TUnk7F0674F8 *a_pEntity)
+void ACollisionModelInstance::Unk7F067E24(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity)
 {
     m_pSet = a_pSet;
     m_pEntity = a_pEntity;
 }
 
-TModelCollisionData *TUnk7F067DE0::Unk7F067E30(TINT a_iIndex)
+TModelCollisionData *ACollisionModelInstance::Unk7F067E30(TINT a_iIndex)
 {
     TUnk7F06741C *pMesh = *(TUnk7F06741C **)(a_iIndex * 4 + (TUINT)m_pSet->GetMeshes());
     return pMesh->Unk7F06741C();
 }
 
-TBOOL TUnk7F067DE0::Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TINT iFirst = m_pSet->m_iFirstMesh8C;
     TBOOL bResult = TFALSE;
@@ -91,7 +91,7 @@ TBOOL TUnk7F067DE0::Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT
     return bResult;
 }
 
-TBOOL TUnk7F067DE0::Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL ACollisionModelInstance::Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TINT iCount = m_pSet->m_iNumMeshes88;
     for (TINT i = 0; i < iCount; i++) {
@@ -101,7 +101,7 @@ TBOOL TUnk7F067DE0::Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
     return TFALSE;
 }
 
-TBOOL TUnk7F067DE0::Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -110,7 +110,7 @@ TBOOL TUnk7F067DE0::Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT
     return bResult;
 }
 
-TBOOL TUnk7F067DE0::Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
+TBOOL ACollisionModelInstance::Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -119,7 +119,7 @@ TBOOL TUnk7F067DE0::Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT
     return bResult;
 }
 
-TBOOL TUnk7F067DE0::Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
+TBOOL ACollisionModelInstance::Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -131,7 +131,7 @@ TBOOL TUnk7F067DE0::Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TI
     return bResult;
 }
 
-void TUnk7F067DE0::Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut)
+void ACollisionModelInstance::Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut)
 {
     if (a_iBone == -1) {
         m_pEntity->m_oTransform.GetLocalMatrixImp(*a_pOut);
@@ -143,7 +143,7 @@ void TUnk7F067DE0::Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut)
     Multiply(*a_pOut, oBone);
 }
 
-TBOOL TUnk7F067DE0::Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL ACollisionModelInstance::Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -152,7 +152,7 @@ TBOOL TUnk7F067DE0::Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
     return bResult;
 }
 
-void TUnk7F067DE0::Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+void ACollisionModelInstance::Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TINT iCount = m_pSet->m_iNumMeshes88;
     for (TINT i = 0; i < iCount; i++)

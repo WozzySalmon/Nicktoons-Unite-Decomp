@@ -11,7 +11,7 @@
 #include "toshi/TEvent.h"
 #include "toshi/T2Array.h"
 
-class TUnk7F2ABEBCEntry;
+class TVibrator;
 
 // The command fn_7F027BF4 gives for a device (16 bytes, returned by value):
 // word 0 the controller's index (-1 unless the device is a
@@ -104,8 +104,8 @@ public:
     TUnkCommand Unk7F027BF4(TInputDevice *a_pDevice); // this unit's definition
     void Unk7F027CD8(TInputDevice *a_pDevice, TINT a_iIndex);
     TINT Unk7F027D10(const TUnkCommand &a_rCommand);
-    TUnk7F2ABEBCEntry *Unk7F027D18(TInputDevice *a_pDevice);
-    void Unk7F2AC144(void *a_pUnk1, void *a_pUnk2) __asm__("Unk7F2AC144__17TUnk7F2ABEBCEntryPQ224TInputGCDeviceController12MotorCommandi");
+    TVibrator *Unk7F027D18(TInputDevice *a_pDevice);
+    void Unk7F2AC144(void *a_pUnk1, void *a_pUnk2) __asm__("Unk7F2AC144__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
     static TINT Unk7F027DA0();
     // The same function called as a member with the device (TUnk80195D14::Unk7F1C6060 does).
     TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__12TUnk801956A0");
@@ -131,7 +131,7 @@ public:
     TFLOAT m_fDeltaTime;                      // 0x44
     TINT m_iUnk48;                            // 0x48
     TGenericEmitter m_oEmitter;               // 0x4C
-    T2Array<TUnk7F2ABEBCEntry *, 4> m_apCommands;  // 0x58
+    T2Array<TVibrator *, 4> m_apCommands;  // 0x58
     TFLOAT m_fUnk68;                          // 0x68
 
 };

@@ -25,7 +25,7 @@ class ANTEntityManager;
 // four shields and four spawn points. It keeps the current character index at
 // 0x41C into most of its four-element arrays. Its vtables are
 // _vt.11ACalamitous (0x80071738), _vt.11ACalamitous.7TObject (0x80071CE0) and
-// _vt.11ACalamitous.12TUnk7F13ED24 (0x80071718). The unit's code is in game/ACalamitous.cpp.
+// _vt.11ACalamitous.12ATriggerUtil (0x80071718). The unit's code is in game/ACalamitous.cpp.
 class ACalamitous : public AEnemyBoss {
     TDECLARE_CLASS();
 

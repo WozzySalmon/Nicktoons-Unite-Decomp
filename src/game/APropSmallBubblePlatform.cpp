@@ -36,10 +36,10 @@ void APropSmallBubblePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
     }
 }
 
-void APropSmallBubblePlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSmallBubblePlatform::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     if (m_pUnk20 == 0) {
-        m_pUnk20 = new TUnk7F068444((TObject *)this, -1);
+        m_pUnk20 = new ACollisionObject((TObject *)this, -1);
     }
     APropPlatform::Unk7F0828CC(a_pProperties);
     Unk7F082B04(*Unk7F084640() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));

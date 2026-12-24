@@ -70,11 +70,11 @@ void AWeaponUpgradeState::OnInsertion()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    m_pUnk58 = new TUnk7F2AE338();
+    m_pUnk58 = new T2GUIPolygon();
     m_pUnk58->Unk7F1D6DC8();
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk58);
 
-    m_pUnk5C = new TUnk7F2AE338();
+    m_pUnk5C = new T2GUIPolygon();
     m_pUnk5C->Unk7F1D6ED8(&m_fUnk6C);
     lbl_80196140->m_pRootElement->Unk7F2AC3C0(m_pUnk5C, m_pUnk58);
 
@@ -293,13 +293,13 @@ TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface
     return TFALSE;
 }
 
-void TUnk7F2AE338::Unk7F1D6DC8()
+void T2GUIPolygon::Unk7F1D6DC8()
 {
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC("MetalChunk");
+    T2GUITextureSection *pEntry = Unk7F2AECAC("MetalChunk");
     pEntry->m_pUnk18->Unk7(6);
     this->Unk7F2AE3F0(4);
     this->m_pUnk4C = pEntry->m_pUnk18;
@@ -319,10 +319,10 @@ void TUnk7F2AE338::Unk7F1D6DC8()
     this->m_iUnk30 = 0;
 }
 
-void TUnk7F2AE338::Unk7F1D6ED8(TFLOAT *a_pfValue)
+void T2GUIPolygon::Unk7F1D6ED8(TFLOAT *a_pfValue)
 {
-    TUnk7F2AECAC *pEntry;
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUITextureSection *pEntry;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 

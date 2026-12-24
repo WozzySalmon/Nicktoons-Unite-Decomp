@@ -9,7 +9,7 @@
 class AMotorComponent;
 class ANTEntityComponent;
 class ATriggerCounter;
-class TUnk7F069E78;
+class AEntityParams;
 
 // The second argument of slot 43: a word at 0 and a world entity at 4. The
 // original reads both directly from the pointer it receives.
@@ -21,7 +21,7 @@ public:
 
 // One of the actors of the mini-games (0x4C0 bytes, 16-aligned). Its code is in
 // src/game/AActorTokenMiniGame.cpp. Its main vtable is lbl_800914F8 at 0x14,
-// its TUnk7F13ED24 vtable lbl_800914D8 at 0x154 and its TObject vtable
+// its ATriggerUtil vtable lbl_800914D8 at 0x154 and its TObject vtable
 // lbl_80091808 at 0x18. The declarations below are tools/vtdecl.py's output
 // for lbl_800914F8 against lbl_8007A1A8: overrides keep the shared headers'
 // names, and the new slots 84-96 keep their functions' address names (no
@@ -45,7 +45,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TBOOL Unk7F08469C(); // slot 48

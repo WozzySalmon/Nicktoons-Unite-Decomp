@@ -3,7 +3,7 @@
 class AAnimationBreakpoint;
 
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F13ED24.h"
+#include "game/ATriggerUtil.h"
 #include "toshi/TDList.h"
 #include "toshi/TBitField.h"
 #include "game/TUnk7F0958F0.h"
@@ -23,11 +23,11 @@ public:
 
 // The base of the enemies (0x400 bytes). Its code is in
 // src/game/AEnemy.cpp. The ANTCharEntity part is at 0x10 (vtable pointer at
-// 0x24, TObject at 0x28) and TUnk7F13ED24 at 0x2F0. The first slots below
+// 0x24, TObject at 0x28) and ATriggerUtil at 0x2F0. The first slots below
 // are the ones whose function differs from ANTCharEntity's, then its new
-// slots, 145-178. Slot 34's override is also TUnk7F13ED24's slot 2 (its
+// slots, 145-178. Slot 34's override is also ATriggerUtil's slot 2 (its
 // table for that base is lbl_8005C818).
-class AEnemy : public TStubBaseNode10, public ANTCharEntity, public TUnk7F13ED24 {
+class AEnemy : public TStubBaseNode10, public ANTCharEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
@@ -41,7 +41,7 @@ public:
     // Slot 33: a hit. a_pUnk is the attacker (its position at 0x48 is the
     // knock-back origin), a_iUnk the kind of attack and a_pOut its position.
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual TINT Unk7F084664(); // slot 40
     virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46
     virtual TBOOL Unk7F0846BC(); // slot 52

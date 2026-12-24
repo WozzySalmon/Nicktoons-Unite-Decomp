@@ -3,7 +3,7 @@
 #include <new>
 #include "game/TUnk7F20EFA4.h"
 #include "game/AWaypointEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TUtil.h"
 
@@ -21,7 +21,7 @@ AWaypointEntity::~AWaypointEntity()
 {
 }
 
-void AWaypointEntity::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AWaypointEntity::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
     m_iUnkD4 = 0;

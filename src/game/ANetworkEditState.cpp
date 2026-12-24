@@ -25,8 +25,8 @@
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F068444.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionObject.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TFile.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TString8.h"
@@ -51,9 +51,9 @@ public:
     virtual void OnDeactivate();
 
     AModelInstance *m_pModel;    // 0x58: "testpatch"
-    TUnk7F068444 *m_pCollision;  // 0x5C
-    TUnk7F067434 *m_pSet;        // 0x60
-    TUnk7F067DE0 *m_pList;       // 0x64
+    ACollisionObject *m_pCollision;  // 0x5C
+    ACollisionModelSet *m_pSet;        // 0x60
+    ACollisionModelInstance *m_pList;       // 0x64
 };
 
 // After the class: its vtables come before ANetworkEditState's.
@@ -77,11 +77,11 @@ TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
     TVector2 vPointer((TFLOAT)pScreen->m_iPointerX, (TFLOAT)pScreen->m_iPointerY);
     TFLOAT fDistance = 100.0f;
     // CONSTLOCAL: the function matches only with this constant in a local; the
-    // name is a guess (the search's flags, as Unk7F063110's in TUnk801958E8.h).
+    // name is a guess (the search's flags, as Unk7F063110's in ACollisionManager2.h).
     TINT iFlags = 1;
     TUnk7F063540Hits oHits;
 
-    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, iFlags, -0xB1, 0x27);
     if (pResult && pResult->m_iUnk3C == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;
@@ -91,7 +91,7 @@ TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
 
 void ANetworkEditState::OnInsertion()
 {
-    new TUnk801958E8;
+    new ACollisionManager2;
     new ANTEntityManager;
     TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/testpatch.ttl");
     AKeyFrameLibraryManager::GetSingleton()->LoadLibrary("data/testpatch");
@@ -102,14 +102,14 @@ void ANetworkEditState::OnInsertion()
         m_pModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("testpatch"));
         m_pModel->Unk7F05C010(1);
         m_pModel->Unk7F05BD54(TVector4::VEC_ZERO, TVector4::VEC_POSX);
-        m_pSet = new TUnk7F067434();
-        m_pList = new TUnk7F067DE0();
-        m_pCollision = new TUnk7F068444(this, -1);
+        m_pSet = new ACollisionModelSet();
+        m_pList = new ACollisionModelInstance();
+        m_pCollision = new ACollisionObject(this, -1);
         TUnk7F0674F8 *pEntity = (TUnk7F0674F8 *)m_pModel->m_pUnk04;
         m_pSet->Unk7F0674F8(*pEntity->m_ppModel);
         m_pList->Unk7F067E24(m_pSet, (TUnk7F0674F8 *)m_pModel->m_pUnk04);
         m_pCollision->m_pList = m_pList;
-        TUnk801958E8::ms_pSingleton->Unk7F064710(m_pCollision);
+        ACollisionManager2::ms_pSingleton->Unk7F064710(m_pCollision);
     }
 
     g_oTheApp.SetUnk74(1);
@@ -138,7 +138,7 @@ void ANetworkEditState::OnRemoval()
     m_pModel = TNULL;
     TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
-    delete TUnk801958E8::ms_pSingleton;
+    delete ACollisionManager2::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;
     AGameState::OnRemoval();
 }

@@ -7,7 +7,7 @@
 // in the original's .rodata.
 #include "toshi/TRenderName.h"
 #include "game/APropTriggerText.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195F28.h"
 #include "game/TUnk80195958.h"
 #include "game/TUnk8019565C.h"
@@ -15,7 +15,7 @@
 
 TDEFINE_CLASS(APropTriggerText, APropTrigger, 0x10000, 16);
 
-void APropTriggerText::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTriggerText::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropTrigger::Unk7F0828CC(a_pProperties);
 

@@ -14,13 +14,13 @@
 
 class TUnk8004FF50Deleter : public TUnk7F1808E0Base {
 public:
-    virtual TBOOL Unk5(TUnk7F068444 *);
+    virtual TBOOL Unk5(ACollisionObject *);
     virtual TBOOL Unk7(ANTWorldEntity *);
     virtual ~TUnk8004FF50Deleter();
     virtual TBOOL Unk4(const TVector4 &a_rcNormal);
 };
 
-inline TBOOL TUnk8004FF50Deleter::Unk5(TUnk7F068444 *) { return TFALSE; }
+inline TBOOL TUnk8004FF50Deleter::Unk5(ACollisionObject *) { return TFALSE; }
 inline TBOOL TUnk8004FF50Deleter::Unk7(ANTWorldEntity *) { return TFALSE; }
 inline TUnk8004FF50Deleter::~TUnk8004FF50Deleter() {}
 inline TBOOL TUnk8004FF50Deleter::Unk4(const TVector4 &a_rcNormal)

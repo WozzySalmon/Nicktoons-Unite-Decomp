@@ -1,8 +1,8 @@
 #ifndef GAME_TUNK7F038DD8_H
 #define GAME_TUNK7F038DD8_H
 
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUITextBox.h"
 
 // A menu text (0xC0 bytes, vtable lbl_800495A8, code in
 // game/Unk7F037D6C.cpp): the menu element base with a font (0x58) and a
@@ -24,13 +24,13 @@ public:
     void Unk7F038E74(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth);
 
     // Calls through it are virtual (the screens of game/Unk7F1C8B04.cpp).
-    TUnk7F2AE940 *GetText() TSTRIPPED;
+    T2GUITextBox *GetText() TSTRIPPED;
 
     void *m_pFont;         // 0x58
-    TUnk7F2AE940 m_oText;  // 0x5C
+    T2GUITextBox m_oText;  // 0x5C
 };
 
-inline TUnk7F2AE940 *TUnk7F038DD8::GetText()
+inline T2GUITextBox *TUnk7F038DD8::GetText()
 {
     return &m_oText;
 }

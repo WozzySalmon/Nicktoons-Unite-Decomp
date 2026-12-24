@@ -16,21 +16,21 @@ TUnk7F038DD8::~TUnk7F038DD8()
 void TUnk7F038DD8::Unk7F038E74(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth)
 {
     m_pFont = a_pFont;
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->SetFont(m_pFont, a_fWidth);
     pText->SetText(a_wszText);
 }
 
 void TUnk7F038DD8::Unk11()
 {
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->SetScale(1.1f);
     pText->SetColour(0xFFFF8080);
 }
 
 void TUnk7F038DD8::Unk12()
 {
-    TUnk7F2AE940 *pText = &m_oText;
+    T2GUITextBox *pText = &m_oText;
     pText->SetScale(1.0f);
     pText->SetColour(0xFFFFFFFF);
 }
@@ -38,7 +38,7 @@ void TUnk7F038DD8::Unk12()
 void TUnk7F038DD8::Render()
 {
     m_oText.Unk7F2AEAB8(TNULL);
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 TFLOAT TUnk7F038DD8::Unk17()

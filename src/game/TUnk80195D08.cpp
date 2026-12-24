@@ -101,7 +101,7 @@ void TUnk80195D08::Unk7F1C50C4()
         TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk4DC = 0;
 }
 
-TUnk7F2AECAC *TUnk80195D08::Unk7F1C5104()
+T2GUITextureSection *TUnk80195D08::Unk7F1C5104()
 {
     if (m_iUnk14 != 11) {
         Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));

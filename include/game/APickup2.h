@@ -10,7 +10,7 @@ class TString8;
 // 0x7F14218C and its destructor at 0x7F14233C. Its main vtable
 // is lbl_8007C168: the slots below are the ones whose function differs from
 // AWorldPropStatic's (tools/vtdecl.py wrote them), then its new slots, 72-79
-// (73 is pure). lbl_8007C148 is its table for TUnk7F13ED24.
+// (73 is pure). lbl_8007C148 is its table for ATriggerUtil.
 class APickup2 : public AWorldPropStatic {
     TDECLARE_CLASS();
 
@@ -28,13 +28,13 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1428AC(); // slot 72
     virtual TINT Unk73() = 0; // slot 73: pure; APickupHealth returns 10
-        virtual void Unk7F1429D8(class TUnk801958E8 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
+        virtual void Unk7F1429D8(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
     virtual void Unk7F142F50(); // slot 75
     virtual void Unk7F142F54(TFLOAT a_fValue); // slot 76: writes f1
     virtual void Unk7F142384(); // slot 77
@@ -56,7 +56,7 @@ public:
     class APlayerEntity *m_pUnk164;  // 0x164
     TFLOAT m_fUnk168;                // 0x168
     TINT m_iUnk16C;                  // 0x16C
-    class TUnk801958E8 *m_pUnk170;   // 0x170
+    class ACollisionManager2 *m_pUnk170;   // 0x170
     TUINT8 m_aUnk174[0x180 - 0x174]; // 0x174..0x17F
 
     // An unused member function the original linker removed; its -1.0f is

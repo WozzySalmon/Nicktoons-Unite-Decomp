@@ -7,7 +7,7 @@
 #include "game/APropPortal.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1337D8.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TStringManager.h"
@@ -50,7 +50,7 @@ APropPortal::~APropPortal()
     }
 }
 
-void APropPortal::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPortal::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);
 

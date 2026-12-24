@@ -13,7 +13,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk7F021524.h"
 #include "game/TUnk7F177094.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195B1C.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/APropPlatform.h"
@@ -197,7 +197,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
         TINT iMask = -0x294;
         TUnk7F063540Hits oHits;
 
-        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;

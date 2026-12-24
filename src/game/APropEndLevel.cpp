@@ -6,7 +6,7 @@
 // The original's .rodata has TRenderName's "" and "[ERROR]" strings after
 // "bad_alloc", as in game/AGameState.cpp.
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk80195958.h"
 #include "game/APropEndLevel.h"
 
@@ -27,7 +27,7 @@ void APropEndLevel::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TUnk80195958::ms_pSingleton->Unk7F06EFE8(m_iUnk110);
 }
 
-void APropEndLevel::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropEndLevel::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069CC4(m_iUnk110, "ShowGoddard");
     AWorldPropStatic::Unk7F0828CC(a_pProperties);

@@ -24,7 +24,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/TUnk80195D1C.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TUnk80196104.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 #include "toshi/TDebug.h"
 #include "game/Unk7F28E5DC.h"
 #include "toshi/TPString8.h"
@@ -56,7 +56,7 @@ void fn_8003A67C(void);
 void fn_80041F0C(void);
 TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 }
-extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
+extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
 class TUnk80195678 {
 public:
@@ -99,10 +99,10 @@ public:
 
 class TUnk7F2AC354 {
 public:
-    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("AddChildTail__14TUnkGUIElementP14TUnkGUIElement");
+    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 };
 // TUnk7F2BA68C (made by fn_7F2BA7A4, kept in lbl_80196140) is declared in
-// game/TUnkGUIElement.h: a second definition here made ProDG write an empty
+// game/T2GUIElement.h: a second definition here made ProDG write an empty
 // object.
 
 // Used by AApplication::OnUpdate. Singletons are named after their instance pointer.
@@ -295,7 +295,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     PrintMemInfo("4", TNULL);
 
-    m_pUnk24 = new TUnk7F055728;
+    m_pUnk24 = new ARenderer;
     if (!m_pUnk24->Init())
         return TFALSE;
     new TUnk80195F48;
@@ -311,7 +311,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     if (!m_pUnk5C->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    lbl_80196140->SetUnk00(new TUnk7F038FFC(m_pUnk5C->m_pDisplayContext));
+    lbl_80196140->SetUnk00(new A2GUIRenderer(m_pUnk5C->m_pDisplayContext));
     new TUnk7F05A498;
     TUnk7F05A498::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
@@ -413,9 +413,9 @@ void AApplication::InitApp()
     if (!m_pUnk28->Unk7F02FAC8())
         return;
 
-    m_pUnk2C = new TUnk801956B8;
+    m_pUnk2C = new AVibrationManager;
     PrintMemInfo("18", TNULL);
-    m_pUnk58 = new TUnk7F0115C4;
+    m_pUnk58 = new AGameStateController;
     if (!m_pUnk58->Init())
         return;
 
@@ -467,7 +467,7 @@ void AApplication::InitApp()
     m_pUnk60->Update(0.1f);
     AUnk80042AF0 *pUnk = new AUnk80042AF0;
     pUnk->Unk27();
-    TUnk7F0115C4::ms_pSingleton->Unk7F011918(pUnk);
+    AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
@@ -483,9 +483,9 @@ void AApplicationExit()
 // fn_7F004E40
 void AApplication::Shutdown(TBOOL a_bUnk)
 {
-    if (TUnk7F0115C4::IsSingletonCreated()) {
-        if (TUnk7F0115C4::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
-            ((SaveLoadSKU *)TUnk7F0115C4::ms_pSingleton->GetUnk())->Unk7F241110();
+    if (AGameStateController::IsSingletonCreated()) {
+        if (AGameStateController::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
+            ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetUnk())->Unk7F241110();
     }
     fn_8003A4B4();
     fn_80025D44(1);

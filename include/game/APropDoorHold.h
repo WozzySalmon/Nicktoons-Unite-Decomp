@@ -3,7 +3,7 @@
 
 #include "game/APropDoor.h"
 #include "toshi/T2Array.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/ANTEntityManager.h"
 #include "toshi/TPString8.h"
 
@@ -20,7 +20,7 @@ public:
     virtual ~APropDoorHold(); // slot 1
 
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties); // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     T2Array<TFLOAT, 2> m_afUnk1A0;           // 0x1A0..0x1A7

@@ -7,7 +7,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk8019565C.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk8019599C.h"
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
@@ -125,7 +125,7 @@ struct TUnkHudPair {
     TFLOAT y;
 };
 
-class TUnk7F204E20 : public TUnkGUIElement {
+class TUnk7F204E20 : public T2GUIElement {
 public:
     TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
                  TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F204E20");
@@ -156,7 +156,7 @@ public:
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
-// bytes, TUnk7F2AE940 in game/TUnk7F20E4B0.h); only the fields this unit
+// bytes, T2GUITextBox in game/TUnk7F20E4B0.h); only the fields this unit
 // writes are declared.
 class TUnk7F20E4B0Text {
 public:
@@ -169,7 +169,7 @@ public:
     TUINT8 m_aUnk60[0x4];
 };
 
-class TUnk7F20E4B0 : public TUnkGUIElement {
+class TUnk7F20E4B0 : public T2GUIElement {
 public:
     TUnk7F20E4B0() __asm__("__12TUnk7F20E4B0");
     virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__12TUnk7F20E4B0RfT1");
@@ -177,7 +177,7 @@ public:
     void Unk7F20E544(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
     TUINT8 m_aUnk4C[0x14];      // 0x4C..0x5F
-    TUnkGUIElement *m_pUnk60;   // 0x60
+    T2GUIElement *m_pUnk60;   // 0x60
     TUINT8 m_aUnk64[0xC];       // 0x64..0x6F
     TVector4 m_vUnk70;          // 0x70
     TVector4 m_vUnk80;          // 0x80
@@ -191,10 +191,10 @@ class TUnk7F038C88 : public TUnk7F204B5CData {
 public:
     TUnk7F038C88() __asm__("__12TUnk7F038C88");
     // Set the size and the texture section of the picture (fn_7F038D1C,
-    // fn_7F038D40); the picture is the TUnk7F2AE5C0 member at 0x58.
+    // fn_7F038D40); the picture is the T2GUIRectangle member at 0x58.
     void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
-    void SetSection(class TUnk7F2AECAC *a_pSection) __asm__("SetSection__12TUnk7F038C88P12TUnk7F2AECAC");
-    class TUnk7F2AE5C0 *GetPicture() { return (class TUnk7F2AE5C0 *)((TUINT8 *)this + 0x58); }
+    void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__12TUnk7F038C88P19T2GUITextureSection");
+    class T2GUIRectangle *GetPicture() { return (class T2GUIRectangle *)((TUINT8 *)this + 0x58); }
     virtual void Unk11();
     virtual void Unk12();
     virtual void Unk13();

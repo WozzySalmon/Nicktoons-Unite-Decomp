@@ -8,7 +8,7 @@
 #include "game/ATerrainInterface.h"
 #include "game/ASkinShader.h"
 #include "game/Unk7F28E5DC.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/T2DList.h"
 #include "toshi/TLoopIndex.h"
 #include "toshi/TSkeleton.h"
@@ -164,13 +164,13 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
         TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
         if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
-            pSection->m_pCollisionSet28E0 = new TUnk7F067434();
+            pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
             pSection->m_pCollisionSet28E0->Unk7F0674F8(*pEntity->m_ppModel);
             pSection->m_pCollisionSet28E0->Unk7F00FCC8();
             pSection->m_oList28E4.Unk7F067E24(pSection->m_pCollisionSet28E0, pEntity);
-            TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
+            ACollisionObject *pFilter = &pSection->m_oFilter2900;
             pFilter->m_pList = &pSection->m_oList28E4;
-            TUnk801958E8::ms_pSingleton->Unk7F064710(pFilter);
+            ACollisionManager2::ms_pSingleton->Unk7F064710(pFilter);
         }
     }
 
@@ -190,7 +190,7 @@ void ATerrainInterface::DestroyResource()
     T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
     while (!m_llSections3C.IsEmpty()) {
         ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
-        TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
+        ACollisionObject *pFilter = &pSection->m_oFilter2900;
         if (pFilter->m_oNode.IsLinked()) {
             pFilter->m_pList = TNULL;
             pFilter->m_oNode.Remove();

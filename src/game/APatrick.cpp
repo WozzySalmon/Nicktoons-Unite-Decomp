@@ -97,7 +97,7 @@ TBOOL APatrick::Unk7F09AD78()
         || !TStringManager::String8CompareNoCase(sz, "patpoint14")
         || !TStringManager::String8CompareNoCase(sz, "patpoint15")
         || !TStringManager::String8CompareNoCase(sz, "patpoint16")) {
-        TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
+        TUnk7F011E50Object *pObject = AGameStateController::ms_pSingleton->GetUnk();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         return pObject->IsA(pClass);
     }
@@ -111,7 +111,7 @@ void APatrick::Unk149()
     if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
         b = m_iUnk318 == 1;
     if (b != 0) {
-        TUnk7F011E50Object *pObject = TUnk7F0115C4::ms_pSingleton->GetUnk();
+        TUnk7F011E50Object *pObject = AGameStateController::ms_pSingleton->GetUnk();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         if (pObject->IsA(pClass)) {
             Unk7F076760(0x28A, 1);

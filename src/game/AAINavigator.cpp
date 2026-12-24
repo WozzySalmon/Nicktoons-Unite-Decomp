@@ -8,7 +8,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AAIBehaviour.h"
 #include "game/AApplication.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 
 // Shared pathfinding epsilon used by CheckProgress.
@@ -333,7 +333,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
     TVector4 vRayStart = a_rvGoal;
     vRayStart.y -= 0.5f;
     // The ray query that puts the goal on the ground.
-    TUnk7F068444 *pGround = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vRayStart,
+    ACollisionObject *pGround = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vRayStart,
                                TVector4::VEC_POSY, fDistance,
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
                                TNULL, 0, -0xB1, 0x27);

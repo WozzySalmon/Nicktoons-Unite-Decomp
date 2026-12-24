@@ -3,7 +3,7 @@
 
 #include "game/AProjectile.h"
 #include "game/AParticle.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 // A 0x70-byte, 16-aligned projectile (the class's name comes from the string
 // in its unit's static initialiser). It derives from AProjectile (a list node

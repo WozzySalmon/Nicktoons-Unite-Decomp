@@ -6,12 +6,12 @@
 // before this unit's floats and vtable.
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectilePocketPoofer.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/APlayerEntity.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195C40.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_801971AC;
@@ -133,7 +133,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
 
     TVector4 vHit;
     void *pUnk;
-    TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F0640D8(
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F0640D8(
         vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pUnk44->m_pUnk20,
         bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {

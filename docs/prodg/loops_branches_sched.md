@@ -931,7 +931,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   came from indexing through a local object pointer,
   `(&pParticle->m_fUnk6C)[i]`. And a singleton read before an `if` that
   picks a call argument (`lwz` before the `cmpwi`) is a local taken first:
-  `TUnk801958E8 *pManager = GetSingleton();` above the `if`.
+  `ACollisionManager2 *pManager = GetSingleton();` above the `if`.
 
 ## Reading a loop's induction registers
 
@@ -1175,7 +1175,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   latency, dependents per insn) and names the key of `rank_for_schedule`
   that separates them. ProDG's latencies differ from stock GCC 2.95.2's
   `rs6000.md` (`fmuls` 1, a float store 2), so don't compute priorities by
-  hand. When priority decides (TUnk7F055728 `fn_7F055CD0`: the fog's x
+  hand. When priority decides (ARenderer `fn_7F055CD0`: the fog's x
   store has 16 through the anti dependence on the z channel's reload of
   `f0`, the `0.0f` load 12), moving statements can't flip the order; the
   original's dependence graph differs.

@@ -1,13 +1,13 @@
 #ifndef GAME_TUNK7F203B2C_H
 #define GAME_TUNK7F203B2C_H
 
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "toshi/TString16.h"
 
 // A line of a menu: a label and a key or a fixed text (0x74 bytes, code in
 // game/TUnk7F203B2C.cpp; vtable lbl_800A3278). The first constructor shows the
 // first key of an input command, the second a fixed text.
-class TUnk7F203B2C : public TUnkGUIElement {
+class TUnk7F203B2C : public T2GUIElement {
 public:
     TUnk7F203B2C(TINT a_iCommand, const TWCHAR *a_wszLabel, TFLOAT a_fScale);
     TUnk7F203B2C(const TWCHAR *a_wszText, const TWCHAR *a_wszLabel, TFLOAT a_fScale);
@@ -20,7 +20,7 @@ public:
     TString16 m_strLabel;      // 0x50
     TString16 m_strText;       // 0x5C
     TINT m_iCommand;           // 0x68
-    TUnk7F2AE940 *m_pText;     // 0x6C
+    T2GUITextBox *m_pText;     // 0x6C
     TINT m_iFixed;             // 0x70
 };
 

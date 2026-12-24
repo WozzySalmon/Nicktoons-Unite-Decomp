@@ -10,7 +10,7 @@
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk801956D8.h"
 #include "toshi/T2Locale.h"
 
@@ -27,10 +27,10 @@ TUnk7F0147DC::TUnk7F0147DC(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TI
     if (iNumItems > 0) {
         TFLOAT fWidth, fHeight;
         const TFLOAT fScale = 1.0f;
-        TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
-        TUnkGUIElement *pElement = new TUnkGUIElement();
+        T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
         pElement->m_iUnk2C = 4;
         pElement->m_iUnk30 = 4;

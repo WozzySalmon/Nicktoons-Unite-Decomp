@@ -21,12 +21,12 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/TUnk7F1E6BEC.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk8019599CObject4C.h"
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195C40.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
@@ -291,7 +291,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
     {
         TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
         TUnk7F063540Hits oHits;
-        TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance,
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
         if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && fDistance >= 0.0f) {
             ANTWorldEntity *pGround = Unk7F069704(pResult);
@@ -309,7 +309,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
     {
         TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
         TUnk7F063540Hits oHits;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
+        if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
                                                      1, -0xB1, 0x27)) {
             TUnk7F063540Hits &rHits = oHits;
             if (rHits.Begin() != rHits.End()) {

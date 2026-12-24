@@ -10,7 +10,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
 #include "game/ARandom.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk7F1FBFBC.h"
 #include "toshi/TRandom.h"
@@ -53,7 +53,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fMag = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMag);
 
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(
         vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         if (pHit->m_iUnk3C - 1 <= 1U) {
@@ -69,7 +69,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fRange = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD8;
     TBOOL bHit = TFALSE;
-    if (TUnk801958E8::ms_pSingleton->Unk7F063950(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
+    if (ACollisionManager2::ms_pSingleton->Unk7F063950(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.Unk7F299154(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {

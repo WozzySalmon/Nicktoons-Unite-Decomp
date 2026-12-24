@@ -15,7 +15,7 @@ class ANTWorldEntity;
 
 // The giant clam enemy (0x440 bytes), parent AEnemy. It keeps a list of the
 // players near it, a position to aim at and a target. Its main vtable is
-// lbl_800667E8, its TObject vtable lbl_80066D88, its TUnk7F13ED24 vtable
+// lbl_800667E8, its TObject vtable lbl_80066D88, its ATriggerUtil vtable
 // lbl_800667C8 and its vector's vtable lbl_80066DB0. The code is in
 // src/game/AGiantClam.cpp (was game/Unk7F0DFAB0.cpp).
 class AGiantClam : public AEnemy {

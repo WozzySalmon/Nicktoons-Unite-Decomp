@@ -30,12 +30,12 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F0247A4.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk800A6170.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F076068.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -45,7 +45,7 @@
 #include "game/AAISchedule.h"
 #include "game/AGhostPirateSchedule.h"
 #include "game/TUnk80197CFC.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 
 // The three ribbon effect names follow the HAL names in the original's
 // .rodata, before this file's own data: strings of inline functions the
@@ -753,13 +753,13 @@ void AGhost::Unk7F0D8904()
 
     if (pChar->m_iUnk2B4 == 0) {
         TFLOAT fDistance = 1.5f;
-        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
-        TUnk7F068444 *pHit = pCollision->Unk7F063D0C(
+        ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
+        ACollisionObject *pHit = pCollision->Unk7F063D0C(
             GHOST_CHAR->Unk7F0847A8(), pChar->Unk7F084050(), fDistance, pChar->m_pUnk20, TNULL, 0x28, -0xB1, 0x27);
         if (pHit == TNULL) {
             TVector4 vEnd = GHOST_CHAR->Unk7F0847A8() + pChar->Unk7F084050() * fDistance;
             TFLOAT fHeight = 2.0f * (GHOST_CHAR->Unk7F084640()->y + lbl_801981D4);
-            if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pUnk20,
+            if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pUnk20,
                                                          TNULL, 0, -0xB1, 0x27) != TNULL)
                 return;
         }
@@ -859,7 +859,7 @@ void AGhost::Unk7F0D9034()
     }
 }
 
-void AGhost::Unk7F084610(TUnk7F068444 *a_pUnk)
+void AGhost::Unk7F084610(ACollisionObject *a_pUnk)
 {
     // The original flips bit 0x10 and tests it (`xori` then `andi.`).
     if (m_iUnk430 != 0 && a_pUnk->m_iUnk3C != 0 && ((a_pUnk->m_iUnk38 ^ 0x10) & 0x10))

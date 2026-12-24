@@ -13,8 +13,8 @@
 #include "game/TUnk80195C40.h"
 #include "game/TUnk80195D14.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnkGUIElement.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIElement.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F1D0668.h"
 #include "toshi/TMath.h"
 #include "toshi/TPString8.h"
@@ -24,10 +24,10 @@
 
 class AWeaponUpgradeState;
 
-// TUnk7F2AE338 is in game/TUnk7F2AE338.h.
+// T2GUIPolygon is in game/T2GUIPolygon.h.
 
 // The 0xEC-byte elements the state puts at 0x60 (code in
-// game/Unk7F1CAEC0.cpp). Base TUnkGUIElement's virtuals are slots 1-11;
+// game/Unk7F1CAEC0.cpp). Base T2GUIElement's virtuals are slots 1-11;
 // TUnk7F1CEFE4 adds slots 12-14, this class implements Unk11 and Unk13 and
 // adds a pure slot 15.
 class TUnk7F1CF054 : public TUnk7F1CEFE4 {
@@ -43,21 +43,21 @@ public:
     virtual TINT Unk14(TINT a_iIndex) = 0;
 
     TUnk7F21A4EC *m_pUnk50;     // 0x50: the frame
-    TUnk7F2AE940 **m_ppUnk54;   // 0x54: the entries' texts
-    TUnkGUIElement **m_ppUnk58; // 0x58
+    T2GUITextBox **m_ppUnk54;   // 0x54: the entries' texts
+    T2GUIElement **m_ppUnk58; // 0x58
     TINT m_iUnk5C;              // 0x5C: the entries' count
     TINT m_iUnk60;              // 0x60
     TINT m_iUnk64;              // 0x64: 13
     TUnk7F21A4EC *m_pUnk68;     // 0x68: the title box
-    TUnk7F2AE940 *m_pUnk6C;     // 0x6C: its first text
-    TUnk7F2AE940 *m_pUnk70;     // 0x70: its second text
-    TUnk7F2AE5C0 *m_pUnk74;     // 0x74: the highlight bar
+    T2GUITextBox *m_pUnk6C;     // 0x6C: its first text
+    T2GUITextBox *m_pUnk70;     // 0x70: its second text
+    T2GUIRectangle *m_pUnk74;     // 0x74: the highlight bar
     TFLOAT m_fUnk78;            // 0x78: the frame's width
     TFLOAT m_fUnk7C;            // 0x7C: and height
     TFLOAT m_fUnk80;            // 0x80: 0x68's width
     TFLOAT m_fUnk84;            // 0x84: and height
     TINT m_iUnk88;              // 0x88
-    TUnkGUIElement *m_pUnk8C;   // 0x8C
+    T2GUIElement *m_pUnk8C;   // 0x8C
     TUnk7F1D0668 m_oStack;      // 0x90
     TFLOAT m_fUnkE4;            // 0xE4
     TFLOAT m_fUnkE8;            // 0xE8
@@ -117,7 +117,7 @@ public:
     TUnk7F1D08E0 *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
     TUnk7F203B2C *m_apUnk60[4];   // 0x60: the prompts
     TUnk7F1D4F50 *m_pUnk70;       // 0x70: the hint
-    TUnkGUIElement *m_pUnk74;     // 0x74: the row the prompts are in
+    T2GUIElement *m_pUnk74;     // 0x74: the row the prompts are in
     TINT m_iUnk78;                // 0x78: 13, or the result 0 or 1
     TINT m_iUnk7C;                // 0x7C: 1 once the screen is being left
 };
@@ -160,8 +160,8 @@ public:
     const TCHAR *UnkStripped8009A46C() TSTRIPPED;
     const TCHAR *UnkStripped8009A474() TSTRIPPED;
 
-    TUnk7F2AE338 *m_pUnk58;   // 0x58
-    TUnk7F2AE338 *m_pUnk5C;   // 0x5C
+    T2GUIPolygon *m_pUnk58;   // 0x58
+    T2GUIPolygon *m_pUnk5C;   // 0x5C
     TUnk7F1CEFE4 *m_pUnk60;   // 0x60
     TINT m_iUnk64;            // 0x64
     TINT m_iUnk68;            // 0x68: current page

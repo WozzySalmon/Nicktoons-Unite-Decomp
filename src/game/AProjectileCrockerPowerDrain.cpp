@@ -19,7 +19,7 @@
 #include "game/AParticleSystemGeneric.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "toshi/TString8.h"
 
@@ -132,7 +132,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
         TUnk7F063540Hits oHits;
 
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
             oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);
         if (m_fTime > 3.0f || (pHit && !pHit->m_pUnk34->IsA(&ACalamitous::ms_oClass))) {
             if (pHit && pHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
@@ -146,7 +146,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (m_pHitPlayer) {
                 TFLOAT fHeight = 3.0f;
-                if (TUnk801958E8::ms_pSingleton->Unk7F063540(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
+                if (ACollisionManager2::ms_pSingleton->Unk7F063540(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
                                                              m_pOwner->m_pUnk20, TNULL, 1, -0xB1, 0x27))
                     oPosition = m_vUnk10 + TVector4::VEC_POSY * fHeight;
                 else

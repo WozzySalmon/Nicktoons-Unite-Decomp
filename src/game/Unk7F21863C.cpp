@@ -6,7 +6,7 @@
 #include "game/TUnk7F038DD8.h"
 #include "game/TUnk8019565C.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUITextBox.h"
 #include "toshi/TMemory.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AWeaponUpgradeState.h"
@@ -40,7 +40,7 @@ TUnk7F21863C::TUnk7F21863C()
     m_pUnkB8->SetEnabled(1);
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnk9C->AddChildTail(m_pUnkB8);
-    m_pText = new TUnk7F2AE940();
+    m_pText = new T2GUITextBox();
     m_pText->SetAttachment(8, 2);
     m_pText->m_iUnk58 = 2;
     m_pUnkB8->AddChildTail(m_pText);
@@ -60,12 +60,12 @@ TUnk7F21863C::~TUnk7F21863C()
 
 void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
 {
-    TUnk7F2AE940 *pBoxText = &m_pUnkB8->m_oText;
+    T2GUITextBox *pBoxText = &m_pUnkB8->m_oText;
     pBoxText->m_pUnk4C = (void *)a_wszText;
     pBoxText->m_iUnk5C = 1;
     TFLOAT fBoxWidth, fBoxHeight;
     m_pUnkB8->GetDimensions(fBoxWidth, fBoxHeight);
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TFLOAT fTextWidth, fTextHeight;
     m_iUnkBC = a_iBlink;
     fTextWidth = 0.0f;

@@ -185,7 +185,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   units that use it with `fncmp` (a function compiled as 0 instructions is the
   sign).
   Defining a class under a name an included header already defines does the
-  same (a local `TUnk7F067434` next to `ACameraCollisionEdge.h` in
+  same (a local `ACollisionModelSet` next to `ACameraCollisionEdge.h` in
   `game/Unk7F055728.cpp`); rename the local class.
 
 ## Naming discipline and C library (`newlib`)

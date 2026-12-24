@@ -45,7 +45,7 @@ void TUnk7F00E174::Unk06(TFLOAT a_fDeltaTime)
 
 void TUnk7F00E174::Unk7F00E374(TUnk7F2103A4 a_oText)
 {
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TUnk7F2034D0 *pCaption = new TUnk7F2034D0(a_oText, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk1C);
     m_pCaption = pCaption;
     pCaption->m_iUnk2C = 7;

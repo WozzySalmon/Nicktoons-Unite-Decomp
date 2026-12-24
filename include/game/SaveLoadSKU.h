@@ -6,8 +6,8 @@
 
 class TUnk7F203B2C;
 class TUnk7F240314;
-class TUnk7F2AE5C0;
-class TUnk7F2AE940;
+class T2GUIRectangle;
+class T2GUITextBox;
 class TUnk801956C0;
 
 // The GameCube's save/load state (0xAC bytes): it loads the memory card's
@@ -65,7 +65,7 @@ private:
 public:
     TINT m_iMode;                  // 0x58: 7 when idle
     GCSaveLoadState *m_pJob;       // 0x5C
-    TUnk7F2AE940 *m_pText;         // 0x60
+    T2GUITextBox *m_pText;         // 0x60
     TUnk801956C0 *m_pFont;         // 0x64
     TFLOAT m_fTextScale;           // 0x68
     TFLOAT m_fTextTime;            // 0x6C
@@ -82,7 +82,7 @@ public:
     TINT m_iUnk98;                 // 0x98
     TINT m_iUnk9C;                 // 0x9C
     TINT m_iUnkA0;                 // 0xA0
-    TUnk7F2AE5C0 *m_pBackground;   // 0xA4
+    T2GUIRectangle *m_pBackground;   // 0xA4
     TUnk7F203B2C *m_pUnkA8;        // 0xA8
 
     static SaveLoadSKU *ms_pSingleton;

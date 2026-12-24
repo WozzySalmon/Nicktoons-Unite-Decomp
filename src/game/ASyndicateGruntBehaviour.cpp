@@ -19,7 +19,7 @@
 #include "game/ASyndicateGruntSchedule.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "game/TUnk7F1C2928.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk80195B7C.h"
 #include "toshi/T2DList.h"
 
@@ -321,7 +321,7 @@ void ASyndicateGruntBehaviour::Unk7F0CBF30()
         oDir.NormaliseXZ();
         TFLOAT fDistance = fRange;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063D0C(pEntity->m_vTranslation, oDir, fDistance,
+        if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(pEntity->m_vTranslation, oDir, fDistance,
                                                      pEntity->m_pUnk20, TNULL, 0, -0xB1, 0x27) == 0) {
             pMotor->Unk25(oDir);
             pMotor->Unk7F0BB154(oDir * (fDistance / fTime), fTime, -15.0f);

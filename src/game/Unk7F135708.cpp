@@ -6,7 +6,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ATimmyWeapon.h"
@@ -79,7 +79,7 @@ APropShieldGenerator::~APropShieldGenerator()
     delete m_pUnk1C8;
 }
 
-void APropShieldGenerator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropShieldGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TPString8 oType;
     a_pProperties->Unk7F06A0D4(oType, "Type");
@@ -350,7 +350,7 @@ void APropShieldGenerator::Unk7F136FC8()
 
     Unk7F137270();
 
-    typedef T2SList<TUnk7F13F218Node>::Iterator Iterator;
+    typedef T2SList<ATriggerUtilNode>::Iterator Iterator;
     Iterator it = m_oList.Begin();
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {
@@ -378,7 +378,7 @@ void APropShieldGenerator::Unk7F137120()
     if (m_pUnk1C8 && m_pUnk1C8->Unk7F1ED4DC() == 1)
         m_pUnk1C8->Unk7F1ECBF8();
 
-    typedef T2SList<TUnk7F13F218Node>::Iterator Iterator;
+    typedef T2SList<ATriggerUtilNode>::Iterator Iterator;
     Iterator it = m_oList.Begin();
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {

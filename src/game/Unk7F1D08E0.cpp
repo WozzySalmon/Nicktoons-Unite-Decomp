@@ -123,7 +123,7 @@ TUnk7F1D08E0::~TUnk7F1D08E0()
     }
 }
 
-void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
+void TUnk7F1D08E0::Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk)
 {
     TINT iColourA = m_iUnk5C;
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
@@ -144,7 +144,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
         m_iUnk9C = 1;
     }
 
-    m_pUnk78 = new TUnkGUIElement();
+    m_pUnk78 = new T2GUIElement();
     a_pParent->AddChildTail(m_pUnk78);
     m_pUnk78->SetDimensions(m_fWidth, m_fHeight);
     m_pUnk78->SetAttachment(m_iUnk6C, m_iUnk70);
@@ -152,15 +152,15 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     m_pUnk74 = new TUnk7F21A4EC(iColourA, iColourB, 0, 1, (const TCHAR **)lbl_800A5004);
     m_pUnk78->AddChildTail(m_pUnk74);
 
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(GetPictureName());
-    m_pUnk84 = new TUnk7F2AE5C0();
+    T2GUITextureSection *pEntry = Unk7F2AECAC(GetPictureName());
+    m_pUnk84 = new T2GUIRectangle();
     m_pUnk84->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     Unk7F2AE710(m_pUnk84, pEntry);
     m_pUnk84->m_iUnk30 = m_pUnk84->m_iUnk2C = 0;
     m_pUnk84->Unk7F2AC944(0.0f, -(TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.25f, 0.0f);
     m_pUnk78->AddChildTail(m_pUnk84);
 
-    m_pUnk7C = new TUnkGUIElement();
+    m_pUnk7C = new T2GUIElement();
     m_pUnk7C->SetDimensions(m_fWidth - (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) - 20.0f, 80.0f);
     m_pUnk7C->m_iUnk30 = m_pUnk7C->m_iUnk2C = 2;
     m_pUnk7C->Unk7F2AC944(-13.0f, -7.0f, 0.0f);
@@ -169,7 +169,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     TFLOAT fListWidth = m_fWidth * 0.9f;
     m_pUnk7C->GetDimensions(fWidth, fHeight);
 
-    m_pUnk80 = new TUnkGUIElement();
+    m_pUnk80 = new T2GUIElement();
     m_pUnk80->SetDimensions(fListWidth, m_fHeight - fHeight);
     m_pUnk80->m_iUnk30 = m_pUnk80->m_iUnk2C = 1;
     TFLOAT fOffset = 15.0f;
@@ -178,17 +178,17 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 
     static const TWCHAR *s_wszUnk65 = T2Locale::ms_pSingleton->GetString(0x65);
 
-    m_pUnk88 = new TUnk7F2AE940();
+    m_pUnk88 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk88, TUnk801956C0::ms_pUnk801956C8, 10.0f);
     m_pUnk88->SetScale(0.6f);
     m_pUnk88->m_iUnk30 = m_pUnk88->m_iUnk2C = 0;
     m_pUnk88->Unk7F2AC944(0.0f, fOffset, 0.0f);
     m_pUnk7C->AddChildTail(m_pUnk88);
-    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk88);
+    m_oStack.Push((T2GUIElement *const *)&m_pUnk88);
 
     static const TWCHAR *s_wszUnk174 = T2Locale::ms_pSingleton->GetString(0x174);
 
-    m_pUnk8C = new TUnk7F2AE940();
+    m_pUnk8C = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk8C, TUnk801956C0::ms_pUnk801956C8, 10.0f);
     m_pUnk8C->SetScale(0.6f);
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 6;
@@ -197,18 +197,18 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
     // (f31) that m_pUnkA0's position below reuses.
     m_pUnk8C->m_iUnk3C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
     m_pUnk7C->AddChildTail(m_pUnk8C);
-    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk8C);
+    m_oStack.Push((T2GUIElement *const *)&m_pUnk8C);
 
     m_strUnkA4.Format(TS16_LITERAL("\000%\000d\000"), 200);
 
-    m_pUnkA0 = new TUnk7F2AE940();
+    m_pUnkA0 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnkA0, TUnk801956C0::ms_pUnk801956C8, 10.0f);
     m_pUnkA0->SetScale(0.6f);
     m_pUnkA0->m_iUnk30 = m_pUnkA0->m_iUnk2C = 8;
     m_pUnkA0->Unk7F2AC944(0.0f, -10.0f, 0.0f);
     m_pUnkA0->m_iUnk3C = Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f);
     m_pUnk7C->AddChildTail(m_pUnkA0);
-    m_oStack.Push((TUnkGUIElement *const *)&m_pUnkA0);
+    m_oStack.Push((T2GUIElement *const *)&m_pUnkA0);
 
     TINT iAnchorA, iAnchorB;
     if (a_bUnk) {
@@ -218,32 +218,32 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
         iAnchorA = 5;
         iAnchorB = 3;
     }
-    TUnk7F2AECAC *pIcon = Unk7F2AECAC("LocationIcon");
+    T2GUITextureSection *pIcon = Unk7F2AECAC("LocationIcon");
     TVector2 vUV0, vUV1, vUV2, vUV3;
 
-    m_apUnk90[0] = new TUnk7F2AE5C0();
+    m_apUnk90[0] = new T2GUIRectangle();
     m_apUnk90[0]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
     Unk7F2AE710(m_apUnk90[0], pIcon);
     m_apUnk90[0]->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_apUnk90[0]);
-    m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[0]);
+    m_oStack.Push((T2GUIElement *const *)&m_apUnk90[0]);
     m_apUnk90[0]->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     m_apUnk90[0]->Unk7F2AE6CC(&vUV2, &vUV3, &vUV0, &vUV1);
 
-    m_apUnk90[1] = new TUnk7F2AE5C0();
+    m_apUnk90[1] = new T2GUIRectangle();
     m_apUnk90[1]->Unk7F2AE640((TFLOAT)(pIcon->m_iUnk10 - pIcon->m_iUnk08), (TFLOAT)(pIcon->m_iUnk14 - pIcon->m_iUnk0C));
     Unk7F2AE710(m_apUnk90[1], pIcon);
     m_apUnk90[1]->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_apUnk90[1]);
-    m_oStack.Push((TUnkGUIElement *const *)&m_apUnk90[1]);
+    m_oStack.Push((T2GUIElement *const *)&m_apUnk90[1]);
 
-    m_pUnk98 = new TUnk7F2AE940();
+    m_pUnk98 = new T2GUITextBox();
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C4;
     Unk7F2AE9D0(m_pUnk98, pFont, pFont->GetWidth(lbl_80198208, 1.0f));
     m_pUnk98->SetText(lbl_80198208);
     m_pUnk98->SetAttachment(iAnchorA, iAnchorB);
     m_pUnk78->AddChildTail(m_pUnk98);
-    m_oStack.Push((TUnkGUIElement *const *)&m_pUnk98);
+    m_oStack.Push((T2GUIElement *const *)&m_pUnk98);
 
     Unk5();
     Unk7F1D1D40(m_iUnkC4);
@@ -255,33 +255,33 @@ void TUnk7F1D08E0::Unk7F1D0D3C(TUnkGUIElement *a_pParent, TBOOL a_bUnk)
 
 void TUnk7F1D08E0::SetTitle(const TWCHAR *a_wszText)
 {
-    TUnk7F2AE940 *pText = m_pUnk88;
+    T2GUITextBox *pText = m_pUnk88;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    TUnk7F2AE940 *pText2 = m_pUnk88;
+    T2GUITextBox *pText2 = m_pUnk88;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
 }
 
 void TUnk7F1D08E0::SetHint(const TWCHAR *a_wszText)
 {
-    TUnk7F2AE940 *pText = m_pUnk8C;
+    T2GUITextBox *pText = m_pUnk8C;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    TUnk7F2AE940 *pText2 = m_pUnk8C;
+    T2GUITextBox *pText2 = m_pUnk8C;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
 }
 
 void TUnk7F1D08E0::SetCaption(const TWCHAR *a_wszText)
 {
-    TUnk7F2AE940 *pText = m_pUnkA0;
+    T2GUITextBox *pText = m_pUnkA0;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_wszText, 0.6f);
-    TUnk7F2AE940 *pText2 = m_pUnkA0;
+    T2GUITextBox *pText2 = m_pUnkA0;
     pText2->m_fUnk34 = fWidth;
     pText2->m_iUnk5C = 1;
 }
@@ -344,7 +344,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
     oColour.m_uiValue = m_iUnk60;
     oColour.SetAlpha(m_fUnkC0);
     for (TINT i = 0; i < m_iCount; i++)
-        ((TUnkGUIElement *)m_ppItems[i])->m_iUnk3C = oColour.m_uiValue;
+        ((T2GUIElement *)m_ppItems[i])->m_iUnk3C = oColour.m_uiValue;
     const TFLOAT fZero = 0.0f;
     if (m_iUnkC4 >= 0 && m_iUnkC4 < m_iCount)
         Unk7F1D20F0(m_iUnkC4);
@@ -400,7 +400,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     for (TINT i = 0; i < m_iCount; i++)
-        ((TUnkGUIElement *)m_ppItems[i])->Tick(a_fDeltaTime);
+        ((T2GUIElement *)m_ppItems[i])->Tick(a_fDeltaTime);
 }
 
 void TUnk7F1D08E0::Unk7F1D1C88(TFLOAT a_fAlpha)
@@ -418,7 +418,7 @@ void TUnk7F1D08E0::Unk7F1D1C88(TFLOAT a_fAlpha)
 void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
 {
     for (TINT i = 0; i < m_iCount; i++) {
-        TUnkGUIElement *pItem = (TUnkGUIElement *)m_ppItems[i];
+        T2GUIElement *pItem = (T2GUIElement *)m_ppItems[i];
         pItem->RemoveFromParent();
         m_ppItems[i]->Unk7F1D3588(TFALSE, 0);
     }
@@ -434,11 +434,11 @@ void TUnk7F1D08E0::Unk7F1D1D40(TINT a_iSelected)
     m_pUnk98->GetDimensions(fArrowWidth, fArrowHeight);
     TINT k = 0;
     for (TINT j = a_iSelected; j <= a_iSelected + 1 && j < m_iCount; j++, k++) {
-        TUnkGUIElement *pItem = (TUnkGUIElement *)m_ppItems[j];
+        T2GUIElement *pItem = (T2GUIElement *)m_ppItems[j];
         pItem->m_iUnk30 = pItem->m_iUnk2C = 0;
-        ((TUnkGUIElement *)m_ppItems[j])->SetDimensions(fWidth, 48.0f);
-        ((TUnkGUIElement *)m_ppItems[j])->Unk7F2AC944(0.0f, fHeight, 0.0f);
-        m_pUnk80->AddChildTail((TUnkGUIElement *)m_ppItems[j]);
+        ((T2GUIElement *)m_ppItems[j])->SetDimensions(fWidth, 48.0f);
+        ((T2GUIElement *)m_ppItems[j])->Unk7F2AC944(0.0f, fHeight, 0.0f);
+        m_pUnk80->AddChildTail((T2GUIElement *)m_ppItems[j]);
         m_apUnk90[k]->Unk7F2AC944(0.0f, fY, 0.0f);
         fHeight += 50.0f;
         fY += fArrowHeight + 50.0f;
@@ -583,7 +583,7 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) != 2) {
                         AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
                         pInfo->Unk7F1D5854(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
-                        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pInfo);
+                        AGameStateController::ms_pSingleton->Unk7F011918(pInfo);
                         return TTRUE;
                     }
                     break;
@@ -735,7 +735,7 @@ const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\00
 static inline void UpdateLevelText(TUnk7F1D2778 *a_pThis)
 {
     const TWCHAR *pText = a_pThis->m_strUnk90.GetString(0);
-    TUnk7F2AE940 *pLabel = a_pThis->m_pUnk50;
+    T2GUITextBox *pLabel = a_pThis->m_pUnk50;
     pLabel->m_pUnk4C = (void *)pText;
     pLabel->m_iUnk5C = 1;
     TFLOAT fWidth = TUnk801956C0::ms_pUnk801956C8->GetWidth(a_pThis->m_strUnk90.GetString(0), 0.75f);
@@ -749,16 +749,16 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_iUnkA0 = a_iUnkA0;
     m_iUnk9C = a_iUnk9C;
     m_strUnkA8 = a_szName;
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(a_szName);
+    T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
-    m_pUnk54 = new TUnk7F2AE5C0();
+    m_pUnk54 = new T2GUIRectangle();
     m_pUnk54->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnk54->m_iUnk30 = m_pUnk54->m_iUnk2C = 3;
     Unk7F2AE710(m_pUnk54, pEntry);
     AddChildTail(m_pUnk54);
 
     const TWCHAR *wszName = T2Locale::ms_pSingleton->GetString(a_iText);
-    m_pUnk4C = new TUnk7F2AE940();
+    m_pUnk4C = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk4C, TUnk801956C0::ms_pSingleton, 10.0f);
     m_pUnk4C->SetScale(0.75f);
     m_pUnk4C->SetAttachment(3, 6);
@@ -773,7 +773,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_pUnk4C->SetLayoutWidth(TMath::Min(fWidth, TUnk801956C0::ms_pSingleton->GetWidth(g_pwszUnk80195D20, 0.75f)));
     AddChildTail(m_pUnk4C);
 
-    TUnk7F2AECAC *pBar = Unk7F2AECAC("WeaponProgressBar");
+    T2GUITextureSection *pBar = Unk7F2AECAC("WeaponProgressBar");
     TFLOAT fY = 8.0f;
     TFLOAT fX = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) + fY;
     for (TINT i = 0; i < 3; i++) {
@@ -781,7 +781,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
         const TFLOAT fFrameHeight = 16.0f;
         const TFLOAT fBarWidth = 40.0f;
         const TFLOAT fBarHeight = 12.0f;
-        m_apUnk5C[i] = new TUnk7F2AE5C0();
+        m_apUnk5C[i] = new T2GUIRectangle();
         m_apUnk5C[i]->Unk7F2AE640(fBarWidth, fBarHeight);
         Unk7F2AE710(m_apUnk5C[i], pBar);
         m_apUnk5C[i]->m_iUnk30 = m_apUnk5C[i]->m_iUnk2C = 3;
@@ -789,7 +789,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
         m_apUnk5C[i]->SetColour(g_uiUnk801974C4);
         m_aUnk74[i].Set(fBarWidth, fBarHeight);
 
-        m_apUnk68[i] = new TUnk7F2AE5C0();
+        m_apUnk68[i] = new T2GUIRectangle();
         m_apUnk68[i]->Unk7F2AE640(fFrameWidth, fFrameHeight);
         Unk7F2AE710(m_apUnk68[i], pBar);
         m_apUnk68[i]->m_iUnk30 = m_apUnk68[i]->m_iUnk2C = 3;
@@ -801,7 +801,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     }
     m_strUnk90.Format(TS16_LITERAL("\000-\000"));
 
-    m_pUnk50 = new TUnk7F2AE940();
+    m_pUnk50 = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk50, TUnk801956C0::ms_pUnk801956C8, 10.0f);
     m_pUnk50->SetScale(0.75f);
     m_pUnk50->SetAttachment(5, 5);
@@ -815,8 +815,8 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     m_iUnkB8 = m_iUnkB4 = pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) + 1;
     Unk7F1D3274();
 
-    TUnk7F2AECAC *pHighlight = Unk7F2AECAC("HighlightBar");
-    m_pUnk58 = new TUnk7F2AE5C0();
+    T2GUITextureSection *pHighlight = Unk7F2AECAC("HighlightBar");
+    m_pUnk58 = new T2GUIRectangle();
     m_pUnk58->Unk7F2AE640((TFLOAT)(pHighlight->m_iUnk10 - pHighlight->m_iUnk08), (TFLOAT)(pHighlight->m_iUnk14 - pHighlight->m_iUnk0C));
     Unk7F2AE710(m_pUnk58, pHighlight);
     m_pUnk58->m_iUnk30 = m_pUnk58->m_iUnk2C = 4;
@@ -930,7 +930,7 @@ void TUnk7F1D2778::Render()
     if (!Unk7F1D39B8())
         iAlpha >>= 2;
 
-    for (TUnkGUIElement *pChild = GetFirstChild(); pChild; pChild = GetNextChild(pChild)) {
+    for (T2GUIElement *pChild = GetFirstChild(); pChild; pChild = GetNextChild(pChild)) {
         TUINT32 uiChild = pChild->m_iUnk3C;
         iR = uiChild >> 24;
         iG = (uiChild >> 16) & 0xFF;
@@ -959,19 +959,19 @@ void TUnk7F1D2778::Render()
         m_pUnk50->m_iUnk3C = MakeColour(0xFF, 0xFF, 0xFF, (TINT)(fAlpha * 255.0f));
     else
         m_pUnk50->m_iUnk3C = MakeColour(0xFF, 0xFF, 0, (TINT)(fAlpha * 255.0f));
-    TUnkGUIElement::Render();
+    T2GUIElement::Render();
 }
 
 void TUnk7F1D2778::Tick(TFLOAT a_fDeltaTime)
 {
-    TUnk7F2AE5C0 *pElement = m_pUnk58;
+    T2GUIRectangle *pElement = m_pUnk58;
     if (pElement->IsVisible() && m_iUnkA0 == 0) {
         m_fUnk8C += a_fDeltaTime * 4.0f;
         TMath::NormaliseAngle(m_fUnk8C);
     } else {
         m_fUnk8C = 0.0f;
     }
-    TUnkGUIElement::Tick(a_fDeltaTime);
+    T2GUIElement::Tick(a_fDeltaTime);
 }
 
 TBOOL TUnk7F1D2778::Unk7F1D39B8()

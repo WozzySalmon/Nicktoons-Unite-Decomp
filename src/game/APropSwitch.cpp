@@ -7,7 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AAnimatableObject.h"
 #include "game/APropSwitch.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TRef.h"
 
 TDEFINE_CLASS(APropSwitch, AWorldPropAnimated, 0x10000, 16);
@@ -37,7 +37,7 @@ APropSwitch::APropSwitch(const TPString8 &a_rName)
 
 APropSwitch::~APropSwitch() {}
 
-void APropSwitch::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropSwitch::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069C10(m_fUnk178, "Delay");
     a_pProperties->Unk7F069CC4(m_iUnk174, "TriggerOnce");

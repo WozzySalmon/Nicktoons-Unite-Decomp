@@ -1,4 +1,4 @@
-// Unit 0x7F068444-0x7F069444: the collision object (TUnk7F068444).
+// Unit 0x7F068444-0x7F069444: the collision object (ACollisionObject).
 #include <new>
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
@@ -18,11 +18,11 @@
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F06A114.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TDebug.h"
 #include "toshi/TMemory.h"
@@ -45,7 +45,7 @@ extern const TFLOAT lbl_8005008C[];
 extern const TFLOAT lbl_80050420[];
 void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock);
 
-TUnk7F068444::TUnk7F068444(TObject *a_pOwner, TINT a_iUnk)
+ACollisionObject::ACollisionObject(TObject *a_pOwner, TINT a_iUnk)
 {
     m_vUnk10 = TVector4::VEC_ZERO;
     m_vUnk20 = TVector4::VEC_ZERO;
@@ -65,13 +65,13 @@ TUnk7F068444::TUnk7F068444(TObject *a_pOwner, TINT a_iUnk)
     }
 }
 
-TUnk7F068444::~TUnk7F068444() {}
+ACollisionObject::~ACollisionObject() {}
 
 // The box swept against the world: a plain box test, or the list's meshes
 // when the entity has a list. The argument names are those of the header
 // (APickup2's call); the box test reads the 2nd as the half size and the 5th
 // as the normal output.
-TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
+TINT ACollisionObject::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVector4 &a_rDirection,
                                const TFLOAT *a_pDistance, const TVector4 &a_rVelocity, TFLOAT a_fUnk,
                                TINT *a_piOut, TINT a_iUnk, TINT a_iStack)
 {
@@ -86,7 +86,7 @@ TINT TUnk7F068444::Unk7F068608(const TVector4 &a_rEnd, void *a_pUnk, const TVect
     return iResult;
 }
 
-TBOOL TUnk7F068444::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
+TBOOL ACollisionObject::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance, TINT a_iUnk)
 {
     TBOOL bResult;
     if (m_pList == TNULL)
@@ -97,7 +97,7 @@ TBOOL TUnk7F068444::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a_rDi
 }
 
 
-TBOOL TUnk7F068444::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
+TBOOL ACollisionObject::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
                                 void *a_pHits, TINT a_iUnk)
 {
     TBOOL bResult;

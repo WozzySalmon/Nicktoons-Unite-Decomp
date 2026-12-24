@@ -26,7 +26,7 @@
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk80195718.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAIBehaviour.h"
 #include "toshi/TMemory.h"

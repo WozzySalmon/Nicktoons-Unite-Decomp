@@ -27,10 +27,10 @@ void AAlarmLight::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnkD0 == 0) {
         m_iUnkD0 = 1;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
     } else {
         m_iUnkD0 = 0;
-        TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+        AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
     }
 }
 

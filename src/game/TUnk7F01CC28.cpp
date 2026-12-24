@@ -67,7 +67,7 @@ TBOOL TUnk7F01CC28::Show()
 
 void TUnk7F01CC28::Unk7F01CF48()
 {
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     for (TINT i = 0; i < 6; i++) {
         m_apElements[i]->RemoveFromParent();
         pRoot->AddChildTail(m_apElements[i]);
@@ -76,7 +76,7 @@ void TUnk7F01CC28::Unk7F01CF48()
 
 void TUnk7F01CC28::Unk7F01CFA8()
 {
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
     m_pElement->RemoveFromParent();
     pRoot->AddChildTail(m_pElement);
 }

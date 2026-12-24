@@ -12,7 +12,7 @@
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195D14.h"
 #include "game/TUnk7F0154C0.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F038C88.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/TUnk7F215A70.h"
@@ -28,13 +28,13 @@ public:
     static TUnk801956AC *ms_pSingleton __asm__("_t10TSingleton1Z16AInputMapManager.ms_pSingleton");
 };
 
-// The game state controller (AApplication.h's TUnk7F0115C4, OpenBarnyard's
+// The game state controller (AApplication.h's AGameStateController, OpenBarnyard's
 // AGameStateController).
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
-    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
-    void Unk7F011B74() __asm__("PopCurrentState__12TUnk7F0115C4");
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
+    void Unk7F011B74() __asm__("PopCurrentState__20AGameStateController");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 TDEFINE_CLASS(AGameState, TObject, 0x10000, 4);
@@ -157,7 +157,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
                 pState->AddController((TInputDeviceController *)pPlayers->m_aiControllers[i]);
         }
 
-        TUnk7F0115C4::ms_pSingleton->PushState(pState);
+        AGameStateController::ms_pSingleton->PushState(pState);
     } else {
         for (T2DList<AGameState>::Iterator it = m_ChildStates.Begin(); it != m_ChildStates.End();) {
             AGameState *pState = it;
@@ -319,7 +319,7 @@ void AGameState::SetColour(TINT a_iIndex, TUINT32 a_uiColour)
 
 void AGameState::Unk7F0111E8()
 {
-    TUnk7F0115C4::ms_pSingleton->Unk7F011B74();
+    AGameStateController::ms_pSingleton->Unk7F011B74();
 }
 
 void AGameState::OnActivate()

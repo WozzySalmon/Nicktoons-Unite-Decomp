@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropStatic.h"
 
-class TUnk7F069E78;
+class AEntityParams;
 
 // A static world prop (0x120 bytes) that, when a DoodleBob projectile passes
 // the level's end, gathers the nearby enemies and jellyfish and tells them to
@@ -20,7 +20,7 @@ public:
     // include/game/ANTWorldEntity.h). Slot 48 is inline: GCC writes it after
     // the static initialiser in the original.
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
     TBOOL Unk7F08469C() { return TTRUE; }
 
     TINT m_iUnk110;            // 0x110: the "ShowGoddard" flag

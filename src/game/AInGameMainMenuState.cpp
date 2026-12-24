@@ -12,7 +12,7 @@
 #include "game/TUnk7F1CEA3C.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/TUnk7F2029D8.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk8019565C.h"
 #include "game/TUnk801956B4.h"
 #include "game/TUnk80195958.h"
@@ -285,7 +285,7 @@ void AInGameMainMenuState::Unk7F1CAAF4(TINT a_iFadeIn)
 
 void AInGameMainMenuState::Unk7F1CAB48()
 {
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pUnk58 = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
@@ -297,10 +297,10 @@ void AInGameMainMenuState::Unk7F1CAB48()
 
 void AInGameMainMenuState::Unk7F1CAC30()
 {
-    m_pUnk98 = new TUnk7F2AE338();
+    m_pUnk98 = new T2GUIPolygon();
     m_pUnk98->Unk7F1D6DC8();
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk98);
-    m_pUnk9C = new TUnk7F2AE338();
+    m_pUnk9C = new T2GUIPolygon();
     m_pUnk9C->Unk7F1D6ED8(&m_fUnkA0);
     lbl_80196140->m_pRootElement->Unk7F2AC3C0(m_pUnk9C, m_pUnk98);
     m_pUnk98->m_uiFlags |= 1;

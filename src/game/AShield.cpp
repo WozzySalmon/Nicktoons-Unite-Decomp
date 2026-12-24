@@ -35,15 +35,15 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
       m_iUnk16C(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
 {
     ANTWorldEntityAnimated::Unk7F083FF4(TMatrix44::IDENTITY);
-    m_pUnk20 = new TUnk7F068444(static_cast<TObject *>(this), 0);
+    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 
-    TUnk7F067434 *pSet;
+    ACollisionModelSet *pSet;
     {
         TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
         pSet = oModel1->m_pUnk18->m_pCollision;
     }
     if (pSet) {
-        TUnk7F067DE0 *pList = new TUnk7F067DE0();
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)oModel2->m_pUnk04);

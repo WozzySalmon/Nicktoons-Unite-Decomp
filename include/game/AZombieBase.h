@@ -45,7 +45,7 @@ public:
     virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                                // slot 11
     virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime);                      // slot 25
     virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
-    virtual void Unk7F0828CC(class TUnk7F069E78 *a_pProperties);                   // slot 34
+    virtual void Unk7F0828CC(class AEntityParams *a_pProperties);                   // slot 34
     virtual void Unk7F084654();                                                   // slot 35
     virtual TINT Unk7F084688();                                                   // slot 45
     // TTRUE while a ghost possesses it or it has an enemy to spawn.
@@ -61,7 +61,7 @@ public:
 
     // Reads the first entry of the property list: the enemy to spawn and its
     // pickups ("MinPickups", "MaxPickups", "Target", "PickupType").
-    void Unk7F1A4A48(class TUnk7F069E78 *a_pProperties);
+    void Unk7F1A4A48(class AEntityParams *a_pProperties);
     // Sets the possessing ghost (TNULL when it leaves).
     void Unk7F1A54C0(ANTCharEntity *a_pGhost);
     // Starts a stun for the given hit type; TTRUE if it is stunned.

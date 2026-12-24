@@ -37,7 +37,7 @@ struct TUnk7F02F74CEntry {
     TINT m_i0C;
     TINT m_i10;
     TINT m_i14;
-    // Filled in by TUnk801956B8::Unk7F02FA48 (the records the motor
+    // Filled in by AVibrationManager::Unk7F02FA48 (the records the motor
     // commands are read from, and their number).
     const TUnk800B7048Float *m_pSounds; // 0x18
     TINT m_iNumSounds;                  // 0x1C

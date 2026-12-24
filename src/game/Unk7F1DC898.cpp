@@ -23,7 +23,7 @@
 #include "game/AEnemy.h"
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 extern T2GlobalAllocator lbl_80197624;
@@ -149,7 +149,7 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
-    TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)TUnk801958E8::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;

@@ -5,7 +5,7 @@
 // AWorldPropAnimated with four new pure virtual slots (84-87) and no data.
 // Both prop units have #pragma implementation of this header, so both write
 // its vtables (0x80088810 and 0x80089060, each with the TObject and
-// TUnk7F13ED24 tables before it) and its inline destructor. The linker sent
+// ATriggerUtil tables before it) and its inline destructor. The linker sent
 // every reference to the first copies (game/Unk7F1617F0.cpp) and left out
 // the second destructor, which nothing calls: a unit that defines
 // TUNK7F168064_SECOND_COPY before including this header (game/APropPickupable.cpp)

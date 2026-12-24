@@ -25,7 +25,7 @@ AActorSandy::AActorSandy()
 void AActorSandy::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TString8 oName("L5_CS2", 0);
-    TUnk7F0115C4 *pSingleton = TUnk7F0115C4::ms_pSingleton;
+    AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
     ASSeqState *pState = new ASSeqState(oName, 1);
     pSingleton->Unk7F011918(pState);
 }

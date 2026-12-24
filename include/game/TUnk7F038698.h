@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F038698_H
 #define GAME_TUNK7F038698_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F21A4EC.h"
 
 // The menu's highlight-bar object (fn_7F038698, code in

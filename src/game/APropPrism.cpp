@@ -10,7 +10,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
@@ -45,10 +45,10 @@ APropPrism::~APropPrism()
     }
 }
 
-void APropPrism::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropPrism::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    this->TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    this->ATriggerUtil::Unk7F0828CC(a_pProperties);
 
     TVector4 oColour(0.1f, 0.1f, 0.1f, 1.0f);
     Unk7F082B04(oColour);
@@ -99,7 +99,7 @@ void APropPrism::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 != 1) {
         Unk7F134740();
-        this->TUnk7F13ED24::Unk7F13F230(this);
+        this->ATriggerUtil::Unk7F13F230(this);
     }
 }
 

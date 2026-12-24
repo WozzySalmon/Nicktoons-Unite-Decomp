@@ -9,7 +9,7 @@
 #include "toshi/TMatrix44.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
 #include "game/APropIgnitableBreakable.h"
 #include "game/APropInteractable.h"
@@ -136,7 +136,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F1808E0 oCallback;
         oCallback.m_pOwner = this;
         TUnk7F063540Hits oHits;
-        if (TUnk801958E8::ms_pSingleton->Unk7F063540(
+        if (ACollisionManager2::ms_pSingleton->Unk7F063540(
                 vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             Unk7F1802D0();
@@ -258,7 +258,7 @@ TFLOAT AProjectileFlare::Unk08()
     return 1.5625f;
 }
 
-inline TBOOL TUnk7F1808E0::Unk5(TUnk7F068444 *a_pHit)
+inline TBOOL TUnk7F1808E0::Unk5(ACollisionObject *a_pHit)
 {
     TClass *pTriggerClass = &APropTrigger::ms_oClass;
     if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {

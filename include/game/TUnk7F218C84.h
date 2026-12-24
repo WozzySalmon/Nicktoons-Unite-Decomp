@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F218C84_H
 #define GAME_TUNK7F218C84_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 // The 0x68-byte object embedded in ASSeqState at 0xD0: a GUI element that
 // owns the chapter title (fn_7F218D74) and a fading overlay. Its unit is
 // still the original's code; the functions keep their addresses' names.
-class TUnk7F2AE940;
-class TUnk7F2AE940;
-class TUnk7F218C84 : public TUnkGUIElement {
+class T2GUITextBox;
+class T2GUITextBox;
+class TUnk7F218C84 : public T2GUIElement {
 public:
     TUnk7F218C84();
     // Slot 0 (fn_7F218CDC): releases the font and the text element.
@@ -25,7 +25,7 @@ public:
     TFLOAT m_fUnk4C;      // 0x4C: time shown
     TFLOAT m_fUnk50;      // 0x50: time to show (0: not showing)
     void *m_pFont;        // 0x54
-    TUnk7F2AE940 *m_pText; // 0x58
+    T2GUITextBox *m_pText; // 0x58
     // 0x5C bytes: its own functions never touch anything past m_pText (the
     // three words after it in ASSeqState belong to ASSeqState).
 };

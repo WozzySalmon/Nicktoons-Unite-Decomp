@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F218EAC_H
 #define GAME_TUNK7F218EAC_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "game/TUnk7F219FDC.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2Array.h"
@@ -11,7 +11,7 @@ class APlayerEntity;
 // A column of one TUnk7F219740 per player (0x94 bytes, vtable
 // lbl_800A4E08, only the destructor overridden), the players with the
 // highest value first. The code is in game/Unk7F218EAC.cpp.
-class TUnk7F218EAC : public TUnkGUIElement {
+class TUnk7F218EAC : public T2GUIElement {
 public:
     typedef T2Vector<TUnk7F219740 *, 4> ItemList;
 

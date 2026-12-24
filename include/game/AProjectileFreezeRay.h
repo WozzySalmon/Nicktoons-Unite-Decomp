@@ -6,7 +6,7 @@
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80195DA0.h"
 #include "game/TUnk7F1FBFBC.h"
@@ -74,7 +74,7 @@ public:
 // at 0.
 class TUnk7F182EBC : public TUnk7F1808E0Base {
 public:
-    inline virtual TBOOL Unk5(TUnk7F068444 *a_pHit);
+    inline virtual TBOOL Unk5(ACollisionObject *a_pHit);
     virtual ~TUnk7F182EBC() {}
 
     AProjectileFreezeRay *m_pOwner; // 0x4: the projectile that owns the query

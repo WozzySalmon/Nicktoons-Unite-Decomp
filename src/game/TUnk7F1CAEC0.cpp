@@ -33,7 +33,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
 #include "game/TUnk7F02FA7C.h"
@@ -53,10 +53,10 @@ TUnk7F1CAEC0::TUnk7F1CAEC0(AInGameMainMenuState *a_pState, TINT a_iNumItems)
 
     if (a_iNumItems > 0) {
         TFLOAT fWidth, fHeight;
-        TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+        T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
         pRoot->GetDimensions(fWidth, fHeight);
 
-        TUnkGUIElement *pElement = new TUnkGUIElement();
+        T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
         pElement->m_iUnk30 = pElement->m_iUnk2C = 4;
         const TFLOAT fScale = 0.75f;
@@ -73,7 +73,7 @@ TUnk7F1CAEC0::~TUnk7F1CAEC0()
         delete m_pMenu;
         m_pMenu = TNULL;
     }
-    TUnkGUIElement *pElement = m_pElement;
+    T2GUIElement *pElement = m_pElement;
     if (pElement) {
         pElement->RemoveFromParent();
         delete m_pElement;
@@ -90,7 +90,7 @@ void TUnk7F1CAEC0::Unk01()
                                      (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
     }
 
-    TUnkGUIElement *pBar = m_pMenu->m_pUnk2C;
+    T2GUIElement *pBar = m_pMenu->m_pUnk2C;
     if (pBar != TNULL) {
         TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
         pBar->m_iUnk3C = (TINT)(pColours->m_afUnk38[0] * 255.0f) << 24 |
@@ -198,11 +198,11 @@ void TUnk7F1CAEC0::Unk7F1CB8A8(TINT a_iNumItems)
         delete m_pMenu;
     m_pMenu = TNULL;
     TFLOAT fWidth, fHeight;
-    TUnkGUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
+    T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
     if (m_pElement)
         delete m_pElement;
-    TUnkGUIElement *pElement = new TUnkGUIElement();
+    T2GUIElement *pElement = new T2GUIElement();
     m_pElement = pElement;
     pElement->m_iUnk30 = pElement->m_iUnk2C = 4;
     m_pElement->SetDimensions(fWidth * 0.75f, fHeight);

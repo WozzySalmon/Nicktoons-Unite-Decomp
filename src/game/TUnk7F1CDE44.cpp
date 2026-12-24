@@ -32,7 +32,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/AInputMapManager.h"
 #include "game/ASSeqState.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUITextureSection.h"
 #include "game/TUnk801956C0.h"
 #include "game/TUnk801956A0.h"
 #include "game/TUnk7F02FA7C.h"
@@ -50,7 +50,7 @@ TUnk7F1CDE44::TUnk7F1CDE44(AInGameMainMenuState *a_pState)
 
 TUnk7F1CDE44::~TUnk7F1CDE44()
 {
-    TUnkGUIElement *pElement = m_pUnk124;
+    T2GUIElement *pElement = m_pUnk124;
     if (pElement) {
         pElement->RemoveFromParent();
         delete m_pUnk124;

@@ -124,7 +124,7 @@ void TUnk7F00D59C::Unk10(TINT a_iStep)
     case 9: {
         TUnk7F00BD3C *pQuestion = new TUnk7F00BD3C(0x3CC, &m_iAnswer, 2, 1);
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pQuestion);
+        AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         break;
     }
     case 10: {
@@ -151,7 +151,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     case 8: {
         TUnk7F00BD3C *pMessage = new TUnk7F00BD3C(0x3CB, TNULL, 1, 0);
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pMessage);
+        AGameStateController::ms_pSingleton->Unk7F011918(pMessage);
         m_iUnk08 = 0;
         break;
     }
@@ -172,7 +172,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
         TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
         pSave->Unk33();
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSave);
+        AGameStateController::ms_pSingleton->Unk7F011918(pSave);
         m_iUnk08 = 7;
         break;
     }
@@ -195,7 +195,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
         TUnk7F00F598 *pSaveLoad = new TUnk7F00F598(this, m_pMemory);
         pSaveLoad->Unk31();
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pSaveLoad);
+        AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
         m_iUnk08 = 3;
         break;
     }
@@ -204,7 +204,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
         TUnk7F00D43C *pLoad = new TUnk7F00D43C(this, m_pMemory);
         pLoad->Unk30();
         m_pState->m_iUnk74 = 0;
-        TUnk7F0115C4::ms_pSingleton->Unk7F011918(pLoad);
+        AGameStateController::ms_pSingleton->Unk7F011918(pLoad);
         m_iUnk08 = 5;
         break;
     }

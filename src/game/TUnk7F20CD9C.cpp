@@ -33,7 +33,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -54,7 +54,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // The weapon icon's owner: its weapon at 0x174 and its character at 0x318.
 class TUnk7F20CD9COwner {
@@ -82,7 +82,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
 
     m_pUnkB4 = new TUnk7F20E260();
-    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
     m_pUnkB4->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB4->SetAttachment(4, 4);
     m_pUnkB4->Unk7F20E35C(pEntry);
@@ -98,7 +98,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
 
     m_pUnkB8 = new TUnk7F20E260();
     TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
-    TUnk7F2AECAC *pKeyEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
+    T2GUITextureSection *pKeyEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
     m_pUnkB8->Unk7F20E338((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->Unk7F20E35C(pKeyEntry);
@@ -178,7 +178,7 @@ void TUnk7F20CD9C::Unk7F20D3C8()
 void TUnk7F20CD9C::Unk7F20D40C()
 {
     m_iUnkC0 = TUnk80195C40::ms_pSingleton->Unk7F194FCC(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
-    TUnk7F2AECAC *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(
         TUnk80195C40::ms_pSingleton->Unk7F196394(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
     m_pUnkB8->Unk7F20E35C(pEntry);
     Unk7F20D4DC(0);
@@ -251,7 +251,7 @@ void TUnk7F20CD9C::Unk7F20D6CC(TINT a_iAnchor, TINT a_iPivot)
 void TUnk7F20CD9C::Unk7F20D6DC(TINT a_iMode)
 {
     if (m_iUnkCC != a_iMode) {
-        TUnk7F2AECAC *pEntry;
+        T2GUITextureSection *pEntry;
         if (a_iMode == 0)
             pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
         else

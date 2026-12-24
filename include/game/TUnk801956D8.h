@@ -5,7 +5,7 @@
 
 // The GUI system (OpenBarnyard's AGUISystem), only as far as its HUD user
 // needs: ApplyHUDParams is fn_7F03682C, the singleton is at lbl_801956D8.
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 class TUnk801956D8_4;
 class TGUIDisplayContext;
@@ -33,12 +33,12 @@ public:
     TINT16 m_iUnk6C;
     TINT16 m_iUnk6E;
     TUINT8 m_aUnk70[0x54];
-    // 0xC4: two render objects (TUnk7F055728::Unk7F0566D0 draws one).
+    // 0xC4: two render objects (ARenderer::Unk7F0566D0 draws one).
     AGUIRenderObject *m_apUnkC4[2];
     TGUIDisplayContext *m_pUnkCC; // 0xCC
     TUINT32 m_uiUnkD0; // 0xD0: 0xF while the main menu is active
-    // Other units use the same pointer as the root TUnkGUIElement.
-    TUnkGUIElement *GetRootElement() const { return (TUnkGUIElement *)m_pUnkCC; }
+    // Other units use the same pointer as the root T2GUIElement.
+    T2GUIElement *GetRootElement() const { return (T2GUIElement *)m_pUnkCC; }
 };
 #endif
 

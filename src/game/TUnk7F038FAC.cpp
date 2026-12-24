@@ -5,7 +5,7 @@
 // A picture that takes itself out of its parent when it goes (vtable
 // lbl_800496A0, the last thing of its source file). Nothing builds one; its
 // destructor is here because its vtable is.
-class TUnk7F038FAC : public TUnk7F2AE5C0 {
+class TUnk7F038FAC : public T2GUIRectangle {
 public:
     virtual ~TUnk7F038FAC();
 

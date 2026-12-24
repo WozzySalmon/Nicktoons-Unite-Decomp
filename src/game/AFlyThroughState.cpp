@@ -51,13 +51,13 @@ void AFlyThroughState::OnInsertion()
 
     AGameState::OnInsertion();
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
-    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
+    AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(1);
 }
 
 void AFlyThroughState::OnRemoval()
 {
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(1);
-    TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
+    AGameStateController::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
     TUnk80195960::ms_pSingleton->Unk7F070FF4(2);
     TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(0);
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_Hud);
@@ -128,7 +128,7 @@ TBOOL AFlyThroughState::Unk7(void *a_pUnk)
 
 void AFlyThroughState::Unk7F1C83C0(TINT a_iValue)
 {
-    TUnk801956B8 *pSingleton = TUnk801956B8::ms_pSingleton;
+    AVibrationManager *pSingleton = AVibrationManager::ms_pSingleton;
     TBOOL bCreated = TTRUE;
     if (!pSingleton)
         bCreated = TFALSE;

@@ -6,7 +6,7 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F05EF50.h"
 #include "game/TUnk80195870.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
@@ -34,7 +34,7 @@ public:
     virtual void Unk7F084118(const TVector4 &a_rcPosition);             // slot 14
     virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3);      // slot 32
     virtual void Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties);              // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties);              // slot 34
     virtual void Unk7F084654();                                         // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);     // slot 43
     virtual TBOOL Unk7F08469C();                                        // slot 48

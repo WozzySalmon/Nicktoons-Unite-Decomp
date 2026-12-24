@@ -51,11 +51,11 @@ void APropBall::Unk7F082B5C(TFLOAT a_fDeltaTime)
 void APropBall::Unk7F1244CC()
 {
     if (!m_pUnk20) {
-        m_pUnk20 = new TUnk7F068444((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
+        m_pUnk20 = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
         TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
         if (iSet != 0) {
-            TUnk7F067DE0 *pList = new TUnk7F067DE0();
-            pList->Unk7F067E24((TUnk7F067434 *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
+            ACollisionModelInstance *pList = new ACollisionModelInstance();
+            pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
             m_pUnk20->m_vUnk20 = *Unk7F084640();

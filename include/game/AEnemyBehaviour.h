@@ -6,7 +6,7 @@ class AEnemy;
 #include "game/AAIBehaviour.h"
 #include "toshi/T2Array.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F1808E0Base.h"
 
 // The line-of-sight collision callback (vtable lbl_8005D1E8, 4 bytes; like
@@ -20,7 +20,7 @@ public:
 
 inline TBOOL TUnk8005D1E8::Unk7(ANTWorldEntity *a_pEntity)
 {
-    TUnk7F068444 *pHit = (TUnk7F068444 *)a_pEntity;
+    ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
         if (pHit->m_pUnk34->IsA(&ANTCharEntity::ms_oClass))
             return TTRUE;

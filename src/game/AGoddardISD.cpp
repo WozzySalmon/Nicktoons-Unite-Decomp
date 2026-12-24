@@ -15,7 +15,7 @@
 #include "game/TUnk80195C20.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk80195D48.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
@@ -273,7 +273,7 @@ void AGoddardISD::Unk7F0E966C()
     } else {
         vTarget = pTarget->m_vTranslation;
         TFLOAT fDistance = 5.0f;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
                     rSelf.m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iUnk3C == 0)
             vTarget.y += fDistance;
@@ -289,7 +289,7 @@ void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirect
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
     TFLOAT fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14] + 3.0f;
-    TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
                                                                     0, -0xB1, 0x27);
     if (pHit != TNULL) {
         if ((TUINT32)(pHit->m_iUnk3C - 1) <= 1U) {

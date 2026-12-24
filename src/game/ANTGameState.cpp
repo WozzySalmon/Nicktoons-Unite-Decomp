@@ -12,10 +12,10 @@
 TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
 
 // The game state controller (as in src/game/AGameState.cpp).
-class TUnk7F0115C4 {
+class AGameStateController {
 public:
-    void PushState(AGameState *a_pState) __asm__("PushState__12TUnk7F0115C4P10AGameState");
-    static TUnk7F0115C4 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F0115C4.ms_pSingleton");
+    void PushState(AGameState *a_pState) __asm__("PushState__20AGameStateControllerP10AGameState");
+    static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
 TDEFINE_CLASS(ANTGameState, AGameState, 0x10000, 4);
@@ -46,7 +46,7 @@ TBOOL ANTGameState::Unk8(void *a_pInputEvent)
         if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);
-            TUnk7F0115C4::ms_pSingleton->PushState(pState);
+            AGameStateController::ms_pSingleton->PushState(pState);
         }
     }
 

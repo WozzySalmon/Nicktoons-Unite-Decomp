@@ -7,7 +7,7 @@
 
 // A prop that raises a shield while a player is near it (0x190 bytes). Its
 // unit is src/game/APropCrockerValve.cpp. Its main vtable is lbl_80074F98,
-// its table for TUnk7F13ED24 lbl_80074F78 and its TObject vtable
+// its table for ATriggerUtil lbl_80074F78 and its TObject vtable
 // lbl_80075240. The pooled name of the world prop is "TT_Generator".
 class APropCrockerValve : public AWorldPropAnimated {
     TDECLARE_CLASS();

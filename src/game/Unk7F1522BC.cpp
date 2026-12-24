@@ -8,10 +8,10 @@
 #include "toshi/TUtil.h"
 #include "game/APropTravelator.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk801958E8.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionManager2.h"
+#include "game/ACollisionObject.h"
 
 extern T2GlobalAllocator lbl_80197624;
 
@@ -39,7 +39,7 @@ APropTravelator::~APropTravelator()
     m_oEntries.Clear();
 }
 
-void APropTravelator::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTravelator::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("Direction");
     if (pProperty != TNULL) {
@@ -231,8 +231,8 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
     TVector4 oOut1;
     TFLOAT fMagnitude = (a_rVec - a_pEntity->GetTranslation()).Magnitude();
     TINT iOut2;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
-    TUnk7F068444 *pResult = (TUnk7F068444 *)pWorld->Unk7F063110(
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
+    ACollisionObject *pResult = (ACollisionObject *)pWorld->Unk7F063110(
         a_pEntity->Unk7F0847A8(), *a_pEntity->Unk7F084640(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
         0, 2, -0xB1, 0x27);
     if (pResult != TNULL && (TUINT)(pResult->m_iUnk3C - 1) <= 1)

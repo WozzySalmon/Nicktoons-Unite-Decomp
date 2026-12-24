@@ -7,7 +7,7 @@
 // header that does.
 #include "toshi/TRenderName.h"
 #include "game/APropGlowStatic.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F059C10.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TMath.h"
@@ -22,7 +22,7 @@ APropGlowStatic::~APropGlowStatic()
 {
 }
 
-void APropGlowStatic::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropGlowStatic::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::Unk7F0828CC(a_pProperties);
 

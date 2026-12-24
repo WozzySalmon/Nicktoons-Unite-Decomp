@@ -399,7 +399,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the flag gets `BASE_REGS` (`regs_loads_stores.md`, "`r0` or `r9` for an
   index"). APropGeneratorMain's target and barrier slots verified that way
   (`slwi r9,r9,2; lwzx r10,r8,r9`); ASoundManager's `m_aGroups` lookup in
-  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and TUnk801956B8's
+  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and AVibrationManager's
   entry store in `Unk7F02F81C` (`slwi r9,r3,5; addi r11,r30,4` before the
   copy) match through such an accessor as well.
 
@@ -716,7 +716,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`addi rS, rE, 0x60` before a virtual call whose result feeds a vector temporary, then `4(rS)`, `8(rS)` after it:** `e->GetTranslation() + TVector4(0, -e->F()->y, 0, 1)`. The accessor's result (the inline operator's `this`) is computed before the temporary is built, so it waits in a saved register across the call; `e->m_vTranslation + TVector4(...)` or a named offset vector computes the address after (AProjectileDoodleBob::Unk7F17D104).
 
 <!-- archive: L1848-L1848 -->
-- **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(TUnk7F068444 *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
+- **A call's vector result built straight into a stack parameter, then stored through a pointer loaded after the call:** a by-value parameter of an inline setter (`static inline void SetCentre(ACollisionObject *p, TVector4 v) { p->m_vUnk10 = v; }`). `p->m = f();` loads `p` before the call; a named local copies through a register.
 
 <!-- archive: L1850-L1850 -->
 - **An unchecked downcast that is then tested:** `subic. rN,rP,0x18; beq` tests the result of `p - 0x18`, which a `static_cast` to the derived class never gives (it tests `p` first). The source did the pointer arithmetic itself (a small inline helper returning `(Derived *)((TUINT8 *)p - 0x18)`) and compared that with `TNULL`. (ANTCharEntity slot 33.)
@@ -1030,7 +1030,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **The reverse: the original calls the argument's function first and
   reloads the object pointer after it** (`bl GetTextureSection; mr r5,r3;
   lwz r3,0xc8(r28)`): the argument was a named local set in its own
-  statement (`TUnk7F2AECAC *pZap2 = Unk7F2AECAC("zap2");
+  statement (`T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
   m_pFrame->Unk7F037E74(1, pZap2);`). With the call inside the argument
   list GCC loads `m_pFrame` first and keeps it in a saved register across
   the call (TUnk7F214FF0 `SetText`, TUnk7F20E668's title string).
@@ -1286,7 +1286,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   or through `AsArray()[3]`) the constant loads after the first store.
   Matched TUnk80195960's four camera pans and Unk7F072AA4 (Astra) and
   ASoundManager::OnUpdate's listener axes (17 -> 0); the same idea built
-  TUnk7F038FFC::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
+  A2GUIRenderer::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
   const T2GUITransform &)`). It is not general: at other `v = a; v.w = 1`
   sites it changed nothing or made them worse.
 - **The same with four floats and no copy:** Unk7F06878C stores a plane's

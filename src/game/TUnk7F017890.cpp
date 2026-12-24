@@ -7,8 +7,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/TUnk7F016E88.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AECAC.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextureSection.h"
 #include "toshi/TColor.h"
 
 // The three colour indices of the bars, set by the static initialiser.
@@ -59,13 +59,13 @@ TUnk7F017890::~TUnk7F017890()
 
 TBOOL TUnk7F017890::OnAttach()
 {
-    TUnkGUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
+    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk28;
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     TINT iRootW = (TINT)fRootW;
     TWalkerLayout *pLayout = (TWalkerLayout *)TUnk8019565C::ms_pSingleton->m_pUnk04;
 
-    TUnk7F2AECAC *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
+    T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
     m_pUnk94 = new TUnk7F038C88();
     m_pUnk94->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                       (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -85,7 +85,7 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnk98->m_uiUnk44 = 1;
     m_pUnk98->m_uiFlags &= ~1;
 
-    TUnk7F2AECAC *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
+    T2GUITextureSection *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnkA4 = new TUnk7F038C88();
     m_pUnkA4->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
                       (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));

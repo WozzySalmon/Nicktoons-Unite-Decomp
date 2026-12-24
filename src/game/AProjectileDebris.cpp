@@ -5,7 +5,7 @@
 #include "game/AProjectileDebris.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ARandom.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
@@ -110,11 +110,11 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
     TVector4 oDirection = m_vUnk20;
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
-    TUnk7F068444 *pHit;
+    ACollisionObject *pHit;
     if (m_pUnk40 == TNULL)
-        pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else
-        pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pUnk20, TNULL, 1, -0xB1, 0x27);
 
     if (pHit != TNULL) {
         if (m_iUnk4C <= 1) {

@@ -12,10 +12,10 @@
 #include "game/T2GUIFont.h"
 #include "game/TUnk7F203B2C.h"
 #include "game/TUnk7F24547C.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AE940.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUITextBox.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TFile.h"
 #include "toshi/TMemory.h"
@@ -60,20 +60,20 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground) : SaveL
     LoadFile("Data/Icons/icon.tpl", &m_pIcon, &m_uiIconSize);
     LoadFile("Data/Icons/banner.tpl", &m_pBanner, &m_uiBannerSize);
 
-    TUnkGUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
+    T2GUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_fTextScale = fWidth * 0.9f;
     m_pFont = TUnk801956C0::ms_pSingleton;
-    m_pText = new TUnk7F2AE940();
+    m_pText = new T2GUITextBox();
     m_pText->SetFont(m_pFont, m_fTextScale);
     m_pText->m_uiFlags &= ~1;
     m_pText->m_iUnk30 = m_pText->m_iUnk2C = 4;
     pRoot->AddChildHead(m_pText);
 
     if (a_bBackground) {
-        m_pBackground = new TUnk7F2AE5C0();
-        TUnkGUIElement *pScreen = lbl_80196140->m_pRootElement;
+        m_pBackground = new T2GUIRectangle();
+        T2GUIElement *pScreen = lbl_80196140->m_pRootElement;
         TFLOAT fScreenWidth, fScreenHeight;
         pScreen->GetDimensions(fScreenWidth, fScreenHeight);
         m_pBackground->SetDimensions(fScreenWidth, fScreenHeight);

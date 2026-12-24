@@ -7,7 +7,7 @@
 
 class TMatrix44;
 class TVector4;
-class TUnk7F069E78;
+class AEntityParams;
 
 
 // One of the three 0x34-byte electric beams of APropDoorElectric. It holds a

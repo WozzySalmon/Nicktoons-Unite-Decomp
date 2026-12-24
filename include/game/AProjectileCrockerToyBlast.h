@@ -4,7 +4,7 @@
 #include "game/AProjectile.h"
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F1ACC00.h"
+#include "game/AAIJumpTrajectory.h"
 #include "toshi/TRef.h"
 
 // A 0xe0-byte projectile named by the unit's "AProjectileCrockerToyBlast"
@@ -33,7 +33,7 @@ public:
     TINT m_iUnk40;           // 0x40: 0 before launch, 1 in flight, 2 on impact
     ANTWorldEntity *m_pUnk44; // 0x44: the owner, set by ACrocker
     TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
-    TUnk7F1ACC00 m_oUnk50;   // 0x50..0x8F
+    AAIJumpTrajectory m_oUnk50;   // 0x50..0x8F
     TRef<AModelInstance> m_pUnk90; // 0x90
     TRef<AModelInstance> m_pUnk94; // 0x94
     TRef<AModelInstance> m_pUnk98; // 0x98

@@ -9,7 +9,7 @@
 class APlayerEntity;
 class TPString8;
 class TVector4;
-class TUnk7F069E78;
+class AEntityParams;
 
 // A Bikini Bottom rebel (0x410 bytes, 16-byte aligned). Its unit registers
 // the class and holds the overrides listed below; the other virtual slots
@@ -22,7 +22,7 @@ public:
     virtual ~ABikiniBottomRebelEntity();
 
     virtual void Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pUnk); // slot 34
+    virtual void Unk7F0828CC(AEntityParams *a_pUnk); // slot 34
     virtual void Unk7F084654(); // slot 35: pooled names of the animations
     virtual TBOOL Unk7F08469C() { return 1; } // slot 48
 

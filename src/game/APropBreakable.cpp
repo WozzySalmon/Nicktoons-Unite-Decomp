@@ -8,7 +8,7 @@
 #include "game/AProjectileDebris.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F14A874.h"
@@ -62,7 +62,7 @@ APropBreakable::~APropBreakable()
     }
 }
 
-void APropBreakable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropPickupable::Unk7F0828CC(a_pProperties);
 
@@ -171,7 +171,7 @@ void APropBreakable::Unk96()
         }
     }
 
-    TUnk7F13ED24 *pList = this;
+    ATriggerUtil *pList = this;
     if (pList->Unk7F13F218() != TNULL) {
         ANTWorldEntity *pEntity = pList->Unk7F13F218();
         pEntity->Unk7F08467C(this, 0);
@@ -196,7 +196,7 @@ void APropBreakable::Unk7F161004()
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
         pAnimated->Unk7F083FF4(Unk7F083F24());
         pAnimated->Unk7F084118(m_vTranslation);
-        pAnimated->Unk7F1429D8((TUnk801958E8 *)this, vUnk);
+        pAnimated->Unk7F1429D8((ACollisionManager2 *)this, vUnk);
     }
 }
 

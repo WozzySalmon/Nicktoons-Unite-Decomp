@@ -1,19 +1,19 @@
-#ifndef GAME_TUNK7F038FFC_H
-#define GAME_TUNK7F038FFC_H
+#ifndef GAME_A2GUIRENDERER_H
+#define GAME_A2GUIRENDERER_H
 
-#include "game/TUnk7F2AE894.h"
+#include "game/T2GUIRenderer.h"
 
 class AGUIDisplayContext;
 class ASpriteShader;
 
 // The game's GUI renderer (0x30 bytes, vtable lbl_800497A0, code in
-// game/Unk7F037D6C.cpp): TUnk7F2AE894 drawn through the sprite shader of a
+// game/Unk7F037D6C.cpp): T2GUIRenderer drawn through the sprite shader of a
 // GUI display context. Its materials are sprite materials, its textures
 // the texture manager's (lbl_80195874).
-class TUnk7F038FFC : public TUnk7F2AE894 {
+class A2GUIRenderer : public T2GUIRenderer {
 public:
-    TUnk7F038FFC(AGUIDisplayContext *a_pDisplayContext);
-    virtual ~TUnk7F038FFC();
+    A2GUIRenderer(AGUIDisplayContext *a_pDisplayContext);
+    virtual ~A2GUIRenderer();
 
     virtual void *CreateMaterial(void *a_pTexture);
     virtual void *CreateMaterialFromName(const TCHAR *a_szName);

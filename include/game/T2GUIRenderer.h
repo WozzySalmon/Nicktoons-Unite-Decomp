@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F2AE894_H
-#define GAME_TUNK7F2AE894_H
+#ifndef GAME_T2GUIRENDERER_H
+#define GAME_T2GUIRENDERER_H
 
 #include "toshi/Defines.h"
 #include "toshi/T2GUITransform.h"
@@ -7,10 +7,10 @@
 // The abstract base of the GUI renderer (0x20 bytes; the vtable lbl_800B0A38
 // has 14 slots, most of them pure virtual). It holds the renderer's current
 // transform and one value after it. Code in game/Unk7F2AE894.cpp.
-class TUnk7F2AE894 {
+class T2GUIRenderer {
 public:
-    TUnk7F2AE894();
-    virtual ~TUnk7F2AE894();
+    T2GUIRenderer();
+    virtual ~T2GUIRenderer();
 
     // Makes the material of a texture (and drops it again), looks a texture
     // up by name and tells the size of a material.

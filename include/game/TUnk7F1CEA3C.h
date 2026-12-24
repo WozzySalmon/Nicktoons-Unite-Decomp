@@ -32,7 +32,7 @@ public:
     void Unk7F1CEF7C(TINT a_bShow);
 
     TINT m_iUnk120;                // 0x120
-    TUnk7F2AE5C0 *m_pUnk124;       // 0x124: the backdrop picture
+    T2GUIRectangle *m_pUnk124;       // 0x124: the backdrop picture
     TINT m_iUnk128;                // 0x128
     TUnk7F21863C *m_pUnk12C;       // 0x12C
     TFLOAT m_fUnk130;              // 0x130
@@ -50,7 +50,7 @@ public:
 
     TUnk7F214FF0 *m_pUnk138;       // 0x138
     TUnk7F21A4EC *m_pUnk13C;       // 0x13C
-    TUnk7F2AE5C0 *m_pUnk140;       // 0x140
+    T2GUIRectangle *m_pUnk140;       // 0x140
 };
 
 // The other start-up screen (vtable lbl_800994C0, 0x13C bytes): a
@@ -63,7 +63,7 @@ public:
     // Shows a message and a character's picture (none for 0).
     void Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter) __asm__("fn_7F1CE928");
 
-    TUnk7F2AE5C0 *m_pUnk138; // 0x138
+    T2GUIRectangle *m_pUnk138; // 0x138
 };
 
 #endif

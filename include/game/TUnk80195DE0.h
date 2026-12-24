@@ -1,13 +1,13 @@
 #ifndef GAME_TUNK80195DE0_H
 #define GAME_TUNK80195DE0_H
 
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/T2Array.h"
 #include "toshi/TArray.h"
 #include "toshi/TSortedArray.h"
 #include "toshi/TSingleton.h"
 
-class TUnk7F2AECAC;
+class T2GUITextureSection;
 
 // A character's two texture section names (the second is its "bad" look).
 struct TUnk80195DE0Names {
@@ -44,15 +44,15 @@ public:
     void Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY);
     // Texture sections of the HUD's icon tables (sorted by key): the name
     // in 0x4's table, and the first and second names in 0x14's.
-    TUnk7F2AECAC *Unk7F20992C(TINT a_iKey) __asm__("fn_7F20992C");
-    TUnk7F2AECAC *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
-    TUnk7F2AECAC *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
+    T2GUITextureSection *Unk7F20992C(TINT a_iKey) __asm__("fn_7F20992C");
+    T2GUITextureSection *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
+    T2GUITextureSection *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
 
     // 0x0: the singleton base
     TUnk80195DE0Icons m_oUnk04;  // 0x4
     TUnk80195DE0Icons2 m_oUnk14; // 0x14
-    TUnkGUIElement *m_pUnk24;        // 0x24: the HUD's root
-    TUnkGUIElement *m_pUnk28;        // 0x28
+    T2GUIElement *m_pUnk24;        // 0x24: the HUD's root
+    T2GUIElement *m_pUnk28;        // 0x28
     TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
     T2Array<TINT, 4> m_aiUnk30; // 0x30: each player's energy bar is flashing
 };

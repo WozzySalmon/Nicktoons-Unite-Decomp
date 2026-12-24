@@ -3,24 +3,24 @@
 
 #include "toshi/T2Array.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F13ED24.h"
-#include "game/TUnk7F069E78.h"
+#include "game/ATriggerUtil.h"
+#include "game/AEntityParams.h"
 
-// A world entity (0x3D0 bytes, alignment 16) with the shared TUnk7F13ED24
+// A world entity (0x3D0 bytes, alignment 16) with the shared ATriggerUtil
 // base at 0xD0, like ATimer. The string in its TClass is its only name.
 // vtdiff.py lbl_80083D90 lbl_80054DD8 gives four overrides (slots 1, 34,
 // 35 and 43); the later base's vtable (lbl_80083D70) uses the same two
 // functions as slots 1 and 2. Slot 34 reads "Activator", "Counter",
 // "ShowCounterHud", "StartTargets" and "CounterType"; slot 35 resolves
 // those strings to the entities themselves.
-class ATriggerCounter : public ANTWorldEntity, public TUnk7F13ED24 {
+class ATriggerCounter : public ANTWorldEntity, public ATriggerUtil {
     TDECLARE_CLASS();
 
 public:
     ATriggerCounter();
     virtual ~ATriggerCounter();
 
-    virtual void Unk7F0828CC(TUnk7F069E78 *a_pProperties); // slot 34 / TUnk7F13ED24 slot 2
+    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 / ATriggerUtil slot 2
     virtual void Unk7F084654(); // slot 35
     virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 

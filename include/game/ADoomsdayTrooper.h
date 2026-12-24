@@ -13,7 +13,7 @@ class TVector4;
 
 // ADoomsdayTrooper (0x610 bytes, align 16; TClass parent AEnemy). Its main
 // vtable is lbl_800613A0 (stored at 0x24 by its constructor), its TObject
-// vtable lbl_80061948 (0x28) and its TUnk7F13ED24 vtable lbl_80061380
+// vtable lbl_80061948 (0x28) and its ATriggerUtil vtable lbl_80061380
 // (0x2F4). vtdecl against AEnemy names the overrides below. The code is in
 // src/game/ADoomsdayTrooper.cpp.
 class ADoomsdayTrooper : public AEnemy {

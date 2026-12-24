@@ -22,7 +22,7 @@
 #include "game/ARandom.h"
 #include "game/AShield.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/TUnk7F0C4D80.h"
 #include "game/TUnk7F0C8CD0.h"
@@ -34,7 +34,7 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk8019599C.h"
 #include "game/TUnk80197CFC.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
 
@@ -107,7 +107,7 @@ AEnemy::~AEnemy()
     m_pUnk3F4 = TNULL;
 }
 
-void AEnemy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void AEnemy::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TFLOAT fPersistant;
     if (a_pProperties->Unk7F069C10(fPersistant, "Persistant")) {
@@ -117,7 +117,7 @@ void AEnemy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         }
     }
     ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    TUnk7F13ED24::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::Unk7F0828CC(a_pProperties);
 }
 
 void AEnemy::Unk7F0BCCC0(TINT a_iUnk)
@@ -544,7 +544,7 @@ void AEnemy::Unk7F0BE5E0()
                 pPickup->Unk7F083FF4(Unk7F083F24());
                 pPickup->Unk7F084118(m_vTranslation);
                 vOffset.RotateY(fAngle);
-                pPickup->Unk7F1429D8((TUnk801958E8 *)static_cast<ANTWorldEntity *>(this), vOffset);
+                pPickup->Unk7F1429D8((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
                 if (pPickup->IsA(&APickupSolid::ms_oClass)) {
                     if (!pPickup->IsA(&APickupSubquestToken::ms_oClass))
                         ((APickupSolid *)pPickup)->Unk7F147E90();

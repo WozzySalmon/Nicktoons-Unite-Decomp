@@ -15,7 +15,7 @@
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/TUnk7F1C2928.h"
 #include "game/TUnk7F0AEBDCNode.h"
 #include "game/AEntityHash.h"
@@ -312,7 +312,7 @@ TVector4 AGhostBehaviour::Unk7F0DA3AC()
     vDirection.NormaliseXZ();
     vStep.Multiply(fDistance);
     for (TINT i = 0; i <= 1; i++) {
-        TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         void *pHit = pCollision->Unk7F063110(Unk7F0D9640()->m_vTranslation + vStep, *Unk7F0D9640()->Unk7F084640(),
                                              vDirection, &fDistance, &vHit, 0.0f, &iOut,
                                              ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, TNULL, 0, -0x93, 0x27);
@@ -377,7 +377,7 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
             vDir = vTarget - vOrigin;
             TFLOAT fLength = vDir.Magnitude();
             vDir.Divide(fLength);
-            TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
+            ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
             if (pCollision->Unk7F063D0C(vOrigin, vDir, fLength, pFilter, Unk7F1B9C5C(), 0, -0xB1, 0x27) ==
                 TNULL) {
                 if (fDistSq <= fBest || fBest == -1.0f) {

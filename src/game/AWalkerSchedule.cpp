@@ -95,7 +95,7 @@ void AWalkerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         // pointer step is written out to avoid a compiler null check.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         pEnemy->Unk7F0C07D8();
-        TUnk7F0115C4 *pSingleton = TUnk7F0115C4::ms_pSingleton;
+        AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
         pSingleton->Unk7F011918(pState);
         return;

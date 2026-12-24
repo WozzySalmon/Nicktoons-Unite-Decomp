@@ -8,7 +8,7 @@ class AAnimationBreakpoint;
 class TPString8;
 class TUnk7F0BF9E4;
 class TVector4;
-class TUnk7F069E78;
+class AEntityParams;
 class TUnkRecordArray;
 // The state block of a trail (0x30 bytes, cleared when made).
 struct TUnkTrailState {

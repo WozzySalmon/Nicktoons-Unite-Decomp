@@ -10,21 +10,21 @@
 #include "toshi/TMemory.h"
 #include "game/AApplication.h"
 #include "game/ALoadingScreenState.h"
-#include "game/TUnk7F2AE5C0.h"
-#include "game/TUnk7F2AE894.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/T2GUIRectangle.h"
+#include "game/T2GUIRenderer.h"
+#include "game/A2GUIRenderer.h"
 #include "game/TUnk80196104.h"
 #include "game/Unk7F28E5DC.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 TUnk7F013380::TUnk7F013380()
 {
     m_iFrame = 0;
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_iUnk0C = TUnk7F05A498::ms_pSingleton->Unk7F05A5E4("data/common/LoadIcon.ttl");
-    m_pMaterial = ((TUnk7F2AE894 *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
+    m_pMaterial = ((T2GUIRenderer *)lbl_80196140->GetUnk00())->CreateMaterialFromName("LoadIcon.tga");
 
-    m_pBackground = new TUnk7F2AE5C0();
+    m_pBackground = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pBackground->SetDimensions(fWidth, fHeight);
@@ -32,7 +32,7 @@ TUnk7F013380::TUnk7F013380()
     m_pBackground->m_uiFlags |= 1;
     pRoot->AddChildHead(m_pBackground);
 
-    m_pIcon = new TUnk7F2AE5C0();
+    m_pIcon = new T2GUIRectangle();
     m_pIcon->SetDimensions(50.0f, 50.0f);
     m_pIcon->m_iUnk3C = -1;
     m_pIcon->m_uiFlags |= 1;
@@ -50,13 +50,13 @@ TUnk7F013380::~TUnk7F013380()
     m_pBackground->RemoveFromParent();
     if (m_pBackground)
         delete m_pBackground;
-    ((TUnk7F2AE894 *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
+    ((T2GUIRenderer *)lbl_80196140->GetUnk00())->DestroyMaterial(m_pMaterial);
     TUnk7F05A498::ms_pSingleton->Unk7F05A778(m_iUnk0C);
 }
 
 TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F055728 *pApp = g_oTheApp.m_pUnk24;
+    ARenderer *pApp = g_oTheApp.m_pUnk24;
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
     m_iFrame++;

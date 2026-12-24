@@ -23,7 +23,7 @@ extern TPString8 g_str8019716C __asm__("lbl_8019716C");
 extern TPString8 g_str80197170 __asm__("lbl_80197170");
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
-void Unk7F13F060(T2GenericSList *a_pList) __asm__("Unk7F13F060__12TUnk7F13ED24");
+void Unk7F13F060(T2GenericSList *a_pList) __asm__("Unk7F13F060__12ATriggerUtil");
 
 // The pickup entity of kind a_iIndex. The caller passes a second, unused
 // argument (0 in r4).

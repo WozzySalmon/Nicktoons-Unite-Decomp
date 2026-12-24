@@ -163,10 +163,10 @@ TBOOL TUnk801956A0::Unk7F027B70(TUnk801956A0 *a_pCaller, void *a_pOwner,
     TUnk801956A0 *pThis = a_pCaller;
     if (pEvent->m_pSource != pThis->m_pKeyboard && pEvent->m_pSource != pThis->m_pMouse &&
         !pThis->Unk7F02783C(pEvent->m_pSource)) {
-        return TUnk7F0115C4::ms_pSingleton->Unk7F011F7C(pEvent);
+        return AGameStateController::ms_pSingleton->Unk7F011F7C(pEvent);
     }
     if (TUnk801956D8::ms_pSingleton->Unk7F0365DC(pEvent) != 1)
-        TUnk7F0115C4::ms_pSingleton->Unk7F011E78(pEvent);
+        AGameStateController::ms_pSingleton->Unk7F011E78(pEvent);
     return TTRUE;
 }
 
@@ -197,7 +197,7 @@ TINT TUnk801956A0::Unk7F027D10(const TUnkCommand &a_rCommand)
     return a_rCommand.m_iUnk00;
 }
 
-TUnk7F2ABEBCEntry *TUnk801956A0::Unk7F027D18(TInputDevice *a_pDevice)
+TVibrator *TUnk801956A0::Unk7F027D18(TInputDevice *a_pDevice)
 {
     TUnkCommand oCommand = Unk7F027BF4(a_pDevice);
     TUnkCommand oCommandCopy = oCommand;

@@ -113,8 +113,8 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_pUnk58->Unk09() != TFALSE) {
             m_fUnk68 += a_fDeltaTime;
             if (m_fUnk68 > 30.0f) {
-                TUnk7F0115C4::ms_pSingleton->Shutdown();
-                TUnk7F0115C4 *pController = TUnk7F0115C4::ms_pSingleton;
+                AGameStateController::ms_pSingleton->Shutdown();
+                AGameStateController *pController = AGameStateController::ms_pSingleton;
                 AFrontEndSplashState *pSplash = new AFrontEndSplashState();
                 pController->Unk7F011918(pSplash);
                 return TTRUE;
@@ -130,8 +130,8 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iUnk60 == 14 || m_iUnk60 == 4 || m_iUnk60 == 17) {
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
             pPre->SetLevel(m_iUnk60);
-            TUnk7F0115C4::ms_pSingleton->Shutdown();
-            TUnk7F0115C4::ms_pSingleton->Unk7F011918(pPre);
+            AGameStateController::ms_pSingleton->Shutdown();
+            AGameStateController::ms_pSingleton->Unk7F011918(pPre);
             return TTRUE;
         }
 
@@ -154,7 +154,7 @@ void AFrontEndMainMenuState::OnActivate()
     if (m_pUnk58)
         m_pUnk58->Unk07();
 
-    TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+    T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
@@ -206,7 +206,7 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
     }
 
     if (m_pPicture == TNULL) {
-        TUnkGUIElement *pRoot = lbl_80196140->m_pRootElement;
+        T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
         m_pPicture = new TUnk7F03800C();
         pRoot->AddChildHead(m_pPicture);
         TFLOAT fWidth, fHeight;

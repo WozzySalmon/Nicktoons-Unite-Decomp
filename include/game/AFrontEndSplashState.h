@@ -2,7 +2,7 @@
 #define GAME_AFRONTENDSPLASHSTATE_H
 
 #include "game/AFrontEndState.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 
 class TUnk7F214FF0;
 

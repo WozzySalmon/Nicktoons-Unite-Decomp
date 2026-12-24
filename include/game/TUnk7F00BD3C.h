@@ -5,8 +5,8 @@
 #include "toshi/TString16.h"
 
 class TUnk7F20EFA4;
-class TUnkGUIElement;
-class TUnk7F2AE5C0;
+class T2GUIElement;
+class T2GUIRectangle;
 
 // The main menu's question dialog (0x8C bytes, game/Unk7F00BD3C.cpp): shows
 // text a_iText over a dark panel with a_iNumAnswers answers. With two, they
@@ -34,12 +34,12 @@ public:
     TUnk7F00BD3C *m_pSelf;       // 0x58: the entries' callbacks get its address
     TINT m_iAnswer;              // 0x5C: 2 until an answer is chosen
     TUnk7F20EFA4 *m_pMenu;       // 0x60
-    TUnkGUIElement *m_pElement;  // 0x64: the menu's element
+    T2GUIElement *m_pElement;  // 0x64: the menu's element
     TINT m_iStyle;               // 0x68: the menu's text style (3)
     TINT m_iNumAnswers;          // 0x6C
     TINT *m_pAnswer;             // 0x70
     TINT m_iText;                // 0x74
-    TUnk7F2AE5C0 *m_pPanel;      // 0x78: the dark panel behind the menu
+    T2GUIRectangle *m_pPanel;      // 0x78: the dark panel behind the menu
     TString16 m_strText;         // 0x7C
     TBOOL m_bNoFirst;            // 0x88
 };

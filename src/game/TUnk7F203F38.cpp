@@ -34,7 +34,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk8019565C.h"
-#include "game/TUnk7F2AE338.h"
+#include "game/T2GUIPolygon.h"
 #include "game/TUnk7F215A70.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/ANickToonsWorldState.h"
@@ -55,7 +55,7 @@
 #include "toshi/TInputDeviceMouse.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2GUITransform.h"
-#include "game/TUnk7F038FFC.h"
+#include "game/A2GUIRenderer.h"
 
 // ---- TUnk7F203F38: a HUD icon made of two animated pictures ----
 
@@ -70,7 +70,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    TUnk7F2AECAC *pEntry = Unk7F2AECAC(a_szName);
+    T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pUnkB8 = new TUnk7F20E260();
     m_pUnkB8->Unk7F20E338((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
@@ -100,7 +100,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkBC->m_fUnk54 = pBlock->m_fUnkD0;
     m_pUnkBC->m_fUnk68 = pBlock->m_fUnkCC;
 
-    m_pUnkC4 = new TUnk7F2AE5C0();
+    m_pUnkC4 = new T2GUIRectangle();
     m_pUnkC4->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkC4->SetAttachment(0, 0);
     m_pUnkC4->Unk7F2AE710(pEntry);
@@ -108,7 +108,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
 
-    m_pUnkC8 = new TUnk7F2AE5C0();
+    m_pUnkC8 = new T2GUIRectangle();
     m_pUnkC8->Unk7F2AE640(fW, fH);
     m_pUnkC8->m_iUnk3C = 0;
     m_pUnkC8->SetAttachment(4, 4);
@@ -210,9 +210,9 @@ void TUnk7F203F38::Unk7F204564(TINT a_iUnk, TFLOAT a_fUnk)
         m_pUnkBC->GetDimensions(fW1, fH1);
         m_pUnkBC->m_oTransform.SetTranslation(fX, fY + fH - fA);
     }
-    TUnkGUIElement *pA = &m_pUnkB8->m_oPicture;
+    T2GUIElement *pA = &m_pUnkB8->m_oPicture;
     pA->SetDimensions(fW, fB);
-    TUnkGUIElement *pB = &m_pUnkBC->m_oPicture;
+    T2GUIElement *pB = &m_pUnkBC->m_oPicture;
     pB->SetDimensions(fW, fA);
 }
 

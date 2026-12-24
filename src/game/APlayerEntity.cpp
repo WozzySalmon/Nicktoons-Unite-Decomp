@@ -16,7 +16,7 @@
 #include "game/TUnk80195C40.h"
 #include "game/TUnk7F1E5D34.h"
 #include "game/TUnk7F0154C0.h"
-#include "game/TUnk801956B8.h"
+#include "game/AVibrationManager.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyBoss.h"
 #include "game/AJellyFishHarvester.h"
@@ -54,7 +54,7 @@
 #include "game/TUnk7F08B260.h"
 #include "game/TUnk7F21B410.h"
 #include "game/TUnk7F14BA28.h"
-#include "game/TUnk7F068444.h"
+#include "game/ACollisionObject.h"
 #include "game/TUnk7F076240Elem.h"
 #include "game/TUnk80197CFC.h"
 #include "game/TUnkRecordArray.h"
@@ -85,7 +85,7 @@
 #include "game/TUnk7F1EA950.h"
 #include "game/APickup2.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 #include "game/AWorldPropAnimated.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TPString8Static.h"
@@ -258,8 +258,8 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 // The box test of the collision object's mesh list (as in Unk7F062D44.cpp).
-TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
-                  void *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
+TBOOL Unk7F068318(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
+                  void *a_pFilter) __asm__("Unk7F068318__23ACollisionModelInstanceiiii");
 
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 
@@ -917,7 +917,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         vForward.NormaliseXZ();
         TVector4 vBomb = m_pUnk320->Unk7F0847A8();
         vBomb.y = m_pUnk320->Unk7F084640()->y;
-        TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+        ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
         if (pWorld->Unk7F063110(
                 m_pUnk320->Unk7F0847A8(), *m_pUnk320->Unk7F084640(), vForward, &fReach, &vHit, fZero, &iOut,
                 m_pUnk20, TNULL, 0, m_pUnk320->GetUnk24(), 0x27) != TNULL) {
@@ -1245,7 +1245,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_fUnk3E0 += a_fDeltaTime;
             } else {
                 m_fUnk3E0 = 0.0f;
-                TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 2, 2, 3, 0);
+                AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 2, 2, 3, 0);
             }
             Unk7F0A428C();
         } else {
@@ -1443,10 +1443,10 @@ void APlayerEntity::Unk7F09EE1C(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_iUnk3E4 == -1) {
-            m_iUnk3E4 = TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 2, 2, 4, 1);
+            m_iUnk3E4 = AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 2, 2, 4, 1);
         }
     } else if (m_iUnk3E4 != -1) {
-        TUnk801956B8::ms_pSingleton->Unk7F02F6A8(m_iUnk3E4);
+        AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk3E4);
         m_iUnk3E4 = -1;
     }
 }
@@ -1499,7 +1499,7 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
     vCenter.w = 1.0f;
     vHalf.w = 1.0f;
     if (a_iUnk != 1
-        && TUnk801958E8::ms_pSingleton->Unk7F062DA0(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
+        && ACollisionManager2::ms_pSingleton->Unk7F062DA0(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
         TVector4 vSum = vBase + m_vUnk350;
         m_vUnk370 = vSum;
     } else {
@@ -1912,7 +1912,7 @@ void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         } else {
             m_pUnk3B0->Unk7F1E6A38(m_vTranslation, (TINT)Unk7F0803B8(), 1.0f);
         }
-        TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 0);
+        AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 0);
     }
     if (a_iState == 9) {
         m_oComponents.m_pMotor->Unk26();
@@ -2714,7 +2714,7 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
         pToken->Unk7F083FF4(Unk7F083F24());
         pToken->Unk7F084118(GetTranslation() + TVector4::VEC_NEGY);
         vOffset = Unk7F1AAA8C(2, 7.0f, 7.0f, 4);
-        static_cast<APickupSolid *>(pToken)->Unk7F1429D8((TUnk801958E8 *)static_cast<ANTWorldEntity *>(this), vOffset);
+        static_cast<APickupSolid *>(pToken)->Unk7F1429D8((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->Unk7F147E90();
     }
 }
@@ -2897,7 +2897,7 @@ TINT APlayerEntity::Unk7F0A34A8()
 {
     ANTWorldEntity *pEntity = Unk7F0A0CE8(3, 1);
     if (pEntity != TNULL) {
-        TUnk7F068444 *pObject = pEntity->m_pUnk20;
+        ACollisionObject *pObject = pEntity->m_pUnk20;
         if (pObject != TNULL) {
             const TVector4 &rPosition = m_vTranslation;
             TVector4 *pHalf = Unk7F084640();
@@ -3297,7 +3297,7 @@ TINT APlayerEntity::Unk7F0A52D4(TVector4 *a_pDirection)
     oMatrix.GetTranslation() = m_vTranslation;
     TMatrix44::TransformVector(vOffset, oMatrix, vOffset);
     vOffset.y -= vBox.y;
-    return TUnk801958E8::ms_pSingleton->Unk7F062DA0(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
 }
 
 void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
@@ -3519,7 +3519,7 @@ void APlayerEntity::Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk)
 
 void APlayerEntity::Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
 }
 
 // Spawns the enemy of kind 0 at the player when it has none (fn_7F0C4380
@@ -3701,7 +3701,7 @@ TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
             }
             TVector4 vPosition = pNode->m_vPosition;
             vPosition.y -= Unk7F084640()->y;
-            if (TUnk801958E8::ms_pSingleton->Unk7F062DA0(vPosition, Unk7F084640(), m_pUnk20, TNULL, 2, m_iUnk24,
+            if (ACollisionManager2::ms_pSingleton->Unk7F062DA0(vPosition, Unk7F084640(), m_pUnk20, TNULL, 2, m_iUnk24,
                                                          0x27) == TNULL) {
                 fBestCost = fCost;
                 pBest = pNode;
@@ -3747,7 +3747,7 @@ void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
     m_fUnk230 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk80;
     Unk7F07CB10(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk88);
     m_iUnk52C = a_iUnk;
-    TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 0, 2, 4, 0);
+    AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 0, 2, 4, 0);
 }
 
 // Sets the player id at 0x314 and refreshes the HUD element at 0x310.

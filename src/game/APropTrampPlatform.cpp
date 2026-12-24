@@ -10,7 +10,7 @@
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TRef.h"
@@ -67,7 +67,7 @@ void APropTrampPlatform::Unk7F150928()
         pAnimation->Unk7F0246C8(m_fUnk278);
 }
 
-void APropTrampPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropTrampPlatform::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     APropLift::Unk7F0828CC(a_pProperties);
 

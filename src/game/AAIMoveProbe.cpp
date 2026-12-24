@@ -12,8 +12,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F062634.h"
-#include "game/TUnk7F1ACC00.h"
-#include "game/TUnk801958E8.h"
+#include "game/AAIJumpTrajectory.h"
+#include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
 #include "toshi/TVector3.h"
 
@@ -57,7 +57,7 @@ struct AAIProbePoly {
 // The polygons of one collision object (a TStack: the top, then the items).
 struct AAIProbePolys {
     TINT Size() __asm__("Unk7F064A34__12TUnk7F064A34");
-    AAIProbePoly **At(TINT a_iIndex) __asm__("Unk7F067888__12TUnk7F067434i");
+    AAIProbePoly **At(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
 
     TINT m_iTop;
 };
@@ -65,7 +65,7 @@ struct AAIProbePolys {
 // An entry of the cache (TUnk7F062758): the collision object and its
 // polygons.
 struct AAIProbeEntry {
-    TUnk7F068444 *m_pObject; // 0x0
+    ACollisionObject *m_pObject; // 0x0
     AAIProbePolys m_oPolys;  // 0x4
 };
 
@@ -225,14 +225,14 @@ static TBOOL TriangleIntersectsBox(const TVector3 *const *a_ppTriangle, const TV
 }
 
 // The entity a collision object belongs to.
-static inline ANTWorldEntity *GetEntity(const TUnk7F068444 *a_pObject)
+static inline ANTWorldEntity *GetEntity(const ACollisionObject *a_pObject)
 {
     TObject &rOwner = *a_pObject->m_pUnk34;
     return &static_cast<ANTWorldEntity &>(rOwner);
 }
 
 // TTRUE for an entity's collision object (a static or a moving one).
-static inline TBOOL IsEntityObject(const TUnk7F068444 *a_pObject)
+static inline TBOOL IsEntityObject(const ACollisionObject *a_pObject)
 {
     return a_pObject->m_iUnk3C == 1 || a_pObject->m_iUnk3C == 2;
 }
@@ -273,10 +273,10 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
 // (TNULL for none); a_rvNormal is the polygon's normal (zero for a box).
 // Flag 0x20 skips the entities whose slot 30 is set; flag 8 is set when
 // the object found is one of them.
-static TUnk7F068444 *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_rvExtents, TUnk7F0628F4 *a_pCache,
+static ACollisionObject *FindBlocker(const TVector4 &a_rvCentre, const TVector4 &a_rvExtents, TUnk7F0628F4 *a_pCache,
                                  TUnk7F1808E0Base *a_pFilter, TVector4 &a_rvNormal, TUINT &a_ruiFlags)
 {
-    TUnk7F068444 *pBlocker = TNULL;
+    ACollisionObject *pBlocker = TNULL;
     a_ruiFlags &= ~8;
     TBOOL bSkipMarked = (a_ruiFlags >> 5) & 1;
     AAIProbeEntries *pEntries = &a_pCache->m_oInUse;
@@ -343,7 +343,7 @@ TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_r
     AAIStepFilter oFilter(&m_oObstruction.m_strGroup);
     const TVector4 &rcBBox = *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
     TVector4 vNormal;
-    TUnk7F068444 *pBlocker = FindBlocker(a_rvPosition, rcBBox, a_pCache, &oFilter, vNormal, a_ruiFlags);
+    ACollisionObject *pBlocker = FindBlocker(a_rvPosition, rcBBox, a_pCache, &oFilter, vNormal, a_ruiFlags);
     if (a_ruiFlags & 8) {
         if (a_ruiFlags & 0x10) {
             a_ruiFlags |= 0x20;
@@ -373,7 +373,7 @@ TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_r
 
     a_rvPosition.y -= fClimb;
     TVector4 vBlockNormal;
-    TUnk7F068444 *pObstruction = FindBlocker(a_rvPosition, rcBBox, a_pCache, &oFilter, vBlockNormal, a_ruiFlags);
+    ACollisionObject *pObstruction = FindBlocker(a_rvPosition, rcBBox, a_pCache, &oFilter, vBlockNormal, a_ruiFlags);
     if (pObstruction == TNULL) {
         TFLOAT fDistance = 2.0f * fClimb + g_fProbeSkin;
         if (ProbeGround(fDistance, a_rvPosition, *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), a_pCache,
@@ -449,7 +449,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         oQuery.m_iFlags = iQueryFlags;
         oQuery.m_pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
         oQuery.m_iMask |= 4;
-        TUnk801958E8::ms_pSingleton->Unk7F064734(g_pCollisionCache, &oQuery, 1);
+        ACollisionManager2::ms_pSingleton->Unk7F064734(g_pCollisionCache, &oQuery, 1);
     }
 
     TFLOAT fDistance = s_fGroundProbe + g_fProbeSkin;
@@ -514,7 +514,7 @@ void AAIMoveProbe::ResetObstruction()
     m_oObstruction.Reset();
 }
 
-TINT AAIMoveProbe::ProbeResult(TUnk7F068444 *a_pObject)
+TINT AAIMoveProbe::ProbeResult(ACollisionObject *a_pObject)
 {
     if (a_pObject->m_iUnk3C == 0)
         return 0;
@@ -537,7 +537,7 @@ TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPositi
         TVector4 vStart = a_rvPosition;
         vStart.y = vStart.y + a_rvHalfExtents.y - g_fProbeSkin;
         TFLOAT fDistance = a_rfProbeDst + a_rvHalfExtents.y + g_fProbeSkin;
-        TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(
             vStart, TVector4::VEC_POSY, fDistance, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20, &oFilter, 0,
             static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24, 1);
         if (pHit != TNULL &&
@@ -616,12 +616,12 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     if (TMath::Abs(a_rvStart.y - a_rvGoal.y) > 2.0f)
         return PROBERESULT_Wall;
 
-    TUnk7F1ACC00 oTrajectory(s_vJumpGravity, a_rvStart, a_rvGoal, TMath::Min(a_rvStart.y, a_rvGoal.y) - 1.6f);
+    AAIJumpTrajectory oTrajectory(s_vJumpGravity, a_rvStart, a_rvGoal, TMath::Min(a_rvStart.y, a_rvGoal.y) - 1.6f);
     TINT iFlags = 0;
     TBOOL bNoGround = TFALSE;
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     const TVector4 *pBBox = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
-    TUnk7F068444 *pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
+    ACollisionObject *pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
     TINT iMask = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24;
     if (a_uiFlags & 2) {
         bNoGround = TTRUE;
@@ -647,7 +647,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
 
         vStep.Divide(fLength);
         TINT iOut;
-        TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(vPosition, *pBBox, vStep, &fDistance, &vNormal, 0.0f, &iOut,
+        ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(vPosition, *pBBox, vStep, &fDistance, &vNormal, 0.0f, &iOut,
                                                   pIgnored, TNULL, iFlags, iMask, 1);
         if (pHit != TNULL) {
             if (IsEntityObject(pHit)) {
@@ -685,10 +685,10 @@ TINT AAIMoveProbe::CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, T
     if (a_uiFlags & 2)
         iFlags = 8;
 
-    TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
+    ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     TVector4 vNormal;
     TINT iOut;
-    TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(
         static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0847A8(), *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(),
         vDirection, &fDistance, &vNormal, 0.0f, &iOut, static_cast<ANTWorldEntity *>(m_pUnk0C)->GetUnk20(), TNULL, iFlags,
         static_cast<ANTWorldEntity *>(m_pUnk0C)->GetUnk24(), 1);

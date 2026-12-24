@@ -83,7 +83,7 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
         break;
     case 1: {
         Unk7F00B7E4(0);
-        TUnk7F055728::ms_pSingleton->m_bUnk50 = TFALSE;
+        ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
         const TCHAR *szRegion = "_NTSC";
         TString8 strName;
         strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
@@ -93,7 +93,7 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (!AMoviePlayer::ms_pSingleton->IsMoviePlaying()) {
-            TUnk7F055728::ms_pSingleton->m_bUnk50 = TTRUE;
+            ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
             m_iUnk08 = 3;
             Unk7F00B7E4(1);
         }

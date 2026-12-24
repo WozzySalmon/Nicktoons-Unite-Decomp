@@ -58,7 +58,7 @@ TBOOL g_bUnk80195D04 __asm__("lbl_80195D04") = TFALSE;
 AAISchedule::AAISchedule()
     : m_pUnk18(TNULL), m_iUnk1C(TFALSE), m_pUnk20(TNULL), m_pUnk24(TNULL), m_oCustomInterrupts(&lbl_80197624)
 {
-    m_pUnk18 = new TUnk7F1C2810();
+    m_pUnk18 = new AAIScheduleManager();
 }
 
 AAISchedule::~AAISchedule()

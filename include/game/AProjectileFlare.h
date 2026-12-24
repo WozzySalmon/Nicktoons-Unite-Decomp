@@ -8,7 +8,7 @@
 #include "game/TUnk80195C20.h"
 #include "game/TUnk7F1E16F0.h"
 #include "game/TUnk7F1F6434.h"
-#include "game/TUnk801958E8.h"
+#include "game/ACollisionManager2.h"
 
 class TVector4;
 

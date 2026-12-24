@@ -13,7 +13,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F069E78.h"
+#include "game/AEntityParams.h"
 #include "game/TUnk7F1F6E64.h"
 #include "game/TUnk80195960.h"
 #include "game/TUnk8019599C.h"
@@ -137,7 +137,7 @@ APropGeneratorMain::~APropGeneratorMain()
     }
 }
 
-void APropGeneratorMain::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
+void APropGeneratorMain::Unk7F0828CC(AEntityParams *a_pProperties)
 {
     TINT iLen;
     AWorldPropAnimated::Unk7F0828CC(a_pProperties);

@@ -68,7 +68,7 @@ TINT TUnk7F1D3A94::Unk5()
     m_ppItems = new TUnk7F1D2778 *[4];
     for (TINT i = 0; i < 4; i++) {
         m_ppItems[i] = new TUnk7F1D2778(this);
-        m_oStack.Push((TUnkGUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
+        m_oStack.Push((T2GUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
     }
     m_ppItems[0]->Create(0x66, "AirBlaster", 8, m_iUnk9C == 0);
     m_ppItems[1]->Create(0x67, "ShrinkAScope", 9, m_iUnk9C == 0);
@@ -87,7 +87,7 @@ TINT TUnk7F1D3B48::Unk5()
     m_ppItems = new TUnk7F1D2778 *[4];
     for (TINT i = 0; i < 4; i++) {
         m_ppItems[i] = new TUnk7F1D2778(this);
-        m_oStack.Push((TUnkGUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
+        m_oStack.Push((T2GUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
     }
     m_ppItems[0]->Create(0x71, "KarateIcon", 7, m_iUnk9C == 0);
     m_ppItems[1]->Create(0x6F, "Soak", 5, m_iUnk9C == 0);
@@ -106,7 +106,7 @@ TINT TUnk7F1D3AD0::Unk5()
     m_ppItems = new TUnk7F1D2778 *[4];
     for (TINT i = 0; i < 4; i++) {
         m_ppItems[i] = new TUnk7F1D2778(this);
-        m_oStack.Push((TUnkGUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
+        m_oStack.Push((T2GUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
     }
     m_ppItems[0]->Create(0x6A, "PocketPoofer", 12, m_iUnk9C == 0);
     m_ppItems[1]->Create(0x6D, "FreezeRay", 15, m_iUnk9C == 0);
@@ -125,7 +125,7 @@ TINT TUnk7F1D3B0C::Unk5()
     m_ppItems = new TUnk7F1D2778 *[4];
     for (TINT i = 0; i < 4; i++) {
         m_ppItems[i] = new TUnk7F1D2778(this);
-        m_oStack.Push((TUnkGUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
+        m_oStack.Push((T2GUIElement *const *)(i * sizeof(TUnk7F1D2778 *) + (TUINT)m_ppItems));
     }
     m_ppItems[0]->Create(0x72, "GhostPunch", 0, m_iUnk9C == 0);
     m_ppItems[1]->Create(0x73, "OverShadow", 1, m_iUnk9C == 0);

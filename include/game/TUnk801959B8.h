@@ -3,14 +3,14 @@
 
 #include "toshi/TColor.h"
 #include "game/AHudElement.h"
-#include "game/TUnkGUIElement.h"
+#include "game/T2GUIElement.h"
 #include "toshi/TVector2.h"
 #include "toshi/PPropertyReader.h"
 
-class TUnk7F2AECAC;
-class TUnk7F2AE5C0;
+class T2GUITextureSection;
+class T2GUIRectangle;
 class TUnk7F20E260;
-class TUnk7F2AE940;
+class T2GUITextBox;
 class T2GUIFont;
 
 // The counter-HUD object that the pointer at 0x801959B8 (0x60 of the state
@@ -37,11 +37,11 @@ public:
     void Unk7F01B0E8(TFLOAT &a_rfX, TFLOAT &a_rfY);
 
     TINT m_iUnk18;                     // 0x18
-    TUnk7F2AE5C0 *m_pUnk1C;           // 0x1C: the frame, parent of the others
-    TUnk7F2AE5C0 *m_pUnk20;           // 0x20: the background
+    T2GUIRectangle *m_pUnk1C;           // 0x1C: the frame, parent of the others
+    T2GUIRectangle *m_pUnk20;           // 0x20: the background
     TUnk7F20E260 *m_pUnk24;           // 0x24: the icon
-    TUnk7F2AE940 *m_pUnk28;            // 0x28: the count
-    TUnk7F2AE940 *m_pUnk2C;            // 0x2C: its shadow (colour 0xFF)
+    T2GUITextBox *m_pUnk28;            // 0x28: the count
+    T2GUITextBox *m_pUnk2C;            // 0x2C: its shadow (colour 0xFF)
     // 0x30: the count's look (0x28 bytes). Its inline constructor sets the
     // members through its own pointer.
     struct TextStyle {
@@ -59,7 +59,7 @@ public:
 
         TINT m_iUnk00;            // 0x0 (0x30)
         T2GUIFont *m_pFont;       // 0x4 (0x34)
-        TUnk7F2AECAC *m_pUnk08;   // 0x8 (0x38): set by Unk7F01AEE8
+        T2GUITextureSection *m_pUnk08;   // 0x8 (0x38): set by Unk7F01AEE8
         TUINT8 m_aUnk0C[0x8];     // 0xC (0x3C)
         TINT m_iX;                // 0x14 (0x44): the count's position in the frame
         TINT m_iY;                // 0x18 (0x48)

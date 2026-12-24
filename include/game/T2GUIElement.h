@@ -1,5 +1,5 @@
-#ifndef GAME_TUNKGUIELEMENT_H
-#define GAME_TUNKGUIELEMENT_H
+#ifndef GAME_T2GUIELEMENT_H
+#define GAME_T2GUIELEMENT_H
 
 #include "toshi/Defines.h"
 #include "toshi/T2GUITransform.h"
@@ -15,24 +15,24 @@
 // children are a list whose root is at 0x24.
 // A node of a GUI list (OpenBarnyard's T2GUIElementNode, without the virtual
 // destructor): the element's first 8 bytes, and the root of its children at
-// 0x24. Code in game/TUnkGUIElement.cpp.
-class TUnkGUIElementNode {
+// 0x24. Code in game/T2GUIElement.cpp.
+class T2GUIElementNode {
 public:
-    TUnkGUIElementNode();
-    ~TUnkGUIElementNode();
+    T2GUIElementNode();
+    ~T2GUIElementNode();
     // Takes the node out of its list.
     void Unlink();
     // Link the node in after (LinkBefore) or before (LinkAfter) a_rNode.
-    void LinkBefore(TUnkGUIElementNode &a_rNode);
-    void LinkAfter(TUnkGUIElementNode &a_rNode);
+    void LinkBefore(T2GUIElementNode &a_rNode);
+    void LinkAfter(T2GUIElementNode &a_rNode);
 
-    TUnkGUIElementNode *m_pNext; // 0x0
-    TUnkGUIElementNode *m_pPrev; // 0x4
+    T2GUIElementNode *m_pNext; // 0x0
+    T2GUIElementNode *m_pPrev; // 0x4
 };
 
-class TUnkGUIElement : public TUnkGUIElementNode {
+class T2GUIElement : public T2GUIElementNode {
 public:
-    TUnkGUIElement();
+    T2GUIElement();
     // Takes the element out of its parent's list.
     void Unk7F2AC218() TSTRIPPED;
     // Inline (OpenBarnyard's RemoveSelf): the front-end states clear the
@@ -44,14 +44,14 @@ public:
     // after it (LinkBefore). Tick and Render walk the children backwards
     // from the root's previous node, so AddChildHead's children come first
     // and are drawn below the others.
-    void AddChildHead(TUnkGUIElement *a_pChild);
-    void AddChildTail(TUnkGUIElement *a_pChild);
+    void AddChildHead(T2GUIElement *a_pChild);
+    void AddChildTail(T2GUIElement *a_pChild);
     // The first child (TNULL: none) and the one after a_pChild.
-    TUnkGUIElement *GetFirstChild();
-    TUnkGUIElement *GetNextChild(TUnkGUIElement *a_pChild);
+    T2GUIElement *GetFirstChild();
+    T2GUIElement *GetNextChild(T2GUIElement *a_pChild);
     // Link a_pChild1 in before or after a_pChild2 (OpenBarnyard's LinkChildBefore).
-    void Unk7F2AC398(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2);
-    void Unk7F2AC3C0(TUnkGUIElement *a_pChild1, TUnkGUIElement *a_pChild2);
+    void Unk7F2AC398(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
+    void Unk7F2AC3C0(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2);
     void Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight) TSTRIPPED;
     // The base class's GetDimensions (fn_7F2AC9C4), slot 5; Unk7F2AC9D8 is
     // its SetDimensions. Calls on a member object go straight to them.
@@ -83,11 +83,11 @@ public:
 
     // A hook every visibility test asks first (TNULL: none), then flag 1.
     TBOOL IsVisible() TSTRIPPED;
-    static TBOOL (*ms_pfnIsVisible)(TUnkGUIElement *a_pElement);
+    static TBOOL (*ms_pfnIsVisible)(T2GUIElement *a_pElement);
 
-    TUnkGUIElement *m_pParent; // 0x8
+    T2GUIElement *m_pParent; // 0x8
     T2GUITransform m_oTransform;     // 0x0C
-    TUnkGUIElementNode m_oChildren;  // 0x24: the root of the children
+    T2GUIElementNode m_oChildren;  // 0x24: the root of the children
     TINT m_iUnk2C;             // 0x2C
     TINT m_iUnk30;             // 0x30
     TFLOAT m_fUnk34;           // 0x34
@@ -99,8 +99,8 @@ public:
     TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
     TUINT32 m_uiUnk44;         // 0x44
 
-    virtual ~TUnkGUIElement();
-    // Ticks the children (Tick__14TUnkGUIElementf, formerly fn_7F2AC424).
+    virtual ~T2GUIElement();
+    // Ticks the children (Tick__12T2GUIElementf, formerly fn_7F2AC424).
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Unk2();
     // Draws the element and its children when shown (fn_7F2AC85C).
@@ -117,34 +117,34 @@ public:
     virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
 
     // A stand-in for a function the original linker removed: its 0.5f is
-    // the last constant in TUnkGUIElement.cpp's .rodata.
+    // the last constant in T2GUIElement.cpp's .rodata.
     static TFLOAT UnkStripped() TSTRIPPED;
 };
 
-inline T2GUITransform &TUnkGUIElement::GetTransform() { return m_oTransform; }
+inline T2GUITransform &T2GUIElement::GetTransform() { return m_oTransform; }
 
-inline void TUnkGUIElement::Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight)
+inline void T2GUIElement::Unk7F2AC9D8(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    TUnkGUIElement::SetDimensions(a_fWidth, a_fHeight);
+    T2GUIElement::SetDimensions(a_fWidth, a_fHeight);
 }
 
-inline void TUnkGUIElement::Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+inline void T2GUIElement::Unk7F2AC9C4(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    TUnkGUIElement::GetDimensions(a_rfWidth, a_rfHeight);
+    T2GUIElement::GetDimensions(a_rfWidth, a_rfHeight);
 }
 
-inline void TUnkGUIElement::Unk7F2AC218()
+inline void T2GUIElement::Unk7F2AC218()
 {
     Unlink();
 }
 
-inline void TUnkGUIElement::RemoveFromParent()
+inline void T2GUIElement::RemoveFromParent()
 {
     Unk7F2AC218();
     m_pParent = TNULL;
 }
 
-inline void TUnkGUIElement::SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
+inline void T2GUIElement::SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
 {
     if (a_bSet == TTRUE)
         m_uiFlags |= a_uiFlag;
@@ -152,23 +152,23 @@ inline void TUnkGUIElement::SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
         m_uiFlags &= ~a_uiFlag;
 }
 
-inline void TUnkGUIElement::SetColour(TUINT32 a_uiColour)
+inline void T2GUIElement::SetColour(TUINT32 a_uiColour)
 {
     m_iUnk3C = a_uiColour;
 }
 
-inline void TUnkGUIElement::SetAttachment(TINT a_iAnchor, TINT a_iPivot)
+inline void T2GUIElement::SetAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
     m_iUnk2C = a_iAnchor;
     m_iUnk30 = a_iPivot;
 }
 
-inline void TUnkGUIElement::Show()
+inline void T2GUIElement::Show()
 {
     m_uiFlags |= 1;
 }
 
-inline TBOOL TUnkGUIElement::IsVisible()
+inline TBOOL T2GUIElement::IsVisible()
 {
     if (ms_pfnIsVisible && !ms_pfnIsVisible(this))
         return TFALSE;
@@ -177,7 +177,7 @@ inline TBOOL TUnkGUIElement::IsVisible()
 
 // The GUI elements with data after the vptr: the compiler puts the vptr at
 // 0x48, so these members begin at 0x4C in the derived object.
-class TUnk7F204B5CData : public TUnkGUIElement {
+class TUnk7F204B5CData : public T2GUIElement {
 public:
     TUINT8 m_aUnk4C[0x28]; // 0x4C..0x73
     TFLOAT m_fUnk74;       // 0x74: walk-bar scale
@@ -191,7 +191,7 @@ public:
 // A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:
 // constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
-class TUnk7F038B90 : public TUnkGUIElement {
+class TUnk7F038B90 : public T2GUIElement {
 public:
     TUnk7F038B90();
     virtual ~TUnk7F038B90();
@@ -225,9 +225,9 @@ public:
 // A picture (0x68 bytes, code in game/Unk7F037D6C.cpp). Its destructor is
 // renamed _._12TUnk7F03800C: AFrontEndSplashState has one as a member, and
 // GCC can't destroy a member whose destructor has an __asm__ name.
-class TUnk7F2AE338;
+class T2GUIPolygon;
 
-class TUnk7F03800C : public TUnkGUIElement {
+class TUnk7F03800C : public T2GUIElement {
 public:
     TUnk7F03800C();
     virtual ~TUnk7F03800C();
@@ -242,18 +242,18 @@ public:
     TUINT32 m_uiUnk4C;         // 0x4C: the texture library
     union {
         TUINT8 m_aUnk50[0x18];
-        TUnk7F2AE338 *m_apUnk50[6]; // 0x50: the six pictures (SetTexture)
+        T2GUIPolygon *m_apUnk50[6]; // 0x50: the six pictures (SetTexture)
     };
 };
 
 // Kept in lbl_80196140 (as in AApplication.cpp): the root GUI element is at 0x4.
-class TUnk7F038FFC;
+class A2GUIRenderer;
 class TUnk7F2BA68C {
 public:
     void *m_pUnk00;
-    TUnkGUIElement *m_pRootElement; // 0x4
-    void SetUnk00(TUnk7F038FFC *a_pUnk) __asm__("fn_7F2BA828");
-    TUnk7F038FFC *GetUnk00() __asm__("fn_7F2BA830");
+    T2GUIElement *m_pRootElement; // 0x4
+    void SetUnk00(A2GUIRenderer *a_pUnk) __asm__("fn_7F2BA828");
+    A2GUIRenderer *GetUnk00() __asm__("fn_7F2BA830");
     // Push and pop the element's transform (fn_7F2BA8DC, fn_7F2BAA34): the
     // second and third are where the element sits in its parent and its own
     // centre.
