@@ -176,9 +176,8 @@ void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TI
     m_bQueryFull = TFALSE;
 
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
-    T2GenericSList::Node *pEnd = pManager->m_oEntities.End();
     T2SList<ANTWorldEntity>::Iterator it;
-    for (it = pManager->m_oEntities.Begin(); it != pEnd; it++) {
+    for (it = pManager->m_oEntities.Begin(); it != pManager->m_oEntities.End(); it++) {
         // The callback's argument is the entity reached from the iterator
         // (its node is the entity at +0x1C); the query takes the iterator.
         ANTWorldEntity *pEntity = it;

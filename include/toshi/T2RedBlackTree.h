@@ -69,6 +69,7 @@ public:
         // A copy constructor of its own: calls to functions returning an
         // Iterator then have no crclr (it isn't returned as a C struct).
         Iterator(const Iterator &a_rOther) : m_pNode(a_rOther.m_pNode) {}
+        ~Iterator() {}
         Node *GetNode() const { return m_pNode; }
         T *GetValue() const { return &m_pNode->m_Value; }
         T *operator->() const { return &m_pNode->m_Value; }

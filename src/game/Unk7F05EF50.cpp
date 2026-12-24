@@ -173,7 +173,7 @@ void TUnk7F05EF50::Unk7F05F410(AModelInstance *a_pModel)
 
 void TUnk7F05EF50::Unk7F05F45C()
 {
-    while (m_oActive.Begin() != m_oActive.End()) {
+    while (!m_oActive.IsEmpty()) {
         JobNode *pNode = static_cast<JobNode *>(m_oActive.PopBack());
         while (!pNode->m_oJob.IsFinished())
             ;
@@ -275,7 +275,7 @@ TUnk7F05ABDC *TUnk7F05EF50::Unk7F05FAA0(const TString8 &a_rName, const TString8 
     oFile = oFile.MakeLower();
     TUnk7F05ABDC *pEntry = new TUnk7F05ABDC(TTRUE, oName, oFile);
     m_oModels.Insert(oFile, pEntry);
-    if (m_oFree.Begin() == m_oFree.End())
+    if (m_oFree.IsEmpty())
         m_oFree.PushBack(new JobNode);
     JobNode *pNode = static_cast<JobNode *>(m_oFree.PopBack());
     TTRB *pTRB = new TTRB;

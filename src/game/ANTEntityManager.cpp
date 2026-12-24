@@ -49,7 +49,7 @@ ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 ANTEntityManager::~ANTEntityManager()
 {
     m_oTree.Clear();
-    while (m_oEntities.Begin() != m_oEntities.End()) {
+    while (!m_oEntities.IsEmpty()) {
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_oEntities.T2GenericSList::PopBack());
         pEntity->m_ucUnkB8 &= ~0x20;
         delete pEntity;

@@ -57,13 +57,15 @@ public:
         T *operator->() const { return static_cast<T *>(m_pNode); }
         operator T *() const { return static_cast<T *>(m_pNode); }
         TBOOL operator!=(const Iterator &a_rOther) const { return m_pNode != a_rOther.m_pNode; }
-        // Against a node pointer (the list's End(), kept in a register).
-        TBOOL operator!=(const T2GenericSList::Node *a_pNode) const { return m_pNode != a_pNode; }
         void operator++(int) { m_pNode = m_pNode->Next(); }
 
         T2GenericSList::Node *m_pNode; // 0x0
     };
 
+    // By value, as in OpenToshi: the iterator End() returns is destroyed in a
+    // loop's test, which leaves a zero there (TUnk7F05EF50's job loop).
+    Iterator Begin() const { return Iterator(T2GenericSList::Begin()); }
+    Iterator End() const { return Iterator(T2GenericSList::End()); }
     // Typed, as in OpenToshi (AAINetwork's path searches need them: through
     // these inlines the list's address stays out of its cleanup loops).
     T *PopBack() { return static_cast<T *>(T2GenericSList::PopBack()); }
@@ -76,7 +78,7 @@ public:
     // Deletes every node (AAINetwork).
     void DeleteAll()
     {
-        while (Begin() != End())
+        while (!IsEmpty())
             delete static_cast<T *>(PopFront());
     }
 

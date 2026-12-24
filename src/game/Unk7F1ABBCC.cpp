@@ -60,7 +60,7 @@ TUnk80195C50::TUnk80195C50() : m_oAreas(&lbl_80197624, 0x40, 0x3C), m_pCurrent(T
 
 TUnk80195C50::~TUnk80195C50()
 {
-    while (m_oLoaded.Begin() != m_oLoaded.End())
+    while (!m_oLoaded.IsEmpty())
         s_oFreeLoaded.PushBack(m_oLoaded.PopBack());
     m_oVisible.Clear();
     m_oAreas.Clear();
@@ -104,11 +104,10 @@ void Unk7F1ABE3C()
 
 void Unk7F1ABF0C()
 {
-    T2GenericSList::Node *pLoadedEnd = s_oFreeLoaded.End();
-    while (s_oFreeLoaded.Begin() != pLoadedEnd)
-        delete static_cast<TUnk7F1ABBCCLoaded *>(s_oFreeLoaded.PopFront());
-    while (s_oFreeLoading.Begin() != s_oFreeLoading.End())
-        delete static_cast<TUnk7F1ABBCCLoading *>(s_oFreeLoading.PopFront());
+    T2GenericSList::Node *pLoadedEnd = s_oFreeLoaded.T2GenericSList::End();
+    while (s_oFreeLoaded.T2GenericSList::Begin() != pLoadedEnd)
+        delete s_oFreeLoaded.PopFront();
+    s_oFreeLoading.DeleteAll();
 }
 
 // TTRUE while pieces are still loading; a piece whose model is in moves to

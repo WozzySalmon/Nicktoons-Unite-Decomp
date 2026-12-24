@@ -194,7 +194,7 @@ void ATerrainInterface::DestroyResource()
         pRenderer->EndScene();
     T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
     T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
-    while (m_llSections3C.Begin() != m_llSections3C.End()) {
+    while (!m_llSections3C.IsEmpty()) {
         ATerrainSection *pSection = static_cast<ATerrainSection *>(m_llSections3C.PopFront());
         TUnk7F068444 *pFilter = &pSection->m_oFilter2900;
         if (pFilter->m_oNode.IsLinked()) {
@@ -205,7 +205,7 @@ void ATerrainInterface::DestroyResource()
         pSection->m_pCollisionSet28E0 = TNULL;
         delete pSection;
     }
-    while (m_llModels50.Begin() != m_llModels50.End()) {
+    while (!m_llModels50.IsEmpty()) {
         TUnk7F045FB4 *pNode = static_cast<TUnk7F045FB4 *>(m_llModels50.PopFront());
         TUnk801958A0::ms_pSingleton->Unk7F05F410(pNode->m_pModel);
         TFree(pNode);

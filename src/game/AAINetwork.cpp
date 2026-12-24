@@ -78,7 +78,7 @@ AAINetwork::~AAINetwork()
 void AAINetwork::Clear()
 {
     if (m_iUnk0C == 0) {
-        while (m_pLinks->Begin() != m_pLinks->End()) {
+        while (!m_pLinks->IsEmpty()) {
             TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
             TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
             AAILink *pLink = (AAILink *)m_pLinks->PopBack();
@@ -86,7 +86,7 @@ void AAINetwork::Clear()
                 delete pLink;
         }
 
-        while (m_pNodes->Begin() != m_pNodes->End()) {
+        while (!m_pNodes->IsEmpty()) {
             AAINode *pNode = (AAINode *)m_pNodes->PopBack();
             if (pNode)
                 delete pNode;
