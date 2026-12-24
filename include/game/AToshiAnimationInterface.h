@@ -41,7 +41,7 @@ public:
 // AToshiAnimationInterface: the main and the overlay animations playing
 // (lists of AToshiAnimationRef), the named animation set and the skeleton
 // instance. AAnimatableObject holds one at +0x18. The code is in
-// game/Unk7F024610.cpp.
+// game/AToshiAnimationInterface.cpp.
 class AToshiAnimationInterface {
 public:
     typedef T2DList<AToshiAnimationRef> RefList;

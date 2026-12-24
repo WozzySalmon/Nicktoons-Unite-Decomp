@@ -13,8 +13,8 @@ class AParticleEmitter;
 // (AShockwave, "dust_ring") and the particle emitters of the three kinds
 // of shockwave ("shockwave", "shockwave_phase_sholdier" and
 // "shockwave_fleabot"), made when first used and dropped when no shot is
-// left. The enemy pool of game/Unk7F0C3DA8.cpp makes and deletes it. Its
-// vtable pointer is last. The code is in src/game/Unk7F1E0AA8.cpp.
+// left. The enemy pool of game/AEnemyManager.cpp makes and deletes it. Its
+// vtable pointer is last. The code is in src/game/AShockwaveManager.cpp.
 class AShockwaveManager : public TSingleton<AShockwaveManager> {
 public:
     enum { NUM_SHOTS = 16, NUM_KINDS = 3 };

@@ -8,7 +8,7 @@
 class AModelInstance;
 
 // A 0xC-byte holder of a model (0), a float (4) and a bone index (8): the
-// walker shield's flame (game/Unk7F1F8024.cpp). AWalkerShield has three.
+// walker shield's flame (game/AShieldFlame.cpp). AWalkerShield has three.
 class AShieldFlame {
 public:
     AShieldFlame();

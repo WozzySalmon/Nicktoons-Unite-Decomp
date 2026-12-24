@@ -51,7 +51,7 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AGroundSearchFunctorBase.h"
 
-// The AI state tests and maps (game/Unk7F0768D4.cpp).
+// The AI state tests and maps (game/AAttackTables.cpp).
 TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
 TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
 TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");

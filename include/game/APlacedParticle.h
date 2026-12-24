@@ -12,7 +12,7 @@ class AParticleEmitter;
 // an effect (lbl_80196E1C), keeps the effect's emitter at 0 and the one
 // particle it makes at 4, and gives that particle a position, a colour word
 // and a size. AAbilityPod's glow uses it. The code is in
-// game/Unk7F1E1E94.cpp; the functions keep their addresses' names.
+// game/APlacedParticle.cpp; the functions keep their addresses' names.
 class APlacedParticle {
 public:
     APlacedParticle();

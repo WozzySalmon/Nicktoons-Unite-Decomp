@@ -12,7 +12,7 @@ class ANTCharEntity;
 // The plankton boss's shockwave (0x50 bytes; APlankton keeps two): two
 // expanding ring models ("fx_planktonbossshockwave" and its additive twin)
 // laid on the floor where the wave starts. The code is in
-// src/game/Unk7F1E7DC8.cpp.
+// src/game/APlanktonShockwave.cpp.
 class APlanktonShockwave {
 public:
     APlanktonShockwave();

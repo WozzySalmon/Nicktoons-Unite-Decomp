@@ -179,7 +179,7 @@ extern const TINT lbl_80197CFC;
 
 extern const TFLOAT lbl_801984D0;
 
-// The pooled animation names "run", "walk" and "idle" (game/Unk7F045B60.cpp's
+// The pooled animation names "run", "walk" and "idle" (game/APooledStrings.cpp's
 // table), and the slowest a walk or run animation plays.
 extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 
@@ -257,7 +257,7 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 // The largest float (the first path's cost always wins in fn_7F0A6A28).
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
-// The box test of the collision object's mesh list (as in Unk7F062D44.cpp).
+// The box test of the collision object's mesh list (as in ACollisionManager2.cpp).
 TBOOL TestBox(ACollisionModelInstance *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
                   void *a_pFilter) __asm__("TestBox__23ACollisionModelInstanceiiii");
 

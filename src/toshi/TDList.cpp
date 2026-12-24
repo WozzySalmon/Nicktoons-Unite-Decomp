@@ -1,4 +1,4 @@
-// Unit 0x7F28E64C-0x7F28E724 (split from game/Unk7F28E5DC.cpp): the out-of-line
+// Unit 0x7F28E64C-0x7F28E724 (split from game/TLoadingCallback.cpp): the out-of-line
 // functions of Toshi's linked lists (OpenBarnyard's TDList.cpp).
 
 #include <new>

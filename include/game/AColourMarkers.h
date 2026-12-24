@@ -1,7 +1,7 @@
 #ifndef GAME_ACOLOURMARKERS_H
 #define GAME_ACOLOURMARKERS_H
 
-// The class has no out-of-line virtual function: game/Unk7F1DF694.cpp writes
+// The class has no out-of-line virtual function: game/AColourMarkers.cpp writes
 // its vtable and destructor (#pragma implementation), as globals that
 // APlayerManager uses.
 #pragma interface
@@ -14,7 +14,7 @@ class AParticleEmitter;
 class ANTWorldEntity;
 
 // Four coloured particles that follow entities and can be switched on and
-// off (code in src/game/Unk7F1DF694.cpp; the players' copy is at 0x2B0 of
+// off (code in src/game/AColourMarkers.cpp; the players' copy is at 0x2B0 of
 // APlayerManager). The vtable holds only the destructor, which
 // is inline: the copy at 0x7F1DFEB0 is the one the vtable needs, and
 // APlayerManager's destructor inlines it.

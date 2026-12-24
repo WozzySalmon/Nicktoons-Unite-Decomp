@@ -9,7 +9,7 @@
 
 // The GameCube HAL effects shader, its material and its mesh. The names of
 // the overrides come from the base AFXShader/TShader. The code is in
-// src/game/Unk7F04F9F8.cpp.
+// src/game/AFXShaderHAL.cpp.
 class AFXShaderHAL : public AFXShader {
     TDECLARE_CLASS();
 

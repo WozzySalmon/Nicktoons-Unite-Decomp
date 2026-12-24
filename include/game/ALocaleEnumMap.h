@@ -19,7 +19,7 @@ public:
 // symbol "LocaleStrings"): the name of each string, in the order of the
 // locale files' strings. Its list of names at 0x1C4 is searched by
 // FindName, which returns the index of a matching name (-1 otherwise).
-// Code in game/Unk7F245558.cpp.
+// Code in game/ALocaleEnumMap.cpp.
 class ALocaleEnumMap : public ALocaleEnumMapSingleton {
 public:
     struct Names {

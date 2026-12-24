@@ -8,10 +8,10 @@ class TString8;
 class TVector4;
 
 // One model of the soak-slam shockwave (0x28 bytes, no vtable; the effect in
-// game/Unk7F1F53C4.cpp holds four). Over a time line it fades in, stays,
+// game/ASoakSlamShockwave.cpp holds four). Over a time line it fades in, stays,
 // fades out and is hidden, and its scale goes from a start value to a middle
 // value and on to an end value. Address names; the code is in
-// src/game/Unk7F1F5F20.cpp.
+// src/game/ASoakSlamModel.cpp.
 class ASoakSlamModel {
 public:
     ASoakSlamModel();

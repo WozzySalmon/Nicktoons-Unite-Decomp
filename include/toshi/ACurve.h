@@ -1,0 +1,30 @@
+#ifndef TOSHI_ACURVE_H
+#define TOSHI_ACURVE_H
+
+#include "toshi/TVector4.h"
+
+// A curve through four control points (0x4C bytes) that keeps its length and
+// 1 / length; game/Unk7F200B7C.cpp uses it. The evaluation and the length
+// (TMath::HermitePosition, fn_7F29015C, with a basis matrix) are in
+// game/Unk7F28F5D8.cpp. Not in the other Toshi games: the names are made up.
+// The code is in src/toshi/ACurve.cpp.
+class ACurve {
+public:
+    ACurve();
+    virtual ~ACurve();
+
+    // Sets the four points and works out the length again.
+    void Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2, const TVector4 &a_rP3);
+    // The point at a_fT.
+    TVector4 GetPoint(TFLOAT a_fT) const;
+    void UpdateLength();
+
+    TVector4 m_oP0;       // 0x0
+    TVector4 m_oP1;       // 0x10
+    TVector4 m_oP2;       // 0x20
+    TVector4 m_oP3;       // 0x30
+    TFLOAT m_fLength;     // 0x40: -1 until Set
+    TFLOAT m_fInvLength;  // 0x44
+};
+
+#endif

@@ -31,7 +31,7 @@
 #include "toshi/TRef.h"
 #include "game/APickup2.h"
 
-// Declared void here, as in game/Unk7F1617F0.cpp: this TU's caller saw it so
+// Declared void here, as in game/APropInteractable.cpp: this TU's caller saw it so
 // in the original (the definition returns the vector), and only the void
 // declaration sets up the arguments in the original's order (see
 // docs/prodg_notes.md, "An unused return value changes the order of constant

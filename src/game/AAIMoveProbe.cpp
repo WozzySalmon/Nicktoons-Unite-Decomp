@@ -131,7 +131,7 @@ inline TBOOL AAIGroundProbeFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNo
 }
 
 // The ray against the polygons of one cache entry: the nearest hit
-// distance is stored (game/Unk7F062D44.cpp).
+// distance is stored (game/ACollisionManager2.cpp).
 TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT *a_pfDistance,
                   AAIProbeEntry *a_pEntry, ACollisionFunctor *a_pFilter) __asm__("CollideRayWithTriangles__FRC8TVector4T0PfP15TUnk7F0672DCSetP21ACollisionFunctorView");
 

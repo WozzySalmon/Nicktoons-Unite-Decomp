@@ -64,7 +64,7 @@ public:
 // The top of a TStack's items (an instance in game/AApplication.cpp).
 void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 
-// The pooled strings "ParkManager" and "Start" (game/Unk7F045B60.cpp).
+// The pooled strings "ParkManager" and "Start" (game/APooledStrings.cpp).
 extern TPString8 lbl_80196D18;
 extern TPString8 lbl_80196D80;
 

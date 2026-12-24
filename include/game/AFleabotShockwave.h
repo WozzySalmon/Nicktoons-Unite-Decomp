@@ -12,7 +12,7 @@
 // "fx_fleabossshockwave" and "fx_fleabossshockwaveadd" effects), a timer, a
 // growth rate and a radius, and the shield-pushing search over the players.
 // The functions keep their addresses' names; the code is in
-// game/Unk7F1E3E68.cpp.
+// game/AFleabotShockwave.cpp.
 class AFleabotShockwave {
 public:
     AFleabotShockwave();

@@ -2,9 +2,9 @@
 #define GAME_APARTICLESETTINGSNODE_H
 
 // One global vtable and copy of the inline functions, in
-// game/Unk7F21C73C.cpp (#pragma implementation): the original writes the
+// game/AParticleManager.cpp (#pragma implementation): the original writes the
 // destructor and V2 there after the static initialiser, and
-// game/Unk7F21FFD0.cpp only inlines the destructor.
+// game/AGenericParticles.cpp only inlines the destructor.
 #pragma interface
 
 #include "toshi/TNodeList.h"

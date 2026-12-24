@@ -9,7 +9,7 @@ class TTextureResourceHAL;
 
 // One texture of a loaded graphics file (the base of AMaterialLibraryTexture, 8
 // bytes): the renderer's texture object. Its code is in
-// src/game/Unk7F05EF50.cpp.
+// src/game/AModelManager.cpp.
 class ATexture {
 public:
     ATexture();

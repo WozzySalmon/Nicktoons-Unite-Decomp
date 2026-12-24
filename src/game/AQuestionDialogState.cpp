@@ -1,6 +1,6 @@
 // Unit 0x7F0147DC-0x7F014F30 (the second file of the old
 // game/Unk7F014118.cpp): AQuestionDialogState, a question dialog state
-// (include/game/AQuestionDialogState.h). Its code is game/Unk7F00BD3C.cpp's
+// (include/game/AQuestionDialogState.h). Its code is game/AMainMenuDialogState.cpp's
 // without the dark panel.
 #include <new>
 #include "toshi/TRenderName.h"

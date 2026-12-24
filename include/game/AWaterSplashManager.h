@@ -10,7 +10,7 @@ class AModelInstance;
 
 // A water splash (0x10 bytes): an "fx_watersplash" model (or the toxic one)
 // that grows and fades for 0.6 seconds. Its destructor takes the flag that
-// frees it. The code is in src/game/Unk7F1E0E88.cpp.
+// frees it. The code is in src/game/AWaterSplash.cpp.
 class AWaterSplash {
 public:
     enum { KIND_WATER = 0, KIND_TOXIC = 1 };
@@ -33,7 +33,7 @@ public:
 // toxic ones when the level has toxic water. Its vtable pointer is last. The
 // array is a T2Array<AWaterSplash, 32> (same layout as a plain array; the
 // inlined T2Array destructor gives the original destructor's `addic.` loop).
-// The code is in src/game/Unk7F1E14E0.cpp.
+// The code is in src/game/AWaterSplashManager.cpp.
 class AWaterSplashManager : public TSingleton<AWaterSplashManager> {
 public:
     enum { NUM_PER_KIND = 16, NUM_SPLASHES = 32 };

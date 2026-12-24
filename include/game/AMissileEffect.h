@@ -12,7 +12,7 @@
 // (0xA0 bytes), the owner at 0xA0, a value at 0xA4, the pooled name of the
 // particle effect at 0xA8, the effect at 0xAC and a vtable pointer at 0xB0
 // (the class introduces its virtual destructor, fn_7F1E6BEC). Its code is in
-// game/Unk7F1E69A4.cpp. The destructor is inline (the missile inlines it
+// game/AMissileEffect.cpp. The destructor is inline (the missile inlines it
 // into its own); #pragma interface here and #pragma implementation in that
 // unit keep its one out-of-line copy there.
 class AMissileEffect {

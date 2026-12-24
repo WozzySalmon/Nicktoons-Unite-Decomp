@@ -9,7 +9,7 @@ class AFrontEndMainMenuState;
 class AGUIMenu;
 class T2GUIElement;
 
-// The base of the front end's menu screens (code in game/Unk7F00B270.cpp;
+// The base of the front end's menu screens (code in game/AMainMenuScreen.cpp;
 // each screen is a source file of its own before game/AGameLoader.cpp).
 // Its data comes before the virtual functions, so GCC puts the vtable
 // pointer at 0x14. The virtual functions keep their slot numbers.
@@ -55,7 +55,7 @@ public:
     virtual TBOOL HasScrollText();
 };
 
-// The first screen of the main menu (0x20 bytes, game/Unk7F00B874.cpp):
+// The first screen of the main menu (0x20 bytes, game/AMainMenuStartScreen.cpp):
 // three entries (text 0x119, 0xFA and 0x10F); each sets m_iUnk08 to the
 // step Unk06 takes next.
 class AMainMenuStartScreen : public AMainMenuScreen {
@@ -77,7 +77,7 @@ public:
 class ACreditsLine;
 class AMenuFont;
 
-// Steps through the credits' line styles (game/Unk7F00A4E0.cpp's table).
+// Steps through the credits' line styles (game/ACreditsScreen.cpp's table).
 class ACreditsStyles {
 public:
     enum { NUM_LINES = 251 };
@@ -92,7 +92,7 @@ public:
     static const TINT ms_aiStyles[NUM_LINES];
 };
 
-// The credits (0x90 bytes, game/Unk7F00A4E0.cpp): 20 lines reused as they
+// The credits (0x90 bytes, game/ACreditsScreen.cpp): 20 lines reused as they
 // scroll up, text 0x425 onwards. When they end (or on command 1 or 7) it
 // goes back to the first screen if a_bToFirst, else to AExtrasScreen.
 class ACreditsScreen : public AMainMenuScreen {
@@ -121,7 +121,7 @@ public:
     TBOOL m_bToFirst;            // 0x8C
 };
 
-// A screen with two entries (0x30 bytes, game/Unk7F00ACE8.cpp): text 0x103
+// A screen with two entries (0x30 bytes, game/AExtrasScreen.cpp): text 0x103
 // opens AMoviesScreen, text 0x101 the credits; it goes back to the first
 // screen when the menu closes.
 class AExtrasScreen : public AMainMenuScreen {
@@ -138,7 +138,7 @@ public:
     Entry m_aEntries[3]; // 0x18: entry 0 has no menu entry
 };
 
-// A screen with three entries (0x30 bytes, game/Unk7F00A9AC.cpp): texts
+// A screen with three entries (0x30 bytes, game/AUnlocksScreen.cpp): texts
 // 0x104, 0x107 and 0x108; as many are enabled as the save data has bits
 // set in ASaveFileData::m_uiUnkCC. It goes back to
 // AExtrasScreen when the menu closes.
@@ -159,7 +159,7 @@ public:
 struct AButtonHintTexts;
 class AButtonHintRow;
 
-// A picture gallery (abstract, game/Unk7F00E458.cpp): commands 1 and 6 step
+// A picture gallery (abstract, game/AGalleryScreen.cpp): commands 1 and 6 step
 // through a_uiNumPictures pictures named "<prefix><number>_NTSC", shown
 // through the main menu's SetPicture; command 2 leaves.
 class AGalleryScreen : public AMainMenuScreen {
@@ -181,7 +181,7 @@ public:
     const TCHAR *m_szPrefix; // 0x24
 };
 
-// The concept-art gallery (0x2C bytes, game/Unk7F00E174.cpp): 50 pictures
+// The concept-art gallery (0x2C bytes, game/AConceptArtScreen.cpp): 50 pictures
 // and a caption (text record 5).
 class AConceptArtScreen : public AGalleryScreen {
 public:
@@ -196,7 +196,7 @@ public:
 
 class AGUIMenuToggle;
 
-// An on/off option screen (0x30 bytes, game/Unk7F00DD40.cpp): texts 0x104
+// An on/off option screen (0x30 bytes, game/AUnlockOptionScreen.cpp): texts 0x104
 // (0x106 and 0x105 for its two values) and 0x167 (leave). The value is
 // lbl_80195920, which the playable characters read to pick their model.
 class AUnlockOptionScreen : public AMainMenuScreen {
@@ -221,7 +221,7 @@ public:
     TINT m_iOldValue;          // 0x2C: the toggle's value when the screen opened
 };
 
-// The movies screen (0x44 bytes, game/Unk7F00F128.cpp): four entries
+// The movies screen (0x44 bytes, game/AMoviesScreen.cpp): four entries
 // (texts 0x111 to 0x114), each playing a movie; any button but 0x10 to 0x13
 // stops it.
 class AMoviesScreen : public AMainMenuScreen {
@@ -239,7 +239,7 @@ public:
     TINT m_iMovie;       // 0x40: the chosen movie (1 to 4)
 };
 
-// The options screen (0x60 bytes, game/Unk7F009F24.cpp): four on/off
+// The options screen (0x60 bytes, game/AOptionsScreen.cpp): four on/off
 // options (texts 0x109, 0x10A, 0x10C and 0x10D; 0x156 and 0x157 for their
 // values) and leave (0x167). The options change as the toggles do; closing
 // the menu puts the old values back. Both go back to AUnlocksScreen.
@@ -267,7 +267,7 @@ public:
 
 class ASaveFile;
 
-// The save-slot screens' base (game/Unk7F00E674.cpp): a menu of the three
+// The save-slot screens' base (game/ASaveSlotScreen.cpp): a menu of the three
 // slots of a_pMemory's save data, each showing its level, its icon and
 // two numbers. Choosing a slot stores its number in m_iSlot and calls
 // Unk12. When the menu closes, it deletes a_pMemory and goes back to
@@ -296,7 +296,7 @@ public:
     TUnk7F0124B0 m_aTexts[4]; // 0xFC: the entries' texts
 };
 
-// The save screen (0x308 bytes, game/Unk7F00F7F0.cpp, title text 0xF6):
+// The save screen (0x308 bytes, game/ASaveGameScreen.cpp, title text 0xF6):
 // after asking (text 0x3D8 for an empty slot, 0x3D9 to overwrite), it
 // saves the game into the chosen slot and writes the save data through
 // ASavePrompt.
@@ -313,7 +313,7 @@ public:
     TINT m_iSlotState;   // 0x304: the slot's state before saving
 };
 
-// The load screen (0x2FC bytes, game/Unk7F00AFB8.cpp, title text 0x11C):
+// The load screen (0x2FC bytes, game/ALoadGameScreen.cpp, title text 0x11C):
 // empty slots can't be chosen. Choosing a slot loads it; a slot that was
 // never played starts a new game (ALevelSelectScreen otherwise).
 class ALoadGameScreen : public ASaveSlotScreen {
@@ -327,7 +327,7 @@ public:
 
 class AGUIFadingPicture;
 
-// The level picker (0x58 bytes, game/Unk7F00C614.cpp), opened after a slot
+// The level picker (0x58 bytes, game/ALevelSelectScreen.cpp), opened after a slot
 // is loaded: pages of four levels (title text 0x11A), up to the last one
 // the save has reached, with an arrow above and below when there are more.
 // Choosing a level starts it (level 0 starts 0xE); leaving goes back to
@@ -372,7 +372,7 @@ public:
     ASaveFile *m_pMemory;         // 0x54
 };
 
-// The save/load screen (0x2C bytes, game/Unk7F00D43C.cpp): two entries,
+// The save/load screen (0x2C bytes, game/ASaveLoadScreen.cpp): two entries,
 // save (text 0xF6) and load (0x11C), under the title 0xF5. Each makes new
 // save data (m_pMemory) and opens a save/load object on it, which calls
 // Unk10 with the next step when it is done. With a_bCheck, the save

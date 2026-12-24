@@ -1,7 +1,7 @@
 #ifndef GAME_ACURVEELEMENT_H
 #define GAME_ACURVEELEMENT_H
 
-#include "toshi/Unk7F28ED54.h"
+#include "toshi/ACurve.h"
 
 // A 0x50-byte vector element: the curve plus four bytes of padding. The
 // elements are constructed by fn_7F2015DC.

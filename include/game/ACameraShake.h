@@ -5,7 +5,7 @@
 
 // A timed value the camera controller (ACameraController) keeps in a list of ten:
 // it eases from a start value to zero over a duration (mode 1: linearly,
-// mode 2: squared). Its two functions are the first in game/Unk7F06FAC0.cpp.
+// mode 2: squared). Its two functions are the first in game/ACameraController.cpp.
 class ACameraShake {
 public:
     void Init(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT a_fDuration, TINT a_iMode, TFLOAT a_fUnk14, TFLOAT a_fUnk18);

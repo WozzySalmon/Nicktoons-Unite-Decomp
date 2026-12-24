@@ -5,7 +5,7 @@
 
 // One of the small shield effects allocated in threes by the shields
 // (AShieldDoomsday's constructor). Its constructor and destructor are a
-// source file of their own, src/game/Unk7F1F31EC.cpp (no <new>, so no
+// source file of their own, src/game/ADoomsdayShieldEffect.cpp (no <new>, so no
 // "bad_alloc" in its .rodata), just before game/AShieldCrockerValve.cpp.
 class ADoomsdayShieldEffect : public AShieldEffect {
 public:

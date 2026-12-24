@@ -151,7 +151,7 @@ How to write float code:
 A scan that compiled every unit with differing functions with one extra
 `-fno-*` switch at a time found single-function "fixes" that break nothing
 else in their file: `-fno-rerun-loop-opt` for `toshi/TFile`
-(`SimplifyPath`), `game/Unk7F060754` and `game/Unk7F06095C`, and
+(`SimplifyPath`), `game/AModelLoaderFX` and `game/AModelLoaderSkin`, and
 `-fno-sched-interblock` for `toshi/TTextureFactory` (`Dump`). An
 independent review rejected all four. Each function only sits 1 or 2 RTL
 instructions on the wrong side of a pass threshold (loop.c's 72 real

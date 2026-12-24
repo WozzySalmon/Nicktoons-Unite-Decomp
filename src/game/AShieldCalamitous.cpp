@@ -1,7 +1,7 @@
-// Unit 0x7F1F3524-0x7F1F399C (was part of game/Unk7F1F34B4.cpp):
+// Unit 0x7F1F3524-0x7F1F399C (was part of game/ACalamitousShieldEffect.cpp):
 // AShieldCalamitous, a shield for the Calamitous boss
 // (include/game/AShieldCalamitous.h). Its impact effect is the source file
-// before it, game/Unk7F1F34B4.cpp.
+// before it, game/ACalamitousShieldEffect.cpp.
 #include <new>
 // Nothing here uses it, but the original's .rodata has its "" and
 // "[ERROR] %s is to long..." after "bad_alloc" (as in the other shields).

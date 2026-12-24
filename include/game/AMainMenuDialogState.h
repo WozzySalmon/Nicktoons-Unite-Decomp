@@ -8,7 +8,7 @@ class AGUIMenu;
 class T2GUIElement;
 class T2GUIRectangle;
 
-// The main menu's question dialog (0x8C bytes, game/Unk7F00BD3C.cpp): shows
+// The main menu's question dialog (0x8C bytes, game/AMainMenuDialogState.cpp): shows
 // text a_iText over a dark panel with a_iNumAnswers answers. With two, they
 // are yes (text 0x156, answer 0) and no (0x157, answer 1), no first when
 // a_bNoFirst; otherwise one entry (text 0, answer 0). When an answer is

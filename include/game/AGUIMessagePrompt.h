@@ -6,7 +6,7 @@
 #include "game/AGUIFrame.h"
 
 // The 0xDC-byte prompt of the front end and ASSeqState (vtable lbl_800A4CF0,
-// code in game/Unk7F21863C.cpp): the glowing picture of AGUIFrame with a
+// code in game/AGUIMessagePrompt.cpp): the glowing picture of AGUIFrame with a
 // text next to it. The text is the first key the front-end input map has
 // for a command.
 class T2GUITextBox;

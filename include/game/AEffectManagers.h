@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The effects manager in lbl_80195D30 (code in game/Unk7F1D8960.cpp). It has
+// The effects manager in lbl_80195D30 (code in game/AEffectManagers.cpp). It has
 // no data: its constructor makes the ten effect managers (particles, glows,
 // shields, crystals, water, rats ...), each of which keeps itself in its own
 // singleton pointer, and its update and shutdown pass on to them.

@@ -19,7 +19,7 @@ extern TFLOAT g_fUnk80195A9C __asm__("lbl_80195A9C");
 // ANTWorldEntity, ANTEntityComponent's m_pUnk0C) on the ground, with a
 // velocity (0x30), gravity and the AI's walk, jump and fly goals. de Blob's
 // AGndMotorComponent (OpenToshi) is a relative with another layout. The
-// code is in src/game/Unk7F0B6614.cpp; the functions not written yet keep
+// code is in src/game/AGndMotorComponent.cpp; the functions not written yet keep
 // their addresses' names. The inline virtual functions are emitted after
 // the unit's static initialiser in the order of their definitions below.
 class AGndMotorComponent : public AMotorComponent {

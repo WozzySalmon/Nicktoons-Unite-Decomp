@@ -8,7 +8,7 @@
 // A value with a speed, driven through up to two keyframes (0x34 bytes):
 // each keyframe accelerates the value until it passes the keyframe's target
 // (within 0.01); when the direction changes the speed is cleared. The code
-// is game/Unk7F1E50DC.cpp. As with AKeyframedValue, the destructor is inline:
+// is game/AKeyframedSpeed.cpp. As with AKeyframedValue, the destructor is inline:
 // #pragma interface here and #pragma implementation in that unit give its
 // vtable (lbl_8009BD48) and out-of-line copy.
 class AKeyframedSpeed {

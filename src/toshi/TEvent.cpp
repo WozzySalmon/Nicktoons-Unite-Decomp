@@ -1,4 +1,4 @@
-// Unit 0x7F28E724-0x7F28E91C (split from game/Unk7F28E5DC.cpp): Toshi's
+// Unit 0x7F28E724-0x7F28E91C (split from game/TLoadingCallback.cpp): Toshi's
 // event emitters and listeners, as in OpenJPOG (here the emitter's functions
 // are out of line too).
 

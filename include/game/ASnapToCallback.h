@@ -11,7 +11,7 @@ class APlayerEntity;
 // Its virtual function is in game/APlayerEntity.cpp (`inline`, written there
 // as a global copy because of the pragmas); the props' searches build one
 // without a player. Several units write a global copy of its vtable
-// (APlayerEntity's 0x80058A38, then game/Unk7F1617F0.cpp's 0x800883D0 via
+// (APlayerEntity's 0x80058A38, then game/APropInteractable.cpp's 0x800883D0 via
 // #pragma implementation); the linker sends every reference to the first,
 // so symbols.txt names both _vt.15ASnapToCallback.
 class ASnapToCallback : public AEntityHashCallback {

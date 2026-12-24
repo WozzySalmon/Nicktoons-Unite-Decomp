@@ -13,7 +13,7 @@ class AGUIMenu;
 // with two, three or four answers (each answer's text is a locale text,
 // or the name of its command when the text is -1), and choosing answer n
 // sets m_iChoice to n. The ten jobs are in the files before it
-// (game/Unk7F24187C.cpp to game/Unk7F2441E0.cpp).
+// (game/GCCheckCardState.cpp to game/GCSaveFinishedState.cpp).
 class GCSaveLoadState : public ANTGameState {
     TDECLARE_CLASS();
 

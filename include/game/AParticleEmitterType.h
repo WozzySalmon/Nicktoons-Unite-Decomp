@@ -50,7 +50,7 @@ public:
     // Tints the two initial colours (into m_uiUnk74 and m_uiUnk78) and the
     // affectors by a_uiColour's red, green and blue, unless the type has
     // "DisableAmbientEffect". Called by the "ParticleSystemType" list
-    // node's second slot (game/Unk7F21FFD0.cpp).
+    // node's second slot (game/AGenericParticles.cpp).
     void TintColours(TUINT32 a_uiColour);
 
     // Whether all of a_uiFlags are set in m_uiUnkDC. TintColours tests

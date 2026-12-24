@@ -11,7 +11,7 @@ class AParticleSystemGeneric;
 // A one-particle ring effect (0xC bytes, no vtable): it plays a particle
 // effect, keeps its first particle and grows and fades it over 1.33 seconds,
 // sized to a share of the screen width at its position. Address names; the
-// code is in src/game/Unk7F1F6434.cpp.
+// code is in src/game/AScreenRingEffect.cpp.
 class AScreenRingEffect {
 public:
     AScreenRingEffect();
@@ -34,12 +34,12 @@ private:
     const TCHAR *UnkStrippedHAL2() TSTRIPPED;
 };
 
-// The two string functions are defined in the ring units (Unk7F1F6434.cpp
-// and Unk7F1F6318.cpp), so other units including this header don't get
+// The two string functions are defined in the ring units (AScreenRingEffect.cpp
+// and ADoubleRingEffect.cpp), so other units including this header don't get
 // their strings.
 
 // The ring with a second effect at its start (0xC bytes). Address names; the
-// code is in src/game/Unk7F1F6318.cpp.
+// code is in src/game/ADoubleRingEffect.cpp.
 class ADoubleRingEffect {
 public:
     ADoubleRingEffect();

@@ -11,7 +11,7 @@ struct TUnk7F0613D4Region {
 // The copy-out viewport of the loading screen: a TViewport whose vtable is
 // lbl_8004F8D8. Its five pieces of the screen (x, width, y, height, 5 each)
 // and the 0x20-byte GX texture objects they are drawn with come after the
-// base class (0x440 bytes). The code is in src/game/Unk7F05EF50.cpp.
+// base class (0x440 bytes). The code is in src/game/AModelManager.cpp.
 class ALoadingScreenViewport : public TViewport {
 public:
     ALoadingScreenViewport();

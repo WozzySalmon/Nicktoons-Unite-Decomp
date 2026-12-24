@@ -1,0 +1,202 @@
+// Unit 0x7F1D9754-0x7F1D9EBC: AGlowManager, the glow and ring manager (lbl_80195D48) (include/game/AShadowManager.h).
+// Split from the old game/AShadowManager.cpp, which held this file and its
+// neighbours: each had its own "bad_alloc" in .rodata.
+#include <new>
+#include "toshi/TTextureFactory.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TPString8.h"
+#include "game/AParticle.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TMath.h"
+#include "game/ARandom.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
+#include "game/ANTCharEntity.h"
+#include "game/AWalker.h"
+#include "game/AWalkerSchedule.h"
+#include "game/AEnemy.h"
+#include "game/APlayerEntity.h"
+#include "game/AShield.h"
+#include "game/ACollisionManager2.h"
+#include "game/TUnk7F063540.h"
+
+extern T2GlobalAllocator lbl_80197624;
+extern TPString8 lbl_80196FAC __asm__("lbl_80196FAC");
+extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
+extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
+extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
+extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
+extern TPString8 lbl_80197118 __asm__("lbl_80197118");
+extern TPString8 lbl_80197184 __asm__("lbl_80197184");
+extern TPString8 lbl_80197188 __asm__("lbl_80197188");
+extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
+extern TPString8 lbl_80197190 __asm__("lbl_80197190");
+extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
+void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
+extern const TFLOAT lbl_801984D0;
+extern const TFLOAT lbl_801984C8;
+TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
+extern const TFLOAT lbl_801984CC;
+
+static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
+{
+    return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
+}
+
+AGlowManager::AGlowManager()
+    : m_pUnk14(TNULL)
+{
+    for (TINT i = 4; i > 0; i--)
+        m_apUnk04[i - 1] = TNULL;
+}
+
+void AGlowManager::StartGlow(TINT a_iKey)
+{
+    APhaseGlow *pGlow = FindGlow(a_iKey);
+    if (pGlow == TNULL) {
+        pGlow = FindFreeGlow();
+        if (pGlow != TNULL)
+            pGlow->Start(a_iKey);
+    } else {
+        pGlow->Restart();
+    }
+}
+
+void AGlowManager::StartStunRing(TINT a_iKey)
+{
+    StartRing(a_iKey, 2, 0);
+}
+
+void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
+{
+    ARingEffect *pRing = FindRing(a_iKey, a_iRow);
+    if (pRing == TNULL) {
+        pRing = FindFreeRing(a_iRow);
+        if (pRing != TNULL) {
+            if (m_apUnk04[a_iRow] == TNULL) {
+                TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
+                    aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                if (pSystem != TNULL)
+                    m_apUnk04[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
+            }
+            if (m_pUnk14 == TNULL) {
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
+                    lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                if (pSystem != TNULL)
+                    m_pUnk14 = pSystem->GetEmitter(lbl_80196FAC);
+            }
+            if (m_apUnk04[a_iRow] != TNULL && m_pUnk14 != TNULL) {
+                AParticle *pUnk1;
+                AParticle *pUnk2;
+                AParticle *pUnk3;
+                pUnk1 = m_pUnk14->EmitOne();
+                pUnk2 = m_apUnk04[a_iRow]->EmitOne();
+                pUnk3 = m_apUnk04[a_iRow]->EmitOne();
+                if (pUnk1 == TNULL || pUnk2 == TNULL || pUnk3 == TNULL) {
+                    if (pUnk1 != TNULL)
+                        pUnk1->Reset();
+                    if (pUnk2 != TNULL)
+                        pUnk2->Reset();
+                    if (pUnk3 != TNULL)
+                        pUnk3->Reset();
+                } else {
+                    pRing->Start(a_iKey, pUnk1, pUnk2, pUnk3,
+                                       a_bUnk != 0 ? lbl_8019599C->m_pUnk34->m_fUnk0C : 1.0f);
+                }
+            }
+        }
+    } else {
+        pRing->Restart();
+    }
+}
+
+void AGlowManager::Update(TFLOAT a_fDeltaTime)
+{
+    for (TINT i = 0; i < 6; i++)
+        m_aGlows[i].Update(a_fDeltaTime);
+    for (TINT i = 0; i < 4; i++) {
+        TBOOL bActive = TFALSE;
+        for (TINT j = 0; j < 4; j++) {
+            if (m_aRings[i][j].Update(a_fDeltaTime))
+                bActive = TTRUE;
+        }
+        if (!bActive && m_apUnk04[i] != TNULL) {
+            m_apUnk04[i]->m_pUnkC->m_pUnk0->Kill();
+            m_apUnk04[i] = TNULL;
+        }
+    }
+    if (m_pUnk14 != TNULL) {
+        TBOOL bInUse = TFALSE;
+        for (TINT j = 0; j < 4; j++) {
+            if (m_apUnk04[j] != TNULL) {
+                bInUse = TTRUE;
+                break;
+            }
+        }
+        if (!bInUse) {
+            m_pUnk14->m_pUnkC->m_pUnk0->Kill();
+            m_pUnk14 = TNULL;
+        }
+    }
+}
+
+void AGlowManager::UpdateBillboards()
+{
+    for (TINT i = 0; i < 6; i++)
+        m_aGlows[i].UpdateBillboards();
+    for (TINT i = 0; i < 4; i++) {
+        for (TINT j = 0; j < 4; j++)
+            m_aRings[i][j].FollowEntity();
+    }
+}
+
+APhaseGlow *AGlowManager::FindFreeGlow()
+{
+    APhaseGlow *pGlow = m_aGlows;
+    for (TINT i = 0; i < 6; i++, pGlow++) {
+        if (pGlow->m_fTimer <= 0.0f)
+            return pGlow;
+    }
+    return TNULL;
+}
+
+ARingEffect *AGlowManager::FindFreeRing(TINT a_iRow)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aRings[a_iRow][i].GetTimer() <= 0.0f)
+            return &m_aRings[a_iRow][i];
+    }
+    return TNULL;
+}
+
+APhaseGlow *AGlowManager::FindGlow(TINT a_iKey)
+{
+    APhaseGlow *pGlow = m_aGlows;
+    for (TINT i = 0; i < 6; i++, pGlow++) {
+        if (pGlow->m_fTimer > 0.0f && a_iKey == pGlow->m_iKey)
+            return pGlow;
+    }
+    return TNULL;
+}
+
+ARingEffect *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
+{
+    for (TINT i = 0; i < 4; i++) {
+        if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)
+            return &m_aRings[a_iRow][i];
+    }
+    return TNULL;
+}
+
+AGlowManager::~AGlowManager() {}
+
+// Stand-in for the constant of a function stripped from the retail build.
+static TSTRIPPED TFLOAT Unk7F1D9754_StrippedMinusOne() { return -1.0f; }

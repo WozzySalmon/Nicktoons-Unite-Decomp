@@ -17,7 +17,7 @@ write_asm: true
 
 # Words in a data blob that dtk reads as pointers into the main menu's
 # first screen's .rodata (TUnk7F00BC4C's vtable, at odd offsets); they are
-# binary data, and with game/Unk7F00B874.cpp linked they can't resolve.
+# binary data, and with game/AMainMenuStartScreen.cpp linked they can't resolve.
 block_relocations:
 - source: .data:0x800B8B94
 - source: .data:0x800B8EE0

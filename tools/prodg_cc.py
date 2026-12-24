@@ -317,7 +317,7 @@ def clear_data_addends_and_text_size(data):
     0xC). ngcld uses only the RELA addend, so the bytes make no difference to
     the linked game, but dtk's objects of the original hold 0 there and objdiff
     counts the difference: code that loads such a pointer then fails the strict
-    report (game/Unk7F2458BC.cpp, a static pointer to a wide string).
+    report (game/ADebugDisplay.cpp, a static pointer to a wide string).
     """
     if data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
         return data, 0

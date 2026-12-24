@@ -80,7 +80,7 @@ public:
     static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
 };
 
-// The main menu (game/Unk7F006B28.cpp, 0x78 bytes).
+// The main menu (game/ATRBLoad.cpp, 0x78 bytes).
 class AFrontEndMainMenuState : public AFrontEndState {
 public:
     AFrontEndMainMenuState(TBOOL a_bUnk) __asm__("__22AFrontEndMainMenuStatei");

@@ -4,7 +4,7 @@
 #include "toshi/T2DynamicVector.h"
 
 // The non-polymorphic data part of a dynamic vector. The original's vector
-// classes in game/Unk7F1522BC.cpp have a virtual destructor of their own but
+// classes in game/APropTravelator.cpp have a virtual destructor of their own but
 // no second vtable store, so they add that destructor to this layout rather
 // than deriving from T2DynamicVector<T> (whose destructor is virtual and
 // would add a base destructor copy to the object).

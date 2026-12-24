@@ -13,7 +13,7 @@ class AParticle;
 // values of the shot it lays out. It has no virtual functions: its
 // destructor (fn_7F1DFFAC, renamed in symbols.txt) stores the effect's
 // vtable at 0x70, releases its pooled name and frees the object when bit 0
-// of the flag is set. The code is in game/Unk7F1DFF10.cpp.
+// of the flag is set. The code is in game/AShockwave.cpp.
 class AShockwave {
 public:
     // r4 is the mask stored at 0x1C, r5 the effect's pooled name and f1 the
@@ -29,7 +29,7 @@ public:
     // Advances the shot; TFALSE when it has ended (AShockwave::Update).
     TBOOL Update(TFLOAT a_fDeltaTime);
 
-    // The pooled "dust_ring" (game/Unk7F045B60.cpp).
+    // The pooled "dust_ring" (game/APooledStrings.cpp).
     static TPString8 ms_strDustRing __asm__("lbl_80196F48");
 
     void *m_pUnk00;          // 0x00: the owner

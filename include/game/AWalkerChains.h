@@ -11,7 +11,7 @@ class AParticle;
 // "walker_chains_orbit" particles circle the player the walker caught, each
 // on its own tilted ring, until they run out or the player breaks free; then
 // "walker_chains_explosion" plays. All instances share the emitter. The code
-// is game/Unk7F1EA950.cpp.
+// is game/AWalkerChains.cpp.
 class AWalkerChains {
 public:
     AWalkerChains();

@@ -23,7 +23,7 @@ public:
 } __attribute__((aligned(16)));
 
 // One of the three glow effects made by AShieldTimmy's constructor (0x70
-// bytes, vtable lbl_8009D600 at 0x34). Its code is in game/Unk7F1EE95C.cpp.
+// bytes, vtable lbl_8009D600 at 0x34). Its code is in game/ATimmyShieldGlow.cpp.
 // Slots 1 to 5 replace the base's five virtuals.
 class ATimmyShieldGlow : public AShieldEffect {
 public:

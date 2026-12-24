@@ -12,7 +12,7 @@
 // up to ten game states (the bottom one is a plain AGameState that stays)
 // and the commands of the current input event. AApplication creates it.
 // This is the full class; AApplication.h and several units declare only
-// the parts they use. The code is in src/game/Unk7F0115C4.cpp.
+// the parts they use. The code is in src/game/AGameStateController.cpp.
 class AGameStateController : public TSingleton<AGameStateController> {
 public:
     AGameStateController();

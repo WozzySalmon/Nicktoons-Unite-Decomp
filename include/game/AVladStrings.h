@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TPString8.h"
 
-// Pooled strings defined by game/Unk7F045B60.cpp's static initialiser and
+// Pooled strings defined by game/APooledStrings.cpp's static initialiser and
 // read by Vlad's code (animation names and breakpoint frame names). Grouping
 // them here keeps the unit's source free of address-named externs.
 class AVladStrings {

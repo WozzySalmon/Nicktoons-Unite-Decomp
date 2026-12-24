@@ -6,7 +6,7 @@
 
 // The abstract base of the GUI renderer (0x20 bytes; the vtable lbl_800B0A38
 // has 14 slots, most of them pure virtual). It holds the renderer's current
-// transform and one value after it. Code in game/Unk7F2AE894.cpp.
+// transform and one value after it. Code in game/T2GUIRenderer.cpp.
 class T2GUIRenderer {
 public:
     T2GUIRenderer();

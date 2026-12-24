@@ -11,10 +11,10 @@
 #include "game/AModelInstance.h"
 #include "toshi/PPropertyReader.h"
 
-// The particle manager's particle limit (game/Unk7F21C73C.cpp sets it).
+// The particle manager's particle limit (game/AParticleManager.cpp sets it).
 extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
 
-// Property names (game/Unk7F045B60.cpp).
+// Property names (game/APooledStrings.cpp).
 extern TPString8 lbl_80196CFC; // "Name"
 extern TPString8 lbl_80196B90; // "AParticleSystemGeneric"
 extern TPString8 lbl_80196D08; // "NumToPool"

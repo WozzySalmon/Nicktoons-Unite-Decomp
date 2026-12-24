@@ -341,7 +341,7 @@ inline ARendererSingleton::ARendererSingleton() { ARenderer::ms_pSingleton = sta
 inline ARendererSingleton::~ARendererSingleton() { ARenderer::ms_pSingleton = TNULL; }
 
 
-// The loading icon (code in game/Unk7F013380.cpp): a black picture over the
+// The loading icon (code in game/ALoadingIcon.cpp): a black picture over the
 // whole screen and a spinning "LoadIcon.tga" picture in the corner.
 class T2GUIRectangle;
 class ALoadingIcon { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14

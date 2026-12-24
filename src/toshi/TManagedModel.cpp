@@ -3,7 +3,7 @@
 
 #include <new>
 #include "toshi/TManagedModel.h"
-#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TModel.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TMemory.h"

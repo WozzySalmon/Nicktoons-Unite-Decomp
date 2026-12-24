@@ -24,7 +24,7 @@ Examples:
   tools/rtlinspect.py src/game/AVlad.cpp Unk7F0F0EF8 --pass gcse --reg 142 -C 2
 
   # Show every stack-frame offset accessed in rtl or greg (spot FRAMEGAPs):
-  tools/rtlinspect.py src/game/Unk7F064A8C.cpp fn_7F065CCC --pass rtl --slots
+  tools/rtlinspect.py src/game/ACollisionModel.cpp fn_7F065CCC --pass rtl --slots
 
   # Diff what GCSE changed on one function (single compile with -da):
   tools/rtlinspect.py src/toshi/TMath.cpp SweptSphereVsTriangle --diff cse gcse

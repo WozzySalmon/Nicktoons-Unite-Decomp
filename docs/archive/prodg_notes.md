@@ -363,7 +363,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   copy in link order, as in the original) and `tools/prodg_cc.py` emits it.
   Its destructor stays an external reference only with
   `-fno-implicit-inline-templates` (in `cflags_game`). 24 such copies exist
-  (game/Unk7F14152C.cpp, game/APropTrigger.cpp were the first linked).
+  (game/AElectricBeam.cpp, game/APropTrigger.cpp were the first linked).
 - **Mangling adds `_` after a class name that ends in a digit** when another
   name follows it directly: `Erase__t15T2DynamicVector1ZP10ASSeqActorGQ2t15T2DynamicVector1ZP10ASSeqActor8Iterator`.
   Check the object's symbol table (`powerpc-eabi-nm`) before renaming.
@@ -579,7 +579,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
   (constant loaded early, register `or`) comes from an inline
   `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
-  called with constants and a variable alpha (`game/Unk7F1D08E0.cpp`). The
+  called with constants and a variable alpha (`game/AWeaponUpgradeList.cpp`). The
   same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
   dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
   and a function-local `static TUINT32 s = MakeColour(...)` a guarded
@@ -716,7 +716,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   GCC then defers it with the other inline functions and writes it last,
   with the class's vtable as a local copy. An explicit specialisation that
   must sit between two functions can be declared at the top and defined
-  later (game/Unk7F1D9410.cpp).
+  later (game/AShadowManager.cpp).
 
 - **Pool order shows a float colour helper:** an RGBA colour packed from a
   float shade puts its constants in the pool as the arguments come, so
@@ -853,7 +853,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
-  `include/game/AParticleSystemTypes.h` crashed `Unk7F21C30C.cpp` by including
+  `include/game/AParticleSystemTypes.h` crashed `AParticleSystemTypes.cpp` by including
   `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
   same class.
 - **Missing symbols in `ngcld`:** SN's linker can silently resolve a missing
@@ -990,7 +990,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **Temporaries of nested vector operators:** `vPos = a + b * f;` (one expression, `operator+` and `operator*` inline) gives a return-slot temporary for the assignment (lowest address), one for the `operator*` result, and the inlined bodies' own locals above them, each copied once. A named `TVector4 vDelta = b * f;` followed by `vPos = a + vDelta;` adds a copy.
 - **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`ATargetMarker::m_vPos`); a padding member would move the vtable.
 - **`""` and the error string in `.rodata`:** `TRenderName.h` alone gives `"bad_alloc"`, `""`, `"[ERROR]..."`; `TSkeleton.h` alone gives `"bad_alloc"`, `"[ERROR]..."`; `TSkeleton.h` then `TRenderName.h` gives `"bad_alloc"`, `"[ERROR]..."`, `""`. Match the order of the original's `.rodata`.
-- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`Unk7F087F70.cpp`, `Unk7F08ADB0.cpp`).
+- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`ACleftMarkers.cpp`, `AParticleMarker.cpp`).
 - **A float constant with no code:** a 0.0f (or `""`) before the first function's constants, with no instruction reading it, is a function the linker removed: add a `TSTRIPPED` function that returns it (`Unk7F0873E0Stripped`, `Unk7F08AB2CStripped`).
 - **A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct frame loads and stores, no register for its address) than by this compiler (loads through a register or the last store through a register).** Not solved: named locals, `Set`, one shared local and per-block locals were tried (`Unk7F089CDC::Unk8`, `Unk7F087768`).
 - **The same for a local `TRenderContext::PROJECTIONPARAMS` filled field by field (`ABINKMoviePlayer::BeginRender`):** this compiler keeps `addi r27, r1, 0x8` from the start and passes `mr r4, r27`; the original passes `addi r4, r1, 0x8` at the call. The register comes from the inline `TVector2()` constructor's `this`: with `TVector2`'s constructors removed (a test only), the function matches. So the original's `TVector2` (or its use here) had no constructor call; not solved without changing the shared header.
@@ -1056,7 +1056,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 ## Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)
 - The in-class (inline) virtual functions of several classes, and their implicit destructors, are emitted after all the out-of-line functions, class by class in the order the classes are defined; the vtables come out in the reverse order. A string returned by an in-class function is written to `.rodata` when the class is parsed (before the strings of the out-of-line functions), even though the code comes last.
-- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/Unk7F00668C.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
+- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/AMemoryPools.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
 - A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores the singleton before it writes the vtable pointer (so a plain `ms_pSingleton = this` in the body is the wrong shape).
 - `TVector4::Negate3()` for a flipped direction and `T2GUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
 - **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `APowerupEffect`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.
@@ -1113,7 +1113,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ## The game's operator delete and include order
 
 - `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whose destructors free the object (`andi. r0, flag, 1; bl TFree`) must include it: without it the call goes to `__builtin_delete`, which nothing defines (ngcld resolves it to 0; `tools/check_link.py` reports it).
-- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/Unk7F245558.cpp, the locale name table).
+- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/ALocaleEnumMap.cpp, the locale name table).
 
 ## Addends written into data words
 
@@ -1361,7 +1361,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Bit-field setters on a `u16`:** `x = (TUINT16)((x & ~(3 << 2)) | (0 << 2))`
   (the GameCube SDK's `CARDSetIconSpeed` macro shape) keeps the 32-bit mask
   `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
-  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
+  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/GCSaveFileState.cpp).
 - **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
   compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
   `case 0: break;` puts 0 inside the tree instead (GCDeleteFileState::Unk27).
@@ -1517,7 +1517,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
-  AInvulnerabilityImpact is game/Unk7F1F2734.cpp. Like the other effect units
+  AInvulnerabilityImpact is game/AInvulnerabilityImpact.cpp. Like the other effect units
   (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
   own string, after the `"bad_alloc"` and padding.
 - **An unowned `"bad_alloc"` + `"[ERROR]"` + TTexture block right before a
@@ -1697,10 +1697,10 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
   `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
   that `.sdata2` word in `splits.txt`. The same holds for an integer
-  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
+  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/GCFindFileState.cpp).
   A small `const char` array goes to `.sdata2` with a brace initialiser
   (`{ '7', '8' }`) but to `.rodata` with a string initialiser (`"78"`)
-  (game/Unk7F243160.cpp).
+  (game/GCLoadFileState.cpp).
 - **Float tests and their branches:** for a jump past an `if` body,
   `x > c` gives `ble`, while `!(x <= c)` gives `cror un,eq,lt; bso`
   (likewise `x < c` gives `bge`, `!(x >= c)` gives `cror un,eq,gt; bso`).
@@ -1741,7 +1741,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   a[] = {"x", "y"};` goes to `.rodata` (after the strings), `const TCHAR
   *a[]` (pointers not const) to `.data`. If the original has the table in
   `.data` and its `.rodata` has only the strings, drop the second `const`
-  (TGUIElement's `ms_csa...NameStr`, game/Unk7F27ADA4.cpp).
+  (TGUIElement's `ms_csa...NameStr`, game/TGUIElement.cpp).
 - **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
   written at the end of the unit's `.rodata` (after the vtables and the
   static initialiser's constants); a class static member
@@ -1755,7 +1755,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
   still writes an unused copy of its initialiser into `.rodata` among the
   function's constants. If the original reads the table through `r13` and
-  has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
+  has no such copy, it was a file-level `static const` (game/AShrinkAimEffect.cpp).
 - **Inline virtuals and template destructors:** inline virtual members
   defined before the constructor are emitted before the template
   destructors it pulls in (a `T2DynamicVector<T>` member's virtual
@@ -1829,15 +1829,15 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   AWaterSplashManager (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
   3.5-3.8.1 give only the first shape for both.
 
-- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/Unk7F21BEE4.cpp).
-- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/Unk7F21BEE4.cpp, `SetIndex(i++, v++)`).
-- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/Unk7F0115C4.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
+- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/AParticleQuadBatch.cpp).
+- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/AParticleQuadBatch.cpp, `SetIndex(i++, v++)`).
+- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/AGameStateController.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
 - **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/AMusicManager.cpp, game/AAssetStreaming.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.
 - **`__asm__` labels on class template members are ignored:** the instance gets the template-mangled name (`Pop__t14T2DynamicStack1Z...`) and the call goes unresolved. Put the functions that have fixed names (a non-template class's constructor, `Push`, `Pop`) in a non-template base class and derive the template from it (ALevelArea.h).
 - **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/ATextureLibraryManager.cpp has both.
 - **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/AUpgradePanel.cpp).
 - **Template functions another unit calls, in a `-fno-repo` unit:** with `-fno-weak` and no repository, an implicit template instance is a local symbol, so the link fails (`ngcld` exits 99 silently; GNU `powerpc-eabi-ld -T build/GNOE78/main_vm.elf.ld` names the undefined reference). An explicit instantiation of just those members (`template void T2DynamicVector<TINT>::Clear();`) makes them global and leaves the others in place.
-- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/Unk7F0115C4.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range.
+- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/AGameStateController.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range.
 - **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
 - **Subtracting the translation through `GetTranslation()`:** `a - GetTranslation()` (the inline accessor returning `const TVector4 &`) loads the entity's y and z before the other operand and keeps `this + 0x60` in its own register; `a - m_vTranslation` interleaves the loads. ANTCharEntity's fn_7F07B1D0 and fn_7F07DBD4 only match with the accessor, on both sides when both are entities.
 - **How many times a vector result is copied tells the form:** `(a - b).MagnitudeSq()` and `TVector4 v = a - b;` copy the operator's result once (into the temporary or the variable); `TVector4 v; v = a - b;` copies it twice (result, return temporary, then `operator=`), as in ANTCharEntity's trail sampler fn_7F07EC88.
@@ -2003,7 +2003,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   copy constructor (non-POD) goes through an invisible reference and its
   calls have no `crclr`. A function that writes an 8-byte iterator through
   r3 and returns r3, called without `crclr`, returns a non-POD by value
-  (game/Unk7F0A8010's `fn_7F0A8644`).
+  (game/AFollowPositions's `fn_7F0A8644`).
 - **The order of the saved argument copies gives the order of mixed
   parameters:** the prologue copies parameters to saved registers in
   declaration order across both register files, so `fmr f31,f1` before
@@ -2285,7 +2285,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   constructor copies scalar members one at a time (load, store, load,
   store) but a plain struct member as a block (all its loads, then all its
   stores). Three loads in a row before their stores mean those fields are
-  one struct member (game/Unk7F1D9410.cpp's `AEntityShadow::m_oLink`).
+  one struct member (game/AShadowManager.cpp's `AEntityShadow::m_oLink`).
 - **Copy-initialising a local struct from a reference stores through the
   local's address.** `TVector3 v = m.AsBasisVector4(i).AsVector3();` (the
   implicit copy constructor, so `&v` is taken) copies the first word to

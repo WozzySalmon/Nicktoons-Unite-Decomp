@@ -3,7 +3,7 @@
 
 #include "toshi/TSingleton.h"
 
-// The disc error screen (0x18 bytes, code in game/Unk7F246108.cpp).
+// The disc error screen (0x18 bytes, code in game/ADiscErrorScreen.cpp).
 // AApplication makes it; its constructor registers CheckCallback as the
 // callback of a TLoadingCallback. When the drive reports an error it pauses the
 // sound channels, the movie and the rumble, shows the message for the drive's

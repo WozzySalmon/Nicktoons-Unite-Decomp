@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// A 0x40-byte trajectory/planner helper whose unit (game/Unk7F1ACA78.cpp) is
+// A 0x40-byte trajectory/planner helper whose unit (game/AAIJumpTrajectory.cpp) is
 // still the original's code. The functions here are the ones the crocker
 // projectiles call; the class keeps their addresses as names.
 class AAIJumpTrajectory {

@@ -36,7 +36,7 @@ public:
     TINT m_iUnk3C;         // 0x3C
 
     // TTRUE if any of a_iMask's flags are set (AEnemy's area attack).
-    // TSTRIPPED and defined after the class: Unk7F068444.cpp emits the
+    // TSTRIPPED and defined after the class: ACollisionObject.cpp emits the
     // vtable, and with it an out-of-line copy of every in-class inline.
     TBOOL TestUnk38(TINT a_iMask) const TSTRIPPED;
     // Copy into the two vectors through a reference (the copy reads a named

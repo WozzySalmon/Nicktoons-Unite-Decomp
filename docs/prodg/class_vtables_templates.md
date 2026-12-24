@@ -149,7 +149,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   copy in link order, as in the original) and `tools/prodg_cc.py` emits it.
   Its destructor stays an external reference only with
   `-fno-implicit-inline-templates` (in `cflags_game`). 24 such copies exist
-  (game/Unk7F14152C.cpp, game/APropTrigger.cpp were the first linked).
+  (game/AElectricBeam.cpp, game/APropTrigger.cpp were the first linked).
 
 - **A second copy of a non-template vtable** (no template name, e.g. an
   entity-hash callback `{0, 0, 0, &fn_..., 0, 0}` whose code reference goes
@@ -162,7 +162,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   after the class), or the unit also writes it out of line. It lands
   among the unit's vtables in the reverse order of class definition, so
   include the header after the classes whose vtables come after it
-  (`ASnapToCallback.h` in game/Unk7F1617F0.cpp, `AEnemyInRangeCallback.h` in
+  (`ASnapToCallback.h` in game/APropInteractable.cpp, `AEnemyInRangeCallback.h` in
   game/AWeaponShrinkGun.cpp).
   If the class has inline virtual functions (a destructor), the second
   unit also writes them, but the original linker left that copy out
@@ -216,7 +216,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - The in-class (inline) virtual functions of several classes, and their implicit destructors, are emitted after all the out-of-line functions, class by class in the order the classes are defined; the vtables come out in the reverse order. A string returned by an in-class function is written to `.rodata` when the class is parsed (before the strings of the out-of-line functions), even though the code comes last.
 
 <!-- archive: L1059-L1059 -->
-- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/Unk7F00668C.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
+- A dtk `.rodata` label can swallow the start of the next unit's data: `lbl_80099C80` held the end of a neighbour and `"bad_alloc"` of the next unit, so the unit's real range starts at its `"bad_alloc"` and not at the first string. The string is 8-aligned only when the unit has 8-aligned data (doubles, vtables); a unit with only 4-aligned data starts at a 4-aligned `"bad_alloc"` (game/AMemoryPools.cpp at 0x80042F34). Check `0x6261645F` words before trusting a range start; a start with the wrong alignment shifts every 8-aligned vtable.
 
 <!-- archive: L1060-L1060 -->
 - A class that derives from `TSingleton<T>` has the 4 empty-base bytes at 0 and its constructor stores the singleton before it writes the vtable pointer (so a plain `ms_pSingleton = this` in the body is the wrong shape).
@@ -331,7 +331,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   template functions come after the unit's ordinary functions in the order
   the unit first needed them, across all instances (a local vector's
   destructor counts as needed where the local is declared). In
-  APropTravelator (`game/Unk7F1522BC.cpp`) the original's tail runs
+  APropTravelator (`game/APropTravelator.cpp`) the original's tail runs
   `Clear<Entry>`, `Clear<const TClass *>`, `Clear<TVector4>`,
   `PushBack<TVector4>`, `Size<TVector4>`, `PushBack<const TClass *>`,
   `Size<Entry>`, ... `Size<const TClass *>`, and its `.rodata` starts with

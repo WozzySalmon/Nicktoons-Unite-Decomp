@@ -6,7 +6,7 @@
 // The weapon-upgrade info unit's four character-name virtuals were inline
 // and removed by the original linker; their strings remain in this unit's
 // .rodata. Their addresses are the four functions that return them in
-// game/Unk7F1D3A94.cpp.
+// game/AUpgradeLists.cpp.
 class TUnk7F1D4124 {
 public:
     static const TCHAR *UnkStripped1() TSTRIPPED;

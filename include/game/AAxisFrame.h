@@ -5,7 +5,7 @@
 
 // A frame round one axis (0x40 bytes): two unit vectors perpendicular to the
 // axis, the axis and (0, 0, 0, 1). It measures a vector's angle round the
-// axis and turns vectors round it. The code is in src/game/Unk7F16D8D4.cpp;
+// axis and turns vectors round it. The code is in src/game/AAxisFrame.cpp;
 // the original's names are unknown.
 class AAxisFrame {
 public:

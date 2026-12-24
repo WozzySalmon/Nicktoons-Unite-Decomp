@@ -369,7 +369,7 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `ACollisionManager2`, `ACollisionObject`, `ACollisionModel`, `ACollisionModelSet`, `ACollisionModelInstance` | `TUnk801958E8`, `TUnk7F068444`, `TUnk7F064C68`, `TUnk7F067434`, `TUnk7F067DE0` |
 | `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `T2GUIRenderer`, `T2GUITextureSection`, `A2GUIRenderer` | `TUnkGUIElement`, `TUnkGUIElementNode`, `TUnk7F2AE338`, `TUnk7F2AE5C0`, `TUnk7F2AE940`, `TUnk7F2AE894`, `TUnk7F2AECAC`, `TUnk7F038FFC` |
 | `TVibrator` | `TUnk7F2ABEBCEntry` |
-| `ACollisionFunctor` | `ACollisionFunctor` |
+| `ACollisionFunctor`, `AEnemyLOSCollisionFunctor` | `TUnk7F1808E0Base`, `TUnk8005D1E8` |
 | `ACollisionHitPool`, `ACollisionManager2BoxQuery`, `AFollowPositions`, `ATeleportSearch` | `TUnk7F0628F4`, `TUnk801958E8BoxQuery`, `TUnk7F0A8010`, `TUnk7F0B2034` |
 | `AGUIFrame`, `AGUIFrameStyle`, `ALocationIcon`, `ALocaleEnumMap`, `ADiscErrorScreen` | `TUnk7F21A4EC`, `TUnk7F21A4ECStyle`, `TUnk7F21B410`, `TUnk80195F28`, `TUnk80195F48` |
 | `AMaterialLibrary`, `AMaterialLibraryManagerList`, `ATextureLibraryManager`, `ATPLFile` | `TUnk7F060FA4`, `TUnk7F060BF0`, `TUnk7F05A498`, `TUnk7F24547C` |

@@ -7,7 +7,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TThread.h"
 #include "toshi/TMath.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "game/TResetMonitor.h"
 #include <string.h>
 

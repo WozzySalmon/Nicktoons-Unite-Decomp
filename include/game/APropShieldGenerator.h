@@ -8,7 +8,7 @@
 
 // The world prop that builds and switches the character-specific Calamitous
 // shields (0x1E0 bytes, 16-aligned). Its code is in
-// src/game/Unk7F135708.cpp.
+// src/game/APropShieldGenerator.cpp.
 class AParticleSystemGeneric;
 
 class APropShieldGenerator : public AWorldPropAnimated {

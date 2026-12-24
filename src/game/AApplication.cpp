@@ -26,7 +26,7 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "game/TResetMonitor.h"
 #include "game/A2GUIRenderer.h"
 #include "toshi/TDebug.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2DynamicVector.h"
@@ -73,7 +73,7 @@ class TUnk800E86DC;
 extern TUnk800E86DC lbl_800E86DC;
 
 // Used by AApplication::OnCreate.
-// The game's memory pools (game/Unk7F00668C.cpp).
+// The game's memory pools (game/AMemoryPools.cpp).
 void CreatePool(TINT a_iPool);
 void DestroyPool(TINT a_iPool);
 extern "C" {
@@ -985,7 +985,7 @@ template <> TINT T2DataVector<AAnimationBreakpoint *>::Size() const
     return m_iNumElements;
 }
 
-// The animation events of an animated object (game/Unk7F024610.cpp calls them).
+// The animation events of an animated object (game/AToshiAnimationInterface.cpp calls them).
 AAnimationRequest &AAnimationEventList::Push()
 {
     return m_aEvents[m_iNumEvents++];
@@ -1002,7 +1002,7 @@ template <> TINT T2Vector<TRef<ANamedAnimationSet>, 4>::Size() const
     return m_iNumElements;
 }
 
-// The command array of the input manager (game/Unk7F1C8B04.cpp calls them).
+// The command array of the input manager (game/AControllerMessageScreen.cpp calls them).
 template <> TBOOL T2Vector<AVibrationEntry, 4>::IsEmpty() const
 {
     return m_iNumElements == 0;
@@ -1013,7 +1013,7 @@ template <> AVibrationEntry &T2Vector<AVibrationEntry, 4>::Back()
     return m_aItems[m_iNumElements - 1];
 }
 
-// The model instance references of a loaded model (game/Unk7F05EF50.cpp calls it).
+// The model instance references of a loaded model (game/AModelManager.cpp calls it).
 template <> TINT T2DynamicVector<TRef<AModelInstance> >::Size() const
 {
     return m_iNumElements;

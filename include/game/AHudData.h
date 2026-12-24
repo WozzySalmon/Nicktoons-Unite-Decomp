@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The object in lbl_8019565C (the "Main" symbol of huddata.trb, built in
-// game/Unk7F015224.cpp). Only the members the decompiled units read.
+// game/AHudDataFile.cpp). Only the members the decompiled units read.
 class AHudBarData;
 class TUnk8019565C20;
 
@@ -157,7 +157,7 @@ public:
     TFLOAT m_fUnk11C;    // 0x11C: the star picture's scale
     TFLOAT m_fUnk120;    // 0x120: the quit screen's controller-picture spacing
     TINT m_iUnk124;      // 0x124: how fast the front-end counter counts
-    // 0x128-0x148 and 0x150-0x164: the in-game quit screen (game/Unk7F1C976C.cpp).
+    // 0x128-0x148 and 0x150-0x164: the in-game quit screen (game/AInGameQuitScreen.cpp).
     TFLOAT m_afUnk128[3]; // 0x128: its entry's colour (0 to 1)
     TFLOAT m_afUnk134[4]; // 0x134: its highlight bar's colour
     TFLOAT m_fUnk144;    // 0x144: the bar's width scale

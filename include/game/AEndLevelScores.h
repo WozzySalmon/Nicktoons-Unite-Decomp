@@ -10,7 +10,7 @@ class APlayerEntity;
 
 // A column of one AEndLevelScoreRow per player (0x94 bytes, vtable
 // lbl_800A4E08, only the destructor overridden), the players with the
-// highest value first. The code is in game/Unk7F218EAC.cpp.
+// highest value first. The code is in game/AEndLevelScores.cpp.
 class AEndLevelScores : public T2GUIElement {
 public:
     typedef T2Vector<AEndLevelScoreRow *, 4> ItemList;

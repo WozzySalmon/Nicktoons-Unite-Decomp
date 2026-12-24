@@ -9,7 +9,7 @@ class AEntityParams;
 
 // A target of ATriggerUtil (0x14 bytes): the entity, or the name of the
 // entity still to be found. The nodes come from a free list of 0x80 made
-// when it is first empty (game/Unk7F13ED24.cpp).
+// when it is first empty (game/ATriggerUtil.cpp).
 class ATriggerUtilNode : public T2SList<ATriggerUtilNode>::Node {
 public:
     ATriggerUtilNode() : m_pUnk4(TNULL), m_strName("") {}
@@ -22,7 +22,7 @@ public:
 // 4): the entities a trigger, a door or an enemy passes its events to,
 // read from the "Target", "ExtraTargets" and "SpecialTarget" properties.
 // AEnemy and the world props have it as a later base. Its vtable is
-// lbl_8007A828. The code is in game/Unk7F13ED24.cpp.
+// lbl_8007A828. The code is in game/ATriggerUtil.cpp.
 class ATriggerUtil {
 public:
     typedef T2SList<ATriggerUtilNode> List;

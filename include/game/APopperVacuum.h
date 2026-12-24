@@ -12,7 +12,7 @@ class AModelInstance;
 // The popper's vacuum (0xA0 bytes; at AActorHarvesterSuck+0x170 and the
 // jellyfish harvester's 0x4B0): two models ("fx_ppoppervacuum" and its
 // additive copy) whose scale is driven by two animated values, plus a
-// "dust_ring" burst. The code is game/Unk7F1E5474.cpp.
+// "dust_ring" burst. The code is game/APopperVacuum.cpp.
 class APopperVacuum {
 public:
     APopperVacuum();

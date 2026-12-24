@@ -8,7 +8,7 @@
 // magic, the image count and the offset of the image table (at 8); the
 // table has 8 bytes per image (the offsets of its header and of its
 // palette header) and an image header holds the offset of the image data
-// at 8. Code in game/Unk7F24547C.cpp; the save game code uses it to read
+// at 8. Code in game/ATPLFile.cpp; the save game code uses it to read
 // the memory card's icon and banner (game/Unk7F240B04.cpp).
 class ATPLFile {
 public:

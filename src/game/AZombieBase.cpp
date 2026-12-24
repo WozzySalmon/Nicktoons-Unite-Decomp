@@ -45,7 +45,7 @@ static TPString8Static s_strUnk8012C570 __asm__("lbl_8012C570") = "summon";
 static TPString8Static s_strUnk8012C57C __asm__("lbl_8012C57C") = "summon_start";
 static TPString8Static s_strUnk8012C588 __asm__("lbl_8012C588") = "zombie_male";
 
-// The zombies' tuning file (game/Unk7F006B28.cpp's helpers load it).
+// The zombies' tuning file (game/ATRBLoad.cpp's helpers load it).
 extern TTRB *lbl_80195B84 __asm__("lbl_80195B84");
 extern const TCHAR *lbl_80195B8C __asm__("lbl_80195B8C");
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");

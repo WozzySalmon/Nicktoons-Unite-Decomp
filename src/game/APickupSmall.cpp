@@ -1,5 +1,5 @@
 // Unit 0x7F14777C-0x7F147AEC: APickupSmall (include/game/APickupSmall.h).
-// The model helper before it is game/Unk7F14746C.cpp.
+// The model helper before it is game/ABoneGlow.cpp.
 
 #include <new>
 #include "toshi/TRenderName.h"

@@ -4,7 +4,7 @@
 // The 0x14-byte helper the mega pickup keeps an array of: a named model
 // instance (fn_7F1475A4's name is passed to the model manager), two values
 // used to build its transform, and a phase used for its scale. Its unit is
-// game/Unk7F14746C.cpp, so the functions keep their addresses' names.
+// game/ABoneGlow.cpp, so the functions keep their addresses' names.
 
 #include "game/AModelInstance.h"
 #include "game/AWeaponGhostPhaseableImpl.h"

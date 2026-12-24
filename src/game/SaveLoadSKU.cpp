@@ -36,7 +36,7 @@ TINT fn_80033F98(TINT a_iChannel);
 TDEFINE_CLASS(SaveLoadSKU, SaveLoad, 0x10000, 4);
 
 SaveLoadSKU *SaveLoadSKU::ms_pSingleton = TNULL;
-// The memory card file's name (game/Unk7F24187C.cpp reads it).
+// The memory card file's name (game/GCCheckCardState.cpp reads it).
 const TCHAR *g_szSaveFileName __asm__("lbl_80195F24") = "NToons05";
 
 SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad(a_pSaveData, a_bBackground)

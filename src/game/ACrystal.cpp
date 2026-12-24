@@ -1,5 +1,5 @@
 // Unit 0x7F1F9EC8-0x7F1FA3A8: ACrystal (include/game/ACrystal.h), after the
-// special-effect manager's file (game/Unk7F1F9CB0.cpp). A crystal's two
+// special-effect manager's file (game/APowerupEffectManager.cpp). A crystal's two
 // keyframed values drive its scale and fade.
 
 #include <new>

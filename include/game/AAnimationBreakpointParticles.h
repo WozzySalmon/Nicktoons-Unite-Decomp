@@ -15,7 +15,7 @@ class AParticle;
 
 extern TPString8 lbl_80197168 __asm__("lbl_80197168");
 
-// The node types of the manager's lists (defined in game/Unk7F21863C.cpp).
+// The node types of the manager's lists (defined in game/AGUIMessagePrompt.cpp).
 class AParticleMeshNode;
 class AParticleLibraryNode;
 class AParticleDefinitionNode;
@@ -44,7 +44,7 @@ public:
 };
 
 // The manager of particle effects (0x160 bytes; AApplication's 0x30). Most of its unit is in
-// game/Unk7F21863C.cpp; the other functions keep their address names.
+// game/AGUIMessagePrompt.cpp; the other functions keep their address names.
 class AParticleManager : public AParticleManagerSingleton {
 public:
     AParticleManager();

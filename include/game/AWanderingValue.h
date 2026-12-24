@@ -6,7 +6,7 @@
 // A value that wanders between -a_fUnk0 and +a_fUnk0 (0x1C bytes): every
 // 1 / a_fRate seconds its speed (0x14) changes by +-a_fUnk8 (up at the low end,
 // down at the high end, at random in between), capped at a_fUnk4; the value
-// (0x10) follows the speed. The code is in game/Unk7F1E1E94.cpp; the
+// (0x10) follows the speed. The code is in game/APlacedParticle.cpp; the
 // functions keep their addresses' names.
 class AWanderingValue {
 public:

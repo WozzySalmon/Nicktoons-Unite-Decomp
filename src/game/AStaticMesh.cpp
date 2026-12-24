@@ -23,7 +23,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
 #include "game/ACameraCollisionEdge.h"
-#include "toshi/Unk7F2A40E0.h"
+#include "toshi/TModelSceneObject.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector2.h"
 #include "game/ASysMesh.h"

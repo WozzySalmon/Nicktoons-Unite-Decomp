@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ATerrainInterface.h"
 #include "game/ASkinShader.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/T2DList.h"
 #include "toshi/TLoopIndex.h"

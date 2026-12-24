@@ -48,7 +48,7 @@ public:
     // (a_fUpper - a_fLower) into the scale constant; the original doesn't.
     // With a range of 1 (-0.5f, 0.5f) the product folds away: a_fLower is
     // then loaded before the random code and added by an fmadds
-    // (game/Unk7F1F4810.cpp's star directions).
+    // (game/APopperShieldEffect.cpp's star directions).
     TFLOAT GetFloatMinMax(TFLOAT a_fLower, TFLOAT a_fUpper)
     {
         return (a_fUpper - a_fLower) * GetFloat() + a_fLower;

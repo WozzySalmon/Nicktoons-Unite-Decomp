@@ -29,7 +29,7 @@ public:
     void Clear();
 };
 
-// A block stack (game/Unk7F299EC0.cpp's class, 0x24 bytes) of TString8s.
+// A block stack (game/T2GenericDynamicStack.cpp's class, 0x24 bytes) of TString8s.
 // fn_7F1ACB80 and fn_7F1ACBB4 are this unit's copies of the two functions
 // that look at its last item and push a string.
 class AStringStack {
@@ -41,7 +41,7 @@ public:
     void Pop() __asm__("Pop__21T2GenericDynamicStack");
     void *Back();
     void PushBack(const TString8 &a_rString);
-    // Pops every string (in game/Unk7F1ABBCC.cpp, with the next two).
+    // Pops every string (in game/ALevelPieceManager.cpp, with the next two).
     void Clear();
     // Destroys the last string and pops it.
     void PopBack();
@@ -58,7 +58,7 @@ public:
 };
 
 // A box (TBoundingBox: centre and half extents) with a list of names after
-// it (code in game/Unk7F1ACA78.cpp).
+// it (code in game/AAIJumpTrajectory.cpp).
 class ALevelArea : public TBoundingBox {
 public:
     ALevelArea() : m_oNames(&lbl_80197624, 0x40, 0xC) {}
@@ -71,14 +71,14 @@ public:
     AStringStack m_oNames; // 0x18
 };
 
-// A block stack of items (game/Unk7F299EC0.cpp's class T2GenericDynamicStack, 0x24
+// A block stack of items (game/T2GenericDynamicStack.cpp's class T2GenericDynamicStack, 0x24
 // bytes with its vector), as a class template: its functions are template
 // instances that -frepo gave to whichever unit offered them first, so
 // AApplication.cpp holds PopBack and Clear, and the texture records' unit
 // (game/ATextureLibraryManager.cpp, a stack of record pointers in each library) the
 // other four, between its T2DList instances in the order they are first
 // needed.
-// The non-template part (its code is in game/Unk7F299EC0.cpp).
+// The non-template part (its code is in game/T2GenericDynamicStack.cpp).
 class T2GenericDynamicStack {
 public:
     T2GenericDynamicStack(T2Allocator *a_pAllocator, TINT a_iBlockItems, TINT a_iItemSize);

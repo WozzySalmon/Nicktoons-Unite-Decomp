@@ -1,6 +1,6 @@
 // game/AShieldJimmy.cpp (0x7F1EDFF8-0x7F1EE4F8, was game/Unk7F1EDFF8.cpp):
 // AShieldJimmy (include/game/AShieldJimmy.h). The effect classes before it
-// are game/Unk7F1ED53C.cpp and game/Unk7F1EDF54.cpp.
+// are game/AShieldEffect.cpp and game/AJimmyShieldImpact.cpp.
 
 #include <new>
 // The original has TRenderName's "" and "[ERROR] ..." and the two HAL names

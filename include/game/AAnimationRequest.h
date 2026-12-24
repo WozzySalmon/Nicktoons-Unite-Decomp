@@ -4,7 +4,7 @@
 #include "toshi/TPString8.h"
 
 // What an animated object is told to play next (0x14 bytes, code in
-// game/Unk7F022DFC.cpp): a kind, a named animation (or a count) and a
+// game/AAnimationRequest.cpp): a kind, a named animation (or a count) and a
 // blend time. The constructor makes the empty request (kind 3). Its name is
 // still unknown, so it keeps the address of its constructor.
 class AAnimationRequest {

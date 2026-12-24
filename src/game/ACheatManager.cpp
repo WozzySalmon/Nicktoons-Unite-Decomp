@@ -18,7 +18,7 @@
 #include "toshi/TKernelInterface.h"
 #include "toshi/TUtil.h"
 
-// The cheat that opens every level (game/Unk7F00C614.cpp).
+// The cheat that opens every level (game/ALevelSelectScreen.cpp).
 void OpenAllLevels();
 void ToggleInfiniteEnergy(TINT a_iValue) __asm__("ToggleInfiniteEnergy__Fv");
 

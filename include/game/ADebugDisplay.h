@@ -8,7 +8,7 @@ class T2GUITextBox;
 // The debug display of the frame rate and the free memory (0x460 bytes,
 // AApplication+0xD0): two text elements, one under the other, updated
 // every second (frames counted) and every half second (memory). Code in
-// game/Unk7F2458BC.cpp.
+// game/ADebugDisplay.cpp.
 class ADebugDisplay : public T2GUIElement {
 public:
     ADebugDisplay();

@@ -185,7 +185,7 @@ template <class T>
 TBlockPointerArray<T *> TPagedArrayBlocks<T>::sm_oPool(10, 0);
 
 // The kinds of paged array. The block size (a shift and a mask) is set
-// when the particle manager starts (Unk7F21863C.cpp's unit), one pair for
+// when the particle manager starts (AGUIMessagePrompt.cpp's unit), one pair for
 // each kind. The arrays are one template: a unit only sets up the pools of
 // the kinds whose SetCount it uses (a plain class's inline SetCount would
 // make GCC instantiate every kind's pool in every unit that includes this).

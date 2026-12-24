@@ -659,7 +659,7 @@ document.getElementById("subtitle").textContent =
 document.getElementById("totalFnCount").textContent = S.total_fns.toLocaleString();
 document.getElementById("totalUnitCount").textContent = S.units.toLocaleString();
 document.getElementById("scopeNote").textContent =
-  `Excludes ${S.out_of_scope_fns.toLocaleString()} SDK / libc / Bink / FMOD functions; OPCODE (in game/Unk7F246108.cpp) is still included`;
+  `Excludes ${S.out_of_scope_fns.toLocaleString()} SDK / libc / Bink / FMOD functions; OPCODE (in game/ADiscErrorScreen.cpp) is still included`;
 
 const pctFn = S.total_fns ? (100 * S.matched_fns / S.total_fns).toFixed(2) : "0.00";
 const pctCode = S.total_code ? (100 * S.matched_code / S.total_code).toFixed(2) : "0.00";

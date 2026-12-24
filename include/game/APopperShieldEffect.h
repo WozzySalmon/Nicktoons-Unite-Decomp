@@ -7,7 +7,7 @@
 // One of the three small effects allocated by AShieldPopper (0x70 bytes,
 // allocated with TMalloc in its constructor). A burst of star particles: its
 // vtable is lbl_800A0090, and all five virtual functions differ from
-// AShieldEffect's. Its code is in game/Unk7F1F4810.cpp.
+// AShieldEffect's. Its code is in game/APopperShieldEffect.cpp.
 class APopperShieldEffect : public AShieldEffect {
 public:
     APopperShieldEffect();

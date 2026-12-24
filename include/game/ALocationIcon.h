@@ -6,7 +6,7 @@
 
 // The "LocationIcon" object created by fn_7F21B410 and stored in characters
 // at +0x2F0: a picture that follows its owner on the screen (code in
-// game/Unk7F21863C.cpp). GCC puts its vtable pointer after the 0x48 bytes
+// game/AGUIMessagePrompt.cpp). GCC puts its vtable pointer after the 0x48 bytes
 // of the base's data. APatrick and ASandy clear the flag at 0x6C.
 class ANTWorldEntity;
 class T2GUIPolygon;

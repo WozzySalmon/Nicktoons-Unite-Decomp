@@ -9,7 +9,7 @@
 // One of the three 0x10-byte objects a shield keeps at 0x180. The class is
 // named after AShieldTurningEffect::Start, a member function (it reads the object's fields
 // before it writes any, so it is not a constructor); the unit that owns these
-// functions is game/Unk7F1EE4F8.cpp (no class registration). AShieldTurningEffect::Start
+// functions is game/AShieldTurningEffect.cpp (no class registration). AShieldTurningEffect::Start
 // does not read its vector argument, but all three callers pass one.
 class AShieldTurningEffect {
 public:
@@ -28,7 +28,7 @@ public:
     TFLOAT m_fUnkC;                  // 0xC: the time into the turn
 
     // A function the linker removed; its empty string is left in .rodata
-    // before the direction table (defined in game/Unk7F1EE4F8.cpp).
+    // before the direction table (defined in game/AShieldTurningEffect.cpp).
     static TSTRIPPED const TCHAR *UnkStripped();
     // The six axis directions the glow is turned to (+X -X, -Y +Y, +Z -Z).
     static const TFLOAT ms_aafDirections[3][2][4];

@@ -4,7 +4,7 @@
 #include "game/T2GUIElement.h"
 
 // A text element made by the GUI functions (0x64 bytes, code in
-// game/Unk7F2AE940.cpp). The width at 0x34 is the width the text is laid out
+// game/T2GUITextBox.cpp). The width at 0x34 is the width the text is laid out
 // in and the height at 0x38 is what that takes.
 class T2GUITextBox : public T2GUIElement {
 public:

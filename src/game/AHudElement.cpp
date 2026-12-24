@@ -1,5 +1,5 @@
 // Unit 0x7F0152E8-0x7F0154C0 (the second file of the old
-// game/Unk7F015224.cpp): AHudElement (include/game/AHudElement.h).
+// game/AHudDataFile.cpp): AHudElement (include/game/AHudElement.h).
 
 #include <new>
 #include "game/AHudElement.h"

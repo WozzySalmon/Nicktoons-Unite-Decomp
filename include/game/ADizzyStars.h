@@ -12,7 +12,7 @@ class AParticle;
 // particles in two rings and two "head_stars_orbit" particles, each ring
 // swinging and spinning around the head bone ("ch_main_locator", or
 // "c_head" turned by pi/2 when there is none). The two particle emitters
-// are shared by every instance. The code is game/Unk7F1E5D34.cpp.
+// are shared by every instance. The code is game/ADizzyStars.cpp.
 class ADizzyStars {
 public:
     ADizzyStars(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight);

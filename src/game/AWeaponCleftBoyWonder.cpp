@@ -33,7 +33,7 @@ static TSTRIPPED const TCHAR *AWeaponCleftBoyWonder_StrippedRibbon3() { return "
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 extern const TFLOAT lbl_801984C8;
 
-// Pooled names (AApplication's table in game/Unk7F045B60.cpp).
+// Pooled names (AApplication's table in game/APooledStrings.cpp).
 extern TPString8 lbl_80197284 __asm__("lbl_80197284"); // "timmychin"
 extern TPString8 lbl_80197100 __asm__("lbl_80197100"); // "jump_slam_cleft"
 extern TPString8 lbl_80196F48 __asm__("lbl_80196F48");

@@ -10,7 +10,7 @@
 // AHudElementManager, AGameState.cpp's TUnk80195660): 0x10 bytes, the TSingleton
 // base at 0, the element list at 4 and the vtable pointer at 0xC. Its
 // methods keep AApplication.h's names, or their addresses where the
-// header has none. The code is in src/game/Unk7F0154C0.cpp.
+// header has none. The code is in src/game/AHudElementManager.cpp.
 class AHudElementManager : public TSingleton<AHudElementManager> {
 public:
     AHudElementManager();

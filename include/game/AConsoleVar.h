@@ -32,7 +32,7 @@ public:
     const TCHAR *m_szName; // 0x08
 };
 
-// The game's console variables (game/Unk7F245D70.cpp), in definition order.
+// The game's console variables (game/AConsoleVars.cpp), in definition order.
 extern AConsoleVar g_cvCollisionPushback;
 extern AConsoleVar g_cvCollisionVerticalPushback;
 extern AConsoleVar g_cvCollisionOscillateDot;

@@ -10,7 +10,7 @@ class APlayerEntity;
 
 // The 0xA0-byte object a player allocates (APlayerEntity's 0x51C): a count at
 // 0x0 and 0x20-byte entries from 0x10, one per character it has been asked
-// to look at. Its constructor and functions are in game/Unk7F0A8010.cpp;
+// to look at. Its constructor and functions are in game/AFollowPositions.cpp;
 // only GetNumFollowers is in the player's unit (an inline function that GCC
 // wrote there).
 // One of the four slots at 0x10: the target at 0x0 and the position it was

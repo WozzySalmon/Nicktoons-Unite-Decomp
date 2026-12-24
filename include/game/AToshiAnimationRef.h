@@ -10,7 +10,7 @@ class ANamedAnimation; // game/ANamedAnimation.h: the named animation
 // A playing animation (0x28 bytes), as in OpenBarnyard's AToshiAnimationRef:
 // a node of one of the two lists of AToshiAnimationInterface (the animation interface),
 // the named animation it plays and the skeleton instance that plays it. The
-// interface takes them from a pool of 0x200 (game/Unk7F024610.cpp).
+// interface takes them from a pool of 0x200 (game/AToshiAnimationInterface.cpp).
 class AToshiAnimationRef : public T2DList<AToshiAnimationRef>::Node {
 public:
     AToshiAnimationRef();

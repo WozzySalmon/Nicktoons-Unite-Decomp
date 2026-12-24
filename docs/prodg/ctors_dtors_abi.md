@@ -223,7 +223,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   GCC then defers it with the other inline functions and writes it last,
   with the class's vtable as a local copy. An explicit specialisation that
   must sit between two functions can be declared at the top and defined
-  later (game/Unk7F1D9410.cpp).
+  later (game/AShadowManager.cpp).
 
 ## Naming discipline and C library (`newlib`)
 
@@ -244,7 +244,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   ASpriteShader all matched once those were removed).
 
 <!-- archive: L993-L993 -->
-- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`Unk7F087F70.cpp`, `Unk7F08ADB0.cpp`).
+- **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`ACleftMarkers.cpp`, `AParticleMarker.cpp`).
 
 <!-- archive: L1016-L1017 -->
 - **A member destructor inlined into another** (`~APulsingTwinEffect` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
@@ -467,7 +467,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   3.5-3.8.1 give only the first shape for both.
 
 <!-- archive: L1834-L1834 -->
-- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/Unk7F0115C4.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
+- **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/AGameStateController.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
 
 <!-- archive: L1835-L1835 -->
 - **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/AMusicManager.cpp, game/AAssetStreaming.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.

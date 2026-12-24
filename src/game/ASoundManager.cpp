@@ -31,7 +31,7 @@
 #include "toshi/PBProperties.h"
 #include "toshi/TFile.h"
 #include "game/AVoiceData.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "game/T2GUIRectangle.h"
 
 // FMOD and the OS, which this unit calls (their names are unknown).
@@ -57,7 +57,7 @@ TDEFINE_CLASS(ASoundManager, TTask, 0x10000, 16);
 // FMOD's memory statistics (current and highest use).
 extern "C" void fn_7F2D4DA8(TUINT *a_pCurrent, TUINT *a_pMax);
 
-// The "Voice" group's name (set in game/Unk7F045B60.cpp).
+// The "Voice" group's name (set in game/APooledStrings.cpp).
 extern TPString8 lbl_80196DE4;
 
 extern "C" TBOOL fn_7F2D8F24(TINT);
@@ -130,7 +130,7 @@ extern const TCHAR *g_szUnk8019571C __asm__("lbl_8019571C");
 
 // This unit's .sdata: the singleton, the "local" file system and its name,
 // the counter that IsCuePaused steps, and the sound folder (read by
-// game/Unk7F042AD0.cpp).
+// game/ASoundBank.cpp).
 template <> ASoundManager *TSingleton<ASoundManager>::ms_pSingleton = TNULL;
 TFileSystem *ASoundManager::ms_pFileSystem = TNULL;
 TINT ASoundManager::ms_iUnk80195738 = 0;

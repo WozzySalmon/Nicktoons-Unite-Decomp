@@ -27,7 +27,7 @@ struct TUnk7F0C4D80Set {
 // The knock-back and knock-down animations of an enemy (0x30 bytes; the enemy
 // keeps it at 0x3F4). a_iUnk20 is the kind (0 to 2), a_iUnk24 the side (0
 // back, 1 forward); the parts are played one after the other, each when the
-// last has ended (code in game/Unk7F0C4D80.cpp).
+// last has ended (code in game/AHitAnimations.cpp).
 class AHitAnimations {
 public:
     AHitAnimations(AEnemy *a_pOwner);

@@ -16,7 +16,7 @@ public:
 };
 
 // The ice cubes of the freeze ray (0x18 bytes, code in
-// game/Unk7F1FD52C.cpp): four AIceCube entities made up front and handed
+// game/AIceCubeManager.cpp): four AIceCube entities made up front and handed
 // out to the entities the ray hits.
 class AIceCubeManager : public AIceCubeManagerSingleton {
 public:

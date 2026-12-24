@@ -1,6 +1,6 @@
 // Unit 0x7F006C64-0x7F0077A0: AFrontEndMainMenuState
 // (include/game/AFrontEndMainMenuState.h), the Nicktoons main menu. The TRB
-// helpers before it are game/Unk7F006B28.cpp.
+// helpers before it are game/ATRBLoad.cpp.
 
 #include <new>
 #include "toshi/TTRB.h"

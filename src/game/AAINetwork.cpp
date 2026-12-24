@@ -15,7 +15,7 @@
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"
 #include "game/TResetMonitor.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
@@ -755,7 +755,7 @@ void AAINetwork::DeleteAllLinks()
 
 // The console variables network_build_segment (-1: every terrain section)
 // and network_clear_isolated_nodes (1: the link builder deletes the dead
-// ends, DeleteIsolatedNodes) are in game/Unk7F245D70.cpp.
+// ends, DeleteIsolatedNodes) are in game/AConsoleVars.cpp.
 
 // sqrtf.
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");

@@ -8,7 +8,7 @@
 
 #include "game/AJoinManager.h"
 
-// The first function of game/Unk7F012F1C.cpp: a command 7 for any event.
+// The first function of game/AInputHelpers.cpp: a command 7 for any event.
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
 
 // The game state controller (as in src/game/AGameState.cpp).

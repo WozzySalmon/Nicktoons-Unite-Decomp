@@ -7,7 +7,7 @@
 
 // The table of the GUI's texture sections (as OpenBarnyard's
 // T2GUITextureSectionManager, without the option of giving it a TTRB). The
-// code is in game/Unk7F2AEBC4.cpp.
+// code is in game/T2GUITextureSectionManager.cpp.
 class T2GUITextureSectionManager {
 public:
     struct TRBHeader {

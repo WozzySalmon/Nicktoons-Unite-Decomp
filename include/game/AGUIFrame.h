@@ -6,7 +6,7 @@
 
 // A picture GUI element (0xB4 bytes: new fn_7F21A4EC). A glow made of two
 // pictures (0x90 and 0x94) and eight icons (0x50), with a child element
-// (0x9C) that holds the position. The code is in game/Unk7F21863C.cpp.
+// (0x9C) that holds the position. The code is in game/AGUIMessagePrompt.cpp.
 class T2GUIPolygon;
 class T2GUITextureSection;
 

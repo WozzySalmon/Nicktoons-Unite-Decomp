@@ -4,7 +4,7 @@
 #include <new>
 #include "game/APropCurvePlatform.h"
 #include "game/TUnk7F14E150.h"
-#include "toshi/Unk7F28ED54.h"
+#include "toshi/ACurve.h"
 
 void Unk7F28FEE8(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1,
                  const TVector4 &a_rP2, const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");

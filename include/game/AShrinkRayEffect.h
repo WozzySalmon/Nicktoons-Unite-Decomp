@@ -31,7 +31,7 @@ struct TUnk7F1E28BCCandidate {
     TVector4 m_vPos;    // 0x10
 };
 
-// The shrink ray's effect (0x2E8 bytes, code in game/Unk7F1E28BC.cpp): up to
+// The shrink ray's effect (0x2E8 bytes, code in game/AShrinkRayEffect.cpp): up to
 // four beams that jump from the ray's target to the nearest characters,
 // and again from them, to shrink them.
 class AShrinkRayEffect {

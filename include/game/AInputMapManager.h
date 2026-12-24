@@ -17,12 +17,12 @@ struct AInputMapManagerComparator {
 };
 
 // OpenBarnyard's AInputCommandArray: here a growable vector of commands
-// (0x18 bytes). Clear and Size are in game/Unk7F0115C4.cpp; the vector's
+// (0x18 bytes). Clear and Size are in game/AGameStateController.cpp; the vector's
 // Capacity and PushBack are emitted in this unit.
 class AInputCommandArray {
 public:
     // On a buffer of a_iSize commands (the state controller's). Inline,
-    // defined in game/Unk7F0115C4.cpp: defined here, it would make the
+    // defined in game/AGameStateController.cpp: defined here, it would make the
     // vector's destructor come before the controller event's ThrowGlobal.
     AInputCommandArray(TINT *a_pBuffer, TINT a_iSize);
 

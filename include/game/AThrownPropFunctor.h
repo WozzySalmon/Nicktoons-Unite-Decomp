@@ -1,7 +1,7 @@
 #ifndef GAME_ATHROWNPROPFUNCTOR_H
 #define GAME_ATHROWNPROPFUNCTOR_H
 
-// Global vtables and copies of the inline functions, in game/Unk7F1617F0.cpp
+// Global vtables and copies of the inline functions, in game/APropInteractable.cpp
 // and again in game/APropPickupable.cpp (#pragma implementation in both). The
 // linker sent every reference to the first copy and left out the second
 // destructor: game/APropPickupable.cpp defines ATHROWNPROPFUNCTOR_SECOND_COPY, so
@@ -17,7 +17,7 @@
 #endif
 
 // The small search callback the interactable props stack-allocate. Its vtable
-// is lbl_800883E8, written by game/Unk7F1617F0.cpp, which also owns the
+// is lbl_800883E8, written by game/APropInteractable.cpp, which also owns the
 // functions in its slots; this class only replaces slots 5 and 7. The
 // object keeps the searching prop at +4.
 class ACarryableProp;

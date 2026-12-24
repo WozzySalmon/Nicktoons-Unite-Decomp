@@ -33,7 +33,7 @@ extern TPString8 lbl_80197144 __asm__("lbl_80197144");
 
 extern T2GlobalAllocator lbl_80197624;
 
-// Free functions in game/Unk7F129738.cpp, which keeps the original's code.
+// Free functions in game/ADoodleLure.cpp, which keeps the original's code.
 
 // The vector template's functions (game/Unk7F138780.cpp).
 

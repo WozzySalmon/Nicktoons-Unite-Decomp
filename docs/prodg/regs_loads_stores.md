@@ -580,7 +580,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1832-L1832 -->
-- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/Unk7F21BEE4.cpp).
+- **`u16 field = u16 + u32` loads only the low half of the u32:** the front end narrows the sum to 16 bits, so a `TUINT` member is read with `lhz +2`. The original's `lwz` and full `add` come from a sum the front end can't see into, such as an inline function that returns `TUINT` (`field = GetMeshVertex(v)`; inlining is done on RTL, after the narrowing). A local `TUINT` temporary does the same but doesn't schedule the same way (game/AParticleQuadBatch.cpp).
 
 <!-- archive: L1844-L1844 -->
 - **`if (a != 0) x = a; else x = m;` vs `if (a == 0) a = m;`:** the if/else into a new local gives the original's `mr r0,rA; cmpwi rA,0; bne; lwz r0,...` (the switch value in r0, the argument kept in its saved register); assigning to the parameter, `?:`, or a copied local all reuse the argument's register (fn_7F07F1A4).
@@ -758,7 +758,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructor copies scalar members one at a time (load, store, load,
   store) but a plain struct member as a block (all its loads, then all its
   stores). Three loads in a row before their stores mean those fields are
-  one struct member (game/Unk7F1D9410.cpp's `AEntityShadow::m_oLink`).
+  one struct member (game/AShadowManager.cpp's `AEntityShadow::m_oLink`).
 
 <!-- archive: L2299-L2310 -->
 - **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE

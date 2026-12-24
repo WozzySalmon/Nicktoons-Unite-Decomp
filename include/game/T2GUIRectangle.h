@@ -7,7 +7,7 @@
 class T2GUITextureSection;
 
 // A picture: the GUI element that draws one textured rectangle (0x70 bytes;
-// the picture of the texture table's records, game/Unk7F2AE5C0.cpp). The
+// the picture of the texture table's records, game/T2GUIRectangle.cpp). The
 // vtable pointer is at 0x48.
 class T2GUIRectangle : public T2GUIElement {
 public:

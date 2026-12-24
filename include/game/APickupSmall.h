@@ -6,7 +6,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 
-// The 0x250-byte parent of APickupHealth. Its unit, game/Unk7F14746C.cpp, is
+// The 0x250-byte parent of APickupHealth. Its unit, game/ABoneGlow.cpp, is
 // not decompiled yet; its constructor is fn_7F1477A0 and its destructor
 // fn_7F147A4C. Its main vtable is lbl_8007EC38: only slot 11 differs from
 // APickupSphere's (tools/vtdecl.py). The inline destructor is emitted in

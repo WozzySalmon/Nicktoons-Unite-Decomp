@@ -12,7 +12,7 @@ class AParticleEmitter;
 // effect's particles along the line from the last position to the new one
 // (Update), giving each the target size and rate it took from the
 // effect's AParticleScale. The constructor and the functions keep their
-// addresses' names; the code is in game/Unk7F1E37D8.cpp.
+// addresses' names; the code is in game/AParticleTrail.cpp.
 class AParticleTrail {
 public:
     AParticleTrail(const TPString8 &a_rName, TFLOAT a_fStep);

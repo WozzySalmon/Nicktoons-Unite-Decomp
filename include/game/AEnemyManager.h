@@ -24,7 +24,7 @@ public:
 };
 
 // The enemy pool (0x1BC bytes; the object whose pointer is at lbl_80195AE0;
-// code in game/Unk7F0C3DA8.cpp): it keeps for each of the 27 enemy types a
+// code in game/AEnemyManager.cpp): it keeps for each of the 27 enemy types a
 // list of enemies that are made and waiting (0x4) and a list of those out in
 // the level (0xDC), and reuses the oldest of the second when the first runs
 // dry. AFlyThroughState sets m_iUnk1B4 to 1 on insertion and 0 on removal.

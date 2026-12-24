@@ -11,7 +11,7 @@ class AParticle;
 // question-mark prop's at +0x180, the pickup spheres', the fleabot boss's.
 // It casts a ray down from the point; the particle sits where it hits,
 // turned to the ground's normal and spun by an angle, and fades out with
-// the distance. The code is game/Unk7F1E8EDC.cpp.
+// the distance. The code is game/AGroundParticle.cpp.
 class AGroundParticle {
 public:
     AGroundParticle();

@@ -60,7 +60,7 @@ public:
 // The camera controller whose pointer is at lbl_80195960 (ASBL1SandyEscortState
 // calls it the state controller). It is an animated world entity: its
 // constructor (fn_7F06FB78) starts with ANTWorldEntityAnimated's, and its code
-// is in game/Unk7F06FAC0.cpp. It follows the players with the game camera
+// is in game/ACameraController.cpp. It follows the players with the game camera
 // (m_pUnk164) in one of five modes (m_iUnk160). Functions keep their
 // addresses' names.
 // The camera world (the constructor's argument, kept at 0x168): the scripted
@@ -143,7 +143,7 @@ public:
     // The address of m_vUnk1A0.
     const TVector4 *GetLookAt();
     // A copy of m_vUnk1A0 (ACalamitous::UpdateFacing inlines it). TSTRIPPED:
-    // game/Unk7F06FAC0.cpp writes every inline member, and the original has
+    // game/ACameraController.cpp writes every inline member, and the original has
     // no copy.
     TVector4 GetUnk1A0() const TSTRIPPED;
     TFLOAT GetViewRadius();

@@ -9,7 +9,7 @@
 // The Vlad attack effect (the "fx_vladfattack" models): four models that
 // follow the attack and two animated values. Only its destructor is in the
 // game (the rest was removed by the linker); the code is in
-// game/Unk7F1E3154.cpp. Its vtable pointer is after the data, at 0x48.
+// game/AVladAttackEffect.cpp. Its vtable pointer is after the data, at 0x48.
 class AVladAttackEffect {
 public:
     virtual ~AVladAttackEffect();

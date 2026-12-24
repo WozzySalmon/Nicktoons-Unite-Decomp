@@ -5,7 +5,7 @@
 #include "game/AKeyframedValue.h"
 #include "toshi/TString8.h"
 
-// A crystal (0x190 bytes). Its unit, game/Unk7F1F9CB0.cpp, is not
+// A crystal (0x190 bytes). Its unit, game/APowerupEffectManager.cpp, is not
 // decompiled yet. The declarations are the three slots of its vtable
 // (lbl_800A0EE8) that differ from ANTWorldEntityStaticMesh's: an inline
 // destructor, an override of slot 11 and the new slot 72. The two keyframed

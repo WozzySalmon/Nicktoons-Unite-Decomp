@@ -9,7 +9,7 @@ class AParticle;
 
 // A projectile's shadow (0x10 bytes): a particle from the shared "shadow"
 // emitter laid on the floor under the projectile, tilted to the floor and
-// faded with the height. Its unit is game/Unk7F1E16F0.cpp.
+// faded with the height. Its unit is game/AProjectileShadow.cpp.
 class AProjectileShadow {
 public:
     AProjectileShadow(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale);

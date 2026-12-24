@@ -8,7 +8,7 @@
 #include "game/AShadowManager.h"
 
 // One of the five aiming effects (0x90 bytes) of AWeaponShrinkGun: the class
-// AShrinkAimEffect in include/game/AShadowManager.h (game/Unk7F1DDAA8.cpp).
+// AShrinkAimEffect in include/game/AShadowManager.h (game/AShrinkAimEffect.cpp).
 typedef AShrinkAimEffect TUnk7F1DDAA8;
 
 #endif

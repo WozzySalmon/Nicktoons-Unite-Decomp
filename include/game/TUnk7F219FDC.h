@@ -9,7 +9,7 @@ class AGUIFadingPicture;
 class T2GUIRectangle;
 
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
-// code is at the start of game/Unk7F21863C.cpp). Its base AGUIFader
+// code is at the start of game/AGUIMessagePrompt.cpp). Its base AGUIFader
 // (code in game/AGUIFader.cpp) is a colour and alpha animation: it fades
 // the colour from m_uiColourCurrent towards what Unk12 returns, and the
 // alpha up or down by a speed. It adds slots 11 to 17.
@@ -91,7 +91,7 @@ struct TUnk7F20E668Counter {
 
 // A player's row in the end-of-level column (0x130 bytes, vtable
 // lbl_800A4F00): the player's name and character picture, and a counter
-// with token and star pictures. The code is in game/Unk7F219740.cpp.
+// with token and star pictures. The code is in game/AEndLevelScoreRow.cpp.
 class AEndLevelScoreRow : public AGUIFader {
 public:
     AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);

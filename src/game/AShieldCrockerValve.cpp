@@ -1,6 +1,6 @@
 // Unit 0x7F1F3288-0x7F1F34B4: AShieldCrockerValve
 // (include/game/AShieldCrockerValve.h). The shield-impact effect it creates
-// is in game/Unk7F1F31EC.cpp, the source file before this one.
+// is in game/ADoomsdayShieldEffect.cpp, the source file before this one.
 
 #include <new>
 #include "game/AShieldCrockerValve.h"

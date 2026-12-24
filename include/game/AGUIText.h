@@ -23,7 +23,7 @@ public:
     // Sets the font, the text and the width the text is laid out in.
     void SetUpText(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth);
 
-    // Calls through it are virtual (the screens of game/Unk7F1C8B04.cpp).
+    // Calls through it are virtual (the screens of game/AControllerMessageScreen.cpp).
     T2GUITextBox *GetText() TSTRIPPED;
 
     void *m_pFont;         // 0x58

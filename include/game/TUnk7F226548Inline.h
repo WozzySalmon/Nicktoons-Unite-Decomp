@@ -5,8 +5,8 @@
 
 // ASplashParticles's inline virtual functions. The original pools
 // "splash_particles" with the header strings in the units that see these
-// (game/Unk7F226548.cpp writes them after its static initialiser, in this
-// order), but not in game/Unk7F21C30C.cpp, which only needs the class.
+// (game/ASplashParticles.cpp writes them after its static initialiser, in this
+// order), but not in game/AParticleSystemTypes.cpp, which only needs the class.
 inline TBOOL ASplashParticles::IsVisible() { return Unk7F222040(m_fUnk110, &m_vPosition); }
 inline void ASplashParticles::SetUnk98(TFLOAT a_fUnk) { m_fUnk98 = a_fUnk; }
 inline void ASplashParticles::SetFlag8(TBOOL a_bSet) { SetFlag(8, a_bSet); }

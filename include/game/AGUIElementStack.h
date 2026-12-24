@@ -6,7 +6,7 @@
 // The fixed-size stack of GUI elements (0x54 bytes) the upgrade lists and
 // the upgrade info element keep: the index of the last element, then room
 // for 20 pointers. Push, GetCount and At are in game/Unk7F1CAEC0.cpp, Clear
-// in game/Unk7F1D08E0.cpp.
+// in game/AWeaponUpgradeList.cpp.
 class AGUIElementStack {
 public:
     AGUIElementStack() : m_iLast(-1) {}

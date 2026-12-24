@@ -2,7 +2,7 @@
 #define GAME_AFOLLOWEREFFECTMANAGER_H
 
 // Placeholder for the object whose pointer is at lbl_80195D88 (its own unit,
-// game/Unk7F1F8024.cpp, is still the original's code). ABoxGhost registers
+// game/AShieldFlame.cpp, is still the original's code). ABoxGhost registers
 // itself with it when bit 4 of its 0xB8 byte is set and takes it out again
 // when that bit is cleared. Only the two functions it calls are declared,
 // with their addresses' names.
@@ -22,7 +22,7 @@ public:
 };
 
 // The manager of the entity-following effect particles (0x4C bytes, code in
-// game/Unk7F1F8550.cpp): eight followers share one particle effect, which is
+// game/AFollowerEffectManager.cpp): eight followers share one particle effect, which is
 // started when the first is used and stopped when the last is gone.
 class AFollowerEffectManager : public AFollowerEffectManagerSingleton {
 public:

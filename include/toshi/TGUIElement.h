@@ -35,14 +35,14 @@ public:
     };
 
     // From OpenBarnyard's TGUI/TGUIElement.cpp; the code is in
-    // game/Unk7F27ADA4.cpp, which has no decompiled source yet. The
+    // game/TGUIElement.cpp, which has no decompiled source yet. The
     // destructor is declared without a name label: ProDG drops calls to
     // destructors that carry one.
     TGUIElement();
     ~TGUIElement();
     // The GUI's objects are allocated and freed with TGUINew and TGUIDelete;
     // the destructor's deleting form calls the second (defined in
-    // game/Unk7F27ADA4.cpp, where it is inlined).
+    // game/TGUIElement.cpp, where it is inlined).
     static void operator delete(void *a_pMemory);
 
     TGUIElement &operator=(const TGUIElement &a_rcOther);

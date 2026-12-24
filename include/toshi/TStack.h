@@ -11,7 +11,7 @@ template <class T, TINT C>
 class TStack {
 public:
     TStack() : m_iTop(0) {}
-    // The pools start empty at -1 (game/Unk7F05EF50.cpp).
+    // The pools start empty at -1 (game/AModelManager.cpp).
     TStack(TINT a_iTop) : m_iTop(a_iTop) {}
 
     void Push(const T &a_rItem);

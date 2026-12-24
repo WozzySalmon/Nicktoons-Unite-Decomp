@@ -3,7 +3,7 @@
 // every unit including <new> has and the name of the player AI parameters
 // file; its .sdata (0x80195A50) is the file's TRB, the symbol read from it
 // (APlayerBehaviour reads it as an array of ints) and the file name.
-// game/Unk7F06A114.cpp loads and frees the file. The original linker left
+// game/ALevelWorld.cpp loads and frees the file. The original linker left
 // out this unit's functions.
 
 #include <new>

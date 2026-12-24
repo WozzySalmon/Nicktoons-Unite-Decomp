@@ -40,7 +40,7 @@ public:
 // proves this size; the members beyond the parent are not read here.
 class ASavePrompt : public SaveLoadSKU {
 public:
-    // Code in game/Unk7F00F70C.cpp: *a_pAnswer becomes 1, 2 (result -8) or
+    // Code in game/ASavePrompt.cpp: *a_pAnswer becomes 1, 2 (result -8) or
     // 0 when the base is done.
     ASavePrompt(TINT *a_pAnswer, ASaveFile *a_pMemory);
     virtual ~ASavePrompt();
@@ -53,7 +53,7 @@ public:
 class ASaveLoadScreen;
 
 // The object the main menu's save/load screen (ASaveLoadScreen) opens for
-// its save entry (0xB4 bytes, game/Unk7F00F598.cpp): when the base is
+// its save entry (0xB4 bytes, game/AFrontEndSaveCheck.cpp): when the base is
 // done, the screen goes to the step for its result, or (result 1) to the
 // save screen ASaveGameScreen.
 class AFrontEndSaveCheck : public SaveLoadSKU {

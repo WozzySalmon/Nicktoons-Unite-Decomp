@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 
 // The 0x18-byte value the question-mark prop holds at +0x1F0. Its unit,
-// game/Unk7F1E6C70.cpp, is written; the functions keep
+// game/AOscillatingValue.cpp, is written; the functions keep
 // their addresses' names. Update advances it by a frame's time and
 // leaves the current value at +8.
 class AOscillatingValue {

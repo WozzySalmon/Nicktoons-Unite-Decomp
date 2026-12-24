@@ -1,8 +1,8 @@
 #ifndef GAME_AGENERICPARTICLES_H
 #define GAME_AGENERICPARTICLES_H
 
-// The "ParticleSystemType" effect (game/Unk7F21FFD0.cpp). The particle
-// manager (game/Unk7F21C73C.cpp) includes it too: both pool the inline
+// The "ParticleSystemType" effect (game/AGenericParticles.cpp). The particle
+// manager (game/AParticleManager.cpp) includes it too: both pool the inline
 // IsType's "ParticleSystemType" right after the header strings.
 #include "game/AParticleSettingsNode.h"
 #include "game/ASplashParticles.h"

@@ -5,7 +5,7 @@
 #include "toshi/TVector4.h"
 #include "game/ASoakSlamModel.h"
 
-// The pooled effect names owned by game/Unk7F1F53C4.cpp: the shockwave's
+// The pooled effect names owned by game/ASoakSlamShockwave.cpp: the shockwave's
 // ring particles (AWeaponFoamGloves reads the same name) and its splashes.
 extern TPString8 lbl_80197234 __asm__("lbl_80197234");
 extern TPString8 lbl_80197238 __asm__("lbl_80197238");
@@ -18,7 +18,7 @@ class TMatrix44;
 // vtable): four models on a time line, a ring of particles that each get a
 // matrix, a few splashes spawned at random round the centre, and a growing
 // sphere that hits enemies. Address names; the code is in
-// src/game/Unk7F1F53C4.cpp.
+// src/game/ASoakSlamShockwave.cpp.
 class ASoakSlamShockwave {
 public:
     ASoakSlamShockwave(APlayerEntity *a_pOwner);

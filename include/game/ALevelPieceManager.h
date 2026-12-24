@@ -6,7 +6,7 @@
 #include "toshi/TVector4.h"
 #include "game/ALevelArea.h"
 
-// The streaming areas (game/Unk7F1ABBCC.cpp): boxes with the names of the
+// The streaming areas (game/ALevelPieceManager.cpp): boxes with the names of the
 // terrain pieces that belong in them. The singleton is at lbl_80195C50;
 // nothing in the game or in a string names it. Terrain pieces are loaded
 // (a material library and a model, "NAME.ttl" and "NAME.trb") when the

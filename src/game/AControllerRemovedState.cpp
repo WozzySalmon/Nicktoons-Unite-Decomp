@@ -1,6 +1,6 @@
 // game/AControllerRemovedState.cpp (0x7F0136F8-0x7F014118): the state
 // itself (include/game/AControllerRemovedState.h). The input helpers
-// before it are in src/game/Unk7F012F1C.cpp.
+// before it are in src/game/AInputHelpers.cpp.
 
 #include <new>
 // The original's .rodata has TRenderName's "" and "[ERROR]" strings after

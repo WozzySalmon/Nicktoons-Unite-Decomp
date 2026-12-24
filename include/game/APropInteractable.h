@@ -222,6 +222,6 @@ public:
 };
 
 
-// Unk87 and the inline Unk91/92/95 are defined in game/Unk7F1617F0.cpp.
+// Unk87 and the inline Unk91/92/95 are defined in game/APropInteractable.cpp.
 
 #endif

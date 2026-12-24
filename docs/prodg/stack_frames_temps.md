@@ -105,7 +105,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1840-L1840 -->
-- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/Unk7F0115C4.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range. The same happens when the previous unit is `Matching` and its range is longer than its compiled object (a symbol sized 8 for a 4-byte singleton, no label on the last 4 bytes): shrink that range to the compiled size, fix the symbol's size, and put `align:4` on the next unit's line, so dtk makes a gap object for the 4 bytes (game/Unk7F1E14E0 before game/Unk7F1E16F0).
+- **A dtk gap before a unit's small-data range can vanish as padding:** 4 unreferenced bytes at 0x8019564C before game/AGameStateController.cpp's `.sdata` weren't linked until the split line had `align:4`, and every later `r13` offset moved by 4. If `bindiff` shows many 1-byte differences in `r13` offsets, check for a gap right before a newly assigned range. The same happens when the previous unit is `Matching` and its range is longer than its compiled object (a symbol sized 8 for a 4-byte singleton, no label on the last 4 bytes): shrink that range to the compiled size, fix the symbol's size, and put `align:4` on the next unit's line, so dtk makes a gap object for the 4 bytes (game/AWaterSplashManager before game/AProjectileShadow).
 
 <!-- archive: L1849-L1849 -->
 - **A pointer argument to a temporary, `f(g(), &(a - b))`:** GCC 2.95 accepts the address of a temporary, and the call then evaluates in argument order: the virtual function's vtable entry, `g()`, and only then the vector (built in one slot and copied into another). A named local, `TVector4 v = a - b; f(g(), &v);`, builds the vector before the vtable load and the `g()` call. (ANTCharEntity slot 33 `fn_7F07B414`, AEnemy `fn_7F0BDD88`.)
@@ -213,7 +213,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   copy constructor (non-POD) goes through an invisible reference and its
   calls have no `crclr`. A function that writes an 8-byte iterator through
   r3 and returns r3, called without `crclr`, returns a non-POD by value
-  (game/Unk7F0A8010's `fn_7F0A8644`).
+  (game/AFollowPositions's `fn_7F0A8644`).
 
 <!-- archive: L2007-L2012 -->
 - **The order of the saved argument copies gives the order of mixed

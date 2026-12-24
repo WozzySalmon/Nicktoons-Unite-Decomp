@@ -12,7 +12,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALoadingScreenState.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "toshi/TInputDeviceController.h"
 #include "toshi/TInputGCDeviceController.h"
 #include "toshi/PPropertyReader.h"

@@ -59,10 +59,10 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
 
-// The pooled "drip_water" (game/Unk7F045B60.cpp).
+// The pooled "drip_water" (game/APooledStrings.cpp).
 extern TPString8 lbl_80196F3C;
 
-// The pooled "FireBubbles" (game/Unk7F045B60.cpp).
+// The pooled "FireBubbles" (game/APooledStrings.cpp).
 extern TPString8 lbl_80196C58;
 
 // The motor speed below which Bob's karate idles and turns play.
@@ -1367,7 +1367,7 @@ void ABob::PlaySpecialSound()
 }
 
 // The repository chose this unit for the projectile list's Clear
-// (game/Unk7F1D9410.cpp calls it).
+// (game/AShadowManager.cpp calls it).
 template void T2DynamicVector<AEntityShadow>::Clear();
 
 // The original's last function constant, -1.0f, is read by no code: a

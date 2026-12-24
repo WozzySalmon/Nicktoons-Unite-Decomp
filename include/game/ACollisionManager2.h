@@ -46,7 +46,7 @@ struct ACollisionManager2BoxQuery {
     TVector4 m_vUnk50;        // 0x50
 };
 
-// The OPCODE collision world in lbl_801958E8 (game/Unk7F062D44.cpp), still
+// The OPCODE collision world in lbl_801958E8 (game/ACollisionManager2.cpp), still
 // the original's code. Only the trace called by the projectiles is declared.
 class ACollisionObject;
 
@@ -88,7 +88,7 @@ public:
 
     void AddObject(ACollisionObject *a_pFilter);
     // Collects the collision objects a query box touches (the query record's
-    // layout is in game/Unk7F062D44.cpp).
+    // layout is in game/ACollisionManager2.cpp).
     void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk);
     ACollisionObjectList m_oList;         // 0x4: every collision object; the vptr is at 0xC
 

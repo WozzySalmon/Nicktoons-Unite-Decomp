@@ -51,9 +51,9 @@ public:
 };
 
 // Start-up and shut-down functions in other units.
-// The GameCube start-up (game/Unk7F2A1950.cpp).
+// The GameCube start-up (game/GCInit.cpp).
 void GCInit(TINT argc, TCHAR **argv) __asm__("GCInit__Fv");
-// Frees one of the game's memory pools (game/Unk7F00668C.cpp).
+// Frees one of the game's memory pools (game/AMemoryPools.cpp).
 void DestroyPool(TINT a_iPool) __asm__("DestroyPool__Fi");
 // TString8's default allocator callback (toshi/TString.cpp reads it).
 extern T2Allocator *(*lbl_801960B0)();

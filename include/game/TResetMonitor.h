@@ -5,7 +5,7 @@
 
 class TResetThread;
 
-// Watches for a console reset (game/Unk7F2AF70C.cpp), 0xC bytes: AApplication
+// Watches for a console reset (game/TResetMonitor.cpp), 0xC bytes: AApplication
 // makes it with its exit function, and the game's loading loops call
 // CheckReset, which exits when the reset thread has seen the button
 // pressed and released.

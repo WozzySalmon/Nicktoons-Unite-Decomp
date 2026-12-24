@@ -18,7 +18,7 @@ class ANTWorldEntity;
 class TString8;
 
 // One 0x30-byte element of the list the singleton at lbl_80195D40 keeps. Its
-// constructor is fn_7F1D8D04 (unit game/Unk7F1D8960.cpp, still original code),
+// constructor is fn_7F1D8D04 (unit game/AEffectManagers.cpp, still original code),
 // which links the list head to itself and loads the shared model.
 class AEntityShadow {
 public:

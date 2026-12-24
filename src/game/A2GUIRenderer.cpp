@@ -32,7 +32,7 @@
 #include "toshi/PBProperties.h"
 #include "toshi/TFile.h"
 #include "game/AVoiceData.h"
-#include "game/Unk7F28E5DC.h"
+#include "game/TLoadingCallback.h"
 #include "game/T2GUIRectangle.h"
 
 // ---- A2GUIRenderer: the GUI renderer ----

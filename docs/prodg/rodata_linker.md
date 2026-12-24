@@ -141,7 +141,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
-  `include/game/AParticleSystemTypes.h` crashed `Unk7F21C30C.cpp` by including
+  `include/game/AParticleSystemTypes.h` crashed `AParticleSystemTypes.cpp` by including
   `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
   same class.
 
@@ -241,7 +241,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - `toshi/TMemory.h` defines the game's global `operator delete` inline (it calls `TFree`). A unit whose destructors free the object (`andi. r0, flag, 1; bl TFree`) must include it: without it the call goes to `__builtin_delete`, which nothing defines (ngcld resolves it to 0; `tools/check_link.py` reports it).
 
 <!-- archive: L1116-L1117 -->
-- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/Unk7F245558.cpp, the locale name table).
+- Include `toshi/TMemory.h` **before** any header whose inline code deletes something. If GCC sees a use of `operator delete` first, it later emits the inline definition as a local out-of-line function `__builtin_delete` at the end of `.text`: the object grows by one function, every later address shifts, and the build fails the `OK` check (game/ALocaleEnumMap.cpp, the locale name table).
 
 ## Addends written into data words
 
@@ -326,7 +326,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Small effect classes with their own `"bad_alloc"` block are their own
   units.** Two `"bad_alloc"` blocks in what looked like one unit's `.rodata`
   (AShieldInvulnerability) means two source files: the impact effect
-  AInvulnerabilityImpact is game/Unk7F1F2734.cpp. Like the other effect units
+  AInvulnerabilityImpact is game/AInvulnerabilityImpact.cpp. Like the other effect units
   (Unk7F1EDF54, Unk7F1F31EC) it has no `<new>`, and its range starts at its
   own string, after the `"bad_alloc"` and padding.
 
@@ -377,10 +377,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `const TFLOAT lbl_X = 2.0f;` at the end of the file gives the original's
   `lfs fN, lbl_X@sda21(r0)` from `.sdata2` (APickupMega). The unit then owns
   that `.sdata2` word in `splits.txt`. The same holds for an integer
-  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/Unk7F24214C.cpp).
+  (`lwz rN, lbl_X@sda21(r0)`: `g_iSaveFileBytes` in game/GCFindFileState.cpp).
   A small `const char` array goes to `.sdata2` with a brace initialiser
   (`{ '7', '8' }`) but to `.rodata` with a string initialiser (`"78"`)
-  (game/Unk7F243160.cpp).
+  (game/GCLoadFileState.cpp).
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
 
@@ -401,7 +401,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   a[] = {"x", "y"};` goes to `.rodata` (after the strings), `const TCHAR
   *a[]` (pointers not const) to `.data`. If the original has the table in
   `.data` and its `.rodata` has only the strings, drop the second `const`
-  (TGUIElement's `ms_csa...NameStr`, game/Unk7F27ADA4.cpp).
+  (TGUIElement's `ms_csa...NameStr`, game/TGUIElement.cpp).
 
 <!-- archive: L1745-L1758 -->
 - **Where a constant array lands in `.rodata`:** a file `static const TFLOAT a[3]` is
@@ -417,7 +417,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
   still writes an unused copy of its initialiser into `.rodata` among the
   function's constants. If the original reads the table through `r13` and
-  has no such copy, it was a file-level `static const` (game/Unk7F1DDAA8.cpp).
+  has no such copy, it was a file-level `static const` (game/AShrinkAimEffect.cpp).
 
 ## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
@@ -433,7 +433,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Constants are pooled per function in order of first use.
 
 <!-- archive: L1841-L1841 -->
-- **A zero word before a unit whose compiled `.rodata` is only 4-aligned:** the original put game/Unk7F1D8D04's `"bad_alloc"` at 0x8009AA50 after 4 zero bytes, but its object (no doubles, no vtable) compiles 4-aligned, so linked it moved to 0x8009AA4C and every later address shifted. Shrink the previous unit's range to its compiled size (game/Unk7F1D8960: end 0x8009AA4C) and put `align:4` on the unit's `.rodata` line: dtk keeps the 4 bytes as a gap object. The same goes for `.sdata`: ACheatManager's singleton is followed by an unused zero word, so its range ends at 0x8019569C and AInputDeviceManager's `.sdata` line has `align:4`.
+- **A zero word before a unit whose compiled `.rodata` is only 4-aligned:** the original put game/AEntityShadow's `"bad_alloc"` at 0x8009AA50 after 4 zero bytes, but its object (no doubles, no vtable) compiles 4-aligned, so linked it moved to 0x8009AA4C and every later address shifted. Shrink the previous unit's range to its compiled size (game/AEffectManagers: end 0x8009AA4C) and put `align:4` on the unit's `.rodata` line: dtk keeps the 4 bytes as a gap object. The same goes for `.sdata`: ACheatManager's singleton is followed by an unused zero word, so its range ends at 0x8019569C and AInputDeviceManager's `.sdata` line has `align:4`.
 - **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
 
 ## Findings from the platform units (APropPlatform)
@@ -614,7 +614,7 @@ look at what is missing, extra, or in another order:
   source order needs `inline` (APlayerEntity, ANTCharEntity). A free
   function used only through its address (a draw callback passed as a
   pointer) works the same way: defined `inline`, it is written after the
-  inline virtuals with its constants after the vtable (game/Unk7F1D41B4's
+  inline virtuals with its constants after the vtable (game/AUpgradeListsPanel's
   `ShakeUpgradeTextCallback`).
 
 <!-- archive: L2722-L2723 -->
@@ -742,7 +742,7 @@ look at what is missing, extra, or in another order:
   the functions around it. When the unit is switched to `Matching` with the
   pointer only declared, the auto `.sdata` split needs the string's label
   and `tools/check_link.py` reports `needs lbl_8009...` that no object
-  defines (game/Unk7F1D08E0's weapon-name width text and `"???"`, which a
+  defines (game/AWeaponUpgradeList's weapon-name width text and `"???"`, which a
   `TSTRIPPED` stand-in held until then). Give the unit the pointers'
   `.sdata` range.
 

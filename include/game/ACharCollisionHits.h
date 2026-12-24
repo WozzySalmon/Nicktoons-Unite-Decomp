@@ -35,7 +35,7 @@ public:
 class ACharCollisionHits {
 public:
     ACharCollisionHits() : m_iCount(0) {}
-    // Inline, but defined after its use in game/Unk7F0B6614.cpp, so that
+    // Inline, but defined after its use in game/AGndMotorComponent.cpp, so that
     // unit has its own copy (0x7F0BAE48) that fn_7F0B8BC0 calls.
     ~ACharCollisionHits();
     void Clear();

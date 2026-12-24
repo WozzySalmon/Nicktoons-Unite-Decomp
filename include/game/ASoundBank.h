@@ -67,7 +67,7 @@ public:
     NameMap m_oNames;           // 0x18
 };
 
-// Defined in this order so that game/Unk7F044684.cpp writes the vtables in
+// Defined in this order so that game/ASoundBankFile.cpp writes the vtables in
 // the original's order (ProDG writes them in reverse definition order).
 
 // Opens a bank's sounds from a stream file.
@@ -100,7 +100,7 @@ public:
 };
 
 // Loads each sound from its own file in a directory (0x34 bytes; the code is
-// in game/Unk7F044684.cpp).
+// in game/ASoundBankFile.cpp).
 class ASoundBankDir : public ASoundBank {
 public:
     virtual ~ASoundBankDir();

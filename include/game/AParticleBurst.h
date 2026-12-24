@@ -2,7 +2,7 @@
 #define GAME_APARTICLEBURST_H
 
 // A small burst effect with a pooled name, a particle count, a delay and a
-// transform (0x54 bytes; its code is in game/Unk7F1E6E18.cpp). Its virtual
+// transform (0x54 bytes; its code is in game/AParticleBurst.cpp). Its virtual
 // destructor is inline, yet the original has one copy of it and the vtable
 // (lbl_8009C0A8) in that unit: #pragma interface, as in T2GlobalAllocator.h.
 #pragma interface

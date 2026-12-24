@@ -19,7 +19,7 @@
 // built from, with the functions that fill them. Split from
 // game/AGoddardSlotSelect.h: the record constructors' L"" is in the .rodata
 // of every unit that includes this, and the slot-select class's "" only in
-// the units that include that (game/Unk7F00E174.cpp has the first only).
+// the units that include that (game/AConceptArtScreen.cpp has the first only).
 
 class PPropertyValue;
 class T2GUITextureSection;
@@ -287,7 +287,7 @@ struct AGUISaveSlotRecord {
 void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 // Copies text a_iText into a_wszOut (a_iSize characters).
 void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("FormatTags__FPUsii");
-// A level's name text and icon material name (game/Unk7F00E674.cpp).
+// A level's name text and icon material name (game/ASaveSlotScreen.cpp).
 TINT GetLevelText(TINT a_iLevel);
 const TCHAR *GetLevelIcon(TINT a_iLevel);
 T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");

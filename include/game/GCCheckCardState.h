@@ -72,7 +72,7 @@ public:
 class GCFinishedState : public GCSaveLoadState {
 public:
     GCFinishedState(TBOOL a_bSucceeded);
-    // Dead-stripped; see game/Unk7F24359C.cpp.
+    // Dead-stripped; see game/GCFinishedState.cpp.
     TSTRIPPED GCFinishedState();
     virtual ~GCFinishedState();
     virtual GCSaveLoadState *RunStep(TFLOAT a_fDeltaTime);

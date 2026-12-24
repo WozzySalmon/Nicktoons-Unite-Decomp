@@ -79,7 +79,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   too). The original's `lis r0, 0xe533; ori r0, r0, 0x3300; ...; or r9, r9, r0`
   (constant loaded early, register `or`) comes from an inline
   `MakeColour(r, g, b, a) { return (r << 24) | (g << 16) | (b << 8) | a; }`
-  called with constants and a variable alpha (`game/Unk7F1D08E0.cpp`). The
+  called with constants and a variable alpha (`game/AWeaponUpgradeList.cpp`). The
   same inline makes a file-scope colour (`TUINT32 g = MakeColour(...)`) a
   dynamic initialiser (`__static_initialization_and_destruction_0`, verified)
   and a function-local `static TUINT32 s = MakeColour(...)` a guarded
@@ -434,7 +434,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Bit-field setters on a `u16`:** `x = (TUINT16)((x & ~(3 << 2)) | (0 << 2))`
   (the GameCube SDK's `CARDSetIconSpeed` macro shape) keeps the 32-bit mask
   `rlwinm rN,rN,0,30,27`; the same update without the cast (`x &= ~0xC`,
-  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/Unk7F243BF8.cpp).
+  `(x | 3) & ~0xC`) gives `andi. rN,rN,0xFFF3` (game/GCSaveFileState.cpp).
 
 - **An unsigned bit-field read through a narrow getter is a shift.** A
   2-bit field at the top of a word (`TUINT32 m_uiRotation : 2`) returned
@@ -606,10 +606,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   free inline function, not a member.** `inline void C::F()` defined there
   after its caller leaves an undefined symbol; `inline void F(C *a_p, ...)`
   defined after its caller is called with `bl` and written with the saved
-  inlines (game/Unk7F0777E4.cpp, 0x7F078B88).
+  inlines (game/ACharCollision.cpp, 0x7F078B88).
 - **Saved inlines out of place show where the source put the classes.** They
   are written last, in the order the bodies were read. The original of
-  game/Unk7F0777E4.cpp ends with callback class 1 (destructor, slots 6, 5,
+  game/ACharCollision.cpp ends with callback class 1 (destructor, slots 6, 5,
   1), class 2, a free inline, class 3: so all their virtuals were defined in
   the class bodies, in that order, and class 3 stood after the free inline.
   Tell-tale in `tools/fnorder.py`: destructors in the middle of the order.
@@ -703,7 +703,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   helper that only one file needs into that file.
 
 <!-- archive: L1833-L1833 -->
-- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/Unk7F21BEE4.cpp, `SetIndex(i++, v++)`).
+- **A post-increment argument of an inline function gives `mr rT, rV; clrlwi rT, rT, 16`:** the old value is copied before the parameter's conversion, and CSE doesn't merge it with another conversion of the same variable. Passing `v` twice without the increment gives one `clrlwi` and a `mr` of its result instead (game/AParticleQuadBatch.cpp, `SetIndex(i++, v++)`).
 
 <!-- archive: L1837-L1837 -->
 - **Out-of-line-looking functions mixed in with template instances at the end of a unit** were template instances themselves (written in the order first needed) or `inline` functions defined after their callers (written last, as called local copies). game/ATextureLibraryManager.cpp has both.

@@ -26,7 +26,7 @@ game/ALoadTimeProfiler.cpp:
 	.bss        start:0x800E86A0 end:0x800E86D0
 	.sdata      start:0x80195628 end:0x8019562C align:4
 
-game/Unk7F00668C.cpp:
+game/AMemoryPools.cpp:
 	.vmtext     start:0x7F00668C end:0x7F00694C
 	.ctors      start:0x7F31492C end:0x7F314930
 	.rodata     start:0x80042F34 end:0x80042FA0
@@ -41,7 +41,7 @@ game/ARandom.cpp:
 	.bss        start:0x800E86F4 end:0x800E8724
 	.sdata      start:0x80195630 end:0x80195634
 
-game/Unk7F006B28.cpp:
+game/ATRBLoad.cpp:
 	.vmtext     start:0x7F006B28 end:0x7F006C0C
 	.rodata     start:0x80043074 end:0x80043088
 
@@ -95,23 +95,23 @@ game/ALoadingScreenState.cpp:
 	.rodata     start:0x800439C8 end:0x80043D10
 	.bss        start:0x800E8814 end:0x800E8844
 
-game/Unk7F009F24.cpp:
+game/AOptionsScreen.cpp:
 	.vmtext     start:0x7F009F24 end:0x7F00A4E0
 	.rodata     start:0x80043D10 end:0x80043E10
 
-game/Unk7F00A4E0.cpp:
+game/ACreditsScreen.cpp:
 	.vmtext     start:0x7F00A4E0 end:0x7F00A9AC
 	.rodata     start:0x80043E10 end:0x800442C8
 
-game/Unk7F00A9AC.cpp:
+game/AUnlocksScreen.cpp:
 	.vmtext     start:0x7F00A9AC end:0x7F00ACE8
 	.rodata     start:0x800442C8 end:0x800443A0
 
-game/Unk7F00ACE8.cpp:
+game/AExtrasScreen.cpp:
 	.vmtext     start:0x7F00ACE8 end:0x7F00AFB8
 	.rodata     start:0x800443A0 end:0x80044470
 
-game/Unk7F00AFB8.cpp:
+game/ALoadGameScreen.cpp:
 	.vmtext     start:0x7F00AFB8 end:0x7F00B204
 	.rodata     start:0x80044470 end:0x80044538
 
@@ -119,56 +119,56 @@ game/Unk7F00B204.cpp:
 	.vmtext     start:0x7F00B204 end:0x7F00B270
 	.rodata     start:0x80044538 end:0x800445B8
 
-game/Unk7F00B270.cpp:
+game/AMainMenuScreen.cpp:
 	.vmtext     start:0x7F00B270 end:0x7F00B874
 	.rodata     start:0x800445B8 end:0x800446A0
 
-game/Unk7F00B874.cpp:
+game/AMainMenuStartScreen.cpp:
 	.vmtext     start:0x7F00B874 end:0x7F00BD3C
 	.rodata     start:0x800446A0 end:0x800448A0
 
-game/Unk7F00BD3C.cpp:
+game/AMainMenuDialogState.cpp:
 	.vmtext     start:0x7F00BD3C end:0x7F00C614
 	.rodata     start:0x800448A0 end:0x80044A28
 
-game/Unk7F00C614.cpp:
+game/ALevelSelectScreen.cpp:
 	.vmtext     start:0x7F00C614 end:0x7F00D43C
 	.rodata     start:0x80044A28 end:0x80044B18
 
-game/Unk7F00D43C.cpp:
+game/ASaveLoadScreen.cpp:
 	.vmtext     start:0x7F00D43C end:0x7F00DD40
 	.rodata     start:0x80044B18 end:0x80044D18
 
-game/Unk7F00DD40.cpp:
+game/AUnlockOptionScreen.cpp:
 	.vmtext     start:0x7F00DD40 end:0x7F00E174
 	.rodata     start:0x80044D18 end:0x80044E08
 
-game/Unk7F00E174.cpp:
+game/AConceptArtScreen.cpp:
 	.vmtext     start:0x7F00E174 end:0x7F00E458
 	.rodata     start:0x80044E08 end:0x80044E98
 
-game/Unk7F00E458.cpp:
+game/AGalleryScreen.cpp:
 	.vmtext     start:0x7F00E458 end:0x7F00E674
 	.rodata     start:0x80044E98 end:0x80044F68
 
-game/Unk7F00E674.cpp:
+game/ASaveSlotScreen.cpp:
 	.vmtext     start:0x7F00E674 end:0x7F00F128
 	.rodata     start:0x80044F68 end:0x80045198
 
-game/Unk7F00F128.cpp:
+game/AMoviesScreen.cpp:
 	.vmtext     start:0x7F00F128 end:0x7F00F598
 	.rodata     start:0x80045198 end:0x800452D0
 	.data       start:0x800B6F84 end:0x800B6F98
 
-game/Unk7F00F598.cpp:
+game/AFrontEndSaveCheck.cpp:
 	.vmtext     start:0x7F00F598 end:0x7F00F70C
 	.rodata     start:0x800452D0 end:0x80045410
 
-game/Unk7F00F70C.cpp:
+game/ASavePrompt.cpp:
 	.vmtext     start:0x7F00F70C end:0x7F00F7F0
 	.rodata     start:0x80045410 end:0x80045550
 
-game/Unk7F00F7F0.cpp:
+game/ASaveGameScreen.cpp:
 	.vmtext     start:0x7F00F7F0 end:0x7F00FBB4
 	.rodata     start:0x80045550 end:0x80045618
 
@@ -190,7 +190,7 @@ game/AGameState.cpp:
 	.bss        start:0x800E8874 end:0x800E88A4
 	.sbss       start:0x80196B50 end:0x80196B58 align:4
 
-game/Unk7F0115C4.cpp:
+game/AGameStateController.cpp:
 	.vmtext     start:0x7F0115C4 end:0x7F0123BC
 	.ctors      start:0x7F314954 end:0x7F314958
 	.dtors      start:0x7F315250 end:0x7F315254
@@ -208,11 +208,11 @@ game/ANTGameState.cpp:
 	.rodata     start:0x800459A0 end:0x80045AA8
 	.bss        start:0x800E88A4 end:0x800E88D4
 
-game/Unk7F012F1C.cpp:
+game/AInputHelpers.cpp:
 	.vmtext     start:0x7F012F1C end:0x7F013380
 	.rodata     start:0x80045AA8 end:0x80045AB8
 
-game/Unk7F013380.cpp:
+game/ALoadingIcon.cpp:
 	.vmtext     start:0x7F013380 end:0x7F0136F8
 	.rodata     start:0x80045AB8 end:0x80045B80
 
@@ -238,7 +238,7 @@ game/ADialogHudElement.cpp:
 	.rodata     start:0x80046008 end:0x80046098
 	.bss        start:0x800E8904 end:0x800E8934
 
-game/Unk7F015224.cpp:
+game/AHudDataFile.cpp:
 	.vmtext     start:0x7F015224 end:0x7F0152E8
 	.rodata     start:0x80046098 end:0x800460C0
 	.sdata      start:0x80195658 end:0x80195660 align:4
@@ -250,7 +250,7 @@ game/AHudElement.cpp:
 	.rodata     start:0x800460C0 end:0x80046148
 	.bss        start:0x800E8934 end:0x800E8964
 
-game/Unk7F0154C0.cpp:
+game/AHudElementManager.cpp:
 	.vmtext     start:0x7F0154C0 end:0x7F015928
 	.rodata     start:0x80046148 end:0x80046170
 	.sdata      start:0x80195660 end:0x80195664
@@ -392,12 +392,12 @@ game/AAnimatableObject.cpp:
 	.rodata     start:0x800477A8 end:0x80047858
 	.bss        start:0x800E8AE0 end:0x800E8B10
 
-game/Unk7F02132C.cpp:
+game/AAnimatableObjectManager.cpp:
 	.vmtext     start:0x7F02132C end:0x7F021D50
 	.rodata     start:0x80047858 end:0x8004792C
 	.sdata      start:0x8019567C end:0x80195688
 
-game/Unk7F021D50.cpp:
+game/AAnimatableObjectType.cpp:
 	.vmtext     start:0x7F021D50 end:0x7F022AB0
 	.rodata     start:0x8004792C end:0x800479C8
 	.sdata      start:0x80195688 end:0x80195690
@@ -409,7 +409,7 @@ game/AAnimationBreakpoint.cpp:
 	.rodata     start:0x800479C8 end:0x80047A58
 	.bss        start:0x800E8B10 end:0x800E8B40
 
-game/Unk7F022DFC.cpp:
+game/AAnimationRequest.cpp:
 	.vmtext     start:0x7F022DFC end:0x7F022F6C
 	.rodata     start:0x80047A58 end:0x80047A68
 
@@ -426,7 +426,7 @@ game/ANamedAnimationSet.cpp:
 	.rodata     start:0x80047AF8 end:0x80047B48
 	.bss        start:0x800E8B54 end:0x800E8B84
 
-game/Unk7F024610.cpp:
+game/AToshiAnimationInterface.cpp:
 	.vmtext     start:0x7F024610 end:0x7F025A88
 	.ctors      start:0x7F314998 end:0x7F31499C
 	.dtors      start:0x7F31528C end:0x7F315290
@@ -505,13 +505,13 @@ game/AJoinManager.cpp:
 	.vmtext     start:0x7F02E34C end:0x7F02F338
 	.rodata     start:0x80048778 end:0x800487A0
 
-game/Unk7F02E34C.cpp:
+game/AVibrationManager.cpp:
 	.vmtext     start:0x7F02F338 end:0x7F02FE88
 	.rodata     start:0x800487A0 end:0x800487F8
 	.data       start:0x800B6F98 end:0x800B7098
 	.sdata      start:0x801956BC end:0x801956C0
 
-game/Unk7F02FE88.cpp:
+game/AFonts.cpp:
 	.vmtext     start:0x7F02FE88 end:0x7F02FF58
 	.rodata     start:0x80048808 end:0x80048860
 	.sdata      start:0x801956C0 end:0x801956D4
@@ -631,18 +631,18 @@ game/ASoundManager.cpp:
 	.bss        start:0x800E8EE0 end:0x800E8F10
 	.sdata      start:0x80195730 end:0x80195798
 
-game/Unk7F042AD0.cpp:
+game/ASoundBank.cpp:
 	.vmtext     start:0x7F042AD0 end:0x7F044684
 	.ctors      start:0x7F3149E0 end:0x7F3149E4
 	.dtors      start:0x7F3152D4 end:0x7F3152D8
 	.rodata     start:0x8004A230 end:0x8004A330
 	.bss        start:0x800E8F30 end:0x800E8F54
 
-game/Unk7F044684.cpp:
+game/ASoundBankFile.cpp:
 	.vmtext     start:0x7F044684 end:0x7F045B60
 	.rodata     start:0x8004A330 end:0x8004A460
 
-game/Unk7F045B60.cpp:
+game/APooledStrings.cpp:
 	.vmtext     start:0x7F045B60 end:0x7F045BDC
 	.ctors      start:0x7F3149E4 end:0x7F3149E8
 	.rodata     start:0x8004A460 end:0x8004C160
@@ -761,7 +761,7 @@ game/AFXShader.cpp:
 	.rodata     start:0x8004DF70 end:0x8004E1A8
 	.bss        start:0x800EF770 end:0x800EF800
 
-game/Unk7F04F9F8.cpp:
+game/AFXShaderHAL.cpp:
 	.vmtext     start:0x7F04F9F8 end:0x7F0511F0
 	.ctors      start:0x7F314A24 end:0x7F314A28
 	.dtors      start:0x7F315314 end:0x7F315318
@@ -803,7 +803,7 @@ game/AModelLighting.cpp:
 	.rodata     start:0x8004EA78 end:0x8004EB18
 	.sdata      start:0x80195844 end:0x8019584C
 
-game/Unk7F054400.cpp:
+game/ASkinRender.cpp:
 	.vmtext     start:0x7F054400 end:0x7F0550E4
 	.rodata     start:0x8004EB18 end:0x8004EBA8
 
@@ -854,35 +854,35 @@ game/AModelLoader.cpp:
 	.sdata      start:0x80195888 end:0x801958A0
 	.sbss       start:0x80197338 end:0x80197354
 
-game/Unk7F05EF50.cpp:
+game/AModelManager.cpp:
 	.vmtext     start:0x7F05EF50 end:0x7F0603E0
 	.rodata     start:0x8004F588 end:0x8004F5D4
 
-game/Unk7F060420.cpp:
+game/AModelLoaderTRB.cpp:
 	.vmtext     start:0x7F0603E0 end:0x7F060754
 	.rodata     start:0x8004F5D4 end:0x8004F65C
 
-game/Unk7F060754.cpp:
+game/AModelLoaderFX.cpp:
 	.vmtext     start:0x7F060754 end:0x7F06095C
 	.rodata     start:0x8004F65C end:0x8004F6E0
 
-game/Unk7F06095C.cpp:
+game/AModelLoaderSkin.cpp:
 	.vmtext     start:0x7F06095C end:0x7F060AB4
 	.rodata     start:0x8004F6E0 end:0x8004F764
 
-game/Unk7F060AB4.cpp:
+game/AModelLoaderWorld.cpp:
 	.vmtext     start:0x7F060AB4 end:0x7F060BF0
 	.rodata     start:0x8004F764 end:0x8004F7E4
 
-game/Unk7F060BF0.cpp:
+game/AMaterialLibraryManagerList.cpp:
 	.vmtext     start:0x7F060BF0 end:0x7F060D94
 	.rodata     start:0x8004F7E4 end:0x8004F7F0
 
-game/Unk7F060D94.cpp:
+game/AMaterialLibrary.cpp:
 	.vmtext     start:0x7F060D94 end:0x7F06139C
 	.rodata     start:0x8004F7F0 end:0x8004F840
 
-game/Unk7F06139C.cpp:
+game/ALoadingScreenViewport.cpp:
 	.vmtext     start:0x7F06139C end:0x7F062284
 	.rodata     start:0x8004F840 end:0x8004F920
 	.sbss       start:0x80197354 end:0x80197358
@@ -891,28 +891,28 @@ game/Unk7F062310.cpp:
 	.vmtext     start:0x7F062284 end:0x7F062634
 	.rodata     start:0x8004F920 end:0x8004FA30
 
-game/Unk7F062634.cpp:
+game/ACollisionHitPool.cpp:
 	.vmtext     start:0x7F062634 end:0x7F062D44
 	.ctors      start:0x7F314A3C end:0x7F314A40
 	.rodata     start:0x8004FA30 end:0x8004FAE0
 	.bss        start:0x80125800 end:0x80126804
 
-game/Unk7F062D44.cpp:
+game/ACollisionManager2.cpp:
 	.vmtext     start:0x7F062D44 end:0x7F064A8C
 	.rodata     start:0x8004FAE0 end:0x8004FB98
 
-game/Unk7F064A8C.cpp:
+game/ACollisionModel.cpp:
 	.vmtext     start:0x7F064A8C end:0x7F067CF8
 	.ctors      start:0x7F314A40 end:0x7F314A44
 	.dtors      start:0x7F315328 end:0x7F31532C
 	.rodata     start:0x8004FB98 end:0x8004FD60
 	.bss        start:0x80126804 end:0x80126888
 
-game/Unk7F067CF8.cpp:
+game/ACollisionModelInstance.cpp:
 	.vmtext     start:0x7F067CF8 end:0x7F068444
 	.rodata     start:0x8004FD60 end:0x8004FDF0
 
-game/Unk7F068444.cpp:
+game/ACollisionObject.cpp:
 	.vmtext     start:0x7F068444 end:0x7F069444
 	.rodata     start:0x8004FDF0 end:0x8004FE90
 
@@ -920,19 +920,19 @@ game/Unk7F069444.cpp:
 	.vmtext     start:0x7F069444 end:0x7F069724
 	.rodata     start:0x8004FE90 end:0x8004FEA0
 
-game/Unk7F069724.cpp:
+game/ATeamFunctor.cpp:
 	.vmtext     start:0x7F069724 end:0x7F069938
 	.rodata     start:0x8004FEA0 end:0x8004FF40
 
-game/Unk7F069938.cpp:
+game/ACollisionFunctor.cpp:
 	.vmtext     start:0x7F069938 end:0x7F0699C0
 	.rodata     start:0x8004FF40 end:0x8004FFA8
 
-game/Unk7F0699C0.cpp:
+game/AEntityParams.cpp:
 	.vmtext     start:0x7F0699C0 end:0x7F06A114
 	.rodata     start:0x8004FFA8 end:0x8004FFB8
 
-game/Unk7F06A114.cpp:
+game/ALevelWorld.cpp:
 	.vmtext     start:0x7F06A114 end:0x7F06D3C0
 	.ctors      start:0x7F314A44 end:0x7F314A48
 	.dtors      start:0x7F31532C end:0x7F315330
@@ -967,7 +967,7 @@ game/ACameraCollisionEdge.cpp:
 	.rodata     start:0x80052AE0 end:0x80052BA8
 	.bss        start:0x801269E0 end:0x80126A10
 
-game/Unk7F06FAC0.cpp:
+game/ACameraController.cpp:
 	.vmtext     start:0x7F06FAC0 end:0x7F07496C
 	.ctors      start:0x7F314A54 end:0x7F314A58
 	.dtors      start:0x7F31533C end:0x7F315340
@@ -984,7 +984,7 @@ game/Unk7F074A30.cpp:
 	.vmtext     start:0x7F074A30 end:0x7F074A90
 	.rodata     start:0x80053080 end:0x80053928
 
-game/Unk7F074A90.cpp:
+game/AEntityComponentList.cpp:
 	.vmtext     start:0x7F074A90 end:0x7F074BFC
 	.rodata     start:0x80053928 end:0x80053938
 
@@ -1013,11 +1013,11 @@ game/AFriendEntity.cpp:
 	.rodata     start:0x80053D60 end:0x800542A0
 	.bss        start:0x80126B14 end:0x80126B44
 
-game/Unk7F0768D4.cpp:
+game/AAttackTables.cpp:
 	.vmtext     start:0x7F0768D4 end:0x7F0777E4
 	.rodata     start:0x800542A0 end:0x800542B0
 
-game/Unk7F0777E4.cpp:
+game/ACharCollision.cpp:
 	.vmtext     start:0x7F0777E4 end:0x7F078DBC
 	.rodata     start:0x800542B0 end:0x80054428
 
@@ -1059,66 +1059,66 @@ game/ANTWorldEntityStaticMesh.cpp:
 	.rodata     start:0x80055478 end:0x80055728
 	.bss        start:0x80126CC8 end:0x80126CF8
 
-game/Unk7F0873E0.cpp:
+game/ACharacterVoice.cpp:
 	.vmtext     start:0x7F0873E0 end:0x7F087768
 	.rodata     start:0x80055728 end:0x80055780
 
-game/Unk7F087768.cpp:
+game/AModelMarker.cpp:
 	.vmtext     start:0x7F087768 end:0x7F087F70
 	.rodata     start:0x80055780 end:0x80055858
 
-game/Unk7F087F70.cpp:
+game/ACleftMarkers.cpp:
 	.vmtext     start:0x7F087F70 end:0x7F0882E4
 	.ctors      start:0x7F314A78 end:0x7F314A7C
 	.dtors      start:0x7F315360 end:0x7F315364
 	.rodata     start:0x80055858 end:0x80055920
 	.bss        start:0x80126CF8 end:0x80126D04
 
-game/Unk7F0882E4.cpp:
+game/ATargetMarker.cpp:
 	.vmtext     start:0x7F0882E4 end:0x7F08861C
 	.ctors      start:0x7F314A7C end:0x7F314A80
 	.dtors      start:0x7F315364 end:0x7F315368
 	.rodata     start:0x80055920 end:0x80055A50
 	.bss        start:0x80126D04 end:0x80126D34
 
-game/Unk7F08861C.cpp:
+game/ATargetMarkers.cpp:
 	.vmtext     start:0x7F08861C end:0x7F0895D8
 	.rodata     start:0x80055A50 end:0x80055B28
 
-game/Unk7F0895D8.cpp:
+game/AInteractionMarkers.cpp:
 	.vmtext     start:0x7F0895D8 end:0x7F0899C0
 	.ctors      start:0x7F314A80 end:0x7F314A84
 	.dtors      start:0x7F315368 end:0x7F31536C
 	.rodata     start:0x80055B28 end:0x80055BF0
 	.bss        start:0x80126D34 end:0x80126D40
 
-game/Unk7F0899C0.cpp:
+game/APossessMarkers.cpp:
 	.vmtext     start:0x7F0899C0 end:0x7F089CDC
 	.rodata     start:0x80055BF0 end:0x80055CA8
 
-game/Unk7F089CDC.cpp:
+game/AShrinkMarker.cpp:
 	.vmtext     start:0x7F089CDC end:0x7F08A78C
 	.ctors      start:0x7F314A84 end:0x7F314A88
 	.dtors      start:0x7F31536C end:0x7F315370
 	.rodata     start:0x80055CA8 end:0x80055DD8
 	.bss        start:0x80126D40 end:0x80126D4C
 
-game/Unk7F08A78C.cpp:
+game/AShrinkMarkers.cpp:
 	.vmtext     start:0x7F08A78C end:0x7F08AB2C
 	.rodata     start:0x80055DD8 end:0x80055E88
 
-game/Unk7F08AB2C.cpp:
+game/ASnapToMarkers.cpp:
 	.vmtext     start:0x7F08AB2C end:0x7F08ADB0
 	.ctors      start:0x7F314A88 end:0x7F314A8C
 	.dtors      start:0x7F315370 end:0x7F315374
 	.rodata     start:0x80055E88 end:0x80055F48
 	.bss        start:0x80126D4C end:0x80126D58
 
-game/Unk7F08ADB0.cpp:
+game/AParticleMarker.cpp:
 	.vmtext     start:0x7F08ADB0 end:0x7F08B260
 	.rodata     start:0x80055F48 end:0x80056020
 
-game/Unk7F08B260.cpp:
+game/AWaterMarkers.cpp:
 	.vmtext     start:0x7F08B260 end:0x7F08B5CC
 	.ctors      start:0x7F314A8C end:0x7F314A90
 	.dtors      start:0x7F315374 end:0x7F315378
@@ -1167,7 +1167,7 @@ game/APlayerEntity.cpp:
 	.sdata      start:0x801959FC end:0x80195A40
 	.sbss       start:0x80197398 end:0x8019739C
 
-game/Unk7F0A8010.cpp:
+game/AFollowPositions.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4
 	.ctors      start:0x7F314AA4 end:0x7F314AA8
 	.rodata     start:0x800592E0 end:0x80059370
@@ -1293,7 +1293,7 @@ game/AActorComponent.cpp:
 	.rodata     start:0x8005BAE0 end:0x8005BB90
 	.bss        start:0x80127AFC end:0x80127B2C
 
-game/Unk7F0B6614.cpp:
+game/AGndMotorComponent.cpp:
 	.vmtext     start:0x7F0B6614 end:0x7F0BB024
 	.ctors      start:0x7F314AE8 end:0x7F314AEC
 	.dtors      start:0x7F3153CC end:0x7F3153D0
@@ -1361,11 +1361,11 @@ game/AEnemyBoss.cpp:
 	.rodata     start:0x8005D250 end:0x8005D8B0
 	.bss        start:0x80127CF4 end:0x80127D24
 
-game/Unk7F0C3DA8.cpp:
+game/AEnemyManager.cpp:
 	.vmtext     start:0x7F0C3DA8 end:0x7F0C4D80
 	.rodata     start:0x8005D8B0 end:0x8005D948
 
-game/Unk7F0C4D80.cpp:
+game/AHitAnimations.cpp:
 	.vmtext     start:0x7F0C4D80 end:0x7F0C5534
 	.ctors      start:0x7F314B0C end:0x7F314B10
 	.dtors      start:0x7F3153F0 end:0x7F3153F4
@@ -1883,7 +1883,7 @@ game/ACalamitousTurret.cpp:
 	.rodata     start:0x80072640 end:0x80072978
 	.bss        start:0x80129EE8 end:0x80129F18
 
-game/Unk7F11C6BC.cpp:
+game/AAbilityPod.cpp:
 	.vmtext     start:0x7F11C6BC end:0x7F1216B8
 	.ctors      start:0x7F314C2C end:0x7F314C30
 	.dtors      start:0x7F315510 end:0x7F315514
@@ -1950,7 +1950,7 @@ game/APropCrockerValve.cpp:
 	.rodata     start:0x80074E98 end:0x80075290
 	.bss        start:0x8012A264 end:0x8012A2A0
 
-game/Unk7F129738.cpp:
+game/ADoodleLure.cpp:
 	.vmtext     start:0x7F129738 end:0x7F12AB84
 	.rodata     start:0x80075290 end:0x80075340
 
@@ -2038,7 +2038,7 @@ game/APropSectionRespawnPoint.cpp:
 	.rodata     start:0x800779F8 end:0x80077D10
 	.bss        start:0x8012A48C end:0x8012A4BC
 
-game/Unk7F135708.cpp:
+game/APropShieldGenerator.cpp:
 	.vmtext     start:0x7F135708 end:0x7F1375A0
 	.ctors      start:0x7F314C7C end:0x7F314C80
 	.dtors      start:0x7F315560 end:0x7F315564
@@ -2125,7 +2125,7 @@ game/AWorldPropStatic.cpp:
 	.rodata     start:0x8007A498 end:0x8007A7B0
 	.bss        start:0x8012A6F0 end:0x8012A720
 
-game/Unk7F13ED24.cpp:
+game/ATriggerUtil.cpp:
 	.vmtext     start:0x7F13ED24 end:0x7F13F35C
 	.ctors      start:0x7F314CAC end:0x7F314CB0
 	.dtors      start:0x7F315590 end:0x7F315594
@@ -2174,7 +2174,7 @@ game/APropDoorTriggerOnce.cpp:
 	.rodata     start:0x8007B9A0 end:0x8007BCF8
 	.bss        start:0x8012A810 end:0x8012A840
 
-game/Unk7F14152C.cpp:
+game/AElectricBeam.cpp:
 	.vmtext     start:0x7F14152C end:0x7F141A64
 	.rodata     start:0x8007BCF8 end:0x8007BD78
 	.data       start:0x800B819C end:0x800B81A8
@@ -2271,7 +2271,7 @@ game/APickupPower.cpp:
 	.rodata     start:0x8007E780 end:0x8007EB00
 	.bss        start:0x8012AAA0 end:0x8012AAD0
 
-game/Unk7F14746C.cpp:
+game/ABoneGlow.cpp:
 	.vmtext     start:0x7F14746C end:0x7F14777C
 	.rodata     start:0x8007EB00 end:0x8007EBA0
 
@@ -2297,7 +2297,7 @@ game/APickupSphere.cpp:
 	.rodata     start:0x8007F2E8 end:0x8007F678
 	.bss        start:0x8012AB30 end:0x8012AB60
 
-game/Unk7F14934C.cpp:
+game/AUnlimitedPowerEffect.cpp:
 	.vmtext     start:0x7F14934C end:0x7F149AF8
 	.rodata     start:0x8007F678 end:0x8007F720
 
@@ -2388,7 +2388,7 @@ game/APropMiniGameTrigger.cpp:
 	.rodata     start:0x80081D18 end:0x80082050
 	.bss        start:0x8012AD50 end:0x8012AD80
 
-game/Unk7F1522BC.cpp:
+game/APropTravelator.cpp:
 	.vmtext     start:0x7F1522BC end:0x7F153978
 	.ctors      start:0x7F314D34 end:0x7F314D38
 	.dtors      start:0x7F315618 end:0x7F31561C
@@ -2586,7 +2586,7 @@ game/APropBreakable.cpp:
 	.rodata     start:0x80087888 end:0x80087CD8
 	.bss        start:0x8012B2D0 end:0x8012B300
 
-game/Unk7F1617F0.cpp:
+game/APropInteractable.cpp:
 	.vmtext     start:0x7F1617F0 end:0x7F1684F4
 	.ctors      start:0x7F314DA4 end:0x7F314DA8
 	.dtors      start:0x7F315688 end:0x7F31568C
@@ -2629,12 +2629,12 @@ game/AProjectile.cpp:
 	.rodata     start:0x80089E98 end:0x80089F28
 	.bss        start:0x8012B460 end:0x8012B490
 
-game/Unk7F16C7F8.cpp:
+game/AProjectileManager.cpp:
 	.vmtext     start:0x7F16C7F8 end:0x7F16D8D4
 	.rodata     start:0x80089F28 end:0x80089FA8
 	.sdata      start:0x80195C20 end:0x80195C28
 
-game/Unk7F16D8D4.cpp:
+game/AAxisFrame.cpp:
 	.vmtext     start:0x7F16D8D4 end:0x7F16E12C
 	.ctors      start:0x7F314DBC end:0x7F314DC0
 	.rodata     start:0x80089FA8 end:0x80089FD8
@@ -3274,18 +3274,18 @@ game/AWaypointEntity.cpp:
 	.rodata     start:0x80095FD8 end:0x800962A0
 	.bss        start:0x8012C998 end:0x8012C9C8
 
-game/Unk7F1ABBCC.cpp:
+game/ALevelPieceManager.cpp:
 	.vmtext     start:0x7F1ABBCC end:0x7F1ACA78
 	.ctors      start:0x7F314F1C end:0x7F314F20
 	.dtors      start:0x7F3157FC end:0x7F315800
 	.rodata     start:0x800962A0 end:0x8009632C
 	.sbss       start:0x80197468 end:0x80197470
 
-game/Unk7F1ACA78.cpp:
+game/AAIJumpTrajectory.cpp:
 	.vmtext     start:0x7F1ACA78 end:0x7F1AD0C0
 	.rodata     start:0x80096338 end:0x800963C8
 
-game/Unk7F1AD0C0.cpp:
+game/AIMoveGoal_t.cpp:
 	.vmtext     start:0x7F1AD0C0 end:0x7F1AD1B8
 	.ctors      start:0x7F314F20 end:0x7F314F24
 	.rodata     start:0x800963C8 end:0x800963E0
@@ -3440,23 +3440,23 @@ game/AFlyThroughState.cpp:
 	.rodata     start:0x80098740 end:0x800988A8
 	.bss        start:0x8012CE94 end:0x8012CEC4
 
-game/Unk7F1C84DC.cpp:
+game/AInGameTwoEntryScreen.cpp:
 	.vmtext     start:0x7F1C84DC end:0x7F1C86F0
 	.rodata     start:0x800988A8 end:0x80098980
 
-game/Unk7F1C86F0.cpp:
+game/ADropOutScreen.cpp:
 	.vmtext     start:0x7F1C86F0 end:0x7F1C8B04
 	.rodata     start:0x80098980 end:0x80098A58
 
-game/Unk7F1C8B04.cpp:
+game/AControllerMessageScreen.cpp:
 	.vmtext     start:0x7F1C8B04 end:0x7F1C9628
 	.rodata     start:0x80098A58 end:0x80098B30
 
-game/Unk7F1C9628.cpp:
+game/AControllerLostScreen.cpp:
 	.vmtext     start:0x7F1C9628 end:0x7F1C976C
 	.rodata     start:0x80098B30 end:0x80098BB8
 
-game/Unk7F1C976C.cpp:
+game/AInGameQuitScreen.cpp:
 	.vmtext     start:0x7F1C976C end:0x7F1C9F80
 	.rodata     start:0x80098BB8 end:0x80098CB0
 
@@ -3509,18 +3509,18 @@ game/AUpgradeSavePanel.cpp:
 	.vmtext     start:0x7F1D0750 end:0x7F1D08E0
 	.rodata     start:0x80099968 end:0x800999F8
 
-game/Unk7F1D08E0.cpp:
+game/AWeaponUpgradeList.cpp:
 	.vmtext     start:0x7F1D08E0 end:0x7F1D3A94
 	.ctors      start:0x7F314F5C end:0x7F314F60
 	.rodata     start:0x800999F8 end:0x80099C88
 	.sdata      start:0x80195D20 end:0x80195D28
 	.sbss       start:0x80197498 end:0x801974CC
 
-game/Unk7F1D3A94.cpp:
+game/AUpgradeLists.cpp:
 	.vmtext     start:0x7F1D3A94 end:0x7F1D41B4
 	.rodata     start:0x80099C88 end:0x80099EB8
 
-game/Unk7F1D41B4.cpp:
+game/AUpgradeListsPanel.cpp:
 	.vmtext     start:0x7F1D41B4 end:0x7F1D517C
 	.ctors      start:0x7F314F60 end:0x7F314F64
 	.rodata     start:0x80099EB8 end:0x8009A0A8
@@ -3563,41 +3563,41 @@ game/AGoddardSlotSelect.cpp:
 	.rodata     start:0x8009A880 end:0x8009AA40
 	.bss        start:0x8012CFA0 end:0x8012CFD0
 
-game/Unk7F1D8960.cpp:
+game/AEffectManagers.cpp:
 	.vmtext     start:0x7F1D8960 end:0x7F1D8D04
 	.rodata     start:0x8009AA40 end:0x8009AA4C
 
-game/Unk7F1D8D04.cpp:
+game/AEntityShadow.cpp:
 	.vmtext     start:0x7F1D8D04 end:0x7F1D9410
 	.ctors      start:0x7F314F74 end:0x7F314F78
 	.rodata     start:0x8009AA50 end:0x8009AAF0 align:4
 	.sbss       start:0x801974CC end:0x801974D0
 
-game/Unk7F1D9410.cpp:
+game/AShadowManager.cpp:
 	.vmtext     start:0x7F1D9410 end:0x7F1D9754
 	.rodata     start:0x8009AAF0 end:0x8009AB30
 
 game/Unk8009AB30.cpp:
 	.rodata     start:0x8009AB30 end:0x8009ABE8
 
-game/Unk7F1D9754.cpp:
+game/AGlowManager.cpp:
 	.vmtext     start:0x7F1D9754 end:0x7F1D9EBC
 	.rodata     start:0x8009ABE8 end:0x8009AC90
 
-game/Unk7F1D9EBC.cpp:
+game/APhaseGlow.cpp:
 	.vmtext     start:0x7F1D9EBC end:0x7F1DA5E4
 	.rodata     start:0x8009AC90 end:0x8009ADA8
 
-game/Unk7F1DA5E4.cpp:
+game/ARingEffect.cpp:
 	.vmtext     start:0x7F1DA5E4 end:0x7F1DAB10
 	.rodata     start:0x8009ADA8 end:0x8009AE68
 	.sbss       start:0x801974D0 end:0x801974D8
 
-game/Unk7F1DAB10.cpp:
+game/ATwinEffect.cpp:
 	.vmtext     start:0x7F1DAB10 end:0x7F1DB0E0
 	.rodata     start:0x8009AE68 end:0x8009AF30
 
-game/Unk7F1DB0E0.cpp:
+game/APulsingTwinEffect.cpp:
 	.vmtext     start:0x7F1DB0E0 end:0x7F1DB2C4
 	.rodata     start:0x8009AF30 end:0x8009AFE0
 
@@ -3605,65 +3605,65 @@ game/Unk7F1DB2C4.cpp:
 	.vmtext     start:0x7F1DB2C4 end:0x7F1DB3D8
 	.rodata     start:0x8009AFE0 end:0x8009B090
 
-game/Unk7F1DB3D8.cpp:
+game/AWalkerGrabBeam.cpp:
 	.vmtext     start:0x7F1DB3D8 end:0x7F1DC898
 	.rodata     start:0x8009B090 end:0x8009B178
 	.sdata2     start:0x80198260 end:0x80198268
 
-game/Unk7F1DC898.cpp:
+game/ABeamEffect.cpp:
 	.vmtext     start:0x7F1DC898 end:0x7F1DDAA8
 	.rodata     start:0x8009B178 end:0x8009B268
 	.sdata2     start:0x80198278 end:0x80198280
 
-game/Unk7F1DDAA8.cpp:
+game/AShrinkAimEffect.cpp:
 	.vmtext     start:0x7F1DDAA8 end:0x7F1DE9D0
 	.rodata     start:0x8009B268 end:0x8009B328
 	.sdata2     start:0x80198290 end:0x80198298
 
-game/Unk7F1DE9D0.cpp:
+game/ALineEffect.cpp:
 	.vmtext     start:0x7F1DE9D0 end:0x7F1DF694
 	.rodata     start:0x8009B328 end:0x8009B3E0
 	.sdata2     start:0x801982A8 end:0x801982B0
 
-game/Unk7F1DF694.cpp:
+game/AColourMarkers.cpp:
 	.vmtext     start:0x7F1DF694 end:0x7F1DFF10
 	.ctors      start:0x7F314F78 end:0x7F314F7C
 	.rodata     start:0x8009B3E0 end:0x8009B4A8
 	.sbss       start:0x801974D8 end:0x801974DC
 
-game/Unk7F1DFF10.cpp:
+game/AShockwave.cpp:
 	.vmtext     start:0x7F1DFF10 end:0x7F1E0AA8
 	.ctors      start:0x7F314F7C end:0x7F314F80
 	.rodata     start:0x8009B4A8 end:0x8009B578
 	.sbss       start:0x801974DC end:0x801974E0
 
-game/Unk7F1E0AA8.cpp:
+game/AShockwaveManager.cpp:
 	.vmtext     start:0x7F1E0AA8 end:0x7F1E0E88
 	.rodata     start:0x8009B578 end:0x8009B610
 	.sdata      start:0x80195D50 end:0x80195D54 align:4
 
-game/Unk7F1E0E88.cpp:
+game/AWaterSplash.cpp:
 	.vmtext     start:0x7F1E0E88 end:0x7F1E14E0
 	.rodata     start:0x8009B6C0 end:0x8009B7B0
 	.sdata      start:0x80195D58 end:0x80195D60 align:4
 
-game/Unk7F1E14E0.cpp:
+game/AWaterSplashManager.cpp:
 	.vmtext     start:0x7F1E14E0 end:0x7F1E16F0
 	.rodata     start:0x8009B7B0 end:0x8009B7E0
 	.sdata      start:0x80195D60 end:0x80195D64 align:4
 
-game/Unk7F1E16F0.cpp:
+game/AProjectileShadow.cpp:
 	.vmtext     start:0x7F1E16F0 end:0x7F1E1E94
 	.ctors      start:0x7F314F80 end:0x7F314F84
 	.rodata     start:0x8009B7E0 end:0x8009B890
 	.sdata      start:0x80195D68 end:0x80195D70 align:4
 	.sbss       start:0x801974E0 end:0x801974E4
 
-game/Unk7F1E1E94.cpp:
+game/APlacedParticle.cpp:
 	.vmtext     start:0x7F1E1E94 end:0x7F1E20F8
 	.rodata     start:0x8009B904 end:0x8009B910
 
-game/Unk7F1E20F8.cpp:
+game/AWanderingValue.cpp:
 	.vmtext     start:0x7F1E20F8 end:0x7F1E2298
 	.rodata     start:0x8009B910 end:0x8009B930
 
@@ -3671,49 +3671,49 @@ game/Unk7F1E2298.cpp:
 	.vmtext     start:0x7F1E2298 end:0x7F1E28BC
 	.rodata     start:0x8009B930 end:0x8009B958
 
-game/Unk7F1E28BC.cpp:
+game/AShrinkRayEffect.cpp:
 	.vmtext     start:0x7F1E28BC end:0x7F1E3154
 	.rodata     start:0x8009B958 end:0x8009B9C8
 
-game/Unk7F1E3154.cpp:
+game/AVladAttackEffect.cpp:
 	.vmtext     start:0x7F1E3154 end:0x7F1E34B0
 	.rodata     start:0x8009B9C8 end:0x8009BAA8
 
-game/Unk7F1E34B0.cpp:
+game/ADashEffect.cpp:
 	.vmtext     start:0x7F1E34B0 end:0x7F1E37D8
 	.ctors      start:0x7F314F84 end:0x7F314F88
 	.rodata     start:0x8009BAA8 end:0x8009BB30
 	.sbss       start:0x801974E4 end:0x801974EC
 	.sdata2     start:0x801982FC end:0x80198304
 
-game/Unk7F1E37D8.cpp:
+game/AParticleTrail.cpp:
 	.vmtext     start:0x7F1E37D8 end:0x7F1E3E68
 	.rodata     start:0x8009BB30 end:0x8009BBD0
 
-game/Unk7F1E3E68.cpp:
+game/AFleabotShockwave.cpp:
 	.vmtext     start:0x7F1E3E68 end:0x7F1E4F50
 	.ctors      start:0x7F314F88 end:0x7F314F8C
 	.dtors      start:0x7F315844 end:0x7F315848
 	.rodata     start:0x8009BBD0 end:0x8009BD08
 	.bss        start:0x8012CFD0 end:0x8012CFE4
 
-game/Unk7F1E4F50.cpp:
+game/AKeyframedValue.cpp:
 	.vmtext     start:0x7F1E4F50 end:0x7F1E50DC
 	.rodata     start:0x8009BD08 end:0x8009BD30
 
-game/Unk7F1E50DC.cpp:
+game/AKeyframedSpeed.cpp:
 	.vmtext     start:0x7F1E50DC end:0x7F1E52B8
 	.rodata     start:0x8009BD30 end:0x8009BD60
 
-game/Unk7F1E52B8.cpp:
+game/ATwinParticleEffect.cpp:
 	.vmtext     start:0x7F1E52B8 end:0x7F1E5474
 	.rodata     start:0x8009BD60 end:0x8009BDD4
 
-game/Unk7F1E5474.cpp:
+game/APopperVacuum.cpp:
 	.vmtext     start:0x7F1E5474 end:0x7F1E5D34
 	.rodata     start:0x8009BDD4 end:0x8009BE30
 
-game/Unk7F1E5D34.cpp:
+game/ADizzyStars.cpp:
 	.vmtext     start:0x7F1E5D34 end:0x7F1E69A4
 	.ctors      start:0x7F314F8C end:0x7F314F90
 	.rodata     start:0x8009BE30 end:0x8009BF44
@@ -3721,15 +3721,15 @@ game/Unk7F1E5D34.cpp:
 	.sbss       start:0x801974EC end:0x801974F0
 	.sdata2     start:0x8019830C end:0x8019831C
 
-game/Unk7F1E69A4.cpp:
+game/AMissileEffect.cpp:
 	.vmtext     start:0x7F1E69A4 end:0x7F1E6C70
 	.rodata     start:0x8009BF48 end:0x8009BFF0 align:4
 
-game/Unk7F1E6C70.cpp:
+game/AOscillatingValue.cpp:
 	.vmtext     start:0x7F1E6C70 end:0x7F1E6E18
 	.rodata     start:0x8009BFF0 end:0x8009C010
 
-game/Unk7F1E6E18.cpp:
+game/AParticleBurst.cpp:
 	.vmtext     start:0x7F1E6E18 end:0x7F1E715C
 	.rodata     start:0x8009C010 end:0x8009C0C0
 
@@ -3740,26 +3740,26 @@ game/APhaseSoldierSummon.cpp:
 	.rodata     start:0x8009C0C0 end:0x8009C460
 	.bss        start:0x8012CFE4 end:0x8012D014
 
-game/Unk7F1E7DC8.cpp:
+game/APlanktonShockwave.cpp:
 	.vmtext     start:0x7F1E7DC8 end:0x7F1E8A5C
 	.ctors      start:0x7F314F94 end:0x7F314F98
 	.dtors      start:0x7F31584C end:0x7F315850
 	.rodata     start:0x8009C460 end:0x8009C560
 	.bss        start:0x8012D014 end:0x8012D028
 
-game/Unk7F1E8A5C.cpp:
+game/AInvulnerabilityRipples.cpp:
 	.vmtext     start:0x7F1E8A5C end:0x7F1E8EDC
 	.rodata     start:0x8009C560 end:0x8009C5D8
 
-game/Unk7F1E8EDC.cpp:
+game/AGroundParticle.cpp:
 	.vmtext     start:0x7F1E8EDC end:0x7F1E939C
 	.rodata     start:0x8009C5D8 end:0x8009C670
 
-game/Unk7F1E939C.cpp:
+game/AVladFistAttack.cpp:
 	.vmtext     start:0x7F1E939C end:0x7F1EA950
 	.rodata     start:0x8009C670 end:0x8009C780
 
-game/Unk7F1EA950.cpp:
+game/AWalkerChains.cpp:
 	.vmtext     start:0x7F1EA950 end:0x7F1EB0BC
 	.ctors      start:0x7F314F98 end:0x7F314F9C
 	.rodata     start:0x8009C780 end:0x8009C840
@@ -3780,11 +3780,11 @@ game/AShield.cpp:
 	.rodata     start:0x8009CBF8 end:0x8009CF80
 	.bss        start:0x8012D064 end:0x8012D094
 
-game/Unk7F1ED53C.cpp:
+game/AShieldEffect.cpp:
 	.vmtext     start:0x7F1ED53C end:0x7F1EDF54
 	.rodata     start:0x8009CF90 end:0x8009D0B8
 
-game/Unk7F1EDF54.cpp:
+game/AJimmyShieldImpact.cpp:
 	.vmtext     start:0x7F1EDF54 end:0x7F1EDFF8
 	.rodata     start:0x8009D0C8 end:0x8009D118
 
@@ -3795,11 +3795,11 @@ game/AShieldJimmy.cpp:
 	.rodata     start:0x8009D118 end:0x8009D498
 	.bss        start:0x8012D094 end:0x8012D0C4
 
-game/Unk7F1EE4F8.cpp:
+game/AShieldTurningEffect.cpp:
 	.vmtext     start:0x7F1EE4F8 end:0x7F1EE95C
 	.rodata     start:0x8009D498 end:0x8009D540
 
-game/Unk7F1EE95C.cpp:
+game/ATimmyShieldGlow.cpp:
 	.vmtext     start:0x7F1EE95C end:0x7F1EF3F8
 	.ctors      start:0x7F314FA8 end:0x7F314FAC
 	.dtors      start:0x7F31585C end:0x7F315860
@@ -3847,7 +3847,7 @@ game/AShieldVlad.cpp:
 	.rodata     start:0x8009E318 end:0x8009E698
 	.bss        start:0x8012D154 end:0x8012D184
 
-game/Unk7F1F2734.cpp:
+game/AInvulnerabilityImpact.cpp:
 	.vmtext     start:0x7F1F2734 end:0x7F1F27D8
 	.rodata     start:0x8009E6A8 end:0x8009E708
 
@@ -3865,7 +3865,7 @@ game/AShieldDoomsday.cpp:
 	.rodata     start:0x8009EA80 end:0x8009EDE8
 	.bss        start:0x8012D1B4 end:0x8012D1E4
 
-game/Unk7F1F31EC.cpp:
+game/ADoomsdayShieldEffect.cpp:
 	.vmtext     start:0x7F1F31EC end:0x7F1F3288
 	.rodata     start:0x8009EDF8 end:0x8009EE48
 
@@ -3876,7 +3876,7 @@ game/AShieldCrockerValve.cpp:
 	.rodata     start:0x8009EE48 end:0x8009F170
 	.bss        start:0x8012D1E4 end:0x8012D214
 
-game/Unk7F1F34B4.cpp:
+game/ACalamitousShieldEffect.cpp:
 	.vmtext     start:0x7F1F34B4 end:0x7F1F3524
 	.rodata     start:0x8009F170 end:0x8009F1D0
 
@@ -3908,11 +3908,11 @@ game/AShieldCalamitousVlad.cpp:
 	.rodata     start:0x8009FC18 end:0x8009FF70
 	.bss        start:0x8012D2A4 end:0x8012D2D4
 
-game/Unk7F1F4734.cpp:
+game/ACrockerShieldEffect.cpp:
 	.vmtext     start:0x7F1F4734 end:0x7F1F4810
 	.rodata     start:0x8009FF70 end:0x8009FFD0
 
-game/Unk7F1F4810.cpp:
+game/APopperShieldEffect.cpp:
 	.vmtext     start:0x7F1F4810 end:0x7F1F4EA0
 	.ctors      start:0x7F314FD8 end:0x7F314FDC
 	.dtors      start:0x7F31588C end:0x7F315890
@@ -3926,19 +3926,19 @@ game/AShieldPopper.cpp:
 	.rodata     start:0x800A00E0 end:0x800A0448
 	.bss        start:0x8012D2E0 end:0x8012D310
 
-game/Unk7F1F53C4.cpp:
+game/ASoakSlamShockwave.cpp:
 	.vmtext     start:0x7F1F53C4 end:0x7F1F5F20
 	.rodata     start:0x800A0448 end:0x800A0578
 
-game/Unk7F1F5F20.cpp:
+game/ASoakSlamModel.cpp:
 	.vmtext     start:0x7F1F5F20 end:0x7F1F6318
 	.rodata     start:0x800A0578 end:0x800A0590
 
-game/Unk7F1F6318.cpp:
+game/ADoubleRingEffect.cpp:
 	.vmtext     start:0x7F1F6318 end:0x7F1F6434
 	.rodata     start:0x800A0590 end:0x800A0608
 
-game/Unk7F1F6434.cpp:
+game/AScreenRingEffect.cpp:
 	.vmtext     start:0x7F1F6434 end:0x7F1F69B8
 	.ctors      start:0x7F314FE0 end:0x7F314FE4
 	.rodata     start:0x800A0608 end:0x800A06C8
@@ -3967,26 +3967,26 @@ game/AWalkerShield.cpp:
 	.rodata     start:0x800A07F0 end:0x800A0B78
 	.bss        start:0x8012D310 end:0x8012D340
 
-game/Unk7F1F8024.cpp:
+game/AShieldFlame.cpp:
 	.vmtext     start:0x7F1F8024 end:0x7F1F8380
 	.rodata     start:0x800A0B78 end:0x800A0C20
 
-game/Unk7F1F8380.cpp:
+game/AEntityFollowParticle.cpp:
 	.vmtext     start:0x7F1F8380 end:0x7F1F8550
 	.rodata     start:0x800A0C20 end:0x800A0C90
 
-game/Unk7F1F8550.cpp:
+game/AFollowerEffectManager.cpp:
 	.vmtext     start:0x7F1F8550 end:0x7F1F8870
 	.rodata     start:0x800A0C90 end:0x800A0D20
 
-game/Unk7F1F8870.cpp:
+game/APowerupEffect.cpp:
 	.vmtext     start:0x7F1F8870 end:0x7F1F9CB0
 	.ctors      start:0x7F314FE8 end:0x7F314FEC
 	.dtors      start:0x7F315898 end:0x7F31589C
 	.rodata     start:0x800A0D20 end:0x800A0E90
 	.bss        start:0x8012D340 end:0x8012D34C
 
-game/Unk7F1F9CB0.cpp:
+game/APowerupEffectManager.cpp:
 	.vmtext     start:0x7F1F9CB0 end:0x7F1F9EC8
 	.rodata     start:0x800A0E90 end:0x800A0EB8
 
@@ -4038,11 +4038,11 @@ game/AIceCube.cpp:
 	.bss        start:0x8012D43C end:0x8012D46C
 	.sdata      start:0x80195D98 end:0x80195D9C align:4
 
-game/Unk7F1FD52C.cpp:
+game/AIceCubeManager.cpp:
 	.vmtext     start:0x7F1FD52C end:0x7F1FD720
 	.rodata     start:0x800A2278 end:0x800A22A0
 
-game/Unk7F1FD720.cpp:
+game/ASpawnRingEffect.cpp:
 	.vmtext     start:0x7F1FD720 end:0x7F1FE320
 	.ctors      start:0x7F315004 end:0x7F315008
 	.dtors      start:0x7F3158B4 end:0x7F3158B8
@@ -4220,7 +4220,7 @@ game/AMessageBoxHudElement.cpp:
 	.rodata     start:0x800A4B00 end:0x800A4C40
 	.sbss       start:0x80197508 end:0x80197510
 
-game/Unk7F21863C.cpp:
+game/AGUIMessagePrompt.cpp:
 	.vmtext     start:0x7F21863C end:0x7F218C84
 	.rodata     start:0x800A4C40 end:0x800A4D58
 
@@ -4228,64 +4228,64 @@ game/AHudTimer.cpp:
 	.vmtext     start:0x7F218C84 end:0x7F218EAC
 	.rodata     start:0x800A4D58 end:0x800A4DE8
 
-game/Unk7F218EAC.cpp:
+game/AEndLevelScores.cpp:
 	.vmtext     start:0x7F218EAC end:0x7F219740
 	.rodata     start:0x800A4DE8 end:0x800A4E70
 
-game/Unk7F219740.cpp:
+game/AEndLevelScoreRow.cpp:
 	.vmtext     start:0x7F219740 end:0x7F21A4EC
 	.rodata     start:0x800A4E70 end:0x800A4FA0
 
-game/Unk7F21A4EC.cpp:
+game/AGUIFrame.cpp:
 	.vmtext     start:0x7F21A4EC end:0x7F21B410
 	.rodata     start:0x800A4FA0 end:0x800A5138
 
-game/Unk7F21B410.cpp:
+game/ALocationIcon.cpp:
 	.vmtext     start:0x7F21B410 end:0x7F21BEE4
 	.rodata     start:0x800A5138 end:0x800A5280
 	.sbss       start:0x80197510 end:0x80197518
 
-game/Unk7F21BEE4.cpp:
+game/AParticleQuadBatch.cpp:
 	.vmtext     start:0x7F21BEE4 end:0x7F21C30C
 	.rodata     start:0x800A5280 end:0x800A52E0
 
-game/Unk7F21C30C.cpp:
+game/AParticleSystemTypes.cpp:
 	.vmtext     start:0x7F21C30C end:0x7F21C73C
 	.rodata     start:0x800A52E0 end:0x800A52EC
 
-game/Unk7F21C73C.cpp:
+game/AParticleManager.cpp:
 	.vmtext     start:0x7F21C73C end:0x7F21FFD0
 	.ctors      start:0x7F315020 end:0x7F315024
 	.dtors      start:0x7F3158CC end:0x7F3158D0
 	.rodata     start:0x800A5460 end:0x800A5558
 
-game/Unk7F21FFD0.cpp:
+game/AGenericParticles.cpp:
 	.vmtext     start:0x7F21FFD0 end:0x7F2204E4
 	.rodata     start:0x800A5558 end:0x800A56E0
 
-game/Unk7F2204E4.cpp:
+game/AMilkParticles.cpp:
 	.vmtext     start:0x7F2204E4 end:0x7F221854
 	.ctors      start:0x7F315024 end:0x7F315028
 	.dtors      start:0x7F3158D0 end:0x7F3158D4
 	.rodata     start:0x800A56E0 end:0x800A5898
 
-game/Unk7F221854.cpp:
+game/AParticleSystemBase.cpp:
 	.vmtext     start:0x7F221854 end:0x7F2220F8
 	.rodata     start:0x800A5898 end:0x800A5A10
 
-game/Unk7F2220F8.cpp:
+game/APagedParticles.cpp:
 	.vmtext     start:0x7F2220F8 end:0x7F2247B0
 	.ctors      start:0x7F315028 end:0x7F31502C
 	.dtors      start:0x7F3158D4 end:0x7F3158D8
 	.rodata     start:0x800A5A10 end:0x800A5B88
 
-game/Unk7F2247B0.cpp:
+game/ASmokeParticles.cpp:
 	.vmtext     start:0x7F2247B0 end:0x7F226548
 	.ctors      start:0x7F31502C end:0x7F315030
 	.dtors      start:0x7F3158D8 end:0x7F3158DC
 	.rodata     start:0x800A5B88 end:0x800A5D28
 
-game/Unk7F226548.cpp:
+game/ASplashParticles.cpp:
 	.vmtext     start:0x7F226548 end:0x7F229810
 	.ctors      start:0x7F315030 end:0x7F315034
 	.dtors      start:0x7F3158DC end:0x7F3158E0
@@ -4547,45 +4547,45 @@ game/SaveLoadSKU.cpp:
 	.bss        start:0x8012DB98 end:0x8012DBC8
 	.sdata      start:0x80195F20 end:0x80195F28
 
-game/Unk7F24187C.cpp:
+game/GCCheckCardState.cpp:
 	.vmtext     start:0x7F24187C end:0x7F24214C
 	.rodata     start:0x800A8A10 end:0x800A8B20
 
-game/Unk7F24214C.cpp:
+game/GCFindFileState.cpp:
 	.vmtext     start:0x7F24214C end:0x7F24272C
 	.rodata     start:0x800A8B20 end:0x800A8C28
 	.sdata2     start:0x801984BC end:0x801984C0
 
-game/Unk7F24272C.cpp:
+game/GCDeleteFileState.cpp:
 	.vmtext     start:0x7F24272C end:0x7F242B9C
 	.rodata     start:0x800A8C28 end:0x800A8D38
 
-game/Unk7F242B9C.cpp:
+game/GCFormatCardState.cpp:
 	.vmtext     start:0x7F242B9C end:0x7F243160
 	.rodata     start:0x800A8D38 end:0x800A8E48
 
-game/Unk7F243160.cpp:
+game/GCLoadFileState.cpp:
 	.vmtext     start:0x7F243160 end:0x7F24359C
 	.rodata     start:0x800A8E48 end:0x800A8F58
 	.sdata2     start:0x801984C0 end:0x801984C8
 
-game/Unk7F24359C.cpp:
+game/GCFinishedState.cpp:
 	.vmtext     start:0x7F24359C end:0x7F243808
 	.rodata     start:0x800A8F58 end:0x800A9078
 
-game/Unk7F243808.cpp:
+game/GCMessageState.cpp:
 	.vmtext     start:0x7F243808 end:0x7F243AB0
 	.rodata     start:0x800A9078 end:0x800A9188
 
-game/Unk7F243AB0.cpp:
+game/GCCardRemovedState.cpp:
 	.vmtext     start:0x7F243AB0 end:0x7F243BF8
 	.rodata     start:0x800A9188 end:0x800A9298
 
-game/Unk7F243BF8.cpp:
+game/GCSaveFileState.cpp:
 	.vmtext     start:0x7F243BF8 end:0x7F2441E0
 	.rodata     start:0x800A9298 end:0x800A93B0
 
-game/Unk7F2441E0.cpp:
+game/GCSaveFinishedState.cpp:
 	.vmtext     start:0x7F2441E0 end:0x7F2443F8
 	.rodata     start:0x800A93B0 end:0x800A94C8
 
@@ -4596,11 +4596,11 @@ game/GCSaveLoadState.cpp:
 	.rodata     start:0x800A94C8 end:0x800A9668
 	.bss        start:0x8012DBC8 end:0x8012DBF8
 
-game/Unk7F24547C.cpp:
+game/ATPLFile.cpp:
 	.vmtext     start:0x7F24547C end:0x7F245558
 	.rodata     start:0x800A9668 end:0x800A9674
 
-game/Unk7F245558.cpp:
+game/ALocaleEnumMap.cpp:
 	.vmtext     start:0x7F245558 end:0x7F2456BC
 	.rodata     start:0x800A9674 end:0x800A9690
 	.sdata      start:0x80195F28 end:0x80195F2C
@@ -4614,19 +4614,19 @@ game/AConsoleVar.cpp:
 	.vmtext     start:0x7F24584C end:0x7F2458BC
 	.rodata     start:0x800A9780 end:0x800A978C
 
-game/Unk7F2458BC.cpp:
+game/ADebugDisplay.cpp:
 	.vmtext     start:0x7F2458BC end:0x7F245D70
 	.rodata     start:0x800A9800 end:0x800A9960
 	.sdata      start:0x80195F3C end:0x80195F44
 
-game/Unk7F245D70.cpp:
+game/AConsoleVars.cpp:
 	.vmtext     start:0x7F245D70 end:0x7F246108
 	.ctors      start:0x7F3150B4 end:0x7F3150B8
 	.dtors      start:0x7F315960 end:0x7F315964
 	.rodata     start:0x800A9960 end:0x800A9B30
 	.bss        start:0x8012DBF8 end:0x8012DCDC
 
-game/Unk7F246108.cpp:
+game/ADiscErrorScreen.cpp:
 	.vmtext     start:0x7F246108 end:0x7F2465C0
 	.rodata     start:0x800A9B30 end:0x800A9B90
 	.bss        start:0x8012DCDC end:0x8012DD1C
@@ -4779,7 +4779,7 @@ game/TGUIComponent.cpp:
 	.bss        start:0x8012E4A4 end:0x8012E564
 	.sdata      start:0x80195FB8 end:0x80195FC4
 
-game/Unk7F27ADA4.cpp:
+game/TGUIElement.cpp:
 	.vmtext     start:0x7F27ADA4 end:0x7F27C82C
 	.ctors      start:0x7F315100 end:0x7F315104
 	.dtors      start:0x7F3159AC end:0x7F3159B0
@@ -4942,7 +4942,7 @@ toshi/TDebug.cpp:
 	.vmtext     start:0x7F28E518 end:0x7F28E5DC
 	.rodata     start:0x800AD8DC end:0x800AD8EC
 
-game/Unk7F28E5DC.cpp:
+game/TLoadingCallback.cpp:
 	.vmtext     start:0x7F28E5DC end:0x7F28E64C
 	.rodata     start:0x800AD8EC end:0x800AD8F8
 	.sdata      start:0x80195FFC end:0x80196000
@@ -4966,7 +4966,7 @@ toshi/TGlobalEmitter.cpp:
 	.dtors      start:0x7F3159F8 end:0x7F3159FC
 	.rodata     start:0x800AD920 end:0x800AD948
 
-toshi/Unk7F28ED54.cpp:
+toshi/ACurve.cpp:
 	.vmtext     start:0x7F28ED54 end:0x7F28EFB8
 	.rodata     start:0x800AD948 end:0x800AD978
 
@@ -5109,11 +5109,11 @@ toshi/TKernelInterface.cpp:
 	.rodata     start:0x800AE598 end:0x800AE5E8
 	.sdata      start:0x8019606C end:0x80196070
 
-game/Unk7F299E00.cpp:
+game/T2GenericDList.cpp:
 	.vmtext     start:0x7F299E00 end:0x7F299EC0
 	.rodata     start:0x800AE5E8 end:0x800AE5F4
 
-game/Unk7F299EC0.cpp:
+game/T2GenericDynamicStack.cpp:
 	.vmtext     start:0x7F299EC0 end:0x7F29A0DC
 	.rodata     start:0x800AE5F4 end:0x800AE600
 
@@ -5177,11 +5177,11 @@ toshi/TString.cpp:
 	.bss        start:0x8012F168 end:0x8012F188
 	.sdata      start:0x80196098 end:0x801960B4
 
-toshi/Unk7F2A178C.cpp:
+toshi/TWideString.cpp:
 	.vmtext     start:0x7F2A178C end:0x7F2A1950
 	.rodata     start:0x800AEB88 end:0x800AEBA0
 
-toshi/Unk7F2A1950.cpp:
+toshi/GCInit.cpp:
 	.vmtext     start:0x7F2A1950 end:0x7F2A1A50
 	.rodata     start:0x800AEBA0 end:0x800AEBF8
 
@@ -5197,7 +5197,7 @@ toshi/TCameraObject.cpp:
 	.vmtext     start:0x7F2A3C18 end:0x7F2A40E0
 	.rodata     start:0x800AECE8 end:0x800AED68
 
-toshi/Unk7F2A40E0.cpp:
+toshi/TModelSceneObject.cpp:
 	.vmtext     start:0x7F2A40E0 end:0x7F2A4778
 	.rodata     start:0x800AED68 end:0x800AEDDC
 	.sdata      start:0x801960C4 end:0x801960D4
@@ -5352,23 +5352,23 @@ game/T2GUIFontManager.cpp:
 	.rodata     start:0x800B0920 end:0x800B0930
 	.bss        start:0x80133530 end:0x80133840
 
-game/Unk7F2AE338.cpp:
+game/T2GUIPolygon.cpp:
 	.vmtext     start:0x7F2AE338 end:0x7F2AE5C0
 	.rodata     start:0x800B0930 end:0x800B09A8
 
-game/Unk7F2AE5C0.cpp:
+game/T2GUIRectangle.cpp:
 	.vmtext     start:0x7F2AE5C0 end:0x7F2AE894
 	.rodata     start:0x800B09A8 end:0x800B0A28
 
-game/Unk7F2AE894.cpp:
+game/T2GUIRenderer.cpp:
 	.vmtext     start:0x7F2AE894 end:0x7F2AE940
 	.rodata     start:0x800B0A28 end:0x800B0AB8
 
-game/Unk7F2AE940.cpp:
+game/T2GUITextBox.cpp:
 	.vmtext     start:0x7F2AE940 end:0x7F2AEBC4
 	.rodata     start:0x800B0AB8 end:0x800B0B38
 
-game/Unk7F2AEBC4.cpp:
+game/T2GUITextureSectionManager.cpp:
 	.vmtext     start:0x7F2AEBC4 end:0x7F2AF1E8
 	.rodata     start:0x800B0B38 end:0x800B0B78
 	.sdata      start:0x801960F4 end:0x80196100
@@ -5382,12 +5382,12 @@ toshi/T2Locale.cpp:
 	.rodata     start:0x800B0B90 end:0x800B0BD0
 	.sdata      start:0x80196100 end:0x80196104
 
-game/Unk7F2AF70C.cpp:
+game/TResetMonitor.cpp:
 	.vmtext     start:0x7F2AF70C end:0x7F2AF838
 	.rodata     start:0x800B0BD0 end:0x800B0BE0
 	.sdata      start:0x80196104 end:0x80196108
 
-game/Unk7F2AF838.cpp:
+game/TResetThread.cpp:
 	.vmtext     start:0x7F2AF838 end:0x7F2AF938
 	.rodata     start:0x800B0BE0 end:0x800B0C10
 

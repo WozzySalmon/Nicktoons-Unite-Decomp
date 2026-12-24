@@ -8,7 +8,7 @@ class TPString8;
 
 // The base of the collision callbacks (OpenToshi's ACollisionFunctor):
 // seven slots. The functions a callback doesn't override belong to
-// game/Unk7F067CF8.cpp and game/Unk7F069938.cpp and keep their addresses'
+// game/ACollisionModelInstance.cpp and game/ACollisionFunctor.cpp and keep their addresses'
 // names; the base's own vtable isn't in the game.
 class ACollisionFunctor {
 public:
@@ -24,7 +24,7 @@ public:
     // ground search below and the AI network's probe override it).
     virtual TBOOL PreFilterAABBPoly(const TVector4 &a_rcNormal) __asm__("PreFilterAABBPoly__12ATeamFunctorRC8TVector4");
     // The base's slots 5 and 7 return TFALSE (fn_7F069938, fn_7F069940;
-    // game/Unk7F069938.cpp): AAIMoveProbe's vtables keep them.
+    // game/ACollisionFunctor.cpp): AAIMoveProbe's vtables keep them.
     virtual TBOOL HitNonSolidObject(ACollisionObject *a_pHit) __asm__("HitNonSolidObject__24AGroundSearchFunctorBaseP16ACollisionObject");
     // Slot 6 is told the collision group hit (OpenToshi's HitGroup; the
     // base does nothing, AAIMoveProbe's step filters keep the name).
@@ -33,7 +33,7 @@ public:
 };
 
 // A ground search callback (vtable lbl_8004FF50, also in
-// game/Unk7F067CF8.cpp): slot 4 accepts the surfaces whose normal points
+// game/ACollisionModelInstance.cpp): slot 4 accepts the surfaces whose normal points
 // up enough (fn_7F06997C dots it with VEC_NEGY), slots 5 and 7 return
 // TFALSE. Its destructor (fn_7F069948, slot 8) isn't declared: an asm name
 // on a virtual destructor breaks the derived classes' destructors.

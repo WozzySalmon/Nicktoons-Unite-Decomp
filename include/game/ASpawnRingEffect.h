@@ -9,7 +9,7 @@
 class AParticleSystemGeneric;
 class ANTWorldEntity;
 
-// The spawn ring effect (0x98 bytes, code in game/Unk7F1FD720.cpp): five
+// The spawn ring effect (0x98 bytes, code in game/ASpawnRingEffect.cpp): five
 // "fx_spawnring" rings that rise from an entity's feet and fade, two more
 // that grow, a light ("fx_pickupvolumelightpower") and up to five
 // "enemy_spawn" particle effects. ASpawnRingManager keeps ten of them.

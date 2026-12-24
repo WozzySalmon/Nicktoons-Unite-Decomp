@@ -1,0 +1,522 @@
+// Unit 0x7F11C6BC-0x7F1216B8 (was game/AAbilityPod.cpp): AAbilityPod
+// (include/game/AAbilityPod.h).
+
+#include <new>
+// TRenderName's inline warning is the first string after "bad_alloc" in this
+// unit's .rodata, then TTextureFactory's two HAL names.
+#include "toshi/TRenderName.h"
+#include "toshi/TTextureFactory.h"
+#include "game/AAbilityPod.h"
+
+#include "game/AApplication.h"
+#include "game/ACameraCollisionEdge.h"
+#include "game/AAnimationBreakpointParticles.h"
+#include "game/AAnimatableObject.h"
+#include "game/AModelInstance.h"
+#include "game/ANamedAnimationSet.h"
+#include "game/ANTWorldEntity.h"
+#include "game/APlayerEntity.h"
+#include "game/AEntityParams.h"
+#include "game/AInGameMainMenuStateView.h"
+#include "game/ATimmyWeapon.h"
+#include "game/AParticleBurst.h"
+#include "game/ALinearPair.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
+#include "game/ALocaleEnumMap.h"
+#include "toshi/T2Locale.h"
+#include "toshi/T2GlobalAllocator.h"
+#include "toshi/TColor.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TPString8Static.h"
+#include "toshi/TPString8.h"
+#include "toshi/TRef.h"
+#include "toshi/TString8.h"
+#include "toshi/TVector4.h"
+
+extern T2GlobalAllocator lbl_80197624;
+extern TINT GetSprayType(const char *a_szName) __asm__("GetSprayType__FPCc");
+extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
+extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
+
+extern TPString8 s_strWidth __asm__("lbl_80196DEC");
+extern TPString8 s_strAbilityPodChargeDP __asm__("lbl_80196DF0");
+extern TPString8 s_strAbilityPodChargeJN __asm__("lbl_80196DF4");
+extern TPString8 s_strAbilityPodChargeSB __asm__("lbl_80196DF8");
+extern TPString8 s_strAbilityPodChargeTT __asm__("lbl_80196DFC");
+extern TPString8 s_strAbilityPodGasCloseDP __asm__("lbl_80196E00");
+extern TPString8 s_strAbilityPodGasCloseJN __asm__("lbl_80196E04");
+extern TPString8 s_strAbilityPodGasCloseSB __asm__("lbl_80196E08");
+extern TPString8 s_strAbilityPodGasCloseTT __asm__("lbl_80196E0C");
+extern TPString8 s_strAbilityPodGasCloudDP __asm__("lbl_80196E10");
+extern TPString8 s_strAbilityPodGasCloudJN __asm__("lbl_80196E14");
+extern TPString8 s_strAbilityPodGasCloudSB __asm__("lbl_80196E18");
+
+TDEFINE_CLASS(AAbilityPod, AWorldPropAnimated, 0x10000, 16);
+
+static TPString8Static s_strAbility = "Ability";
+static TPString8Static s_strAbilityTop = "abilitytop";
+static TPString8Static s_strAnimOpen = "anim_open";
+static TPString8Static s_strAnimClose = "anim_close";
+static TPString8Static s_strAnimLoop = "anim_loop";
+static TPString8Static s_strRing = "abilitypickupring";
+static TPString8Static s_strRingSB = "abilitypickupringSB";
+static TPString8Static s_strRingTT = "abilitypickupringTT";
+static TPString8Static s_strRingJN = "abilitypickupringJN";
+static TPString8Static s_strVolumeLight = "abilitypickupvolumelight";
+static TPString8Static s_strVolumeLightSB = "abilitypickupvolumelightSB";
+static TPString8Static s_strVolumeLightTT = "abilitypickupvolumelightTT";
+static TPString8Static s_strVolumeLightJN = "abilitypickupvolumelightJN";
+static TPString8Static s_strTube = "AbilityPickupTube";
+static TPString8Static s_strTubeSB = "AbilityPickupTubeSB";
+static TPString8Static s_strTubeTT = "AbilityPickupTubeTT";
+static TPString8Static s_strTubeJN = "AbilityPickupTubeJN";
+static TPString8Static s_strPickUpDP = "AbilityPickUp_DP";
+static TPString8Static s_strPickupSB = "AbilityPickup_SB";
+static TPString8Static s_strPickupTT = "AbilityPickup_TT";
+static TPString8Static s_strPickupJN = "AbilityPickup_JN";
+static TPString8Static s_strLogoDP = "AbilityPickUpLogoDP";
+static TPString8Static s_strLogoSB = "AbilityPickUpLogoSB";
+static TPString8Static s_strLogoTT = "AbilityPickUpLogoTT";
+static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
+
+// The four character colours, indexed by the ability group. The first entry
+// is the last one in memory, as in the original.
+TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
+
+AAbilityPod::AAbilityPod()
+    : m_iUnk170(0), m_oHints(10, 0), m_iUnk188(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
+      m_iUnk1B8(0), m_oUnk200(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oUnk27C(0.1f, 0.0f)
+{
+    AddHint(9, 0x83);
+    AddHint(10, 0x84);
+    AddHint(11, 0x85);
+    AddHint(13, 0x86);
+    AddHint(14, 0x87);
+    AddHint(15, 0x88);
+    AddHint(1, 0x89);
+    AddHint(2, 0x8A);
+    AddHint(3, 0x8B);
+    AddHint(5, 0x8C);
+    AddHint(6, 0x8D);
+    AddHint(4, 0x8E);
+    InitColours();
+}
+
+AAbilityPod::~AAbilityPod()
+{
+    if (m_pAnim1BC) {
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnim1BC);
+        m_pAnim1BC = TNULL;
+    }
+    if (m_pModel1C8) {
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C8);
+        m_pModel1C8 = TNULL;
+    }
+    if (m_pModel1C4) {
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C4);
+        m_pModel1C4 = TNULL;
+    }
+    if (m_pModel1C0) {
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C0);
+        m_pModel1C4 = TNULL; // sic: the original clears 0x1C4 again
+    }
+}
+
+void AAbilityPod::InitColours()
+{
+    s_avAbilityPodColours[3] = TVector4(0.549f, 1.0f, 0.635f, 0.784f);
+    s_avAbilityPodColours[0] = TVector4(0.51f, 0.863f, 1.0f, 0.784f);
+    s_avAbilityPodColours[1] = TVector4(1.0f, 0.709f, 0.96f, 0.784f);
+    s_avAbilityPodColours[2] = TVector4(1.0f, 0.96f, 0.745f, 0.784f);
+}
+
+void AAbilityPod::CreateModels()
+{
+    switch (m_iUnk190) {
+    case 3:
+        SetAnimatable(CreateAnimatedModel(&s_strPickUpDP.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoDP.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRing.m_oString);
+        m_oUnk200.m_strUnk00 = s_strAbilityPodChargeTT;
+        m_pStr260 = s_strAbilityPodGasCloseTT;
+        m_pStr264 = s_strWidth;
+        break;
+    case 2:
+        SetAnimatable(CreateAnimatedModel(&s_strPickupSB.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoSB.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingSB.m_oString);
+        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseJN;
+        m_pStr260 = s_strAbilityPodGasCloudJN;
+        m_pStr264 = s_strAbilityPodChargeJN;
+        break;
+    case 0:
+        SetAnimatable(CreateAnimatedModel(&s_strPickupJN.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoJN.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingJN.m_oString);
+        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseDP;
+        m_pStr260 = s_strAbilityPodGasCloudDP;
+        m_pStr264 = s_strAbilityPodChargeDP;
+        break;
+    case 1:
+        SetAnimatable(CreateAnimatedModel(&s_strPickupTT.m_oString));
+        m_pModel1C8 = CreatePlainModel(&s_strLogoTT.m_oString);
+        m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
+        m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
+        m_pAnim1BC = CreateAnimatedModel(&s_strRingTT.m_oString);
+        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseSB;
+        m_pStr260 = s_strAbilityPodGasCloudSB;
+        m_pStr264 = s_strAbilityPodChargeSB;
+        break;
+    }
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+    AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
+    AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
+    m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
+    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    if (pSet) {
+        ACollisionModelInstance *pList = new ACollisionModelInstance();
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        m_pUnk20->m_pList = pList;
+    }
+    {
+        TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
+    }
+    m_pModel1C8->SetVisible(1);
+    m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1C8->m_uiUnk14 |= 0x10;
+    m_pModel1C8->SetBlendModeAlpha();
+    m_pModel1C4->SetBlendModeAlpha();
+    m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1C4->SetVisible(1);
+    m_pModel1C4->SetUVWrap(0, 0);
+    m_pModel1C0->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1C0->SetBlendModeAlpha();
+    m_pModel1C0->SetVisible(0);
+    m_pAnim1BC->GetModelRef()->SetBlendModeAlpha();
+    m_pAnim1BC->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
+    m_pAnim1BC->GetModelRef()->SetFXMaterialFlag(1);
+    m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
+    AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
+    TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+    m_oUnk1D0.SetColour((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
+                          (TINT)(vColour.z * 255.0f) << 8);
+    m_oUnk1D0.SetSize(3.0f);
+}
+
+void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
+{
+    ANamedAnimationSet *pSet = a_pAnim->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
+
+    ANamedAnimationSettings oVec;
+    oVec.m_oVec.w = 1.0f;
+    oVec.m_iUnk10 = a_iUnk;
+
+    pAnimation->Create(a_pName, a_pAnim->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(pAnimation);
+}
+
+AAnimatableObject *AAbilityPod::CreateAnimatedModel(TPString8 *a_pName)
+{
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
+    void *pFound = pManager->FindType(a_pName);
+    if (pFound == TNULL) {
+        return pManager->CreateObjectFromModel(a_pName->GetString8().m_pBuffer, (TINT)this, 0);
+    }
+    return pManager->CreateObjectFromType(pFound, (TINT)this, 0);
+}
+
+AModelInstance *AAbilityPod::CreatePlainModel(TPString8 *a_pName)
+{
+    AModelManager *pManager = AModelManager::ms_pSingleton;
+    const TString8 *pString = *a_pName;
+    return pManager->CreateInstance(*pString);
+}
+
+void AAbilityPod::SetPodState(TINT a_iState)
+{
+    TINT iOld = m_iUnk170;
+    if (a_iState != iOld) {
+        switch (a_iState) {
+        case 1:
+            if (iOld == 0) {
+                m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
+                m_oUnk1D0.Start();
+                m_pModel1C8->SetVisible(0);
+                m_iUnk1B0 = iOld;
+            } else {
+                m_pAnim1BC->SetVisible(0);
+                m_pAnim1BC->StopAnimation(s_strAnimLoop.m_oString);
+                m_pPlayer194->SetState(2, -1.0f);
+                m_pPlayer194->m_oComponents.m_pMotor->SetSlidingDisabled(false);
+            }
+            break;
+        case 2:
+            m_pAnim1BC->SetVisible(1);
+            m_pAnim1BC->PlayAnimation(s_strAnimLoop.m_oString);
+            m_pPlayer194->SetState(0x12, -1.0f);
+            m_pPlayer194->m_oComponents.m_pMotor->SetSlidingDisabled(true);
+            {
+                TMatrix44 oMatrix = GetTransform();
+                oMatrix.Translate(0.0f, -2.0f, 0.0f);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                AParticleManager::ms_pSingleton->StartEffect(
+                    m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
+            }
+            break;
+        case 0:
+            m_pAnimD0->PlayAnimation(s_strAnimClose.m_oString);
+            m_iUnk1B4 = a_iState;
+            break;
+        }
+        m_iUnk170 = a_iState;
+        m_fUnk18C = 0.0f;
+    }
+}
+
+void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+{
+    if (a_iId == 0x75) {
+        if (m_iUnk188 == 0) {
+            TClass *pClass = &APlayerEntity::ms_oClass;
+            if (((TObject *)a_pUnk)->GetClass()->IsA(pClass) != 0) {
+                TObject &oObject = *static_cast<TObject *>(a_pUnk);
+                APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(oObject));
+                if (pPlayer->m_pUnk318 == m_iUnk190) {
+                    m_pPlayer194 = pPlayer;
+                    if (m_iUnk170 == 0)
+                        SetPodState(1);
+                    else if (m_iUnk170 == 1)
+                        SetPodState(2);
+                }
+            }
+        } else {
+            ShowPodMessage();
+        }
+    }
+}
+
+void AAbilityPod::ShowPodMessage()
+{
+    if (m_pPlayer194 == TNULL || m_iUnk1B8 < 0)
+        return;
+
+    AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
+    pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
+    AGameStateController::ms_pSingleton->Unk7F011918(pState);
+
+    AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
+    const TWCHAR *pText = T2Locale::ms_pSingleton->GetString(m_iUnk1B8);
+
+    AAbilityPodHints::Iterator it = m_oHints.FindKey(m_iUnk174);
+    pUnk5C->ShowMessageWithHint(pText, it->m_Value);
+}
+
+void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
+{
+    const char *pAbility;
+    a_pProperties->GetValue(pAbility, "Ability");
+    m_iUnk174 = GetSprayType(pAbility);
+    m_iUnk190 = AWeaponManager::GetWeaponOwner(m_iUnk174);
+
+    const char *pHint;
+    a_pProperties->GetString(pHint, "HintID");
+    m_iUnk1B8 = ALocaleEnumMap::ms_pSingleton->FindName(pHint);
+
+    CreateModels();
+    AWorldPropAnimated::ProcessParams(a_pProperties);
+
+    // Only x, y and z are set.
+    TVector4 vColour;
+    vColour.x = 1.0f;
+    vColour.y = 1.2f;
+    vColour.z = 1.0f;
+    SetHalfSize(vColour);
+    UpdateRadius();
+    SetVisible(1);
+}
+
+void AAbilityPod::PostCreate()
+{
+    TVector4 v;
+    m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
+    m_vUnk1A0 = v;
+    v.y -= 0.006f;
+    m_oUnk1D0.SetPosition(v);
+    v.y -= 0.13f;
+    m_pAnim1BC->GetModelRef()->SetPosition(v);
+    m_pModel1C0->SetPosition(v);
+    TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
+    TMatrix44 m;
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, m);
+    m.RotateX(-lbl_801984CC);
+    m_pModel1C4->SetMatrix(m);
+    m_pModel1C8->SetMatrix(m);
+    AWorldPropAnimated::PostCreate();
+}
+
+void AAbilityPod::PreRenderUpdate()
+{
+    m_pModel1C8->UpdateBillboard();
+    TMatrix44 m;
+    m_pModel1C8->GetMatrix(m);
+    m.RotateY(-lbl_801984CC);
+    m_pModel1C8->SetMatrix(m);
+    AWorldPropAnimated::PreRenderUpdate();
+}
+
+void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
+{
+    AWorldPropAnimated::Tick(a_fDeltaTime);
+    if ((m_ucUnkB8 & 0x10) || m_iUnk170 == 0) {
+        m_oUnk268.Update(a_fDeltaTime);
+        m_oUnk27C.Update(a_fDeltaTime);
+        m_fUnk18C += a_fDeltaTime;
+        m_fUnk198 += a_fDeltaTime;
+
+        TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
+        TMatrix44 mBone;
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(iBone, mBone);
+        mBone.RotateX(-lbl_801984CC);
+        m_pModel1C4->SetMatrix(mBone);
+
+        TVector4 vDiff = mBone.GetTranslation();
+        vDiff -= m_vUnk1A0;
+
+        if (m_pModel1C8->m_uiUnk14 & 1) {
+            mBone.Translate(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
+            m_pModel1C8->SetMatrix(mBone);
+            m_pModel1C8->SetOpacity((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
+        }
+
+        m_pModel1C4->SetFXMeshValues(m_oUnk268.GetUnk0(), 0, m_oUnk268.GetUnk4(), 0);
+
+        switch (m_iUnk170) {
+        case 1:
+            if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iUnk188 == 0) {
+                m_pModel1C0->SetVisible(1);
+                TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
+                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                m_pModel1C4->SetOpacity(1.0f - fScale);
+                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+            }
+
+            if (m_fUnk18C > 0.15f && m_iUnk1B0 == 0) {
+                TMatrix44 oMatrix = GetTransform();
+                oMatrix.Translate(0.0f, -0.35f, 0.0f);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                AParticleManager::ms_pSingleton->StartEffect(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+                m_iUnk1B0 = 1;
+            }
+
+            if (m_fUnk18C > 10.0f && !IsPlayerNear())
+                SetPodState(0);
+            else if (m_iUnk188 == 1 && !IsPlayerNear())
+                SetPodState(0);
+
+            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            break;
+        case 2:
+            if (!m_pPlayer194->IsPlayerControlled()) {
+                SetPodState(1);
+            } else if (m_fUnk18C > 3.0f) {
+                m_iUnk188 = 1;
+                // Every target but the first (the original advances the
+                // iterator once before the loop's first test).
+                List::Iterator it = m_oList.Begin();
+                List::Iterator itEnd = m_oList.End();
+                for (it++; it != itEnd; it++) {
+                    if (it->m_pUnk4)
+                        it->m_pUnk4->OnTriggered(this, TNULL);
+                }
+                ShowPodMessage();
+                AWeaponManager::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
+                SetPodState(1);
+            }
+            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            break;
+        case 0:
+            if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
+                TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
+                m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
+                TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
+                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+                if (m_iUnk188 == 0)
+                    m_pModel1C4->SetOpacity(1.0f - fScale);
+            } else {
+                m_pModel1C8->SetVisible(m_iUnk188 ^ 1);
+                m_pModel1C0->SetVisible(0);
+                m_oUnk1D0.Stop();
+            }
+
+            if (m_fUnk18C > 0.85f && m_iUnk1B4 == 0) {
+                TMatrix44 oMatrix = GetTransform();
+                oMatrix.Translate(0.0f, -0.35f, 0.0f);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                m_oUnk200.StartDelayed(oMatrix);
+                m_iUnk1B4 = 1;
+            }
+            break;
+        }
+    }
+}
+
+TBOOL AAbilityPod::CanInteract()
+{
+    TBOOL bResult = 0;
+    if (m_iUnk170 == 0)
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0);
+    return bResult;
+}
+
+TBOOL AAbilityPod::IsOpen()
+{
+    TBOOL bResult = 0;
+    if (m_iUnk170 == 1)
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimOpen.m_oString) == 0);
+    return bResult;
+}
+
+TBOOL AAbilityPod::IsLoopDone()
+{
+    TBOOL bResult = 0;
+    if (m_iUnk170 == 1)
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimLoop.m_oString) == 0);
+    return bResult;
+}
+
+TINT AAbilityPod::IsForAnyPlayer()
+{
+    return m_iUnk188;
+}
+
+TBOOL AAbilityPod::IsPlayerNear()
+{
+    return (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
+}
+
+TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+{
+    if ((m_iUnk170 == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
+        (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
+        return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
+    if (a_rcVec.y > 0.95f) {
+        TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
+        v.NormaliseXZ();
+        return v * 4.0f;
+    }
+    return a_rcVec * a_pMotor->GetCurrentSpeed();
+}
+
+// A stripped function's constant (-1.0) after GetReactionForce's.
+static TSTRIPPED TFLOAT AAbilityPod_StrippedMinusOne() { return -1.0f; }

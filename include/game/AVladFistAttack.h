@@ -13,7 +13,7 @@ class AModelInstance;
 // Calamitous): two fist models ("fx_vladfattack" and its additive copy)
 // scaled by two animated values, a pulsing glow ("fx_vladfattackglow" and
 // its additive copy), and a missile fired at the target every few seconds
-// while the attack runs. The code is game/Unk7F1E939C.cpp. GCC 2.95 puts
+// while the attack runs. The code is game/AVladFistAttack.cpp. GCC 2.95 puts
 // the vtable pointer after the members, at 0x54.
 class AVladFistAttack {
 public:
