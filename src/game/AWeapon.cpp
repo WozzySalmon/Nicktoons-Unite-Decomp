@@ -94,8 +94,8 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60, &uiCount,
-                                                                          a_fMaxDist, &oSearch, 0, 0x1F4, 0);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60, a_fMaxDist,
+                                                                          &uiCount, &oSearch, 0, 0x1F4, 0);
     TINT iHandled = 0;
     for (TUINT32 i = 0; i < uiCount; i++) {
         AEntityHashResult &rResult = AEntityHashResultAt(pResults, i);

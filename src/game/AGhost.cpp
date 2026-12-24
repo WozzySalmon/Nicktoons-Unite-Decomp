@@ -790,7 +790,7 @@ void AGhost::Unk7F08048C()
 
     TUnk7F076068 oCallback(pChar);
     TUINT32 uiCount;
-    AEntityHashResult *pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pChar->m_vTranslation, &uiCount, 1.0f,
+    AEntityHashResult *pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pChar->m_vTranslation, 1.0f, &uiCount,
                                                                         &oCallback, 0, 0x1F4, 0);
     m_pUnk16C = TNULL;
     for (TUINT32 i = 0; i < uiCount; ++i) {

@@ -227,7 +227,7 @@ void TUnk7F129738::Unk7F12A46C()
     AEntityHashResult *apFound;
     {
         TVector4 oPos = Unk7F12A1E4();
-        apFound = pSingleton->Unk7F075B94(&oPos, &uiCount, m_pUnk60->m_fUnk8C, TNULL, 0, 0xC8, 0);
+        apFound = pSingleton->Unk7F075B94(&oPos, m_pUnk60->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
     }
 
     TArray<ANTWorldEntity *> oResults((TINT)uiCount, (TINT)uiCount);

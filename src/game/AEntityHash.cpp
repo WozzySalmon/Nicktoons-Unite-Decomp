@@ -236,7 +236,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     return m_apResults;
 }
 
-AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TFLOAT a_fRadius,
+AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
                                             AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
 {
     // DUMMYLOCAL: matches like Unk7F07596C, with the same compiled-out call at

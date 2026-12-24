@@ -301,8 +301,8 @@ void AProjectileDoodleBob::Unk7F17D00C(TVector4 &a_rVelocity, const TVector4 &a_
 TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
     TUINT32 iCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &iCount,
-            TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C, TNULL, 0, 0x1E, 0);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C,
+            &iCount, TNULL, 0, 0x1E, 0);
     TArray<ANTWorldEntity *> oEntities(iCount, iCount);
     oEntities.SetNumElements(iCount);
     for (TUINT32 i = 0; i < iCount; i++)

@@ -212,7 +212,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             if (m_fUnkC4 >= 0.5f) {
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
-                    &((ANTWorldEntity *)m_pEntity)->m_vTranslation, &uCount, 2.0f, TNULL, 0, 500, 0);
+                    &((ANTWorldEntity *)m_pEntity)->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
                 TINT iLevel = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(13), 13);
                 for (TUINT32 i = 0; i < uCount; i++) {
                     if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {

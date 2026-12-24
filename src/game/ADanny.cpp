@@ -1122,7 +1122,7 @@ TBOOL ADanny::Unk7F0A7708()
     if (Unk7F0946CC() == 1) {
         TUnk7F095728 oCallback;
         TUINT32 uiCount;
-        AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, lbl_801959F4, &oCallback, 0, 500, 0);
+        AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, lbl_801959F4, &uiCount, &oCallback, 0, 500, 0);
         return uiCount != 0;
     }
     return TFALSE;
@@ -1136,7 +1136,7 @@ void ADanny::Unk7F0A7710(TINT a_iUnk)
         return;
     TUnk7F095728 oCallback;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, lbl_801959F8,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, lbl_801959F8, &uiCount,
                                                                           &oCallback, 0, 500, 0);
     if (uiCount == 0)
         return;

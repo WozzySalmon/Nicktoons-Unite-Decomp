@@ -441,7 +441,7 @@ void AMiniFleabot::Unk7F0FC574()
             // TObject::IsA gives the original's loop).
             AAINode *pNode = it.Value().pNode;
             TUINT32 uiCount;
-            AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pNode->m_vPosition, &uiCount, 0.5f,
+            AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pNode->m_vPosition, 0.5f, &uiCount,
                                                                                  TNULL, 0, 500, 0);
             TBOOL bOccupied = TFALSE;
             TBOOL bGround = TFALSE;
@@ -629,7 +629,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =
-        AEntityHash::ms_pSingleton->Unk7F075B94(&vSphere, &uiCount, fRadius, TNULL, 0, 500, 0);
+        AEntityHash::ms_pSingleton->Unk7F075B94(&vSphere, fRadius, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);

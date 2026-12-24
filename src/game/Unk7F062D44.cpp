@@ -430,7 +430,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, v
         if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, &uiCount, *pfRadius,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, *pfRadius, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk & 8) {
@@ -484,7 +484,7 @@ void *TUnk801958E8::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFi
         TFLOAT *pfRadius = &vBox.x;
         if (vBox.x < *pfMax)
             pfRadius = pfMax;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, &uiCount, *pfRadius,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, *pfRadius, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
@@ -570,7 +570,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F063540(const TVector4 &a_rStart, const TVector4
     if ((a_iUnk3 & 1) == 0) {
         TFLOAT fHalf = fInitial * 0.5f;
         TVector4 vCentre = a_rStart + a_rDirection * fHalf;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, fHalf,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, fHalf, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk3 & 8) {
@@ -693,7 +693,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F063D0C(const TVector4 &a_rStart, const TVector4
     if ((a_iFlags & 1) == 0) {
         TFLOAT fHalf = fBest * 0.5f;
         TVector4 vCentre = a_rStart + a_rDirection * fHalf;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, fHalf,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, fHalf, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
@@ -767,8 +767,8 @@ TUnk7F068444 *TUnk801958E8::Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadi
     TUnk7F068444 *pResult = TNULL;
     TFLOAT fBest = *a_pfDistance;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, &uiCount,
-            fBest + (a_fRadius + a_fRadius), TNULL, 0, 0x1F4, 0);
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, fBest + (a_fRadius + a_fRadius),
+            &uiCount, TNULL, 0, 0x1F4, 0);
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 0x20) {
@@ -843,7 +843,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, v
     TFLOAT fValue = *a_pfValue;
     if ((a_iUnk1 & 1) == 0) {
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(a_pQuery, &uiCount, a_pQuery->w,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(a_pQuery, a_pQuery->w, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk1 & 8) {
@@ -942,7 +942,7 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
         if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(pCentre, &uiCount, *pfRadius * 1.414f,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(pCentre, *pfRadius * 1.414f, &uiCount,
                                                                               pQuery->m_pUnk40, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (pQuery->m_iUnk30 & 8) {

@@ -189,7 +189,7 @@ void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (Unk7F0803D4() != 0) {
         TUnk7F076068 oCallback(this);
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, 1.0f,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.0f, &uiCount,
                                                                               &oCallback, 0, 0x1F4, 0);
         m_pUnk16C = TNULL;
         for (TUINT32 i = 0; i < uiCount; i++) {

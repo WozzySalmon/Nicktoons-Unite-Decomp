@@ -238,7 +238,7 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
     m_oEffect.Unk7F1E7084(a_fDeltaTime);
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, &uiCount, m_fUnkCC,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, m_fUnkCC, &uiCount,
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (TMath::Abs(aResults[i].m_pEntity->m_vTranslation.y - m_pUnk48->m_vTranslation.y) >= m_fUnkCC * 0.5f)

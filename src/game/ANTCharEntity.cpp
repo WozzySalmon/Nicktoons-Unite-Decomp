@@ -76,8 +76,6 @@ extern const TFLOAT lbl_801984C8;
 
 extern const TFLOAT lbl_801984D0;
 
-extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
-
 extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
 
 extern TPString8 lbl_80196FF0 __asm__("lbl_80196FF0");

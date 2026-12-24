@@ -285,7 +285,7 @@ void AAIBehaviour::Unk7F1B8028()
     const TVector4 &rPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     TFLOAT fRange = Unk7F1B9C14();
-    AEntityHashResult *pResults = pHash->Unk7F075B94(&rPosition, &uiCount, fRange, &oCallback, 0, 0x1F4, 0);
+    AEntityHashResult *pResults = pHash->Unk7F075B94(&rPosition, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
     TFLOAT fRangeSq = Unk7F1B9C14();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {

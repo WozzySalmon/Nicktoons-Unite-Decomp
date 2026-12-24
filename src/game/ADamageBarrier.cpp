@@ -107,7 +107,7 @@ void ADamageBarrier::Unk7F15E1E4()
 {
     TUnk7F15E538 oCallback(this);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, &uiCount, 1.5f,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.5f, &uiCount,
                                                                          &oCallback, 1, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
