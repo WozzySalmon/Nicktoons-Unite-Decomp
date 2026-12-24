@@ -57,6 +57,14 @@ extern TFLOAT g_fUnk80195AB8 __asm__("lbl_80195AB8");
 // g_fUnk801981D0 by the static initialiser; defined at the end).
 extern TFLOAT g_fUnk801973AC __asm__("lbl_801973AC");
 
+// fn_7F0B7290's collision callback (vtable lbl_8005BEA0, a function-local
+// static): slot 7 ignores everything but the entities whose slot 54
+// returns 0.
+class AGndMotorEntityFilter : public TUnk7F1808E0Base {
+public:
+    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
+};
+
 // Slot 14's collision callback (vtable lbl_8005BE58): its four polygon
 // filters reject the polygons that are too steep to stand on, and it keeps
 // the group hit.
@@ -70,14 +78,6 @@ public:
     virtual void Unk6(const TPString8 &a_rName);
 
     TPString8 *m_pGroup; // 0x4
-};
-
-// fn_7F0B7290's collision callback (vtable lbl_8005BEA0, a function-local
-// static): slot 7 ignores everything but the entities whose slot 54
-// returns 0.
-class AGndMotorEntityFilter : public TUnk7F1808E0Base {
-public:
-    virtual TBOOL Unk7(ANTWorldEntity *a_pEntity);
 };
 
 // Whether a character state is one of a set (game/AEntityAnimUnitTest.cpp).
