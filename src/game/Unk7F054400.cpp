@@ -258,7 +258,8 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
                 TMaterial *pNext = pMesh->m_apMaterials[pInstance->m_aiUnk98[5]];
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
-                    pMaterial->m_fUnk98 = a_pData->m_pModel->m_fUnkB0;
+                    pInstance = a_pData->m_pModel;
+                    pMaterial->m_fUnk98 = pInstance->m_fUnkB0;
                     pMesh->m_pMaterial = pMaterial;
                 }
             } else {

@@ -588,14 +588,14 @@ struct TUnk7F066A50Hit {
     TUnk7F066A50Hit &operator=(const TUnk7F066A50Hit &a_rOther)
     {
         m_iGroup = a_rOther.m_iGroup;
-        m_vPlane = a_rOther.m_vPlane;
+        m_oPlane = a_rOther.m_oPlane;
         m_fDistance = a_rOther.m_fDistance;
         for (TINT i = 0; i < 3; i++)
             m_apVertices[i] = a_rOther.m_apVertices[i];
         return *this;
     }
     TINT m_iGroup;                                   // 0x0
-    TVector4 m_vPlane __attribute__((aligned(16)));  // 0x10: the normal, then the distance
+    TPlane m_oPlane __attribute__((aligned(16)));  // 0x10: the normal, then the distance
     TFLOAT m_fDistance;                              // 0x20
     void *m_apVertices[3];                           // 0x24
 };
@@ -621,6 +621,34 @@ template <>
 TUnk7F066A50HitVector::Iterator::Iterator(TUnk7F066A50HitVector *a_pVector, TINT a_iIndex)
     : m_iIndex(a_iIndex), m_pVector(a_pVector)
 {
+}
+
+template <>
+inline TUnk7F066A50Hits::Iterator TUnk7F066A50Hits::FindInsertionPoint(const TUnk7F066A50Hit &a_rcValue, TBOOL &a_rbNotUnique)
+{
+    TINT iSearchStart = 0;
+    TINT iSearchEnd = TUnk7F066A50HitVector::Size() - 1;
+    a_rbNotUnique = TFALSE;
+
+    while (iSearchStart <= iSearchEnd) {
+        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
+        TUnk7F066A50Hit *pItems = m_aItems;
+        TINT iSortResult = TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]);
+
+        if (iSortResult < 0) {
+            iSearchEnd = iMiddle - 1;
+        } else if (iSortResult > 0) {
+            iSearchStart = iMiddle + 1;
+        } else {
+            // Skips the equal items, so the new one goes after them.
+            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F066A50HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
+                ;
+            a_rbNotUnique = TTRUE;
+            return Iterator(this, iMiddle);
+        }
+    }
+
+    return Iterator(this, iSearchStart);
 }
 
 template <>
@@ -1061,16 +1089,18 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
 
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
     lbl_80195910->m_oUnk110.m_uiFlags &= ~3;
+    const TVector4 &rcDirection = vDirection;
+    const TVector4 &rcCentre = vCentre;
+    const TVector4 &rcExtents = vExtents;
     TUnk80195910AABB oBox;
-    TVector4 vMiddle;
-    vMiddle = vDirection;
-    vMiddle.Multiply(*a_pfTime * 0.5f);
+    TVector4 vMiddle = rcDirection;
+    vMiddle *= *a_pfTime * 0.5f;
     TVector4 vSize = vMiddle;
     vSize.Abs4();
     // Through AsVector3: the inlined adds and copies then read the frame
     // through the vectors' address registers, as in the original.
-    vSize.Add(vExtents.AsVector3());
-    vMiddle.Add(vCentre.AsVector3());
+    vSize.Add(rcExtents.AsVector3());
+    vMiddle.Add(rcCentre.AsVector3());
     oBox.m_vCentre = vMiddle.AsVector3();
     oBox.m_vExtents = vSize.AsVector3();
     TUnk7F251EE0 *pModel = Unk7F067414();
@@ -1097,7 +1127,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
                 if (a_pFilter->Unk0(&vWorld))
                     continue;
             }
-            if (oHit.m_vNormal.Unk7F299154(vDirection) >= 0.0f)
+            if (oHit.m_vNormal.Unk7F299154(rcDirection) >= 0.0f)
                 continue;
             oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
@@ -1107,8 +1137,6 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             oHits.Push(oHit);
         }
 
-        const TVector4 &rcCentre = vCentre;
-        const TVector4 &rcExtents = vExtents;
         iCount = oHits.Size();
         TFLOAT afAxis[3];
         TVector4 vPoint;
@@ -1116,7 +1144,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
             TUnk7F065644Hit &rHit = oHits.m_aItems[j];
             vPoint = rcCentre;
             TFLOAT fOldTime = *a_pfTime;
-            if (!TMath::SweptAABBVsTriangle(rcCentre, rcExtents, vDirection, (const TVector3 *const *)rHit.m_apVertices,
+            if (!TMath::SweptAABBVsTriangle(rcCentre, rcExtents, rcDirection, (const TVector3 *const *)rHit.m_apVertices,
                                             *a_pfTime, &vPoint))
                 continue;
             if (!(*a_pfTime >= 0.0f))
@@ -1211,6 +1239,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
     TUnk7F251EE0 *pModel = Unk7F067414();
     lbl_80195910->m_oUnk1C8.Collide(&lbl_80195910->m_oUnk218, oCapsule, pModel, TNULL, TNULL);
 
+    const TVector4 &rcStart = vStart;
+    const TVector4 &rcDirection = vDirection;
     TUnk7F066A50Hits oHits;
     if (lbl_80195910->m_oUnk1C8.GetContactStatus()) {
         vNormal.Set(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1222,26 +1252,26 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
 
         TUnk7F066A50Hit oHit;
         TPlane oPlane;
-        TINT i;
-        for (i = 0; i < iCount; i++) {
+        for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
-            oHit.m_vPlane = oPlane.AsVector4();
+            oHit.m_oPlane = oPlane;
             oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
-            if (!(pCollision->m_vecCollGroups[oHit.m_iGroup].uiUnk3 & a_iMask))
+            TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
+            if (!(rGroup.uiUnk3 & a_iMask))
                 continue;
             if (a_pFilter) {
-                vPlaneNormal.Set(oHit.m_vPlane.AsVector3());
+                vPlaneNormal = oHit.m_oPlane.m_Normal;
                 TMatrix44::RotateVector(vWorld, oMatrix, vPlaneNormal);
                 vWorld.Normalise();
                 if (a_pFilter->Unk1(&vWorld))
                     continue;
             }
-            if (TVector3::DotProduct(oHit.m_vPlane.AsVector3(), vDirection.AsVector3()) >= 0.0f)
+            if (TVector3::DotProduct(oHit.m_oPlane.m_Normal, rcDirection.AsVector3()) >= 0.0f)
                 continue;
-            oHit.m_fDistance = TVector3::DotProduct(vStart.AsVector3(), oHit.m_vPlane.AsVector3()) - oHit.m_vPlane.w;
+            oHit.m_fDistance = oHit.m_oPlane.GetDistance(rcStart);
             oHits.Push(oHit);
         }
 
@@ -1249,15 +1279,17 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
         TFLOAT fNearest = g_fMaxFloat;
         TFLOAT fClosest = fNearest;
         iCount = oHits.Size();
-        for (i = 0; i < iCount; i++) {
+        for (TINT i = 0; i < iCount; i++) {
             TUnk7F066A50Hit &rHit = oHits.m_aItems[i];
-            TVector4 vFrom = vStart;
+            TVector4 vFrom;
             TVector4 vHitNormal;
-            vHitNormal.Set(rHit.m_vPlane.AsVector3());
-            TVector4 vAlong = vDirection;
+            TVector4 vAlong;
+            vFrom = rcStart;
+            vAlong = rcDirection;
+            vHitNormal = rHit.m_oPlane.GetNormal();
             TFLOAT fOldTime = *a_pfTime;
-            if (!TMath::SweptSphereVsTriangle(vStart, a_fRadius, vDirection, (const TVector3 *const *)rHit.m_apVertices, fTime,
-                                              *(const TPlane *)&rHit.m_vPlane, vHitNormal))
+            if (!TMath::SweptSphereVsTriangle(rcStart, a_fRadius, rcDirection, (const TVector3 *const *)rHit.m_apVertices, fTime,
+                                              rHit.m_oPlane, vHitNormal))
                 continue;
             *a_pfTime = fTime;
             fTime += 1.0f;
@@ -1269,8 +1301,8 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
                 continue;
 
             vNormal.Add(vHitNormal);
-            TVector4 vPoint = vStart + vDirection * *a_pfTime;
-            TFLOAT fDistance = TVector3::DotProduct(vPoint.AsVector3(), rHit.m_vPlane.AsVector3()) - rHit.m_vPlane.w;
+            TVector4 vPoint = rcStart + rcDirection * *a_pfTime;
+            TFLOAT fDistance = rHit.m_oPlane.GetDistance(vPoint);
             if (!(fClosest <= fDistance))
                 fClosest = fDistance;
             if (fNearest < *a_pfTime)
@@ -1279,21 +1311,20 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
             fNearest = *a_pfTime;
             bHit = TTRUE;
             iGroup = rHit.m_iGroup;
-            fStep = TMath::Max(TMath::Max(((TVector3 *)rHit.m_apVertices[1])->z,
-                                        ((TVector3 *)rHit.m_apVertices[0])->z),
-                               ((TVector3 *)rHit.m_apVertices[2])->z) -
-                    (vStart.z - a_fRadius);
-            if (!(fStep <= a_fMaxStep))
-                fStep = -1.0f;
+            TFLOAT fHeight = TMath::Max(((TVector3 *)rHit.m_apVertices[0])->z,
+                                        ((TVector3 *)rHit.m_apVertices[1])->z,
+                                        ((TVector3 *)rHit.m_apVertices[2])->z) -
+                    (rcStart.z - a_fRadius);
+            fStep = !(fHeight <= a_fMaxStep) ? -1.0f : fHeight;
         }
 
         if (bHit) {
-            a_pNormal->Set(vNormal.x, vNormal.y, vNormal.z, 1.0f);
+            *a_pNormal = vNormal.AsVector3();
             a_pNormal->Normalise();
             TMatrix44::RotateVector(*a_pNormal, oMatrix, *a_pNormal);
             *a_pfStep = fStep;
             if (a_pFilter)
-                a_pFilter->Unk5(&pCollision->m_vecCollGroups[iGroup]);
+                a_pFilter->Unk5(&pCollision->m_vecCollGroups.Data()[iGroup]);
         }
     }
     return bHit;
