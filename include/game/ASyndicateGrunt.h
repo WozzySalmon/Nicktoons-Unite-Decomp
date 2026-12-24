@@ -56,7 +56,7 @@ public:
     TFLOAT m_fUnk414;        // 0x414
     TINT m_iUnk418;          // 0x418
     TFLOAT m_fUnk41C;        // 0x41C
-    TUnk7F16D7CC *m_pUnk420; // 0x420
+    TUnk7F16D7CC *m_pBomb; // 0x420
     TINT m_iUnk424;          // 0x424
     TINT m_iUnk428;          // 0x428
     TUINT8 m_aUnk42C[4];     // 0x42C..0x42F

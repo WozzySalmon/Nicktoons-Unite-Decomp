@@ -67,8 +67,8 @@ void AInGameOptionsScreen::OnQuestionDone(TINT a_iFlag)
 }
 
 AInGameOptionsScreen::AInGameOptionsScreen(AInGameMainMenuState *a_pState, TINT a_iFlag)
-    : AInGameMenuScreen(a_pState, 5), m_pSoundVolume(TNULL), m_pMusicVolume(TNULL), m_pUnk12C(TNULL),
-      m_pUnk130(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
+    : AInGameMenuScreen(a_pState, 5), m_pSoundVolume(TNULL), m_pMusicVolume(TNULL), m_pSpeakerToggle(TNULL),
+      m_pVibrationToggle(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
       m_iUnk148(0), m_iUnk14C(0)
 {
     m_iUnk08 = 5;
@@ -105,7 +105,7 @@ void AInGameOptionsScreen::Open()
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
-        m_pUnk130 = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
+        m_pVibrationToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
     }
 
     {
@@ -121,7 +121,7 @@ void AInGameOptionsScreen::Open()
         oEntry.m_fUnk28 = pLook->m_fUnk4C;
         oEntry.m_fUnk18 = pLook->m_fUnk44;
         oEntry.m_fUnk1C = pLook->m_fUnk48;
-        m_pUnk12C = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
+        m_pSpeakerToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_pSelf);
 
         AGUIMenuSliderRecord oRecord;
         oRecord.m_pSection00 = Unk7F2AECAC("HighlightBarMenu");
@@ -185,9 +185,9 @@ void AInGameOptionsScreen::Open()
     if (m_iUnk144 == 1)
         UpdateVibrationOption();
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
-    m_iUnk148 = m_pUnk12C->m_iValue;
+    m_iUnk148 = m_pSpeakerToggle->m_iValue;
     if (m_iUnk144 == 1)
-        m_iUnk14C = m_pUnk130->m_iValue;
+        m_iUnk14C = m_pVibrationToggle->m_iValue;
     AInGameMenuScreen::Open();
 }
 
@@ -263,8 +263,8 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
                                                   GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"),
                                                   GetMusicVolume(), 0.0f);
-        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetSoundVolume(GetSoundVolume());
-        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetMusicVolume(GetMusicVolume());
+        g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.SetSoundVolume(GetSoundVolume());
+        g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.SetMusicVolume(GetMusicVolume());
         if (m_iUnk144 == 1) {
             AInGamePauseScreen *pScreen = new AInGamePauseScreen(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -314,9 +314,9 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    SetSpeakerOption(m_pUnk12C->m_iValue);
+    SetSpeakerOption(m_pSpeakerToggle->m_iValue);
     if (m_iUnk144 == 1)
-        SetVibrationOption(m_pUnk130->m_iValue, 0, 0);
+        SetVibrationOption(m_pVibrationToggle->m_iValue, 0, 0);
 
     // Every 0.1 seconds, the volumes follow the sliders.
     if (m_fUnk134 < 0.1f) {
@@ -386,9 +386,9 @@ void AInGameOptionsScreen::UpdateSpeakerOption()
 {
     TINT iMode = ASoundManager::ms_pSingleton->GetMusicMode();
     if (iMode == 4)
-        m_pUnk12C->SetValue(0, 0);
+        m_pSpeakerToggle->SetValue(0, 0);
     else if (iMode == 2)
-        m_pUnk12C->SetValue(1, 0);
+        m_pSpeakerToggle->SetValue(1, 0);
 }
 
 void AInGameOptionsScreen::ShowEntries(TINT a_bShow)
@@ -396,9 +396,9 @@ void AInGameOptionsScreen::ShowEntries(TINT a_bShow)
     m_pMenu->Show(a_bShow);
     m_pSoundVolume->SetFlag(1, a_bShow);
     m_pMusicVolume->SetFlag(1, a_bShow);
-    m_pUnk12C->SetFlag(1, a_bShow);
+    m_pSpeakerToggle->SetFlag(1, a_bShow);
     if (m_iUnk144 == 1)
-        m_pUnk130->SetFlag(1, a_bShow);
+        m_pVibrationToggle->SetFlag(1, a_bShow);
 }
 
 void AInGameOptionsScreen::SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest)
@@ -432,7 +432,7 @@ void AInGameOptionsScreen::SetControllerVibration(TINT a_bOff)
             TINT iIndex = AInputDeviceManager::ms_pSingleton->GetPort(oCommand);
             if (a_bOff != AInputDeviceManager::ms_pSingleton->IsVibrationOn(iIndex)) {
                 if (pDevice == AInputDeviceManager::ms_pSingleton->GetFirstDevice())
-                    g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetFlag(a_bOff);
+                    g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.SetFlag(a_bOff);
                 AInputDeviceManager::ms_pSingleton->SetVibration(a_bOff, iIndex);
                 TINT iController = APlayerManager::ms_pSingleton->GetPlayerIndex(pDevice);
                 if (iController != 5 && a_bOff == 1)
@@ -446,16 +446,16 @@ void AInGameOptionsScreen::UpdateVibrationOption()
 {
     if (m_iUnk144 == 0) {
         if (AVibratorManager::ms_pSingleton->m_iFlags & 1)
-            m_pUnk130->SetValue(0, 0);
+            m_pVibrationToggle->SetValue(0, 0);
         else
-            m_pUnk130->SetValue(1, 0);
+            m_pVibrationToggle->SetValue(1, 0);
     } else {
         TVibrator *pCommand = AInputDeviceManager::ms_pSingleton->GetVibrator(m_pDevice);
         if (pCommand) {
             if (pCommand->m_uiFlags & 1)
-                m_pUnk130->SetValue(0, 0);
+                m_pVibrationToggle->SetValue(0, 0);
             else
-                m_pUnk130->SetValue(1, 0);
+                m_pVibrationToggle->SetValue(1, 0);
         }
     }
 }

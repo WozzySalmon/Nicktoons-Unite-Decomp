@@ -86,8 +86,8 @@ void AFleabotBoss::InitialiseClass() {}
 void AFleabotBoss::DeinitialiseClass() {}
 
 AFleabotBoss::AFleabotBoss()
-    : AEnemyBoss(lbl_80196FD0), m_iUnk418(0), m_iUnk41C(0), m_iUnk428(0), m_iUnk42C(0),
-      m_iUnk430(0), m_fUnk434(0.0f), m_fUnk438(0.0f), m_fUnk43C(0.0f), m_fUnk440(-1.0f),
+    : AEnemyBoss(lbl_80196FD0), m_iUnk418(0), m_iUnk41C(0), m_iUnk428(0), m_iDamageLeft(0),
+      m_iWaypoint(0), m_fUnk434(0.0f), m_fUnk438(0.0f), m_fUnk43C(0.0f), m_fUnk440(-1.0f),
       m_fUnk444(-1.0f), m_fUnk448(-1.0f), m_fUnk44C(-1.0f)
 {
     ANTWorldEntityAnimated::SetVisible(1);
@@ -112,12 +112,12 @@ AFleabotBoss::AFleabotBoss()
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk424 = oModel->GetBone(TString8("ch_main_locator", TNULL));
+        m_iMainBone = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
-    m_oUnk530.Init(g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
-    m_oUnk530.SetAlpha(1.0f);
+    m_oGroundParticle.Init(g_pUnk80195B1C->m_pUnkC->m_fFleabotParticleColour, 0.0f, TVector4::VEC_ZERO);
+    m_oGroundParticle.SetAlpha(1.0f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
-    m_pUnk510 = TNULL;
+    m_pBomb = TNULL;
     SetPhase(0);
     m_iUnk414 = 0;
 
@@ -130,9 +130,9 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk5AC = oModel->GetBone(TString8("ch_origin", TNULL));
     }
-    m_oUnk5A4 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
-    m_oUnk5A4->SetBlendModeAlpha();
-    m_oUnk5A4->SetVisible(0);
+    m_pImpactModel = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenimpact", TNULL));
+    m_pImpactModel->SetBlendModeAlpha();
+    m_pImpactModel->SetVisible(0);
 
     SetHudElement((AHarvesterWalkBar *)new AFleabotBossBar(pChar));
     FindWaypoints();
@@ -149,9 +149,9 @@ AFleabotBoss::~AFleabotBoss()
         m_oUnk5A0 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_oUnk5A4) {
-        AModelInstance *pModel = m_oUnk5A4.Get();
-        m_oUnk5A4 = TNULL;
+    if (m_pImpactModel) {
+        AModelInstance *pModel = m_pImpactModel.Get();
+        m_pImpactModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -191,7 +191,7 @@ TVector4 AFleabotBoss::GetWantedPosition()
         }
         return vBest;
     }
-    return m_apWaypoints[m_iUnk430]->m_vTranslation;
+    return m_apWaypoints[m_iWaypoint]->m_vTranslation;
 }
 TVector4 AFleabotBoss::GetWantedFacing()
 {
@@ -226,8 +226,8 @@ TVector4 AFleabotBoss::GetWantedFacing()
 }
 void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_oUnk530.HasParticle())
-        m_oUnk530.UpdateAt(m_vTranslation, a_fDeltaTime);
+    if (m_oGroundParticle.HasParticle())
+        m_oGroundParticle.UpdateAt(m_vTranslation, a_fDeltaTime);
 
     if (IsDead() && GetState() != 0x83) {
         OnDeath();
@@ -239,14 +239,14 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk41C == 1) {
         TMatrix44 oTransform;
         m_oUnk5A0->GetBoneMatrix(m_iUnk5A8, oTransform);
-        m_oUnk5A4->SetMatrix(oTransform);
+        m_pImpactModel->SetMatrix(oTransform);
     }
 
     for (TINT i = 0; i < 2; i++)
         m_aLegs[i].Update(a_fDeltaTime);
     AFleabotShockwave::UpdateScrollCurve(a_fDeltaTime);
 
-    if (m_pUnk510 != TNULL) {
+    if (m_pBomb != TNULL) {
         // A bomb is held: drop it after 2.2 seconds or once the target is
         // more than 45 degrees off the boss's facing.
         m_fUnk438 += a_fDeltaTime;
@@ -325,7 +325,7 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth) {
         if (m_fUnk434 < 0.0f ||
-            (TFLOAT)m_iUnk42C > ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
+            (TFLOAT)m_iDamageLeft > ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
             SetPhase(3);
         }
     } else if (m_iUnk410 == 4) {
@@ -340,8 +340,8 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
             AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
             m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iMaxHealth);
         }
-    } else if (m_iUnk410 == 6 && m_iUnk430 > 4) {
-        m_iUnk430 = 0;
+    } else if (m_iUnk410 == 6 && m_iWaypoint > 4) {
+        m_iWaypoint = 0;
         SetPhase(2);
     }
 }
@@ -357,7 +357,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk60, pTuning->m_fUnk64);
         else
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk58, pTuning->m_fUnk5C);
-        m_iUnk42C = 0;
+        m_iDamageLeft = 0;
         break;
     }
     case 4:
@@ -365,8 +365,8 @@ void AFleabotBoss::SetPhase(TINT a_iState)
         m_iUnk41C = 0;
         break;
     case 6:
-        m_iUnk430 = 0;
-        m_iUnk42C = 0;
+        m_iWaypoint = 0;
+        m_iDamageLeft = 0;
         break;
     }
 }
@@ -431,7 +431,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
                     if (m_iUnk410 == 4) {
                         SetPhase(5);
                         m_oUnk5A0->SetVisible(0);
-                        m_oUnk5A4->SetVisible(0);
+                        m_pImpactModel->SetVisible(0);
                         m_iUnk41C = 0;
                     }
                     FindComponent<AFleabotBossSchedule>()->StartSchedule(0x68);
@@ -520,7 +520,7 @@ void AFleabotBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 void AFleabotBoss::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iUnk428++;
-    m_iUnk42C -= a_iUnk;
+    m_iDamageLeft -= a_iUnk;
     AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 void AFleabotBoss::SpawnMinions()
@@ -559,13 +559,13 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         GetAnimatable()->GetModelRef()->GetBoneMatrix(m_iUnk5AC, oTransform);
         m_oUnk5A0->SetPosition(oTransform.GetTranslation());
         m_oUnk5A0->GetBoneMatrix(m_iUnk5A8, oTransform);
-        m_oUnk5A4->SetMatrix(oTransform);
+        m_pImpactModel->SetMatrix(oTransform);
         m_oUnk5A0->SetVisible(1);
-        m_oUnk5A4->SetVisible(1);
+        m_pImpactModel->SetVisible(1);
         m_iUnk41C = 1;
     } else if (pFrame->m_strName.GetPtr() == lbl_80197268.GetPtr()) {
         m_oUnk5A0->SetVisible(0);
-        m_oUnk5A4->SetVisible(0);
+        m_pImpactModel->SetVisible(0);
         m_iUnk41C = 0;
     } else if (pFrame->m_strName.GetPtr() == lbl_80197220.GetPtr()) {
         // Fire: a bomb at the target (the held one, or a new one) and two
@@ -585,7 +585,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         TMatrix44 oTransform;
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk424, oTransform);
+            oModel->GetBoneMatrix(m_iMainBone, oTransform);
         }
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
@@ -597,18 +597,18 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         vVelocity.Normalise();
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
-        if (m_pUnk510 == TNULL) {
-            m_pUnk510 = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
-            if (m_pUnk510 != TNULL) {
+        if (m_pBomb == TNULL) {
+            m_pBomb = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
+            if (m_pBomb != TNULL) {
                 m_fUnk438 = 0.0f;
-                m_pUnk510->m_pUnk40 = this;
-                m_pUnk510->SetBone(m_iUnk424);
+                m_pBomb->m_pHolder = this;
+                m_pBomb->SetBone(m_iMainBone);
             }
         }
-        if (m_pUnk510 != TNULL) {
+        if (m_pBomb != TNULL) {
             m_fUnk438 = 0.0f;
-            m_pUnk510->Launch(vVelocity);
-            m_pUnk510 = TNULL;
+            m_pBomb->Launch(vVelocity);
+            m_pBomb = TNULL;
         }
         for (TINT i = 0; i <= 1; i++) {
             TVector4 vSide = vVelocity;
@@ -619,8 +619,8 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             AProjectileFleabotBossBomb *pBomb =
                 (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vSide);
             if (pBomb != TNULL) {
-                pBomb->m_pUnk40 = this;
-                pBomb->SetBone(m_iUnk424);
+                pBomb->m_pHolder = this;
+                pBomb->SetBone(m_iMainBone);
                 pBomb->Launch(vSide);
             }
         }
@@ -668,7 +668,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(GetAnimatable()->GetModelRef());
-            oModel->GetBoneMatrix(m_iUnk424, oMatrix);
+            oModel->GetBoneMatrix(m_iMainBone, oMatrix);
         }
         oMatrix.GetTranslation(vGun);
         m_oComponents.GetBehaviour()->GetEnemyPosition(&vVelocity);
@@ -676,11 +676,11 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         vVelocity.NormaliseXZ();
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
-        m_pUnk510 = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
-        if (m_pUnk510 != TNULL) {
+        m_pBomb = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
+        if (m_pBomb != TNULL) {
             m_fUnk438 = 0.0f;
-            m_pUnk510->m_pUnk40 = this;
-            m_pUnk510->SetBone(m_iUnk424);
+            m_pBomb->m_pHolder = this;
+            m_pBomb->SetBone(m_iMainBone);
         }
         break;
     }
@@ -777,7 +777,7 @@ void AFleabotBoss::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     if (pFrame->m_strName == lbl_801970D8) {
         m_iUnk418 = 0;
         if (m_iUnk410 == 6)
-            m_iUnk430++;
+            m_iWaypoint++;
         return;
     }
     if (pFrame->m_strName == lbl_801970E4) {
@@ -788,10 +788,10 @@ void AFleabotBoss::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_p
 }
 void AFleabotBoss::RemoveLaser()
 {
-    if (m_pUnk510 != TNULL) {
+    if (m_pBomb != TNULL) {
         m_fUnk438 = 0.0f;
-        m_pUnk510->Finish();
-        m_pUnk510 = TNULL;
+        m_pBomb->Finish();
+        m_pBomb = TNULL;
     }
 }
 void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
@@ -805,7 +805,7 @@ void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AFleabotBoss::OnDeath()
 {
-    AGroundParticle *pEffect = &m_oUnk530;
+    AGroundParticle *pEffect = &m_oGroundParticle;
     TBOOL bActive = 1;
     if (pEffect->m_pParticle == 0)
         bActive = 0;
@@ -830,13 +830,13 @@ void AFleabotBoss::Reset(TINT a_iUnk)
         SetPhase(2);
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->StartSchedule(0x13);
-        if (!m_oUnk530.HasParticle()) {
+        if (!m_oGroundParticle.HasParticle()) {
             AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = 5.0f;
-                m_oUnk530.SetParticle(pParticle);
+                m_oGroundParticle.SetParticle(pParticle);
             }
         }
     }

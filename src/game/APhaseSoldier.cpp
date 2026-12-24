@@ -106,8 +106,8 @@ APhaseSoldier::APhaseSoldier()
     m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
     m_iUnk400 = oModelRef->GetBone(TString8("ch_r_locator"));
     oModelRef->SetPhase1();
-    m_oUnk300.Set(1, TFALSE);
-    m_oUnk300.Set(2, TFALSE);
+    m_oEnemyFlags.Set(1, TFALSE);
+    m_oEnemyFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
     m_iHealth = pChar->m_iMaxHealth = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     SetIdleMode(0);

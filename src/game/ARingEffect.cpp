@@ -74,8 +74,8 @@ ARingEffect::ARingEffect()
     , m_oUnk60(0.0f)
 {
     for (TINT i = 2; i >= 0; i--)
-        m_apUnk04[i] = TNULL;
-    m_fUnk10 = 0.0f;
+        m_apParticles[i] = TNULL;
+    m_fAngle = 0.0f;
     m_oUnk1C.AddKey(8.0f, 1.0f);
     m_oUnk1C.AddKey(-40.0f, 0.0f);
     m_oUnk60.AddKey(10.0f, 1.0f);
@@ -84,22 +84,22 @@ ARingEffect::ARingEffect()
 
 void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
 {
-    m_apUnk04[1] = a_pUnk2;
-    m_apUnk04[2] = a_pUnk3;
+    m_apParticles[1] = a_pUnk2;
+    m_apParticles[2] = a_pUnk3;
     m_fTimer = 0.175f;
-    m_fUnk18 = 2.3f;
+    m_fScale = 2.3f;
     m_iKey = a_iKey;
-    m_apUnk04[0] = a_pUnk1;
+    m_apParticles[0] = a_pUnk1;
     m_fStartScale = a_fUnk;
     a_pUnk1->m_fUnk5C = a_fUnk * 2.3f;
-    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * a_fUnk;
-    m_apUnk04[2]->m_fUnk5C = a_fUnk * 1.6f;
+    m_apParticles[1]->m_fUnk5C = m_fScale * a_fUnk;
+    m_apParticles[2]->m_fUnk5C = a_fUnk * 1.6f;
     TVector4 vColour;
     GetTargetBonePosition(a_iKey, &vColour);
     static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
     for (TINT i = 0; i < 3; i++) {
-        m_apUnk04[i]->m_vUnk10 = vColour;
-        m_apUnk04[i]->m_uiColour = s_uiColour;
+        m_apParticles[i]->m_vUnk10 = vColour;
+        m_apParticles[i]->m_uiColour = s_uiColour;
     }
     m_oUnk1C.Reset();
     m_oUnk60.Reset();
@@ -108,7 +108,7 @@ void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, APa
 void ARingEffect::Restart()
 {
     m_fTimer = 0.175f;
-    m_fUnk18 = 2.3f;
+    m_fScale = 2.3f;
     m_oUnk1C.Reset();
     m_oUnk60.Reset();
 }
@@ -120,30 +120,30 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
         for (TINT i = 0; i < 3; i++) {
-            m_apUnk04[i]->Reset();
-            m_apUnk04[i] = TNULL;
+            m_apParticles[i]->Reset();
+            m_apParticles[i] = TNULL;
         }
         return 0;
     }
-    m_fUnk18 = a_fDeltaTime * -4.2f + m_fUnk18;
-    m_apUnk04[0]->m_fUnk5C = m_fUnk18 * m_fStartScale;
+    m_fScale = a_fDeltaTime * -4.2f + m_fScale;
+    m_apParticles[0]->m_fUnk5C = m_fScale * m_fStartScale;
     AKeyframedValue *pFirst = &m_oUnk1C;
     AKeyframedValue *pSecond = &m_oUnk60;
-    m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fStartScale;
+    m_apParticles[1]->m_fUnk5C = m_fScale * m_fStartScale;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
     TFLOAT fScale = 255.0f;
     TINT iMask = 0xFFFFFF00;
     TINT iColour = (TINT)(fValue * fScale) | iMask;
-    m_apUnk04[0]->m_uiColour = iColour;
-    m_apUnk04[1]->m_uiColour = iColour;
+    m_apParticles[0]->m_uiColour = iColour;
+    m_apParticles[1]->m_uiColour = iColour;
     pSecond->Update(a_fDeltaTime);
     fValue = pSecond->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
-    m_apUnk04[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;
-    TFLOAT fAngle = a_fDeltaTime * 0.5f + m_fUnk10;
-    m_fUnk10 = fAngle;
+    m_apParticles[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;
+    TFLOAT fAngle = a_fDeltaTime * 0.5f + m_fAngle;
+    m_fAngle = fAngle;
     // A local copy of the period: the loop then compares with the register
     // loaded for the first test (no extra fmr).
     TFLOAT fPeriod = lbl_801984D0;
@@ -151,11 +151,11 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
         do {
             fAngle -= fPeriod;
         } while (fPeriod <= fAngle);
-        m_fUnk10 = fAngle;
+        m_fAngle = fAngle;
     }
-    SetRotation(m_apUnk04[0], 0.0f, 0.0f, m_fUnk10);
-    SetRotation(m_apUnk04[1], 0.0f, 0.0f, m_fUnk10);
-    SetRotation(m_apUnk04[2], 0.0f, 0.0f, -m_fUnk10);
+    SetRotation(m_apParticles[0], 0.0f, 0.0f, m_fAngle);
+    SetRotation(m_apParticles[1], 0.0f, 0.0f, m_fAngle);
+    SetRotation(m_apParticles[2], 0.0f, 0.0f, -m_fAngle);
     return 1;
 }
 
@@ -165,7 +165,7 @@ void ARingEffect::FollowEntity()
         TVector4 vColour;
         GetTargetBonePosition(m_iKey, &vColour);
         for (TINT i = 0; i < 3; i++)
-            m_apUnk04[i]->m_vUnk10 = vColour;
+            m_apParticles[i]->m_vUnk10 = vColour;
     }
 }
 

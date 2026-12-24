@@ -29,10 +29,10 @@ public:
 
     TRef<AModelInstance> m_oUnk110;      // 0x110
     TRef<AModelInstance> m_oUnk114;      // 0x114
-    TRef<AModelInstance> m_aUnk118[3];   // 0x118
+    TRef<AModelInstance> m_apModels[3];   // 0x118
     TRef<AModelInstance> m_oUnk124;      // 0x124
     TRef<AModelInstance> m_oUnk128;      // 0x128
-    AParticleSystemGeneric *m_apUnk12C[3];      // 0x12C
+    AParticleSystemGeneric *m_apEffects[3];      // 0x12C
     TINT m_iCentreBone;                   // 0x138: the "dummy05" bone
     ALinearPair m_oUnk13C;           // 0x13C
     ALinearPair m_oUnk150;           // 0x150

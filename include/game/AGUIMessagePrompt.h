@@ -29,7 +29,7 @@ public:
     TINT m_iUnkBC;               // 0xBC
     TINT m_iEnabled;             // 0xC0
     TFLOAT m_fTime;              // 0xC4
-    TString16 m_strUnkC8;        // 0xC8
+    TString16 m_strPrompt;        // 0xC8
     T2GUITextBox *m_pText;       // 0xD4
     TINT m_iUnkD8;               // 0xD8
 };

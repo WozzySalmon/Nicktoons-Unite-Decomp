@@ -40,25 +40,25 @@ APropBreakable::APropBreakable()
       m_fUnk254(7.0f),
       m_str258(),
       m_iHitPoints(1),
-      m_pUnk26C(TNULL),
+      m_pHitListener(TNULL),
       m_oVec270(&lbl_80197624, 4, 4),
-      m_pUnk288(TNULL),
+      m_pBreakAnimation(TNULL),
       m_iUnk28C(0),
       m_iUnk290(0),
       m_bPickupable(TTRUE)
 {
     m_iUnk298 = 0x11D;
     m_ucEntityBits |= 0x80;
-    m_iUnk25C = 0xC;
-    m_iUnk268 = m_iHitPoints;
+    m_iMaterialKind = 0xC;
+    m_iHitPointsLeft = m_iHitPoints;
 }
 
 APropBreakable::~APropBreakable()
 {
     m_oVec270.Clear();
-    if (m_pAnimD0 != TNULL && m_pUnk288 != 0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk288);
-        delete m_pUnk288;
+    if (m_pAnimD0 != TNULL && m_pBreakAnimation != 0) {
+        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pBreakAnimation);
+        delete m_pBreakAnimation;
     }
 }
 
@@ -70,10 +70,10 @@ void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(oString, "Type");
     m_iUnk260 = PickRandomPickup(GetPickupKind(oString.GetString8().m_pBuffer));
     a_pProperties->GetString(oString, "DebrisType");
-    m_iUnk25C = GetMaterialKind(oString.GetString8().m_pBuffer);
+    m_iMaterialKind = GetMaterialKind(oString.GetString8().m_pBuffer);
 
     a_pProperties->GetInt(m_iHitPoints, "HitPoints");
-    m_iUnk268 = m_iHitPoints;
+    m_iHitPointsLeft = m_iHitPoints;
     a_pProperties->GetIntAsBool(m_bPickupable, "Pickupable");
 }
 
@@ -87,7 +87,7 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     m_iUnk260 = 2;
     m_iUnk298 = 0x11C;
     m_iHitPoints = a_iUnk;
-    m_iUnk268 = a_iUnk;
+    m_iHitPointsLeft = a_iUnk;
     m_str258 = lbl_80196F5C;
     m_bPickupable = TTRUE;
 }
@@ -114,7 +114,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     T2DynamicVector<ADamageTimer>::Iterator itFound = m_oVec270.Find(oEntry);
     if (m_oVec270.End() == itFound) {
         m_oVec270.PushBack(oEntry);
-        m_iUnk268 -= GetAttackDamage(a_iUnk);
+        m_iHitPointsLeft -= GetAttackDamage(a_iUnk);
     }
 
     switch (a_iUnk) {
@@ -136,11 +136,11 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x6C: {
         TObject &rObject = *static_cast<TObject *>(a_pUnk);
         ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);
-        m_iUnk268 -= rChar.IsShielding();
+        m_iHitPointsLeft -= rChar.IsShielding();
         break;
     }
     }
-    if (m_iUnk268 <= 0 && m_iHitPoints > 0 && Unk7F0846C4() == 0) {
+    if (m_iHitPointsLeft <= 0 && m_iHitPoints > 0 && Unk7F0846C4() == 0) {
         m_iUnk28C = 1;
         HitOwner((ANTWorldEntity *)a_pUnk, a_iUnk);
     }
@@ -157,16 +157,16 @@ void APropBreakable::Break()
     if (m_str258.GetString8().Length() != 0)
         AParticleManager::ms_pSingleton->StartEffect(m_str258, vPos, TVector4::VEC_NEGY, TTRUE);
 
-    if (m_iUnk25C != 0xC) {
+    if (m_iMaterialKind != 0xC) {
         AProjectileDebris *aDebris[10];
         for (TINT i = 0; i < 10; i++) {
             vDir = GetRandomThrowVelocity(2, m_fUnk250, m_fUnk254, 4);
             aDebris[i] = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, vPos, vDir);
             if (aDebris[i]) {
-                aDebris[i]->SetMaterial(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+                aDebris[i]->SetMaterial(m_iMaterialKind, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
                 aDebris[i]->m_pThrower = this;
             }
-            if (GetPieceCount(m_iUnk25C) - 1 <= i)
+            if (GetPieceCount(m_iMaterialKind) - 1 <= i)
                 break;
         }
     }
@@ -181,8 +181,8 @@ void APropBreakable::Break()
 
 void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
-    if (m_pUnk26C) {
-        m_pUnk26C->OnPropHit(a_pEntity, a_iUnk, 0);
+    if (m_pHitListener) {
+        m_pHitListener->OnPropHit(a_pEntity, a_iUnk, 0);
         SetHitListener(0);
     }
 }
@@ -202,9 +202,9 @@ void APropBreakable::DropPickup()
 
 TBOOL APropBreakable::SetHitListener(APropHitListener *a_pTarget)
 {
-    if (m_pUnk26C != TNULL)
+    if (m_pHitListener != TNULL)
         return TFALSE;
-    m_pUnk26C = a_pTarget;
+    m_pHitListener = a_pTarget;
     return TTRUE;
 }
 
@@ -213,12 +213,12 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
     APropPickupable::Tick(a_fDeltaTime);
     TINT iState = m_iUnk28C;
     if (iState == 1) {
-        if (m_pUnk288 != 0) {
+        if (m_pBreakAnimation != 0) {
             if (m_iUnk290 == 0) {
                 m_pAnimD0->PlayAnimation(lbl_80196E78);
                 m_iUnk290 = iState;
             }
-            TBOOL bReady = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL;
+            TBOOL bReady = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
             if (!bReady) {
                 Break();
                 DropPickup();
@@ -248,14 +248,14 @@ void APropBreakable::ResetPickupState()
 
 void APropBreakable::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk288 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    m_pBreakAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
-    if (m_pUnk288->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
-        pSet->AddAnimation(m_pUnk288);
+    if (m_pBreakAnimation->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
+        pSet->AddAnimation(m_pBreakAnimation);
     } else {
-        delete m_pUnk288;
-        m_pUnk288 = TNULL;
+        delete m_pBreakAnimation;
+        m_pBreakAnimation = TNULL;
     }
     APropPickupable::PostCreate();
 }

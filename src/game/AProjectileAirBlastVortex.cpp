@@ -19,7 +19,7 @@ TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
 
 AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     : AProjectile(0xA)
-    , m_oUnk48(0.0f)
+    , m_oFade(0.0f)
     , m_oUnk8C(1.0f, 1.0f)
     , m_oUnkD0(0.5f, 2.0f, 0.25f, 30.0f)
 {
@@ -44,8 +44,8 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     }
 
     TFLOAT fMinimum = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk5C;
-    m_oUnk48.AddKey(1.0f / fMinimum, 1.0f);
-    m_oUnk48.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
+    m_oFade.AddKey(1.0f / fMinimum, 1.0f);
+    m_oFade.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
     m_oUnk8C.AddKey(-0.5f, 2.0f);
 }
 
@@ -71,7 +71,7 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
         m_aModels[i]->SetVisible(1);
     }
 
-    m_oUnk48.Reset();
+    m_oFade.Reset();
     m_oUnk8C.Reset();
     m_iStage = 0;
     m_oUnkD0.Reset();
@@ -95,7 +95,7 @@ void AProjectileAirBlastVortex::Finish()
     m_aModels[0]->SetVisible(0);
     m_aModels[1]->SetVisible(0);
     if (m_pEffect) {
-        m_pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pEffect->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }
@@ -107,7 +107,7 @@ void AProjectileAirBlastVortex::OnLifeTimeEnd()
 
 void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
 {
-    AKeyframedValue *pFade = &m_oUnk48;
+    AKeyframedValue *pFade = &m_oFade;
     pFade->Update(a_fDeltaTime);
     TFLOAT fValue = pFade->m_fValue;
     if (fValue <= 0.0f) {
@@ -140,9 +140,9 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_pEffect) {
-        m_pEffect->m_pUnkC->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        m_pEffect->m_pData->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
         oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fLives;
-        m_pEffect->m_pUnkC->m_pSystem->SetPosition(oPosition);
+        m_pEffect->m_pData->m_pSystem->SetPosition(oPosition);
     }
 }
 

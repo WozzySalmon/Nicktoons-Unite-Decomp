@@ -98,7 +98,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
-            if (m_pManager->m_fUnkC > 0.67f) {
+            if (m_pManager->m_fTaskTime > 0.67f) {
                 OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_iUnk0 : -1, 0);
             }
         } else {

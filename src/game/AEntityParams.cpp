@@ -36,7 +36,7 @@ struct TUnk7F069E78Entry {
 AEntityParam *AEntityParams::FindParam(const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i))
             return (AEntityParam *)&((TUnk7F069E78Entry *)m_pUnk8)[i];
     }
@@ -45,7 +45,7 @@ AEntityParam *AEntityParams::FindParam(const char *a_pName) const
 
 AEntityParamList *AEntityParams::GetList() const
 {
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (ENTRY(i).m_iType == 8)
             return ENTRY(i).m_pList;
     }
@@ -55,7 +55,7 @@ AEntityParamList *AEntityParams::GetList() const
 TBOOL AEntityParams::GetInt(TINT &a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rValue = ENTRY(i).m_iValue;
             return TTRUE;
@@ -69,7 +69,7 @@ TBOOL AEntityParams::GetInt(TINT &a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetBool(TBOOL &a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             *(TUINT8 *)&a_rValue = ENTRY(i).m_ucValue13[3];
             return TTRUE;
@@ -81,7 +81,7 @@ TBOOL AEntityParams::GetBool(TBOOL &a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetFloat(TFLOAT &a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rValue = ENTRY(i).m_fValue;
             return TTRUE;
@@ -93,7 +93,7 @@ TBOOL AEntityParams::GetFloat(TFLOAT &a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetIntAsBool(TBOOL &a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rValue = ENTRY(i).m_iValue != 0;
             return TTRUE;
@@ -105,7 +105,7 @@ TBOOL AEntityParams::GetIntAsBool(TBOOL &a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetVector(TVector4 &a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rValue = *ENTRY(i).m_pVector;
             return TTRUE;
@@ -137,7 +137,7 @@ TBOOL AEntityParams::GetValue(TVector4 &a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetString(const char *&a_rValue, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rValue = ENTRY(i).m_szValue;
             return TTRUE;
@@ -149,7 +149,7 @@ TBOOL AEntityParams::GetString(const char *&a_rValue, const char *a_pName) const
 TBOOL AEntityParams::GetString(TPString8 &a_rString, const char *a_pName) const
 {
     TINT iLength = TStringManager::String8Length(a_pName);
-    for (TINT i = 0; i < m_iUnk4; i++) {
+    for (TINT i = 0; i < m_iCount; i++) {
         if (MATCHES(i)) {
             a_rString = TPString8::Create(TStringPools::GetTPString8Pool(), ENTRY(i).m_szValue, TNULL);
             return TTRUE;

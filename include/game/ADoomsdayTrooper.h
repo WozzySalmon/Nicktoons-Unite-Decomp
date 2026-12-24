@@ -89,7 +89,7 @@ public:
     TINT m_iUnk420;             // 0x420
     void *m_pMissileEffect;            // 0x424: the missile effect (AParticleSystemGeneric)
     TRef<AModelInstance> m_pModel428; // 0x428
-    TFLOAT m_fUnk42C;           // 0x42C
+    TFLOAT m_fGlowTurnTime;           // 0x42C
     TINT m_iWeaponTipBone;             // 0x430: "ch_weapon_tip_locator" bone
     TINT m_iWeaponButtBone;             // 0x434: "ch_weapon_butt_locator" bone
     TINT m_iForearmBone;             // 0x438: "c_r_forearm" bone

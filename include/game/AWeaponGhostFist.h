@@ -63,7 +63,7 @@ public:
     ATwinParticleEffect m_unk10;
     ATwinParticleEffect m_unk20;
     TFLOAT m_fUnk30; // -1.0f
-    TINT m_iUnk34;
+    TINT m_iStrike;
     TUINT8 m_aUnk38[8];
     TVector4 m_vec40;
     TINT m_iUnk50; // 0xC1, or 0x10

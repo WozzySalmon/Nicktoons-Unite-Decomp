@@ -76,7 +76,7 @@ static TINT s_iIconColour __asm__("lbl_801973A0") = TColor(0xFFC4007F).m_uiValue
 ASandy::ASandy(const TCHAR *a_szName)
     : AFriendEntity(TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, 0))
 {
-    m_pUnk2F0 = TNULL;
+    m_pLocationIcon = TNULL;
     m_iUnk2F4 = 0;
     m_strTargetPath.m_oRef.m_pPtr = TNULL;
     m_pUnk2FC = TNULL;
@@ -108,18 +108,18 @@ ASandy::ASandy(const TCHAR *a_szName)
     pHud->m_pShown->m_uiColourNow = uiColour;
     m_pHudElement->m_pShown->m_fColourSpeed = AHudData::ms_pSingleton->m_pPlayers->m_fIconOffsetY;
 
-    m_pUnk300 = new ADizzyStars(this, -0.6f);
+    m_pDizzyStars = new ADizzyStars(this, -0.6f);
     m_strActorName = "sandy";
     m_ucEntityBits |= 0x40;
 }
 
 ASandy::~ASandy()
 {
-    if (m_pUnk300 != TNULL)
-        delete m_pUnk300;
+    if (m_pDizzyStars != TNULL)
+        delete m_pDizzyStars;
 
-    if (m_pUnk2F0 != TNULL)
-        delete m_pUnk2F0;
+    if (m_pLocationIcon != TNULL)
+        delete m_pLocationIcon;
 }
 
 void *ASandy::CreateBehaviour()
@@ -153,8 +153,8 @@ void ASandy::PostCreate()
 {
     m_pUnk2FC = ANTWorldEntity::FindEntity(m_strTargetPath);
     m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
-    m_pUnk2F0 = new ALocationIcon(this, GetFaceName());
-    m_pUnk2F0->SetFrameColour(s_iIconColour);
+    m_pLocationIcon = new ALocationIcon(this, GetFaceName());
+    m_pLocationIcon->SetFrameColour(s_iIconColour);
     ANTCharEntity::PostCreate();
 }
 
@@ -164,13 +164,13 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
         m_iUnk2E4 = 1;
         OnIntroOver();
     }
-    if (m_pUnk2F0 != TNULL) {
+    if (m_pLocationIcon != TNULL) {
         TBOOL bFlag = 0;
         if (ASSeqController::ms_pSingleton->IsPlaying() == 0) {
             if (IsVisible() != 0 && m_iUnk2F4 != 0)
                 bFlag = 1;
         }
-        m_pUnk2F0->m_iUnk6C = bFlag;
+        m_pLocationIcon->m_iUnk6C = bFlag;
     }
 
     if (m_ucEntityBits & 0x10)
@@ -184,7 +184,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
             m_pHudElement->m_pShown->StartColourAnimation(1, 0);
         UpdatePendingLife(a_fDeltaTime);
     }
-    m_pUnk300->Update(a_fDeltaTime);
+    m_pDizzyStars->Update(a_fDeltaTime);
 
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
@@ -279,8 +279,8 @@ void ASandy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 
 void ASandy::OnDeath()
 {
-    if (m_pUnk300->m_iShown == 0)
-        m_pUnk300->Start();
+    if (m_pDizzyStars->m_iShown == 0)
+        m_pDizzyStars->Start();
     AFriendEntity::OnDeath();
     ((ANickToonsWorldState *)AWorldStateView::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
 }

@@ -29,7 +29,7 @@
 
 static inline TBOOL HasUnk4E0(APlayerEntity *a_pPlayer)
 {
-    return a_pPlayer->m_pUnk4E0 != TNULL;
+    return a_pPlayer->m_pChains != TNULL;
 }
 
 APlayerManager::APlayerManager()
@@ -106,8 +106,8 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
         m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
         m_aDevices[i].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         m_aiControllers[i] = (TINT)a_pDevice;
-        m_Unk2B0.SetFollowed(i, m_apPlayers[i], uiSlot);
-        m_Unk2B0.ShowFor(m_apPlayers[i], 1);
+        m_oColourMarkers.SetFollowed(i, m_apPlayers[i], uiSlot);
+        m_oColourMarkers.ShowFor(m_apPlayers[i], 1);
         return TTRUE;
     }
     return TFALSE;
@@ -126,7 +126,7 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
     m_aUnk2DC[a_iUnk18] = a_iPlayer;
     m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
-    m_Unk2B0.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
+    m_oColourMarkers.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
 }
 
 void APlayerManager::OnDeviceRemoved(TInputDeviceController *a_pController)
@@ -153,7 +153,7 @@ void APlayerManager::ReleasePlayer(TINT a_iIndex)
     m_aDevices[a_iIndex].m_iPort = -1;
     m_aDevices[a_iIndex].m_iSubPort = -1;
     m_aiControllers[a_iIndex] = 0;
-    m_Unk2B0.ClearSlot(a_iIndex);
+    m_oColourMarkers.ClearSlot(a_iIndex);
     ReplaceUnk2DC(a_iIndex, 4);
 }
 
@@ -212,9 +212,9 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     m_aDevices[a_iTo].m_iSubPort = m_aDevices[a_iFrom].m_iSubPort;
     m_aDevices[a_iFrom].m_iPort = -1;
     m_aDevices[a_iFrom].m_iSubPort = -1;
-    m_Unk2B0.ClearSlot(a_iFrom);
+    m_oColourMarkers.ClearSlot(a_iFrom);
     ReplaceUnk2DC(a_iFrom, a_iTo);
-    m_Unk2B0.SetFollowed(a_iTo, m_apPlayers[a_iTo], uiSlot);
+    m_oColourMarkers.SetFollowed(a_iTo, m_apPlayers[a_iTo], uiSlot);
 }
 
 void APlayerManager::Update(TFLOAT a_fDeltaTime)
@@ -223,7 +223,7 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
         return;
     for (TINT i = 0; i <= 3; i++)
         m_aAttackSlots[i].UpdateSlots(a_fDeltaTime);
-    m_Unk2B0.Update();
+    m_oColourMarkers.Update();
     m_fMarkTime -= a_fDeltaTime;
     if (m_fMarkTime > 0.2f)
         return;

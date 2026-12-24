@@ -13,7 +13,7 @@ class ANamedAnimation;
 // A seesaw (0x1B0 bytes). The two steering nodes at 0x18C/0x190 are joined
 // to the manager at lbl_80195C58; the list at 0x1A0 holds the entities
 // standing on the seesaw, and the one at 0x19C holds them again after the
-// physics step. m_fUnk170/m_fUnk174 are the tilt angle and its speed.
+// physics step. m_fTurnSpeed/m_fSeesawPosition are the tilt angle and its speed.
 // Its unit is game/APropSeesaw.cpp.
 class APropSeesaw : public AWorldPropAnimated {
     TDECLARE_CLASS();
@@ -53,17 +53,17 @@ public:
     void CreateAnimations();
     void GetEndNodes(AAINode **a_ppA, AAINode **a_ppB);
 
-    TFLOAT m_fUnk170;             // 0x170
-    TFLOAT m_fUnk174;             // 0x174
+    TFLOAT m_fTurnSpeed;             // 0x170
+    TFLOAT m_fSeesawPosition;             // 0x174
     TFLOAT m_fUnk178;             // 0x178
     TFLOAT m_fUnk17C;             // 0x17C
     TFLOAT m_fUnk180;             // 0x180
-    ANamedAnimation *m_pUnk184;      // 0x184
-    AAvoidanceBarrier *m_pUnk188; // 0x188
-    AAINode *m_pUnk18C;      // 0x18C
-    AAINode *m_pUnk190;      // 0x190
-    TINT m_iUnk194;               // 0x194
-    TINT m_iUnk198;               // 0x198
+    ANamedAnimation *m_pSeesawAnimation;      // 0x184
+    AAvoidanceBarrier *m_pBarrier; // 0x188
+    AAINode *m_pNodeA;      // 0x18C
+    AAINode *m_pNodeB;      // 0x190
+    TINT m_iNodeABone;               // 0x194
+    TINT m_iNodeBBone;               // 0x198
     SListStorage m_oList19C;      // 0x19C
     SListStorage m_oList1A0;      // 0x1A0
     TUINT8 m_aUnk1A4[0xC];        // 0x1A4..0x1AF

@@ -35,19 +35,19 @@ APropCrockerValve::APropCrockerValve()
     : AWorldPropAnimated(s_strAPropCrockerValveTTGenerator.m_oString)
 {
     m_fUnk174 = 0.0f;
-    m_fUnk184 = 0.0f;
-    m_pUnk170 = TNULL;
+    m_fChargeAngle = 0.0f;
+    m_pValveShield = TNULL;
     m_iUnk178 = 0;
     m_iUnk17C = 0;
     m_iUnk180 = 0;
-    m_pUnk170 = new AShieldCalamitousCrocker(this, TVector4(0.0f, -2.0f, 0.0f, 1.0f));
-    m_pUnk170->Raise();
+    m_pValveShield = new AShieldCalamitousCrocker(this, TVector4(0.0f, -2.0f, 0.0f, 1.0f));
+    m_pValveShield->Raise();
     SetVisible(1);
 }
 
 APropCrockerValve::~APropCrockerValve()
 {
-    delete m_pUnk170;
+    delete m_pValveShield;
 }
 
 void APropCrockerValve::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -64,7 +64,7 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk178 == 1)
         return;
 
-    m_pUnk170->Tick(a_fDeltaTime);
+    m_pValveShield->Tick(a_fDeltaTime);
     if (CanBeFrozen() != 0 && m_iUnk180 == 0) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
@@ -82,17 +82,17 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
         }
 
         if (bNear == TTRUE) {
-            m_fUnk184 += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
+            m_fChargeAngle += a_fDeltaTime;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
             TVector4 v = lbl_8012A6D0 * fValue;
             m_pAnimD0->GetModelRef()->m_vUnk50 = v;
             return;
         }
-        if (m_fUnk184 != 0.0f) {
-            m_fUnk184 += a_fDeltaTime;
-            TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
+        if (m_fChargeAngle != 0.0f) {
+            m_fChargeAngle += a_fDeltaTime;
+            TFLOAT fValue = (1.0f - Unk7F312390(m_fChargeAngle * lbl_801984D0)) * 0.5f;
             if (fValue <= 0.1f) {
-                m_fUnk184 = 0.0f;
+                m_fChargeAngle = 0.0f;
                 return;
             }
             TVector4 v = lbl_8012A6D0 * fValue;
@@ -105,8 +105,8 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
 
 void APropCrockerValve::PreRenderUpdate()
 {
-    if (m_pUnk170 != TNULL)
-        m_pUnk170->PreRenderUpdate();
+    if (m_pValveShield != TNULL)
+        m_pValveShield->PreRenderUpdate();
 }
 
 void APropCrockerValve::SetShielded(TBOOL a_bUnk)
@@ -114,8 +114,8 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
     TINT iUnk178 = m_iUnk178;
     if (iUnk178 == 0) {
         if (a_bUnk != 0) {
-            if (m_pUnk170->IsUp() == 0)
-                m_pUnk170->Raise();
+            if (m_pValveShield->IsUp() == 0)
+                m_pValveShield->Raise();
             m_iUnk17C = iUnk178;
             if (m_iUnk180 == 1 && m_pIceCube != TNULL) {
                 TBOOL bValid = (m_pIceCube->m_iPhase != -1);
@@ -124,8 +124,8 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
             }
             m_pIceCube = TNULL;
         } else {
-            if (m_pUnk170->IsUp() != 0)
-                m_pUnk170->Lower();
+            if (m_pValveShield->IsUp() != 0)
+                m_pValveShield->Lower();
             m_iUnk17C = 1;
         }
     }
@@ -133,7 +133,7 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
 
 void APropCrockerValve::OnIceCubeBroken()
 {
-    if (m_pUnk170->IsUp() == 1 || m_iUnk178 == 1) {
+    if (m_pValveShield->IsUp() == 1 || m_iUnk178 == 1) {
         m_pIceCube = TNULL;
         return;
     }

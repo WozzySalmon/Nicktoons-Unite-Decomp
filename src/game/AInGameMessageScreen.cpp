@@ -11,8 +11,8 @@ AInGameMessageScreen::AInGameMessageScreen(AInGameMainMenuState *a_pState)
     m_fUnk130 = 0.0f;
     m_pBackdrop = TNULL;
     m_iUnk128 = 0;
-    m_pUnk12C = TNULL;
-    m_iUnk134 = 0;
+    m_pPrompt = TNULL;
+    m_iPromptShown = 0;
     CreateBackground();
     CreateTextBox();
 }
@@ -20,10 +20,10 @@ AInGameMessageScreen::AInGameMessageScreen(AInGameMainMenuState *a_pState)
 AInGameMessageScreen::~AInGameMessageScreen()
 {
     OnDeactivate();
-    m_pUnk12C->RemoveFromParent();
+    m_pPrompt->RemoveFromParent();
     m_pBackdrop->RemoveFromParent();
-    delete m_pUnk12C;
-    m_pUnk12C = TNULL;
+    delete m_pPrompt;
+    m_pPrompt = TNULL;
     delete m_pBackdrop;
     m_pBackdrop = TNULL;
 }
@@ -42,10 +42,10 @@ void AInGameMessageScreen::CreateBackground()
 
 void AInGameMessageScreen::CreateTextBox()
 {
-    m_pUnk12C = new AGUIMessagePrompt();
-    m_pUnk12C->m_iUnk30 = m_pUnk12C->m_iUnk2C = 4;
-    m_pUnk12C->m_uiFlags |= 1;
-    m_pBackdrop->AddChildTail(m_pUnk12C);
+    m_pPrompt = new AGUIMessagePrompt();
+    m_pPrompt->m_iUnk30 = m_pPrompt->m_iUnk2C = 4;
+    m_pPrompt->m_uiFlags |= 1;
+    m_pBackdrop->AddChildTail(m_pPrompt);
 }
 
 void AInGameMessageScreen::OnActivate()
@@ -66,7 +66,7 @@ void AInGameMessageScreen::OnDeactivate()
 
 TBOOL AInGameMessageScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (a_iCommand == 1 && m_iUnk134 == 1) {
+    if (a_iCommand == 1 && m_iPromptShown == 1) {
         m_iUnk128 = 0;
         m_pState->RequestClose();
         SwitchTo(TNULL);
@@ -76,11 +76,11 @@ TBOOL AInGameMessageScreen::ProcessCommand(TINT a_iCommand, const TInputInterfac
 
 void AInGameMessageScreen::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk134 == 0) {
+    if (m_iPromptShown == 0) {
         m_fUnk130 += a_fDeltaTime;
         if (m_fUnk130 > 1.0f) {
-            m_iUnk134 = 1;
-            m_pUnk12C->SetPromptEnabled(1);
+            m_iPromptShown = 1;
+            m_pPrompt->SetPromptEnabled(1);
         }
     }
 }
@@ -90,12 +90,12 @@ void AInGameMessageScreen::ShowMessage(const TWCHAR *a_wszText)
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     AInputMapManager::ms_pSingleton->PushInputMap(pMap);
-    if (m_pUnk12C) {
+    if (m_pPrompt) {
         m_fUnk130 = 0.0f;
-        m_iUnk134 = 0;
-        m_pUnk12C->SetMessage(a_wszText, TTRUE);
-        m_pUnk12C->SetFlag(1, TTRUE);
-        m_pUnk12C->SetPromptEnabled(0);
+        m_iPromptShown = 0;
+        m_pPrompt->SetMessage(a_wszText, TTRUE);
+        m_pPrompt->SetFlag(1, TTRUE);
+        m_pPrompt->SetPromptEnabled(0);
         m_iUnk128 = TTRUE;
         TUnk8019565C30 *pColours = AHudData::ms_pSingleton->m_pMessageBox;
         TUINT32 uiColour;
@@ -105,15 +105,15 @@ void AInGameMessageScreen::ShowMessage(const TWCHAR *a_wszText)
         else
             uiColour = (TINT)(pColours->m_fUnk3C * 255.0f) << 24 | (TINT)(pColours->m_fUnk40 * 255.0f) << 16 |
                        (TINT)(pColours->m_fUnk44 * 255.0f) << 8 | 0xFF;
-        m_pUnk12C->SetColourB(uiColour);
+        m_pPrompt->SetColourB(uiColour);
     }
     AInputMapManager::ms_pSingleton->PopInputMap();
 }
 
 void AInGameMessageScreen::ShowBox(TINT a_bShow)
 {
-    if (m_pUnk12C)
-        m_pUnk12C->SetFlag(1, a_bShow == 1);
+    if (m_pPrompt)
+        m_pPrompt->SetFlag(1, a_bShow == 1);
     if (m_pBackdrop)
         m_pBackdrop->SetFlag(1, a_bShow == 1);
 }

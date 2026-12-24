@@ -40,13 +40,13 @@ public:
     GXTexObj m_aObj48[3];  // 0x48
     GXTexObj m_aObj54[3];  // 0x54
     TUINT32 m_uiUnk60;     // 0x60
-    void *m_pUnk64;        // 0x64
-    void *m_pUnk68;        // 0x68
-    TUINT16 m_uiUnk6C;     // 0x6C
-    TUINT32 m_iUnk70;      // 0x70
-    TUINT32 m_iUnk74;      // 0x74
-    TUINT32 m_uiUnk78;     // 0x78
-    TUINT32 m_uiUnk7C;     // 0x7C
+    void *m_pPalette;        // 0x64
+    void *m_pPalette2;        // 0x68
+    TUINT16 m_uiNumPaletteEntries;     // 0x6C
+    TUINT32 m_iTexelFormat;      // 0x70
+    TUINT32 m_iPaletteFormat;      // 0x74
+    TUINT32 m_uiWrapS;     // 0x78
+    TUINT32 m_uiWrapT;     // 0x7C
     TUINT32 m_uiUnk80;     // 0x80
     TUINT32 m_uiUnk84;     // 0x84
     TUINT32 m_uiUnk88;     // 0x88
@@ -57,7 +57,7 @@ public:
         TUINT32 m_uiPackedSize;       // 0x98: the width and height packed
         TUINT16 m_auiSize98[2];  // 0x98: the width, 0x9A: the height
     };
-    TUINT32 m_uiUnk9C;     // 0x9C
+    TUINT32 m_uiNumMipLevels;     // 0x9C
     TUINT32 m_uiSize;      // 0xA0
 };
 

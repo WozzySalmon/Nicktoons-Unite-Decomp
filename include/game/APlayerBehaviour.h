@@ -70,8 +70,8 @@ public:
     TVector4 m_vUnk110; // 0x110
     TFLOAT m_fUnk120; // 0x120
     TINT m_iUnk124; // 0x124
-    void *m_pUnk128; // 0x128
-    void *m_pUnk12C; // 0x12C
+    void *m_pFollowedPlayer; // 0x128
+    void *m_pCommandedTarget; // 0x12C
     ATeleportSearch m_oUnk130; // 0x130
 };
 

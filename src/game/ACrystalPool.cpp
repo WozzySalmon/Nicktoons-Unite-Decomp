@@ -33,16 +33,16 @@ TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 ACrystalPool::ACrystalPool()
 {
-    m_pUnk284 = TNULL;
+    m_pEmitter = TNULL;
 
     for (TINT i = 0; i < 0x60; i++) {
         ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalIce::ms_oClass));
-        m_apUnk04[i] = pIce;
+        m_apIce[i] = pIce;
         pIce->LoadModel(TString8("fx_icecrystal03"));
     }
     for (TINT i = 0; i < 0x20; i++) {
         ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalFire::ms_oClass));
-        m_apUnk184[i] = pFire;
+        m_apFires[i] = pFire;
         pFire->LoadModel(TString8("fx_cleftguyfire"));
     }
     for (TINT i = 0; i < 0x20; i++) {
@@ -65,15 +65,15 @@ void ACrystalPool::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, c
     if (!pFire)
         return;
 
-    if (!m_pUnk284) {
+    if (!m_pEmitter) {
         void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
             lbl_80196ED0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
-            m_pUnk284 = static_cast<AParticleSystemGeneric *>(pEffect)->GetEmitter(lbl_80196ED0);
+            m_pEmitter = static_cast<AParticleSystemGeneric *>(pEffect)->GetEmitter(lbl_80196ED0);
     }
 
-    if (m_pUnk284) {
-        AParticle *pParticle = m_pUnk284->EmitOne();
+    if (m_pEmitter) {
+        AParticle *pParticle = m_pEmitter->EmitOne();
         if (pParticle)
             pFire->Spawn(a_rUnk1, a_rUnk2, a_rUnk3, pParticle);
     }
@@ -89,16 +89,16 @@ void ACrystalPool::SpawnFireCrack(const TVector4 &a_rUnk1, const TVector4 &a_rUn
 void ACrystalPool::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 0x60; i++)
-        m_apUnk04[i]->Tick(a_fDeltaTime);
+        m_apIce[i]->Tick(a_fDeltaTime);
     for (TINT i = 0; i < 0x20; i++)
         m_apUnk204[i]->Tick(a_fDeltaTime);
 
-    if (m_pUnk284) {
+    if (m_pEmitter) {
         for (TINT i = 0; i < 0x20; i++)
-            m_apUnk184[i]->Tick(a_fDeltaTime);
+            m_apFires[i]->Tick(a_fDeltaTime);
 
         TBOOL bActive = TFALSE;
-        ACrystalFire **ppFires = m_apUnk184;
+        ACrystalFire **ppFires = m_apFires;
         for (TINT i = 0; i < 0x20; i++) {
             if (ppFires[i]->m_iActive) {
                 bActive = TTRUE;
@@ -106,9 +106,9 @@ void ACrystalPool::Update(TFLOAT a_fDeltaTime)
             }
         }
 
-        if (!bActive && m_pUnk284) {
-            m_pUnk284->m_pUnkC->m_pSystem->Kill();
-            m_pUnk284 = TNULL;
+        if (!bActive && m_pEmitter) {
+            m_pEmitter->m_pData->m_pSystem->Kill();
+            m_pEmitter = TNULL;
         }
     }
 }
@@ -117,7 +117,7 @@ ACrystalIce *ACrystalPool::FindFreeIce()
 {
     TINT iFree = 0;
     for (TINT i = 0; i < 0x60; i++) {
-        if (!m_apUnk04[i]->m_iActive)
+        if (!m_apIce[i]->m_iActive)
             iFree++;
     }
     if (!iFree)
@@ -126,9 +126,9 @@ ACrystalIce *ACrystalPool::FindFreeIce()
     TINT iFreeIndex = 0;
     TINT iIndex = ARandom::GetSingleton()->m_oRandom.GetInt(iFree);
     for (TINT i = 0; i < 0x60; i++) {
-        if (!m_apUnk04[i]->m_iActive) {
+        if (!m_apIce[i]->m_iActive) {
             if (iIndex == iFreeIndex)
-                return m_apUnk04[i];
+                return m_apIce[i];
             iFreeIndex++;
         }
     }
@@ -138,8 +138,8 @@ ACrystalIce *ACrystalPool::FindFreeIce()
 ACrystalFire *ACrystalPool::FindFreeFire()
 {
     for (TINT i = 0; i < 0x20; i++) {
-        if (!m_apUnk184[i]->m_iActive)
-            return m_apUnk184[i];
+        if (!m_apFires[i]->m_iActive)
+            return m_apFires[i];
     }
     return TNULL;
 }

@@ -64,14 +64,14 @@ AGoddardISD::AGoddardISD()
 {
     m_iUnk400 = 0;
     m_iUnk418 = -1;
-    m_oUnk430.Unk7F1DC898();
+    m_oLaser.Unk7F1DC898();
     m_pModel4F0 = TNULL;
     m_iSound4F4 = -1;
-    m_oUnk430.Create(
+    m_oLaser.Create(
         0, 0.1f,
         g_pUnk80195B4C->m_pUnk4->m_afUnk0[3] + g_pUnk80195B4C->m_pUnk4->m_afUnk0[4] - 0.2f,
         0.1f);
-    m_oUnk430.m_pOwner = this;
+    m_oLaser.m_pOwner = this;
 
     SetVisible(1);
     CreateBaseComponents();
@@ -113,7 +113,7 @@ AGoddardISD::~AGoddardISD()
     SetHoverSound(0);
     if (m_pModel4F0 != TNULL)
         delete m_pModel4F0;
-    m_oUnk430.Unk7F1DCBC0(2);
+    m_oLaser.Unk7F1DCBC0(2);
 }
 
 void *AGoddardISD::CreateBehaviour()
@@ -143,7 +143,7 @@ void AGoddardISD::Reset(TINT a_iUnk)
         SetImmuneShield(1);
     else
         SetHoverSound(0);
-    m_oUnk430.Stop();
+    m_oLaser.Stop();
     AEnemy::Reset(a_iUnk);
 }
 
@@ -204,7 +204,7 @@ void AGoddardISD::SetHoverSound(TBOOL a_bOn)
 void AGoddardISD::PreRenderUpdate()
 {
     ANTCharEntity::PreRenderUpdate();
-    AShadowManagerView *pUnk = &m_oUnk430;
+    AShadowManagerView *pUnk = &m_oLaser;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0)
         pUnk->UpdateBillboards();
@@ -236,16 +236,16 @@ void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
         break;
     }
     case 2:
-        m_vUnk420.RotateY(a_fDeltaTime * s_fAttackRatio);
+        m_vLaserSweep.RotateY(a_fDeltaTime * s_fAttackRatio);
         // fall through
     case 1: {
-        vDirection = m_vUnk420;
+        vDirection = m_vLaserSweep;
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDirection);
         TVector4 vEnd;
-        TraceBeam(vStart, m_vUnk420, vEnd);
+        TraceBeam(vStart, m_vLaserSweep, vEnd);
         SetUnk4D0(vEnd);
-        m_oUnk430.Update(vStart, a_fDeltaTime);
+        m_oLaser.Update(vStart, a_fDeltaTime);
         break;
     }
     case 3:
@@ -278,10 +278,10 @@ void AGoddardISD::FireAtTarget()
         if (pHit && pHit->m_iOwnerKind == 0)
             vTarget.y += fDistance;
     }
-    m_vUnk420 = vTarget - vStart;
-    m_vUnk420.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
-    TVector4 vEnd = vStart + m_vUnk420;
-    m_oUnk430.Fire(&vStart, &vEnd);
+    m_vLaserSweep = vTarget - vStart;
+    m_vLaserSweep.RotateY(g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] * -0.5f);
+    TVector4 vEnd = vStart + m_vLaserSweep;
+    m_oLaser.Fire(&vStart, &vEnd);
 }
 
 void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
@@ -305,11 +305,11 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
 
 void AGoddardISD::StopBeam()
 {
-    AShadowManagerView *pUnk = &m_oUnk430;
+    AShadowManagerView *pUnk = &m_oLaser;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0) {
         m_iUnk418 = -1;
-        m_oUnk430.Stop();
+        m_oLaser.Stop();
     }
 }
 
@@ -333,7 +333,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
 
 void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    if (m_oUnk3D4.IsSet(3)) {
+    if (m_oEnemyFlags2.IsSet(3)) {
         if (TakesDamageFrom(a_iState) != 0) {
             Die();
             return;
@@ -413,7 +413,7 @@ void AGoddardISD::PossessedChargeAttack(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_pAnimD0->m_oUnk18.FindRef(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
+        if (pEntity->m_pAnimD0->m_oAnimations.FindRef(pEntity->m_pAnimD0->m_oAnimations.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimD0->KillAllAnimations();
     } else {
         SetState(0x49, -1.0f);
@@ -502,7 +502,7 @@ void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         m_iUnk400 = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
+        if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);

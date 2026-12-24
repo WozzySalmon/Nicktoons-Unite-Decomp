@@ -102,7 +102,7 @@ void ATwinEffect::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection
     if (m_pSystem != TNULL) {
         AParticleEmitter *pEmitter = m_pSystem->GetEmitter(m_oName1);
         if (a_iMode == 1) {
-            AParticleEmitterType *pType = pEmitter->m_pUnkC->m_pUnk4;
+            AParticleEmitterType *pType = pEmitter->m_pData->m_pType;
             m_fMin = pType->m_afSize[0];
             m_fMax = pType->m_afSize[1];
         }

@@ -28,8 +28,8 @@ public:    AProjectileCrockerSpawnGrunt(); // fn_7F1703B4
     TUnk7F170758 *m_pUnk40;       // 0x40
     TUINT8 m_aUnk44[0xC];         // 0x44..0x4F
     AAIJumpTrajectory m_oUnk50;        // 0x50
-    TRef<AModelInstance> m_pUnk90; // 0x90
-    TRef<AModelInstance> m_pUnk94; // 0x94
+    TRef<AModelInstance> m_pModel1; // 0x90
+    TRef<AModelInstance> m_pModel2; // 0x94
     TUINT8 m_aUnk98[8];           // 0x98..0x9F
 };
 

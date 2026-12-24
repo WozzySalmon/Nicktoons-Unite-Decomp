@@ -338,14 +338,14 @@ void AApplication::InitApp()
     LoadEntityData();
     m_pProgress = new AGameProgress;
     m_pSaveFile = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-    m_pSoundManager->SetSpeakerMode(g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.GetSpeakerMode());
+    m_pSoundManager->SetSpeakerMode(g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.GetSpeakerMode());
     m_pSoundManager->SetMasterVolume(0xFF);
     {
         ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
-        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pUnkC->m_oSettings.m_fUnk4, 0.0f);
+        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pSaveData->m_oSettings.m_fUnk4, 0.0f);
     }
-    TFLOAT fUnk = m_pSaveFile->m_pUnkC->m_oSettings.m_fUnk0;
+    TFLOAT fUnk = m_pSaveFile->m_pSaveData->m_oSettings.m_fUnk0;
     {
         ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");

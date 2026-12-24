@@ -29,13 +29,13 @@ extern TPString8 lbl_80197128 __asm__("lbl_80197128");
 TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 
 APropTramp::APropTramp()
-    : AWorldPropAnimated(), m_iUnk170(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
+    : AWorldPropAnimated(), m_iBouncing(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pBounceAnimation(TNULL), m_pPlatform(TNULL), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
-    : AWorldPropAnimated(a_rName), m_iUnk170(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
+    : AWorldPropAnimated(a_rName), m_iBouncing(0), m_aCharacters(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
       m_pBounceAnimation(TNULL), m_pPlatform(a_pOwner), m_iBounceSound(0x46)
 {
     m_ucEntityBits |= 0x80;
@@ -55,7 +55,7 @@ APropTramp::~APropTramp()
 {
     if (m_pAnimD0 != TNULL && m_pBounceAnimation != TNULL) {
         TRef<ANamedAnimationSet> oSet;
-        oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+        oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
         oSet->RemoveAnimation(m_pBounceAnimation);
     }
     if (m_pBounceAnimation != TNULL)
@@ -111,7 +111,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
 
         if (m_aCharacters.At(i)->IsPlayerControlled()) {
             APlayerInputComponent *pInput = m_aCharacters.At(i)->FindComponent<APlayerInputComponent>();
-            if (pInput && pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
+            if (pInput && pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iNumMovements > 0.0f) {
                 // Steering: straight up.
                 pMotor->Push(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
             } else {
@@ -123,8 +123,8 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
         m_aCharacters.At(i)->SetState(0x14, -1.0f);
     }
     m_aCharacters.Clear();
-    if (m_pAnimD0->IsAnimationDone(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
-        m_iUnk170 = 0;
+    if (m_pAnimD0->IsAnimationDone(lbl_80196E4C) != TFALSE && m_iBouncing != 0)
+        m_iBouncing = 0;
 }
 
 void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
@@ -154,11 +154,11 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
         }
         if (m_pBounceAnimation != TNULL) {
             m_pAnimD0->PlayAnimation(lbl_80196E4C);
-            AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pAnim != TNULL)
                 pAnim->SetSpeed(m_fUnk190);
         }
-        m_iUnk170 = 1;
+        m_iBouncing = 1;
     }
 }
 
@@ -193,7 +193,7 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
 
 void APropTramp::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pBounceAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings vec;

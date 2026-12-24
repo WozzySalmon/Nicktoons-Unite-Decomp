@@ -44,7 +44,7 @@ TDEFINE_CLASS(AProjectileDoodleBob, TObject, 0x10000, 16);
 
 AProjectileDoodleBob::AProjectileDoodleBob()
     : AProjectile(0x12), m_pThrower(TNULL), m_vUnk60(TVector4::VEC_ZERO), m_vUnk70(TVector4::VEC_ZERO),
-      m_fUnk80(0.0f), m_iUnk84(0), m_pUnk88(TNULL), m_vUnk90(TVector4::VEC_ZERO),
+      m_fUnk80(0.0f), m_iUnk84(0), m_pLure(TNULL), m_vUnk90(TVector4::VEC_ZERO),
       m_vUnkA0(TVector4::VEC_ZERO), m_fUnkB0(0.0f)
 {
     m_oFlagsB4.Clear();
@@ -67,9 +67,9 @@ AProjectileDoodleBob::~AProjectileDoodleBob()
         AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnim40);
         m_pAnim40 = TNULL;
     }
-    if (m_pUnk88) {
-        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pUnk88);
-        m_pUnk88 = TNULL;
+    if (m_pLure) {
+        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pLure);
+        m_pLure = TNULL;
     }
 }
 
@@ -77,7 +77,7 @@ void AProjectileDoodleBob::CreateAnimations()
 {
     ANamedAnimationSet *pSet;
     {
-        TRef<ANamedAnimationSet> oSet = m_pAnim40->m_oUnk18.GetNamedAnimationSet();
+        TRef<ANamedAnimationSet> oSet = m_pAnim40->m_oAnimations.GetNamedAnimationSet();
         pSet = oSet.Get();
     }
     m_pAnim44 = new ANamedAnimation(&lbl_80197624);
@@ -111,7 +111,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
     TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pWeapons;
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
         ResetLifeTime();
-        if (m_pUnk88 == TNULL) {
+        if (m_pLure == TNULL) {
             m_fUnk54 -= a_fDeltaTime;
             if (m_fUnk54 <= 0.0f) {
                 if (!m_oFlagsB4.IsSet(2)) {
@@ -124,17 +124,17 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
             m_pAnim40->IsAnimationDone(lbl_80197144) == 1) {
             HideModel();
         }
-        if (m_pUnk88) {
+        if (m_pLure) {
             if (m_oFlagsB4.IsSet(4) == TTRUE) {
-                m_pUnk88->m_iFadePhase = 1;
+                m_pLure->m_iFadePhase = 1;
                 m_oFlagsB4.Set(4, TFALSE);
             }
-            if (m_pUnk88->m_iUnk6C == 1) {
+            if (m_pLure->m_iUnk6C == 1) {
                 Finish();
                 return;
             }
-            m_pUnk88->UpdateModel();
-            m_pUnk88->Update(a_fDeltaTime);
+            m_pLure->UpdateModel();
+            m_pLure->Update(a_fDeltaTime);
         }
     } else {
         if (m_oFlagsB4.IsSet(6) == TTRUE) {
@@ -246,9 +246,9 @@ void AProjectileDoodleBob::Finish()
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
         oModel->SetVisible(0);
     }
-    if (m_pUnk88)
-        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pUnk88);
-    m_pUnk88 = TNULL;
+    if (m_pLure)
+        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pLure);
+    m_pLure = TNULL;
     AProjectile::Finish();
 }
 
@@ -279,11 +279,11 @@ void AProjectileDoodleBob::AddGravity(TVector4 &a_rVelocity, TFLOAT a_fAccelerat
 
 void AProjectileDoodleBob::SpawnDoodle()
 {
-    m_pUnk88 = ADoodleBobPool::ms_pSingleton->TakeDoodle();
-    m_pUnk88->m_pOwner = this;
-    m_pUnk88->SetDoodlePosition(m_vUnk90);
-    m_pUnk88->Start();
-    m_pUnk88->SetBig(m_oFlagsB4.IsSet(5));
+    m_pLure = ADoodleBobPool::ms_pSingleton->TakeDoodle();
+    m_pLure->m_pOwner = this;
+    m_pLure->SetDoodlePosition(m_vUnk90);
+    m_pLure->Start();
+    m_pLure->SetBig(m_oFlagsB4.IsSet(5));
 }
 
 void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &a_rcTarget)

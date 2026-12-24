@@ -48,7 +48,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
         m_pAnchor = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
-    ANamedAnimationSet *pSet = m_pAnchor->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnchor->m_oAnimations.GetNamedAnimationSet();
 
     pFound = pManager->FindType(&s_strSails.m_oString);
     if (pFound == TNULL)
@@ -73,7 +73,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
 AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
 {
     if (m_pAnchor) {
-        m_pAnchor->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation);
+        m_pAnchor->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation);
         AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnchor);
     }
     if (m_pSails)

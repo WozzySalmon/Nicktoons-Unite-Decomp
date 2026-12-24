@@ -75,7 +75,7 @@ AVlad::AVlad()
     , m_iStunDamage(0)
     , m_iNextTarget(0)
     , m_fUnk434(0.0f)
-    , m_fUnk438(-1.0f)
+    , m_fStunRecovery(-1.0f)
     , m_fUnk43C(0.0f)
     , m_oVec480(&lbl_80197624, 4, 4)
     , m_oFistEffect(&AVladStrings::ms_strVladFistFire, &AVladStrings::ms_strVladFistChargeup)
@@ -163,12 +163,12 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
 
     if (m_fUnk434 > 0.0f)
         m_fUnk434 -= a_fDeltaTime;
-    if (m_fUnk438 > 0.0f)
-        m_fUnk438 -= a_fDeltaTime;
+    if (m_fStunRecovery > 0.0f)
+        m_fStunRecovery -= a_fDeltaTime;
     if (!IsKnockedDown() && m_iStunDamage > 0 && m_iStunDamage < g_pUnk80195B1C->m_pUnkC->m_iVladStunDamage &&
-        m_fUnk438 < 0.0f) {
+        m_fStunRecovery < 0.0f) {
         m_iStunDamage--;
-        m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fVladStunRecovery;
+        m_fStunRecovery = g_pUnk80195B1C->m_pUnkC->m_fVladStunRecovery;
     }
 
     m_pStunStars->Update(a_fDeltaTime);

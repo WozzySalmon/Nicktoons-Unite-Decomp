@@ -245,7 +245,7 @@ public:
     // match only through operator[].
     // APropPlayerTeleport and AProjectileVlad test the second state.
     T2Array<TUnkTrailState *, 2> m_apTrails; // 0x298
-    T2Array<T2SList<AWeaponTrail> *, 2> m_apUnk2A0; // 0x2A0
+    T2Array<T2SList<AWeaponTrail> *, 2> m_apTrailPoints; // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0

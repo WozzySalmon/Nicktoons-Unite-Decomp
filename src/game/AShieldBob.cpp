@@ -30,7 +30,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldBob, AShield, 0x10000, 1);
 AShieldBob::AShieldBob(void *a_pUnk)
     : AShield(lbl_80197024, TString8("fx_sbshieldglow"), a_pUnk, 1.0f)
 {
-    m_pUnk18C = TNULL;
+    m_pParticleEmitter = TNULL;
     for (TINT i = 0; i < 3; i++)
         m_apEffects[i] = new ABobShieldImpact();
     m_aModel[0] = lbl_801958A0->CreateInstance(TString8("fx_sbshieldadd"));
@@ -75,7 +75,7 @@ void AShieldBob::Raise()
     m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
-        m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
+        m_pParticleEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
 }
 
 
@@ -85,9 +85,9 @@ void AShieldBob::Lower()
         AShield::Lower();
         for (TINT i = 0; i < 2; i++)
             m_aModel[i]->SetVisible(0);
-        if (m_pUnk18C != TNULL) {
-            m_pUnk18C->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-            m_pUnk18C = TNULL;
+        if (m_pParticleEmitter != TNULL) {
+            m_pParticleEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
+            m_pParticleEmitter = TNULL;
         }
     }
 }
@@ -119,8 +119,8 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
     if (m_fParticleTime <= 0.0f) {
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
         m_fParticleTime = rRandom.GetFloatMinMax(0.45f, 0.65f);
-        if (m_pUnk18C != TNULL) {
-            AParticle *pParticle = m_pUnk18C->EmitOne();
+        if (m_pParticleEmitter != TNULL) {
+            AParticle *pParticle = m_pParticleEmitter->EmitOne();
             if (pParticle != TNULL) {
                 TFLOAT fX = rRandom.GetFloatMinMax(-1.0f, 1.0f);
                 TFLOAT fY = rRandom.GetFloatMinMax(-1.0f, 0.0f);
@@ -160,7 +160,7 @@ void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
-        pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iNumToPreEmit);
+        pEmitter->EmitCount(pEmitter->m_pData->m_pType->m_iNumToPreEmit);
     }
 }
 

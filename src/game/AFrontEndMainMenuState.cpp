@@ -38,7 +38,7 @@ void AFrontEndMainMenuState::DeinitialiseClass() {}
 AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
 {
     m_bUnk70 = a_bUnk;
-    m_pUnk58 = TNULL;
+    m_pScreen = TNULL;
     m_iUnk5C = 0;
     m_pPicture = TNULL;
     m_pPlasma = TNULL;
@@ -62,11 +62,11 @@ void AFrontEndMainMenuState::OnInsertion()
     AFrontEndState::OnInsertion();
     Unk7F006DFC();
     if (m_bUnk70) {
-        m_pUnk58 = new ACreditsScreen(this, 1);
-        m_pUnk58->Open();
+        m_pScreen = new ACreditsScreen(this, 1);
+        m_pScreen->Open();
     } else {
-        m_pUnk58 = new AMainMenuStartScreen(this);
-        m_pUnk58->Open();
+        m_pScreen = new AMainMenuStartScreen(this);
+        m_pScreen->Open();
     }
     AJoinManager::ms_pSingleton->ClearJoined();
 }
@@ -81,17 +81,17 @@ void AFrontEndMainMenuState::OnRemoval()
         m_pPicture = TNULL;
     }
 
-    AMainMenuScreen *pMenu = m_pUnk58;
+    AMainMenuScreen *pMenu = m_pScreen;
 
     if (pMenu) {
         pMenu->Close();
-        delete m_pUnk58;
-        m_pUnk58 = TNULL;
+        delete m_pScreen;
+        m_pScreen = TNULL;
     }
 
     AMusicManager::ms_pSingleton->FadeOut(0.0f);
     for (;;) {
-        TBOOL bLoop = (AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot) ||
+        TBOOL bLoop = (AMusicManager::ms_pSingleton->m_oCommands.m_oRoot.m_pNext != &AMusicManager::ms_pSingleton->m_oCommands.m_oRoot) ||
                       (AMusicManager::ms_pSingleton->m_pCommand != TNULL);
         if (bLoop == TFALSE)
             break;
@@ -109,8 +109,8 @@ TBOOL AFrontEndMainMenuState::LoadLevel(TINT a_iLevel)
 
 TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk58 != TNULL) {
-        if (m_pUnk58->HasIdleTimeout() != TFALSE) {
+    if (m_pScreen != TNULL) {
+        if (m_pScreen->HasIdleTimeout() != TFALSE) {
             m_fIdleTime += a_fDeltaTime;
             if (m_fIdleTime > 30.0f) {
                 AGameStateController::ms_pSingleton->Shutdown();
@@ -120,8 +120,8 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
                 return TTRUE;
             }
         }
-        m_pUnk58->Update(a_fDeltaTime);
-        if (m_pUnk58 != TNULL)
+        m_pScreen->Update(a_fDeltaTime);
+        if (m_pScreen != TNULL)
             goto parent;
     }
 
@@ -151,8 +151,8 @@ void AFrontEndMainMenuState::OnActivate()
     g_oTheApp.SetUnk74(0);
     AFrontEndState::OnActivate();
 
-    if (m_pUnk58)
-        m_pUnk58->OnActivate();
+    if (m_pScreen)
+        m_pScreen->OnActivate();
 
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
@@ -188,8 +188,8 @@ void AFrontEndMainMenuState::OnDeactivate()
     AFrontEndState::OnDeactivate();
     g_oTheApp.SetUnk74(0);
 
-    if (m_pUnk58)
-        m_pUnk58->OnDeactivate();
+    if (m_pScreen)
+        m_pScreen->OnDeactivate();
 }
 
 void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
@@ -234,27 +234,27 @@ TBOOL AFrontEndMainMenuState::ProcessCommand(TINT a_iCommand, const TInputInterf
     if ((m_bUnk50 & 1) == 0)
         return TFALSE;
     m_fIdleTime = 0.0f;
-    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessCommand(a_iCommand, a_pInputEvent);
+    return m_pScreen == TNULL ? TFALSE : m_pScreen->ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
 TBOOL AFrontEndMainMenuState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if ((m_bUnk50 & 1) == 0)
         return TFALSE;
-    return m_pUnk58 == TNULL ? TFALSE : m_pUnk58->ProcessInput(a_pInputEvent);
+    return m_pScreen == TNULL ? TFALSE : m_pScreen->ProcessInput(a_pInputEvent);
 }
 
 void AFrontEndMainMenuState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    if (m_pUnk58)
-        m_pUnk58->OnInputEvent(a_pInputEvent);
+    if (m_pScreen)
+        m_pScreen->OnInputEvent(a_pInputEvent);
 }
 
 void AFrontEndMainMenuState::SetMenu(AMainMenuScreen *a_pMenu)
 {
     if (a_pMenu)
         a_pMenu->Open();
-    m_pUnk58 = a_pMenu;
+    m_pScreen = a_pMenu;
 }
 
 void AFrontEndMainMenuState::StartLevel(TINT a_iUnk)

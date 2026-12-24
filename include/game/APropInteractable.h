@@ -141,9 +141,9 @@ public:
     ANTWorldEntity *FindSnapTo();
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
     TBOOL IsInsideBoxAt(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
-    TVector4 m_vUnk170; // 0x170
+    TVector4 m_vPropVelocity; // 0x170
     TFLOAT m_fObjectWeight; // 0x180, "ObjectWeight"
-    ANTWorldEntity *m_pUnk184; // 0x184
+    ANTWorldEntity *m_pPropThrower; // 0x184
     TUINT8 m_aUnk188[8]; // 0x188..0x18F
     TVector4 m_vUnk190; // 0x190
     TINT m_iPropState; // 0x1A0: state machine
@@ -159,7 +159,7 @@ public:
     TFLOAT m_fUnk1C0; // 0x1C0
     TUINT8 m_aUnk1C4[4]; // 0x1C4..0x1C7
     TFLOAT m_fDestructionDelay; // 0x1C8, "DestructionDelay"
-    TFLOAT m_fUnk1CC; // 0x1CC
+    TFLOAT m_fDestructionTime; // 0x1CC
     TUnk7F161D0 m_oFlags1D0; // 0x1D0: flags
     TINT m_iType1D4; // 0x1D4
     TPString8 m_strAnimationOnDestroy; // 0x1D8: an animation name
@@ -167,7 +167,7 @@ public:
     TPString8 m_strAnimationOnTouch; // 0x1E0: the animation played on touch
     TPString8 m_strAnimationOnTrigger; // 0x1E4: the animation played on slot 43
     TPString8 m_strAnimationOnAttack; // 0x1E8
-    TFLOAT m_fUnk1EC; // 0x1EC
+    TFLOAT m_fHitCooldown; // 0x1EC
     TFLOAT m_fShrinkTime; // 0x1F0: shrink timer
     TRef<AModelInstance> m_pFilter1F4; // 0x1F4
     ACollisionObject *m_pFilter1F8; // 0x1F8
@@ -178,11 +178,11 @@ public:
     TFLOAT m_fUnk220; // 0x220
     TFLOAT m_fUnk224; // 0x224
     TUINT8 m_aUnk228[8]; // 0x228..0x22F
-    TVector4 m_vUnk230; // 0x230
-    TFLOAT m_fUnk240; // 0x240
+    TVector4 m_vShrunkenScale; // 0x230
+    TFLOAT m_fScaleProgress; // 0x240
     TINT16 m_iNoOfPickups; // 0x244, "NoOfPickups"
     TINT16 m_iPickupType; // 0x246, "PickupType"
-    TINT m_iUnk248; // 0x248
+    TINT m_iBroken; // 0x248
     TPString8 m_strPickupTarget24C; // 0x24C, "PickupTarget"
     ANTWorldEntity *m_pPickupTarget; // 0x250: the entity named by "PickupTarget"
     TClassVector m_oClasses254; // 0x254, "CanTriggerOnTouch"
@@ -193,7 +193,7 @@ public:
     TFLOAT m_fUnk2B8; // 0x2B8
     TINT16 m_iNumRandomAnimations; // 0x2BC: number of random animations
     TUINT8 m_aUnk2BE[2]; // 0x2BE..0x2BF
-    TString8 m_strUnk2C0; // 0x2C0
+    TString8 m_strRandomAnimation; // 0x2C0
     TFLOAT m_fMaxRandomAnimTime; // 0x2CC, "MaxRandomAnimTime"
     TFLOAT m_fMinRandomAnimTime; // 0x2D0, "MinRandomAnimTime"
     TFLOAT m_fInitialDelayRandomAnim; // 0x2D4, "InitialDelayRandomAnim"
@@ -208,8 +208,8 @@ public:
     ANTWorldEntity *m_pMovingTo; // 0x30C: an entity the prop is moving to (cleared on arrival)
     TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (PostCreate)
     TQuaternion m_qUnk320; // 0x320: the same, read first
-    TFLOAT m_fUnk330; // 0x330
-    TFLOAT m_fUnk334; // 0x334
+    TFLOAT m_fPullRate; // 0x330
+    TFLOAT m_fPullTime; // 0x334
     TPString8 m_strAnimationOnFrozen; // 0x338
     ANamedAnimation *m_pAnimation33C; // 0x33C
     TINT m_iCallback; // 0x340: a function, or 0

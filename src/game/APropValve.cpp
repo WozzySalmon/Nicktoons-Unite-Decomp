@@ -37,7 +37,7 @@ APropValve::~APropValve()
     if (m_pAnimD0 && m_pValveAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pValveAnimation);
         }
         if (m_pValveAnimation)
@@ -52,7 +52,7 @@ void APropValve::Tick(TFLOAT a_fDeltaTime)
 
 void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if (a_iKey == 0x71 && (m_iUnk170 == 0 || m_iTriggerOnce == 0)) {
+    if (a_iKey == 0x71 && (m_iSwitched == 0 || m_iTriggerOnce == 0)) {
         TObject &rObject = *(TObject *)a_pUnk;
         TClass *pTimmyClass = &ATimmy::ms_oClass;
         if (rObject.GetClass()->IsA(pTimmyClass)
@@ -62,7 +62,7 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
                 m_fUnk180 = 1.0f;
             }
             APropSwitch::HandleMessage(a_pUnk, a_iKey, a_pOut);
-            m_iUnk170 = 1;
+            m_iSwitched = 1;
         }
     }
 }
@@ -75,7 +75,7 @@ void APropValve::ProcessParams(AEntityParams *a_pProperties)
 
 void APropValve::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pValveAnimation = new ANamedAnimation(&lbl_80197624);
 

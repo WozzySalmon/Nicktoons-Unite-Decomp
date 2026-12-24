@@ -18,16 +18,16 @@ TDEFINE_CLASS(ASBL1SandyEscortState, AMiniGameState, 0, 16);
 static TPString8Static s_strSandy __asm__("lbl_8012D568") = "sandy";
 
 ASBL1SandyEscortState::ASBL1SandyEscortState()
-    : m_pUnk5C(TNULL)
+    : m_pSandy(TNULL)
 {
     m_iState60 = 3;
-    m_fUnk64 = 0.0f;
+    m_fFade = 0.0f;
     m_fElapsedTime = 0.0f;
-    m_vecUnk70 = TVector4::VEC_ZERO;
-    m_vecUnk80 = TVector4::VEC_ZERO;
+    m_vCameraPosition = TVector4::VEC_ZERO;
+    m_vCameraDirection = TVector4::VEC_ZERO;
 
-    m_pUnk5C = ANTWorldEntity::FindEntity(s_strSandy.m_oString);
-    if (m_pUnk5C)
+    m_pSandy = ANTWorldEntity::FindEntity(s_strSandy.m_oString);
+    if (m_pSandy)
         m_iState60 = 0;
 }
 
@@ -47,12 +47,12 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 
     switch (m_iState60) {
     case 0: {
-        if (m_pUnk5C->IsDead() != 0) {
+        if (m_pSandy->IsDead() != 0) {
             m_iState60 = 1;
             pController->SetMode(5);
             SetColourIndex(1);
-            m_fUnk64 = 0.0f;
-            SetFadeAlpha(m_fUnk64);
+            m_fFade = 0.0f;
+            SetFadeAlpha(m_fFade);
 
             // Every other mini-game state of the owner stops.
             T2DList<AGameState> &rStates = m_pOwnerState->m_ChildStates;
@@ -69,41 +69,41 @@ TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
     }
 
     case 1: {
-        m_fUnk64 += a_fDeltaTime * 0.5f;
-        m_fUnk64 = TMath::Min(1.0f, m_fUnk64);
-        SetFadeAlpha(m_fUnk64);
+        m_fFade += a_fDeltaTime * 0.5f;
+        m_fFade = TMath::Min(1.0f, m_fFade);
+        SetFadeAlpha(m_fFade);
 
-        if (m_fUnk64 < 1.0f)
+        if (m_fFade < 1.0f)
             return TTRUE;
 
         m_iState60 = 2;
-        m_vecUnk70 = m_pUnk5C->m_vTranslation;
+        m_vCameraPosition = m_pSandy->m_vTranslation;
 
-        m_vecUnk70.Add(TVector4::VEC_NEGY * 2.0f);
-        m_vecUnk70.x += 1.0f;
-        m_vecUnk70.z += 1.0f;
+        m_vCameraPosition.Add(TVector4::VEC_NEGY * 2.0f);
+        m_vCameraPosition.x += 1.0f;
+        m_vCameraPosition.z += 1.0f;
 
-        ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
+        ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vCameraPosition, m_pSandy->m_vTranslation);
 
-        m_vecUnk80 = m_pUnk5C->m_vTranslation - m_vecUnk70;
-        m_vecUnk80.Normalise();
+        m_vCameraDirection = m_pSandy->m_vTranslation - m_vCameraPosition;
+        m_vCameraDirection.Normalise();
         return TTRUE;
     }
 
     case 2: {
-        if (m_fUnk64 > 0.0f) {
-            m_fUnk64 -= a_fDeltaTime * 0.5f;
-            m_fUnk64 = TMath::Max(0.0f, m_fUnk64);
-            SetFadeAlpha(m_fUnk64);
+        if (m_fFade > 0.0f) {
+            m_fFade -= a_fDeltaTime * 0.5f;
+            m_fFade = TMath::Max(0.0f, m_fFade);
+            SetFadeAlpha(m_fFade);
         } else {
             SetColourIndex(0);
         }
 
         m_fElapsedTime += a_fDeltaTime;
 
-        if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) < 10.0f) {
-            m_vecUnk70 -= m_vecUnk80 * a_fDeltaTime;
-            ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
+        if (TVector4::Distance(m_vCameraPosition, m_pSandy->m_vTranslation) < 10.0f) {
+            m_vCameraPosition -= m_vCameraDirection * a_fDeltaTime;
+            ((ACameraView *)pController->m_pCamera)->Unk7F01F518(m_vCameraPosition, m_pSandy->m_vTranslation);
         }
 
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);

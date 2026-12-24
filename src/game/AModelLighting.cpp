@@ -58,14 +58,14 @@ TFLOAT lbl_80195848 = 1.0f;
 // The viewfinder.
 AModelLighting::AModelLighting(TINT a_iUnk04, TINT a_iUnk08)
 {
-    m_iUnk08 = a_iUnk08;
+    m_iMaxLights = a_iUnk08;
     m_iUnk04 = a_iUnk04;
     m_iUnk0C = 0;
-    m_iUnk20 = 0;
+    m_iNumLights = 0;
     m_fUnk18 = 1.0f;
     m_pUnk10 = new TVector4[m_iUnk04];
     m_pUnk14 = (TUnk7F054460 *)TMalloc(m_iUnk04 * 4);
-    m_pUnk1C = new TUnk7F053E80[m_iUnk08];
+    m_pLights = new TUnk7F053E80[m_iMaxLights];
 }
 
 void AModelLighting::Destruct(TINT a_iUnk)
@@ -74,8 +74,8 @@ void AModelLighting::Destruct(TINT a_iUnk)
         TFree(m_pUnk10);
     if (m_pUnk14)
         TFree(m_pUnk14);
-    if (m_pUnk1C)
-        TFree(m_pUnk1C);
+    if (m_pLights)
+        TFree(m_pLights);
     ms_pSingleton = TNULL;
     if (a_iUnk & 1)
         TFree(this);
@@ -84,9 +84,9 @@ void AModelLighting::Destruct(TINT a_iUnk)
 void AModelLighting::AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
                                TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3)
 {
-    if (m_iUnk20 < m_iUnk08) {
-        TUnk7F053E80 *p = &m_pUnk1C[m_iUnk20];
-        m_iUnk20++;
+    if (m_iNumLights < m_iMaxLights) {
+        TUnk7F053E80 *p = &m_pLights[m_iNumLights];
+        m_iNumLights++;
         p->SetUp(a_iUnk, a_fUnk, a_rVec, a_ucUnk1, a_ucUnk2, a_ucUnk3);
     }
 }
@@ -94,7 +94,7 @@ void AModelLighting::AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec
 void AModelLighting::ClearLights()
 {
     m_iUnk0C = 0;
-    m_iUnk20 = 0;
+    m_iNumLights = 0;
 }
 
 void AModelLighting::UpdateModels()
@@ -127,11 +127,11 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     TINT iSun = -1;
     TFLOAT fBestAmbient = fBestSun;
 
-    for (; i < m_iUnk20; i++) {
-        switch (m_pUnk1C[i].m_iUnk18) {
+    for (; i < m_iNumLights; i++) {
+        switch (m_pLights[i].m_iUnk18) {
         case 0: {
-            TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
-            TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vec00, vPos);
+            TFLOAT fRange = m_pLights[i].m_fUnk10;
             if (fDistSq <= fRange * fRange && fDistSq < fBestAmbient) {
                 fBestAmbient = fDistSq;
                 iAmbient = i;
@@ -139,8 +139,8 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
             break;
         }
         case 1: {
-            TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
-            TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
+            TFLOAT fDistSq = TVector4::DistanceSq(m_pLights[i].m_vec00, vPos);
+            TFLOAT fRange = m_pLights[i].m_fUnk10;
             if (fDistSq <= fRange * fRange && fDistSq < fBestSun) {
                 fBestSun = fDistSq;
                 iSun = i;
@@ -152,7 +152,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
 
     if (iAmbient >= 0) {
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pUnk1C[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
+        m_pLights[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
         a_pObject->SetUnk60(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
         a_pObject->m_vAmbientColour = TVector4::VEC_ZERO;
@@ -160,7 +160,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
     if (iSun >= 0) {
         TVector4 vDir;
         TUINT8 uiRed, uiGreen, uiBlue;
-        m_pUnk1C[iSun].BlendWithGlobal(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
+        m_pLights[iSun].BlendWithGlobal(vPos, Unk7F312088(fBestSun), uiRed, uiGreen, uiBlue, vDir);
         TVector4 vColour(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f);
         a_pObject->SetUnk70(vDir);
         a_pObject->SetUnk80(vColour);

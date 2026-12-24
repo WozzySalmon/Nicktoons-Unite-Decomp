@@ -22,14 +22,14 @@ AUnlimitedPowerEffect::AUnlimitedPowerEffect()
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("powerupsmall", TNULL);
-        m_oUnk8 = pManager->CreateInstance(oName);
+        m_pGlowModel = pManager->CreateInstance(oName);
     }
     TVector4 oColour(1.0f, 1.0f, 1.0f, 1.0f);
-    m_oUnk8->SetUnk20(oColour);
-    m_oUnk8->SetVisible(1);
-    m_oUnk8->SetBlendModeAlpha();
-    m_oUnk8->SetFXMaterialFlag(1);
-    m_oUnk8->SetMatrix(TMatrix44::IDENTITY);
+    m_pGlowModel->SetUnk20(oColour);
+    m_pGlowModel->SetVisible(1);
+    m_pGlowModel->SetBlendModeAlpha();
+    m_pGlowModel->SetFXMaterialFlag(1);
+    m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
 }
 
 AUnlimitedPowerEffect::~AUnlimitedPowerEffect()
@@ -41,9 +41,9 @@ AUnlimitedPowerEffect::~AUnlimitedPowerEffect()
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
-    if (m_oUnk8) {
-        AModelInstance *pModel = m_oUnk8.Get();
-        m_oUnk8 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel = m_pGlowModel.Get();
+        m_pGlowModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -72,7 +72,7 @@ void AUnlimitedPowerEffect::Create(const TString8 &a_rName1, const TString8 &a_r
 
 void AUnlimitedPowerEffect::SetVisible(TINT a_iUnk)
 {
-    m_oUnk8->SetVisible(a_iUnk);
+    m_pGlowModel->SetVisible(a_iUnk);
     m_apModels[0]->SetVisible(a_iUnk);
     if (RefDiffers(0, &m_apModels[1]))
         m_apModels[1]->SetVisible(a_iUnk);
@@ -90,7 +90,7 @@ void AUnlimitedPowerEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 
 void AUnlimitedPowerEffect::PlaceModels(const TMatrix44 &a_rMatrix)
 {
-    m_oUnk8->SetMatrix(a_rMatrix);
+    m_pGlowModel->SetMatrix(a_rMatrix);
     m_apModels[0]->SetPosition(a_rMatrix.GetTranslation());
     if (RefDiffers(0, &m_apModels[1]))
         m_apModels[1]->SetPosition(a_rMatrix.GetTranslation());

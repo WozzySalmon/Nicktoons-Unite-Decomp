@@ -11,7 +11,7 @@
 
 TDEFINE_CLASS(TIndexPoolResource, TIndexPoolResourceInterface, 0x10000, 4);
 
-TIndexPoolResource::TIndexPoolResource() : m_pUnk38(TNULL) {}
+TIndexPoolResource::TIndexPoolResource() : m_pBuffer(TNULL) {}
 
 TIndexPoolResource::~TIndexPoolResource() {}
 
@@ -28,13 +28,13 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
 
     switch (uiType) {
         case 1:
-            m_pUnk38 = new TGCSingleBuffer(uiSize, 0x20, bFlag);
+            m_pBuffer = new TGCSingleBuffer(uiSize, 0x20, bFlag);
             break;
         case 2:
-            m_pUnk38 = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
+            m_pBuffer = new TGCDoubleBuffer(uiSize, 0x20, bFlag);
             break;
         case 4:
-            m_pUnk38 = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
+            m_pBuffer = new TGCImmediateBuffer(uiSize, 0x20, bFlag);
             break;
     }
 
@@ -44,8 +44,8 @@ TBOOL TIndexPoolResource::Create(TIndexFactoryResourceInterface *a_pFactory, TUI
 void TIndexPoolResource::OnDestroy()
 {
     Invalidate();
-    if (m_pUnk38)
-        m_pUnk38->Destroy();
+    if (m_pBuffer)
+        m_pBuffer->Destroy();
     TIndexPoolResourceInterface::OnDestroy();
 }
 
@@ -92,7 +92,7 @@ TBOOL TIndexPoolResource::Lock(LockBuffer *a_pLockBuffer)
                 break;
         }
 
-        a_pLockBuffer->pBuffer = (TUINT16 *)m_pUnk38->Lock();
+        a_pLockBuffer->pBuffer = (TUINT16 *)m_pBuffer->Lock();
         return TTRUE;
     }
     return TFALSE;
@@ -107,19 +107,19 @@ void TIndexPoolResource::Unlock(TUINT16 a_uiNewNumIndices)
 
     m_uiNumIndices = a_uiNewNumIndices;
 
-    TUINT8 *pData = (TUINT8 *)m_pUnk38->GetData();
+    TUINT8 *pData = (TUINT8 *)m_pBuffer->GetData();
     TUINT32 uiSize = a_uiNewNumIndices * GetFactory()->m_IndexFormat.m_uiIndexSize;
     TUINT32 uiPad = ((uiSize + 0x1F) & ~0x1F) - uiSize;
 
     if (uiPad)
         TUtil::MemSet(pData + uiSize, 0, uiPad);
 
-    m_pUnk38->Unlock();
+    m_pBuffer->Unlock();
 }
 
 void *TIndexPoolResource::GetIndexData()
 {
-    return m_pUnk38->GetData();
+    return m_pBuffer->GetData();
 }
 
 TIndexFactoryResourceInterface *TIndexPoolResource::GetFactory() const

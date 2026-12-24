@@ -8,8 +8,8 @@
 ASplashParticles::ASplashParticles() : m_oVelocities(4, 10)
 {
     m_vDirection = TVector4::VEC_NEGY;
-    m_fUnk90 = 20.0f;
-    m_fUnk94 = 5.0f;
+    m_fSpawnRadius = 20.0f;
+    m_fSpeed = 5.0f;
     m_fUnk98 = 1.0f;
 }
 
@@ -22,8 +22,8 @@ void ASplashParticles::InitParticles()
     m_fUnk68 = pRandom->GetFloatSigned() * m_fUnkD0 + m_fUnk68;
     m_fUnk64 = pRandom->GetFloatSigned() * m_fUnkD4 + m_fUnk64;
     Spawn(0, m_usCount);
-    m_fUnkE8 = 0.0f;
-    m_usUnkCC = m_usCount;
+    m_fTime = 0.0f;
+    m_usMaxCount = m_usCount;
     if (m_iUnkC4 == 0) {
         m_usUnkCE = m_usCount;
     } else {
@@ -48,16 +48,16 @@ void ASplashParticles::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
         TVector4 vColour;
 
         rPosition = m_vPosition;
-        rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
-        rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
-        rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
+        rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
+        rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
+        rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
         rVelocity = m_vDirection;
-        rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
-        rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
-        rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+        rVelocity.x = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.x;
+        rVelocity.y = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.y;
+        rVelocity.z = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.z;
         if (IsFlagSet(0x80) == TTRUE)
             rVelocity.Normalise();
-        rVelocity.Multiply(m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+        rVelocity.Multiply(m_fSpeedSpread * pRandom->GetFloatSigned() + m_fSpeed);
         if (IsFlagSet(0x40)) {
             TFLOAT fAge = pRandom->GetFloat();
             *pAge = fAge;
@@ -67,9 +67,9 @@ void ASplashParticles::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
             rPosition.y += vStep.y;
             rPosition.z += vStep.z;
         } else if (!IsFlagSet(0x20)) {
-            *pAge = pRandom->GetFloatSigned() * m_fUnkD8 + 1.0f;
+            *pAge = pRandom->GetFloatSigned() * m_fAgeSpread + 1.0f;
         } else {
-            *pAge = 1.0f - pRandom->GetFloat() * m_fUnkD8;
+            *pAge = 1.0f - pRandom->GetFloat() * m_fAgeSpread;
         }
         vColour.Lerp4(m_vColourEnd, m_vColourStart, m_oAges[i]);
         m_oColours[i] = ((TINT)(vColour.x * 255.0f) << 24) | ((TINT)(vColour.y * 255.0f) << 16)
@@ -87,19 +87,19 @@ void ASplashParticles::Reset()
     m_fUnkD0 = 0.0f;
     m_fUnk60 = 0.4f;
     m_fUnkD4 = 0.0f;
-    m_fUnkD8 = 0.0f;
-    m_fUnkDC = 0.0f;
-    m_fUnkE0 = 0.0f;
+    m_fAgeSpread = 0.0f;
+    m_fVelocitySpread = 0.0f;
+    m_fSpeedSpread = 0.0f;
     m_fUnkE4 = 0.0f;
     m_fUnkC0 = 0.0f;
-    m_fUnkC8 = 0.0f;
+    m_fSpawnDuration = 0.0f;
     m_iUnk28 = 0;
     m_iUnkC4 = 0;
-    m_usUnkCC = 0;
+    m_usMaxCount = 0;
     m_vColourStart.Set(1.0f, 1.0f, 1.0f, 1.0f);
     m_vColourEnd.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    m_fUnk94 = 11.43f;
-    m_fUnk90 = 0.38f;
+    m_fSpeed = 11.43f;
+    m_fSpawnRadius = 0.38f;
     m_fUnk98 = 1.88f;
     m_fUnk110 = 7.0f;
 }
@@ -122,7 +122,7 @@ void ASplashParticles::SetCapacity(TINT a_iCount)
         if (!m_oAges.SetCount(m_usCount))
             m_usCount = m_oAges.GetCapacity();
     }
-    m_usUnkCC = m_usCount;
+    m_usMaxCount = m_usCount;
     if (m_usUnk2 > m_usCount)
         m_usUnk2 = m_usCount;
     if (usOldCount < m_usCount)
@@ -142,45 +142,45 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
     TVector4 vUnused;
     TVector4 vStep;
 
-    m_fUnkE8 = m_fUnkE8 + a_fDelta;
+    m_fTime = m_fTime + a_fDelta;
     TFLOAT fStep = a_fDelta * m_fUnk60;
-    if (m_fUnkE8 > m_fUnkC8) {
-        m_usCount = m_usUnkCC;
+    if (m_fTime > m_fSpawnDuration) {
+        m_usCount = m_usMaxCount;
     } else {
-        if (m_usUnkCC == 0) {
+        if (m_usMaxCount == 0) {
             m_usCount = 0;
         } else {
             TFLOAT fT;
             switch (m_iUnkC4) {
             case 0:
-                m_usCount = m_usUnkCC;
+                m_usCount = m_usMaxCount;
                 break;
             case 1:
-                m_usCount = (TINT)(m_fUnkE8 / m_fUnkC8 * (TFLOAT)(m_usUnkCC - 1)) + 1;
+                m_usCount = (TINT)(m_fTime / m_fSpawnDuration * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 2:
-                fT = m_fUnkE8 / m_fUnkC8;
+                fT = m_fTime / m_fSpawnDuration;
                 fT = fT * fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usUnkCC - 1)) + 1;
+                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 3:
-                fT = m_fUnkE8 / m_fUnkC8;
+                fT = m_fTime / m_fSpawnDuration;
                 fT = 1.0f - fT;
                 fT = fT * fT;
                 fT = 1.0f - fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usUnkCC - 1)) + 1;
+                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 4:
-                fT = m_fUnkE8 / m_fUnkC8;
+                fT = m_fTime / m_fSpawnDuration;
                 fT = fT * (fT * fT);
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usUnkCC - 1)) + 1;
+                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             case 5:
-                fT = m_fUnkE8 / m_fUnkC8;
+                fT = m_fTime / m_fSpawnDuration;
                 fT = 1.0f - fT;
                 fT = fT * (fT * fT);
                 fT = 1.0f - fT;
-                m_usCount = (TINT)(fT * (TFLOAT)(m_usUnkCC - 1)) + 1;
+                m_usCount = (TINT)(fT * (TFLOAT)(m_usMaxCount - 1)) + 1;
                 break;
             }
         }
@@ -195,25 +195,25 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
             TVector4 &rPosition = m_oPositions[i];
             TVector4 &rVelocity = m_oVelocities[i];
             rPosition = m_vPosition;
-            rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
+            rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
             if (!bFlat)
-                rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
-            rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
+                rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
+            rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
             rVelocity = m_vDirection;
-            rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
-            rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
-            rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+            rVelocity.x = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.x;
+            rVelocity.y = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.y;
+            rVelocity.z = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.z;
             if (bNormalise == TTRUE)
                 rVelocity.Normalise();
-            rVelocity.Multiply(m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+            rVelocity.Multiply(m_fSpeedSpread * pRandom->GetFloatSigned() + m_fSpeed);
         }
         m_usUnkCE = m_usCount;
     }
 
     TFLOAT fFade = 1.0f;
     TFLOAT fFadeTime = 1.0f / m_fUnk60 * 0.1f;
-    if (m_fUnkE8 < fFadeTime)
-        fFade = m_fUnkE8 / fFadeTime;
+    if (m_fTime < fFadeTime)
+        fFade = m_fTime / fFadeTime;
     TBOOL bRespawn = IsFlagSet(0x20);
     TBOOL bFadeColour = IsFlagSet(8);
     TINT iStart0 = (TINT)(m_vColourStart.x * 255.0f);
@@ -238,15 +238,15 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
                 continue;
             }
             rPosition = m_vPosition;
-            rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
-            rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
-            rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
-            *pAge = 1.0f - pRandom->GetFloat() * m_fUnkD8;
+            rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
+            rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
+            rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
+            *pAge = 1.0f - pRandom->GetFloat() * m_fAgeSpread;
             rVelocity = m_vDirection;
-            rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
-            rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
-            rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
-            rVelocity.Multiply(m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+            rVelocity.x = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.x;
+            rVelocity.y = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.y;
+            rVelocity.z = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.z;
+            rVelocity.Multiply(m_fSpeedSpread * pRandom->GetFloatSigned() + m_fSpeed);
         }
         bFinished = TFALSE;
         vStep.Multiply(rVelocity, a_fDelta);
@@ -268,34 +268,34 @@ TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
         }
     }
 
-    m_fUnkE8 = m_fUnkE8 + a_fDelta;
+    m_fTime = m_fTime + a_fDelta;
     if (bFinished == TTRUE) {
         if (IsFlagSet(0x20) == TTRUE)
             bFinished = TFALSE;
         if (IsFlagSet(0x10) == TTRUE && !IsFlagSet(0x20)) {
-            if (m_fUnkE8 > m_fUnkC0) {
-                m_fUnkE8 = 0.0f;
+            if (m_fTime > m_fUnkC0) {
+                m_fTime = 0.0f;
                 for (i = 0; i < m_usCount; i++) {
                     TVector4 &rPosition = m_oPositions[i];
                     TVector4 &rVelocity = m_oVelocities[i];
                     rPosition = m_vPosition;
-                    rPosition.x = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.x;
-                    rPosition.y = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.y;
-                    rPosition.z = m_fUnk90 * pRandom->GetFloatSigned() + rPosition.z;
-                    m_oAges[i] = 1.0f - pRandom->GetFloat() * m_fUnkD8;
-                    rVelocity = m_vDirection * (m_fUnkE0 * pRandom->GetFloatSigned() + m_fUnk94);
+                    rPosition.x = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.x;
+                    rPosition.y = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.y;
+                    rPosition.z = m_fSpawnRadius * pRandom->GetFloatSigned() + rPosition.z;
+                    m_oAges[i] = 1.0f - pRandom->GetFloat() * m_fAgeSpread;
+                    rVelocity = m_vDirection * (m_fSpeedSpread * pRandom->GetFloatSigned() + m_fSpeed);
                     if (IsFlagSet(0x80) == TTRUE)
                         rVelocity.Normalise();
-                    rVelocity.x = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.x;
-                    rVelocity.y = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.y;
-                    rVelocity.z = pRandom->GetFloatSigned() * m_fUnkDC + rVelocity.z;
+                    rVelocity.x = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.x;
+                    rVelocity.y = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.y;
+                    rVelocity.z = pRandom->GetFloatSigned() * m_fVelocitySpread + rVelocity.z;
                 }
             }
             bFinished = TFALSE;
         }
     }
     TBOOL bResult;
-    if (m_usCount == m_usUnkCC)
+    if (m_usCount == m_usMaxCount)
         bResult = !bFinished;
     else
         bResult = TTRUE;

@@ -17,8 +17,8 @@ APropSoundEmitter::APropSoundEmitter()
     : m_fMaxSoundDistance(30.0f)
     , m_fMinSoundDistance(10.0f)
     , m_iSoundEffect(-1)
-    , m_iUnkDC(0)
-    , m_iUnkE0(-1)
+    , m_iPlaying(0)
+    , m_iSound(-1)
     , m_bStartPlaying(TFALSE)
     , m_fSoundVolumeFraction(1.0f)
 {
@@ -47,18 +47,18 @@ void APropSoundEmitter::Tick(TFLOAT a_fDeltaTime)
     TINT iSound;
 
     if (iStartPlaying == 1) {
-        if (m_iUnkDC == 0 && m_iUnkE0 == -1) {
+        if (m_iPlaying == 0 && m_iSound == -1) {
             TFLOAT fMaxDistanceSq = m_fMaxSoundDistance * m_fMaxSoundDistance;
             iSound = ASoundManager::ms_pSingleton->PlayCue3DEx(m_iSoundEffect, m_vTranslation, 1.0f, 0, 0.0f, fMaxDistanceSq);
-            m_iUnkE0 = iSound;
-            m_iUnkDC = iStartPlaying;
+            m_iSound = iSound;
+            m_iPlaying = iStartPlaying;
         }
-    } else if (m_iUnkDC == 1) {
-        iSound = m_iUnkE0;
+    } else if (m_iPlaying == 1) {
+        iSound = m_iSound;
         if (iSound != -1) {
             ASoundManager::ms_pSingleton->StopCue(iSound);
-            m_iUnkE0 = -1;
-            m_iUnkDC = 0;
+            m_iSound = -1;
+            m_iPlaying = 0;
         }
     }
     ANTWorldEntity::Tick(a_fDeltaTime);

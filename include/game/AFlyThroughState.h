@@ -58,7 +58,7 @@ public:
 
     void SetVibrationAllowed(TINT a_iValue);
 
-    AFlyStringStorage m_Unk58;  // 0x58
+    AFlyStringStorage m_oFlyThrough;  // 0x58
     ALetterBoxHudElement m_Hud; // 0x64
     APropFlyThroughTrigger *m_pTrigger; // 0xBC: told when the state ends
     TINT m_iUnkC0;              // 0xC0

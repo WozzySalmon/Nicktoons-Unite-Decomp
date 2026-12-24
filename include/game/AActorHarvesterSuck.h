@@ -23,7 +23,7 @@ public:
     // "bad_alloc": the function that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    APopperVacuum m_oUnk170; // 0x170
+    APopperVacuum m_oVacuum; // 0x170
 };
 
 inline const TCHAR *AActorHarvesterSuck::UnkStripped() { return ""; }

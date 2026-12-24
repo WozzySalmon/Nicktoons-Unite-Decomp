@@ -31,7 +31,7 @@ public:
     virtual ~ASlotSave();
     virtual void OnRemoval();
 
-    AGoddardSaveState *m_pUnkAC;
+    AGoddardSaveState *m_pSaveState;
     ASaveFile *m_pUnkB0;
 };
 
@@ -89,9 +89,9 @@ public:
     void SetOpener(TINT a_iUnk);
 
     TINT m_iStep;                 // 0x58
-    ASaveFile *m_pUnk5C;       // 0x5C
+    ASaveFile *m_pSaveFile;       // 0x5C
     TINT m_iUnk60;                // 0x60
-    TINT m_iUnk64;                // 0x64
+    TINT m_iPanel;                // 0x64
     TINT m_iUnk68;                // 0x68
 };
 

@@ -41,12 +41,12 @@ public:
     TPString8 m_strType;              // 0x174: "Type"
     TINT m_iNoOfPickups;                     // 0x178: "NoOfPickups"
     TINT m_iUnk17C;                     // 0x17C
-    ANTWorldEntity *m_pUnk180;          // 0x180
+    ANTWorldEntity *m_pListener;          // 0x180
     T2DynamicVector<TUnk7F16B0DC> m_oVector; // 0x184..0x19B
     TUnk7F16A9E8 *m_apSpawnedEnemies[3];        // 0x19C..0x1A7: the enemies it spawned
-    TFLOAT m_fUnk1A8;                   // 0x1A8
-    TINT m_iUnk1AC;                     // 0x1AC
-    TINT m_iUnk1B0;                     // 0x1B0
+    TFLOAT m_fShakeTime;                   // 0x1A8
+    TINT m_iNumSpawned;                     // 0x1AC
+    TINT m_iNumToSpawn;                     // 0x1B0
     TPString8 m_strParticleSystemType;              // 0x1B4: "ParticleSystemType"
     TINT m_iUnk1B8;                     // 0x1B8
     TINT m_iTriggerOnce;                     // 0x1BC: "TriggerOnce"
@@ -60,7 +60,7 @@ inline TINT APropShakable::IsDead()
     return (m_iUnk1B8 != 0 && m_iTriggerOnce != 0) ? 1 : 0;
 }
 inline TINT APropShakable::Unk7F16B2D0() { return m_iUnk17C; }
-inline ANTWorldEntity *APropShakable::Unk7F16B2D8() { return m_pUnk180; }
+inline ANTWorldEntity *APropShakable::Unk7F16B2D8() { return m_pListener; }
 
 inline const TCHAR *APropShakable::UnkStripped() { return ""; }
 #endif

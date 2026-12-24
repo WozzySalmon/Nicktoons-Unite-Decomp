@@ -94,8 +94,8 @@ public:
     TGUIScreenView *GetGUISystem();
 
     AGUIRenderHandler m_oUnk2C;          // 0x2c
-    TViewport *m_pUnk34;      // 0x34
-    TGUIScreenView *m_pUnk38;       // 0x38
+    TViewport *m_pViewport;      // 0x34
+    TGUIScreenView *m_pScreen;       // 0x38
     TUINT32 m_uiUnk3C;             // 0x3c
 };
 

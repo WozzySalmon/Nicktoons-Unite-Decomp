@@ -228,11 +228,11 @@ public:
     TFLOAT m_fUnk20;            // 0x20
     TFLOAT m_fUnk24;            // 0x24
     TFLOAT m_fUnk28;            // 0x28
-    T2GUITextBox *m_pUnk2C;     // 0x2C
-    T2GUITextBox *m_pUnk30;     // 0x30
-    T2GUIRectangle *m_pUnk34;     // 0x34
+    T2GUITextBox *m_pTitleText;     // 0x2C
+    T2GUITextBox *m_pSubtitleText;     // 0x30
+    T2GUIRectangle *m_pSubtitleHolder;     // 0x34
     AGUIFrame *m_pTitle;     // 0x38: the title
-    TString16 m_oUnk3C;         // 0x3C
+    TString16 m_oSubtitle;         // 0x3C
     TString16 m_oUnk48;         // 0x48
     T2GUITextBox *m_pUnk54;     // 0x54
     T2GUIRectangle *m_pUnk58;     // 0x58

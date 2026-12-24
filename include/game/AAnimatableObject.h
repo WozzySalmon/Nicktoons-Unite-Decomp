@@ -79,7 +79,7 @@ public:
 
     TINT m_iUnk10;                // 0x10: given to Create
     AAnimatableObjectType *m_pType;        // 0x14
-    AToshiAnimationInterface m_oUnk18;        // 0x18..0x3B
+    AToshiAnimationInterface m_oAnimations;        // 0x18..0x3B
 
 private:
     TRef<AModelInstance> m_refModelInstance; // 0x3C

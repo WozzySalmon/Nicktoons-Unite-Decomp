@@ -40,26 +40,26 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pEmitStrategy;
+    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pData->m_pType->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
-        m_pUnkC->m_pSystem->GetPosition(vPosition);
-        vDirection = m_pUnkC->m_vVelocity;
+        m_pData->m_pSystem->GetPosition(vPosition);
+        vDirection = m_pData->m_vVelocity;
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
+    if (m_pData->m_pType->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
         vPosition -= vOrigin;
     }
 
     TFLOAT fMin, fMax;
-    if (m_pUnkC->m_afSizeOverride[0] != -1.0f && m_pUnkC->m_afSizeOverride[1] != -1.0f) {
-        fMin = m_pUnkC->m_afSizeOverride[0];
-        fMax = m_pUnkC->m_afSizeOverride[1];
+    if (m_pData->m_afSizeOverride[0] != -1.0f && m_pData->m_afSizeOverride[1] != -1.0f) {
+        fMin = m_pData->m_afSizeOverride[0];
+        fMax = m_pData->m_afSizeOverride[1];
     } else {
-        fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
-        fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
+        fMin = m_pData->m_pType->m_afInitSpeed[0];
+        fMax = m_pData->m_pType->m_afInitSpeed[1];
     }
     if (fMin == fMax)
         vDirection *= fMin;
@@ -69,49 +69,49 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
     vPosition += vDirection * a_fUnused;
 
-    if (m_pUnkC->m_iInBox == 0) {
+    if (m_pData->m_iInBox == 0) {
         pParticle->SetUnk10(vPosition);
     } else {
         TVector4 vRandom;
-        vRandom.Multiply(m_pUnkC->m_avUnk50[0], pRandom->GetFloat());
+        vRandom.Multiply(m_pData->m_avUnk50[0], pRandom->GetFloat());
         TVector4 vScaled;
-        vScaled.Multiply(m_pUnkC->m_avUnk50[1], pRandom->GetFloat());
+        vScaled.Multiply(m_pData->m_avUnk50[1], pRandom->GetFloat());
         vRandom.Lerp4(vRandom, vScaled, pRandom->GetFloat());
-        vRandom.Add(m_pUnkC->m_avUnk20[0]);
+        vRandom.Add(m_pData->m_avUnk20[0]);
         pParticle->SetUnk10(vRandom);
     }
 
-    fMin = m_pUnkC->m_pUnk4->m_afSize[0];
-    fMax = m_pUnkC->m_pUnk4->m_afSize[1];
+    fMin = m_pData->m_pType->m_afSize[0];
+    fMax = m_pData->m_pType->m_afSize[1];
     pParticle->m_fUnk5C = pRandom->GetFloatBetween(fMin, fMax);
 
-    fMin = m_pUnkC->m_pUnk4->m_afLifeTime[0];
-    fMax = m_pUnkC->m_pUnk4->m_afLifeTime[1];
+    fMin = m_pData->m_pType->m_afLifeTime[0];
+    fMax = m_pData->m_pType->m_afLifeTime[1];
     if (fMin == -1.0f && fMax == -1.0f)
         pParticle->m_fLifeTime = fMax;
     else
         pParticle->m_fLifeTime = pRandom->GetFloatBetween(fMin, fMax);
 
     TINT iIndex;
-    if ((m_pUnkC->m_pUnk4->m_uiFlags & 2) || m_pUnkC->m_pUnk4->m_oFrames.IsEmpty() == TTRUE)
+    if ((m_pData->m_pType->m_uiFlags & 2) || m_pData->m_pType->m_oFrames.IsEmpty() == TTRUE)
         iIndex = 0;
     else
-        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oFrames.Size());
+        iIndex = pRandom->GetInt(m_pData->m_pType->m_oFrames.Size());
     pParticle->m_iUnk60 = iIndex;
 
-    fMin = m_pUnkC->m_pUnk4->m_afInitAngle[4];
-    fMax = m_pUnkC->m_pUnk4->m_afInitAngle[5];
+    fMin = m_pData->m_pType->m_afInitAngle[4];
+    fMax = m_pData->m_pType->m_afInitAngle[5];
     TFLOAT fScale = pRandom->GetFloatBetween(fMin, fMax);
     // A sprite turns only about z: x and y stay 0.
     pParticle->SetAngles(0.0f, 0.0f, fScale);
 
-    fMin = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[4];
-    fMax = m_pUnkC->m_pUnk4->m_afInitAngularSpeed[5];
+    fMin = m_pData->m_pType->m_afInitAngularSpeed[4];
+    fMax = m_pData->m_pType->m_afInitAngularSpeed[5];
     TFLOAT fRotation = pRandom->GetFloatBetween(fMin, fMax);
     pParticle->SetAngularSpeed(0.0f, 0.0f, fRotation);
 
-    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiStartColour;
-    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiEndColour;
+    TUINT32 uiFrom = m_pData->m_pType->m_uiStartColour;
+    TUINT32 uiTo = m_pData->m_pType->m_uiEndColour;
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
@@ -130,9 +130,9 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
                                 ((TINT)((iToD - iFromD) * fT) + iFromD);
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiFlags & 8) {
+    if (m_pData->m_pType->m_uiFlags & 8) {
         pParticle->m_uiFlags |= 4;
-        const TFLOAT *pScale = &m_pUnkC->m_pUnk4->m_vAxis.x;
+        const TFLOAT *pScale = &m_pData->m_pType->m_vAxis.x;
         TFLOAT *pOut = &pParticle->m_fUnk6C;
         for (TINT i = 0; i < 4; i++)
             pOut[i] = pScale[i];
@@ -147,8 +147,8 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
                                    TFLOAT a_fUnk)
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;
-    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
+    if (m_pData->m_pType->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
         vPosition += vOrigin;
     }
 

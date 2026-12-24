@@ -160,7 +160,7 @@ inline const TCHAR *ADoomsdayTrooper::UnkStrippedEmpty() { return ""; }
 
 ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     : AEnemy((a_iUnk == 0 ? s_strDoomsdayName : s_strDoomsdayUWName).m_oString),
-      m_iUnk418(0), m_iImpacting(0), m_iUnk420(0), m_pMissileEffect(TNULL), m_fUnk42C(0.0f),
+      m_iUnk418(0), m_iImpacting(0), m_iUnk420(0), m_pMissileEffect(TNULL), m_fGlowTurnTime(0.0f),
       m_fUnk448(0.0f), m_fUnk44C(0.0f), m_iUnk450(-1),
       m_oShield(static_cast<ANTCharEntity *>(this))
 {
@@ -432,7 +432,7 @@ void ADoomsdayTrooper::FireMissile()
 {
     // Turns the motor towards the target, offset so that a point 0.59 to
     // the side of the trooper faces it.
-    if (m_oUnk3D4.IsSet(3))
+    if (m_oEnemyFlags2.IsSet(3))
         return;
     ANTCharEntity *pChar = this;
     ANTWorldEntity *pTarget;
@@ -635,7 +635,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetUnk2B4() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
+        if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
             m_oDashEffect.Stop();
@@ -733,7 +733,7 @@ void ADoomsdayTrooper::StartMissileEffect()
         m_pModel428->SetBlendModeAlpha();
         m_pModel428->m_iFlags |= 0x10;
     }
-    m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
+    m_fGlowTurnTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
 }
 
 void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
@@ -748,10 +748,10 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
     }
     vTip = mBone.GetTranslation();
     if (RefDiffers(0, &m_pModel428) != 0) {
-        if (m_fUnk42C > 0.0f) {
-            m_fUnk42C -= a_fDeltaTime;
-            if (m_fUnk42C < 0.0f) {
-                m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
+        if (m_fGlowTurnTime > 0.0f) {
+            m_fGlowTurnTime -= a_fDeltaTime;
+            if (m_fGlowTurnTime < 0.0f) {
+                m_fGlowTurnTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
                 TFLOAT fTwoPi = lbl_801984D0;
                 m_pModel428->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
             }

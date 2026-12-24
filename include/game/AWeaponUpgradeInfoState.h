@@ -54,10 +54,10 @@ public:
 
     TINT m_iUnk50;             // 0x50
     TINT m_iUnk54;             // 0x54: 13
-    AGUIFrame *m_pUnk58;    // 0x58
-    T2GUITextBox *m_pUnk5C;    // 0x5C
-    AButtonHint *m_pUnk60;    // 0x60
-    AButtonHint *m_pUnk64;    // 0x64
+    AGUIFrame *m_pFrame;    // 0x58
+    T2GUITextBox *m_pText;    // 0x5C
+    AButtonHint *m_pHint2;    // 0x60
+    AButtonHint *m_pHint1;    // 0x64
     TINT m_iUnk68;             // 0x68
     TINT m_iUnk6C;             // 0x6C
 };
@@ -81,10 +81,10 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
 
     TINT m_iUnk58;               // 0x58
-    T2GUITextBox *m_pUnk5C;      // 0x5C
-    T2GUIRectangle *m_pUnk60;      // 0x60
-    T2GUIRectangle *m_pUnk64;      // 0x64
-    AGUIFrame *m_pUnk68;      // 0x68
+    T2GUITextBox *m_pText;      // 0x5C
+    T2GUIRectangle *m_pTextHolder;      // 0x60
+    T2GUIRectangle *m_pPicture;      // 0x64
+    AGUIFrame *m_pFrame;      // 0x68
     TWCHAR m_wszText[0x12C];     // 0x6C: formatted name and description
     TINT m_iUpgrade;              // 0x2C4: the upgrade shown
     TString8 m_strUnk2C8;        // 0x2C8

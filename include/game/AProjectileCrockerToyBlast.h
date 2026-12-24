@@ -34,11 +34,11 @@ public:
     ANTWorldEntity *m_pShooter; // 0x44: the owner, set by ACrocker
     TUINT8 m_aUnk48[0x8];     // 0x48..0x4F
     AAIJumpTrajectory m_oUnk50;   // 0x50..0x8F
-    TRef<AModelInstance> m_pUnk90; // 0x90
-    TRef<AModelInstance> m_pUnk94; // 0x94
-    TRef<AModelInstance> m_pUnk98; // 0x98
-    TRef<AModelInstance> m_pUnk9C; // 0x9C
-    TRef<AModelInstance> m_pUnkA0; // 0xA0
+    TRef<AModelInstance> m_pFlightModel1; // 0x90
+    TRef<AModelInstance> m_pFlightModel2; // 0x94
+    TRef<AModelInstance> m_pImpactModel1; // 0x98
+    TRef<AModelInstance> m_pImpactModel2; // 0x9C
+    TRef<AModelInstance> m_pImpactModel3; // 0xA0
     TFLOAT m_fRadius;          // 0xA4: the models' scale and the search radius
     TFLOAT m_fGlowTime;          // 0xA8: the glow's countdown
     ANTWorldEntity *m_apHit[0xD]; // 0xAC..0xDF: null-terminated entity list

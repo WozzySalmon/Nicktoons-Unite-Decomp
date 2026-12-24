@@ -50,7 +50,7 @@ public:
     TINT m_iSpineBone;               // 0x38: c_spine1 bone
     TUINT8 m_aUnk3C[8];          // 0x3C..0x43
     TFLOAT m_fUnk44;             // 0x44
-    TFLOAT m_fUnk48;             // 0x48
+    TFLOAT m_fEnergyOwed;             // 0x48
 };
 
 #endif

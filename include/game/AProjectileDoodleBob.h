@@ -50,7 +50,7 @@ public:
     TVector4 m_vUnk70;       // 0x70
     TFLOAT m_fUnk80;         // 0x80
     TINT m_iUnk84;           // 0x84
-    ADoodleLure *m_pUnk88;  // 0x88
+    ADoodleLure *m_pLure;  // 0x88
     TUINT8 m_aUnk8C[4];      // 0x8C
     TVector4 m_vUnk90;       // 0x90
     TVector4 m_vUnkA0;       // 0xA0

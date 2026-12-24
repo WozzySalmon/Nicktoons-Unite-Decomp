@@ -68,10 +68,10 @@ public:
 
     TINT m_iKey;                // 0x0
     TFLOAT m_fTimer;            // 0x4
-    AKeyframedValue m_oUnk08;      // 0x8
-    AKeyframedValue m_oUnk4C;      // 0x4C
-    AKeyframedValue m_oUnk90;      // 0x90
-    AKeyframedValue m_oUnkD4;      // 0xD4
+    AKeyframedValue m_oKeys1;      // 0x8
+    AKeyframedValue m_oKeys2;      // 0x4C
+    AKeyframedValue m_oKeys3;      // 0x90
+    AKeyframedValue m_oKeys4;      // 0xD4
     AModelInstance *m_apModels[2]; // 0x118: "fx_phaseglow" and "fx_phaseglowadd"
 };
 
@@ -89,10 +89,10 @@ public:
     TFLOAT GetTimer() const { return m_fTimer; }
 
     TINT m_iKey;            // 0x0
-    AParticle *m_apUnk04[3]; // 0x4
-    TFLOAT m_fUnk10;        // 0x10
+    AParticle *m_apParticles[3]; // 0x4
+    TFLOAT m_fAngle;        // 0x10
     TFLOAT m_fTimer;        // 0x14
-    TFLOAT m_fUnk18;        // 0x18
+    TFLOAT m_fScale;        // 0x18
     AKeyframedValue m_oUnk1C;  // 0x1C
     AKeyframedValue m_oUnk60;  // 0x60
     TFLOAT m_fStartScale;        // 0xA4: the scale Start is given
@@ -115,8 +115,8 @@ public:
     APhaseGlow *FindGlow(TINT a_iKey);
     ARingEffect *FindRing(TINT a_iKey, TINT a_iRow);
 
-    AParticleEmitter *m_apUnk04[4]; // 0x4
-    AParticleEmitter *m_pUnk14;   // 0x14
+    AParticleEmitter *m_apEmitters[4]; // 0x4
+    AParticleEmitter *m_pEmitter;   // 0x14
     APhaseGlow m_aGlows[6];     // 0x18
     ARingEffect m_aRings[4][4];  // 0x6F0
 };
@@ -179,17 +179,17 @@ public:
     void MoveHitEffects();
     void Stop();
 
-    TBOOL IsUnk6CSet() const { return m_iUnk6C != 0; }
+    TBOOL IsUnk6CSet() const { return m_iPhase != 0; }
     void SetOwner(void *a_pOwner) { m_pOwner = a_pOwner; }
-    void SetUnkA0(const TVector4 &a_rcVec) { m_vUnkA0 = a_rcVec; }
+    void SetUnkA0(const TVector4 &a_rcVec) { m_vEnd = a_rcVec; }
 
     void *m_pOwner;                      // 0x0
     TRef<AModelInstance> m_aoModels[3][2]; // 0x4
     ALinearPair m_aoValues[2];          // 0x1C
     ATwinEffect m_oEffect;              // 0x44
     TINT m_iCount;                       // 0x68: the rows in use
-    TINT m_iUnk6C;                       // 0x6C
-    TFLOAT m_fUnk70;                     // 0x70
+    TINT m_iPhase;                       // 0x6C
+    TFLOAT m_fPhaseTime;                     // 0x70
     AParticleSystemGeneric *m_pSystem74; // 0x74
     AParticleSystemGeneric *m_pSystem78; // 0x78
     TFLOAT m_fUnk7C;                     // 0x7C
@@ -197,7 +197,7 @@ public:
     TFLOAT m_fUnk84;                     // 0x84
     TUINT8 m_aUnk88[8];                  // 0x88..0x8F
     TVector4 m_vUnk90;                   // 0x90
-    TVector4 m_vUnkA0;                   // 0xA0
+    TVector4 m_vEnd;                   // 0xA0
     TINT m_iUnkB0;                       // 0xB0
     TUINT8 m_aUnkB4[0xC];                // 0xB4..0xBF
 };
@@ -216,15 +216,15 @@ public:
     void Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void StretchModels(const TVector4 &a_rPos, TFLOAT a_fDeltaTime);
     void UpdateBillboards();
-    TBOOL IsAiming() const { return m_iUnk6C != 0; }
+    TBOOL IsAiming() const { return m_iPhase != 0; }
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     ALinearPair m_aoValues[2];            // 0x18
     ANTWorldEntity *m_pTarget;             // 0x40
     ATwinEffect m_oEffect;                // 0x44
     TINT m_iCount;                         // 0x68
-    TINT m_iUnk6C;                         // 0x6C
-    TFLOAT m_fUnk70;                       // 0x70
+    TINT m_iPhase;                         // 0x6C
+    TFLOAT m_fPhaseTime;                       // 0x70
     TUINT8 m_aUnk74[4];                    // 0x74
     TFLOAT m_fUnk78;                       // 0x78
     TINT m_iUnk7C;                         // 0x7C
@@ -246,11 +246,11 @@ public:
 
     TRef<AModelInstance> m_aoModels[3][2]; // 0x0
     ALinearPair m_aoValues[2];            // 0x18
-    TVector4 m_vUnk40;                     // 0x40
+    TVector4 m_vEnd;                     // 0x40
     ATwinEffect m_oEffect;                // 0x50
     TINT m_iCount;                         // 0x74
-    TINT m_iUnk78;                         // 0x78
-    TFLOAT m_fUnk7C;                       // 0x7C
+    TINT m_iPhase;                         // 0x78
+    TFLOAT m_fPhaseTime;                       // 0x7C
     TUINT8 m_aUnk80[4];                    // 0x80
     TFLOAT m_fUnk84;                       // 0x84
     TUINT8 m_aUnk88[8];                    // 0x88

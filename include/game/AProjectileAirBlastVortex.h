@@ -31,7 +31,7 @@ public:
     virtual void StartAt(const TMatrix44 &a_rcTransform);
 
     TRef<AModelInstance> m_aModels[2]; // 0x40
-    AKeyframedValue m_oUnk48;             // 0x48
+    AKeyframedValue m_oFade;             // 0x48
     AKeyframedSpeed m_oUnk8C;              // 0x8C..0xBF
     TINT m_iStage;                     // 0xC0: the active stage
     TUINT8 m_aUnkC4[0xC];              // 0xC4..0xCF

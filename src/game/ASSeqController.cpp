@@ -53,12 +53,12 @@ TPString8Static s_strASSeqControllerMesh = s_strASSeqControllerMeshText;
 TPString8Static s_strASSeqControllerId = s_strASSeqControllerIdText;
 
 ASSeqController::ASSeqController()
-    : m_vecUnk08(&lbl_80197624, 8, 8), m_vecUnk20(&lbl_80197624, 2, 2), m_iNumActors(0),
+    : m_vecScripts(&lbl_80197624, 8, 8), m_vecPlaying(&lbl_80197624, 2, 2), m_iNumActors(0),
       m_apActors(TNULL), m_puiActorBits(TNULL), m_vecActors(&lbl_80197624, 4, 4), m_pFade(TNULL),
       m_bUnk60(TFALSE), m_iUnk70(0), m_iUnk74(-1), m_iUnk78(-1), m_iUnk7C(0), m_oTree(&lbl_80197624)
 {
-    m_vecUnk08.Clear();
-    m_vecUnk20.Clear();
+    m_vecScripts.Clear();
+    m_vecPlaying.Clear();
     m_vecActors.Clear();
     m_pFade = new ASSeqFade;
     LoadList(s_strASSeqControllerIni);
@@ -78,18 +78,18 @@ void ASSeqController::Update(TFLOAT a_fDeltaTime)
         AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(m_strUnk64, 0));
         return;
     }
-    if (!m_vecUnk20.IsEmpty()) {
+    if (!m_vecPlaying.IsEmpty()) {
         for (TINT i = 0; i < m_iNumActors; i++) {
             if (IsActorFlagSet(i, 1))
                 m_apActors[i]->TickActor(a_fDeltaTime);
         }
-        T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk20.Begin();
-        while (it != m_vecUnk20.End()) {
+        T2DynamicVector<ASSeq *>::Iterator it = m_vecPlaying.Begin();
+        while (it != m_vecPlaying.End()) {
             ASSeq *pScript = it.Value();
             pScript->Update(a_fDeltaTime);
             if (!pScript->m_bPlaying) {
-                m_vecUnk20.Erase(it);
-                m_vecUnk08.PushBack(pScript);
+                m_vecPlaying.Erase(it);
+                m_vecScripts.PushBack(pScript);
                 break;
             }
             ++it;
@@ -101,17 +101,17 @@ void ASSeqController::Update(TFLOAT a_fDeltaTime)
 
 void ASSeqController::DeleteScripts()
 {
-    T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk20.Begin();
-    T2DynamicVector<ASSeq *>::Iterator itEnd = m_vecUnk20.End();
+    T2DynamicVector<ASSeq *>::Iterator it = m_vecPlaying.Begin();
+    T2DynamicVector<ASSeq *>::Iterator itEnd = m_vecPlaying.End();
     for (; it != itEnd; ++it)
         delete it.Value();
-    m_vecUnk20.Clear();
+    m_vecPlaying.Clear();
 
-    it = m_vecUnk08.Begin();
-    itEnd = m_vecUnk08.End();
+    it = m_vecScripts.Begin();
+    itEnd = m_vecScripts.End();
     for (; it != itEnd; ++it)
         delete it.Value();
-    m_vecUnk08.Clear();
+    m_vecScripts.Clear();
 
     while (!m_vecActors.IsEmpty()) {
         T2DynamicVector<ASSeqActor *>::Iterator itActor = m_vecActors.Begin();
@@ -134,8 +134,8 @@ struct TUnk7F23A89CEntry {
 
 TBOOL ASSeqController::LoadScript(const TCHAR *a_szFileName)
 {
-    ASSeq *pScript = FindScriptByFile(m_vecUnk08, a_szFileName);
-    ASSeq *pPlaying = FindScriptByFile(m_vecUnk20, a_szFileName);
+    ASSeq *pScript = FindScriptByFile(m_vecScripts, a_szFileName);
+    ASSeq *pPlaying = FindScriptByFile(m_vecPlaying, a_szFileName);
     if (pScript != TNULL || pPlaying != TNULL)
         return TTRUE;
 
@@ -175,7 +175,7 @@ TBOOL ASSeqController::LoadScript(const TCHAR *a_szFileName)
             delete pScript;
             return TFALSE;
         }
-        m_vecUnk08.PushBack(pScript);
+        m_vecScripts.PushBack(pScript);
         delete[] pData;
     }
 
@@ -187,25 +187,25 @@ TBOOL ASSeqController::LoadScript(const TCHAR *a_szFileName)
 
 ASSeq *ASSeqController::StartScript(const TCHAR *a_szName)
 {
-    ASSeq *pScript = FindScriptByName(m_vecUnk08, a_szName);
+    ASSeq *pScript = FindScriptByName(m_vecScripts, a_szName);
     if (pScript != TNULL) {
-        T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk08.Find(pScript);
-        m_vecUnk08.Erase(it);
-        m_vecUnk20.PushBack(pScript);
+        T2DynamicVector<ASSeq *>::Iterator it = m_vecScripts.Find(pScript);
+        m_vecScripts.Erase(it);
+        m_vecPlaying.PushBack(pScript);
         pScript->Start();
         return pScript;
     }
-    FindScriptByName(m_vecUnk20, a_szName);
+    FindScriptByName(m_vecPlaying, a_szName);
     return TNULL;
 }
 
-TBOOL ASSeqController::IsPlaying() { return m_vecUnk20.IsEmpty() ? TFALSE : TTRUE; }
+TBOOL ASSeqController::IsPlaying() { return m_vecPlaying.IsEmpty() ? TFALSE : TTRUE; }
 
 ASSeq *ASSeqController::FindScript(const TCHAR *a_szName)
 {
-    ASSeq *pScript = FindScriptByName(m_vecUnk08, a_szName);
+    ASSeq *pScript = FindScriptByName(m_vecScripts, a_szName);
     if (pScript == TNULL)
-        pScript = FindScriptByName(m_vecUnk20, a_szName);
+        pScript = FindScriptByName(m_vecPlaying, a_szName);
     return pScript;
 }
 
@@ -362,11 +362,11 @@ void ASSeqController::LoadList(const TCHAR *a_szFileName)
 
 void ASSeqController::RemoveUnusedActors()
 {
-    if (m_vecUnk20.Size() != 0)
+    if (m_vecPlaying.Size() != 0)
         return;
 
-    T2DynamicVector<ASSeq *>::Iterator it = m_vecUnk08.Begin();
-    T2DynamicVector<ASSeq *>::Iterator itEnd = m_vecUnk08.End();
+    T2DynamicVector<ASSeq *>::Iterator it = m_vecScripts.Begin();
+    T2DynamicVector<ASSeq *>::Iterator itEnd = m_vecScripts.End();
     for (; it != itEnd; ++it) {
         TINT iNumTracks = it.Value()->m_pScriptHeader->m_iNumTracks;
         for (TINT i = 0; i < iNumTracks; i++) {
@@ -470,9 +470,9 @@ void ASSeqController::RemoveUnusedActors()
 ASSeqActorSlot *ASSeqController::TakeSlot()
 {
     for (TINT i = 0; i < 16; i++) {
-        if (m_aUnkA0[i].m_iUnk04 == 0) {
-            m_aUnkA0[i].m_iUnk04 = 1;
-            return &m_aUnkA0[i];
+        if (m_aActorSlots[i].m_iUnk04 == 0) {
+            m_aActorSlots[i].m_iUnk04 = 1;
+            return &m_aActorSlots[i];
         }
     }
     return TNULL;
@@ -481,8 +481,8 @@ ASSeqActorSlot *ASSeqController::TakeSlot()
 void ASSeqController::FreeSlot(ASSeqActorSlot *a_pSlot)
 {
     for (TINT i = 0; i < 16; i++) {
-        if (m_aUnkA0[i].m_cUnk00 == a_pSlot->m_cUnk00) {
-            m_aUnkA0[i].m_iUnk04 = 0;
+        if (m_aActorSlots[i].m_cUnk00 == a_pSlot->m_cUnk00) {
+            m_aActorSlots[i].m_iUnk04 = 0;
             break;
         }
     }

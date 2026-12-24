@@ -62,10 +62,10 @@ public:
     TINT m_iUnk418;      // 0x418
     TINT m_iUnk41C;      // 0x41C
     TINT m_iUnk420;      // 0x420
-    TINT m_iUnk424;      // 0x424
+    TINT m_iMainBone;      // 0x424
     TINT m_iUnk428;      // 0x428
-    TINT m_iUnk42C;      // 0x42C
-    TINT m_iUnk430;      // 0x430
+    TINT m_iDamageLeft;      // 0x42C
+    TINT m_iWaypoint;      // 0x430
     TFLOAT m_fUnk434;    // 0x434
     TFLOAT m_fUnk438;    // 0x438
     TFLOAT m_fUnk43C;    // 0x43C
@@ -74,12 +74,12 @@ public:
     TFLOAT m_fUnk448;    // 0x448
     TFLOAT m_fUnk44C;    // 0x44C
     AFleabotShockwave m_aLegs[2]; // 0x450, 0x4B0
-    AProjectileFleabotBossBomb *m_pUnk510; // 0x510
+    AProjectileFleabotBossBomb *m_pBomb; // 0x510
     ANTWorldEntity *m_apWaypoints[5]; // 0x514..0x527
     ANTWorldEntity *m_apUnk528[2];    // 0x528, 0x52C
-    AGroundParticle m_oUnk530; // 0x530
+    AGroundParticle m_oGroundParticle; // 0x530
     TRef<AModelInstance> m_oUnk5A0; // 0x5A0
-    TRef<AModelInstance> m_oUnk5A4; // 0x5A4
+    TRef<AModelInstance> m_pImpactModel; // 0x5A4
     TINT m_iUnk5A8;          // 0x5A8
     TINT m_iUnk5AC;          // 0x5AC
 };

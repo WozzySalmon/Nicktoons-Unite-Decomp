@@ -22,23 +22,23 @@ void AParticleColour::Create(const PProperties *a_pProperties, AParticleEmitterT
 
     PPropertyValueArray *pColour = a_pProperties->GetOptionalProperty(g_strC0, PPropertyValue::TYPE_ARRAY)->GetArray();
 
-    m_iUnk14 = pColour->GetValue(0)->GetInteger();
-    m_iUnk18 = pColour->GetValue(1)->GetInteger();
-    m_iUnk1C = pColour->GetValue(2)->GetInteger();
-    m_iUnk20 = pColour->GetValue(3)->GetInteger();
+    m_iRed = pColour->GetValue(0)->GetInteger();
+    m_iGreen = pColour->GetValue(1)->GetInteger();
+    m_iBlue = pColour->GetValue(2)->GetInteger();
+    m_iAlpha = pColour->GetValue(3)->GetInteger();
 
-    m_iUnk14 = TINT(TFLOAT(m_iUnk14));
-    m_iUnk18 = TINT(TFLOAT(m_iUnk18));
-    m_iUnk1C = TINT(TFLOAT(m_iUnk1C));
-    m_iUnk20 = TINT(TFLOAT(m_iUnk20));
+    m_iRed = TINT(TFLOAT(m_iRed));
+    m_iGreen = TINT(TFLOAT(m_iGreen));
+    m_iBlue = TINT(TFLOAT(m_iBlue));
+    m_iAlpha = TINT(TFLOAT(m_iAlpha));
 
-    m_uiUnk24 = (TUINT32(m_iUnk14) << 24) | (TUINT32(m_iUnk18) << 16) | (TUINT32(m_iUnk1C) << 8) | TUINT32(m_iUnk20);
-    m_uiUnk28 = m_uiUnk24;
+    m_uiUnk24 = (TUINT32(m_iRed) << 24) | (TUINT32(m_iGreen) << 16) | (TUINT32(m_iBlue) << 8) | TUINT32(m_iAlpha);
+    m_uiColour = m_uiUnk24;
 }
 
 void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 {
-    if (a_pParticle->m_uiColour == m_uiUnk28) {
+    if (a_pParticle->m_uiColour == m_uiColour) {
         return;
     }
 
@@ -51,10 +51,10 @@ void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
         TINT iB = ((uiColour >> 8) & 0xFF);
         TINT iA = (uiColour & 0xFF);
 
-        TINT iNewR = m_iUnk14 + ((iR - m_iUnk14) * iScale >> 8);
-        TINT iNewG = m_iUnk18 + ((iG - m_iUnk18) * iScale >> 8);
-        TINT iNewB = m_iUnk1C + ((iB - m_iUnk1C) * iScale >> 8);
-        TINT iNewA = m_iUnk20 + ((iA - m_iUnk20) * iScale >> 8);
+        TINT iNewR = m_iRed + ((iR - m_iRed) * iScale >> 8);
+        TINT iNewG = m_iGreen + ((iG - m_iGreen) * iScale >> 8);
+        TINT iNewB = m_iBlue + ((iB - m_iBlue) * iScale >> 8);
+        TINT iNewA = m_iAlpha + ((iA - m_iAlpha) * iScale >> 8);
 
         a_pParticle->m_uiColour = (TUINT32(iNewR) << 24) | (TUINT32(iNewG) << 16) | (TUINT32(iNewB) << 8) | TUINT32(iNewA);
     } else if (m_pTest->Test(a_pParticle) == TTRUE) {
@@ -67,10 +67,10 @@ void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
         TINT iScale = TINT((1.0f - m_pTest->GetFraction(a_pParticle)) * 255.0f);
 
-        TINT iNewR = m_iUnk14 + ((iR - m_iUnk14) * iScale >> 8);
-        TINT iNewG = m_iUnk18 + ((iG - m_iUnk18) * iScale >> 8);
-        TINT iNewB = m_iUnk1C + ((iB - m_iUnk1C) * iScale >> 8);
-        TINT iNewA = m_iUnk20 + ((iA - m_iUnk20) * iScale >> 8);
+        TINT iNewR = m_iRed + ((iR - m_iRed) * iScale >> 8);
+        TINT iNewG = m_iGreen + ((iG - m_iGreen) * iScale >> 8);
+        TINT iNewB = m_iBlue + ((iB - m_iBlue) * iScale >> 8);
+        TINT iNewA = m_iAlpha + ((iA - m_iAlpha) * iScale >> 8);
 
         a_pParticle->m_uiColour = (TUINT32(iNewR) << 24) | (TUINT32(iNewG) << 16) | (TUINT32(iNewB) << 8) | TUINT32(iNewA);
     }
@@ -92,10 +92,10 @@ void AParticleColour::Tint(TUINT32 a_uiColour)
     TFLOAT fArg1 = TFLOAT(iArg1) * (1.0f / 255.0f);
     TFLOAT fArg2 = TFLOAT(iArg2) * (1.0f / 255.0f);
 
-    m_iUnk14 = TINT(TFLOAT(iUnk0) * fArg0);
-    m_iUnk18 = TINT(TFLOAT(iUnk1) * fArg1);
-    m_iUnk1C = TINT(TFLOAT(iUnk2) * fArg2);
+    m_iRed = TINT(TFLOAT(iUnk0) * fArg0);
+    m_iGreen = TINT(TFLOAT(iUnk1) * fArg1);
+    m_iBlue = TINT(TFLOAT(iUnk2) * fArg2);
 
-    m_uiUnk28 = (TUINT32(m_iUnk14) << 24) | (TUINT32(m_iUnk18) << 16) |
-                         (TUINT32(m_iUnk1C) << 8) | m_iUnk20;
+    m_uiColour = (TUINT32(m_iRed) << 24) | (TUINT32(m_iGreen) << 16) |
+                         (TUINT32(m_iBlue) << 8) | m_iAlpha;
 }

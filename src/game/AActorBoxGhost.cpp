@@ -21,7 +21,7 @@ TDEFINE_CLASS(AActorBoxGhost, AWorldPropAnimated, 0x10000, 16);
 static inline void StopAnimation(AActorBoxGhost *a_pThis)
 {
     TRef<ANamedAnimationSet> oSet;
-    oSet = a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+    oSet = a_pThis->m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
     oSet->RemoveAnimation(a_pThis->m_pUnk178);
 }
 

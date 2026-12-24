@@ -84,7 +84,7 @@ void AGiantClamBehaviour::SelectSchedule()
     TINT iSchedule = 0x3F;
     UpdateEnvironment();
     TBOOL bSkipChecks = TTRUE;
-    if ((((AGiantClam *)((TUINT8 *)m_pOwner - 0x10))->m_oUnk3D4.m_Values[0] & 8) == 0)
+    if ((((AGiantClam *)((TUINT8 *)m_pOwner - 0x10))->m_oEnemyFlags2.m_Values[0] & 8) == 0)
         bSkipChecks = TFALSE;
     if (bSkipChecks == TFALSE && GetSelectedEnemy() != TNULL) {
         TVector4 sPos;

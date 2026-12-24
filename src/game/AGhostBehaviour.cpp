@@ -114,10 +114,10 @@ void AGhostBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pOwner)->GetState() == 0x83)
         return;
-    if (GetGhost()->m_iUnk430 == 1) {
+    if (GetGhost()->m_iGhostState == 1) {
         GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
     } else {
-        switch (GetGhost()->m_iUnk430) {
+        switch (GetGhost()->m_iGhostState) {
         case 0:
             SelectCombatSchedule();
             break;
@@ -205,7 +205,7 @@ TBOOL AGhostBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFa
 
 TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 {
-    if ((TUINT)((AGhost *)GetGhostEnemy())->m_iUnk430 > 1 && a_iArg2 != 0x11)
+    if ((TUINT)((AGhost *)GetGhostEnemy())->m_iGhostState > 1 && a_iArg2 != 0x11)
         static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(0);
     return AEnemyBehaviour::OnHitByAttack(a_iArg1, a_iArg2, a_iArg3);
 }
@@ -231,12 +231,12 @@ void AGhostBehaviour::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_
 
 void AGhostBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
-    AAIEnemyNode *pOld = m_pUnkC4;
+    AAIEnemyNode *pOld = m_pSelectedEnemy;
     if (pOld != TNULL)
         g_oAGhostBehaviourTasks.RemoveRef(pOld->m_pUnk08);
     if (a_pTarget != TNULL)
         g_oAGhostBehaviourTasks.AddRef(a_pTarget->m_pUnk08);
-    m_pUnkC4 = a_pTarget;
+    m_pSelectedEnemy = a_pTarget;
 }
 
 void AGhostBehaviour::ReleaseTarget()
@@ -328,7 +328,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     if (a_fDistance < 0.0f || GetSelectedEnemy() == TNULL)
         return -1;
     ANTCharEntity &rOwner = *GetOwner();
-    if (static_cast<AGhost &>(rOwner).m_iUnk430 == 0 &&
+    if (static_cast<AGhost &>(rOwner).m_iGhostState == 0 &&
         ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() == TNULL)
         return 0xC;
     if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != TNULL)

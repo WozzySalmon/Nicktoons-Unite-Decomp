@@ -88,14 +88,14 @@ public:
     AWeaponRemedy *m_pRemedy560;    // 0x560
     ATimmyWeapon *m_pActiveWeapon;       // 0x564
     TINT m_iUnk568;                 // 0x568
-    TINT m_iUnk56C;                 // 0x56C
+    TINT m_iComboStep;                 // 0x56C
     TFLOAT m_fUnk570;               // 0x570
     TFLOAT m_fUnk574;               // 0x574
     TINT m_iUnk578;                 // 0x578
     void *m_pValve;                // 0x57C: the valve being used
     TVector4 m_vUnk580;             // 0x580..0x58F
     TINT m_iBone590;                // 0x590: bone "ch_r_locator"
-    TINT m_iUnk594;                 // 0x594: index into m_apModel598
+    TINT m_iShownModel;                 // 0x594: index into m_apModel598
     TRef<AModelInstance> m_aModel598[2]; // 0x598, 0x59C, counted
     TINT m_iUnk5A0;                 // 0x5A0
     TUINT8 m_aUnk5A4[0xC];          // 0x5A4..0x5AF (size 0x5B0)

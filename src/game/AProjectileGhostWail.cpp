@@ -16,7 +16,7 @@
 TDEFINE_CLASS(AProjectileGhostWail, AProjectile, 0x10000, 16);
 
 AProjectileGhostWail::AProjectileGhostWail()
-    : AProjectile(0xE), m_pShooter(TNULL), m_oUnk48(0.0f)
+    : AProjectile(0xE), m_pShooter(TNULL), m_oOpacity(0.0f)
 {
     m_iUnk9C = 0;
     AModelManager *pManager = lbl_801958A0;
@@ -41,7 +41,7 @@ AProjectileGhostWail::~AProjectileGhostWail()
 
 void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 {
-    AKeyframedValue *pUnk = &m_oUnk48;
+    AKeyframedValue *pUnk = &m_oOpacity;
     pUnk->Update(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
@@ -54,13 +54,13 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     AProjectile::Update(a_fDeltaTime);
     m_pModel->SetPosition(m_vUnk10);
 
-    m_fUnk8C += m_fUnk90 * a_fDeltaTime;
-    TMath::Clip(m_fUnk8C, 0.15f, 2.0f);
-    m_pModel->m_vScale.Set(m_fUnk8C, m_fUnk8C, m_fUnk8C, 1.0f);
-    m_fUnk90 += m_fUnk90 * -m_fUnk94 * a_fDeltaTime;
+    m_fScale += m_fScaleSpeed * a_fDeltaTime;
+    TMath::Clip(m_fScale, 0.15f, 2.0f);
+    m_pModel->m_vScale.Set(m_fScale, m_fScale, m_fScale, 1.0f);
+    m_fScaleSpeed += m_fScaleSpeed * -m_fUnk94 * a_fDeltaTime;
 
     TVector4 oQuery(m_vUnk10);
-    oQuery.w = m_fUnk8C * 0.5f;
+    oQuery.w = m_fScale * 0.5f;
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
     ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->CollideSphere(
@@ -91,8 +91,8 @@ void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
     m_pModel->SetOpacity(0.0f);
     m_pModel->SetVisible(1);
-    m_oUnk48.Reset();
-    m_fUnk8C = 0.15f;
+    m_oOpacity.Reset();
+    m_fScale = 0.15f;
 }
 
 void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFLOAT a_f94,
@@ -103,10 +103,10 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
     m_pShooter = a_pUnk44;
     m_pModel->SetMatrix(a_rMatrix);
     m_fUnk94 = a_f94;
-    m_fUnk90 = a_f90;
-    m_oUnk48.ClearKeys();
-    m_oUnk48.AddKey(a_fUnk1, a_fTime1);
-    m_oUnk48.AddKey(a_fUnk2, a_fTime2);
+    m_fScaleSpeed = a_f90;
+    m_oOpacity.ClearKeys();
+    m_oOpacity.AddKey(a_fUnk1, a_fTime1);
+    m_oOpacity.AddKey(a_fUnk2, a_fTime2);
     m_fUnk98 = a_f98;
     m_iUnk9C = a_iUnk9C;
 }

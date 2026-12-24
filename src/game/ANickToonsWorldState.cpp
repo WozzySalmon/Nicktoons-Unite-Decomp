@@ -72,9 +72,9 @@ TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 template <> ANickToonsWorldState *TSingleton<ANickToonsWorldState>::ms_pSingleton = TNULL;
 
 ANickToonsWorldState::ANickToonsWorldState()
-    : m_pUnk60(TNULL), m_pUnk64(TNULL), m_iUnk68(0), m_fUnk6C(0.0f), m_fUnk70(0.0f), m_iUnk74(0),
+    : m_pUnk60(TNULL), m_pViewport(TNULL), m_iUnk68(0), m_fUnk6C(0.0f), m_fUnk70(0.0f), m_iUnk74(0),
       m_fUnk7C(0.0f), m_iUnk80(0), m_fUnk84(5.0f), m_iUnk88(0), m_iUnk8C(0), m_iUnk90(1), m_iUnk94(0),
-      m_iUnk98(0), m_fUnk9C(0.0f), m_iUnkA0(0), m_iUnkA4(0), m_iUnkA8(0xC2), m_pUnkAC(TNULL), m_pUnkB0(TNULL)
+      m_iUnk98(0), m_fUnk9C(0.0f), m_iUnkA0(0), m_iUnkA4(0), m_iSavedHudFlags(0xC2), m_pLetterBox(TNULL), m_pScrew(TNULL)
 {
     m_iUnk124 = 5;
     m_pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(s_strUnk80196B8C);
@@ -89,9 +89,9 @@ ANickToonsWorldState::~ANickToonsWorldState()
 void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
-    SetCamera(m_pUnk64, g_oTheApp.m_pCameras->GetUnk4());
+    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetUnk4());
     if (m_iUnk88 == 0 && m_iUnk8C == 0) {
-        m_HUDParams.SetFlags(m_iUnkA8);
+        m_HUDParams.SetFlags(m_iSavedHudFlags);
         AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
     } else {
         m_HUDParams.SetFlags(0);
@@ -137,15 +137,15 @@ void ANickToonsWorldState::OnDeactivate()
             APlayerManager::ms_pSingleton->ReleaseAllButtons();
     }
 
-    m_iUnkA8 = m_HUDParams.m_uiFlags;
+    m_iSavedHudFlags = m_HUDParams.m_uiFlags;
     if (IsMessageShown() == TTRUE) {
-        TUINT32 uiFlags = m_iUnkA8;
+        TUINT32 uiFlags = m_iSavedHudFlags;
         TBOOL bInMenu6 = TFALSE;
         if (pState != TNULL && pState->IsA(&AInGameMainMenuState::ms_oClass) == TTRUE)
             bInMenu6 = static_cast<AInGameMainMenuState *>(pState)->m_iKind == 6;
         if (!bInMenu6) {
             uiFlags |= 2;
-            m_iUnkA8 = uiFlags;
+            m_iSavedHudFlags = uiFlags;
         }
     }
     m_HUDParams.SetFlags(0);
@@ -156,10 +156,10 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
-    m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
+    m_pViewport = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     ASSeqController::ms_pSingleton->FindActors();
-    SetFreeMode(m_pUnk64, APlayerManager::ms_pSingleton->GetPlayer(0));
-    SetCamera(m_pUnk64, g_oTheApp.m_pCameras->GetUnk4());
+    SetFreeMode(m_pViewport, APlayerManager::ms_pSingleton->GetPlayer(0));
+    SetCamera(m_pViewport, g_oTheApp.m_pCameras->GetUnk4());
     AssignFirstDevice();
     CreateTokenHUD();
     CreateTimerHUD();
@@ -194,15 +194,15 @@ void ANickToonsWorldState::OnRemoval()
     AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk60);
     delete m_pUnk60;
     m_pUnk60 = TNULL;
-    delete m_pUnk64;
-    m_pUnk64 = TNULL;
-    if (m_pUnkAC != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pUnkAC);
-        delete (AHudElement *)m_pUnkAC;
+    delete m_pViewport;
+    m_pViewport = TNULL;
+    if (m_pLetterBox != TNULL) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pLetterBox);
+        delete (AHudElement *)m_pLetterBox;
     }
-    if (m_pUnkB0 != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pUnkB0);
-        delete (AHudElement *)m_pUnkB0;
+    if (m_pScrew != TNULL) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pScrew);
+        delete (AHudElement *)m_pScrew;
     }
     AGameState::OnRemoval();
 }
@@ -214,14 +214,14 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
     AMusicManager::ms_pSingleton->m_iUnk44 = 1;
     AGameState::OnResume(a_pPreviousState);
     if (m_iUnk88 == 0) {
-        m_HUDParams.SetFlags(m_iUnkA8);
+        m_HUDParams.SetFlags(m_iSavedHudFlags);
         AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
     } else {
         m_HUDParams.SetFlags(0);
         AGUISystemView::ms_pSingleton->m_iUnkD0 = 2;
     }
-    if (m_pUnk64 != TNULL)
-        m_pUnk64->m_iUnk178 = 1;
+    if (m_pViewport != TNULL)
+        m_pViewport->m_iUnk178 = 1;
 }
 
 TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
@@ -302,7 +302,7 @@ TBOOL ANickToonsWorldState::OnDeviceInserted(void *a_pUnk)
 
 void ANickToonsWorldState::UpdateCamera(TFLOAT a_fDeltaTime)
 {
-    m_pUnk64->Unk7F0705A8(a_fDeltaTime);
+    m_pViewport->Unk7F0705A8(a_fDeltaTime);
 }
 
 TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
@@ -310,16 +310,16 @@ TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
     TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
     case 0x14:
-        m_pUnk64->MoveForward(fTime);
+        m_pViewport->MoveForward(fTime);
         break;
     case 0x16:
-        m_pUnk64->MoveBack(fTime);
+        m_pViewport->MoveBack(fTime);
         break;
     case 0x12:
-        m_pUnk64->MoveLeft(fTime);
+        m_pViewport->MoveLeft(fTime);
         break;
     case 0x13:
-        m_pUnk64->MoveRight(fTime);
+        m_pViewport->MoveRight(fTime);
         break;
     default:
         return TFALSE;
@@ -336,7 +336,7 @@ TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pI
         return TTRUE;
 
     TINT iResult = 0;
-    if (m_pUnk64->m_iUnk160 == 0)
+    if (m_pViewport->m_iUnk160 == 0)
         iResult = HandleCameraSticks(a_pInputEvent);
     if (iResult == 0)
         return AGameState::ProcessInput(a_pInputEvent);
@@ -450,12 +450,12 @@ void ANickToonsWorldState::FadeOutHUD()
         if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
             ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fFadeSpeed);
     }
-    if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fShadowFadeSpeed);
-    if (m_pUnkB0 != TNULL) {
-        ((AScrewHudElement *)m_pUnkB0)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fUnk1D4);
-        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fUnk1D8);
-        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fUnk1DC);
+    if (m_pLetterBox != TNULL)
+        ((TUnk7F01D5E0 *)m_pLetterBox)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fShadowFadeSpeed);
+    if (m_pScrew != TNULL) {
+        ((AScrewHudElement *)m_pScrew)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fUnk1D4);
+        ((AScrewHudElement *)m_pScrew)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fUnk1D8);
+        ((AScrewHudElement *)m_pScrew)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fUnk1DC);
     }
 }
 
@@ -499,15 +499,15 @@ void ANickToonsWorldState::CreateTokenHUD()
 {
     AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
     TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
-    m_pUnkAC = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
-    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
+    m_pLetterBox = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
+    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pLetterBox);
 }
 
 void ANickToonsWorldState::CreateTimerHUD()
 {
     TMalloc(0x48, TNULL, TNULL, -1);
-    m_pUnkB0 = (AHudElement *)Unk7F01CC28();
-    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkB0);
+    m_pScrew = (AHudElement *)Unk7F01CC28();
+    AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pScrew);
 }
 
 void ANickToonsWorldState::StartOpeningSequence()

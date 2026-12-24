@@ -52,8 +52,8 @@ public:
     void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk400;         // 0x400: starts at -1.0
-    AHarvesterWalkBar *m_pUnk404;  // 0x404
-    ACharacterVoice *m_pUnk408;  // 0x408
+    AHarvesterWalkBar *m_pBossBar;  // 0x404
+    ACharacterVoice *m_pVoice;  // 0x408
     TINT m_iUnk40C;           // 0x40C
 };
 

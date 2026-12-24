@@ -64,7 +64,7 @@ public:
     TINT m_iStunDamage;                     // 0x42C: the damage taken in state 2 (at AWalkerData::m_iUnkCC Vlad is stunned)
     TINT m_iNextTarget;                     // 0x430: the next target's index in m_oVec480
     TFLOAT m_fUnk434;                   // 0x434
-    TFLOAT m_fUnk438;                   // 0x438
+    TFLOAT m_fStunRecovery;                   // 0x438
     TFLOAT m_fUnk43C;                   // 0x43C
     TVector4 m_vVolleyTarget;                 // 0x440: the point a volley aims at
     TVector4 m_vStartPosition;                 // 0x450: the starting position (Vlad teleports back to it)

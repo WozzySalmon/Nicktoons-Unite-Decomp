@@ -19,7 +19,7 @@ extern const TFLOAT lbl_8019847C;
 TDEFINE_CLASS(AProjectileFreezeRay, AProjectile, 0x10000, 16);
 
 AProjectileFreezeRay::AProjectileFreezeRay()
-    : AProjectile(0x10), m_pUnk40(TNULL), m_pTrail(0), m_iTrailToggle(0)
+    : AProjectile(0x10), m_pShooter(TNULL), m_pTrail(0), m_iTrailToggle(0)
 {
     m_iNextMatrix = 0;
     m_iHitFreezable = 0;
@@ -46,7 +46,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
-                                 m_pUnk40->m_pCollision, &oQuery, 0x20, 0xC1, lbl_80198068);
+                                 m_pShooter->m_pCollision, &oQuery, 0x20, 0xC1, lbl_80198068);
         if (pHit != TNULL || m_iHitFreezable) {
             if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
                 TObject &rObject = *pHit->m_pOwner;
@@ -118,7 +118,7 @@ void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
 void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
 {
-    m_pUnk40 = a_pUnk40;
+    m_pShooter = a_pUnk40;
     m_iHit = a_bUnk474;
     if (a_bUnk474) {
         m_fTraceTime = AGameplayData::ms_pSingleton->m_pUnk34->m_fDoodleTurnAngle;
@@ -133,10 +133,10 @@ void AProjectileFreezeRay::Finish()
         return;
 
     AProjectile::Finish();
-    m_pUnk40 = TNULL;
+    m_pShooter = TNULL;
     AParticleEmitter *pEffect = m_pTrail;
     if (pEffect != TNULL) {
-        pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        pEffect->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pTrail = TNULL;
     }
 }
@@ -155,7 +155,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         oQuery.m_pOwner = this;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
-                                 m_pUnk40->m_pCollision, &oQuery, 0xA, -0xB1, 0x27);
+                                 m_pShooter->m_pCollision, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f &&
             GetHitEntity(pHit)->TestUnkB8(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
@@ -169,7 +169,7 @@ TBOOL AProjectileFreezeRay::FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOu
         AFreezeRayFunctor oQuery;
         oQuery.m_pOwner = this;
         if (ACollisionManager2::ms_pSingleton->CollideRay(a_rUnk10, TVector4::VEC_POSY, fDistance,
-                        &oHits, m_pUnk40->m_pCollision, &oQuery, 1, -0xB1, 0x27) != 0) {
+                        &oHits, m_pShooter->m_pCollision, &oQuery, 1, -0xB1, 0x27) != 0) {
             ACollisionHitList *pHits = &oHits;
             ACollisionHitListIterator oCur = pHits->Begin();
             if (oCur != pHits->End()) {

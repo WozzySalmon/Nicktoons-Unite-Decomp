@@ -34,7 +34,7 @@ public:
                              const TCHAR *a_szName); // slot 81
     virtual void CreateAnimations(); // slot 84
 
-    TINT m_iUnk170;            // 0x170
+    TINT m_iBouncing;            // 0x170
     T2DynamicVector<ANTCharEntity *> m_aCharacters; // 0x174..0x18B: the characters on it
     TUINT8 m_aUnk18C[4];       // 0x18C..0x18F
     TFLOAT m_fUnk190;          // 0x190

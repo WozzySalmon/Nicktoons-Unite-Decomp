@@ -61,7 +61,7 @@ TINT GetWeaponByName(const TCHAR *a_szName)
 
 TDEFINE_CLASS(AWeaponWaterSpray, TObject, 0x10000, 16);
 
-AWeaponWaterSpray::AWeaponWaterSpray() : m_pUnk10(TNULL)
+AWeaponWaterSpray::AWeaponWaterSpray() : m_pEmitter(TNULL)
 {
     m_iState = 0;
     m_iNozzle = -1;
@@ -84,18 +84,18 @@ void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
         AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
-        m_pUnk10 = pObject->GetEmitter(lbl_801972EC);
+        m_pEmitter = pObject->GetEmitter(lbl_801972EC);
     }
 }
 
 void AWeaponWaterSpray::StopFiring()
 {
     if (m_iState) {
-        AParticleEmitter *pEffect = m_pUnk10;
+        AParticleEmitter *pEffect = m_pEmitter;
         m_iState = 0;
         if (pEffect) {
-            pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-            m_pUnk10 = TNULL;
+            pEffect->m_pData->m_pSystem->StopEmitting(0, 1);
+            m_pEmitter = TNULL;
         }
     }
 }
@@ -168,13 +168,13 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
 void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                                     const TVector4 &a_rDirection)
 {
-    if (m_pUnk10 == TNULL)
+    if (m_pEmitter == TNULL)
         return;
     TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(2,
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
-    AParticle *pParticle = m_pUnk10->EmitOne();
+    AParticle *pParticle = m_pEmitter->EmitOne();
     if (pParticle != TNULL) {
         TINT iNext = m_iCycle + 1;
         m_iCycle = iNext % 20;

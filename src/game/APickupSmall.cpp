@@ -21,30 +21,30 @@ APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 
                     0.125f * lbl_801984D0, -0.125f * lbl_801984D0,
                     0.1f * lbl_801984D0, -0.12f * lbl_801984D0)
 {
-    m_fUnk240 = 0.0f;
+    m_fPulseTime = 0.0f;
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
-    m_oUnkD0.m_pModelInstance->SetBoundingSphere(oVec);
+    m_oStaticMesh.m_pModelInstance->SetBoundingSphere(oVec);
 }
 
 void APickupSmall::Tick(TFLOAT a_fUnk)
 {
     if (m_iUnk158 != 0)
         return;
-    if (!(m_ucEntityBits & 0x10) && m_iUnk130 != 2 && m_iUnk130 != 4)
+    if (!(m_ucEntityBits & 0x10) && m_iPickupState != 2 && m_iPickupState != 4)
         return;
 
     APickupSphere::Tick(a_fUnk);
 
-    m_fUnk240 += a_fUnk;
-    if (m_fUnk240 >= 2.0f) {
+    m_fPulseTime += a_fUnk;
+    if (m_fPulseTime >= 2.0f) {
         do {
-            m_fUnk240 -= 2.0f;
-        } while (m_fUnk240 >= 2.0f);
+            m_fPulseTime -= 2.0f;
+        } while (m_fPulseTime >= 2.0f);
     }
 
-    m_aModels[0]->SetOpacity(GetPulseScale(0, m_fUnk240));
+    m_aModels[0]->SetOpacity(GetPulseScale(0, m_fPulseTime));
 
-    TFLOAT fValue = m_fUnk240 + 0.5f;
+    TFLOAT fValue = m_fPulseTime + 0.5f;
     if (fValue >= 2.0f) {
         do {
             fValue -= 2.0f;

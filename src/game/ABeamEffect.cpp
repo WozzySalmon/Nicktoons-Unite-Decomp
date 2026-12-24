@@ -55,8 +55,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 ABeamEffect::ABeamEffect()
     : m_pOwner(TNULL)
 {
-    m_fUnk70 = -1.0f;
-    m_iUnk6C = 0;
+    m_fPhaseTime = -1.0f;
+    m_iPhase = 0;
     m_pSystem74 = TNULL;
     m_pSystem78 = TNULL;
     m_iUnkB0 = 1;
@@ -107,11 +107,11 @@ ABeamEffect::~ABeamEffect()
 
 void ABeamEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
-    m_vUnkA0 = a_rEnd;
-    m_iUnk6C = 1;
-    m_fUnk70 = m_fUnk7C;
+    m_vEnd = a_rEnd;
+    m_iPhase = 1;
+    m_fPhaseTime = m_fUnk7C;
     m_vUnk90 = a_rStart;
-    TVector4 vDirection = m_vUnkA0 - a_rStart;
+    TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     m_iCount = TMath::FloorToInt(fLength * 0.33333334f);
     if (m_iCount == 0)
@@ -136,9 +136,9 @@ void ABeamEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 
 void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk6C == 0)
+    if (m_iPhase == 0)
         return;
-    TVector4 vDirection = m_vUnkA0 - a_rStart;
+    TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     if (fLength == 0.0f)
         return;
@@ -157,14 +157,14 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
     }
 
-    m_fUnk70 -= a_fDeltaTime;
-    switch (m_iUnk6C) {
+    m_fPhaseTime -= a_fDeltaTime;
+    switch (m_iPhase) {
     case 1:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 2;
-            m_fUnk70 = m_fUnk80;
-            m_oEffect.Init(m_vUnkA0, TVector4::VEC_NEGY, 1);
-            TVector4 vPosition = m_vUnkA0;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 2;
+            m_fPhaseTime = m_fUnk80;
+            m_oEffect.Init(m_vEnd, TVector4::VEC_NEGY, 1);
+            TVector4 vPosition = m_vEnd;
             vPosition.y += -0.02f;
             m_pSystem74 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_iUnkB0 == 1)
@@ -174,15 +174,15 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 3;
-            m_fUnk70 = m_fUnk84;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 3;
+            m_fPhaseTime = m_fUnk84;
         }
         MoveHitEffects();
         break;
     default:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 0;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 0;
             for (TINT i = 0; i < 3; i++) {
                 m_aoModels[i][0]->SetVisible(0);
                 m_aoModels[i][1]->SetVisible(0);
@@ -195,9 +195,9 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     }
 
     StretchModels(a_rStart, a_fDeltaTime);
-    switch (m_iUnk6C) {
+    switch (m_iPhase) {
     case 1: {
-        TFLOAT fFade = 1.0f - m_fUnk70 / m_fUnk7C;
+        TFLOAT fFade = 1.0f - m_fPhaseTime / m_fUnk7C;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -208,7 +208,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         m_oEffect.Update(a_fDeltaTime);
         break;
     default: {
-        TFLOAT fFade = m_fUnk70 / m_fUnk84;
+        TFLOAT fFade = m_fPhaseTime / m_fUnk84;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -225,7 +225,7 @@ static const TFLOAT s_afUnk7F1DC898Weights[2] = {1.0f, 2.0f};
 
 void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
-    if (m_vUnkA0 == a_rStart) {
+    if (m_vEnd == a_rStart) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
         for (TINT i = 0; i < m_iCount; i++) {
             for (TINT j = 0; j < 2; j++)
@@ -233,7 +233,7 @@ void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         }
         return;
     }
-    TVector4 vDirection = m_vUnkA0 - a_rStart;
+    TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     vDirection.Normalise();
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
@@ -245,7 +245,7 @@ void ABeamEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         TFLOAT fMin = 0.0001f;
         TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
         TVector4 vPosition;
-        vPosition.Lerp4(a_rStart, m_vUnkA0, (TFLOAT)i / (TFLOAT)m_iCount);
+        vPosition.Lerp4(a_rStart, m_vEnd, (TFLOAT)i / (TFLOAT)m_iCount);
         ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);
@@ -280,8 +280,8 @@ void ABeamEffect::StopHitEffects()
 
 void ABeamEffect::MoveHitEffects()
 {
-    m_oEffect.SetPosition(m_vUnkA0);
-    TVector4 vPosition = m_vUnkA0;
+    m_oEffect.SetPosition(m_vEnd);
+    TVector4 vPosition = m_vEnd;
     AParticleSystemGeneric *pSystem74 = m_pSystem74;
     vPosition.y += -0.02f;
     if (pSystem74 != TNULL)
@@ -292,8 +292,8 @@ void ABeamEffect::MoveHitEffects()
 
 void ABeamEffect::Stop()
 {
-    m_iUnk6C = 0;
-    m_fUnk70 = 0.0f;
+    m_iPhase = 0;
+    m_fPhaseTime = 0.0f;
     for (TINT i = 0; i < 3; i++) {
         m_aoModels[i][0]->SetVisible(0);
         m_aoModels[i][1]->SetVisible(0);

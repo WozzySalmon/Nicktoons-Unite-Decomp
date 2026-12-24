@@ -39,17 +39,17 @@ public:
     void SetRemedyVisible(TINT a_iUnk);
     void CreateAnimations();
 
-    AGroundParticle m_oUnk10;           // 0x10
-    AParticleSystemGeneric *m_pUnk80;       // 0x80
-    AParticleSystemGeneric *m_pUnk84;       // 0x84
-    AParticleEmitter *m_pUnk88;       // 0x88
-    TRef<AModelInstance> m_pUnk8C;   // 0x8C
+    AGroundParticle m_oGroundParticle;           // 0x10
+    AParticleSystemGeneric *m_pEffect1;       // 0x80
+    AParticleSystemGeneric *m_pEffect2;       // 0x84
+    AParticleEmitter *m_pEmitter;       // 0x88
+    TRef<AModelInstance> m_pGlowModel;   // 0x8C
     AOscillatingValue m_oUnk90;           // 0x90
-    AAnimatableObject *m_pUnkA8;     // 0xA8
-    ANamedAnimation *m_pUnkAC;          // 0xAC
+    AAnimatableObject *m_pAnimatable;     // 0xA8
+    ANamedAnimation *m_pAnimation;          // 0xAC
     ANamedAnimation *m_pUnkB0;          // 0xB0
     ANamedAnimation *m_pUnkB4;          // 0xB4
-    TINT m_iUnkB8;                   // 0xB8
+    TINT m_iRemedyState;                   // 0xB8
     TINT m_iUnkBC;                   // 0xBC
     TINT m_iUnkC0;                   // 0xC0
     TFLOAT m_fUnkC4;                 // 0xC4

@@ -83,7 +83,7 @@ public:
     TINT m_iUnk9C;                 // 0x9C
     TINT m_iUnkA0;                 // 0xA0
     T2GUIRectangle *m_pBackground;   // 0xA4
-    AButtonHint *m_pUnkA8;        // 0xA8
+    AButtonHint *m_pButtonHint;        // 0xA8
 
     static SaveLoadSKU *ms_pSingleton;
 };

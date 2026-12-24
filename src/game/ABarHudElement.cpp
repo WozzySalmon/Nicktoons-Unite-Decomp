@@ -213,8 +213,8 @@ void ABarHudElement::Update(TFLOAT a_fDeltaTime)
 
 TFLOAT ABarHudElement::GetScreenX()
 {
-    TVector4 vPos = m_pUnkAC->GetTranslation();
-    TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->GetHalfSize()->y * 2.2f);
+    TVector4 vPos = m_pPlayer->GetTranslation();
+    TVector4 vDir = TVector4::VEC_NEGY * (m_pPlayer->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
     if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.x;
@@ -223,8 +223,8 @@ TFLOAT ABarHudElement::GetScreenX()
 
 TFLOAT ABarHudElement::GetScreenY()
 {
-    TVector4 vPos = m_pUnkAC->GetTranslation();
-    TVector4 vDir = TVector4::VEC_NEGY * (m_pUnkAC->GetHalfSize()->y * 2.2f);
+    TVector4 vPos = m_pPlayer->GetTranslation();
+    TVector4 vDir = TVector4::VEC_NEGY * (m_pPlayer->GetHalfSize()->y * 2.2f);
     TVector4 vOut;
     if (ARenderer::ms_pSingleton->ProjectToScreen(ACameraManager::ms_pSingleton->GetUnk4(), &(vPos + vDir), &vOut) == 1)
         return vOut.y;
@@ -233,21 +233,21 @@ TFLOAT ABarHudElement::GetScreenY()
 
 void ABarHudElement::UpdateScale()
 {
-    TFLOAT f = m_pUnkAC->GetCameraDistance();
+    TFLOAT f = m_pPlayer->GetCameraDistance();
     TMath::Clip(f, 1.0f, 10.0f);
     if (f < 1.5f)
         return;
-    m_fUnkB0 = 5.0f / f;
-    TFLOAT f2 = m_pUnkAC->GetUnk180() / m_pUnkAC->GetUnk17C();
+    m_fDistanceScale = 5.0f / f;
+    TFLOAT f2 = m_pPlayer->GetUnk180() / m_pPlayer->GetUnk17C();
     TMath::Clip(f2, 0.0f, 1.0f);
-    SetBarScaleX(m_fUnkB0);
-    SetBarScaleY(m_fUnkB0 * f2);
-    SetFrameScaleX(m_fUnkB0);
-    SetFrameScaleY(m_fUnkB0);
+    SetBarScaleX(m_fDistanceScale);
+    SetBarScaleY(m_fDistanceScale * f2);
+    SetFrameScaleX(m_fDistanceScale);
+    SetFrameScaleY(m_fDistanceScale);
 }
 
 void ABarHudElement::CheckLowLife()
 {
-    if (m_pUnkAC->m_iHealth < m_pUnkAC->m_iMaxHealth / 2)
+    if (m_pPlayer->m_iHealth < m_pPlayer->m_iMaxHealth / 2)
         SetFlashing(1);
 }

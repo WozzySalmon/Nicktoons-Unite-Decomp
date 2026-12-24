@@ -56,10 +56,10 @@ void AParticleEmitSphere::PickDirectionAndPosition(AParticleEmitter *a_pEmitter,
     TVector4 vOffset = vDirection;
     vOffset.Multiply(m_fRadius);
 
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition + vOffset;
+    *a_pPosition = a_pEmitter->m_pData->m_pSystem->m_vPosition + vOffset;
 
     if (IsFlagSet(m_uiFlags, 2) == TTRUE) {
-        *a_pDirection = a_pEmitter->m_pUnkC->m_vVelocity;
+        *a_pDirection = a_pEmitter->m_pData->m_vVelocity;
     } else {
         if (IsFlagSet(m_uiFlags, 1) == TTRUE) {
             a_pDirection->Negate3(vDirection);

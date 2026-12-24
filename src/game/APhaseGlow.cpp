@@ -56,10 +56,10 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 APhaseGlow::APhaseGlow()
     : m_iKey(0)
     , m_fTimer(0.0f)
-    , m_oUnk08(0.5f)
-    , m_oUnk4C(0.0f)
-    , m_oUnk90(1.0f)
-    , m_oUnkD4(0.0f)
+    , m_oKeys1(0.5f)
+    , m_oKeys2(0.0f)
+    , m_oKeys3(1.0f)
+    , m_oKeys4(0.0f)
 {
     {
         AModelManager *pManager = lbl_801958A0;
@@ -79,17 +79,17 @@ APhaseGlow::APhaseGlow()
         m_apModels[i]->SetVisible(0);
         SetMaterialFlag8(m_apModels[i]);
     }
-    m_oUnk08.AddKey(30.3f, 2.5f);
-    m_oUnk08.AddKey(-7.58f, 0.5f);
-    m_oUnk08.AddKey(-2.94f, 0.0f);
-    m_oUnk4C.AddKey(1.52f, 0.1f);
-    m_oUnk4C.AddKey(7.2f, 2.0f);
-    m_oUnk4C.AddKey(5.88f, 3.0f);
-    m_oUnk90.AddKey(2.72f, 1.5f);
-    m_oUnk90.AddKey(-4.0f, 0.5f);
-    m_oUnkD4.AddKey(5.38f, 0.99f);
-    m_oUnkD4.AddKey(0.125f, 1.0f);
-    m_oUnkD4.AddKey(-5.88f, 0.0f);
+    m_oKeys1.AddKey(30.3f, 2.5f);
+    m_oKeys1.AddKey(-7.58f, 0.5f);
+    m_oKeys1.AddKey(-2.94f, 0.0f);
+    m_oKeys2.AddKey(1.52f, 0.1f);
+    m_oKeys2.AddKey(7.2f, 2.0f);
+    m_oKeys2.AddKey(5.88f, 3.0f);
+    m_oKeys3.AddKey(2.72f, 1.5f);
+    m_oKeys3.AddKey(-4.0f, 0.5f);
+    m_oKeys4.AddKey(5.38f, 0.99f);
+    m_oKeys4.AddKey(0.125f, 1.0f);
+    m_oKeys4.AddKey(-5.88f, 0.0f);
 }
 
 APhaseGlow::~APhaseGlow()
@@ -102,14 +102,14 @@ APhaseGlow::~APhaseGlow()
 
 void APhaseGlow::Start(TINT a_iKey)
 {
-    AKeyframedValue *pFirst = &m_oUnk08;
+    AKeyframedValue *pFirst = &m_oKeys1;
     m_iKey = a_iKey;
     m_fTimer = 0.5f;
     pFirst->Reset();
-    AKeyframedValue *pSecond = &m_oUnk4C;
+    AKeyframedValue *pSecond = &m_oKeys2;
     pSecond->Reset();
-    m_oUnk90.Reset();
-    m_oUnkD4.Reset();
+    m_oKeys3.Reset();
+    m_oKeys4.Reset();
     TVector4 vColour;
     GetTargetBonePosition(a_iKey, &vColour);
     m_apModels[0]->SetPosition(vColour);
@@ -127,10 +127,10 @@ void APhaseGlow::Start(TINT a_iKey)
 void APhaseGlow::Restart()
 {
     m_fTimer = 0.5f;
-    m_oUnk08.Reset();
-    m_oUnk4C.Reset();
-    m_oUnk90.Reset();
-    m_oUnkD4.Reset();
+    m_oKeys1.Reset();
+    m_oKeys2.Reset();
+    m_oKeys3.Reset();
+    m_oKeys4.Reset();
     m_apModels[1]->SetVisible(0);
 }
 
@@ -150,11 +150,11 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
         m_apModels[1]->SetVisible(0);
         return TFALSE;
     }
-    AKeyframedValue *pFirst = &m_oUnk08;
+    AKeyframedValue *pFirst = &m_oKeys1;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fFirst = pFirst->m_fValue;
     TMath::Clip(fFirst, 0.001f, 3.0f);
-    AKeyframedValue *pSecond = &m_oUnk4C;
+    AKeyframedValue *pSecond = &m_oKeys2;
     pSecond->Update(a_fDeltaTime);
     TFLOAT fSecond = pSecond->m_fValue;
     TMath::Clip(fSecond, 0.001f, 3.0f);
@@ -170,8 +170,8 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
         if (fOld > 0.5f - 0.066f) {
             m_apModels[1]->SetVisible(1);
         }
-        AKeyframedValue *pThird = &m_oUnk90;
-        AKeyframedValue *pFourth = &m_oUnkD4;
+        AKeyframedValue *pThird = &m_oKeys3;
+        AKeyframedValue *pFourth = &m_oKeys4;
         pThird->Update(a_fDeltaTime);
         TFLOAT fThird = pThird->m_fValue;
         TMath::Clip(fThird, 0.5f, 1.5f);

@@ -156,7 +156,7 @@ public:
 
     // 0x5C: the empty TSingleton base still takes 4 bytes
     AHudElement *m_pUnk60;  // 0x60
-    TUnk7F071634 *m_pUnk64; // 0x64
+    TUnk7F071634 *m_pViewport; // 0x64
     TINT m_iUnk68;          // 0x68
     TFLOAT m_fUnk6C;        // 0x6C
     TFLOAT m_fUnk70;        // 0x70
@@ -173,9 +173,9 @@ public:
     TFLOAT m_fUnk9C;        // 0x9C
     TINT m_iUnkA0;          // 0xA0
     TINT m_iUnkA4;          // 0xA4
-    TINT m_iUnkA8;          // 0xA8
-    void *m_pUnkAC;         // 0xAC
-    void *m_pUnkB0;         // 0xB0
+    TINT m_iSavedHudFlags;          // 0xA8
+    void *m_pLetterBox;         // 0xAC
+    void *m_pScrew;         // 0xB0
 #ifdef ANICKTOONSWORLDSTATE_SOURCE
     T2GUIRectangle m_oUnkB4; // 0xB4
 #else

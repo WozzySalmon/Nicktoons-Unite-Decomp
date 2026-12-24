@@ -29,9 +29,9 @@ APickupLife::APickupLife()
                     0.5f, 0.0f, 0.0f, 0.0f, 0.0f)
 {
     m_fGlow = 1.0f;
-    m_pUnk240 = TNULL;
+    m_pAnimatable = TNULL;
     m_pAnimation = TNULL;
-    m_oUnkD0.m_pModelInstance->m_iFlags = (TUINT8)(m_oUnkD0.m_pModelInstance->m_iFlags | 0x10);
+    m_oStaticMesh.m_pModelInstance->m_iFlags = (TUINT8)(m_oStaticMesh.m_pModelInstance->m_iFlags | 0x10);
     SetRippleFade(0.78f);
     SetMeshFade(0.0f);
     {
@@ -43,9 +43,9 @@ APickupLife::APickupLife()
 
 APickupLife::~APickupLife()
 {
-    if (m_pUnk240 != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk240);
-        m_pUnk240 = TNULL;
+    if (m_pAnimatable != TNULL) {
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        m_pAnimatable = TNULL;
     }
 }
 
@@ -53,10 +53,10 @@ void APickupLife::Activate()
 {
     APickupSphere::Activate();
     m_fGlow = 1.0f;
-    m_pUnk240->SetVisible(1);
-    m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
-    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
+    m_pAnimatable->SetVisible(1);
+    m_pAnimatable->PlayAnimation(g_strUnk80196E60);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
 }
 
 void APickupLife::Deactivate()
@@ -68,10 +68,10 @@ void APickupLife::SetPickupFrozen(TINT a_iUnk)
 {
     APickupSphere::SetPickupFrozen(a_iUnk);
     TBOOL bFlag = TFALSE;
-    if (m_iUnk130 != 4 && m_iUnk130 != 1)
+    if (m_iPickupState != 4 && m_iPickupState != 1)
         bFlag = TTRUE;
     if (bFlag)
-        m_pUnk240->SetVisible(a_iUnk ^ 1);
+        m_pAnimatable->SetVisible(a_iUnk ^ 1);
 }
 
 void APickupLife::CreateModel(const TString8 &a_rName)
@@ -83,25 +83,25 @@ void APickupLife::CreateModel(const TString8 &a_rName)
         pFound = pManager->FindType(&strName);
     }
     if (pFound == TNULL)
-        m_pUnk240 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rName.m_pBuffer, 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rName.m_pBuffer, 0, 0);
     else
-        m_pUnk240 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
 
-    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
-    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
     CreateAnimations();
-    m_pUnk240->SetVisible(0);
-    m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
+    m_pAnimatable->SetVisible(0);
+    m_pAnimatable->PlayAnimation(g_strUnk80196E60);
+    m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
 }
 
 void APickupLife::CreateAnimations()
 {
-    ANamedAnimationSet *pAnim = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pAnim = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
+    m_pAnimation->Create(&g_strUnk80196E60, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pAnim->AddAnimation(m_pAnimation);
 }
 
@@ -109,8 +109,8 @@ void APickupLife::SetPosition(const TVector4 &a_rcPosition)
 {
     APickupSphere::SetPosition(a_rcPosition);
     TVector4 vPos = m_vTranslation;
-    m_pUnk240->SetVisible(1);
-    m_pUnk240->GetModelRef()->SetPositionAndDirection(vPos, TVector4::VEC_POSX);
+    m_pAnimatable->SetVisible(1);
+    m_pAnimatable->GetModelRef()->SetPositionAndDirection(vPos, TVector4::VEC_POSX);
 }
 
 void APickupLife::Tick(TFLOAT a_fDeltaTime)
@@ -131,17 +131,17 @@ void APickupLife::Tick(TFLOAT a_fDeltaTime)
 
 void APickupLife::OnCollected()
 {
-    if (m_pUnk240 != TNULL) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk240);
-        m_pUnk240 = TNULL;
+    if (m_pAnimatable != TNULL) {
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        m_pAnimatable = TNULL;
     }
     APickupSphere::OnCollected();
 }
 
 void APickupLife::PreRenderUpdate()
 {
-    if (m_pUnk240 != TNULL)
-        m_pUnk240->GetModelRef()->UpdateBillboard();
+    if (m_pAnimatable != TNULL)
+        m_pAnimatable->GetModelRef()->UpdateBillboard();
     APickupSphere::PreRenderUpdate();
 }
 

@@ -56,7 +56,7 @@ void AShockwaveManager::Update(TFLOAT a_fDeltaTime)
     if (!bActive) {
         for (TINT i = 0; i < NUM_KINDS; i++) {
             if (m_apEmitters[i]) {
-                m_apEmitters[i]->m_pUnkC->m_pSystem->Kill();
+                m_apEmitters[i]->m_pData->m_pSystem->Kill();
                 m_apEmitters[i] = TNULL;
             }
         }
@@ -67,7 +67,7 @@ AShockwave *AShockwaveManager::GetFreeShot()
 {
     AShockwave *pShot = m_aShots.GetArray();
     for (TINT i = 0; i < NUM_SHOTS; i++, pShot++) {
-        if (pShot->m_fUnk0C <= 0.0f)
+        if (pShot->m_fTimeLeft <= 0.0f)
             return pShot;
     }
     return TNULL;

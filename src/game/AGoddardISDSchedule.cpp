@@ -49,7 +49,7 @@ void AGoddardISDSchedule::DeinitialiseClass() {}
 
 TBOOL AGoddardISDSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0x10:
     case 0x71:

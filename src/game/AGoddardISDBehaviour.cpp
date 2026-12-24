@@ -48,8 +48,8 @@ void AGoddardISDBehaviour::SelectSchedule()
     TINT iSchedule = 1;
     if (GetSelectedEnemy() != 0) {
         TBOOL bInRange = 0;
-        if (m_pUnkC4 != TNULL)
-            bInRange = m_pUnkC4->m_fUnk0C == 0.0f;
+        if (m_pSelectedEnemy != TNULL)
+            bInRange = m_pSelectedEnemy->m_fUnk0C == 0.0f;
         if (bInRange) {
             switch (ChooseWeapon(GetSelectedEnemyDistanceSq())) {
             case 0x19:

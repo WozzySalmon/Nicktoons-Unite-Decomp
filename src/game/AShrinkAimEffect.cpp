@@ -55,8 +55,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 AShrinkAimEffect::AShrinkAimEffect()
     : m_pTarget(TNULL)
 {
-    m_iUnk6C = 0;
-    m_fUnk70 = -1.0f;
+    m_iPhase = 0;
+    m_fPhaseTime = -1.0f;
 }
 
 void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
@@ -93,8 +93,8 @@ AShrinkAimEffect::~AShrinkAimEffect()
 void AShrinkAimEffect::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
 {
     m_pTarget = a_pTarget;
-    m_fUnk70 = 0.25f;
-    m_iUnk6C = 1;
+    m_fPhaseTime = 0.25f;
+    m_iPhase = 1;
     TVector4 vTarget = a_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
     TMath::Clip(fHeight, vTarget.y - (a_pTarget->GetHalfSize()->y * 2.0f), vTarget.y);
@@ -125,14 +125,14 @@ void AShrinkAimEffect::Fire(const TVector4 &a_rPos, ANTWorldEntity *a_pTarget)
 
 void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk6C == 0)
+    if (m_iPhase == 0)
         return;
-    m_fUnk70 -= a_fDeltaTime;
-    switch (m_iUnk6C) {
+    m_fPhaseTime -= a_fDeltaTime;
+    switch (m_iPhase) {
     case 1:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 2;
-            m_fUnk70 = m_fUnk78;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 2;
+            m_fPhaseTime = m_fUnk78;
             TVector4 vTarget = m_pTarget->m_vTranslation;
             TFLOAT fHeight = a_rPos.y;
             TMath::Clip(fHeight, vTarget.y - m_pTarget->GetHalfSize()->y * 2.0f, vTarget.y);
@@ -151,15 +151,15 @@ void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 3;
-            m_fUnk70 = 0.25f;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 3;
+            m_fPhaseTime = 0.25f;
             m_oEffect.Stop();
         }
         break;
     default:
-        if (m_fUnk70 <= 0.0f) {
-            m_iUnk6C = 0;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 0;
             for (TINT i = 0; i < 3; i++) {
                 m_aoModels[i][0]->SetVisible(0);
                 m_aoModels[i][1]->SetVisible(0);
@@ -170,9 +170,9 @@ void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
     }
 
     StretchModels(a_rPos, a_fDeltaTime);
-    switch (m_iUnk6C) {
+    switch (m_iPhase) {
     case 1: {
-        TFLOAT fFade = 1.0f - m_fUnk70 * 4.0f;
+        TFLOAT fFade = 1.0f - m_fPhaseTime * 4.0f;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -183,7 +183,7 @@ void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
         m_oEffect.Update(a_fDeltaTime);
         break;
     default: {
-        TFLOAT fFade = m_fUnk70 * 4.0f;
+        TFLOAT fFade = m_fPhaseTime * 4.0f;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);

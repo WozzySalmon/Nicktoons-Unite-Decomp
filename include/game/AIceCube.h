@@ -33,16 +33,16 @@ public:
     void SpawnShards();
     TBOOL IsInUse() TSTRIPPED;
 
-    AKeyframedValue m_oUnk100; // 0x100
-    AKeyframedValue m_oUnk144; // 0x144
-    AKeyframedValue m_oUnk188; // 0x188
-    AKeyframedValue m_oUnk1CC; // 0x1CC
-    ANTWorldEntity *m_pUnk210; // 0x210
+    AKeyframedValue m_oCubeGrow; // 0x100
+    AKeyframedValue m_oCubeFade; // 0x144
+    AKeyframedValue m_oPoolGrow; // 0x188
+    AKeyframedValue m_oPoolFade; // 0x1CC
+    ANTWorldEntity *m_pFrozen; // 0x210
     TUINT8 m_aUnk214[0xC];    // 0x214..0x21F
-    TVector4 m_vUnk220;       // 0x220
+    TVector4 m_vCubeSize;       // 0x220
     TINT m_iPhase;           // 0x230: -1 idle, 0 growing, 1 waiting, 2 fading
     TFLOAT m_fUnk234;         // 0x234
-    TRef<AModelInstance> m_pUnk238; // 0x238
+    TRef<AModelInstance> m_pWaterPool; // 0x238
     TUINT8 m_aUnk23C[0x4];    // 0x23C
     TVector4 m_vUnk240;       // 0x240
 };

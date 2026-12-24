@@ -35,16 +35,16 @@ public:
     void ToggleState();
     void UpdateStampBox();
 
-    TINT m_iUnk170;                                        // 0x170
+    TINT m_iStamperState;                                        // 0x170
     TINT m_iUnk174;                                        // 0x174
     TFLOAT m_fStampDelay;                                      // 0x178
     TFLOAT m_fUnk17C;                                      // 0x17C
-    ANamedAnimation *m_pUnk180;                               // 0x180
-    ANamedAnimation *m_pUnk184;                               // 0x184
+    ANamedAnimation *m_pStampAnimation1;                               // 0x180
+    ANamedAnimation *m_pStampAnimation2;                               // 0x184
     TUINT8 m_aUnk188[0x8];                                 // 0x188
     TVector4 m_vUnk190;                                    // 0x190
-    T2DynamicVector<ANTWorldEntity *> m_oUnk1A0;            // 0x1A0
-    T2DynamicVector<TUnk1B8> m_oUnk1B8;                     // 0x1B8
+    T2DynamicVector<ANTWorldEntity *> m_oHitEntities;            // 0x1A0
+    T2DynamicVector<TUnk1B8> m_oRespawning;                     // 0x1B8
     ACollisionHitPool m_oUnk1D0;                                 // 0x1D0
     TINT m_iUnk200;                                         // 0x200
     TUINT8 m_aUnk204[0xC];                                  // 0x204

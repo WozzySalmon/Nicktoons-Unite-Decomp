@@ -89,7 +89,7 @@ AGhostSchedule::AGhostSchedule()
     m_fUnk60 = 0.0f;
     m_fUnk64 = 0.0f;
     m_iUnk58 = 0;
-    m_vUnk70 = TVector4::VEC_ZERO;
+    m_vEnemyPosition = TVector4::VEC_ZERO;
     AppendCustomInterruptToSchedule(0, s_aiUnkTasksGhost, 0xB);
     AppendCustomInterruptToSchedule(1, s_aiUnkTasksGhost, 0xB);
     AppendCustomInterruptToSchedule(4, s_aiHitShieldTasks, 0xA);
@@ -130,7 +130,7 @@ void AGhostSchedule::DeinitialiseClass() {}
 
 TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0x4C:
         if (static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, TNULL)) {
@@ -139,9 +139,9 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
         }
         return TFALSE;
     case 0x4D: {
-        m_vUnk70 = TVector4::VEC_ZERO;
-        m_pBehaviour->GetEnemyPosition(&m_vUnk70);
-        TVector4 vDirection = m_vUnk70 - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
+        m_vEnemyPosition = TVector4::VEC_ZERO;
+        m_pBehaviour->GetEnemyPosition(&m_vEnemyPosition);
+        TVector4 vDirection = m_vEnemyPosition - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
         vDirection.NormaliseXZ();
         return !m_pNavigator->FaceDirection(vDirection);
     }
@@ -196,7 +196,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
             ((APossessionTargetView *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pPossessTarget)->Unk94(GetGhost());
         return TTRUE;
     case 0x53:
-        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->Push(GetGhost()->m_vUnk450, 0.5f, -15.0f);
+        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->Push(GetGhost()->m_vPushDirection, 0.5f, -15.0f);
         GetGhost()->Unk7F0D9464(0);
         GetGhost()->SetGhostState(0);
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk);
@@ -282,8 +282,8 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, TFALSE);
             return;
         }
-        if (m_pManager->m_fUnkC > 0.5f)
-            GetGhost()->UpdateDeathFade(m_pManager->m_fUnkC - 0.5f, m_pManager->GetTaskTimeLimit() - 0.4f);
+        if (m_pManager->m_fTaskTime > 0.5f)
+            GetGhost()->UpdateDeathFade(m_pManager->m_fTaskTime - 0.5f, m_pManager->GetTaskTimeLimit() - 0.4f);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x47: {
@@ -304,7 +304,7 @@ void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
     case 0x4F:
         static_cast<AGhost *>(GetGhost())->SetFloating(0);
         static_cast<AGhost *>(GetGhost())->SetGhostState(3);
-        m_vUnk70 = TVector4::VEC_ZERO;
+        m_vEnemyPosition = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         ((AAINavigator *)m_pNavigator)->Stop(1);
         AEnemySchedule::OnTaskFailed(0x4F);
@@ -328,17 +328,17 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
             OnTaskFailed(0x49);
         break;
     case 0x4A:
-        if (GetGhost()->m_iUnk430 != 3)
+        if (GetGhost()->m_iGhostState != 3)
             GetGhost()->SetGhostState(3);
         break;
     case 0x4B:
-        if (GetGhost()->m_iUnk430 != 0)
+        if (GetGhost()->m_iGhostState != 0)
             GetGhost()->SetGhostState(0);
         break;
     case 0x4F:
         GetGhost()->SetFloating(0);
         GetGhost()->SetGhostState(3);
-        m_vUnk70 = TVector4::VEC_ZERO;
+        m_vEnemyPosition = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         break;
     case 0x46: {

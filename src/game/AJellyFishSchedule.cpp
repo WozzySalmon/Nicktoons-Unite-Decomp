@@ -72,7 +72,7 @@ AJellyFish *AJellyFishSchedule::GetJellyFish() const
 
 TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
 
     switch (a_iUnk) {
     case 0x3D:
@@ -108,7 +108,7 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
         GetJellyFish()->ChooseDestination();
         TVector4 oOut;
         TVector4 oFrom = ((AJellyFish *)m_pOwner)->m_vTranslation;
-        TVector4 oTo = GetJellyFish()->m_oUnk1C0;
+        TVector4 oTo = GetJellyFish()->m_vMoveTo;
         GetJellyFish()->StartMove(oFrom, oTo, oOut);
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0x43) == TFALSE)
             ((AJellyFish *)m_pOwner)->SetState(0x31, -1.0f);
@@ -143,7 +143,7 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x0F:
-        if (m_pManager->m_fUnkC >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
+        if (m_pManager->m_fTaskTime >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:

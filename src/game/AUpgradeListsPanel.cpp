@@ -84,26 +84,26 @@ AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgrade
     TINT i = 0;
     m_apLists[i] = new ADannyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i]->m_pHolder->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apLists[i] = new ABobUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i]->m_pHolder->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apLists[i] = new ATimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i]->m_pHolder->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apLists[i] = new AJimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apLists[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apLists[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apLists[i]->m_pHolder->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
     // The row the prompts are in, under the last list.
-    TFLOAT fListY = m_apLists[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
-    m_apLists[3]->m_pUnk78->GetDimensions(fWidth, fHeight);
+    TFLOAT fListY = m_apLists[3]->m_pHolder->m_oTransform.m_aVectors[2].y;
+    m_apLists[3]->m_pHolder->GetDimensions(fWidth, fHeight);
 
     m_pPromptRow = new T2GUIElement();
     m_pPromptRow->SetDimensions(fWidth * 1.9f, 48.0f);
@@ -287,7 +287,7 @@ TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
                 return TFALSE;
             if (m_apLists[iTarget]->m_iUnk9C == 1)
                 return TFALSE;
-            TINT iColour = m_apLists[a_iList]->m_iUnkB0;
+            TINT iColour = m_apLists[a_iList]->m_iController;
             m_apLists[a_iList]->ClearPlayer();
             m_apLists[iTarget]->SetPlayer(iColour);
             return TTRUE;

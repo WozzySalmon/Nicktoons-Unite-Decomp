@@ -76,7 +76,7 @@ void ASaveSlotScreen::Open()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        AGameProgress oSlot = m_pMemory->m_pUnkC->GetSlot(i)->m_oData;
+        AGameProgress oSlot = m_pMemory->m_pSaveData->GetSlot(i)->m_oData;
         TINT16 iLevel = oSlot.GetLevel();
         if (iLevel > 13)
             iLevel = 12;
@@ -176,7 +176,7 @@ TBOOL ASaveSlotScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::In
 void ASaveSlotScreen::MarkEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
-        if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
+        if (m_pMemory->m_pSaveData->GetSlot(i)->m_iState == 0) {
             ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
             ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetUsed(0);
             if (m_bDisableEmpty)

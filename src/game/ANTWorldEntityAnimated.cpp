@@ -87,9 +87,9 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated()
 ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
 {
     if (m_pAnimD0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pSequenceAnimation);
+        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pSequenceAnimation);
         if (m_pDefaultAnimation)
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pDefaultAnimation);
+            m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pDefaultAnimation);
         m_oListenerD4.Disconnect();
         AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimD0);
     }
@@ -177,7 +177,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
         SetVisible(1);
     }
     if (a_pProperties->GetString(m_strDefaultAnimation, "Animation") && ((const TString8 *)m_strDefaultAnimation)->Length() != 0) {
-        ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+        ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oParams;
         oParams.m_iUnk10 = 1;
@@ -276,7 +276,7 @@ TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
     case 4: {
         const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
         TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
-        ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+        ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
         TBOOL bFound = TFALSE;
         TINT iCount = pSet->GetNumLoaded();
         for (TINT i = 0; i < iCount; i++) {
@@ -335,7 +335,7 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
     TBOOL bDone = TFALSE;
     TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
-        AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
+        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iSequenceLoops > 0) {

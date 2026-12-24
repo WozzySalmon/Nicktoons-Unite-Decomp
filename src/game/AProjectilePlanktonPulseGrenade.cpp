@@ -37,14 +37,14 @@ TDEFINE_CLASS(AProjectilePlanktonPulseGrenade, AProjectile, 0x10000, 16);
 AProjectilePlanktonPulseGrenade::AProjectilePlanktonPulseGrenade()
     : AProjectile(0x1F),
       m_pShooter(TNULL),
-      m_pUnk44(TNULL),
+      m_pPulse(TNULL),
       m_pFollowedAnimatable(TNULL),
-      m_pUnk4C(TNULL),
+      m_pPulseAnimation(TNULL),
       m_iTracksTarget(0),
-      m_iUnk54(-1),
-      m_fUnk58(-1.0f),
-      m_pUnk5C(TNULL),
-      m_oUnk60(this, 0xF48723FF, 3.0f),
+      m_iBone(-1),
+      m_fScale(-1.0f),
+      m_pEffect(TNULL),
+      m_oShadow(this, 0xF48723FF, 3.0f),
       m_fUnk70(0.0f)
 {
 }
@@ -60,31 +60,31 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
     AAnimatableObjectManagerView *pTable = lbl_80195678;
     void *pFound = pTable->FindType(&lbl_80197018);
     if (pFound == TNULL)
-        m_pUnk44 = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
+        m_pPulse = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
     else
-        m_pUnk44 = (TUnk7F021524 *)pTable->CreateObjectFromType(pFound, 0, 0);
+        m_pPulse = (TUnk7F021524 *)pTable->CreateObjectFromType(pFound, 0, 0);
 
-    if (m_pUnk44) {
+    if (m_pPulse) {
         CreateAnimations();
-        ((AAnimatableObject *)m_pUnk44)->PlayAnimation(lbl_80196E60);
+        ((AAnimatableObject *)m_pPulse)->PlayAnimation(lbl_80196E60);
         {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             oRef->SetFXBlendMode2();
         }
         {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             oRef->m_iFlags |= 0x10;
         }
         {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             oRef->SetFXMaterialFlag(1);
         }
         {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             oRef->SetPosition(a_rUnk10);
         }
         {
-            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+            TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
             AModelInstance *pModel = oRef;
             TVector4 *pVec = &pModel->m_vScale;
             pVec->x = 0.25f;
@@ -92,20 +92,20 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
             pVec->z = 0.25f;
             pVec->w = 1.0f;
         }
-        ((AAnimatableObject *)m_pUnk44)->SetVisible(1);
+        ((AAnimatableObject *)m_pPulse)->SetVisible(1);
     }
 
-    m_fUnk58 = 0.25f;
+    m_fScale = 0.25f;
     m_fUnk70 = 0.0f;
-    m_oUnk60.Start();
+    m_oShadow.Start();
 }
 
 void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iTracksTarget = 0;
-    if (m_pUnk44) {
-        TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+    if (m_pPulse) {
+        TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
         AModelInstance *pModel = oRef;
         TVector4 *pVec = &pModel->m_vScale;
         pVec->x = 1.0f;
@@ -113,7 +113,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         pVec->z = 1.0f;
         pVec->w = 1.0f;
     }
-    m_pUnk5C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -122,27 +122,27 @@ void AProjectilePlanktonPulseGrenade::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk60.Stop();
-    if (m_pUnk44) {
+    m_oShadow.Stop();
+    if (m_pPulse) {
         {
-            TRef<ANamedAnimationSet> oSet(m_pUnk44->m_oRef28);
-            oSet->RemoveAnimation(m_pUnk4C);
+            TRef<ANamedAnimationSet> oSet(m_pPulse->m_oRef28);
+            oSet->RemoveAnimation(m_pPulseAnimation);
         }
-        if (m_pUnk4C)
-            delete m_pUnk4C;
-        m_pUnk4C = TNULL;
-        ((AAnimatableObject *)m_pUnk44)->SetVisible(0);
-        lbl_80195678->DestroyObject(m_pUnk44);
-        m_pUnk44 = TNULL;
+        if (m_pPulseAnimation)
+            delete m_pPulseAnimation;
+        m_pPulseAnimation = TNULL;
+        ((AAnimatableObject *)m_pPulse)->SetVisible(0);
+        lbl_80195678->DestroyObject(m_pPulse);
+        m_pPulse = TNULL;
     }
-    if (m_pUnk5C) {
-        m_pUnk5C->StopEmitting(0, 1);
-        m_pUnk5C = TNULL;
+    if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
     AProjectile::Finish();
     m_pShooter = TNULL;
     m_pFollowedAnimatable = TNULL;
-    m_iUnk54 = -1;
+    m_iBone = -1;
     m_iTracksTarget = 0;
 }
 
@@ -167,21 +167,21 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         return;
 
     if (m_iTracksTarget != 0) {
-        m_fUnk58 += a_fDeltaTime;
-        if (m_fUnk58 > 1.0f)
-            m_fUnk58 = 1.0f;
-        if (m_pUnk44)
-            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vScale, m_fUnk58);
+        m_fScale += a_fDeltaTime;
+        if (m_fScale > 1.0f)
+            m_fScale = 1.0f;
+        if (m_pPulse)
+            SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, m_fScale);
 
         TMatrix44 oMatrix;
-        m_pFollowedAnimatable->GetModelRef()->GetBoneMatrix(m_iUnk54, oMatrix);
+        m_pFollowedAnimatable->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
         m_vUnk10 = oMatrix.GetTranslation();
         ResetLifeTime();
     } else {
         m_fUnk70 += a_fDeltaTime;
-        if (m_pUnk44) {
+        if (m_pPulse) {
             TFLOAT fScale = Unk7F312390(m_fUnk70 * lbl_801984D0 * 3.0f);
-            SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
+            SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 
         m_vUnk20.y += a_fDeltaTime * 13.0f;
@@ -190,8 +190,8 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
-        if (m_pUnk5C)
-            m_pUnk5C->m_vPosition = m_vUnk10;
+        if (m_pEffect)
+            m_pEffect->m_vPosition = m_vUnk10;
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TINT iMask = -0x294;
@@ -236,33 +236,33 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (m_pUnk44)
-        ((AAnimatableObject *)m_pUnk44)->GetModelRef()->SetPosition(m_vUnk10);
-    if (HasParticle(m_oUnk60) == TTRUE)
-        m_oUnk60.UpdateBelowOwner();
+    if (m_pPulse)
+        ((AAnimatableObject *)m_pPulse)->GetModelRef()->SetPosition(m_vUnk10);
+    if (HasParticle(m_oShadow) == TTRUE)
+        m_oShadow.UpdateBelowOwner();
 }
 
 void AProjectilePlanktonPulseGrenade::UpdateBillboards()
 {
-    if (m_pUnk44) {
-        TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
+    if (m_pPulse) {
+        TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
         oRef->UpdateBillboard();
     }
 }
 
 void AProjectilePlanktonPulseGrenade::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pUnk44->GetNamedRef();
-    m_pUnk4C = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSet *pSet = m_pPulse->GetNamedRef();
+    m_pPulseAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Create(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pUnk4C);
+    m_pPulseAnimation->Create(&lbl_80196E60, ((AAnimatableObject *)m_pPulse)->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pPulseAnimation);
 }
 
 void AProjectilePlanktonPulseGrenade::SetUp(TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_iUnk54 = a_iUnk1;
+    m_iBone = a_iUnk1;
     m_iTracksTarget = 1;
     m_pFollowedAnimatable = (AAnimatableObject *)a_iUnk2;
     if (a_iUnk2 == 0)

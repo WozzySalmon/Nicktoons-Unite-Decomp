@@ -35,32 +35,32 @@ template <> ASSeqState *TSingleton<ASSeqState>::ms_pSingleton = TNULL;
 
 ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
     : m_strSequence(a_rName.m_pBuffer, TNULL), m_oLetterBox(0.5625f, 0.5f), m_iUnkC0(0), m_pSequence(TNULL),
-      m_iSequenceMode(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
+      m_iSequenceMode(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fSkipDelay(0.0f),
       m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
 {
     APlayerManager::ms_pSingleton->RespawnDead();
     m_pUnk134 = TNULL;
     m_pUnk130 = TNULL;
     for (TINT i = 0; i < 4; i++) {
-        m_aiUnk148[i] = 0;
-        m_aUnk158[i].SetFlag(1, TFALSE);
-        m_aiUnk138[i] = 0;
+        m_aiPictureShown[i] = 0;
+        m_aPictures[i].SetFlag(1, TFALSE);
+        m_aiTextureLibraries[i] = 0;
     }
 }
 
 ASSeqState::~ASSeqState()
 {
     SetVibrationDisabled(0);
-    if (m_pUnk38C) {
-        m_pUnk38C->RemoveFromParent();
-        if (m_pUnk38C)
-            delete m_pUnk38C;
+    if (m_pPrompt) {
+        m_pPrompt->RemoveFromParent();
+        if (m_pPrompt)
+            delete m_pPrompt;
     }
     TBOOL bChanged = TFALSE;
     for (TINT i = 0; i < 4; i++) {
-        if (m_aiUnk138[i]) {
-            ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
-            m_aiUnk138[i] = 0;
+        if (m_aiTextureLibraries[i]) {
+            ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiTextureLibraries[i]);
+            m_aiTextureLibraries[i] = 0;
             bChanged = TTRUE;
         }
     }
@@ -77,31 +77,31 @@ void ASSeqState::ClearTextSlots()
 {
     if (m_iUnk394) {
         m_iUnk394 = 0;
-        m_pUnk38C->SetFlag(1, TFALSE);
+        m_pPrompt->SetFlag(1, TFALSE);
         m_pUnk134 = TNULL;
         m_pUnk130 = TNULL;
         for (TINT i = 0; i < 4; i++) {
-            m_aiUnk148[i] = 0;
-            m_aUnk158[i].RemoveFromParent();
-            m_aUnk158[i].SetFlag(1, TFALSE);
-            m_aUnk158[i].m_oTransform.SetIdentity();
-            if (m_aiUnk138[i]) {
-                ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
-                m_aiUnk138[i] = 0;
+            m_aiPictureShown[i] = 0;
+            m_aPictures[i].RemoveFromParent();
+            m_aPictures[i].SetFlag(1, TFALSE);
+            m_aPictures[i].m_oTransform.SetIdentity();
+            if (m_aiTextureLibraries[i]) {
+                ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiTextureLibraries[i]);
+                m_aiTextureLibraries[i] = 0;
             }
         }
-        m_oUnk318.SetFlag(1, TFALSE);
-        m_oUnk318.m_oTransform.SetIdentity();
+        m_oCrossHair.SetFlag(1, TFALSE);
+        m_oCrossHair.m_oTransform.SetIdentity();
         Unk7F2AEFB4();
     }
 }
 
 TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if ((a_iCommand == 7 || a_iCommand == 0xA) && m_fUnk39C <= 0.0f) {
+    if ((a_iCommand == 7 || a_iCommand == 0xA) && m_fSkipDelay <= 0.0f) {
         if (m_iSequenceMode == 1)
             ClearTextSlots();
-        m_fUnk39C = 0.75f;
+        m_fSkipDelay = 0.75f;
         return TTRUE;
     }
     return TFALSE;
@@ -115,12 +115,12 @@ void ASSeqState::OnInsertion()
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
-    m_oUnkD0.SetAttachment(7, 7);
-    m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
+    m_oTimer.SetAttachment(7, 7);
+    m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
     if (g_oTheApp.m_unkBC)
-        m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
-    m_oUnkD0.CreateText(fWidth * 0.9f);
-    pRoot->AddChildTail(&m_oUnkD0);
+        m_oTimer.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
+    m_oTimer.CreateText(fWidth * 0.9f);
+    pRoot->AddChildTail(&m_oTimer);
 
     ASSeqController *pController = ASSeqController::ms_pSingleton;
     m_pSequence = pController->StartScript(m_strSequence.m_pBuffer);
@@ -135,11 +135,11 @@ void ASSeqState::OnInsertion()
     AMusicManager::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
 
-    m_pUnk38C = new AGUIMessagePrompt;
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
-    m_pUnk38C->m_uiFlags &= ~1u;
-    m_pUnk38C->GetTransform().SetTranslation(0.0f, 64.0f);
-    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(0);
+    m_pPrompt = new AGUIMessagePrompt;
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPrompt);
+    m_pPrompt->m_uiFlags &= ~1u;
+    m_pPrompt->GetTransform().SetTranslation(0.0f, 64.0f);
+    APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(0);
 
     TPString8 sName = TPString8::Create(TStringPools::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
@@ -180,8 +180,8 @@ void ASSeqState::OnRemoval()
     if (pEntity)
         pEntity->SetVisible(1);
 
-    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(1);
-    AHudTimer *pOverlay = &m_oUnkD0;
+    APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(1);
+    AHudTimer *pOverlay = &m_oTimer;
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
     AEnemyManager::ms_pSingleton->SetAllFrozen(0);
@@ -208,9 +208,9 @@ void ASSeqState::OnDeactivate()
 
 TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(0);
-    if (m_fUnk39C > 0.0f)
-        m_fUnk39C -= a_fDeltaTime;
+    APlayerManager::ms_pSingleton->m_oColourMarkers.ShowAll(0);
+    if (m_fSkipDelay > 0.0f)
+        m_fSkipDelay -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
         AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
@@ -283,7 +283,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fUnk3A8 > 5.0f)
         m_pSequence->Stop(m_iUnk388);
     m_fUnkCC += a_fDeltaTime;
-    m_oUnkD0.UpdateTime(a_fDeltaTime);
+    m_oTimer.UpdateTime(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
@@ -291,11 +291,11 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 {
     TINT iMode = m_iSequenceMode;
     if (iMode == 0) {
-        m_oUnkD0.ShowText(0, a_fTime, a_wszText);
+        m_oTimer.ShowText(0, a_fTime, a_wszText);
     } else if (iMode == 1) {
-        m_pUnk38C->SetMessage(a_wszText, 1);
-        m_pUnk38C->SetPromptEnabled(0);
-        m_pUnk38C->Show();
+        m_pPrompt->SetMessage(a_wszText, 1);
+        m_pPrompt->SetPromptEnabled(0);
+        m_pPrompt->Show();
         m_fMessageTime = a_fTime;
         // 500 seconds means "until hidden": HideMessage then clears the slots.
         m_iUnk398 = (a_fTime == 500.0f);
@@ -305,29 +305,29 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 void ASSeqState::HideMessage()
 {
     if (m_iSequenceMode == 0) {
-        m_oUnkD0.ResetTime();
+        m_oTimer.ResetTime();
     } else if (m_iSequenceMode == 1) {
         if (m_iUnk398 == 1) {
             m_iUnk394 = 0;
-            m_pUnk38C->SetFlag(1, TFALSE);
+            m_pPrompt->SetFlag(1, TFALSE);
             m_pUnk134 = TNULL;
             m_pUnk130 = TNULL;
             for (TINT i = 0; i < 4; i++) {
-                m_aiUnk148[i] = 0;
-                m_aUnk158[i].RemoveFromParent();
-                m_aUnk158[i].SetFlag(1, TFALSE);
-                m_aUnk158[i].GetTransform().SetIdentity();
-                if (m_aiUnk138[i]) {
-                    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiUnk138[i]);
-                    m_aiUnk138[i] = 0;
+                m_aiPictureShown[i] = 0;
+                m_aPictures[i].RemoveFromParent();
+                m_aPictures[i].SetFlag(1, TFALSE);
+                m_aPictures[i].GetTransform().SetIdentity();
+                if (m_aiTextureLibraries[i]) {
+                    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_aiTextureLibraries[i]);
+                    m_aiTextureLibraries[i] = 0;
                 }
             }
-            m_oUnk318.SetFlag(1, TFALSE);
-            m_oUnk318.m_oTransform.SetIdentity();
+            m_oCrossHair.SetFlag(1, TFALSE);
+            m_oCrossHair.m_oTransform.SetIdentity();
             Unk7F2AEFB4();
-        } else if (m_pUnk38C->IsVisible()) {
+        } else if (m_pPrompt->IsVisible()) {
             m_iUnk394 = 1;
-            m_pUnk38C->SetPromptEnabled(1);
+            m_pPrompt->SetPromptEnabled(1);
         }
     }
 }
@@ -335,9 +335,9 @@ void ASSeqState::HideMessage()
 TBOOL ASSeqState::IsMessageShown()
 {
     if (m_iSequenceMode == 0)
-        return m_oUnkD0.m_fDuration > 0.0f;
+        return m_oTimer.m_fDuration > 0.0f;
     if (m_iSequenceMode == 1)
-        return m_pUnk38C->IsVisible();
+        return m_pPrompt->IsVisible();
     return TFALSE;
 }
 
@@ -352,14 +352,14 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     T2GUIRectangle *pIcon = TNULL;
     TINT iSlot;
     for (iSlot = 0; iSlot < 4; iSlot++) {
-        if (m_aiUnk148[iSlot] == 0) {
-            m_aiUnk148[iSlot] = 1;
-            pIcon = &m_aUnk158[iSlot];
+        if (m_aiPictureShown[iSlot] == 0) {
+            m_aiPictureShown[iSlot] = 1;
+            pIcon = &m_aPictures[iSlot];
             break;
         }
     }
     if (GetPortraitFile(a_iCharacter)) {
-        m_aiUnk138[iSlot] = ATextureLibraryManager::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
+        m_aiTextureLibraries[iSlot] = ATextureLibraryManager::ms_pSingleton->LoadLibrary(GetPortraitFile(a_iCharacter));
         Unk7F2AEFB4();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
@@ -378,7 +378,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
-            m_pUnk38C->m_pContent->AddChildTail(pIcon);
+            m_pPrompt->m_pContent->AddChildTail(pIcon);
             pIcon->m_uiUnk44 = 9;
         } else {
             pIcon->m_iUnk2C = 5;
@@ -397,7 +397,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
-            m_pUnk38C->m_pContent->AddChildTail(pIcon);
+            m_pPrompt->m_pContent->AddChildTail(pIcon);
             pIcon->m_uiUnk44 = 9;
         } else {
             pIcon->m_iUnk2C = 3;
@@ -410,7 +410,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
         pEntry = Unk7F2AECAC("JimmyHair");
-        m_oUnk318.Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
+        m_oCrossHair.Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                     (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         if (a_iUnk == 0) {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
@@ -418,16 +418,16 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
             TVector2 vUV1(&pEntry->m_fUnk24);
             TVector2 vUV2(&pEntry->m_fUnk2C);
             TVector2 vUV3(&pEntry->m_fUnk34);
-            m_oUnk318.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oCrossHair.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         } else {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
             TVector2 vUV0(&pEntry->m_fUnk24);
             TVector2 vUV1(&pEntry->m_fUnk1C);
             TVector2 vUV2(&pEntry->m_fUnk34);
             TVector2 vUV3(&pEntry->m_fUnk2C);
-            m_oUnk318.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oCrossHair.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
-        T2GUIRectangle *pHair = &m_oUnk318;
+        T2GUIRectangle *pHair = &m_oCrossHair;
         pHair->m_iUnk2C = 1;
         pHair->m_iUnk30 = 7;
         pHair->m_uiFlags |= 1u;

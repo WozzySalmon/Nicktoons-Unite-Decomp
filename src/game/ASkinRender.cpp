@@ -259,7 +259,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
                 if (pMaterial && pNext) {
                     pMaterial->m_pTextures[1] = pNext->m_pTextures[0];
                     pInstance = a_pData->m_pModel;
-                    pMaterial->m_fUnk98 = pInstance->m_fUnkB0;
+                    pMaterial->m_fUnk98 = pInstance->m_fLightBlend;
                     pMesh->m_pMaterial = pMaterial;
                 }
             } else {

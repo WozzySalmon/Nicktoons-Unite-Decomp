@@ -26,13 +26,13 @@ public:
 
     APlayerEntity *m_pUnkB4;     // 0xB4
     TINT m_iUnkB8;               // 0xB8
-    AGUIFadingPicture *m_pUnkBC;      // 0xBC
-    T2GUIRectangle *m_pUnkC0;      // 0xC0
-    AGUIFadingPicture *m_pUnkC4;      // 0xC4
-    AGUIFadingPicture *m_pUnkC8;      // 0xC8
-    T2GUIRectangle *m_pUnkCC;      // 0xCC
-    AGUIFadingPicture *m_pUnkD0;      // 0xD0
-    TUINT32 m_uiUnkD4;           // 0xD4
+    AGUIFadingPicture *m_pPortrait;      // 0xBC
+    T2GUIRectangle *m_pPortraitHolder;      // 0xC0
+    AGUIFadingPicture *m_pBack;      // 0xC4
+    AGUIFadingPicture *m_pArrowBar;      // 0xC8
+    T2GUIRectangle *m_pArrowBarHolder;      // 0xCC
+    AGUIFadingPicture *m_pCircle;      // 0xD0
+    TUINT32 m_uiBackColour;           // 0xD4
 };
 
 #endif

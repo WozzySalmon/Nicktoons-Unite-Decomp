@@ -84,7 +84,7 @@ void AMainMenuScreen::Open()
                                      (TINT)(pColours->m_afTitleColour[2] * 255.0f) << 8 | 0xFF);
     }
 
-    T2GUIElement *pBar = m_pMenu->m_pUnk2C;
+    T2GUIElement *pBar = m_pMenu->m_pTitleText;
     if (pBar != TNULL) {
         AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
         pBar->m_iUnk3C = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |

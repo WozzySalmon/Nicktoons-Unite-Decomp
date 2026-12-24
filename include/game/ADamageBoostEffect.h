@@ -22,11 +22,11 @@ public:
     void PlaceModels(const TMatrix44 &a_rMatrix);
     void UpdateBillboards();
 
-    TRef<AModelInstance> m_aUnk0[2]; // 0x0, 0x4
-    TRef<AModelInstance> m_oUnk8;    // 0x8
+    TRef<AModelInstance> m_apModels[2]; // 0x0, 0x4
+    TRef<AModelInstance> m_pGlowModel;    // 0x8
     TINT m_iUnkC;                    // 0xC
     TMatrix44 m_oMatrix;             // 0x10
-    AOscillatingValue m_oUnk50;          // 0x50..0x67
+    AOscillatingValue m_oSwing;          // 0x50..0x67
     TFLOAT m_fTurnSpeed; // 0x68: the two models' turning speed
     TFLOAT m_fUnk6C;                 // 0x6C
 

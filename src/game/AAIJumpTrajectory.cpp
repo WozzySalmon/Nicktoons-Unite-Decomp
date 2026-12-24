@@ -55,9 +55,9 @@ void AStringStack::PushBack(const TString8 &a_rString)
 AAIJumpTrajectory::AAIJumpTrajectory()
 {
     m_vUnk00 = TVector4::VEC_ZERO;
-    m_vUnk10 = TVector4::VEC_ZERO;
+    m_vStartVelocity = TVector4::VEC_ZERO;
     m_vUnk20 = TVector4::VEC_ZERO;
-    m_fUnk34 = 0.0f;
+    m_fDuration = 0.0f;
     m_fUnk38 = 1.0f;
     m_iUnk3C = 0;
 }
@@ -65,9 +65,9 @@ AAIJumpTrajectory::AAIJumpTrajectory()
 AAIJumpTrajectory::AAIJumpTrajectory(TVector4 &a_rOut, const TVector4 &a_rStart, const TVector4 &a_rEnd, TFLOAT a_fValue)
 {
     m_vUnk00 = TVector4::VEC_ZERO;
-    m_vUnk10 = TVector4::VEC_ZERO;
+    m_vStartVelocity = TVector4::VEC_ZERO;
     m_vUnk20 = TVector4::VEC_ZERO;
-    m_fUnk34 = 0.0f;
+    m_fDuration = 0.0f;
     m_fUnk38 = 1.0f;
     m_iUnk3C = 0;
     Create(a_rOut, a_rStart, a_rEnd, a_fValue);
@@ -84,14 +84,14 @@ void AAIJumpTrajectory::Create(TVector4 &a_rOut, const TVector4 &a_rStart, const
     TFLOAT fB = a_rOut.y * (a_rEnd.y - a_fValue);
     TFLOAT fUp = Unk7F312088(fA);
     TFLOAT fDown = Unk7F312088(fB);
-    m_fUnk34 = (1.0f / a_rOut.y) * (fUp + fDown);
+    m_fDuration = (1.0f / a_rOut.y) * (fUp + fDown);
     m_vUnk00.y = a_rOut.y;
-    m_vUnk10.y = Unk7F312088(a_rOut.y * (a_rStart.y - a_fValue)) * -2.0f;
-    TFLOAT fInvTime = 1.0f / m_fUnk34;
-    m_vUnk10.x = fInvTime * (a_rEnd.x - a_rStart.x);
-    m_vUnk10.z = fInvTime * (a_rEnd.z - a_rStart.z);
+    m_vStartVelocity.y = Unk7F312088(a_rOut.y * (a_rStart.y - a_fValue)) * -2.0f;
+    TFLOAT fInvTime = 1.0f / m_fDuration;
+    m_vStartVelocity.x = fInvTime * (a_rEnd.x - a_rStart.x);
+    m_vStartVelocity.z = fInvTime * (a_rEnd.z - a_rStart.z);
     m_vUnk20 = a_rStart;
-    m_fUnk30 = m_fUnk34;
+    m_fUnk30 = m_fDuration;
     TVector4 vPos;
     GetPosition(vPos, 0.0f);
     vPos.Substract(a_rEnd);
@@ -102,13 +102,13 @@ void AAIJumpTrajectory::Create(TVector4 &a_rOut, const TVector4 &a_rStart, const
 TBOOL AAIJumpTrajectory::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk30 = m_fUnk30 + a_fDeltaTime * m_fUnk38;
-    return m_fUnk30 <= m_fUnk34;
+    return m_fUnk30 <= m_fDuration;
 }
 
 void AAIJumpTrajectory::GetPosition(TVector4 &a_rOut, TFLOAT a_fValue)
 {
     TFLOAT fTime = m_fUnk30 + a_fValue;
-    if (fTime > m_fUnk34)
-        fTime = m_fUnk34;
-    a_rOut = m_vUnk00 * (fTime * fTime) + m_vUnk10 * fTime + m_vUnk20;
+    if (fTime > m_fDuration)
+        fTime = m_fDuration;
+    a_rOut = m_vUnk00 * (fTime * fTime) + m_vStartVelocity * fTime + m_vUnk20;
 }

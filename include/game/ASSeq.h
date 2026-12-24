@@ -223,7 +223,7 @@ public:
     void (*m_pFinishedCallback)(ASSeq *, void *); // 0x50
     void *m_pOnFinishedUserData;      // 0x54
     TINT m_iSound;                    // 0x58, -1 when none
-    TFLOAT m_fUnk5C;                  // 0x5C
+    TFLOAT m_fSoundTime;                  // 0x5C
 
     static TINT ms_aInstructionSizes[NUM_TRACKS_TABLE]; // 0x800B82D4
     static StartFunction ms_apfnStart[NUM_TRACKS_TABLE]; // 0x800B8308

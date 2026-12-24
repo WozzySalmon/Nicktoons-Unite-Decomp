@@ -25,11 +25,11 @@ public:
 
     void SetUp(TFLOAT a_fUnk44, void *a_pUnk40);
 
-    ANTWorldEntity *m_pUnk40;          // 0x40
+    ANTWorldEntity *m_pShooter;          // 0x40
     TFLOAT m_fUnk44;                   // 0x44
     TFLOAT m_fUnk48;                   // 0x48
     TUINT8 m_aUnk4C[4];                // 0x4C
-    TVector4 m_vUnk50;                 // 0x50
+    TVector4 m_vLastFireCrack;                 // 0x50
     TINT m_iUnk60;                     // 0x60
     AParticleEmitter *m_pEffect;         // 0x64: the projectile's effect
     TFLOAT m_fUnk68;                   // 0x68

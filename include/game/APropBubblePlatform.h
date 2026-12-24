@@ -23,7 +23,7 @@ public:
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Bounce(); // slot 85
 
-    APropTramp *m_pUnk260;   // 0x260
+    APropTramp *m_pTramp;   // 0x260
     TUINT8 m_aUnk264[0xC];  // 0x264..0x26F
 };
 

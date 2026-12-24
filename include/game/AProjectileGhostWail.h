@@ -32,9 +32,9 @@ public:
 
     TRef<AModelInstance> m_pModel; // 0x40: counted "fx_ghostwail" model
     ANTWorldEntity *m_pShooter;  // 0x44: the entity that fired it
-    AKeyframedValue m_oUnk48;     // 0x48: keyframed effect value
-    TFLOAT m_fUnk8C;           // 0x8C
-    TFLOAT m_fUnk90;           // 0x90
+    AKeyframedValue m_oOpacity;     // 0x48: keyframed effect value
+    TFLOAT m_fScale;           // 0x8C
+    TFLOAT m_fScaleSpeed;           // 0x90
     TFLOAT m_fUnk94;           // 0x94
     TFLOAT m_fUnk98;           // 0x98
     TINT m_iUnk9C;             // 0x9C

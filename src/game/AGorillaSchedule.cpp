@@ -33,7 +33,7 @@ void AGorillaSchedule::DeinitialiseClass() {}
 TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
 {
     TINT iId = a_iUnk;
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
 
     switch (iId) {
     case 4:
@@ -77,7 +77,7 @@ TBOOL AGorillaSchedule::HasTaskTimedOut()
     TFLOAT fValue = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
 
     if (fValue > 0.0f) {
-        TFLOAT fLimit = m_pManager->m_fUnkC;
+        TFLOAT fLimit = m_pManager->m_fTaskTime;
         TFLOAT fCurrent = m_pManager->m_ppTasks ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : 0.0f;
         if (fLimit > fCurrent)
             bResult = 1;

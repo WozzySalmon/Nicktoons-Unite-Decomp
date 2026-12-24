@@ -86,11 +86,11 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     AInputMap *pMap = pInputMapManager->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "MemoryCardInputMap"));
     m_pInputMap = pMap;
     g_pInputMapManager->PushInputMap(pMap);
-    m_pUnkA8 = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
-    m_pUnkA8->m_iUnk30 = m_pUnkA8->m_iUnk2C = 7;
-    m_pUnkA8->UpdateIcon();
-    m_pUnkA8->m_uiFlags &= ~1;
-    AGUISystem::GetSingleton()->m_pRootElement->AddChildTail(m_pUnkA8);
+    m_pButtonHint = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
+    m_pButtonHint->m_iUnk30 = m_pButtonHint->m_iUnk2C = 7;
+    m_pButtonHint->UpdateIcon();
+    m_pButtonHint->m_uiFlags &= ~1;
+    AGUISystem::GetSingleton()->m_pRootElement->AddChildTail(m_pButtonHint);
     g_pInputMapManager->PopInputMap();
 }
 
@@ -114,10 +114,10 @@ SaveLoadSKU::~SaveLoadSKU()
             delete m_pText;
         m_pText = TNULL;
     }
-    if (m_pUnkA8) {
-        m_pUnkA8->RemoveFromParent();
-        if (m_pUnkA8)
-            delete m_pUnkA8;
+    if (m_pButtonHint) {
+        m_pButtonHint->RemoveFromParent();
+        if (m_pButtonHint)
+            delete m_pButtonHint;
     }
     if (m_pBackground) {
         m_pBackground->RemoveFromParent();
@@ -224,7 +224,7 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
 
 void SaveLoadSKU::ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime)
 {
-    m_pUnkA8->m_uiFlags &= ~1;
+    m_pButtonHint->m_uiFlags &= ~1;
     if (!a_wszText) {
         m_pText->m_uiFlags &= ~1;
         m_fTextTime = 0.0f;

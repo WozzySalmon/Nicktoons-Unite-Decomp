@@ -146,10 +146,10 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
 
     if (a_bUnk == 1) {
         APlayerData *pData = AGameplayData::ms_pSingleton->m_pUnk20;
-        m_fUnk48 += pData->m_fGearAttackTime * (TFLOAT)AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
-        if (m_fUnk48 >= 1.0f) {
-            ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fUnk48);
-            m_fUnk48 = 0.0f;
+        m_fEnergyOwed += pData->m_fGearAttackTime * (TFLOAT)AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
+        if (m_fEnergyOwed >= 1.0f) {
+            ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fEnergyOwed);
+            m_fEnergyOwed = 0.0f;
         }
     }
     else {
@@ -169,7 +169,7 @@ void AWeaponQuarterBackGear::ResetGear()
 {
     m_fUnk10 = 0.0f;
     m_fUnk18 = 0.0f;
-    m_fUnk48 = 0.0f;
+    m_fEnergyOwed = 0.0f;
     StopRun();
     StopCharge();
     ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->ClearPush();

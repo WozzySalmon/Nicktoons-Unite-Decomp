@@ -83,7 +83,7 @@ public:
     T2SList<ALoadedPiece> m_oLoaded;    // 0x1C: the pieces that are in
     ALevelAreaStack m_oAreas;               // 0x20
     ALevelArea *m_pCurrent;                 // 0x44
-    TINT m_iUnk48;                            // 0x48: 0 before the first update, 2 just after a change
+    TINT m_iUpdateState;                            // 0x48: 0 before the first update, 2 just after a change
     T2SList<ALoadingPiece> m_oLoading;  // 0x4C: the pieces that are loading
     TINT m_iUnk50;                            // 0x50
 

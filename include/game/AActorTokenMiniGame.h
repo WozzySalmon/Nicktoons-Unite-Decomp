@@ -75,7 +75,7 @@ public:
     TFLOAT m_fCompletionTargetTimeDelay;        // 0x290
     T2Array<TString8, 0x21> m_aStr294; // 0x294..0x41F: the target names
     ANTWorldEntity *m_apTokens[0x21]; // 0x420..0x4A3: the named entities
-    ATriggerCounter *m_pUnk4A4; // 0x4A4
+    ATriggerCounter *m_pTokenCounter; // 0x4A4
     ANTWorldEntity *m_pTalkingPlayer; // 0x4A8: the player being followed
     TFLOAT m_fUnk4AC;        // 0x4AC
     TINT m_iUnk4B0;          // 0x4B0

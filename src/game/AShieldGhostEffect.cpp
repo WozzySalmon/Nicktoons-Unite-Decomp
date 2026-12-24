@@ -7,7 +7,7 @@
 #include "game/ACameraCollisionEdge.h"
 
 AShieldGhostEffect::AShieldGhostEffect()
-    : m_fUnk4(0.0f)
+    : m_fTime(0.0f)
 {
     AModelManager *pMgr = AModelManager::ms_pSingleton;
     {
@@ -44,7 +44,7 @@ void AShieldGhostEffect::SetModel(const TString8 &a_rName)
 void AShieldGhostEffect::SetUp(const TMatrix44 &a_rcMatrix, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_pModel0->SetMatrix(a_rcMatrix);
-    m_fUnk4 = a_fUnk1 * 1.6f;
+    m_fTime = a_fUnk1 * 1.6f;
     TVector4 v(a_fUnk2, a_fUnk2, a_fUnk2, 1.0f);
     m_pModel0->m_vScale = v;
 }
@@ -63,9 +63,9 @@ void AShieldGhostEffect::Stop()
 
 void AShieldGhostEffect::Update(TFLOAT a_fUnk)
 {
-    m_fUnk4 += a_fUnk;
-    if (m_fUnk4 >= 1.6f)
-        m_fUnk4 -= 1.6f;
+    m_fTime += a_fUnk;
+    if (m_fTime >= 1.6f)
+        m_fTime -= 1.6f;
     m_pModel0->SetOpacity(GetOpacity());
     TMatrix44 matrix;
     m_pModel0->GetMatrix(matrix);
@@ -75,10 +75,10 @@ void AShieldGhostEffect::Update(TFLOAT a_fUnk)
 TFLOAT AShieldGhostEffect::GetOpacity()
 {
     TFLOAT fResult;
-    if (m_fUnk4 <= 0.8f)
-        fResult = m_fUnk4 * 0.85f;
+    if (m_fTime <= 0.8f)
+        fResult = m_fTime * 0.85f;
     else
-        fResult = (1.6f - m_fUnk4) * 0.85f;
+        fResult = (1.6f - m_fTime) * 0.85f;
     return fResult;
 }
 

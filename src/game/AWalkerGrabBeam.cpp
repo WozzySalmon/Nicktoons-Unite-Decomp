@@ -64,8 +64,8 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
                            TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
     : m_pOwner(TNULL)
     , m_oEffect(a_rEffectName, a_f1, a_f2, (a_f3 + 0.25f + 0.25f) * 0.33333334f)
-    , m_iUnk7C(0)
-    , m_fUnk80(-1.0f)
+    , m_iPhase(0)
+    , m_fPhaseTime(-1.0f)
     , m_iUnk84(0)
     , m_fUnk88(a_f3)
 {
@@ -111,11 +111,11 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     m_pOwner = a_pOwner;
     {
         TVector4 vTarget = a_pOwner->m_pAttackTarget->GetCentre();
-        m_vUnk40 = vTarget;
+        m_vEnd = vTarget;
     }
-    m_iUnk7C = 1;
-    m_fUnk80 = 0.25f;
-    TVector4 vDirection = m_vUnk40 - a_rStart;
+    m_iPhase = 1;
+    m_fPhaseTime = 0.25f;
+    TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
 
@@ -130,7 +130,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     ACollisionHitList oHits;
     if (ACollisionManager2::ms_pSingleton->CollideRay(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
-        m_vUnk40 = a_rStart + vDirection * fLength;
+        m_vEnd = a_rStart + vDirection * fLength;
     }
 
     TMatrix44 mTransform = TMatrix44::IDENTITY;
@@ -152,24 +152,24 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 
 void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk7C == 0)
+    if (m_iPhase == 0)
         return;
-    m_fUnk80 -= a_fDeltaTime;
-    switch (m_iUnk7C) {
+    m_fPhaseTime -= a_fDeltaTime;
+    switch (m_iPhase) {
     case 1:
-        if (m_fUnk80 <= 0.0f) {
-            m_iUnk7C = 2;
-            m_fUnk80 = m_fUnk88;
-            TVector4 vDirection = a_rVec - m_vUnk40;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 2;
+            m_fPhaseTime = m_fUnk88;
+            TVector4 vDirection = a_rVec - m_vEnd;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
-            m_oEffect.Init(m_vUnk40, vDirection);
+            m_oEffect.Init(m_vEnd, vDirection);
             CheckCharactersOnLine(a_rVec);
         }
         break;
     case 2:
-        if (m_fUnk80 <= 0.0f) {
-            m_iUnk7C = 3;
-            m_fUnk80 = 0.25f;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 3;
+            m_fPhaseTime = 0.25f;
             m_oEffect.Stop();
             if (m_iUnk84 == 0) {
                 TClass *pClass = &AWalker::ms_oClass;
@@ -181,8 +181,8 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         }
         break;
     default:
-        if (m_fUnk80 <= 0.0f) {
-            m_iUnk7C = 0;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 0;
             m_aoModels[0]->SetVisible(0);
             m_aoModels[1]->SetVisible(0);
             m_oEnd->SetVisible(0);
@@ -192,24 +192,24 @@ void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     }
 
     StretchModels(a_rVec, a_fDeltaTime);
-    switch (m_iUnk7C) {
+    switch (m_iPhase) {
     case 1: {
-        TFLOAT fFade = 1.0f - m_fUnk80 * 4.0f;
+        TFLOAT fFade = 1.0f - m_fPhaseTime * 4.0f;
         m_aoModels[0]->SetOpacity(fFade);
         m_aoModels[1]->SetOpacity(fFade);
         m_oEnd->SetOpacity(fFade);
         break;
     }
     case 2: {
-        m_oEffect.SetPosition(m_vUnk40);
-        TVector4 vDirection = a_rVec - m_vUnk40;
+        m_oEffect.SetPosition(m_vEnd);
+        TVector4 vDirection = a_rVec - m_vEnd;
         vDirection.Multiply(1.0f / vDirection.Magnitude());
         m_oEffect.SetDirection(vDirection);
         m_oEffect.APulsingTwinEffect::Update(a_fDeltaTime);
         break;
     }
     default: {
-        TFLOAT fFade = m_fUnk80 * 4.0f;
+        TFLOAT fFade = m_fPhaseTime * 4.0f;
         m_aoModels[0]->SetOpacity(fFade);
         m_aoModels[1]->SetOpacity(fFade);
         m_oEnd->SetOpacity(fFade);
@@ -226,7 +226,7 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
     ANTCharEntity *pEntity = TNULL;
     TVector4 vLeft = a_vTarget;
     TVector4 vRight = a_vTarget;
-    TVector4 vDirection = m_vUnk40 - a_vTarget;
+    TVector4 vDirection = m_vEnd - a_vTarget;
     TFLOAT fLength = vDirection.Magnitude() + 0.075f;
     vDirection.Normalise();
     TVector4 vSide = vDirection;
@@ -293,7 +293,7 @@ static const TFLOAT s_afUnk7F1DB3D8Weights[2] = {0.5f, 1.0f};
 
 void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
 {
-    TVector4 vDirection = m_vUnk40 - a_rTarget;
+    TVector4 vDirection = m_vEnd - a_rTarget;
     TFLOAT fLength = vDirection.Magnitude();
     vDirection.Normalise();
     TFLOAT fStretch = fLength * 0.33333334f;

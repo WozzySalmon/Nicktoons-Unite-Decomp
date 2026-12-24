@@ -97,14 +97,14 @@ void AGUIMessagePrompt::UpdatePrompt()
     AInputMapManager::ms_pSingleton->PopInputMap();
     TINT iAction;
     if (!AInputMapManager::ms_pSingleton->FindAction((AInputMapManager::Doodad)iDoodad, iAction)) {
-        m_strUnkC8 = "[*not found*]";
+        m_strPrompt = "[*not found*]";
     } else {
-        m_strUnkC8 = TS16_LITERAL("\000 \000");
-        m_strUnkC8 += (const TWCHAR *)iAction;
+        m_strPrompt = TS16_LITERAL("\000 \000");
+        m_strPrompt += (const TWCHAR *)iAction;
     }
-    TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strUnkC8.GetString(0), 1.0f);
+    TFLOAT fWidth = AMenuFont::ms_pUnk801956C4->GetWidth(m_strPrompt.GetString(0), 1.0f);
     Unk7F2AE9D0(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
-    m_pText->SetText(m_strUnkC8.GetString(0));
+    m_pText->SetText(m_strPrompt.GetString(0));
 }
 
 void AGUIMessagePrompt::SetPromptEnabled(TINT a_iEnabled)

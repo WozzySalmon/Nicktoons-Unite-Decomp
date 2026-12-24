@@ -197,15 +197,15 @@ extern TPString8 lbl_80196F50 __asm__("lbl_80196F50");
 // The player's animation a_rcName if it is playing, else TNULL.
 static inline AToshiAnimationRef *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
 {
-    return a_pPlayer->m_pAnimD0->m_oUnk18.FindRef(a_pPlayer->m_pAnimD0->m_oUnk18.m_llAnimRefs, a_rcName);
+    return a_pPlayer->m_pAnimD0->m_oAnimations.FindRef(a_pPlayer->m_pAnimD0->m_oAnimations.m_llAnimRefs, a_rcName);
 }
 
 // The animation's ref in either of the player's animation lists.
 static inline AToshiAnimationRef *FindAnimation(AAnimatableObject *a_pAnim, const TPString8 &a_rcName)
 {
-    AToshiAnimationRef *pRef = a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llAnimRefs, a_rcName);
+    AToshiAnimationRef *pRef = a_pAnim->m_oAnimations.FindRef(a_pAnim->m_oAnimations.m_llAnimRefs, a_rcName);
     if (pRef == TNULL) {
-        pRef = a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rcName);
+        pRef = a_pAnim->m_oAnimations.FindRef(a_pAnim->m_oAnimations.m_llOverlayAnimRefs, a_rcName);
     }
     return pRef;
 }
@@ -440,7 +440,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_fQueuedVoiceTime(0.0f)
     , m_iUnk3DC(1)
     , m_fUnk3E0(0.0f)
-    , m_iUnk3E4(-1)
+    , m_iVibration(-1)
     , m_fUnk3E8(0.0f)
     , m_iUnk400(1)
     , m_iUnk404(0)
@@ -457,7 +457,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_iUnk454(0)
     , m_pPlayerMarker(TNULL)
     , m_iUnk4DC(0)
-    , m_pUnk4E0(TNULL)
+    , m_pChains(TNULL)
     , m_iUnk4E4(0)
     , m_iUnk4EC(0)
     , m_iUnk4F0(0)
@@ -466,8 +466,8 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_pLocationIcon(TNULL)
     , m_fUnk504(0.0f)
     , m_iUnk508(0)
-    , m_fUnk518(0.0f)
-    , m_pUnk51C(TNULL)
+    , m_fPossessionTime(0.0f)
+    , m_pFollowPositions(TNULL)
     , m_fUnk520(0.0f)
     , m_iUnk524(0)
     , m_uiFlags528(0)
@@ -502,7 +502,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     AddComponent(pComponent);
     m_pCollision->m_iFlags = (lbl_80197CF8 & ~0x10) | 0x100;
     m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x108;
-    m_pUnk51C = new AFollowPositions(this);
+    m_pFollowPositions = new AFollowPositions(this);
     SetWeapon(0);
 }
 
@@ -538,8 +538,8 @@ APlayerEntity::~APlayerEntity()
         delete m_pLocationIcon;
     if (m_pInvulnerability)
         delete m_pInvulnerability;
-    if (m_pUnk51C)
-        m_pUnk51C->Destruct(3);
+    if (m_pFollowPositions)
+        m_pFollowPositions->Destruct(3);
     if (m_iHudElement) {
         AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_iHudElement);
         if (m_iHudElement)
@@ -832,8 +832,8 @@ TBOOL APlayerEntity::CanCharge()
 
 void APlayerEntity::StruggleAgainstChains()
 {
-    static_cast<AWalkerChains *>(m_pUnk4E0)->Struggle();
-    if (m_pUnk4E0 != TNULL) {
+    static_cast<AWalkerChains *>(m_pChains)->Struggle();
+    if (m_pChains != TNULL) {
         if (GetState() != 0x11) {
             if (GetState() != 3) {
                 SetState(0x11, -1.0f);
@@ -1156,7 +1156,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             iVisible = 1;
         m_pLocationIcon->m_iUnk6C = iVisible;
     }
-    m_pUnk51C->UpdatePositions();
+    m_pFollowPositions->UpdatePositions();
     if (m_fUnk534 > 0.0f)
         m_fUnk534 -= a_fDeltaTime;
     UpdatePossession(a_fDeltaTime);
@@ -1396,7 +1396,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     for (T2DynamicVector<ATargetMarkers *>::Iterator oIt = m_pTargetMarkers->Begin(); oIt != m_pTargetMarkers->End(); ++oIt)
         oIt.Value()->UpdateTargets();
 
-    if (m_pUnk4E0 != TNULL) {
+    if (m_pChains != TNULL) {
         m_oComponents.m_pMotor->SetMovementLocked(1);
         m_oComponents.m_pMotor->SetJumpDisabled(1);
     } else {
@@ -1442,12 +1442,12 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 void APlayerEntity::SetChargeRumble(TINT a_iOn)
 {
     if (a_iOn == 1) {
-        if (m_iUnk3E4 == -1) {
-            m_iUnk3E4 = AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 2, 2, 4, 1);
+        if (m_iVibration == -1) {
+            m_iVibration = AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 2, 2, 4, 1);
         }
-    } else if (m_iUnk3E4 != -1) {
-        AVibrationManager::ms_pSingleton->Stop(m_iUnk3E4);
-        m_iUnk3E4 = -1;
+    } else if (m_iVibration != -1) {
+        AVibrationManager::ms_pSingleton->Stop(m_iVibration);
+        m_iVibration = -1;
     }
 }
 
@@ -1501,16 +1501,16 @@ void APlayerEntity::UpdateCarryBox(TINT a_iUnk)
     if (a_iUnk != 1
         && ACollisionManager2::ms_pSingleton->CollideAABB(vCenter, &vHalf, m_pCollision, TNULL, 0, m_iCollisionFlags, 0x27) != TNULL) {
         TVector4 vSum = vBase + m_vUnk350;
-        m_vUnk370 = vSum;
+        m_vCollisionCentre = vSum;
     } else {
         m_vUnk360 = vHalf;
-        m_vUnk370 = vCenter;
-        TVector4 vDelta = m_vUnk370 - vBase;
+        m_vCollisionCentre = vCenter;
+        TVector4 vDelta = m_vCollisionCentre - vBase;
         m_vUnk350 = vDelta;
     }
     UpdateRadius();
     m_pCollision->m_vHalfSize = m_vUnk360;
-    m_pCollision->m_vCentre = m_vUnk370;
+    m_pCollision->m_vCentre = m_vCollisionCentre;
 }
 
 // Slot 28.
@@ -1526,7 +1526,7 @@ TVector4 *APlayerEntity::GetHalfSize()
 TVector4 APlayerEntity::GetCentre()
 {
     if (m_iUnk344 == 1) {
-        return m_vUnk370;
+        return m_vCollisionCentre;
     }
     return ANTWorldEntity::GetCentre();
 }
@@ -1535,7 +1535,7 @@ TVector4 APlayerEntity::GetCentre()
 void APlayerEntity::SetPosition(const TVector4 &a_rcPosition)
 {
     if (m_iUnk344 == 1) {
-        TVector4 vOffset = m_vUnk370 - GetTranslation();
+        TVector4 vOffset = m_vCollisionCentre - GetTranslation();
         vOffset.y += m_vUnk360.y;
         TVector4 vNew = a_rcPosition - vOffset;
         ANTWorldEntityAnimated::SetPosition(vNew);
@@ -2432,8 +2432,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         AWorldStateView::ms_pSingleton->ShowHUD();
     }
     if (Unk7F077700Event(a_iUnk) != 0) {
-        if (m_pUnk4E0 != TNULL) {
-            AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pUnk4E0);
+        if (m_pChains != TNULL) {
+            AWalkerChains *pWalker = static_cast<AWalkerChains *>(m_pChains);
             TBOOL bActive = pWalker->m_iChainState != 0;
             if (bActive) {
                 pWalker->Break();
@@ -2488,7 +2488,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     switch (GetState()) {
     case 1: {
         AToshiAnimationRef *pAnim;
-        if (m_pUnk4E0 != TNULL) {
+        if (m_pChains != TNULL) {
             pAnim = FindPlayingAnimation(this, lbl_80196EC0);
             if (pAnim == TNULL)
                 pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
@@ -2509,7 +2509,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
     case 0: {
         AToshiAnimationRef *pAnim;
-        if (m_pUnk4E0 != TNULL) {
+        if (m_pChains != TNULL) {
             pAnim = FindPlayingAnimation(this, lbl_80196EC0);
             if (pAnim == TNULL)
                 pAnim = m_pAnimD0->PlayAnimation(lbl_80196EC0);
@@ -2529,7 +2529,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         break;
     }
     case 2:
-        if (m_pUnk4E0 != TNULL) {
+        if (m_pChains != TNULL) {
             if (!m_pAnimD0->IsPlayingAnimation(lbl_80196EC0)) {
                 m_pAnimD0->PlayAnimation(lbl_80196EC0);
             }
@@ -2537,7 +2537,7 @@ void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString)) {
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             }
-        } else if (m_pAnimD0->m_oUnk18.GetMainAnimation() == TNULL) {
+        } else if (m_pAnimD0->m_oAnimations.GetMainAnimation() == TNULL) {
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         }
         break;
@@ -2652,7 +2652,7 @@ void APlayerEntity::StopActions(TINT, TINT, TINT)
 void APlayerEntity::SetChains(AWalkerChains *a_pChains)
 {
     StopAttack();
-    m_pUnk4E0 = a_pChains;
+    m_pChains = a_pChains;
     if (a_pChains == TNULL) {
         m_pAnimD0->StopAnimation(lbl_80196EC0);
         m_pAnimD0->StopAnimation(lbl_80196EC4);
@@ -2735,9 +2735,9 @@ void APlayerEntity::OnDeath()
 {
     if (m_pPlayerDizzyStars->m_iShown == 0)
         m_pPlayerDizzyStars->Start();
-    if (m_pUnk4E0 != TNULL) {
-        static_cast<AWalkerChains *>(m_pUnk4E0)->Break();
-        m_pUnk4E0 = TNULL;
+    if (m_pChains != TNULL) {
+        static_cast<AWalkerChains *>(m_pChains)->Break();
+        m_pChains = TNULL;
     }
     if (m_iHoldingProp == 1) {
         APropBomb *pBomb = m_pHeldProp;
@@ -2807,9 +2807,9 @@ void APlayerEntity::CommandTeam()
 // Tells the behaviour of each target in m_pUnk51C about the entity at 0x16C.
 void APlayerEntity::CommandAttackTarget()
 {
-    TINT iCount = m_pUnk51C->GetNumFollowers();
+    TINT iCount = m_pFollowPositions->GetNumFollowers();
     for (TINT i = 0; i < iCount; i++) {
-        AFollowPosition *pEntries = m_pUnk51C->m_aEntries;
+        AFollowPosition *pEntries = m_pFollowPositions->m_aEntries;
         pEntries[i].m_pTarget->m_oComponents.m_pBehaviour->OnAttackCommand((TINT)this, m_pAttackTarget);
     }
 }
@@ -3416,7 +3416,7 @@ TVector4 APlayerEntity::GetAimDirection(APlayerEntity *a_pPlayer, const TVector4
 TINT APlayerEntity::StartPossession(ANTCharEntity *a_pTarget)
 {
     m_iUnk454 = 0;
-    m_fUnk518 = 0.0f;
+    m_fPossessionTime = 0.0f;
     if (m_pPossessedCharacter != TNULL || a_pTarget->IsDead() == 1) {
         return 0;
     }
@@ -3595,17 +3595,17 @@ void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
         EndPossession();
         return;
     }
-    m_fUnk518 += a_fDeltaTime;
+    m_fPossessionTime += a_fDeltaTime;
     if (m_iUnk454 != 0) {
-        if (m_fUnk518 >= g_pUnk80195B1C->m_pUnkC->m_fPossessionTime) {
+        if (m_fPossessionTime >= g_pUnk80195B1C->m_pUnkC->m_fPossessionTime) {
             EndPossession();
             return;
         }
         SetMatrix(m_pPossessedCharacter->GetTransform());
     } else {
-        if (m_fUnk518 >= 1.0f) {
+        if (m_fPossessionTime >= 1.0f) {
             AddEnergy(-GetPossessionCost());
-            m_fUnk518 = 0.0f;
+            m_fPossessionTime = 0.0f;
         }
         SetMatrix(m_pPossessedCharacter->GetTransform());
     }
@@ -3634,22 +3634,22 @@ TBOOL APlayerEntity::SetPossessedState(TINT a_iState, TFLOAT a_fTime)
 
 void APlayerEntity::AddFollower(ANTCharEntity *a_pTarget)
 {
-    m_pUnk51C->Add(a_pTarget);
+    m_pFollowPositions->Add(a_pTarget);
 }
 
 void APlayerEntity::RemoveFollower(ANTWorldEntity *a_pOwner)
 {
-    m_pUnk51C->Remove(a_pOwner);
+    m_pFollowPositions->Remove(a_pOwner);
 }
 
 TINT APlayerEntity::GetNumFollowers()
 {
-    return m_pUnk51C->GetNumFollowers();
+    return m_pFollowPositions->GetNumFollowers();
 }
 
 void *APlayerEntity::GetFollowerPosition(ANTCharEntity *a_pTarget)
 {
-    return m_pUnk51C->GetPosition(a_pTarget);
+    return m_pFollowPositions->GetPosition(a_pTarget);
 }
 
 // Where an AI-controlled player regroups (into a_rPosition, which starts as

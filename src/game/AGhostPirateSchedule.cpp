@@ -52,7 +52,7 @@ void AGhostPirateSchedule::DeinitialiseClass() {}
 
 TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
 {
-    (m_pManager)->m_fUnkC = 0.0f;
+    (m_pManager)->m_fTaskTime = 0.0f;
 
     // The schedule is a component; its owner's AEnemy subobject is at -0x10.
     switch (a_iUnk) {

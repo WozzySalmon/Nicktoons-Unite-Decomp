@@ -67,8 +67,8 @@ public:
 // camera nodes and the areas that choose between them.
 class TUnk7F06BDA4Node {
 public:
-    TVector4 m_vPosition; // 0x00
-    TVector4 m_vLookAt;   // 0x10
+    TVector4 m_vTarget; // 0x00
+    TVector4 m_vEye;   // 0x10
     TFLOAT m_fFOV;        // 0x20
     TINT m_iUnk24;        // 0x24
     TINT m_iUnk28;        // 0x28
@@ -211,7 +211,7 @@ public:
     TFLOAT m_fUnk180; // 0x180
     TFLOAT m_fUnk184; // 0x184
     TUINT8 m_aUnk188[0x190 - 0x188];
-    TVector4 m_vUnk190; // 0x190
+    TVector4 m_vEye; // 0x190
     TVector4 m_vLookAt; // 0x1A0: the position ADeathZone measures respawn points from (fn_7F15EED4)
     TVector2 m_vUnk1B0; // 0x1B0
     TINT m_iUnk1B8; // 0x1B8
@@ -240,24 +240,24 @@ public:
     TFLOAT m_fUnk4D0; // 0x4D0
     TFLOAT m_fUnk4D4; // 0x4D4
     TUINT8 m_aUnk4D8[0x4E0 - 0x4D8];
-    TFLOAT m_fUnk4E0; // 0x4E0
+    TFLOAT m_fMoveSpeed; // 0x4E0
     TUINT8 m_aUnk4E4[0x4E8 - 0x4E4];
-    TFLOAT m_fUnk4E8; // 0x4E8
+    TFLOAT m_fAreaBlend; // 0x4E8
     TUINT8 m_aUnk4EC[0x4F0 - 0x4EC];
-    TVector4 m_vUnk4F0; // 0x4F0
-    TVector4 m_vUnk500; // 0x500
-    TFLOAT m_fUnk510; // 0x510
-    TINT m_iUnk514; // 0x514
+    TVector4 m_vBlendEye; // 0x4F0
+    TVector4 m_vBlendLookAt; // 0x500
+    TFLOAT m_fBlendFOV; // 0x510
+    TINT m_iArea; // 0x514
     TINT m_iUnk518; // 0x518
-    AAnimatableObject *m_pUnk51C; // 0x51C
+    AAnimatableObject *m_pCameraAnimatable; // 0x51C
     ANamedAnimation *m_pFlyThroughAnimation; // 0x520: the named animation
     TFLOAT m_fUnk524; // 0x524
     TINT m_iUnk528; // 0x528
     TUINT8 m_aUnk52C[0x530 - 0x52C];
     TVector4 m_vUnk530; // 0x530
     AConsoleVar m_oConsoleVar540; // 0x540
-    TFLOAT m_fUnk54C; // 0x54C
-    TINT m_aiUnk550[4]; // 0x550
+    TFLOAT m_fRegionBlend; // 0x54C
+    TINT m_aiVibrations[4]; // 0x550
 
     static ACameraController *ms_pSingleton __asm__("lbl_80195960");
 };

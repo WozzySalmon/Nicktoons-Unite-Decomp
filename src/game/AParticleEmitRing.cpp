@@ -34,7 +34,7 @@ void AParticleEmitRing::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     TFLOAT fSin, fCos;
     TMath::SinCos(fTwoPi * pRandom->GetFloat(), fSin, fCos);
 
-    TVector4 vDirection = a_pEmitter->m_pUnkC->m_vVelocity;
+    TVector4 vDirection = a_pEmitter->m_pData->m_vVelocity;
     TMatrix44 oMatrix;
     if (TMath::Abs(TVector4::DotProduct3(vDirection, TVector4::VEC_NEGY)) > 0.9f)
         oMatrix.LookAtDirection(vDirection, TVector4::VEC_POSZ);
@@ -47,7 +47,7 @@ void AParticleEmitRing::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     vX.Multiply(fSin);
     vX.Add(vY);
     vX.Multiply(m_fRadius);
-    TVector4 vPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition + vX;
+    TVector4 vPosition = a_pEmitter->m_pData->m_pSystem->m_vPosition + vX;
     *a_pPosition = vPosition;
 
     a_pDirection->x = pRandom->GetFloatMinMax(-1.0f, 1.0f);

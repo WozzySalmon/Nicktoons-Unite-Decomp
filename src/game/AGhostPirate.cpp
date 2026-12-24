@@ -60,7 +60,7 @@ AGhostPirate::AGhostPirate()
     m_pWeapon = new AWeaponGhostCutlass();
     m_pWeapon->SetOwner(pChar);
 
-    m_pWeapon->SetGhostly(m_iUnk430 != 3);
+    m_pWeapon->SetGhostly(m_iGhostState != 3);
     UpdateAttachments();
 
     AModelInstance *pModel = m_pWeapon->GetModel();

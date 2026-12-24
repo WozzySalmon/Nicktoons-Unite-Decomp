@@ -18,14 +18,14 @@ AProjectileDrip::AProjectileDrip()
     : AProjectile(3)
 {
     m_iUnk40 = 0;
-    m_pUnk44 = TNULL;
+    m_pParticle = TNULL;
 }
 
 AProjectileDrip::~AProjectileDrip() {}
 
 void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk44 == TNULL) {
+    if (m_pParticle == TNULL) {
         Finish();
         return;
     }
@@ -40,7 +40,7 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
     TVector4 vDirection = m_vUnk20;
     AProjectile::Update(a_fDeltaTime);
 
-    m_pUnk44->m_vUnk10 = m_vUnk10;
+    m_pParticle->m_vUnk10 = m_vUnk10;
     vDirection.Normalise();
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
 
@@ -57,7 +57,7 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
                 TVector4 vNormal = GetHitNormal(&rHit);
                 if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
-                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
+                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pParticle->m_fUnk5C * 2.0f);
                     break;
                 }
             }
@@ -81,7 +81,7 @@ void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLO
     m_fUnk48 = a_fUnk1;
     m_fUnk4C = a_fUnk2;
     m_iUnk50 = a_iUnk2;
-    m_pUnk44 = a_pUnk;
+    m_pParticle = a_pUnk;
     a_pUnk->m_vUnk10 = m_vUnk10;
 }
 
@@ -90,9 +90,9 @@ void AProjectileDrip::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    if (m_pUnk44) {
-        m_pUnk44->Reset();
-        m_pUnk44 = TNULL;
+    if (m_pParticle) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
         m_iUnk40 = 0;
     }
     AProjectile::Finish();

@@ -35,7 +35,7 @@ struct AAITask {
 
 // The manager object AAISchedule keeps at 0x18, built by fn_7F1C2810 (0x14
 // bytes: it has a vtable pointer at 0x10). Its task override is the pair at
-// m_iUnk0 in m_ppTasks, and m_fUnkC is the current task's time.
+// m_iUnk0 in m_ppTasks, and m_fTaskTime is the current task's time.
 struct AAIScheduleManager {
     AAIScheduleManager();
     // Slot 0 of its vtable (lbl_80098388): adds to the current task's time.
@@ -44,7 +44,7 @@ struct AAIScheduleManager {
     TINT m_iUnk0;                  // 0x0
     const AAITask **m_ppTasks; // 0x4: points to the task table
     TINT m_iUnk8;                  // 0x8
-    TFLOAT m_fUnkC;                // 0xC
+    TFLOAT m_fTaskTime;                // 0xC
 
     // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0
     // (defined in game/AAISchedule.h: its 0.0f isn't in this class's unit).
@@ -71,7 +71,7 @@ struct AAIScheduleManager {
 
 inline TFLOAT AAIScheduleManager::GetTaskTime() const
 {
-    return m_fUnkC;
+    return m_fTaskTime;
 }
 
 inline TINT AAIScheduleManager::GetCurrentTask() const

@@ -24,13 +24,13 @@ public:
     void UpdateLives();
 
     TINT m_iFont;               // 0xB4: the font
-    AGUIFadingText *m_pUnkB8;      // 0xB8
-    AGUIFadingPicture *m_pUnkBC;      // 0xBC
-    T2GUIRectangle *m_pUnkC0;      // 0xC0
+    AGUIFadingText *m_pNumber;      // 0xB8
+    AGUIFadingPicture *m_pPicture;      // 0xBC
+    T2GUIRectangle *m_pNumberHolder;      // 0xC0
     TWCHAR m_awszNumber[0x40 / sizeof(TWCHAR)]; // 0xC4: the number
     TFLOAT m_fUnk104;            // 0x104
-    TINT m_iUnk108;              // 0x108
-    TUINT32 m_uiUnk10C;          // 0x10C
+    TINT m_iShownLives;              // 0x108
+    TUINT32 m_uiNumberColour;          // 0x10C
     TINT m_iUnk110;              // 0x110
     TFLOAT m_fUnk114;            // 0x114
 };

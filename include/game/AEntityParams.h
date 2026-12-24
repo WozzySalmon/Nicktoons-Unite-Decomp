@@ -45,14 +45,14 @@ public:
 
     // Inline tests (ANTEntityManager's level loader builds each TBOOL with
     // a branch before testing it).
-    TBOOL HasProperties() const { return m_iUnk4 > 0; }
+    TBOOL HasProperties() const { return m_iCount > 0; }
     TBOOL HasMatrix() const { return m_pMatrix != TNULL; }
     TBOOL HasVector() const { return m_pVector != TNULL; }
 
     // The type-8 entries returned by GetList are property lists with a
     // class name at 0, a matrix at 0xC and a vector at 0x10.
     const char *m_szClassName; // 0x0
-    TINT m_iUnk4;              // 0x4
+    TINT m_iCount;              // 0x4
     void *m_pUnk8;             // 0x8
     TMatrix44 *m_pMatrix;      // 0xC
     TVector4 *m_pVector;       // 0x10

@@ -62,7 +62,7 @@ APlanktonSchedule::APlanktonSchedule() {}
 
 TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0xB2:
     case 0xB3:
@@ -106,7 +106,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         break;
     case 0x26: {
-        TFLOAT fLimit = m_pManager->m_fUnkC;
+        TFLOAT fLimit = m_pManager->m_fTaskTime;
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pOwner;
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
         if (fLimit <= rBoss.GetMinionTime())
@@ -117,7 +117,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 0xB8: {
-        TFLOAT fLimit = m_pManager->m_fUnkC;
+        TFLOAT fLimit = m_pManager->m_fTaskTime;
         if (fLimit <= ((ANTCharEntity *)m_pOwner)->GetChargeTime())
             return;
         OnTaskFinished(0xB8, 0);

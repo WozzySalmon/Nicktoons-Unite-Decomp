@@ -238,7 +238,7 @@ void AEnemyManager::CreateEnemies(TINT a_iKey, TINT a_iCount)
             pNode->m_pUnk08 = pEnemy;
             pNode->m_pUnk08->Reset(0);
             pNode->m_pUnk08->SetInHash(0);
-            pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
+            pNode->m_pUnk08->m_oEnemyFlags2.Set(7, TTRUE);
             ANTEntityManager::ms_pSingleton->RemoveEntity(pNode->m_pUnk08);
             m_aoWaiting[a_iKey].PushBack(pNode);
         }
@@ -263,7 +263,7 @@ ASpawnedEnemyView *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVe
         T2DList<AEnemyManagerNode>::Iterator it = m_aoOut[a_iType].Begin(), itEnd = m_aoOut[a_iType].End();
         for (; it != itEnd; ++it) {
             AEnemyManagerNode *pNode = it;
-            if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pTrigger != TNULL) {
+            if (pNode->m_pUnk08->m_oEnemyFlags2.IsSet(6) && pNode->m_pUnk08->m_pTrigger != TNULL) {
                 pNode->m_pUnk08->m_pTrigger->RemoveEnemy(pNode->m_pUnk08);
                 pNode->Remove();
                 pEnemy = pNode->m_pUnk08;

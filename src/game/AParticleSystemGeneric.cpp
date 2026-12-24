@@ -117,10 +117,10 @@ void AParticleSystemGeneric::Init(AParticleSystemCreateData *a_pData)
     m_oEmitterData.Reset();
     TINT iLimit = lbl_80195DFC; // the particles each emitter may use
     AParticleEmitter *pEmitter = m_pEmitter;
-    pEmitter->m_pUnkC = &m_oEmitterData;
-    pEmitter->m_pUnkC->m_iLimit = iLimit / pEmitter->GetEmitterType();
-    m_pEmitter->m_pUnkC->m_pUnk4 = &m_pType->m_oEmitterType;
-    m_pEmitter->m_pUnkC->m_pSystem = this;
+    pEmitter->m_pData = &m_oEmitterData;
+    pEmitter->m_pData->m_iLimit = iLimit / pEmitter->GetEmitterType();
+    m_pEmitter->m_pData->m_pType = &m_pType->m_oEmitterType;
+    m_pEmitter->m_pData->m_pSystem = this;
     m_pEmitter->InitEmission();
 
     m_bUnk178 = m_pType->m_iNumToPool > 0;
@@ -165,7 +165,7 @@ void AParticleSystemGeneric::Update(TFLOAT a_fDeltaTime)
         }
         m_bFinished = TTRUE;
         if (m_bFollowDirection == TTRUE)
-            m_pEmitter->m_pUnkC->m_vVelocity = m_vDirection;
+            m_pEmitter->m_pData->m_vVelocity = m_vDirection;
         m_pEmitter->Update(a_fDeltaTime);
         if (!m_pEmitter->IsFinished())
             m_bFinished = TFALSE;
@@ -220,15 +220,15 @@ TBOOL AParticleSystemGeneric::AttachToBone(AModelInstance *a_pModel, TINT a_iBon
 
 void AParticleSystemGeneric::StopEmitting(TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_pEmitter->m_pUnkC->m_iStopEmitting = a_iUnk1;
+    m_pEmitter->m_pData->m_iStopEmitting = a_iUnk1;
     if (a_iUnk1 == 0) {
         m_iUnk190 = a_iUnk2;
         if (a_iUnk2 == 1)
-            m_pEmitter->m_pUnkC->m_iEndTrail = a_iUnk2;
+            m_pEmitter->m_pData->m_iEndTrail = a_iUnk2;
     }
 }
 
 void AParticleSystemGeneric::Kill()
 {
-    m_pEmitter->m_pUnkC->m_iKilled = 1;
+    m_pEmitter->m_pData->m_iKilled = 1;
 }

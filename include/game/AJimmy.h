@@ -96,13 +96,13 @@ public:
     TINT m_iHeadBone;                    // 0x544: bone "c_head"
     // Jimmy's weapons (the destructor deletes them).
     AWeaponAirBlaster *m_pAirBlaster;      // 0x548
-    AWeaponFlareGun *m_pUnk54C;        // 0x54C
-    AWeaponShrinkGun *m_pUnk550;       // 0x550
-    AWeaponQuarterBackGear *m_pUnk554; // 0x554
-    TINT m_iUnk558;                    // 0x558
+    AWeaponFlareGun *m_pFlareGun;        // 0x54C
+    AWeaponShrinkGun *m_pShrinkGun;       // 0x550
+    AWeaponQuarterBackGear *m_pQuarterBackGear; // 0x554
+    TINT m_iNextWeapon;                    // 0x558
     TFLOAT m_fUnk55C;                  // 0x55C
     TINT m_iUnk560;                    // 0x560
-    TFLOAT m_fUnk564;                  // 0x564
+    TFLOAT m_fShrinkGunTime;                  // 0x564
     TUINT8 m_aUnk568[0x570 - 0x568];   // 0x568..0x56F
 };
 

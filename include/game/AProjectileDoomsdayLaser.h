@@ -36,19 +36,19 @@ public:
     ACollisionObject *CheckHit(TINT a_iUnk);
     void CreateAnimations();
 
-    TRef<AModelInstance> m_pUnk40; // 0x40
-    AAnimatableObject *m_pUnk44;   // 0x44
-    ANamedAnimation *m_pUnk48;        // 0x48
-    AParticleEmitter *m_pUnk4C;     // 0x4C
-    TFLOAT m_fUnk50;               // 0x50
+    TRef<AModelInstance> m_pModel; // 0x40
+    AAnimatableObject *m_pMissile;   // 0x44
+    ANamedAnimation *m_pMissileAnimation;        // 0x48
+    AParticleEmitter *m_pTrail;     // 0x4C
+    TFLOAT m_fSpiralAngle;               // 0x50
     TFLOAT m_fUnk54;               // 0x54
     TFLOAT m_fUnk58;               // 0x58
     TUINT8 m_aUnk5C[4];            // 0x5C
-    TMatrix44 m_mUnk60;            // 0x60
-    TFLOAT m_fUnkA0;               // 0xA0
+    TMatrix44 m_mStart;            // 0x60
+    TFLOAT m_fSpiralDistance;               // 0xA0
     ANTCharEntity *m_pUnkA4;       // 0xA4
     TINT m_iUnkA8;                 // 0xA8
-    TFLOAT m_fUnkAC;               // 0xAC
+    TFLOAT m_fTime;               // 0xAC
     TVector4 m_vUnkB0;             // 0xB0
     TINT m_iUnkC0;                 // 0xC0
     TINT m_iUnkC4;                 // 0xC4

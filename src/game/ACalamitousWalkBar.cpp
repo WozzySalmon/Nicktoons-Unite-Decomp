@@ -28,9 +28,9 @@
 ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
     : AWalkBarHudElement(a_pUnk)
 {
-    m_iUnkD0 = 1;
+    m_iWheelState = 1;
     m_iUnkD4 = 1;
-    m_iUnkD8 = -1;
+    m_iShownCharacter = -1;
 
     // The record is passed on before its members are set, so OnAttach makes
     // nothing: the loops below make the four pictures and texts.
@@ -157,21 +157,21 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
     TFLOAT fMinSpeed = 1.5f;
     TFLOAT fSpeedUpTime = 1.0f;
     TFLOAT fSlowDownTime = 2.5f;
-    if (m_iUnkD0 != m_iUnkD4) {
+    if (m_iWheelState != m_iUnkD4) {
         // The empty case 1 gives the original's compare order.
-        switch (m_iUnkD0) {
+        switch (m_iWheelState) {
         case 1:
             break;
         case 2:
-            m_fUnkC4 = (TFLOAT)m_iUnkD8;
-            m_fUnkC8 = 0.0f;
+            m_fWheelPosition = (TFLOAT)m_iShownCharacter;
+            m_fWheelSpeed = 0.0f;
             m_fUnkCC = 0.0f;
             break;
         case 3:
             m_fUnkCC = 0.0f;
             break;
         }
-        m_iUnkD4 = m_iUnkD0;
+        m_iUnkD4 = m_iWheelState;
     }
 
     // Calamitous's current character (m_pUnk88 is his ANTCharEntity part):
@@ -195,48 +195,48 @@ void ACalamitousWalkBar::Update(TFLOAT a_fDeltaTime)
         break;
     }
 
-    switch (m_iUnkD0) {
+    switch (m_iWheelState) {
     case 1:
-        m_iUnkD8 = iCharacter;
+        m_iShownCharacter = iCharacter;
         break;
     case 2:
-        m_fUnkC8 += a_fDeltaTime * fSpeed / fSpeedUpTime;
-        if (m_fUnkC8 > fSpeed)
-            m_fUnkC8 = fSpeed;
+        m_fWheelSpeed += a_fDeltaTime * fSpeed / fSpeedUpTime;
+        if (m_fWheelSpeed > fSpeed)
+            m_fWheelSpeed = fSpeed;
         UpdateFrame(a_fDeltaTime);
         break;
     case 3:
-        m_fUnkC8 -= a_fDeltaTime * fSpeed / fSlowDownTime;
-        if (m_fUnkC8 < fMinSpeed)
-            m_fUnkC8 = fMinSpeed;
+        m_fWheelSpeed -= a_fDeltaTime * fSpeed / fSlowDownTime;
+        if (m_fWheelSpeed < fMinSpeed)
+            m_fWheelSpeed = fMinSpeed;
         UpdateFrame(a_fDeltaTime);
-        if (m_fUnkC8 == fMinSpeed && m_iUnkD8 == iCharacter)
-            m_iUnkD0 = 1;
+        if (m_fWheelSpeed == fMinSpeed && m_iShownCharacter == iCharacter)
+            m_iWheelState = 1;
         break;
     }
-    SetFrame(m_iUnkD8);
+    SetFrame(m_iShownCharacter);
     AWalkBarHudElement::Update(a_fDeltaTime);
 }
 
 void ACalamitousWalkBar::Unk7F01A118()
 {
-    if (m_iUnkD0 == 1)
-        m_iUnkD0 = 2;
+    if (m_iWheelState == 1)
+        m_iWheelState = 2;
 }
 
 void ACalamitousWalkBar::Unk7F01A130()
 {
-    if (m_iUnkD0 == 2)
-        m_iUnkD0 = 3;
+    if (m_iWheelState == 2)
+        m_iWheelState = 3;
 }
 
 void ACalamitousWalkBar::UpdateFrame(TFLOAT a_fDeltaTime)
 {
-    m_fUnkC4 += m_fUnkC8 * a_fDeltaTime;
-    if (m_fUnkC4 >= 4.0f) {
+    m_fWheelPosition += m_fWheelSpeed * a_fDeltaTime;
+    if (m_fWheelPosition >= 4.0f) {
         do {
-            m_fUnkC4 -= 4.0f;
-        } while (m_fUnkC4 >= 4.0f);
+            m_fWheelPosition -= 4.0f;
+        } while (m_fWheelPosition >= 4.0f);
     }
-    m_iUnkD8 = (TINT)m_fUnkC4;
+    m_iShownCharacter = (TINT)m_fWheelPosition;
 }

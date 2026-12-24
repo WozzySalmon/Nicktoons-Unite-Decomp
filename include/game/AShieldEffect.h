@@ -26,7 +26,7 @@ public:
     TFLOAT GetOpacity();
 
     TRef<AModelInstance> m_refModel0;  // 0x0
-    TFLOAT m_fUnk4;                    // 0x4
+    TFLOAT m_fEffectTime;                    // 0x4
     TINT m_iRunning;                      // 0x8: read by AShield's FindFreeEffect
     TINT m_iUnkC;                      // 0xC: -1 in the base, 0x41 in the impact effect
     TRef<AModelInstance> m_refModel10; // 0x10

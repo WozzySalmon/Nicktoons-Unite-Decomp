@@ -246,7 +246,7 @@ public:
     TUINT8 m_aUnk348[0x350 - 0x348]; // 0x348..0x34F
     TVector4 m_vUnk350;              // 0x350
     TVector4 m_vUnk360;              // 0x360
-    TVector4 m_vUnk370;              // 0x370
+    TVector4 m_vCollisionCentre;              // 0x370
     TINT m_iUnk380;                  // 0x380
     TFLOAT m_fUnk384;                // 0x384
     TINT m_iUnk388;                  // 0x388
@@ -272,7 +272,7 @@ public:
     TFLOAT m_fQueuedVoiceTime;                // 0x3D8
     TINT m_iUnk3DC;                  // 0x3DC
     TFLOAT m_fUnk3E0;                // 0x3E0
-    TINT m_iUnk3E4;                  // 0x3E4
+    TINT m_iVibration;                  // 0x3E4
     TFLOAT m_fUnk3E8;                // 0x3E8
     TINT m_iUnk3EC;                  // 0x3EC
     TVector4 m_vTurnDirection;              // 0x3F0: the direction slot 190 turns to (w -1: none)
@@ -296,7 +296,7 @@ public:
     APlayerMarkerHudElement *m_pPlayerMarker;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
     TUnk7F0124B0 m_oMessage;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
-    void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
+    void *m_pChains;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
     TINT m_iUnk4E4;                  // 0x4E4
     TUINT8 m_aUnk4E8[0x4EC - 0x4E8]; // 0x4E8..0x4EB
     TINT m_iUnk4EC;                  // 0x4EC
@@ -310,8 +310,8 @@ public:
     TINT m_iUnk50C;                  // 0x50C
     T2DynamicVector<ATargetMarkers *> *m_pTargetMarkers; // 0x510: the five target-finding components
     TINT m_iActionHeld;                  // 0x514: the action button was held while possessing
-    TFLOAT m_fUnk518;                // 0x518
-    AFollowPositions *m_pUnk51C;         // 0x51C
+    TFLOAT m_fPossessionTime;                // 0x518
+    AFollowPositions *m_pFollowPositions;         // 0x51C
     TFLOAT m_fUnk520;                // 0x520
     TINT m_iUnk524;                  // 0x524
     TUINT32 m_uiFlags528;            // 0x528: set by AHardDeathZone
@@ -324,6 +324,6 @@ public:
 inline TINT APlayerEntity::GetUnk2E4() const { return m_iEnergy; }
 inline TBOOL APlayerEntity::IsEmpty() const { return m_iEnergy + m_iUnk2F4 <= 0; }
 inline TBOOL APlayerEntity::HasUnk2F4() const { return m_iUnk2F4 != 0; }
-inline TBOOL APlayerEntity::HasUnk4E0() const { return m_pUnk4E0 != TNULL; }
+inline TBOOL APlayerEntity::HasUnk4E0() const { return m_pChains != TNULL; }
 
 #endif

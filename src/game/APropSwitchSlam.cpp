@@ -30,7 +30,7 @@ APropSwitchSlam::~APropSwitchSlam()
     if (m_pAnimD0 && m_pSlamAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pSlamAnimation);
         }
         if (m_pSlamAnimation)
@@ -40,7 +40,7 @@ APropSwitchSlam::~APropSwitchSlam()
 
 void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if (m_iUnk170 != 0)
+    if (m_iSwitched != 0)
         return;
     switch (a_iKey) {
     case 0x28:
@@ -50,14 +50,14 @@ void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
         if (m_pSlamAnimation)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
-        m_iUnk170 = 1;
+        m_iSwitched = 1;
         break;
     }
 }
 
 void APropSwitchSlam::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pSlamAnimation = new ANamedAnimation(&lbl_80197624);
 

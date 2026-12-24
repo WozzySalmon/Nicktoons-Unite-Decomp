@@ -51,14 +51,14 @@ extern TPString8 lbl_80196E68 __asm__("lbl_80196E68");
 APropSeesaw::APropSeesaw()
     : AWorldPropAnimated()
 {
-    m_fUnk170 = 0.0f;
-    m_fUnk174 = 0.0f;
+    m_fTurnSpeed = 0.0f;
+    m_fSeesawPosition = 0.0f;
     m_fUnk17C = 0.0f;
     m_fUnk180 = 0.0f;
-    m_pUnk184 = TNULL;
-    m_pUnk188 = TNULL;
-    m_pUnk18C = TNULL;
-    m_pUnk190 = TNULL;
+    m_pSeesawAnimation = TNULL;
+    m_pBarrier = TNULL;
+    m_pNodeA = TNULL;
+    m_pNodeB = TNULL;
     m_oList19C.m_pNext = (T2GenericSList::Node *)&m_oList19C;
     m_oList1A0.m_pNext = (T2GenericSList::Node *)&m_oList1A0;
     for (TINT i = 0; i < 8; i++) {
@@ -81,8 +81,8 @@ APropSeesaw::~APropSeesaw()
         TFree(rList1A0.PopFront());
     RemoveNetworkNodes();
     if (m_pAnimD0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk184);
-        delete m_pUnk184;
+        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pSeesawAnimation);
+        delete m_pSeesawAnimation;
     }
     m_oList1A0.List()->Clear();
     m_oList19C.List()->Clear();
@@ -90,13 +90,13 @@ APropSeesaw::~APropSeesaw()
 
 void APropSeesaw::RemoveNetworkNodes()
 {
-    if (m_pUnk18C) {
-        AAINetwork::GetSingleton()->DeleteNode(m_pUnk18C);
-        m_pUnk18C = TNULL;
+    if (m_pNodeA) {
+        AAINetwork::GetSingleton()->DeleteNode(m_pNodeA);
+        m_pNodeA = TNULL;
     }
-    if (m_pUnk190) {
-        AAINetwork::GetSingleton()->DeleteNode(m_pUnk190);
-        m_pUnk190 = TNULL;
+    if (m_pNodeB) {
+        AAINetwork::GetSingleton()->DeleteNode(m_pNodeB);
+        m_pNodeB = TNULL;
     }
 }
 
@@ -106,7 +106,7 @@ void APropSeesaw::SetMatrix(const TMatrix44 &a_rcTransform)
 
     TVector4 oPos = GetTranslation() + TVector4::VEC_NEGY * 0.67f;
     m_pCollision->m_vCentre = oPos;
-    m_pUnk188->SetPosition(m_vTranslation);
+    m_pBarrier->SetPosition(m_vTranslation);
 }
 
 void APropSeesaw::SetPosition(const TVector4 &a_rcPosition)
@@ -115,7 +115,7 @@ void APropSeesaw::SetPosition(const TVector4 &a_rcPosition)
 
     TVector4 oPos = a_rcPosition + TVector4::VEC_NEGY * 0.67f;
     m_pCollision->m_vCentre = oPos;
-    m_pUnk188->SetPosition(m_vTranslation);
+    m_pBarrier->SetPosition(m_vTranslation);
 }
 
 void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
@@ -127,19 +127,19 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         oModel->SetMatrix(GetTransform());
     }
 
-    if (m_iUnk194 >= 0) {
+    if (m_iNodeABone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk194, oMatrix);
-        m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
+        m_pNodeA->m_vPosition = oMatrix.GetTranslation();
     } else {
-        m_pUnk18C->m_vPosition = m_vTranslation;
+        m_pNodeA->m_vPosition = m_vTranslation;
     }
-    if (m_iUnk198 >= 0) {
+    if (m_iNodeBBone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk198, oMatrix);
-        m_pUnk190->m_vPosition = oMatrix.GetTranslation();
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
+        m_pNodeB->m_vPosition = oMatrix.GetTranslation();
     } else {
-        m_pUnk190->m_vPosition = m_vTranslation;
+        m_pNodeB->m_vPosition = m_vTranslation;
     }
 
     // The push of everything standing on the seesaw.
@@ -163,22 +163,22 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         }
     }
 
-    m_fUnk170 = fTotal * a_fDeltaTime + m_fUnk170;
-    m_fUnk174 -= m_fUnk170 * a_fDeltaTime;
-    if (m_fUnk174 < 0.0f) {
-        m_fUnk174 = 0.0f;
-        m_fUnk170 = 0.0f;
-    } else if (m_fUnk174 > 1.0f) {
-        m_fUnk174 = 1.0f;
-        m_fUnk170 = 0.0f;
+    m_fTurnSpeed = fTotal * a_fDeltaTime + m_fTurnSpeed;
+    m_fSeesawPosition -= m_fTurnSpeed * a_fDeltaTime;
+    if (m_fSeesawPosition < 0.0f) {
+        m_fSeesawPosition = 0.0f;
+        m_fTurnSpeed = 0.0f;
+    } else if (m_fSeesawPosition > 1.0f) {
+        m_fSeesawPosition = 1.0f;
+        m_fTurnSpeed = 0.0f;
     }
 
     // Pushes the ones on the side going down.
     while (!m_oList1A0.List()->IsEmpty()) {
         pNode = (SNode *)m_oList1A0.List()->PopBack();
-        if ((pNode->m_fUnk8 < 0.0f && m_fUnk170 >= 0.0f) ||
-            (pNode->m_fUnk8 >= 0.0f && m_fUnk170 < 0.0f)) {
-            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fUnk170 * pNode->m_fUnk8));
+        if ((pNode->m_fUnk8 < 0.0f && m_fTurnSpeed >= 0.0f) ||
+            (pNode->m_fUnk8 >= 0.0f && m_fTurnSpeed < 0.0f)) {
+            TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fTurnSpeed * pNode->m_fUnk8));
             TVector4 oVec;
             AMotorComponentView *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
@@ -196,9 +196,9 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         m_oList19C.List()->PushBack(pNode);
     }
 
-    AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnim)
-        pAnim->SetTime(m_fUnk174 * m_fUnk178);
+        pAnim->SetTime(m_fSeesawPosition * m_fUnk178);
 }
 
 void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -218,10 +218,10 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         // Same side (or still): the seesaw is set moving; the other
         // side: the push is added.
-        if ((oVec.x >= 0.0f && m_fUnk170 >= 0.0f) || (oVec.x <= 0.0f && m_fUnk170 <= 0.0f))
-            m_fUnk170 = oVec.x * -0.25f;
+        if ((oVec.x >= 0.0f && m_fTurnSpeed >= 0.0f) || (oVec.x <= 0.0f && m_fTurnSpeed <= 0.0f))
+            m_fTurnSpeed = oVec.x * -0.25f;
         else
-            m_fUnk170 = oVec.x * 0.25f + m_fUnk170;
+            m_fTurnSpeed = oVec.x * 0.25f + m_fTurnSpeed;
     } else {
         T2SList<SNode>::Iterator it(m_oList1A0.List()->Begin());
         T2SList<SNode>::Iterator itEnd(m_oList1A0.List()->End());
@@ -275,75 +275,75 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     ResetComponents();
     SetHalfSize(s_vecSeesawUnk8012B160);
 
-    m_pUnk188 = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AAvoidanceBarrier::ms_oClass));
-    m_pUnk188->SetHalfSize(s_vecSeesawUnk8012B160 * 1.2f);
+    m_pBarrier = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AAvoidanceBarrier::ms_oClass));
+    m_pBarrier->SetHalfSize(s_vecSeesawUnk8012B160 * 1.2f);
 }
 
 void APropSeesaw::PostCreate()
 {
     AAINetwork *pNetwork = AAINetwork::GetSingleton();
-    m_pUnk18C = pNetwork->CreateNode();
-    m_pUnk190 = pNetwork->CreateNode();
-    m_pUnk18C->m_uiFlags |= 4;
-    m_pUnk190->m_uiFlags |= 4;
+    m_pNodeA = pNetwork->CreateNode();
+    m_pNodeB = pNetwork->CreateNode();
+    m_pNodeA->m_uiFlags |= 4;
+    m_pNodeB->m_uiFlags |= 4;
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iUnk194 = oModel->FindBone(TString8("nodea", TNULL));
+        m_iNodeABone = oModel->FindBone(TString8("nodea", TNULL));
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_iUnk198 = oModel->FindBone(TString8("nodeb", TNULL));
+        m_iNodeBBone = oModel->FindBone(TString8("nodeb", TNULL));
     }
 
-    if (m_iUnk194 >= 0 && m_iUnk198 >= 0) {
+    if (m_iNodeABone >= 0 && m_iNodeBBone >= 0) {
         TMatrix44 oMatrix;
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk194, oMatrix);
-        m_pUnk18C->m_vPosition = oMatrix.GetTranslation();
-        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk198, oMatrix);
-        m_pUnk190->m_vPosition = oMatrix.GetTranslation();
-        AAINodeHash::GetSingleton()->Hash(m_pUnk18C);
-        AAINodeHash::GetSingleton()->Hash(m_pUnk190);
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeABone, oMatrix);
+        m_pNodeA->m_vPosition = oMatrix.GetTranslation();
+        m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iNodeBBone, oMatrix);
+        m_pNodeB->m_vPosition = oMatrix.GetTranslation();
+        AAINodeHash::GetSingleton()->Hash(m_pNodeA);
+        AAINodeHash::GetSingleton()->Hash(m_pNodeB);
 
         AAINode *aNodes[2];
-        aNodes[0] = m_pUnk18C;
-        aNodes[1] = m_pUnk190;
-        AAINode *pFound = pNetwork->GetClosestNode(m_pUnk18C->m_vPosition, 10.0f, aNodes, 2);
+        aNodes[0] = m_pNodeA;
+        aNodes[1] = m_pNodeB;
+        AAINode *pFound = pNetwork->GetClosestNode(m_pNodeA->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
-            AAILink *pLink = pNetwork->CreateLink(m_pUnk18C, pFound);
+            AAILink *pLink = pNetwork->CreateLink(m_pNodeA, pFound);
             pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
             pLink->m_uiFlags |= 8;
-            m_pUnk18C->m_uiSegmentID = pFound->m_uiSegmentID;
+            m_pNodeA->m_uiSegmentID = pFound->m_uiSegmentID;
         }
-        pFound = pNetwork->GetClosestNode(m_pUnk190->m_vPosition, 10.0f, aNodes, 2);
+        pFound = pNetwork->GetClosestNode(m_pNodeB->m_vPosition, 10.0f, aNodes, 2);
         if (pFound) {
-            AAILink *pLink = pNetwork->CreateLink(m_pUnk190, pFound);
+            AAILink *pLink = pNetwork->CreateLink(m_pNodeB, pFound);
             pLink->m_iMoveType = AAILink::MOVETYPE_Jump;
             pLink->m_uiFlags |= 8;
-            m_pUnk190->m_uiSegmentID = pFound->m_uiSegmentID;
+            m_pNodeB->m_uiSegmentID = pFound->m_uiSegmentID;
         }
-        m_pUnk190->m_uiFlags |= 0x10;
-        m_pUnk18C->m_uiFlags |= 0x10;
-        m_pUnk190->ClearFlag(0x8);
-        m_pUnk18C->ClearFlag(0x8);
+        m_pNodeB->m_uiFlags |= 0x10;
+        m_pNodeA->m_uiFlags |= 0x10;
+        m_pNodeB->ClearFlag(0x8);
+        m_pNodeA->ClearFlag(0x8);
     }
     AWorldPropAnimated::PostCreate();
 }
 
 void APropSeesaw::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk184 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
+    m_pSeesawAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oParams;
 
-    if (m_pUnk184->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
-        pSet->AddAnimation(m_pUnk184);
+    if (m_pSeesawAnimation->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
+        pSet->AddAnimation(m_pSeesawAnimation);
 }
 
 void APropSeesaw::GetEndNodes(AAINode **a_ppA, AAINode **a_ppB)
 {
-    *a_ppA = m_pUnk18C;
-    *a_ppB = m_pUnk190;
+    *a_ppA = m_pNodeA;
+    *a_ppB = m_pNodeB;
 }
 
 TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
@@ -359,7 +359,7 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
 
     TVector4 oOut;
     a_pMotor->GetVelocity(oOut);
-    TFLOAT fValue = m_fUnk170 * oVec.x;
+    TFLOAT fValue = m_fTurnSpeed * oVec.x;
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;
     if (fValue >= 0.0f) {
@@ -373,10 +373,10 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
         fDiff = fValue - oOut.y;
     }
     TFLOAT fFactor = 0.0f;
-    TFLOAT fUnk174 = m_fUnk174;
+    TFLOAT fUnk174 = m_fSeesawPosition;
     bool bPositive = (oVec.x >= 0.0f && fUnk174 > 0.0f) || (oVec.x < 0.0f && fUnk174 < 1.0f);
     if (bPositive && !bNegative) {
-        if (fabs(m_fUnk170) <= g_fUnk801984F0)
+        if (fabs(m_fTurnSpeed) <= g_fUnk801984F0)
             fFactor = g_fUnk80195C0C;
         else
             fFactor = g_fUnk80195C10;

@@ -41,11 +41,11 @@ public:
     ANTWorldEntity *FindSnapTo();
     TBOOL IsInsideBox(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_pC);
 
-    TVector4 m_vUnk170; // 0x170: zero in the parent's constructor
+    TVector4 m_vPropVelocity; // 0x170: zero in the parent's constructor
     TINT m_iUnk180;     // 0x180: APropBomb's helper searches only when it is set
     TFLOAT m_fObjectWeight;   // 0x184: "ObjectWeight"
-    TINT m_iUnk188;     // 0x188
-    TINT m_iUnk18C;     // 0x18C
+    TINT m_iDamageEnemies;     // 0x188
+    TINT m_iBreakOnThrow;     // 0x18C
     TFLOAT m_fUnk190;   // 0x190
     ANTWorldEntity *m_pThrower; // 0x194: the player that threw an APropBomb
     TINT m_iPickupState;     // 0x198: the bomb's pickup state
@@ -55,8 +55,8 @@ public:
     TINT m_iRespawnOnBreak;     // 0x1A8: "RespawnOnBreak"
     TUINT8 m_aUnk1AC[0x4]; // 0x1AC..0x1AF
     TMatrix44 m_oMat1B0; // 0x1B0: the identity matrix
-    TINT m_iUnk1F0;      // 0x1F0
-    TFLOAT m_fUnk1F4;    // 0x1F4
+    TINT m_iRespawnState;      // 0x1F0
+    TFLOAT m_fRespawnTime;    // 0x1F4
     TFLOAT m_fUnk1F8;    // 0x1F8
     TINT m_iCanBeThrown;      // 0x1FC: "CanBeThrown"
     TFLOAT m_fUnk200;    // 0x200
@@ -67,8 +67,8 @@ public:
     TUINT8 m_aUnk214[0xC]; // 0x214..0x21F
     TQuaternion m_qUnk220; // 0x220: the identity quaternion
     TQuaternion m_qUnk230; // 0x230: the identity quaternion
-    TFLOAT m_fUnk240;      // 0x240
-    TFLOAT m_fUnk244;      // 0x244
+    TFLOAT m_fPullRate;      // 0x240
+    TFLOAT m_fPullTime;      // 0x244
     TINT m_iUnk248;        // 0x248
     TUINT8 m_aUnk24C[0x4]; // 0x24C..0x24F
 };

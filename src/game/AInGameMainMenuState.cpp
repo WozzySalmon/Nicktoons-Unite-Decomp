@@ -41,7 +41,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     m_iBackgroundMade = 0;
     m_iFadingIn = 0;
     m_iUnk90 = 0;
-    m_pUnk98 = TNULL;
+    m_pMetalBackground = TNULL;
     m_pPulse = TNULL;
     m_fFadeDelay = 0.0f;
     m_fPulseAngle = 0.0f;
@@ -52,7 +52,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_oCommand)
     : m_pPlasma(TNULL), m_pMenu(TNULL), m_iCloseRequested(0), m_iUnk68(0), m_iQuitRequested(0), m_pDevice(TNULL),
       m_iKind(a_iKind), m_oCommand(a_oCommand), m_iBackgroundMade(0), m_iFadingIn(0), m_fFadeDelay(0.0f),
-      m_pUnk98(TNULL), m_pPulse(TNULL), m_fPulseAngle(0.0f)
+      m_pMetalBackground(TNULL), m_pPulse(TNULL), m_fPulseAngle(0.0f)
 {
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
@@ -113,10 +113,10 @@ void AInGameMainMenuState::OnRemoval()
         delete m_pPlasma;
         m_pPlasma = TNULL;
     }
-    if (m_pUnk98) {
-        m_pUnk98->RemoveFromParent();
-        delete m_pUnk98;
-        m_pUnk98 = TNULL;
+    if (m_pMetalBackground) {
+        m_pMetalBackground->RemoveFromParent();
+        delete m_pMetalBackground;
+        m_pMetalBackground = TNULL;
     }
     if (m_pPulse) {
         m_pPulse->RemoveFromParent();
@@ -297,19 +297,19 @@ void AInGameMainMenuState::CreateBackground()
 
 void AInGameMainMenuState::CreateQuitPictures()
 {
-    m_pUnk98 = new T2GUIPolygon();
-    m_pUnk98->CreateMetalBackground();
-    lbl_80196140->m_pRootElement->AddChildHead(m_pUnk98);
+    m_pMetalBackground = new T2GUIPolygon();
+    m_pMetalBackground->CreateMetalBackground();
+    lbl_80196140->m_pRootElement->AddChildHead(m_pMetalBackground);
     m_pPulse = new T2GUIPolygon();
     m_pPulse->CreateMetalOverlay(&m_fPulseAngle);
-    lbl_80196140->m_pRootElement->InsertChildAfter(m_pPulse, m_pUnk98);
-    m_pUnk98->m_uiFlags |= 1;
+    lbl_80196140->m_pRootElement->InsertChildAfter(m_pPulse, m_pMetalBackground);
+    m_pMetalBackground->m_uiFlags |= 1;
     m_pPulse->m_uiFlags |= 1;
 }
 
 void AInGameMainMenuState::HideQuitPictures()
 {
-    m_pUnk98->m_uiFlags &= ~1;
+    m_pMetalBackground->m_uiFlags &= ~1;
     m_pPulse->m_uiFlags &= ~1;
 }
 

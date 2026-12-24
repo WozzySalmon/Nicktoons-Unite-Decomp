@@ -34,9 +34,9 @@ public:
     TINT m_iUnk120;                // 0x120
     T2GUIRectangle *m_pBackdrop;       // 0x124: the backdrop picture
     TINT m_iUnk128;                // 0x128
-    AGUIMessagePrompt *m_pUnk12C;       // 0x12C
+    AGUIMessagePrompt *m_pPrompt;       // 0x12C
     TFLOAT m_fUnk130;              // 0x130
-    TINT m_iUnk134;                // 0x134
+    TINT m_iPromptShown;                // 0x134
 };
 
 // The start-up screen with a picture (vtable lbl_80099430).
@@ -48,9 +48,9 @@ public:
     // Shows a message and a hint in the text box.
     void ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint);
 
-    AGUIFramedText *m_pUnk138;       // 0x138
-    AGUIFrame *m_pUnk13C;       // 0x13C
-    T2GUIRectangle *m_pUnk140;       // 0x140
+    AGUIFramedText *m_pHintText;       // 0x138
+    AGUIFrame *m_pFrame;       // 0x13C
+    T2GUIRectangle *m_pHolder;       // 0x140
 };
 
 // The other start-up screen (vtable lbl_800994C0, 0x13C bytes): a
@@ -63,7 +63,7 @@ public:
     // Shows a message and a character's picture (none for 0).
     void ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharacter);
 
-    T2GUIRectangle *m_pUnk138; // 0x138
+    T2GUIRectangle *m_pHolder; // 0x138
 };
 
 #endif

@@ -148,16 +148,16 @@ void ALoadingScreenViewport::BeginSKU()
 void ALoadingScreenViewport::EndSKU()
 {
     if (lbl_801958C0 != 0) {
-        m_iUnk530 = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
+        m_iFrameBuffer = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
         lbl_80197354 = Unk8003CBD0((void *)ResetTextureRegions);
         Unk8003A720();
         Unk8003E050(1);
         for (TINT i = 0; i < 2; i++) {
             Unk8003AF68((TUINT16)i * 0xF0, 0, 0xF0, m_iHeight * 0.5f);
             Unk8003B018(0xF0, m_iHeight * 0.5f, 6, 0);
-            Unk8003B8C4(m_iUnk530, 0);
+            Unk8003B8C4(m_iFrameBuffer, 0);
             Unk8003A6FC();
-            Unk8003C1F4(lbl_80125740[i], m_iUnk530, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
+            Unk8003C1F4(lbl_80125740[i], m_iFrameBuffer, 0xF0, m_iHeight * 0.5f, 6, 0, 0, 0);
             Unk8003C488(lbl_80125740[i], 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
             Unk8003CBF8(lbl_80125740[i], lbl_801257E0 + i * 0x10);
         }
@@ -307,10 +307,10 @@ void ALoadingScreenViewport::CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMo
     }
     Unk8003AF68(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex]);
     Unk8003B018(iWidth, iHeight, iFormat, iFlag);
-    Unk8003B8C4(m_iUnk530, 0);
+    Unk8003B8C4(m_iFrameBuffer, 0);
     Unk8003A6FC();
     TUINT8 *pObject = &m_aObjects[a_iObject][0];
-    Unk8003C1F4(pObject, m_iUnk530, iWidth, iHeight, iFormat, 0, 0, 0);
+    Unk8003C1F4(pObject, m_iFrameBuffer, iWidth, iHeight, iFormat, 0, 0, 0);
     Unk8003C488(pObject, 1, 1, 0, 0, 0, 0.0f, 0.0f, 0.0f);
     Unk8003C788(pObject, 0);
 }

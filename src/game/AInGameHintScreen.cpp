@@ -11,50 +11,50 @@ extern TCHAR lbl_800A5004[];
 AInGameHintScreen::AInGameHintScreen(AInGameMainMenuState *a_pState)
     : AInGameMessageScreen(a_pState)
 {
-    m_pUnk138 = TNULL;
-    m_pUnk13C = TNULL;
-    m_pUnk140 = TNULL;
+    m_pHintText = TNULL;
+    m_pFrame = TNULL;
+    m_pHolder = TNULL;
     m_iUnk120 = 0;
     AGUIFramedText *pBack = new AGUIFramedText();
-    m_pUnk138 = pBack;
+    m_pHintText = pBack;
     pBack->m_iUnk30 = pBack->m_iUnk2C = 4;
-    m_pUnk12C->AddChildTail(m_pUnk138);
-    m_pUnk13C = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
-    m_pUnk13C->m_fUnkA8 = 0.1f;
-    m_pUnk140 = new T2GUIRectangle();
-    m_pUnk140->m_uiFlags |= 1;
-    m_pUnk140->m_iUnk3C = 0;
-    m_pUnk140->SetAttachment(1, 7);
-    m_pUnk140->AddChildTail(m_pUnk138);
-    m_pUnk12C->AddChildTail(m_pUnk140);
+    m_pPrompt->AddChildTail(m_pHintText);
+    m_pFrame = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
+    m_pFrame->m_fBorderScale = 0.1f;
+    m_pHolder = new T2GUIRectangle();
+    m_pHolder->m_uiFlags |= 1;
+    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->SetAttachment(1, 7);
+    m_pHolder->AddChildTail(m_pHintText);
+    m_pPrompt->AddChildTail(m_pHolder);
 }
 
 AInGameHintScreen::~AInGameHintScreen()
 {
     OnDeactivate();
-    m_pUnk138->RemoveFromParent();
-    m_pUnk140->RemoveFromParent();
-    m_pUnk13C->RemoveFromParent();
-    delete m_pUnk138;
-    m_pUnk138 = TNULL;
-    delete m_pUnk140;
-    m_pUnk140 = TNULL;
-    delete m_pUnk13C;
-    m_pUnk13C = TNULL;
+    m_pHintText->RemoveFromParent();
+    m_pHolder->RemoveFromParent();
+    m_pFrame->RemoveFromParent();
+    delete m_pHintText;
+    m_pHintText = TNULL;
+    delete m_pHolder;
+    m_pHolder = TNULL;
+    delete m_pFrame;
+    m_pFrame = TNULL;
 }
 
 void AInGameHintScreen::ShowMessageWithHint(const TWCHAR *a_wszText, const TWCHAR *a_wszHint)
 {
-    if (m_pUnk138 && m_pUnk13C && m_pUnk140 && a_wszHint) {
+    if (m_pHintText && m_pFrame && m_pHolder && a_wszHint) {
         AMenuFont *pFont = AMenuFont::ms_pUnk801956CC;
-        m_pUnk138->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
+        m_pHintText->SetText(pFont, pFont->GetWidth(a_wszHint, 1.0f), a_wszHint, 0.0f, 1.0f, 1.25f);
         TFLOAT fWidth, fHeight;
-        m_pUnk138->GetDimensions(fWidth, fHeight);
-        m_pUnk138->AddChildTail(m_pUnk13C);
-        m_pUnk138->m_iSelected = 1;
-        m_pUnk13C->SetDimensions(fWidth * 1.25f, fHeight + fHeight);
-        m_pUnk13C->GetDimensions(fWidth, fHeight);
-        m_pUnk140->Create(fWidth, fHeight);
+        m_pHintText->GetDimensions(fWidth, fHeight);
+        m_pHintText->AddChildTail(m_pFrame);
+        m_pHintText->m_iSelected = 1;
+        m_pFrame->SetDimensions(fWidth * 1.25f, fHeight + fHeight);
+        m_pFrame->GetDimensions(fWidth, fHeight);
+        m_pHolder->Create(fWidth, fHeight);
     }
     ShowMessage(a_wszText);
 }

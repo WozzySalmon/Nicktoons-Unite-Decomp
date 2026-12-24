@@ -205,7 +205,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_vTeleportPosition(TVector4::VEC_ZERO)
 {
     TUtil::MemClear(m_apTrails.GetArray(), 8);
-    TUtil::MemClear(m_apUnk2A0.GetArray(), 8);
+    TUtil::MemClear(m_apTrailPoints.GetArray(), 8);
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
 
     TINT iSet;
@@ -246,10 +246,10 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
 ANTCharEntity::~ANTCharEntity()
 {
     for (TINT i = 0; i <= 1; i++) {
-        if (m_apUnk2A0[i] != TNULL) {
-            m_apUnk2A0[i]->DeleteAll();
-            if (m_apUnk2A0[i] != TNULL)
-                delete m_apUnk2A0[i];
+        if (m_apTrailPoints[i] != TNULL) {
+            m_apTrailPoints[i]->DeleteAll();
+            if (m_apTrailPoints[i] != TNULL)
+                delete m_apTrailPoints[i];
         }
         if (m_apTrails[i] != TNULL)
             delete (TUINT8 *)m_apTrails[i];
@@ -767,14 +767,14 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             const TPString8 &rName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName;
             if (rName == lbl_801970E0 || rName == lbl_801970DC) {
                 ReturnToIdle(1);
-                AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+                AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
                     pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
             } else if (rName == lbl_801970D8) {
                 SetState(1, -1.0f);
-                AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+                AToshiAnimationRef *pAnim = m_pAnimD0->m_oAnimations.GetMainAnimation();
                 if (pAnim != TNULL) {
                     pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
@@ -890,7 +890,7 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
         if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(22))) {
             m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
             AAnimatableObject *pAnim = m_pAnimD0;
-            AToshiAnimationRef *pRef = pAnim->m_oUnk18.FindAnimationRef(GetJumpAnimation(a_iState));
+            AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindAnimationRef(GetJumpAnimation(a_iState));
             if (pRef)
                 pRef->SetSpeed(1.3f);
         }
@@ -898,7 +898,7 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
     case 23:
         if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(23))) {
             m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
-            AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.GetMainAnimation();
+            AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.GetMainAnimation();
             if (pRef) {
                 pRef->SetWeight(1.0f);
                 pRef->m_pSkeleton->UpdateState();
@@ -993,7 +993,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
         m_pAnimD0->PlayAnimation(lbl_801972C4);
         return;
     case 2:
-        TBOOL bPlaying = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL;
+        TBOOL bPlaying = m_pAnimD0->m_oAnimations.GetMainAnimation() != TNULL;
         if (bPlaying == 0)
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         break;
@@ -1437,13 +1437,13 @@ void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     pState->m_fTimer = g_aTrailTimes[a_iIndex][0];
     TINT iCount = 0;
-    AWeaponTrail *pNode = static_cast<AWeaponTrail *>(m_apUnk2A0[a_iIndex]->PopBack());
+    AWeaponTrail *pNode = static_cast<AWeaponTrail *>(m_apTrailPoints[a_iIndex]->PopBack());
     pNode->m_vPosition = m_vTranslation;
     pNode->m_fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
-    pNode->InsertAfter(&m_apUnk2A0[a_iIndex]->m_oRoot);
-    T2SList<AWeaponTrail>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
+    pNode->InsertAfter(&m_apTrailPoints[a_iIndex]->m_oRoot);
+    T2SList<AWeaponTrail>::Iterator it = m_apTrailPoints[a_iIndex]->Begin();
     T2SList<AWeaponTrail>::Iterator itPrev = it;
-    T2SList<AWeaponTrail>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
+    T2SList<AWeaponTrail>::Iterator itEnd = m_apTrailPoints[a_iIndex]->End();
     it++;
     pState->m_vMeanStep = TVector4::VEC_ZERO;
     TFLOAT fWeight = 1.0f;
@@ -1474,23 +1474,23 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
         TUINT8 *pState = new TUINT8[0x30];
         TUtil::MemClear(pState, 0x30);
         m_apTrails[a_iIndex] = (TUnkTrailState *)pState;
-        m_apUnk2A0[a_iIndex] = new T2SList<AWeaponTrail>;
+        m_apTrailPoints[a_iIndex] = new T2SList<AWeaponTrail>;
         for (TINT i = 0; i < 0x14; i++) {
             AWeaponTrail *pNode = new AWeaponTrail;
             pNode->m_vPosition = m_vTranslation;
             pNode->m_fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
-            m_apUnk2A0[a_iIndex]->PushBack(pNode);
+            m_apTrailPoints[a_iIndex]->PushBack(pNode);
         }
         m_apTrails[a_iIndex]->m_iOn = 1;
         return;
     }
     TUnkTrailState *pState = m_apTrails[a_iIndex];
     if (pState != TNULL && pState->m_iOn != 0 && a_iOn == 0) {
-        T2SList<AWeaponTrail> *pList = m_apUnk2A0[a_iIndex];
+        T2SList<AWeaponTrail> *pList = m_apTrailPoints[a_iIndex];
         pList->DeleteAll();
-        if (m_apUnk2A0[a_iIndex] != TNULL)
-            delete m_apUnk2A0[a_iIndex];
-        m_apUnk2A0[a_iIndex] = TNULL;
+        if (m_apTrailPoints[a_iIndex] != TNULL)
+            delete m_apTrailPoints[a_iIndex];
+        m_apTrailPoints[a_iIndex] = TNULL;
         delete (TUINT8 *)m_apTrails[a_iIndex];
         m_apTrails[a_iIndex] = TNULL;
     }

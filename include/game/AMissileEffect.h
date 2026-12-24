@@ -41,7 +41,7 @@ public:
     AShockwave m_oShot;                // 0x00: the shot
     void *m_pOwnerA0;                     // 0xA0
     TINT m_iUnkA4;                        // 0xA4
-    TPString8 m_strUnkA8;                 // 0xA8
+    TPString8 m_strEffect;                 // 0xA8
     AParticleSystemGeneric *m_pEffectAC;  // 0xAC
     // 0xB0: the vtable pointer
 } __attribute__((aligned(16)));

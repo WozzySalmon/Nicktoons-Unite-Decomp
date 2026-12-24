@@ -41,9 +41,9 @@ public:
 
     TINT m_iMode;   // 0x10: the mode
     TFLOAT m_fModeTime; // 0x14: time until the mode ends
-    TFLOAT m_fUnk18; // 0x18
+    TFLOAT m_fDrainTime; // 0x18
     TINT m_iSecondMode;   // 0x1C: the secondary mode
-    TFLOAT m_fUnk20; // 0x20
+    TFLOAT m_fSecondDrainTime; // 0x20
     TFLOAT m_fSecondModeTime; // 0x24: time until the secondary mode ends
     TFLOAT m_fUnk28; // 0x28
 };

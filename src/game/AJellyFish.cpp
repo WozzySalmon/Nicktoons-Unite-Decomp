@@ -72,7 +72,7 @@ AJellyFish::~AJellyFish()
 void AJellyFish::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
-    m_iUnk1D0 = 0;
+    m_iMoveMode = 0;
     m_iUnk170 = 1;
 }
 
@@ -125,7 +125,7 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
 
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_pTramp->m_iUnk170 == 2) {
+    if (m_pTramp->m_iBouncing == 2) {
         m_pTramp->Tick(a_fDeltaTime);
         return;
     }
@@ -143,8 +143,8 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
 
     switch (GetState()) {
     case 0x31:
-        if ((TVector4::VEC_ZERO == m_oUnk1C0) != TTRUE) {
-            MoveTowards(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
+        if ((TVector4::VEC_ZERO == m_vMoveTo) != TTRUE) {
+            MoveTowards(m_vMoveFrom, m_vMoveTo, a_fDeltaTime);
         }
         break;
     case 0x2D:
@@ -203,8 +203,8 @@ void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
             break;
         m_pTramp->SetPosition(m_vTranslation);
         m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
-        if (m_pTramp->m_iUnk170 == 1) {
-            m_pTramp->m_iUnk170 = iState;
+        if (m_pTramp->m_iBouncing == 1) {
+            m_pTramp->m_iBouncing = iState;
 
             ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
             ((AJellyFishSchedule *)pComponent)->StartSchedule(0x2C);
@@ -256,9 +256,9 @@ void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVect
 {
     APropPlatform::GetStep(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
 
-    m_oUnk1B0 = a_rFrom;
-    m_oUnk1C0 = a_rTo;
-    m_vUnk1E0 = a_rOut;
+    m_vMoveFrom = a_rFrom;
+    m_vMoveTo = a_rTo;
+    m_vStep = a_rOut;
 
     TVector4 vDir = a_rTo - a_rFrom;
     vDir.NormaliseXZ();
@@ -312,21 +312,21 @@ TINT AJellyFish::ChooseDestination()
         vDir.Normalise();
         vDir.Multiply(m_fEntityRadius);
         TVector4 vResult = m_pDoodleLure->GetDoodlePosition() + vDir;
-        m_oUnk1C0 = vResult;
+        m_vMoveTo = vResult;
         m_iWaypoint = 2;
         return 1;
     }
 
     if (m_oEntries.Size() > 1) {
-        if (m_iUnk194 + 1 >= m_oEntries.Size())
-            m_oUnk1C0 = m_oEntries.Data()[0].m_oUnk10.m_oPos;
+        if (m_iEntry + 1 >= m_oEntries.Size())
+            m_vMoveTo = m_oEntries.Data()[0].m_oUnk10.m_oPos;
         else
-            m_oUnk1C0 = m_oEntries.Data()[m_iUnk194 + 1].m_oUnk10.m_oPos;
+            m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oUnk10.m_oPos;
         m_iWaypoint = 1;
         return 1;
     }
 
-    m_oUnk1C0 = TVector4::VEC_ZERO;
+    m_vMoveTo = TVector4::VEC_ZERO;
     m_iWaypoint = -1;
     return 0;
 }
@@ -337,17 +337,17 @@ void AJellyFish::EndMove(TINT a_iUnk)
         if (m_pDoodleLure != TNULL)
             ClearLure(m_pDoodleLure);
         if (m_iWaypoint == 1) {
-            m_iUnk194++;
-            if (m_iUnk194 >= m_oEntries.Size() - 1)
-                m_iUnk194 = 0;
+            m_iEntry++;
+            if (m_iEntry >= m_oEntries.Size() - 1)
+                m_iEntry = 0;
         }
     }
     ResetArrival();
     m_iWaypoint = -1;
     m_iUnk1F0 = 0;
-    m_vUnk1E0 = TVector4::VEC_ZERO;
-    m_oUnk1B0 = TVector4::VEC_ZERO;
-    m_oUnk1C0 = TVector4::VEC_ZERO;
+    m_vStep = TVector4::VEC_ZERO;
+    m_vMoveFrom = TVector4::VEC_ZERO;
+    m_vMoveTo = TVector4::VEC_ZERO;
     SetState(2, -1.0f);
 }
 

@@ -25,8 +25,8 @@ public:
     virtual void PostCreate();                    // slot 35
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 
-    ANamedAnimation *m_apPressAnimations; // 0x190: the two named animations
-    ANamedAnimation *m_pUnk194; // 0x194
+    ANamedAnimation *m_pPressAnimation1; // 0x190: the two named animations
+    ANamedAnimation *m_pPressAnimation2; // 0x194
     TINT m_iPressState;          // 0x198: the press state
     TINT m_iUnk19C;          // 0x19C
     TFLOAT m_fPressTime;        // 0x1A0: the countdown

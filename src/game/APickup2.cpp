@@ -23,19 +23,19 @@ TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 
 APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110)
 {
-    AStaticMesh *pUnk = &m_oUnkD0;
+    AStaticMesh *pUnk = &m_oStaticMesh;
     m_fUnk110 = a_fUnk110;
-    m_vUnk120 = TVector4::VEC_ZERO;
-    m_iUnk130 = 0;
+    m_vVelocity = TVector4::VEC_ZERO;
+    m_iPickupState = 0;
     m_iUnk134 = 0;
     m_vUnk140 = TVector4::VEC_ZERO;
-    m_fUnk150 = 0.0f;
+    m_fRespawnTime = 0.0f;
     m_fRespawn = -1.0f;
     m_uiCue = -1;
     m_fUnk168 = 0.0f;
     m_iUnk16C = 4;
     m_iUnk158 = 0;
-    m_pUnk164 = TNULL;
+    m_pCollector = TNULL;
     m_pUnk170 = TNULL;
     m_iUnk160 = a_iUnk160;
 
@@ -64,20 +64,20 @@ APickup2::~APickup2()
 
 void APickup2::Activate()
 {
-    m_vUnk120 = TVector4::VEC_ZERO;
+    m_vVelocity = TVector4::VEC_ZERO;
     m_iUnk16C = 4;
-    m_iUnk130 = 0;
+    m_iPickupState = 0;
     m_iUnk134 = 0;
-    m_fUnk150 = 0.0f;
+    m_fRespawnTime = 0.0f;
     m_iUnk158 = 0;
-    m_pUnk164 = TNULL;
+    m_pCollector = TNULL;
     m_pUnk170 = TNULL;
     m_fUnk168 = 0.0f;
 }
 
 void APickup2::Deactivate()
 {
-    m_iUnk130 = 1;
+    m_iPickupState = 1;
 }
 
 void APickup2::ProcessParams(AEntityParams *a_pProperties)
@@ -115,30 +115,30 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
 
     ANTWorldEntity::Tick(a_fDeltaTime);
 
-    switch (m_iUnk130) {
+    switch (m_iPickupState) {
     case 2:
         UpdateFall(a_fDeltaTime);
         return;
     case 4:
-        m_fUnk150 -= a_fDeltaTime;
-        if (m_fUnk150 < 0.0f) {
+        m_fRespawnTime -= a_fDeltaTime;
+        if (m_fRespawnTime < 0.0f) {
             SetVisible(1);
-            m_iUnk130 = 0;
+            m_iPickupState = 0;
             Activate();
         }
         return;
     default:
-        if (m_pUnk164 == TNULL) {
+        if (m_pCollector == TNULL) {
             if ((m_ucEntityBits & 0x10) != 0) {
-                m_pUnk164 = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
+                m_pCollector = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
                     m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
-                if (m_pUnk164 != TNULL)
-                    m_iUnk16C = m_pUnk164->m_iCharacterId;
+                if (m_pCollector != TNULL)
+                    m_iUnk16C = m_pCollector->m_iCharacterId;
             }
             return;
         }
         {
-            TVector4 vDir = m_pUnk164->GetCentre() - GetTranslation();
+            TVector4 vDir = m_pCollector->GetCentre() - GetTranslation();
             vDir.Normalise();
             TVector4 vMove;
             TVector4 vVelocity;
@@ -146,7 +146,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
-            ACollisionObject *pCollision = m_pUnk164->m_pCollision;
+            ACollisionObject *pCollision = m_pCollector->m_pCollision;
             if (pCollision->CollideSweptBox(GetCentre(), GetHalfSize(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 CollectByPlayer();
@@ -194,9 +194,9 @@ void APickup2::OnCollected()
     SetVisible(0);
     if (m_fRespawn > 0.0f) {
         Deactivate();
-        m_iUnk130 = 4;
-        m_fUnk150 = m_fRespawn;
-        m_pUnk164 = TNULL;
+        m_iPickupState = 4;
+        m_fRespawnTime = m_fRespawn;
+        m_pCollector = TNULL;
         SetPosition(m_vUnk140);
     } else {
         SetInHash(TFALSE);
@@ -207,18 +207,18 @@ void APickup2::OnCollected()
 void APickup2::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
     m_pUnk170 = a_pUnk;
-    m_iUnk130 = 2;
-    TVector4 *pVelocity = &m_vUnk120;
-    m_vUnk120.x += a_rOffset.x;
+    m_iPickupState = 2;
+    TVector4 *pVelocity = &m_vVelocity;
+    m_vVelocity.x += a_rOffset.x;
     pVelocity->y += a_rOffset.y;
     pVelocity->z += a_rOffset.z;
 }
 
 void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
 {
-    m_vUnk120.y += a_fDeltaTime * 10.0f;
+    m_vVelocity.y += a_fDeltaTime * 10.0f;
 
-    TVector4 vScaled = m_vUnk120 * a_fDeltaTime;
+    TVector4 vScaled = m_vVelocity * a_fDeltaTime;
     TFLOAT fMag = vScaled.Magnitude();
     vScaled.Normalise();
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
@@ -230,20 +230,20 @@ void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27);
     if (pHit != TNULL) {
-        if (m_vUnk120.Magnitude() <= 1.5f) {
-            m_vUnk120 = TVector4::VEC_ZERO;
+        if (m_vVelocity.Magnitude() <= 1.5f) {
+            m_vVelocity = TVector4::VEC_ZERO;
             EndTrail();
-            m_iUnk130 = 0;
+            m_iPickupState = 0;
         } else {
-            TFLOAT fDot = m_vUnk120.DotProduct3(vResult);
+            TFLOAT fDot = m_vVelocity.DotProduct3(vResult);
             TVector4 vPush = vResult;
             vPush.Multiply(2.0f * fDot);
-            m_vUnk120 -= vPush;
-            m_vUnk120.Multiply(0.4f);
+            m_vVelocity -= vPush;
+            m_vVelocity.Multiply(0.4f);
         }
     }
 
-    TVector4 vPos = GetTranslation() + m_vUnk120 * a_fDeltaTime;
+    TVector4 vPos = GetTranslation() + m_vVelocity * a_fDeltaTime;
     APickup2::SetPosition(vPos);
 }
 
@@ -252,7 +252,7 @@ TSTRIPPED TFLOAT APickup2::UnkStripped() { return -1.0f; }
 void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TObject *pObject = &a_rObject;
-    if (m_iUnk158 != 0 || m_iUnk130 == 4 || pObject == TNULL)
+    if (m_iUnk158 != 0 || m_iPickupState == 4 || pObject == TNULL)
         return;
 
     TClass *pCharClass = &ANTCharEntity::ms_oClass;
@@ -278,10 +278,10 @@ void APickup2::SetPickupCue(TINT a_iUnk)
 
 void APickup2::SetPickupFrozen(TINT a_iUnk)
 {
-    if (m_pUnk164 != TNULL)
+    if (m_pCollector != TNULL)
         CollectByPlayer();
 
-    TINT iState = m_iUnk130;
+    TINT iState = m_iPickupState;
     m_iUnk158 = a_iUnk;
     TBOOL bSet = TFALSE;
     if (iState != 4 && iState != 1)

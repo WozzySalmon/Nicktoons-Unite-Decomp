@@ -26,7 +26,7 @@ extern const TFLOAT lbl_80198388;
 static ALinearPair s_oUnk7F1E8978(0.0f, -0.5f);
 
 APlanktonShockwave::APlanktonShockwave()
-    : m_fTime(0.0f), m_fGrowth(0.0f), m_fRadius(0.0f), m_oUnk14(0.25f, 0.0f)
+    : m_fTime(0.0f), m_fGrowth(0.0f), m_fRadius(0.0f), m_oScroll(0.25f, 0.0f)
 {
 }
 
@@ -92,7 +92,7 @@ void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANT
     m_fTime = 0.0f;
     m_fGrowth = 5.0f;
     m_fRadius = 0.1f;
-    m_oUnk14.Set(0.25f, 0.0f);
+    m_oScroll.Set(0.25f, 0.0f);
 }
 
 void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
@@ -117,11 +117,11 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
     m_fRadius = m_fGrowth * a_fDeltaTime + m_fRadius;
     SetModelUnk20(m_aoRefs[0], m_fRadius);
     SetModelUnk20(m_aoRefs[1], m_fRadius);
-    TFLOAT fValue = a_fDeltaTime * -0.125f + m_oUnk14.GetUnkC();
+    TFLOAT fValue = a_fDeltaTime * -0.125f + m_oScroll.GetUnkC();
     if (fValue < 0.0f)
         fValue = 0.0f;
-    m_oUnk14.Set(fValue, 0.0f);
-    m_oUnk14.Update(a_fDeltaTime);
+    m_oScroll.Set(fValue, 0.0f);
+    m_oScroll.Update(a_fDeltaTime);
     m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
 
     TFLOAT fRadius = m_fRadius * 2.4974401f;

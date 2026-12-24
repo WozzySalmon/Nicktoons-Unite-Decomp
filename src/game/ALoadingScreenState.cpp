@@ -22,7 +22,7 @@ const TCHAR *const s_apszLoadingScreens[4][4] = {
 
 ALoadingScreenState::ALoadingScreenState(void *a_pUnk, TINT a_iUnkAC, TClass *a_pClass)
 {
-    m_pUnk58 = TNULL;
+    m_pLevelWorld = TNULL;
     m_oUnk5C = *(TUnk5C *)a_pUnk;
     m_iUnkAC = a_iUnkAC;
     m_pClassB0 = a_pClass;
@@ -61,7 +61,7 @@ void ALoadingScreenState::OnInsertion()
     m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pUnk58 = new ALevelWorld((const ALevelLoadParams *)&m_oUnk5C, m_iUnkAC);
+    m_pLevelWorld = new ALevelWorld((const ALevelLoadParams *)&m_oUnk5C, m_iUnkAC);
     AAssetStreaming::ms_pSingleton->m_iUnk414 = iZero;
 
     pRoot = lbl_80196140->m_pRootElement;
@@ -247,18 +247,18 @@ void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
 TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TFLOAT fScale = 0.0f;
-    if (m_pUnk58->m_iLoadingStep) {
+    if (m_pLevelWorld->m_iLoadingStep) {
         TINT iDivisor = 0x21;
-        fScale = (TFLOAT)m_pUnk58->m_iLoadingStep / (TFLOAT)iDivisor;
+        fScale = (TFLOAT)m_pLevelWorld->m_iLoadingStep / (TFLOAT)iDivisor;
     }
 
     SetProgress(fScale);
 
-    if (m_pUnk58->UpdateLoading(a_fDeltaTime)) {
-        PrintLoadingTimes(m_pUnk58);
+    if (m_pLevelWorld->UpdateLoading(a_fDeltaTime)) {
+        PrintLoadingTimes(m_pLevelWorld);
         TUnk7F009CF8 *pNew = (TUnk7F009CF8 *)m_pClassB0->CreateObject();
-        pNew->m_pUnk58 = m_pUnk58;
-        m_pUnk58 = TNULL;
+        pNew->m_pUnk58 = m_pLevelWorld;
+        m_pLevelWorld = TNULL;
         AGameStateController::ms_pSingleton->Shutdown();
         AGameStateController::ms_pSingleton->Unk7F011918(pNew);
         return TFALSE;

@@ -40,15 +40,15 @@ public:
     void SetEffectOpacity(TFLOAT a_fUnk);
 
     TINT m_iPhase;                   // 0x150: summon phase
-    TFLOAT m_fUnk154;                 // 0x154
+    TFLOAT m_fTime;                 // 0x154
     ANTWorldEntity *m_pSoldier;        // 0x158: the summoning soldier
-    TRef<AModelInstance> m_refUnk15C; // 0x15C
-    ANamedAnimation *m_pUnk160;          // 0x160
+    TRef<AModelInstance> m_pModel; // 0x15C
+    ANamedAnimation *m_pSummonAnimation;          // 0x160
     TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
-    AGroundParticle m_oUnk170;           // 0x170
-    void *m_pUnk1E0;                  // 0x1E0
-    void *m_pUnk1E4;                  // 0x1E4
-    void *m_pUnk1E8;                  // 0x1E8
+    AGroundParticle m_oGroundParticle;           // 0x170
+    void *m_pEffect1;                  // 0x1E0
+    void *m_pEffect2;                  // 0x1E4
+    void *m_pEffect3;                  // 0x1E8
     TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
 

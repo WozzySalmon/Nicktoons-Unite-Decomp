@@ -37,8 +37,8 @@ public:
     void Set(TFLOAT a_fFirst, TFLOAT a_fSecond);
     TFLOAT GetUnkC() const;
 
-    TFLOAT m_fUnkC;  // 0xC
-    TFLOAT m_fUnk10; // 0x10
+    TFLOAT m_fSpeed1;  // 0xC
+    TFLOAT m_fSpeed2; // 0x10
 };
 
 #endif

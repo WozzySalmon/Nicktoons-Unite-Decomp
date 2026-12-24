@@ -10,15 +10,15 @@ TDEFINE_CLASS(AGUIRenderObject, TResource, 0x10000, 4);
 AGUIRenderObject::AGUIRenderObject()
 {
     m_oUnk2C.SetRenderObject(this);
-    m_pUnk34 = TNULL;
-    m_pUnk38 = TNULL;
+    m_pViewport = TNULL;
+    m_pScreen = TNULL;
     m_uiUnk3C = 0;
 }
 
 AGUIRenderObject::~AGUIRenderObject()
 {
-    if (m_pUnk34 != TNULL)
-        delete m_pUnk34;
+    if (m_pViewport != TNULL)
+        delete m_pViewport;
 }
 
 TBOOL AGUIRenderObject::CreateWithIndex(TUINT32 a_uiUnk3C)
@@ -33,37 +33,37 @@ void AGUIRenderObject::OnDestroy()
 
 TViewport *AGUIRenderObject::GetViewport()
 {
-    return m_pUnk34;
+    return m_pViewport;
 }
 
 TViewport *AGUIRenderObject::SetViewport(TViewport *a_pUnk34)
 {
-    m_pUnk34 = a_pUnk34;
-    if (a_pUnk34 != TNULL && m_pUnk38 != TNULL) {
-        TUnk7F035CA8 *pUnkCC = m_pUnk38->m_pUnkCC;
-        TFLOAT fValue = m_pUnk34->Unk7F2B251C() / (TFLOAT)m_pUnk38->m_iUnk6C;
+    m_pViewport = a_pUnk34;
+    if (a_pUnk34 != TNULL && m_pScreen != TNULL) {
+        TUnk7F035CA8 *pUnkCC = m_pScreen->m_pUnkCC;
+        TFLOAT fValue = m_pViewport->Unk7F2B251C() / (TFLOAT)m_pScreen->m_iUnk6C;
         pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pUnk34->Unk7F2B2528() / (TFLOAT)m_pUnk38->m_iUnk6E;
+        pUnkCC->m_fUnk220 = m_pViewport->Unk7F2B2528() / (TFLOAT)m_pScreen->m_iUnk6E;
     }
-    return m_pUnk34;
+    return m_pViewport;
 }
 
 TGUIScreenView *AGUIRenderObject::SetGUISystem(TGUIScreenView *a_pUnk38)
 {
-    TGUIScreenView *pOld = m_pUnk38;
-    m_pUnk38 = a_pUnk38;
-    if (m_pUnk34 != TNULL && a_pUnk38 != TNULL) {
-        TUnk7F035CA8 *pUnkCC = m_pUnk38->m_pUnkCC;
-        TFLOAT fValue = m_pUnk34->Unk7F2B251C() / (TFLOAT)m_pUnk38->m_iUnk6C;
+    TGUIScreenView *pOld = m_pScreen;
+    m_pScreen = a_pUnk38;
+    if (m_pViewport != TNULL && a_pUnk38 != TNULL) {
+        TUnk7F035CA8 *pUnkCC = m_pScreen->m_pUnkCC;
+        TFLOAT fValue = m_pViewport->Unk7F2B251C() / (TFLOAT)m_pScreen->m_iUnk6C;
         pUnkCC->m_fUnk21C = fValue;
-        pUnkCC->m_fUnk220 = m_pUnk34->Unk7F2B2528() / (TFLOAT)m_pUnk38->m_iUnk6E;
+        pUnkCC->m_fUnk220 = m_pViewport->Unk7F2B2528() / (TFLOAT)m_pScreen->m_iUnk6E;
     }
     return pOld;
 }
 
 TGUIScreenView *AGUIRenderObject::GetGUISystem()
 {
-    return m_pUnk38;
+    return m_pScreen;
 }
 
 void AGUIRenderHandler::SetRenderObject(AGUIRenderObject *a_pUnk4)

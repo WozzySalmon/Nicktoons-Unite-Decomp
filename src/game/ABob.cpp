@@ -179,7 +179,7 @@ ABob::ABob()
     , m_iUnk5A4(0)
     , m_iUnk5A8(0)
     , m_iUnk5AC(0)
-    , m_iUnk5B0(-1)
+    , m_iBobVibration(-1)
 {
     m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk0C;
     m_iHealth = m_iMaxHealth;
@@ -402,8 +402,8 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_iUnk564 = 1;
             m_pSoakedModel->PlayAnimation(s_strSoak.m_oString);
             bHandled = TTRUE;
-            if (m_iUnk5B0 == -1)
-                m_iUnk5B0 = AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 1, 2, 2, 1);
+            if (m_iBobVibration == -1)
+                m_iBobVibration = AVibrationManager::ms_pSingleton->PlayByStrength(m_iPlayerIndex, 1, 2, 2, 1);
         } else if (s_strSpatulaCharging.m_oString == pFrame->m_strName) {
             if (m_iUnk380 == 0) {
                 SetState(0x84, -1.0f);
@@ -498,9 +498,9 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_oComponents.m_pMotor->SetMovementLocked(0);
             m_fMoveSpeed = 2.1f;
             SetState(2, -1.0f);
-            if (m_iUnk5B0 != -1) {
-                AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
-                m_iUnk5B0 = -1;
+            if (m_iBobVibration != -1) {
+                AVibrationManager::ms_pSingleton->Stop(m_iBobVibration);
+                m_iBobVibration = -1;
             }
         } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
             m_fMoveSpeed = 3.0f;
@@ -743,9 +743,9 @@ void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         ((AWeaponWaterSpray *)m_pWaterSpray)->StopFiring();
         SetSoaked(0);
         m_fMoveSpeed = 3.0f;
-        if (m_iUnk5B0 != -1) {
-            AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
-            m_iUnk5B0 = -1;
+        if (m_iBobVibration != -1) {
+            AVibrationManager::ms_pSingleton->Stop(m_iBobVibration);
+            m_iBobVibration = -1;
         }
     }
     switch (m_iWeapon) {
@@ -944,7 +944,7 @@ void ABob::SetSoaked(TINT a_iSoaked)
         m_pAnimD0->SetVisible(1);
         m_pSoakedModel->SetVisible(0);
         if (m_pDripEmitter != TNULL) {
-            m_pDripEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+            m_pDripEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
             m_pDripEmitter = TNULL;
         }
         SetWeapon(m_iUnk5AC);
@@ -1004,9 +1004,9 @@ void ABob::OnDeath()
         m_iUnk564 = 0;
         m_iUnk31C = 0;
         m_iUnk380 = 0;
-        if (m_iUnk5B0 != -1) {
-            AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
-            m_iUnk5B0 = -1;
+        if (m_iBobVibration != -1) {
+            AVibrationManager::ms_pSingleton->Stop(m_iBobVibration);
+            m_iBobVibration = -1;
         }
     } else if (m_iSoaked == 0) {
         m_pAnimD0->KillAllAnimations();
@@ -1241,9 +1241,9 @@ TBOOL ABob::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 ((AWeaponWaterSpray *)m_pWaterSpray)->StopFiring();
                 SetSoaked(0);
                 m_fMoveSpeed = 3.0f;
-                if (m_iUnk5B0 != -1) {
-                    AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
-                    m_iUnk5B0 = -1;
+                if (m_iBobVibration != -1) {
+                    AVibrationManager::ms_pSingleton->Stop(m_iBobVibration);
+                    m_iBobVibration = -1;
                 }
             }
             switch (m_iWeapon) {

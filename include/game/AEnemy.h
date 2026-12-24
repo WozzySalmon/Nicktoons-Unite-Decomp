@@ -127,11 +127,11 @@ public:
     TUINT8 m_aUnk2F8[8];      // 0x2F8..0x2FF
     // 0x300: bit 0 "Persistant" (slot 148), bits 1 and 2 select the stun
     // times of slot 157.
-    TBitField<32> m_oUnk300;
+    TBitField<32> m_oEnemyFlags;
     TUINT8 m_aUnk304[0xC];    // 0x304..0x30F
     AAttackSlots m_oAttackSlots;   // 0x310..0x39F (0x90 bytes with its alignment)
-    TINT m_iUnk3A0;           // 0x3A0: slot 158 returns it
-    TFLOAT m_fUnk3A4;         // 0x3A4
+    TINT m_iKnockedDown;           // 0x3A0: slot 158 returns it
+    TFLOAT m_fStunTimeLeft;         // 0x3A4
     TFLOAT m_fStunTime;         // 0x3A8: the stun time (slot 157)
     TFLOAT m_fUnk3AC;         // 0x3AC
     TFLOAT m_fUnk3B0;         // 0x3B0
@@ -140,12 +140,12 @@ public:
     TINT m_iLastAttack;           // 0x3BC: the last attack kind; cleared by Unk7F0C70A8
     // 0x3C0: slot 46 (AEnemy's and APlankton's) stores the model's forward
     // axis here, scaled. (ADeathZone and AGiantClamBehaviour reach 0x3C4 from
-    // the ANTCharEntity part at 0x10, so that is m_oUnk3D4.)
+    // the ANTCharEntity part at 0x10, so that is m_oEnemyFlags2.)
     TVector4 m_vKnockDirection;
     TINT m_iUnk3D0;           // 0x3D0: Jack checks it in slot 11
     // 0x3D4: bit 3 disables AGiantClamBehaviour's target checks; ADeathZone
     // sets bit 2; AZombieBase sets bit 7 on its ghosts with Set (`lwzx`).
-    TBitField<32> m_oUnk3D4;
+    TBitField<32> m_oEnemyFlags2;
     TINT m_iMinPickups;           // 0x3D8: the fewest pickups dropped; cleared by AGhostRat's slot 46
     TINT m_iMaxPickups;           // 0x3DC: the most pickups dropped; cleared by AGhostRat's slot 46
     TUINT m_uiPickupKind;         // 0x3E0: the kind of pickup dropped (the enemy pool's spawn function sets it)

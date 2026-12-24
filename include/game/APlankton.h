@@ -87,7 +87,7 @@ public:
     TINT m_iDashToCentre;                 // 0x444: dash-to-centre
     TINT m_iBombStuck;                 // 0x448: bomb stuck to the boss
     TFLOAT m_fUnk44C;               // 0x44C
-    TINT m_iUnk450;                 // 0x450: state timer
+    TINT m_iMoveCount;                 // 0x450: state timer
     TUINT8 m_aUnk454[0xC];          // 0x454..0x45F
     TVector4 m_vDestination;             // 0x460: the current destination
     // 16-aligned (so are the game's static matrices): GCC then forms the
@@ -99,18 +99,18 @@ public:
     Floorway m_aFloorways[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
     TVector4 m_v4D0;             // 0x4D0: "centreway"
     ANTWorldEntity *m_pAlarmLight;      // 0x4E0: "alarmlight01"
-    TINT m_iUnk4E4;                 // 0x4E4
+    TINT m_iAlarmOn;                 // 0x4E4
     class AProjectilePlanktonPulseGrenade *m_apGrenades[4]; // 0x4E8: active pulse grenades
     TFLOAT m_fUnk4F8;               // 0x4F8
     TFLOAT m_fGrenadeTime;               // 0x4FC: time until the next grenade
     TINT m_iNextGrenade;                 // 0x500: next grenade slot
     TUINT8 m_aUnk504[0xC];          // 0x504..0x50F
     ABeamEffect m_aBeams[2];  // 0x510, 0x5D0: the beams
-    TVector4 m_vUnk690;             // 0x690: zero at first; turned with RotateY
+    TVector4 m_vBeamDirection;             // 0x690: zero at first; turned with RotateY
     TFLOAT m_fUnk6A0;               // 0x6A0
     TUINT8 m_aUnk6A4[0xC];          // 0x6A4..0x6AF
     APlanktonShockwave m_aShockwaves[2];      // 0x6B0, 0x700: the shockwave rings
-    class APropBomb *m_pUnk750;     // 0x750
+    class APropBomb *m_pStuckBomb;     // 0x750
     AParticleSystemGeneric *m_apBubbles[2]; // 0x754: active bubble effects
     TFLOAT m_fBeamCharge;               // 0x75C: beam charge
     TFLOAT m_fMinionTime;               // 0x760: minion spawn timer

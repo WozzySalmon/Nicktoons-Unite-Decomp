@@ -95,7 +95,7 @@ public:
 
     // TTRUE while the list at 0x24 holds something or 0x1C is set; the
     // front end updates the manager until it is not.
-    TBOOL IsBusy() const { return !m_oUnk24.IsEmpty() || m_pCommand != TNULL; }
+    TBOOL IsBusy() const { return !m_oCommands.IsEmpty() || m_pCommand != TNULL; }
 
     static AMusicManager *ms_pSingleton __asm__("lbl_80195710");
     // As TSingleton<T>'s (ASSeqState::OnUpdate tests it against TTRUE).
@@ -109,7 +109,7 @@ public:
     TINT m_iState;                  // 0x18, 0: nothing, 1: playing, 2: waiting, 3: paused
     AMusicCommand *m_pCommand;  // 0x1C, the current command
     TINT m_iHeld;                  // 0x20, 1 while the queue is held
-    T2SList<AMusicCommand> m_oUnk24; // 0x24
+    T2SList<AMusicCommand> m_oCommands; // 0x24
     T2SList<AMusicCommand> m_oHeldCommands; // 0x28, commands queued while held
     AMusicPosition m_oUnk2C;    // 0x2C
     TINT m_iUnk44;                  // 0x44

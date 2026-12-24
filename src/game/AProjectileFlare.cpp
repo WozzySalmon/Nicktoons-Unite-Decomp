@@ -29,8 +29,8 @@ extern const TFLOAT lbl_801984D0;
 TDEFINE_CLASS(AProjectileFlare, AProjectile, 0x10000, 16);
 
 AProjectileFlare::AProjectileFlare()
-    : AProjectile(0xB), m_pUnk40(TNULL), m_pFlame(TNULL), m_pFlameEffect(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
-      m_fUnk54(0.0f), m_oUnk70(), m_iUnk7C(0), m_iUnk84(0), m_oUnk88(this, 0xFFD3FCFF, 3.0f), m_iUnkB0(0),
+    : AProjectile(0xB), m_pShooter(TNULL), m_pFlame(TNULL), m_pFlameEffect(TNULL), m_pEffect1(TNULL), m_pEffect2(TNULL),
+      m_fSpiralAngle(0.0f), m_oRings(), m_iFlareState(0), m_iUnk84(0), m_oShadow(this, 0xFFD3FCFF, 3.0f), m_iUnkB0(0),
       m_iUnkB4(0)
 {
     m_vUnkC0 = TVector4::VEC_ZERO;
@@ -46,8 +46,8 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_iUnk30 = iActive;
     ResetLifeTime();
 
-    m_iUnk7C = iActive;
-    m_vUnk60 = a_rUnk10;
+    m_iFlareState = iActive;
+    m_vFlamePosition = a_rUnk10;
     m_vUnkA0 = a_rUnk20;
     m_fUnk80 = 0.5f;
 
@@ -63,11 +63,11 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk4C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FA4, m_vUnk10, vDirection, TTRUE);
-    m_pUnk50 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FA0, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-    m_oUnk88.Start();
+    m_oShadow.Start();
 }
 
 void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
@@ -75,7 +75,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    if (m_iUnk7C == 1) {
+    if (m_iFlareState == 1) {
         m_fUnk80 -= a_fDeltaTime;
         if (m_fUnk80 >= 0.0f) {
             TVector4 vDirection(m_vUnk20);
@@ -86,15 +86,15 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         }
         m_vUnk20.y += a_fDeltaTime * 9.8f;
 
-        TVector4 vStart(m_vUnk60);
+        TVector4 vStart(m_vFlamePosition);
         AProjectile::Update(a_fDeltaTime);
 
-        m_fUnk54 = 2.0f * m_vUnk20.Magnitude() * a_fDeltaTime + m_fUnk54;
-        if (lbl_801984D0 <= m_fUnk54)
-            m_fUnk54 -= lbl_801984D0;
+        m_fSpiralAngle = 2.0f * m_vUnk20.Magnitude() * a_fDeltaTime + m_fSpiralAngle;
+        if (lbl_801984D0 <= m_fSpiralAngle)
+            m_fSpiralAngle -= lbl_801984D0;
 
         TVector4 vRot;
-        TMath::SinCos(m_fUnk54, vRot.x, vRot.z);
+        TMath::SinCos(m_fSpiralAngle, vRot.x, vRot.z);
         TVector4 vDirection(m_vUnk20);
         vRot.y = 0.0f;
         vRot.w = 1.0f;
@@ -108,27 +108,27 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         else
             oMatrix.LookAtDirection(vDirection, rNegY);
         oMatrix.TransformVector(vRot);
-        m_vUnk60 = m_vUnk10 + vRot * 0.2f;
+        m_vFlamePosition = m_vUnk10 + vRot * 0.2f;
 
         if (m_pFlame) {
-            m_pFlame->m_vUnk10 = m_vUnk60;
+            m_pFlame->m_vUnk10 = m_vFlamePosition;
         }
-        if (m_pUnk4C) {
-            m_pUnk4C->m_vPosition = m_vUnk60;
-            m_pUnk4C->SetDirection(vDirection);
+        if (m_pEffect1) {
+            m_pEffect1->m_vPosition = m_vFlamePosition;
+            m_pEffect1->SetDirection(vDirection);
         }
-        if (m_pUnk50) {
-            m_pUnk50->m_vPosition = m_vUnk60;
+        if (m_pEffect2) {
+            m_pEffect2->m_vPosition = m_vFlamePosition;
         }
 
-        m_oUnk88.UpdateBelowOwner();
+        m_oShadow.UpdateBelowOwner();
         if (m_vUnk20.y >= 1.0f || (m_iUnkB4 != 0 &&
             TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) <= 1.0f)) {
             SpawnFallingFlares();
             return;
         }
 
-        vDirection = m_vUnk60;
+        vDirection = m_vFlamePosition;
         vDirection -= vStart;
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection.Multiply(1.0f / fDistance);
@@ -137,20 +137,20 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
         oCallback.m_pOwner = this;
         ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
-                vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
+                vStart, vDirection, fDistance, &oHits, (void *)m_pShooter->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             SpawnFallingFlares();
         }
         return;
     }
 
-    m_oUnk70.Update(a_fDeltaTime);
-    if (m_oUnk70.IsActive() == 0) {
+    m_oRings.Update(a_fDeltaTime);
+    if (m_oRings.IsActive() == 0) {
         SpawnExplosion();
         Finish();
         return;
     }
-    m_oUnk88.UpdateBelowOwner();
+    m_oShadow.UpdateBelowOwner();
 }
 
 void AProjectileFlare::SpawnFallingFlares()
@@ -165,14 +165,14 @@ void AProjectileFlare::SpawnFallingFlares()
         for (TINT i = 0; i < 3; i++) {
             TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vUnk10, aDirs[i]);
             if (pProjectile) {
-                pProjectile->SetUp(m_pUnk40, 0, (void *)m_iUnkB0);
+                pProjectile->SetUp(m_pShooter, 0, (void *)m_iUnkB0);
             }
         }
     }
 
-    m_iUnk7C = 2;
+    m_iFlareState = 2;
     StopEffects();
-    m_oUnk70.Start(m_vUnk10);
+    m_oRings.Start(m_vUnk10);
     IgniteNearby(5.0f);
     if (ASoundManager::IsSingletonCreated() == TTRUE)
         ASoundManager::ms_pSingleton->PlayCue3D(0x70, m_vUnk10.AsVector3(), -1.0f);
@@ -188,13 +188,13 @@ void AProjectileFlare::StopEffects()
         m_pFlameEffect->Kill();
         m_pFlameEffect = TNULL;
     }
-    if (m_pUnk4C) {
-        m_pUnk4C->StopEmitting(0, 1);
-        m_pUnk4C = TNULL;
+    if (m_pEffect1) {
+        m_pEffect1->StopEmitting(0, 1);
+        m_pEffect1 = TNULL;
     }
-    if (m_pUnk50) {
-        m_pUnk50->StopEmitting(0, 1);
-        m_pUnk50 = TNULL;
+    if (m_pEffect2) {
+        m_pEffect2->StopEmitting(0, 1);
+        m_pEffect2 = TNULL;
     }
 }
 
@@ -204,7 +204,7 @@ void AProjectileFlare::SpawnExplosion()
         TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(
             0xC, m_vUnk10, TVector4::VEC_ZERO);
         if (pProjectile)
-            pProjectile->m_pUnk40 = m_pUnk40;
+            pProjectile->m_pUnk40 = m_pShooter;
     }
 }
 
@@ -238,23 +238,23 @@ void AProjectileFlare::IgniteNearby(TFLOAT a_fUnk)
 void AProjectileFlare::Finish()
 {
     AProjectile::Finish();
-    m_oUnk88.Stop();
-    m_pUnk40 = TNULL;
-    m_iUnk7C = 0;
+    m_oShadow.Stop();
+    m_pShooter = TNULL;
+    m_iFlareState = 0;
 }
 
 void AProjectileFlare::OnLifeTimeEnd()
 {
     StopEffects();
-    if (m_oUnk70.IsActive() != 0)
-        m_oUnk70.Stop();
+    if (m_oRings.IsActive() != 0)
+        m_oRings.Stop();
     Finish();
 }
 
 TFLOAT AProjectileFlare::GetShadowHeight()
 {
-    if (m_iUnk7C == 2)
-        return m_oUnk70.m_oRing.GetSize();
+    if (m_iFlareState == 2)
+        return m_oRings.m_oRing.GetSize();
     return 1.5625f;
 }
 

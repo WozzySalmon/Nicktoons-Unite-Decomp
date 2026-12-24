@@ -112,7 +112,7 @@ AEnemyBehaviour *AEnemySchedule::GetEnemyBehaviour()
 
 TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0x10:
     case 0x1E:
@@ -340,14 +340,14 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         GetEnemy()->UpdateDeathFade(m_pManager->GetTaskTime(), m_pManager->GetTaskTimeLimit());
         return;
     case 0x23:
-        if (!GetEnemy()->m_oUnk3D4.IsSet(3)) {
+        if (!GetEnemy()->m_oEnemyFlags2.IsSet(3)) {
             OnTaskFinished(0x23, 0);
             return;
         }
         GetEnemy()->m_pAnimD0->KillAllAnimations();
         return;
     case 0x26:
-        if ((GetEnemy()->m_fUnk3A4 > 0.0f || GetEnemy()->IsHitAnimationDone()) && !GetEnemy()->IsDead())
+        if ((GetEnemy()->m_fStunTimeLeft > 0.0f || GetEnemy()->IsHitAnimationDone()) && !GetEnemy()->IsDead())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
@@ -407,7 +407,7 @@ void AEnemySchedule::OnTaskFailed(TINT a_iUnk)
     }
     ANTCharEntity &rOwner = *static_cast<ANTCharEntity *>(m_pOwner);
     static_cast<AEnemy &>(rOwner).StopHitAnimation();
-    if (GetEnemy()->m_oUnk3D4.IsSet(3)) {
+    if (GetEnemy()->m_oEnemyFlags2.IsSet(3)) {
         m_iRunning = 0;
         m_pBehaviour->OnScheduleFinished(m_pManager->GetSchedule(), (void *)TTRUE);
     } else {
@@ -508,7 +508,7 @@ TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)
     switch (m_iKnockbackTask) {
     case 9: {
         bDone = TFALSE;
-        TFLOAT fTime = m_pManager->m_fUnkC;
+        TFLOAT fTime = m_pManager->m_fTaskTime;
         if (fTime >= GetMinJumpTime())
             bDone = OwnerMotor(this)->IsOnGround() == TTRUE;
         return bDone;

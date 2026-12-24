@@ -54,8 +54,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 
 ALineEffect::ALineEffect()
 {
-    m_iUnk78 = 0;
-    m_fUnk7C = -1.0f;
+    m_iPhase = 0;
+    m_fPhaseTime = -1.0f;
 }
 
 void ALineEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
@@ -91,16 +91,16 @@ ALineEffect::~ALineEffect()
 
 void ALineEffect::Fire(const TVector4 &a_rStart, const TVector4 &a_rEnd)
 {
-    m_vUnk40 = a_rEnd;
-    m_iUnk78 = 1;
-    m_fUnk7C = 1.0f;
+    m_vEnd = a_rEnd;
+    m_iPhase = 1;
+    m_fPhaseTime = 1.0f;
     m_vUnk90 = a_rStart;
     PlaceModels();
 }
 
 void ALineEffect::PlaceModels()
 {
-    TVector4 vDirection = m_vUnk40 - m_vUnk90;
+    TVector4 vDirection = m_vEnd - m_vUnk90;
     TFLOAT fLength = vDirection.Magnitude();
     m_iCount = TMath::FloorToInt(fLength * 0.33333334f);
     if (m_iCount == 0)
@@ -125,30 +125,30 @@ void ALineEffect::PlaceModels()
 
 void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk78 == 0)
+    if (m_iPhase == 0)
         return;
-    m_fUnk7C -= a_fDeltaTime;
-    switch (m_iUnk78) {
+    m_fPhaseTime -= a_fDeltaTime;
+    switch (m_iPhase) {
     case 1:
-        if (m_fUnk7C <= 0.0f) {
-            m_iUnk78 = 2;
-            m_fUnk7C = m_fUnk84;
-            TVector4 vDirection = m_vUnk40 - a_rStart;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 2;
+            m_fPhaseTime = m_fUnk84;
+            TVector4 vDirection = m_vEnd - a_rStart;
             vDirection.Multiply(1.0f / vDirection.Magnitude());
             vDirection.Negate3(vDirection);
-            m_oEffect.Init(m_vUnk40, vDirection, 0);
+            m_oEffect.Init(m_vEnd, vDirection, 0);
         }
         break;
     case 2:
-        if (m_fUnk7C <= 0.0f) {
-            m_iUnk78 = 3;
-            m_fUnk7C = 1.0f;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 3;
+            m_fPhaseTime = 1.0f;
             m_oEffect.Stop();
         }
         break;
     default:
-        if (m_fUnk7C <= 0.0f) {
-            m_iUnk78 = 0;
+        if (m_fPhaseTime <= 0.0f) {
+            m_iPhase = 0;
             for (TINT i = 0; i < 3; i++) {
                 m_aoModels[i][0]->SetVisible(0);
                 m_aoModels[i][1]->SetVisible(0);
@@ -161,9 +161,9 @@ void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     m_vUnk90 = a_rStart;
     PlaceModels();
     StretchModels(a_rStart, a_fDeltaTime);
-    switch (m_iUnk78) {
+    switch (m_iPhase) {
     case 1: {
-        TFLOAT fFade = 1.0f - m_fUnk7C;
+        TFLOAT fFade = 1.0f - m_fPhaseTime;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -174,7 +174,7 @@ void ALineEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         m_oEffect.Update(a_fDeltaTime);
         break;
     default: {
-        TFLOAT fFade = m_fUnk7C;
+        TFLOAT fFade = m_fPhaseTime;
         for (TINT i = 0; i < m_iCount; i++) {
             m_aoModels[i][0]->SetOpacity(fFade);
             m_aoModels[i][1]->SetOpacity(fFade);
@@ -190,7 +190,7 @@ static const TFLOAT s_afUnk7F1DE9D0Weights[2] = {0.5f, 1.0f};
 
 void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 {
-    TVector4 vDirection = m_vUnk40 - a_rStart;
+    TVector4 vDirection = m_vEnd - a_rStart;
     TFLOAT fLength = vDirection.Magnitude();
     vDirection.Normalise();
     TFLOAT fStretch = fLength / (TFLOAT)m_iCount * 0.33333334f;
@@ -202,7 +202,7 @@ void ALineEffect::StretchModels(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         TFLOAT fMin = 0.0001f;
         TVector4 vScale(1.0f, TMath::Max(fMin, fStretch), 1.0f, 1.0f);
         TVector4 vPosition;
-        vPosition.Lerp4(a_rStart, m_vUnk40, (TFLOAT)i / (TFLOAT)m_iCount);
+        vPosition.Lerp4(a_rStart, m_vEnd, (TFLOAT)i / (TFLOAT)m_iCount);
         ALinearPair *pValue = m_aoValues;
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetUnk20(vScale);

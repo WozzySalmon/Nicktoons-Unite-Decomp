@@ -26,22 +26,22 @@ APropPrism::APropPrism()
     // The original clears the eleven model references once more after the
     // two controllers have been constructed.
     for (TINT i = 0; i < 11; i++)
-        m_arefUnk110[i] = TNULL;
+        m_apBeams[i] = TNULL;
 }
 
 APropPrism::~APropPrism()
 {
     SetHumSound(0);
     for (TINT i = 0; i < 11; i++) {
-        if (m_arefUnk110[i]) {
-            AModelInstance *pModel = m_arefUnk110[i];
-            m_arefUnk110[i] = TNULL;
+        if (m_apBeams[i]) {
+            AModelInstance *pModel = m_apBeams[i];
+            m_apBeams[i] = TNULL;
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
-    if (m_refUnk13C) {
-        AModelInstance *pModel = m_refUnk13C;
-        m_refUnk13C = TNULL;
+    if (m_pOnModel) {
+        AModelInstance *pModel = m_pOnModel;
+        m_pOnModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -66,33 +66,33 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
 
     TINT i;
     for (i = 0; i < 11; i++) {
-        if (m_arefUnk110[i] == TNULL) {
-            m_arefUnk110[i] = lbl_801958A0->CreateInstance(strBeamName);
-            m_arefUnk110[i]->SetVisible(0);
-            m_arefUnk110[i]->SetBlendModeAlpha();
-            m_arefUnk110[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_arefUnk110[i]->SetUVWrap(0, 0);
-            m_arefUnk110[i]->m_iFlags |= 0x10;
+        if (m_apBeams[i] == TNULL) {
+            m_apBeams[i] = lbl_801958A0->CreateInstance(strBeamName);
+            m_apBeams[i]->SetVisible(0);
+            m_apBeams[i]->SetBlendModeAlpha();
+            m_apBeams[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_apBeams[i]->SetUVWrap(0, 0);
+            m_apBeams[i]->m_iFlags |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
-            m_arefUnk110[i]->SetUnk20(oGlow);
+            m_apBeams[i]->SetUnk20(oGlow);
         }
     }
     for (i = 0; i < 5; i++) {
-        if (m_arefUnk110[i])
-            m_arefUnk110[i]->SetBillboardUp(TVector4::VEC_NEGY);
+        if (m_apBeams[i])
+            m_apBeams[i]->SetBillboardUp(TVector4::VEC_NEGY);
     }
     for (i = 5; i < 11; i++) {
-        if (m_arefUnk110[i]) {
+        if (m_apBeams[i]) {
             TVector4 oBeam(0.0f, 0.0f, 0.0f, 9.65566635f);
-            m_arefUnk110[i]->SetBoundingSphere(oBeam);
-            m_arefUnk110[i]->SetBillboardUp(TVector4::VEC_POSZ);
+            m_apBeams[i]->SetBoundingSphere(oBeam);
+            m_apBeams[i]->SetBillboardUp(TVector4::VEC_POSZ);
         }
     }
-    if (m_refUnk13C == TNULL) {
-        m_refUnk13C = lbl_801958A0->CreateInstance(strOnName);
-        m_refUnk13C->SetVisible(1);
-        m_refUnk13C->SetMatrix(TMatrix44::IDENTITY);
-        m_refUnk13C->SetUVWrap(0, 0);
+    if (m_pOnModel == TNULL) {
+        m_pOnModel = lbl_801958A0->CreateInstance(strOnName);
+        m_pOnModel->SetVisible(1);
+        m_pOnModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pOnModel->SetUVWrap(0, 0);
     }
 }
 
@@ -111,9 +111,9 @@ void APropPrism::PostCreate()
         TVector4 oPos = m_vTranslation;
         oPos.y -= 1.0f;
         for (i = 0; i < 5; i++) {
-            if (m_arefUnk110[i]) {
-                m_arefUnk110[i]->SetMatrix(GetTransform());
-                m_arefUnk110[i]->SetPosition(oPos);
+            if (m_apBeams[i]) {
+                m_apBeams[i]->SetMatrix(GetTransform());
+                m_apBeams[i]->SetPosition(oPos);
                 oPos.y -= 4.827833176f;
             }
         }
@@ -128,15 +128,15 @@ void APropPrism::PostCreate()
         oDir.w = 1.0f;
         oPos.y -= 0.75f;
         for (i = 0; i < 6; i++) {
-            if (m_arefUnk110[i + 5]) {
-                m_arefUnk110[i + 5]->SetPosition(oPos);
-                m_arefUnk110[i + 5]->SetBillboardUp(oDir);
+            if (m_apBeams[i + 5]) {
+                m_apBeams[i + 5]->SetPosition(oPos);
+                m_apBeams[i + 5]->SetBillboardUp(oDir);
                 TVector4 oScaled = oDir * 4.827833176f;
                 oPos.Add(oScaled);
             }
         }
-        if (m_refUnk13C)
-            m_refUnk13C->SetMatrix(GetTransform());
+        if (m_pOnModel)
+            m_pOnModel->SetMatrix(GetTransform());
     }
 }
 
@@ -154,8 +154,8 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk144 < 1.0f) {
         } else {
             for (TINT i = 0; i < 6; i++) {
-                if (m_arefUnk110[i + 5])
-                    m_arefUnk110[i + 5]->SetVisible(1);
+                if (m_apBeams[i + 5])
+                    m_apBeams[i + 5]->SetVisible(1);
             }
         }
     }
@@ -168,14 +168,14 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         oMatrix.RotateY2(-fAngle);
         oMatrix.SetTranslation(m_vTranslation);
         m_oUnk15C.Update(a_fDeltaTime);
-        if (m_refUnk13C) {
-            m_refUnk13C->SetMatrix(oMatrix);
-            m_refUnk13C->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
+        if (m_pOnModel) {
+            m_pOnModel->SetMatrix(oMatrix);
+            m_pOnModel->SetFXMeshValues(m_oUnk15C.m_fUnk0, 0, m_oUnk15C.GetUnk4(), 0);
         }
         m_oUnk148.Update(a_fDeltaTime);
         for (TINT i = 0; i < 11; i++) {
-            if (m_arefUnk110[i])
-                m_arefUnk110[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
+            if (m_apBeams[i])
+                m_apBeams[i]->SetFXMeshValues(m_oUnk148.m_fUnk0, 0, m_oUnk148.GetUnk4(), 0);
         }
     }
 }
@@ -184,8 +184,8 @@ void APropPrism::PreRenderUpdate()
 {
     AWorldPropStatic::PreRenderUpdate();
     for (TINT i = 0; i < 11; i++) {
-        if (m_arefUnk110[i])
-            m_arefUnk110[i]->UpdateBillboard();
+        if (m_apBeams[i])
+            m_apBeams[i]->UpdateBillboard();
     }
 }
 
@@ -193,11 +193,11 @@ void APropPrism::Activate()
 {
     m_iUnk170 = 1;
     for (TINT i = 0; i < 5; i++) {
-        if (m_arefUnk110[i])
-            m_arefUnk110[i]->SetVisible(1);
+        if (m_apBeams[i])
+            m_apBeams[i]->SetVisible(1);
     }
-    if (m_refUnk13C)
-        m_refUnk13C->SetVisible(1);
+    if (m_pOnModel)
+        m_pOnModel->SetVisible(1);
     m_fEntityRadius = 54.1061630f;
     m_fUnk144 = 0.0f;
 }

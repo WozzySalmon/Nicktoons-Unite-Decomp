@@ -92,23 +92,23 @@ public:
     TFLOAT m_fUnk424;          // 0x424
     TINT m_iUnk428;            // 0x428
     void *m_pPossessed;           // 0x42C: the possessed target
-    TINT m_iUnk430;            // 0x430
+    TINT m_iGhostState;            // 0x430
     TINT m_iUnk434;            // 0x434: slot 107's result
     TFLOAT m_fUnk438;          // 0x438
     TFLOAT m_fUnk43C;          // 0x43C
     TINT m_iUnk440;            // 0x440
     TFLOAT m_fUnk444;          // 0x444
     TUINT8 m_aUnk448[0x8];     // 0x448..0x44F
-    TVector4 m_vUnk450;        // 0x450
+    TVector4 m_vPushDirection;        // 0x450
     class ARibbonParticlesEffectView *m_pRibbon; // 0x460: the ribbon effect
-    TFLOAT m_fUnk464;          // 0x464
-    TFLOAT m_fUnk468;          // 0x468
+    TFLOAT m_fPushSpeed;          // 0x464
+    TFLOAT m_fPushSlowdown;          // 0x468
     TUINT8 m_aUnk46C[0x4];     // 0x46C..0x46F
 };
 
 inline TINT AGhost::GetUnk430() const
 {
-    return m_iUnk430;
+    return m_iGhostState;
 }
 
 #endif

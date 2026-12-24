@@ -38,11 +38,11 @@ APropAnemone::~APropAnemone()
 {
     if (m_pAnimD0) {
         if (m_pAnimation1) {
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation1);
+            m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation1);
             delete m_pAnimation1;
         }
         if (m_pAnimation2) {
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation2);
+            m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation2);
             delete m_pAnimation2;
         }
     }
@@ -58,7 +58,7 @@ void APropAnemone::Tick(TFLOAT a_fDeltaTime)
         return;
     if (!m_pAnimD0->IsAnimationDone(lbl_80196E4C))
         return;
-    if (m_iUnk170 != 0)
+    if (m_iBouncing != 0)
         return;
     if (!m_pAnimD0->HasAnimation(lbl_8019709C))
         return;
@@ -158,7 +158,7 @@ void APropAnemone::CreateAnimations()
 {
     APropTramp::CreateAnimations();
 
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation1 = new ANamedAnimation(&lbl_80197624);
     m_pAnimation2 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;

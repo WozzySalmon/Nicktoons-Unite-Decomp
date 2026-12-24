@@ -31,7 +31,7 @@ public:
     TFLOAT m_fAge;                   // 0x10: the ring's age
     TFLOAT m_fGrowth;                   // 0x14: the radius' growth speed
     TFLOAT m_fRadius;                   // 0x18: the radius
-    ALinearPair m_oUnk1C;             // 0x1C
+    ALinearPair m_oScroll;             // 0x1C
     TINT m_iKind;                     // 0x30: 0 or 1, the ring's kind
     TUINT8 m_aUnk34[0xC];              // 0x34..0x3F
     TVector4 m_vPosition;                 // 0x40: where the ring is

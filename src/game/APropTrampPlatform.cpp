@@ -32,7 +32,7 @@ APropTrampPlatform::~APropTrampPlatform()
         delete m_pTramp;
     if (m_pAnimD0 != TNULL) {
         TRef<ANamedAnimationSet> oSet;
-        oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+        oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
         oSet->RemoveAnimation(m_pTrampAnimation);
     }
     if (m_pTrampAnimation != TNULL)
@@ -62,7 +62,7 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 void APropTrampPlatform::Bounce()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E4C);
-    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnimation != TNULL)
         pAnimation->SetSpeed(m_fUnk278);
 }
@@ -91,7 +91,7 @@ void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         }
         if (iCompare == 0) {
             m_iUnk170 = 0;
-            m_iUnk1D0 = 1;
+            m_iMoveMode = 1;
             return;
         }
     }
@@ -114,7 +114,7 @@ void APropTrampPlatform::SetPosition(const TVector4 &a_rcPosition)
 
 void APropTrampPlatform::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pTrampAnimation = new ANamedAnimation(&lbl_80197624);
 

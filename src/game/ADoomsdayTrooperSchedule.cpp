@@ -75,7 +75,7 @@ void ADoomsdayTrooperSchedule::DeinitialiseClass() {}
 
 TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0x2C: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
@@ -179,7 +179,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         {
             // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
             ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pOwner - 0x10);
-            pEnemy->UpdateDeathFade(m_pManager->m_fUnkC, m_pManager->GetTaskTimeLimit());
+            pEnemy->UpdateDeathFade(m_pManager->m_fTaskTime, m_pManager->GetTaskTimeLimit());
         }
         return;
     case 0x35:

@@ -8,7 +8,7 @@ class ANamedAnimation;
 
 // A world entity (0x160 bytes) that fires Calamitous' turret projectiles. It
 // builds two named animations at 0x150 and 0x154 when constructed with a
-// pooled name, and slot 11 counts m_fUnk158 down to zero, clearing the model
+// pooled name, and slot 11 counts m_fHitTime down to zero, clearing the model
 // instance's vector at 0x50 when it expires. Its main vtable differs from
 // ANTWorldEntityAnimated's in slots 1 (the destructor) and 11.
 class ACalamitousTurret : public ANTWorldEntityAnimated {
@@ -33,7 +33,7 @@ public:
 
     ANamedAnimation *m_pUnk150; // 0x150
     ANamedAnimation *m_pUnk154; // 0x154
-    TFLOAT m_fUnk158;        // 0x158
+    TFLOAT m_fHitTime;        // 0x158
     TINT m_iUnk15C;          // 0x15C
 };
 

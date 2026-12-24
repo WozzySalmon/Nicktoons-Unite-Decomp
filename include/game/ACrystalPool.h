@@ -27,10 +27,10 @@ public:
     ACrystalFire *FindFreeFire();
     ACrystalFireCrack *FindFreeFireCrack();
 
-    ACrystalIce *m_apUnk04[0x60];        // 0x04
-    ACrystalFire *m_apUnk184[0x20];      // 0x184
+    ACrystalIce *m_apIce[0x60];        // 0x04
+    ACrystalFire *m_apFires[0x20];      // 0x184
     ACrystalFireCrack *m_apUnk204[0x20]; // 0x204
-    AParticleEmitter *m_pUnk284;         // 0x284
+    AParticleEmitter *m_pEmitter;         // 0x284
 };
 
 #endif

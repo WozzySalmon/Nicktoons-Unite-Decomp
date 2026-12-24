@@ -63,12 +63,12 @@
 
 AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_pUnkB4 = TNULL;
-    m_pUnkB8 = TNULL;
-    m_pUnkBC = TNULL;
-    m_pUnkC0 = TNULL;
-    m_pUnkC4 = TNULL;
-    m_pUnkC8 = TNULL;
+    m_pText1 = TNULL;
+    m_pText1Holder = TNULL;
+    m_pText2 = TNULL;
+    m_pText2Holder = TNULL;
+    m_pPicture = TNULL;
+    m_pPictureHolder = TNULL;
     m_oCounter.SetTarget(a_iUnk);
     m_oCounter.m_iSound = -1;
     m_oCounter.m_iUnk50 = 1;
@@ -78,103 +78,103 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk174, pBlock->m_fUnk178, pBlock->m_fUnk17C, 1.0f);
 
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
-    m_pUnkB4 = new AGUIFadingText();
+    m_pText1 = new AGUIFadingText();
     const TWCHAR *wszTitle = T2Locale::ms_pSingleton->GetString(0x161);
-    m_pUnkB4->SetUpText((TINT)pFont, wszTitle, pBlock->m_fUnk180);
-    m_pUnkB4->SetAttachment(3, 3);
-    m_pUnkB4->m_oText.SetAttachment(3, 3);
-    m_pUnkB4->m_oText.m_iUnk3C = uiColour;
-    m_pUnkB4->m_oText.SetUnk58(0);
-    m_pUnkB4->SetFlag(1, TTRUE);
+    m_pText1->SetUpText((TINT)pFont, wszTitle, pBlock->m_fUnk180);
+    m_pText1->SetAttachment(3, 3);
+    m_pText1->m_oText.SetAttachment(3, 3);
+    m_pText1->m_oText.m_iUnk3C = uiColour;
+    m_pText1->m_oText.SetUnk58(0);
+    m_pText1->SetFlag(1, TTRUE);
     TFLOAT fW1, fH1;
-    m_pUnkB4->GetDimensions(fW1, fH1);
+    m_pText1->GetDimensions(fW1, fH1);
 
-    m_pUnkB8 = new T2GUIRectangle();
-    m_pUnkB8->Create(pBlock->m_fUnk180, Unk7F2AD1B8(pFont));
-    m_pUnkB8->SetAttachment(3, 3);
-    m_pUnkB8->SetFlag(1, TTRUE);
-    m_pUnkB8->m_iUnk3C = 0;
+    m_pText1Holder = new T2GUIRectangle();
+    m_pText1Holder->Create(pBlock->m_fUnk180, Unk7F2AD1B8(pFont));
+    m_pText1Holder->SetAttachment(3, 3);
+    m_pText1Holder->SetFlag(1, TTRUE);
+    m_pText1Holder->m_iUnk3C = 0;
 
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = (T2GUIFont *)AMenuFont::ms_pUnk801956C4;
-    m_pUnkBC = new AGUIFadingText();
-    m_pUnkBC->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
-    m_pUnkBC->SetAttachment(5, 5);
-    m_pUnkBC->SetFlag(1, TTRUE);
-    m_pUnkBC->m_oText.m_iUnk3C = uiColour;
-    m_pUnkBC->m_oText.SetUnk58(0);
+    m_pText2 = new AGUIFadingText();
+    m_pText2->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, ((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+    m_pText2->SetAttachment(5, 5);
+    m_pText2->SetFlag(1, TTRUE);
+    m_pText2->m_oText.m_iUnk3C = uiColour;
+    m_pText2->m_oText.SetUnk58(0);
     TFLOAT fW, fH;
-    m_pUnkBC->GetDimensions(fW, fH);
+    m_pText2->GetDimensions(fW, fH);
 
-    m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Create(pBlock->m_fUnk184, fH);
-    m_pUnkC0->SetAttachment(3, 5);
-    m_pUnkC0->SetFlag(1, TTRUE);
-    m_pUnkC0->m_iUnk3C = 0;
+    m_pText2Holder = new T2GUIRectangle();
+    m_pText2Holder->Create(pBlock->m_fUnk184, fH);
+    m_pText2Holder->SetAttachment(3, 5);
+    m_pText2Holder->SetFlag(1, TTRUE);
+    m_pText2Holder->m_iUnk3C = 0;
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBg");
-    m_pUnkC4 = new AGUIFadingPicture();
-    m_pUnkC4->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkC4->SetAttachment(4, 4);
-    m_pUnkC4->SetPicture(pEntry);
-    m_pUnkC4->SetFlag(1, TTRUE);
-    m_pUnkC4->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
+    m_pPicture = new AGUIFadingPicture();
+    m_pPicture->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture->SetAttachment(4, 4);
+    m_pPicture->SetPicture(pEntry);
+    m_pPicture->SetFlag(1, TTRUE);
+    m_pPicture->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
     TFLOAT fW2, fH2;
-    m_pUnkC4->GetDimensions(fW2, fH2);
+    m_pPicture->GetDimensions(fW2, fH2);
 
-    m_pUnkC8 = new T2GUIRectangle();
-    m_pUnkC8->Create(fW2, fH2);
-    m_pUnkC8->SetAttachment(5, 5);
-    m_pUnkC8->SetFlag(1, TTRUE);
-    m_pUnkC8->m_iUnk3C = 0;
+    m_pPictureHolder = new T2GUIRectangle();
+    m_pPictureHolder->Create(fW2, fH2);
+    m_pPictureHolder->SetAttachment(5, 5);
+    m_pPictureHolder->SetFlag(1, TTRUE);
+    m_pPictureHolder->m_iUnk3C = 0;
 
-    m_pUnkB8->AddChildTail(m_pUnkB4);
-    AddChildTail(m_pUnkB8);
-    m_pUnkC0->AddChildTail(m_pUnkBC);
-    m_pUnkC8->AddChildTail(m_pUnkC4);
-    m_pUnkC8->AddChildTail(m_pUnkC0);
-    AddChildTail(m_pUnkC8);
+    m_pText1Holder->AddChildTail(m_pText1);
+    AddChildTail(m_pText1Holder);
+    m_pText2Holder->AddChildTail(m_pText2);
+    m_pPictureHolder->AddChildTail(m_pPicture);
+    m_pPictureHolder->AddChildTail(m_pText2Holder);
+    AddChildTail(m_pPictureHolder);
     Unk7F2AC9D8(a_fWidth, a_fHeight);
     m_uiFlags |= 1;
 }
 
 AHudCountIcon::~AHudCountIcon()
 {
-    if (m_pUnkB4) {
-        m_pUnkB4->RemoveFromParent();
-        if (m_pUnkB4)
-            delete m_pUnkB4;
-        m_pUnkB4 = TNULL;
+    if (m_pText1) {
+        m_pText1->RemoveFromParent();
+        if (m_pText1)
+            delete m_pText1;
+        m_pText1 = TNULL;
     }
-    if (m_pUnkB8) {
-        m_pUnkB8->RemoveFromParent();
-        if (m_pUnkB8)
-            delete m_pUnkB8;
-        m_pUnkB8 = TNULL;
+    if (m_pText1Holder) {
+        m_pText1Holder->RemoveFromParent();
+        if (m_pText1Holder)
+            delete m_pText1Holder;
+        m_pText1Holder = TNULL;
     }
-    if (m_pUnkBC) {
-        m_pUnkBC->RemoveFromParent();
-        if (m_pUnkBC)
-            delete m_pUnkBC;
-        m_pUnkBC = TNULL;
+    if (m_pText2) {
+        m_pText2->RemoveFromParent();
+        if (m_pText2)
+            delete m_pText2;
+        m_pText2 = TNULL;
     }
-    if (m_pUnkC0) {
-        m_pUnkC0->RemoveFromParent();
-        if (m_pUnkC0)
-            delete m_pUnkC0;
-        m_pUnkC0 = TNULL;
+    if (m_pText2Holder) {
+        m_pText2Holder->RemoveFromParent();
+        if (m_pText2Holder)
+            delete m_pText2Holder;
+        m_pText2Holder = TNULL;
     }
-    if (m_pUnkC4) {
-        m_pUnkC4->RemoveFromParent();
-        if (m_pUnkC4)
-            delete m_pUnkC4;
-        m_pUnkC4 = TNULL;
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        if (m_pPicture)
+            delete m_pPicture;
+        m_pPicture = TNULL;
     }
-    if (m_pUnkC8) {
-        m_pUnkC8->RemoveFromParent();
-        if (m_pUnkC8)
-            delete m_pUnkC8;
-        m_pUnkC8 = TNULL;
+    if (m_pPictureHolder) {
+        m_pPictureHolder->RemoveFromParent();
+        if (m_pPictureHolder)
+            delete m_pPictureHolder;
+        m_pPictureHolder = TNULL;
     }
 }
 
@@ -187,12 +187,12 @@ void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         SetCountSound(1);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
-        m_pUnkBC->GetText()->SetText(m_oCounter.m_awszText);
+        m_pText2->GetText()->SetText(m_oCounter.m_awszText);
         if (m_oCounter.m_pFont) {
             TFLOAT fWidth, fHeight;
-            m_pUnkBC->GetText()->GetDimensions(fWidth, fHeight);
-            m_pUnkBC->SetDimensions(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
-            m_pUnkBC->GetText()->SetLayoutWidth(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
+            m_pText2->GetText()->GetDimensions(fWidth, fHeight);
+            m_pText2->SetDimensions(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f), fHeight);
+            m_pText2->GetText()->SetLayoutWidth(((AMenuFont *)m_oCounter.m_pFont)->GetWidth(m_oCounter.m_awszText, 1.0f));
         }
     } else {
         SetCountSound(0);

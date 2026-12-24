@@ -44,19 +44,19 @@ void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rUnk10, const T
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
-    m_pUnk64 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F04, m_vUnk10, oDirection, TTRUE);
-    m_pUnk60 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196EF4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (m_pUnk60) {
-        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk60)->GetEmitter(lbl_80196EF4);
-        m_pUnk68 = pObj->EmitOne();
-        if (m_pUnk68) {
-            m_pUnk68->m_fUnk5C = 1.0f;
-            m_pUnk68->m_vUnk10 = m_vUnk10;
+    if (m_pEffect1) {
+        AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(lbl_80196EF4);
+        m_pParticle = pObj->EmitOne();
+        if (m_pParticle) {
+            m_pParticle->m_fUnk5C = 1.0f;
+            m_pParticle->m_vUnk10 = m_vUnk10;
         }
     } else {
-        m_pUnk68 = TNULL;
+        m_pParticle = TNULL;
     }
 }
 
@@ -79,11 +79,11 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
     TVector4 oPrevious(m_vUnk10);
     AProjectile::Update(a_fDeltaTime);
 
-    if (m_pUnk64) {
-        m_pUnk64->m_vPosition = m_vUnk10;
+    if (m_pEffect2) {
+        m_pEffect2->m_vPosition = m_vUnk10;
     }
-    if (m_pUnk68) {
-        m_pUnk68->m_vUnk10 = m_vUnk10;
+    if (m_pParticle) {
+        m_pParticle->m_vUnk10 = m_vUnk10;
     }
 
     TVector4 oDirection = m_vUnk10 - oPrevious;
@@ -119,17 +119,17 @@ void AProjectileCrockerSeekerMissile::Finish()
     AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     AParticleManager::ms_pSingleton->StartEffect(lbl_80196F00, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
-    if (m_pUnk64) {
-        ((AParticleSystemGeneric *)m_pUnk64)->StopEmitting(0, 1);
-        m_pUnk64 = TNULL;
+    if (m_pEffect2) {
+        ((AParticleSystemGeneric *)m_pEffect2)->StopEmitting(0, 1);
+        m_pEffect2 = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->Reset();
-        m_pUnk68 = TNULL;
+    if (m_pParticle) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
     }
-    if (m_pUnk60) {
-        m_pUnk60->Kill();
-        m_pUnk60 = TNULL;
+    if (m_pEffect1) {
+        m_pEffect1->Kill();
+        m_pEffect1 = TNULL;
     }
     AProjectile::Finish();
 }

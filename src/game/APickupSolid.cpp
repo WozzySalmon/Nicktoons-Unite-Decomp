@@ -22,28 +22,28 @@ TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
 
 APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUnk110)
     : APickup2(a_iUnk160, a_rName, 0, a_fUnk110)
-    , m_pUnk180(TNULL)
+    , m_pRibbon(TNULL)
     , m_iUnk184(0)
     , m_iUnk188(1)
     , m_fUnk18C(3.0f)
     , m_fUnk190(0.0f)
     , m_fUnk194(0.0f)
-    , m_iUnk198(5)
+    , m_iBouncesLeft(5)
 {
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.5f);
 }
 
 void APickupSolid::Activate()
 {
-    m_pUnk180 = TNULL;
+    m_pRibbon = TNULL;
     m_iUnk184 = 0;
     m_iUnk188 = 1;
     m_fUnk18C = 3.0f;
     m_fUnk190 = 0.0f;
     m_fUnk194 = 0.0f;
-    m_iUnk198 = 5;
-    if (m_oUnkD0.Unk2C())
-        m_oUnkD0.m_fUnk28 = 1.0f;
+    m_iBouncesLeft = 5;
+    if (m_oStaticMesh.Unk2C())
+        m_oStaticMesh.m_fUnk28 = 1.0f;
     APickup2::Activate();
 }
 
@@ -53,7 +53,7 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
         return;
 
     ANTWorldEntity::Tick(a_fDeltaTime);
-    if ((m_ucEntityBits & 0x10) != 0 || m_iUnk130 == 2) {
+    if ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2) {
         TMatrix44 oTransform = GetTransform();
         oTransform.RotateY2(a_fDeltaTime);
         SetMatrix(oTransform);
@@ -62,9 +62,9 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk184 == 1) {
         m_fUnk190 -= a_fDeltaTime;
         if (m_fUnk190 <= 0.0f) {
-            switch (m_iUnk130) {
+            switch (m_iPickupState) {
             case 0:
-                m_iUnk130 = 3;
+                m_iPickupState = 3;
                 break;
             case 3:
                 UpdateBlink(a_fDeltaTime);
@@ -100,28 +100,28 @@ void APickupSolid::StartBlink()
     TFLOAT fUnk08 = pUnk2C->m_fTimmyHealth;
     m_fUnk18C = fUnk08;
     m_fUnk190 = fUnk08;
-    m_iUnk198 = pUnk2C->m_iUnk0C;
+    m_iBouncesLeft = pUnk2C->m_iUnk0C;
     m_fUnk194 = 0.1f;
 }
 
 void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk198 > 0) {
+    if (m_iBouncesLeft > 0) {
         m_fUnk194 -= a_fDeltaTime;
         if (m_iUnk188 != 0) {
-            if (m_oUnkD0.Unk2C())
-                m_oUnkD0.m_fUnk28 = 1.0f;
+            if (m_oStaticMesh.Unk2C())
+                m_oStaticMesh.m_fUnk28 = 1.0f;
             if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 0;
                 m_fUnk194 = 0.1f;
             }
         } else {
-            if (m_oUnkD0.Unk2C())
-                m_oUnkD0.m_fUnk28 = 0.1f;
+            if (m_oStaticMesh.Unk2C())
+                m_oStaticMesh.m_fUnk28 = 0.1f;
             if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 1;
                 m_fUnk194 = 0.1f;
-                m_iUnk198--;
+                m_iBouncesLeft--;
             }
         }
     } else {
@@ -133,16 +133,16 @@ void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
 
 void APickupSolid::UpdateTrail()
 {
-    if (m_pUnk180 == TNULL)
+    if (m_pRibbon == TNULL)
         return;
 
-    TFLOAT fScale = m_vUnk120.Magnitude() * 0.1f;
-    m_pUnk180->Unk7F22BE9C(TMath::Min(fScale, 1.0f));
+    TFLOAT fScale = m_vVelocity.Magnitude() * 0.1f;
+    m_pRibbon->Unk7F22BE9C(TMath::Min(fScale, 1.0f));
 
     TVector4 vPos = GetCentre();
-    m_pUnk180->m_vUnk10 = vPos;
+    m_pRibbon->m_vUnk10 = vPos;
     TMatrix44 oTransform = GetTransform();
-    m_pUnk180->m_vUnk90 = oTransform.AsBasisVector4(BASISVECTOR_RIGHT);
+    m_pRibbon->m_vUnk90 = oTransform.AsBasisVector4(BASISVECTOR_RIGHT);
 }
 
 void APickupSolid::CreateTrail()
@@ -163,14 +163,14 @@ void APickupSolid::CreateTrail()
     pEffect->m_uUnk74 = 7;
     pEffect->m_uUnk76 = 5;
     pEffect->m_uUnk7C = 0xF4E92BFF;
-    m_pUnk180 = pEffect;
+    m_pRibbon = pEffect;
     UpdateTrail();
 }
 
 void APickupSolid::DestroyTrail()
 {
-    if (m_pUnk180 != TNULL) {
-        m_pUnk180->Unk7F229B44();
-        m_pUnk180 = TNULL;
+    if (m_pRibbon != TNULL) {
+        m_pRibbon->Unk7F229B44();
+        m_pRibbon = TNULL;
     }
 }

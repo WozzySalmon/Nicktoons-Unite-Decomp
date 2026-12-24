@@ -60,7 +60,7 @@ void AGhostRatSchedule::DeinitialiseClass() {}
 TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
 {
     TFLOAT fZero = 0.0f;
-    m_pManager->m_fUnkC = fZero;
+    m_pManager->m_fTaskTime = fZero;
     switch (a_iUnk) {
     case 0x6C: {
         TVector4 oDir = ((ANTCharEntity *)m_pOwner)->GetFacing();

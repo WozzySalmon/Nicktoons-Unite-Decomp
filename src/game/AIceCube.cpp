@@ -37,45 +37,45 @@ template <> ACrystalPool *TSingleton<ACrystalPool>::ms_pSingleton = TNULL;
 TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 AIceCube::AIceCube()
-    : ANTWorldEntityStaticMesh(lbl_8019700C), m_oUnk100(0.0f), m_oUnk144(1.0f), m_oUnk188(0.0f), m_oUnk1CC(1.0f),
-      m_pUnk210(TNULL), m_vUnk220(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fUnk234(0.0f)
+    : ANTWorldEntityStaticMesh(lbl_8019700C), m_oCubeGrow(0.0f), m_oCubeFade(1.0f), m_oPoolGrow(0.0f), m_oPoolFade(1.0f),
+      m_pFrozen(TNULL), m_vCubeSize(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fUnk234(0.0f)
 {
     m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
-    m_oUnk100.AddKey(4.0f, 1.0f);
-    m_oUnk100.AddKey(-2.5f, 0.8f);
-    m_oUnk100.AddKey(2.5f, 1.0f);
-    m_oUnk144.AddKey(-0.01f, 0.98f);
-    m_oUnk144.AddKey(-0.2f, 0.0f);
-    m_oUnk188.AddKey(0.2f, 0.4f);
-    m_oUnk188.AddKey(0.05f, 1.0f);
-    m_oUnk1CC.AddKey(-0.2f, 0.0f);
+    m_oCubeGrow.AddKey(4.0f, 1.0f);
+    m_oCubeGrow.AddKey(-2.5f, 0.8f);
+    m_oCubeGrow.AddKey(2.5f, 1.0f);
+    m_oCubeFade.AddKey(-0.01f, 0.98f);
+    m_oCubeFade.AddKey(-0.2f, 0.0f);
+    m_oPoolGrow.AddKey(0.2f, 0.4f);
+    m_oPoolGrow.AddKey(0.05f, 1.0f);
+    m_oPoolFade.AddKey(-0.2f, 0.0f);
 
     // The block ends the vector before the name temporary below, which
     // takes the same stack slot in the original.
     {
-        m_oUnkD0.GetModel()->SetBlendModeAlpha();
-        m_oUnkD0.GetModel()->SetFXMaterialFlag(1);
+        m_oStaticMesh.GetModel()->SetBlendModeAlpha();
+        m_oStaticMesh.GetModel()->SetFXMaterialFlag(1);
         TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
-        m_oUnkD0.GetModel()->SetBoundingSphere(oVec);
+        m_oStaticMesh.GetModel()->SetBoundingSphere(oVec);
         oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);
         SetHalfSize(oVec);
     }
     SetMatrix(TMatrix44::IDENTITY);
     SetVisible(0);
 
-    m_pUnk238 = lbl_801958A0->CreateInstance(TString8("fx_waterpool"));
-    m_pUnk238->SetVisible(0);
-    m_pUnk238->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
-    m_pUnk238->SetBlendModeAlpha();
+    m_pWaterPool = lbl_801958A0->CreateInstance(TString8("fx_waterpool"));
+    m_pWaterPool->SetVisible(0);
+    m_pWaterPool->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
+    m_pWaterPool->SetBlendModeAlpha();
 }
 
 AIceCube::~AIceCube()
 {
     delete m_pCollision;
-    if (m_pUnk238) {
-        AModelInstance *pModel = m_pUnk238;
-        m_pUnk238 = TNULL;
+    if (m_pWaterPool) {
+        AModelInstance *pModel = m_pWaterPool;
+        m_pWaterPool = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -91,7 +91,7 @@ void AIceCube::SetHalfSize(const TVector4 &a_rcColour)
 
 void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
 {
-    m_pUnk210 = a_pEntity;
+    m_pFrozen = a_pEntity;
     m_iPhase = 0;
 
     TVector4 oPosition(a_pEntity->m_vTranslation);
@@ -103,10 +103,10 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     else
         m_pCollision->m_iFlags = -1;
 
-    a_pEntity->GetIceCubeSize(m_vUnk220);
-    TVector4 oColour = m_vUnk220 * 0.001f;
-    m_oUnkD0.m_vScale = oColour;
-    oColour.Set(m_vUnk220.x, m_vUnk220.z, m_vUnk220.y, 1.0f);
+    a_pEntity->GetIceCubeSize(m_vCubeSize);
+    TVector4 oColour = m_vCubeSize * 0.001f;
+    m_oStaticMesh.m_vScale = oColour;
+    oColour.Set(m_vCubeSize.x, m_vCubeSize.z, m_vCubeSize.y, 1.0f);
     oColour.Multiply(0.5f);
     SetHalfSize(oColour);
     m_vUnk240 = oColour;
@@ -114,18 +114,18 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     HitNearbyEntities();
     SetVisible(1);
     SetInHash(TTRUE);
-    m_oUnk100.Reset();
-    m_oUnk144.Reset();
-    m_oUnk188.Reset();
-    m_oUnk1CC.Reset();
+    m_oCubeGrow.Reset();
+    m_oCubeFade.Reset();
+    m_oPoolGrow.Reset();
+    m_oPoolFade.Reset();
 
-    m_pUnk238->SetMatrix(m_pUnk210->GetTransform());
-    m_pUnk238->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
-    m_pUnk238->SetOpacity(1.0f);
-    if (m_pUnk210->ShowsIceCube())
-        m_pUnk238->SetVisible(1);
+    m_pWaterPool->SetMatrix(m_pFrozen->GetTransform());
+    m_pWaterPool->m_vScale.Set(0.1f, 0.1f, 0.1f, 1.0f);
+    m_pWaterPool->SetOpacity(1.0f);
+    if (m_pFrozen->ShowsIceCube())
+        m_pWaterPool->SetVisible(1);
     else
-        m_pUnk238->SetVisible(0);
+        m_pWaterPool->SetVisible(0);
 
     AParticleManager::ms_pSingleton->StartEffect(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
@@ -133,23 +133,23 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
 void AIceCube::Shatter()
 {
     HitNearbyEntities();
-    m_oUnk100.Reset();
-    m_oUnk144.Reset();
-    m_oUnk188.Reset();
-    m_oUnk1CC.Reset();
+    m_oCubeGrow.Reset();
+    m_oCubeFade.Reset();
+    m_oPoolGrow.Reset();
+    m_oPoolFade.Reset();
     AParticleManager *pParticles = AParticleManager::ms_pSingleton;
-    TVector4 oPosition = m_pUnk210->GetCentre();
+    TVector4 oPosition = m_pFrozen->GetCentre();
     pParticles->StartEffect(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::HitNearbyEntities()
 {
-    if (m_pUnk210->IsHostile())
+    if (m_pFrozen->IsHostile())
         return;
 
-    TFLOAT fRadius = (m_pUnk210->GetHalfSize()->x > m_pUnk210->GetHalfSize()->z)
-                        ? m_pUnk210->GetHalfSize()->x
-                        : m_pUnk210->GetHalfSize()->z;
+    TFLOAT fRadius = (m_pFrozen->GetHalfSize()->x > m_pFrozen->GetHalfSize()->z)
+                        ? m_pFrozen->GetHalfSize()->x
+                        : m_pFrozen->GetHalfSize()->z;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount,
                                                                          TNULL, 0, 0x1F4, 0);
@@ -176,12 +176,12 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     case -1:
         break;
     case 0: {
-        AKeyframedValue *pUnk = &m_oUnk100;
+        AKeyframedValue *pUnk = &m_oCubeGrow;
         pUnk->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
-        m_oUnkD0.m_vScale = m_vUnk220 * fGrow;
-        m_oUnkD0.m_fUnk28 = 1.0f;
+        m_oStaticMesh.m_vScale = m_vCubeSize * fGrow;
+        m_oStaticMesh.m_fUnk28 = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iPhase = 1;
             m_fUnk234 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk14;
@@ -191,7 +191,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     case 1: {
         m_fUnk234 -= a_fDeltaTime;
         if (m_fUnk234 <= 0.0f) {
-            AKeyframedValue *pUnk = &m_oUnk100;
+            AKeyframedValue *pUnk = &m_oCubeGrow;
             pUnk->m_fStart = 1.0f;
             pUnk->ClearKeys();
             pUnk->AddKey(0.1f, 1.0f);
@@ -203,33 +203,33 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 2: {
-        AKeyframedValue *pUnk100 = &m_oUnk100;
-        AKeyframedValue *pUnk188 = &m_oUnk188;
+        AKeyframedValue *pUnk100 = &m_oCubeGrow;
+        AKeyframedValue *pUnk188 = &m_oPoolGrow;
         pUnk100->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk100->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         // The original computes this scaled colour and never reads it.
-        TVector4 oScaled = m_vUnk220 * fGrow;
-        TVector4 oColour(m_vUnk220.x, m_vUnk220.y, m_vUnk220.z * fGrow, 1.0f);
-        m_oUnkD0.m_vScale = oColour;
+        TVector4 oScaled = m_vCubeSize * fGrow;
+        TVector4 oColour(m_vCubeSize.x, m_vCubeSize.y, m_vCubeSize.z * fGrow, 1.0f);
+        m_oStaticMesh.m_vScale = oColour;
         oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
         SetHalfSize(oColour);
 
         pUnk188->Update(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fValue;
         TMath::Clip(fFade, 0.001f, 1.0f);
-        m_pUnk238->SetUnk20(m_vUnk220 * fFade);
+        m_pWaterPool->SetUnk20(m_vCubeSize * fFade);
         if (fGrow < 0.7f) {
-            AKeyframedValue *pUnk144 = &m_oUnk144;
+            AKeyframedValue *pUnk144 = &m_oCubeFade;
             pUnk144->Update(a_fDeltaTime);
-            m_oUnkD0.m_fUnk28 = pUnk144->m_fValue;
+            m_oStaticMesh.m_fUnk28 = pUnk144->m_fValue;
         }
         if (fGrow < 0.3f) {
-            AKeyframedValue *pUnk1CC = &m_oUnk1CC;
+            AKeyframedValue *pUnk1CC = &m_oPoolFade;
             pUnk1CC->Update(a_fDeltaTime);
             TFLOAT fAlpha = pUnk1CC->m_fValue;
-            m_pUnk238->SetOpacity(fAlpha);
-            if (m_pUnk210)
+            m_pWaterPool->SetOpacity(fAlpha);
+            if (m_pFrozen)
                 ReleaseEntity();
             if (fAlpha <= 0.0f) {
                 Reset();
@@ -245,17 +245,17 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
 
 void AIceCube::ReleaseEntity()
 {
-    if (m_pUnk210) {
-        m_pUnk210->OnFrozen(0);
+    if (m_pFrozen) {
+        m_pFrozen->OnFrozen(0);
         SetInHash(TFALSE);
-        m_pUnk210 = TNULL;
+        m_pFrozen = TNULL;
         m_pCollision->m_iFlags = 0;
     }
 }
 
 void AIceCube::Reset()
 {
-    AKeyframedValue *pUnk = &m_oUnk100;
+    AKeyframedValue *pUnk = &m_oCubeGrow;
     ReleaseEntity();
     SetVisible(0);
     m_iPhase = -1;
@@ -264,13 +264,13 @@ void AIceCube::Reset()
     pUnk->AddKey(4.0f, 1.0f);
     pUnk->AddKey(-2.5f, 0.8f);
     pUnk->AddKey(2.5f, 1.0f);
-    m_pUnk238->SetVisible(0);
+    m_pWaterPool->SetVisible(0);
 }
 
 void AIceCube::Explode()
 {
     SpawnShards();
-    m_pUnk210->OnIceCubeBroken();
+    m_pFrozen->OnIceCubeBroken();
     ASoundManager::ms_pSingleton->PlayCue3D(0x54, m_vTranslation.AsVector3(), -1.0f);
     Reset();
 }

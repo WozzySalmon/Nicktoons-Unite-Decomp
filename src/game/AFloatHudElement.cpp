@@ -40,7 +40,7 @@ AFloatHudElement::AFloatHudElement()
     , m_oVector61C(10, 0)
     , m_iUnk62C(0)
     , m_oVector650(10, 0)
-    , m_iUnk660(0)
+    , m_iNumTexts(0)
 {
 }
 
@@ -105,7 +105,7 @@ TBOOL AFloatHudElement::Draw(void *a_pOwner, void *a_pData)
     UpdateItems();
     // Draws the numbers of both sorted lists, the farthest first.
     TINT i = m_iUnk62C - 1;
-    TINT j = m_iUnk660 - 1;
+    TINT j = m_iNumTexts - 1;
     while (i >= 0 || j >= 0) {
         AFloatHudItem *pItem;
         if (i < 0) {
@@ -165,7 +165,7 @@ void AFloatHudElement::UpdateItems()
     TVector3 vCameraDir = GetRow3(pCamera->GetMatrix(), BASISVECTOR_FORWARD);
 
     m_oVector650.Clear();
-    m_iUnk660 = 0;
+    m_iNumTexts = 0;
 
     TNodeList<AFloatHudEntry>::Iterator it = m_oShown.Begin();
     TNodeList<AFloatHudEntry>::Iterator itEnd = m_oShown.End();
@@ -187,7 +187,7 @@ void AFloatHudElement::UpdateItems()
             continue;
         if (TVector3::DotProduct(vCameraDir, vOffset) <= 0.0f)
             continue;
-        if (m_iUnk660 == 64) {
+        if (m_iNumTexts == 64) {
             if (m_oVector650[63]->m_fDistanceSq <= fDistanceSq)
                 continue;
             m_oVector650.PopBack();
@@ -201,7 +201,7 @@ void AFloatHudElement::UpdateItems()
         pEntry->m_oColour.m_uiAlpha = (TUINT8)((1.0f - fDistanceSq / fMaxDistanceSq) * 255.0f);
 
         m_oVector650.Push(pEntry);
-        m_iUnk660++;
+        m_iNumTexts++;
     }
 }
 

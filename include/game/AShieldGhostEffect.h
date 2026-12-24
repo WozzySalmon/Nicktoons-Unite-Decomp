@@ -24,7 +24,7 @@ public:
     void SetPosition(const TVector4 &a_rcVec);
 
     TRef<AModelInstance> m_pModel0; // 0x0
-    TFLOAT m_fUnk4;           // 0x4
+    TFLOAT m_fTime;           // 0x4
 };
 
 #endif

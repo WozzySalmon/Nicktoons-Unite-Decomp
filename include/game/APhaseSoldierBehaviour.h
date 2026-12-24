@@ -42,8 +42,8 @@ public:
     // last float in this unit's .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk120;                   // 0x120
-    APhaseSoldier *m_apUnk124[3];      // 0x124..0x12F
+    TINT m_iNumSoldiers;                   // 0x120
+    APhaseSoldier *m_apSoldiers[3];      // 0x124..0x12F
     TINT m_iUnk130;                   // 0x130
     TFLOAT m_fUnk134;                 // 0x134
     TUINT8 m_aUnk138[0x8];            // 0x138..0x13F

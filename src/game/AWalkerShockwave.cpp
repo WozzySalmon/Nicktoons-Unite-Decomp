@@ -55,7 +55,7 @@ AWalkerShockwave::~AWalkerShockwave()
     }
 
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnim);
     }
 
@@ -64,7 +64,7 @@ AWalkerShockwave::~AWalkerShockwave()
 
 void AWalkerShockwave::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pAnim = new ANamedAnimation(&lbl_80197624);
 

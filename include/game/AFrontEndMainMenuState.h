@@ -36,7 +36,7 @@ public:
     void SetMenu(AMainMenuScreen *a_pMenu);
     void StartLevel(TINT a_iUnk);
 
-    AMainMenuScreen *m_pUnk58;   // 0x58
+    AMainMenuScreen *m_pScreen;   // 0x58
     TINT m_iUnk5C;            // 0x5C
     TINT m_iLevel;            // 0x60: level
     AGUIBackdrop *m_pPicture; // 0x64

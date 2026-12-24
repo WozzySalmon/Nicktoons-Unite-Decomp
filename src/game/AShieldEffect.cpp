@@ -15,7 +15,7 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
 AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
-    : m_fUnk4(0.0f), m_iRunning(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
+    : m_fEffectTime(0.0f), m_iRunning(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
     m_refModel0 = lbl_801958A0->CreateInstance(a_rName);
     m_refModel0->SetMatrix(TMatrix44::IDENTITY);
@@ -70,7 +70,7 @@ void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *
     m_refModel10->SetOpacity(0.0f);
     m_iRunning = 1;
     m_iUnk14 = (TINT)a_pUnk2;
-    m_fUnk4 = 0.75f;
+    m_fEffectTime = 0.75f;
     if (m_iUnkC != -1)
         ASoundManager::ms_pSingleton->PlayCue3D(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
 }
@@ -81,31 +81,31 @@ void AShieldEffect::Stop()
     m_iUnk14 = 0;
     m_refModel0->SetVisible(0);
     m_refModel10->SetVisible(0);
-    m_fUnk4 = 0.0f;
+    m_fEffectTime = 0.0f;
 }
 
 void AShieldEffect::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk4 > 0.0f) {
-        m_fUnk4 -= a_fDeltaTime;
-        if (m_fUnk4 <= 0.0f) {
+    if (m_fEffectTime > 0.0f) {
+        m_fEffectTime -= a_fDeltaTime;
+        if (m_fEffectTime <= 0.0f) {
             AShieldEffect::Stop();
             return;
         }
         TFLOAT fAlpha;
-        if (m_fUnk4 >= 0.675f)
-            fAlpha = 1.0f - (m_fUnk4 - 0.675f) * 13.333336f;
-        else if (m_fUnk4 >= 0.5025f)
+        if (m_fEffectTime >= 0.675f)
+            fAlpha = 1.0f - (m_fEffectTime - 0.675f) * 13.333336f;
+        else if (m_fEffectTime >= 0.5025f)
             fAlpha = 1.0f;
         else
-            fAlpha = m_fUnk4 * 1.9900497f;
+            fAlpha = m_fEffectTime * 1.9900497f;
         m_refModel0->SetOpacity(fAlpha);
         m_refModel10->SetOpacity(fAlpha);
         TFLOAT fScale;
-        if (m_fUnk4 >= 0.5025f)
-            fScale = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
+        if (m_fEffectTime >= 0.5025f)
+            fScale = (1.0f - (m_fEffectTime - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
         else
-            fScale = m_fUnk4 * 1.7910447f + 1.6f;
+            fScale = m_fEffectTime * 1.7910447f + 1.6f;
         fScale *= m_fUnk30;
         m_refModel10->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
         TMatrix44 mTransform;
@@ -119,12 +119,12 @@ void AShieldEffect::Update(TFLOAT a_fDeltaTime)
 TFLOAT AShieldEffect::GetOpacity()
 {
     TFLOAT fResult;
-    if (m_fUnk4 <= 0.0f)
+    if (m_fEffectTime <= 0.0f)
         fResult = 0.5f;
-    else if (m_fUnk4 >= 0.5025f)
-        fResult = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 0.5f + 0.5f;
+    else if (m_fEffectTime >= 0.5025f)
+        fResult = (1.0f - (m_fEffectTime - 0.5025f) * 4.040404f) * 0.5f + 0.5f;
     else
-        fResult = m_fUnk4 * 0.99502486f + 0.5f;
+        fResult = m_fEffectTime * 0.99502486f + 0.5f;
     return fResult;
 }
 

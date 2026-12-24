@@ -43,7 +43,7 @@ public:
     TINT m_aiY[5];             // 0x468
     TINT m_aiHeight[5];        // 0x47C
     TUINT8 m_aObjects[5][0x20]; // 0x490
-    TINT m_iUnk530;            // 0x530
+    TINT m_iFrameBuffer;            // 0x530
     TINT m_iWidth;             // 0x534
     TINT m_iHeight;            // 0x538
 };

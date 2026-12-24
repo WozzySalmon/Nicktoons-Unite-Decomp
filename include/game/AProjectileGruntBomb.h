@@ -44,7 +44,7 @@ public:
     TINT m_iBone;                 // 0x54: the model joint
     TFLOAT m_fPhase;               // 0x58: the effect's phase
     AParticleSystemGeneric *m_pImpactEffect;     // 0x5C: the impact effect
-    AProjectileShadow m_oUnk60;         // 0x60
+    AProjectileShadow m_oShadow;         // 0x60
     TINT m_iSound;                 // 0x70: the looping sound
     TINT m_iSoundPlaying;                 // 0x74: whether it is playing
     TFLOAT m_fSoundPitch; // 0x78: its pitch

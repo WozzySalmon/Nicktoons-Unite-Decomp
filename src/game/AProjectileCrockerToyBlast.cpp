@@ -36,55 +36,55 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadewave", TNULL);
-        m_pUnkA0 = pManager->CreateInstance(oName);
+        m_pImpactModel3 = pManager->CreateInstance(oName);
     }
-    m_pUnkA0->SetVisible(0);
-    m_pUnkA0->SetBlendModeAlpha();
-    m_pUnkA0->SetMatrix(TMatrix44::IDENTITY);
+    m_pImpactModel3->SetVisible(0);
+    m_pImpactModel3->SetBlendModeAlpha();
+    m_pImpactModel3->SetMatrix(TMatrix44::IDENTITY);
     m_fRadius = 0.01f;
     m_fGlowTime = 0.75f;
-    SetModelUnk20(m_pUnkA0, m_fRadius);
-    m_pUnkA0->SetOpacity(0.0f);
+    SetModelUnk20(m_pImpactModel3, m_fRadius);
+    m_pImpactModel3->SetOpacity(0.0f);
 
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenade", TNULL);
-        m_pUnk90 = pManager->CreateInstance(oName);
+        m_pFlightModel1 = pManager->CreateInstance(oName);
     }
-    m_pUnk90->SetVisible(1);
-    m_pUnk90->SetBlendModeByClass();
-    m_pUnk90->SetPosition(a_rUnk10);
-    m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
+    m_pFlightModel1->SetVisible(1);
+    m_pFlightModel1->SetBlendModeByClass();
+    m_pFlightModel1->SetPosition(a_rUnk10);
+    m_pFlightModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeglow", TNULL);
-        m_pUnk94 = pManager->CreateInstance(oName);
+        m_pFlightModel2 = pManager->CreateInstance(oName);
     }
-    m_pUnk94->SetVisible(1);
-    m_pUnk94->SetBlendModeByClass();
-    m_pUnk94->SetPosition(a_rUnk10);
-    m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk94->m_iFlags |= 0x10;
+    m_pFlightModel2->SetVisible(1);
+    m_pFlightModel2->SetBlendModeByClass();
+    m_pFlightModel2->SetPosition(a_rUnk10);
+    m_pFlightModel2->SetMatrix(TMatrix44::IDENTITY);
+    m_pFlightModel2->m_iFlags |= 0x10;
 
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosion", TNULL);
-        m_pUnk98 = pManager->CreateInstance(oName);
+        m_pImpactModel1 = pManager->CreateInstance(oName);
     }
-    m_pUnk98->SetVisible(0);
-    m_pUnk98->SetBlendModeAlpha();
-    m_pUnk98->SetMatrix(TMatrix44::IDENTITY);
+    m_pImpactModel1->SetVisible(0);
+    m_pImpactModel1->SetBlendModeAlpha();
+    m_pImpactModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosionglow", TNULL);
-        m_pUnk9C = pManager->CreateInstance(oName);
+        m_pImpactModel2 = pManager->CreateInstance(oName);
     }
-    m_pUnk9C->SetVisible(0);
-    m_pUnk9C->SetBlendModeAlpha();
-    m_pUnk9C->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk9C->m_iFlags |= 0x10;
+    m_pImpactModel2->SetVisible(0);
+    m_pImpactModel2->SetBlendModeAlpha();
+    m_pImpactModel2->SetMatrix(TMatrix44::IDENTITY);
+    m_pImpactModel2->m_iFlags |= 0x10;
 
     m_iStage = 1;
     m_apHit[0] = TNULL;
@@ -108,8 +108,8 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
-            m_pUnk90->SetVisible(0);
-            m_pUnk94->SetVisible(0);
+            m_pFlightModel1->SetVisible(0);
+            m_pFlightModel2->SetVisible(0);
 
             // Looks up from the impact for the ground (the distance comes
             // back shortened to the hit).
@@ -124,29 +124,29 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
                 oPosition = m_vUnk10 + oDirection * fDistance;
             oPosition.y += -0.02f;
 
-            m_pUnk98->SetPosition(oPosition);
-            m_pUnk9C->SetPosition(oPosition);
-            SetModelUnk20(m_pUnk98, m_fRadius * 0.55f);
-            SetModelUnk20(m_pUnk9C, m_fRadius * 0.55f);
-            m_pUnk98->SetVisible(1);
-            m_pUnk9C->SetVisible(1);
-            m_pUnkA0->SetPosition(oPosition);
-            m_pUnkA0->SetVisible(1);
+            m_pImpactModel1->SetPosition(oPosition);
+            m_pImpactModel2->SetPosition(oPosition);
+            SetModelUnk20(m_pImpactModel1, m_fRadius * 0.55f);
+            SetModelUnk20(m_pImpactModel2, m_fRadius * 0.55f);
+            m_pImpactModel1->SetVisible(1);
+            m_pImpactModel2->SetVisible(1);
+            m_pImpactModel3->SetPosition(oPosition);
+            m_pImpactModel3->SetVisible(1);
             m_iStage = 2;
             return;
         }
-        m_pUnk90->SetPosition(m_vUnk10);
-        m_pUnk94->SetPosition(m_vUnk10);
+        m_pFlightModel1->SetPosition(m_vUnk10);
+        m_pFlightModel2->SetPosition(m_vUnk10);
         m_vUnk10 = oTarget;
         return;
     }
     case 2:
         UpdateBlast(a_fDeltaTime);
         HitCharactersInBlast();
-        SetModelUnk20(m_pUnk98, m_fRadius * 0.55f);
-        SetModelUnk20(m_pUnk9C, m_fRadius * 0.55f);
-        m_pUnk98->SetOpacity(m_pUnkA0->GetOpacity());
-        m_pUnk9C->SetOpacity(m_pUnkA0->GetOpacity());
+        SetModelUnk20(m_pImpactModel1, m_fRadius * 0.55f);
+        SetModelUnk20(m_pImpactModel2, m_fRadius * 0.55f);
+        m_pImpactModel1->SetOpacity(m_pImpactModel3->GetOpacity());
+        m_pImpactModel2->SetOpacity(m_pImpactModel3->GetOpacity());
         if (m_fGlowTime == 0.0f)
             Finish();
         return;
@@ -155,37 +155,37 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileCrockerToyBlast::UpdateBillboards()
 {
-    if (m_pUnk94)
-        m_pUnk94->UpdateBillboard();
-    if (m_pUnk9C)
-        m_pUnk9C->UpdateBillboard();
+    if (m_pFlightModel2)
+        m_pFlightModel2->UpdateBillboard();
+    if (m_pImpactModel2)
+        m_pImpactModel2->UpdateBillboard();
 }
 
 void AProjectileCrockerToyBlast::Finish()
 {
-    if (m_pUnkA0) {
-        AModelInstance *pModel = m_pUnkA0.Get();
-        m_pUnkA0 = TNULL;
+    if (m_pImpactModel3) {
+        AModelInstance *pModel = m_pImpactModel3.Get();
+        m_pImpactModel3 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk90) {
-        AModelInstance *pModel = m_pUnk90.Get();
-        m_pUnk90 = TNULL;
+    if (m_pFlightModel1) {
+        AModelInstance *pModel = m_pFlightModel1.Get();
+        m_pFlightModel1 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk94) {
-        AModelInstance *pModel = m_pUnk94.Get();
-        m_pUnk94 = TNULL;
+    if (m_pFlightModel2) {
+        AModelInstance *pModel = m_pFlightModel2.Get();
+        m_pFlightModel2 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk98) {
-        AModelInstance *pModel = m_pUnk98.Get();
-        m_pUnk98 = TNULL;
+    if (m_pImpactModel1) {
+        AModelInstance *pModel = m_pImpactModel1.Get();
+        m_pImpactModel1 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_pUnk9C) {
-        AModelInstance *pModel = m_pUnk9C.Get();
-        m_pUnk9C = TNULL;
+    if (m_pImpactModel2) {
+        AModelInstance *pModel = m_pImpactModel2.Get();
+        m_pImpactModel2 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
     m_iStage = 0;
@@ -207,15 +207,15 @@ void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 void AProjectileCrockerToyBlast::UpdateBlast(TFLOAT a_fDeltaTime)
 {
     m_fRadius += a_fDeltaTime * 8.0f;
-    SetModelUnk20(m_pUnkA0, m_fRadius);
+    SetModelUnk20(m_pImpactModel3, m_fRadius);
     m_fGlowTime -= a_fDeltaTime;
     if (m_fGlowTime < 0.0f)
         m_fGlowTime = 0.0f;
     TFLOAT fScale = m_fGlowTime * (4.0f / 3.0f);
     if (fScale > 0.5f)
-        m_pUnkA0->SetOpacity(1.0f);
+        m_pImpactModel3->SetOpacity(1.0f);
     else
-        m_pUnkA0->SetOpacity(fScale + fScale);
+        m_pImpactModel3->SetOpacity(fScale + fScale);
 }
 
 void AProjectileCrockerToyBlast::HitCharactersInBlast()

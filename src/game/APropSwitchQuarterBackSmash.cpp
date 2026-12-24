@@ -33,7 +33,7 @@ APropSwitchQuarterBackSmash::~APropSwitchQuarterBackSmash()
     if (m_pAnimD0 && m_pSmashAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pSmashAnimation);
         }
         if (m_pSmashAnimation)
@@ -56,7 +56,7 @@ void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk
 
 void APropSwitchQuarterBackSmash::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pSmashAnimation = new ANamedAnimation(&lbl_80197624);
 

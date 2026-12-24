@@ -102,10 +102,10 @@ ATimmy::ATimmy()
     , m_iUnk550(0)
     , m_pRemedy560(TNULL)
     , m_iUnk568(0)
-    , m_iUnk56C(0)
+    , m_iComboStep(0)
     , m_fUnk570(0.0f)
     , m_fUnk574(-1.0f)
-    , m_iUnk594(0)
+    , m_iShownModel(0)
 {
     m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk08;
     m_iHealth = m_iMaxHealth;
@@ -168,12 +168,12 @@ ATimmy::~ATimmy()
 
 static inline AToshiAnimationRef *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
-    return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llAnimRefs, a_rName);
+    return a_pAnim->m_oAnimations.FindRef(a_pAnim->m_oAnimations.m_llAnimRefs, a_rName);
 }
 
 static inline AToshiAnimationRef *FindOverlayAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
-    return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rName);
+    return a_pAnim->m_oAnimations.FindRef(a_pAnim->m_oAnimations.m_llOverlayAnimRefs, a_rName);
 }
 
 void *ATimmy::CreateBehaviour()
@@ -207,15 +207,15 @@ void ATimmy::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk570 > 0.0f) {
             m_fUnk570 -= a_fDeltaTime;
             if (m_fUnk570 <= 0.0f)
-                m_iUnk56C = 0;
+                m_iComboStep = 0;
         }
-        if (m_iUnk56C == 3 && !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo1.m_oString) &&
+        if (m_iComboStep == 3 && !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo1.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo2.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo3.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo1O.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo2O.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(g_strAttackCombo3O.m_oString))
-            m_iUnk56C = 0;
+            m_iComboStep = 0;
     }
     if (m_pRemedy560 != TNULL) {
         m_pRemedy560->Update(a_fDeltaTime);
@@ -286,7 +286,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         } else if (pFrame->m_strName == g_strCanCombo2.m_oString) {
             m_iUnk31C = bHandled;
             m_iUnk568 = bHandled;
-            m_iUnk56C = 1;
+            m_iComboStep = 1;
             bHandled = TTRUE;
             m_fUnk570 = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk10;
         } else if (pFrame->m_strName == g_strComboEnd.m_oString) {
@@ -309,9 +309,9 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             ((ANTWorldEntity *)m_pValve)->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
             m_pValve = TNULL;
         } else if (g_strShowProp.m_oString == pFrame->m_strName) {
-            m_aModel598[m_iUnk594]->SetVisible(1);
+            m_aModel598[m_iShownModel]->SetVisible(1);
         } else if (g_strHideProp.m_oString == pFrame->m_strName) {
-            m_aModel598[m_iUnk594]->SetVisible(0);
+            m_aModel598[m_iShownModel]->SetVisible(0);
         }
     }
 
@@ -351,7 +351,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(0x84, -1.0f);
             m_iUnk31C = 1;
             m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
-            m_iUnk56C = 3;
+            m_iComboStep = 3;
         } else {
             OnWeaponCharged();
         }
@@ -363,7 +363,7 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 m_pAnimD0->PlayAnimation(g_strAttackCombo1O.m_oString);
             SetState(0x84, -1.0f);
             m_iUnk31C = 1;
-            m_iUnk56C = 3;
+            m_iComboStep = 3;
         } else {
             OnWeaponCharged();
         }
@@ -373,10 +373,10 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(0x84, -1.0f);
             m_pAnimD0->PlayAnimation(g_strSlamFire.m_oString);
             m_pWeapon558->GetShotCost(TTRUE, TTRUE);
-            m_iUnk56C = 3;
+            m_iComboStep = 3;
         }
     } else if (g_strAttackCombo1.m_oString == pFrame->m_strName || g_strAttackCombo1O.m_oString == pFrame->m_strName) {
-        if (m_iUnk56C != 3 && GetState() == 0x84)
+        if (m_iComboStep != 3 && GetState() == 0x84)
             SetState(2, -1.0f);
     } else if (g_strAttackCombo2.m_oString == pFrame->m_strName || g_strAttackCombo2O.m_oString == pFrame->m_strName) {
         if (GetState() == 0x84)
@@ -401,8 +401,8 @@ void ATimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_iUnk578 = 0;
         SetState(2, -1.0f);
     } else if (g_strAmusing01.m_oString == pFrame->m_strName || g_strAmusing02.m_oString == pFrame->m_strName) {
-        if (m_aModel598[m_iUnk594]->m_iFlags & 1)
-            m_aModel598[m_iUnk594]->SetVisible(0);
+        if (m_aModel598[m_iShownModel]->m_iFlags & 1)
+            m_aModel598[m_iShownModel]->SetVisible(0);
         m_iUnk524 = 0;
     } else {
         APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -493,26 +493,26 @@ void ATimmy::Attack(TINT a_iUnk)
         // weapon once the moving and stationary paths rejoin.
         TBOOL bStarted = TTRUE;
         TBOOL bMoving = m_oComponents.m_pMotor->GetCurrentSpeed() > 0.1f;
-        switch (m_iUnk56C) {
+        switch (m_iComboStep) {
         case 0:
             if (!bMoving) {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo1.m_oString);
-                m_iUnk56C = 3;
+                m_iComboStep = 3;
             } else {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo1O.m_oString);
-                m_iUnk56C = 3;
+                m_iComboStep = 3;
             }
             m_pWeapon558->GetShotCost(0, 1);
             break;
         case 1:
             if (!bMoving) {
                 m_pAnimD0->PlayAnimation(g_strAttackCombo2.m_oString);
-                m_iUnk56C = 3;
+                m_iComboStep = 3;
             } else {
                 m_pAnimD0->StopAnimation(g_strAttackCombo1.m_oString);
                 m_pAnimD0->StopAnimation(g_strAttackCombo1O.m_oString);
                 m_pAnimD0->PlayAnimation(g_strAttackCombo2O.m_oString);
-                m_iUnk56C = 3;
+                m_iComboStep = 3;
             }
             m_pWeapon558->GetShotCost(0, 1);
             break;
@@ -755,7 +755,7 @@ void ATimmy::OnDeath()
     Unk7F0210AC(m_pAnimD0);
     m_fUnk384 = 0.0f;
     m_iUnk31C = 0;
-    m_iUnk56C = 0;
+    m_iComboStep = 0;
     m_iUnk380 = 0;
     APlayerEntity::OnDeath();
 }
@@ -775,7 +775,7 @@ void ATimmy::StopAttack()
     m_iUnk380 = 0;
     m_iUnk31C = 0;
     m_iUnk568 = 0;
-    m_iUnk56C = 0;
+    m_iComboStep = 0;
     m_pAnimD0->StopAnimation(g_strFreezeCharging.m_oString);
     m_pAnimD0->StopAnimation(g_strFreezeChargingO.m_oString);
     m_pAnimD0->StopAnimation(g_strFreezeChargedO.m_oString);
@@ -853,7 +853,7 @@ void ATimmy::UpdateAttachments()
         m_pActiveWeapon->UpdateAttachments();
     if (m_pRemedy560->m_iUnkC0 == 1)
         m_pRemedy560->UpdateGlowBillboard();
-    if (m_iUnk524 == 1 && (m_aModel598[m_iUnk594]->m_iFlags & 1)) {
+    if (m_iUnk524 == 1 && (m_aModel598[m_iShownModel]->m_iFlags & 1)) {
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -861,7 +861,7 @@ void ATimmy::UpdateAttachments()
         }
         oMatrix.RotateX2(-lbl_801984CC);
         oMatrix.RotateY2(lbl_801984C8);
-        m_aModel598[m_iUnk594]->SetMatrix(oMatrix);
+        m_aModel598[m_iShownModel]->SetMatrix(oMatrix);
     }
     APlayerEntity::UpdateAttachments();
 }
@@ -893,7 +893,7 @@ TBOOL ATimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 void ATimmy::UpdateAttackButton(TINT a_iUnk)
 {
-    if ((m_iUnk56C == 1 || m_iUnk56C == 2) && a_iUnk == 1 && IsJumpState(GetState()) == 0) {
+    if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iUnk == 1 && IsJumpState(GetState()) == 0) {
         m_iUnk380 = 0;
         if (m_iUnk3B8 == 1)
             StopAttack();
@@ -1101,7 +1101,7 @@ TINT ATimmy::PlayIdleAnimation(TINT a_iUnk)
 {
     if (m_iWeapon == 2) {
         m_pAnimD0->PlayAnimation(g_strAmusing01.m_oString);
-        m_iUnk594 = a_iUnk;
+        m_iShownModel = a_iUnk;
         return 1;
     }
     switch (a_iUnk) {

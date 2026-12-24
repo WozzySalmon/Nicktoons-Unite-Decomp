@@ -32,7 +32,7 @@ public:
     TFLOAT m_fTime;                  // 0x08: the time since the start
     TFLOAT m_fGrowth;                  // 0x0C: how fast the ring grows
     TFLOAT m_fRadius;                  // 0x10: the ring's radius
-    ALinearPair m_oUnk14;            // 0x14..0x27
+    ALinearPair m_oScroll;            // 0x14..0x27
     TUINT8 m_aUnk28[0x8];             // 0x28..0x2F
     TVector4 m_vOrigin;                // 0x30: where the wave started
     ANTCharEntity *m_pOwner;          // 0x40: who made it

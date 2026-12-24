@@ -51,10 +51,10 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 }
 
 AGlowManager::AGlowManager()
-    : m_pUnk14(TNULL)
+    : m_pEmitter(TNULL)
 {
     for (TINT i = 4; i > 0; i--)
-        m_apUnk04[i - 1] = TNULL;
+        m_apEmitters[i - 1] = TNULL;
 }
 
 void AGlowManager::StartGlow(TINT a_iKey)
@@ -80,26 +80,26 @@ void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
     if (pRing == TNULL) {
         pRing = FindFreeRing(a_iRow);
         if (pRing != TNULL) {
-            if (m_apUnk04[a_iRow] == TNULL) {
+            if (m_apEmitters[a_iRow] == TNULL) {
                 TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
                 AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
-                    m_apUnk04[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
+                    m_apEmitters[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
             }
-            if (m_pUnk14 == TNULL) {
+            if (m_pEmitter == TNULL) {
                 AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
-                    m_pUnk14 = pSystem->GetEmitter(lbl_80196FAC);
+                    m_pEmitter = pSystem->GetEmitter(lbl_80196FAC);
             }
-            if (m_apUnk04[a_iRow] != TNULL && m_pUnk14 != TNULL) {
+            if (m_apEmitters[a_iRow] != TNULL && m_pEmitter != TNULL) {
                 AParticle *pUnk1;
                 AParticle *pUnk2;
                 AParticle *pUnk3;
-                pUnk1 = m_pUnk14->EmitOne();
-                pUnk2 = m_apUnk04[a_iRow]->EmitOne();
-                pUnk3 = m_apUnk04[a_iRow]->EmitOne();
+                pUnk1 = m_pEmitter->EmitOne();
+                pUnk2 = m_apEmitters[a_iRow]->EmitOne();
+                pUnk3 = m_apEmitters[a_iRow]->EmitOne();
                 if (pUnk1 == TNULL || pUnk2 == TNULL || pUnk3 == TNULL) {
                     if (pUnk1 != TNULL)
                         pUnk1->Reset();
@@ -128,22 +128,22 @@ void AGlowManager::Update(TFLOAT a_fDeltaTime)
             if (m_aRings[i][j].Update(a_fDeltaTime))
                 bActive = TTRUE;
         }
-        if (!bActive && m_apUnk04[i] != TNULL) {
-            m_apUnk04[i]->m_pUnkC->m_pSystem->Kill();
-            m_apUnk04[i] = TNULL;
+        if (!bActive && m_apEmitters[i] != TNULL) {
+            m_apEmitters[i]->m_pData->m_pSystem->Kill();
+            m_apEmitters[i] = TNULL;
         }
     }
-    if (m_pUnk14 != TNULL) {
+    if (m_pEmitter != TNULL) {
         TBOOL bInUse = TFALSE;
         for (TINT j = 0; j < 4; j++) {
-            if (m_apUnk04[j] != TNULL) {
+            if (m_apEmitters[j] != TNULL) {
                 bInUse = TTRUE;
                 break;
             }
         }
         if (!bInUse) {
-            m_pUnk14->m_pUnkC->m_pSystem->Kill();
-            m_pUnk14 = TNULL;
+            m_pEmitter->m_pData->m_pSystem->Kill();
+            m_pEmitter = TNULL;
         }
     }
 }

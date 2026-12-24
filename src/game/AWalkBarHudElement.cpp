@@ -44,7 +44,7 @@ AWalkBarHudElement::AWalkBarHudElement(void *a_pUnk)
     m_pUnkA0 = TNULL;
     m_pUnkA4 = TNULL;
     m_vUnkA8 = TVector2::VEC_ZERO;
-    m_fUnkB0 = 0.0f;
+    m_fBarWidth = 0.0f;
     m_fUnkB4 = 0.0f;
     m_fUnkB8 = 0.0f;
     m_fUnkBC = 0.0f;
@@ -105,7 +105,7 @@ TBOOL AWalkBarHudElement::OnAttach()
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA0->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     m_vUnkA8 = vUV1 - vUV0;
-    m_fUnkB0 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
+    m_fBarWidth = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
     m_pUnkA0->SetEnabled(TTRUE);
     m_pUnkA0->m_uiFlags &= ~1;
 
@@ -232,12 +232,12 @@ void AWalkBarHudElement::SetBackgroundFraction(TFLOAT a_fFraction)
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
     m_pUnkA0->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
-    TFLOAT fWidth = m_fUnkB0 * a_fFraction;
+    TFLOAT fWidth = m_fBarWidth * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pUnkA0->GetPicture()->GetDimensions(fPictureW, fPictureH);
     T2GUITransform *pTransform = &m_pUnkA0->m_oTransform;
     TFLOAT fY = m_fUnkB8;
-    pTransform->m_aVectors[2].x = m_fUnkB4 + m_fUnkB0 - fWidth;
+    pTransform->m_aVectors[2].x = m_fUnkB4 + m_fBarWidth - fWidth;
     pTransform->m_aVectors[2].y = fY;
     m_pUnkA0->GetPicture()->SetDimensions(fWidth, fPictureH);
 }
@@ -250,12 +250,12 @@ void AWalkBarHudElement::SetBarFraction(TFLOAT a_fFraction)
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
     m_pUnkA4->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
-    TFLOAT fWidth = m_fUnkB0 * a_fFraction;
+    TFLOAT fWidth = m_fBarWidth * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pUnkA4->GetPicture()->GetDimensions(fPictureW, fPictureH);
     T2GUITransform *pTransform = &m_pUnkA4->m_oTransform;
     TFLOAT fY = m_fUnkC0;
-    pTransform->m_aVectors[2].x = m_fUnkBC + m_fUnkB0 - fWidth;
+    pTransform->m_aVectors[2].x = m_fUnkBC + m_fBarWidth - fWidth;
     pTransform->m_aVectors[2].y = fY;
     m_pUnkA4->GetPicture()->SetDimensions(fWidth, fPictureH);
 }

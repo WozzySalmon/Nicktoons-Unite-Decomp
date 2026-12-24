@@ -213,8 +213,8 @@ public:
     TUnk7F06A114Step m_aSteps[33];     // 0xD8: each step's time and memory
     TINT m_iUnk1E0;                    // 0x1E0
     TUnk7F06A114Phase m_aPhases[2];    // 0x1E4
-    TINT m_iUnk20C;                    // 0x20C
-    TINT m_iUnk210;                    // 0x210
+    TINT m_iPhaseTextures;                    // 0x20C
+    TINT m_iLevelTextures;                    // 0x210
     TUnk7F23FA40 *m_pLoader;          // 0x214: the NTA file being read
     TUnk7F028174 m_oUnk218;            // 0x218 (its vptr is at 0x540)
     TUINT8 m_aUnk544[4];               // 0x544

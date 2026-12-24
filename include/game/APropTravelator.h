@@ -73,7 +73,7 @@ public:
     TBOOL IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &a_rUnk);
     TBOOL MovesObject(TObject &a_rObject);
 
-    TVector4 m_vecUnk100;              // 0x100
+    TVector4 m_vDirection;              // 0x100
     TFLOAT m_fSpeed;                  // 0x110: "Speed"
     TUINT8 m_aUnk114[0xC];             // 0x114..0x11F
     TVector4 m_vVelocity;              // 0x120: direction times speed

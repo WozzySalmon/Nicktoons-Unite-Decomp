@@ -44,7 +44,7 @@ public:
     TFLOAT m_fUnk60; // 0x60
     TFLOAT m_fUnk64; // 0x64
     TUINT8 m_aUnk68[0x8]; // 0x68..0x6F
-    TVector4 m_vUnk70; // 0x70
+    TVector4 m_vEnemyPosition; // 0x70
 };
 
 extern AAIScheduleTable<10> g_oUnk801288B0;

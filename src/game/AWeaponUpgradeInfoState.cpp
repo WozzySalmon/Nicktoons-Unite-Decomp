@@ -13,7 +13,7 @@
 TDEFINE_CLASS(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
 
 AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
-    : m_iUnk58(0), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_pUnk68(TNULL)
+    : m_iUnk58(0), m_pText(TNULL), m_pTextHolder(TNULL), m_pFrame(TNULL)
 {
     // Stored after the string is released: a local.
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
@@ -66,7 +66,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk5C = new T2GUITextBox();
+    m_pText = new T2GUITextBox();
     TINT iIndex = m_iUpgrade;
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
@@ -83,55 +83,55 @@ void AWeaponUpgradeInfoState::OnInsertion()
     const TWCHAR *pText2 = pLocale->GetString(iName);
     TStringManager::String16Format(m_wszText, 0x12C, ms_wszFormat, pText1, pText2);
 
-    Unk7F2AE9D0(m_pUnk5C, pFont, fWidth * 0.7f);
-    m_pUnk5C->SetText(m_wszText);
-    m_pUnk5C->SetAttachment(4, 4);
-    m_pUnk5C->SetTransform(0.0f, 15.0f, 0.0f);
+    Unk7F2AE9D0(m_pText, pFont, fWidth * 0.7f);
+    m_pText->SetText(m_wszText);
+    m_pText->SetAttachment(4, 4);
+    m_pText->SetTransform(0.0f, 15.0f, 0.0f);
 
     TFLOAT fWidth2, fHeight2;
-    m_pUnk5C->GetDimensions(fWidth2, fHeight2);
-    m_pUnk60 = new T2GUIRectangle();
-    Create(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
-    m_pUnk60->SetAttachment(4, 4);
-    m_pUnk60->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
-    m_pUnk60->m_uiFlags |= 1;
+    m_pText->GetDimensions(fWidth2, fHeight2);
+    m_pTextHolder = new T2GUIRectangle();
+    Create(m_pTextHolder, fWidth * 0.85f, fHeight2 + 116.0f);
+    m_pTextHolder->SetAttachment(4, 4);
+    m_pTextHolder->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
+    m_pTextHolder->m_uiFlags |= 1;
 
-    m_pUnk68 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
+    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
     T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
-    m_pUnk64 = new T2GUIRectangle();
-    Create(m_pUnk64, 48.0f, 48.0f);
-    m_pUnk64->SetAttachment(1, 1);
-    SetMaterial(m_pUnk64, pSection);
-    m_pUnk64->SetTransform(0.0f, 15.0f, 0.0f);
+    m_pPicture = new T2GUIRectangle();
+    Create(m_pPicture, 48.0f, 48.0f);
+    m_pPicture->SetAttachment(1, 1);
+    SetMaterial(m_pPicture, pSection);
+    m_pPicture->SetTransform(0.0f, 15.0f, 0.0f);
 
-    m_pUnk60->AddChildTail(m_pUnk68);
-    m_pUnk60->AddChildTail(m_pUnk5C);
-    m_pUnk60->AddChildTail(m_pUnk64);
-    pRoot->AddChildTail(m_pUnk60);
-    m_pUnk68->HideText();
+    m_pTextHolder->AddChildTail(m_pFrame);
+    m_pTextHolder->AddChildTail(m_pText);
+    m_pTextHolder->AddChildTail(m_pPicture);
+    pRoot->AddChildTail(m_pTextHolder);
+    m_pFrame->HideText();
 }
 
 void AWeaponUpgradeInfoState::OnRemoval()
 {
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        delete m_pPicture;
+        m_pPicture = TNULL;
     }
-    if (m_pUnk5C) {
-        m_pUnk5C->RemoveFromParent();
-        delete m_pUnk5C;
-        m_pUnk5C = TNULL;
+    if (m_pText) {
+        m_pText->RemoveFromParent();
+        delete m_pText;
+        m_pText = TNULL;
     }
-    if (m_pUnk68) {
-        m_pUnk68->RemoveFromParent();
-        delete m_pUnk68;
-        m_pUnk68 = TNULL;
+    if (m_pFrame) {
+        m_pFrame->RemoveFromParent();
+        delete m_pFrame;
+        m_pFrame = TNULL;
     }
-    if (m_pUnk60) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pTextHolder) {
+        m_pTextHolder->RemoveFromParent();
+        delete m_pTextHolder;
+        m_pTextHolder = TNULL;
     }
     AGameState::OnRemoval();
 }

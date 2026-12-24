@@ -139,8 +139,8 @@ extern const TUnk7F06A114PhaseNames lbl_800504A0[2] __asm__("lbl_800504A0");
 
 ALevelWorld::ALevelWorld(const ALevelLoadParams *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pLevelInfo(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
-      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iUnk1E0(a_iUnk), m_iUnk20C(0),
-      m_iUnk210(0), m_pLoader(TNULL)
+      m_uiNumRegions(0), m_pRegions(TNULL), m_iLoadingStep(0), m_iUnk1E0(a_iUnk), m_iPhaseTextures(0),
+      m_iLevelTextures(0), m_pLoader(TNULL)
 {
     TUtil::MemCopy(&m_oParams, a_pParams, sizeof(m_oParams));
     // Only the first 33 words: half the step table.
@@ -258,9 +258,9 @@ ALevelWorld::~ALevelWorld()
     ARenderer::UnloadLighting();
     AStaticMeshManager::ms_pSingleton->ClearItems();
     DestroyPhaseMaterials();
-    if (m_iUnk20C != 0) {
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk20C);
-        m_iUnk20C = 0;
+    if (m_iPhaseTextures != 0) {
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iPhaseTextures);
+        m_iPhaseTextures = 0;
     }
     AParticleManager::ms_pSingleton->Clear();
     ALevelPieceManager::ms_pSingleton->UnloadPieces();
@@ -277,9 +277,9 @@ ALevelWorld::~ALevelWorld()
     for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
     m_oLists.m_oUnk18.Clear();
-    if (m_iUnk210 != 0) {
-        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk210);
-        m_iUnk210 = 0;
+    if (m_iLevelTextures != 0) {
+        ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLevelTextures);
+        m_iLevelTextures = 0;
     }
     ALevelPieceManager::ms_pSingleton->UnloadPieceLibraries();
     delete ALevelPieceManager::ms_pSingleton;
@@ -688,7 +688,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         m_pLoader = TNULL;
         break;
     case LOADINGSTATE_LoadPhaseMats:
-        m_iUnk20C = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
+        m_iPhaseTextures = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/common/phasettl.ttl");
         CreatePhaseMaterials();
         PrintMemInfo("LOADINGSTATE_LoadPhaseMats", TNULL);
         break;
@@ -697,7 +697,7 @@ TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
         if (m_oParams.m_szUnk44 != TNULL)
             ARenderer::LoadLighting(m_oParams.m_szUnk44);
         if (m_oParams.m_szTextures != TNULL)
-            m_iUnk210 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(m_oParams.m_szTextures);
+            m_iLevelTextures = ATextureLibraryManager::ms_pSingleton->LoadLibrary(m_oParams.m_szTextures);
         if (m_pLevelInfo != TNULL)
             ALevelPieceManager::ms_pSingleton->LoadPieceNow(((const TCHAR **)m_pLevelInfo)[4]);
         PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);

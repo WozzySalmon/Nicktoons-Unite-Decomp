@@ -79,19 +79,19 @@ public:
     TINT m_iLeftHandBone;   // the left-hand locator bone
     TINT m_iOverlayHandBone;   // the right-hand locator bone (overlay)
     TINT m_iHeadBone;   // the head bone
-    AWeaponGhostFist *m_pUnk554;
-    AWeaponPhaseShift *m_pUnk558;
-    AWeaponGhostWail *m_pUnk55C;
+    AWeaponGhostFist *m_pGhostFist;
+    AWeaponPhaseShift *m_pPhaseShift;
+    AWeaponGhostWail *m_pGhostWail;
     TINT m_iUnk560;
     TINT m_iUnk564;
     TINT m_iUnk568;
-    TINT m_iUnk56C;
-    TINT m_iUnk570;
+    TINT m_iChargeState;
+    TINT m_iComboStep;
     TFLOAT m_fUnk574;
     ANTWorldEntity *m_pSpecialTarget; // 0x578: the enemy Danny goes for (UseSpecial)
-    TFLOAT m_fUnk57C;
+    TFLOAT m_fSpecialTime;
     TINT m_iUnk580;
-    AMissileEffect *m_pUnk584;
+    AMissileEffect *m_pMissileEffect;
     TINT m_iUnk588;
     TINT m_iUnk58C; // 0x58C: the object is 0x590 bytes (CreateTObject)
 

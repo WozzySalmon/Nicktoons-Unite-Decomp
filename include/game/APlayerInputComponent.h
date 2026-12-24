@@ -32,7 +32,7 @@ public:
     TINT m_iJumpPressed;                   // 0x24
     TINT m_iJumpHeld;                   // 0x28
     TINT m_iJumpReleased;                   // 0x2C
-    TINT m_iUnk30;                   // 0x30: input counter
+    TINT m_iNumMovements;                   // 0x30: input counter
     TINT m_iUnk34;                   // 0x34
     TINT m_iUnk38;                   // 0x38
     TINT m_iUnk3C;                   // 0x3C

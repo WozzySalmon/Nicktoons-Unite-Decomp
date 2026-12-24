@@ -40,7 +40,7 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT PushesCharacters() { return m_iUnk198 == 1; } // slot 54
+    virtual TINT PushesCharacters() { return m_iMoving == 1; } // slot 54
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1505B0(); // slot 84
@@ -75,27 +75,27 @@ public:
     TUINT8 m_aUnk17C[4];      // 0x17C
     TVector4 m_vUnk180;       // 0x180
     TFLOAT m_fUnk190;         // 0x190
-    TINT m_iUnk194;           // 0x194
-    TINT m_iUnk198;           // 0x198
+    TINT m_iEntry;           // 0x194
+    TINT m_iMoving;           // 0x198
     TUINT8 m_aUnk19C[4];      // 0x19C
-    TVector4 m_vUnk1A0;       // 0x1A0
-    TVector4 m_oUnk1B0;       // 0x1B0
-    TVector4 m_oUnk1C0;       // 0x1C0
-    TINT m_iUnk1D0;           // 0x1D0
+    TVector4 m_vFirstPoint;       // 0x1A0
+    TVector4 m_vMoveFrom;       // 0x1B0
+    TVector4 m_vMoveTo;       // 0x1C0
+    TINT m_iMoveMode;           // 0x1D0
     TUnk7F15039CGroup m_oUnk1D4; // 0x1D4
-    TVector4 m_vUnk1E0;       // 0x1E0
+    TVector4 m_vStep;       // 0x1E0
     TINT m_iUnk1F0;           // 0x1F0
-    TINT m_iUnk1F4;           // 0x1F4
+    TINT m_iNumSteps;           // 0x1F4
     TINT m_iUnk1F8;           // 0x1F8
     TINT m_iUnk1FC;           // 0x1FC
-    TFLOAT m_fUnk200;         // 0x200
+    TFLOAT m_fWaypointDelay;         // 0x200
     TFLOAT m_fUnk204;         // 0x204
     TINT m_iTriggerOnce;           // 0x208
     TINT m_iUnk20C;           // 0x20C
-    TFLOAT m_fUnk210;         // 0x210
-    TFLOAT m_fUnk214;         // 0x214
-    TFLOAT m_fUnk218;         // 0x218
-    TFLOAT m_fUnk21C;         // 0x21C
+    TFLOAT m_fRotated;         // 0x210
+    TFLOAT m_fRotationDuration;         // 0x214
+    TFLOAT m_fRotationAngle;         // 0x218
+    TFLOAT m_fRotationTime;         // 0x21C
     TINT m_iUnk220;           // 0x220
     TINT m_iUnk224;           // 0x224
     TINT m_iUnk228;           // 0x228
@@ -104,7 +104,7 @@ public:
     // Clear() and PushBack() here.
     T2DynamicVector<TUnk7F14E150> m_oEntries; // 0x230
     TINT m_iSound;            // 0x248
-    TINT m_iUnk24C;           // 0x24C
+    TINT m_iSoundCue;           // 0x24C
     TFLOAT m_fMaxSoundDistance;         // 0x250
     TFLOAT m_fMinSoundDistance;         // 0x254
     TUINT8 m_aUnk258[0x8];    // 0x258
@@ -112,7 +112,7 @@ public:
 
 inline TVector4 APropPlatform::GetUnk1C0() const
 {
-    return m_oUnk1C0;
+    return m_vMoveTo;
 }
 
 // Compatibility: keep direct member names for code that accesses the 0x1D4

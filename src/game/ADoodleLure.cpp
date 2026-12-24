@@ -41,7 +41,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     m_fTimeLeft = 0.0f;
     m_fGatherTime = 0.0f;
     m_iUnk6C = 1;
-    m_iUnk70 = 0;
+    m_iHasLured = 0;
     m_iState = 2;
     m_iFadePhase = 0;
     m_fBrightness = 1.0f;
@@ -82,7 +82,7 @@ ADoodleLure::~ADoodleLure()
 
 void ADoodleLure::CreateAnimations()
 {
-    ANamedAnimationSet *pNamedSet = m_pModel->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pNamedSet = m_pModel->m_oAnimations.GetNamedAnimationSet();
     m_pAnimations = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     ANamedAnimation *pFirst = m_pAnimations;
@@ -133,7 +133,7 @@ void ADoodleLure::Stop()
         m_iUnk6C = 1;
         m_iActive = 0;
         m_pOwner = TNULL;
-        m_iUnk70 = 0;
+        m_iHasLured = 0;
         m_pModel->StopAnimation(lbl_80197124);
         ShowModel(0);
         m_fScale = 1.0f;
@@ -173,7 +173,7 @@ void ADoodleLure::Update(TFLOAT a_fDelta)
         else
             m_iUnk6C = 1;
         m_fGatherTime += a_fDelta;
-        if (m_fGatherTime >= 0.2f && m_iUnk70 == 0) {
+        if (m_fGatherTime >= 0.2f && m_iHasLured == 0) {
             LureNearby();
             m_fGatherTime = 0.0f;
         }
@@ -258,11 +258,11 @@ void ADoodleLure::LureNearby()
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
                     // AEnemy's ANTWorldEntity base is at +0x10.
                     static_cast<AEnemy *>(pEntity)->SetLure(this);
-                    m_iUnk70 = 1;
+                    m_iHasLured = 1;
                 }
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {
                     static_cast<AJellyFish *>(pEntity)->SetLure(this);
-                    m_iUnk70 = 1;
+                    m_iHasLured = 1;
                 }
             }
         }

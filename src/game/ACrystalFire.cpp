@@ -19,7 +19,7 @@ TDEFINE_CLASS(ACrystalFire, ACrystal, 0x10000, 16);
 ACrystalFire::ACrystalFire()
     : ACrystal()
 {
-    m_pUnk1D0 = 0;
+    m_pParticle = 0;
 
     m_oUnk100.AddKey(8.0f, 1.0f);
     m_oUnk100.AddKey(-2.67f, 0.0f);
@@ -47,13 +47,13 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     SetMatrix(oTransform);
     StartGrowing();
 
-    m_pUnk1D0 = a_pParticle;
+    m_pParticle = a_pParticle;
     a_pParticle->m_vUnk10 = vPosition;
     m_oUnk190.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
     m_oUnk190.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
     m_oUnk190.GetTranslation() = vPosition;
-    m_pUnk1D0->m_pMatrix = &m_oUnk190;
+    m_pParticle->m_pMatrix = &m_oUnk190;
 
     APlayerData *pUnk34 = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pUnk34->m_fUnkEC;
@@ -71,12 +71,12 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
         if (fValue <= 0.0f) {
             m_iActive = 0;
             SetVisible(0);
-            AParticle *pParticle = m_pUnk1D0;
+            AParticle *pParticle = m_pParticle;
             pParticle->Reset();
-            m_pUnk1D0 = 0;
+            m_pParticle = 0;
         } else {
-            m_oUnkD0.m_fUnk28 = fValue;
-            AParticle *pParticle = m_pUnk1D0;
+            m_oStaticMesh.m_fUnk28 = fValue;
+            AParticle *pParticle = m_pParticle;
 
             TUINT32 uiColour = pParticle->m_uiColour;
             TFLOAT fR = (TFLOAT)(TINT)(uiColour >> 24) * (1.0f / 255.0f);
@@ -90,8 +90,8 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fColour = pUnk100->m_fValue * m_fUnk1D4;
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
-            m_oUnkD0.m_vScale.Set(fColour, fColour, fColour, 1.0f);
-            m_pUnk1D0->m_fUnk5C = fColour;
+            m_oStaticMesh.m_vScale.Set(fColour, fColour, fColour, 1.0f);
+            m_pParticle->m_fUnk5C = fColour;
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

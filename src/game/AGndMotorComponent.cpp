@@ -99,7 +99,7 @@ AGndMotorComponent::AGndMotorComponent()
       m_pMoveProbe(TNULL), m_iGroundState(0), m_fGroundDistance(-1.0f), m_pGroundEntity(TNULL), m_vJumpOverride(TVector4::VEC_ZERO),
       m_fJumpOverrideTime(0.0f), m_iMovementLocked(0), m_fGravityScale(1.0f), m_iUnk108(-1), m_iUnk10C(-1), m_fPushTime(0.0f),
       m_vPush(TVector4::VEC_ZERO), m_bFaceVelocity(TTRUE), m_bSteering(TTRUE), m_bGravity(TTRUE), m_bSliding(TTRUE),
-      m_bSkidding(TTRUE), m_iJumpDisabled(0), m_fMovingTime(0.0f), m_vUnk150(TVector4::VEC_ZERO), m_fLastMoveTime(0.0f),
+      m_bSkidding(TTRUE), m_iJumpDisabled(0), m_fMovingTime(0.0f), m_vSmoothedFacing(TVector4::VEC_ZERO), m_fLastMoveTime(0.0f),
       m_iLastMoveType(0), m_iUnk168(0), m_iUnk180(0)
 {
     APlayerData *pData = AGameplayData::ms_pSingleton->m_pUnk30;
@@ -250,9 +250,9 @@ void AGndMotorComponent::CheckGround()
             m_vGroundNormal = oHit.m_vNormal;
             TFLOAT fUp = -oHit.m_vNormal.y;
             if (fUp < 1.0f)
-                m_fUnk88 = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
+                m_fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
             else
-                m_fUnk88 = 0.0f;
+                m_fSlope = 0.0f;
         } else {
             m_iGroundState = 0;
             m_pGroundEntity = TNULL;
@@ -282,11 +282,11 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_vAcceleration;
     if (m_bSkidding == TTRUE) {
         if (vDir.NormaliseXZ() > 0.0f) {
-            m_vUnk150 *= 5.0f;
-            m_vUnk150.Add(vDir);
-            m_vUnk150 /= 6.0f;
+            m_vSmoothedFacing *= 5.0f;
+            m_vSmoothedFacing.Add(vDir);
+            m_vSmoothedFacing /= 6.0f;
         } else {
-            m_vUnk150 *= 0.83f;
+            m_vSmoothedFacing *= 0.83f;
             vDir.z = 0.0f;
         }
     }
@@ -298,7 +298,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled) {
@@ -307,7 +307,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
             } else if (fPushSq <= g_fUnk80195AA4 * g_fUnk80195AA4) {
                 bStop = TTRUE;
             }
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C) {
             TVector4 vPlatform = m_pGroundEntity->GetReactionForce(TVector4::VEC_POSY, this);
             if (vPlatform.w < -0.95f) {
                 m_vVelocity.y += vPlatform.y;
@@ -335,7 +335,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
                 GetOwner()->SetState(15, -1.0f);
             m_fMovingTime = 0.0f;
         }
-        TVector4 vFacing = m_vUnk150;
+        TVector4 vFacing = m_vSmoothedFacing;
         if (vFacing.NormaliseXZ() == 0.0f)
             vFacing.z = 0.0f;
         TFLOAT fTurn = vFacing.x * vDir.x + vFacing.z * vDir.z;
@@ -358,7 +358,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
         }
     }
     if (GetOwner()->GetState() == 15 || GetOwner()->GetState() == 16) {
-        TVector4 vFacing = m_vUnk150;
+        TVector4 vFacing = m_vSmoothedFacing;
         if (vFacing.NormaliseXZ() == 0.0f)
             vFacing.z = 0.0f;
         SteerTowards(a_fDeltaTime, vFacing * -1.0f);
@@ -462,11 +462,11 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
     TVector4 vDir = m_vAcceleration;
     if (m_bSkidding == TTRUE) {
         if (vDir.NormaliseXZ() > 0.0f) {
-            m_vUnk150 *= 5.0f;
-            m_vUnk150.Add(vDir);
-            m_vUnk150 /= 6.0f;
+            m_vSmoothedFacing *= 5.0f;
+            m_vSmoothedFacing.Add(vDir);
+            m_vSmoothedFacing /= 6.0f;
         } else {
-            m_vUnk150 *= 0.83f;
+            m_vSmoothedFacing *= 0.83f;
             vDir.z = 0.0f;
         }
     }
@@ -478,12 +478,12 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
     if (m_vVelocity.y >= 0.0f && m_fGroundDistance >= 0.0f) {
         if (m_iGroundState == 1) {
-            if (m_fGroundDistance <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)
+            if (m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iEnabled && (TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                 bStop = TTRUE;
-        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C) {
+        } else if (m_iGroundState == 2 && m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C) {
             {
                 TVector4 vPlatform = m_pGroundEntity->GetReactionForce(m_vVelocity, this);
                 vCarry = vPlatform;

@@ -52,8 +52,8 @@ public:
     TINT m_iBone414; // 0x414
     TINT m_iUnk418; // 0x418
     TUINT8 m_aUnk41C[0x4]; // 0x41C
-    TVector4 m_vUnk420; // 0x420
-    AShadowManagerView m_oUnk430; // 0x430..0x4CF
+    TVector4 m_vLaserSweep; // 0x420
+    AShadowManagerView m_oLaser; // 0x430..0x4CF
     TVector4 m_vUnk4D0; // 0x4D0
     TUINT8 m_aUnk4E0[0x10]; // 0x4E0..0x4EF
     ANTWorldEntityAnimated *m_pModel4F0; // 0x4F0

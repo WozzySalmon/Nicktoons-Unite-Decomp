@@ -63,81 +63,81 @@
 
 AHudLivesCounter::AHudLivesCounter()
 {
-    m_iUnk108 = -1;
+    m_iShownLives = -1;
     m_iFont = 0;
-    m_pUnkB8 = TNULL;
-    m_pUnkBC = TNULL;
-    m_pUnkC0 = TNULL;
+    m_pNumber = TNULL;
+    m_pPicture = TNULL;
+    m_pNumberHolder = TNULL;
     m_fUnk104 = 0.0f;
-    m_uiUnk10C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    m_uiNumberColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_iUnk110 = 0;
     m_fUnk114 = 0.0f;
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
-    m_iUnk108 = ALivesManager::ms_pSingleton->GetLives();
-    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iUnk108));
+    m_iShownLives = ALivesManager::ms_pSingleton->GetLives();
+    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
 
-    m_pUnkB8 = new AGUIFadingText();
+    m_pNumber = new AGUIFadingText();
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
     m_iFont = (TINT)pFont;
-    m_pUnkB8->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
-    m_pUnkB8->SetAttachment(4, 4);
-    m_pUnkB8->SetFlag(1, TTRUE);
-    m_pUnkB8->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
-    m_pUnkB8->m_fUnk84 = pBlock->m_fUnk174;
-    m_pUnkB8->m_fAlphaSpeed = pBlock->m_fUnk16C;
+    m_pNumber->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
+    m_pNumber->SetAttachment(4, 4);
+    m_pNumber->SetFlag(1, TTRUE);
+    m_pNumber->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
+    m_pNumber->m_fUnk84 = pBlock->m_fUnk174;
+    m_pNumber->m_fAlphaSpeed = pBlock->m_fUnk16C;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk1A4, pBlock->m_fUnk1A8, pBlock->m_fUnk1AC, 1.0f);
-    m_pUnkB8->m_uiBaseColour = uiColour;
-    m_pUnkB8->m_uiColourNow = uiColour;
-    m_pUnkB8->m_fColourSpeed = pBlock->m_fUnk1B0;
+    m_pNumber->m_uiBaseColour = uiColour;
+    m_pNumber->m_uiColourNow = uiColour;
+    m_pNumber->m_fColourSpeed = pBlock->m_fUnk1B0;
     TFLOAT fUnusedW, fUnusedH;
-    m_pUnkB8->GetDimensions(fUnusedW, fUnusedH);
-    m_pUnkB8->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
-    m_pUnkB8->m_fUnkA0 = pBlock->m_fUnk1B4;
-    m_pUnkB8->m_fUnkAC = pBlock->m_fUnk18C;
-    m_pUnkB8->m_iUnk98 = 1;
+    m_pNumber->GetDimensions(fUnusedW, fUnusedH);
+    m_pNumber->SetPulseLimits(pBlock->m_fUnk1C0, pBlock->m_fUnk1BC, pBlock->m_fUnk1B8);
+    m_pNumber->m_fUnkA0 = pBlock->m_fUnk1B4;
+    m_pNumber->m_fUnkAC = pBlock->m_fUnk18C;
+    m_pNumber->m_iUnk98 = 1;
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
-    m_pUnkBC = new AGUIFadingPicture();
-    m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkBC->SetAttachment(4, 4);
-    m_pUnkBC->SetPicture(pEntry);
-    m_pUnkBC->SetFlag(1, TTRUE);
-    m_pUnkBC->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
-    m_pUnkBC->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnk16C;
+    m_pPicture = new AGUIFadingPicture();
+    m_pPicture->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture->SetAttachment(4, 4);
+    m_pPicture->SetPicture(pEntry);
+    m_pPicture->SetFlag(1, TTRUE);
+    m_pPicture->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
+    m_pPicture->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnk16C;
     TFLOAT fW, fH;
-    m_pUnkBC->GetDimensions(fW, fH);
+    m_pPicture->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
 
-    m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Create(fW * pBlock->m_fUnk194, fH);
-    m_pUnkC0->SetAttachment(3, 3);
-    m_pUnkC0->m_iUnk3C = 0;
-    m_pUnkC0->SetFlag(1, TTRUE);
-    m_pUnkC0->AddChildTail(m_pUnkB8);
-    AddChildTail(m_pUnkBC);
-    AddChildTail(m_pUnkC0);
-    m_pUnkB8->m_pOwner = this;
+    m_pNumberHolder = new T2GUIRectangle();
+    m_pNumberHolder->Create(fW * pBlock->m_fUnk194, fH);
+    m_pNumberHolder->SetAttachment(3, 3);
+    m_pNumberHolder->m_iUnk3C = 0;
+    m_pNumberHolder->SetFlag(1, TTRUE);
+    m_pNumberHolder->AddChildTail(m_pNumber);
+    AddChildTail(m_pPicture);
+    AddChildTail(m_pNumberHolder);
+    m_pNumber->m_pOwner = this;
 }
 
 AHudLivesCounter::~AHudLivesCounter()
 {
-    if (m_pUnkB8) {
-        m_pUnkB8->RemoveFromParent();
-        if (m_pUnkB8)
-            delete m_pUnkB8;
-        m_pUnkB8 = TNULL;
+    if (m_pNumber) {
+        m_pNumber->RemoveFromParent();
+        if (m_pNumber)
+            delete m_pNumber;
+        m_pNumber = TNULL;
     }
-    if (m_pUnkC0) {
-        m_pUnkC0->RemoveFromParent();
-        if (m_pUnkC0)
-            delete m_pUnkC0;
-        m_pUnkC0 = TNULL;
+    if (m_pNumberHolder) {
+        m_pNumberHolder->RemoveFromParent();
+        if (m_pNumberHolder)
+            delete m_pNumberHolder;
+        m_pNumberHolder = TNULL;
     }
-    if (m_pUnkBC) {
-        m_pUnkBC->RemoveFromParent();
-        if (m_pUnkBC)
-            delete m_pUnkBC;
-        m_pUnkBC = TNULL;
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        if (m_pPicture)
+            delete m_pPicture;
+        m_pPicture = TNULL;
     }
 }
 
@@ -161,44 +161,44 @@ void AHudLivesCounter::Tick(TFLOAT a_fDeltaTime)
 
 void AHudLivesCounter::SetFadesRunning(TINT a_iRunning)
 {
-    m_pUnkBC->SetAlphaAnimation(a_iRunning, 0, 1);
-    m_pUnkB8->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pPicture->SetAlphaAnimation(a_iRunning, 0, 1);
+    m_pNumber->SetAlphaAnimation(a_iRunning, 0, 1);
 }
 
 void AHudLivesCounter::StartFades()
 {
-    m_pUnkBC->StartFade();
-    m_pUnkB8->StartFade();
+    m_pPicture->StartFade();
+    m_pNumber->StartFade();
 }
 
 void AHudLivesCounter::SetFadeSpeed(TFLOAT a_fUnk)
 {
-    m_pUnkBC->m_fUnk74 = a_fUnk;
-    m_pUnkB8->m_fUnk74 = a_fUnk;
+    m_pPicture->m_fUnk74 = a_fUnk;
+    m_pNumber->m_fUnk74 = a_fUnk;
 }
 
 void AHudLivesCounter::SetTextColour(TUINT32 a_uiColour)
 {
-    m_uiUnk10C = a_uiColour;
-    m_pUnkB8->m_oText.m_iUnk3C = a_uiColour;
-    m_pUnkB8->m_uiUnk60 = a_uiColour;
+    m_uiNumberColour = a_uiColour;
+    m_pNumber->m_oText.m_iUnk3C = a_uiColour;
+    m_pNumber->m_uiUnk60 = a_uiColour;
 }
 
 // Shows the lives count; it flashes when the count changed.
 void AHudLivesCounter::UpdateLives()
 {
     TINT iLives = ALivesManager::ms_pSingleton->GetLives();
-    if (m_iUnk108 != iLives) {
+    if (m_iShownLives != iLives) {
         m_iUnk110 = 1;
-        m_pUnkB8->SetPulsing(1);
-        m_pUnkB8->StartColourAnimation(1, 0);
+        m_pNumber->SetPulsing(1);
+        m_pNumber->StartColourAnimation(1, 0);
     }
-    m_iUnk108 = iLives;
+    m_iShownLives = iLives;
     if (iLives < 0)
-        m_iUnk108 = 0;
-    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iUnk108));
-    m_pUnkB8->GetText()->SetText(m_awszNumber);
-    m_pUnkB8->GetText()->SetLayoutWidth(((AMenuFont *)m_iFont)->GetWidth(m_awszNumber, 1.0f));
+        m_iShownLives = 0;
+    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iShownLives));
+    m_pNumber->GetText()->SetText(m_awszNumber);
+    m_pNumber->GetText()->SetLayoutWidth(((AMenuFont *)m_iFont)->GetWidth(m_awszNumber, 1.0f));
 }
 
 void AHudLivesCounter::Render()
@@ -208,9 +208,9 @@ void AHudLivesCounter::Render()
 
 void AHudLivesCounter::OnColourAnimationEnd()
 {
-    if (m_pUnkB8) {
-        m_pUnkB8->SetAnimatedAlpha(m_pUnkBC->GetAnimatedAlpha());
-        m_pUnkB8->m_oText.m_iUnk3C = m_uiUnk10C;
+    if (m_pNumber) {
+        m_pNumber->SetAnimatedAlpha(m_pPicture->GetAnimatedAlpha());
+        m_pNumber->m_oText.m_iUnk3C = m_uiNumberColour;
     }
 }
 

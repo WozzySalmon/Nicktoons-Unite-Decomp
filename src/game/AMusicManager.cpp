@@ -260,8 +260,8 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
             goto NextCommand;
     } else {
     NextCommand:
-        if (!m_oUnk24.IsEmpty()) {
-            m_pCommand = static_cast<AMusicCommand *>(m_oUnk24.PopFront());
+        if (!m_oCommands.IsEmpty()) {
+            m_pCommand = static_cast<AMusicCommand *>(m_oCommands.PopFront());
             m_pCommand->Start();
         }
     }
@@ -300,7 +300,7 @@ void AMusicManager::HoldCommands(TINT a_iHold)
     if (m_iHeld != 0) {
         m_iHeld = a_iHold;
         while (!m_oHeldCommands.IsEmpty())
-            m_oUnk24.PushBack(m_oHeldCommands.PopFront());
+            m_oCommands.PushBack(m_oHeldCommands.PopFront());
     }
 }
 
@@ -309,12 +309,12 @@ void AMusicManager::QueueCommand(AMusicCommand *a_pCommand)
     if (m_iHeld != 0)
         m_oHeldCommands.PushBack(a_pCommand);
     else
-        m_oUnk24.PushBack(a_pCommand);
+        m_oCommands.PushBack(a_pCommand);
 }
 
 void AMusicManager::DeleteCommands()
 {
-    T2SList<AMusicCommand> *pList = &m_oUnk24;
+    T2SList<AMusicCommand> *pList = &m_oCommands;
     while (!pList->IsEmpty()) {
         AMusicCommand *pCommand = static_cast<AMusicCommand *>(pList->PopFront());
         delete pCommand;
@@ -427,8 +427,8 @@ TBOOL AMusicManager::IsTrackPlaying(TINT a_iTrack)
     TBOOL bPlaying = TFALSE;
     if (m_iVoice != -1)
         bPlaying = m_iTrack == a_iTrack;
-    T2SList<AMusicCommand>::Iterator it(m_oUnk24.Begin());
-    T2SList<AMusicCommand>::Iterator itEnd(m_oUnk24.End());
+    T2SList<AMusicCommand>::Iterator it(m_oCommands.Begin());
+    T2SList<AMusicCommand>::Iterator itEnd(m_oCommands.End());
     while (it != itEnd) {
         if (it->GetType() == 0 && it->GetTrack() == a_iTrack)
             bPlaying = TTRUE;

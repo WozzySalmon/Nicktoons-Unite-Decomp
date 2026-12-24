@@ -51,9 +51,9 @@ void AShrinkRayEffect::Update(TFLOAT a_fDeltaTime)
     }
     for (TINT i = 0; i < 4; i++) {
         ALineEffect &rBeam = m_aoBeams[i].m_oBeam;
-        TBOOL bActive = rBeam.m_iUnk78 != 0;
+        TBOOL bActive = rBeam.m_iPhase != 0;
         if (bActive == TTRUE) {
-            rBeam.m_vUnk40 = GetBeamStart(i);
+            rBeam.m_vEnd = GetBeamStart(i);
             rBeam.Update(GetBeamEnd(i), a_fDeltaTime);
         }
     }

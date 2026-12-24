@@ -54,8 +54,8 @@ public:
     void FindPoints();
 
     AWalkerShockwave m_aShockwaves[2];       // 0x410
-    AWalkerGrabBeam m_oUnk6F0;                  // 0x6F0
-    AWalkerChains m_oUnk780;                  // 0x780
+    AWalkerGrabBeam m_oGrabBeam;                  // 0x6F0
+    AWalkerChains m_oChains;                  // 0x780
     AWalkerShield m_oShield890;              // 0x890
     TINT m_iUnkA50;                          // 0xA50
     TINT m_iUnkA54;                          // 0xA54
@@ -70,7 +70,7 @@ public:
     TFLOAT m_fUnkA78;                        // 0xA78
     TFLOAT m_fUnkA7C;                        // 0xA7C
     TVector4 m_vUnkA80;                      // 0xA80
-    TINT m_iUnkA90;                          // 0xA90
+    TINT m_iCaughtPlayer;                          // 0xA90
     ANTWorldEntity *m_pTargetA94;            // 0xA94
     ANTWorldEntity *m_aTargetsA98[4];        // 0xA98: the ghost-point names
     ANTWorldEntity *m_aPointsAA8[4];         // 0xAA8: the four points

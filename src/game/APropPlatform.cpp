@@ -27,13 +27,13 @@ TDEFINE_CLASS(APropPlatform, AWorldPropAnimated, 0x10000, 16);
 APropPlatform::APropPlatform()
     : AWorldPropAnimated(),
       m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
-      m_fUnk190(1.0f), m_iUnk194(0), m_iUnk198(0), m_vUnk1A0(TVector4::VEC_ZERO),
-      m_oUnk1B0(TVector4::VEC_ZERO), m_oUnk1C0(TVector4::VEC_ZERO), m_iUnk1D0(0),
-      m_vUnk1E0(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
-      m_fUnk210(0.0f), m_fUnk214(0.0f), m_fUnk218(0.0f), m_fUnk21C(0.0f),
+      m_fUnk190(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
+      m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
+      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
+      m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
+      m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
-      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
+      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
@@ -42,13 +42,13 @@ APropPlatform::APropPlatform()
 APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
     : AWorldPropAnimated(a_rName),
       m_iUnk170(0), m_iLoop(1), m_iSnap(0), m_vUnk180(TVector4::VEC_ZERO),
-      m_fUnk190(1.0f), m_iUnk194(0), m_iUnk198(0), m_vUnk1A0(TVector4::VEC_ZERO),
-      m_oUnk1B0(TVector4::VEC_ZERO), m_oUnk1C0(TVector4::VEC_ZERO), m_iUnk1D0(0),
-      m_vUnk1E0(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
-      m_fUnk200(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
-      m_fUnk210(0.0f), m_fUnk214(0.0f), m_fUnk218(0.0f), m_fUnk21C(0.0f),
+      m_fUnk190(1.0f), m_iEntry(0), m_iMoving(0), m_vFirstPoint(TVector4::VEC_ZERO),
+      m_vMoveFrom(TVector4::VEC_ZERO), m_vMoveTo(TVector4::VEC_ZERO), m_iMoveMode(0),
+      m_vStep(TVector4::VEC_ZERO), m_iUnk1F0(0), m_iUnk1F8(0), m_iUnk1FC(0),
+      m_fWaypointDelay(0.0f), m_fUnk204(0.0f), m_iTriggerOnce(1), m_iUnk20C(1),
+      m_fRotated(0.0f), m_fRotationDuration(0.0f), m_fRotationAngle(0.0f), m_fRotationTime(0.0f),
       m_iUnk220(0), m_iUnk224(1), m_iUnk228(0), m_iUnk22C(0),
-      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
+      m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iSoundCue(-1),
       m_fMaxSoundDistance(30.0f), m_fMinSoundDistance(10.0f)
 {
     m_ucEntityBits |= 0x80;
@@ -103,7 +103,7 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
                 oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }
-        m_vUnk1A0 = m_oEntries.Data()[0].m_oUnk10.m_oPos;
+        m_vFirstPoint = m_oEntries.Data()[0].m_oUnk10.m_oPos;
 
         for (TINT j = 1; j < m_oEntries.Size() - 1; j++) {
             TVector4 vBack;
@@ -120,13 +120,13 @@ void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iSnap, "Snap");
     const char *pMode;
     a_pProperties->GetString(pMode, "TriggerBy");
-    m_iUnk1D0 = GetMoveType(pMode);
-    if (m_iUnk1D0 == 0)
+    m_iMoveMode = GetMoveType(pMode);
+    if (m_iMoveMode == 0)
         m_iUnk170 = 1;
     a_pProperties->GetIntAsBool(m_iTriggerOnce, "TriggerOnce");
     TINT iSound = -1;
     a_pProperties->GetInt(iSound, "PlatformSound");
-    m_iUnk24C = iSound;
+    m_iSoundCue = iSound;
     a_pProperties->GetFloat(m_fMinSoundDistance, "MinSoundDistance");
     a_pProperties->GetFloat(m_fMaxSoundDistance, "MaxSoundDistance");
 
@@ -150,62 +150,62 @@ void APropPlatform::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iUnk170 == 1 && m_oEntries.Size() > 1) {
         if (m_iUnk1F8 == 0) {
-            if (m_iUnk198 == 0) {
-                if (m_iUnk20C == 0 && m_iUnk194 == 0 && m_iSnap == 0)
+            if (m_iMoving == 0) {
+                if (m_iUnk20C == 0 && m_iEntry == 0 && m_iSnap == 0)
                     Unk7F1505B0();
 
-                if (m_iUnk194 < m_oEntries.Size() - 1) {
-                    m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                    m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                    GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
+                if (m_iEntry < m_oEntries.Size() - 1) {
+                    m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                    m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
+                    GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
+                                m_oEntries.Data()[m_iEntry - 1].m_af20[0]);
                 } else {
                     m_iUnk20C = 0;
                     if (m_iLoop == 1) {
                         if (m_iSnap == 1) {
                             Unk7F1505B0();
-                            SetPosition(m_vUnk1A0);
-                            m_iUnk194 = 0;
-                            m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                            m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                            GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                        m_oEntries.Data()[m_iUnk194 - 1].m_af20[0]);
+                            SetPosition(m_vFirstPoint);
+                            m_iEntry = 0;
+                            m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                            m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
+                            GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
+                                        m_oEntries.Data()[m_iEntry - 1].m_af20[0]);
                         } else {
-                            m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                            m_oUnk1C0 = m_vUnk1A0;
-                            GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                        m_oEntries.Data()[m_iUnk194].m_af20[0]);
+                            m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                            m_vMoveTo = m_vFirstPoint;
+                            GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
+                                        m_oEntries.Data()[m_iEntry].m_af20[0]);
                         }
                     }
                 }
             }
         } else {
-            if (m_iUnk198 == 2) {
-                m_oUnk1B0 = m_vTranslation;
-                m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
-                GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                            m_oEntries.Data()[m_iUnk194].m_af20[0]);
+            if (m_iMoving == 2) {
+                m_vMoveFrom = m_vTranslation;
+                m_vMoveTo = m_oEntries.Data()[--m_iEntry].m_oUnk10.m_oPos;
+                GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
+                            m_oEntries.Data()[m_iEntry].m_af20[0]);
                 ReverseRotations();
             }
-            if (m_iUnk198 == 0) {
-                if (m_iUnk194 > 0) {
-                    m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                    m_oUnk1C0 = m_oEntries.Data()[--m_iUnk194].m_oUnk10.m_oPos;
-                    GetStep(m_oUnk1B0, m_oUnk1C0, &m_vUnk1E0,
-                                m_oEntries.Data()[m_iUnk194 + 1].m_af20[0]);
+            if (m_iMoving == 0) {
+                if (m_iEntry > 0) {
+                    m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                    m_vMoveTo = m_oEntries.Data()[--m_iEntry].m_oUnk10.m_oPos;
+                    GetStep(m_vMoveFrom, m_vMoveTo, &m_vStep,
+                                m_oEntries.Data()[m_iEntry + 1].m_af20[0]);
                 } else {
-                    m_iUnk170 = m_iUnk198;
-                    m_iUnk1F8 = m_iUnk198;
+                    m_iUnk170 = m_iMoving;
+                    m_iUnk1F8 = m_iMoving;
                     ReverseRotations();
                     StopMoveSound();
                 }
             }
         }
 
-        MoveTowards(m_oUnk1B0, m_oUnk1C0, a_fDeltaTime);
-        UpdateDelay(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+        MoveTowards(m_vMoveFrom, m_vMoveTo, a_fDeltaTime);
+        UpdateDelay(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
         if (m_iUnk224 == 0)
-            UpdateRotation(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
+            UpdateRotation(m_oEntries.Data()[m_iEntry], a_fDeltaTime);
     }
 
     if (m_iSound != -1)
@@ -223,12 +223,12 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     else
         StopMoveSound();
 
-    m_iUnk198 = 1;
+    m_iMoving = 1;
     TVector4 vPos = m_vTranslation;
-    TBOOL bArrived = StepTowards(a_vFrom, a_vTo, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+    TBOOL bArrived = StepTowards(a_vFrom, a_vTo, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
 
-    TVector4 vDirection = m_vUnk1E0;
-    TFLOAT fDistance = m_vUnk1E0.Magnitude();
+    TVector4 vDirection = m_vStep;
+    TFLOAT fDistance = m_vStep.Magnitude();
     vDirection.Normalise();
 
     TVector4 vHit;
@@ -241,7 +241,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
         TObject &rObject = *pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
         if (rObject.IsA(&APropDoor::ms_oClass)) {
-            m_iUnk198 = 2;
+            m_iMoving = 2;
             m_iUnk1F8 = 1;
             m_iUnk1F0 = 0;
             return;
@@ -259,61 +259,61 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     m_iUnk22C = 0;
     SetPosition(vPos);
     if (bArrived == 1) {
-        m_iUnk198 = 3;
-        if (m_vTranslation.IsEqual(m_vUnk1A0))
-            m_iUnk194 = 0;
+        m_iMoving = 3;
+        if (m_vTranslation.IsEqual(m_vFirstPoint))
+            m_iEntry = 0;
     }
 }
 
 void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
-    TFLOAT fUnk = fabs(m_fUnk218);
+    TFLOAT fUnk = fabs(m_fRotationAngle);
     m_iUnk224 = 0;
     if (fUnk < 0.0001f && m_iUnk220 == 1) {
         m_iUnk224 = 1;
         m_iUnk220 = 0;
-        m_fUnk210 = 0.0f;
-        m_fUnk21C = 0.0f;
+        m_fRotated = 0.0f;
+        m_fRotationTime = 0.0f;
         return;
     }
     if (m_iUnk220 == 0) {
-        m_fUnk214 = a_oEntry.m_af20[2];
-        m_fUnk218 = a_oEntry.m_af20[4];
+        m_fRotationDuration = a_oEntry.m_af20[2];
+        m_fRotationAngle = a_oEntry.m_af20[4];
         m_iUnk220 = 1;
     }
     TMatrix44 oMatrix = GetTransform();
-    TFLOAT fStep = (a_fDeltaTime / m_fUnk214) * m_fUnk218;
-    if (m_fUnk21C + a_fDeltaTime >= m_fUnk214) {
-        oMatrix.RotateY2(m_fUnk218 - m_fUnk210);
+    TFLOAT fStep = (a_fDeltaTime / m_fRotationDuration) * m_fRotationAngle;
+    if (m_fRotationTime + a_fDeltaTime >= m_fRotationDuration) {
+        oMatrix.RotateY2(m_fRotationAngle - m_fRotated);
         m_iUnk224 = 1;
         m_iUnk220 = 0;
-        m_fUnk210 = 0.0f;
-        m_fUnk21C = 0.0f;
+        m_fRotated = 0.0f;
+        m_fRotationTime = 0.0f;
     } else {
         oMatrix.RotateY2(fStep);
-        m_fUnk210 += fStep;
-        m_fUnk21C += a_fDeltaTime;
+        m_fRotated += fStep;
+        m_fRotationTime += a_fDeltaTime;
     }
     SetMatrix(oMatrix);
 }
 
 void APropPlatform::UpdateDelay(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk198 == 3) {
+    if (m_iMoving == 3) {
         TFLOAT fDelay = a_oEntry.m_af20[1];
         if (fDelay == 0.0f) {
-            m_iUnk198 = 0;
+            m_iMoving = 0;
             m_iUnk224 = 0;
             return;
         }
         if (m_iUnk1FC == 0) {
-            m_fUnk200 = fDelay;
+            m_fWaypointDelay = fDelay;
             m_fUnk204 = a_oEntry.m_af20[3];
             m_iUnk1FC = 1;
         }
-        m_fUnk200 -= a_fDeltaTime;
-        if (m_fUnk200 <= 0.0f) {
-            m_iUnk198 = 0;
+        m_fWaypointDelay -= a_fDeltaTime;
+        if (m_fWaypointDelay <= 0.0f) {
+            m_iMoving = 0;
             m_iUnk1FC = 0;
             m_iUnk228 = 0;
             return;
@@ -349,12 +349,12 @@ void APropPlatform::GetStep(APlatformPosition a_oFrom, APlatformPosition a_oTo,
         TFLOAT fZ = a_rcTo.z - a_rcFrom.z;
         if (TMath::Abs(fZ) > TMath::Abs(fMax))
             fMax = fZ;
-        m_iUnk1F4 = (TINT)(TMath::Abs(fMax) / a_fStep);
-        if (m_iUnk1F4 == 0)
-            m_iUnk1F4 = 1;
-        a_pOut->x = fX / (TFLOAT)m_iUnk1F4;
-        a_pOut->y = fY / (TFLOAT)m_iUnk1F4;
-        a_pOut->z = fZ / (TFLOAT)m_iUnk1F4;
+        m_iNumSteps = (TINT)(TMath::Abs(fMax) / a_fStep);
+        if (m_iNumSteps == 0)
+            m_iNumSteps = 1;
+        a_pOut->x = fX / (TFLOAT)m_iNumSteps;
+        a_pOut->y = fY / (TFLOAT)m_iNumSteps;
+        a_pOut->z = fZ / (TFLOAT)m_iNumSteps;
         m_iUnk1F0 = 1;
     }
 }
@@ -425,7 +425,7 @@ TBOOL APropPlatform::StepTowards(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     if (m_iUnk1D4 == 1 && m_iUnk1D8 == 1 && m_iUnk1DC == 1) {
         ResetArrival();
         m_iUnk1F0 = 0;
-        m_vUnk1E0 = TVector4::VEC_ZERO;
+        m_vStep = TVector4::VEC_ZERO;
         return TTRUE;
     }
     return TFALSE;
@@ -456,7 +456,7 @@ void APropPlatform::SetHalfSize(const TVector4 &a_rcColour)
 
 void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (m_iUnk1D0 == 2)
+    if (m_iMoveMode == 2)
         m_iUnk170 = 1;
     if (a_rObject.IsA(&APropInteractable::ms_oClass)) {
         APropInteractable *pObject = static_cast<APropInteractable *>(&a_rObject);
@@ -466,7 +466,7 @@ void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
 
 void APropPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iUnk1D0 == 1)
+    if (m_iMoveMode == 1)
         m_iUnk170 = 1;
 }
 
@@ -484,16 +484,16 @@ TVector4 APropPlatform::GetReactionForce(const TVector4 &a_rcVec, AMotorComponen
     TFLOAT y = 0.0f;
     TFLOAT z = 0.0f;
     TFLOAT fOne = 1.0f;
-    if (m_iUnk198 == 1 && m_iUnk22C == 0) {
-        TFLOAT f = DotProductXZ(a_rcVec, m_vUnk1E0);
+    if (m_iMoving == 1 && m_iUnk22C == 0) {
+        TFLOAT f = DotProductXZ(a_rcVec, m_vStep);
         if (f > 0.0f) {
-            z = m_vUnk1E0.z * 3.0f;
-            x = m_vUnk1E0.x * 3.0f;
+            z = m_vStep.z * 3.0f;
+            x = m_vStep.x * 3.0f;
         }
         if (a_rcVec.y > 0.0f) {
-            x = m_vUnk1E0.x;
-            z = m_vUnk1E0.z;
-            y = m_vUnk1E0.y;
+            x = m_vStep.x;
+            z = m_vStep.z;
+            y = m_vStep.y;
         }
     }
     return TVector4(x, y, z, fOne);
@@ -520,8 +520,8 @@ void APropPlatform::StopMoveSound()
 
 void APropPlatform::StartMoveSound()
 {
-    if (m_iUnk24C != -1 && m_iSound == -1)
-        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk24C, m_vTranslation.AsVector3(), -1.0f);
+    if (m_iSoundCue != -1 && m_iSound == -1)
+        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(m_iSoundCue, m_vTranslation.AsVector3(), -1.0f);
 }
 
 TBOOL APropPlatform::IsCameraClose()

@@ -44,11 +44,11 @@ public:
     // (APatrick, ASandyBehaviourEscort).
     const TCHAR *UnkStrippedEmpty() TSTRIPPED;
 
-    ALocationIcon *m_pUnk2F0;     // 0x2F0
+    ALocationIcon *m_pLocationIcon;     // 0x2F0
     TINT m_iUnk2F4;              // 0x2F4
     TPString8 m_strTargetPath;       // 0x2F8
     ANTWorldEntity *m_pUnk2FC;   // 0x2FC
-    ADizzyStars *m_pUnk300;     // 0x300
+    ADizzyStars *m_pDizzyStars;     // 0x300
     TFLOAT m_fUnk304;            // 0x304
     TINT m_iUnk308;              // 0x308
     TUINT8 m_aUnk30C[0x4];       // 0x30C..0x30F

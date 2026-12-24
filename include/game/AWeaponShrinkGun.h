@@ -26,14 +26,14 @@ public:
     // copy of this one.
     TBOOL IsAiming() const TSTRIPPED;
 
-    TUnk7F1DDAA8 m_aUnk10[5];       // 0x10..0x2E0
+    TUnk7F1DDAA8 m_aRays[5];       // 0x10..0x2E0
     TINT m_iNozzleBone;                 // 0x2E0: the nozzle bone index
     TINT m_iCurrentTarget;                 // 0x2E4: current target, -1 when none
     ANTWorldEntity *m_aUnk2E8[5]; // 0x2E8..0x2FC
     TUINT8 m_aUnk2FC[4];           // 0x2FC
 }; // 0x300
 
-inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aUnk10[0].IsAiming(); }
+inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aRays[0].IsAiming(); }
 
 // Defined inline: the original emits this copy after the static initialiser.
 inline TINT AWeaponShrinkGun::GetWeaponType() { return 9; }

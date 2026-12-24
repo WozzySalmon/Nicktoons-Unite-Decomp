@@ -29,7 +29,7 @@ AGhostGuard::AGhostGuard()
     m_pWeapon = new AWeaponGhostBaton();
     m_pWeapon->SetOwner(pChar);
 
-    m_pWeapon->SetGhostly(m_iUnk430 != 3);
+    m_pWeapon->SetGhostly(m_iGhostState != 3);
     this->AGhostGuard::UpdateAttachments();
 
     AModelInstance *pModel = m_pWeapon->GetModel();

@@ -230,14 +230,14 @@ ACrocker::ACrocker()
     , m_iUnk44C(-1)
     , m_pEffect(TNULL)
     , m_iEffectKind(0)
-    , m_fUnk568(0.0f)
+    , m_fRechargeTime(0.0f)
     , m_iPelvisBone(-1)
     , m_oUnk570(0.0f, 1.33f)
     , m_iRightFootBone(-1)
     , m_iLeftFootBone(-1)
     , m_pShieldEffectA(TNULL)
     , m_pShieldEffectB(TNULL)
-    , m_oUnk5B0(1.2f, 3.0f, 0.3f, 30.0f)
+    , m_oWanderOffset(1.2f, 3.0f, 0.3f, 30.0f)
     , m_bUnk630(TTRUE)
     , m_iUnk634(0)
     , m_iUnk638(0)
@@ -245,7 +245,7 @@ ACrocker::ACrocker()
     , m_pWaypointSearch(TNULL)
     , m_iSoundCue(-1)
 {
-    m_pUnk674 = new AHoverOffset;
+    m_pHover = new AHoverOffset;
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::SetVisible(1);
     pChar->CreateBaseComponents();
@@ -279,7 +279,7 @@ ACrocker::ACrocker()
     SetHudElement((AHarvesterWalkBar *)new ACrockerBossBar(static_cast<ANTCharEntity *>(this)));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
-    m_pUnk404->ShowElement(0);
+    m_pBossBar->ShowElement(0);
     m_iRightFootBone = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
     m_iLeftFootBone = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
     m_pShieldEffectA = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
@@ -287,7 +287,7 @@ ACrocker::ACrocker()
     UpdateShieldEffects();
     m_oComponents.m_pMotor->SetUnk10(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
-    m_oUnk5B0.Reset();
+    m_oWanderOffset.Reset();
     CreateVoice();
     Unk7F0C3BF4(0x25B);
     SetIdleSound(AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnkC->m_fUnk04,
@@ -329,9 +329,9 @@ ACrocker::~ACrocker()
         m_pWaypointSearch = TNULL;
     }
     StopWandEffect();
-    if (m_pUnk674) {
-        delete m_pUnk674;
-        m_pUnk674 = TNULL;
+    if (m_pHover) {
+        delete m_pHover;
+        m_pHover = TNULL;
     }
 }
 
@@ -411,7 +411,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x93:
     case 0x94: {
-        m_oUnk5B0.Update(a_fDeltaTime);
+        m_oWanderOffset.Update(a_fDeltaTime);
         TVector4 vMove = m_vAimDirection;
         vMove -= m_vUnk5A0;
         TFLOAT fSpeed = vMove.Magnitude() + 1.0f;
@@ -424,7 +424,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
 
         // The reference gives the original's copy order (x direct, the rest
         // through a pointer).
-        const TVector4 &rcOffset = m_oUnk5B0.m_vUnk20;
+        const TVector4 &rcOffset = m_oWanderOffset.m_vUnk20;
         TVector4 vOffset = rcOffset;
         vOffset.x *= 5.0f;
         TMatrix44 oMatrix = GetTransform();
@@ -503,17 +503,17 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 0x9F: {
-        TVector4 vMove = m_vStrafePoint + m_vStrafeDirection * m_fUnk660;
+        TVector4 vMove = m_vStrafePoint + m_vStrafeDirection * m_fStrafeDistance;
         m_vAimPoint = vMove;
         if (m_iUnk664)
-            m_fUnk660 += a_fDeltaTime * 13.0f;
+            m_fStrafeDistance += a_fDeltaTime * 13.0f;
         break;
     }
     case 0xA0:
-        m_fUnk660 += m_fUnk670 * a_fDeltaTime;
-        m_fUnk670 -= a_fDeltaTime * 3.25f;
-        if (m_fUnk670 < 0.0f)
-            m_fUnk670 = 0.0f;
+        m_fStrafeDistance += m_fStrafeSpeed * a_fDeltaTime;
+        m_fStrafeSpeed -= a_fDeltaTime * 3.25f;
+        if (m_fStrafeSpeed < 0.0f)
+            m_fStrafeSpeed = 0.0f;
         break;
     case 2:
     case 0x9D:
@@ -531,7 +531,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     if (pChar->m_iPendingLife != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
     ((AAttackSlots *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
-    m_pUnk404->Update(a_fDeltaTime);
+    m_pBossBar->Update(a_fDeltaTime);
     TVector4 vPosition = GetCentre();
     m_pCollision->m_vCentre = vPosition;
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
@@ -780,32 +780,32 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vAimDirection.Multiply(6.0f);
         m_vAimDirection.Add(m_vAimPoint);
         m_vAimDirection.w = 1.0f;
-        m_pUnk674->Stop();
-        m_oUnk5B0.Reset();
+        m_pHover->Stop();
+        m_oWanderOffset.Reset();
         m_vUnk5A0 = m_vAimPoint;
         m_vUnk600 = TVector4::VEC_ZERO;
         break;
     case 0x95:
-        m_pUnk674->Start();
+        m_pHover->Start();
         m_fUnk550 = 0.0f;
         break;
     case 0x97:
         m_aiPlayerSlots[0] = -1;
         m_aiPlayerSlots[1] = -1;
         m_aiPlayerSlots[2] = -1;
-        m_pUnk674->Start();
+        m_pHover->Start();
         break;
     case 0x99:
         ResetPicker(m_pWaypointSearch);
     case 0x96:
     case 0x98:
     case 0x9A:
-        m_pUnk674->Start();
+        m_pHover->Start();
         break;
     case 2:
         m_iAction = 0;
         m_bUnk630 = TTRUE;
-        m_pUnk674->Start();
+        m_pHover->Start();
         m_bUnk668 = TFALSE;
         break;
     case 1: {
@@ -824,7 +824,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         else
             m_iAction = 1;
         m_fUnk550 = 0.0f;
-        m_pUnk674->Start();
+        m_pHover->Start();
         break;
     }
     case 0x81:
@@ -834,10 +834,10 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vAimDirection.Add(m_vAimPoint);
         m_vAimDirection.w = 1.0f;
         m_vAimDirection.y -= 1.0f;
-        m_pUnk674->Stop();
+        m_pHover->Stop();
         break;
     case 0x9B: {
-        m_pUnk674->Stop();
+        m_pHover->Stop();
         if (!GetAnim(this)->IsPlayingAnimation(s_strCrockerIdle.m_oString))
             GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
         TFLOAT fDrop = 5.0f;
@@ -848,7 +848,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0x9D:
-        m_pUnk674->Start();
+        m_pHover->Start();
         if (!GetAnim(this)->IsPlayingAnimation(s_strCrockerIdle.m_oString))
             GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
         RestoreLife();
@@ -861,13 +861,13 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vAimPoint.y -= 10.0f;
         break;
     case 0x9F:
-        m_fUnk660 = 0.0f;
+        m_fStrafeDistance = 0.0f;
         m_iUnk664 = 0;
         m_bUnk668 = TFALSE;
         break;
     case 0xA0:
         m_bUnk668 = TFALSE;
-        m_fUnk670 = 13.0f;
+        m_fStrafeSpeed = 13.0f;
         break;
     case 0x9C: {
         m_bUnk668 = TFALSE;
@@ -949,8 +949,8 @@ void ACrocker::PlayStateAnimation(TINT a_iState)
             GetAnim(this)->PlayAnimation(s_strCrockerRecharge.m_oString);
             if (m_oRecharge564) {
                 m_oRecharge564->SetVisible(1);
-                m_fUnk568 = 0.0f;
-                UpdateRechargeEffect(m_fUnk568);
+                m_fRechargeTime = 0.0f;
+                UpdateRechargeEffect(m_fRechargeTime);
             }
         }
         break;
@@ -1042,8 +1042,8 @@ void ACrocker::CheckStageComplete()
 void ACrocker::UpdateHover(TFLOAT a_fDeltaTime)
 {
     TVector4 vOffset;
-    m_pUnk674->Update(a_fDeltaTime);
-    m_pUnk674->GetOffset(vOffset);
+    m_pHover->Update(a_fDeltaTime);
+    m_pHover->GetOffset(vOffset);
     TMatrix44 oMatrix = GetTransform();
     // The reference keeps vOffset's address in a register, as the original does.
     TVector4 &rOffset = vOffset;
@@ -1201,7 +1201,7 @@ void ACrocker::PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2)
 
 TBOOL ACrocker::IsAtStrafeEnd() const { return (m_vAimPoint - m_vStrafePoint).MagnitudeSq() < 0.3f; }
 
-TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
+TBOOL ACrocker::Unk7F10F14C() const { return m_fStrafeDistance >= 40.0f; }
 
 void ACrocker::SetStageTime(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
 
@@ -1375,14 +1375,14 @@ void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
         ALinearPair &rFade = m_oUnk570;
         rFade.ALinearPair::Update(a_fDeltaTime);
         m_oRecharge564->SetFXMeshValues(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
-        m_fUnk568 += a_fDeltaTime;
+        m_fRechargeTime += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
-        if (m_fUnk568 <= 1.0f)
-            fAlpha = 1.0f - (1.0f - m_fUnk568);
-        else if (m_fUnk568 <= 3.0f)
+        if (m_fRechargeTime <= 1.0f)
+            fAlpha = 1.0f - (1.0f - m_fRechargeTime);
+        else if (m_fRechargeTime <= 3.0f)
             fAlpha = 1.0f;
-        else if (m_fUnk568 <= 3.66f)
-            fAlpha = 1.0f - (m_fUnk568 - 3.0f) * 1.5151513f;
+        else if (m_fRechargeTime <= 3.66f)
+            fAlpha = 1.0f - (m_fRechargeTime - 3.0f) * 1.5151513f;
         else
             m_oRecharge564->SetVisible(0);
         m_oRecharge564->SetOpacity(fAlpha);
@@ -1404,7 +1404,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectA->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vVelocity = vDown;
+        m_pShieldEffectA->GetEmitter(lbl_80196EE4)->m_pData->m_vVelocity = vDown;
     }
     if (m_pShieldEffectB) {
         TVector4 vDown;
@@ -1414,7 +1414,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectB->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vVelocity = vDown;
+        m_pShieldEffectB->GetEmitter(lbl_80196EE4)->m_pData->m_vVelocity = vDown;
     }
 }
 

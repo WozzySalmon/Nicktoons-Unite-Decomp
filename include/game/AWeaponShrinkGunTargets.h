@@ -88,21 +88,21 @@ public:
     TINT m_iNozzleBone;             // 0x424: the nozzle bone
     TUINT8 m_aUnk428[4];        // 0x428..0x42B
     TINT m_iUnk42C;             // 0x42C
-    TFLOAT m_fUnk430;           // 0x430
+    TFLOAT m_fHealthFraction;           // 0x430
     TFLOAT m_fUnk434;           // 0x434
     TFLOAT m_fUnk438;           // 0x438
     TFLOAT m_fUnk43C;           // 0x43C
     TFLOAT m_fUnk440;           // 0x440
     TFLOAT m_fUnk444;           // 0x444
-    TFLOAT m_fUnk448;           // 0x448
+    TFLOAT m_fNetScale;           // 0x448
     TUINT8 m_aUnk44C[0x14];     // 0x44C..0x45F
     TVector4 m_vec460;          // 0x460: the direction aimed at
     TVector4 m_vec470;          // 0x470: the last water-crater position
     T2DynamicVector<ANTCharEntity *> m_vec480; // 0x480: the sucked characters
-    TFLOAT m_afUnk498[4];       // 0x498..0x4A7: their timers
+    TFLOAT m_afSuckTimes[4];       // 0x498..0x4A7: their timers
     APropWaterCrater *m_pCrater; // 0x4A8
     TINT m_iUnk4AC;             // 0x4AC
-    APopperVacuum m_oUnk4B0;     // 0x4B0
+    APopperVacuum m_oVacuum;     // 0x4B0
     TRef<AModelInstance> m_pModel550; // 0x550: the cannon base
     TRef<AModelInstance> m_pModel554; // 0x554: the cannon barrel
     TRef<AModelInstance> m_pModel558; // 0x558: the bubble

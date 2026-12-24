@@ -32,15 +32,15 @@ extern TPString8 lbl_80196E7C;
 
 
 APropStamper::APropStamper()
-    : m_iUnk170(0),
+    : m_iStamperState(0),
       m_iUnk174(3),
       m_fStampDelay(0.0f),
       m_fUnk17C(0.0f),
-      m_pUnk180(TNULL),
-      m_pUnk184(TNULL),
+      m_pStampAnimation1(TNULL),
+      m_pStampAnimation2(TNULL),
       m_vUnk190(TVector4::VEC_ZERO),
-      m_oUnk1A0(&lbl_80197624, 8, 8),
-      m_oUnk1B8(&lbl_80197624, 8, 8)
+      m_oHitEntities(&lbl_80197624, 8, 8),
+      m_oRespawning(&lbl_80197624, 8, 8)
 {
     m_iUnk200 = -1;
     m_vRespawnPoint = TVector4::VEC_ZERO;
@@ -53,26 +53,26 @@ APropStamper::APropStamper()
 APropStamper::~APropStamper()
 {
     if (m_pAnimD0) {
-        if (m_pUnk180) {
+        if (m_pStampAnimation1) {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk180);
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef->RemoveAnimation(m_pStampAnimation1);
         }
-        if (m_pUnk180) {
-            delete m_pUnk180;
+        if (m_pStampAnimation1) {
+            delete m_pStampAnimation1;
         }
-        if (m_pUnk184) {
+        if (m_pStampAnimation2) {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->RemoveAnimation(m_pUnk184);
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
+            oRef->RemoveAnimation(m_pStampAnimation2);
         }
-        if (m_pUnk184) {
-            delete m_pUnk184;
+        if (m_pStampAnimation2) {
+            delete m_pStampAnimation2;
         }
     }
 
-    m_oUnk1A0.Clear();
-    m_oUnk1B8.Clear();
+    m_oHitEntities.Clear();
+    m_oRespawning.Clear();
 }
 
 void APropStamper::Tick(TFLOAT a_fDeltaTime)
@@ -85,25 +85,25 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
         UpdateCycle(a_fDeltaTime);
         UpdateStampBox();
     }
-    else if (m_iUnk170 != 0) {
-        if (m_iUnk170 == 1) {
+    else if (m_iStamperState != 0) {
+        if (m_iStamperState == 1) {
             UpdateCycle(a_fDeltaTime);
             UpdateStampBox();
         }
     }
 
-    for (TINT i = 0; i < m_oUnk1B8.Size(); i++) {
-        if (m_oUnk1B8.At(i).m_fUnk20 > 0.0f) {
-            m_oUnk1B8.At(i).m_fUnk20 -= a_fDeltaTime;
+    for (TINT i = 0; i < m_oRespawning.Size(); i++) {
+        if (m_oRespawning.At(i).m_fUnk20 > 0.0f) {
+            m_oRespawning.At(i).m_fUnk20 -= a_fDeltaTime;
         }
-        else if (APropTransporter::MoveEntityTo(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
-            if (m_oUnk1B8.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
-                static_cast<APlayerEntity *>(m_oUnk1B8.At(i).m_pUnk0)->SetAIControlled(0);
+        else if (APropTransporter::MoveEntityTo(m_oRespawning.At(i).m_pUnk0, &m_oRespawning.At(i).m_vUnk10) == 1) {
+            if (m_oRespawning.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
+                static_cast<APlayerEntity *>(m_oRespawning.At(i).m_pUnk0)->SetAIControlled(0);
             }
-            m_oUnk1B8.Erase(m_oUnk1B8.Find(m_oUnk1B8[i]));
+            m_oRespawning.Erase(m_oRespawning.Find(m_oRespawning[i]));
         }
         else {
-            m_oUnk1B8.At(i).m_fUnk20 = 0.5f;
+            m_oRespawning.At(i).m_fUnk20 = 0.5f;
         }
     }
 }
@@ -142,21 +142,21 @@ void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 
 void APropStamper::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
-    m_pUnk180 = new ANamedAnimation(&lbl_80197624);
-    m_pUnk184 = new ANamedAnimation(&lbl_80197624);
+    m_pStampAnimation1 = new ANamedAnimation(&lbl_80197624);
+    m_pStampAnimation2 = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oUnk;
 
-    TBOOL bUnk = m_pUnk180->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk = m_pStampAnimation1->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk == 1) {
-        pSet->AddAnimation(m_pUnk180);
+        pSet->AddAnimation(m_pStampAnimation1);
     }
 
-    TBOOL bUnk2 = m_pUnk184->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
+    TBOOL bUnk2 = m_pStampAnimation2->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk2 == 1) {
-        pSet->AddAnimation(m_pUnk184);
+        pSet->AddAnimation(m_pStampAnimation2);
     }
 }
 
@@ -182,7 +182,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fUnk230 + a_fDeltaTime;
     m_fUnk230 = 0.0f;
 
-    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimD0->m_oUnk18.GetMainAnimation();
+    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
     TFLOAT fVar;
     if (pAnim != TNULL) {
         fVar = pAnim->GetDuration() - pAnim->GetTime();
@@ -200,12 +200,12 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     }
 
     m_pAnimD0->PlayAnimation(lbl_80196E7C);
-    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oUnk18.GetMainAnimation();
+    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oAnimations.GetMainAnimation();
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fStampAnimSpeed);
     }
     m_fUnk17C = m_fStampDelay;
-    m_oUnk1A0.Clear();
+    m_oHitEntities.Clear();
 }
 
 void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk)
@@ -215,12 +215,12 @@ void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk)
 
 void APropStamper::ToggleState()
 {
-    switch (m_iUnk170) {
+    switch (m_iStamperState) {
     case 0:
-        m_iUnk170 = 1;
+        m_iStamperState = 1;
         break;
     case 1:
-        m_iUnk170 = 0;
+        m_iStamperState = 0;
         break;
     }
 }
@@ -262,8 +262,8 @@ void APropStamper::UpdateStampBox()
         ACollisionObject *pObject = (ACollisionObject *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
         if (pObject && (TUINT32)(pObject->m_iOwnerKind - 1) <= 1U) {
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pOwner - 0x18);
-            if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
-                m_oUnk1A0.PushBack(pEntity);
+            if (m_oHitEntities.End() == m_oHitEntities.Find(pEntity)) {
+                m_oHitEntities.PushBack(pEntity);
                 const TVector4 &rPosition = m_pCollision->m_vCentre;
                 TVector4 vHit = rPosition - TVector4::VEC_NEGY * GetHalfSize()->y;
                 pEntity->HandleMessage(static_cast<TObject *>(this), 0x59, &vHit);

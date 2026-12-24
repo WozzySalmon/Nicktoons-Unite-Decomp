@@ -124,7 +124,7 @@ void APickupSphere::Deactivate()
     if (lbl_80195BC8 != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iUnk158 == 0) {
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
+            lbl_80195BC8->m_pData->m_pSystem->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
@@ -135,12 +135,12 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk158 != 0)
         return;
 
-    if ((m_ucEntityBits & 0x10) == 0 && m_iUnk130 != 2 && m_iUnk130 != 4)
+    if ((m_ucEntityBits & 0x10) == 0 && m_iPickupState != 2 && m_iPickupState != 4)
         return;
 
     TVector4 vOld = GetTranslation();
     APickup2::Tick(a_fDeltaTime);
-    if (m_iUnk130 == 4)
+    if (m_iPickupState == 4)
         return;
 
     TVector4 vNow = GetTranslation();
@@ -230,7 +230,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
             pObj->ReleaseParticle();
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
+            lbl_80195BC8->m_pData->m_pSystem->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
@@ -239,7 +239,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
 void APickupSphere::SetPickupFrozen(TINT a_iUnk)
 {
     APickup2::SetPickupFrozen(a_iUnk);
-    TINT iState = m_iUnk130;
+    TINT iState = m_iPickupState;
     TBOOL bValid = (iState == 4 || iState == 1) ? TFALSE : TTRUE;
     if (bValid == 0)
         return;
@@ -252,7 +252,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
                 pObj->ReleaseParticle();
                 lbl_80195BCC--;
                 if (lbl_80195BCC == 0) {
-                    lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
+                    lbl_80195BC8->m_pData->m_pSystem->Kill();
                     lbl_80195BC8 = TNULL;
                 }
             }
@@ -303,7 +303,7 @@ void APickupSphere::PreRenderUpdate()
 
 void APickupSphere::SetFade(TFLOAT a_fUnk)
 {
-    m_oUnkD0.m_fUnk28 = a_fUnk;
+    m_oStaticMesh.m_fUnk28 = a_fUnk;
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aModels[i]))
             m_aModels[i]->SetOpacity(a_fUnk);
@@ -318,5 +318,5 @@ void APickupSphere::SetRippleFade(TFLOAT a_fUnk)
 
 void APickupSphere::SetMeshFade(TFLOAT a_fUnk)
 {
-    m_oUnkD0.m_fUnk28 = a_fUnk;
+    m_oStaticMesh.m_fUnk28 = a_fUnk;
 }

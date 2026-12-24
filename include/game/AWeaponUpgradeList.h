@@ -91,14 +91,14 @@ public:
     AWeaponUpgradeItem **m_ppItems;      // 0x00
     TINT m_iCount;                 // 0x04
     AGUIElementStack m_oStack;         // 0x08..0x5B
-    TINT m_iUnk5C;                 // 0x5C
-    TINT m_iUnk60;                 // 0x60
+    TINT m_iColourA;                 // 0x5C
+    TINT m_iColourB;                 // 0x60
     TFLOAT m_fWidth;               // 0x64
     TFLOAT m_fHeight;              // 0x68
     TINT m_iUnk6C;                 // 0x6C
     TINT m_iUnk70;                 // 0x70
-    AGUIFrame *m_pUnk74;        // 0x74
-    T2GUIElement *m_pUnk78;      // 0x78
+    AGUIFrame *m_pFrame;        // 0x74
+    T2GUIElement *m_pHolder;      // 0x78
     T2GUIElement *m_pUnk7C;      // 0x7C
     T2GUIElement *m_pUnk80;      // 0x80
     T2GUIRectangle *m_pUnk84;        // 0x84
@@ -109,12 +109,12 @@ public:
     TINT m_iUnk9C;                 // 0x9C
     T2GUITextBox *m_pUnkA0;        // 0xA0
     TString16 m_strUnkA4;          // 0xA4
-    TINT m_iUnkB0;                 // 0xB0
+    TINT m_iController;                 // 0xB0
     TINT m_iUnkB4;                 // 0xB4
     TINT m_iUnkB8;                 // 0xB8
     TFLOAT m_fUnkBC;               // 0xBC
     TFLOAT m_fUnkC0;               // 0xC0
-    TINT m_iUnkC4;                 // 0xC4
+    TINT m_iSelected;                 // 0xC4
 };
 
 #endif

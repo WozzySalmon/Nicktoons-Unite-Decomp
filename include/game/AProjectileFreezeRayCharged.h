@@ -40,7 +40,7 @@ public:
     TRef<AModelInstance> m_aSnowflakes[2];
     TUnk7F183518 *m_pCharger;           // 0x48: the owner of the charge
     AOscillatingValue m_oPulse;            // 0x4C: the two models' charge controller
-    ACrystalCentre *m_pUnk64;         // 0x64
+    ACrystalCentre *m_pCrystals;         // 0x64
     TINT m_iChargeState;                    // 0x68: 0 idle, 1 charging, 2 finished
     TUINT8 m_aUnk6C[4];               // 0x6C
     AParticleBurst m_oChargeBurst;            // 0x70: the charge effect's timer

@@ -42,7 +42,7 @@ TDEFINE_CLASS(AProjectilePopperMine, AProjectile, 0x10000, 16);
 
 AProjectilePopperMine::AProjectilePopperMine()
     : AProjectile(0xF), m_fMineTime(0.0f), m_iMineState(0),
-      m_oUnk6C(this, 0xFD8D4BFF, 3.0f)
+      m_oShadow(this, 0xFD8D4BFF, 3.0f)
 {
     m_pMineOwner = 0;
 }
@@ -256,7 +256,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    m_oUnk6C.UpdateAt(TVector4::VEC_NEGY, 3.0f);
+    m_oShadow.UpdateAt(TVector4::VEC_NEGY, 3.0f);
 }
 
 void AProjectilePopperMine::UpdateBillboards()
@@ -267,7 +267,7 @@ void AProjectilePopperMine::UpdateBillboards()
 
 void AProjectilePopperMine::Finish()
 {
-    AProjectileShadow *pEmitter = &m_oUnk6C;
+    AProjectileShadow *pEmitter = &m_oShadow;
     TBOOL bUnk = TTRUE;
     if (pEmitter->m_pParticle == 0)
         bUnk = TFALSE;
@@ -370,7 +370,7 @@ void AProjectilePopperMine::StartFalling()
     if (m_pPulse)
         m_pPulse->SetVisible(0);
     m_fMineTime = 0.0f;
-    m_oUnk6C.Stop();
+    m_oShadow.Stop();
     m_iMineState = 4;
 
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
@@ -408,7 +408,7 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a
     ResetLifeTime();
     m_iMineState = 1;
     m_fGlowSize = 1.0f;
-    m_oUnk6C.Start();
+    m_oShadow.Start();
 }
 
 // A -1.0f follows Unk05's constants in the original .rodata but no code

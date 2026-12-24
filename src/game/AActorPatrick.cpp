@@ -22,14 +22,14 @@ TDEFINE_CLASS(AActorPatrick, AActorTokenMiniGame, 0x10000, 16);
 AActorPatrick::AActorPatrick()
     : AActorTokenMiniGame(s_strPatrick.m_oString)
 {
-    m_fUnk4C0 = 0.0f;
+    m_fIdleTime = 0.0f;
 }
 
 void AActorPatrick::PlayIdleAnimation()
 {
     if (!m_pAnimD0->IsPlayingAnimation(s_strFollow.m_oString) &&
         ARandom::GetSingleton()->m_oRandom.GetInt(2) == 1 &&
-        m_fUnk4C0 < 0.0f)
+        m_fIdleTime < 0.0f)
     {
         m_pAnimD0->PlayAnimation(s_strFollow.m_oString);
     }
@@ -39,14 +39,14 @@ void AActorPatrick::PlayIdleAnimation()
         m_pAnimD0->PlayAnimation(s_strIdle.m_oString);
         TFLOAT fMin = 0.5f;
         TFLOAT fMax = 2.0f;
-        m_fUnk4C0 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fIdleTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
     }
 }
 
 void AActorPatrick::Tick(TFLOAT a_fDeltaTime)
 {
-    if ((m_ucEntityBits & 0x10) && m_fUnk4C0 > 0.0f) {
-        m_fUnk4C0 -= a_fDeltaTime;
+    if ((m_ucEntityBits & 0x10) && m_fIdleTime > 0.0f) {
+        m_fIdleTime -= a_fDeltaTime;
     }
     AActorTokenMiniGame::Tick(a_fDeltaTime);
 }

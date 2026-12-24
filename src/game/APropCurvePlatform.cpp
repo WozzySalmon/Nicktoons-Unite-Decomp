@@ -34,31 +34,31 @@ void APropCurvePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 
 void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk170 == 1 && m_oEntries.Size() > 1 && m_iUnk194 < m_oEntries.Size()) {
-        if (m_iUnk198 == 0) {
-            if (m_iLoop == 1 && m_iUnk194 >= m_oEntries.Size() - 1) {
-                SetPosition(m_vUnk1A0);
-                m_iUnk194 = 0;
+    if (m_iUnk170 == 1 && m_oEntries.Size() > 1 && m_iEntry < m_oEntries.Size()) {
+        if (m_iMoving == 0) {
+            if (m_iLoop == 1 && m_iEntry >= m_oEntries.Size() - 1) {
+                SetPosition(m_vFirstPoint);
+                m_iEntry = 0;
             }
 
-            if (m_iUnk194 < m_oEntries.Size() - 2 && m_oEntries.Size() > 2) {
-                m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                m_vCurvePoint = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
-                m_oUnk1C0 = m_oEntries.Data()[m_iUnk194 + 1].m_oUnk10.m_oPos;
-            } else if (m_iUnk194 < m_oEntries.Size() - 1) {
-                m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
-                m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
+            if (m_iEntry < m_oEntries.Size() - 2 && m_oEntries.Size() > 2) {
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                m_vCurvePoint = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[m_iEntry + 1].m_oUnk10.m_oPos;
+            } else if (m_iEntry < m_oEntries.Size() - 1) {
+                m_vMoveFrom = m_oEntries.Data()[m_iEntry].m_oUnk10.m_oPos;
+                m_vMoveTo = m_oEntries.Data()[++m_iEntry].m_oUnk10.m_oPos;
                 m_vCurvePoint = TVector4::VEC_ZERO;
             }
         }
-        Unk90(m_oUnk1B0, m_vCurvePoint, m_oUnk1C0, a_fDeltaTime);
+        Unk90(m_vMoveFrom, m_vCurvePoint, m_vMoveTo, a_fDeltaTime);
     }
 }
 
 void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vPos3,
                                TFLOAT a_fDeltaTime)
 {
-    m_iUnk198 = 1;
+    m_iMoving = 1;
     TVector4 vClosest;
     TVector4 vPos = m_vTranslation;
     TVector4 vDiff = vPos - a_vPos1;
@@ -70,24 +70,24 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     if (m_iUnk270 == 0) {
         TBOOL bHasCurve = !(m_vCurvePoint == TVector4::VEC_ZERO);
         if (bHasCurve) {
-            GetStep(vClosest, m_vCurvePoint, &m_vUnk1E0, m_fUnk190);
-            TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
+            GetStep(vClosest, m_vCurvePoint, &m_vStep, m_fUnk190);
+            TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
             TVector4 vStart = TVector4::VEC_ZERO;
-            vStart.x = m_vCurvePoint.x - fStep * m_vUnk1E0.x;
-            vStart.y = m_vCurvePoint.y - fStep * m_vUnk1E0.y;
-            vStart.z = m_vCurvePoint.z - fStep * m_vUnk1E0.z;
-            TBOOL bDone = StepTowards(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+            vStart.x = m_vCurvePoint.x - fStep * m_vStep.x;
+            vStart.y = m_vCurvePoint.y - fStep * m_vStep.y;
+            vStart.z = m_vCurvePoint.z - fStep * m_vStep.z;
+            TBOOL bDone = StepTowards(vClosest, vStart, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
             SetPosition(vPos);
             if (bDone) {
                 m_iUnk1F0 = 0;
                 m_iUnk270 = 1;
             }
         } else {
-            GetStep(vClosest, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
-            TBOOL bDone = StepTowards(vClosest, m_oUnk1C0, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
+            GetStep(vClosest, m_vMoveTo, &m_vStep, m_fUnk190);
+            TBOOL bDone = StepTowards(vClosest, m_vMoveTo, m_vStep * a_fDeltaTime, vPos, m_vUnk180);
             SetPosition(vPos);
             if (bDone)
-                m_iUnk198 = 0;
+                m_iMoving = 0;
         }
     } else {
         TINT iCount = g_iUnk80195BE0;
@@ -101,26 +101,26 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         if (bMoved) {
             vStart = vPos;
         } else {
-            GetStep(a_vPos1, m_vCurvePoint, &m_vUnk1E0, m_fUnk190);
+            GetStep(a_vPos1, m_vCurvePoint, &m_vStep, m_fUnk190);
             m_iUnk1F0 = bMoved;
-            TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
+            TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
             vStart = TVector4::VEC_ZERO;
-            vStart.x = m_vCurvePoint.x - fStep * m_vUnk1E0.x;
-            vStart.y = m_vCurvePoint.y - fStep * m_vUnk1E0.y;
-            vStart.z = m_vCurvePoint.z - fStep * m_vUnk1E0.z;
+            vStart.x = m_vCurvePoint.x - fStep * m_vStep.x;
+            vStart.y = m_vCurvePoint.y - fStep * m_vStep.y;
+            vStart.z = m_vCurvePoint.z - fStep * m_vStep.z;
         }
 
-        GetStep(m_vCurvePoint, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
+        GetStep(m_vCurvePoint, m_vMoveTo, &m_vStep, m_fUnk190);
         m_iUnk1F0 = 0;
-        TFLOAT fStep = (TFLOAT)(m_iUnk1F4 / 3);
+        TFLOAT fStep = (TFLOAT)(m_iNumSteps / 3);
         TVector4 vEnd = TVector4::VEC_ZERO;
-        vEnd.x = m_vCurvePoint.x + fStep * m_vUnk1E0.x;
-        vEnd.y = m_vCurvePoint.y + fStep * m_vUnk1E0.y;
-        vEnd.z = m_vCurvePoint.z + fStep * m_vUnk1E0.z;
+        vEnd.x = m_vCurvePoint.x + fStep * m_vStep.x;
+        vEnd.y = m_vCurvePoint.y + fStep * m_vStep.y;
+        vEnd.z = m_vCurvePoint.z + fStep * m_vStep.z;
         TBOOL bDone = Unk91(vStart, m_vCurvePoint, vEnd, vPos, fT);
         SetPosition(vPos);
         if (bDone) {
-            m_iUnk198 = 0;
+            m_iMoving = 0;
             m_iUnk270 = 0;
             g_iUnk80195BE0 = 1;
         }

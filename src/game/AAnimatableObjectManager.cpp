@@ -136,7 +136,7 @@ void AAnimatableObjectManager::AddBreakpoints(AAnimatableObject *a_pObject)
     for (TINT i = 0; i < m_pMain1C->m_iCount; i++) {
         if (pName->CompareNoCase(m_pMain1C->m_pEntries[i].m_szModel, -1) != 0)
             continue;
-        ANamedAnimation *pAnimation = a_pObject->m_oUnk18.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
+        ANamedAnimation *pAnimation = a_pObject->m_oAnimations.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
         if (pAnimation == TNULL)
             continue;
         TBOOL bFound = TFALSE;

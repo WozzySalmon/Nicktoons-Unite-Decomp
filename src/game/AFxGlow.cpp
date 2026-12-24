@@ -22,17 +22,17 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
 {
     ANTWorldEntityStaticMesh::ProcessParams(a_pProperties);
 
-    m_oUnkD0.GetModel()->SetBlendModeAlpha();
-    m_oUnkD0.GetModel()->m_iFlags |= 0x10;
+    m_oStaticMesh.GetModel()->SetBlendModeAlpha();
+    m_oStaticMesh.GetModel()->m_iFlags |= 0x10;
 
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
-    m_oUnkD0.GetModel()->SetBoundingSphere(oVec);
+    m_oStaticMesh.GetModel()->SetBoundingSphere(oVec);
 
     TFLOAT fGlowOffset;
     a_pProperties->GetValue(fGlowOffset, "GlowOffset");
     a_pProperties->GetValue(m_fGlowSize, "GlowSize");
 
-    m_oUnkD0.m_vScale.Set(m_fGlowSize, fGlowOffset, m_fGlowSize, 1.0f);
+    m_oStaticMesh.m_vScale.Set(m_fGlowSize, fGlowOffset, m_fGlowSize, 1.0f);
 
     a_pProperties->GetValue(oVec, "AABBDimensions");
     for (TINT i = 0; i <= 2; i++) {

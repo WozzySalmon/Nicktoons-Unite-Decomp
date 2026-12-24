@@ -18,7 +18,7 @@ AGUIMenuSlider::AGUIMenuSlider()
     m_pKnob = TNULL;
     m_pTrack = TNULL;
     m_pTrackEnds = TNULL;
-    m_pUnk88 = TNULL;
+    m_pTrackRightEnd = TNULL;
     m_fUnk8C = 0.0f;
     m_iSelected = 0;
     m_fTrackLength = 0.0f;
@@ -35,11 +35,11 @@ AGUIMenuSlider::~AGUIMenuSlider()
             delete m_pTrackEnds;
         m_pTrackEnds = TNULL;
     }
-    if (m_pUnk88) {
-        m_pUnk88->RemoveFromParent();
-        if (m_pUnk88)
-            delete m_pUnk88;
-        m_pUnk88 = TNULL;
+    if (m_pTrackRightEnd) {
+        m_pTrackRightEnd->RemoveFromParent();
+        if (m_pTrackRightEnd)
+            delete m_pTrackRightEnd;
+        m_pTrackRightEnd = TNULL;
     }
     if (m_pKnob) {
         m_pKnob->RemoveFromParent();
@@ -120,16 +120,16 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
         m_pTrackEnds->SetSize(a_pRecord->m_pSection0C->GetWidth(), a_pRecord->m_pSection0C->GetHeight());
         m_pTrackEnds->SetSection(a_pRecord->m_pSection0C);
         m_pTrackEnds->SetEnabled(TTRUE);
-        m_pUnk88 = new AGUIPicture();
-        m_pUnk88->SetSize(a_pRecord->m_pSection10->GetWidth(), a_pRecord->m_pSection10->GetHeight());
-        m_pUnk88->SetSection(a_pRecord->m_pSection10);
-        m_pUnk88->SetEnabled(TTRUE);
+        m_pTrackRightEnd = new AGUIPicture();
+        m_pTrackRightEnd->SetSize(a_pRecord->m_pSection10->GetWidth(), a_pRecord->m_pSection10->GetHeight());
+        m_pTrackRightEnd->SetSection(a_pRecord->m_pSection10);
+        m_pTrackRightEnd->SetEnabled(TTRUE);
         m_pTrackEnds->RemoveFromParent();
         m_pTrackEnds->SetAttachment(3, 5);
-        m_pUnk88->RemoveFromParent();
-        m_pUnk88->SetAttachment(5, 3);
+        m_pTrackRightEnd->RemoveFromParent();
+        m_pTrackRightEnd->SetAttachment(5, 3);
         m_pTrack->AddChildTail(m_pTrackEnds);
-        m_pTrack->AddChildTail(m_pUnk88);
+        m_pTrack->AddChildTail(m_pTrackRightEnd);
     }
 
     m_pKnob = new AGUIPicture();
@@ -153,7 +153,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     TFLOAT fLeftWidth, fLeftHeight;
     m_pTrackEnds->GetDimensions(fLeftWidth, fLeftHeight);
     TFLOAT fRightWidth, fRightHeight;
-    m_pUnk88->GetDimensions(fRightWidth, fRightHeight);
+    m_pTrackRightEnd->GetDimensions(fRightWidth, fRightHeight);
     TFLOAT fWidth, fBarHeight;
     m_pTrack->GetDimensions(fWidth, fBarHeight);
 

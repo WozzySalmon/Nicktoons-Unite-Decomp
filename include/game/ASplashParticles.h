@@ -115,24 +115,24 @@ public:
 
     TUnkVec4Pages m_oVelocities;  // 0x70
     TVector4 m_vDirection;        // 0x80
-    TFLOAT m_fUnk90;              // 0x90
-    TFLOAT m_fUnk94;              // 0x94
+    TFLOAT m_fSpawnRadius;              // 0x90
+    TFLOAT m_fSpeed;              // 0x94
     TFLOAT m_fUnk98;              // 0x98
     TINT m_iUnk9C;                // 0x9C
     TVector4 m_vColourStart;      // 0xA0
     TVector4 m_vColourEnd;        // 0xB0
     TFLOAT m_fUnkC0;              // 0xC0
     TINT m_iUnkC4;                // 0xC4
-    TFLOAT m_fUnkC8;              // 0xC8
-    TUINT16 m_usUnkCC;            // 0xCC
+    TFLOAT m_fSpawnDuration;              // 0xC8
+    TUINT16 m_usMaxCount;            // 0xCC
     TUINT16 m_usUnkCE;            // 0xCE
     TFLOAT m_fUnkD0;              // 0xD0
     TFLOAT m_fUnkD4;              // 0xD4
-    TFLOAT m_fUnkD8;              // 0xD8
-    TFLOAT m_fUnkDC;              // 0xDC
-    TFLOAT m_fUnkE0;              // 0xE0
+    TFLOAT m_fAgeSpread;              // 0xD8
+    TFLOAT m_fVelocitySpread;              // 0xDC
+    TFLOAT m_fSpeedSpread;              // 0xE0
     TFLOAT m_fUnkE4;              // 0xE4
-    TFLOAT m_fUnkE8;              // 0xE8
+    TFLOAT m_fTime;              // 0xE8
     TINT m_iUnkEC;                // 0xEC
     TVector4 m_vUnkF0;            // 0xF0
     TVector4 m_vUnk100;           // 0x100

@@ -46,7 +46,7 @@ public:
     TFLOAT m_fMineTime;                // 0x60: the arming/explosion timer
     TFLOAT m_fPulseTime;                // 0x64: the pulse timer
     TFLOAT m_fGlowSize;                // 0x68: the glow size
-    AProjectileShadow m_oUnk6C;          // 0x6C
+    AProjectileShadow m_oShadow;          // 0x6C
     ANTWorldEntity *m_pMineOwner;       // 0x7C: the owner, set by slot 11
 };
 

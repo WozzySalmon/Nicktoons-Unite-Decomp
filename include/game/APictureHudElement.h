@@ -39,7 +39,7 @@ public:
     void AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY);
 
     TINT m_iUnk18;                    // 0x18
-    ANTCharEntity *m_pUnk1C;          // 0x1C
+    ANTCharEntity *m_pCharacter;          // 0x1C
     AGUIFadingPicture *m_pShown;           // 0x20: the picture shown (m_oVector24[m_iPicture])
     TArray<AGUIFadingPicture *> m_oVector24; // 0x24: the pictures (AddPicture), grows by 10
     // A text and its shadow (AddText), both hidden until shown.

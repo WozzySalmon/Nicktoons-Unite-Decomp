@@ -240,7 +240,7 @@ public:
 
     TINT m_iUnk0;                   // 0x0
     TUINT m_uiUnk4;                 // 0x4
-    TUINT m_uiUnk8;                 // 0x8
+    TUINT m_uiChecksum;                 // 0x8
     ASaveSlot m_aSlots[3]; // 0xC..0xBF
     AGameSettings m_oSettings;        // 0xC0 (0xC bytes: AFB8's screen copies it)
     TUINT8 m_uiUnlocks;                // 0xCC: bits 0 to 2 (the main menu's AUnlocksScreen counts them)
@@ -259,7 +259,7 @@ public:
     TUINT m_uiSize;             // 0x00
     TUINT m_uiAllocSize;        // 0x04
     TUINT8 *m_pData;            // 0x08
-    ASaveFileData *m_pUnkC;    // 0x0C
+    ASaveFileData *m_pSaveData;    // 0x0C
 };
 
 class ARenderer;
@@ -317,9 +317,9 @@ public:
                      TFLOAT a_fBottom);
     static ARenderer *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;
-    TViewport *m_pUnk8;     // 0x08
-    TCameraObject *m_pUnkC; // 0x0C
-    TViewport *m_pUnk10; // 0x10
+    TViewport *m_pViewport;     // 0x08
+    TCameraObject *m_pCameraObject; // 0x0C
+    TViewport *m_pViewport2; // 0x10
     TFLOAT m_fFogEnd; // 0x14: the far fog distance (game/ASysShaderHAL.cpp)
     TINT m_iUnk18;
     TINT m_iUnk1C;

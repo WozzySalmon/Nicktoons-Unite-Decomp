@@ -26,11 +26,11 @@ public:
     void StartIconFades();
 
     TINT m_iUnkB4;               // 0xB4
-    AGUIFadingPicture *m_pUnkB8;      // 0xB8
-    AGUIFadingPicture *m_pUnkBC;      // 0xBC
+    AGUIFadingPicture *m_pPicture1;      // 0xB8
+    AGUIFadingPicture *m_pPicture2;      // 0xBC
     TUINT32 m_uiUnkC0;           // 0xC0
-    T2GUIRectangle *m_pUnkC4;      // 0xC4
-    T2GUIRectangle *m_pUnkC8;      // 0xC8
+    T2GUIRectangle *m_pHolder2;      // 0xC4
+    T2GUIRectangle *m_pHolder1;      // 0xC8
 };
 
 #endif

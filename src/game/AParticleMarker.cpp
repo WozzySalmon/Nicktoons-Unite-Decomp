@@ -23,16 +23,16 @@ AParticleMarker::AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount,
 
 AParticleMarker::~AParticleMarker()
 {
-    if (m_pUnk64)
-        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk64);
+    if (m_pMarkerModel)
+        AModelManager::ms_pSingleton->DestroyInstance(m_pMarkerModel);
 }
 
 void AParticleMarker::CreateIconModel(TPString8 a_oName)
 {
-    m_pUnk64 = AModelManager::ms_pSingleton->CreateInstance(*a_oName);
-    m_pUnk64->m_iFlags |= 0x10;
-    m_pUnk64->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk64->SetUVWrap(0, 0);
+    m_pMarkerModel = AModelManager::ms_pSingleton->CreateInstance(*a_oName);
+    m_pMarkerModel->m_iFlags |= 0x10;
+    m_pMarkerModel->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pMarkerModel->SetUVWrap(0, 0);
 }
 
 void AParticleMarker::Reset()
@@ -43,12 +43,12 @@ void AParticleMarker::Reset()
 
 void AParticleMarker::UpdateModel()
 {
-    m_pUnk64->SetPosition(m_vPos);
+    m_pMarkerModel->SetPosition(m_vPos);
     TFLOAT fScale = GetDistanceScale() * m_fUnk60;
-    m_pUnk64->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
-    m_pUnk64->SetOpacity(m_fUnk10);
-    m_pUnk64->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
-    m_pUnk64->UpdateBillboard();
+    m_pMarkerModel->m_vScale = TVector4(fScale, fScale, fScale, 1.0f);
+    m_pMarkerModel->SetOpacity(m_fUnk10);
+    m_pMarkerModel->SetFXMeshValues(m_oCurve.m_fUnk0, 0, m_oCurve.m_fUnk4, 0);
+    m_pMarkerModel->UpdateBillboard();
 }
 
 void AParticleMarker::Update(TFLOAT a_fDeltaTime)
@@ -58,6 +58,6 @@ void AParticleMarker::Update(TFLOAT a_fDeltaTime)
 
 void AParticleMarker::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk64->SetVisible(a_iUnk);
+    m_pMarkerModel->SetVisible(a_iUnk);
     m_iUnk18 = a_iUnk;
 }

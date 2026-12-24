@@ -34,7 +34,7 @@ APropLever::~APropLever()
     if (m_pAnimD0 && m_pLeverAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pLeverAnimation);
         }
         if (m_pLeverAnimation)
@@ -54,9 +54,9 @@ void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
             m_pAnimD0->PlayAnimation(s_strPulled.m_oString);
             m_fUnk180 = 1.0f;
         }
-        if (!m_iUnk170 || !m_iTriggerOnce) {
+        if (!m_iSwitched || !m_iTriggerOnce) {
             APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
-            m_iUnk170 = 1;
+            m_iSwitched = 1;
         }
     }
 }
@@ -73,7 +73,7 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
 
 void APropLever::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pLeverAnimation = new ANamedAnimation(&lbl_80197624);
 

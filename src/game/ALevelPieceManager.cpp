@@ -54,7 +54,7 @@ public:
 static T2SList<ALoadedPiece> s_oFreeLoaded;
 static T2SList<ALoadingPiece> s_oFreeLoading;
 
-ALevelPieceManager::ALevelPieceManager() : m_oAreas(&lbl_80197624, 0x40, 0x3C), m_pCurrent(TNULL), m_iUnk48(0), m_iUnk50(1)
+ALevelPieceManager::ALevelPieceManager() : m_oAreas(&lbl_80197624, 0x40, 0x3C), m_pCurrent(TNULL), m_iUpdateState(0), m_iUnk50(1)
 {
 }
 
@@ -64,7 +64,7 @@ ALevelPieceManager::~ALevelPieceManager()
         s_oFreeLoaded.PushBack(m_oLoaded.PopBack());
     m_oVisible.Clear();
     m_oAreas.Clear();
-    m_iUnk48 = 1;
+    m_iUpdateState = 1;
 }
 
 void ALevelPieceManager::AddArea(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const char **a_pUnk3,
@@ -137,8 +137,8 @@ TBOOL ALevelPieceManager::UpdateLoading()
 void ALevelPieceManager::Update(void *a_pUnk)
 {
     TINT i;
-    if (m_iUnk48 == 0) {
-        m_iUnk48 = 1;
+    if (m_iUpdateState == 0) {
+        m_iUpdateState = 1;
         return;
     }
     if (m_oAreas.Size() == 0)
@@ -146,8 +146,8 @@ void ALevelPieceManager::Update(void *a_pUnk)
     Unk7F1AC5B8();
     if (UpdateLoading())
         return;
-    if (m_iUnk48 == 2)
-        m_iUnk48 = 1;
+    if (m_iUpdateState == 2)
+        m_iUpdateState = 1;
     if (m_iUnk50 != 0)
         return;
     FindVisibleAreas(&m_oVisible, a_pUnk);
@@ -189,7 +189,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
         }
     }
     m_pCurrent = pNew;
-    m_iUnk48 = 2;
+    m_iUpdateState = 2;
     AStringStack *pNames = pNew->GetNames();
 
     // Starts loading the ones it lists that aren't in yet.

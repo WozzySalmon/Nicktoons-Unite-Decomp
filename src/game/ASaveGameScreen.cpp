@@ -52,16 +52,16 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
             // No: back to choosing a slot.
             m_iStep = 0;
         } else {
-            m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData.Init();
-            m_iSlotState = m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState;
-            m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState = 1;
+            m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_oData.Init();
+            m_iSlotState = m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState;
+            m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState = 1;
 
             // Take the slots, but keep the options.
-            AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+            AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings;
             g_oTheApp.m_pSaveFile->CopyFrom(m_pMemory);
-            g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oOptions;
+            g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings = oOptions;
 
-            TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
+            TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
             ATokenManager::ms_pSingleton->LoadFromSave();
             ALivesManager::ms_pSingleton->LoadFromSave();
             g_oTheApp.m_unk70 = m_iSlot;
@@ -77,7 +77,7 @@ void ASaveGameScreen::Update(TFLOAT a_fDeltaTime)
         switch (m_iSaveAnswer) {
         case 0:
             m_iStep = 0;
-            m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState = m_iSlotState;
+            m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState = m_iSlotState;
             break;
         case 2:
             delete m_pMemory;
@@ -102,7 +102,7 @@ void ASaveGameScreen::Open()
 
 void ASaveGameScreen::OnSlotChosen()
 {
-    if (m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState)
+    if (m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState)
         m_iStep = 2;
     else
         m_iStep = 1;

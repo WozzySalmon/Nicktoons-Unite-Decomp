@@ -26,7 +26,7 @@ AWeaponPhaseShift::AWeaponPhaseShift()
 {
     m_iMode = 0;
     m_iSecondMode = 0;
-    m_fSecondModeTime = m_fUnk20 = m_fUnk18 = m_fModeTime = 0.0f;
+    m_fSecondModeTime = m_fSecondDrainTime = m_fDrainTime = m_fModeTime = 0.0f;
     m_fUnk28 = 0.0f;
 }
 
@@ -49,14 +49,14 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
         m_fUnk28 -= a_fDeltaTime;
     } else {
         AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
-        m_fUnk18 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->GetEnergyCost(GetWeaponType(), 1);
+        m_fDrainTime += a_fDeltaTime;
+        TFLOAT fAmount = m_fDrainTime * (TFLOAT)pManager->GetEnergyCost(GetWeaponType(), 1);
         if (fAmount >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fAmount);
-            m_fUnk18 = 0.0f;
+            m_fDrainTime = 0.0f;
         }
         if (((APlayerEntity *)m_pEntity)->IsEmpty() == TTRUE) {
-            m_fUnk18 = 0.0f;
+            m_fDrainTime = 0.0f;
             AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_iPlayerIndex);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
@@ -68,11 +68,11 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
         m_fSecondModeTime += a_fDeltaTime;
         if (m_fSecondModeTime > AGameplayData::ms_pSingleton->m_pWeapons->m_fDannyHealth)
             SetHovering(0);
-        m_fUnk20 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk20 * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk0C;
+        m_fSecondDrainTime += a_fDeltaTime;
+        TFLOAT fAmount = m_fSecondDrainTime * -(TFLOAT)AGameplayData::ms_pSingleton->m_pWeapons->m_iUnk0C;
         if (fAmount < -1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy((TINT)fAmount);
-            m_fUnk20 = 0.0f;
+            m_fSecondDrainTime = 0.0f;
         }
     }
 }
@@ -87,14 +87,14 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
     if (a_iMode == 1) {
         SetPhasedCollision(1);
         SetPhasedFist(1);
-        m_fUnk18 = 0.0f;
+        m_fDrainTime = 0.0f;
         m_fUnk28 = AGameplayData::ms_pSingleton->m_pWeapons->m_fTimmyHealth;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);
         SetPhasedFist(0);
         SetHovering(0);
-        m_fUnk18 = 0.0f;
+        m_fDrainTime = 0.0f;
         if (((APlayerEntity *)m_pEntity)->PlaysPhaseSound() == 1)
             ASoundManager::ms_pSingleton->PlayCue3D(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     }
@@ -115,7 +115,7 @@ void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
 void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)
 {
     if (((ANTWorldEntity *)m_pEntity)->IsA(&ADanny::ms_oClass) == 1)
-        ((ADanny *)m_pEntity)->m_pUnk554->SetCollisionMask(a_iMode);
+        ((ADanny *)m_pEntity)->m_pGhostFist->SetCollisionMask(a_iMode);
 }
 
 void AWeaponPhaseShift::SetHovering(TINT a_iMode)
@@ -125,7 +125,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pWeapons->m_fJimmyHealth);
     } else {
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
-        m_fUnk20 = 0.0f;
+        m_fSecondDrainTime = 0.0f;
     }
 }
 

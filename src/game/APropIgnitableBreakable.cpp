@@ -29,13 +29,13 @@ TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 APropIgnitableBreakable::APropIgnitableBreakable()
     : m_fFireTime(0.0f), m_fIgniteTime(5.0f), m_iIgnited(0), m_iIgniteType(0),
       m_strFireType(lbl_80196F90), m_strSmokeType(lbl_80197230), m_fSmokeOffset(0.3f), m_pFireEffect(TNULL),
-      m_pSmokeEffect(TNULL), m_iFlameBone(-1), m_bAnimationPlayed(0), m_iSoundHandle(-1), m_iTriggerOnce(1), m_iUnk2E4(0)
+      m_pSmokeEffect(TNULL), m_iFlameBone(-1), m_bAnimationPlayed(0), m_iSoundHandle(-1), m_iTriggerOnce(1), m_iHasTriggered(0)
 {
     m_fUnk254 = m_vEntityHalfSize.y;
     m_fUnk250 = m_vEntityHalfSize.x;
     m_fObjectWeight = 0.0f;
     m_iUnk204 = 1;
-    m_vUnk170 = TVector4::VEC_ZERO;
+    m_vPropVelocity = TVector4::VEC_ZERO;
 }
 
 APropIgnitableBreakable::~APropIgnitableBreakable()
@@ -152,19 +152,19 @@ void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 
     case 7:
         if (m_iIgnited == 1)
             break;
-        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iUnk2E4 != 0))
+        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iHasTriggered != 0))
             break;
         Ignite();
-        m_iUnk2E4 = 1;
+        m_iHasTriggered = 1;
         break;
     case 0x22: {
         TINT iState = m_iIgnited;
         if (iState != 1)
             break;
-        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iUnk2E4 != 0))
+        if (m_iTriggerOnce != 0 && (m_iTriggerOnce != 1 || m_iHasTriggered != 0))
             break;
         Extinguish();
-        m_iUnk2E4 = iState;
+        m_iHasTriggered = iState;
         break;
     }
     }
@@ -367,12 +367,12 @@ void APropIgnitableBreakable::SetFireSound(TBOOL a_bOn)
 
 void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (m_iTriggerOnce == 0 || (m_iTriggerOnce == 1 && m_iUnk2E4 == 0)) {
+    if (m_iTriggerOnce == 0 || (m_iTriggerOnce == 1 && m_iHasTriggered == 0)) {
         if (m_iIgnited != 1)
             Ignite();
         else
             Extinguish();
-        m_iUnk2E4 = 1;
+        m_iHasTriggered = 1;
     }
 }
 

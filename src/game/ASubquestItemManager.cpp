@@ -42,7 +42,7 @@ static inline void AddEntry(TUnk80195D08Table &a_rTable, TINT a_iNumber, const T
     a_rTable.Insert(a_rTable.FindInsertionPoint(oEntry, bNotUnique), oEntry);
 }
 
-ASubquestItemManager::ASubquestItemManager() : m_oUnk4(10, 0), m_iCurrentItem(11)
+ASubquestItemManager::ASubquestItemManager() : m_oItems(10, 0), m_iCurrentItem(11)
 {
     InitItems();
 }
@@ -57,34 +57,34 @@ void ASubquestItemManager::InitItems()
 
     oInfo.m_szName = "GhostRat";
     oInfo.m_uiColour = 0x28E500FF;
-    AddEntry(m_oUnk4, 0, oInfo);
+    AddEntry(m_oItems, 0, oInfo);
     oInfo.m_szName = "GhostRat";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 1, oInfo);
+    AddEntry(m_oItems, 1, oInfo);
     oInfo.m_szName = "zombie";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 2, oInfo);
+    AddEntry(m_oItems, 2, oInfo);
     oInfo.m_szName = "fairy";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 3, oInfo);
+    AddEntry(m_oItems, 3, oInfo);
     oInfo.m_szName = "resistance_fighter";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 4, oInfo);
+    AddEntry(m_oItems, 4, oInfo);
     oInfo.m_szName = "prism";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 5, oInfo);
+    AddEntry(m_oItems, 5, oInfo);
     oInfo.m_szName = "generator";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 6, oInfo);
+    AddEntry(m_oItems, 6, oInfo);
     oInfo.m_szName = "ghost_pirate";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 7, oInfo);
+    AddEntry(m_oItems, 7, oInfo);
     oInfo.m_szName = "goddard";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 8, oInfo);
+    AddEntry(m_oItems, 8, oInfo);
     oInfo.m_szName = "lever";
     oInfo.m_uiColour = 0xFFFFFFFF;
-    AddEntry(m_oUnk4, 9, oInfo);
+    AddEntry(m_oItems, 9, oInfo);
 }
 
 TINT ASubquestItemManager::GetTokenTotal()
@@ -104,7 +104,7 @@ void ASubquestItemManager::ClearTokens()
 T2GUITextureSection *ASubquestItemManager::GetIcon()
 {
     if (m_iCurrentItem != 11) {
-        Iterator it = m_oUnk4.Find(ASubquestItem(m_iCurrentItem));
+        Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
         return Unk7F2AECAC(Get(it)->m_oUnk4.m_szName);
     }
     return TNULL;
@@ -113,7 +113,7 @@ T2GUITextureSection *ASubquestItemManager::GetIcon()
 TINT ASubquestItemManager::GetIconColour()
 {
     if (m_iCurrentItem != 11) {
-        Iterator it = m_oUnk4.Find(ASubquestItem(m_iCurrentItem));
+        Iterator it = m_oItems.Find(ASubquestItem(m_iCurrentItem));
         return Get(it)->m_oUnk4.m_uiColour;
     }
     return 0;

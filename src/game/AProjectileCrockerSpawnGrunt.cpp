@@ -38,23 +38,23 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenade");
-        m_pUnk90 = pManager->CreateInstance(sName);
+        m_pModel1 = pManager->CreateInstance(sName);
     }
-    m_pUnk90->SetVisible(1);
-    m_pUnk90->SetBlendModeByClass();
-    m_pUnk90->SetPosition(a_rUnk10);
-    m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel1->SetVisible(1);
+    m_pModel1->SetBlendModeByClass();
+    m_pModel1->SetPosition(a_rUnk10);
+    m_pModel1->SetMatrix(TMatrix44::IDENTITY);
 
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenadeglow");
-        m_pUnk94 = pManager->CreateInstance(sName);
+        m_pModel2 = pManager->CreateInstance(sName);
     }
-    m_pUnk94->SetVisible(1);
-    m_pUnk94->SetBlendModeAlpha();
-    m_pUnk94->SetPosition(a_rUnk10);
-    m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk94->m_iFlags |= 0x10;
+    m_pModel2->SetVisible(1);
+    m_pModel2->SetBlendModeAlpha();
+    m_pModel2->SetPosition(a_rUnk10);
+    m_pModel2->SetMatrix(TMatrix44::IDENTITY);
+    m_pModel2->m_iFlags |= 0x10;
 }
 
 // The enemy type the owner spawns: 2 while its m_iUnk410 is 0, else 1.
@@ -72,7 +72,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
     TVector4 vPredict;
     pPlanner->GetPosition(vPredict, 0.0f);
 
-    if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
+    if (pPlanner->m_fUnk30 > pPlanner->m_fDuration) {
         AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Finish();
@@ -96,8 +96,8 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
             vNormal.Negate3();
             Finish();
         } else {
-            m_pUnk90->SetPosition(m_vUnk10);
-            m_pUnk94->SetPosition(m_vUnk10);
+            m_pModel1->SetPosition(m_vUnk10);
+            m_pModel2->SetPosition(m_vUnk10);
             m_vUnk10 = vPredict;
         }
     }
@@ -105,20 +105,20 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileCrockerSpawnGrunt::UpdateBillboards()
 {
-    if (m_pUnk94)
-        m_pUnk94->UpdateBillboard();
+    if (m_pModel2)
+        m_pModel2->UpdateBillboard();
 }
 
 void AProjectileCrockerSpawnGrunt::Finish()
 {
-    if (m_pUnk90) {
-        AModelInstance *pOld = m_pUnk90.Get();
-        m_pUnk90 = TNULL;
+    if (m_pModel1) {
+        AModelInstance *pOld = m_pModel1.Get();
+        m_pModel1 = TNULL;
         lbl_801958A0->DestroyInstance(pOld);
     }
-    if (m_pUnk94) {
-        AModelInstance *pOld = m_pUnk94.Get();
-        m_pUnk94 = TNULL;
+    if (m_pModel2) {
+        AModelInstance *pOld = m_pModel2.Get();
+        m_pModel2 = TNULL;
         lbl_801958A0->DestroyInstance(pOld);
     }
     AProjectile::Finish();

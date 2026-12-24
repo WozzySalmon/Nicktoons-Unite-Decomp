@@ -49,7 +49,7 @@ void ATimmyShieldGlow::Stop()
 void ATimmyShieldGlow::ClearSparks()
 {
     if (m_pSparkEmitter) {
-        m_pSparkEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pSparkEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pSparkEmitter = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {

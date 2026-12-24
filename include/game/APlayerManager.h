@@ -125,7 +125,7 @@ public:
     // (AAIBehaviour::GetFollowPosition).
     T2Array<AAttackSlots, 4> m_aAttackSlots;
     T2Array<TINT, 4> m_aiColourSlots;   // 0x2A0: which of the four slots TakeColourSlot has given out
-    AColourMarkers m_Unk2B0;        // 0x2B0
+    AColourMarkers m_oColourMarkers;        // 0x2B0
     T2Array<TUINT8, 4> m_aUnk2DC;  // 0x2DC: JoinPlayer stores the player index here
     TINT m_iMarkedPlayer;                // 0x2E0: the player whose nearby AI nodes Update marks next
     TFLOAT m_fMarkTime;              // 0x2E4: time left before the next marking

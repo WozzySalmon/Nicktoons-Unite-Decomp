@@ -42,7 +42,7 @@
 // --- AInGamePauseScreen ---
 
 AInGamePauseScreen::AInGamePauseScreen(AInGameMainMenuState *a_pState)
-    : AInGameMenuScreen(a_pState, 5), m_pUnk124(TNULL)
+    : AInGameMenuScreen(a_pState, 5), m_pPlayerIcons(TNULL)
 {
     m_iUnk08 = 3;
     m_pSelf = this;
@@ -50,11 +50,11 @@ AInGamePauseScreen::AInGamePauseScreen(AInGameMainMenuState *a_pState)
 
 AInGamePauseScreen::~AInGamePauseScreen()
 {
-    T2GUIElement *pElement = m_pUnk124;
+    T2GUIElement *pElement = m_pPlayerIcons;
     if (pElement) {
         pElement->RemoveFromParent();
-        delete m_pUnk124;
-        m_pUnk124 = TNULL;
+        delete m_pPlayerIcons;
+        m_pPlayerIcons = TNULL;
     }
 }
 
@@ -74,12 +74,12 @@ void AInGamePauseScreen::Open()
     TUnk8019565C38 *pLayout = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pMenu->LayOut(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
 
-    m_pUnk124 = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pPlayerIcons->m_fSpacing);
-    m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
-    m_pMenu->m_pHighlightBar->AddChildTail(m_pUnk124);
+    m_pPlayerIcons = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pPlayerIcons->m_fSpacing);
+    m_pPlayerIcons->m_iUnk30 = m_pPlayerIcons->m_iUnk2C = 4;
+    m_pMenu->m_pHighlightBar->AddChildTail(m_pPlayerIcons);
     TFLOAT fWidth, fHeight;
     m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);
-    m_pUnk124->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pPlayerIcons->m_fUnk28, 0.0f);
+    m_pPlayerIcons->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pPlayerIcons->m_fUnk28, 0.0f);
 
     SetMenuMusic(1);
     SetMenuPaused(1);

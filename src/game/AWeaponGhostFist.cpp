@@ -19,7 +19,7 @@ AWeaponGhostFist::AWeaponGhostFist() : AWeapon()
 {
     m_iUnk50 = 0xC1;
     m_fUnk30 = -1.0f;
-    m_iUnk34 = 0;
+    m_iStrike = 0;
     m_pHit = 0;
 }
 
@@ -34,7 +34,7 @@ void AWeaponGhostFist::Update(TFLOAT a_fDeltaTime)
         TFLOAT fNew = a_fDeltaTime * 3.0f + fValue;
         m_fUnk30 = fNew;
         if (fNew > 1.0f) {
-            m_iUnk34 = 0;
+            m_iStrike = 0;
             m_fUnk30 = -1.0f;
         }
     }
@@ -109,19 +109,19 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 
     TINT iAnim;
     if (iState == 2) {
-        iAnim = m_iUnk34 ? 0x19 : 0x18;
+        iAnim = m_iStrike ? 0x19 : 0x18;
         fVec *= 1.5f;
     }
     else {
-        iAnim = m_iUnk34 ? 0x17 : 0x16;
+        iAnim = m_iStrike ? 0x17 : 0x16;
     }
     HitEntitiesInFront(a_rVec, fVec, iAnim, fAngle);
 
     m_pHit = (AProjectileGhostFist *)AProjectileManager::ms_pSingleton->Fire(
         0xD, m_vec40, a_rVec * (fDamage + AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk13C));
     if (m_pHit != 0) {
-        m_pHit->SetUp(m_pEntity, m_iUnk50, m_iUnk34);
-        if (m_iUnk34 == 1)
+        m_pHit->SetUp(m_pEntity, m_iUnk50, m_iStrike);
+        if (m_iStrike == 1)
             Rumble(1, 2, 4);
     }
 
@@ -160,7 +160,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
         break;
     }
     }
-    GetShotCost(m_iUnk34, 1);
+    GetShotCost(m_iStrike, 1);
 }
 
 void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)

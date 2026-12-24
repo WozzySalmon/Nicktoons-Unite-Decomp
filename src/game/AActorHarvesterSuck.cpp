@@ -17,8 +17,8 @@ AActorHarvesterSuck::~AActorHarvesterSuck()
 
 void AActorHarvesterSuck::Tick(TFLOAT a_fDeltaTime)
 {
-    APopperVacuum *pUnk = &m_oUnk170;
-    if (m_oUnk170.m_iRunning != 0) {
+    APopperVacuum *pUnk = &m_oVacuum;
+    if (m_oVacuum.m_iRunning != 0) {
         TVector4 vDir = GetFacing();
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
@@ -34,7 +34,7 @@ void AActorHarvesterSuck::SetVisible(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
         TVector4 vDir = GetFacing();
-        APopperVacuum *pUnk = &m_oUnk170;
+        APopperVacuum *pUnk = &m_oVacuum;
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
         TVector4 vPos = GetTranslation();
@@ -43,11 +43,11 @@ void AActorHarvesterSuck::SetVisible(TINT a_iUnk)
         pUnk->Start(&m_vTranslation, &vDir, vTarget);
         pUnk->Grow();
     } else {
-        m_oUnk170.Hide();
+        m_oVacuum.Hide();
     }
 }
 
 void AActorHarvesterSuck::PreRenderUpdate()
 {
-    m_oUnk170.UpdateBillboards();
+    m_oVacuum.UpdateBillboards();
 }

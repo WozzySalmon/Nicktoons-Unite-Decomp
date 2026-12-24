@@ -78,14 +78,14 @@ inline TFLOAT AAIBehaviour::GetFollowDistance() { return 1.3f; }
 
 inline void *AAIBehaviour::GetLOSCollisionFunctor() { return TNULL; }
 
-inline void AAIBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
+inline void AAIBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pSelectedEnemy = a_pTarget; }
 
 inline AAIEnemyNode *AAIBehaviour::ChooseEnemy() { return (AAIEnemyNode *)FindBestEnemy(); }
 
 inline TBOOL AAIBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
+    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -95,7 +95,7 @@ inline TBOOL AAIBehaviour::NeedsNewEnemy()
 typedef T2SortedList<AAIEnemyNode, T2DList<AAIEnemyNode>, AAIBehaviourEnemy::SortResults> AAIBehaviourEnemyList;
 
 AAIBehaviour::AAIBehaviour()
-    : m_fUnk18(0.0f), m_fUnkC0(0.0f), m_pUnkC4(TNULL), m_pNextEscortTarget(TNULL), m_fUnkCC(2.0f), m_fUnkD0(6.0f),
+    : m_fUnk18(0.0f), m_fMemoryTime(0.0f), m_pSelectedEnemy(TNULL), m_pNextEscortTarget(TNULL), m_fUnkCC(2.0f), m_fUnkD0(6.0f),
       m_iUnkD4(-1), m_fAttackedTimer(0.0f), m_fUnkDC(0.0f)
 {
 }
@@ -119,11 +119,11 @@ void AAIBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk18 > 0.0f)
         m_fUnk18 -= a_fDeltaTime;
-    TFLOAT fTime = m_fUnkC0 + a_fDeltaTime;
-    m_fUnkC0 = fTime;
+    TFLOAT fTime = m_fMemoryTime + a_fDeltaTime;
+    m_fMemoryTime = fTime;
     if (fTime >= 0.5f) {
         UpdateMemory(fTime);
-        m_fUnkC0 = 0.0f;
+        m_fMemoryTime = 0.0f;
     }
     if (m_oFlags20.IsSet(2)) {
         m_fAttackedTimer -= a_fDeltaTime;
@@ -306,8 +306,8 @@ void AAIBehaviour::UpdateEnvironment()
                 AddEnemy(pResults[i].m_pEntity);
         }
     }
-    UpdateMemory(m_fUnkC0);
-    m_fUnkC0 = 0.0f;
+    UpdateMemory(m_fMemoryTime);
+    m_fMemoryTime = 0.0f;
 }
 
 void AAIBehaviour::StartAlert()
@@ -413,7 +413,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
             IsEnemy((ANTCharEntity *)pEnemy->m_pEnemy) != 0) {
             pEnemy->Remove();
             m_oEnemyPool.Delete(pEnemy);
-            if (m_pUnkC4 == (AAIEnemyNode *)pEnemy)
+            if (m_pSelectedEnemy == (AAIEnemyNode *)pEnemy)
                 SetSelectedEnemy(TNULL);
             continue;
         }
@@ -428,7 +428,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
             if (pEnemy->m_fLostTime > 10.0f) {
                 pEnemy->Remove();
                 m_oEnemyPool.Delete(pEnemy);
-                if (m_pUnkC4 == (AAIEnemyNode *)pEnemy)
+                if (m_pSelectedEnemy == (AAIEnemyNode *)pEnemy)
                     SetSelectedEnemy(TNULL);
                 continue;
             }
@@ -501,8 +501,8 @@ T2GenericDList::Node *AAIBehaviour::FindBestEnemy()
 
 void *AAIBehaviour::GetSelectedEnemy()
 {
-    if (m_pUnkC4 != TNULL)
-        return m_pUnkC4->m_pUnk08;
+    if (m_pSelectedEnemy != TNULL)
+        return m_pSelectedEnemy->m_pUnk08;
     return TNULL;
 }
 

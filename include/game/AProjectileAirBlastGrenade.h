@@ -42,8 +42,8 @@ public:
     TUINT8 m_aUnkB4[0xC];             // 0xB4..0xBF
     AProjectileAirBlastVortex *m_pVortex; // 0xC0: a vortex from the manager
     void *m_pEffect;                   // 0xC4: the particle effect
-    TINT m_iUnkC8;                    // 0xC8: 0x64 for Jimmy's type
-    TFLOAT m_fUnkCC;                  // 0xCC
+    TINT m_iAttackType;                    // 0xC8: 0x64 for Jimmy's type
+    TFLOAT m_fBlastRadius;                  // 0xCC
 };
 
 #endif

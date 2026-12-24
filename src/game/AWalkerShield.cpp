@@ -23,7 +23,7 @@ TDEFINE_CLASS_NORUNTIME(AWalkerShield, ANTWorldEntityAnimated, 0x10000, 1);
 // AWalkerShield.
 
 AWalkerShield::AWalkerShield()
-    : ANTWorldEntityAnimated(lbl_80197034), m_iUnk150(0), m_oModel15C(TNULL),
+    : ANTWorldEntityAnimated(lbl_80197034), m_iShieldState(0), m_oModel15C(TNULL),
       m_oValue160(0.33f, 0.0f), m_oModel178(TNULL), m_iSound1B0(-1)
 {
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
@@ -59,7 +59,7 @@ AWalkerShield::~AWalkerShield()
         lbl_801958A0->DestroyInstance(pModel);
     }
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnimation154);
     }
     if (m_pAnimation154)
@@ -68,7 +68,7 @@ AWalkerShield::~AWalkerShield()
 
 void AWalkerShield::BuildAnimation()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
     m_pAnimation154 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
@@ -111,11 +111,11 @@ void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
 
 void AWalkerShield::RaiseShield()
 {
-    if (m_iUnk150 == 0) {
-        m_iUnk150 = 1;
+    if (m_iShieldState == 0) {
+        m_iShieldState = 1;
         m_fUnk158 = 1.0f;
-        m_fUnk174 = 0.0f;
-        m_fUnk1AC = 0.0f;
+        m_fScaleTime = 0.0f;
+        m_fRippleTime = 0.0f;
         m_oValue160.Reset();
         m_iSound1B0 = ASoundManager::ms_pSingleton->PlayCue3D(0x33, m_vTranslation.AsVector3(), -1.0f);
     }
@@ -123,41 +123,41 @@ void AWalkerShield::RaiseShield()
 
 void AWalkerShield::LowerShield()
 {
-    if (((TUINT)(m_iUnk150 - 1) <= 1U) && m_iSound1B0 != -1) {
+    if (((TUINT)(m_iShieldState - 1) <= 1U) && m_iSound1B0 != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iSound1B0);
         m_iSound1B0 = -1;
     }
-    if (m_iUnk150 == 2) {
-        m_iUnk150 = 3;
+    if (m_iShieldState == 2) {
+        m_iShieldState = 3;
         m_fUnk158 = 0.33f;
-    } else if (m_iUnk150 == 1) {
-        m_iUnk150 = 3;
+    } else if (m_iShieldState == 1) {
+        m_iShieldState = 3;
         m_fUnk158 = (1.0f - m_fUnk158) * 0.33f;
     }
 }
 
 void AWalkerShield::Tick(TFLOAT a_fDelta)
 {
-    if (m_iUnk150 == 0)
+    if (m_iShieldState == 0)
         return;
 
     ANTWorldEntityAnimated::Tick(a_fDelta);
     TFLOAT fStrength = 1.0f;
-    if (m_iUnk150 == 1) {
+    if (m_iShieldState == 1) {
         if (m_fUnk158 == 1.0f)
             SetVisible(1);
         TFLOAT fTime = m_fUnk158 - a_fDelta;
         m_fUnk158 = fTime;
         if (fTime <= 0.0f) {
-            m_iUnk150 = 2;
+            m_iShieldState = 2;
         } else {
             fStrength = 1.0f - fTime;
         }
-    } else if (m_iUnk150 == 3) {
+    } else if (m_iShieldState == 3) {
         TFLOAT fTime = m_fUnk158 - a_fDelta;
         m_fUnk158 = fTime;
         if (fTime <= 0.0f) {
-            m_iUnk150 = 0;
+            m_iShieldState = 0;
             SetVisible(0);
             return;
         }
@@ -167,32 +167,32 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
     m_pAnimD0->GetModelRef()->SetOpacity(fStrength);
     m_oModel178->SetOpacity(fStrength);
 
-    m_fUnk1AC += a_fDelta;
-    if (lbl_80198450 <= m_fUnk1AC) {
-        TFLOAT fValue = m_fUnk1AC;
+    m_fRippleTime += a_fDelta;
+    if (lbl_80198450 <= m_fRippleTime) {
+        TFLOAT fValue = m_fRippleTime;
         do {
             fValue -= lbl_80198450;
         } while (lbl_80198450 <= fValue);
-        m_fUnk1AC = fValue;
+        m_fRippleTime = fValue;
     }
     for (TINT i = 0; i < 3; i++)
-        m_aObjects17C[i].UpdateRipple(m_fUnk1AC, fStrength);
+        m_aObjects17C[i].UpdateRipple(m_fRippleTime, fStrength);
 
-    m_fUnk174 += a_fDelta;
-    if (m_fUnk174 >= 1.0f) {
-        TFLOAT fValue = m_fUnk174;
+    m_fScaleTime += a_fDelta;
+    if (m_fScaleTime >= 1.0f) {
+        TFLOAT fValue = m_fScaleTime;
         do {
             fValue -= 1.0f;
         } while (fValue >= 1.0f);
-        m_fUnk174 = fValue;
+        m_fScaleTime = fValue;
     }
 
     TFLOAT fHalf = 0.5f;
     TFLOAT fScale;
-    if (fHalf > m_fUnk174)
-        fScale = (m_fUnk174 / fHalf) * fHalf + fHalf;
+    if (fHalf > m_fScaleTime)
+        fScale = (m_fScaleTime / fHalf) * fHalf + fHalf;
     else
-        fScale = (1.0f - (m_fUnk174 / fHalf - 1.0f)) * fHalf + fHalf;
+        fScale = (1.0f - (m_fScaleTime / fHalf - 1.0f)) * fHalf + fHalf;
 
     m_oModel15C->SetOpacity(fStrength * fScale);
     m_oValue160.Update(a_fDelta);

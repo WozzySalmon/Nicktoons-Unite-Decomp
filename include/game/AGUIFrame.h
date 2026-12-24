@@ -51,7 +51,7 @@ public:
     TUINT8 m_aUnk4C[0x4];
     T2Array<T2GUIPolygon *, 8> m_apIcon;  // 0x50
     T2Array<T2GUITextureSection *, 8> m_apEntry; // 0x70
-    T2GUIPolygon *m_pUnk90;      // 0x90: the glow
+    T2GUIPolygon *m_pGlow;      // 0x90: the glow
     T2GUIPolygon *m_pUnk94;      // 0x94
     TINT m_iUnk98;               // 0x98
     T2GUIElement *m_pContent; // 0x9C: this picture's children
@@ -60,7 +60,7 @@ public:
     const AGUIFrameStyle *GetStyle() const TSTRIPPED;
 
     const TCHAR **m_ppStyle;     // 0xA4: the style
-    TFLOAT m_fUnkA8;           // 0xA8
+    TFLOAT m_fBorderScale;           // 0xA8
     TINT m_iUnkAC;
     TINT m_iUnkB0;
 };

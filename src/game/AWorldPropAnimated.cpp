@@ -165,7 +165,7 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
 TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a_fSpeed, TBOOL a_bLoop)
 {
     if (((const TString8 *)a_rName)->Length() != 0) {
-        ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+        ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oVec;
         ANamedAnimation *pAnimation = m_pDefaultAnimation;
@@ -235,7 +235,7 @@ TINT AWorldPropAnimated::IsPhaseable()
 
 ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
     ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_oVec.w = a_fSpeed;
@@ -254,7 +254,7 @@ ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, T
 TBOOL AWorldPropAnimated::DeleteNamedAnimation(ANamedAnimation *a_pAnimation)
 {
     if (m_pAnimD0 && a_pAnimation) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);
+        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);
         delete a_pAnimation;
         return TTRUE;
     }

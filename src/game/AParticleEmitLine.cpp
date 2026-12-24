@@ -45,7 +45,7 @@ void AParticleEmitLine::LoadProperties(const PProperties *a_pProperties, APartic
 
 void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
-    TVector4 vDirection = a_pEmitter->m_pUnkC->m_vVelocity;
+    TVector4 vDirection = a_pEmitter->m_pData->m_vVelocity;
     vDirection.Negate3();
 
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
@@ -91,7 +91,7 @@ void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
         mMatrix.LookAtDirection(*a_pDirection, TVector4::VEC_NEGY);
 
     TVector4 vLineDirection = mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    const TVector4 &rOrigin = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
+    const TVector4 &rOrigin = a_pEmitter->m_pData->m_pSystem->m_vPosition;
     TVector4 vPosition = rOrigin + vLineDirection * pRandom->GetFloatMinMax(-m_fHalfWidth, m_fHalfWidth);
     *a_pPosition = vPosition;
 }

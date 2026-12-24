@@ -74,7 +74,7 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem) {
         m_pRingEmitter = pSystem->GetEmitter(lbl_80197234);
-        m_pRingEmitter->m_pUnkC->m_pSystem->m_vPosition = a_rPosition;
+        m_pRingEmitter->m_pData->m_pSystem->m_vPosition = a_rPosition;
     }
 
     a_fScale = TMath::Min(a_fScale, 2.0f);
@@ -129,7 +129,7 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (m_iSplashesLeft == 0 && m_pSplashEmitter) {
-                    m_pSplashEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+                    m_pSplashEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
                     m_pSplashEmitter = TNULL;
                 }
             } while (m_fSpawnTime >= 0.166f);
@@ -149,7 +149,7 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_pRingEmitter) {
-        AParticleSystemGeneric *pSystem = m_pRingEmitter->m_pUnkC->m_pSystem;
+        AParticleSystemGeneric *pSystem = m_pRingEmitter->m_pData->m_pSystem;
         if (!pSystem->m_pEmitter->GetNumParticles()) {
             TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;

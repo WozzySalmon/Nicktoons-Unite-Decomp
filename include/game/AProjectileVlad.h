@@ -36,11 +36,11 @@ public:
     AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)
     TINT m_iStage;                    // 0x44: 1 after FireFrom, 2 after a hit
     AAnimatableObject *m_pChargeAnimatable;      // 0x48: the charge effect (named animations + model)
-    ANamedAnimation *m_pUnk4C;           // 0x4C
+    ANamedAnimation *m_pChargeAnimation;           // 0x4C
     TRef<AModelInstance> m_aModel50[2]; // 0x50
     TUINT8 m_aUnk58[4];                 // 0x58
     TRef<AModelInstance> m_aModel5C[2]; // 0x5C
-    TFLOAT m_afUnk64[2];              // 0x64
+    TFLOAT m_afSpreadTimes[2];              // 0x64
     TFLOAT m_afUnk6C[2];              // 0x6C
     AParticleSystemGeneric *m_pSpawnEffect;        // 0x74: the spawn effect
     AProjectileShadow m_oUnk78;            // 0x78

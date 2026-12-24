@@ -61,7 +61,7 @@ APropWater::~APropWater()
 void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
 {
     SetHalfSize(a_rcColour);
-    AStaticMesh *pModel = &m_oUnkD0;
+    AStaticMesh *pModel = &m_oStaticMesh;
     UpdateRadius();
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
@@ -118,9 +118,9 @@ void APropWater::Tick(TFLOAT a_fDelta)
 {
     if (m_iFrozen == 0) {
         if (m_ucEntityBits & 0x10) {
-            if (m_oUnkD0.GetModel()->HasFXMaterial() == 1) {
+            if (m_oStaticMesh.GetModel()->HasFXMaterial() == 1) {
                 m_oUnk164.Update(a_fDelta);
-                m_oUnkD0.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
+                m_oStaticMesh.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
             }
             for (TINT i = 0; i < 3; i++) {
                 if (m_aRef178[i]) {
@@ -171,7 +171,7 @@ void APropWater::Tick(TFLOAT a_fDelta)
 void APropWater::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::ProcessParams(a_pProperties);
-    AStaticMesh *pModel = &m_oUnkD0;
+    AStaticMesh *pModel = &m_oStaticMesh;
     pModel->m_pModelInstance->SetBlendModeAlpha();
     pModel->m_pModelInstance->SetFXMaterialFlag(1);
     pModel->m_pModelInstance->SetVisible(1);
@@ -215,12 +215,12 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(m_fWaterDepth, "WaterDepth");
     a_pProperties->GetFlag(m_iInfiniteWater, "InfiniteWater");
     m_pCollision->m_iFlags = 0;
-    m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fEntityRadius));
+    m_oStaticMesh.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fEntityRadius));
 }
 
 void APropWater::PostCreate()
 {
-    m_oUnkD0.m_pModelInstance->SetMatrix(GetTransform());
+    m_oStaticMesh.m_pModelInstance->SetMatrix(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         AModelInstance *pModel = m_aRef178[i].Get();
         if (pModel)

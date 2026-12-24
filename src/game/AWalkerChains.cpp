@@ -144,7 +144,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (--lbl_80195D84 == 0 && lbl_80195D80) {
-                    lbl_80195D80->m_pUnkC->m_pSystem->Kill();
+                    lbl_80195D80->m_pData->m_pSystem->Kill();
                     lbl_80195D80 = TNULL;
                 }
             } else {

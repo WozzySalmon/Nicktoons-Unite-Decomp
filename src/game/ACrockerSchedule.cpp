@@ -251,7 +251,7 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()) {
             OnTaskFinished(a_iUnk, TFALSE);
         } else {
-            TFLOAT fTime = m_pManager->m_fUnkC;
+            TFLOAT fTime = m_pManager->m_fTaskTime;
             if (fTime > GetStageHeight(pBoss))
                 OnTaskFinished(a_iUnk, TFALSE);
         }

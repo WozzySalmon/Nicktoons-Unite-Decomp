@@ -77,7 +77,7 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
         if (fRemaining <= 0.0f)
             EmitDrip();
     } else if (m_pEffect) {
-        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        ((AParticleEmitter *)m_pEffect)->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }

@@ -114,7 +114,7 @@ void ADizzyStars::Start()
                 lbl_80195D74 = pSystem->GetEmitter(lbl_80197088);
             } else {
                 if (lbl_80195D70) {
-                    lbl_80195D70->m_pUnkC->m_pSystem->Kill();
+                    lbl_80195D70->m_pData->m_pSystem->Kill();
                     lbl_80195D70 = TNULL;
                 }
                 lbl_80195D78 = 0;
@@ -157,11 +157,11 @@ void ADizzyStars::Stop()
     }
     if (--lbl_80195D78 == 0) {
         if (lbl_80195D70) {
-            lbl_80195D70->m_pUnkC->m_pSystem->Kill();
+            lbl_80195D70->m_pData->m_pSystem->Kill();
             lbl_80195D70 = TNULL;
         }
         if (lbl_80195D74) {
-            lbl_80195D74->m_pUnkC->m_pSystem->Kill();
+            lbl_80195D74->m_pData->m_pSystem->Kill();
             lbl_80195D74 = TNULL;
         }
     }

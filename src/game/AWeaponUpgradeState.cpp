@@ -16,7 +16,7 @@
 TDEFINE_CLASS(AWeaponUpgradeState, ANTGameState, 0, 4);
 
 AWeaponUpgradeState::AWeaponUpgradeState()
-    : m_pUnk58(TNULL), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_iUnk64(0), m_iPage(2), m_fUpgradeMeter(0.0f), m_iLastPage(2), m_iSavedHudFlags(0)
+    : m_pMetalBackground(TNULL), m_pUnk5C(TNULL), m_pPanel(TNULL), m_iUnk64(0), m_iPage(2), m_fUpgradeMeter(0.0f), m_iLastPage(2), m_iSavedHudFlags(0)
 {
     TBOOL bCreated = TTRUE;
     if (APlayerManager::ms_pSingleton == TNULL)
@@ -70,20 +70,20 @@ void AWeaponUpgradeState::OnInsertion()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    m_pUnk58 = new T2GUIPolygon();
-    m_pUnk58->CreateMetalBackground();
-    lbl_80196140->m_pRootElement->AddChildHead(m_pUnk58);
+    m_pMetalBackground = new T2GUIPolygon();
+    m_pMetalBackground->CreateMetalBackground();
+    lbl_80196140->m_pRootElement->AddChildHead(m_pMetalBackground);
 
     m_pUnk5C = new T2GUIPolygon();
     m_pUnk5C->CreateMetalOverlay(&m_fUpgradeMeter);
-    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pUnk58);
+    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pMetalBackground);
 
-    m_pUnk60 = new TUnk7F1D06E4(this);
+    m_pPanel = new TUnk7F1D06E4(this);
 
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Layout();
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight);
+    m_pPanel->Layout();
 
     m_iSavedHudFlags = (TINT)AWorldStateView::ms_pSingleton->m_HUDParams.m_uiFlags;
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(0);
@@ -103,10 +103,10 @@ void AWeaponUpgradeState::OnInsertion()
 
 void AWeaponUpgradeState::OnRemoval()
 {
-    if (m_pUnk58 != TNULL) {
-        m_pUnk58->RemoveFromParent();
-        delete m_pUnk58;
-        m_pUnk58 = TNULL;
+    if (m_pMetalBackground != TNULL) {
+        m_pMetalBackground->RemoveFromParent();
+        delete m_pMetalBackground;
+        m_pMetalBackground = TNULL;
     }
 
     if (m_pUnk5C != TNULL) {
@@ -115,10 +115,10 @@ void AWeaponUpgradeState::OnRemoval()
         m_pUnk5C = TNULL;
     }
 
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
+        m_pPanel = TNULL;
     }
 
     AWorldStateView::ms_pSingleton->m_HUDParams.SetFlags(m_iSavedHudFlags);
@@ -147,88 +147,88 @@ void AWeaponUpgradeState::OnDeactivate()
 
 void AWeaponUpgradeState::ShowUpgradePage()
 {
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
     }
 
-    m_pUnk60 = new AUpgradeListsPanel(this);
+    m_pPanel = new AUpgradeListsPanel(this);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Layout();
-    m_pUnk58->m_iUnk3C = -1;
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight);
+    m_pPanel->Layout();
+    m_pMetalBackground->m_iUnk3C = -1;
     m_iLastPage = 2;
 }
 
 void AWeaponUpgradeState::ShowUndoQuestion()
 {
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
     }
 
-    m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
+    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
-    m_pUnk60->Layout();
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight * 0.5f);
+    m_pPanel->Layout();
     m_iLastPage = 0;
 }
 
 void AWeaponUpgradeState::ShowKeepQuestion()
 {
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
     }
 
-    m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
+    m_pPanel = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight * 0.5f);
-    m_pUnk60->Layout();
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight * 0.5f);
+    m_pPanel->Layout();
     m_iLastPage = 1;
 }
 
 void AWeaponUpgradeState::ShowSavingPage()
 {
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
     }
 
-    m_pUnk60 = new TUnk7F1D0704(this);
+    m_pPanel = new TUnk7F1D0704(this);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Layout();
-    m_pUnk58->m_iUnk3C = -1;
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight);
+    m_pPanel->Layout();
+    m_pMetalBackground->m_iUnk3C = -1;
     m_iLastPage = 2;
 }
 
 void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
 {
-    if (m_pUnk60 != TNULL) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
+    if (m_pPanel != TNULL) {
+        m_pPanel->RemoveFromParent();
+        delete m_pPanel;
     }
-    m_pUnk60 = new AUpgradeSavePanel(this, a_iUnk);
+    m_pPanel = new AUpgradeSavePanel(this, a_iUnk);
 
     TFLOAT fWidth, fHeight;
     AGUISystemView::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk60);
-    m_pUnk60->SetDimensions(fWidth, fHeight);
-    m_pUnk60->Layout();
-    m_pUnk58->m_iUnk3C = -1;
+    AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
+    m_pPanel->SetDimensions(fWidth, fHeight);
+    m_pPanel->Layout();
+    m_pMetalBackground->m_iUnk3C = -1;
     m_iLastPage = 2;
 }
 
@@ -268,14 +268,14 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         ShowGoddardPage(a_iUnk == 4);
         break;
     case 5:
-        m_pUnk58->m_iUnk3C = -1;
+        m_pMetalBackground->m_iUnk3C = -1;
         g_oTheApp.SetUnk78(0);
         m_iLastPage = iPage;
         g_oTheApp.SetUnk74(1);
         RemoveSelf();
         break;
     case 6:
-        m_pUnk58->m_iUnk3C = 0xFF;
+        m_pMetalBackground->m_iUnk3C = 0xFF;
         m_iPage = 1;
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
@@ -286,8 +286,8 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
 
 TBOOL AWeaponUpgradeState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_pUnk60 != TNULL && m_pUnk60->ProcessCommand(a_iCommand, a_pEvent) != 0) {
-        OnAnswer(m_pUnk60->GetAnswer());
+    if (m_pPanel != TNULL && m_pPanel->ProcessCommand(a_iCommand, a_pEvent) != 0) {
+        OnAnswer(m_pPanel->GetAnswer());
         return TTRUE;
     }
     return TFALSE;

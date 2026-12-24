@@ -162,7 +162,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 // the hook it leaves in the transform object.
 AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
     : m_pSceneObject(a_pTransform), m_oEmitter8(this), m_iFlags(0), m_pModel(a_pModel),
-      m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fTurn(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
+      m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fTurn(0.0f), m_vFacing(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
       m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
 {
@@ -172,9 +172,9 @@ AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTrans
     m_aiUnk98[3] = 0;
     m_aiUnk98[4] = 0;
     m_aiUnk98[5] = 0;
-    m_fUnkB0 = 1.0f;
+    m_fLightBlend = 1.0f;
     m_iFlags |= 1;
-    m_fUnkB4 = 0.0f;
+    m_fLightBlendSpeed = 0.0f;
     SetVisible(a_iUnk);
     m_pvScale = &m_vScale;
     m_pUnk94 = this;
@@ -693,7 +693,7 @@ void AModelInstance::AddTurn(TFLOAT a_fUnk)
 
 void AModelInstance::SetBillboardUp(const TVector4 &a_rVec)
 {
-    m_vUnk40 = a_rVec;
+    m_vFacing = a_rVec;
 }
 
 // Turns the model to face the camera: its up vector at 0x40 is kept unless
@@ -712,7 +712,7 @@ void AModelInstance::FaceCamera()
     TMatrix44 mTurn = TMatrix44::IDENTITY;
     // The camera-up case is written twice; GCC merges the copies, but the
     // first one's 1.0f comes before 0.99f in the pool.
-    if (m_vUnk40.MagnitudeSq() < 0.01f) {
+    if (m_vFacing.MagnitudeSq() < 0.01f) {
         ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
@@ -720,7 +720,7 @@ void AModelInstance::FaceCamera()
         vForward.z = -vForward.z;
         vForward.w = 1.0f;
         mTurn.LookAtDirection(vDirection, vForward);
-    } else if (__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) > 0.99f) {
+    } else if (__builtin_fabsf(TVector4::DotProduct3(m_vFacing, vDirection)) > 0.99f) {
         ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
@@ -729,7 +729,7 @@ void AModelInstance::FaceCamera()
         vForward.w = 1.0f;
         mTurn.LookAtDirection(vDirection, vForward);
     } else {
-        mTurn.LookAtDirection(m_vUnk40, vDirection);
+        mTurn.LookAtDirection(m_vFacing, vDirection);
         TVector4 &rRight = mTurn.AsBasisVector4(BASISVECTOR_RIGHT);
         rRight.Negate3(rRight);
         TVector4 &rUp = mTurn.AsBasisVector4(BASISVECTOR_UP);
@@ -771,12 +771,12 @@ void AModelInstance::UpdateStateBlend(TFLOAT a_fDeltaTime)
 {
     TINT iTarget = m_aiUnk98[5];
     if (m_aiUnk98[4] != iTarget) {
-        TFLOAT fBlend = m_fUnkB4 * a_fDeltaTime + m_fUnkB0;
-        m_fUnkB0 = fBlend;
+        TFLOAT fBlend = m_fLightBlendSpeed * a_fDeltaTime + m_fLightBlend;
+        m_fLightBlend = fBlend;
         if (fBlend >= 1.0f) {
-            m_fUnkB0 = 1.0f;
+            m_fLightBlend = 1.0f;
             m_aiUnk98[4] = iTarget;
-            m_fUnkB4 = 0.0f;
+            m_fLightBlendSpeed = 0.0f;
         }
     }
 }
@@ -801,15 +801,15 @@ void AModelInstance::RunCallback()
 void AModelInstance::BlendToState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_fTime > 0.0f && a_iState != m_aiUnk98[4]) {
-        m_fUnkB0 = 0.0f;
+        m_fLightBlend = 0.0f;
         m_aiUnk98[5] = a_iState;
-        m_fUnkB4 = 1.0f / a_fTime;
+        m_fLightBlendSpeed = 1.0f / a_fTime;
         return;
     }
     m_aiUnk98[4] = a_iState;
     m_aiUnk98[5] = a_iState;
-    m_fUnkB0 = 1.0f;
-    m_fUnkB4 = 0.0f;
+    m_fLightBlend = 1.0f;
+    m_fLightBlendSpeed = 0.0f;
 }
 
 // Sets the model cache's 0x48 flag.

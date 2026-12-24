@@ -30,8 +30,8 @@ public:
     void SetHumSound(TINT a_iUnk);
     void Activate();
 
-    TRef<AModelInstance> m_arefUnk110[11]; // 0x110
-    TRef<AModelInstance> m_refUnk13C;      // 0x13C
+    TRef<AModelInstance> m_apBeams[11]; // 0x110
+    TRef<AModelInstance> m_pOnModel;      // 0x13C
     TFLOAT m_fUnk140;                      // 0x140
     TFLOAT m_fUnk144;                      // 0x144
     ALinearPair m_oUnk148;                // 0x148

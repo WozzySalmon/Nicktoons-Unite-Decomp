@@ -23,9 +23,9 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    T2Array<TFLOAT, 2> m_afUnk1A0;           // 0x1A0..0x1A7
-    T2Array<ANTWorldEntity *, 2> m_apUnk1A8; // 0x1A8..0x1AF
-    TINT m_iUnk1B0;        // 0x1B0
+    T2Array<TFLOAT, 2> m_afHoldTimes;           // 0x1A0..0x1A7
+    T2Array<ANTWorldEntity *, 2> m_apHolders; // 0x1A8..0x1AF
+    TINT m_iNumHolders;        // 0x1B0
     TUINT8 m_aUnk1B4[0xC]; // 0x1B4..0x1BF
 };
 

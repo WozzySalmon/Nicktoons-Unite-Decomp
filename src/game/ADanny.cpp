@@ -139,13 +139,13 @@ ADanny::ADanny()
     , m_iUnk560(0)
     , m_iUnk564(0)
     , m_iUnk568(0)
-    , m_iUnk56C(0)
-    , m_iUnk570(0)
+    , m_iChargeState(0)
+    , m_iComboStep(0)
     , m_fUnk574(0.0f)
     , m_pSpecialTarget(TNULL)
-    , m_fUnk57C(0.0f)
+    , m_fSpecialTime(0.0f)
     , m_iUnk580(0)
-    , m_pUnk584(TNULL)
+    , m_pMissileEffect(TNULL)
     , m_iUnk588(1)
 {
     m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk04;
@@ -161,14 +161,14 @@ ADanny::ADanny()
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
         ANTCharEntity::SetHalfSize(vColour);
     }
-    m_pUnk554 = new AWeaponGhostFist;
-    m_pUnk554->SetOwner(this);
-    m_pUnk558 = new AWeaponPhaseShift;
-    m_pUnk558->SetOwner(this);
-    m_pUnk55C = new AWeaponGhostWail;
-    m_pUnk55C->SetOwner(this);
+    m_pGhostFist = new AWeaponGhostFist;
+    m_pGhostFist->SetOwner(this);
+    m_pPhaseShift = new AWeaponPhaseShift;
+    m_pPhaseShift->SetOwner(this);
+    m_pGhostWail = new AWeaponGhostWail;
+    m_pGhostWail->SetOwner(this);
     m_pRibbonEffect = new AMissileEffect(this, 0x2A, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk584 = new AMissileEffect(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pMissileEffect = new AMissileEffect(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pPlayerDizzyStars = new ADizzyStars(this, -0.4f);
     m_pShield = new AShieldDanny(this);
     m_iRightHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
@@ -197,14 +197,14 @@ ADanny::~ADanny()
         delete m_pPlayerDizzyStars;
     if (m_pRibbonEffect)
         delete m_pRibbonEffect;
-    if (m_pUnk584)
-        delete m_pUnk584;
-    if (m_pUnk554)
-        delete m_pUnk554;
-    if (m_pUnk558)
-        delete m_pUnk558;
-    if (m_pUnk55C)
-        delete m_pUnk55C;
+    if (m_pMissileEffect)
+        delete m_pMissileEffect;
+    if (m_pGhostFist)
+        delete m_pGhostFist;
+    if (m_pPhaseShift)
+        delete m_pPhaseShift;
+    if (m_pGhostWail)
+        delete m_pGhostWail;
 }
 
 void *ADanny::CreateBehaviour()
@@ -231,7 +231,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
     if (IsAttacking())
         TurnTowardsTarget();
     APlayerEntity::Tick(a_fDeltaTime);
-    m_pUnk558->Update(a_fDeltaTime);
+    m_pPhaseShift->Update(a_fDeltaTime);
 
     switch (m_iWeapon) {
     case 0:
@@ -240,7 +240,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk574 > 0.0f) {
             m_fUnk574 -= a_fDeltaTime;
             if (m_fUnk574 <= 0.0f)
-                m_iUnk570 = 0;
+                m_iComboStep = 0;
         }
         TMatrix44 oMatrix;
         TVector4 vRight;
@@ -255,32 +255,32 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
             oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
-        m_pUnk554->MoveFistEffects(vRight, vLeft);
-        m_pUnk554->Update(a_fDeltaTime);
-        if (m_iUnk570 == 3 && !m_pAnimD0->IsPlayingAnimation(s_strComboKick.m_oString) &&
+        m_pGhostFist->MoveFistEffects(vRight, vLeft);
+        m_pGhostFist->Update(a_fDeltaTime);
+        if (m_iComboStep == 3 && !m_pAnimD0->IsPlayingAnimation(s_strComboKick.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strComboKick2.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strComboRight.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strComboRight2.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strComboRight2O.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strComboLeft.m_oString))
-            m_iUnk570 = 0;
+            m_iComboStep = 0;
         break;
     }
     case 2:
-        m_iUnk570 = 0;
+        m_iComboStep = 0;
         if (IsEmpty() == TTRUE)
             StopGhostWail();
-        m_pUnk55C->Update(a_fDeltaTime);
+        m_pGhostWail->Update(a_fDeltaTime);
         break;
     }
 
     if (GetState() == 0x13 && m_pSpecialTarget != TNULL) {
         // Overshadowing: Danny flies into the enemy at m_pUnk578.
-        m_fUnk57C += a_fDeltaTime;
-        if (m_fUnk57C >= lbl_80198190)
+        m_fSpecialTime += a_fDeltaTime;
+        if (m_fSpecialTime >= lbl_80198190)
             ShowPhased(1);
         if (m_iUnk580 == 1) {
-            if (m_fUnk57C > 3.0f || m_pSpecialTarget->IsDead() == 1) {
+            if (m_fSpecialTime > 3.0f || m_pSpecialTarget->IsDead() == 1) {
                 m_pSpecialTarget = TNULL;
                 m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
                 SetState(2, -1.0f);
@@ -304,7 +304,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    m_pUnk584->Update(a_fDeltaTime);
+    m_pMissileEffect->Update(a_fDeltaTime);
 }
 
 void ADanny::UpdateJumpStates(TFLOAT a_fDeltaTime)
@@ -322,7 +322,7 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         if (!GetPhasedOut())
             bHandled = pFrame->m_strName == lbl_80196D54;
         if (pFrame->m_strName == lbl_80196C90) {
-            m_pUnk584->StartShot(m_vTranslation, 0, 1.0f);
+            m_pMissileEffect->StartShot(m_vTranslation, 0, 1.0f);
         } else if (pFrame->m_strName == s_strReleaseGhostRight.m_oString ||
                    pFrame->m_strName == s_strReleaseGhostLeft.m_oString ||
                    pFrame->m_strName == s_strReleaseGhostKick.m_oString ||
@@ -330,7 +330,7 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             // The ghost fist leaves from the hands (or the feet for the kicks).
             if (m_iUnk564 != 0) {
                 m_iUnk564 = 0;
-                m_pUnk554->m_iUnk34 = 1;
+                m_pGhostFist->m_iStrike = 1;
             }
             TVector4 vDirection = GetFacing();
             vDirection.Normalise();
@@ -354,37 +354,37 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
                 oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
             }
             oMatrix.GetTranslation(vLeft);
-            m_pUnk554->MoveFistEffectsFrom(vFist, vRight, vLeft);
+            m_pGhostFist->MoveFistEffectsFrom(vFist, vRight, vLeft);
             if (pFrame->m_strName == s_strReleaseGhostRight.m_oString) {
-                m_pUnk554->SetStrike(0);
-                m_pUnk554->FireFist(vDirection);
+                m_pGhostFist->SetStrike(0);
+                m_pGhostFist->FireFist(vDirection);
             } else if (pFrame->m_strName == s_strReleaseGhostLeft.m_oString) {
-                m_pUnk554->SetStrike(1);
-                m_pUnk554->FireFist(vDirection);
+                m_pGhostFist->SetStrike(1);
+                m_pGhostFist->FireFist(vDirection);
             } else if (pFrame->m_strName == s_strReleaseGhostKick.m_oString) {
-                m_pUnk554->SetStrike(2);
-                m_pUnk554->FireFist(vDirection);
+                m_pGhostFist->SetStrike(2);
+                m_pGhostFist->FireFist(vDirection);
             } else if (pFrame->m_strName == s_strReleaseGhostKick2.m_oString) {
-                m_pUnk554->SetStrike(3);
-                m_pUnk554->FireFist(vDirection);
+                m_pGhostFist->SetStrike(3);
+                m_pGhostFist->FireFist(vDirection);
             }
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strEndGhostFist.m_oString) {
             m_iUnk31C = 0;
-            m_iUnk56C = 0;
+            m_iChargeState = 0;
             SetState(2, -1.0f);
             bHandled = TTRUE;
             m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         } else if (pFrame->m_strName == s_strCanCombo2.m_oString) {
             m_iUnk31C = 0;
-            m_iUnk56C = 0;
-            m_iUnk570 = 1;
+            m_iChargeState = 0;
+            m_iComboStep = 1;
             m_fUnk574 = 0.25f;
             SetState(2, -1.0f);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strCanCombo3.m_oString) {
             m_iUnk31C = 0;
-            m_iUnk570 = 2;
+            m_iComboStep = 2;
             m_fUnk574 = 0.25f;
             SetState(2, -1.0f);
             bHandled = TTRUE;
@@ -398,7 +398,7 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         } else if (s_strGhostWailAttackStart.m_oString == pFrame->m_strName) {
             bHandled = TTRUE;
         } else if (s_strGhostWailAttackEnd.m_oString == pFrame->m_strName) {
-            m_pUnk55C->EndWail();
+            m_pGhostWail->EndWail();
             bHandled = TTRUE;
         }
     }
@@ -434,7 +434,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 TVector4 vTarget = GetCentre() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, GetGroundCheckRadius(), 2, 1.0f) == TTRUE)
                     m_oComponents.m_pMotor->Push(vDirection, 0.15f, -15.0f);
-                m_iUnk570 = 3;
+                m_iComboStep = 3;
             }
         } else {
             OnFistCharged();
@@ -461,7 +461,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 TVector4 vTarget = GetCentre() + vDirection * 0.15f;
                 if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, GetGroundCheckRadius(), 2, 1.0f) == TTRUE)
                     m_oComponents.m_pMotor->Push(vDirection, 0.15f, -15.0f);
-                m_iUnk570 = 3;
+                m_iComboStep = 3;
             }
         }
         bHandled = TTRUE;
@@ -481,12 +481,12 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pAnimD0->PlayAnimation(s_strJumpAttackDown.m_oString);
         bHandled = TTRUE;
     } else if (s_strComboKick.m_oString == pEntry->m_strName) {
-        m_iUnk570 = 0;
+        m_iComboStep = 0;
         if (GetState() == 0x84)
             SetState(2, -1.0f);
         bHandled = TTRUE;
     } else if (s_strComboKick2.m_oString == pEntry->m_strName) {
-        m_iUnk570 = 0;
+        m_iComboStep = 0;
         if (GetState() == 0x84)
             SetState(2, -1.0f);
         bHandled = TTRUE;
@@ -495,8 +495,8 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         bHandled = TTRUE;
     } else if (s_strComboRight2O.m_oString == pEntry->m_strName) {
         m_iUnk31C = 0;
-        m_iUnk56C = 0;
-        m_iUnk570 = 0;
+        m_iChargeState = 0;
+        m_iComboStep = 0;
         m_fUnk574 = 0.25f;
         if (m_oComponents.m_pMotor->GetCurrentSpeed() > 0.0f)
             SetState(1, -1.0f);
@@ -507,15 +507,15 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (s_strComboLeft.m_oString == pEntry->m_strName) {
         bHandled = TTRUE;
     } else if (s_strGhostWailAttackStart.m_oString == pEntry->m_strName) {
-        if (m_pUnk55C->m_iWailState == 1) {
+        if (m_pGhostWail->m_iWailState == 1) {
             m_pAnimD0->PlayAnimation(s_strGhostWailAttack.m_oString);
-            m_pUnk55C->StartWail();
+            m_pGhostWail->StartWail();
         }
         bHandled = TTRUE;
     } else if (s_strGhostWailAttack.m_oString == pEntry->m_strName) {
-        if (m_pUnk55C->m_iWailState == 1) {
+        if (m_pGhostWail->m_iWailState == 1) {
             m_pAnimD0->PlayAnimation(s_strGhostWailAttackEnd.m_oString);
-            m_pUnk55C->EndWail();
+            m_pGhostWail->EndWail();
         }
         bHandled = TTRUE;
     } else if (s_strGhostWailAttackEnd.m_oString == pEntry->m_strName) {
@@ -538,7 +538,7 @@ void ADanny::OnFistCharged()
     switch (m_iWeapon) {
     case 0:
     case 1:
-        m_iUnk56C = 2;
+        m_iChargeState = 2;
         if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
             if (GetState() == 2)
                 m_pAnimD0->PlayAnimation(s_strGhostFistCharged.m_oString);
@@ -572,9 +572,9 @@ void ADanny::PlayChargeAnimation()
             oModel->GetBoneMatrix(m_iLeftHandBone, oMatrix);
         }
         oMatrix.GetTranslation(vLeft);
-        m_pUnk554->StartFistEffects(vRight, vLeft);
+        m_pGhostFist->StartFistEffects(vRight, vLeft);
         m_iUnk31C = 2;
-        m_iUnk56C = 1;
+        m_iChargeState = 1;
         if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
             if (GetState() == 2)
                 m_pAnimD0->PlayAnimation(s_strGhostFistCharging.m_oString);
@@ -593,8 +593,8 @@ void ADanny::PlayChargeAnimation()
 
 TBOOL ADanny::CanAttack(TINT a_iUnk)
 {
-    if ((m_iWeapon == 0 && m_iUnk570 != 3) || m_iWeapon == 2 ||
-        (m_iWeapon == 1 && m_iUnk570 != 3))
+    if ((m_iWeapon == 0 && m_iComboStep != 3) || m_iWeapon == 2 ||
+        (m_iWeapon == 1 && m_iComboStep != 3))
         return APlayerEntity::CanAttack(a_iUnk);
     return 0;
 }
@@ -604,12 +604,12 @@ void ADanny::Attack(TINT a_iUnk)
     switch (m_iWeapon) {
     case 0:
     case 1: {
-        if (m_iUnk56C == 1 && !m_pAnimD0->IsPlayingAnimation(s_strGhostFistCharging.m_oString) &&
+        if (m_iChargeState == 1 && !m_pAnimD0->IsPlayingAnimation(s_strGhostFistCharging.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strGhostFistChargingO.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strGhostFist2Charging.m_oString) &&
             !m_pAnimD0->IsPlayingAnimation(s_strGhostFist2ChargingO.m_oString))
-            m_iUnk56C = 0;
-        if (m_iUnk570 == 0) {
+            m_iChargeState = 0;
+        if (m_iComboStep == 0) {
             m_pAnimD0->StopAnimation(s_strGhostFistCharging.m_oString);
             m_pAnimD0->StopAnimation(s_strGhostFistChargingO.m_oString);
             m_pAnimD0->StopAnimation(s_strGhostFistChargedO.m_oString);
@@ -621,13 +621,13 @@ void ADanny::Attack(TINT a_iUnk)
             m_iUnk564 = a_iUnk;
             m_iUnk31C = 1;
         }
-        if (IsPlayerControlled() && m_iUnk56C != 0)
+        if (IsPlayerControlled() && m_iChargeState != 0)
             return;
 
         TBOOL bStarted = TTRUE;
         TVector4 vDirection = GetAimDirection(this, m_vTranslation);
         TFLOAT fDistance = 0.0f;
-        switch (m_iUnk570) {
+        switch (m_iComboStep) {
         case 0:
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) == 2 && a_iUnk != 0) {
                 const TFLOAT fMinSpeed = 0.1f;
@@ -640,13 +640,13 @@ void ADanny::Attack(TINT a_iUnk)
             }
             vDirection.Multiply(3.0f);
             fDistance = 0.15f;
-            m_iUnk570 = 3;
+            m_iComboStep = 3;
             break;
         case 1:
             m_pAnimD0->PlayAnimation(s_strComboLeft.m_oString);
             vDirection.Multiply(3.0f);
             fDistance = 0.15f;
-            m_iUnk570 = 3;
+            m_iComboStep = 3;
             break;
         case 2:
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1)
@@ -655,7 +655,7 @@ void ADanny::Attack(TINT a_iUnk)
                 m_pAnimD0->PlayAnimation(s_strComboKick2.m_oString);
             vDirection.Multiply(5.0f);
             fDistance = 0.25f;
-            m_iUnk570 = 3;
+            m_iComboStep = 3;
             break;
         default:
             bStarted = TFALSE;
@@ -686,17 +686,17 @@ TBOOL ADanny::SetWeapon(TINT a_iState)
         EndPossession();
     switch (a_iState) {
     case 1:
-        m_pWeaponInUse = m_pUnk554;
+        m_pWeaponInUse = m_pGhostFist;
         TrySetPhased(1);
         QueueVoice(0x86, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk0C);
         break;
     case 0:
     case 2:
-        m_pWeaponInUse = m_pUnk554;
+        m_pWeaponInUse = m_pGhostFist;
         TrySetPhased(0);
         break;
     default:
-        m_pWeaponInUse = m_pUnk554;
+        m_pWeaponInUse = m_pGhostFist;
         TrySetPhased(0);
         break;
     }
@@ -709,10 +709,10 @@ void ADanny::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         return;
     if (IsShielding() != 0)
         return;
-    m_pUnk554->StopCharge();
+    m_pGhostFist->StopCharge();
     m_iUnk380 = 0;
-    m_iUnk56C = 0;
-    m_iUnk570 = 0;
+    m_iChargeState = 0;
+    m_iComboStep = 0;
     m_iUnk31C = 0;
     m_fUnk384 = 0.0f;
     m_pAnimD0->StopAnimation(s_strGhostFistCharging.m_oString);
@@ -745,24 +745,24 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     if (m_iUnk3B8 == 1) {
         if (GetState() == 2) {
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
-                if (m_iUnk56C == 1) {
+                if (m_iChargeState == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistCharging.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistCharging.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFistChargingO.m_oString);
                     }
-                } else if (m_iUnk56C == 2) {
+                } else if (m_iChargeState == 2) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistCharged.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistCharged.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFistChargedO.m_oString);
                     }
                 }
             } else {
-                if (m_iUnk56C == 1) {
+                if (m_iChargeState == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFist2Charging.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFist2Charging.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFist2ChargingO.m_oString);
                     }
-                } else if (m_iUnk56C == 2) {
+                } else if (m_iChargeState == 2) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFist2Charged.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFist2Charged.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFist2ChargedO.m_oString);
@@ -772,24 +772,24 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             bHandled = TTRUE;
         } else {
             if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0), 0) <= 1) {
-                if (m_iUnk56C == 1) {
+                if (m_iChargeState == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistChargingO.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistChargingO.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFistCharging.m_oString);
                     }
-                } else if (m_iUnk56C == 2) {
+                } else if (m_iChargeState == 2) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistChargedO.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistChargedO.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFistCharged.m_oString);
                     }
                 }
             } else {
-                if (m_iUnk56C == 1) {
+                if (m_iChargeState == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFist2ChargingO.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFist2ChargingO.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFist2Charging.m_oString);
                     }
-                } else if (m_iUnk56C == 2) {
+                } else if (m_iChargeState == 2) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFist2ChargedO.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFist2ChargedO.m_oString);
                         m_pAnimD0->StopAnimation(s_strGhostFist2Charged.m_oString);
@@ -829,23 +829,23 @@ void ADanny::OnDeath()
 {
     m_pAnimD0->KillAllAnimations();
     m_iUnk31C = 0;
-    m_iUnk570 = 0;
+    m_iComboStep = 0;
     m_iUnk380 = 0;
     m_fUnk384 = 0.0f;
-    if (m_pUnk55C)
+    if (m_pGhostWail)
         StopGhostWail();
     APlayerEntity::OnDeath();
 }
 
 void ADanny::StopAttack()
 {
-    m_iUnk56C = 0;
+    m_iChargeState = 0;
     switch (m_iWeapon) {
     case 0:
     case 1:
     case 2:
-        m_pUnk554->StopCharge();
-        m_pUnk55C->StopCharge();
+        m_pGhostFist->StopCharge();
+        m_pGhostWail->StopCharge();
         m_pAnimD0->StopAnimation(s_strGhostFistCharging.m_oString);
         m_pAnimD0->StopAnimation(s_strGhostFistChargingO.m_oString);
         m_pAnimD0->StopAnimation(s_strGhostFistChargedO.m_oString);
@@ -890,7 +890,7 @@ TINT ADanny::OnShieldButton(TINT a_iOn, TINT a_iRetry)
 void ADanny::UpdateAttackButton(TINT a_iUnk)
 {
     if (m_pPossessedCharacter == TNULL) {
-        if ((m_iUnk570 == 1 || m_iUnk570 == 2) && a_iUnk == 1) {
+        if ((m_iComboStep == 1 || m_iComboStep == 2) && a_iUnk == 1) {
             m_iUnk380 = 0;
             if (m_iUnk3B8 == 1)
                 StopAttack();
@@ -905,7 +905,7 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
                 m_pAttackTarget = FindTarget(10, 0);
                 m_pAnimD0->PlayAnimation(s_strGhostWailAttackStart.m_oString);
                 SetState(0x8A, -1.0f);
-                m_pUnk55C->SetWailState(1);
+                m_pGhostWail->SetWailState(1);
                 m_oComponents.m_pMotor->SetMovementLocked(1);
                 m_oComponents.m_pMotor->SetFaceVelocity(0);
             }
@@ -927,12 +927,12 @@ TINT ADanny::CanGhostWail()
 
 void ADanny::StopGhostWail()
 {
-    if (m_pUnk55C->m_iWailState != 0) {
-        m_pUnk55C->EndWail();
+    if (m_pGhostWail->m_iWailState != 0) {
+        m_pGhostWail->EndWail();
         if (m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttack.m_oString) == 1) {
             m_pAnimD0->StopAnimation(s_strGhostWailAttack.m_oString);
             m_pAnimD0->PlayAnimation(s_strGhostWailAttackEnd.m_oString);
-            m_pUnk55C->CancelWail();
+            m_pGhostWail->CancelWail();
             m_oComponents.m_pMotor->SetMovementLocked(0);
             m_oComponents.m_pMotor->SetFaceVelocity(1);
             SetState(2, -1.0f);
@@ -941,7 +941,7 @@ void ADanny::StopGhostWail()
             m_pAnimD0->StopAnimation(s_strGhostWailAttackStart.m_oString);
             if (GetState() == 0x8A)
                 SetState(2, -1.0f);
-            m_pUnk55C->SetWailState(0);
+            m_pGhostWail->SetWailState(0);
             m_oComponents.m_pMotor->SetMovementLocked(0);
             m_oComponents.m_pMotor->SetFaceVelocity(1);
         }
@@ -1000,7 +1000,7 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         TFLOAT fZero = 0.0f;
         m_oComponents.m_pMotor->SetStick(TVector2(fZero, fZero), fZero);
         m_oComponents.m_pMotor->SetFacing(vDirection);
-        m_fUnk57C = fZero;
+        m_fSpecialTime = fZero;
         m_iUnk580 = 0;
     }
 
@@ -1018,7 +1018,7 @@ void ADanny::PlayStateAnimation(TINT a_iUnk)
         bHandled = TTRUE;
         break;
     case 22:
-        if (m_pUnk558->m_iSecondMode != 0) {
+        if (m_pPhaseShift->m_iSecondMode != 0) {
             if (!m_pAnimD0->IsPlayingAnimation(s_strPhaseJump.m_oString))
                 m_pAnimD0->PlayAnimation(s_strPhaseJump.m_oString);
             bHandled = TTRUE;
@@ -1031,7 +1031,7 @@ void ADanny::PlayStateAnimation(TINT a_iUnk)
 
 TINT ADanny::TrySetPhased(TINT a_iUnk)
 {
-    if (m_pUnk558->SetPhased(a_iUnk) == 0)
+    if (m_pPhaseShift->SetPhased(a_iUnk) == 0)
         return 0;
     SetPhasedOut(a_iUnk);
     return 1;
@@ -1053,7 +1053,7 @@ void ADanny::OnJumpPressed()
     // Slot 85 is declared as returning a pointer (other units test it for
     // null); here the original compares it with 1.
     if ((TINT)GetPhasedOut() == 1 && m_oComponents.m_pMotor->CanJump() == 1)
-        m_pUnk558->ResetHoverTime();
+        m_pPhaseShift->ResetHoverTime();
     APlayerEntity::OnJumpPressed();
 }
 
@@ -1064,14 +1064,14 @@ void ADanny::OnJumpButton(TINT a_iUnk)
             TVector4 vVelocity;
             m_oComponents.m_pMotor->GetVelocity(vVelocity);
             if (vVelocity.y >= 0.001f) {
-                if (m_pUnk558->HasHoveredLongEnough() == 0)
-                    m_pUnk558->SetHovering(1);
+                if (m_pPhaseShift->HasHoveredLongEnough() == 0)
+                    m_pPhaseShift->SetHovering(1);
             } else {
-                m_pUnk558->SetHovering(0);
+                m_pPhaseShift->SetHovering(0);
             }
         }
     } else if (GetState() != 0x85) {
-        m_pUnk558->SetHovering(0);
+        m_pPhaseShift->SetHovering(0);
     }
     APlayerEntity::OnJumpButton(a_iUnk);
 }
@@ -1193,10 +1193,10 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_pAnimD0->GetModelRef()->SetOpacity(1.0f);
         FindComponent<APlayerInputComponent>()->SetUnk10(1);
     }
-    if (m_pUnk554 != TNULL)
-        m_pUnk554->StopCharge();
+    if (m_pGhostFist != TNULL)
+        m_pGhostFist->StopCharge();
     if (m_iWeapon == 1)
-        m_pUnk558->SetPhased(a_iUnk1 ^ 1);
+        m_pPhaseShift->SetPhased(a_iUnk1 ^ 1);
     return APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 

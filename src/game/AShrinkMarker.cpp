@@ -27,38 +27,38 @@ static TPString8Static s_strPropShrink = "prop_shrink";
 AShrinkMarker::AShrinkMarker()
     : ATargetMarker(1)
 {
-    m_fUnk3C = 0.0f;
-    m_fUnk40 = 0.0f;
-    m_fUnk44 = 0.0f;
-    m_fUnk48 = 0.0f;
+    m_fOpacity1 = 0.0f;
+    m_fOpacity2 = 0.0f;
+    m_fOpacity3 = 0.0f;
+    m_fTime = 0.0f;
     m_iUnk4C = 0;
     CreateModels();
 }
 
 AShrinkMarker::~AShrinkMarker()
 {
-    if (m_pUnk30)
-        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk30);
-    if (m_pUnk34)
-        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk34);
-    if (m_pUnk38)
-        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk38);
+    if (m_pModel1)
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1);
+    if (m_pModel2)
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel2);
+    if (m_pModel3)
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel3);
 }
 
 void AShrinkMarker::CreateModels()
 {
-    m_pUnk30 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
-    m_pUnk30->SetBlendModeAlpha();
-    m_pUnk30->m_iFlags |= 0x10;
-    m_pUnk30->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk34 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
-    m_pUnk34->SetBlendModeAlpha();
-    m_pUnk34->m_iFlags |= 0x10;
-    m_pUnk34->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk38 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
-    m_pUnk38->SetBlendModeAlpha();
-    m_pUnk38->m_iFlags |= 0x10;
-    m_pUnk38->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel1 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pModel1->SetBlendModeAlpha();
+    m_pModel1->m_iFlags |= 0x10;
+    m_pModel1->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel2 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pModel2->SetBlendModeAlpha();
+    m_pModel2->m_iFlags |= 0x10;
+    m_pModel2->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
+    m_pModel3 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pModel3->SetBlendModeAlpha();
+    m_pModel3->m_iFlags |= 0x10;
+    m_pModel3->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
 void AShrinkMarker::Reset()
@@ -70,34 +70,34 @@ void AShrinkMarker::Reset()
 
 void AShrinkMarker::Update(TFLOAT a_fDeltaTime)
 {
-    m_fUnk48 += a_fDeltaTime;
-    if (m_fUnk48 > 1.33f)
-        m_fUnk48 -= 1.33f;
+    m_fTime += a_fDeltaTime;
+    if (m_fTime > 1.33f)
+        m_fTime -= 1.33f;
 
-    if (m_fUnk48 < 0.5f)
-        m_fUnk3C = 1.0f - (m_fUnk48 + m_fUnk48);
-    else if (m_fUnk48 > 1.16f)
-        m_fUnk3C = (m_fUnk48 - 1.16f) * 6.0f;
+    if (m_fTime < 0.5f)
+        m_fOpacity1 = 1.0f - (m_fTime + m_fTime);
+    else if (m_fTime > 1.16f)
+        m_fOpacity1 = (m_fTime - 1.16f) * 6.0f;
     else
-        m_fUnk3C = 0.0f;
+        m_fOpacity1 = 0.0f;
 
-    if (m_fUnk48 < 0.33f)
-        m_fUnk40 = m_fUnk48 * 3.0f;
-    else if (m_fUnk48 < 0.83f)
-        m_fUnk40 = 1.0f - ((m_fUnk48 - 0.33f) + (m_fUnk48 - 0.33f));
+    if (m_fTime < 0.33f)
+        m_fOpacity2 = m_fTime * 3.0f;
+    else if (m_fTime < 0.83f)
+        m_fOpacity2 = 1.0f - ((m_fTime - 0.33f) + (m_fTime - 0.33f));
     else
-        m_fUnk40 = 0.0f;
+        m_fOpacity2 = 0.0f;
 
-    if (m_fUnk48 < 0.66f)
-        m_fUnk44 = m_fUnk48 * 1.5f;
-    else if (m_fUnk48 < 1.16f)
-        m_fUnk44 = 1.0f - ((m_fUnk48 - 0.66f) + (m_fUnk48 - 0.66f));
+    if (m_fTime < 0.66f)
+        m_fOpacity3 = m_fTime * 1.5f;
+    else if (m_fTime < 1.16f)
+        m_fOpacity3 = 1.0f - ((m_fTime - 0.66f) + (m_fTime - 0.66f));
     else
-        m_fUnk44 = 0.0f;
+        m_fOpacity3 = 0.0f;
 
-    TMath::Clip(m_fUnk3C, 0.0f, 1.0f);
-    TMath::Clip(m_fUnk40, 0.0f, 1.0f);
-    TMath::Clip(m_fUnk44, 0.0f, 1.0f);
+    TMath::Clip(m_fOpacity1, 0.0f, 1.0f);
+    TMath::Clip(m_fOpacity2, 0.0f, 1.0f);
+    TMath::Clip(m_fOpacity3, 0.0f, 1.0f);
 }
 
 // The sweep of a ray against the world (ACollisionObject::CollideSweptSphere), as game/ACollisionManager2.cpp
@@ -117,9 +117,9 @@ void AShrinkMarker::UpdateModel()
     TVector4 vPos;
 
     if (m_iUnk4C == 1) {
-        m_pUnk30->SetVisible(1);
-        m_pUnk34->SetVisible(1);
-        m_pUnk38->SetVisible(1);
+        m_pModel1->SetVisible(1);
+        m_pModel2->SetVisible(1);
+        m_pModel3->SetVisible(1);
         m_iUnk4C = 0;
     }
 
@@ -143,7 +143,7 @@ void AShrinkMarker::UpdateModel()
         TFLOAT fDistance = TVector3::Distance(vOrigin, m_vPos.AsVector3());
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iUnk1C;
         TVector4 vHitInfo;
-        TFLOAT fRadius = m_pUnk30->m_pSceneObject->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
+        TFLOAT fRadius = m_pModel1->m_pSceneObject->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
         TFLOAT fHit = fDistance + pEntity->m_fEntityRadius;
         TFLOAT fUnk;
         if (CollideSweptSphere(pEntity->m_pCollision, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
@@ -157,35 +157,35 @@ void AShrinkMarker::UpdateModel()
     }
 
     if (m_iUnk4C == 1) {
-        m_pUnk30->SetVisible(0);
-        m_pUnk34->SetVisible(0);
-        m_pUnk38->SetVisible(0);
+        m_pModel1->SetVisible(0);
+        m_pModel2->SetVisible(0);
+        m_pModel3->SetVisible(0);
     } else {
         TFLOAT fScale = GetDistanceScale();
-        m_pUnk30->SetPosition(vPos);
-        m_pUnk30->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
-        m_pUnk30->SetOpacity(m_fUnk10 * m_fUnk3C);
-        m_pUnk30->UpdateBillboard();
+        m_pModel1->SetPosition(vPos);
+        m_pModel1->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
+        m_pModel1->SetOpacity(m_fUnk10 * m_fOpacity1);
+        m_pModel1->UpdateBillboard();
 
         TFLOAT fScale34 = fScale * 0.8f;
-        m_pUnk34->SetUnk20(TVector4(fScale34, fScale34, fScale34, 1.0f));
-        m_pUnk34->SetPosition(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
-        m_pUnk34->SetOpacity(m_fUnk10 * m_fUnk40);
-        m_pUnk34->UpdateBillboard();
+        m_pModel2->SetUnk20(TVector4(fScale34, fScale34, fScale34, 1.0f));
+        m_pModel2->SetPosition(vPos + TVector4(0.0f, 0.076f, 0.0f, 1.0f));
+        m_pModel2->SetOpacity(m_fUnk10 * m_fOpacity2);
+        m_pModel2->UpdateBillboard();
 
         TFLOAT fScale38 = fScale * 0.6f;
-        m_pUnk38->SetUnk20(TVector4(fScale38, fScale38, fScale38, 1.0f));
-        m_pUnk38->SetPosition(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
-        m_pUnk38->SetOpacity(m_fUnk10 * m_fUnk44);
-        m_pUnk38->UpdateBillboard();
+        m_pModel3->SetUnk20(TVector4(fScale38, fScale38, fScale38, 1.0f));
+        m_pModel3->SetPosition(vPos + TVector4(0.0f, 0.152f, 0.0f, 1.0f));
+        m_pModel3->SetOpacity(m_fUnk10 * m_fOpacity3);
+        m_pModel3->UpdateBillboard();
     }
 }
 
 void AShrinkMarker::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk30->SetVisible(a_iUnk);
-    m_pUnk34->SetVisible(a_iUnk);
-    m_pUnk38->SetVisible(a_iUnk);
+    m_pModel1->SetVisible(a_iUnk);
+    m_pModel2->SetVisible(a_iUnk);
+    m_pModel3->SetVisible(a_iUnk);
     m_iUnk18 = a_iUnk;
 }
 

@@ -48,7 +48,7 @@ void AActorTokenMiniGame::ResetTalk()
     m_iTalkState = 0;
     m_fStartTargetTimeDelay = 0.0f;
     m_fCompletionTargetTimeDelay = 0.0f;
-    m_pUnk4A4 = TNULL;
+    m_pTokenCounter = TNULL;
     ClearTalkingPlayer();
     SetVisible(1);
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
@@ -203,8 +203,8 @@ void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_
 {
     ShowDialog(m_iUnk27C, 1);
     m_fDelay = m_fCompletionTargetTimeDelay;
-    if (m_pUnk4A4)
-        m_pUnk4A4->ShowCounterHud(0);
+    if (m_pTokenCounter)
+        m_pTokenCounter->ShowCounterHud(0);
 }
 
 void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -237,8 +237,8 @@ void AActorTokenMiniGame::TriggerStartTargets()
     for (TINT i = 0; i < 0x21; i++) {
         if (!m_apTokens[i])
             break;
-        if (!m_pUnk4A4 && m_apTokens[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
-            m_pUnk4A4 = static_cast<ATriggerCounter *>(m_apTokens[i]);
+        if (!m_pTokenCounter && m_apTokens[i]->GetClass()->IsA(&ATriggerCounter::ms_oClass))
+            m_pTokenCounter = static_cast<ATriggerCounter *>(m_apTokens[i]);
         m_apTokens[i]->OnTriggered(this, TNULL);
     }
     m_iTalkState = 1;

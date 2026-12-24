@@ -138,7 +138,7 @@ public:
     AAIMoveProbe *m_pMoveProbe;   // 0x7C: the owner's (ResetComponent finds it)
     TINT m_iGroundState;                // 0x80
     TFLOAT m_fGroundDistance;              // 0x84: -1
-    TFLOAT m_fUnk88;              // 0x88
+    TFLOAT m_fSlope;              // 0x88
     ANTWorldEntity *m_pGroundEntity;     // 0x8C: the entity stood on (APlayerBehaviour checks it)
     TVector4 m_vGroundNormal;            // 0x90: GetGroundNormal returns it
     TVector4 m_vJumpOverride;            // 0xA0
@@ -160,7 +160,7 @@ public:
     TINT m_iJumpDisabled;               // 0x144
     TFLOAT m_fMovingTime;             // 0x148
     TUINT8 m_aUnk14C[0x4];        // 0x14C
-    TVector4 m_vUnk150;           // 0x150
+    TVector4 m_vSmoothedFacing;           // 0x150
     TFLOAT m_fLastMoveTime;             // 0x160: the delta time of the last move
     TINT m_iLastMoveType;               // 0x164: the type of the last move
     TINT m_iUnk168;               // 0x168
@@ -177,7 +177,7 @@ inline TBOOL AGndMotorComponent::IsOnGround()
 {
     TBOOL bResult = TFALSE;
     if (m_iGroundState > 0)
-        bResult = m_fGroundDistance <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C;
+        bResult = m_fGroundDistance <= m_fSlope * g_fUnk801981D0 + g_fUnk80195A9C;
     return bResult;
 }
 inline TBOOL AGndMotorComponent::IsOnTerrain() { return m_iGroundState == 1; }

@@ -35,17 +35,17 @@ public:
 
     TINT m_iShieldState; // 0x170: 0 off, 2 fading out, 3 fading in
     TINT m_iBoss; // 0x174: vlad=1, plankton=2, calamitous=3, crocker=4
-    TRef<AModelInstance> m_pUnk178; // 0x178
-    TRef<AModelInstance> m_pUnk17C; // 0x17C
-    TRef<AModelInstance> m_pUnk180; // 0x180
-    TRef<AModelInstance> m_pUnk184; // 0x184
+    TRef<AModelInstance> m_pFxModel; // 0x178
+    TRef<AModelInstance> m_pAddModel; // 0x17C
+    TRef<AModelInstance> m_pGlowModel; // 0x180
+    TRef<AModelInstance> m_pPulseModel; // 0x184
     TRef<AModelInstance> m_apShieldModels[2]; // 0x188, 0x18C
-    ALinearPair m_oUnk190; // 0x190
-    ALinearPair m_oUnk1A4; // 0x1A4
+    ALinearPair m_oFxScroll; // 0x190
+    ALinearPair m_oAddScroll; // 0x1A4
     AParticleSystemGeneric *m_apShieldEffects[2]; // 0x1B8, 0x1BC
-    TFLOAT m_fUnk1C0; // 0x1C0
+    TFLOAT m_fShieldTime; // 0x1C0
     TFLOAT m_fUnk1C4; // 0x1C4
-    AShield *m_pUnk1C8; // 0x1C8
+    AShield *m_pShield; // 0x1C8
     TINT m_iUnk1CC; // 0x1CC
     TINT m_iUnk1D0; // 0x1D0
     void (*m_pUnk1D4)(void *, TINT); // 0x1D4

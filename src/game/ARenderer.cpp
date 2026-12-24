@@ -180,7 +180,7 @@ extern const TFLOAT lbl_80197CAC __asm__("lbl_80197CAC");
 extern const TFLOAT lbl_80197CB0 __asm__("lbl_80197CB0");
 
 ARenderer::ARenderer()
-    : m_iUnk04(0), m_pUnk8(TNULL), m_pUnkC(TNULL), m_pUnk10(TNULL), m_fFogEnd(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
+    : m_iUnk04(0), m_pViewport(TNULL), m_pCameraObject(TNULL), m_pViewport2(TNULL), m_fFogEnd(70.0f), m_iUnk18(0), m_iUnk1C(0), m_iUnk20(0),
       m_iUnk24(0), m_iUnk30(0), m_oEmitter(this)
 {
     m_bRenderWorld = TTRUE;
@@ -266,7 +266,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             SetCameraObject(&mView, (ACamera *)pCamera);
-            Unk7F2B2580(m_pUnk8, 0);
+            Unk7F2B2580(m_pViewport, 0);
             RenderMainScene(a_fDeltaTime);
         }
     }
@@ -318,7 +318,7 @@ TBOOL ARenderer::CreateShaders()
     TINT iR = pLight->m_aucFogColour[0];
     TINT iG = pLight->m_aucFogColour[1];
     TINT iB = pLight->m_aucFogColour[2];
-    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TRenderContext *pContext = m_pViewport->m_pRenderCtx;
     SetFogColour(pContext, iR, iG, iB);
     pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fUnk14);
     TBOOL bFog = TTRUE;
@@ -353,12 +353,12 @@ void ARenderer::Shutdown()
     if (m_pSky)
         delete m_pSky;
     m_pSky = TNULL;
-    if (m_pUnk8)
-        delete m_pUnk8;
-    if (m_pUnkC)
-        delete m_pUnkC;
-    if (m_pUnk10)
-        delete m_pUnk10;
+    if (m_pViewport)
+        delete m_pViewport;
+    if (m_pCameraObject)
+        delete m_pCameraObject;
+    if (m_pViewport2)
+        delete m_pViewport2;
     DestroyMaterials();
     if (AModelLoader::ms_pSingleton)
         delete AModelLoader::ms_pSingleton;
@@ -397,15 +397,15 @@ static TSTRIPPED TFLOAT ARenderer_StrippedStep2(TBOOL a_bOn)
 // sets the camera and the fog up, then lets the managers draw.
 void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
 {
-    Unk7F2B2580(m_pUnk8, 1);
+    Unk7F2B2580(m_pViewport, 1);
     if (g_oTheApp.m_unk78 == 0) {
         TINT iData;
         m_oEmitter.Throw(&iData);
         ::Update(lbl_801958A0, a_fDeltaTime);
     }
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
-    TViewport *pViewport = m_pUnk8;
-    TCameraObject *pCamera = m_pUnkC;
+    TViewport *pViewport = m_pViewport;
+    TCameraObject *pCamera = m_pCameraObject;
     TMatrixStack *pStack = &pRenderer->m_oMatrixStack;
     TRenderContext *pOld = pRenderer->GetCurrentContext();
     pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
@@ -446,7 +446,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bSeq && ASSeqController::ms_pSingleton->m_iUnk7C != 0)
             pContext->SetFogDistance(m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk80,
                                      m_fFogEnd * ASSeqController::ms_pSingleton->m_fUnk84);
-        m_pUnk8->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
+        m_pViewport->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
         UpdateFrustumPlanes();
         TBOOL bUnk1 = TTRUE;
         if (AProjectileManager::ms_pSingleton == TNULL)
@@ -482,8 +482,8 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     pStack->Pop();
     pViewport->End();
     pRenderer->BeginEndSceneHAL();
-    m_pUnk10->Begin();
-    m_pUnk10->End();
+    m_pViewport2->Begin();
+    m_pViewport2->End();
     pRenderer->SetCurrentContext(pOld);
 }
 
@@ -522,17 +522,17 @@ void ARenderer::Unk7F056808(TFLOAT) {}
 // Sets the camera object up from a camera's matrix and projection settings.
 void ARenderer::SetCameraObject(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
 {
-    m_pUnkC->SetProjectionCentreX(a_pCamera->m_oMatrix.m_fProjectionCentreX);
-    m_pUnkC->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
-    m_pUnkC->SetFOV(a_pCamera->m_oMatrix.m_fFOV);
-    m_pUnkC->GetTransformObject().SetMatrix(*a_pMatrix);
-    m_pUnkC->SetFar(m_fFogEnd);
-    m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
+    m_pCameraObject->SetProjectionCentreX(a_pCamera->m_oMatrix.m_fProjectionCentreX);
+    m_pCameraObject->SetProjectionCentreY(a_pCamera->m_oMatrix.m_fProjectionCentreY);
+    m_pCameraObject->SetFOV(a_pCamera->m_oMatrix.m_fFOV);
+    m_pCameraObject->GetTransformObject().SetMatrix(*a_pMatrix);
+    m_pCameraObject->SetFar(m_fFogEnd);
+    m_pCameraObject->SetNear(a_pCamera->m_oMatrix.m_fNear);
 }
 
 void ARenderer::GetScreenSize(TFLOAT *a_pOut)
 {
-    TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
+    TFLOAT *pParams = (TFLOAT *)&m_pViewport->m_pRenderCtx->m_oParams;
     a_pOut[0] = pParams[2];
     a_pOut[1] = pParams[3];
 }
@@ -554,10 +554,10 @@ static TSTRIPPED TFLOAT ARenderer_StrippedZero()
 void ARenderer::ProjectToScreen(TVector3 *a_pPoint)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
-    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pViewport->m_pRenderCtx);
+    m_pCameraObject->Render();
     TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
-    TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
+    TRenderContext *pContext = m_pViewport->m_pRenderCtx;
     TVector3 vView;
     const TRenderContext::PROJECTIONPARAMS &rProj = pContext->m_ProjParams;
     TMatrix44::TransformVector(vView, pContext->m_oWorldViewMatrix, *a_pPoint);
@@ -580,10 +580,10 @@ void ARenderer::ProjectToScreen(TVector3 *a_pPoint)
 TBOOL ARenderer::ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pOut)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
-    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pViewport->m_pRenderCtx);
+    m_pCameraObject->Render();
     TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
-    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pViewport->m_pRenderCtx->m_ProjParams;
     TMatrix44 mView = ((ACamera *)a_pCamera)->GetMatrix();
     mView.InvertOrthogonal();
     TVector3 vView;
@@ -607,10 +607,10 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
                                TFLOAT a_fBottom)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
-    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pViewport->m_pRenderCtx);
+    m_pCameraObject->Render();
     TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
-    const TRenderContext::VIEWPORTPARAMS &rParams = m_pUnk8->m_pRenderCtx->GetViewportParams();
+    const TRenderContext::VIEWPORTPARAMS &rParams = m_pViewport->m_pRenderCtx->GetViewportParams();
     TFLOAT fWidth = rParams.fWidth;
     TFLOAT fHeight = rParams.fHeight;
 
@@ -713,10 +713,10 @@ void ARenderer::GetScreenRay(const TVector3 *a_pPos, const TQuaternion *a_pRot, 
                                TVector3 *a_pOrigin, TVector3 *a_pDir)
 {
     TRenderContext *pOld = TRenderInterface::ms_pSingleton->GetCurrentContext();
-    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pUnk8->m_pRenderCtx);
-    m_pUnkC->Render();
+    TRenderInterface::ms_pSingleton->SetCurrentContext(m_pViewport->m_pRenderCtx);
+    m_pCameraObject->Render();
     TRenderInterface::ms_pSingleton->SetCurrentContext(pOld);
-    TRenderContext::PROJECTIONPARAMS *pProj = &m_pUnk8->m_pRenderCtx->m_ProjParams;
+    TRenderContext::PROJECTIONPARAMS *pProj = &m_pViewport->m_pRenderCtx->m_ProjParams;
     TVector3 vRay;
     vRay.x = (a_pScreen->x - pProj->m_Centre.x) / pProj->m_Proj.x;
     vRay.y = (a_pScreen->y - pProj->m_Centre.y) / pProj->m_Proj.y;
@@ -741,39 +741,39 @@ static TSTRIPPED TFLOAT ARenderer_StrippedScale(TBOOL a_bOn)
 void ARenderer::CreateMainViewport()
 {
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
-    m_pUnk8 = new TViewport(TTRUE);
-    m_pUnk8->SetX(0.0f);
-    m_pUnk8->SetY(0.0f);
-    m_pUnk8->SetWidth((TFLOAT)((TINT *)pMode)[0]);
-    m_pUnk8->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    m_pViewport = new TViewport(TTRUE);
+    m_pViewport->SetX(0.0f);
+    m_pViewport->SetY(0.0f);
+    m_pViewport->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pViewport->SetHeight((TFLOAT)((TINT *)pMode)[1]);
     TFLOAT fMinZ = lbl_80197CB0;
-    m_pUnk8->SetMinZ(fMinZ);
+    m_pViewport->SetMinZ(fMinZ);
     TFLOAT fMaxZ = lbl_80197CAC;
-    m_pUnk8->SetMaxZ(fMaxZ);
-    m_pUnk8->AllowBackgroundClear(TTRUE);
-    m_pUnk8->AllowDepthClear(TTRUE);
-    m_pUnk8->SetBackgroundColor(lbl_80195864->m_aucSource1[0], lbl_80195864->m_aucSource1[1],
+    m_pViewport->SetMaxZ(fMaxZ);
+    m_pViewport->AllowBackgroundClear(TTRUE);
+    m_pViewport->AllowDepthClear(TTRUE);
+    m_pViewport->SetBackgroundColor(lbl_80195864->m_aucSource1[0], lbl_80195864->m_aucSource1[1],
                                 lbl_80195864->m_aucSource1[2], lbl_80195864->m_aucSource1[3]);
-    m_pUnk8->m_aUnk18 = TTRUE;
-    m_pUnk8->EnableDefaultBeginRender(TTRUE);
-    m_pUnkC = new TCameraObject;
-    m_pUnk10 = new ALoadingScreenViewport;
-    m_pUnk10->SetX(0.0f);
-    m_pUnk10->SetY(0.0f);
-    m_pUnk10->SetWidth((TFLOAT)((TINT *)pMode)[0]);
-    m_pUnk10->SetHeight((TFLOAT)((TINT *)pMode)[1]);
-    m_pUnk10->SetMinZ(fMinZ);
-    m_pUnk10->SetMaxZ(fMaxZ);
-    m_pUnk10->AllowBackgroundClear(TFALSE);
-    m_pUnk10->AllowDepthClear(TFALSE);
-    m_pUnk10->m_aUnk18 = TTRUE;
-    m_pUnk10->EnableDefaultBeginRender(TTRUE);
+    m_pViewport->m_aUnk18 = TTRUE;
+    m_pViewport->EnableDefaultBeginRender(TTRUE);
+    m_pCameraObject = new TCameraObject;
+    m_pViewport2 = new ALoadingScreenViewport;
+    m_pViewport2->SetX(0.0f);
+    m_pViewport2->SetY(0.0f);
+    m_pViewport2->SetWidth((TFLOAT)((TINT *)pMode)[0]);
+    m_pViewport2->SetHeight((TFLOAT)((TINT *)pMode)[1]);
+    m_pViewport2->SetMinZ(fMinZ);
+    m_pViewport2->SetMaxZ(fMaxZ);
+    m_pViewport2->AllowBackgroundClear(TFALSE);
+    m_pViewport2->AllowDepthClear(TFALSE);
+    m_pViewport2->m_aUnk18 = TTRUE;
+    m_pViewport2->EnableDefaultBeginRender(TTRUE);
 }
 
 void ARenderer::Unk7F057484()
 {
-    m_pUnk10->Unk01();
-    m_pUnk8->Unk01();
+    m_pViewport2->Unk01();
+    m_pViewport->Unk01();
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

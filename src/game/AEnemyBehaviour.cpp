@@ -68,7 +68,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
         return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
         if (IsAnyInChains(APlayerManager::ms_pSingleton)) {
-            bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pUnk4E0;
+            bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pChains;
             return !bUnk;
         }
         if (a_pEntity->IsPlayerControlled()) {
@@ -189,7 +189,7 @@ ANTCharEntity *AEnemyBehaviour::FindPlayerEntity(TINT a_iId)
 inline TBOOL AEnemyBehaviour::NeedsNewTarget()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
+    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -614,7 +614,7 @@ inline TFLOAT AEnemyBehaviour::GetPersonalSpaceFactor() { return 1.75f; }
 inline void *AEnemyBehaviour::GetLOSCollisionFunctor() { return ms_pLOSCallback; }
 inline TINT AEnemyBehaviour::Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline TINT AEnemyBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
-inline void AEnemyBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
+inline void AEnemyBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pSelectedEnemy = a_pTarget; }
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

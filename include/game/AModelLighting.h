@@ -46,13 +46,13 @@ public:
     static void LightModelCallback(AModel *a_pModel);
 
     TINT m_iUnk04;      // 0x4
-    TINT m_iUnk08;      // 0x8
+    TINT m_iMaxLights;      // 0x8
     TINT m_iUnk0C;      // 0xC
     TVector4 *m_pUnk10; // 0x10
     TUnk7F054460 *m_pUnk14; // 0x14
     TFLOAT m_fUnk18;    // 0x18
-    TUnk7F053E80 *m_pUnk1C; // 0x1C
-    TINT m_iUnk20;      // 0x20
+    TUnk7F053E80 *m_pLights; // 0x1C
+    TINT m_iNumLights;      // 0x20
 };
 
 #endif

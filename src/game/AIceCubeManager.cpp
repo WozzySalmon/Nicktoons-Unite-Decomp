@@ -57,7 +57,7 @@ AIceCube *AIceCubeManager::FindCube(ANTWorldEntity *a_pEntity)
 {
     for (TINT i = 0; i < 4; i++) {
         AIceCube *pCube = m_apCubes[i];
-        if (a_pEntity == pCube->m_pUnk210)
+        if (a_pEntity == pCube->m_pFrozen)
             return pCube;
     }
     return TNULL;

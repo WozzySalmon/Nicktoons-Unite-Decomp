@@ -38,7 +38,7 @@ void ATimmyWeapon::DestroyModel(void *a_pObj)
 
 void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)
 {
-    ANamedAnimationSet *pSet = a_pData->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = a_pData->m_oAnimations.GetNamedAnimationSet();
 
     ANamedAnimation *pObj = new ANamedAnimation(&lbl_80197624);
 

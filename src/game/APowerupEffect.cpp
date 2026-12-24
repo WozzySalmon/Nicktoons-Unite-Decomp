@@ -163,7 +163,7 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
             Stop();
             return;
         }
-        m_pEmitter->m_pUnkC->m_pSystem->m_vPosition = m_pOwner->m_vTranslation;
+        m_pEmitter->m_pData->m_pSystem->m_vPosition = m_pOwner->m_vTranslation;
         TFLOAT fAlpha = 0.0f;
         TFLOAT fSize = 0.0f;
         m_fTime += a_fDeltaTime;
@@ -249,7 +249,7 @@ void APowerupEffect::Stop()
     switch ((TINT)m_uiType) {
     case 4 ... 11:
         if (m_pEmitter != TNULL) {
-            m_pEmitter->m_pUnkC->m_iEndTrail = 1;
+            m_pEmitter->m_pData->m_iEndTrail = 1;
             m_pEmitter = TNULL;
         }
         break;
@@ -301,7 +301,7 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         if (pEmitter) {
             pEffect = &m_aoEffects[0];
             pParticle = pEmitter->EmitOne();
-            pEmitter->m_pUnkC->m_iEndTrail = 1;
+            pEmitter->m_pData->m_iEndTrail = 1;
             pEffect->Init(5.0f, 0.0f, *a_pColour);
             if (pParticle)
                 pEffect->SetParticle(pParticle);
@@ -316,7 +316,7 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         if (pEmitter) {
             pEffect = &m_aoEffects[1];
             pParticle = pEmitter->EmitOne();
-            pEmitter->m_pUnkC->m_iEndTrail = 1;
+            pEmitter->m_pData->m_iEndTrail = 1;
             TVector4 oWhite(1.0f, 1.0f, 1.0f, 0.0f);
             pEffect->Init(5.0f, 0.0f, oWhite);
             if (pParticle)

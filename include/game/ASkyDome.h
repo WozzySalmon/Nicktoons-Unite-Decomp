@@ -48,29 +48,29 @@ public:
 
     TINT m_iNumResources; // the number of resources in m_ppResources
     TINT m_iUnk04;
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
+    TINT m_iRows;
+    TINT m_iColumns;
     TFLOAT m_fUnk10;
     TFLOAT m_fUnk14;
     TINT m_iUnk18;
-    TINT m_iUnk1C;
+    TINT m_iMaterial;
     TMatrix44 m_oUnk20;  // 0x20: every element 0.0f at first
     TMatrix44 m_oUnk60;  // 0x60: a copy of 0x20
     TMatrix44 m_oUnkA0;  // 0xA0: a copy of 0x60
     TMatrix44 m_oUnkE0;  // 0xE0: a copy of 0xA0
     TResource **m_ppResources; // 0x120: m_iNumResources resources, freed in the destructor
-    TResource *m_pUnk124;
-    ASysMaterial *m_pUnk128;
-    ASysMaterial *m_apUnk12C[4];
+    TResource *m_pMesh;
+    ASysMaterial *m_pMaterial;
+    ASysMaterial *m_apMaterials[4];
     ATextureLibrary *m_apTextureLibraries[4]; // reference counted
-    TINT m_aiUnk14C[4];
+    TINT m_aiTextures[4];
     TString8 m_astrSky[4]; // 0x15C
     TVector3 *m_pVertices; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
-    TFLOAT m_fUnk190;
-    TFLOAT m_fUnk194;
-    TINT m_iUnk198;
+    TFLOAT m_fBlendDuration;
+    TFLOAT m_fBlendTime;
+    TINT m_iBlending;
     TINT m_iUnk19C;
-    TTRB *m_pUnk1A0;
+    TTRB *m_pTRB;
     TUnk7F057970File *m_pSkyData; // 0x1A4: the "Main" symbol of the sky file
     virtual ~ASkyDome();
 } __attribute__((aligned(8)));

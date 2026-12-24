@@ -75,13 +75,13 @@ TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, c
 void ADoomsdayTrooperBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pUnk08) != 0) {
-        if (m_pUnkC4 != a_pTarget) {
-            if (m_pUnkC4 != TNULL)
-                g_oUnk801283F8.RemoveRef(m_pUnkC4->m_pUnk08);
+        if (m_pSelectedEnemy != a_pTarget) {
+            if (m_pSelectedEnemy != TNULL)
+                g_oUnk801283F8.RemoveRef(m_pSelectedEnemy->m_pUnk08);
             if (a_pTarget != TNULL)
                 g_oUnk801283F8.AddRef(a_pTarget->m_pUnk08);
         }
-        m_pUnkC4 = a_pTarget;
+        m_pSelectedEnemy = a_pTarget;
     }
 }
 

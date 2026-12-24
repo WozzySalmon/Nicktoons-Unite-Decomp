@@ -71,7 +71,7 @@ AProjectileAirBlast::~AProjectileAirBlast()
     if (m_pAnimatable) {
         {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pAnimatable->m_oUnk18.m_pNamedAnimationSet;
+            oSet = m_pAnimatable->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pAnimation);
         }
         s_pUnk->DestroyObject(m_pAnimatable);
@@ -125,7 +125,7 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
     }
     m_pAnimatable->Update(a_fDeltaTime);
 
-    if (m_pAnimatable->m_oUnk18.GetMainAnimation() == 0) {
+    if (m_pAnimatable->m_oAnimations.GetMainAnimation() == 0) {
         Finish();
         return;
     }
@@ -196,7 +196,7 @@ void AProjectileAirBlast::OnLifeTimeEnd()
 
 void AProjectileAirBlast::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimatable->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
 
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
 

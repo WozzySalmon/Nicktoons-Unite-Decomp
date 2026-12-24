@@ -23,13 +23,13 @@ public:
     // AShrinkMarker::CreateModels: creates the three models.
     void CreateModels();
 
-    AModelInstance *m_pUnk30; // 0x30
-    AModelInstance *m_pUnk34; // 0x34
-    AModelInstance *m_pUnk38; // 0x38
-    TFLOAT m_fUnk3C;          // 0x3C
-    TFLOAT m_fUnk40;          // 0x40
-    TFLOAT m_fUnk44;          // 0x44
-    TFLOAT m_fUnk48;          // 0x48
+    AModelInstance *m_pModel1; // 0x30
+    AModelInstance *m_pModel2; // 0x34
+    AModelInstance *m_pModel3; // 0x38
+    TFLOAT m_fOpacity1;          // 0x3C
+    TFLOAT m_fOpacity2;          // 0x40
+    TFLOAT m_fOpacity3;          // 0x44
+    TFLOAT m_fTime;          // 0x48
     TINT m_iUnk4C;            // 0x4C
 };
 

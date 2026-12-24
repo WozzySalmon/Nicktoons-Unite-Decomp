@@ -84,7 +84,7 @@ static inline TRef<AModelInstance> GetModel(ANTCharEntity *a_pChar)
 
 AWalker::AWalker()
     : AEnemyBoss(lbl_801972C8)
-    , m_oUnk6F0(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
+    , m_oGrabBeam(TString8("fx_walkerfastattack"), TString8("fx_walkerfastattackadd"), lbl_80197040, 1.5f, 2.5f, 0.57f)
     , m_iUnkA50(0), m_iUnkA54(0), m_iUnkA6C(0), m_iUnkA70(0), m_iCurrentPoint(0), m_fUnkA78(-1.0f), m_fUnkA7C(-1.0f)
     , m_oTrail(lbl_801972DC, g_pUnk80195B1C->m_pUnk10->m_fUnk04)
 {
@@ -154,7 +154,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 2; i++)
         m_aShockwaves[i].Tick(a_fDeltaTime);
 
-    if (m_oUnk6F0.IsActive()) {
+    if (m_oGrabBeam.IsActive()) {
         // The beam follows the point between the two fingers.
         TVector4 vFirst;
         TVector4 vSecond;
@@ -174,15 +174,15 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         }
         mFirst.GetTranslation(vFirst);
         mSecond.GetTranslation(vSecond);
-        m_oUnk6F0.Update((vFirst + vSecond) * 0.5f, a_fDeltaTime);
+        m_oGrabBeam.Update((vFirst + vSecond) * 0.5f, a_fDeltaTime);
     }
 
     if (m_iUnkA50 == 1) {
-        if (!m_oUnk780.IsActive() && m_iUnkA90 != 0)
-            m_oUnk780.Catch((APlayerEntity *)m_iUnkA90);
+        if (!m_oChains.IsActive() && m_iCaughtPlayer != 0)
+            m_oChains.Catch((APlayerEntity *)m_iCaughtPlayer);
         SetCaughtPlayer(0, 0);
     }
-    m_oUnk780.Update(a_fDeltaTime);
+    m_oChains.Update(a_fDeltaTime);
     if (m_oShield890.IsActive())
         m_oShield890.Tick(a_fDeltaTime);
     UpdatePhase(a_fDeltaTime);
@@ -216,7 +216,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
 void AWalker::SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnkA50 = a_iUnk1;
-    m_iUnkA90 = a_iUnk2;
+    m_iCaughtPlayer = a_iUnk2;
 }
 
 void AWalker::UpdatePhase(TFLOAT a_fDeltaTime)
@@ -418,7 +418,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         mSecond.GetTranslation(vSecond);
         vFirst.y += 0.5f;
         vSecond.y += 0.5f;
-        m_oUnk6F0.Fire((vFirst + vSecond) * 0.5f, this);
+        m_oGrabBeam.Fire((vFirst + vSecond) * 0.5f, this);
     } else if (pFrame->m_strName == lbl_80196D60) {
         // A shockwave from the foot, in the first free one.
         TVector4 vFoot;
@@ -643,9 +643,9 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         fSpeed = 1.0f;
     }
     AAnimatableObject *pAnim = m_pAnimD0;
-    AToshiAnimationRef *pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, lbl_80196F7C);
     if (pRef == TNULL)
-        pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+        pRef = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, lbl_80196F7C);
     pRef->SetWeight(fSpeed);
     if (GetState() == 0x57 && m_pAnimD0->IsPlayingAnimation(lbl_801972D8) != 0)
         m_pAnimD0->SetAnimationSpeed(lbl_801972D8, 2.0f);
@@ -654,8 +654,8 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 void AWalker::OnDeath()
 {
-    if (m_oUnk780.IsActive())
-        m_oUnk780.Break();
+    if (m_oChains.IsActive())
+        m_oChains.Break();
     if (m_oShield890.IsActive())
         m_oShield890.LowerShield();
     m_oTrail.Stop();
@@ -728,9 +728,9 @@ void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     (void)a_iCount;
 
     AEnemyBoss::UpdateVisibility(a_pUnk, a_iCount);
-    AWalkerGrabBeam *pStates = &m_oUnk6F0;
+    AWalkerGrabBeam *pStates = &m_oGrabBeam;
     TINT iUnk = 1;
-    if (pStates->m_iUnk7C == 0)
+    if (pStates->m_iPhase == 0)
         iUnk = 0;
     if (iUnk != 0)
         pStates->UpdateBillboards();
@@ -766,7 +766,7 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
     TBOOL bDone = TFALSE;
     TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
-        AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
+        AToshiAnimationRef *pRef = m_pAnimD0->m_oAnimations.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iSequenceLoops > 0) {

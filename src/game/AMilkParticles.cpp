@@ -31,25 +31,25 @@ public:
     TFLOAT m_fUnk144;        // 0x144
     TFLOAT m_fUnk148;        // 0x148
     TINT m_iUnk14C;          // 0x14C
-    TINT m_iUnk150;          // 0x150
+    TINT m_iLastCount;          // 0x150
     TUINT8 m_aUnk154[0xC];   // 0x154
     TVector4 m_vUnk160;      // 0x160
     TVector4 m_vUnk170;      // 0x170
     TVector4 m_vUnk180;      // 0x180
     TVector4 m_vUnk190;      // 0x190
     TFLOAT m_fUnk1A0;        // 0x1A0
-    TUnkFloatPages m_oUnk1A4; // 0x1A4
+    TUnkFloatPages m_oSpawnTimes; // 0x1A4
     TUINT8 m_aUnk1B4[0xC];   // 0x1B4
 };
 
-AMilkParticles::AMilkParticles() : m_iUnk14C(0), m_iUnk150(0), m_fUnk1A0(-1.0f), m_oUnk1A4(4, 10) {}
+AMilkParticles::AMilkParticles() : m_iUnk14C(0), m_iLastCount(0), m_fUnk1A0(-1.0f), m_oSpawnTimes(4, 10) {}
 
 AMilkParticles::~AMilkParticles() {}
 
 void AMilkParticles::InitParticles()
 {
-    m_iUnk150 = 0;
-    m_usUnkCC = m_usCount = 0;
+    m_iLastCount = 0;
+    m_usMaxCount = m_usCount = 0;
     CopyViewCorners();
     ASplashParticles::InitParticles();
 }
@@ -88,22 +88,22 @@ TVector4 AMilkParticles::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxi
 
 void AMilkParticles::SetCapacity(TINT a_iCount)
 {
-    if (!m_oUnk1A4.SetCount(a_iCount))
-        m_usCount = m_oUnk1A4.GetCapacity();
+    if (!m_oSpawnTimes.SetCount(a_iCount))
+        m_usCount = m_oSpawnTimes.GetCapacity();
     TUINT16 usCount = a_iCount;
-    for (TINT i = 0; i < (TINT)m_oUnk1A4.GetCapacity(); i++)
-        m_oUnk1A4[i] = 0.0f;
+    for (TINT i = 0; i < (TINT)m_oSpawnTimes.GetCapacity(); i++)
+        m_oSpawnTimes[i] = 0.0f;
     ASplashParticles::SetCapacity(a_iCount);
-    m_usUnkCC = usCount;
+    m_usMaxCount = usCount;
 }
 
 TBOOL AMilkParticles::Update(TFLOAT a_fDelta)
 {
     TBOOL bResult = ASplashParticles::Update(a_fDelta);
-    TINT iCount = m_usCount - m_iUnk150;
+    TINT iCount = m_usCount - m_iLastCount;
     for (TINT i = 0; i < iCount; i++)
-        m_oUnk1A4[m_iUnk150 + i] = a_fDelta;
-    m_iUnk150 = m_usCount;
+        m_oSpawnTimes[m_iLastCount + i] = a_fDelta;
+    m_iLastCount = m_usCount;
     return bResult;
 }
 
@@ -183,7 +183,7 @@ void AMilkParticles::Render()
             vCorner2.Multiply(g_pUnk7F221854View->m_aCorners[1], fSize);
             vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
             if (m_iUnk14C != 0) {
-                TFLOAT fTime = m_fUnkE8 - m_oUnk1A4[i];
+                TFLOAT fTime = m_fTime - m_oSpawnTimes[i];
                 vCorner0 = GetCurvePosition(fTime, m_vUnk170, vCorner0);
                 vCorner1 = GetCurvePosition(fTime, m_vUnk160, vCorner1);
                 vCorner2 = GetCurvePosition(fTime, m_vUnk190, vCorner2);

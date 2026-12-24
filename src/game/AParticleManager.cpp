@@ -236,7 +236,7 @@ TINT AParticleManager::GetEffectKind(const TPString8 &a_rName)
 
 AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
 {
-    m_fUnk150 = 0.0f;
+    m_fPendingTime = 0.0f;
     m_avWorldPlanes[0] = TVector4::VEC_POSX;
     m_avWorldPlanes[1] = TVector4::VEC_NEGX;
     m_avWorldPlanes[2] = TVector4::VEC_POSY;
@@ -459,17 +459,17 @@ void AParticleManager::CreateMeshes()
             pNode = TNULL;
         }
     }
-    if (m_oUnk78.m_pValue == TNULL) {
+    if (m_oDefinitionNodes.m_pValue == TNULL) {
         TINT iTotal = 0;
         TINT iNode = 0;
         for (i = 0; i < m_oListB24.Count(); i++)
             iTotal += GetLibraryEntryAt(i)->m_iObjects;
-        m_oUnk78.m_pValue = new AParticleDefinitionNode[iTotal];
+        m_oDefinitionNodes.m_pValue = new AParticleDefinitionNode[iTotal];
         for (i = 0; i < m_oListB24.Count(); i++) {
             AParticleLibraryNode *pEntry = GetLibraryEntryAt(i);
             if (pEntry->m_iObjects != 0) {
                 for (TINT j = 0; j < pEntry->m_iObjects; j++) {
-                    AParticleDefinitionNode *pNode = &((AParticleDefinitionNode *)m_oUnk78.m_pValue)[iNode++];
+                    AParticleDefinitionNode *pNode = &((AParticleDefinitionNode *)m_oDefinitionNodes.m_pValue)[iNode++];
                     pNode->m_pObj = pEntry->m_ppObjects[j];
                     pNode->m_pObj->V12();
                     pEntry->m_oListC.InsertHead(pNode);
@@ -500,12 +500,12 @@ void AParticleManager::ClearLibrary()
         m_oListC44.Remove(pNode);
         ReturnEffect(pNode);
     }
-    if (m_oUnk78.m_pValue) {
+    if (m_oDefinitionNodes.m_pValue) {
         for (TINT i = 0; i < m_oListB24.Count(); i++)
             GetLibraryEntryAt(i)->m_oListC.RemoveAll();
-        if (m_oUnk78.m_pValue)
-            delete[] (AParticleDefinitionNode *)m_oUnk78.m_pValue;
-        m_oUnk78.m_pValue = TNULL;
+        if (m_oDefinitionNodes.m_pValue)
+            delete[] (AParticleDefinitionNode *)m_oDefinitionNodes.m_pValue;
+        m_oDefinitionNodes.m_pValue = TNULL;
     }
     m_oListA14.DeleteAll();
 }
@@ -686,9 +686,9 @@ TBOOL AParticleManager::CreatePools()
         TPagedArrayBlocks<TUnkParticlePage16>::sm_oPool[i] = s_pPage16Blocks[i].m_aData;
     SetPageSize<TUnkPage16PageSize>(32);
 
-    m_oUnk54.m_pValue = new AParticle[1024];
+    m_oParticlePool.m_pValue = new AParticle[1024];
     for (TINT i = 0; i < 1024; i++)
-        m_oFreeParticles.InsertTail(&((AParticle *)m_oUnk54.m_pValue)[i]);
+        m_oFreeParticles.InsertTail(&((AParticle *)m_oParticlePool.m_pValue)[i]);
     return TTRUE;
 }
 
@@ -700,12 +700,12 @@ void AParticleManager::Shutdown()
 {
     Clear();
     ClearLibrary();
-    if (m_oUnk54.m_pValue) {
+    if (m_oParticlePool.m_pValue) {
         TNodeList<AParticle> &rList = m_oFreeParticles;
         while (!rList.IsEmpty())
             rList.RemoveHead();
-        delete[] (AParticle *)m_oUnk54.m_pValue;
-        m_oUnk54.m_pValue = TNULL;
+        delete[] (AParticle *)m_oParticlePool.m_pValue;
+        m_oParticlePool.m_pValue = TNULL;
     }
     TPagedArrayBlocks<TFLOAT>::sm_oPool.FreeData();
     delete[] s_pFloatBlocks;
@@ -731,7 +731,7 @@ void AParticleManager::Shutdown()
 
 TINT AParticleManager::AddTime(TFLOAT a_fDelta)
 {
-    m_fUnk150 += a_fDelta;
+    m_fPendingTime += a_fDelta;
     return 1;
 }
 
@@ -739,10 +739,10 @@ TINT AParticleManager::AddTime(TFLOAT a_fDelta)
 // takes the finished ones back into their home lists.
 TINT AParticleManager::UpdateEffects()
 {
-    if (m_fUnk150 == 0.0f)
+    if (m_fPendingTime == 0.0f)
         return 1;
     if (m_oListC34.Count() <= 0) {
-        m_fUnk150 = 0.0f;
+        m_fPendingTime = 0.0f;
         return 1;
     }
     TNodeList<AParticleDefinitionNode>::Iterator it = m_oListC34.Begin();
@@ -750,7 +750,7 @@ TINT AParticleManager::UpdateEffects()
     for (; it != m_oListC34.End(); it = next) {
         next = it;
         next++;
-        if (!it->m_pObj->V13(m_fUnk150)) {
+        if (!it->m_pObj->V13(m_fPendingTime)) {
             AParticleDefinitionNode *pNode = it;
             m_oListC34.Remove(pNode);
             ReturnEffect(pNode);
@@ -759,13 +759,13 @@ TINT AParticleManager::UpdateEffects()
     for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
         next = it;
         next++;
-        if (!it->m_pObj->V13(m_fUnk150)) {
+        if (!it->m_pObj->V13(m_fPendingTime)) {
             AParticleDefinitionNode *pNode = it;
             m_oListC44.Remove(pNode);
             ReturnEffect(pNode);
         }
     }
-    m_fUnk150 = 0.0f;
+    m_fPendingTime = 0.0f;
     return 1;
 }
 

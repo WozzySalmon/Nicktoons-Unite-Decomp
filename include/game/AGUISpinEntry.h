@@ -174,7 +174,7 @@ public:
     AGUIPicture *m_pKnob;    // 0x7C: the knob
     AGUIPicture *m_pTrack;    // 0x80: the track
     AGUIPicture *m_pTrackEnds;    // 0x84: the track's ends
-    AGUIPicture *m_pUnk88;    // 0x88
+    AGUIPicture *m_pTrackRightEnd;    // 0x88
     TFLOAT m_fUnk8C; // 0x8C
     TINT m_iSelected;             // 0x90: selected
     TFLOAT m_fTrackLength;           // 0x94: the track's length
@@ -223,7 +223,7 @@ public:
     TINT m_iFixedColour;                    // 0xD8: the colour is fixed
     TFLOAT m_fUnkDC;                  // 0xDC
     TFLOAT m_fUnkE0;                  // 0xE0
-    TFLOAT m_fUnkE4;                  // 0xE4
+    TFLOAT m_fSelectedScale;                  // 0xE4
     TINT m_iUnkE8;                    // 0xE8
 };
 

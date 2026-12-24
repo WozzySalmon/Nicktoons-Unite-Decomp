@@ -44,10 +44,10 @@ static TVector4 s_vAPropPickupable(4.0f, -8.0f, 4.0f, 1.0f);
 APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
     : ACarryableProp()
 {
-    m_vUnk170 = TVector4::VEC_ZERO;
+    m_vPropVelocity = TVector4::VEC_ZERO;
     m_fObjectWeight = 18.0f;
-    m_iUnk188 = a_i188;
-    m_iUnk18C = a_i18C;
+    m_iDamageEnemies = a_i188;
+    m_iBreakOnThrow = a_i18C;
     m_fUnk190 = 1.0f;
     m_iUnk180 = 0;
     m_pThrower = TNULL;
@@ -57,9 +57,9 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
     m_iUnk1A4 = 0;
     m_iRespawnOnBreak = 0;
     m_oMat1B0 = TMatrix44::IDENTITY;
-    m_fUnk1F4 = 5.0f;
+    m_fRespawnTime = 5.0f;
     m_fUnk1F8 = 0.4f;
-    m_iUnk1F0 = 0;
+    m_iRespawnState = 0;
     m_iCanBeThrown = 1;
     m_iUnk204 = 1;
     m_fUnk200 = 0.1f;
@@ -67,18 +67,18 @@ APropPickupable::APropPickupable(TINT a_i188, TINT a_i18C)
     m_iPullingTarget = 0;
     m_qUnk220 = lbl_8012EEC0;
     m_qUnk230 = lbl_8012EEC0;
-    m_fUnk240 = 1.0f;
-    m_fUnk244 = 0.0f;
+    m_fPullRate = 1.0f;
+    m_fPullTime = 0.0f;
     m_iUnk248 = 0;
 }
 
 APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT a_f1F8, TFLOAT a_f200)
     : ACarryableProp()
 {
-    m_vUnk170 = TVector4::VEC_ZERO;
+    m_vPropVelocity = TVector4::VEC_ZERO;
     m_fObjectWeight = 18.0f;
-    m_iUnk188 = a_i188;
-    m_iUnk18C = a_i18C;
+    m_iDamageEnemies = a_i188;
+    m_iBreakOnThrow = a_i18C;
     m_fUnk190 = a_f190;
     m_iUnk180 = 0;
     m_pThrower = TNULL;
@@ -88,9 +88,9 @@ APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT
     m_iUnk1A4 = 0;
     m_iRespawnOnBreak = 0;
     m_oMat1B0 = TMatrix44::IDENTITY;
-    m_iUnk1F0 = 0;
+    m_iRespawnState = 0;
     m_iCanBeThrown = 1;
-    m_fUnk1F4 = 5.0f;
+    m_fRespawnTime = 5.0f;
     m_fUnk1F8 = a_f1F8;
     m_fUnk200 = a_f200;
     m_iUnk204 = 1;
@@ -98,8 +98,8 @@ APropPickupable::APropPickupable(TFLOAT a_f190, TINT a_i188, TINT a_i18C, TFLOAT
     m_iPullingTarget = 0;
     m_qUnk220 = lbl_8012EEC0;
     m_qUnk230 = lbl_8012EEC0;
-    m_fUnk240 = 1.0f;
-    m_fUnk244 = 0.0f;
+    m_fPullRate = 1.0f;
+    m_fPullTime = 0.0f;
     m_iUnk248 = 0;
 }
 
@@ -116,10 +116,10 @@ void APropPickupable::ProcessParams(AEntityParams *a_pProperties)
         m_fUnk190 = fWeight;
     TINT iBreakOnThrow;
     if (a_pProperties->GetIntAsBool(iBreakOnThrow, "BreakOnThrow"))
-        m_iUnk18C = iBreakOnThrow;
+        m_iBreakOnThrow = iBreakOnThrow;
     TINT iDamageEnemies;
     if (a_pProperties->GetIntAsBool(iDamageEnemies, "DamageEnemies"))
-        m_iUnk188 = iDamageEnemies;
+        m_iDamageEnemies = iDamageEnemies;
     TINT iRespawn;
     if (a_pProperties->GetIntAsBool(iRespawn, "Respawn"))
         m_iUnk1A4 = iRespawn;
@@ -137,7 +137,7 @@ void APropPickupable::CreateAt(TVector4 *a_pVectors, TVector4 *a_pVector,
     TMatrix44 oMatrix = *reinterpret_cast<const TMatrix44 *>(a_pVectors);
     TVector4 oVec = *a_pVector;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
-    m_iUnk18C = a_iUnk18C;
+    m_iBreakOnThrow = a_iUnk18C;
     m_iCanBeThrown = a_iUnk1FC;
     PostCreate();
 }
@@ -154,20 +154,20 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk1A4 == 1 || (m_iUnk248 == 1 && m_iRespawnOnBreak == 1)) {
-        switch (m_iUnk1F0) {
+        switch (m_iRespawnState) {
         case 1:
-            m_fUnk1F4 -= a_fDeltaTime;
-            if (m_fUnk1F4 < 0.0f) {
+            m_fRespawnTime -= a_fDeltaTime;
+            if (m_fRespawnTime < 0.0f) {
                 SetVisible(0);
-                m_iUnk1F0 = 2;
-                m_fUnk1F4 = 3.0f;
+                m_iRespawnState = 2;
+                m_fRespawnTime = 3.0f;
             }
             break;
         case 2:
-            m_fUnk1F4 -= a_fDeltaTime;
-            if (m_fUnk1F4 < 0.0f) {
+            m_fRespawnTime -= a_fDeltaTime;
+            if (m_fRespawnTime < 0.0f) {
                 SetVisible(1);
-                m_iUnk1F0 = 0;
+                m_iRespawnState = 0;
                 SetMatrix(m_oMat1B0);
                 m_iUnk248 = 0;
                 ClearUnkB8Bit6();
@@ -184,9 +184,9 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
         return;
 
     // Turning towards the target while it is pulled in.
-    if (m_iPullingTarget == 1 && m_fUnk244 * m_fUnk240 <= 1.0f) {
-        m_fUnk244 += a_fDeltaTime;
-        TFLOAT fProgress = TMath::Min(1.0f, m_fUnk244 * m_fUnk240);
+    if (m_iPullingTarget == 1 && m_fPullTime * m_fPullRate <= 1.0f) {
+        m_fPullTime += a_fDeltaTime;
+        TFLOAT fProgress = TMath::Min(1.0f, m_fPullTime * m_fPullRate);
         TQuaternion oQuat;
         TQuaternion::Slerp(oQuat, m_qUnk230, m_qUnk220, fProgress);
         TMatrix44 oMatrix;
@@ -196,15 +196,15 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
     }
 
     // y grows by the weight each second, up to 18.
-    m_vUnk170.y += m_fObjectWeight * a_fDeltaTime;
-    if (m_vUnk170.y > 18.0f)
-        m_vUnk170.y = 18.0f;
+    m_vPropVelocity.y += m_fObjectWeight * a_fDeltaTime;
+    if (m_vPropVelocity.y > 18.0f)
+        m_vPropVelocity.y = 18.0f;
 
-    if (m_vUnk170.MagnitudeSq() <= 0.0f)
+    if (m_vPropVelocity.MagnitudeSq() <= 0.0f)
         return;
 
     TVector4 oHitNormal;
-    TVector4 oDir = m_vUnk170 * a_fDeltaTime;
+    TVector4 oDir = m_vPropVelocity * a_fDeltaTime;
     TFLOAT fDistance = oDir.Magnitude();
     oDir.Divide(fDistance);
 
@@ -226,7 +226,7 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
         if (m_iPullingTarget == 1) {
             ANTWorldEntity *pTarget = m_pPulledTarget;
             if (TVector4::DistanceSqXZ(GetTranslation(), pTarget->GetTranslation()) < 0.01f) {
-                m_vUnk170.x = m_vUnk170.z = 0.0f;
+                m_vPropVelocity.x = m_vPropVelocity.z = 0.0f;
                 pTarget->OnTriggered(this, 0);
                 m_pPulledTarget = TNULL;
                 m_iPullingTarget = 0;
@@ -235,16 +235,16 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
     } else {
         // PickUpBy takes the collision object as a TObject.
         if (m_iUnk180 == 1) {
-            if (m_iUnk18C == 1) {
+            if (m_iBreakOnThrow == 1) {
                 PickUpBy(*reinterpret_cast<TObject *>(pHit));
                 m_iUnk248 = 1;
             }
-            if (m_iUnk188 == 1)
+            if (m_iDamageEnemies == 1)
                 NotifyNearby();
         } else if (IsBomb() == 1) {
             PickUpBy(*reinterpret_cast<TObject *>(pHit));
             m_iUnk248 = 1;
-            if (m_iUnk188 == 1)
+            if (m_iDamageEnemies == 1)
                 NotifyNearby();
         }
 
@@ -254,20 +254,20 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
             rEntity.OnTouched(*this, &pHit->m_vCentre, &oHitNormal, &oName);
         }
 
-        if (m_vUnk170.Magnitude() <= m_fObjectWeight * a_fDeltaTime) {
-            m_vUnk170 = TVector4::VEC_ZERO;
+        if (m_vPropVelocity.Magnitude() <= m_fObjectWeight * a_fDeltaTime) {
+            m_vPropVelocity = TVector4::VEC_ZERO;
             m_iUnk204 = 1;
         } else {
             // Bounce off the surface and lose some speed.
-            TFLOAT fDot = 2.0f * TVector4::DotProduct3(m_vUnk170, oHitNormal);
+            TFLOAT fDot = 2.0f * TVector4::DotProduct3(m_vPropVelocity, oHitNormal);
             TVector4 oReflect = oHitNormal;
             oReflect *= fDot;
-            m_vUnk170 -= oReflect;
-            m_vUnk170.Multiply(m_fUnk1F8);
+            m_vPropVelocity -= oReflect;
+            m_vPropVelocity.Multiply(m_fUnk1F8);
             TFLOAT fUp = TMath::Abs(oHitNormal.DotProduct3(TVector4(TVector4::VEC_NEGY)));
             if (fUp > g_fEpsilon) {
-                m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fUp;
-                m_vUnk170.z -= m_vUnk170.z * m_fUnk200 * fUp;
+                m_vPropVelocity.x -= m_vPropVelocity.x * m_fUnk200 * fUp;
+                m_vPropVelocity.z -= m_vPropVelocity.z * m_fUnk200 * fUp;
             }
         }
     }
@@ -304,23 +304,23 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
                 bFound = TTRUE;
             if (bFound) {
                 TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / m_fObjectWeight);
-                m_vUnk170 = pEntity->m_vTranslation - m_vTranslation;
-                m_vUnk170.y = 0.0f;
-                m_vUnk170.Divide(fTime);
-                TFLOAT fSpeed = m_vUnk170.Magnitude();
+                m_vPropVelocity = pEntity->m_vTranslation - m_vTranslation;
+                m_vPropVelocity.y = 0.0f;
+                m_vPropVelocity.Divide(fTime);
+                TFLOAT fSpeed = m_vPropVelocity.Magnitude();
                 if (fSpeed > 5.0f || fSpeed < 0.5f) {
                     TMath::Clip(fSpeed, 0.5f, 5.0f);
                     fTime = TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fSpeed;
-                    m_vUnk170 = (pEntity->m_vTranslation - m_vTranslation) / fTime;
-                    m_vUnk170.y = TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / fTime - fTime * 9.0f;
+                    m_vPropVelocity = (pEntity->m_vTranslation - m_vTranslation) / fTime;
+                    m_vPropVelocity.y = TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / fTime - fTime * 9.0f;
                 }
                 m_iPullingTarget = 1;
                 m_pPulledTarget = pEntity;
                 if (fTime > 0.3f) {
                     m_qUnk230.MatToQuat(GetTransform());
                     m_qUnk220.MatToQuat(pEntity->GetTransform());
-                    m_fUnk244 = 0.0f;
-                    m_fUnk240 = 1.0f / fTime;
+                    m_fPullTime = 0.0f;
+                    m_fPullRate = 1.0f / fTime;
                 } else {
                     TMatrix44 oMatrix = pEntity->GetTransform();
                     oMatrix.SetTranslation(m_vTranslation);
@@ -335,19 +335,19 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
             TVector4 vUnused;
             m_iPullingTarget = 0;
             m_pPulledTarget = TNULL;
-            m_vUnk170 = m_pThrower->GetFacing();
-            m_vUnk170.w = 1.0f;
-            m_vUnk170.NormaliseXZ();
+            m_vPropVelocity = m_pThrower->GetFacing();
+            m_vPropVelocity.w = 1.0f;
+            m_vPropVelocity.NormaliseXZ();
             if (a_iId == 0x89) {
-                m_vUnk170.x *= 1.5f;
-                m_vUnk170.z *= 1.5f;
-                m_vUnk170.y = -1.5f;
+                m_vPropVelocity.x *= 1.5f;
+                m_vPropVelocity.z *= 1.5f;
+                m_vPropVelocity.y = -1.5f;
             } else {
                 TFLOAT fX = s_vAPropPickupable.x / m_fUnk190;
                 TFLOAT fZ = s_vAPropPickupable.z / m_fUnk190;
-                m_vUnk170.y = s_vAPropPickupable.y / m_fUnk190;
-                m_vUnk170.x *= fX;
-                m_vUnk170.z *= fZ;
+                m_vPropVelocity.y = s_vAPropPickupable.y / m_fUnk190;
+                m_vPropVelocity.x *= fX;
+                m_vPropVelocity.z *= fZ;
             }
         }
     done:
@@ -355,8 +355,8 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
         m_iUnk204 = 0;
         m_iUnk180 = a_iId == 0x8A;
         m_iUnk19C = 1;
-        m_fUnk1F4 = 5.0f;
-        m_iUnk1F0 = 1;
+        m_fRespawnTime = 5.0f;
+        m_iRespawnState = 1;
         m_iPickupState = 0;
         return;
     }
@@ -475,7 +475,7 @@ void APropPickupable::NotifyNearby()
 void APropPickupable::ResetPickupState()
 {
     m_iCanBeThrown = 1;
-    m_iUnk1F0 = 0;
+    m_iRespawnState = 0;
     m_iPickupState = 0;
     m_iUnk180 = 0;
     m_iPullingTarget = 0;

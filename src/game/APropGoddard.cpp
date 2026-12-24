@@ -46,7 +46,7 @@ APropGoddard::~APropGoddard()
     AAnimatableObject *pAnimD0 = m_pAnimD0;
     for (TINT i = 0; i < 6; i++) {
         if (pAnimD0 && m_apAnimation170[i]) {
-            pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_apAnimation170[i]);
+            pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_apAnimation170[i]);
             delete m_apAnimation170[i];
         }
     }
@@ -170,7 +170,7 @@ void APropGoddard::PostCreate()
             bResult = pAnimation->Create(&strName, pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         }
         if (bResult)
-            pAnimD0->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_apAnimation170[i]);
+            pAnimD0->m_oAnimations.GetNamedAnimationSet()->AddAnimation(m_apAnimation170[i]);
     }
 
     pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);

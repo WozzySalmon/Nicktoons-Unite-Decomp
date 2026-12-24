@@ -9,7 +9,7 @@ TDEFINE_CLASS(APropTriggerAnimation, APropTrigger, 0x0, 16);
 
 APropTriggerAnimation::APropTriggerAnimation()
     : m_fSpeed(1.0f), m_iTriggerOnce(1), m_fUnk11C(0.0f), m_iState120(0),
-      m_iLoop(0), m_iUnk110(0), m_fUnk114(0.0f), m_fDelay(0.0f)
+      m_iLoop(0), m_iUnk110(0), m_fTimeLeft(0.0f), m_fDelay(0.0f)
 {
 }
 
@@ -19,8 +19,8 @@ APropTriggerAnimation::~APropTriggerAnimation()
 
 void APropTriggerAnimation::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk114 > 0.0f)
-        m_fUnk114 -= a_fDeltaTime;
+    if (m_fTimeLeft > 0.0f)
+        m_fTimeLeft -= a_fDeltaTime;
 
     TINT iState = m_iState120;
     if (iState == 1) {
@@ -29,7 +29,7 @@ void APropTriggerAnimation::Tick(TFLOAT a_fDeltaTime)
         else {
             ANTWorldEntity *pEntity = GetFirstTarget();
             TFLOAT fSpeed = m_fSpeed;
-            m_fUnk114 = ((AWorldPropAnimated *)pEntity)->PlayNamedAnimation(m_strAnimationName, fSpeed, m_iLoop);
+            m_fTimeLeft = ((AWorldPropAnimated *)pEntity)->PlayNamedAnimation(m_strAnimationName, fSpeed, m_iLoop);
             m_iUnk110 = iState;
             m_iState120 = 0;
         }
@@ -58,7 +58,7 @@ void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void
         return;
     if (m_iUnk110 != 0 && m_iTriggerOnce != 0)
         return;
-    if (m_fUnk114 > 0.0f)
+    if (m_fTimeLeft > 0.0f)
         return;
     if (AcceptsObject(a_rObject) == false)
         return;

@@ -149,7 +149,7 @@ TFLOAT APlayerBehaviour::GetThreatWeight(ANTWorldEntity *a_pEnemy)
         }
         i++;
     } while (i < 3);
-    if (m_pUnk12C == a_pEnemy)
+    if (m_pCommandedTarget == a_pEnemy)
         return 99.0f;
     return fResult;
 }
@@ -166,7 +166,7 @@ void APlayerBehaviour::DeinitialiseClass()
 
 APlayerBehaviour::APlayerBehaviour()
     : m_iUnkF0(0), m_vUnk100(TVector4::VEC_ZERO), m_vUnk110(TVector4::VEC_ZERO), m_fUnk120(0.0f), m_iUnk124(0),
-      m_pUnk128(TNULL), m_pUnk12C(TNULL)
+      m_pFollowedPlayer(TNULL), m_pCommandedTarget(TNULL)
 {
     m_fUnkCC = 2.0f;
     TFLOAT fSpeed = m_fUnkCC;
@@ -261,8 +261,8 @@ void APlayerBehaviour::UpdateEnvironment()
     AAIBehaviour::UpdateEnvironment();
     m_fUnkCC = (m_oFlags1C.IsSet(4) == TTRUE) ? GetSightRange() : 2.0f;
     m_fUnkD0 = GetSightRange() + 2.0f;
-    if (m_pUnk12C != TNULL && ((ANTWorldEntity *)m_pUnk12C)->IsDead())
-        m_pUnk12C = TNULL;
+    if (m_pCommandedTarget != TNULL && ((ANTWorldEntity *)m_pCommandedTarget)->IsDead())
+        m_pCommandedTarget = TNULL;
 }
 
 TINT APlayerBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
@@ -397,14 +397,14 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
 
 void APlayerBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
-    AAIEnemyNode *pOld = m_pUnkC4;
+    AAIEnemyNode *pOld = m_pSelectedEnemy;
     if (pOld != a_pTarget) {
         if (pOld != TNULL)
             s_aAPlayerBehaviourList.RemoveRef(pOld->m_pUnk08);
         if (a_pTarget != TNULL)
             s_aAPlayerBehaviourList.AddRef(a_pTarget->m_pUnk08);
     }
-    m_pUnkC4 = a_pTarget;
+    m_pSelectedEnemy = a_pTarget;
 }
 
 AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
@@ -417,7 +417,7 @@ AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
             if (pItem == TNULL)
                 break;
             if (s_aAPlayerBehaviourList.IsTaken(pItem->m_pUnk08) == 0 ||
-                pItem->m_pUnk08 == (ANTCharEntity *)m_pUnk12C)
+                pItem->m_pUnk08 == (ANTCharEntity *)m_pCommandedTarget)
                 return pItem;
         }
     }
@@ -474,7 +474,7 @@ TBOOL APlayerBehaviour::OnSeesawCommand(ANTWorldEntity *a_pEntity, APropSeesaw *
 
 TBOOL APlayerBehaviour::OnAttackCommand(TINT a_iUnk, void *a_pEntity)
 {
-    m_pUnk12C = a_pEntity;
+    m_pCommandedTarget = a_pEntity;
     return TTRUE;
 }
 
@@ -624,7 +624,7 @@ TINT APlayerBehaviour::StartReturnSearch()
 {
     if (m_iUnkF0 == 0 && AAINetwork::IsSingletonCreated()) {
         m_fUnk120 = s_fAPlayerBehaviourSpeed;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pUnk128;
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pFollowedPlayer;
         if (pTarget == TNULL)
             return 0;
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
@@ -651,15 +651,15 @@ TVector4 APlayerBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT 
             pBest = pPlayer;
         }
     }
-    if (pBest != (APlayerEntity *)m_pUnk128) {
-        if (m_pUnk128 != TNULL)
-            ((APlayerEntity *)m_pUnk128)->RemoveFollower((ANTWorldEntity *)m_pOwner);
-        m_pUnk128 = pBest;
-        if (m_pUnk128 != TNULL)
-            ((APlayerEntity *)m_pUnk128)->AddFollower((ANTCharEntity *)m_pOwner);
+    if (pBest != (APlayerEntity *)m_pFollowedPlayer) {
+        if (m_pFollowedPlayer != TNULL)
+            ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
+        m_pFollowedPlayer = pBest;
+        if (m_pFollowedPlayer != TNULL)
+            ((APlayerEntity *)m_pFollowedPlayer)->AddFollower((ANTCharEntity *)m_pOwner);
     }
-    if (m_pUnk128 != TNULL)
-        return *(TVector4 *)((APlayerEntity *)m_pUnk128)->GetFollowerPosition((ANTCharEntity *)m_pOwner);
+    if (m_pFollowedPlayer != TNULL)
+        return *(TVector4 *)((APlayerEntity *)m_pFollowedPlayer)->GetFollowerPosition((ANTCharEntity *)m_pOwner);
     return ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
 }
 
@@ -676,9 +676,9 @@ TFLOAT APlayerBehaviour::GetFollowDistance()
 
 void APlayerBehaviour::ResetComponent()
 {
-    if (m_pUnk128 != TNULL) {
-        ((APlayerEntity *)m_pUnk128)->RemoveFollower((ANTWorldEntity *)m_pOwner);
-        m_pUnk128 = TNULL;
+    if (m_pFollowedPlayer != TNULL) {
+        ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
+        m_pFollowedPlayer = TNULL;
     }
     ATeleportSearch *pUnk = &m_oUnk130;
     if (pUnk->m_bSearching != 0)
@@ -689,9 +689,9 @@ void APlayerBehaviour::ResetComponent()
 void APlayerBehaviour::SetUnk10(TINT a_iUnk)
 {
     m_iEnabled = a_iUnk;
-    if (a_iUnk == 0 && m_pUnk128 != TNULL) {
-        ((APlayerEntity *)m_pUnk128)->RemoveFollower((ANTWorldEntity *)m_pOwner);
-        m_pUnk128 = (void *)a_iUnk;
+    if (a_iUnk == 0 && m_pFollowedPlayer != TNULL) {
+        ((APlayerEntity *)m_pFollowedPlayer)->RemoveFollower((ANTWorldEntity *)m_pOwner);
+        m_pFollowedPlayer = (void *)a_iUnk;
     }
 }
 

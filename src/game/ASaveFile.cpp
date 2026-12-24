@@ -21,9 +21,9 @@ ASaveFile::ASaveFile(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, 
     m_uiAllocSize = uiAllocSize;
     m_pData = (TUINT8 *)TMemalign(a_uiSize, uiAllocSize);
     TUtil::MemSet(m_pData, 0, m_uiAllocSize);
-    m_pUnkC = (ASaveFileData *)(m_pData + a_uiDataOffset);
-    TUtil::MemCopy(m_pUnkC, "NT", 2);
-    m_pUnkC->m_uiUnk4 = 0xD0;
+    m_pSaveData = (ASaveFileData *)(m_pData + a_uiDataOffset);
+    TUtil::MemCopy(m_pSaveData, "NT", 2);
+    m_pSaveData->m_uiUnk4 = 0xD0;
     InitData();
 }
 
@@ -39,34 +39,34 @@ void ASaveFileData::Init()
 
 void ASaveFile::InitData()
 {
-    ((ASaveFileData *)m_pUnkC)->Init();
+    ((ASaveFileData *)m_pSaveData)->Init();
 }
 
 void ASaveFile::InitHeader()
 {
-    TUtil::MemSet(m_pUnkC, 0, 0xC);
-    TUtil::MemCopy(m_pUnkC, "NT", 2);
-    m_pUnkC->m_uiUnk4 = 0xD0;
-    m_pUnkC->m_uiUnk8 = 0;
+    TUtil::MemSet(m_pSaveData, 0, 0xC);
+    TUtil::MemCopy(m_pSaveData, "NT", 2);
+    m_pSaveData->m_uiUnk4 = 0xD0;
+    m_pSaveData->m_uiChecksum = 0;
 }
 
 void ASaveFile::UpdateChecksum()
 {
-    m_pUnkC->m_uiUnk8 = CalculateChecksum();
+    m_pSaveData->m_uiChecksum = CalculateChecksum();
 }
 
 TBOOL ASaveFile::IsValid()
 {
-    if (TStringManager::String8CompareNoCase((TCHAR *)m_pUnkC, "NT", 2) != 0) {
+    if (TStringManager::String8CompareNoCase((TCHAR *)m_pSaveData, "NT", 2) != 0) {
         return TFALSE;
     }
-    if (m_pUnkC->m_uiUnk4 != 0xD0) {
+    if (m_pSaveData->m_uiUnk4 != 0xD0) {
         return TFALSE;
     }
-    if (m_pUnkC->m_uiUnk8 != CalculateChecksum()) {
+    if (m_pSaveData->m_uiChecksum != CalculateChecksum()) {
         return TFALSE;
     }
-    if (!m_pUnkC->m_oSettings.IsValid()) {
+    if (!m_pSaveData->m_oSettings.IsValid()) {
         return TFALSE;
     }
     return TTRUE;
@@ -74,10 +74,10 @@ TBOOL ASaveFile::IsValid()
 
 TUINT32 ASaveFile::CalculateChecksum()
 {
-    TUINT32 uiOld = m_pUnkC->m_uiUnk8;
-    m_pUnkC->m_uiUnk8 = 0;
+    TUINT32 uiOld = m_pSaveData->m_uiChecksum;
+    m_pSaveData->m_uiChecksum = 0;
     TUINT32 uiCrc = TUtil::CRC32(m_pData, m_uiSize);
-    m_pUnkC->m_uiUnk8 = uiOld;
+    m_pSaveData->m_uiChecksum = uiOld;
     return uiCrc;
 }
 

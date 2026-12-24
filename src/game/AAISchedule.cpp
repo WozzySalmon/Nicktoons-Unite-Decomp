@@ -122,7 +122,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         if (((ANTWorldEntity *)m_pOwner)->GetState() == 0xC)
             bDone = TFALSE;
-        if (m_pManager->m_fUnkC > 5.0f)
+        if (m_pManager->m_fTaskTime > 5.0f)
             bDone = TTRUE;
         if (bDone) {
             OnTaskFinished(m_pManager->GetCurrentTask(), TFALSE);
@@ -190,7 +190,7 @@ void AAISchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 
 TBOOL AAISchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0: {
         AAINavigator *pNavigator = m_pNavigator;

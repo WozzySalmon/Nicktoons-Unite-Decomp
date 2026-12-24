@@ -25,8 +25,8 @@ GCSaveLoadState::GCSaveLoadState()
 
 GCSaveLoadState::~GCSaveLoadState()
 {
-    if (m_pSKU->m_pUnkA8)
-        m_pSKU->m_pUnkA8->RemoveFromParent();
+    if (m_pSKU->m_pButtonHint)
+        m_pSKU->m_pButtonHint->RemoveFromParent();
     if (m_pMenu)
         delete m_pMenu;
 }
@@ -83,7 +83,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     }
     m_pMenu->LayOut(a_iSelected == m_iCommand1 ? 1 : 2, 0.0f, 0.0f, -1.0f, 50.0f);
     PlaceMessageBox();
-    m_pSKU->m_pUnkA8->m_uiFlags |= 1;
+    m_pSKU->m_pButtonHint->m_uiFlags |= 1;
 }
 
 void GCSaveLoadState::Ask2(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
@@ -146,7 +146,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     m_pMenu->LayOut(a_iSelected == m_iCommand1 ? 1 : (a_iSelected == m_iCommand2 ? 2 : 3), 0.0f, 0.0f,
                          -1.0f, 50.0f);
     PlaceMessageBox();
-    m_pSKU->m_pUnkA8->m_uiFlags |= 1;
+    m_pSKU->m_pButtonHint->m_uiFlags |= 1;
 }
 
 void GCSaveLoadState::Ask3(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
@@ -222,7 +222,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
                              : (a_iSelected == m_iCommand2 ? 2 : (a_iSelected == m_iCommand3 ? 3 : 4)),
                          0.0f, 0.0f, -1.0f, 50.0f);
     PlaceMessageBox();
-    m_pSKU->m_pUnkA8->m_uiFlags |= 1;
+    m_pSKU->m_pButtonHint->m_uiFlags |= 1;
 }
 
 void GCSaveLoadState::Ask4(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
@@ -236,25 +236,25 @@ void GCSaveLoadState::Ask4(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TIN
 void GCSaveLoadState::Choice1Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 1;
-    (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
+    (*a_ppState)->m_pSKU->m_pButtonHint->m_uiFlags &= ~1;
 }
 
 void GCSaveLoadState::Choice2Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 2;
-    (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
+    (*a_ppState)->m_pSKU->m_pButtonHint->m_uiFlags &= ~1;
 }
 
 void GCSaveLoadState::Choice3Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 3;
-    (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
+    (*a_ppState)->m_pSKU->m_pButtonHint->m_uiFlags &= ~1;
 }
 
 void GCSaveLoadState::Choice4Callback(GCSaveLoadState **a_ppState)
 {
     (*a_ppState)->m_iChoice = 4;
-    (*a_ppState)->m_pSKU->m_pUnkA8->m_uiFlags &= ~1;
+    (*a_ppState)->m_pSKU->m_pButtonHint->m_uiFlags &= ~1;
 }
 
 GCSaveLoadState *GCSaveLoadState::RunStep(TFLOAT a_fDeltaTime)
@@ -278,8 +278,8 @@ TBOOL GCSaveLoadState::IsResetPressed()
 
 void GCSaveLoadState::DeleteMenu()
 {
-    if (m_pSKU->m_pUnkA8)
-        m_pSKU->m_pUnkA8->RemoveFromParent();
+    if (m_pSKU->m_pButtonHint)
+        m_pSKU->m_pButtonHint->RemoveFromParent();
     if (m_pMenu) {
         delete m_pMenu;
         m_pMenu = TNULL;
@@ -288,12 +288,12 @@ void GCSaveLoadState::DeleteMenu()
 
 void GCSaveLoadState::PlaceMessageBox()
 {
-    if (m_pSKU && m_pSKU->m_pUnkA8) {
-        m_pSKU->m_pUnkA8->m_oTransform.SetIdentity();
-        m_pSKU->m_pUnkA8->RemoveFromParent();
-        m_pSKU->m_pUnkA8->SetAttachment(7, 1);
-        m_pMenu->m_pHighlightBar->AddChildTail(m_pSKU->m_pUnkA8);
-        T2GUITransform &rTransform = m_pSKU->m_pUnkA8->m_oTransform;
+    if (m_pSKU && m_pSKU->m_pButtonHint) {
+        m_pSKU->m_pButtonHint->m_oTransform.SetIdentity();
+        m_pSKU->m_pButtonHint->RemoveFromParent();
+        m_pSKU->m_pButtonHint->SetAttachment(7, 1);
+        m_pMenu->m_pHighlightBar->AddChildTail(m_pSKU->m_pButtonHint);
+        T2GUITransform &rTransform = m_pSKU->m_pButtonHint->m_oTransform;
         rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y + 13.0f);
     }
 }

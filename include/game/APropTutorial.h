@@ -46,7 +46,7 @@ public:
     TUINT8 m_aUnk170[4];            // 0x170..0x173
     TINT m_iText;                 // 0x174: the "Locale" text index
     TUINT8 m_aUnk178[8];            // 0x178..0x17F
-    AGroundParticle m_oUnk180;         // 0x180
+    AGroundParticle m_oGroundParticle;         // 0x180
     AOscillatingValue m_oUnk1F0;         // 0x1F0
     TUINT8 m_aUnk208[0x8];          // 0x208..0x20F
     TVector4 m_vUnk210;             // 0x210

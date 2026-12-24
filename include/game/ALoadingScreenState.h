@@ -140,7 +140,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    ALevelWorld *m_pUnk58;         // 0x58
+    ALevelWorld *m_pLevelWorld;         // 0x58
     TUnk5C m_oUnk5C;           // 0x5C
     TINT m_iUnkAC;                      // 0xAC
     TClass *m_pClassB0;                 // 0xB0

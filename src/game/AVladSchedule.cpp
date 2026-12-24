@@ -145,7 +145,7 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0x7A: {
         AAIScheduleManager *pManager = m_pManager;
-        TFLOAT fTime = pManager->m_fUnkC;
+        TFLOAT fTime = pManager->m_fTaskTime;
         TFLOAT fDelta = pManager->m_ppTasks != TNULL
             ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
         if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->GetAttackDelay())

@@ -48,8 +48,8 @@ public:
     AInGameOptionsScreen *m_pSelf;    // 0x120
     AGUIMenuSlider *m_pSoundVolume;  // 0x124: the "InGame" sounds' volume
     AGUIMenuSlider *m_pMusicVolume;  // 0x128: the music's volume
-    AGUIMenuToggle *m_pUnk12C;  // 0x12C
-    AGUIMenuToggle *m_pUnk130;  // 0x130
+    AGUIMenuToggle *m_pSpeakerToggle;  // 0x12C
+    AGUIMenuToggle *m_pVibrationToggle;  // 0x130
     TFLOAT m_fUnk134;         // 0x134
     TFLOAT m_fUnk138;         // 0x138
     TFLOAT m_fUnk13C;         // 0x13C
@@ -89,9 +89,9 @@ public:
     static void OnEntry1(AInGameOptionsEntry *a_pEntry);
 
     AInGamePlayerScreen *m_pSelf;       // 0x120
-    TINT m_iUnk124;              // 0x124
+    TINT m_iPlayerState;              // 0x124
     AGUIFadingText *m_pMessage;     // 0x128: the message
-    TFLOAT m_fUnk12C;            // 0x12C
+    TFLOAT m_fStateTime;            // 0x12C
     TINT m_iUnk130;              // 0x130
     TWCHAR m_wszPlayerName[0x40];    // 0x134: the player's name line
     TINT m_iUnk1B4;              // 0x1B4
@@ -120,7 +120,7 @@ public:
     static TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;
 
     AInGamePauseScreen *m_pSelf;       // 0x120
-    T2GUIElement *m_pUnk124;   // 0x124
+    T2GUIElement *m_pPlayerIcons;   // 0x124
 };
 
 #endif

@@ -79,7 +79,7 @@ AShield::~AShield()
         AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
     }
     {
-        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
+        TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oAnimations.m_pNamedAnimationSet);
         oSet->RemoveAnimation(m_pAnimation);
     }
     if (m_pAnimation)
@@ -91,7 +91,7 @@ AShield::~AShield()
 
 void AShield::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet().Get();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet().Get();
     m_pAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;

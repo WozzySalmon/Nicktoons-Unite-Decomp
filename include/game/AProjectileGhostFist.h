@@ -36,17 +36,17 @@ public:
     void SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2);
     void Unk7F184CE4(TFLOAT a_fValue);
 
-    TFLOAT m_fUnk40;              // 0x40: -1.0 at construction, 1.0 at SetUp
+    TFLOAT m_fTime;              // 0x40: -1.0 at construction, 1.0 at SetUp
     void *m_pVictim;               // 0x44: the entity being hit
     TINT m_iUnk48;                // 0x48
     TINT m_iKind;                // 0x4C: the flag selecting the speed and effect name
     TFLOAT m_fUnk50;              // 0x50
     TUINT8 m_aUnk54[0xC];         // 0x54
     TMatrix44 m_mtx60;            // 0x60
-    TFLOAT m_fUnkA0;              // 0xA0
+    TFLOAT m_fSpiralAngle;              // 0xA0
     TUINT8 m_aUnkA4[0xC];         // 0xA4
-    TVector4 m_vUnkB0;            // 0xB0
-    TVector4 m_vUnkC0;            // 0xC0
+    TVector4 m_vSpiralOffset;            // 0xB0
+    TVector4 m_vVictimPosition;            // 0xC0
     ARibbonParticlesEffectView *m_pRibbonEffect; // 0xD0: the ribbon effect
     AParticleEmitter *m_pEffect;    // 0xD4: the particle effect
     TINT m_iUnkD8;                // 0xD8

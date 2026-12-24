@@ -27,7 +27,7 @@ TBOOL Unk7F2913C4(TVector4 *a_p1, TVector4 *a_p2, TVector4 *a_p3, TVector4 *a_p4
 TDEFINE_CLASS(APropTravelator, APropTrigger, 0x10000, 16);
 
 APropTravelator::APropTravelator()
-    : m_vecUnk100(TVector4::VEC_ZERO), m_fSpeed(0.0f), m_vVelocity(TVector4::VEC_ZERO),
+    : m_vDirection(TVector4::VEC_ZERO), m_fSpeed(0.0f), m_vVelocity(TVector4::VEC_ZERO),
       m_iTriggerBy(0), m_iCanTrigger(0), m_oEntries(&lbl_80197624, 8, 8),
       m_oClasses(&lbl_80197624, 8, 8)
 {
@@ -57,11 +57,11 @@ void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
         }
         oPoints.Size();
         TVector4 oDirection = oPoints.Data()[1] - oPoints.Data()[0];
-        m_vecUnk100 = oDirection;
+        m_vDirection = oDirection;
     }
     a_pProperties->GetFloat(m_fSpeed, "Speed");
-    m_vecUnk100.Normalise();
-    m_vVelocity = m_vecUnk100 * m_fSpeed;
+    m_vDirection.Normalise();
+    m_vVelocity = m_vDirection * m_fSpeed;
 
     TPString8 oTriggerBy;
     a_pProperties->GetString(oTriggerBy, "TriggerBy");
@@ -227,7 +227,7 @@ TBOOL APropTravelator::IsTouching(ANTWorldEntity *a_pEntity)
 
 TBOOL APropTravelator::IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &a_rVec)
 {
-    TVector4 oStart = m_vecUnk100;
+    TVector4 oStart = m_vDirection;
     TVector4 oOut1;
     TFLOAT fMagnitude = (a_rVec - a_pEntity->GetTranslation()).Magnitude();
     TINT iOut2;

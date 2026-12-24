@@ -24,14 +24,14 @@ AEnemyTrigger::AEnemyTrigger()
     , m_oWaves(&lbl_80197624, 0xA, 0xA)
     , m_bTriggerOnce(1)
     , m_strStopper()
-    , m_iUnk100(0)
+    , m_iTriggerState(0)
     , m_iEnemyWavesCount(1)
     , m_iUnk108(0)
     , m_iUnk10C(0)
     , m_iUnk110(0)
-    , m_fUnk114(0.01f)
+    , m_fSpawnTime(0.01f)
     , m_iUnk118(1)
-    , m_iUnk11C(0)
+    , m_iCurrentWave(0)
 {
     AEnemyTriggerPair *pPair = m_aPairs.GetArray();
     for (TINT i = 0; i < 20; i++) {
@@ -53,7 +53,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
     if (ASSeqController::ms_pSingleton->IsPlaying() != 0)
         return;
 
-    TINT iState = m_iUnk100;
+    TINT iState = m_iTriggerState;
     if (iState == 1) {
         if (m_iUnk10C == 0)
             UpdateSpawning(a_fDeltaTime);
@@ -79,12 +79,12 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
             }
         }
         if (bAllDead == 1) {
-            m_iUnk100 = 0;
+            m_iTriggerState = 0;
             m_iUnk108++;
             if (m_iUnk108 < m_iEnemyWavesCount) {
-                m_iUnk100 = 1;
+                m_iTriggerState = 1;
             } else if (m_bTriggerOnce == 1) {
-                m_iUnk100 = 3;
+                m_iTriggerState = 3;
                 ATriggerUtil::TriggerAllTargets(this);
             }
         }
@@ -94,25 +94,25 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
 
 void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fTime = m_fUnk114 - a_fDeltaTime;
-    m_fUnk114 = fTime;
+    TFLOAT fTime = m_fSpawnTime - a_fDeltaTime;
+    m_fSpawnTime = fTime;
     if (fTime <= 0.0f) {
         TINT iCount = m_iUnk118;
         TFLOAT fDenom = (TFLOAT)(double)iCount;
-        m_fUnk114 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
+        m_fSpawnTime = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
         m_iUnk118 = iCount + 1;
-        AEnemyTriggerEntry *pWave = &m_oWaves[m_iUnk11C];
+        AEnemyTriggerEntry *pWave = &m_oWaves[m_iCurrentWave];
         TINT iState = pWave->m_iState;
         if (iState == 0 || iState == 4 || iState == 3 ||
             (iState == 2 && (m_bTriggerOnce == 0 || m_iUnk108 < m_iEnemyWavesCount))) {
-            SpawnEnemy(&m_aPairs[m_iUnk11C], pWave);
+            SpawnEnemy(&m_aPairs[m_iCurrentWave], pWave);
         }
-        m_iUnk11C++;
-        if (m_iUnk11C >= m_iUnk110) {
-            m_iUnk100 = 2;
-            m_fUnk114 = 0.01f;
+        m_iCurrentWave++;
+        if (m_iCurrentWave >= m_iUnk110) {
+            m_iTriggerState = 2;
+            m_fSpawnTime = 0.01f;
             m_iUnk118 = 1;
-            m_iUnk11C = 0;
+            m_iCurrentWave = 0;
         }
     }
 }
@@ -135,9 +135,9 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     // stays only with a third case node above 2 whose body differs from
     // the 1-2 range's when the switch is expanded (here the return), so the
     // jump optimiser can't fold it into one == 0 test.
-    switch (m_iUnk100) {
+    switch (m_iTriggerState) {
     case 0:
-        m_iUnk100 = 1;
+        m_iTriggerState = 1;
         break;
     case 1:
     case 2:

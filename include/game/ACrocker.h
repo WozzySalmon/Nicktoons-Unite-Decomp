@@ -110,7 +110,7 @@ public:
     TRef<AModelInstance> m_oWand560;       // 0x55C: wand model
     TRef<AModelInstance> m_oWand55C;       // 0x560: wand model
     TRef<AModelInstance> m_oRecharge564;   // 0x564: recharge effect model
-    TFLOAT m_fUnk568;                      // 0x568
+    TFLOAT m_fRechargeTime;                      // 0x568
     TINT m_iPelvisBone;                        // 0x56C: pelvis bone
     ALinearPair m_oUnk570;                // 0x570
     TINT m_iRightFootBone;                        // 0x584: right-foot bone
@@ -119,7 +119,7 @@ public:
     AParticleSystemGeneric *m_pShieldEffectB;            // 0x590: shield effect
     TUINT8 m_aUnk594[0xC];                // 0x594..0x5AF
     TVector4 m_vUnk5A0;                    // 0x5A0
-    TUnk7F1E2298 m_oUnk5B0;                // 0x5B0
+    TUnk7F1E2298 m_oWanderOffset;                // 0x5B0
     TUINT8 m_aUnk5F4[0xC];                 // 0x5F4..0x5FF
     TVector4 m_vUnk600;                    // 0x600
     TVector4 m_vAimPoint;                    // 0x610: aim point
@@ -130,12 +130,12 @@ public:
     TFLOAT m_fUnk63C;                      // 0x63C
     TVector4 m_vStrafePoint;                    // 0x640: strafe point
     TVector4 m_vStrafeDirection;                    // 0x650: strafe direction
-    TFLOAT m_fUnk660;                      // 0x660
+    TFLOAT m_fStrafeDistance;                      // 0x660
     TINT m_iUnk664;                        // 0x664
     TBOOL m_bUnk668;                       // 0x668
     TFLOAT m_fUnk66C;                      // 0x66C
-    TFLOAT m_fUnk670;                      // 0x670
-    AHoverOffset *m_pUnk674;               // 0x674
+    TFLOAT m_fStrafeSpeed;                      // 0x670
+    AHoverOffset *m_pHover;               // 0x674
     ACrockerWaypoints *m_pWaypoints;               // 0x678: waypoint records
     AWaypointSearch *m_pWaypointSearch;               // 0x67C: the waypoint chooser
     TINT m_iSoundCue;                        // 0x680: sound

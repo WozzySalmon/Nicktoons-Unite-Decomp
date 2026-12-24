@@ -68,7 +68,7 @@ AGUIFramedText::AGUIFramedText()
 {
     m_fUnkD0 = 0.0f;
     m_fUnkE0 = 0.5f;
-    m_fUnkE4 = 0.75f;
+    m_fSelectedScale = 0.75f;
     m_iSelected = 0;
     m_pwszCopy = TNULL;
     m_iFixedColour = 0;
@@ -92,7 +92,7 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
                            TFLOAT a_fScale, TFLOAT a_fScaleSelected)
 {
     m_fUnkE0 = a_fScale;
-    m_fUnkE4 = a_fScaleSelected;
+    m_fSelectedScale = a_fScaleSelected;
     m_fUnkD0 = a_fMargin;
     m_fUnkDC = a_fWidth;
     m_pFont = a_pFont;
@@ -129,11 +129,11 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
 void AGUIFramedText::Highlight()
 {
     T2GUITextBox *pText = &m_oText;
-    pText->m_fTextScale = m_fUnkE4;
+    pText->m_fTextScale = m_fSelectedScale;
     pText->m_iHeightDirty = 1;
     if (m_iFixedColour == 0)
         pText->m_iUnk3C = -1;
-    pText->m_fUnk34 = m_fUnkDC * m_fUnkE4;
+    pText->m_fUnk34 = m_fUnkDC * m_fSelectedScale;
     pText->m_iHeightDirty = 1;
     m_pFrame->RemoveFromParent();
     AGUIAnimatedPicture *pFrame = m_pFrame;
@@ -212,7 +212,7 @@ TFLOAT AGUIFramedText::Unk18()
 void AGUIFramedText::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     m_oText.T2GUITextBox::GetDimensions(a_rfWidth, a_rfHeight);
-    a_rfWidth *= m_fUnkE4;
+    a_rfWidth *= m_fSelectedScale;
     TFLOAT fFrameWidth, fFrameHeight;
     m_pFrame->GetDimensions(fFrameWidth, fFrameHeight);
     TFLOAT fKnobWidth, fKnobHeight;

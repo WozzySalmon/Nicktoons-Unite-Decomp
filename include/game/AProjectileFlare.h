@@ -34,19 +34,19 @@ public:
     void SpawnExplosion();
     void IgniteNearby(TFLOAT a_fUnk);
 
-    TUnk7F0649ListData *m_pUnk40;    // 0x40
+    TUnk7F0649ListData *m_pShooter;    // 0x40
     AParticle *m_pFlame;             // 0x44: the flame's particle
     AParticleSystemGeneric *m_pFlameEffect;          // 0x48: the flame effect
-    AParticleSystemGeneric *m_pUnk4C;        // 0x4C: a flame particle
-    AParticleSystemGeneric *m_pUnk50;        // 0x50
-    TFLOAT m_fUnk54;                  // 0x54
+    AParticleSystemGeneric *m_pEffect1;        // 0x4C: a flame particle
+    AParticleSystemGeneric *m_pEffect2;        // 0x50
+    TFLOAT m_fSpiralAngle;                  // 0x54
     TUINT8 m_aUnk58[8];               // 0x58..0x5F
-    TVector4 m_vUnk60;                // 0x60
-    ADoubleRingEffect m_oUnk70;            // 0x70
-    TINT m_iUnk7C;                    // 0x7C
+    TVector4 m_vFlamePosition;                // 0x60
+    ADoubleRingEffect m_oRings;            // 0x70
+    TINT m_iFlareState;                    // 0x7C
     TFLOAT m_fUnk80;                  // 0x80
     TINT m_iUnk84;                    // 0x84
-    AProjectileShadow m_oUnk88;            // 0x88
+    AProjectileShadow m_oShadow;            // 0x88
     TUINT8 m_aUnk98[8];               // 0x98..0x9F
     TVector4 m_vUnkA0;                // 0xA0
     TINT m_iUnkB0;                    // 0xB0

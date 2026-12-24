@@ -42,13 +42,13 @@ AExplosionEffect::AExplosionEffect()
 {
     m_fTime = 0.0f;
     m_fUnkA8 = 10.0f;
-    m_fUnkAC = 1.0f;
+    m_fScale = 1.0f;
     m_pShadowParticle = TNULL;
     m_pFollowed = TNULL;
     m_aModels[0] = TNULL;
     m_aModels[1] = TNULL;
     m_aModels[2] = TNULL;
-    m_oUnk30.SetAlpha(1.0f);
+    m_oShadow.SetAlpha(1.0f);
 }
 
 AExplosionEffect::~AExplosionEffect()
@@ -112,15 +112,15 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_pShadowParticle = lbl_80195DB0->EmitOne();
         if (m_pShadowParticle) {
             m_pShadowParticle->m_fUnk5C = a_fUnk * 0.5f;
-            m_oUnk30.SetParticle(m_pShadowParticle);
+            m_oShadow.SetParticle(m_pShadowParticle);
         }
     }
-    m_oUnk30.Init(25.0f, 0.0f, a_rColour);
-    m_fUnkAC = a_fUnk;
+    m_oShadow.Init(25.0f, 0.0f, a_rColour);
+    m_fScale = a_fUnk;
     m_vec00 = a_rPosition;
     m_fTime = 0.0f;
     m_fUnkA8 = a_fUnk * 10.0f;
-    m_oUnk30.SetAlpha(1.0f);
+    m_oShadow.SetAlpha(1.0f);
     m_pFollowed = TNULL;
     ThrowDebris();
 }
@@ -147,7 +147,7 @@ void AExplosionEffect::Update(TFLOAT a_fDeltaTime)
     if (m_fTime - a_fDeltaTime < 0.66f && m_fTime >= 0.66f && m_pName20)
         AParticleManager::ms_pSingleton->StartEffect(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
 
-    AGroundParticle *pShadow = &m_oUnk30;
+    AGroundParticle *pShadow = &m_oShadow;
     TBOOL bActive = TTRUE;
     if (pShadow->m_pParticle == TNULL)
         bActive = TFALSE;
@@ -185,14 +185,14 @@ void AExplosionEffect::Stop()
             AModelManager::ms_pSingleton->DestroyInstance(pModel);
         }
     }
-    AGroundParticle *pShadow = &m_oUnk30;
+    AGroundParticle *pShadow = &m_oShadow;
     TBOOL bActive = TTRUE;
     if (pShadow->m_pParticle == TNULL)
         bActive = TFALSE;
     if (bActive)
         pShadow->ReleaseParticle();
     if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
-        lbl_80195DB0->m_pUnkC->m_pSystem->Kill();
+        lbl_80195DB0->m_pData->m_pSystem->Kill();
         lbl_80195DB0 = TNULL;
     }
     m_pShadowParticle = TNULL;
@@ -232,7 +232,7 @@ void AExplosionEffect::UpdateFlash()
             return;
         }
 
-        vScale *= m_fUnkAC;
+        vScale *= m_fScale;
     }
     m_aModels[0]->SetOpacity(fAlpha);
     m_aModels[0]->m_vScale = vScale;
@@ -265,7 +265,7 @@ void AExplosionEffect::UpdateFireball()
         } else {
             fAlpha = 1.0f - (m_fTime - 0.33f) * (1.0f / (0.825f - 0.33f));
         }
-        vScale *= m_fUnkAC;
+        vScale *= m_fScale;
     }
     m_aModels[1]->SetOpacity(fAlpha);
     m_aModels[1]->m_vScale = vScale;
@@ -296,7 +296,7 @@ void AExplosionEffect::UpdateRing()
         } else {
             fAlpha = (m_fTime - 0.495f) * (0.0f - 0.8f) + 0.8f;
         }
-        vScale *= m_fUnkAC;
+        vScale *= m_fScale;
     }
     m_aModels[2]->SetOpacity(fAlpha);
     m_aModels[2]->m_vScale = vScale;
@@ -304,7 +304,7 @@ void AExplosionEffect::UpdateRing()
 
 void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
 {
-    TFLOAT f = m_oUnk30.m_vColour.w;
+    TFLOAT f = m_oShadow.m_vColour.w;
     if (f == 0.0f)
         return;
     if (m_pShadowParticle != TNULL) {
@@ -313,13 +313,13 @@ void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
         if (f2 < 0.0f)
             f2 = 0.0f;
         m_pShadowParticle->m_fUnk5C = f2;
-        TFLOAT fSpeed = m_fUnkAC * -10.0f;
+        TFLOAT fSpeed = m_fScale * -10.0f;
     m_fUnkA8 += a_fDeltaTime * fSpeed;
     }
     f = f - a_fDeltaTime;
     if (f < 0.0f)
         f = 0.0f;
-    m_oUnk30.SetAlpha( f);
+    m_oShadow.SetAlpha( f);
 }
 
 // The debris's thrower set through an inline (its parameter keeps the 0 in

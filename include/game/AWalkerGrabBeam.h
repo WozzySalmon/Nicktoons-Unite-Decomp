@@ -32,16 +32,16 @@ public:
     void StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime);
     void UpdateBillboards();
     // TTRUE while the beam is on (AWalker's slot 11 tests it).
-    TBOOL IsActive() const { return m_iUnk7C != 0; }
+    TBOOL IsActive() const { return m_iPhase != 0; }
 
     TRef<AModelInstance> m_aoModels[2];  // 0x0
     ALinearPair m_aoValues[2];          // 0x8
     ANTWorldEntity *m_pOwner;            // 0x30
     TUINT8 m_aUnk34[0xC];                // 0x34..0x3F
-    TVector4 m_vUnk40;                   // 0x40
+    TVector4 m_vEnd;                   // 0x40
     APulsingTwinEffect m_oEffect;              // 0x50
-    TINT m_iUnk7C;                       // 0x7C
-    TFLOAT m_fUnk80;                     // 0x80
+    TINT m_iPhase;                       // 0x7C
+    TFLOAT m_fPhaseTime;                     // 0x80
     TINT m_iUnk84;                       // 0x84
     TFLOAT m_fUnk88;                     // 0x88
     TRef<AModelInstance> m_oEnd;         // 0x8C

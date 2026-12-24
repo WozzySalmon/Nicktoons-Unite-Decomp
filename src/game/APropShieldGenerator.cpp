@@ -28,12 +28,12 @@ APropShieldGenerator::APropShieldGenerator()
     : AWorldPropAnimated(),
       m_iShieldState(0),
       m_iBoss(0),
-      m_oUnk190(0.0f, 0.0f),
-      m_oUnk1A4(0.0f, 0.0f)
+      m_oFxScroll(0.0f, 0.0f),
+      m_oAddScroll(0.0f, 0.0f)
 {
-    m_fUnk1C0 = 0.0f;
+    m_fShieldTime = 0.0f;
     m_fUnk1C4 = 0.0f;
-    m_pUnk1C8 = TNULL;
+    m_pShield = TNULL;
     m_iUnk1CC = 0;
     m_iUnk1D0 = 0;
     m_pUnk1D4 = TNULL;
@@ -44,27 +44,27 @@ APropShieldGenerator::APropShieldGenerator()
 
 APropShieldGenerator::~APropShieldGenerator()
 {
-    if (m_pUnk178) {
-        AModelInstance *pModel = m_pUnk178.Get();
-        m_pUnk178 = TNULL;
+    if (m_pFxModel) {
+        AModelInstance *pModel = m_pFxModel.Get();
+        m_pFxModel = TNULL;
         AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
-    if (m_pUnk17C) {
-        AModelInstance *pModel = m_pUnk17C.Get();
-        m_pUnk17C = TNULL;
+    if (m_pAddModel) {
+        AModelInstance *pModel = m_pAddModel.Get();
+        m_pAddModel = TNULL;
         AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
-    if (m_pUnk180) {
-        AModelInstance *pModel = m_pUnk180.Get();
-        m_pUnk180 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel = m_pGlowModel.Get();
+        m_pGlowModel = TNULL;
         AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
-    if (m_pUnk184) {
-        AModelInstance *pModel = m_pUnk184.Get();
-        m_pUnk184 = TNULL;
+    if (m_pPulseModel) {
+        AModelInstance *pModel = m_pPulseModel.Get();
+        m_pPulseModel = TNULL;
         AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
@@ -76,7 +76,7 @@ APropShieldGenerator::~APropShieldGenerator()
         }
     }
 
-    delete m_pUnk1C8;
+    delete m_pShield;
 }
 
 void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
@@ -118,33 +118,33 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     SetVisible(1);
 
-    if (!m_pUnk178) {
-        m_pUnk178 = AModelManager::ms_pUnk801958A0->CreateInstance(strFx);
-        m_pUnk178->SetBlendModeAlpha();
-        m_pUnk178->SetVisible(1);
-        m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk178->SetUVWrap(0, 0);
+    if (!m_pFxModel) {
+        m_pFxModel = AModelManager::ms_pUnk801958A0->CreateInstance(strFx);
+        m_pFxModel->SetBlendModeAlpha();
+        m_pFxModel->SetVisible(1);
+        m_pFxModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pFxModel->SetUVWrap(0, 0);
     }
-    if (!m_pUnk17C) {
-        m_pUnk17C = AModelManager::ms_pUnk801958A0->CreateInstance(strAdd);
-        m_pUnk17C->SetBlendModeAlpha();
-        m_pUnk17C->SetVisible(1);
-        m_pUnk17C->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk17C->SetUVWrap(0, 0);
+    if (!m_pAddModel) {
+        m_pAddModel = AModelManager::ms_pUnk801958A0->CreateInstance(strAdd);
+        m_pAddModel->SetBlendModeAlpha();
+        m_pAddModel->SetVisible(1);
+        m_pAddModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pAddModel->SetUVWrap(0, 0);
     }
-    if (!m_pUnk180) {
-        m_pUnk180 = AModelManager::ms_pUnk801958A0->CreateInstance(strGlow);
-        m_pUnk180->SetBlendModeAlpha();
-        m_pUnk180->SetVisible(1);
-        m_pUnk180->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk180->m_iFlags |= 0x10;
-        m_pUnk180->SetBillboardUp(TVector4::VEC_NEGY);
+    if (!m_pGlowModel) {
+        m_pGlowModel = AModelManager::ms_pUnk801958A0->CreateInstance(strGlow);
+        m_pGlowModel->SetBlendModeAlpha();
+        m_pGlowModel->SetVisible(1);
+        m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
+        m_pGlowModel->m_iFlags |= 0x10;
+        m_pGlowModel->SetBillboardUp(TVector4::VEC_NEGY);
     }
-    if (!m_pUnk184) {
-        m_pUnk184 = AModelManager::ms_pUnk801958A0->CreateInstance(strPulse);
-        m_pUnk184->SetBlendModeAlpha();
-        m_pUnk184->SetVisible(1);
-        m_pUnk184->SetMatrix(TMatrix44::IDENTITY);
+    if (!m_pPulseModel) {
+        m_pPulseModel = AModelManager::ms_pUnk801958A0->CreateInstance(strPulse);
+        m_pPulseModel->SetBlendModeAlpha();
+        m_pPulseModel->SetVisible(1);
+        m_pPulseModel->SetMatrix(TMatrix44::IDENTITY);
     }
     for (TINT i = 0; i < 2; i++) {
         if (!m_apShieldModels[i]) {
@@ -166,40 +166,40 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     switch (m_iBoss) {
     case 1:
-        m_oUnk190.Set(1.0f, 0.0f);
-        m_oUnk1A4.Set(1.5f, 0.0f);
-        if (m_pUnk17C)
-            m_pUnk17C->SetFXMaterialFlag(1);
-        m_pUnk1C8 = new AShieldCalamitousVlad((TINT)this, vShieldPosition);
+        m_oFxScroll.Set(1.0f, 0.0f);
+        m_oAddScroll.Set(1.5f, 0.0f);
+        if (m_pAddModel)
+            m_pAddModel->SetFXMaterialFlag(1);
+        m_pShield = new AShieldCalamitousVlad((TINT)this, vShieldPosition);
         break;
     case 2:
-        m_oUnk190.Set(1.0f, 0.0f);
-        m_oUnk1A4.Set(1.5f, 0.0f);
-        m_pUnk1C8 = new AShieldCalamitousPlankton(this, vShieldPosition);
+        m_oFxScroll.Set(1.0f, 0.0f);
+        m_oAddScroll.Set(1.5f, 0.0f);
+        m_pShield = new AShieldCalamitousPlankton(this, vShieldPosition);
         break;
     case 4:
-        m_oUnk190.Set(0.0f, 1.0f);
-        m_oUnk1A4.Set(0.0f, 1.5f);
-        m_pUnk1C8 = new AShieldCalamitousCrocker(this, vShieldPosition);
+        m_oFxScroll.Set(0.0f, 1.0f);
+        m_oAddScroll.Set(0.0f, 1.5f);
+        m_pShield = new AShieldCalamitousCrocker(this, vShieldPosition);
         break;
     case 3:
-        if (m_pUnk178) {
-            m_pUnk178->m_iFlags |= 0x10;
-            m_pUnk178->SetBillboardUp(TVector4::VEC_NEGY);
+        if (m_pFxModel) {
+            m_pFxModel->m_iFlags |= 0x10;
+            m_pFxModel->SetBillboardUp(TVector4::VEC_NEGY);
         }
-        if (m_pUnk17C) {
-            m_pUnk17C->m_iFlags |= 0x10;
-            m_pUnk17C->SetBillboardUp(TVector4::VEC_NEGY);
+        if (m_pAddModel) {
+            m_pAddModel->m_iFlags |= 0x10;
+            m_pAddModel->SetBillboardUp(TVector4::VEC_NEGY);
         }
-        m_oUnk190.Set(-0.5f, 0.0f);
-        m_oUnk1A4.Set(-1.0f, 0.0f);
-        m_pUnk1C8 = new AShieldCalamitous(this, vShieldPosition);
+        m_oFxScroll.Set(-0.5f, 0.0f);
+        m_oAddScroll.Set(-1.0f, 0.0f);
+        m_pShield = new AShieldCalamitous(this, vShieldPosition);
         break;
     }
 
     SetVisible(1);
-    if (m_pUnk1C8)
-        m_pUnk1C8->Raise();
+    if (m_pShield)
+        m_pShield->Raise();
 
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
@@ -214,14 +214,14 @@ void APropShieldGenerator::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
-    if (m_pUnk178)
-        m_pUnk178->SetPosition(a_rcPosition);
-    if (m_pUnk17C)
-        m_pUnk17C->SetPosition(a_rcPosition);
-    if (m_pUnk180)
-        m_pUnk180->SetPosition(a_rcPosition);
-    if (m_pUnk184)
-        m_pUnk184->SetPosition(a_rcPosition);
+    if (m_pFxModel)
+        m_pFxModel->SetPosition(a_rcPosition);
+    if (m_pAddModel)
+        m_pAddModel->SetPosition(a_rcPosition);
+    if (m_pGlowModel)
+        m_pGlowModel->SetPosition(a_rcPosition);
+    if (m_pPulseModel)
+        m_pPulseModel->SetPosition(a_rcPosition);
     if (m_apShieldModels[0])
         m_apShieldModels[0]->SetPosition(a_rcPosition);
     if (m_apShieldModels[1]) {
@@ -235,37 +235,37 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_pUnk1C8)
-        m_pUnk1C8->Tick(a_fDeltaTime);
+    if (m_pShield)
+        m_pShield->Tick(a_fDeltaTime);
 
-    m_fUnk1C0 += a_fDeltaTime;
+    m_fShieldTime += a_fDeltaTime;
     switch (m_iShieldState) {
         case 0: {
-            TFLOAT fPulse = sinf(m_fUnk1C0 * ms_fTwoPi);
-            if (m_pUnk180)
-                m_pUnk180->SetOpacity(fPulse * 0.125f + 0.875f);
-            TFLOAT fGlow = sinf(m_fUnk1C0 * 1.5f * ms_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
-            if (m_pUnk184)
-                SetModelUnk20(m_pUnk184, fGlow);
+            TFLOAT fPulse = sinf(m_fShieldTime * ms_fTwoPi);
+            if (m_pGlowModel)
+                m_pGlowModel->SetOpacity(fPulse * 0.125f + 0.875f);
+            TFLOAT fGlow = sinf(m_fShieldTime * 1.5f * ms_fTwoPi) * 0.10000000149011612f + 1.100000023841858f;
+            if (m_pPulseModel)
+                SetModelUnk20(m_pPulseModel, fGlow);
             for (TINT i = 0; i < 2; i++) {
                 AModelInstance *pPart = m_apShieldModels[i].Get();
                 if (pPart)
                     SetModelUnk20(pPart, fGlow);
             }
 
-            m_oUnk190.Update(a_fDeltaTime);
-            m_oUnk1A4.Update(a_fDeltaTime);
-            if (m_pUnk178)
-                m_pUnk178->SetFXMeshValues(m_oUnk190.GetUnk0(), 0, m_oUnk190.GetUnk4(), 0);
-            if (m_pUnk17C)
-                m_pUnk17C->SetFXMeshValues(m_oUnk1A4.GetUnk0(), 0, m_oUnk1A4.GetUnk4(), 0);
+            m_oFxScroll.Update(a_fDeltaTime);
+            m_oAddScroll.Update(a_fDeltaTime);
+            if (m_pFxModel)
+                m_pFxModel->SetFXMeshValues(m_oFxScroll.GetUnk0(), 0, m_oFxScroll.GetUnk4(), 0);
+            if (m_pAddModel)
+                m_pAddModel->SetFXMeshValues(m_oAddScroll.GetUnk0(), 0, m_oAddScroll.GetUnk4(), 0);
             break;
         }
         case 2:
-            if (ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
+            if (ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fShieldTime) {
                 SwitchOn();
                 m_iShieldState = 0;
-                m_fUnk1C0 = 0.0f;
+                m_fShieldTime = 0.0f;
             }
             break;
         case 3:
@@ -277,16 +277,16 @@ void APropShieldGenerator::PreRenderUpdate()
 {
     AWorldPropAnimated::PreRenderUpdate();
 
-    if (m_pUnk180)
-        m_pUnk180->UpdateBillboard();
+    if (m_pGlowModel)
+        m_pGlowModel->UpdateBillboard();
     if (m_iBoss == 3) {
-        if (m_pUnk178)
-            m_pUnk178->UpdateBillboard();
-        if (m_pUnk17C)
-            m_pUnk17C->UpdateBillboard();
+        if (m_pFxModel)
+            m_pFxModel->UpdateBillboard();
+        if (m_pAddModel)
+            m_pAddModel->UpdateBillboard();
     }
-    if (m_pUnk1C8)
-        m_pUnk1C8->PreRenderUpdate();
+    if (m_pShield)
+        m_pShield->PreRenderUpdate();
 }
 
 void APropShieldGenerator::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -310,7 +310,7 @@ void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         StopGeneratorEffects();
         SwitchOff();
         m_iShieldState = 2;
-        m_fUnk1C0 = 0.0f;
+        m_fShieldTime = 0.0f;
         if (m_pUnk1D4)
             m_pUnk1D4(this, m_iUnk1D8);
     }
@@ -332,17 +332,17 @@ void APropShieldGenerator::SetKind(const TString8 &a_rName)
 
 void APropShieldGenerator::SwitchOn()
 {
-    if (m_pUnk1C8 && m_pUnk1C8->IsUp() == 0)
-        m_pUnk1C8->Raise();
+    if (m_pShield && m_pShield->IsUp() == 0)
+        m_pShield->Raise();
 
-    if (m_pUnk178)
-        m_pUnk178->SetVisible(1);
-    if (m_pUnk17C)
-        m_pUnk17C->SetVisible(1);
-    if (m_pUnk180)
-        m_pUnk180->SetVisible(1);
-    if (m_pUnk184)
-        m_pUnk184->SetVisible(1);
+    if (m_pFxModel)
+        m_pFxModel->SetVisible(1);
+    if (m_pAddModel)
+        m_pAddModel->SetVisible(1);
+    if (m_pGlowModel)
+        m_pGlowModel->SetVisible(1);
+    if (m_pPulseModel)
+        m_pPulseModel->SetVisible(1);
     for (TINT i = 0; i < 2; i++) {
         if (m_apShieldModels[i])
             m_apShieldModels[i]->SetVisible(1);
@@ -362,21 +362,21 @@ void APropShieldGenerator::SwitchOn()
 
 void APropShieldGenerator::SwitchOff()
 {
-    if (m_pUnk178)
-        m_pUnk178->SetVisible(0);
-    if (m_pUnk17C)
-        m_pUnk17C->SetVisible(0);
-    if (m_pUnk180)
-        m_pUnk180->SetVisible(0);
-    if (m_pUnk184)
-        m_pUnk184->SetVisible(0);
+    if (m_pFxModel)
+        m_pFxModel->SetVisible(0);
+    if (m_pAddModel)
+        m_pAddModel->SetVisible(0);
+    if (m_pGlowModel)
+        m_pGlowModel->SetVisible(0);
+    if (m_pPulseModel)
+        m_pPulseModel->SetVisible(0);
     for (TINT i = 0; i < 2; i++) {
         if (m_apShieldModels[i])
             m_apShieldModels[i]->SetVisible(0);
     }
 
-    if (m_pUnk1C8 && m_pUnk1C8->IsUp() == 1)
-        m_pUnk1C8->Lower();
+    if (m_pShield && m_pShield->IsUp() == 1)
+        m_pShield->Lower();
 
     typedef T2SList<ATriggerUtilNode>::Iterator Iterator;
     Iterator it = m_oList.Begin();
@@ -441,7 +441,7 @@ void APropShieldGenerator::Overload()
 {
     SwitchOff();
     m_iShieldState = 3;
-    m_fUnk1C0 = 0.0f;
+    m_fShieldTime = 0.0f;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

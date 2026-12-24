@@ -86,7 +86,7 @@ ANTWorldEntity *ARewardPickups::TakePickup(TINT a_iIndex)
         iStart += lbl_8007FB74[i];
     TINT iEnd = iStart + lbl_8007FB74[a_iIndex];
     for (TINT i = iStart; i < iEnd; i++) {
-        if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iUnk130 == 1) {
+        if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iPickupState == 1) {
             m_apPickups[i]->SetInHash(TTRUE);
             ((APickup2 *)m_apPickups[i])->SetVisible(1);
             ((APickup2 *)m_apPickups[i])->Activate();
@@ -118,7 +118,7 @@ APickupUnlimitedPower::APickupUnlimitedPower()
 
 void APickupUnlimitedPower::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
+    if (m_iUnk158 == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iPickupState == 2 || m_iPickupState == 4)) {
         APickupMega::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++) {
             TMatrix44 oMatrix;
@@ -187,7 +187,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
 {
     APickupMega::SetPickupFrozen(a_iUnk);
     TBOOL bActive = TFALSE;
-    if (m_iUnk130 != 4 && m_iUnk130 != 1)
+    if (m_iPickupState != 4 && m_iPickupState != 1)
         bActive = TTRUE;
     if (bActive) {
         for (TINT i = 0; i < 3; i++)

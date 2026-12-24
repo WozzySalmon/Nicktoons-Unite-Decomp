@@ -101,7 +101,7 @@ void SetMatrix(void *a_pAnim, TFLOAT a_fTime) __asm__("SetMatrix__22ANTWorldEnti
 ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     : AEnemy(a_iUnk0 == 0 ? s_strGruntgSG.m_oString : s_strGruntwSG.m_oString),
       m_iUnk400(a_iUnk4), m_iUnk408(0), m_iUnk40C(0), m_fUnk414(0.0f), m_iUnk418(0),
-      m_fUnk41C(0.0f), m_pUnk420(TNULL), m_iUnk424(0), m_iUnk428(0)
+      m_fUnk41C(0.0f), m_pBomb(TNULL), m_iUnk424(0), m_iUnk428(0)
 {
     ANTWorldEntityAnimated::SetVisible(1);
     CreateBaseComponents();
@@ -173,7 +173,7 @@ void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
 {
     AEnemy::Tick(a_fDeltaTime);
     m_fUnk410 += a_fDeltaTime;
-    if (m_pUnk420 != 0) {
+    if (m_pBomb != 0) {
         m_fUnk41C += a_fDeltaTime;
         if (m_fUnk41C > 2.2f)
             ClearProjectile();
@@ -259,12 +259,12 @@ void ASyndicateGrunt::StartHitCooldown()
 
 void ASyndicateGrunt::ClearProjectile()
 {
-    if (m_pUnk420 != TNULL) {
+    if (m_pBomb != TNULL) {
         m_fUnk41C = 0.0f;
         // The shock is a projectile (its vtable pointer is TUnk7F16D7CC's
         // word at 0x8): Unk06 (vtable offset 0x38) ends it.
-        reinterpret_cast<AProjectile *>(m_pUnk420)->Finish();
-        m_pUnk420 = TNULL;
+        reinterpret_cast<AProjectile *>(m_pBomb)->Finish();
+        m_pBomb = TNULL;
     }
 }
 
@@ -278,7 +278,7 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
-            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fDuration);
+            SetStateTimeOut(m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fDuration);
         }
         break;
     case 0x22:
@@ -349,20 +349,20 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
         ClearProjectile();
-        m_pUnk420 = AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
-        if (m_pUnk420 != TNULL) {
+        m_pBomb = AProjectileManager::ms_pSingleton->Fire(0, vStart, vVelocity);
+        if (m_pBomb != TNULL) {
             m_fUnk41C = 0.0f;
-            m_pUnk420->m_pUnk40 = pChar;
-            m_pUnk420->SetBone(m_iBone404);
+            m_pBomb->m_pUnk40 = pChar;
+            m_pBomb->SetBone(m_iBone404);
         }
     } else if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
-        if (m_pUnk420 != TNULL) {
+        if (m_pBomb != TNULL) {
             TVector4 vVelocity;
             vVelocity = GetFacing();
             vVelocity.y = -2.0f;
             vVelocity.Multiply(3.5f);
-            ((AProjectileGruntBomb *)m_pUnk420)->Launch(vVelocity);
-            m_pUnk420 = TNULL;
+            ((AProjectileGruntBomb *)m_pBomb)->Launch(vVelocity);
+            m_pBomb = TNULL;
         }
     } else if (pFrame->m_strName == s_strGruntShockSG.m_oString) {
         TVector4 vPosition;
@@ -388,7 +388,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
     } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
+        if (pAnimated->m_pAnimD0->m_oAnimations.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);

@@ -101,8 +101,8 @@ AMiniFleabot::AMiniFleabot()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iFootBone = oModel->GetBone(TString8("c_r_foot"));
     }
-    m_oUnk300.Set(1, TFALSE);
-    m_oUnk300.Set(2, TFALSE);
+    m_oEnemyFlags.Set(1, TFALSE);
+    m_oEnemyFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
 }
 
@@ -131,7 +131,7 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk400 != 0 && m_oJump.m_iUnk3C != 0)
         UpdateJump(a_fDeltaTime);
 
-    if (m_oUnk3D4.IsSet(3) && m_iUnk400 != 0) {
+    if (m_oEnemyFlags2.IsSet(3) && m_iUnk400 != 0) {
         SetState(0x63, -1.0f);
         m_oJump.Cancel();
     }
@@ -177,7 +177,7 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
     AAIJumpTrajectory *pPlanner = &m_oJump;
     pPlanner->Update(a_fDeltaTime);
     pPlanner->GetPosition(vTarget, fLookAhead);
-    if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
+    if (pPlanner->m_fUnk30 > pPlanner->m_fDuration) {
         SetState(0x63, -1.0f);
         pPlanner->m_iUnk3C = 0;
         return;

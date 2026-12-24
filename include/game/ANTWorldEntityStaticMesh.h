@@ -33,7 +33,7 @@ public:
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
 
-    AStaticMesh m_oUnkD0; // 0xD0..0xFF
+    AStaticMesh m_oStaticMesh; // 0xD0..0xFF
 };
 
 #endif

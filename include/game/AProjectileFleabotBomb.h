@@ -36,11 +36,11 @@ public:
     AParticle *m_apParticles[2];            // 0x48, 0x4C: the particles it emits
     TINT m_iHeld;                      // 0x50: 1 while it follows the owner's bone
     TINT m_iBone;                      // 0x54: the model's bone id
-    TFLOAT m_fUnk58;                    // 0x58
-    AParticleSystemGeneric *m_pUnk5C;          // 0x5C: another particle effect
-    AProjectileShadow m_oUnk60;              // 0x60..0x6F
+    TFLOAT m_fSize;                    // 0x58
+    AParticleSystemGeneric *m_pImpactEffect;          // 0x5C: another particle effect
+    AProjectileShadow m_oShadow;              // 0x60..0x6F
 };
 
-inline TFLOAT AProjectileFleabotBomb::GetShadowHeight() { return m_fUnk58; }
+inline TFLOAT AProjectileFleabotBomb::GetShadowHeight() { return m_fSize; }
 
 #endif

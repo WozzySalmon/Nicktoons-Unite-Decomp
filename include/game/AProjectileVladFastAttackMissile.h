@@ -38,13 +38,13 @@ public:
     // .rodata, left by an inline function the original linker removed.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk40;                  // 0x40
+    TINT m_iHasHit;                  // 0x40
     TINT m_iUnk44;                  // 0x44
-    AParticle *m_pUnk48;            // 0x48
-    AParticleSystemGeneric *m_pUnk4C;         // 0x4C
+    AParticle *m_pParticle;            // 0x48
+    AParticleSystemGeneric *m_pEffect;         // 0x4C
     AProjectileShadow m_oUnk50;          // 0x50
     AOscillatingValue m_oPulse;          // 0x60 (0x18 bytes)
-    AParticleSystemGeneric *m_pUnk78;      // 0x78
+    AParticleSystemGeneric *m_pTrail;      // 0x78
     TUINT8 m_aUnk7C[4];             // 0x7C
     AMissileEffect m_oHelper80;       // 0x80
     TFLOAT m_fUnk140;               // 0x140

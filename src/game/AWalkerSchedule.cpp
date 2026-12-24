@@ -185,7 +185,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         goto check;
     case 0xF: {
         TFLOAT fTime = m_fUnk58;
-        if (fTime > 0.0f && m_pManager->m_fUnkC > fTime)
+        if (fTime > 0.0f && m_pManager->m_fTaskTime > fTime)
             goto change;
         if (fTime >= 0.0f)
             return;

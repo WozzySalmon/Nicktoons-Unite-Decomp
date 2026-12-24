@@ -29,7 +29,7 @@
 static const TFLOAT s_f_800466DC = 1.0f;
 
 APictureHudElement::APictureHudElement(TUINT32 a_uiUnk)
-    : AHudElement(2), m_iUnk18(0), m_pUnk1C((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
+    : AHudElement(2), m_iUnk18(0), m_pCharacter((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
       m_oVector24(10, 0), m_pPair34(TNULL), m_oVector38(10, 0), m_iUnk48(0)
 {
     m_iUnk70 = 0xFF;
@@ -94,14 +94,14 @@ TBOOL APictureHudElement::Show()
 {
     // An enemy's ANTCharEntity part is 0x10 bytes into it; the original
     // converts without a null test.
-    if (m_pUnk1C->IsHostile()) {
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk1C - 0x10);
+    if (m_pCharacter->IsHostile()) {
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pCharacter - 0x10);
         if (pEnemy->IsSpawned() == TTRUE)
             ShowElement(1);
     }
     const TClass *pClass = &AFriendEntity::ms_oClass;
-    if (m_pUnk1C->GetClass()->IsA(pClass) == TTRUE &&
-        m_pUnk1C->IsVisible() == 1 && m_pUnk1C->IsDead() == 0)
+    if (m_pCharacter->GetClass()->IsA(pClass) == TTRUE &&
+        m_pCharacter->IsVisible() == 1 && m_pCharacter->IsDead() == 0)
         ShowElement(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;

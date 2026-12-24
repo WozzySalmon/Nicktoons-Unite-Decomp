@@ -18,7 +18,7 @@ public:
 
     // The other virtual functions are APropPlatform's.
 
-    TINT m_iUnk260;          // 0x260
+    TINT m_iLiftState;          // 0x260
     TUINT8 m_aUnk264[0xC];   // 0x264
 };
 

@@ -25,7 +25,7 @@ public:
     void *GetIndexData();
     TIndexFactoryResourceInterface *GetFactory() const;
 
-    TGCBuffer *m_pUnk38; // 0x38
+    TGCBuffer *m_pBuffer; // 0x38
 };
 
 #endif

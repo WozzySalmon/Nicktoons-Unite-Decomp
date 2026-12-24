@@ -4,30 +4,30 @@
 #include "game/AWalkerShield.h"
 
 ALinearPair::ALinearPair()
-    : AAnimatedPair(), m_fUnkC(0.0f), m_fUnk10(0.0f)
+    : AAnimatedPair(), m_fSpeed1(0.0f), m_fSpeed2(0.0f)
 {
 }
 
 ALinearPair::ALinearPair(TFLOAT a_fUnk0, TFLOAT a_fUnk4)
-    : AAnimatedPair(), m_fUnkC(a_fUnk0), m_fUnk10(a_fUnk4)
+    : AAnimatedPair(), m_fSpeed1(a_fUnk0), m_fSpeed2(a_fUnk4)
 {
 }
 
 void ALinearPair::Set(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
-    m_fUnkC = a_fFirst;
-    m_fUnk10 = a_fSecond;
+    m_fSpeed1 = a_fFirst;
+    m_fSpeed2 = a_fSecond;
 }
 
 TFLOAT ALinearPair::GetUnkC() const
 {
-    return m_fUnkC;
+    return m_fSpeed1;
 }
 
 void ALinearPair::Update(TFLOAT a_fDelta)
 {
-    if (m_fUnkC != 0.0f) {
-        m_fUnk0 = m_fUnkC * a_fDelta + m_fUnk0;
+    if (m_fSpeed1 != 0.0f) {
+        m_fUnk0 = m_fSpeed1 * a_fDelta + m_fUnk0;
         while (m_fUnk0 > 1.0f) {
             m_fUnk0 -= 1.0f;
         }
@@ -35,8 +35,8 @@ void ALinearPair::Update(TFLOAT a_fDelta)
             m_fUnk0 += 1.0f;
         }
     }
-    if (m_fUnk10 != 0.0f) {
-        m_fUnk4 = m_fUnk10 * a_fDelta + m_fUnk4;
+    if (m_fSpeed2 != 0.0f) {
+        m_fUnk4 = m_fSpeed2 * a_fDelta + m_fUnk4;
         while (m_fUnk4 > 1.0f) {
             m_fUnk4 -= 1.0f;
         }

@@ -26,7 +26,7 @@ public:
 
     AKeyframedPair m_oCurve;     // 0x30..0x5F
     TFLOAT m_fUnk60;           // 0x60
-    AModelInstance *m_pUnk64;  // 0x64
+    AModelInstance *m_pMarkerModel;  // 0x64
 };
 
 #endif

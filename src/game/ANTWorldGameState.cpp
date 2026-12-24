@@ -34,7 +34,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
     }
 
     TBOOL bResult;
-    if (m_pUnk64->m_iUnk160 == 0) {
+    if (m_pViewport->m_iUnk160 == 0) {
         bResult = HandleCameraCommand(a_iCommand);
         if (bResult != 0)
             a_pEvent->StartRepeat();
@@ -59,12 +59,12 @@ TBOOL ANickToonsWorldState::HandleCameraSticks(const TInputInterface::InputEvent
     TUnk7F06F36C oAxes = GetStickAxes(this, a_pEvent, 0x1001A);
     TFLOAT fScale = lbl_800529CC[0];
 
-    m_pUnk64->TurnCamera(oAxes.m_fUnk0 * fScale);
-    m_pUnk64->TiltCamera(-(oAxes.m_fUnk4 * fScale));
+    m_pViewport->TurnCamera(oAxes.m_fUnk0 * fScale);
+    m_pViewport->TiltCamera(-(oAxes.m_fUnk4 * fScale));
 
     oAxes = GetStickAxes(this, a_pEvent, 0x10019);
-    m_pUnk64->MoveForward(oAxes.m_fUnk4 * fScale);
-    m_pUnk64->MoveRight(oAxes.m_fUnk0 * fScale);
+    m_pViewport->MoveForward(oAxes.m_fUnk4 * fScale);
+    m_pViewport->MoveRight(oAxes.m_fUnk0 * fScale);
 
     return TFALSE;
 }

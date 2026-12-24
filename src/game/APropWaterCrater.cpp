@@ -44,7 +44,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
     if ((m_ucEntityBits & 0x10) && IsVisible() != 0 && m_iNozzleBone > 0) {
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
-            m_oUnkD0.m_pModelInstance->GetBoneMatrix(m_iNozzleBone, oMatrix);
+            m_oStaticMesh.m_pModelInstance->GetBoneMatrix(m_iNozzleBone, oMatrix);
             m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
@@ -96,22 +96,22 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     AStaticMeshManager *pManager = AStaticMeshManager::ms_pSingleton;
     {
         TString8 strWaterProp(strCreator.m_pBuffer);
-        pManager->RegisterMesh(&strWaterProp, &m_oUnkD0);
+        pManager->RegisterMesh(&strWaterProp, &m_oStaticMesh);
     }
 
     SetVisible(1);
 
-    ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pModel->m_pCollision;
+    ACollisionModelSet *pSet = m_oStaticMesh.GetModel()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_oUnkD0.GetModel()->m_pSceneObject);
+        pList->Create(pSet, (AModelInstanceView *)m_oStaticMesh.GetModel()->m_pSceneObject);
         m_pCollision->m_pList = pList;
     } else {
         m_pCollision->m_vHalfSize = a_rColour;
     }
     m_pCollision->m_iFlags = lbl_80197CFC;
 
-    m_iNozzleBone = m_oUnkD0.m_pModelInstance->GetBone(TString8("ch_nozzle"));
+    m_iNozzleBone = m_oStaticMesh.m_pModelInstance->GetBone(TString8("ch_nozzle"));
 }
 
 void APropWaterCrater::SetPosition(const TVector4 &a_rcPosition)

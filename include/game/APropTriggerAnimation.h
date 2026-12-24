@@ -24,7 +24,7 @@ public:
     TINT m_iLoop;              // 0x108
     TINT m_iTriggerOnce;              // 0x10C
     TINT m_iUnk110;              // 0x110
-    TFLOAT m_fUnk114;            // 0x114
+    TFLOAT m_fTimeLeft;            // 0x114
     TFLOAT m_fDelay;            // 0x118
     TFLOAT m_fUnk11C;            // 0x11C
     TINT m_iState120;            // 0x120

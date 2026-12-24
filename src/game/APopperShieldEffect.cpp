@@ -52,7 +52,7 @@ void APopperShieldEffect::Stop()
 void APopperShieldEffect::StopStars()
 {
     if (m_pStarEmitter) {
-        m_pStarEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pStarEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pStarEmitter = TNULL;
     }
 }

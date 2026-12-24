@@ -103,8 +103,8 @@ public:
 
     static TUINT8 ms_iNextSlotId __asm__("lbl_80195F04");
 
-    T2DynamicVector<ASSeq *> m_vecUnk08;         // 0x08
-    T2DynamicVector<ASSeq *> m_vecUnk20;         // 0x20
+    T2DynamicVector<ASSeq *> m_vecScripts;         // 0x08
+    T2DynamicVector<ASSeq *> m_vecPlaying;         // 0x20
     TINT m_iNumActors;                           // 0x38
     ASSeqActor **m_apActors;                   // 0x3C: the actors' sequence interfaces (their entities)
     TUINT *m_puiActorBits;                            // 0x40: one bit per actor
@@ -119,7 +119,7 @@ public:
     TFLOAT m_fUnk80;                             // 0x80
     TFLOAT m_fUnk84;                             // 0x84
     TUnk7F23C050 m_oTree;                        // 0x88
-    ASSeqActorSlot m_aUnkA0[16];               // 0xA0
+    ASSeqActorSlot m_aActorSlots[16];               // 0xA0
 };
 
 // The original clears m_apUnk50 with a counter and a pointer that walks

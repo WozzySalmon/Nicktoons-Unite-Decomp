@@ -249,7 +249,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 0)
         return;
     if (m_iState1E0 == 3) {
-        if (m_pIceCube && m_pIceCube->m_iPhase == 2 && m_pIceCube->m_oUnk100.m_fValue < 0.7f)
+        if (m_pIceCube && m_pIceCube->m_iPhase == 2 && m_pIceCube->m_oCubeGrow.m_fValue < 0.7f)
             m_pIceCube->Explode();
         return;
     }

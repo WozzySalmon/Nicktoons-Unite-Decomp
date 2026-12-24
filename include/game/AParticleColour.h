@@ -17,12 +17,12 @@ public:
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
     virtual void Tint(TUINT32 a_uiColour);
 
-    TINT m_iUnk14;    // 0x14
-    TINT m_iUnk18;    // 0x18
-    TINT m_iUnk1C;    // 0x1C
-    TINT m_iUnk20;    // 0x20
+    TINT m_iRed;    // 0x14
+    TINT m_iGreen;    // 0x18
+    TINT m_iBlue;    // 0x1C
+    TINT m_iAlpha;    // 0x20
     TUINT32 m_uiUnk24; // 0x24
-    TUINT32 m_uiUnk28; // 0x28
+    TUINT32 m_uiColour; // 0x28
 };
 
 #endif

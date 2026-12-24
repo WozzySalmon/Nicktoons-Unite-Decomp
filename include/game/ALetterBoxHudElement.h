@@ -130,7 +130,7 @@ public:
     AGUIPicture *m_pUnkA0;       // 0xA0
     AGUIPicture *m_pUnkA4;       // 0xA4
     TVector2 m_vUnkA8;            // 0xA8
-    TFLOAT m_fUnkB0;              // 0xB0
+    TFLOAT m_fBarWidth;              // 0xB0
     TFLOAT m_fUnkB4;              // 0xB4
     TFLOAT m_fUnkB8;              // 0xB8
     TFLOAT m_fUnkBC;              // 0xBC

@@ -45,7 +45,7 @@ TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);
 
 AProjectileVlad::AProjectileVlad()
     : AProjectile(0x13)
-    , m_pUnk4C(TNULL)
+    , m_pChargeAnimation(TNULL)
     , m_pActor(TNULL)
     , m_iStage(0)
     , m_pChargeAnimatable(TNULL)
@@ -155,7 +155,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         break;
     }
     case 2:
-        if (m_afUnk64[0] <= 0.0f && m_afUnk64[1] <= 0.0f) {
+        if (m_afSpreadTimes[0] <= 0.0f && m_afSpreadTimes[1] <= 0.0f) {
             Finish();
             return;
         }
@@ -224,11 +224,11 @@ void AProjectileVlad::Finish()
 {
     if (m_pChargeAnimatable) {
         {
-            TRef<ANamedAnimationSet> oSet(m_pChargeAnimatable->m_oUnk18.m_pNamedAnimationSet);
-            oSet->RemoveAnimation(m_pUnk4C);
+            TRef<ANamedAnimationSet> oSet(m_pChargeAnimatable->m_oAnimations.m_pNamedAnimationSet);
+            oSet->RemoveAnimation(m_pChargeAnimation);
         }
-        delete m_pUnk4C;
-        m_pUnk4C = TNULL;
+        delete m_pChargeAnimation;
+        m_pChargeAnimation = TNULL;
         m_pChargeAnimatable->SetVisible(0);
         AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pChargeAnimatable);
         m_pChargeAnimatable = TNULL;
@@ -325,7 +325,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
             m_aModel5C[i]->SetBlendModeAlpha();
             m_aModel5C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModel5C[i]->SetOpacity(0.0f);
-            m_afUnk64[i] = 1.5f;
+            m_afSpreadTimes[i] = 1.5f;
             m_afUnk6C[i] = 0.0f;
         }
     }
@@ -339,10 +339,10 @@ void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
     m_afUnk6C[a_iIndex] = a_fDeltaTime * 1.5f + m_afUnk6C[a_iIndex];
     TFLOAT fValue = m_afUnk6C[a_iIndex];
     SetModelUnk20(m_aModel5C[a_iIndex], fValue);
-    m_afUnk64[a_iIndex] -= a_fDeltaTime;
-    if (m_afUnk64[a_iIndex] < 0.0f)
-        m_afUnk64[a_iIndex] = 0.0f;
-    TFLOAT fScaled = m_afUnk64[a_iIndex] * 0.6666667f;
+    m_afSpreadTimes[a_iIndex] -= a_fDeltaTime;
+    if (m_afSpreadTimes[a_iIndex] < 0.0f)
+        m_afSpreadTimes[a_iIndex] = 0.0f;
+    TFLOAT fScaled = m_afSpreadTimes[a_iIndex] * 0.6666667f;
     if (fScaled > 0.66f)
         m_aModel5C[a_iIndex]->SetOpacity(1.0f);
     else
@@ -351,14 +351,14 @@ void AProjectileVlad::UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex)
 
 void AProjectileVlad::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pChargeAnimatable->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pChargeAnimatable->m_oAnimations.GetNamedAnimationSet();
 
-    m_pUnk4C = new ANamedAnimation(&lbl_80197624);
+    m_pChargeAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Create(&lbl_80196E60, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pUnk4C);
+    m_pChargeAnimation->Create(&lbl_80196E60, m_pChargeAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pChargeAnimation);
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

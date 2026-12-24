@@ -31,8 +31,8 @@ AControllerRemovedState::AControllerRemovedState(TINT a_iUnk1, TINT a_iUnk2)
     m_iUnk60 = a_iUnk1;
     m_iUnk2C0 = a_iUnk2;
     m_oRecords.m_iLast = -1;
-    m_pUnk58 = TNULL;
-    m_pUnk5C = TNULL;
+    m_pPrompt = TNULL;
+    m_pBackground = TNULL;
     m_iUnk64 = 0;
     m_iUnk2C4 = 0;
     m_uiUnk68 = 0;
@@ -78,13 +78,13 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             ClearMessage(iValue);
         else
             ShowReinsertMessage(iValue, GetControllerPort(pDevice), iState);
-        m_pUnk58->SetFlag(1, TTRUE);
+        m_pPrompt->SetFlag(1, TTRUE);
     } else {
         if (AInputDeviceManager::ms_pSingleton->CountControllers() > 0) {
             OnControllersBack();
             return TTRUE;
         }
-        m_pUnk58->SetFlag(1, TTRUE);
+        m_pPrompt->SetFlag(1, TTRUE);
         ShowContinueMessage();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -105,16 +105,16 @@ void AControllerRemovedState::OnControllersBack()
 void AControllerRemovedState::OnInsertion()
 {
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_pUnk58 = new AGUIMessagePrompt();
-    m_pUnk58->SetMessage((const TWCHAR *)L"", 0);
-    m_pUnk58->SetFlag(1, TFALSE);
+    m_pPrompt = new AGUIMessagePrompt();
+    m_pPrompt->SetMessage((const TWCHAR *)L"", 0);
+    m_pPrompt->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
-    m_pUnk5C = new T2GUIRectangle();
-    m_pUnk5C->m_iUnk3C = 0xFF;
-    m_pUnk5C->SetDimensions(f0, f1);
-    pRoot->AddChildTail((T2GUIElement *)m_pUnk5C);
-    pRoot->AddChildTail(m_pUnk58);
+    m_pBackground = new T2GUIRectangle();
+    m_pBackground->m_iUnk3C = 0xFF;
+    m_pBackground->SetDimensions(f0, f1);
+    pRoot->AddChildTail((T2GUIElement *)m_pBackground);
+    pRoot->AddChildTail(m_pPrompt);
     AGameState::OnInsertion();
     m_iUnk64 = g_oTheApp.m_unk74;
     g_oTheApp.SetUnk74(0);
@@ -124,12 +124,12 @@ void AControllerRemovedState::OnInsertion()
 
 void AControllerRemovedState::OnRemoval()
 {
-    m_pUnk58->RemoveFromParent();
-    delete m_pUnk58;
-    m_pUnk58 = TNULL;
-    m_pUnk5C->RemoveFromParent();
-    delete m_pUnk5C;
-    m_pUnk5C = TNULL;
+    m_pPrompt->RemoveFromParent();
+    delete m_pPrompt;
+    m_pPrompt = TNULL;
+    m_pBackground->RemoveFromParent();
+    delete m_pBackground;
+    m_pBackground = TNULL;
     AGameState::OnRemoval();
     g_oTheApp.SetUnk74(m_iUnk64);
 
@@ -153,21 +153,21 @@ void AControllerRemovedState::ClearMessage(TINT a_iValue)
 {
     m_uiUnk68 = 0;
     void *pRecord = &m_uiUnk68;
-    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
+    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
     void *pRecord = &m_uiUnk68;
     Unk7F0124B0(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
-    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
+    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::ShowContinueMessage()
 {
     void *pRecord = &m_uiUnk68;
     Unk7F012460(pRecord, 0x12C, 0x3E9);
-    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
+    m_pPrompt->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)

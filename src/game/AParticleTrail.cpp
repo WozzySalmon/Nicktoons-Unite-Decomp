@@ -34,9 +34,9 @@ void AParticleTrail::Start(const TVector4 &a_rVec)
     AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
     if (pSystem) {
         m_pEmitter = pSystem->GetEmitter(m_strName);
-        m_pEmitter->m_pUnkC->m_vVelocity = a_rVec;
+        m_pEmitter->m_pData->m_vVelocity = a_rVec;
 
-        AffectorVector &rAffectors = m_pEmitter->m_pUnkC->m_pUnk4->m_oAffectors;
+        AffectorVector &rAffectors = m_pEmitter->m_pData->m_pType->m_oAffectors;
         for (AffectorVector::Iterator it = rAffectors.Begin(); it != rAffectors.End(); ++it) {
             const TClass *pScaleClass = &AParticleScale::ms_oClass;
             AParticleAffector *pAffector = it.Value();
@@ -53,7 +53,7 @@ void AParticleTrail::Stop()
 {
     m_iState = 0;
     if (m_pEmitter) {
-        m_pEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
         m_pEmitter = TNULL;
     }
 }

@@ -56,7 +56,7 @@ void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2
 void APropSmallBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
-    if (m_pAnimD0->m_oUnk18.GetMainAnimation() == 0) {
+    if (m_pAnimD0->m_oAnimations.GetMainAnimation() == 0) {
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);
     }

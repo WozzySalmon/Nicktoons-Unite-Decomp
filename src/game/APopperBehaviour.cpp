@@ -19,7 +19,7 @@ void APopperBehaviour::DeinitialiseClass() {}
 
 APopperBehaviour::APopperBehaviour()
 {
-    m_fUnk120 = -1.0f;
+    m_fCountdown = -1.0f;
 }
 
 APopperBehaviour::~APopperBehaviour() {}
@@ -60,15 +60,15 @@ void APopperBehaviour::SelectSchedule()
             iSchedule = 0x6C;
         } else {
             TUnk80195B70 *pTable = TUnk80195B70::ms_pSingleton;
-            if (m_fUnk120 < 0.0f && fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
+            if (m_fCountdown < 0.0f && fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
                 iSchedule = 0x6E;
-                m_fUnk120 = pTable->m_pUnk0->m_fUnk24;
+                m_fCountdown = pTable->m_pUnk0->m_fUnk24;
             } else if (fDistSq >= pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4) {
                 iSchedule = 0xD;
             } else if (fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
-                if (m_fUnk120 < 0.0f) {
+                if (m_fCountdown < 0.0f) {
                     iSchedule = 0x6E;
-                    m_fUnk120 = pTable->m_pUnk0->m_fUnk4;
+                    m_fCountdown = pTable->m_pUnk0->m_fUnk4;
                 } else {
                     iSchedule = 1;
                     if (ARandom::GetSingleton()->m_oRandom.GetInt(3) <= 1)
@@ -86,8 +86,8 @@ void APopperBehaviour::SelectSchedule()
 
 void APopperBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk120 > 0.0f)
-        m_fUnk120 -= a_fDeltaTime;
+    if (m_fCountdown > 0.0f)
+        m_fCountdown -= a_fDeltaTime;
     AEnemyBehaviour::Tick(a_fDeltaTime);
 }
 

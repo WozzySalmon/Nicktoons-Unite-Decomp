@@ -51,9 +51,9 @@ public:
     void ChooseSlot();
     void UpdateEmptySlots();
 
-    TINT m_iUnk58;                    // 0x58
+    TINT m_iAnswer;                    // 0x58
     TINT m_iAnswer5C;                 // 0x5C
-    ASaveFile *m_pUnk60;           // 0x60
+    ASaveFile *m_pSaveFile;           // 0x60
     TINT m_iSlot64;                   // 0x64
     TUINT8 m_aUnk68[0xC0];            // 0x68
     TUnk7F1D8838Data m_aCallback[3];      // 0x128

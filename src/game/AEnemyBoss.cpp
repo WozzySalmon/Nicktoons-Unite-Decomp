@@ -21,23 +21,23 @@ extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 TDEFINE_CLASS_NORUNTIME(AEnemyBoss, AEnemy, 0x10000, 1);
 
 AEnemyBoss::AEnemyBoss(const TPString8 &a_rName)
-    : AEnemy(a_rName), m_fUnk400(-1.0f), m_pUnk404(0), m_pUnk408(0), m_iUnk40C(0)
+    : AEnemy(a_rName), m_fUnk400(-1.0f), m_pBossBar(0), m_pVoice(0), m_iUnk40C(0)
 {
 }
 
 AEnemyBoss::~AEnemyBoss()
 {
-    if (m_pUnk404 != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk404);
-        delete m_pUnk404;
+    if (m_pBossBar != TNULL) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pBossBar);
+        delete m_pBossBar;
     }
-    if (m_pUnk408 != TNULL)
-        delete m_pUnk408;
+    if (m_pVoice != TNULL)
+        delete m_pVoice;
 }
 
 void AEnemyBoss::CreateVoice()
 {
-    m_pUnk408 = new ACharacterVoice(this);
+    m_pVoice = new ACharacterVoice(this);
 }
 
 TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius)
@@ -62,17 +62,17 @@ TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TF
 
 void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk40C == 0 && m_pUnk404->IsNotInSequence() == 1) {
+    if (m_iUnk40C == 0 && m_pBossBar->IsNotInSequence() == 1) {
         m_iUnk40C = 1;
-        m_pUnk404->ShowElement(1);
+        m_pBossBar->ShowElement(1);
     }
 
     AEnemy::Tick(a_fDeltaTime);
 
-    if (m_pUnk404 != TNULL)
-        m_pUnk404->Update(a_fDeltaTime);
-    if (m_pUnk408 != TNULL)
-        m_pUnk408->Update(a_fDeltaTime);
+    if (m_pBossBar != TNULL)
+        m_pBossBar->Update(a_fDeltaTime);
+    if (m_pVoice != TNULL)
+        m_pVoice->Update(a_fDeltaTime);
 
     if (m_fUnk400 > 0.0f)
         m_fUnk400 -= a_fDeltaTime;
@@ -107,9 +107,9 @@ TBOOL AEnemyBoss::UpdateBar()
 
 void AEnemyBoss::SetHudElement(AHarvesterWalkBar *a_pElement)
 {
-    m_pUnk404 = a_pElement;
+    m_pBossBar = a_pElement;
     AHudElementManager::ms_pSingleton->AddMessageBox(a_pElement);
-    m_pUnk404->ShowElement(0);
+    m_pBossBar->ShowElement(0);
 }
 
 // The shape of an inlined setter (`if (m_pUnkCC != a_pNew) release the old
@@ -128,20 +128,20 @@ void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 
 void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)
 {
-    if (m_pUnk408 != TNULL)
-        m_pUnk408->SayMaybe(a_iUnk, a_iRange);
+    if (m_pVoice != TNULL)
+        m_pVoice->SayMaybe(a_iUnk, a_iRange);
 }
 
 void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
 {
-    if (m_pUnk408 != TNULL)
-        m_pUnk408->m_iUnk04 = a_iUnk;
+    if (m_pVoice != TNULL)
+        m_pVoice->m_iUnk04 = a_iUnk;
 }
 
 void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    if (m_pUnk408 != TNULL)
-        m_pUnk408->SetIdleSound(a_iUnk, a_fUnk1, a_fUnk2);
+    if (m_pVoice != TNULL)
+        m_pVoice->SetIdleSound(a_iUnk, a_fUnk1, a_fUnk2);
 }
 
 // The rest are the original's inline virtual functions: GCC writes them

@@ -20,14 +20,14 @@ TDEFINE_CLASS(ACalamitousTurret, ANTWorldEntityAnimated, 0x10000, 16);
 ACalamitousTurret::ACalamitousTurret()
     : ANTWorldEntityAnimated()
 {
-    m_fUnk158 = 0.0f;
+    m_fHitTime = 0.0f;
 }
 
 ACalamitousTurret::ACalamitousTurret(const TPString8 &a_rName)
     : ANTWorldEntityAnimated(a_rName)
 {
     m_iUnk15C = 0;
-    m_fUnk158 = 0.0f;
+    m_fHitTime = 0.0f;
     CreateAnimations();
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05D0AC();
@@ -55,7 +55,7 @@ void ACalamitousTurret::PlayHitAnimation()
     if (m_iUnk15C == 0) {
         m_pAnimD0->PlayAnimation(lbl_80196C68);
         CopyVector(m_pAnimD0->GetModelRef()->m_vUnk50, TVector4(1.0f, -1.0f, -1.0f, 1.0f));
-        m_fUnk158 = 0.2f;
+        m_fHitTime = 0.2f;
     }
 }
 
@@ -69,7 +69,7 @@ void ACalamitousTurret::PlayDestroyedAnimation()
 
 void ACalamitousTurret::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pUnk150 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
@@ -86,10 +86,10 @@ void ACalamitousTurret::CreateAnimations()
 
 void ACalamitousTurret::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk158 > 0.0f) {
-        m_fUnk158 -= a_fDeltaTime;
-        if (m_fUnk158 < 0.0f) {
-            m_fUnk158 = 0.0f;
+    if (m_fHitTime > 0.0f) {
+        m_fHitTime -= a_fDeltaTime;
+        if (m_fHitTime < 0.0f) {
+            m_fHitTime = 0.0f;
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->m_vUnk50 = TVector4::VEC_ZERO;
         }

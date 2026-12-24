@@ -102,9 +102,9 @@ public:
     TINT m_aiMuzzleBones[4]; // 0x430..0x43F: second set of bone indices
     TVector4 m_vecUnk440; // 0x440..0x44F
     TINT m_aiShotAt[3];  // 0x450..0x45B: players already shot at by the homing gun
-    TINT m_iUnk45C;      // 0x45C
+    TINT m_iShotsFired;      // 0x45C
     TINT m_iUnk460;      // 0x460
-    TFLOAT m_fUnk464;    // 0x464
+    TFLOAT m_fShotTime;    // 0x464
     TINT m_iLastTarget;      // 0x468: the player PickTargetPlayer picked last time
     TFLOAT m_afShieldTimes[4]; // 0x46C..0x47B: per-shield time before it can come back
     TINT m_aiUnk47C[4]; // 0x47C..0x48B
@@ -125,10 +125,10 @@ public:
     TUINT8 m_aUnk848[0x8]; // 0x848..0x84F
     APropDoorManual *m_pArenaDoor; // 0x850: the arena door
     ACalamitousCollisionEntity *m_pCollision854; // 0x854
-    TFLOAT m_fUnk858; // 0x858
-    TFLOAT m_fUnk85C; // 0x85C
+    TFLOAT m_fHealthFraction; // 0x858
+    TFLOAT m_fShownHealthFraction; // 0x85C
     TINT m_iUnk860; // 0x860
-    TFLOAT m_fUnk864; // 0x864
+    TFLOAT m_fShotAngle; // 0x864
     TFLOAT m_fTargetDistance; // 0x868: the distance to the target
     TINT m_iUnk86C; // 0x86C
     TFLOAT m_fUnk870; // 0x870

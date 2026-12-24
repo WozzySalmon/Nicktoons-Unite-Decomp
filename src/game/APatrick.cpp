@@ -19,7 +19,7 @@ APatrick::APatrick()
     : ASandy("patrick")
 {
     m_iUnk318 = 0;
-    m_fUnk310 = -1.0f;
+    m_fAnimationTime = -1.0f;
     m_fUnk314 = -1.0f;
 
     SetVisible(0);
@@ -49,22 +49,22 @@ void APatrick::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk2)
 {
     TClass *pClass = &APropInteractable::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pClass))
-        m_fUnk310 = 0.0f;
+        m_fAnimationTime = 0.0f;
     ASandy::OnTriggered(a_pEntity, a_pUnk2);
 }
 
 void APatrick::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk310 > 2.13f) {
+    if (m_fAnimationTime > 2.13f) {
         SetVisible(1);
-    } else if (m_fUnk310 >= 0.0f) {
-        m_fUnk310 += a_fDeltaTime;
+    } else if (m_fAnimationTime >= 0.0f) {
+        m_fAnimationTime += a_fDeltaTime;
     }
 
     if (IsVisible()) {
         ASandy::Tick(a_fDeltaTime);
-        if (m_pUnk2F0 && m_oComponents.m_pBehaviour->GetPathNode() == TNULL)
-            m_pUnk2F0->m_iUnk6C = 0;
+        if (m_pLocationIcon && m_oComponents.m_pBehaviour->GetPathNode() == TNULL)
+            m_pLocationIcon->m_iUnk6C = 0;
 
         if (IsPlayingFlyThrough() && GetState() == 1) {
             if (m_fUnk314 < 0.0f) {

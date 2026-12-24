@@ -19,7 +19,7 @@ AMissileEffect::AMissileEffect(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, voi
 {
     m_pOwnerA0 = a_pEntity;
     m_iUnkA4 = a_iUnk2;
-    m_strUnkA8 = *(const TPString8 *)a_pUnk1;
+    m_strEffect = *(const TPString8 *)a_pUnk1;
     m_pEffectAC = TNULL;
 }
 
@@ -31,9 +31,9 @@ void AMissileEffect::SetEffectOwner(TINT a_iFlags)
 void AMissileEffect::StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk)
 {
     m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
-        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
+        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strEffect)->EmitOne();
         if (pParticle)
             m_oShot.Start(m_pOwnerA0, pParticle, m_iUnkA4, a_rPos, a_iUnk, a_fUnk, 16.0f, -90.0f, 0.35f);
     }
@@ -43,9 +43,9 @@ void AMissileEffect::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_i
 {
     m_iUnkA4 = a_iUnk1;
     m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_strEffect, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
-        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
+        AParticle *pParticle = m_pEffectAC->GetEmitter(m_strEffect)->EmitOne();
         if (pParticle)
             m_oShot.Start(m_pOwnerA0, pParticle, m_iUnkA4, a_rVec, a_iUnk2, a_fUnk, 16.0f, -90.0f, 0.35f);
     }

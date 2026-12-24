@@ -68,11 +68,11 @@ APropShakable::APropShakable()
       m_strType(lbl_80196F54),
       m_iNoOfPickups(0),
       m_iUnk17C(0),
-      m_pUnk180(TNULL),
+      m_pListener(TNULL),
       m_oVector(&lbl_80197624, 4, 4),
-      m_fUnk1A8(0.0f),
-      m_iUnk1AC(0),
-      m_iUnk1B0(0)
+      m_fShakeTime(0.0f),
+      m_iNumSpawned(0),
+      m_iNumToSpawn(0)
 {
     m_strParticleSystemType.m_oRef.m_pPtr = TNULL;
     m_iUnk1B8 = 0;
@@ -87,7 +87,7 @@ APropShakable::APropShakable()
 APropShakable::~APropShakable()
 {
     if (m_pAnimD0 && m_pShakeAnimation) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pShakeAnimation);
+        m_pAnimD0->m_oAnimations.GetNamedAnimationSet()->RemoveAnimation(m_pShakeAnimation);
         delete m_pShakeAnimation;
     }
     m_oVector.Clear();
@@ -132,14 +132,14 @@ void APropShakable::LoadTargets(AEntityParams *a_pProperties)
         pTarget->GetBool((TBOOL &)record.m_ucUnk31, "MaxPickups");
         pTarget->GetString(record.m_strUnk34, "Target");
         record.m_ucUnk32 = (TUINT8)m_iPickupType;
-        m_iUnk1B0++;
+        m_iNumToSpawn++;
         m_oVector.PushBack(record);
     }
-    if (m_iUnk1B0 > 0) {
-        TINT iCount = m_iUnk1B0;
+    if (m_iNumToSpawn > 0) {
+        TINT iCount = m_iNumToSpawn;
         if (iCount > 3)
             iCount = 3;
-        m_iUnk1B0 = iCount;
+        m_iNumToSpawn = iCount;
         ANTEntityManager::ms_pSingleton->ReserveEnemyType(0x13, iCount, 1);
     }
 }
@@ -158,8 +158,8 @@ void APropShakable::PostCreate()
 
 void APropShakable::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk1A8 > 0.0f)
-        m_fUnk1A8 -= a_fDeltaTime;
+    if (m_fShakeTime > 0.0f)
+        m_fShakeTime -= a_fDeltaTime;
     AWorldPropAnimated::Tick(a_fDeltaTime);
 }
 
@@ -188,40 +188,40 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             }
         }
         m_iUnk17C = 1;
-    } else if (m_iUnk1AC < m_iUnk1B0) {
-        if (m_fUnk1A8 > 0.0f)
+    } else if (m_iNumSpawned < m_iNumToSpawn) {
+        if (m_fShakeTime > 0.0f)
             return;
         T2DynamicVector<TUnk7F16B0DC>::Iterator itStart = m_oVector.Begin();
         T2DynamicVector<TUnk7F16B0DC>::Iterator itEnd = m_oVector.End();
         TINT i = 0;
         for (;;) {
             TBOOL bDifferent = itStart != itEnd;
-            if (!bDifferent || i >= m_iUnk1B0 || i == m_iUnk1AC)
+            if (!bDifferent || i >= m_iNumToSpawn || i == m_iNumSpawned)
                 break;
             i++;
             itStart.m_iIndex++;
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apSpawnedEnemies[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
+        m_apSpawnedEnemies[m_iNumSpawned] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
             pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
             (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
-        if (m_apSpawnedEnemies[m_iUnk1AC]) {
-            m_apSpawnedEnemies[m_iUnk1AC]->m_pUnk400 = this;
-            m_apSpawnedEnemies[m_iUnk1AC]->AddTarget(GetFirstTarget());
-            m_apSpawnedEnemies[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
-            m_apSpawnedEnemies[m_iUnk1AC]->ClearUnkB8Bit6();
+        if (m_apSpawnedEnemies[m_iNumSpawned]) {
+            m_apSpawnedEnemies[m_iNumSpawned]->m_pUnk400 = this;
+            m_apSpawnedEnemies[m_iNumSpawned]->AddTarget(GetFirstTarget());
+            m_apSpawnedEnemies[m_iNumSpawned]->m_oEnemyFlags2.Set(7, TFALSE);
+            m_apSpawnedEnemies[m_iNumSpawned]->ClearUnkB8Bit6();
             if (m_strParticleSystemType.GetString8().Compare("", -1) != 0) {
                 AParticleManager::ms_pSingleton->StartEffect(
-                    m_strParticleSystemType, m_apSpawnedEnemies[m_iUnk1AC]->GetTranslation(),
+                    m_strParticleSystemType, m_apSpawnedEnemies[m_iNumSpawned]->GetTranslation(),
                     TVector4::VEC_NEGY, 1);
             }
-            m_iUnk1AC++;
+            m_iNumSpawned++;
         }
-        m_fUnk1A8 = 1.6f;
-    } else if (m_pUnk180) {
+        m_fShakeTime = 1.6f;
+    } else if (m_pListener) {
         // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
         // and passes the event on to it, then clears its target.
-        reinterpret_cast<AGhost *>(m_pUnk180)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
+        reinterpret_cast<AGhost *>(m_pListener)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
         ClaimBy(TNULL);
     }
     m_iUnk1B8 = 1;
@@ -229,7 +229,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APropShakable::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pShakeAnimation = new ANamedAnimation(&lbl_80197624);
 
@@ -244,8 +244,8 @@ void APropShakable::CreateAnimations()
 
 TBOOL APropShakable::ClaimBy(ANTWorldEntity *a_pTarget)
 {
-    if (m_pUnk180)
+    if (m_pListener)
         return TFALSE;
-    m_pUnk180 = a_pTarget;
+    m_pListener = a_pTarget;
     return TTRUE;
 }

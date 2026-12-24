@@ -101,6 +101,6 @@ void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a
                                                               a_rDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197200);
-        pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iNumToPreEmit);
+        pObj->EmitCount(pObj->m_pData->m_pType->m_iNumToPreEmit);
     }
 }

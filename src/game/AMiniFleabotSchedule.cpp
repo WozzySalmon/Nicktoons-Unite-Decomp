@@ -38,7 +38,7 @@ void AMiniFleabotSchedule::InitialiseClass()
 void AMiniFleabotSchedule::DeinitialiseClass() {}
 
 AMiniFleabotSchedule::AMiniFleabotSchedule()
-    : m_fUnk58(1.0f), m_iUnk5C(0)
+    : m_fWaitTime(1.0f), m_iUnk5C(0)
 {
 }
 
@@ -73,8 +73,8 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnkC;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         TINT iCount = m_iUnk5C;
-        m_fUnk58 = fValue;
-        m_fUnk58 = fValue + g_pUnk80195B58->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
+        m_fWaitTime = fValue;
+        m_fWaitTime = fValue + g_pUnk80195B58->m_pUnk0->m_fUnk14 * (TFLOAT)iCount;
         m_iUnk5C = iCount + 1;
         return TTRUE;
     }
@@ -83,7 +83,7 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
         ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
         TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk1C;
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnk18;
-        m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+        m_fWaitTime = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
     case 0xF:
@@ -104,7 +104,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (m_pManager->m_fUnkC > g_pUnk80195B58->m_pUnk0->m_fUnk20)
+        if (m_pManager->m_fTaskTime > g_pUnk80195B58->m_pUnk0->m_fUnk20)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
@@ -113,7 +113,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0xF: {
         AAIScheduleManager *pManager = m_pManager;
-        if (pManager->m_fUnkC > m_fUnk58) {
+        if (pManager->m_fTaskTime > m_fWaitTime) {
             OnTaskFinished(pManager->m_ppTasks != TNULL
                             ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
         }

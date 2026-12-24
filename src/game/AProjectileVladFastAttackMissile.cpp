@@ -19,10 +19,10 @@ extern TPString8 lbl_801972A4;
 TDEFINE_CLASS(AProjectileVladFastAttackMissile, AProjectile, 0x10000, 16);
 
 AProjectileVladFastAttackMissile::AProjectileVladFastAttackMissile()
-    : AProjectile(0x14), m_iUnk40(0), m_iUnk44(0), m_pUnk48(TNULL), m_pUnk4C(TNULL),
+    : AProjectile(0x14), m_iHasHit(0), m_iUnk44(0), m_pParticle(TNULL), m_pEffect(TNULL),
       m_oUnk50(this, 0xFFD3FCFF, 5.0f),
       m_oPulse(g_pUnk80195B1C->m_pUnk10->m_fUnk48, g_pUnk80195B1C->m_pUnk10->m_fUnk4C, 30.0f),
-      m_pUnk78(TNULL),
+      m_pTrail(TNULL),
       m_oHelper80(0, 0x51, &lbl_8019721C, &lbl_80196F4C, -0x93,
                   g_pUnk80195B1C->m_pUnk10->m_fUnk50),
       m_iUnk144(-1)
@@ -37,39 +37,39 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 {
     AProjectile::FireFrom(a_rUnk10, a_rUnk20);
 
-    m_iUnk40 = 0;
+    m_iHasHit = 0;
     m_fUnk140 = 1.6f;
 
-    m_pUnk4C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
-    if (!m_pUnk4C)
+    if (!m_pEffect)
         return;
 
-    m_pUnk48 = ((AParticleSystemGeneric *)m_pUnk4C)->GetEmitter(lbl_80196F94)->EmitOne();
-    if (!m_pUnk48) {
-        m_pUnk4C->Kill();
-        m_pUnk4C = TNULL;
+    m_pParticle = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_80196F94)->EmitOne();
+    if (!m_pParticle) {
+        m_pEffect->Kill();
+        m_pEffect = TNULL;
         return;
     }
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
-    m_pUnk48->m_vUnk10 = a_rUnk10;
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
-    if (m_pUnk48->m_uiFlags & 5)
-        m_pUnk48->m_vUnk30.z = pZero->z;
-    else if (!(m_pUnk48->m_uiFlags & 4))
-        m_pUnk48->m_vUnk30 = *pZero;
+    m_pParticle->m_vUnk10 = a_rUnk10;
+    m_pParticle->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
+    if (m_pParticle->m_uiFlags & 5)
+        m_pParticle->m_vUnk30.z = pZero->z;
+    else if (!(m_pParticle->m_uiFlags & 4))
+        m_pParticle->m_vUnk30 = *pZero;
 
     m_oUnk50.Start();
 
-    m_pUnk78 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
+    m_pTrail = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
 }
 
 void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
 {
     m_iUnk144 = a_iUnk144;
-    if (!m_pUnk48) {
+    if (!m_pParticle) {
         Finish();
         return;
     }
@@ -81,7 +81,7 @@ void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
         return;
-    if (m_iUnk40)
+    if (m_iHasHit)
         UpdateExplosion(a_fDeltaTime);
     else
         UpdateFlight(a_fDeltaTime);
@@ -96,25 +96,25 @@ void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
     if (pHelper80->m_pEffectAC == TNULL)
         iFlag = 0;
     if (iFlag == 0) {
-        m_iUnk40 = 0;
+        m_iHasHit = 0;
         Finish();
     }
 }
 
 void AProjectileVladFastAttackMissile::StopEffects()
 {
-    if (m_pUnk48) {
-        m_pUnk48->Reset();
-        m_pUnk48 = TNULL;
+    if (m_pParticle) {
+        m_pParticle->Reset();
+        m_pParticle = TNULL;
     }
-    if (m_pUnk4C) {
-        m_pUnk4C->Kill();
-        m_pUnk4C = TNULL;
+    if (m_pEffect) {
+        m_pEffect->Kill();
+        m_pEffect = TNULL;
     }
     m_oUnk50.Stop();
-    if (m_pUnk78) {
-        m_pUnk78->StopEmitting(0, 1);
-        m_pUnk78 = TNULL;
+    if (m_pTrail) {
+        m_pTrail->StopEmitting(0, 1);
+        m_pTrail = TNULL;
     }
     m_iUnk44 = 0;
 }
@@ -151,23 +151,23 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         m_oHelper80.StartShot(vHit, 0, 1.0f);
         if (m_iUnk144 != -1)
             ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);
-        m_iUnk40 = 1;
+        m_iHasHit = 1;
         StopEffects();
         return;
     }
 
-    m_pUnk48->m_vUnk10 = m_vUnk10;
+    m_pParticle->m_vUnk10 = m_vUnk10;
     m_oPulse.Update(a_fDeltaTime);
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
+    m_pParticle->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
     m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 
-    if (m_pUnk78)
-        m_pUnk78->m_vPosition = m_vUnk10;
+    if (m_pTrail)
+        m_pTrail->m_vPosition = m_vUnk10;
 }
 
 TFLOAT AProjectileVladFastAttackMissile::GetShadowHeight()
 {
-    return m_pUnk48->m_fUnk5C;
+    return m_pParticle->m_fUnk5C;
 }
 
 // A stand-in for a function the original linker removed: the second -1.0f

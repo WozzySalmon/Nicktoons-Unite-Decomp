@@ -98,7 +98,7 @@ void ARenderer::SetAmbientColour()
     TINT iR = lbl_80195864->m_aucSource0[0];
     TINT iG = lbl_80195864->m_aucSource0[1];
     TINT iB = lbl_80195864->m_aucSource0[2];
-    TVector4 &rColour = ms_pSingleton->m_pUnk8->m_pRenderCtx->m_AmbientColor;
+    TVector4 &rColour = ms_pSingleton->m_pViewport->m_pRenderCtx->m_AmbientColor;
     rColour.x = (TFLOAT)iR * (1.0f / 255.0f);
     rColour.w = 0.0f;
     rColour.y = (TFLOAT)iG * (1.0f / 255.0f);

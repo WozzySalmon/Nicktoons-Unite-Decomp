@@ -72,7 +72,7 @@ public:
 
     typedef TUnk80195D08Table::Iterator Iterator;
 
-    TUnk80195D08Table m_oUnk4; // 0x4
+    TUnk80195D08Table m_oItems; // 0x4
     TINT m_iCurrentItem;                     // 0x14: the current item, 11 for none
 };
 

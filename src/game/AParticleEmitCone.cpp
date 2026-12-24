@@ -47,7 +47,7 @@ void AParticleEmitCone::LoadProperties(const PProperties *a_pProperties, APartic
 
 void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
-    TVector4 vEmitterDirection = a_pEmitter->m_pUnkC->m_vVelocity;
+    TVector4 vEmitterDirection = a_pEmitter->m_pData->m_vVelocity;
     TRandom oRandom;
     TVector4 vDirection = TVector4::VEC_ZERO;
 
@@ -88,5 +88,5 @@ void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     }
 
     *a_pDirection = vDirection;
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
+    *a_pPosition = a_pEmitter->m_pData->m_pSystem->m_vPosition;
 }

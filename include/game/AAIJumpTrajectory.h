@@ -22,10 +22,10 @@ public:
 
     // Whether the time is past the end (Update's result negated, as
     // AProjectileCrockerToyBlast tests it after its ray cast).
-    TBOOL IsFinished() const { return m_fUnk30 > m_fUnk34; }
+    TBOOL IsFinished() const { return m_fUnk30 > m_fDuration; }
     // OpenToshi's AAIJumpTrajectory::GetTime and GetTotalTime.
     TFLOAT GetTime() const { return m_fUnk30; }
-    TFLOAT GetTotalTime() const { return m_fUnk34; }
+    TFLOAT GetTotalTime() const { return m_fDuration; }
     // 0x38 scales the time step (Update: time += step * 0x38), as
     // OpenToshi's m_fTimeScale. AMiniFleabot sets it through the planner.
     void SetTimeScale(TFLOAT a_fTimeScale) { m_fUnk38 = a_fTimeScale; }
@@ -43,10 +43,10 @@ public:
     }
 
     TVector4 m_vUnk00; // 0x00
-    TVector4 m_vUnk10; // 0x10
+    TVector4 m_vStartVelocity; // 0x10
     TVector4 m_vUnk20; // 0x20
     TFLOAT m_fUnk30;   // 0x30
-    TFLOAT m_fUnk34;   // 0x34
+    TFLOAT m_fDuration;   // 0x34
     TFLOAT m_fUnk38;   // 0x38
     TINT m_iUnk3C;     // 0x3C
 };

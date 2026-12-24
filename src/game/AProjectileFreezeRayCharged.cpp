@@ -56,9 +56,9 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
                                            TMath::Max(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD0,
                                                       AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD4)));
 
-    m_pUnk64 = static_cast<ACrystalCentre *>(
+    m_pCrystals = static_cast<ACrystalCentre *>(
         ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalCentre::ms_oClass));
-    m_pUnk64->LoadModelWithTime(TString8("fx_icecrystal03", 0), AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC4);
+    m_pCrystals->LoadModelWithTime(TString8("fx_icecrystal03", 0), AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkC4);
 }
 
 AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
@@ -96,9 +96,9 @@ void AProjectileFreezeRayCharged::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 {
-    m_pUnk64->Tick(a_fDeltaTime);
+    m_pCrystals->Tick(a_fDeltaTime);
     m_oChargeBurst.Update(a_fDeltaTime);
-    if (m_pUnk64->m_iActive == 0)
+    if (m_pCrystals->m_iActive == 0)
         Finish();
 }
 
@@ -112,8 +112,8 @@ void AProjectileFreezeRayCharged::Finish()
 void AProjectileFreezeRayCharged::OnLifeTimeEnd()
 {
     Finish();
-    if (m_pUnk64->m_iActive != 0)
-        m_pUnk64->Hide();
+    if (m_pCrystals->m_iActive != 0)
+        m_pCrystals->Hide();
     if (m_oChargeBurst.GetTimeLeft() != -1.0f)
         m_oChargeBurst.Cancel();
     m_aSnowflakes[0]->SetVisible(0);
@@ -195,7 +195,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     if (pEntity->CanBeFrozen())
                         AIceCubeManager::ms_pSingleton->FreezeEntity(pEntity);
                 }
-                m_pUnk64->Spawn(vHit, vNormal);
+                m_pCrystals->Spawn(vHit, vNormal);
 
                 TQuaternion oRotation;
                 oRotation.MatToQuat(TMatrix44::IDENTITY);

@@ -84,7 +84,7 @@ void AElectricBeam::UpdateBeam(TFLOAT a_fUnk)
         m_oModel->SetFXMeshValues(pState->m_fUnk0, 0, pState->m_fUnk4, 0);
 
         if (iOldIndex != pState->m_iIndex && ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0) {
-            TVector4 oVec = m_oModel->m_vUnk40;
+            TVector4 oVec = m_oModel->m_vFacing;
             TVector3 &v = oVec.AsVector3();
             v.x = -v.x;
             v.y = -v.y;

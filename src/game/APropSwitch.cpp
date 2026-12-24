@@ -14,20 +14,20 @@ TDEFINE_CLASS(APropSwitch, AWorldPropAnimated, 0x10000, 16);
 
 APropSwitch::APropSwitch()
 {
-    m_iUnk170 = 0;
+    m_iSwitched = 0;
     m_iTriggerOnce = 0;
     m_fDelay = 0.0f;
-    m_fUnk17C = 0.0f;
+    m_fDelayLeft = 0.0f;
     ANTWorldEntityAnimated::SetVisible(1);
 }
 
 APropSwitch::APropSwitch(const TPString8 &a_rName)
     : AWorldPropAnimated(a_rName)
 {
-    m_iUnk170 = 0;
+    m_iSwitched = 0;
     m_iTriggerOnce = 0;
     m_fDelay = 0.0f;
-    m_fUnk17C = 0.0f;
+    m_fDelayLeft = 0.0f;
     m_fUnk180 = 0.0f;
     m_fUnk184 = 0.0f;
     m_iUnk188 = 1;
@@ -50,7 +50,7 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 TBOOL APropSwitch::CanInteract()
 {
     TBOOL bResult = TFALSE;
-    if ((m_iUnk170 == 0 || m_iTriggerOnce == 0) && m_fUnk180 <= 0.0f && m_iActivated)
+    if ((m_iSwitched == 0 || m_iTriggerOnce == 0) && m_fUnk180 <= 0.0f && m_iActivated)
         bResult = TTRUE;
     return bResult;
 }
@@ -64,10 +64,10 @@ void APropSwitch::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_fUnk17C > 0.0f) {
-        m_fUnk17C -= a_fDeltaTime;
-        if (m_fUnk17C <= 0.0f) {
-            m_iUnk170 = 1;
+    if (m_fDelayLeft > 0.0f) {
+        m_fDelayLeft -= a_fDeltaTime;
+        if (m_fDelayLeft <= 0.0f) {
+            m_iSwitched = 1;
             TriggerAllTargets(this);
         }
     }
@@ -82,7 +82,7 @@ void APropSwitch::UpdateGlow(TFLOAT a_fDeltaTime)
     if (!HasGlow())
         return;
 
-    if (m_iUnk170 == 1) {
+    if (m_iSwitched == 1) {
         m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
     } else if ((m_fUnk184 += a_fDeltaTime) > 1.2f) {
         if (m_iUnk188)
@@ -108,10 +108,10 @@ void APropSwitch::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropSwitch::Press()
 {
     if (m_fDelay > 0.0f) {
-        m_fUnk17C = m_fDelay;
+        m_fDelayLeft = m_fDelay;
         m_fUnk180 = m_fDelay;
         return;
     }
-    m_iUnk170 = 1;
+    m_iSwitched = 1;
     TriggerAllTargets(this);
 }

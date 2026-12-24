@@ -29,7 +29,7 @@ static inline void ClearEffect(TINT &a_riTimer, AParticleEmitter *&a_rpEffect)
 
 ACrystalCentre::ACrystalCentre()
 {
-    ClearEffect(m_iUnk1E0, m_pUnk1E4);
+    ClearEffect(m_iEffectState, m_pEmitter);
 }
 
 void ACrystalCentre::LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime)
@@ -45,8 +45,8 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
     AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
-        m_pUnk1E4 = pEffect->GetEmitter(lbl_80196FFC);
-        AParticle *pObj = m_pUnk1E4->EmitOne();
+        m_pEmitter = pEffect->GetEmitter(lbl_80196FFC);
+        AParticle *pObj = m_pEmitter->EmitOne();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
             v.y += -0.02f;
@@ -59,17 +59,17 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
             pObj->m_pMatrix = &m_mtx1A0;
         }
     }
-    m_iUnk1E0 = 1;
+    m_iEffectState = 1;
 }
 
 void ACrystalCentre::Hide()
 {
     SetVisible(0);
     m_iActive = 0;
-    m_iUnk1E0 = 0;
-    if (m_pUnk1E4 != 0) {
-        m_pUnk1E4->m_pUnkC->m_pSystem->Kill();
-        m_pUnk1E4 = 0;
+    m_iEffectState = 0;
+    if (m_pEmitter != 0) {
+        m_pEmitter->m_pData->m_pSystem->Kill();
+        m_pEmitter = 0;
     }
 }
 
@@ -78,14 +78,14 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
     if (m_iActive == 0)
         return;
 
-    if (m_iUnk1E0 == 2) {
-        if (m_pUnk1E4 != 0 && m_pUnk1E4->GetNumParticles() != 0)
+    if (m_iEffectState == 2) {
+        if (m_pEmitter != 0 && m_pEmitter->GetNumParticles() != 0)
             return;
         m_iActive = 0;
-        m_iUnk1E0 = 0;
-        if (m_pUnk1E4 != 0) {
-            m_pUnk1E4->m_pUnkC->m_pSystem->StopEmitting(0, 1);
-            m_pUnk1E4 = 0;
+        m_iEffectState = 0;
+        if (m_pEmitter != 0) {
+            m_pEmitter->m_pData->m_pSystem->StopEmitting(0, 1);
+            m_pEmitter = 0;
         }
         return;
     }
@@ -95,15 +95,15 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
     TFLOAT fValue = pObj144->m_fValue;
     if (fValue <= 0.0f) {
         SetVisible(0);
-        m_iUnk1E0 = 2;
+        m_iEffectState = 2;
     } else {
-        m_oUnkD0.m_fUnk28 = fValue;
+        m_oStaticMesh.m_fUnk28 = fValue;
         AKeyframedValue *pObj100 = &m_oUnk100;
         pObj100->Update(a_fTime);
         TFLOAT fScaled = pObj100->m_fValue;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;
-        m_oUnkD0.m_vScale.Set(fScaled, fScaled, fScaled, 1.0f);
+        m_oStaticMesh.m_vScale.Set(fScaled, fScaled, fScaled, 1.0f);
     }
     ANTWorldEntity::Tick(a_fTime);
 }

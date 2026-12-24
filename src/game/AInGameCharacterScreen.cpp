@@ -41,20 +41,20 @@
 AInGameCharacterScreen::AInGameCharacterScreen(AInGameMainMenuState *a_pState)
     : AInGameMessageScreen(a_pState)
 {
-    m_pUnk138 = TNULL;
-    m_pUnk138 = new T2GUIRectangle();
-    m_pUnk138->SetAttachment(0, 6);
-    m_pUnk138->m_uiFlags &= ~1;
-    m_pUnk12C->AddChildTail(m_pUnk138);
+    m_pHolder = TNULL;
+    m_pHolder = new T2GUIRectangle();
+    m_pHolder->SetAttachment(0, 6);
+    m_pHolder->m_uiFlags &= ~1;
+    m_pPrompt->AddChildTail(m_pHolder);
 }
 
 AInGameCharacterScreen::~AInGameCharacterScreen()
 {
     OnDeactivate();
-    if (m_pUnk138) {
-        m_pUnk138->RemoveFromParent();
-        delete m_pUnk138;
-        m_pUnk138 = TNULL;
+    if (m_pHolder) {
+        m_pHolder->RemoveFromParent();
+        delete m_pHolder;
+        m_pHolder = TNULL;
     }
 }
 
@@ -63,7 +63,7 @@ void AInGameCharacterScreen::ShowCharacterMessage(const TWCHAR *a_wszText, TINT 
     ShowMessage(a_wszText);
     if (a_iCharacter) {
         T2GUITextureSection *pSection = ASSeqState::GetPortrait(a_iCharacter);
-        m_pUnk138->Create(pSection->GetWidth(), pSection->GetHeight());
+        m_pHolder->Create(pSection->GetWidth(), pSection->GetHeight());
         // The material is read first; each corner's UV pair is copied
         // through TVector2's array constructor (a load and a store per float).
         T2GUIMaterial *pMaterial = pSection->GetMaterial();
@@ -71,7 +71,7 @@ void AInGameCharacterScreen::ShowCharacterMessage(const TWCHAR *a_wszText, TINT 
         TVector2 v1(&pSection->m_fUnk24);
         TVector2 v2(&pSection->m_fUnk2C);
         TVector2 v3(&pSection->m_fUnk34);
-        m_pUnk138->SetTextureAndUVs(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
-        m_pUnk138->m_uiFlags |= 1;
+        m_pHolder->SetTextureAndUVs(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
+        m_pHolder->m_uiFlags |= 1;
     }
 }

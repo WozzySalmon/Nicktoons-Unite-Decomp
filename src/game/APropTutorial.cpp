@@ -43,8 +43,8 @@ APropTutorial::APropTutorial()
 
     SetVisible(1);
 
-    m_oUnk180.Init(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
-    m_oUnk180.SetAlpha(0.75f);
+    m_oGroundParticle.Init(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
+    m_oGroundParticle.SetAlpha(0.75f);
 }
 
 APropTutorial::~APropTutorial()
@@ -75,8 +75,8 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
                 AParticle *pParticle = ms_pUnk80195BB8->EmitOne();
                 if (pParticle) {
                     pParticle->m_fUnk5C = 1.2f;
-                    m_oUnk180.SetParticle(pParticle);
-                    m_oUnk180.UpdateAt(m_vTranslation, 0.0f);
+                    m_oGroundParticle.SetParticle(pParticle);
+                    m_oGroundParticle.UpdateAt(m_vTranslation, 0.0f);
                 }
             }
         } else {
@@ -84,14 +84,14 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
             m_pFollowParticle = (AEntityFollowParticle *)a_bOn;
 
             if (ms_pUnk80195BB8) {
-                AGroundParticle *pObj = &m_oUnk180;
+                AGroundParticle *pObj = &m_oGroundParticle;
                 TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
                 if (bUnk)
                     pObj->ReleaseParticle();
 
                 ms_iUnkBBC--;
                 if (ms_iUnkBBC == 0) {
-                    ms_pUnk80195BB8->m_pUnkC->m_pSystem->Kill();
+                    ms_pUnk80195BB8->m_pData->m_pSystem->Kill();
                     ms_pUnk80195BB8 = TNULL;
                 }
             }
@@ -103,7 +103,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    AGroundParticle *pObj = &m_oUnk180;
+    AGroundParticle *pObj = &m_oGroundParticle;
     TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
     if (bUnk) {
         AOscillatingValue *pGlow = &m_oUnk1F0;
@@ -117,7 +117,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         m.GetTranslation() = v;
         SetMatrix(m);
 
-        m_oUnk180.UpdateAt(m_vTranslation, a_fDeltaTime);
+        m_oGroundParticle.UpdateAt(m_vTranslation, a_fDeltaTime);
         if (m_pFollowParticle)
             m_pFollowParticle->SetSize(pGlow->m_fValue + 1.75f);
     }

@@ -85,8 +85,8 @@ static TPString8Static s_strLogoJN = "AbilityPickUpLogoJN";
 TVector4 s_avAbilityPodColours[4] __attribute__((aligned(16)));
 
 AAbilityPod::AAbilityPod()
-    : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fUnk18C(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
-      m_iHintID(0), m_oUnk200(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oUnk27C(0.1f, 0.0f)
+    : m_iPickupState(0), m_oHints(10, 0), m_iForAnyPlayer(0), m_fPodTime(0.0f), m_fUnk198(0.0f), m_iUnk1B0(0), m_iUnk1B4(1),
+      m_iHintID(0), m_oGasBurst(s_strAbilityPodGasCloudDP, 0x20, 0.0f), m_oUnk268(0.1f, 0.0f), m_oScroll(0.1f, 0.0f)
 {
     AddHint(9, 0x83);
     AddHint(10, 0x84);
@@ -140,7 +140,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRing.m_oString);
-        m_oUnk200.m_strEffect = s_strAbilityPodChargeTT;
+        m_oGasBurst.m_strEffect = s_strAbilityPodChargeTT;
         m_pStr260 = s_strAbilityPodGasCloseTT;
         m_pStr264 = s_strWidth;
         break;
@@ -150,7 +150,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingSB.m_oString);
-        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseJN;
+        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseJN;
         m_pStr260 = s_strAbilityPodGasCloudJN;
         m_pStr264 = s_strAbilityPodChargeJN;
         break;
@@ -160,7 +160,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingJN.m_oString);
-        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseDP;
+        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseDP;
         m_pStr260 = s_strAbilityPodGasCloudDP;
         m_pStr264 = s_strAbilityPodChargeDP;
         break;
@@ -170,7 +170,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingTT.m_oString);
-        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseSB;
+        m_oGasBurst.m_strEffect = s_strAbilityPodGasCloseSB;
         m_pStr260 = s_strAbilityPodGasCloudSB;
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
@@ -206,14 +206,14 @@ void AAbilityPod::CreateModels()
     m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
     AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
     TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
-    m_oUnk1D0.SetColour((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
+    m_oGlow.SetColour((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
                           (TINT)(vColour.z * 255.0f) << 8);
-    m_oUnk1D0.SetSize(3.0f);
+    m_oGlow.SetSize(3.0f);
 }
 
 void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
 {
-    ANamedAnimationSet *pSet = a_pAnim->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = a_pAnim->m_oAnimations.GetNamedAnimationSet();
     ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
@@ -249,7 +249,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
         case 1:
             if (iOld == 0) {
                 m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
-                m_oUnk1D0.Start();
+                m_oGlow.Start();
                 m_pModel1C8->SetVisible(0);
                 m_iUnk1B0 = iOld;
             } else {
@@ -278,7 +278,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
             break;
         }
         m_iPickupState = a_iState;
-        m_fUnk18C = 0.0f;
+        m_fPodTime = 0.0f;
     }
 }
 
@@ -350,7 +350,7 @@ void AAbilityPod::PostCreate()
     m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
     m_vUnk1A0 = v;
     v.y -= 0.006f;
-    m_oUnk1D0.SetPosition(v);
+    m_oGlow.SetPosition(v);
     v.y -= 0.13f;
     m_pAnim1BC->GetModelRef()->SetPosition(v);
     m_pModel1C0->SetPosition(v);
@@ -378,8 +378,8 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
     if ((m_ucEntityBits & 0x10) || m_iPickupState == 0) {
         m_oUnk268.Update(a_fDeltaTime);
-        m_oUnk27C.Update(a_fDeltaTime);
-        m_fUnk18C += a_fDeltaTime;
+        m_oScroll.Update(a_fDeltaTime);
+        m_fPodTime += a_fDeltaTime;
         m_fUnk198 += a_fDeltaTime;
 
         TINT iBone = m_pAnimD0->GetModelRef()->GetBone(*s_strAbilityTop.m_oString);
@@ -407,10 +407,10 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 m_pModel1C4->SetOpacity(1.0f - fScale);
                 TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
-                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_oGlow.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
-            if (m_fUnk18C > 0.15f && m_iUnk1B0 == 0) {
+            if (m_fPodTime > 0.15f && m_iUnk1B0 == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
@@ -418,17 +418,17 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_iUnk1B0 = 1;
             }
 
-            if (m_fUnk18C > 10.0f && !IsPlayerNear())
+            if (m_fPodTime > 10.0f && !IsPlayerNear())
                 SetPodState(0);
             else if (m_iForAnyPlayer == 1 && !IsPlayerNear())
                 SetPodState(0);
 
-            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
             break;
         case 2:
             if (!m_pPlayer194->IsPlayerControlled()) {
                 SetPodState(1);
-            } else if (m_fUnk18C > 3.0f) {
+            } else if (m_fPodTime > 3.0f) {
                 m_iForAnyPlayer = 1;
                 // Every target but the first (the original advances the
                 // iterator once before the loop's first test).
@@ -442,28 +442,28 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 AWeaponManager::ms_pSingleton->SetUnlocked(m_iAbility, m_iAbilityOwner, 1);
                 SetPodState(1);
             }
-            m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+            m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
             break;
         case 0:
             if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 TVector4 vColour = s_avAbilityPodColours[m_iAbilityOwner];
-                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
-                m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
+                m_oGlow.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_pModel1C0->SetFXMeshValues(m_oScroll.GetUnk0(), 0, m_oScroll.GetUnk4(), 0);
                 if (m_iForAnyPlayer == 0)
                     m_pModel1C4->SetOpacity(1.0f - fScale);
             } else {
                 m_pModel1C8->SetVisible(m_iForAnyPlayer ^ 1);
                 m_pModel1C0->SetVisible(0);
-                m_oUnk1D0.Stop();
+                m_oGlow.Stop();
             }
 
-            if (m_fUnk18C > 0.85f && m_iUnk1B4 == 0) {
+            if (m_fPodTime > 0.85f && m_iUnk1B4 == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                m_oUnk200.StartDelayed(oMatrix);
+                m_oGasBurst.StartDelayed(oMatrix);
                 m_iUnk1B4 = 1;
             }
             break;

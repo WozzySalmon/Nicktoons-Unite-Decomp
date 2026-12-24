@@ -138,19 +138,19 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         if (m_fCountdown <= 0.0f) {
             switch (ARandom::GetSingleton()->m_oRandom.GetInt(4)) {
             case 0:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
+                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget1.m_oString);
                 break;
             case 1:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
+                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget2.m_oString);
                 break;
             case 2:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
+                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget3.m_oString);
                 break;
             case 3:
-                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
+                if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oAnimations.HasMainAnim())
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget4.m_oString);
                 break;
             }

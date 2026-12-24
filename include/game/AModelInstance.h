@@ -49,7 +49,7 @@ public:
     TFLOAT m_fTurn; // 0x30: the angle AddTurn adds to
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
-    TVector4 m_vUnk40;     // 0x40..0x4F
+    TVector4 m_vFacing;     // 0x40..0x4F
     // ACalamitousTurret clears this vector when its timer expires.
     TVector4 m_vUnk50;     // 0x50
     TVector4 m_vAmbientColour;     // 0x60: the model's aim position
@@ -58,8 +58,8 @@ public:
     TVector4 *m_pvScale;    // 0x90: set to 0x20 (the transform object's hook)
     AModelInstance *m_pUnk94; // 0x94
     TINT m_aiUnk98[6];     // 0x98..0xAF
-    TFLOAT m_fUnkB0;       // 0xB0
-    TFLOAT m_fUnkB4;       // 0xB4
+    TFLOAT m_fLightBlend;       // 0xB0
+    TFLOAT m_fLightBlendSpeed;       // 0xB4
     // 0xB8: the vtable pointer
 
     // Stores its float on the model and sets a bit in its flags (fn_7F05C5A0).

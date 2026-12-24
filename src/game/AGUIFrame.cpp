@@ -22,7 +22,7 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     m_iUnk98 = a_iUnk98;
     m_iUnkA0 = a_iUnkA0;
     m_ppStyle = a_ppNames;
-    m_fUnkA8 = 1.0f;
+    m_fBorderScale = 1.0f;
     m_iUnkB0 = 0;
     m_iUnkAC = 1;
 
@@ -39,11 +39,11 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
     pUV[3].Set(1.0f, 1.0f);
     AddChildHead(m_pUnk94);
 
-    m_pUnk90 = new T2GUIPolygon();
-    m_pUnk90->CreateBuffers(8);
-    m_pUnk90->m_iUnk3C = a_iGlowColour;
-    m_pUnk90->m_iUnk30 = m_pUnk90->m_iUnk2C = 0;
-    AddChildHead(m_pUnk90);
+    m_pGlow = new T2GUIPolygon();
+    m_pGlow->CreateBuffers(8);
+    m_pGlow->m_iUnk3C = a_iGlowColour;
+    m_pGlow->m_iUnk30 = m_pGlow->m_iUnk2C = 0;
+    AddChildHead(m_pGlow);
 
     for (TINT i = 0; i < 8; i++) {
         m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
@@ -61,8 +61,8 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
 
 AGUIFrame::~AGUIFrame()
 {
-    m_pUnk90->RemoveFromParent();
-    delete m_pUnk90;
+    m_pGlow->RemoveFromParent();
+    delete m_pGlow;
     m_pUnk94->RemoveFromParent();
     delete m_pUnk94;
     m_pContent->RemoveFromParent();
@@ -76,8 +76,8 @@ AGUIFrame::~AGUIFrame()
 void AGUIFrame::SetShown(TINT a_iShown)
 {
     m_iUnkAC = a_iShown;
-    if (m_pUnk90)
-        m_pUnk90->SetFlag(1, a_iShown);
+    if (m_pGlow)
+        m_pGlow->SetFlag(1, a_iShown);
     if (m_pUnk94)
         m_pUnk94->SetFlag(1, a_iShown);
     if (m_pContent)
@@ -100,7 +100,7 @@ void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC,
     TFLOAT fY1 = 0.0f;
     TFLOAT fPos = a_fPos * 0.5f;
     if (a_iUnk != 0)
-        fPos -= m_fUnkA8 * 10.0f;
+        fPos -= m_fBorderScale * 10.0f;
     if (a_iFlip != 0)
         fY0 = fHeight;
     else
@@ -151,7 +151,7 @@ void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, T
     }
     TFLOAT fShift;
     if (a_iUnk != 0) {
-        fShift = m_fUnkA8 * 10.0f;
+        fShift = m_fBorderScale * 10.0f;
         if (a_iFlip == 0)
             fShift = -fShift;
     } else {
@@ -195,7 +195,7 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
     TFLOAT *pUV = m_apIcon[a_iIcon]->m_pFloats58;
     TFLOAT fShift;
     if (a_iShift != 0) {
-        fShift = m_fUnkA8 * 10.0f;
+        fShift = m_fBorderScale * 10.0f;
         if (a_iIcon != 6)
             fShift = -fShift;
     } else {
@@ -235,7 +235,7 @@ void AGUIFrame::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
     a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
     if (m_iUnk98 != 0)
-        a_rfWidth = m_fUnkA8 * 10.0f + a_rfWidth;
+        a_rfWidth = m_fBorderScale * 10.0f + a_rfWidth;
 }
 
 // Lays the picture out in its size (the parent's, when it follows it): the
@@ -261,7 +261,7 @@ void AGUIFrame::Render()
     TINT iShift = m_iUnk98;
     TFLOAT fShift;
     if (iShift != 0)
-        fShift = m_fUnkA8 * 10.0f;
+        fShift = m_fBorderScale * 10.0f;
     else
         fShift = 0.0f;
     TFLOAT fBorder = GetStyle()->m_fBorder;
@@ -271,7 +271,7 @@ void AGUIFrame::Render()
     TFLOAT fHalfW = fIconW * 0.5f;
     // One pointer for both corner arrays (the glow's, then the inner
     // frame's): the original reuses the variable.
-    TFLOAT *pFloats = m_pUnk90->m_pFloats54;
+    TFLOAT *pFloats = m_pGlow->m_pFloats54;
     pFloats[0] = fBorder + fHalfW;
     pFloats[1] = fBorder;
     pFloats[2] = fBorder + fInnerW - fHalfW;
@@ -319,14 +319,14 @@ void AGUIFrame::SetColourA(TUINT32 a_uiColour)
 
 void AGUIFrame::SetColourB(TUINT32 a_uiColour)
 {
-    if (m_pUnk90)
-        m_pUnk90->m_iUnk3C = a_uiColour;
+    if (m_pGlow)
+        m_pGlow->m_iUnk3C = a_uiColour;
 }
 
 void AGUIFrame::SetGlowAlpha(TFLOAT a_fAlpha)
 {
-    if (m_pUnk90)
-        Unk7F209E5C(m_pUnk90, a_fAlpha);
+    if (m_pGlow)
+        Unk7F209E5C(m_pGlow, a_fAlpha);
 }
 
 void AGUIFrame::SetTextAlpha(TFLOAT a_fAlpha)

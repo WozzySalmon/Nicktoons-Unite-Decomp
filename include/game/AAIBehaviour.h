@@ -136,7 +136,7 @@ public:
     // (r4) and stops looking when it returns non-zero.
     virtual TINT Unk7F1B9C30(ANTWorldEntity *a_pEntity); // slot 37
     // Slot 38: refreshes the enemy list (m_oEnemies) with the time since the
-    // last refresh (Tick passes its m_fUnkC0 timer in f1).
+    // last refresh (Tick passes its m_fMemoryTime timer in f1).
     virtual void UpdateMemory(TFLOAT a_fDeltaTime); // slot 38
     virtual TBOOL NeedsNewEnemy(); // slot 39
     // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
@@ -156,7 +156,7 @@ public:
     // enemy behaviours read the word through an index register (lwzx with a
     // register known to hold 0), which a plain mask test doesn't give.
     TBOOL IsUnk1CSet(TINT a_iBit) const TSTRIPPED;
-    // Whether m_pUnkC4 is set and its 0xC float is 0 (the callers build the
+    // Whether m_pSelectedEnemy is set and its 0xC float is 0 (the callers build the
     // result in a register after their own test of slot 21). Defined in
     // game/AAIBehaviourTarget.h, which only its users include: units
     // without it (AAIBehaviour, AEnemyBehaviour) have no 0.0f for it.
@@ -175,8 +175,8 @@ public:
     AAIEnemyList m_oEnemies;    // 0x24: list of the nearby characters
     TUINT8 m_aUnk2C[0x4];             // 0x2C..0x2F
     T2ObjectPool<AAIBehaviourEnemy, 5> m_oEnemyPool; // 0x30..0xBF: the enemy list's nodes (16-aligned objects)
-    TFLOAT m_fUnkC0;                  // 0xC0
-    AAIEnemyNode *m_pUnkC4;       // 0xC4
+    TFLOAT m_fMemoryTime;                  // 0xC0
+    AAIEnemyNode *m_pSelectedEnemy;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
     ANTWorldEntity *m_pNextEscortTarget;        // 0xC8
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor

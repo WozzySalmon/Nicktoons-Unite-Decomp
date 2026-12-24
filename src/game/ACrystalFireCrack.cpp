@@ -31,7 +31,7 @@ void ACrystalFireCrack::LoadModel(const TString8 &a_rModelName)
 
 void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
-    AStaticMesh *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oStaticMesh;
     TVector4 vPosition(a_rcVec);
     TMatrix44 oTransform;
 
@@ -53,7 +53,7 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
         AKeyframedValue *pUnk100 = &m_oUnk100;
 
         pUnk144->Update(a_fDeltaTime);
-        m_oUnkD0.m_fUnk28 = pUnk144->m_fValue;
+        m_oStaticMesh.m_fUnk28 = pUnk144->m_fValue;
 
         pUnk100->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk100->m_fValue;
@@ -61,7 +61,7 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
             m_iActive = 0;
             SetVisible(0);
         } else {
-            m_oUnkD0.m_vScale.Set(fValue, 1.0f, 1.0f, 1.0f);
+            m_oStaticMesh.m_vScale.Set(fValue, 1.0f, 1.0f, 1.0f);
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

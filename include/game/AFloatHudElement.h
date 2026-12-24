@@ -72,12 +72,12 @@ public:
     void Unk7F01A130();
     void UpdateFrame(TFLOAT a_fDeltaTime);
 
-    TFLOAT m_fUnkC4;                  // 0xC4
-    TFLOAT m_fUnkC8;                  // 0xC8
+    TFLOAT m_fWheelPosition;                  // 0xC4
+    TFLOAT m_fWheelSpeed;                  // 0xC8
     TFLOAT m_fUnkCC;                  // 0xCC
-    TINT m_iUnkD0;                    // 0xD0
+    TINT m_iWheelState;                    // 0xD0
     TINT m_iUnkD4;                    // 0xD4
-    TINT m_iUnkD8;                    // 0xD8
+    TINT m_iShownCharacter;                    // 0xD8
 };
 
 void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("SetTransform__12T2GUIElementfff");
@@ -162,7 +162,7 @@ public:
     TNodeList<AFloatHudEntry> m_oShown;     // 0x630
     TNodeList<AFloatHudEntry> m_oFree;      // 0x640
     TSortedArray<AFloatHudEntry *, AFloatHudEntrySort> m_oVector650; // 0x650: grows by 10; the shown entries in view, nearest first
-    TINT m_iUnk660;                         // 0x660
+    TINT m_iNumTexts;                         // 0x660
     TGenericListener m_oListener;           // 0x664
 };
 

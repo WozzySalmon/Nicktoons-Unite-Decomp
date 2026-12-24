@@ -13,7 +13,7 @@
 // --- AInGamePlayerScreen ---
 
 AInGamePlayerScreen::AInGamePlayerScreen(AInGameMainMenuState *a_pState, TINT a_iFlag)
-    : AInGameMenuScreen(a_pState, 0), m_iUnk124(0), m_pMessage(TNULL), m_fUnk12C(0.0f),
+    : AInGameMenuScreen(a_pState, 0), m_iPlayerState(0), m_pMessage(TNULL), m_fStateTime(0.0f),
       m_iUnk130(a_iFlag)
 {
     m_iUnk1B4 = 5;
@@ -131,7 +131,7 @@ void AInGamePlayerScreen::Close()
 
 TBOOL AInGamePlayerScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_iUnk124 != 4 || m_fUnk12C <= 1.0f || a_iCommand == 2)
+    if (m_iPlayerState != 4 || m_fStateTime <= 1.0f || a_iCommand == 2)
         return TTRUE;
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
@@ -160,10 +160,10 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
         g_oTheApp.SetUnk74(0);
         break;
     default:
-        switch (m_iUnk124) {
+        switch (m_iPlayerState) {
         case 0:
             if (m_pState->m_iFadingIn == 0) {
-                m_iUnk124 = 1;
+                m_iPlayerState = 1;
                 m_pMessage->m_uiFlags |= 1;
                 m_pMessage->m_oText.SetAlpha(0.0f);
                 m_pMessage->SetAlphaAnimation(1, 0, 0);
@@ -172,7 +172,7 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
             break;
         case 1:
             if (m_pMessage->m_iAlphaRunning == 0)
-                m_iUnk124 = 3;
+                m_iPlayerState = 3;
             break;
         case 3:
             m_pMenu->ShowEntries(1);
@@ -181,10 +181,10 @@ void AInGamePlayerScreen::Update(TFLOAT a_fDeltaTime)
                 T2GUITransform &rTransform = m_pMenu->m_pHintRow->m_oTransform;
                 rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - AHudData::ms_pSingleton->m_pMenu->m_fPauseTextRise);
             }
-            m_iUnk124 = 4;
+            m_iPlayerState = 4;
             break;
         case 4:
-            m_fUnk12C += a_fDeltaTime;
+            m_fStateTime += a_fDeltaTime;
             break;
         }
         break;

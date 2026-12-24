@@ -34,8 +34,8 @@ public:
     TFLOAT m_fUnk54;          // 0x54
     TFLOAT m_fUnk58;          // 0x58
     ANTWorldEntity *m_pOwner; // 0x5C
-    TFLOAT m_fUnk60;          // 0x60
-    TFLOAT m_fUnk64;          // 0x64
+    TFLOAT m_fIconSize;          // 0x60
+    TFLOAT m_fIconScale;          // 0x64
     TFLOAT m_fUnk68;          // 0x68
     TINT m_iUnk6C;            // 0x6C
 };

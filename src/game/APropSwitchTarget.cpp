@@ -33,7 +33,7 @@ APropSwitchTarget::~APropSwitchTarget()
     if (m_pAnimD0 && m_pTargetAnimation) {
         {
             TRef<ANamedAnimationSet> oRef;
-            oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oRef = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oRef->RemoveAnimation(m_pTargetAnimation);
         }
         if (m_pTargetAnimation)
@@ -49,17 +49,17 @@ void APropSwitchTarget::Tick(TFLOAT a_fDeltaTime)
 
 void APropSwitchTarget::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
-    if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iTriggerOnce == 0 || m_iUnk170 == 0)) {
+    if ((a_iKey == 0xE || a_iKey == 0xF) && (m_iTriggerOnce == 0 || m_iSwitched == 0)) {
         if (m_pTargetAnimation)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
         APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
-        m_iUnk170 = 1;
+        m_iSwitched = 1;
     }
 }
 
 void APropSwitchTarget::PostCreate()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pTargetAnimation = new ANamedAnimation(&lbl_80197624);
 

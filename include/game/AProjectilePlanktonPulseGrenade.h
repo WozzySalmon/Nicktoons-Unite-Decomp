@@ -39,18 +39,18 @@ public:
     TSTRIPPED TFLOAT StrippedNegOne();
 
     TUnk7F177094 *m_pShooter;     // 0x40: the entity the projectile belongs to
-    TUnk7F021524 *m_pUnk44;     // 0x44
+    TUnk7F021524 *m_pPulse;     // 0x44
     AAnimatableObject *m_pFollowedAnimatable; // 0x48: the animation whose bone the projectile follows
-    ANamedAnimation *m_pUnk4C;     // 0x4C
+    ANamedAnimation *m_pPulseAnimation;     // 0x4C
     TINT m_iTracksTarget;              // 0x50: the target-tracking flag
-    TINT m_iUnk54;              // 0x54
-    TFLOAT m_fUnk58;            // 0x58
-    AParticleSystemGeneric *m_pUnk5C;  // 0x5C
-    AProjectileShadow m_oUnk60;      // 0x60
+    TINT m_iBone;              // 0x54
+    TFLOAT m_fScale;            // 0x58
+    AParticleSystemGeneric *m_pEffect;  // 0x5C
+    AProjectileShadow m_oShadow;      // 0x60
     TFLOAT m_fUnk70;            // 0x70
     TUINT8 m_aUnk74[0xC];       // 0x74..0x7F
 };
 
-inline TFLOAT AProjectilePlanktonPulseGrenade::GetShadowHeight() { return m_fUnk58; }
+inline TFLOAT AProjectilePlanktonPulseGrenade::GetShadowHeight() { return m_fScale; }
 
 #endif

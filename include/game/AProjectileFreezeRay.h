@@ -48,7 +48,7 @@ public:
     void SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474);
     TBOOL FindGround(const TVector4 &a_rUnk10, TVector4 &a_rOut, TVector4 &a_rNormal);
 
-    TUnk7F1820F8Obj *m_pUnk40;     // 0x40
+    TUnk7F1820F8Obj *m_pShooter;     // 0x40
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
     TVector4 m_vUnk50;             // 0x50
     TFLOAT m_fTraceTime;               // 0x60: time to the first trace

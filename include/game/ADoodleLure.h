@@ -34,7 +34,7 @@ public:
     TFLOAT m_fTimeLeft;          // 0x64: time left before the enemies are gathered
     TFLOAT m_fGatherTime;          // 0x68: time since the last gathering
     TINT m_iUnk6C;            // 0x6C
-    TINT m_iUnk70;            // 0x70
+    TINT m_iHasLured;            // 0x70
     TINT m_iState;            // 0x74: state (2, 3 or 4)
     TINT m_iFadePhase;            // 0x78: the fading-to-black phase
     TFLOAT m_fBrightness;          // 0x7C: the brightness to fade

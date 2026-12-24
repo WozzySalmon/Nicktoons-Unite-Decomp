@@ -53,7 +53,7 @@ void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fZero = 0.0f;
         if (fUnk <= fZero)
             return;
-        TFLOAT fTime = m_pManager->m_fUnkC;
+        TFLOAT fTime = m_pManager->m_fTaskTime;
         TFLOAT fLimit = (m_pManager->m_ppTasks != TNULL) ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_fUnk4 : fZero;
         if (fTime <= fLimit)
             return;

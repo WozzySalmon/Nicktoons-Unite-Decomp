@@ -144,7 +144,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0xAF:
-        if (m_pManager->m_fUnkC > g_pUnk80195B1C->m_pUnkC->m_fUnk128)
+        if (m_pManager->m_fTaskTime > g_pUnk80195B1C->m_pUnkC->m_fUnk128)
             OnTaskFinished(0xAF, 0);
         return;
     case 0xF:

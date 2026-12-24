@@ -99,8 +99,8 @@ public:
     void OnControllersBack();
     TINT GetControllerPort(TInputDeviceController *a_pDevice);
 
-    AGUIMessagePrompt *m_pUnk58;       // 0x58
-    T2GUIRectangle *m_pUnk5C;       // 0x5C
+    AGUIMessagePrompt *m_pPrompt;       // 0x58
+    T2GUIRectangle *m_pBackground;       // 0x5C
     TINT m_iUnk60;                // 0x60
     TINT m_iUnk64;                // 0x64
     TUINT16 m_uiUnk68;            // 0x68

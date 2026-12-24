@@ -27,8 +27,8 @@ public:
     TFLOAT m_fMaxSoundDistance;      // 0xD0, "MaxSoundDistance"
     TFLOAT m_fMinSoundDistance;      // 0xD4, "MinSoundDistance"
     TINT m_iSoundEffect;             // 0xD8, "SoundEffect"
-    TINT m_iUnkDC;                   // 0xDC
-    TINT m_iUnkE0;                   // 0xE0
+    TINT m_iPlaying;                   // 0xDC
+    TINT m_iSound;                   // 0xE0
     TBOOL m_bStartPlaying;           // 0xE4, "StartPlaying"
     TFLOAT m_fSoundVolumeFraction;   // 0xE8, "SoundVolumeFraction"
     TUINT8 m_aUnkEC[4];              // 0xEC

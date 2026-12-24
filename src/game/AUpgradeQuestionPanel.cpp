@@ -16,9 +16,9 @@ extern TCHAR lbl_800A5004[];
 AUpgradeQuestionPanel::AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2)
     : AUpgradePanel(a_pUnk), m_iUnk50(1), m_iUnk54(0xD), m_iUnk68(a_iUnk1), m_iUnk6C(a_iUnk2)
 {
-    m_pUnk58 = TNULL;
-    m_pUnk5C = TNULL;
-    TUtil::MemClear(&m_pUnk60, 8);
+    m_pFrame = TNULL;
+    m_pText = TNULL;
+    TUtil::MemClear(&m_pHint2, 8);
     Create(1, a_wszText, a_iUnk1, a_iUnk2);
 }
 
@@ -26,39 +26,39 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
 {
     // White and opaque black, written as float colours: their 0.0f stays in
     // f31 for the offsets at the end.
-    m_pUnk58 = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
+    m_pFrame = new AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
                                 0, 1, (const TCHAR **)lbl_800A5004);
-    AddChildTail(m_pUnk58);
+    AddChildTail(m_pFrame);
 
-    m_pUnk5C = new T2GUITextBox();
+    m_pText = new T2GUITextBox();
     AMenuFont *pFont = AMenuFont::ms_pSingleton;
-    m_pUnk5C->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
-    m_pUnk5C->SetText(a_wszText);
-    m_pUnk58->m_pContent->AddChildTail(m_pUnk5C);
+    m_pText->SetFont(pFont, pFont->GetWidth(a_wszText, 1.0f));
+    m_pText->SetText(a_wszText);
+    m_pFrame->m_pContent->AddChildTail(m_pText);
     AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pUnk4C->m_pInputMap);
 
     if (m_iUnk50 == 1) {
         const TWCHAR *pName = T2Locale::ms_pSingleton->GetString(0x156);
-        m_pUnk60 = new AButtonHint(a_iUnk2, pName, 1.0f);
-        m_pUnk60->UpdateIcon();
-        m_pUnk58->m_pContent->AddChildTail(m_pUnk60);
+        m_pHint2 = new AButtonHint(a_iUnk2, pName, 1.0f);
+        m_pHint2->UpdateIcon();
+        m_pFrame->m_pContent->AddChildTail(m_pHint2);
 
         pName = T2Locale::ms_pSingleton->GetString(0x157);
-        m_pUnk64 = new AButtonHint(a_iUnk1, pName, 1.0f);
-        m_pUnk64->UpdateIcon();
-        m_pUnk58->m_pContent->AddChildTail(m_pUnk64);
+        m_pHint1 = new AButtonHint(a_iUnk1, pName, 1.0f);
+        m_pHint1->UpdateIcon();
+        m_pFrame->m_pContent->AddChildTail(m_pHint1);
     }
 
     switch (m_iUnk50) {
     case 1:
-        m_pUnk5C->SetAttachment(4, 4);
-        m_pUnk64->SetAttachment(7, 8);
-        m_pUnk64->SetTransform(-5.0f, 0.0f, 0.0f);
-        m_pUnk60->SetAttachment(7, 6);
-        m_pUnk60->SetTransform(5.0f, 0.0f, 0.0f);
+        m_pText->SetAttachment(4, 4);
+        m_pHint1->SetAttachment(7, 8);
+        m_pHint1->SetTransform(-5.0f, 0.0f, 0.0f);
+        m_pHint2->SetAttachment(7, 6);
+        m_pHint2->SetTransform(5.0f, 0.0f, 0.0f);
         break;
     case 0:
-        m_pUnk5C->SetAttachment(4, 4);
+        m_pText->SetAttachment(4, 4);
         break;
     }
     AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
@@ -66,31 +66,31 @@ void AUpgradeQuestionPanel::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_
 
 AUpgradeQuestionPanel::~AUpgradeQuestionPanel()
 {
-    if (m_pUnk64) {
-        m_pUnk64->RemoveFromParent();
-        delete m_pUnk64;
-        m_pUnk64 = TNULL;
+    if (m_pHint1) {
+        m_pHint1->RemoveFromParent();
+        delete m_pHint1;
+        m_pHint1 = TNULL;
     }
-    if (m_pUnk60) {
-        m_pUnk60->RemoveFromParent();
-        delete m_pUnk60;
-        m_pUnk60 = TNULL;
+    if (m_pHint2) {
+        m_pHint2->RemoveFromParent();
+        delete m_pHint2;
+        m_pHint2 = TNULL;
     }
-    m_pUnk5C->RemoveFromParent();
-    delete m_pUnk5C;
-    m_pUnk58->RemoveFromParent();
-    delete m_pUnk58;
+    m_pText->RemoveFromParent();
+    delete m_pText;
+    m_pFrame->RemoveFromParent();
+    delete m_pFrame;
 }
 
 void AUpgradeQuestionPanel::Layout()
 {
     TFLOAT fX, fY;
     GetDimensions(fX, fY);
-    m_pUnk58->SetDimensions(fX, fY);
+    m_pFrame->SetDimensions(fX, fY);
     TFLOAT fWidth;
     TFLOAT fUnk;
-    m_pUnk58->GetMinimumSize(fWidth, fUnk);
-    T2GUITextBox *pText = m_pUnk5C;
+    m_pFrame->GetMinimumSize(fWidth, fUnk);
+    T2GUITextBox *pText = m_pText;
     TINT iShown = 1;
     TFLOAT fNewWidth = fX - (fWidth + fWidth);
     fX = fNewWidth;

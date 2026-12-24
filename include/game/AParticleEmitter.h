@@ -26,7 +26,7 @@ public:
     void Reset();
 
     AParticleSystemGeneric *m_pSystem; // 0x0: the system the emitter belongs to
-    AParticleEmitterType *m_pUnk4;  // 0x4
+    AParticleEmitterType *m_pType;  // 0x4
     void SetVelocity(const TVector4 &a_rcVelocity) { m_vVelocity = a_rcVelocity; }
 
     TINT m_iUnk8;                   // 0x8
@@ -106,7 +106,7 @@ public:
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
     // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.
 
-    AParticleEmitterData *m_pUnkC; // 0xC
+    AParticleEmitterData *m_pData; // 0xC
     TNodeList<AParticle> m_oParticleList; // 0x10: the emitter's particles
 };
 

@@ -42,7 +42,7 @@ public:
     TFLOAT m_fShotTime;         // 0x404: time until the next shot
     TINT m_aiGunBones[4];        // 0x408: the four gun bones
     TINT m_iCentreGunBone;           // 0x418: the centre gun bone
-    AShieldPopper *m_pUnk41C; // 0x41C
+    AShieldPopper *m_pPopperShield; // 0x41C
 
 private:
     void FindGunBones();

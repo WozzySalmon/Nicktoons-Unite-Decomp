@@ -191,13 +191,13 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
 void ASyndicateGruntBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pNode)
 {
     if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pUnk08) != 0) {
-        if (m_pUnkC4 != a_pNode) {
-            if (m_pUnkC4 != TNULL)
-                g_oUnk80128060.RemoveRef(m_pUnkC4->m_pUnk08);
+        if (m_pSelectedEnemy != a_pNode) {
+            if (m_pSelectedEnemy != TNULL)
+                g_oUnk80128060.RemoveRef(m_pSelectedEnemy->m_pUnk08);
             if (a_pNode != TNULL)
                 g_oUnk80128060.AddRef(a_pNode->m_pUnk08);
         }
-        m_pUnkC4 = a_pNode;
+        m_pSelectedEnemy = a_pNode;
     }
 }
 

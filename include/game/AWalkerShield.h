@@ -30,20 +30,20 @@ public:
     // True while the shield is up (AWalker's death drops it).
     TBOOL IsActive() const TSTRIPPED; // inline below; no copy in the original
 
-    TINT m_iUnk150;                  // 0x150
+    TINT m_iShieldState;                  // 0x150
     ANamedAnimation *m_pAnimation154;   // 0x154
     TFLOAT m_fUnk158;                // 0x158
     TRef<AModelInstance> m_oModel15C; // 0x15C
     ALinearPair m_oValue160;        // 0x160
-    TFLOAT m_fUnk174;                // 0x174
+    TFLOAT m_fScaleTime;                // 0x174
     TRef<AModelInstance> m_oModel178; // 0x178
     AShieldFlame m_aObjects17C[3];   // 0x17C..0x19F
     TINT m_aiIndices1A0[3];          // 0x1A0
-    TFLOAT m_fUnk1AC;                // 0x1AC
+    TFLOAT m_fRippleTime;                // 0x1AC
     TINT m_iSound1B0;                // 0x1B0
     TUINT8 m_aUnk1B4[0xC];           // 0x1B4..0x1BF
 };
 
-inline TBOOL AWalkerShield::IsActive() const { return m_iUnk150 != 0; }
+inline TBOOL AWalkerShield::IsActive() const { return m_iShieldState != 0; }
 
 #endif

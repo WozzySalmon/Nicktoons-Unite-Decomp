@@ -18,33 +18,33 @@ extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 ADamageBoostEffect::ADamageBoostEffect()
-    : m_oUnk50(1.0f, 0.05f, 30.0f)
+    : m_oSwing(1.0f, 0.05f, 30.0f)
 {
     AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("DamageBoost", TNULL);
-        m_oUnk8 = pManager->CreateInstance(oName);
+        m_pGlowModel = pManager->CreateInstance(oName);
     }
-    m_oUnk8->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
-    m_oUnk8->SetVisible(1);
-    m_oUnk8->SetBlendModeAlpha();
-    m_oUnk8->SetFXMaterialFlag(1);
-    m_oUnk8->SetMatrix(TMatrix44::IDENTITY);
+    m_pGlowModel->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
+    m_pGlowModel->SetVisible(1);
+    m_pGlowModel->SetBlendModeAlpha();
+    m_pGlowModel->SetFXMaterialFlag(1);
+    m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
     m_oMatrix = TMatrix44::IDENTITY;
 }
 
 ADamageBoostEffect::~ADamageBoostEffect()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk0[i]) {
-            AModelInstance *pModel = m_aUnk0[i].Get();
-            m_aUnk0[i] = TNULL;
+        if (m_apModels[i]) {
+            AModelInstance *pModel = m_apModels[i].Get();
+            m_apModels[i] = TNULL;
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
-    if (m_oUnk8) {
-        AModelInstance *pModel = m_oUnk8.Get();
-        m_oUnk8 = TNULL;
+    if (m_pGlowModel) {
+        AModelInstance *pModel = m_pGlowModel.Get();
+        m_pGlowModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
 }
@@ -53,20 +53,20 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
 {
     m_fTurnSpeed = a_fUnk1;
     m_fUnk6C = a_fUnk2;
-    m_aUnk0[0] = lbl_801958A0->CreateInstance(a_rName1);
+    m_apModels[0] = lbl_801958A0->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
-        m_aUnk0[1] = (AModelInstance *)TNULL;
+        m_apModels[1] = (AModelInstance *)TNULL;
     else
-        m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
+        m_apModels[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk0[i])) {
-            m_aUnk0[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_aUnk0[i]->m_iFlags |= 0x10;
-            m_aUnk0[i]->SetVisible(1);
-            m_aUnk0[i]->SetBlendModeAlpha();
-            m_aUnk0[i]->SetFXMaterialFlag(1);
-            m_aUnk0[i]->m_vScale = TVector4(0.33f, 0.33f, 0.33f, 1.0f);
+        if (RefDiffers(0, &m_apModels[i])) {
+            m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_apModels[i]->m_iFlags |= 0x10;
+            m_apModels[i]->SetVisible(1);
+            m_apModels[i]->SetBlendModeAlpha();
+            m_apModels[i]->SetFXMaterialFlag(1);
+            m_apModels[i]->m_vScale = TVector4(0.33f, 0.33f, 0.33f, 1.0f);
         }
     }
 
@@ -74,31 +74,31 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
     if (a_fUnk3 <= 0.5f) {
         TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
         m_oMatrix.RotateX2(fValue);
-        m_oUnk50.StartAt(1, fValue);
+        m_oSwing.StartAt(1, fValue);
     } else {
         TFLOAT fValue = (a_fUnk3 - 0.5f) * 4.0f - 1.0f;
         m_oMatrix.RotateX2(fValue);
-        m_oUnk50.StartAt(0, fValue);
+        m_oSwing.StartAt(0, fValue);
     }
 }
 
 void ADamageBoostEffect::SetVisible(TINT a_iUnk)
 {
-    m_oUnk8->SetVisible(a_iUnk);
-    m_aUnk0[0]->SetVisible(a_iUnk);
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->SetVisible(a_iUnk);
+    m_pGlowModel->SetVisible(a_iUnk);
+    m_apModels[0]->SetVisible(a_iUnk);
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->SetVisible(a_iUnk);
 }
 
 void ADamageBoostEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
-    TFLOAT fOld = m_oUnk50.GetValue();
-    m_oUnk50.Update(a_fScale);
-    m_oMatrix.RotateX2(m_oUnk50.GetValue() - fOld);
+    TFLOAT fOld = m_oSwing.GetValue();
+    m_oSwing.Update(a_fScale);
+    m_oMatrix.RotateX2(m_oSwing.GetValue() - fOld);
 
-    m_aUnk0[0]->AddTurn(m_fTurnSpeed * a_fScale);
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->AddTurn(m_fUnk6C * a_fScale);
+    m_apModels[0]->AddTurn(m_fTurnSpeed * a_fScale);
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->AddTurn(m_fUnk6C * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
     PlaceModels(oMatrix);
@@ -114,16 +114,16 @@ void ADamageBoostEffect::PlaceModels(const TMatrix44 &a_rMatrix)
     oCopy.SetTranslation(vPos);
     TVector4 &vPosition = oCopy.GetTranslation();
 
-    m_oUnk8->SetMatrix(oCopy);
-    m_aUnk0[0]->SetPosition(vPosition);
-    if (RefDiffers(0, &m_aUnk0[1]))
-        m_aUnk0[1]->SetPosition(vPosition);
+    m_pGlowModel->SetMatrix(oCopy);
+    m_apModels[0]->SetPosition(vPosition);
+    if (RefDiffers(0, &m_apModels[1]))
+        m_apModels[1]->SetPosition(vPosition);
 }
 
 void ADamageBoostEffect::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk0[i]))
-            m_aUnk0[i]->UpdateBillboard();
+        if (RefDiffers(0, &m_apModels[i]))
+            m_apModels[i]->UpdateBillboard();
     }
 }

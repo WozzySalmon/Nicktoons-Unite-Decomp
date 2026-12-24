@@ -43,17 +43,17 @@ public:
 
     TFLOAT m_fUnk110;                // 0x110: read as a float by APickupSphere
     TUINT8 m_aUnk114[0xC];           // 0x114..0x11F
-    TVector4 m_vUnk120;              // 0x120: its Magnitude is scaled by APickupSolid
-    TINT m_iUnk130;                  // 0x130
+    TVector4 m_vVelocity;              // 0x120: its Magnitude is scaled by APickupSolid
+    TINT m_iPickupState;                  // 0x130
     TINT m_iUnk134;                  // 0x134
     TUINT8 m_aUnk138[0x8];           // 0x138..0x13F
     TVector4 m_vUnk140;              // 0x140
-    TFLOAT m_fUnk150;                // 0x150
+    TFLOAT m_fRespawnTime;                // 0x150
     TFLOAT m_fRespawn;                // 0x154
     TINT m_iUnk158;                  // 0x158: checked by APickupSolid's slot-11 override
     TUINT32 m_uiCue;              // 0x15C: set to 4 by APickupHealth
     TINT m_iUnk160;                  // 0x160
-    class APlayerEntity *m_pUnk164;  // 0x164
+    class APlayerEntity *m_pCollector;  // 0x164
     TFLOAT m_fUnk168;                // 0x168
     TINT m_iUnk16C;                  // 0x16C
     class ACollisionManager2 *m_pUnk170;   // 0x170

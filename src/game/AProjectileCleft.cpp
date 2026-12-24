@@ -23,7 +23,7 @@ TDEFINE_CLASS(AProjectileCleft, AProjectile, 0x10000, 16);
 
 AProjectileCleft::AProjectileCleft()
     : AProjectile(0x16)
-    , m_pUnk40(TNULL)
+    , m_pShooter(TNULL)
     , m_pEffect(TNULL)
 {
 }
@@ -31,7 +31,7 @@ AProjectileCleft::AProjectileCleft()
 AProjectileCleft::~AProjectileCleft()
 {
     if (m_pEffect != TNULL) {
-        m_pEffect->m_pUnkC->m_iEndTrail = 1;
+        m_pEffect->m_pData->m_iEndTrail = 1;
         m_pEffect = TNULL;
     }
 }
@@ -54,12 +54,12 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     vDelta.Multiply(1.0f / fMag);
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(
-        vStart, vDelta, fMag, m_pUnk40->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
+        vStart, vDelta, fMag, m_pShooter->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         if (pHit->m_iOwnerKind - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
             GetHitEntity(pHit)->HandleMessage(
-                m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
+                m_pShooter != TNULL ? static_cast<TObject *>(m_pShooter) : TNULL, 0x15, &vHit);
         }
         Finish();
         return;
@@ -69,13 +69,13 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftHitDistance;
     TBOOL bHit = TFALSE;
-    if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pCollision, &vStart, &vHit, &vNormal))
+    if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pShooter->m_pCollision, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {
         if (m_pEffect != TNULL) {
-            m_pEffect->m_pUnkC->m_pSystem->SetPosition(vHit);
-            m_fUnk68 = m_pEffect->m_pUnkC->m_pUnk4->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
+            m_pEffect->m_pData->m_pSystem->SetPosition(vHit);
+            m_fUnk68 = m_pEffect->m_pData->m_pType->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
                 for (TINT i = 0; i < iCount; i++) {
@@ -97,19 +97,19 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
         vDirection.Multiply(0.2f);
 
         if (m_iUnk60 == 1) {
-            TVector4 vOffset = (vHit + vDirection) - m_vUnk50;
+            TVector4 vOffset = (vHit + vDirection) - m_vLastFireCrack;
             TFLOAT fDistance = vOffset.NormaliseMag();
             if (fDistance > 0.8f * 0.8f) {
                 do {
-                    m_vUnk50.Add(vOffset * 0.8f * 0.8f);
+                    m_vLastFireCrack.Add(vOffset * 0.8f * 0.8f);
                     fDistance -= 0.8f * 0.8f;
-                    ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
+                    ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vLastFireCrack, vNormal, vDelta);
                 } while (fDistance > 0.8f * 0.8f);
             }
         } else {
             TVector4 vTarget = vHit + vDirection;
-            m_vUnk50 = vTarget;
-            ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
+            m_vLastFireCrack = vTarget;
+            ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vLastFireCrack, vNormal, vDelta);
             m_iUnk60 = 1;
         }
     }
@@ -135,7 +135,7 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_iUnk30 = 1;
     ResetLifeTime();
     m_iUnk60 = 0;
-    m_vUnk50 = a_rUnk10;
+    m_vLastFireCrack = a_rUnk10;
     m_fUnk48 = 0.0f;
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
@@ -151,7 +151,7 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
 
 void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
 {
-    m_pUnk40 = (ANTWorldEntity *)a_pUnk40;
+    m_pShooter = (ANTWorldEntity *)a_pUnk40;
     m_fUnk44 = a_fUnk44;
 }
 
@@ -161,9 +161,9 @@ void AProjectileCleft::Finish()
         return;
 
     AProjectile::Finish();
-    m_pUnk40 = TNULL;
+    m_pShooter = TNULL;
     if (m_pEffect != TNULL) {
-        m_pEffect->m_pUnkC->m_iEndTrail = 1;
+        m_pEffect->m_pData->m_iEndTrail = 1;
         m_pEffect = TNULL;
     }
 }

@@ -109,17 +109,17 @@ APlankton::APlankton()
     , m_iDashToCentre(1)
     , m_iBombStuck(0)
     , m_fUnk44C(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8)
-    , m_iUnk450(0)
+    , m_iMoveCount(0)
     , m_vDestination(TVector4::VEC_ZERO)
     , m_v4D0(TVector4::VEC_ZERO)
     , m_pAlarmLight(TNULL)
-    , m_iUnk4E4(0)
+    , m_iAlarmOn(0)
     , m_fUnk4F8(0.0f)
     , m_fGrenadeTime(0.0f)
     , m_iNextGrenade(0)
-    , m_vUnk690(TVector4::VEC_ZERO)
+    , m_vBeamDirection(TVector4::VEC_ZERO)
     , m_fUnk6A0(1.3f)
-    , m_pUnk750(TNULL)
+    , m_pStuckBomb(TNULL)
     , m_fBeamCharge(1.0f)
     , m_fMinionTime(0.01f)
     , m_iMinionCount(1)
@@ -252,7 +252,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         vDestination.Add(vAhead);
         m_vDestination = vDestination;
         m_iDashToCentre = 1;
-        m_iUnk450++;
+        m_iMoveCount++;
         break;
     }
     case 0x79:
@@ -281,12 +281,12 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x75:
         StopBeams();
-        if (m_iMoveState == 1 && m_iUnk450 > 0)
+        if (m_iMoveState == 1 && m_iMoveCount > 0)
             m_vDestination = m_aFloorways[ARandom::GetSingleton()->m_oRandom.GetInt(6)].m_vPosition;
         break;
     case 0x67:
         m_iDashToTarget = 1;
-        m_iUnk450++;
+        m_iMoveCount++;
         break;
     }
     AEnemy::SetState(a_iState, -1.0f);
@@ -350,9 +350,9 @@ void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APlankton::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (GetState() == 0x77 && a_rObject.IsA(&APropBomb::ms_oClass)) {
-        m_pUnk750 = static_cast<APropBomb *>(&a_rObject);
-        m_pUnk750->SetPosition(m_vTranslation);
-        m_pUnk750->m_iUnk278 = 1;
+        m_pStuckBomb = static_cast<APropBomb *>(&a_rObject);
+        m_pStuckBomb->SetPosition(m_vTranslation);
+        m_pStuckBomb->m_iFuseKind = 1;
         KnockBack(a_rObject, a_pUnk);
         m_iBombStuck = 1;
     }
@@ -457,16 +457,16 @@ TINT APlankton::UpdateMoveState()
         }
         break;
     case 1:
-        if (m_iUnk450 > 3) {
+        if (m_iMoveCount > 3) {
             m_iMoveState = 2;
-            m_iUnk450 = 0;
+            m_iMoveCount = 0;
             m_iDashToTarget = 1;
         }
         break;
     case 2:
-        if (m_iUnk450 > 3 || m_iBombStuck == 1) {
+        if (m_iMoveCount > 3 || m_iBombStuck == 1) {
             m_iMoveState = 0;
-            m_iUnk450 = 0;
+            m_iMoveCount = 0;
             m_iBombStuck = 0;
             m_iDashToCentre = 1;
         }
@@ -521,10 +521,10 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
             if (m_aBeams[i].IsUnk6CSet()) {
                 m_fUnk6A0 -= a_fDeltaTime;
                 if (m_fUnk6A0 <= 0.0f)
-                    m_vUnk690.RotateY(a_fDeltaTime * 0.7f);
+                    m_vBeamDirection.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
-                vEnd += m_vUnk690;
+                vEnd += m_vBeamDirection;
                 m_aBeams[i].SetUnkA0(vEnd);
                 GetModelRef(this)->GetBoneMatrix(aiEyes[i], aMatrices[i]);
                 avStarts[i] = aMatrices[i].GetTranslation();
@@ -564,8 +564,8 @@ void APlankton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         FireBeam();
         break;
     case 0x1D:
-        if (m_pUnk750)
-            m_pUnk750->Hide();
+        if (m_pStuckBomb)
+            m_pStuckBomb->Hide();
         break;
     case 0x77:
         for (TINT i = 0; i < 2; i++) {
@@ -652,9 +652,9 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
         if (m_iMoveState == 2)
             OnSlamLanded();
     } else if (pFrame->m_strName == s_strPlanktonBubbleBlow.m_oString) {
-        if (m_pUnk750) {
-            m_pUnk750->StartExplosion();
-            m_pUnk750 = TNULL;
+        if (m_pStuckBomb) {
+            m_pStuckBomb->StartExplosion();
+            m_pStuckBomb = TNULL;
         }
     }
 }
@@ -684,13 +684,13 @@ void APlankton::StartEyeBeams()
     for (; i < 2 && !m_aBeams[i].IsUnk6CSet(); i++) {
         pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(aiEyes[i], aMatrices[i]);
         TVector4 vStart = aMatrices[i].GetTranslation();
-        m_vUnk690 = m_oComponents.m_pMotor->GetFacing();
-        m_vUnk690.Normalise();
-        m_vUnk690.RotateY(lbl_801984CC * -0.3f);
-        m_vUnk690.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fBeamLength);
+        m_vBeamDirection = m_oComponents.m_pMotor->GetFacing();
+        m_vBeamDirection.Normalise();
+        m_vBeamDirection.RotateY(lbl_801984CC * -0.3f);
+        m_vBeamDirection.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fBeamLength);
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 vEnd = rcPosition;
-        vEnd.Add(m_vUnk690);
+        vEnd.Add(m_vBeamDirection);
         m_aBeams[i].Fire(vStart, vEnd);
         ASoundManager::ms_pSingleton->PlayCue3D(0x257, vStart.AsVector3(), -1.0f);
     }
@@ -765,9 +765,9 @@ void APlankton::ResetGrenadeThrow()
 void APlankton::StartMinions()
 {
     m_iMinionsToSpawn = m_iMaxMinions - GetNumMinions();
-    if (!m_iUnk4E4) {
+    if (!m_iAlarmOn) {
         m_pAlarmLight->OnTriggered(this, TNULL);
-        m_iUnk4E4 = 1;
+        m_iAlarmOn = 1;
     }
     m_iMinionsStarted = 1;
     m_iSpawningMinions = 1;
@@ -810,9 +810,9 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strPlanktonSummon.m_oString) {
-        if (m_iUnk4E4 == 1) {
+        if (m_iAlarmOn == 1) {
             m_pAlarmLight->OnTriggered(this, TNULL);
-            m_iUnk4E4 = 0;
+            m_iAlarmOn = 0;
         }
     } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
         m_iLastAttack = -1;

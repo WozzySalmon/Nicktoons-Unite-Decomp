@@ -320,5 +320,5 @@ void OpenAllLevels()
     g_oTheApp.m_pProgress->m_aUnk00[2] = 0xF;
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (pState->IsA(&AFrontEndMainMenuState::ms_oClass) == TTRUE)
-        static_cast<ALevelSelectScreen *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->ShowPage(0, TTRUE);
+        static_cast<ALevelSelectScreen *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pScreen)->ShowPage(0, TTRUE);
 }

@@ -36,7 +36,7 @@ TVector4 s_vAPropBubblePlatformUnk(2.5f, 1.5f, 2.5f, 1.0f);
 APropBubblePlatform::APropBubblePlatform()
     : APropPlatform(g_strBubble, 1)
 {
-    m_pUnk260 = TNULL;
+    m_pTramp = TNULL;
     m_iLoop = 0;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -50,7 +50,7 @@ APropBubblePlatform::APropBubblePlatform()
 
 APropBubblePlatform::~APropBubblePlatform()
 {
-    delete m_pUnk260;
+    delete m_pTramp;
 }
 
 void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -60,7 +60,7 @@ void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
         return;
     if (m_iUnk170 != 1)
         return;
-    m_pUnk260->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    m_pTramp->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     Bounce();
 }
 
@@ -76,9 +76,9 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
 
-    m_pUnk260 = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
-    m_pUnk260->m_fUnk190 = 1.0f;
-    m_pUnk260->SetVisible(0);
+    m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
+    m_pTramp->m_fUnk190 = 1.0f;
+    m_pTramp->SetVisible(0);
     SetHalfSize(s_vAPropBubblePlatformUnk);
 }
 
@@ -93,8 +93,8 @@ void APropBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void APropBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
-    m_pUnk260->Tick(a_fDeltaTime);
-    TBOOL bPlaying = (m_pAnimD0->m_oUnk18.GetMainAnimation() != 0);
+    m_pTramp->Tick(a_fDeltaTime);
+    TBOOL bPlaying = (m_pAnimD0->m_oAnimations.GetMainAnimation() != 0);
     if (bPlaying == 0) {
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);
@@ -104,11 +104,11 @@ void APropBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 void APropBubblePlatform::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     APropPlatform::SetMatrix(a_rcTransform);
-    m_pUnk260->SetMatrix(a_rcTransform);
+    m_pTramp->SetMatrix(a_rcTransform);
 }
 
 void APropBubblePlatform::SetPosition(const TVector4 &a_rcPosition)
 {
     APropPlatform::SetPosition(a_rcPosition);
-    m_pUnk260->SetPosition(a_rcPosition);
+    m_pTramp->SetPosition(a_rcPosition);
 }

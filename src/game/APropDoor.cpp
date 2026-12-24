@@ -44,14 +44,14 @@ APropDoor::~APropDoor()
     if (m_pAnimD0) {
         if (m_pOpenAnimation) {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pOpenAnimation);
         }
         if (m_pOpenAnimation)
             delete m_pOpenAnimation;
         if (m_pCloseAnimation) {
             TRef<ANamedAnimationSet> oSet;
-            oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
+            oSet = m_pAnimD0->m_oAnimations.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pCloseAnimation);
         }
         if (m_pCloseAnimation)
@@ -142,7 +142,7 @@ void APropDoor::CloseAtOnce()
 void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 {
     AAnimatableObject *pObject = m_pAnimD0;
-    AToshiAnimationRef *pAnimation = pObject->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = pObject->m_oAnimations.GetMainAnimation();
     TFLOAT fSpeed;
     if (pAnimation == TNULL) {
         fSpeed = 0.0f;
@@ -163,7 +163,7 @@ void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 
 void APropDoor::FinishDoorAnimation()
 {
-    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oAnimations.GetMainAnimation();
     TFLOAT fTime;
     if (pAnimation == TNULL)
         fTime = 0.0f;
@@ -218,7 +218,7 @@ TSTRIPPED TFLOAT APropDoor::UnkStripped2() { return -1.0f; }
 
 void APropDoor::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimD0->m_oAnimations.GetNamedAnimationSet();
 
     m_pOpenAnimation = new ANamedAnimation(&lbl_80197624);
     m_pCloseAnimation = new ANamedAnimation(&lbl_80197624);

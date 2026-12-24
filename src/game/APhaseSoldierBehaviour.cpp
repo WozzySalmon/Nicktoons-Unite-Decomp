@@ -29,7 +29,7 @@ void APhaseSoldierBehaviour::DeinitialiseClass() {}
 
 APhaseSoldierBehaviour::APhaseSoldierBehaviour()
 {
-    m_iUnk120 = 0;
+    m_iNumSoldiers = 0;
 }
 
 APhaseSoldierBehaviour::~APhaseSoldierBehaviour() {}
@@ -43,7 +43,7 @@ APhaseSoldier *APhaseSoldierBehaviour::GetSoldier()
 
 void APhaseSoldierBehaviour::Tick(TFLOAT a_fDeltaTime)
 {
-    APhaseSoldier **pp = m_apUnk124;
+    APhaseSoldier **pp = m_apSoldiers;
     TINT i = 3;
     while (i != 0) {
         if (*pp && (*pp)->IsSpawned() == 0)
@@ -75,12 +75,12 @@ void APhaseSoldierBehaviour::SelectSchedule()
     TINT iMode;
     if (GetSelectedEnemy() != 0) {
         TINT bC4 = 0;
-        if (m_pUnkC4)
-            bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
+        if (m_pSelectedEnemy)
+            bC4 = m_pSelectedEnemy->m_fUnk0C == 0.0f;
         if (bC4) {
             TBOOL bBusy = GetSoldier()->m_oSummon.m_iPhase != 0;
             if (bBusy == 0) {
-                if (m_iUnk120 <= 2) {
+                if (m_iNumSoldiers <= 2) {
                     iMode = 0x45;
                     GetSoldier()->SetWeapon(0x13);
                 } else {
@@ -261,8 +261,8 @@ TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity 
 
 void APhaseSoldierBehaviour::ClearClones()
 {
-    m_iUnk120 = 0;
-    APhaseSoldier **pp = &m_apUnk124[2];
+    m_iNumSoldiers = 0;
+    APhaseSoldier **pp = &m_apSoldiers[2];
     TINT i = 3;
     do {
         *pp = TNULL;
@@ -275,11 +275,11 @@ void APhaseSoldierBehaviour::AddClone(APhaseSoldier *a_pTarget)
 {
     if (!a_pTarget)
         return;
-    APhaseSoldier **pp = m_apUnk124;
+    APhaseSoldier **pp = m_apSoldiers;
     for (TINT i = 0; i < 3; i++) {
-        if (!m_apUnk124[i]) {
+        if (!m_apSoldiers[i]) {
             pp[i] = a_pTarget;
-            m_iUnk120++;
+            m_iNumSoldiers++;
             return;
         }
     }
@@ -289,11 +289,11 @@ void APhaseSoldierBehaviour::RemoveClone(APhaseSoldier *a_pTarget)
 {
     if (!a_pTarget)
         return;
-    APhaseSoldier **pp = m_apUnk124;
+    APhaseSoldier **pp = m_apSoldiers;
     for (TINT i = 0; i < 3; i++) {
-        if (a_pTarget == m_apUnk124[i]) {
+        if (a_pTarget == m_apSoldiers[i]) {
             pp[i] = TNULL;
-            m_iUnk120--;
+            m_iNumSoldiers--;
             return;
         }
     }

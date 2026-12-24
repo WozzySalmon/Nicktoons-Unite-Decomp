@@ -91,7 +91,7 @@ static inline void SetMotorSpeeds(ANTCharEntity *a_pChar, TFLOAT a_fSpeed158, TF
 APopper::APopper()
     : AEnemy(lbl_801971B8)
 {
-    m_pUnk41C = TNULL;
+    m_pPopperShield = TNULL;
     m_fShotTime = -1.0f;
     SetVisible(1);
     CreateBaseComponents();
@@ -116,10 +116,10 @@ APopper::~APopper()
 {
     if (m_pDizzyStars != TNULL)
         delete m_pDizzyStars;
-    if (m_pUnk41C != TNULL) {
-        if (m_pUnk41C->IsUp() != 0)
-            m_pUnk41C->Lower();
-        delete m_pUnk41C;
+    if (m_pPopperShield != TNULL) {
+        if (m_pPopperShield->IsUp() != 0)
+            m_pPopperShield->Lower();
+        delete m_pPopperShield;
     }
 }
 
@@ -165,10 +165,10 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
         }
     }
     // The shield follows the gun centre while the popper is free to act.
-    if (m_pUnk41C != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
+    if (m_pPopperShield != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
         && IsResizing() == 0 && IsKnockedDown() == 0 && m_pToy == TNULL) {
-        if (m_pUnk41C->IsUp()) {
-            m_pUnk41C->Tick(a_fDeltaTime);
+        if (m_pPopperShield->IsUp()) {
+            m_pPopperShield->Tick(a_fDeltaTime);
             TMatrix44 mGun;
             {
                 ANTWorldEntityAnimated *pAnimated = this;
@@ -177,12 +177,12 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
             }
             TVector4 vPos = mGun.GetTranslation();
             vPos.y += GetHalfSize()->y * 0.85f;
-            m_pUnk41C->SetPosition(vPos);
+            m_pPopperShield->SetPosition(vPos);
         }
-        if (!m_pUnk41C->IsUp())
-            m_pUnk41C->Raise();
-    } else if (m_pUnk41C != TNULL && m_pUnk41C->IsUp()) {
-        m_pUnk41C->Lower();
+        if (!m_pPopperShield->IsUp())
+            m_pPopperShield->Raise();
+    } else if (m_pPopperShield != TNULL && m_pPopperShield->IsUp()) {
+        m_pPopperShield->Lower();
     }
     if (m_pToy != TNULL)
         SetStunEffect(0);
@@ -213,9 +213,9 @@ void APopper::UpdateTurnAnimation()
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
     AAnimatableObject *pAnim = m_pAnimD0;
-    AToshiAnimationRef *pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
-        pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+        pNode = pAnim->m_oAnimations.FindRef(pAnim->m_oAnimations.m_llOverlayAnimRefs, lbl_80196F7C);
     if (vCross.y <= 0.0f) {
         if (m_fFacingAngle < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
@@ -263,8 +263,8 @@ void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             return;
         m_fShotTime = 3.0f;
     }
-    if (m_pUnk41C != TNULL && m_pUnk41C->IsUp() != 0) {
-        m_pUnk41C->HandleMessage(a_pUnk, a_iUnk, a_pOut);
+    if (m_pPopperShield != TNULL && m_pPopperShield->IsUp() != 0) {
+        m_pPopperShield->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
     }
     AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -441,7 +441,7 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
     }
     // The gun animation stops in state 0x68 and runs otherwise.
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1) {
-        AToshiAnimationRef *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
+        AToshiAnimationRef *pNode = m_pAnimD0->m_oAnimations.FindAnimationRef(lbl_80196F7C);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
                 pNode->SetWeight(0.0f);
@@ -459,8 +459,8 @@ void APopper::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 void APopper::OnDeath()
 {
     ANTCharEntity *pChar = this;
-    m_fUnk3A4 = -1.0f;
-    m_iUnk3A0 = 0;
+    m_fStunTimeLeft = -1.0f;
+    m_iKnockedDown = 0;
     SetVisible(0);
     AExplosionManager *pEffects = AExplosionManager::ms_pSingleton;
     pEffects->StartExplosion(
@@ -479,15 +479,15 @@ void APopper::Reset(TINT a_iUnk)
     APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
     pSchedule->StartSchedule(1);
     if (a_iUnk != 0) {
-        m_pUnk41C = new AShieldPopper((ANTWorldEntity *)this);
-        m_pUnk41C->Raise();
+        m_pPopperShield = new AShieldPopper((ANTWorldEntity *)this);
+        m_pPopperShield->Raise();
         return;
     }
-    if (m_pUnk41C != TNULL) {
-        if (m_pUnk41C->IsUp() != 0)
-            m_pUnk41C->Lower();
-        delete m_pUnk41C;
-        m_pUnk41C = TNULL;
+    if (m_pPopperShield != TNULL) {
+        if (m_pPopperShield->IsUp() != 0)
+            m_pPopperShield->Lower();
+        delete m_pPopperShield;
+        m_pPopperShield = TNULL;
     }
     APopperSchedule *pSchedule2 = FindComponent<APopperSchedule>();
     pSchedule2->m_iRunning = 0;
@@ -522,8 +522,8 @@ void APopper::PossessedChargeAttack(TINT a_iUnk)
 void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     AEnemy::UpdateVisibility(a_pUnk, a_iCount);
-    if (m_pUnk41C != TNULL && m_pUnk41C->IsUp() != 0)
-        m_pUnk41C->PreRenderUpdate();
+    if (m_pPopperShield != TNULL && m_pPopperShield->IsUp() != 0)
+        m_pPopperShield->PreRenderUpdate();
 }
 
 inline void APopper::JumpAwayFrom(const TVector4 &a_rcFrom) {}

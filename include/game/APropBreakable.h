@@ -73,13 +73,13 @@ public:
     TFLOAT m_fUnk250; // 0x250
     TFLOAT m_fUnk254; // 0x254
     TPString8 m_str258; // 0x258
-    TINT m_iUnk25C; // 0x25C
+    TINT m_iMaterialKind; // 0x25C
     TINT m_iUnk260; // 0x260
     TINT m_iHitPoints; // 0x264
-    TINT m_iUnk268; // 0x268
-    APropHitListener *m_pUnk26C; // 0x26C
+    TINT m_iHitPointsLeft; // 0x268
+    APropHitListener *m_pHitListener; // 0x26C
     T2DynamicVector<ADamageTimer> m_oVec270; // 0x270
-    ANamedAnimation *m_pUnk288; // 0x288
+    ANamedAnimation *m_pBreakAnimation; // 0x288
     TINT m_iUnk28C; // 0x28C
     TINT m_iUnk290; // 0x290
     TBOOL m_bPickupable; // 0x294
@@ -89,8 +89,8 @@ public:
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
 inline TINT APropBreakable::IsAttackableProp() { return 1; }
-inline APropHitListener *APropBreakable::GetHitListener() { return m_pUnk26C; }
-inline void APropBreakable::RestoreHealth() { m_iUnk268 = m_iHitPoints; }
-inline TINT APropBreakable::IsDead() { return m_iUnk268 <= 0 ? 1 : 0; }
+inline APropHitListener *APropBreakable::GetHitListener() { return m_pHitListener; }
+inline void APropBreakable::RestoreHealth() { m_iHitPointsLeft = m_iHitPoints; }
+inline TINT APropBreakable::IsDead() { return m_iHitPointsLeft <= 0 ? 1 : 0; }
 
 #endif

@@ -79,8 +79,8 @@ public:
     TFLOAT m_fUnkA0;             // 0xA0
     TFLOAT m_fUnkA4;             // 0xA4
     TINT m_iUnkA8;               // 0xA8
-    APlayerEntity *m_pUnkAC;    // 0xAC
-    TFLOAT m_fUnkB0;             // 0xB0
+    APlayerEntity *m_pPlayer;    // 0xAC
+    TFLOAT m_fDistanceScale;             // 0xB0
 };
 
 // The flag at lbl_80195668 (which bar is greater than the other).

@@ -36,7 +36,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     TINT iZero = 0;
     m_pOwner = a_pOwner;
     m_iUnk6C = iZero;
-    m_fUnk64 = 1.0f;
+    m_fIconScale = 1.0f;
     m_fUnk68 = 0.1f;
     m_uiUnk44 = 1;
 
@@ -61,7 +61,7 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     AddChildTail(m_pIcon);
 
     TVector2 vSize(30.0f, 50.0f);
-    m_fUnk60 = vSize.y;
+    m_fIconSize = vSize.y;
     Unk7F2AC9D8(vSize.y, vSize.y);
     m_iUnk2C = iZero;
     m_iUnk30 = 4;
@@ -82,15 +82,15 @@ ALocationIcon::~ALocationIcon()
 void ALocationIcon::SetArrowAngle(TFLOAT a_fAngle)
 {
     TVector2 *pCorners = (TVector2 *)m_pFrame->m_pFloats54;
-    pCorners[0].Set(m_fUnk64 * -7.5f, m_fUnk64 * 10.0f);
-    pCorners[1].Set(m_fUnk64 * 7.5f, m_fUnk64 * 10.0f);
-    pCorners[2].Set(m_fUnk64 * -7.5f, m_fUnk64 * 15.0f + m_fUnk64 * 10.0f);
-    pCorners[3].Set(m_fUnk64 * 7.5f, m_fUnk64 * 15.0f + m_fUnk64 * 10.0f);
+    pCorners[0].Set(m_fIconScale * -7.5f, m_fIconScale * 10.0f);
+    pCorners[1].Set(m_fIconScale * 7.5f, m_fIconScale * 10.0f);
+    pCorners[2].Set(m_fIconScale * -7.5f, m_fIconScale * 15.0f + m_fIconScale * 10.0f);
+    pCorners[3].Set(m_fIconScale * 7.5f, m_fIconScale * 15.0f + m_fIconScale * 10.0f);
     for (TINT i = 0; i < 4; i++)
         pCorners[i].Rotate(a_fAngle);
-    m_fUnk60 = TMath::Max(m_fUnk64 * 15.0f * 2.0f, (m_fUnk64 * 15.0f + m_fUnk64 * 10.0f) * 2.0f);
-    SetDimensions(m_fUnk60, m_fUnk60);
-    m_pIcon->SetDimensions(m_fUnk54 * m_fUnk64, m_fUnk58 * m_fUnk64);
+    m_fIconSize = TMath::Max(m_fIconScale * 15.0f * 2.0f, (m_fIconScale * 15.0f + m_fIconScale * 10.0f) * 2.0f);
+    SetDimensions(m_fIconSize, m_fIconSize);
+    m_pIcon->SetDimensions(m_fUnk54 * m_fIconScale, m_fUnk58 * m_fIconScale);
 }
 
 void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
@@ -103,10 +103,10 @@ void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
         else
             m_uiFlags &= ~1u;
         if (!(m_pOwner->m_ucEntityBits & 0x10)) {
-            m_fUnk64 = 1.0f;
+            m_fIconScale = 1.0f;
             ShowAlways(a_fDeltaTime);
         } else {
-            m_fUnk64 = 0.8f;
+            m_fIconScale = 0.8f;
             ShowWhenHidden(a_fDeltaTime);
         }
     }
@@ -117,8 +117,8 @@ void ALocationIcon::PlaceAtScreenEdge()
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
     vPos.y -= 0.5f;
-    TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
-                                                           m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);
+    TINT iRegion = ARenderer::ms_pSingleton->ConvertWorldToScreenClipped(&vPos, (TVector4 *)&vScreen, m_fIconSize * 0.5f,
+                                                           m_fIconSize * 0.5f, m_fIconSize * 0.5f, m_fIconSize * 0.5f);
     static TFLOAT s_fUnk = lbl_801984CC * 0.5f;
     switch (iRegion) {
     case 0:

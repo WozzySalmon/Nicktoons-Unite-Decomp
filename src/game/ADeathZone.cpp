@@ -244,7 +244,7 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
             return;
         if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
             ANTCharEntity *pChar = pEntry->m_pUnk08;
-            ((AEnemy *)((TUINT8 *)pChar - 0x10))->m_oUnk3D4.m_Values[0] |= 4;
+            ((AEnemy *)((TUINT8 *)pChar - 0x10))->m_oEnemyFlags2.m_Values[0] |= 4;
             pChar->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
             pEntry->Remove();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);

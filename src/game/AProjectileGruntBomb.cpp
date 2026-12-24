@@ -29,7 +29,7 @@ TDEFINE_CLASS(AProjectileGruntBomb, AProjectile, 0x10000, 16);
 
 AProjectileGruntBomb::AProjectileGruntBomb()
     : AProjectile(0), m_pShooter(TNULL), m_pEffect(TNULL), m_iUnk50(0), m_iBone(-1),
-      m_fPhase(-1.0f), m_pImpactEffect(TNULL), m_oUnk60(this, 0xF4A023FF, 3.0f)
+      m_fPhase(-1.0f), m_pImpactEffect(TNULL), m_oShadow(this, 0xF4A023FF, 3.0f)
 {
     m_iSound = -1;
     m_iSoundPlaying = 0;
@@ -98,7 +98,7 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     if (m_apParticles[1])
         SetUnk30(m_apParticles[1], 0.0f, 0.0f, -lbl_801984C8);
 
-    m_oUnk60.Start();
+    m_oShadow.Start();
     SetFuseSound(TTRUE);
 }
 
@@ -122,7 +122,7 @@ void AProjectileGruntBomb::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    m_oUnk60.Stop();
+    m_oShadow.Stop();
     for (TINT i = 0; i < 2; ++i) {
         if (m_apParticles[i]) {
             m_apParticles[i]->Reset();
@@ -235,8 +235,8 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (HasParticle(m_oUnk60) == TTRUE)
-        m_oUnk60.UpdateBelowOwner();
+    if (HasParticle(m_oShadow) == TTRUE)
+        m_oShadow.UpdateBelowOwner();
 }
 
 void AProjectileGruntBomb::SetFuseSound(TBOOL a_bStart)

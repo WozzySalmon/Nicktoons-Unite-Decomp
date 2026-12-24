@@ -27,20 +27,20 @@ void ALoadGameScreen::Update(TFLOAT a_fDeltaTime)
 
     if (m_pMemory && m_iStep == 0) {
         // Take the slots, but keep the options.
-        AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+        AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings;
         g_oTheApp.m_pSaveFile->CopyFrom(m_pMemory);
-        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oOptions;
+        g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings = oOptions;
 
-        ASaveSlot *pSlot = m_pMemory->m_pUnkC->GetSlot(m_iSlot);
+        ASaveSlot *pSlot = m_pMemory->m_pSaveData->GetSlot(m_iSlot);
         if (pSlot->m_iState == 0)
             pSlot->m_oData.Init();
 
-        TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
+        TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
         ATokenManager::ms_pSingleton->LoadFromSave();
         ALivesManager::ms_pSingleton->LoadFromSave();
         g_oTheApp.m_unk70 = m_iSlot;
 
-        if (m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState == 0) {
+        if (m_pMemory->m_pSaveData->GetSlot(m_iSlot)->m_iState == 0) {
             if (m_pMemory)
                 delete m_pMemory;
             m_pState->StartLevel(0xE);

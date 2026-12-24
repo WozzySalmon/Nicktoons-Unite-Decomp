@@ -44,9 +44,9 @@ public:
 
     AGUIFrame *m_pFrame;     // 0x50: the frame
     T2GUITextBox **m_ppEntryTexts;   // 0x54: the entries' texts
-    T2GUIElement **m_ppUnk58; // 0x58
+    T2GUIElement **m_ppEntries; // 0x58
     TINT m_iNumEntries;              // 0x5C: the entries' count
-    TINT m_iUnk60;              // 0x60
+    TINT m_iSelected;              // 0x60
     TINT m_iUnk64;              // 0x64: 13
     AGUIFrame *m_pTitleBox;     // 0x68: the title box
     T2GUITextBox *m_pTitleText1;     // 0x6C: its first text
@@ -56,10 +56,10 @@ public:
     TFLOAT m_fFrameHeight;            // 0x7C: and height
     TFLOAT m_fTitleWidth;            // 0x80: 0x68's width
     TFLOAT m_fTitleHeight;            // 0x84: and height
-    TINT m_iUnk88;              // 0x88
+    TINT m_iPanelState;              // 0x88
     T2GUIElement *m_pUnk8C;   // 0x8C
     AGUIElementStack m_oStack;      // 0x90
-    TFLOAT m_fUnkE4;            // 0xE4
+    TFLOAT m_fGrowAngle;            // 0xE4
     TFLOAT m_fUnkE8;            // 0xE8
 
     void CreateNameBar();
@@ -160,9 +160,9 @@ public:
     const TCHAR *UnkStripped8009A46C() TSTRIPPED;
     const TCHAR *UnkStripped8009A474() TSTRIPPED;
 
-    T2GUIPolygon *m_pUnk58;   // 0x58
+    T2GUIPolygon *m_pMetalBackground;   // 0x58
     T2GUIPolygon *m_pUnk5C;   // 0x5C
-    AUpgradePanel *m_pUnk60;   // 0x60
+    AUpgradePanel *m_pPanel;   // 0x60
     TINT m_iUnk64;            // 0x64
     TINT m_iPage;            // 0x68: current page
     TFLOAT m_fUpgradeMeter;          // 0x6C: upgrade meter

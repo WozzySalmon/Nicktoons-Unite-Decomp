@@ -223,8 +223,8 @@ ACalamitous::ACalamitous()
         pChar->CreateAIComponents();
         pChar->ResetComponents();
         pChar->SetPlayerControlled(0);
-        m_fUnk858 = 1.0f;
-        m_fUnk85C = 1.0f;
+        m_fHealthFraction = 1.0f;
+        m_fShownHealthFraction = 1.0f;
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.7f, 0.875f, 0.7f, 1.0f));
 
         TINT iHealth = g_pUnk80195B1C->m_piHealth[6];
@@ -260,7 +260,7 @@ ACalamitous::ACalamitous()
     m_aiMuzzleBones[1] = GetModelRef(m_apTurret[1])->GetBone(TString8("ch_turret04"));
     m_aiMuzzleBones[3] = GetModelRef(m_apTurret[3])->GetBone(TString8("ch_turret01"));
 
-    m_iUnk45C = 3;
+    m_iShotsFired = 3;
     m_apShield[0] = new AShieldCalamitousVlad((TINT)m_apTurret[0], TVector4(0.0f, 0.75f, 0.0f, 1.0f));
     m_apShield[0]->Raise();
     m_afShieldTimes[0] = 0.0f;
@@ -276,7 +276,7 @@ ACalamitous::ACalamitous()
     m_oShrinkRay.m_pWeapon = (TUINT8 *)pChar;
 
     AEnemyBoss::Reset(1);
-    m_pUnk404->ShowElement(0);
+    m_pBossBar->ShowElement(0);
     m_strActorName = "CalamitousBoss";
     m_apTurret[0]->SetActorName("CalamitousB1");
     m_apTurret[1]->SetActorName("CalamitousB2");
@@ -411,7 +411,7 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
     pChar->ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     if (pChar->m_iPendingLife != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
-    m_pUnk404->Update(a_fDeltaTime);
+    m_pBossBar->Update(a_fDeltaTime);
     TVector4 vUnk = GetCentre();
     m_pCollision->m_vCentre = vUnk;
     UpdateShields(a_fDeltaTime);
@@ -487,7 +487,7 @@ void ACalamitous::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
 // An inline: it sets the order of the stores around the test. Name made up.
 static inline bool IsChangingCharacter(const ACalamitous *a_pEntity)
 {
-    return a_pEntity->m_fUnk858 != 0.0f;
+    return a_pEntity->m_fHealthFraction != 0.0f;
 }
 
 // Animation events: when a character's "_Out" animation ends, the next
@@ -507,7 +507,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 ANTCharEntity *pChar = this;
                 TBOOL bUsed = GetBehaviour(this)->m_oUsedAttacks.IsBitSet(m_iCharacter);
                 m_iCharacter = GetBehaviour(this)->PickNextCharacter();
-                m_fUnk858 = 1.0f;
+                m_fHealthFraction = 1.0f;
                 if (bUsed) {
                     pChar->m_iPendingLife = 0;
                     AddLife(m_aiCharacterHealth[m_iCharacter] - m_iHealth);
@@ -548,7 +548,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         s_strACalamitousCrockerOut.m_oString == pFrame->m_strName ||
         s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
         s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName)
-        ((ACalamitousWalkBar *)m_pUnk404)->Unk7F01A130();
+        ((ACalamitousWalkBar *)m_pBossBar)->Unk7F01A130();
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
@@ -570,7 +570,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0xA1:
-        ((ACalamitousWalkBar *)m_pUnk404)->Unk7F01A118();
+        ((ACalamitousWalkBar *)m_pBossBar)->Unk7F01A118();
         break;
     case 0xA3:
         m_iUnk860 = 0;
@@ -578,16 +578,16 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         if (m_iCharacter == 0) {
             if (m_iUnk86C > 1)
                 m_iUnk860 = 1;
-            m_iUnk45C = 0;
-            m_fUnk464 = 0.4f;
+            m_iShotsFired = 0;
+            m_fShotTime = 0.4f;
             AimAtPlayer(0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk2C);
-            m_fUnk864 -= g_pUnk80195B1C->m_pUnkC->m_fCrockerGunSpread * g_fPi * (1.0f / 360.0f);
+            m_fShotAngle -= g_pUnk80195B1C->m_pUnkC->m_fCrockerGunSpread * g_fPi * (1.0f / 360.0f);
         } else if (m_iCharacter == 2) {
-            m_fUnk464 = 0.4f;
+            m_fShotTime = 0.4f;
             m_aiShotAt[0] = -1;
             m_aiShotAt[1] = -1;
             m_aiShotAt[2] = -1;
-            m_iUnk45C = 0;
+            m_iShotsFired = 0;
         } else if (m_iCharacter == 1) {
             FireTurretAtPlayer();
         } else {
@@ -598,20 +598,20 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         m_iUnk860 = 0;
         if (m_iCharacter == 0) {
             m_iLastTarget = -1;
-            m_fUnk464 = 2.0f;
+            m_fShotTime = 2.0f;
         } else if (m_iCharacter == 2) {
             m_iLastTarget = -1;
-            m_fUnk464 = 0.5f;
-            m_iUnk45C = 0;
+            m_fShotTime = 0.5f;
+            m_iShotsFired = 0;
             AimAtPlayer(g_pUnk80195B1C->m_pUnk8->m_fFistGlowLow, 100.0f);
-            m_fUnk864 -= g_pUnk80195B1C->m_pUnkC->m_fVladGunSpread * g_fPi * (1.0f / 360.0f);
+            m_fShotAngle -= g_pUnk80195B1C->m_pUnkC->m_fVladGunSpread * g_fPi * (1.0f / 360.0f);
         } else if (m_iCharacter == 1) {
             m_iLastTarget = -1;
-            m_fUnk464 = 2.0f;
+            m_fShotTime = 2.0f;
             m_iUnk460 = 0;
         } else {
             m_iLastTarget = -1;
-            m_fUnk464 = 2.0f;
+            m_fShotTime = 2.0f;
         }
         break;
     case 0xA5:
@@ -799,7 +799,7 @@ void ACalamitous::UpdateShields(TFLOAT a_fDeltaTime)
             } else if (m_apShield[i]->IsUp() == TFALSE && GetState() != 0xA5 &&
                        GetState() != 0xA9 && GetState() != 0xA2) {
                 m_apShield[i]->Raise();
-                m_fUnk858 = 1.0f;
+                m_fHealthFraction = 1.0f;
             }
         } else if (m_apShield[i]->IsUp() == TTRUE) {
             m_apShield[i]->Lower();
@@ -815,27 +815,27 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
     switch (m_iCharacter) {
     case 0:
         if (GetState() == 0xA3) {
-            if (m_iUnk45C < g_pUnk80195B1C->m_pUnkC->m_iCrockerGunShots) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f) {
-                    m_iUnk45C++;
-                    m_fUnk464 = 0.2f;
+            if (m_iShotsFired < g_pUnk80195B1C->m_pUnkC->m_iCrockerGunShots) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f) {
+                    m_iShotsFired++;
+                    m_fShotTime = 0.2f;
                     FireStraightShot();
                     AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
                     if (pSettings->m_iCrockerGunShots > 1)
-                        m_fUnk864 += pSettings->m_fCrockerGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iCrockerGunShots - 1);
+                        m_fShotAngle += pSettings->m_fCrockerGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iCrockerGunShots - 1);
                 }
             }
         } else if (GetState() == 0xA4) {
-            if (m_fUnk464 > 0.0f) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f) {
+            if (m_fShotTime > 0.0f) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f) {
                     AVladFistAttack *pAttack = &m_oFistAttack;
                     if (pAttack->m_iRunning != 0) {
                         pAttack->Stop();
-                    } else if (m_fUnk858 > 0.0f) {
+                    } else if (m_fHealthFraction > 0.0f) {
                         pAttack->Start();
-                        m_fUnk464 = 1.8f;
+                        m_fShotTime = 1.8f;
                     }
                 }
             }
@@ -843,35 +843,35 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
         break;
     case 2:
         if (GetState() == 0xA3) {
-            if (m_iUnk45C <= 2) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f) {
-                    m_iUnk45C++;
-                    m_fUnk464 = 0.4f;
+            if (m_iShotsFired <= 2) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f) {
+                    m_iShotsFired++;
+                    m_fShotTime = 0.4f;
                     FireTurretShot();
                 }
             }
         } else if (GetState() == 0xA4) {
-            if (m_iUnk45C < g_pUnk80195B1C->m_pUnkC->m_iVladGunShots) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f) {
-                    m_fUnk464 = 0.4f;
+            if (m_iShotsFired < g_pUnk80195B1C->m_pUnkC->m_iVladGunShots) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f) {
+                    m_fShotTime = 0.4f;
                     FireArcShot();
-                    m_iUnk45C++;
+                    m_iShotsFired++;
                     AWalkerData *pSettings = g_pUnk80195B1C->m_pUnkC;
                     if (pSettings->m_iVladGunShots > 1)
-                        m_fUnk864 += pSettings->m_fVladGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iVladGunShots - 1);
+                        m_fShotAngle += pSettings->m_fVladGunSpread * g_fPi * (1.0f / 180.0f) / (TFLOAT)(pSettings->m_iVladGunShots - 1);
                 }
             }
         }
         break;
     case 1:
         if (GetState() != 0xA3 && GetState() == 0xA4 && m_iUnk460 <= 2) {
-            if (m_fUnk464 > 0.0f) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f) {
+            if (m_fShotTime > 0.0f) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f) {
                     m_iUnk460++;
-                    m_fUnk464 = 0.8f;
+                    m_fShotTime = 0.8f;
                     LobPulseGrenade();
                 }
             }
@@ -879,9 +879,9 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
         break;
     case 3:
         if (GetState() != 0xA3 && GetState() == 0xA4) {
-            if (m_fUnk464 > 0.0f) {
-                m_fUnk464 -= a_fDeltaTime;
-                if (m_fUnk464 <= 0.0f)
+            if (m_fShotTime > 0.0f) {
+                m_fShotTime -= a_fDeltaTime;
+                if (m_fShotTime <= 0.0f)
                     StartTurretLaser(a_fDeltaTime);
             } else if (m_oShrinkRay.m_iState != 1) {
                 m_iUnk860 = 1;
@@ -902,7 +902,7 @@ void ACalamitous::FireArcShot()
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    TVector4 vDirection(Unk7F312390(m_fUnk864), 0.3f, Unk7F312518(m_fUnk864), 1.0f);
+    TVector4 vDirection(Unk7F312390(m_fShotAngle), 0.3f, Unk7F312518(m_fShotAngle), 1.0f);
     TFLOAT fDot = vDirection.DotProduct3(GetFacing());
     if (fDot < 0.0f) {
         TVector4 vOffset = GetFacing() * fDot;
@@ -993,7 +993,7 @@ void ACalamitous::FireStraightShot()
         oModel->GetBoneMatrix(m_aiMuzzleBones[m_iCharacter], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    TVector4 vDirection(Unk7F312390(m_fUnk864), 0.0f, Unk7F312518(m_fUnk864), 1.0f);
+    TVector4 vDirection(Unk7F312390(m_fShotAngle), 0.0f, Unk7F312518(m_fShotAngle), 1.0f);
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vPosition, vDirection);
@@ -1175,7 +1175,7 @@ void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous
         a_pBoss->m_afShieldTimes[3] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iCharacter = 3;
     }
-    a_pBoss->m_fUnk858 = 0.0f;
+    a_pBoss->m_fHealthFraction = 0.0f;
     a_pBoss->GetSchedule()->StartSchedule(0xA5);
 }
 
@@ -1373,11 +1373,11 @@ void ACalamitous::SetPosition(const TVector4 &a_rPosition)
 
 void ACalamitous::UpdateAimBlend(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDiff = m_fUnk858 - m_fUnk85C;
+    TFLOAT fDiff = m_fHealthFraction - m_fShownHealthFraction;
     if (TMath::Abs(fDiff) < a_fDeltaTime)
-        m_fUnk85C = m_fUnk858;
+        m_fShownHealthFraction = m_fHealthFraction;
     else
-        m_fUnk85C = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fUnk85C;
+        m_fShownHealthFraction = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fShownHealthFraction;
 }
 
 // Aims the gun at a player and flags the attack as done (m_iUnk860) when the
@@ -1397,7 +1397,7 @@ void ACalamitous::AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
         m_iUnk860 = 1;
     if (vToTarget.MagnitudeSq() <= a_fMinRange * a_fMinRange)
         m_iUnk860 = 1;
-    m_fUnk864 = Unk7F3115AC(vToTarget.z, vToTarget.x);
+    m_fShotAngle = Unk7F3115AC(vToTarget.z, vToTarget.x);
     m_fTargetDistance = vToTarget.Magnitude();
 }
 
@@ -1563,11 +1563,11 @@ inline TVector4 ACalamitous::GetCentre()
     return m_vecUnk440;
 }
 
-inline TFLOAT ACalamitous::GetBossHealthFraction() { return m_fUnk85C; }
+inline TFLOAT ACalamitous::GetBossHealthFraction() { return m_fShownHealthFraction; }
 
 inline TINT ACalamitous::IsKnockedDown()
 {
-    return m_fUnk858 == 0.0f;
+    return m_fHealthFraction == 0.0f;
 }
 
 // The original's last function constant, -1.0f, is read by no code (a

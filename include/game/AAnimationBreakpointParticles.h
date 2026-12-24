@@ -107,10 +107,10 @@ public:
     TNodeList<AParticleLibraryNode> m_oListB24;     // 0x24
     TNodeList<AParticleDefinitionNode> m_oListC34;     // 0x34
     TNodeList<AParticleDefinitionNode> m_oListC44;     // 0x44
-    TUnkFxZero m_oUnk54;                   // 0x54
+    TUnkFxZero m_oParticlePool;                   // 0x54
     TNodeList<AParticle> m_oFreeParticles; // 0x58
     TNodeList<AParticleMaterialNode> m_oListD68;     // 0x68
-    TUnkFxZero m_oUnk78;                   // 0x78
+    TUnkFxZero m_oDefinitionNodes;                   // 0x78
     TUINT8 m_aUnk7C[4];
     // 0x80: the six axis directions, then each frame the view's planes
     // turned around (fn_7F21F6E0).
@@ -123,7 +123,7 @@ public:
     TVector4 m_vCornerTopRight;  // 0x120
     TVector4 m_vHalfRight; // 0x130: the quad's half width, turned to the camera
     TVector4 m_vHalfUp; // 0x140: and its half height
-    TFLOAT m_fUnk150;    // 0x150
+    TFLOAT m_fPendingTime;    // 0x150
     TUINT8 m_aUnk154[0xC];
 
     static AParticleManager *ms_pSingleton __asm__("lbl_80195DF0");

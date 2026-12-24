@@ -54,7 +54,7 @@ inline TINT AGiantClam::CanBeFrozen() { return 0; }
 
 AGiantClam::AGiantClam()
     : AEnemy(lbl_80197058), m_vecPlayers(&lbl_80197624, 4, 4),
-      m_aUnk418(), m_vUnk420(TVector4::VEC_ZERO), m_pVictim(TNULL), m_aUnk434()
+      m_aUnk418(), m_vVictimPosition(TVector4::VEC_ZERO), m_pVictim(TNULL), m_aUnk434()
 {
     ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(*this);
     pChar->ANTWorldEntityAnimated::SetVisible(1);
@@ -126,7 +126,7 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fHeight = s_fNeg11_5 - vPosition.y;
         if (pPlayer->IsPlayerControlled() && pPlayer->IsPlayer()) {
             APlayerInputComponent *pInput = pPlayer->FindComponent<APlayerInputComponent>();
-            if (pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f)
+            if (pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iNumMovements > 0.0f)
                 pMotor->Push(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
             else
                 pMotor->Push(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
@@ -200,7 +200,7 @@ void AGiantClam::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void
                 ((AAIBehaviour *)m_oComponents.GetBehaviour())->GetSelectedEnemy()));
     } else if (GetState() == 0x3E) {
         GrabCharacter(TNULL);
-        m_vUnk420 = TVector4::VEC_ZERO;
+        m_vVictimPosition = TVector4::VEC_ZERO;
     }
 }
 
@@ -230,7 +230,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 }
                 m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
-            APlayerManager::ms_pSingleton->m_Unk2B0.ShowFor(m_pVictim, 0);
+            APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 0);
         } else {
             m_pVictim->FindComponent<AAISchedule>()->SetUnk10(0);
         }
@@ -243,14 +243,14 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         if (m_pVictim->GetPhasedOut())
             m_pVictim->ShowPhased(0);
         m_pVictim->SetVisible(0);
-        m_vUnk420 = m_pVictim->m_vTranslation;
+        m_vVictimPosition = m_pVictim->m_vTranslation;
         m_pVictim->SetPosition(GetTranslation());
     } else if (m_pVictim) {
         AMotorComponent *pMotor = m_pVictim->m_oComponents.m_pMotor;
         TVector4 vDirection;
-        vDirection = GetTranslation() - m_vUnk420;
+        vDirection = GetTranslation() - m_vVictimPosition;
         vDirection.NormaliseXZ();
-        m_pVictim->SetPosition(m_vUnk420);
+        m_pVictim->SetPosition(m_vVictimPosition);
         pMotor->SetFacing(vDirection);
         m_pVictim->SetFacingDirection(vDirection);
         m_pVictim->SetVisible(1);
@@ -260,7 +260,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 reinterpret_cast<ANTWorldEntity *>(m_pVictim->m_pPossessor)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             else if (m_pVictim->IsPlayer())
                 m_pVictim->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-            APlayerManager::ms_pSingleton->m_Unk2B0.ShowFor(m_pVictim, 1);
+            APlayerManager::ms_pSingleton->m_oColourMarkers.ShowFor(m_pVictim, 1);
         } else {
             m_pVictim->FindComponent<AAISchedule>()->SetUnk10(1);
         }
@@ -312,7 +312,7 @@ void AGiantClam::Reset(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
         GrabCharacter(TNULL);
-        m_vUnk420 = TVector4::VEC_ZERO;
+        m_vVictimPosition = TVector4::VEC_ZERO;
     }
     AEnemy::Reset(a_iUnk);
     static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(1);
@@ -322,7 +322,7 @@ void AGiantClam::OnLODChanging(void *a_pUnk, TINT a_iUnk)
 {
     if (a_iUnk != 0) {
         GrabCharacter(TNULL);
-        m_vUnk420 = TVector4::VEC_ZERO;
+        m_vVictimPosition = TVector4::VEC_ZERO;
     }
 }
 

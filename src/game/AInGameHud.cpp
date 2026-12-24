@@ -81,7 +81,7 @@ extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 // ---- AInGameHud: the in-game HUD's manager ----
 
 AInGameHud::AInGameHud()
-    : m_oIcons(10, 0), m_oUnk14(10, 0)
+    : m_oIcons(10, 0), m_oCharacterIcons(10, 0)
 {
     m_fFlashTime = 0.0f;
     m_pRoot = TNULL;
@@ -116,7 +116,7 @@ AInGameHud::AInGameHud()
 AInGameHud::~AInGameHud()
 {
     m_oIcons.FreeData();
-    m_oUnk14.FreeData();
+    m_oCharacterIcons.FreeData();
     if (m_pRoot) {
         m_pRoot->RemoveFromParent();
         if (m_pRoot)
@@ -156,10 +156,10 @@ void AInGameHud::InitWeaponIcons()
 // the names are set before the key, as the original stores them).
 void AInGameHud::InitCharacterIcons()
 {
-    m_oUnk14.Add(0, ACharacterIconNames("Jimmy", "JimmyBad"));
-    m_oUnk14.Add(1, ACharacterIconNames("Timmy", "TimmyBad"));
-    m_oUnk14.Add(3, ACharacterIconNames("Danny", "DannyBad"));
-    m_oUnk14.Add(2, ACharacterIconNames("Bob", "BobBad"));
+    m_oCharacterIcons.Add(0, ACharacterIconNames("Jimmy", "JimmyBad"));
+    m_oCharacterIcons.Add(1, ACharacterIconNames("Timmy", "TimmyBad"));
+    m_oCharacterIcons.Add(3, ACharacterIconNames("Danny", "DannyBad"));
+    m_oCharacterIcons.Add(2, ACharacterIconNames("Bob", "BobBad"));
 }
 
 T2GUITextureSection *AInGameHud::GetWeaponIcon(TINT a_iKey)
@@ -174,8 +174,8 @@ T2GUITextureSection *AInGameHud::GetWeaponIcon(TINT a_iKey)
 
 T2GUITextureSection *AInGameHud::GetCharacterIcon(TINT a_iKey)
 {
-    TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
+    TUnk80195DE0Icons2::Iterator itEnd = m_oCharacterIcons.End();
+    TUnk80195DE0Icons2::Iterator it = m_oCharacterIcons.FindKey(a_iKey);
     T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName);
@@ -184,8 +184,8 @@ T2GUITextureSection *AInGameHud::GetCharacterIcon(TINT a_iKey)
 
 T2GUITextureSection *AInGameHud::GetCharacterBadIcon(TINT a_iKey)
 {
-    TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
-    TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
+    TUnk80195DE0Icons2::Iterator itEnd = m_oCharacterIcons.End();
+    TUnk80195DE0Icons2::Iterator it = m_oCharacterIcons.FindKey(a_iKey);
     T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value.m_szName2);
@@ -365,7 +365,7 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
             pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer->m_iHudElement) {
                 AHudWeaponIcon *pBar = (AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement);
-                pPicture = pBar->m_pUnkB4;
+                pPicture = pBar->m_pPicture1;
                 if ((TFLOAT)pPlayer->m_iHealth < (TFLOAT)pPlayer->m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
                     if (pPicture->m_iColourRunning == 0) {
                         m_aiEnergyFlashing[i] = 1;
@@ -389,8 +389,8 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
             for (TINT i = 0; i <= 3; i++) {
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
                 if (pPlayer->m_iHudElement) {
-                    pPicture = ((AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement))->m_pUnkB4;
-                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)Unk7F01D5D4(pPlayer->m_iHudElement))->m_pUnkB8;
+                    pPicture = ((AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement))->m_pPicture1;
+                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)Unk7F01D5D4(pPlayer->m_iHudElement))->m_pPicture2;
                     if (m_aiEnergyFlashing[i] == 1) {
                         pPicture->StartColourAnimation(1, iLoop);
                         pPicture2->StartColourAnimation(1, iLoop);

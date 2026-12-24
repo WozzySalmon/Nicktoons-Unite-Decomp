@@ -33,12 +33,12 @@ static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0
 static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
 AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
-    : m_pParticle(TNULL), m_fUnk0C(0.0f), m_iUnk18(0), m_iMask1C(a_iMask),
+    : m_pParticle(TNULL), m_fTimeLeft(0.0f), m_iUnk18(0), m_iMask1C(a_iMask),
       m_oUnk20(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04,
                AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
 {
-    m_fUnk84 = a_fUnk;
-    m_fUnk88 = 0.01f;
+    m_fScale = a_fUnk;
+    m_fDuration = 0.01f;
     m_fUnk90 = -90.0f;
     m_fUnk8C = 0.0f;
     m_fUnk94 = 0.0f;
@@ -51,17 +51,17 @@ AShockwave::~AShockwave()
 void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
                                TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4)
 {
-    m_iUnk04 = a_iUnk1;
-    m_fUnk10 = 0.1f;
+    m_iAttackType = a_iUnk1;
+    m_fSize = 0.1f;
     m_iUnk18 = a_iUnk2;
-    m_fUnk84 = a_fUnk1;
+    m_fScale = a_fUnk1;
     m_fUnk90 = a_fUnk3;
-    m_fUnk14 = a_fUnk2;
+    m_fGrowth = a_fUnk2;
     m_pOwner = a_pEntity;
     m_pParticle = a_pParticle;
-    m_fUnk0C = a_fUnk4;
+    m_fTimeLeft = a_fUnk4;
     m_fUnk8C = a_fUnk4;
-    m_fUnk88 = a_fUnk4 * 0.845714f;
+    m_fDuration = a_fUnk4 * 0.845714f;
 
     TVector4 vPosition = a_rPosition;
     vPosition.y += -0.02f;
@@ -86,7 +86,7 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
             m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
         }
     }
-    m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;
+    m_pParticle->m_fUnk5C = m_fScale * m_fSize;
     m_iUnk80 = m_pParticle->m_uiColour;
     vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
     TMatrix44 oMatrix;
@@ -106,23 +106,23 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
 // the shot has ended.
 TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk0C <= 0.0f)
+    if (m_fTimeLeft <= 0.0f)
         return TFALSE;
-    m_fUnk0C -= a_fDeltaTime;
-    if (m_fUnk0C <= 0.0f) {
+    m_fTimeLeft -= a_fDeltaTime;
+    if (m_fTimeLeft <= 0.0f) {
         m_pParticle->Reset();
         m_pParticle = TNULL;
         return TFALSE;
     }
     m_oUnk20.Update(a_fDeltaTime);
-    m_fUnk14 += (m_fUnk8C - m_fUnk0C) / m_fUnk8C * m_fUnk90 * a_fDeltaTime;
+    m_fGrowth += (m_fUnk8C - m_fTimeLeft) / m_fUnk8C * m_fUnk90 * a_fDeltaTime;
     TFLOAT fMinSpeed = 2.0f;
-    m_fUnk14 = TMath::Max(m_fUnk14, fMinSpeed);
-    m_fUnk10 += m_fUnk14 * a_fDeltaTime;
-    m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;
-    if (m_fUnk88 > m_fUnk0C) {
+    m_fGrowth = TMath::Max(m_fGrowth, fMinSpeed);
+    m_fSize += m_fGrowth * a_fDeltaTime;
+    m_pParticle->m_fUnk5C = m_fScale * m_fSize;
+    if (m_fDuration > m_fTimeLeft) {
         TUINT32 uiColour = m_iUnk80;
-        TFLOAT fAlpha = m_fUnk0C / m_fUnk88;
+        TFLOAT fAlpha = m_fTimeLeft / m_fDuration;
         TINT iR = uiColour >> 24;
         TINT iG = (uiColour >> 16) & 0xFF;
         TINT iB = (uiColour >> 8) & 0xFF;
@@ -135,7 +135,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
                                   ((TINT)(fB * 255.0f) << 8) | (TINT)(fAlpha * 255.0f);
     }
     TVector4 vCentre = m_pParticle->m_vUnk10;
-    TFLOAT fRadius = m_fUnk84 * m_fUnk10 * 0.44f;
+    TFLOAT fRadius = m_fScale * m_fSize * 0.44f;
     vCentre.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *aResults =
@@ -148,7 +148,7 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
                 if ((TINT)pChar->GetPhasedOut() == m_iUnk18) {
                     AMotorComponentView *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
-                        pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
+                        pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,
                                            &m_pParticle->m_vUnk10);
                 }
             } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
@@ -160,16 +160,16 @@ TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
                     vDir.Normalise();
                     const TVector4 &rCentre = m_pParticle->m_vUnk10;
                     TVector4 vHit = rCentre + vDir * fRadius;
-                    pShield->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04, &vHit);
+                    pShield->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType, &vHit);
                 }
             } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), m_iAttackType,
                                                    &m_pParticle->m_vUnk10);
             }
         }

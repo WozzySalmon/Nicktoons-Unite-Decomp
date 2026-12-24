@@ -18,22 +18,22 @@
 TDEFINE_CLASS(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh()
-    : m_oUnkD0(&m_qRotation, &m_vTranslation)
+    : m_oStaticMesh(&m_qRotation, &m_vTranslation)
 {
 }
 
 ANTWorldEntityStaticMesh::~ANTWorldEntityStaticMesh()
 {
-    if (m_oUnkD0.Unk2C())
-        AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oUnkD0);
+    if (m_oStaticMesh.Unk2C())
+        AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oStaticMesh);
 }
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
-    : m_oUnkD0(&m_qRotation, &m_vTranslation)
+    : m_oStaticMesh(&m_qRotation, &m_vTranslation)
 {
     AStaticMeshManager *pManager = AStaticMeshManager::ms_pSingleton;
     const TString8 *pName = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
-    pManager->RegisterMesh(pName, &m_oUnkD0);
+    pManager->RegisterMesh(pName, &m_oStaticMesh);
     ANTWorldEntityStaticMesh::SetVisible(1);
 }
 
@@ -45,7 +45,7 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->GetString(oModel, "Model")) {
         const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
-            AStaticMeshManager::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
+            AStaticMeshManager::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oStaticMesh);
             SetVisible(1);
         }
     }
@@ -53,12 +53,12 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
 
 TINT ANTWorldEntityStaticMesh::IsVisible()
 {
-    return m_oUnkD0.m_iUnk20;
+    return m_oStaticMesh.m_iUnk20;
 }
 
 void ANTWorldEntityStaticMesh::SetVisible(TINT a_iUnk)
 {
-    m_oUnkD0.m_iUnk20 = a_iUnk;
+    m_oStaticMesh.m_iUnk20 = a_iUnk;
 }
 
 void ANTWorldEntityStaticMesh::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -73,17 +73,17 @@ void ANTWorldEntityStaticMesh::SetPosition(const TVector4 &a_rcPosition)
 
 void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
-    if (!m_oUnkD0.Unk2C()) {
+    if (!m_oStaticMesh.Unk2C()) {
         ANTWorldEntity::UpdateVisibility(a_pPlanes, a_iCount);
         return;
     }
     TVector4 vCentre;
-    vCentre = m_oUnkD0.m_pUnk8->m_vUnk00;
+    vCentre = m_oStaticMesh.m_pUnk8->m_vUnk00;
     TVector4 &rCentre = vCentre;
     TBOOL bVisible = TTRUE;
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
-    oSphere = m_oUnkD0.GetModel()->m_pSceneObject->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
+    oSphere = m_oStaticMesh.GetModel()->m_pSceneObject->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;
@@ -105,7 +105,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     else
         SetUnkCC(2);
 
-    if (m_oUnkD0.m_iVisibility != 0) {
+    if (m_oStaticMesh.m_iVisibility != 0) {
         if (!bVisible)
             OnVisibilityChanged(0);
     } else if (bVisible) {
@@ -113,7 +113,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 
     SetUnkB8(0x10, bVisible);
-    m_oUnkD0.m_iVisibility = bVisible;
+    m_oStaticMesh.m_iVisibility = bVisible;
 
     if (IsVisible()) {
         if (m_ucEntityBits & 0x10)
@@ -125,14 +125,14 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 
 void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fUnk)
 {
-    if (m_oUnkD0.Unk2C())
-        m_oUnkD0.m_fUnk28 = a_fUnk;
+    if (m_oStaticMesh.Unk2C())
+        m_oStaticMesh.m_fUnk28 = a_fUnk;
 }
 
 void ANTWorldEntityStaticMesh::PreRenderUpdate()
 {
     ANTWorldEntity::PreRenderUpdate();
-    AStaticMesh *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oStaticMesh;
     if (pMesh->Unk2C())
         pMesh->m_pModelInstance->UpdateBillboard();
 }

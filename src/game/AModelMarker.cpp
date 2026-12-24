@@ -28,9 +28,9 @@ AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
 
 AModelMarker::~AModelMarker()
 {
-    if (m_pUnk34) {
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk34);
-        m_pUnk34 = TNULL;
+    if (m_pAnimatable) {
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
+        m_pAnimatable = TNULL;
     }
 }
 
@@ -40,24 +40,24 @@ void AModelMarker::CreateModel(TPString8 a_oName)
     void *pFound = pManager->FindType(&a_oName);
     if (pFound == TNULL) {
         const TCHAR *szName = a_oName.GetString8().m_pBuffer;
-        m_pUnk34 = (AAnimatableObject *)pManager->CreateObjectFromModel(szName, 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromModel(szName, 0, 0);
     } else {
-        m_pUnk34 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
     }
-    m_pUnk34->SetVisible(0);
-    m_pUnk34->GetModelRef()->SetFXBlendMode2();
-    m_pUnk34->GetModelRef()->m_iFlags |= 0x10;
-    m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
+    m_pAnimatable->SetVisible(0);
+    m_pAnimatable->GetModelRef()->SetFXBlendMode2();
+    m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
+    m_pAnimatable->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     CreateAnimation();
 }
 
 void AModelMarker::CreateAnimation()
 {
-    ANamedAnimationSet *pSet = m_pUnk34->m_oUnk18.GetNamedAnimationSet();
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oAnimations.GetNamedAnimationSet();
     m_pUnk38 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk38->Create(&lbl_80196E54, m_pUnk34->GetModelRef()->GetSkeleton(), oVec);
+    m_pUnk38->Create(&lbl_80196E54, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk38);
 }
 
@@ -69,12 +69,12 @@ void AModelMarker::Reset()
 
 void AModelMarker::UpdateModel()
 {
-    TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
+    TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
     oModel->SetPosition(m_vPos);
     TFLOAT fScale = GetDistanceScale() * m_fSizeFactor;
     oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
     {
-        TRef<AModelInstance> oModel2(m_pUnk34->GetModelRef());
+        TRef<AModelInstance> oModel2(m_pAnimatable->GetModelRef());
         oModel2->SetOpacity(m_fUnk10);
     }
     oModel->UpdateBillboard();
@@ -82,10 +82,10 @@ void AModelMarker::UpdateModel()
 
 void AModelMarker::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk34->SetVisible(a_iUnk);
+    m_pAnimatable->SetVisible(a_iUnk);
     if (a_iUnk == 1)
-        m_pUnk34->PlayAnimation(lbl_80196E54);
+        m_pAnimatable->PlayAnimation(lbl_80196E54);
     else
-        m_pUnk34->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
     m_iUnk18 = a_iUnk;
 }

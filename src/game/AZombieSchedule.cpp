@@ -75,7 +75,7 @@ void AZombieSchedule::DeinitialiseClass() {}
 
 TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
 {
-    m_pManager->m_fUnkC = 0.0f;
+    m_pManager->m_fTaskTime = 0.0f;
     switch (a_iUnk) {
     case 0x95:
     case 0x96:
@@ -129,7 +129,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
-        if (m_fDelay < m_pManager->m_fUnkC)
+        if (m_fDelay < m_pManager->m_fTaskTime)
             FinishTask(0xF);
         return;
     case 9:
@@ -140,7 +140,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fTask = m_pManager->GetTaskTimeLimit();
         TFLOAT fZero = 0.0f;
         if (fTask > fZero) {
-            TFLOAT fTime = m_pManager->m_fUnkC;
+            TFLOAT fTime = m_pManager->m_fTaskTime;
             if (fTime > m_pManager->GetTaskTimeLimit())
                 FinishTask(a_iUnk);
         }

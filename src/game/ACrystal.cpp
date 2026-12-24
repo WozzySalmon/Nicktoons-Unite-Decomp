@@ -38,7 +38,7 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 // Slot 72: loads the model named a_rModelName into the crystal's mesh.
 void ACrystal::LoadModel(const TString8 &a_rModelName)
 {
-    AStaticMesh *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oStaticMesh;
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rModelName, pMesh);
     pMesh->m_pModelInstance->SetBlendModeAlpha();
     pMesh->m_pModelInstance->SetFXMaterialFlag(1);
@@ -50,7 +50,7 @@ void ACrystal::LoadModel(const TString8 &a_rModelName)
 void ACrystal::StartGrowing()
 {
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
-    m_oUnkD0.m_vScale = vColour;
+    m_oStaticMesh.m_vScale = vColour;
     SetVisible(1);
     m_oUnk100.Reset();
     m_oUnk144.Reset();
@@ -68,11 +68,11 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
             SetVisible(0);
         } else {
             AKeyframedValue *pUnk100 = &m_oUnk100;
-            m_oUnkD0.m_fUnk28 = fValue;
+            m_oStaticMesh.m_fUnk28 = fValue;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fValue;
             TMath::Clip(fNew, 0.001f, 1.0f);
-            m_oUnkD0.m_vScale.Set(fNew, fNew, fNew, 1.0f);
+            m_oStaticMesh.m_vScale.Set(fNew, fNew, fNew, 1.0f);
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

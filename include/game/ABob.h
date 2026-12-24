@@ -107,7 +107,7 @@ public:
     TINT m_iUnk5A4;    // 0x5A4
     TINT m_iUnk5A8;    // 0x5A8
     TINT m_iUnk5AC;    // 0x5AC
-    TINT m_iUnk5B0;    // 0x5B0
+    TINT m_iBobVibration;    // 0x5B0
     TUINT8 m_aUnk5B4[0xC]; // 0x5B4..0x5BF (the TClass size is 0x5C0)
 };
 

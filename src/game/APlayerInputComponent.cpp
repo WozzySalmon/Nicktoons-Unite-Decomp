@@ -34,7 +34,7 @@ APlayerInputComponent::APlayerInputComponent()
     m_iJumpPressed = 0;
     m_iJumpHeld = 0;
     m_iJumpReleased = 0;
-    m_iUnk30 = 0;
+    m_iNumMovements = 0;
     m_iUnk34 = 0;
     m_iUnk38 = 0;
     m_iUnk3C = 0;
@@ -88,8 +88,8 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 
     if (m_vMovement.MagnitudeSq() >= lbl_801984F0) {
         TFLOAT fScale = 40.0f;
-        if (m_iUnk30 != 0)
-            m_vMovement.Multiply(1.0f / (TFLOAT)m_iUnk30);
+        if (m_iNumMovements != 0)
+            m_vMovement.Multiply(1.0f / (TFLOAT)m_iNumMovements);
 
         TINT iState = pPlayer->GetState();
         if (iState == 0x10)
@@ -180,7 +180,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 void APlayerInputComponent::ResetAxes()
 {
     m_vMovement = TVector2::VEC_ZERO;
-    m_iUnk30 = 0;
+    m_iNumMovements = 0;
 }
 
 void APlayerInputComponent::Unk7F0BBC9C()
@@ -243,7 +243,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             oAxes.x += m_vCameraForward.x * oStick.y;
             oAxes.y += m_vCameraForward.z * oStick.y;
         }
-        m_iUnk30++;
+        m_iNumMovements++;
         break;
     }
 

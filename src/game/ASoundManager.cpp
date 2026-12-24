@@ -1647,7 +1647,7 @@ void ASoundManager::SetSpeakerMode(TINT a_iMode)
 {
     m_iMusicMode = a_iMode;
     fn_7F2D7938(a_iMode);
-    g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetSpeakerMode(a_iMode);
+    g_oTheApp.m_pSaveFile->m_pSaveData->m_oSettings.SetSpeakerMode(a_iMode);
     if (a_iMode == 2)
         fn_8001A088(0);
     else
