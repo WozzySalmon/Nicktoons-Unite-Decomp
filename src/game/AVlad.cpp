@@ -161,12 +161,12 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (pTarget && m_iUnk418 == 0)
         Unk7F0BFDC4();
 
-    if (!(m_fUnk434 <= 0.0f))
+    if (m_fUnk434 > 0.0f)
         m_fUnk434 -= a_fDeltaTime;
-    if (!(m_fUnk438 <= 0.0f))
+    if (m_fUnk438 > 0.0f)
         m_fUnk438 -= a_fDeltaTime;
     if (!Unk7F0C0840() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
-        !(m_fUnk438 >= 0.0f)) {
+        m_fUnk438 < 0.0f) {
         m_iUnk42C--;
         m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
     }
@@ -180,7 +180,7 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk498 == 6) {
         TVector4 vPosition = m_vUnk450;
         TFLOAT fDrop;
-        if (!(m_fUnk43C <= 0.0f)) {
+        if (m_fUnk43C > 0.0f) {
             m_fUnk43C -= a_fDeltaTime;
             fDrop = (1.5f - m_fUnk43C) * 2.0f * 0.6666667f;
         } else {
@@ -191,7 +191,7 @@ void AVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
     } else if (m_iUnk498 == 7) {
         TVector4 vPosition = m_vUnk450;
         TFLOAT fDrop;
-        if (!(m_fUnk43C <= 0.0f)) {
+        if (m_fUnk43C > 0.0f) {
             m_fUnk43C -= a_fDeltaTime;
             fDrop = m_fUnk43C * 2.0f * 0.6666667f;
         } else {
@@ -230,14 +230,14 @@ void AVlad::Unk7F0EF1FC()
         Unk7F0EF4A4(2);
         if (m_pShield410->Unk7F1ED4DC() == 0)
             m_pShield410->Unk7F1ECAC4();
-    } else if (m_iUnk414 != 1 && !(m_fUnk434 >= 0.0f)) {
+    } else if (m_iUnk414 != 1 && m_fUnk434 < 0.0f) {
         switch (m_iUnk498) {
         case 2:
         case 8:
             Unk7F0EF4A4(3);
             break;
         case 4:
-            if (!((TFLOAT)m_iUnk180 <= (TFLOAT)m_iUnk17C * 0.5f))
+            if ((TFLOAT)m_iUnk180 > (TFLOAT)m_iUnk17C * 0.5f)
                 Unk7F0EF4A4(1);
             else
                 Unk7F0EF4A4(5);
@@ -353,12 +353,12 @@ void AVlad::Unk7F0EFA14()
             TVector4 vToTarget = vTarget - GetTranslation();
             vToTarget.NormaliseXZ();
             TFLOAT fTurn = vToTarget.GetAngleBetweenVector(Unk7F084050());
-            if (!(fTurn <= g_fHalfPi * 0.8f))
+            if (fTurn > g_fHalfPi * 0.8f)
                 m_vUnk440 = GetTranslation() + Unk7F084050() * 5.0f;
         } else {
             m_vUnk440 = GetTranslation() + Unk7F084050() * 5.0f;
         }
-        if (!(TVector4::DistanceXZ(m_vUnk440, GetTranslation()) >= 2.0f)) {
+        if (TVector4::DistanceXZ(m_vUnk440, GetTranslation()) < 2.0f) {
             TVector4 vAway = m_vUnk440 - GetTranslation();
             vAway.y = 0.0f;
             m_vUnk440 = GetTranslation() + vAway * 2.0f;
@@ -498,7 +498,7 @@ void AVlad::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
-            if (!(Unk7F0C3818(vDestination, 8.0f) <= 0.2f))
+            if (Unk7F0C3818(vDestination, 8.0f) > 0.2f)
                 Unk7F0EF4A4(2);
             else
                 Unk7F0EF4A4(3);
@@ -631,7 +631,7 @@ void AVlad::Unk7F0F0EF8()
         for (TINT j = 0; j < 4; j++) {
             TVector4 vPoint = m_apSummonPoints[j]->m_vTranslation;
             TFLOAT fDistance = Unk7F0C3818(vPoint, 8.0f);
-            if (!(fDistance <= fMax)) {
+            if (fDistance > fMax) {
                 fMax = fDistance;
                 iBest = j;
             }
@@ -652,7 +652,7 @@ void AVlad::Unk7F0F10B4()
     switch (m_iUnk498) {
     case 1: {
         TVector4 vDestination = m_vUnk450;
-        if (!(Unk7F0C3818(vDestination, 8.0f) <= 0.2f))
+        if (Unk7F0C3818(vDestination, 8.0f) > 0.2f)
             Unk7F084118(m_vUnk450);
         else
             m_iUnk498 = 3;
@@ -669,7 +669,7 @@ void AVlad::Unk7F0F10B4()
         for (TINT i = 0; i < 4; i++) {
             TVector4 vPosition = m_apUnk460[i]->m_vTranslation;
             TFLOAT fDistance = Unk7F0C3818(vPosition, 8.0f);
-            if (!(fDistance <= fMax)) {
+            if (fDistance > fMax) {
                 fMax = fDistance;
                 iBest = i;
             }

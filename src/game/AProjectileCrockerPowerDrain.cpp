@@ -82,7 +82,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     const TVector4 &rDirection = oDirection;
     const TVector4 &rDown = TVector4::VEC_NEGY;
-    if (!(TMath::Abs(rDirection.Unk7F299154(rDown)) <= 0.9f))
+    if (TMath::Abs(rDirection.Unk7F299154(rDown)) > 0.9f)
         oMatrix.Unk7F2933F8(rDirection, TVector4::VEC_POSX);
     else
         oMatrix.Unk7F2933F8(rDirection, rDown);
@@ -191,7 +191,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
     }
     case 2:
         Unk7F16F350(a_fDeltaTime, 0);
-        if (!(m_fTime <= 0.5f)) {
+        if (m_fTime > 0.5f) {
             m_iState = 3;
             TVector4 oPosition;
             Unk7F05BF24(m_aRings[0], oPosition);
@@ -261,10 +261,10 @@ void AProjectileCrockerPowerDrain::Unk7F16F350(TFLOAT a_fDeltaTime, TINT a_iInde
     m_afRingScales[a_iIndex] += a_fDeltaTime * 1.5f;
     SetModelUnk20(m_aRings[a_iIndex], m_afRingScales[a_iIndex]);
     m_afRingTimes[a_iIndex] -= a_fDeltaTime;
-    if (!(m_afRingTimes[a_iIndex] >= 0.0f))
+    if (m_afRingTimes[a_iIndex] < 0.0f)
         m_afRingTimes[a_iIndex] = 0.0f;
     TFLOAT fAlpha = m_afRingTimes[a_iIndex] * (1.0f / 1.5f);
-    if (!(fAlpha <= 0.66f))
+    if (fAlpha > 0.66f)
         m_aRings[a_iIndex]->Unk7F05C5A0(1.0f);
     else
         m_aRings[a_iIndex]->Unk7F05C5A0(fAlpha * (1.0f / 0.66f));
@@ -297,22 +297,22 @@ void AProjectileCrockerPowerDrain::Unk7F16F560(TFLOAT a_fDeltaTime)
     TFLOAT fSign = TMath::Sign(fRight);
     TFLOAT fSpeed = fSign * 4.0f;
     fRight -= m_fTime * fSpeed;
-    if (!(fRight * fSign >= 0.0f))
+    if (fRight * fSign < 0.0f)
         fRight = 0.0f;
 
     TFLOAT fUp = rUp.Unk7F299154(m_vUnk130);
     fSign = TMath::Sign(fUp);
     fSpeed = fSign * 4.0f;
     fUp -= m_fTime * fSpeed;
-    if (!(fUp * fSign >= 0.0f))
+    if (fUp * fSign < 0.0f)
         fUp = 0.0f;
 
     TFLOAT fForward = rForward.Unk7F299154(m_vUnk130);
     TFLOAT fT = m_fTime + 0.3f;
     fForward += TMath::Abs(fT * fT * fT) * 10.0f;
-    if (!(fForward <= 20.0f))
+    if (fForward > 20.0f)
         fForward = 20.0f;
-    if (!(fForward <= 3.0f) && m_pUnk50)
+    if (fForward > 3.0f && m_pUnk50)
         m_pUnk50->Start();
 
     m_vUnk20 = rForward * fForward + rRight * fRight + rUp * fUp;

@@ -157,7 +157,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     m_fUnk80 -= a_fDeltaTime;
     switch (m_iUnk7C) {
     case 1:
-        if (!(m_fUnk80 > 0.0f)) {
+        if (m_fUnk80 <= 0.0f) {
             m_iUnk7C = 2;
             m_fUnk80 = m_fUnk88;
             TVector4 vDirection = a_rVec - m_vUnk40;
@@ -167,7 +167,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        if (!(m_fUnk80 > 0.0f)) {
+        if (m_fUnk80 <= 0.0f) {
             m_iUnk7C = 3;
             m_fUnk80 = 0.25f;
             m_oEffect.Stop();
@@ -181,7 +181,7 @@ void TUnk7F1DB3D8::Unk7F1DBDFC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         }
         break;
     default:
-        if (!(m_fUnk80 > 0.0f)) {
+        if (m_fUnk80 <= 0.0f) {
             m_iUnk7C = 0;
             m_aoModels[0]->Unk7F05C010(0);
             m_aoModels[1]->Unk7F05C010(0);

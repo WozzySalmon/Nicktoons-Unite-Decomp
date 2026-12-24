@@ -57,7 +57,7 @@ TINT TUnk7F08B260::Unk10(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropWater::ms_oClass)) {
         APropWater &rWater = (APropWater &)a_rTarget;
-        if (!(a_rTarget.m_fUnk80 <= TVector4::Distance(a_rTarget.m_vTranslation, GetOwner()->m_vTranslation))) {
+        if (a_rTarget.m_fUnk80 > TVector4::Distance(a_rTarget.m_vTranslation, GetOwner()->m_vTranslation)) {
             TBOOL bUsable = 0;
             if (rWater.m_iUnk11C != 0)
                 bUsable = rWater.m_iUnk160 == 0;

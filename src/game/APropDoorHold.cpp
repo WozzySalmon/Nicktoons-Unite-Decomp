@@ -76,7 +76,7 @@ void APropDoorHold::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
     TBOOL bAllHeld = TTRUE;
     for (i = 0; i < m_iUnk1B0; i++) {
-        if (!(m_afUnk1A0[i] > 0.0f)) {
+        if (m_afUnk1A0[i] <= 0.0f) {
             bAllHeld = TFALSE;
             break;
         }
@@ -113,7 +113,7 @@ void APropDoorHold::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     TBOOL bAllExpired = TTRUE;
     for (TINT k = 0; k < m_iUnk1B0; k++) {
-        if (!(m_afUnk1A0[k] > 0.0f)) {
+        if (m_afUnk1A0[k] <= 0.0f) {
             bAllExpired = TFALSE;
             break;
         }

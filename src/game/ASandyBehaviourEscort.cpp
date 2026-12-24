@@ -46,7 +46,7 @@ ASandyBehaviourEscort::~ASandyBehaviourEscort() {}
 
 void ASandyBehaviourEscort::Unk9(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnkE8 <= 0.0f))
+    if (m_fUnkE8 > 0.0f)
         m_fUnkE8 -= a_fDeltaTime;
 }
 
@@ -69,7 +69,7 @@ void ASandyBehaviourEscort::Unk7F1B7760()
                  ((ANTCharEntity *)m_pUnk0C)->m_vTranslation.x;
     TFLOAT fDZ = ((ANTCharEntity *)m_pUnkC8)->m_vTranslation.z -
                  ((ANTCharEntity *)m_pUnk0C)->m_vTranslation.z;
-    if (!(fDX * fDX + fDZ * fDZ > lbl_80195A90 * lbl_80195A90)) {
+    if (fDX * fDX + fDZ * fDZ <= lbl_80195A90 * lbl_80195A90) {
         if (m_iUnkEC != TNULL)
             return;
         if (static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC != TNULL) {
@@ -120,7 +120,7 @@ void ASandyBehaviourEscort::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TV
         if (((ANTCharEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        if (!(pOwner->m_fUnk178 > 0.0f)) {
+        if (pOwner->m_fUnk178 <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->Unk7F0847A8(), vec, TTRUE);
@@ -141,7 +141,7 @@ TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
     if (m_pUnkC8 == TNULL)
         return TFALSE;
 
-    if (!(m_fUnkE4 >= 0.0f)) {
+    if (m_fUnkE4 < 0.0f) {
         if (m_pUnkE0 != TNULL) {
             Unk7F28F824(((ANTCharEntity *)m_pUnk0C)->m_vTranslation,
                         ((ANTCharEntity *)m_pUnkE0)->m_vTranslation,

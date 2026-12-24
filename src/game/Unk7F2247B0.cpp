@@ -125,7 +125,7 @@ TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oAges[i] -= fAge;
         TFLOAT &rAge = m_oAges[i];
-        if (!(rAge > 0.0f)) {
+        if (rAge <= 0.0f) {
             rAge = 1.0f - pRandom->GetFloat() * 0.5f;
             m_oPositions[i] = m_vUnk10;
             m_oPositions[i].x += pRandom->GetFloatSigned() * m_fUnk90;
@@ -138,14 +138,14 @@ TBOOL TUnk7F2247B0::Unk14(TFLOAT a_fDeltaTime)
         TFLOAT fGrey = fAgeNow * 0.25f;
         TFLOAT fLevel = fGrey + 0.15f;
         TFLOAT fAlpha;
-        if (!(fAgeNow <= 0.7f))
+        if (fAgeNow > 0.7f)
             fAlpha = (0.3f - (1.0f - fAgeNow)) * 0.9166667f;
         else
             fAlpha = fGrey + 0.1f;
         TINT iGrey = fLevel * 255.0f;
         m_oColours[i] = (iGrey << 24) | (iGrey << 16) | (iGrey << 8) | (TINT)(fAlpha * 255.0f);
         m_oFrameTimes[i] += fFrame;
-        if (!(m_oFrameTimes[i] <= 1.0f)) {
+        if (m_oFrameTimes[i] > 1.0f) {
             m_oFrameTimes[i] -= 1.0f;
             m_oFrames[i]++;
             m_oFrames[i] &= 3;

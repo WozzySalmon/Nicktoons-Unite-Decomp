@@ -60,7 +60,7 @@ void AAILink::SetStale(TFLOAT a_fTime)
 TBOOL AAILink::IsStaleImp()
 {
     if (IsFlagged(FLAG_Stale)) {
-        if (!(TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime <= m_fStaleTime)) {
+        if (TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime > m_fStaleTime) {
             ClearFlag(FLAG_Stale);
             return TFALSE;
         }

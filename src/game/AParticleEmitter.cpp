@@ -177,9 +177,9 @@ void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
     for (TINT i = 0; i < pLifeTime->Size(); i++)
         m_afLifeTime[i] = pLifeTime->GetValue(i)->GetFloat();
 
-    if (m_afLifeTime[0] != -1.0f && !(m_afLifeTime[0] >= g_fMinParticleLifeTime))
+    if (m_afLifeTime[0] != -1.0f && m_afLifeTime[0] < g_fMinParticleLifeTime)
         m_afLifeTime[0] = g_fMinParticleLifeTime;
-    if (m_afLifeTime[1] != -1.0f && !(m_afLifeTime[1] >= g_fMinParticleLifeTime))
+    if (m_afLifeTime[1] != -1.0f && m_afLifeTime[1] < g_fMinParticleLifeTime)
         m_afLifeTime[1] = g_fMinParticleLifeTime;
 
     PPropertyValueArray *pInitSpeed =
@@ -416,9 +416,9 @@ static inline TBOOL AgeParticle(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 {
     if (a_pParticle->m_fLifeTime == -1.0f)
         return TFALSE;
-    if (!(a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)) {
+    if (a_pParticle->m_fAge < a_pParticle->m_fLifeTime) {
         a_pParticle->m_fAge += a_fDeltaTime;
-        if (!(a_pParticle->m_fAge < a_pParticle->m_fLifeTime))
+        if (a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)
             a_pParticle->Unk7F22C33C();
     }
     return IsDead(a_pParticle);
@@ -442,13 +442,13 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
     TFLOAT fEnd = m_pUnkC->m_pUnk4->m_fUnk18;
     TFLOAT fStart = m_pUnkC->m_pUnk4->m_fUnk14;
     TBOOL bJustEnded = TFALSE;
-    if (!(fAge < fEnd))
+    if (fAge >= fEnd)
         bJustEnded = fOldAge <= fEnd;
 
-    if (m_pUnkC->m_iUnk8C == 1 && fStart != -1.0f && !(fAge < fStart) &&
+    if (m_pUnkC->m_iUnk8C == 1 && fStart != -1.0f && fAge >= fStart &&
         (fEnd == -1.0f || fAge < fEnd || bJustEnded)) {
         if (bJustEnded == TTRUE) {
-            if (!(fOldAge < fStart))
+            if (fOldAge >= fStart)
                 m_pUnkC->m_fUnk7C += fEnd - fOldAge;
             else
                 m_pUnkC->m_fUnk7C += fEnd - fStart;
@@ -456,7 +456,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
             m_pUnkC->m_fUnk7C += a_fDeltaTime;
         }
 
-        if (!(m_pUnkC->m_fUnk7C < m_pUnkC->m_fUnk80)) {
+        if (m_pUnkC->m_fUnk7C >= m_pUnkC->m_fUnk80) {
             TINT iCount = TINT(m_pUnkC->m_fUnk7C / m_pUnkC->m_fUnk80);
             for (TINT i = 0; i < iCount; i++)
                 Unk7(m_pUnkC->m_fUnk7C - TFLOAT(i + 1) * m_pUnkC->m_fUnk80);
@@ -514,18 +514,18 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
         if (pParticle->m_uiUnk68 & 1) {
             vSpin.z *= a_fDeltaTime;
             vAngle.z += vSpin.z;
-            if (!(TMath::Abs(vAngle.z) < lbl_801984D0))
+            if (TMath::Abs(vAngle.z) >= lbl_801984D0)
                 vAngle.z = 0.0f;
         } else {
             vSpin.x *= a_fDeltaTime;
             vSpin.y *= a_fDeltaTime;
             vSpin.z *= a_fDeltaTime;
             vAngle += vSpin;
-            if (!(TMath::Abs(vAngle.x) < lbl_801984D0))
+            if (TMath::Abs(vAngle.x) >= lbl_801984D0)
                 vAngle.x = 0.0f;
-            if (!(TMath::Abs(vAngle.y) < lbl_801984D0))
+            if (TMath::Abs(vAngle.y) >= lbl_801984D0)
                 vAngle.y = 0.0f;
-            if (!(TMath::Abs(vAngle.z) < lbl_801984D0))
+            if (TMath::Abs(vAngle.z) >= lbl_801984D0)
                 vAngle.z = 0.0f;
         }
 
@@ -582,13 +582,13 @@ void AParticleEmitter::Unk9()
                 continue;
             TVector4 vDelta = pParticle->m_vUnk10 - m_pUnkC->m_vUnkB0;
             TFLOAT fDistSq = vDelta.MagnitudeSq();
-            if (!(fDistSq <= fMaxDistSq))
+            if (fDistSq > fMaxDistSq)
                 fMaxDistSq = fDistSq;
-            if (!(pParticle->m_fUnk5C <= fMaxSize))
+            if (pParticle->m_fUnk5C > fMaxSize)
                 fMaxSize = pParticle->m_fUnk5C;
         }
         fMaxDistSq = fMaxSize * fMaxSize + fMaxDistSq;
-        if (!(fMaxDistSq >= 0.0f))
+        if (fMaxDistSq < 0.0f)
             fMaxDistSq = 0.0f;
         if (fMaxDistSq == 0.0f) {
             m_pUnkC->m_iUnk10 = 0;
@@ -832,7 +832,7 @@ void AParticleEmitter::Unk7F233FCC()
         vToCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vUnk10;
         vToCamera.Normalise();
 
-        if (!(TMath::Abs(vDirection.Unk7F299154(vToCamera)) <= 0.99f)) {
+        if (TMath::Abs(vDirection.Unk7F299154(vToCamera)) > 0.99f) {
             TVector4 vRight;
             TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
             vRight.w = 1.0f;

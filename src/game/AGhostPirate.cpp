@@ -130,7 +130,7 @@ void AGhostPirate::Unk7F0BCCC0(TINT a_iUnk)
 
 void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk474 <= 0.0f))
+    if (m_fUnk474 > 0.0f)
         m_fUnk474 -= a_fDeltaTime;
 
     if (Unk7F084624() == 0x39) {
@@ -221,7 +221,7 @@ void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     TFLOAT fDistance = TVector4::DistanceSq(pChar->m_vTranslation, *pTargetPos);
     TFLOAT fThreshold = fDistance - a_pEntity->m_fUnk80;
 
-    if (!(m_fUnk480 <= fThreshold)) {
+    if (m_fUnk480 > fThreshold) {
         m_vUnk490 = a_pEntity->m_vTranslation;
         m_fUnk480 = fDistance;
     }
@@ -306,7 +306,7 @@ void AGhostPirate::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 
     if (Unk7F084624() != 0x39) {
-        if (!(m_fUnk474 <= 0.0f))
+        if (m_fUnk474 > 0.0f)
             Unk7F0DDEF0(0);
         AGhost::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
     }

@@ -118,7 +118,7 @@ TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
     if (m_fTimer <= 0.0f)
         return 0;
     m_fTimer -= a_fDeltaTime;
-    if (!(m_fTimer > 0.0f)) {
+    if (m_fTimer <= 0.0f) {
         for (TINT i = 0; i < 3; i++) {
             m_apUnk04[i]->Reset();
             m_apUnk04[i] = TNULL;
@@ -147,7 +147,7 @@ TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
     // A local copy of the period: the loop then compares with the register
     // loaded for the first test (no extra fmr).
     TFLOAT fPeriod = lbl_801984D0;
-    if (!(fPeriod > fAngle)) {
+    if (fPeriod <= fAngle) {
         do {
             fAngle -= fPeriod;
         } while (fPeriod <= fAngle);
@@ -161,7 +161,7 @@ TINT TUnk7F1DA5E4::Unk7F1DA820(TFLOAT a_fDeltaTime)
 
 void TUnk7F1DA5E4::Unk7F1DAA84()
 {
-    if (!(m_fTimer <= 0.0f)) {
+    if (m_fTimer > 0.0f) {
         TVector4 vColour;
         Unk7F07F95C(m_iKey, &vColour);
         for (TINT i = 0; i < 3; i++)

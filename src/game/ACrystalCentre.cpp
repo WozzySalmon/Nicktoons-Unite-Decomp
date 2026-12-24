@@ -93,7 +93,7 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
     TUnk7F1E4F50 *pObj144 = &m_oUnk144;
     pObj144->Unk7F1E504C(a_fTime);
     TFLOAT fValue = pObj144->m_fUnk38;
-    if (!(fValue > 0.0f)) {
+    if (fValue <= 0.0f) {
         Unk7F08461C(0);
         m_iUnk1E0 = 2;
     } else {

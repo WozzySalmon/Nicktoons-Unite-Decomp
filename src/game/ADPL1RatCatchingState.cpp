@@ -78,7 +78,7 @@ TBOOL ADPL1RatCatchingState::Unk27(TFLOAT a_fDeltaTime)
         return TTRUE;
     case 1:
         m_fTimer60 -= a_fDeltaTime;
-        if (!(m_fTimer60 > 0.0f)) {
+        if (m_fTimer60 <= 0.0f) {
             if (m_pUnk6C != TNULL)
                 m_pUnk6C->Unk7F19E254();
             TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(0);

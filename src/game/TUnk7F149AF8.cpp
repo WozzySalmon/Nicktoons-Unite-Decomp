@@ -71,7 +71,7 @@ void TUnk7F149AF8::Unk7F149F30(const TString8 &a_rName1, const TString8 &a_rName
     }
 
     m_oMatrix.Unk7F2932B8(-a_fUnk3 * lbl_801984D0);
-    if (!(a_fUnk3 > 0.5f)) {
+    if (a_fUnk3 <= 0.5f) {
         TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
         m_oMatrix.Unk7F293218(fValue);
         m_oUnk50.Unk7F1E6D0C(1, fValue);

@@ -78,14 +78,14 @@ void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AGameState *pState = TUnk7F0115C4::ms_pSingleton->GetCurrentState();
     if (m_iState1C8 == 2) {
         m_fUnk1D0 += a_fDeltaTime * 5.0f;
-        if (!(m_fUnk1D0 < 1.0f))
+        if (m_fUnk1D0 >= 1.0f)
             m_iState1C8 = 1;
         else
             AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fUnk1D0));
     } else if (m_iState1C8 == 1) {
         Unk7F160038();
         m_fUnk1D0 -= a_fDeltaTime;
-        if (!(m_fUnk1D0 > 0.0f)) {
+        if (m_fUnk1D0 <= 0.0f) {
             pState->SetColourIndex(0);
             m_iState1C8 = 3;
         } else {

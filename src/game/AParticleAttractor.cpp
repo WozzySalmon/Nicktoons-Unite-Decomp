@@ -68,7 +68,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
     const TVector4 &rVelocity = GetEmitter(a_pParticle)->m_vUnk90;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-    if (!(TMath::Abs(TVector4::DotProduct3(rVelocity, TVector4::VEC_NEGY)) <= 0.9f))
+    if (TMath::Abs(TVector4::DotProduct3(rVelocity, TVector4::VEC_NEGY)) > 0.9f)
         oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_NEGY);
@@ -83,18 +83,18 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
     TVector4 vDelta = vTarget - vPosition;
     TFLOAT fDistance = vDelta.Magnitude();
-    if (!(fDistance >= 0.001f)) {
+    if (fDistance < 0.001f) {
         a_pParticle->SetUnk20(TVector4::VEC_ZERO);
         return;
     }
 
     TFLOAT fScale = 0.0f;
-    if (!(m_fRadius >= 0.0f)) {
+    if (m_fRadius < 0.0f) {
         TFLOAT fRadius = -m_fRadius;
-        if (!(fDistance > fRadius))
+        if (fDistance <= fRadius)
             fScale = TMath::Lerp(0.0f, m_fMagnitude, fDistance / fRadius);
     } else {
-        if (!(fDistance > m_fRadius))
+        if (fDistance <= m_fRadius)
             fScale = TMath::Lerp(m_fMagnitude, 0.0f, fDistance / m_fRadius);
     }
 
@@ -103,7 +103,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     TVector4 vStep = vVelocity;
     vStep.Multiply(a_fDeltaTime);
 
-    if (!(vStep.MagnitudeSq() < fDistance * fDistance)) {
+    if (vStep.MagnitudeSq() >= fDistance * fDistance) {
         a_pParticle->SetUnk20(TVector4::VEC_ZERO);
         if (m_pEmitterType->m_uiUnkDC & 0x10)
             a_pParticle->SetPosition(vTarget - GetEmitter(a_pParticle)->m_pHolder->m_vUnk20);

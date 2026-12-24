@@ -63,7 +63,7 @@ void ACrystal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
         pUnk144->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
-        if (!(fValue > 0.0f)) {
+        if (fValue <= 0.0f) {
             m_iUnk188 = 0;
             Unk7F08461C(0);
         } else {

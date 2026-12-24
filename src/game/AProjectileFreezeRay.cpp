@@ -30,7 +30,7 @@ AProjectileFreezeRay::~AProjectileFreezeRay() {}
 void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
 {
     m_fUnk60 -= a_fDeltaTime;
-    if (!(m_fUnk60 > 0.0f)) {
+    if (m_fUnk60 <= 0.0f) {
         Unk06();
         return;
     }
@@ -62,7 +62,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
     }
 
     m_fUnk64 -= a_fDeltaTime;
-    if (!(m_fUnk64 > 0.0f)) {
+    if (m_fUnk64 <= 0.0f) {
         m_fUnk64 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(
             TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkA4);
         TVector4 vHitPosition;
@@ -156,7 +156,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
-        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f) &&
+        if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f &&
             Unk7F069704(pHit)->TestUnkB8(0x80)) {
             a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
             a_rNormal = TVector4::VEC_NEGY;
@@ -175,7 +175,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
             if (oCur != pHits->End()) {
                 a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
                 a_rNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
-                if (!(lbl_8019847C > a_rNormal.Unk7F299154(TVector4::VEC_NEGY)))
+                if (lbl_8019847C <= a_rNormal.Unk7F299154(TVector4::VEC_NEGY))
                     return 1;
             }
         }

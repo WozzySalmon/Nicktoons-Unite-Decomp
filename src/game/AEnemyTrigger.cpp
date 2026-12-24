@@ -106,7 +106,7 @@ void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
 {
     TFLOAT fTime = m_fUnk114 - a_fDeltaTime;
     m_fUnk114 = fTime;
-    if (!(fTime > 0.0f)) {
+    if (fTime <= 0.0f) {
         TINT iCount = m_iUnk118;
         TFLOAT fDenom = (TFLOAT)(double)iCount;
         m_fUnk114 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;

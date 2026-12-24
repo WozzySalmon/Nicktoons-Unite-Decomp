@@ -117,7 +117,7 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
         } else {
             AFloatHudItem *pFirst = m_oVector61C[i];
             AFloatHudItem *pSecond = m_oVector650[j];
-            if (!(pFirst->m_fDistanceSq <= pSecond->m_fDistanceSq)) {
+            if (pFirst->m_fDistanceSq > pSecond->m_fDistanceSq) {
                 pItem = pFirst;
                 i--;
             } else {
@@ -161,7 +161,7 @@ void AFloatHudElement::Unk7F01BE10()
         it++;
         pEntry->m_vPosition.y += fDeltaTime * pEntry->m_fUnk34;
         pEntry->m_fUnk30 -= fDeltaTime;
-        if (!(pEntry->m_fUnk30 > 0.0f)) {
+        if (pEntry->m_fUnk30 <= 0.0f) {
             m_oShown.Remove(pEntry);
             m_oFree.InsertHead(pEntry);
             continue;

@@ -56,7 +56,7 @@ void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     vDir.w = 1.0f;
     TMatrix44 mTransform;
     mTransform.SetTranslation(a_rcPosition);
-    if (!(TMath::Abs(TVector4::DotProduct3(vDir, TVector4::VEC_NEGY)) <= 0.9f))
+    if (TMath::Abs(TVector4::DotProduct3(vDir, TVector4::VEC_NEGY)) > 0.9f)
         mTransform.Unk7F2933F8(vDir, TVector4::VEC_POSZ);
     else
         mTransform.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
@@ -86,23 +86,23 @@ void TUnk7F1ED53C::Unk7F1EDC80()
 
 void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk4 <= 0.0f)) {
+    if (m_fUnk4 > 0.0f) {
         m_fUnk4 -= a_fDeltaTime;
-        if (!(m_fUnk4 > 0.0f)) {
+        if (m_fUnk4 <= 0.0f) {
             TUnk7F1ED53C::Unk7F1EDC80();
             return;
         }
         TFLOAT fAlpha;
-        if (!(m_fUnk4 < 0.675f))
+        if (m_fUnk4 >= 0.675f)
             fAlpha = 1.0f - (m_fUnk4 - 0.675f) * 13.333336f;
-        else if (!(m_fUnk4 < 0.5025f))
+        else if (m_fUnk4 >= 0.5025f)
             fAlpha = 1.0f;
         else
             fAlpha = m_fUnk4 * 1.9900497f;
         m_refModel0->Unk7F05C5A0(fAlpha);
         m_refModel10->Unk7F05C5A0(fAlpha);
         TFLOAT fScale;
-        if (!(m_fUnk4 < 0.5025f))
+        if (m_fUnk4 >= 0.5025f)
             fScale = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 1.5f + 1.0f;
         else
             fScale = m_fUnk4 * 1.7910447f + 1.6f;
@@ -119,9 +119,9 @@ void TUnk7F1ED53C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
 TFLOAT TUnk7F1ED53C::Unk7F1EDE8C()
 {
     TFLOAT fResult;
-    if (!(m_fUnk4 > 0.0f))
+    if (m_fUnk4 <= 0.0f)
         fResult = 0.5f;
-    else if (!(m_fUnk4 < 0.5025f))
+    else if (m_fUnk4 >= 0.5025f)
         fResult = (1.0f - (m_fUnk4 - 0.5025f) * 4.040404f) * 0.5f + 0.5f;
     else
         fResult = m_fUnk4 * 0.99502486f + 0.5f;

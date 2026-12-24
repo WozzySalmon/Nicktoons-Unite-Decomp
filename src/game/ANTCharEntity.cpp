@@ -383,7 +383,7 @@ void ANTCharEntity::Unk7F079A08()
     case 0x16:
         m_oComponents.m_pMotor->Unk17(oVelocity);
         if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
-            if (!(oVelocity.y < 0.0f)) {
+            if (oVelocity.y >= 0.0f) {
                 m_pAnimD0->KillAllAnimations();
                 Unk7F084810(0x17, -1.0f);
             }
@@ -398,9 +398,9 @@ void ANTCharEntity::Unk7F079A08()
 void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     TVector4 vOld = m_vTranslation;
-    if (!(m_fUnk2C8 <= 0.0f)) {
+    if (m_fUnk2C8 > 0.0f) {
         m_fUnk2C8 -= a_fDeltaTime;
-        if (!(m_fUnk2C8 > 0.0f)) {
+        if (m_fUnk2C8 <= 0.0f) {
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
                 oModel->m_vUnk50 = TVector4::VEC_ZERO;
@@ -415,7 +415,7 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
         return;
     }
-    if (!(m_fUnk178 <= 0.0f))
+    if (m_fUnk178 > 0.0f)
         m_fUnk178 -= a_fDeltaTime;
     if (Unk7F080388())
         Unk7F079990(a_fDeltaTime);
@@ -430,7 +430,7 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
             static_cast<ABarHudElement *>(m_pUnk184)->Unk7F016218(0);
     }
     if (!m_oComponents.m_pMotor->Unk15()) {
-        if (!(m_fUnk228 <= 0.0f)) {
+        if (m_fUnk228 > 0.0f) {
             m_fUnk228 -= a_fDeltaTime;
         } else {
             m_oComponents.m_pMotor->Unk39(0);
@@ -456,18 +456,18 @@ void ANTCharEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TFLOAT fRadius = pCamera->Unk7F07300C();
             TFLOAT fOld = TVector4::DistanceXZ(*pCentre, vOld);
             TFLOAT fNew = TVector4::DistanceXZ(*pCentre, GetTranslation());
-            if (!(fOld >= fRadius)) {
-                if (!(fNew < fRadius)) {
+            if (fOld < fRadius) {
+                if (fNew >= fRadius) {
                     TVector4 vPosition(vOld.x, GetTranslation().y, vOld.z, 1.0f);
                     ANTWorldEntityAnimated::Unk7F084118(vPosition);
                 }
-                if (!(fRadius - TVector4::DistanceXZ(*pCentre, GetTranslation()) > 0.1f)) {
+                if (fRadius - TVector4::DistanceXZ(*pCentre, GetTranslation()) <= 0.1f) {
                     TVector4 vDirection = GetTranslation() - *pCentre;
                     vDirection.NormaliseXZ();
                     pCamera->Unk7F0730D4(vDirection);
                 }
             } else {
-                if (!(fNew <= fOld)) {
+                if (fNew > fOld) {
                     TVector4 vPosition(vOld.x, GetTranslation().y, vOld.z, 1.0f);
                     ANTWorldEntityAnimated::Unk7F084118(vPosition);
                 }
@@ -499,11 +499,11 @@ void ANTCharEntity::Unk7F07A364(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk240 != m_fUnk23C) {
         m_fUnk260 += a_fDeltaTime;
-        if (!(m_fUnk260 < 1.0f))
+        if (m_fUnk260 >= 1.0f)
             m_fUnk240 = m_fUnk23C;
         else
             m_fUnk240 = m_fUnk240 - (m_fUnk238 - m_fUnk23C) * a_fDeltaTime;
-        if (!(m_fUnk23C >= m_fUnk238)) {
+        if (m_fUnk23C < m_fUnk238) {
             {
                 TVector4 vScaled = m_vUnk250 * m_fUnk240;
                 m_pUnk20->m_vUnk20 = vScaled;
@@ -518,7 +518,7 @@ void ANTCharEntity::Unk7F07A364(TFLOAT a_fDeltaTime)
         oModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
     }
     if (Unk7F084674() != 0) {
-        if (!(m_fUnk230 >= 0.0f)) {
+        if (m_fUnk230 < 0.0f) {
             if (Unk7F07CC04() != 0) {
                 Unk7F07CB10(1.0f);
                 return;
@@ -703,7 +703,7 @@ void ANTCharEntity::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     }
     if (Unk7F07EA70() == 1)
         return;
-    if (!(m_fUnk178 > 0.0f) && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) && !Unk7F084688() &&
+    if (m_fUnk178 <= 0.0f && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) && !Unk7F084688() &&
         Unk7F084624() != 0x85 && Unk7F084624() != 0x86 && (!Unk7F08045C() || Unk7F077728(a_iId) == 0)) {
         Unk7F07FAF0();
         TVector4 vDir = *a_pOut - GetTranslation();
@@ -858,7 +858,7 @@ void ANTCharEntity::Unk7F07BFF8(TFLOAT a_fDeltaTime)
 // slot 11 is below lbl_801959C0, another then; none for other moves.
 TPString8 ANTCharEntity::Unk7F07C1C8(TINT a_iMove)
 {
-    if (!(m_oComponents.m_pMotor->Unk11() < lbl_801959C0)) {
+    if (m_oComponents.m_pMotor->Unk11() >= lbl_801959C0) {
         switch (a_iMove) {
         case 20:
             return lbl_801970EC;
@@ -1174,7 +1174,7 @@ TBOOL ANTCharEntity::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 void ANTCharEntity::Unk7F07D8B4(TFLOAT a_fDeltaTime)
 {
     TFLOAT fTimer = m_fUnk290;
-    if (fTimer < 0.0f || (m_fUnk290 = fTimer - a_fDeltaTime, !(m_fUnk290 >= 0.0f))) {
+    if (fTimer < 0.0f || (m_fUnk290 = fTimer - a_fDeltaTime, (m_fUnk290 < 0.0f))) {
         m_fUnk290 = m_fUnk290 + 0.01f;
         if (m_iUnk294 > 0) {
             if (m_iUnk294 >= (TINT)Unk7F0804D0()) {
@@ -1208,7 +1208,7 @@ void ANTCharEntity::Unk7F07DA44(TINT a_iUnk)
 
 TVector4 ANTCharEntity::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if (!(a_rcVec.y <= 0.0f)) {
+    if (a_rcVec.y > 0.0f) {
         ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
         TVector4 vDir = pOwner->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
@@ -1416,7 +1416,7 @@ TBOOL ANTCharEntity::Unk7F07EB78(const TVector4 &a_rcStart, const TVector4 &a_rc
     TFLOAT fDx = a_rcGoal.x - a_rcStart.x;
     TFLOAT fDz = a_rcGoal.z - a_rcStart.z;
     TFLOAT fDistSq = fDx * fDx + fDz * fDz;
-    if (fDistSq > 6.25f || !(fDistSq >= 0.09f))
+    if (fDistSq > 6.25f || fDistSq < 0.09f)
         return 0;
     return TMath::Abs(a_rcStart.y - a_rcGoal.y) <= fMaxRise;
 }
@@ -1452,7 +1452,7 @@ void ANTCharEntity::Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime)
     while (it != itEnd) {
         TVector4 vStep;
         vStep = itPrev->m_vUnk10 - it->m_vUnk10;
-        if (!(vStep.MagnitudeSq() <= 0.01f)) {
+        if (vStep.MagnitudeSq() > 0.01f) {
             pState->m_vUnk10.Add((itPrev->m_vUnk10 - it->m_vUnk10) * fWeight);
             fWeight -= g_aTrailTimes[a_iIndex][1];
             fWeight = TMath::Max(0.0f, fWeight);
@@ -1463,7 +1463,7 @@ void ANTCharEntity::Unk7F07EC88(TINT a_iIndex, TFLOAT a_fDeltaTime)
     }
     if (iCount != 0) {
         pState->m_vUnk10.Divide(iCount);
-        if (!(pState->m_vUnk10.MagnitudeSqXZ() <= 0.01f)) {
+        if (pState->m_vUnk10.MagnitudeSqXZ() > 0.01f) {
             pState->m_vUnk20 = pState->m_vUnk10;
             pState->m_vUnk20.y = 0.0f;
         }

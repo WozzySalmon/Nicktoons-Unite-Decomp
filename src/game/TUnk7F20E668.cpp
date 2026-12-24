@@ -182,7 +182,7 @@ TUnk7F20E668::~TUnk7F20E668()
 // the time it takes), with the counting sound while it moves.
 void TUnk7F20E668::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!(m_oCounter.m_fTarget <= m_oCounter.m_fShown)) {
+    if (m_oCounter.m_fTarget > m_oCounter.m_fShown) {
         m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk190;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F20EF38(1);

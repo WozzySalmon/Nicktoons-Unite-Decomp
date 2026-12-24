@@ -236,7 +236,7 @@ struct ASoundCommandSortResults {
         TFLOAT fB = a_rcB.m_fEndTime;
         if (fA > fB)
             return 1;
-        if (!(fA >= fB))
+        if (fA < fB)
             return -1;
         return 0;
     }
@@ -272,7 +272,7 @@ struct ASoundVoiceBufferSortResults {
                 ASoundCommand *pB = a_rcB.m_pCommands->Begin();
                 if (pA->m_fEndTime > pB->m_fEndTime)
                     return 1;
-                if (!(pA->m_fEndTime >= pB->m_fEndTime))
+                if (pA->m_fEndTime < pB->m_fEndTime)
                     return -1;
                 return 0;
             }

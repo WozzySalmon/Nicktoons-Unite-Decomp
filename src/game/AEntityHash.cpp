@@ -72,7 +72,7 @@ TINT AEntityHash::Unk7F07550C(TFLOAT a_fValue)
 {
     TFLOAT fValue = a_fValue * m_fInvCellWidth;
     TFLOAT fResult;
-    if (!(fValue < 0.0f))
+    if (fValue >= 0.0f)
         fResult = fValue;
     else
         fResult = fValue - 1.0f;
@@ -83,7 +83,7 @@ TINT AEntityHash::Unk7F075550(TFLOAT a_fValue)
 {
     TFLOAT fValue = a_fValue * m_fInvCellHeight;
     TFLOAT fResult;
-    if (!(fValue < 0.0f))
+    if (fValue >= 0.0f)
         fResult = fValue;
     else
         fResult = fValue - 1.0f;
@@ -155,7 +155,7 @@ TBOOL AEntityHash::Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPo
         }
 
         TFLOAT fReach = fRadius + fEntityRadius;
-        if (!(fDistSq >= fReach * fReach)) {
+        if (fDistSq < fReach * fReach) {
             m_apResults[*a_pCount].m_fUnk04 = fReach * fReach - fEntityRadius * fEntityRadius;
             m_apResults[(*a_pCount)++].m_pEntity = a_pEntity;
             if ((TINT)*a_pCount == a_iMax)
@@ -263,7 +263,7 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCoun
     TFLOAT fX1 = rcPosition.x + a_fRadius + m_fXOffset;
     TFLOAT fY0 = rcPosition.z - a_fRadius + m_fYOffset;
     TFLOAT fY1 = rcPosition.z + a_fRadius + m_fYOffset;
-    if (fX0 < -a_fRadius || fX1 < -a_fRadius || fY0 < -a_fRadius || !(fY1 >= -a_fRadius)) {
+    if (fX0 < -a_fRadius || fX1 < -a_fRadius || fY0 < -a_fRadius || fY1 < -a_fRadius) {
         *a_pCount = 0;
         return m_apResults;
     }
@@ -325,9 +325,9 @@ void AEntityHash::Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLO
     m_fCellHeight = fCellHeight;
     m_fInvCellHeight = 1.0f / fCellHeight;
 
-    if (!(a_fMinX >= 0.0f))
+    if (a_fMinX < 0.0f)
         m_fXOffset = -a_fMinX;
-    if (!(a_fMinY >= 0.0f))
+    if (a_fMinY < 0.0f)
         m_fYOffset = -a_fMinY;
 }
 

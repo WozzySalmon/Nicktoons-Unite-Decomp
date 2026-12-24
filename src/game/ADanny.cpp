@@ -237,9 +237,9 @@ void ADanny::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 0:
     case 1: {
         // The combo window closes after m_fUnk574 seconds.
-        if (!(m_fUnk574 <= 0.0f)) {
+        if (m_fUnk574 > 0.0f) {
             m_fUnk574 -= a_fDeltaTime;
-            if (!(m_fUnk574 > 0.0f))
+            if (m_fUnk574 <= 0.0f)
                 m_iUnk570 = 0;
         }
         TMatrix44 oMatrix;
@@ -277,7 +277,7 @@ void ADanny::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (Unk7F084624() == 0x13 && m_pUnk578 != TNULL) {
         // Overshadowing: Danny flies into the enemy at m_pUnk578.
         m_fUnk57C += a_fDeltaTime;
-        if (!(m_fUnk57C < lbl_80198190))
+        if (m_fUnk57C >= lbl_80198190)
             Unk7F07F678(1);
         if (m_iUnk580 == 1) {
             if (m_fUnk57C > 3.0f || m_pUnk578->Unk7F084688() == 1) {
@@ -425,7 +425,7 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
-                    if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
+                    if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
                         m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                     else
                         m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -452,7 +452,7 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
-                    if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
+                    if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
                         m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                     else
                         m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -498,7 +498,7 @@ void ADanny::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_iUnk56C = 0;
         m_iUnk570 = 0;
         m_fUnk574 = 0.25f;
-        if (!(m_oComponents.m_pMotor->Unk11() <= 0.0f))
+        if (m_oComponents.m_pMotor->Unk11() > 0.0f)
             Unk7F084810(1, -1.0f);
         else
             Unk7F084810(2, -1.0f);
@@ -631,7 +631,7 @@ void ADanny::Unk7F0A76E4(TINT a_iUnk)
         case 0:
             if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2 && a_iUnk != 0) {
                 const TFLOAT fMinSpeed = 0.1f;
-                if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed))
+                if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
                     m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
                 else
                     m_pAnimD0->PlayAnimation(s_strComboRight2.m_oString);
@@ -732,7 +732,7 @@ void ADanny::Unk7F07C86C(TFLOAT a_fDeltaTime)
     TBOOL bHandled = TFALSE;
     if (m_pAnimD0->Unk7F020E64(s_strComboRight2O.m_oString)) {
         const TFLOAT fMinSpeed = 0.0f;
-        if (!(m_oComponents.m_pMotor->Unk11() <= fMinSpeed)) {
+        if (m_oComponents.m_pMotor->Unk11() > fMinSpeed) {
             if (!m_pAnimD0->Unk7F020E64(lbl_801971EC))
                 m_pAnimD0->PlayAnimation(lbl_801971EC);
         } else {
@@ -1063,7 +1063,7 @@ void ADanny::Unk7F0A3D8C(TINT a_iUnk)
         if ((TINT)Unk7F0803B8() == 1) {
             TVector4 vVelocity;
             m_oComponents.m_pMotor->Unk17(vVelocity);
-            if (!(vVelocity.y < 0.001f)) {
+            if (vVelocity.y >= 0.001f) {
                 if (m_pUnk558->Unk7F1973B8() == 0)
                     m_pUnk558->Unk7F197320(1);
             } else {
@@ -1144,7 +1144,7 @@ void ADanny::Unk7F0A7710(TINT a_iUnk)
     TFLOAT fClosest = lbl_801984EC;
     for (TUINT32 i = 0; i < uiCount; i++) {
         TFLOAT fDistSq = TVector4::DistanceSq(m_vTranslation, pResults[i].m_pEntity->m_vTranslation);
-        if (!(fDistSq >= fClosest)) {
+        if (fDistSq < fClosest) {
             pClosest = pResults[i].m_pEntity;
             fClosest = fDistSq;
         }

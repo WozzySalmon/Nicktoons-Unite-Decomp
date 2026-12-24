@@ -150,15 +150,15 @@ void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vGoal = m_oComponents.m_pMotor->Unk24();
         TVector4 vFacing = pChar->Unk7F084050();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
-        if (!(fAngle <= 0.5f)) {
+        if (fAngle > 0.5f) {
             m_oComponents.m_pMotor->Unk37(1);
             Unk7F084810(0x6B, -1.0f);
-        } else if (!(fAngle >= -0.5f)) {
+        } else if (fAngle < -0.5f) {
             m_oComponents.m_pMotor->Unk37(1);
             Unk7F084810(0x6A, -1.0f);
         } else {
             m_oComponents.m_pMotor->Unk37(0);
-            if (!(m_oComponents.m_pMotor->Unk11() <= 0.0f))
+            if (m_oComponents.m_pMotor->Unk11() > 0.0f)
                 Unk7F084810(1, -1.0f);
             else if (Unk7F084624() == 1)
                 Unk7F084810(2, -1.0f);
@@ -186,7 +186,7 @@ void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     if (m_pUnk3B8 != TNULL)
         Unk7F0BE268(0);
-    if (!(m_fUnk404 <= 0.0f))
+    if (m_fUnk404 > 0.0f)
         m_fUnk404 -= a_fDeltaTime;
 }
 
@@ -216,8 +216,8 @@ void APopper::Unk7F103D30()
     TUnk7F02496C *pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
         pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
-    if (!(vCross.y > 0.0f)) {
-        if (!(m_fUnk400 >= lbl_801984CC * 0.5f)) {
+    if (vCross.y <= 0.0f) {
+        if (m_fUnk400 < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
                 pNode->Unk7F024680(m_fUnk400 / lbl_801984CC + 0.5f);
         } else {
@@ -225,7 +225,7 @@ void APopper::Unk7F103D30()
                 pNode->Unk7F024680(1.0f);
         }
     } else {
-        if (!(m_fUnk400 >= lbl_801984CC * 0.5f)) {
+        if (m_fUnk400 < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
                 pNode->Unk7F024680(0.5f - m_fUnk400 / lbl_801984CC);
         } else {
@@ -388,7 +388,7 @@ void APopper::Unk7F07C2F0(TINT a_iUnk)
             vFacing.GetAngleBetweenVector(vDelta);
             vDelta.NormaliseXZ();
             vCross.CrossProduct(vDelta, vFacing);
-            if (!(vCross.y < 0.0f) && m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
+            if (vCross.y >= 0.0f && m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
                 m_pAnimD0->PlayAnimation(lbl_80197290);
             else if (m_pAnimD0->Unk7F020E64(lbl_8019728C) == 0)
                 m_pAnimD0->PlayAnimation(lbl_8019728C);

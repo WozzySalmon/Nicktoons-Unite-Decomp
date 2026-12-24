@@ -170,7 +170,7 @@ TBOOL APlayerSchedule::Unk7F0B2C40()
     TFLOAT f1, f2;
     (static_cast<AAIBehaviour *>(m_pUnk20))->Unk7F1B7F64(&f1, &f2);
     TBOOL bResult = 0;
-    if (!(fDist + 1.44f < f1 * f1))
+    if (fDist + 1.44f >= f1 * f1)
         bResult = fDist - 1.44f <= f2 * f2;
     return bResult;
 }
@@ -188,7 +188,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk20->Unk7F1B9338())->m_vTranslation -
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
             vFacing.NormaliseXZ();
-            if (!(TVector4::DistanceSqXZ(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vTarget) >= 0.05f)) {
+            if (TVector4::DistanceSqXZ(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vTarget) < 0.05f) {
                 static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk25(vFacing);
                 Unk7F1C0C58(0x11, 0);
             } else if (!m_pUnk24->Unk7F1BD1FC(vTarget, TNULL, 0.1f, TNULL)) {
@@ -237,7 +237,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         if (pBehaviour->Unk7F0AFDF0() == 2)
             break;
         TVector4 vGoal = m_pUnk20->Unk7F1B79E8(TNULL, TNULL);
-        if (!(TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal) > 0.0225f)) {
+        if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal) <= 0.0225f) {
             Unk7F1C0C58(6, 1);
             return TTRUE;
         }
@@ -253,7 +253,7 @@ TBOOL APlayerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             TVector4 vEnd;
             if (!m_pUnk24->GetEndGoal(vEnd))
                 return TFALSE;
-            if (!(TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vEnd) > 0.0225f)) {
+            if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vEnd) <= 0.0225f) {
                 Unk7F1C0C58(a_iUnk, 1);
                 return TTRUE;
             }
@@ -336,7 +336,7 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 6: {
         TBOOL bTimeUp = TFALSE;
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             bTimeUp = TTRUE;
         TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
         APlayerBehaviour *pBehaviour = static_cast<APlayerBehaviour *>(m_pUnk20);
@@ -367,7 +367,7 @@ void APlayerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         Unk7F1C1A70(a_fDeltaTime);
         return;
     case 0xBD: {
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())) {
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
             Unk7F1C0C58(m_pUnk18->GetCurrentTask(), 0);
             return;
         }
@@ -447,7 +447,7 @@ TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     // store of this subtraction (19 instructions scheduled differently).
     vToOwner = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() - a_pTarget->GetTranslation();
     vCross.CrossProduct(vToOwner, a_rFrom);
-    if (!(vCross.y >= 0.0f))
+    if (vCross.y < 0.0f)
         vSide.Negate3();
     ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(m_pUnk0C);
     const TVector4 &rPosition = pOwner->m_vTranslation;
@@ -461,7 +461,7 @@ TBOOL APlayerSchedule::Unk7F0B4024(const TVector4 &a_rFrom, ANTWorldEntity *a_pT
     case 0:
     case 1:
     case 2:
-        if (!(TVector4::DistanceSq(rPosition, vGoal) >= fRadius * fRadius))
+        if (TVector4::DistanceSq(rPosition, vGoal) < fRadius * fRadius)
             break;
     case 5:
         *a_pOut = vGoal;

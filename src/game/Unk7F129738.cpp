@@ -147,7 +147,7 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
 
     if (m_iUnk78 == 1) {
         m_fUnk7C -= a_fDelta / TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk40;
-        if (!(m_fUnk7C < 0.0f)) {
+        if (m_fUnk7C >= 0.0f) {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
             oRef.Get()->Unk7F05C5A0(m_fUnk7C);
         } else {
@@ -168,12 +168,12 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
         }
         break;
     case 4:
-        if (!(m_fUnk64 <= 0.0f))
+        if (m_fUnk64 > 0.0f)
             m_fUnk64 -= a_fDelta;
         else
             m_iUnk6C = 1;
         m_fUnk68 += a_fDelta;
-        if (!(m_fUnk68 < 0.2f) && m_iUnk70 == 0) {
+        if (m_fUnk68 >= 0.2f && m_iUnk70 == 0) {
             Unk7F12A46C();
             m_fUnk68 = 0.0f;
         }
@@ -282,7 +282,7 @@ ANTWorldEntity *TUnk7F129738::Unk7F12A908(TUnk7F12AA80 *a_pList)
     TUnk7F12AA80::Iterator itBest;
     for (TUnk7F12AA80::Iterator it = a_pList->Begin(); it != a_pList->End(); ++it) {
         TFLOAT fDist = TVector4::Distance((*it)->m_vTranslation, Unk7F12A1E4());
-        if (!(fDist >= fBest)) {
+        if (fDist < fBest) {
             pResult = *it;
             itBest = it;
             fBest = fDist;

@@ -67,7 +67,7 @@ TINT TUnk7F0958F0::Unk7F095B70()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {
-        if (!(m_aEntries[i].m_fUnk10 <= 0.0f))
+        if (m_aEntries[i].m_fUnk10 > 0.0f)
             iCount++;
     }
     return iCount;

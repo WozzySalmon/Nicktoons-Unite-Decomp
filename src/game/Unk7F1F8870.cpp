@@ -167,13 +167,13 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
         TFLOAT fAlpha = 0.0f;
         TFLOAT fSize = 0.0f;
         m_fTime += a_fDeltaTime;
-        if (!(m_fTime <= 1.33f)) {
+        if (m_fTime > 1.33f) {
             if (m_aoModels[0])
                 m_aoModels[0]->Unk7F05C5A0(fAlpha);
             if (!m_pEmitter->Unk7F233E20())
                 Unk7F1F9684();
         } else {
-            if (!(m_fTime >= 1.0f)) {
+            if (m_fTime < 1.0f) {
                 TFLOAT fTarget = lbl_801984D0 * 3.0f * m_fTime;
                 TFLOAT fStep = lbl_801984D0 * 0.05f;
                 TINT iCount = (TINT)((fTarget - m_fUnk110) / fStep);
@@ -197,10 +197,10 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
                     m_fUnk110 += fStep;
                 }
             }
-            if (!(m_fTime > 0.25f)) {
+            if (m_fTime <= 0.25f) {
                 fAlpha = 1.0f;
                 fSize = m_fTime * 7.5757575f;
-            } else if (!(m_fTime > 0.33f)) {
+            } else if (m_fTime <= 0.33f) {
                 fAlpha = 1.0f - (m_fTime - 0.25f) * 0.9259259f;
                 fSize = m_fTime * 7.5757575f;
             } else {
@@ -217,7 +217,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             m_aoEffects[1].Unk7F1E9388(fAlpha);
         }
         if (m_aoModels[0]) {
-            if (!(fSize <= 0.0f))
+            if (fSize > 0.0f)
                 m_aoModels[0]->m_vUnk20 = TVector4(1.0f, fSize, 1.0f, 1.0f);
             else
                 fAlpha = 0.0f;

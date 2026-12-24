@@ -111,7 +111,7 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         if (m_aUnk174.At(i)->Unk7F080388()) {
             APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
-            if (pInput && !(pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 <= 0.0f)) {
+            if (pInput && pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
                 // Steering: straight up.
                 pMotor->Unk7F0BB154(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
             } else {

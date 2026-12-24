@@ -46,7 +46,7 @@ void Unk7F16DA10(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
         fTurn -= lbl_801984D0;
     while (fTurn < -lbl_801984C8)
         fTurn += lbl_801984D0;
-    if (!(TMath::Abs(fTurn) >= fMaxTurn))
+    if (TMath::Abs(fTurn) < fMaxTurn)
         *a_pfPitch = fPitch;
     else
         *a_pfPitch += fMaxTurn * TMath::Sign(fTurn);
@@ -56,7 +56,7 @@ void Unk7F16DA10(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
         fTurn -= lbl_801984D0;
     while (fTurn < -lbl_801984C8)
         fTurn += lbl_801984D0;
-    if (!(TMath::Abs(fTurn) >= fMaxTurn))
+    if (TMath::Abs(fTurn) < fMaxTurn)
         *a_pfYaw = fYaw;
     else
         *a_pfYaw += fMaxTurn * TMath::Sign(fTurn);
@@ -66,7 +66,7 @@ void Unk7F16DA10(TFLOAT *a_pfPitch, TFLOAT *a_pfYaw, TVector4 &a_rVelocity,
     s_aFrames[1].Rotate(*a_pfYaw, vForward);
     a_rVelocity.Add(vForward * a_fAcceleration * a_fDeltaTime);
     a_rVelocity.ClampLength(a_fMaxSpeed);
-    if (!(a_rTarget.y >= a_rPos.y) && !(a_rVelocity.y <= 0.0f))
+    if (a_rTarget.y < a_rPos.y && a_rVelocity.y > 0.0f)
         a_rVelocity.y = 0.0f;
 }
 
@@ -76,7 +76,7 @@ TUnk7F16DD94::TUnk7F16DD94(const TVector4 &a_rAxis)
     vAxis.Normalise();
     // The world axis least like a_rAxis.
     TINT iSmallest = TMath::Abs(a_rAxis.y) < TMath::Abs(a_rAxis.x);
-    if (!(TMath::Abs(a_rAxis.z) >= TMath::Abs((&a_rAxis.x)[iSmallest])))
+    if (TMath::Abs(a_rAxis.z) < TMath::Abs((&a_rAxis.x)[iSmallest]))
         iSmallest = 2;
     static TVector4 s_aAxes[3] = {
         TVector4(1.0f, 0.0f, 0.0f, 1.0f),

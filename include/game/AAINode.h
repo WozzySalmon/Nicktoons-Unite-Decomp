@@ -135,7 +135,7 @@ private:
     TINT GetX(TFLOAT a_fX) const
     {
         TFLOAT fX = a_fX * m_fInvCellSizeX;
-        if (!(fX >= 0.0f))
+        if (fX < 0.0f)
             return TINT(fX - 1.0f);
         return TINT(fX);
     }
@@ -143,7 +143,7 @@ private:
     TINT GetY(TFLOAT a_fY) const
     {
         TFLOAT fY = a_fY * m_fInvCellSizeY;
-        if (!(fY >= 0.0f))
+        if (fY < 0.0f)
             return TINT(fY - 1.0f);
         return TINT(fY);
     }

@@ -37,7 +37,7 @@ void TUnk7F1E6C70::Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue)
     m_fUnk8 = m_fUnk0;
     m_fUnkC = 0.0f;
     m_fUnk14 = 0.0f;
-    if (!(a_fValue >= m_fUnk0)) {
+    if (a_fValue < m_fUnk0) {
         do {
             Unk7F1E6DA4(m_fUnk10);
         } while (a_fValue < m_fUnk8);

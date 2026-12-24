@@ -128,7 +128,7 @@ struct AFloatHudEntrySort {
     {
         TFLOAT fDiff = a_rpFirst->m_fDistanceSq - a_rpSecond->m_fDistanceSq;
         TINT iResult;
-        if (!(fDiff >= -0.000001f))
+        if (fDiff < -0.000001f)
             iResult = -1;
         else
             iResult = fDiff > 0.000001f;

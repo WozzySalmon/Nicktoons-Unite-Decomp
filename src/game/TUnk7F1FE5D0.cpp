@@ -141,9 +141,9 @@ void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
 
     // The two effects start when the time passes 0.165 and 0.66 seconds.
     m_fUnkA0 += a_fDeltaTime;
-    if (!(m_fUnkA0 - a_fDeltaTime >= 0.165f) && !(m_fUnkA0 < 0.165f) && m_pName1C)
+    if (m_fUnkA0 - a_fDeltaTime < 0.165f && m_fUnkA0 >= 0.165f && m_pName1C)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
-    if (!(m_fUnkA0 - a_fDeltaTime >= 0.66f) && !(m_fUnkA0 < 0.66f) && m_pName20)
+    if (m_fUnkA0 - a_fDeltaTime < 0.66f && m_fUnkA0 >= 0.66f && m_pName20)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
 
     TUnk7F1E8F14 *pShadow = &m_oUnk30;
@@ -209,12 +209,12 @@ void TUnk7F1FE5D0::Unk7F1FF118()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (!(m_fUnkA0 < 0.0f)) {
-        if (!(m_fUnkA0 > 0.132f)) {
+    if (m_fUnkA0 >= 0.0f) {
+        if (m_fUnkA0 <= 0.132f) {
             TFLOAT fT = m_fUnkA0 * (1.0f / 0.132f);
             vScale.x = fT * (1.0f - 0.5f) + 0.5f;
             vScale.z = fT * (1.4f - 0.5f) + 0.5f;
-        } else if (!(m_fUnkA0 > 0.462f)) {
+        } else if (m_fUnkA0 <= 0.462f) {
             TFLOAT fT = (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
             vScale.x = fT * (2.5f - 1.0f) + 1.0f;
             vScale.z = fT * (1.8f - 1.4f) + 1.4f;
@@ -222,7 +222,7 @@ void TUnk7F1FE5D0::Unk7F1FF118()
             vScale.x = 2.5f;
             vScale.z = 1.8f;
         }
-        if (!(m_fUnkA0 > 0.132f)) {
+        if (m_fUnkA0 <= 0.132f) {
             fAlpha = 1.0f;
         } else if (m_fUnkA0 <= 0.462f) {
             fAlpha = 1.0f - (m_fUnkA0 - 0.132f) * (1.0f / 0.33f);
@@ -243,12 +243,12 @@ void TUnk7F1FE5D0::Unk7F1FF2BC()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (!(m_fUnkA0 < 0.165f)) {
-        if (!(m_fUnkA0 > 0.33f)) {
+    if (m_fUnkA0 >= 0.165f) {
+        if (m_fUnkA0 <= 0.33f) {
             TFLOAT fT = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
             vScale.x = fT * (1.05f - 0.8f) + 0.8f;
             vScale.z = fT * (0.975f - 0.8f) + 0.8f;
-        } else if (!(m_fUnkA0 > 0.825f)) {
+        } else if (m_fUnkA0 <= 0.825f) {
             TFLOAT fT = (m_fUnkA0 - 0.33f) * (1.0f / (0.825f - 0.33f));
             vScale.x = fT * (1.8f - 1.05f) + 1.05f;
             vScale.z = fT * (1.5f - 0.975f) + 0.975f;
@@ -256,9 +256,9 @@ void TUnk7F1FE5D0::Unk7F1FF2BC()
             vScale.x = 1.8f;
             vScale.z = 1.5f;
         }
-        if (!(m_fUnkA0 > 0.33f)) {
+        if (m_fUnkA0 <= 0.33f) {
             fAlpha = (m_fUnkA0 - 0.165f) * (1.0f / (0.33f - 0.165f));
-        } else if (!(m_fUnkA0 <= 0.825f)) {
+        } else if (m_fUnkA0 > 0.825f) {
             m_aModels[1]->Unk7F05C010(0);
             return;
         } else {
@@ -276,19 +276,19 @@ void TUnk7F1FE5D0::Unk7F1FF488()
 {
     TVector4 vScale(1.0f, 1.0f, 1.0f, 1.0f);
     TFLOAT fAlpha = 0.0f;
-    if (!(m_fUnkA0 < 0.33f)) {
-        if (!(m_fUnkA0 > 0.495f))
+    if (m_fUnkA0 >= 0.33f) {
+        if (m_fUnkA0 <= 0.495f)
 {
             TFLOAT fT = (m_fUnkA0 - 0.33f) / (0.495f - 0.33f);
             vScale.z = vScale.x = fT * (0.875f - 0.5f) + 0.5f;
-        } else if (!(m_fUnkA0 > 1.495f))
+        } else if (m_fUnkA0 <= 1.495f)
             vScale.z = vScale.x = (m_fUnkA0 - 0.495f) * (2.0f - 0.875f) + 0.875f;
         else
             vScale.z = vScale.x = 2.0f;
-        if (!(m_fUnkA0 > 0.495f)) {
+        if (m_fUnkA0 <= 0.495f) {
             TFLOAT fT = (m_fUnkA0 - 0.33f) / (0.495f - 0.33f);
             fAlpha = fT * 0.8f;
-        } else if (!(m_fUnkA0 <= 1.495f)) {
+        } else if (m_fUnkA0 > 1.495f) {
             m_aModels[2]->Unk7F05C010(0);
             Unk7F1FEFFC();
             return;
@@ -309,14 +309,14 @@ void TUnk7F1FE5D0::Unk7F1FF628(TFLOAT a_fDeltaTime)
     if (m_pUnkA4 != TNULL) {
         TFLOAT f2 = m_pUnkA4->m_fUnk5C;
         f2 += a_fDeltaTime * m_fUnkA8;
-        if (!(f2 >= 0.0f))
+        if (f2 < 0.0f)
             f2 = 0.0f;
         m_pUnkA4->m_fUnk5C = f2;
         TFLOAT fSpeed = m_fUnkAC * -10.0f;
     m_fUnkA8 += a_fDeltaTime * fSpeed;
     }
     f = f - a_fDeltaTime;
-    if (!(f >= 0.0f))
+    if (f < 0.0f)
         f = 0.0f;
     m_oUnk30.Unk7F1E9388( f);
 }

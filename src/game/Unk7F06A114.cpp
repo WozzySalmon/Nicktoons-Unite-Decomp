@@ -480,7 +480,7 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
     for (i = 0; i < 3; i++) {
         C[0][i] = TVector4::DotProduct3(A[0], B[i]);
         AbsC[0][i] = __builtin_fabsf(C[0][i]);
-        if (!(AbsC[0][i] <= fCutoff))
+        if (AbsC[0][i] > fCutoff)
             bExistsParallelPair = TTRUE;
     }
     AD[0] = TVector4::DotProduct3(A[0], D);
@@ -493,7 +493,7 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
     for (i = 0; i < 3; i++) {
         C[1][i] = TVector4::DotProduct3(A[1], B[i]);
         AbsC[1][i] = __builtin_fabsf(C[1][i]);
-        if (!(AbsC[1][i] <= fCutoff))
+        if (AbsC[1][i] > fCutoff)
             bExistsParallelPair = TTRUE;
     }
     AD[1] = TVector4::DotProduct3(A[1], D);
@@ -506,7 +506,7 @@ TBOOL TUnk7F06A114Region::Unk7F06B7FC(const TUnk7F06A114Region &a_rOther) const
     for (i = 0; i < 3; i++) {
         C[2][i] = TVector4::DotProduct3(A[2], B[i]);
         AbsC[2][i] = __builtin_fabsf(C[2][i]);
-        if (!(AbsC[2][i] <= fCutoff))
+        if (AbsC[2][i] > fCutoff)
             bExistsParallelPair = TTRUE;
     }
     AD[2] = TVector4::DotProduct3(A[2], D);
@@ -606,7 +606,7 @@ TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
     TINT i = 0;
     TVector4 *pDelta = &vDelta;
     for (; i <= 2; i++) {
-        if (!(__builtin_fabsf(pDelta->Unk7F299154(m_avAxes[i])) <= m_afExtents[i]))
+        if (__builtin_fabsf(pDelta->Unk7F299154(m_avAxes[i])) > m_afExtents[i])
             return TFALSE;
     }
     return TTRUE;

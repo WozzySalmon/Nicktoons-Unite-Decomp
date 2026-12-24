@@ -282,13 +282,13 @@ void AGhostSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C0C58(a_iUnk, TFALSE);
             return;
         }
-        if (!(m_pUnk18->m_fUnkC <= 0.5f))
+        if (m_pUnk18->m_fUnkC > 0.5f)
             Unk7F0DAF60()->Unk7F0BE57C(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->Unk7F0E8424() - 0.4f);
         Unk7F1C1A70(a_fDeltaTime);
         return;
     case 0x47: {
         TVector4 vTarget = ((ANTWorldEntity *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124)->m_vTranslation;
-        if (!(TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) > m_fUnk60))
+        if (TVector4::DistanceSqXZ(vTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) <= m_fUnk60)
             Unk7F1C0C58(0x47, TFALSE);
         else
             AEnemySchedule::Unk7F1C0358(4, a_fDeltaTime);

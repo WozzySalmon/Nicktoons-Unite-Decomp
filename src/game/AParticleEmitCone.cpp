@@ -39,9 +39,9 @@ void AParticleEmitCone::Unk4(const PProperties *a_pProperties, AParticleEmitterT
     m_fUnk4 = fMin * s_fDegToRad;
     m_fUnk8 = fMax * s_fDegToRad;
 
-    if (!(g_fHalfPi >= m_fUnk4))
+    if (g_fHalfPi < m_fUnk4)
         m_fUnk4 = g_fHalfPi;
-    if (!(g_fHalfPi >= m_fUnk8))
+    if (g_fHalfPi < m_fUnk8)
         m_fUnk8 = g_fHalfPi;
 }
 
@@ -58,7 +58,7 @@ void AParticleEmitCone::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
-        if (!(1.0f - TMath::Abs(fDot) >= 0.001f)) {
+        if (1.0f - TMath::Abs(fDot) < 0.001f) {
             vAxis = TVector4::VEC_POSX;
         } else {
             vAxis.CrossProduct(vEmitterDirection, g_vUnk800E8A70);

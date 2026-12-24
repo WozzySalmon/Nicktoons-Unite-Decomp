@@ -147,7 +147,7 @@ void AIceCube::Unk7F1FC928()
     if (m_pUnk210->Unk7F0846BC())
         return;
 
-    TFLOAT fRadius = !(m_pUnk210->Unk7F084640()->x <= m_pUnk210->Unk7F084640()->z)
+    TFLOAT fRadius = (m_pUnk210->Unk7F084640()->x > m_pUnk210->Unk7F084640()->z)
                         ? m_pUnk210->Unk7F084640()->x
                         : m_pUnk210->Unk7F084640()->z;
     TUINT32 uiCount;
@@ -159,7 +159,7 @@ void AIceCube::Unk7F1FC928()
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             if (pEntity->Unk7F0846AC() || pEntity->Unk7F0846BC()) {
                 TVector4 oPosition(pEntity->m_vTranslation);
-                if (!(oPosition.y <= -m_vUnk240.y))
+                if (oPosition.y > -m_vUnk240.y)
                     oPosition.y -= m_vUnk240.y;
                 pEntity->Unk7F084118(oPosition);
             }
@@ -182,7 +182,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
         m_oUnkD0.m_fUnk28 = 1.0f;
-        if (!(fGrow < 1.0f) && pUnk->m_iCurrent > 1) {
+        if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iUnk230 = 1;
             m_fUnk234 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk14;
         }
@@ -190,7 +190,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     case 1: {
         m_fUnk234 -= a_fDeltaTime;
-        if (!(m_fUnk234 > 0.0f)) {
+        if (m_fUnk234 <= 0.0f) {
             TUnk7F1E4F50 *pUnk = &m_oUnk100;
             pUnk->m_fStart = 1.0f;
             pUnk->Unk7F1E5010();
@@ -219,19 +219,19 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fFade = pUnk188->m_fUnk38;
         TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->SetUnk20(m_vUnk220 * fFade);
-        if (!(fGrow >= 0.7f)) {
+        if (fGrow < 0.7f) {
             TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
             pUnk144->Unk7F1E504C(a_fDeltaTime);
             m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
         }
-        if (!(fGrow >= 0.3f)) {
+        if (fGrow < 0.3f) {
             TUnk7F1E4F50 *pUnk1CC = &m_oUnk1CC;
             pUnk1CC->Unk7F1E504C(a_fDeltaTime);
             TFLOAT fAlpha = pUnk1CC->m_fUnk38;
             m_pUnk238->Unk7F05C5A0(fAlpha);
             if (m_pUnk210)
                 Unk7F1FCF00();
-            if (!(fAlpha > 0.0f)) {
+            if (fAlpha <= 0.0f) {
                 Unk7F1FCF6C();
                 return;
             }

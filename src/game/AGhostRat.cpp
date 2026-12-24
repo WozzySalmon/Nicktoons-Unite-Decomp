@@ -89,7 +89,7 @@ void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
         FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5E);
     }
 
-    if (!(m_fUnk420 <= 0.0f))
+    if (m_fUnk420 > 0.0f)
         m_fUnk420 -= a_fDeltaTime;
 
     TVector4 oDirection = m_oComponents.m_pMotor->Unk24();
@@ -99,9 +99,9 @@ void AGhostRat::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (Unk7F084624() == 1) {
         TVector4 oForward = pChar->Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);
         TFLOAT fAngle = TMath::AngleBetweenXZ(oForward, oDirection);
-        if (!(fAngle <= 0.05f))
+        if (fAngle > 0.05f)
             Unk7F0BFAB4(s_strAGhostRatTurnRight.m_oString);
-        else if (!(fAngle >= -0.05f))
+        else if (fAngle < -0.05f)
             Unk7F0BFAB4(s_strAGhostRatTurnLeft.m_oString);
         else {
             pChar->m_pAnimD0->Unk7F020DF4(s_strAGhostRatTurnRight.m_oString);
@@ -212,7 +212,7 @@ void AGhostRat::Unk7F07C2F0(TINT a_iUnk)
 TBOOL AGhostRat::Unk7F0F7E94()
 {
     TBOOL bResult = TFALSE;
-    if (!(m_fUnk420 > 0.0f)) {
+    if (m_fUnk420 <= 0.0f) {
         if (m_pUnk400 != TNULL) {
             TFLOAT fDistance = TVector4::DistanceXZ(m_vTranslation, m_pUnk400->m_vTranslation);
             bResult = fDistance <= g_pUnk80195B40->m_fUnk18 * g_pUnk80195B40->m_fUnk18;

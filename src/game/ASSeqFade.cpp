@@ -50,7 +50,7 @@ void ASSeqFade::Reset(TBOOL a_bOpaque)
 
 void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk)
 {
-    if (m_bFadingIn == 0 || !(m_fTime < m_fDuration)) {
+    if (m_bFadingIn == 0 || m_fTime >= m_fDuration) {
         m_bFadingIn = 1;
         m_fTime = 0.0f;
         m_fDuration = a_fDuration;
@@ -62,7 +62,7 @@ void ASSeqFade::FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk)
 
 void ASSeqFade::FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk)
 {
-    if (m_bFadingIn != 0 || !(m_fTime < m_fDuration)) {
+    if (m_bFadingIn != 0 || m_fTime >= m_fDuration) {
         if (a_bReset) {
             m_fDuration = a_fDuration;
             m_fTime = 0.0f;
@@ -100,7 +100,7 @@ join:
 
     if (m_fAlpha < 0.0f)
         m_fAlpha = 0.0f;
-    else if (!(m_fAlpha <= 1.0f))
+    else if (m_fAlpha > 1.0f)
         m_fAlpha = 1.0f;
 
     SetOverlayAlpha(m_fAlpha);

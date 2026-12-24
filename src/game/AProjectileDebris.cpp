@@ -125,7 +125,7 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
             return;
         }
     }
-    if (!(lbl_8019806C - 3.0f <= m_fUnk34)) {
+    if (lbl_8019806C - 3.0f > m_fUnk34) {
         Unk06();
         return;
     }

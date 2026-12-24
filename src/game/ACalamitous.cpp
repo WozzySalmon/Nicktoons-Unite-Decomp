@@ -461,7 +461,7 @@ void ACalamitous::Unk7F1153D0(void *a_pArg)
 // always hears about it.
 void ACalamitous::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (!(m_fUnk418 > 0.0f) && Unk7F0776EC(a_iUnk) && Unk7F084624() != 0xA1 && Unk7F084624() != 0xA2 &&
+    if (m_fUnk418 <= 0.0f && Unk7F0776EC(a_iUnk) && Unk7F084624() != 0xA1 && Unk7F084624() != 0xA2 &&
         Unk7F084624() != 0xA9 && !((TObject *)a_pUnk)->IsA(&ACalamitous::ms_oClass)) {
         TBOOL bShieldUp = m_apShield[m_iUnk41C]->Unk7F1ED4DC();
         if (bShieldUp) {
@@ -732,7 +732,7 @@ APlayerEntity *ACalamitous::Unk7F116118()
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer != TNULL && bTaken != TTRUE) {
             TFLOAT fDistance = DistanceSqXZ(pPlayer->m_vTranslation, vPosition);
-            if (!(fDistance >= fClosest)) {
+            if (fDistance < fClosest) {
                 fClosest = fDistance;
                 pClosest = pPlayer;
                 iClosest = i;
@@ -763,7 +763,7 @@ void ACalamitous::Unk7F116330()
     vDirection.Multiply(10.0f);
     APlayerEntity *pPlayer = Unk7F116118();
     TVector4 vToPlayer = pPlayer->m_vTranslation - vPosition;
-    if (!(vToPlayer.MagnitudeSq() <= g_pUnk80195B1C->m_pUnk8->m_fUnk1C * g_pUnk80195B1C->m_pUnk8->m_fUnk1C)) {
+    if (vToPlayer.MagnitudeSq() > g_pUnk80195B1C->m_pUnk8->m_fUnk1C * g_pUnk80195B1C->m_pUnk8->m_fUnk1C) {
         m_iUnk860 = 1;
     } else {
         TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
@@ -780,16 +780,16 @@ void ACalamitous::Unk7F116330()
 void ACalamitous::Unk7F116550(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i <= 3; i++) {
-        if (!(m_afUnk46C[i] <= 0.0f)) {
+        if (m_afUnk46C[i] > 0.0f) {
             m_afUnk46C[i] -= a_fDeltaTime;
-            if (!(m_afUnk46C[i] >= 0.0f))
+            if (m_afUnk46C[i] < 0.0f)
                 m_afUnk46C[i] = 0.0f;
         }
         if (m_afUnk46C[i] == 0.0f &&
             !GetBehaviour(this)->m_oUnk124.IsBitSet(i)) {
             if (m_aiUnk47C[i] == 1) {
                 m_afUnk48C[i] -= a_fDeltaTime;
-                if (!(m_afUnk48C[i] >= 0.0f)) {
+                if (m_afUnk48C[i] < 0.0f) {
                     if (m_apShield[i]->Unk7F1ED4DC() == TTRUE)
                         m_apShield[i]->Unk7F1ECBF8();
                     else
@@ -817,7 +817,7 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
         if (Unk7F084624() == 0xA3) {
             if (m_iUnk45C < g_pUnk80195B1C->m_pUnkC->m_iUnk104) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f)) {
+                if (m_fUnk464 <= 0.0f) {
                     m_iUnk45C++;
                     m_fUnk464 = 0.2f;
                     Unk7F1173C8();
@@ -827,13 +827,13 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
                 }
             }
         } else if (Unk7F084624() == 0xA4) {
-            if (!(m_fUnk464 <= 0.0f)) {
+            if (m_fUnk464 > 0.0f) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f)) {
+                if (m_fUnk464 <= 0.0f) {
                     TUnk7F1E939C *pAttack = &m_oUnk500;
                     if (pAttack->m_iUnk3C != 0) {
                         pAttack->Unk7F1E9EE8();
-                    } else if (!(m_fUnk858 <= 0.0f)) {
+                    } else if (m_fUnk858 > 0.0f) {
                         pAttack->Unk7F1E9C44();
                         m_fUnk464 = 1.8f;
                     }
@@ -845,7 +845,7 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
         if (Unk7F084624() == 0xA3) {
             if (m_iUnk45C <= 2) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f)) {
+                if (m_fUnk464 <= 0.0f) {
                     m_iUnk45C++;
                     m_fUnk464 = 0.4f;
                     Unk7F116330();
@@ -854,7 +854,7 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
         } else if (Unk7F084624() == 0xA4) {
             if (m_iUnk45C < g_pUnk80195B1C->m_pUnkC->m_iUnk10C) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f)) {
+                if (m_fUnk464 <= 0.0f) {
                     m_fUnk464 = 0.4f;
                     Unk7F116C88();
                     m_iUnk45C++;
@@ -867,9 +867,9 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
         break;
     case 1:
         if (Unk7F084624() != 0xA3 && Unk7F084624() == 0xA4 && m_iUnk460 <= 2) {
-            if (!(m_fUnk464 <= 0.0f)) {
+            if (m_fUnk464 > 0.0f) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f)) {
+                if (m_fUnk464 <= 0.0f) {
                     m_iUnk460++;
                     m_fUnk464 = 0.8f;
                     Unk7F117C28();
@@ -879,9 +879,9 @@ void ACalamitous::Unk7F11688C(TFLOAT a_fDeltaTime)
         break;
     case 3:
         if (Unk7F084624() != 0xA3 && Unk7F084624() == 0xA4) {
-            if (!(m_fUnk464 <= 0.0f)) {
+            if (m_fUnk464 > 0.0f) {
                 m_fUnk464 -= a_fDeltaTime;
-                if (!(m_fUnk464 > 0.0f))
+                if (m_fUnk464 <= 0.0f)
                     Unk7F11757C(a_fDeltaTime);
             } else if (m_oUnk560.m_iState != 1) {
                 m_iUnk860 = 1;
@@ -904,7 +904,7 @@ void ACalamitous::Unk7F116C88()
     oMatrix.GetTranslation(vPosition);
     TVector4 vDirection(Unk7F312390(m_fUnk864), 0.3f, Unk7F312518(m_fUnk864), 1.0f);
     TFLOAT fDot = vDirection.Unk7F299154(Unk7F084050());
-    if (!(fDot >= 0.0f)) {
+    if (fDot < 0.0f) {
         TVector4 vOffset = Unk7F084050() * fDot;
         vDirection.Substract(vOffset);
     }
@@ -939,12 +939,12 @@ APlayerEntity *ACalamitous::Unk7F116F24(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFL
         TVector4 vToTarget;
         oMatrix.GetTranslation(vToTarget);
         vToTarget = rTarget - vToTarget;
-        if (!(vToTarget.GetAngleBetweenVector(Unk7F084050()) <= a_fAngle))
+        if (vToTarget.GetAngleBetweenVector(Unk7F084050()) > a_fAngle)
             uiMask &= ~(1 << i);
         TFLOAT fDistance = vToTarget.MagnitudeSq();
         if (fDistance < a_fMinRange * a_fMinRange)
             uiMask &= ~(1 << i);
-        else if (!(fDistance <= a_fRange * a_fRange))
+        else if (fDistance > a_fRange * a_fRange)
             uiMask &= ~(1 << i);
     }
 
@@ -969,7 +969,7 @@ APlayerEntity *ACalamitous::Unk7F116F24(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFL
         TFLOAT fDistance = vToTarget.MagnitudeSq();
         if (fDistance < a_fMinRange * a_fMinRange)
             uiMask &= ~(1 << i);
-        else if (!(fDistance <= a_fRange * a_fRange))
+        else if (fDistance > a_fRange * a_fRange)
             uiMask &= ~(1 << i);
     }
 
@@ -1248,7 +1248,7 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
         TVector4 vPosition;
         vPosition.Lerp3(m_vecUnk4B0, m_vecUnk4C0, m_fUnk4A0 * (1.0f / 3.0f));
         Unk7F119DD8(vPosition);
-        if (!(m_fUnk4A0 < 3.0f))
+        if (m_fUnk4A0 >= 3.0f)
             Unk7F084810(0xA7, -1.0f);
         break;
     }
@@ -1258,7 +1258,7 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
         iCount += Unk7F118A0C(8) * Unk7F118A38(8);
         iCount += Unk7F118A0C(0x17) * Unk7F118A38(0x17);
         m_fUnk49C += a_fDeltaTime;
-        if (!(m_fUnk49C < 0.5f)) {
+        if (m_fUnk49C >= 0.5f) {
             while (HasSpawnsLeft(this)) {
                 TINT iType = s_aiCalamitousSpawns[m_iUnk4A8][m_iUnk4AC++];
                 if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(iType) > 0 && iCount + Unk7F118A0C(iType) <= 7) {
@@ -1270,19 +1270,19 @@ void ACalamitous::Unk7F118A78(TFLOAT a_fDeltaTime)
             }
             m_fUnk49C = 0.0f;
         }
-        if (!(m_fUnk4A0 < 14.0f))
+        if (m_fUnk4A0 >= 14.0f)
             Unk7F084810(0xA8, -1.0f);
         break;
     }
     case 0xA8:
     case 0xA9:
-        if (!(m_fUnk4A4 <= 0.0f)) {
+        if (m_fUnk4A4 > 0.0f) {
             m_fUnk4A4 -= a_fDeltaTime;
             if (m_fUnk4A4 > 0.0f)
                 break;
         }
         m_fUnk4A0 += a_fDeltaTime;
-        if (!(m_fUnk4A0 <= 3.0f))
+        if (m_fUnk4A0 > 3.0f)
             m_fUnk4A0 = 3.0f;
         TVector4 vPosition;
         vPosition.Lerp3(m_vecUnk4C0, m_vecUnk4B0, m_fUnk4A0 * (1.0f / 3.0f));
@@ -1374,7 +1374,7 @@ void ACalamitous::Unk7F084118(const TVector4 &a_rPosition)
 void ACalamitous::Unk7F1196E8(TFLOAT a_fDeltaTime)
 {
     TFLOAT fDiff = m_fUnk858 - m_fUnk85C;
-    if (!(TMath::Abs(fDiff) >= a_fDeltaTime))
+    if (TMath::Abs(fDiff) < a_fDeltaTime)
         m_fUnk85C = m_fUnk858;
     else
         m_fUnk85C = Unk7F28FCE8(fDiff) * a_fDeltaTime + m_fUnk85C;
@@ -1393,9 +1393,9 @@ void ACalamitous::Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange)
     oMatrix.GetTranslation(vPosition);
     APlayerEntity *pTarget = Unk7F116F24(DegreesToRadians(60.0f), 0.0f, 100.0f);
     TVector4 vToTarget = pTarget->m_vTranslation - vPosition;
-    if (!(vToTarget.MagnitudeSq() <= a_fMaxRange * a_fMaxRange))
+    if (vToTarget.MagnitudeSq() > a_fMaxRange * a_fMaxRange)
         m_iUnk860 = 1;
-    if (!(vToTarget.MagnitudeSq() > a_fMinRange * a_fMinRange))
+    if (vToTarget.MagnitudeSq() <= a_fMinRange * a_fMinRange)
         m_iUnk860 = 1;
     m_fUnk864 = Unk7F3115AC(vToTarget.z, vToTarget.x);
     m_fUnk868 = vToTarget.Magnitude();
@@ -1498,9 +1498,9 @@ void ACalamitous::Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a
     TFLOAT fDiff = fAngleOut - fAngleDir;
     Unk7F28FBE8(&fDiff);
     TFLOAT fNeg = -a_fAngle;
-    if (!(fDiff >= fNeg))
+    if (fDiff < fNeg)
         fDiff = fNeg;
-    else if (!(fDiff <= a_fAngle))
+    else if (fDiff > a_fAngle)
         fDiff = a_fAngle;
     TMath::SinCos(fAngleDir + fDiff, a_rOut.z, a_rOut.x);
     a_rOut.Normalise();
@@ -1510,7 +1510,7 @@ TFLOAT ACalamitous::Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom,
 {
     TVector4 vDiff = a_rTo - a_rFrom;
     TFLOAT fResult = vDiff.Unk7F299154(a_rDir);
-    if (!(fResult >= 0.0f))
+    if (fResult < 0.0f)
         fResult = 0.0f;
     return fResult;
 }

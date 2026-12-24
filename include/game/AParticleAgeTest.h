@@ -28,7 +28,7 @@ inline TBOOL AParticleAgeTest::Test(const AParticle *a_pParticle)
 {
     TFLOAT fAge = a_pParticle->m_fAge;
     if (m_fMaxAge != -1.0f) {
-        if (!(fAge < m_fMinAge) && !(fAge >= m_fMaxAge))
+        if (fAge >= m_fMinAge && fAge < m_fMaxAge)
             return TTRUE;
     } else if (fAge >= m_fMinAge)
         return TTRUE;

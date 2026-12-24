@@ -131,7 +131,7 @@ void APickupMega::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
         m_pUnk240->Update(a_fDeltaTime);
         m_fUnk2D4 += a_fDeltaTime;
-        if (!(lbl_80197FA8 > m_fUnk2D4))
+        if (lbl_80197FA8 <= m_fUnk2D4)
             m_fUnk2D4 -= lbl_80197FA8;
         for (TINT i = 0; i < 7; i++)
             m_aUnk248[i].Unk7F1476DC(m_fUnk2D4);

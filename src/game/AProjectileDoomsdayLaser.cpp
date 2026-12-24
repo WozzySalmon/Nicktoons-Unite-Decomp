@@ -103,7 +103,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         vDir.Normalise();
         m_mUnk60 = TMatrix44::IDENTITY;
         const TVector4 &rUp = TVector4::VEC_NEGY;
-        if (!(TMath::Abs(TVector4::DotProduct3(vDir, rUp)) >= 0.9f)) {
+        if (TMath::Abs(TVector4::DotProduct3(vDir, rUp)) < 0.9f) {
             m_mUnk60.Unk7F2933F8(vDir, rUp);
         }
         else {
@@ -142,9 +142,9 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         iType = -0x93;
     }
 
-    if (!(m_fUnk58 <= 0.0f)) {
+    if (m_fUnk58 > 0.0f) {
         m_fUnk58 -= a_fDeltaTime;
-        if (!(m_fUnk58 >= 0.0f)) {
+        if (m_fUnk58 < 0.0f) {
             TFLOAT fMin = 0.05f;
             TFLOAT fMax = 0.1f;
             m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
@@ -197,7 +197,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                 m_vUnkB0 = vPos;
             }
 
-            if (!(m_fUnkAC < 1.0f)) {
+            if (m_fUnkAC >= 1.0f) {
                 m_iUnkA8 = 2;
                 m_fUnkAC = 0.0f;
                 return;
@@ -231,7 +231,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fScale = 1.0f;
         fScale -= 2.0f * m_fUnkAC;
 
-        if (fAlpha < 0.0f || !(fScale > 0.0f)) {
+        if (fAlpha < 0.0f || fScale <= 0.0f) {
             Unk06();
             return;
         }

@@ -75,7 +75,7 @@ void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x62:
     case 0x63: {
         TFLOAT fValue = m_pUnk18->Unk7F0E8424();
-        if (!(fValue <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (fValue > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F0E8364(a_iUnk);
         return;
     }

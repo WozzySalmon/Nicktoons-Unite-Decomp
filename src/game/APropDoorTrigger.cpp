@@ -34,7 +34,7 @@ void APropDoorTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
         case 1:
             if (m_iUnk1A8 == 0) {
                 m_fUnk1A4 -= a_fDeltaTime;
-                if (!(m_fUnk1A4 > 0.0f))
+                if (m_fUnk1A4 <= 0.0f)
                     APropDoor::Unk7F13F93C();
             }
             break;

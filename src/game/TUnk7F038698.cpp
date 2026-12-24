@@ -38,7 +38,7 @@ void TUnk7F038698::Unk7F038784(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
             pEntry->m_iUnk2C = 1;
             pEntry->m_iUnk30 = 1;
             TFLOAT fMax = m_fUnk34;
-            if (!(fMax >= fWidth))
+            if (fMax < fWidth)
                 fMax = fWidth;
             m_fUnk34 = fMax;
             fY += fHeight * 0.5f + pEntry->Unk18();

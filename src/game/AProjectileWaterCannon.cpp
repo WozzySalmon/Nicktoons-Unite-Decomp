@@ -108,7 +108,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
     TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
     if (pCollision->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
-        if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+        if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
             vNormal.Negate3(vNormal);
             TMatrix44 mtx = TMatrix44::IDENTITY;
             mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
@@ -184,9 +184,9 @@ void AProjectileWaterCannon::Unk7F18A24C(TFLOAT a_fDeltaTime)
     TFLOAT fMid = -0.15f;
     TFLOAT fTimeLeft = m_fUnk50 - a_fDeltaTime;
     m_fUnk50 = fTimeLeft;
-    if (!(fTimeLeft <= fMin)) {
+    if (fTimeLeft > fMin) {
         TFLOAT fValue = fTimeLeft - fMin;
-        if (!(fTimeLeft >= fMid))
+        if (fTimeLeft < fMid)
             m_pUnk48->Unk7F05C5A0((fValue / (fMid - fMin)) * m_fUnk4C);
         else
             m_pUnk48->Unk7F05C5A0(1.0f);

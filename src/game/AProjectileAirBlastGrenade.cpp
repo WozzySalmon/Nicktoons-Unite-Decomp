@@ -136,7 +136,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     oDirection.Unk7F2933F8(vDelta, TVector4::VEC_NEGY);
     oDirection.SetTranslation(m_vUnk10);
     m_fUnk50 += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
-    if (!(lbl_801984D0 > m_fUnk50))
+    if (lbl_801984D0 <= m_fUnk50)
         m_fUnk50 -= lbl_801984D0;
     oDirection.Unk7F293358(m_fUnk50);
     m_oRef40->Unk7F05BBDC(oDirection);
@@ -146,7 +146,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
         ((AParticleSystemGeneric *)m_pUnkC4)->m_vPosition = m_vUnk10;
 
     TFLOAT fScale = m_oRef40->Unk7F05C5B8();
-    if (!(fScale <= 0.0f)) {
+    if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / lbl_8019599C->m_pUnk34->m_fUnk3C);
         m_oRef40->Unk7F05C5A0(fScale);
         m_oRef44->Unk7F05C5A0(fScale);
@@ -209,13 +209,13 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
 void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
 {
     m_fUnk4C -= a_fDeltaTime;
-    if (!(m_fUnk4C > 0.0f)) {
+    if (m_fUnk4C <= 0.0f) {
         Unk06();
         return;
     }
 
     TFLOAT fScale = m_oRef40->Unk7F05C5B8();
-    if (!(fScale <= 0.0f)) {
+    if (fScale > 0.0f) {
         fScale -= a_fDeltaTime * (1.0f / lbl_8019599C->m_pUnk34->m_fUnk3C);
         m_oRef40->Unk7F05C5A0(fScale);
         m_oRef44->Unk7F05C5A0(fScale);

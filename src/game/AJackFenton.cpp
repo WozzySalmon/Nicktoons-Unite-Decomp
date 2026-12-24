@@ -167,12 +167,12 @@ void AJackFenton::Unk7F082B5C(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 2; i++) {
         TFLOAT fScale = 1.0f;
         TFLOAT fTime = (m_afGloveTimes[i] += a_fDeltaTime);
-        if (!(fTime > 0.25f))
+        if (fTime <= 0.25f)
             fScale = fTime * 4.0f;
-        else if (!(fTime <= 1.0f)) {
-            if (!(fTime > 2.0f))
+        else if (fTime > 1.0f) {
+            if (fTime <= 2.0f)
                 fScale = 1.0f - (fTime - 1.0f);
-            else if (!(fTime > 3.0f))
+            else if (fTime <= 3.0f)
                 fScale = 0.0f;
             else {
                 fScale = 0.0f;

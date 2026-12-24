@@ -156,7 +156,7 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
         oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk158;
         // The largest of the three: each arm compares its own value with
         // [5] (the original picks [3] when [1] and [3] are equal).
-        const TFLOAT &rMax = !(oEntry.m_afUnk20[1] <= oEntry.m_afUnk20[3])
+        const TFLOAT &rMax = (oEntry.m_afUnk20[1] > oEntry.m_afUnk20[3])
                                  ? TMath::Max(oEntry.m_afUnk20[1], oEntry.m_afUnk20[5])
                                  : TMath::Max(oEntry.m_afUnk20[3], oEntry.m_afUnk20[5]);
         oEntry.m_afUnk20[2] = rMax + m_fUnk110;
@@ -185,14 +185,14 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
             TUnk7F074AB4 *pMotor = static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor;
             TVector4 oDirection = m_oEntries.At(i).m_vecUnk10 / m_oEntries.At(i).m_fUnk04;
             pMotor->Unk7F0BB154(m_oEntries[i].m_vecUnk10, m_oEntries[i].m_fUnk04, -15.0f);
-            if (!(m_oEntries.At(i).m_afUnk20[0] <= 0.0f)) {
+            if (m_oEntries.At(i).m_afUnk20[0] > 0.0f) {
                 m_oEntries.At(i).m_afUnk20[0] -= a_fDeltaTime;
             } else {
                 m_oEntries.At(i).m_afUnk20[0] = m_oEntries.At(i).m_fUnk04;
                 TVector4 oVelocity;
                 pMotor->Unk17(oVelocity);
                 TVector4 oSum = oVelocity + m_vecUnk120;
-                if (!(oSum.Magnitude() <= m_oEntries.At(i).m_afUnk20[2])) {
+                if (oSum.Magnitude() > m_oEntries.At(i).m_afUnk20[2]) {
                     oSum.Normalise();
                     oSum.Multiply(m_oEntries.At(i).m_afUnk20[2]);
                 }

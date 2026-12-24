@@ -196,9 +196,9 @@ void AGUISystem::Update(TFLOAT a_fDeltaTime)
 {
     static TFLOAT s_fTimer = 0.2f;
     m_pDisplayContext->m_fCurrentTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
-    if (!(a_fDeltaTime <= 0.0f)) {
+    if (a_fDeltaTime > 0.0f) {
         s_fTimer -= a_fDeltaTime;
-        if (!(s_fTimer >= 0.0f))
+        if (s_fTimer < 0.0f)
             s_fTimer = 0.2f;
     }
 }

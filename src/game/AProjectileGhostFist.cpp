@@ -109,7 +109,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     m_vUnk10.Add(oPos - m_vUnkC0);
     m_vUnkC0 = oPos;
     m_fUnk40 += a_fDeltaTime;
-    if (!(m_fUnk40 < 0.4f)) {
+    if (m_fUnk40 >= 0.4f) {
         Unk06();
         return;
     }

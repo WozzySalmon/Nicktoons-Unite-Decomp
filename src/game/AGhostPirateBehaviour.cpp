@@ -120,7 +120,7 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
     for (it = pList->Begin(); it != end; ++it) {
         if ((void *)it->m_pUnk08 != Unk7F1B9338()) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
-            if (!(fDistance >= fBest)) {
+            if (fDistance < fBest) {
                 pBest = it;
                 fBest = fDistance;
             }

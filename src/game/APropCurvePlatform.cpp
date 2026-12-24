@@ -63,7 +63,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
     TVector4 vClosest;
     TVector4 vPos = m_vTranslation;
     TVector4 vDiff = vPos - a_vPos1;
-    if (!(vDiff.Magnitude() > 1e-5f))
+    if (vDiff.Magnitude() <= 1e-5f)
         vClosest = vPos;
     else
         vClosest = a_vPos1;
@@ -94,7 +94,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         TINT iCount = g_iUnk80195BE0;
         g_iUnk80195BE0 = iCount + 1;
         TFLOAT fT = iCount * 0.5f * m_fUnk190 * a_fDeltaTime;
-        if (!(fT < 1.0f))
+        if (fT >= 1.0f)
             fT = 1.0f;
 
         TBOOL bMoved = !(vPos == a_vPos1);
@@ -138,39 +138,39 @@ TBOOL APropCurvePlatform::Unk91(TVector4 a_vPos0, TVector4 a_vPos1, TVector4 a_v
     v2 *= fScale;
     Unk7F28FEE8(a_rOut, a_vPos0, v1, a_vPos2, v2, a_fDeltaTime);
 
-    if (!(a_vPos2.x <= a_vPos0.x)) {
-        if (!(a_rOut.x < a_vPos2.x)) {
+    if (a_vPos2.x > a_vPos0.x) {
+        if (a_rOut.x >= a_vPos2.x) {
             a_rOut.x = a_vPos2.x;
             m_iUnk1D4 = 1;
         }
-    } else if (!(a_vPos2.x >= a_vPos0.x)) {
-        if (!(a_rOut.x > a_vPos2.x)) {
+    } else if (a_vPos2.x < a_vPos0.x) {
+        if (a_rOut.x <= a_vPos2.x) {
             a_rOut.x = a_vPos2.x;
             m_iUnk1D4 = 1;
         }
     } else {
         m_iUnk1D4 = 1;
     }
-    if (!(a_vPos2.y <= a_vPos0.y)) {
-        if (!(a_rOut.y < a_vPos2.y)) {
+    if (a_vPos2.y > a_vPos0.y) {
+        if (a_rOut.y >= a_vPos2.y) {
             a_rOut.y = a_vPos2.y;
             m_iUnk1D8 = 1;
         }
-    } else if (!(a_vPos2.y >= a_vPos0.y)) {
-        if (!(a_rOut.y > a_vPos2.y)) {
+    } else if (a_vPos2.y < a_vPos0.y) {
+        if (a_rOut.y <= a_vPos2.y) {
             a_rOut.y = a_vPos2.y;
             m_iUnk1D8 = 1;
         }
     } else {
         m_iUnk1D8 = 1;
     }
-    if (!(a_vPos2.z <= a_vPos0.z)) {
-        if (!(a_rOut.z < a_vPos2.z)) {
+    if (a_vPos2.z > a_vPos0.z) {
+        if (a_rOut.z >= a_vPos2.z) {
             a_rOut.z = a_vPos2.z;
             m_iUnk1DC = 1;
         }
-    } else if (!(a_vPos2.z >= a_vPos0.z)) {
-        if (!(a_rOut.z > a_vPos2.z)) {
+    } else if (a_vPos2.z < a_vPos0.z) {
+        if (a_rOut.z <= a_vPos2.z) {
             a_rOut.z = a_vPos2.z;
             m_iUnk1DC = 1;
         }

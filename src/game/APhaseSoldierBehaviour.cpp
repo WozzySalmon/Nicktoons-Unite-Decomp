@@ -54,7 +54,7 @@ void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
 
     // As the asm has it: fcmpu, cror un,eq,lt, then bso and bgt both skip
     // the store, so it only runs when the float is a NaN.
-    if (!(m_fUnk134 <= 0.0f) && !(m_fUnk134 > 0.0f))
+    if (m_fUnk134 > 0.0f && m_fUnk134 <= 0.0f)
         m_iUnk130 = i;
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }

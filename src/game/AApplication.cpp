@@ -502,7 +502,7 @@ void AApplication::Shutdown(TBOOL a_bUnk)
 TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 {
     // Limits the frame time to m_unk80 (0.25 seconds).
-    if (!(a_fDeltaTime <= m_unk80))
+    if (a_fDeltaTime > m_unk80)
         a_fDeltaTime = m_unk80;
     TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
     TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);

@@ -205,7 +205,7 @@ void AWalker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         FindComponent<AWalkerSchedule>()->Unk7F1C1548(0x10);
     }
 
-    if (!(m_fUnkA7C <= 0.0f))
+    if (m_fUnkA7C > 0.0f)
         m_fUnkA7C -= a_fDeltaTime;
     TVector4 vPosition = GetTranslation();
     vPosition.y += -0.2f;
@@ -221,12 +221,12 @@ void AWalker::Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2)
 
 void AWalker::Unk7F0F3648(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnkA78 < 0.0f))
+    if (m_fUnkA78 >= 0.0f)
         m_fUnkA78 -= a_fDeltaTime;
 
     switch (m_iStateAC8) {
     case 1:
-        if (!(m_fUnkA78 < 0.0f) && m_iUnkA70 <= g_pUnk80195B1C->m_pUnkC->m_iUnk04)
+        if (m_fUnkA78 >= 0.0f && m_iUnkA70 <= g_pUnk80195B1C->m_pUnkC->m_iUnk04)
             break;
         Unk7F0F370C(2);
         break;
@@ -325,7 +325,7 @@ void AWalker::Unk7F0F3AF4()
             vDir.NormaliseXZ();
             vFace = Unk7F084050();
             vFace.NormaliseXZ();
-            if (!(vFace.GetAngleBetweenVector(vDir) >= DegreesToRadians(50.0f)) && !(fHeight >= 0.2f)) {
+            if (vFace.GetAngleBetweenVector(vDir) < DegreesToRadians(50.0f) && fHeight < 0.2f) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (rObject.IsA(&APlayerEntity::ms_oClass)) {
                     if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
@@ -574,7 +574,7 @@ void AWalker::Unk7F0F4DA8()
     for (TINT i = 0; i < 4; i++) {
         if (m_aFlagsAB8[i] == 0) {
             TFLOAT fDist = TVector4::DistanceSq(m_aPointsAA8[i]->m_vTranslation, m_vTranslation);
-            if (!(fDist <= fBest)) {
+            if (fDist > fBest) {
                 m_iUnkA74 = i;
                 fBest = fDist;
             }
@@ -592,7 +592,7 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
     if (Unk7F084624() == 2) {
         if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
-            if (!(m_fUnkA7C >= 0.0f)) {
+            if (m_fUnkA7C < 0.0f) {
                 if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0)
                     m_pAnimD0->PlayAnimation(lbl_801970A0);
                 m_fUnkA7C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.5f, 4.0f);
@@ -619,15 +619,15 @@ void AWalker::Unk7F07C86C(TFLOAT a_fDeltaTime)
         vDir.NormaliseXZ();
         TFLOAT fAngle = vFace.GetAngleBetweenVector(vDir);
         vCross.CrossProduct(vDir, vFace);
-        if (!(vCross.y <= 0.0f)) {
+        if (vCross.y > 0.0f) {
             TFLOAT fLimit = DegreesToRadians(120.0f);
-            if (!(fAngle >= fLimit * 0.5f))
+            if (fAngle < fLimit * 0.5f)
                 fSpeed = 0.5f - fAngle / fLimit;
             else
                 fSpeed = 0.0f;
         } else {
             TFLOAT fLimit = DegreesToRadians(120.0f);
-            if (!(fAngle >= fLimit * 0.5f))
+            if (fAngle < fLimit * 0.5f)
                 fSpeed = fAngle / fLimit + 0.5f;
             else
                 fSpeed = 1.0f;
@@ -677,7 +677,7 @@ void AWalker::Unk7F0F53E4()
         TFLOAT fBest = 0.0f;
         for (TINT j = 0; j < 4; j++) {
             TFLOAT fScore = Unk7F0C3818(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);
-            if (!(fScore <= fBest)) {
+            if (fScore > fBest) {
                 fBest = fScore;
                 iBest = j;
             }
@@ -768,7 +768,7 @@ TBOOL AWalker::Unk7F085EEC(void *a_pUnk)
     if (m_pAnimD0->Unk7F020E64(strName)) {
         TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->Unk7F024674();
-        if (!(pRef->Unk7F02470C() <= fEnd - 0.1f)) {
+        if (pRef->Unk7F02470C() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {
                 if (--m_iUnkF4 > 0)
                     pRef->Unk7F024680(0.0f);

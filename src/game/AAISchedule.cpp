@@ -71,7 +71,7 @@ void AAISchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 6: {
-        TBOOL bTimedOut = !(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424());
+        TBOOL bTimedOut = (m_pUnk18->Unk7F0E8424() > 0.0f) && (m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424());
         TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
         if (bTimedOut || bNear) {
             if (!Unk7F1C0EC0(m_pUnk18->GetCurrentTask())) {
@@ -83,7 +83,7 @@ void AAISchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 5:
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())) {
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
             Unk7F1C0C58(m_pUnk18->GetCurrentTask(), TFALSE);
             return;
         }
@@ -91,7 +91,7 @@ void AAISchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         Unk7F1C1A70(a_fDeltaTime);
         break;
     case 15:
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(m_pUnk18->GetCurrentTask(), TFALSE);
         break;
     case 9:
@@ -110,7 +110,7 @@ void AAISchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 13:
     case 14: {
         TBOOL bDone = TTRUE;
-        if (m_pUnk18->Unk7F0E8424() == 0.0f || !(m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() == 0.0f || m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             bDone = TFALSE;
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
         if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->Unk15())
@@ -122,7 +122,7 @@ void AAISchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0xC)
             bDone = TFALSE;
-        if (!(m_pUnk18->m_fUnkC <= 5.0f))
+        if (m_pUnk18->m_fUnkC > 5.0f)
             bDone = TTRUE;
         if (bDone) {
             Unk7F1C0C58(m_pUnk18->GetCurrentTask(), TFALSE);
@@ -210,7 +210,7 @@ TBOOL AAISchedule::Unk7F1C0EC0(TINT a_iUnk)
         const TVector4 &rOwner = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         TFLOAT fX = vGoal.x - rOwner.x;
         TFLOAT fZ = rGoal.z - rOwner.z;
-        if (!(fX * fX + fZ * fZ > fMinDistance)) {
+        if (fX * fX + fZ * fZ <= fMinDistance) {
             Unk7F1C0C58(a_iUnk, TTRUE);
             return TTRUE;
         }

@@ -91,7 +91,7 @@ TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::Unk7F1B9C6C()
     TUnk7F0AEBDCNode *pBest = TNULL;
     for (TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
-        if (!(fDist >= fBest) && !g_oUnk801283F8.Unk7F1C2A14(it->m_pUnk08)) {
+        if (fDist < fBest && !g_oUnk801283F8.Unk7F1C2A14(it->m_pUnk08)) {
             pBest = it;
             fBest = fDist;
         }
@@ -185,12 +185,12 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(T
     TFLOAT fSmall = pTuning->m_fUnk10;
     TFLOAT fLarge = pTuning->m_fUnk38 + 5.0f;
     TINT iResult = iRoll;
-    if (!(a_fUnk > fSmall * fSmall)) {
+    if (a_fUnk <= fSmall * fSmall) {
         iResult = 8;
         if (iFlag != 0)
             iResult = 9;
-    } else if (!(a_fUnk > fLarge * fLarge)) {
-        if (!(a_fUnk < pTuning->m_fUnk20 * pTuning->m_fUnk20) && pEnemy->Unk7F0D17D0() != 1) {
+    } else if (a_fUnk <= fLarge * fLarge) {
+        if (a_fUnk >= pTuning->m_fUnk20 * pTuning->m_fUnk20 && pEnemy->Unk7F0D17D0() != 1) {
             iResult = 8;
             if (iRoll <= 0x40)
                 iResult = 10;

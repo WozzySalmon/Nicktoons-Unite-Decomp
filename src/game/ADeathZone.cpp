@@ -185,7 +185,7 @@ TVector4 ADeathZone::Unk7F15EED4() const
         if (m_apUnk184[i]) {
             TVector4 vRef = TUnk80195960::ms_pSingleton->m_vUnk1A0;
             TFLOAT fDistSq = TVector4::DistanceSq(vRef, m_apUnk184[i]->m_vTranslation);
-            if (!(fDistSq >= fBestSq)) {
+            if (fDistSq < fBestSq) {
                 fBestSq = fDistSq;
                 oBest = m_apUnk184[i]->m_vTranslation;
             }
@@ -251,7 +251,7 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         if (pEntry->m_iUnk14 == 0) {
             pEntry->m_fUnk0C -= a_fDeltaTime;
-            if (!(pEntry->m_fUnk0C > 0.0f)) {
+            if (pEntry->m_fUnk0C <= 0.0f) {
                 pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
                 if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
                     pEntry->m_pUnk08->Unk7F080240();
@@ -286,7 +286,7 @@ void ADeathZone::Unk7F15F584(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
     TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
     a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
-    if (!(a_pEntry->m_fUnk10 < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk00) && !(fScale > 0.1f) && !(fScale < -0.1f)) {
+    if (a_pEntry->m_fUnk10 >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk00 && fScale <= 0.1f && fScale >= -0.1f) {
         a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         a_pEntry->m_pUnk08->m_iUnk22C = 0;
         a_pEntry->m_pUnk08->m_iUnk2CC = 0;

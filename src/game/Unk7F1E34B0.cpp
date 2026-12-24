@@ -80,7 +80,7 @@ void TUnk7F1E34B0::Unk7F1E36CC(void *a_pUnk, TFLOAT a_fDeltaTime)
 {
     if (m_iState != 0) {
         m_fSize += a_fDeltaTime * 0.65f;
-        if (!(m_fSize <= 1.0f))
+        if (m_fSize > 1.0f)
             m_fSize = 1.0f;
         for (TINT i = 0; i < 2; i++) {
             if (m_apParticles[i]) {

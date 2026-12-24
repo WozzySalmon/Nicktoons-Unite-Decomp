@@ -246,7 +246,7 @@ void TVector4::RotateY(TFLOAT a_fAngle)
 TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
 {
     TFLOAT fCos = Unk7F299154(a_rcVec) / (Magnitude() * a_rcVec.Magnitude());
-    if (!(fCos <= 1.0f))
+    if (fCos > 1.0f)
         return 0.0f;
     if (fCos < -1.0f)
         return lbl_801984C8;
@@ -256,7 +256,7 @@ TFLOAT TVector4::GetAngleBetweenVector(const TVector4 &a_rcVec) const
 void TVector4::ClampLength(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSq();
-    if (!(fMagSq <= a_fMaxLength * a_fMaxLength)) {
+    if (fMagSq > a_fMaxLength * a_fMaxLength) {
         TFLOAT fScale = a_fMaxLength / fn_7F312088(fMagSq);
         x *= fScale;
         y *= fScale;
@@ -267,7 +267,7 @@ void TVector4::ClampLength(TFLOAT a_fMaxLength)
 void TVector4::ClampLengthXZ(TFLOAT a_fMaxLength)
 {
     TFLOAT fMagSq = MagnitudeSqXZ();
-    if (!(fMagSq <= a_fMaxLength * a_fMaxLength)) {
+    if (fMagSq > a_fMaxLength * a_fMaxLength) {
         TFLOAT fScale = a_fMaxLength / fn_7F312088(fMagSq);
         x *= fScale;
         z *= fScale;
@@ -290,7 +290,7 @@ void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_r
 
 TVector4 TVector4::Unk7F2995A8(const TVector4 &a_rcVec)
 {
-    if (!(__builtin_fabsf(a_rcVec.x) <= __builtin_fabsf(a_rcVec.y))) {
+    if (__builtin_fabsf(a_rcVec.x) > __builtin_fabsf(a_rcVec.y)) {
         TFLOAT fMag = fn_7F312088(a_rcVec.x * a_rcVec.x + a_rcVec.z * a_rcVec.z);
         return TVector4(a_rcVec.z / fMag, 0.0f, -a_rcVec.x / fMag, 1.0f);
     } else {

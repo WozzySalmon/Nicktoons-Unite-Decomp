@@ -31,7 +31,7 @@ TBOOL AParticleAgeFractionTest::Test(const AParticle *a_pParticle)
 {
     TFLOAT fFraction = a_pParticle->m_fAge / a_pParticle->m_fLifeTime;
     if (m_fMaxAgeFrac != -1.0f) {
-        if (!(fFraction < m_fMinAgeFrac) && !(fFraction >= m_fMaxAgeFrac))
+        if (fFraction >= m_fMinAgeFrac && fFraction < m_fMaxAgeFrac)
             return TTRUE;
     } else if (fFraction >= m_fMinAgeFrac)
         return TTRUE;

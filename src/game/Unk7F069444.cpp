@@ -44,19 +44,19 @@ TBOOL TUnk7F068444::Unk7F0694D4(const TVector4 &a_rSphere, const TVector4 &a_rCe
     TFLOAT fDY = fY - a_rHalf.y;
     TFLOAT fDZ = fZ - a_rHalf.z;
     TFLOAT fRadius = a_rSphere.w;
-    if (!(fX > a_rHalf.x)) {
-        if (!(fY > a_rHalf.y)) {
-            if (!(fZ > a_rHalf.z))
+    if (fX <= a_rHalf.x) {
+        if (fY <= a_rHalf.y) {
+            if (fZ <= a_rHalf.z)
                 return TTRUE;
             return fDZ <= fRadius;
         } else {
-            if (!(fZ > a_rHalf.z))
+            if (fZ <= a_rHalf.z)
                 return fDY <= fRadius;
             return fDY * fDY + fDZ * fDZ <= fRadius * fRadius;
         }
     } else {
-        if (!(fY > a_rHalf.y)) {
-            if (!(fZ > a_rHalf.z))
+        if (fY <= a_rHalf.y) {
+            if (fZ <= a_rHalf.z)
                 return fDX <= fRadius;
             return fDX * fDX + fDZ * fDZ <= fRadius * fRadius;
         } else {

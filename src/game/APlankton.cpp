@@ -297,7 +297,7 @@ TINT APlankton::Unk7F1072A0()
     switch (m_iUnk428) {
     case 0:
         m_vUnk460 = m_v4D0;
-        if (!(TVector4::DistanceSq(m_vTranslation, m_vUnk460) <= 0.25f)) {
+        if (TVector4::DistanceSq(m_vTranslation, m_vUnk460) > 0.25f) {
             m_fUnk44C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
             if (ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)
                 Unk7F0C3BC8(0x264, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk14);
@@ -314,7 +314,7 @@ TINT APlankton::Unk7F1072A0()
     case 2:
         if (m_iUnk444) {
             m_vUnk460 = m_avUnk470[0].m_vPosition;
-            if (!(TVector4::DistanceSq(m_vTranslation, m_vUnk460) <= 0.25f)) {
+            if (TVector4::DistanceSq(m_vTranslation, m_vUnk460) > 0.25f) {
                 m_iUnk444 = 0;
                 return 1;
             }
@@ -449,10 +449,10 @@ TINT APlankton::Unk7F107A98()
 {
     switch (m_iUnk428) {
     case 0:
-        if (!(m_fUnk44C >= 0.0f)) {
+        if (m_fUnk44C < 0.0f) {
             TFLOAT fHealth = (TFLOAT)m_iUnk180;
             TFLOAT fHalf = (TFLOAT)m_iUnk17C * 0.5f;
-            m_iUnk428 = !(fHealth >= fHalf) ? 1 : 2;
+            m_iUnk428 = (fHealth < fHalf) ? 1 : 2;
             m_iUnk434 = 0;
         }
         break;
@@ -509,7 +509,7 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     case 0x68:
         m_fUnk4F8 -= a_fDeltaTime;
-        if (!(m_fUnk4F8 <= 0.0f))
+        if (m_fUnk4F8 > 0.0f)
             Unk7F108DEC(a_fDeltaTime);
         break;
     case 0x67: {
@@ -520,7 +520,7 @@ void APlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 2; i++) {
             if (m_aUnk510[i].IsUnk6CSet()) {
                 m_fUnk6A0 -= a_fDeltaTime;
-                if (!(m_fUnk6A0 > 0.0f))
+                if (m_fUnk6A0 <= 0.0f)
                     m_vUnk690.RotateY(a_fDeltaTime * 0.7f);
                 const TVector4 &rcPosition = m_vTranslation;
                 TVector4 vEnd(rcPosition);
@@ -729,7 +729,7 @@ void APlankton::Unk7F108DEC(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     ANTWorldEntity *pTarget = (ANTWorldEntity *)((APlanktonBehaviour *)m_oComponents.GetBehaviour())->Unk7F1B9338();
     m_fUnk4FC -= a_fDeltaTime;
-    if (!(m_fUnk4FC >= 0.0f)) {
+    if (m_fUnk4FC < 0.0f) {
         // The original's constant is 0x3E666667, one bit above 0.225f: a
         // folded product (0.15f * 1.5f gives it; the real factors are unknown).
         m_fUnk4FC = 0.15f * 1.5f;
@@ -778,7 +778,7 @@ void APlankton::Unk7F1090DC()
 void APlankton::Unk7F109158(TFLOAT a_fDeltaTime)
 {
     m_fUnk760 -= a_fDeltaTime;
-    if (!(m_fUnk760 > 0.0f)) {
+    if (m_fUnk760 <= 0.0f) {
         m_fUnk760 = 1.5f / (TFLOAT)m_iUnk764++;
         TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(2);
         if ((m_iUnk43C & 1) == 0)

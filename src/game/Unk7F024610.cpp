@@ -144,7 +144,7 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
     if (pAnimation == TNULL)
         return TNULL;
 
-    if (!(a_fWeight >= 0.0f))
+    if (a_fWeight < 0.0f)
         a_fWeight = pAnimation->m_fUnk20;
 
     if (pAnimation->m_iUnkC == 0) {
@@ -240,7 +240,7 @@ void TUnk7F0247A4::UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7
         if (pAnimation == TNULL || pAnimation->m_eState == TAnimation::STATE_BLENDING_OUT ||
             IsAnimFinishing(pRef, a_fDeltaTime) ||
             (pRef->m_pNamedAnimation->m_fUnk18 == 0.0f &&
-             !(pRef->Unk7F02470C() + a_fDeltaTime < pRef->Unk7F024674()))) {
+             pRef->Unk7F02470C() + a_fDeltaTime >= pRef->Unk7F024674())) {
             pRef->m_iEnded = TTRUE;
             Unk7F02504C(a_fDeltaTime, pRef, a_rEvents);
             TUnk7F022F6C *pNext = pRef->m_pNextAnimation;
@@ -293,7 +293,7 @@ void TUnk7F0247A4::UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TA
         TFLOAT fTime = a_pAnimation->m_fSeqTime;
         AAnimationBreakpoint *pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
         TFLOAT fFromBreakpoint = fTime - pBreakpoint->m_fTime;
-        if (!(fFromBreakpoint < 0.0f)) {
+        if (fFromBreakpoint >= 0.0f) {
             do {
                 iCurrent++;
                 a_rEvents.Push().Unk7F022EC8((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName, fFromBreakpoint);
@@ -359,7 +359,7 @@ TAnimation *TUnk7F0247A4::PlayAnimImpl(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWei
         pAnimation = m_pSkeletonInstance->AddAnimation(a_pAnimation->m_iUnk8, a_fWeight, fBlendIn);
     pAnimation->m_fBlendOutSpeed = fBlendOut;
     pAnimation->m_fSpeed = a_pAnimation->m_fUnk24;
-    if (!(a_pAnimation->m_fUnk1C >= lbl_801984F0))
+    if (a_pAnimation->m_fUnk1C < lbl_801984F0)
         pAnimation->SetWeight(1.0f);
     a_pRef->Unk7F02464C(a_pAnimation, m_pSkeletonInstance, a_fWeight);
     return pAnimation;

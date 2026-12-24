@@ -51,9 +51,9 @@ void TUnk7F218C84::Unk7F218E2C(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
 
 void TUnk7F218C84::Unk7F218E44(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk50 <= 0.0f)) {
+    if (m_fUnk50 > 0.0f) {
         m_fUnk4C += a_fDeltaTime;
-        if (!(m_fUnk4C <= m_fUnk50))
+        if (m_fUnk4C > m_fUnk50)
             Unk7F218E98();
     }
 }

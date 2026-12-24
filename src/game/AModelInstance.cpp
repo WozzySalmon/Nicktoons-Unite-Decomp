@@ -618,7 +618,7 @@ void AModelInstance::Unk7F05D2F0(const TVector4 &a_rVec)
         TModelLOD *pLOD = &pModel->m_LODs[iLOD];
         for (TINT iMesh = 0; iMesh < pLOD->iNumMeshes; iMesh++) {
             pLOD->m_BoundingSphere.m_Origin = a_rVec.AsVector3();
-            if (!(pLOD->m_BoundingSphere.m_fRadius >= a_rVec.w))
+            if (pLOD->m_BoundingSphere.m_fRadius < a_rVec.w)
                 pLOD->m_BoundingSphere.m_fRadius = a_rVec.w;
         }
     }
@@ -664,13 +664,13 @@ void AModelInstance::Unk7F05D508(TFLOAT a_fUnk)
 void AModelInstance::Unk7F05D520(TFLOAT a_fUnk)
 {
     m_fUnk30 += a_fUnk;
-    if (!(lbl_801984D0 >= m_fUnk30)) {
+    if (lbl_801984D0 < m_fUnk30) {
         do {
             m_fUnk30 -= lbl_801984D0;
         } while (lbl_801984D0 < m_fUnk30);
     }
     TFLOAT fAngle = m_fUnk30;
-    if (!(fAngle >= 0.0f)) {
+    if (fAngle < 0.0f) {
         do {
             fAngle += lbl_801984D0;
             m_fUnk30 = fAngle;
@@ -707,7 +707,7 @@ void AModelInstance::Unk7F05D5AC()
         vForward.z = -vForward.z;
         vForward.w = 1.0f;
         mTurn.Unk7F2933F8(vDirection, vForward);
-    } else if (!(__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) <= 0.99f)) {
+    } else if (__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) > 0.99f) {
         ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
@@ -760,7 +760,7 @@ void AModelInstance::Unk7F05D900(TFLOAT a_fDeltaTime)
     if (m_aiUnk98[4] != iTarget) {
         TFLOAT fBlend = m_fUnkB4 * a_fDeltaTime + m_fUnkB0;
         m_fUnkB0 = fBlend;
-        if (!(fBlend < 1.0f)) {
+        if (fBlend >= 1.0f) {
             m_fUnkB0 = 1.0f;
             m_aiUnk98[4] = iTarget;
             m_fUnkB4 = 0.0f;
@@ -787,7 +787,7 @@ void AModelInstance::Unk7F05D988()
 // Starts a blend to a state over a time (m_aiUnk98[4] is the current state).
 void AModelInstance::Unk7F05D9BC(TINT a_iState, TFLOAT a_fTime)
 {
-    if (!(a_fTime <= 0.0f) && a_iState != m_aiUnk98[4]) {
+    if (a_fTime > 0.0f && a_iState != m_aiUnk98[4]) {
         m_fUnkB0 = 0.0f;
         m_aiUnk98[5] = a_iState;
         m_fUnkB4 = 1.0f / a_fTime;

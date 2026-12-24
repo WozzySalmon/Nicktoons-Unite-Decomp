@@ -41,7 +41,7 @@ TBOOL TTimer::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case 3:
-        if (!(m_fTime < m_fTargetTime)) {
+        if (m_fTime >= m_fTargetTime) {
             Event oEvent(m_eMode, 0, m_fTargetTime, m_fTime);
             m_oEmitter.Throw(&oEvent);
         }

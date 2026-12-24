@@ -106,7 +106,7 @@ void AProjectileGhostRageVortex::Unk11(TINT a_iState)
 void AProjectileGhostRageVortex::Unk03(TFLOAT a_fDeltaTime)
 {
     m_fUnk60 -= a_fDeltaTime;
-    if (!(m_fUnk60 > 0.0f))
+    if (m_fUnk60 <= 0.0f)
         Unk11(m_iUnk5C + 1);
 
     TFLOAT fScale;

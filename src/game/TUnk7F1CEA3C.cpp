@@ -78,7 +78,7 @@ void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk134 == 0) {
         m_fUnk130 += a_fDeltaTime;
-        if (!(m_fUnk130 <= 1.0f)) {
+        if (m_fUnk130 > 1.0f) {
             m_iUnk134 = 1;
             m_pUnk12C->Unk7F218BB4(1);
         }

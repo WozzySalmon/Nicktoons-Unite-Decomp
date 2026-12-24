@@ -71,7 +71,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     oVector.y -= pVector->y * 0.5f;
 
     m_fUnk5C += a_fDeltaTime;
-    if (!(m_fUnk5C <= 0.25f))
+    if (m_fUnk5C > 0.25f)
         Unk7F1700C8(oVector);
     TFLOAT fAngle = 450.0f;
     Unk7F170134(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
@@ -92,7 +92,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     // CONSTLOCAL: the function matches only with this constant in a local; the
     // name is a guess.
     TINT iMask = ~0x293;
-    if (!(lbl_801984F0 >= fDistance)) {
+    if (lbl_801984F0 < fDistance) {
         TUnk7F063540Hits oHits;
 
         TUnk7F068444 *pRayHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
@@ -110,7 +110,7 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     }
 
     m_fUnk58 += a_fDeltaTime;
-    if (!(m_fUnk58 <= g_pUnk80195B1C->m_pUnkC->m_fUnkE4))
+    if (m_fUnk58 > g_pUnk80195B1C->m_pUnkC->m_fUnkE4)
         Unk06();
 }
 

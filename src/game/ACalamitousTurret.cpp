@@ -86,9 +86,9 @@ void ACalamitousTurret::Unk7F11C214()
 
 void ACalamitousTurret::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk158 <= 0.0f)) {
+    if (m_fUnk158 > 0.0f) {
         m_fUnk158 -= a_fDeltaTime;
-        if (!(m_fUnk158 >= 0.0f)) {
+        if (m_fUnk158 < 0.0f) {
             m_fUnk158 = 0.0f;
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->m_vUnk50 = TVector4::VEC_ZERO;

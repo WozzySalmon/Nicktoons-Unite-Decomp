@@ -136,20 +136,20 @@ void AJellyFishSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x41:
     case 0x44:
     case 0x45:
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0x42:
         Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0x0F:
-        if (!(m_pUnk18->m_fUnkC < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94))
+        if (m_pUnk18->m_fUnkC >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94)
             Unk7F1C0C58(0x0F, TFALSE);
         break;
     case 0x43:
         if (TVector4::VEC_ZERO.IsEqual(Unk7F0D5D20()->GetUnk1C0())) {
             Unk7F1C0B78(0x43);
-        } else if (!(TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, Unk7F0D5D20()->GetUnk1C0()) > 0.01f)) {
+        } else if (TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, Unk7F0D5D20()->GetUnk1C0()) <= 0.01f) {
             Unk7F1C0C58(0x43, TFALSE);
         }
         break;

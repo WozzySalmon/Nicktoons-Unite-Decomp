@@ -112,7 +112,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         Unk7F16C540();
         if (m_pUnk88 == TNULL) {
             m_fUnk54 -= a_fDeltaTime;
-            if (!(m_fUnk54 > 0.0f)) {
+            if (m_fUnk54 <= 0.0f) {
                 if (!m_oFlagsB4.IsSet(2)) {
                     Unk7F17CFA4();
                     m_oFlagsB4.Set(2, TTRUE);
@@ -145,14 +145,14 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             Unk7F17CC1C(m_vUnk20, vDirection, pInner->m_fUnk30, a_fDeltaTime);
             Unk7F17CCCC(m_vUnk20, pInner->m_fUnk34, a_fDeltaTime);
             m_fUnkB0 += a_fDeltaTime;
-            if (!(m_fUnkB0 <= 0.2f)) {
+            if (m_fUnkB0 > 0.2f) {
                 m_fUnkB0 = 0.0f;
                 if (Unk7F17D104(m_vUnkA0, pInner->m_fUnk3C))
                     m_oFlagsB4.Set(3, TTRUE);
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
-            if (m_oFlagsB4.IsSet(3) == TTRUE && !(m_vUnk20.y <= -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98))
+            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98)
                 Unk7F17D00C(m_vUnk20, m_vUnkA0);
         }
 
@@ -167,7 +167,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
             oModel->Unk7F05BDBC(oMatrix);
         }
         oMatrix.SetTranslation(m_vUnk10);
-        if (!(vDirection.y <= 0.0f)) {
+        if (vDirection.y > 0.0f) {
             TVector4 vFlat(vDirection.x, 0.0f, vDirection.z, 1.0f);
             vFlat.Normalise();
             oMatrix.Unk7F2933F8(vFlat, TVector4::VEC_NEGY);
@@ -316,7 +316,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
             oEntities[i]->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
             oEntities[i]->Unk7F1B713C(&oEntities[i]->m_vTranslation)) {
             const TVector4 &rcPos = m_vUnk10;
-            if (!(rcPos.y - oEntities[i]->m_vTranslation.y >= -0.3f))
+            if (rcPos.y - oEntities[i]->m_vTranslation.y < -0.3f)
                 oVector.PushBack(oEntities[i]);
         }
     }
@@ -350,7 +350,7 @@ ANTWorldEntity *AProjectileDoodleBob::Unk7F17D584(T2DynamicVector<ANTWorldEntity
         TVector4 vDiff = it.Value()->m_vTranslation - rcPos;
         vTo = vDiff;
         TFLOAT fAngle = rcDirection.GetAngleBetweenVector(NormaliseDirectionXZ(vTo));
-        if (!(fAngle >= fBestAngle))
+        if (fAngle < fBestAngle)
             pBest = it.Value();
         fBestAngle = fAngle;
     }

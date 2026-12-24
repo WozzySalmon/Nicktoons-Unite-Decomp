@@ -401,7 +401,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         switch (m_iUnk170) {
         case 1:
-            if (!(vDiff.y <= -1.9896696f) && !(vDiff.y >= -0.13831878f) && m_iUnk188 == 0) {
+            if (vDiff.y > -1.9896696f && vDiff.y < -0.13831878f && m_iUnk188 == 0) {
                 m_pModel1C0->Unk7F05C010(1);
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
@@ -410,7 +410,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
-            if (!(m_fUnk18C <= 0.15f) && m_iUnk1B0 == 0) {
+            if (m_fUnk18C > 0.15f && m_iUnk1B0 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
@@ -418,7 +418,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk1B0 = 1;
             }
 
-            if (!(m_fUnk18C <= 10.0f) && !Unk7F121040())
+            if (m_fUnk18C > 10.0f && !Unk7F121040())
                 Unk7F11FD24(0);
             else if (m_iUnk188 == 1 && !Unk7F121040())
                 Unk7F11FD24(0);
@@ -428,7 +428,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
         case 2:
             if (!m_pPlayer194->Unk7F080388()) {
                 Unk7F11FD24(1);
-            } else if (!(m_fUnk18C <= 3.0f)) {
+            } else if (m_fUnk18C > 3.0f) {
                 m_iUnk188 = 1;
                 // Every target but the first (the original advances the
                 // iterator once before the loop's first test).
@@ -445,7 +445,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 0:
-            if (!(vDiff.y >= -0.13831878f) && !(vDiff.y < -1.9896696f)) {
+            if (vDiff.y < -0.13831878f && vDiff.y >= -1.9896696f) {
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
@@ -459,7 +459,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_oUnk1D0.Unk7F1E201C();
             }
 
-            if (!(m_fUnk18C <= 0.85f) && m_iUnk1B4 == 0) {
+            if (m_fUnk18C > 0.85f && m_iUnk1B4 == 0) {
                 TMatrix44 oMatrix = Unk7F083F24();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
@@ -510,7 +510,7 @@ TVector4 AAbilityPod::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     if ((m_iUnk170 == 0 && m_pAnimD0->Unk7F020E64(s_strAnimClose.m_oString) == 0) ||
         (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    if (!(a_rcVec.y <= 0.95f)) {
+    if (a_rcVec.y > 0.95f) {
         TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
         v.NormaliseXZ();
         return v * 4.0f;

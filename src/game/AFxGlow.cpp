@@ -43,7 +43,7 @@ void AFxGlow::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 
     TFLOAT *pScale = &fGlowOffset;
     TFLOAT *pOther = &m_fGlowSize;
-    if (!(fGlowOffset >= m_fGlowSize))
+    if (fGlowOffset < m_fGlowSize)
         pScale = pOther;
     oVec.Multiply(*pScale);
 

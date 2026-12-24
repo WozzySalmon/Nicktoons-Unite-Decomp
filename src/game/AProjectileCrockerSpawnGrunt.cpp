@@ -72,7 +72,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vPredict;
     pPlanner->Unk7F1ACF3C(vPredict, 0.0f);
 
-    if (!(pPlanner->m_fUnk30 <= pPlanner->m_fUnk34)) {
+    if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
         TUnk80195AE0::ms_pSingleton->Unk7F0C4380(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Unk06();

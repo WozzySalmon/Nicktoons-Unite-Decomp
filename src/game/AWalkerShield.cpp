@@ -148,7 +148,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
             Unk7F08461C(1);
         TFLOAT fTime = m_fUnk158 - a_fDelta;
         m_fUnk158 = fTime;
-        if (!(fTime > 0.0f)) {
+        if (fTime <= 0.0f) {
             m_iUnk150 = 2;
         } else {
             fStrength = 1.0f - fTime;
@@ -156,7 +156,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
     } else if (m_iUnk150 == 3) {
         TFLOAT fTime = m_fUnk158 - a_fDelta;
         m_fUnk158 = fTime;
-        if (!(fTime > 0.0f)) {
+        if (fTime <= 0.0f) {
             m_iUnk150 = 0;
             Unk7F08461C(0);
             return;
@@ -168,7 +168,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
     m_oModel178->Unk7F05C5A0(fStrength);
 
     m_fUnk1AC += a_fDelta;
-    if (!(lbl_80198450 > m_fUnk1AC)) {
+    if (lbl_80198450 <= m_fUnk1AC) {
         TFLOAT fValue = m_fUnk1AC;
         do {
             fValue -= lbl_80198450;
@@ -179,7 +179,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
         m_aObjects17C[i].Unk7F1F82B0(m_fUnk1AC, fStrength);
 
     m_fUnk174 += a_fDelta;
-    if (!(m_fUnk174 < 1.0f)) {
+    if (m_fUnk174 >= 1.0f) {
         TFLOAT fValue = m_fUnk174;
         do {
             fValue -= 1.0f;
@@ -189,7 +189,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
 
     TFLOAT fHalf = 0.5f;
     TFLOAT fScale;
-    if (!(fHalf <= m_fUnk174))
+    if (fHalf > m_fUnk174)
         fScale = (m_fUnk174 / fHalf) * fHalf + fHalf;
     else
         fScale = (1.0f - (m_fUnk174 / fHalf - 1.0f)) * fHalf + fHalf;

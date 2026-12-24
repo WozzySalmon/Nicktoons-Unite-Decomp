@@ -207,7 +207,7 @@ TINT SaveLoadSKU::Unk35()
 TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
 {
     AGameState::OnUpdate(a_fDeltaTime);
-    if (!(m_fTextTime <= 0.0f)) {
+    if (m_fTextTime > 0.0f) {
         m_fTextTime -= a_fDeltaTime;
         if (m_fTextTime > 0.0f)
             return TTRUE;

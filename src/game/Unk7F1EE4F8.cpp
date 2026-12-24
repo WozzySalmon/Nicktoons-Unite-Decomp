@@ -64,7 +64,7 @@ void TUnk7F1EE708::Unk7F1EE794()
 void TUnk7F1EE708::Unk7F1EE7BC(TFLOAT a_fUnk)
 {
     m_fUnkC += a_fUnk;
-    if (!(m_fUnkC < 1.6f)) {
+    if (m_fUnkC >= 1.6f) {
         m_fUnkC -= 1.6f;
         Unk7F1EE820();
     }
@@ -82,7 +82,7 @@ void TUnk7F1EE708::Unk7F1EE820()
     TMatrix44 oMatrix;
     m_refModel->Unk7F05BDBC(oMatrix);
     const TVector4 &rNegY = TVector4::VEC_NEGY;
-    if (!(TMath::Abs(pDirection->Unk7F299154(rNegY)) <= 0.9f))
+    if (TMath::Abs(pDirection->Unk7F299154(rNegY)) > 0.9f)
         oMatrix.Unk7F2933F8(*pDirection, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(*pDirection, rNegY);
@@ -92,9 +92,9 @@ void TUnk7F1EE708::Unk7F1EE820()
 TFLOAT TUnk7F1EE708::Unk7F1EE8F8()
 {
     TFLOAT fAlpha = m_fUnkC;
-    if (!(fAlpha > 0.0f))
+    if (fAlpha <= 0.0f)
         return 0.0f;
-    if (!(fAlpha <= 0.8f))
+    if (fAlpha > 0.8f)
         fAlpha = 1.6f - fAlpha;
     return fAlpha;
 }

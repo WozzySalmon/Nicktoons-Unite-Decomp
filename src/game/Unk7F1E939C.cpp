@@ -150,7 +150,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     if (m_iUnk3C == 0 && m_fUnk48 == -1.0f)
         return;
 
-    m_fUnk48 = !(m_fUnk48 <= 0.0f) ? m_fUnk48 - a_fDeltaTime : -1.0f;
+    m_fUnk48 = (m_fUnk48 > 0.0f) ? m_fUnk48 - a_fDeltaTime : -1.0f;
 
     for (TINT i = 0; i < 2; i++) {
         m_aScales[i].Unk7F1F6ED4(a_fDeltaTime);
@@ -159,7 +159,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;
     TFLOAT fPeriod = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk20;
-    if (!(fPeriod > m_fGlowTime)) {
+    if (fPeriod <= m_fGlowTime) {
         do
             m_fGlowTime -= fPeriod;
         while (fPeriod <= m_fGlowTime);
@@ -168,7 +168,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     TFLOAT fLow = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
     TFLOAT fHigh = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk1C;
     TFLOAT fScale;
-    if (!(fHalf < m_fGlowTime))
+    if (fHalf >= m_fGlowTime)
         fScale = (fHigh - fLow) * (m_fGlowTime / fHalf) + fLow;
     else
         fScale = (fHigh - fLow) * (1.0f - (m_fGlowTime / fHalf - 1.0f)) + fLow;

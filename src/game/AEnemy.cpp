@@ -111,7 +111,7 @@ void AEnemy::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
 {
     TFLOAT fPersistant;
     if (a_pProperties->Unk7F069C10(fPersistant, "Persistant")) {
-        if (!(fPersistant <= 0.0f)) {
+        if (fPersistant > 0.0f) {
             m_oUnk300.Set(0, TTRUE);
             m_oUnk3D4.Set(1, TTRUE);
         }
@@ -179,9 +179,9 @@ void AEnemy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3D0 != 0)
         return;
-    if (!(m_fUnk3F8 <= 0.0f)) {
+    if (m_fUnk3F8 > 0.0f) {
         m_fUnk3F8 -= a_fDeltaTime;
-        if (!(m_fUnk3F8 > 0.0f)) {
+        if (m_fUnk3F8 <= 0.0f) {
             ANTCharEntity *pChar = this;
             {
                 TRef<AModelInstance> ref(pChar->m_pAnimD0->GetModelRef());
@@ -209,7 +209,7 @@ void AEnemy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk3A0 != 0 && m_fUnk3A8 == 0.0f) {
         m_fUnk3A4 -= a_fDeltaTime;
-        if (!(m_fUnk3A4 > 0.0f))
+        if (m_fUnk3A4 <= 0.0f)
             m_iUnk3A0 = 0;
     }
     ANTCharEntity *pChar = this;
@@ -217,7 +217,7 @@ void AEnemy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F07D8B4(a_fDeltaTime);
     if (m_pUnk3E4 != TNULL) {
         m_fUnk3E8 -= a_fDeltaTime;
-        if (!(m_fUnk3E8 > 0.0f)) {
+        if (m_fUnk3E8 <= 0.0f) {
             m_pUnk3E4 = TNULL;
             Unk7F0C0860(0);
         }
@@ -227,14 +227,14 @@ void AEnemy::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0BF42C();
             Unk7F084690();
             Unk7F0BE470();
-        } else if (!(m_fUnk3AC <= 0.0f)) {
+        } else if (m_fUnk3AC > 0.0f) {
             m_fUnk3AC -= a_fDeltaTime;
             Unk7F084118(m_pUnk3B8->m_vTranslation);
         } else if (!m_pUnk3B8->Unk86() && !m_pUnk3B8->Unk89()) {
             Unk7F0BF42C();
         }
     }
-    if (!(m_fUnk3B0 <= 0.0f))
+    if (m_fUnk3B0 > 0.0f)
         m_fUnk3B0 -= a_fDeltaTime;
     m_pUnk3F4->Update(a_fDeltaTime);
     if (m_oUnk300.IsSet(0) == TTRUE) {
@@ -242,7 +242,7 @@ void AEnemy::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if ((pChar->m_iUnkCC == 1 && m_fUnk34 > 225.0f) || pChar->m_iUnkCC == 2) {
                 if (m_oUnk3D4.IsSet(6) == TFALSE) {
                     m_fUnk3EC += a_fDeltaTime;
-                    if (!(m_fUnk3EC < 15.0f)) {
+                    if (m_fUnk3EC >= 15.0f) {
                         Unk7F0BD0A8();
                         m_fUnk3EC = 0.0f;
                     }
@@ -498,7 +498,7 @@ void AEnemy::Unk7F0BE470()
 
 void AEnemy::Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    if (!(a_fUnk1 > a_fUnk2) && !(a_fUnk2 <= 0.0f))
+    if (a_fUnk1 <= a_fUnk2 && a_fUnk2 > 0.0f)
         Unk7F0C091C(1.0f - a_fUnk1 / a_fUnk2);
 }
 
@@ -943,7 +943,7 @@ void AEnemy::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0x1F:
-        if (!(m_fUnk3A8 <= 0.0f)) {
+        if (m_fUnk3A8 > 0.0f) {
             m_fUnk3A4 = m_fUnk3A8;
             m_fUnk3A8 = 0.0f;
         }
@@ -972,10 +972,10 @@ TBOOL AEnemy::Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = pResults[i].m_pEntity;
         if (pEntity->m_pUnk20 != TNULL && pEntity->m_pUnk20->TestUnk38(iMask)) {
-            if (!(TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 >= a_fUnk1)) {
+            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 < a_fUnk1) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
-                if (!(a_rDirection.Unk7F299154(vDirection) <= a_fUnk2)) {
+                if (a_rDirection.Unk7F299154(vDirection) > a_fUnk2) {
                     TVector4 vHit = pEntity->Unk7F0847A8() - vDirection * pEntity->m_fUnk80;
                     if (a_iUnk2 == 0 && pEntity->IsA(&APlayerEntity::ms_oClass) &&
                         ((APlayerEntity *)pEntity)->Unk7F0A6F0C()) {

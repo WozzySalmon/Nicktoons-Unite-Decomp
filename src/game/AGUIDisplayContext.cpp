@@ -27,11 +27,11 @@ extern const TFLOAT lbl_801984C8;
 // a_fAngle (0 to 2 PI) crosses. As in OpenBarnyard's PGUITRDisplayContext.
 static inline TINT GetPieSide(TFLOAT a_fAngle)
 {
-    if (a_fAngle >= lbl_801984C8 * 1.75f || !(a_fAngle > lbl_801984C8 * 0.25f))
+    if (a_fAngle >= lbl_801984C8 * 1.75f || a_fAngle <= lbl_801984C8 * 0.25f)
         return 0;
-    if (!(a_fAngle > lbl_801984C8 * 0.75f))
+    if (a_fAngle <= lbl_801984C8 * 0.75f)
         return 1;
-    if (!(a_fAngle > lbl_801984C8 * 1.25f))
+    if (a_fAngle <= lbl_801984C8 * 1.25f)
         return 2;
     return 3;
 }
@@ -64,9 +64,9 @@ static inline void RenderPieTriangle(ASpriteShader *a_pShader, TFLOAT a_fCentreX
 static inline void GetPieTriangle(TINT a_iSide, TFLOAT a_fFrom, TFLOAT a_fTo, TFLOAT &a_rX0, TFLOAT &a_rY0,
                                   TFLOAT &a_rX1, TFLOAT &a_rY1, TFLOAT &a_rX2, TFLOAT &a_rY2)
 {
-    if (!(a_fFrom >= 0.0f))
+    if (a_fFrom < 0.0f)
         a_fFrom += 2.0f * lbl_801984C8;
-    if (!(a_fTo >= 0.0f))
+    if (a_fTo < 0.0f)
         a_fTo += 2.0f * lbl_801984C8;
 
     switch (a_iSide) {
@@ -272,9 +272,9 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     TMath::NormaliseAngle(a_fStartAngle);
     TMath::NormaliseAngle(a_fEndAngle);
 
-    if (!(a_fStartAngle >= 0.0f))
+    if (a_fStartAngle < 0.0f)
         a_fStartAngle += 2.0f * lbl_801984C8;
-    if (!(a_fEndAngle >= 0.0f))
+    if (a_fEndAngle < 0.0f)
         a_fEndAngle += 2.0f * lbl_801984C8;
 
     TINT iStartSide = GetPieSide(a_fStartAngle);
@@ -283,7 +283,7 @@ void AGUIDisplayContext::DrawTexturePie(const TGUITextureSection *a_pTextureSect
     // The side of the end before it goes round
     TFLOAT fEndSideFirstTurn = (TFLOAT)iEndSide;
 
-    if (!(a_fEndAngle >= a_fStartAngle))
+    if (a_fEndAngle < a_fStartAngle)
         iEndSide += 4;
 
     AGUITextureFactory::Texture *pTexture = m_pTextureFactory->GetTexture(a_pTextureSection->GetTexture());

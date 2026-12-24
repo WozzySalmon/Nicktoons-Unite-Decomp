@@ -166,16 +166,16 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     switch (m_iUnk254) {
     case 1: {
-        if (!(m_fUnk258 <= 7.8f)) {
+        if (m_fUnk258 > 7.8f) {
             TFLOAT fScale = 1.0f;
             TFLOAT fAnim = 1.0f;
-            if (!(m_fUnk258 >= 8.0f)) {
+            if (m_fUnk258 < 8.0f) {
                 fScale = (8.0f - m_fUnk258) * 5.000005f;
-                if (!(m_fUnk258 <= 7.9f))
+                if (m_fUnk258 > 7.9f)
                     fAnim = (8.0f - m_fUnk258) * 10.00001f;
             }
             m_fUnk270 = fScale * 0.75f + 0.25f;
-            if (!(m_fUnk270 <= 0.0f)) {
+            if (m_fUnk270 > 0.0f) {
                 Unk7F08461C(1);
                 m_oRef260->Unk7F05C010(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
@@ -199,16 +199,16 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
     case 2: {
-        if (!(m_fUnk258 <= 7.8f)) {
+        if (m_fUnk258 > 7.8f) {
             TFLOAT fScale = 1.0f;
             TFLOAT fAnim = 1.0f;
-            if (!(m_fUnk258 >= 10.0f)) {
+            if (m_fUnk258 < 10.0f) {
                 fScale = (10.0f - m_fUnk258) * 0.4545455f;
-                if (!(m_fUnk258 <= 8.9f))
+                if (m_fUnk258 > 8.9f)
                     fAnim = (10.0f - m_fUnk258) * 0.9090906f;
             }
             m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
-            if (!(m_fUnk270 <= 0.0f)) {
+            if (m_fUnk270 > 0.0f) {
                 Unk7F08461C(1);
                 m_oRef260->Unk7F05C010(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
@@ -233,15 +233,15 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     case 4:
         Unk7F126804();
-        if (!(m_fUnk258 >= 2.0f))
+        if (m_fUnk258 < 2.0f)
             m_iUnk254 = 5;
         break;
     case 5:
         Unk7F126804();
-        if (!(m_fUnk258 <= 0.0f)) {
+        if (m_fUnk258 > 0.0f) {
             TFLOAT fAnim = 1.0f;
             TFLOAT fScale;
-            if (!(m_fUnk258 <= 1.0f)) {
+            if (m_fUnk258 > 1.0f) {
                 fAnim = 2.0f - m_fUnk258;
                 fScale = fAnim * 0.39999998f + 0.5f;
             } else {
@@ -250,7 +250,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
-            if (!(fScale <= 0.0f)) {
+            if (fScale > 0.0f) {
                 m_oRef264->Unk7F05C010(1);
                 m_oRef264->m_vUnk20 = TVector4(fScale, 0.13f, fScale, 1.0f);
                 m_oRef264->Unk7F05C5A0(fAnim);
@@ -275,7 +275,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         void *pFilter = m_pUnk20;
         TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
         if (TUnk801958E8::ms_pSingleton->Unk7F063950(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
-            if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 vNormal.Negate3(vNormal);
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
@@ -333,9 +333,9 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             fEnd2 *= 2.0f;
             fStart2 *= 2.0f;
         }
-        if (!(m_fUnk258 <= fStart)) {
+        if (m_fUnk258 > fStart) {
             TFLOAT fTime = m_fUnk258 - fStart;
-            if (!(m_fUnk258 >= fEnd))
+            if (m_fUnk258 < fEnd)
                 m_aRefs268[0]->Unk7F05C5A0(fTime / (fEnd - fStart) * m_fUnk274);
             else
                 m_aRefs268[0]->Unk7F05C5A0(1.0f);
@@ -344,8 +344,8 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             if (m_iUnk278 == 1)
                 fScale *= 1.8f;
             m_aRefs268[0]->m_vUnk20 = TVector4(fScale, fScale, fScale, 1.0f);
-            if (m_iUnk278 != 0 && !(m_fUnk258 >= fStart2)) {
-                if (!(m_fUnk258 >= fEnd2))
+            if (m_iUnk278 != 0 && m_fUnk258 < fStart2) {
+                if (m_fUnk258 < fEnd2)
                     m_aRefs268[1]->Unk7F05C5A0(fTime / (fEnd2 - fStart) * m_fUnk274);
                 else
                     m_aRefs268[1]->Unk7F05C5A0(1.0f);
@@ -575,7 +575,7 @@ void APropBomb::Unk7F1274CC()
 
 TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if (!(a_rcVec.y <= 0.0f)) {
+    if (a_rcVec.y > 0.0f) {
         TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
         return vDir;

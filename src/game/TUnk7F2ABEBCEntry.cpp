@@ -67,7 +67,7 @@ void TUnk7F2ABEBCEntry::Unk7F2ABFF0(TFLOAT a_fDeltaTime)
         m_fTime += a_fDeltaTime;
         TInputGCDeviceController::MotorCommand *pStep = m_pSteps + m_iStep;
         if (pStep) {
-            if (!(pStep->m_fTime > m_fTime)) {
+            if (pStep->m_fTime <= m_fTime) {
                 do {
                     m_pController->SetMotor(*pStep);
                     m_iStep++;

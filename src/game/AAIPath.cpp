@@ -83,7 +83,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
                                           TFLOAT &a_rfDistanceLeft, TINT &a_riSteps,
                                           AAIWaypoint *a_pStartWaypoint, AAIWaypoint *&a_pNewWaypoint)
 {
-    if (!(a_rfDistanceLeft <= 0.0f) && a_riSteps++ < a_rcParams.m_iMaxSteps) {
+    if (a_rfDistanceLeft > 0.0f && a_riSteps++ < a_rcParams.m_iMaxSteps) {
         AAIWaypoint *pNext = static_cast<AAIWaypoint *>(a_pWaypoint->m_pNext);
 
         // Never across a jump link.
@@ -100,7 +100,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
         TVector4 vPosition;
         AAIWaypoint *pWaypoint;
 
-        if (!(fDistance >= a_rcParams.m_fStep * 1.1f)) {
+        if (fDistance < a_rcParams.m_fStep * 1.1f) {
             // The next waypoint is within a step.
             pWaypoint = pNext;
             vPosition = pNext->m_vPosition;

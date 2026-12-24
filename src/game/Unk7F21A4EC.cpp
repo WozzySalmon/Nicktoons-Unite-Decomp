@@ -288,7 +288,7 @@ void TUnk7F21A4EC::Render()
     pFloats[13] = fInnerH + fBorder;
     pFloats[14] = fBorder - fShift + fInnerW - fHalfW;
     pFloats[15] = fInnerH + fBorder;
-    if (!(fRatio >= 0.5f) && m_iUnkB0 == 0)
+    if (fRatio < 0.5f && m_iUnkB0 == 0)
         m_pUnk94->m_uiFlags &= ~1u;
     pFloats = m_pUnk94->m_pFloats54;
     pFloats[0] = fBorder;

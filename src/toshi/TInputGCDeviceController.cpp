@@ -8,7 +8,7 @@ template <class T>
 static inline const T &TMin(const T &a_rA, const T &a_rB)
 {
     const T *p = &a_rA;
-    if (!(a_rA <= a_rB))
+    if (a_rA > a_rB)
         p = &a_rB;
     return *p;
 }
@@ -17,7 +17,7 @@ template <class T>
 static inline const T &TMax(const T &a_rA, const T &a_rB)
 {
     const T *p = &a_rA;
-    if (!(a_rA >= a_rB))
+    if (a_rA < a_rB)
         p = &a_rB;
     return *p;
 }
@@ -280,7 +280,7 @@ TINT TInputGCDeviceController::GetButtonMask(Doodad a_iDoodad) const
 
 void TInputGCDeviceController::SetVibration(VIBRATION_ACTUATOR a_eActuator, TFLOAT a_fValue, TBOOL a_bUnknown)
 {
-    if (!(a_fValue <= 0.0f))
+    if (a_fValue > 0.0f)
         PADControlMotor(m_iPort, PAD_MOTOR_RUMBLE);
     else
         PADControlMotor(m_iPort, PAD_MOTOR_STOP);

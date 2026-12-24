@@ -402,9 +402,9 @@ void TUnk7F211DF8::Unk7F213088(TFLOAT a_fDeltaTime)
         m_fScale += a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
     else
         m_fScale -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk6C;
-    if (!(m_fScale <= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74))
+    if (m_fScale > TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74)
         m_iGrowing = 0;
-    if (!(m_fScale >= TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70))
+    if (m_fScale < TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70)
         m_iGrowing = 1;
     TMath::Clip(m_fScale, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk70, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk74);
     Unk7F2131D8(m_fScale);

@@ -204,9 +204,9 @@ void ATimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk174 == 2) {
         if (m_iUnk340 == 1)
             Unk7F084708();
-        if (!(m_fUnk570 <= 0.0f)) {
+        if (m_fUnk570 > 0.0f) {
             m_fUnk570 -= a_fDeltaTime;
-            if (!(m_fUnk570 > 0.0f))
+            if (m_fUnk570 <= 0.0f)
                 m_iUnk56C = 0;
         }
         if (m_iUnk56C == 3 && !m_pAnimD0->Unk7F020E64(g_strAttackCombo1.m_oString) &&
@@ -223,9 +223,9 @@ void ATimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_pRemedy560->m_iUnkC0 != 0 && (bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0) == TTRUE) {
             Unk7F0AD1FC();
             m_fUnk574 = -1.0f;
-        } else if (!(m_fUnk574 < 0.0f)) {
+        } else if (m_fUnk574 >= 0.0f) {
             m_fUnk574 += a_fDeltaTime;
-            if (!(m_fUnk574 < TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk64))
+            if (m_fUnk574 >= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk64)
                 Unk7F0AD010();
         }
     }

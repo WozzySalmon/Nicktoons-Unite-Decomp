@@ -125,7 +125,7 @@ TBOOL AGoddardISDBehaviour::Unk7F1B9CA0()
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
             TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
-            if (!(fDist > pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4]))
+            if (fDist <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])
                 return 1;
         }
         TFLOAT fOld = Unk7F0C3568();
@@ -139,10 +139,10 @@ TINT AGoddardISDBehaviour::Unk7F0EAFEC(TFLOAT a_fDistSq)
 {
     TUnk80195B4CFloats *pFloats = g_pUnk80195B4C->m_pUnk8;
     TINT iState;
-    if (!(a_fDistSq > pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])) {
+    if (a_fDistSq <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4]) {
         iState = 0x19;
-    } else if (!(a_fDistSq > pFloats->m_afUnk0[6] * pFloats->m_afUnk0[6])) {
-        if (!(a_fDistSq > pFloats->m_afUnk0[10] * pFloats->m_afUnk0[10])) {
+    } else if (a_fDistSq <= pFloats->m_afUnk0[6] * pFloats->m_afUnk0[6]) {
+        if (a_fDistSq <= pFloats->m_afUnk0[10] * pFloats->m_afUnk0[10]) {
             iState = 0x17;
         } else if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5) {
             iState = 0x18;

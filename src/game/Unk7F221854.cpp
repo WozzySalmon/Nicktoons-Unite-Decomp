@@ -135,20 +135,20 @@ void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
         return;
     }
     TFLOAT fWrapped = a_fAngle;
-    if (!(a_fAngle >= 0.0f)) {
+    if (a_fAngle < 0.0f) {
         TUINT uiTurns = (TUINT)(-a_fAngle * g_fOneOverTwoPi + 1.0f);
         fWrapped = g_fTwoPi * (TFLOAT)uiTurns + a_fAngle;
-    } else if (!(a_fAngle < g_fTwoPi)) {
+    } else if (a_fAngle >= g_fTwoPi) {
         TUINT uiTurns = (TUINT)(a_fAngle * g_fOneOverTwoPi);
         fWrapped = a_fAngle - g_fTwoPi * (TFLOAT)uiTurns;
     }
-    if (fWrapped >= g_fTwoPi || !(fWrapped >= 0.0f))
+    if (fWrapped >= g_fTwoPi || fWrapped < 0.0f)
         fWrapped = 0.0f;
     TUINT uiQuarter = (TUINT)((fWrapped + fWrapped) * g_fOneOverPi);
     *a_puiQuarter = uiQuarter;
     TFLOAT fFraction = ((fWrapped - (TFLOAT)uiQuarter * g_fHalfPi) + (fWrapped - (TFLOAT)uiQuarter * g_fHalfPi)) * g_fOneOverPi;
     *a_pfFraction = fFraction;
-    if (!(fFraction < 1.0f))
+    if (fFraction >= 1.0f)
         *a_pfFraction = 0.9999f;
 }
 

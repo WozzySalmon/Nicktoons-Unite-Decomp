@@ -137,7 +137,7 @@ void AGhostBehaviour::Unk7F0D9A58()
     TFLOAT fDistance = Unk7F0C3568();
     ANTCharEntity &rOwner = *GetOwner();
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (IsUnk1CSet(4) && (Unk7F1B9338() == TNULL || !(fDistance <= 25.0f)) && Unk7F1B9C0C() != TNULL) {
+    if (IsUnk1CSet(4) && (Unk7F1B9338() == TNULL || fDistance > 25.0f) && Unk7F1B9C0C() != TNULL) {
         iSchedule = 0xF;
     } else {
         if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
@@ -271,7 +271,7 @@ TBOOL AGhostBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, 
         if (m_pUnk124 != TNULL) {
             TVector4 v = *((ANTWorldEntity *)m_pUnk124)->Unk7F084640();
             fOffset = v.z;
-            if (!(v.z >= v.x))
+            if (v.z < v.x)
                 fOffset = v.x;
         }
         TFLOAT f = fBase + fOffset;
@@ -338,7 +338,7 @@ TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
     // becomes 0xD, or 5 in 60% of cases.
     TINT i;
     TUnk80195B28Inner *pRanges = TUnk80195B28::ms_pSingleton->m_pUnk8;
-    if (!(a_fDistance > pRanges->m_fUnk10 * pRanges->m_fUnk10)) {
+    if (a_fDistance <= pRanges->m_fUnk10 * pRanges->m_fUnk10) {
         if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
             i = 0xD;
         else
@@ -434,7 +434,7 @@ TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
     AZombieBase *pZombie = (AZombieBase *)a_pEntity;
     if (pZombie->IsA(&AZombieBase::ms_oClass)) {
         TBOOL bResult = TFALSE;
-        if (!(pZombie->m_fUnk2EC > 0.0f)) {
+        if (pZombie->m_fUnk2EC <= 0.0f) {
             TBOOL bBusy = TFALSE;
             if (pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL)
                 bBusy = TTRUE;

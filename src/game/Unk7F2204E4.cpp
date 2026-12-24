@@ -73,7 +73,7 @@ void TUnk7F2204E4::Unk7F2208CC()
 
 TVector4 TUnk7F2204E4::Unk7F2209B8(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
 {
-    if (!(a_fTime <= m_fUnk140))
+    if (a_fTime > m_fUnk140)
         a_fTime = m_fUnk140;
     TFLOAT fT = a_fTime / m_fUnk140;
     TFLOAT fCurve = TMath::Lerp(m_fUnk144, m_fUnk148, fT);

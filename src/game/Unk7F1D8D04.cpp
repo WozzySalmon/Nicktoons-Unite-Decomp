@@ -78,7 +78,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                 TUnk7F063540Hits oHits;
                 TUnk7F068444 *pHit = TUnk801958E8::ms_pSingleton->Unk7F063540(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
-                if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && !(fDistance < 0.0f)) {
+                if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
                     if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {

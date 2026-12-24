@@ -83,7 +83,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         break;
     case 1: {
         TFLOAT fScale = 0.5f;
-        if (!(m_fUnk88 >= 0.5f))
+        if (m_fUnk88 < 0.5f)
             fScale += m_fUnk88 * 2.0f * 0.5f;
         else
             fScale = 1.0f;
@@ -155,12 +155,12 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         break;
     }
     case 2:
-        if (!(m_afUnk64[0] > 0.0f) && !(m_afUnk64[1] > 0.0f)) {
+        if (m_afUnk64[0] <= 0.0f && m_afUnk64[1] <= 0.0f) {
             Unk06();
             return;
         }
         Unk7F174750(a_fDeltaTime, 0);
-        if (!(m_fUnk88 < 0.25f))
+        if (m_fUnk88 >= 0.25f)
             Unk7F174750(a_fDeltaTime, 1);
         break;
     }
@@ -340,10 +340,10 @@ void AProjectileVlad::Unk7F174750(TFLOAT a_fDeltaTime, TINT a_iIndex)
     TFLOAT fValue = m_afUnk6C[a_iIndex];
     SetModelUnk20(m_aModel5C[a_iIndex], fValue);
     m_afUnk64[a_iIndex] -= a_fDeltaTime;
-    if (!(m_afUnk64[a_iIndex] >= 0.0f))
+    if (m_afUnk64[a_iIndex] < 0.0f)
         m_afUnk64[a_iIndex] = 0.0f;
     TFLOAT fScaled = m_afUnk64[a_iIndex] * 0.6666667f;
-    if (!(fScaled <= 0.66f))
+    if (fScaled > 0.66f)
         m_aModel5C[a_iIndex]->Unk7F05C5A0(1.0f);
     else
         m_aModel5C[a_iIndex]->Unk7F05C5A0(fScaled * 1.5151515f);

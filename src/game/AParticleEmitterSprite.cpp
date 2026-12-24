@@ -175,7 +175,7 @@ TINT AParticleEmitterSprite::Unk10(AParticle *a_pParticle, void *a_pUnused, TVec
         vCameraDir.w = 1.0f;
 
         TMatrix44 oMatrix;
-        if (!(TMath::Abs(TVector4::DotProduct3(vAxis, vCameraDir)) <= 0.99f)) {
+        if (TMath::Abs(TVector4::DotProduct3(vAxis, vCameraDir)) > 0.99f) {
             oMatrix = TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix;
         } else {
             oMatrix.Unk7F2933F8(vAxis, vCameraDir);

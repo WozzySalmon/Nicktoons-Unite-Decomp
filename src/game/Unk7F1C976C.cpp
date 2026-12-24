@@ -116,7 +116,7 @@ void TUnk7F1C976C::Unk02()
 
 TBOOL TUnk7F1C976C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if (a_iCommand == 1 && !(m_fUnk12C <= 1.0f)) {
+    if (a_iCommand == 1 && m_fUnk12C > 1.0f) {
         m_iUnk08 = 0;
         return TTRUE;
     }

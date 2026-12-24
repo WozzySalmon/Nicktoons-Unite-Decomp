@@ -144,7 +144,7 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vForward;
         vForward = Unk7F084050();
         vForward.NormaliseXZ();
-        if (!(vForward.GetAngleBetweenVector(vTarget) <= lbl_801984C8 * 0.2f)) {
+        if (vForward.GetAngleBetweenVector(vTarget) > lbl_801984C8 * 0.2f) {
             Unk7F0FBA10();
             ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->Unk7F1C1548(0x64);
         }
@@ -152,7 +152,7 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (Unk7F084624() == 0x60) {
         m_oComponents.m_pMotor->Unk17(vTarget);
-        if (!(vTarget.y <= 0.0f))
+        if (vTarget.y > 0.0f)
             Unk7F084810(0x62, -1.0f);
     } else if (Unk7F084624() == 0x62) {
         Unk7F0BFDC4();
@@ -163,7 +163,7 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
     vTarget.Set(0.0f, a_fDeltaTime * 10.0f, 0.0f, 1.0f);
     if (m_pUnk478 != TNULL) {
         m_fUnk470 += a_fDeltaTime;
-        if (!(m_fUnk470 <= 5.0f))
+        if (m_fUnk470 > 5.0f)
             Unk7F0FBA10();
     }
     Unk7F0FD650(a_fDeltaTime);
@@ -177,7 +177,7 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
     TUnk7F1ACC00 *pPlanner = &m_oUnk420;
     pPlanner->Unk7F1ACF14(a_fDeltaTime);
     pPlanner->Unk7F1ACF3C(vTarget, fLookAhead);
-    if (!(pPlanner->m_fUnk30 <= pPlanner->m_fUnk34)) {
+    if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
         Unk7F084810(0x63, -1.0f);
         pPlanner->m_iUnk3C = 0;
         return;
@@ -365,7 +365,7 @@ void AMiniFleabot::Unk7F07C86C(TFLOAT a_fDeltaTime)
     switch (Unk7F084624()) {
     case 2:
         m_fUnk474 -= a_fDeltaTime;
-        if (!(m_fUnk474 > 0.0f)) {
+        if (m_fUnk474 <= 0.0f) {
             if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0) {
                 m_pAnimD0->PlayAnimation(lbl_801970A0);
                 TFLOAT fMin = 2.0f;
@@ -557,7 +557,7 @@ void AMiniFleabot::Unk7F0FD15C()
         TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
         if (pCollision->Unk7F063950(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
-            if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
 
@@ -603,13 +603,13 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     m_fUnk484 += a_fDeltaTime;
     m_oUnk490.Unk7F1F6ED4(a_fDeltaTime);
     m_oModelRefs[1]->Unk7F05CFAC(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
-    if (!(m_fUnk484 <= 0.6f)) {
+    if (m_fUnk484 > 0.6f) {
         Unk7F0FDB98();
         return;
     }
 
     TFLOAT fAlpha = 0.0f;
-    if (!(m_fUnk484 >= 0.05f))
+    if (m_fUnk484 < 0.05f)
         fAlpha = m_fUnk484 * 20.0f;
     else
         fAlpha = 1.0f - (m_fUnk484 - 0.05f) * 1.8181818f;

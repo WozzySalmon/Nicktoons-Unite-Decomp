@@ -424,10 +424,10 @@ TUnk7F068444 *TUnk801958E8::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, v
         TFLOAT *pfY = &pBox->y;
         TFLOAT *pfZ = &pBox->z;
         TFLOAT *pfMax = pfY;
-        if (!(*pfY >= *pfZ))
+        if (*pfY < *pfZ)
             pfMax = pfZ;
         TFLOAT *pfRadius = &pBox->x;
-        if (!(*pfRadius >= *pfMax))
+        if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, &uiCount, *pfRadius,
@@ -479,10 +479,10 @@ void *TUnk801958E8::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFi
         TVector4 vBox = a_rvFilter;
         vBox.Add(vBox * fBest);
         TFLOAT *pfMax = &vBox.y;
-        if (!(vBox.y >= vBox.z))
+        if (vBox.y < vBox.z)
             pfMax = &vBox.z;
         TFLOAT *pfRadius = &vBox.x;
-        if (!(vBox.x >= *pfMax))
+        if (vBox.x < *pfMax)
             pfRadius = pfMax;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, &uiCount, *pfRadius,
                                                                               TNULL, 0, 0x1F4, 0);
@@ -648,7 +648,7 @@ TBOOL TUnk801958E8::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVec
         TUnk7F063950Hits oHits;
         TUnk7F068444 *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          10, -0xB1, 0x27);
-        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && !(*pfDistance < 0.0f)) {
+        if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && *pfDistance >= 0.0f) {
             ANTWorldEntity *pEntity = Unk7F069704(pHit);
             TBOOL bGround = pEntity->TestUnkB8(0x80);
             if (bGround) {
@@ -685,7 +685,7 @@ TUnk7F068444 *TUnk801958E8::Unk7F063D0C(const TVector4 &a_rStart, const TVector4
 {
     TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pCallback;
     TUnk7F068444 *pIgnored = (TUnk7F068444 *)a_pFilter;
-    if (!(a_rDistance > 0.0f))
+    if (a_rDistance <= 0.0f)
         return TNULL;
     TFLOAT fBest = a_rDistance;
     TUnk7F068444 *pResult = TNULL;
@@ -936,10 +936,10 @@ void TUnk801958E8::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
         TFLOAT *pfY = &pExtents->y;
         TFLOAT *pfZ = &pExtents->z;
         TFLOAT *pfMax = pfY;
-        if (!(*pfY >= *pfZ))
+        if (*pfY < *pfZ)
             pfMax = pfZ;
         TFLOAT *pfRadius = &pExtents->x;
-        if (!(*pfRadius >= *pfMax))
+        if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(pCentre, &uiCount, *pfRadius * 1.414f,

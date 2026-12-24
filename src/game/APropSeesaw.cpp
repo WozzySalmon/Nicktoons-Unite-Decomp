@@ -151,12 +151,12 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pNode = it;
         TFLOAT fWeight = g_fUnk80195BF0 * 9.8f;
         fTotal += pNode->m_fUnk8 * fWeight * a_fDeltaTime;
-        if (!(pNode->m_fUnkC <= 0.0f)) {
+        if (pNode->m_fUnkC > 0.0f) {
             TFLOAT fTime = pNode->m_fUnkC / a_fDeltaTime;
-            if (!(fTime <= g_fUnk80195BF4)) {
+            if (fTime > g_fUnk80195BF4) {
                 fTime -= g_fUnk80195BF4;
                 fTime = TMath::Min(g_fUnk80195BF8, fTime);
-                if (!(pNode->m_fUnk8 >= 0.0f))
+                if (pNode->m_fUnk8 < 0.0f)
                     fTime = -fTime;
                 fTotal += fTime;
             }
@@ -165,10 +165,10 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     m_fUnk170 = fTotal * a_fDeltaTime + m_fUnk170;
     m_fUnk174 -= m_fUnk170 * a_fDeltaTime;
-    if (!(m_fUnk174 >= 0.0f)) {
+    if (m_fUnk174 < 0.0f) {
         m_fUnk174 = 0.0f;
         m_fUnk170 = 0.0f;
-    } else if (!(m_fUnk174 <= 1.0f)) {
+    } else if (m_fUnk174 > 1.0f) {
         m_fUnk174 = 1.0f;
         m_fUnk170 = 0.0f;
     }
@@ -176,16 +176,16 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
     // Pushes the ones on the side going down.
     while (!m_oList1A0.List()->IsEmpty()) {
         pNode = (SNode *)m_oList1A0.List()->PopBack();
-        if ((!(pNode->m_fUnk8 >= 0.0f) && m_fUnk170 >= 0.0f) ||
-            (!(pNode->m_fUnk8 < 0.0f) && !(m_fUnk170 >= 0.0f))) {
+        if ((pNode->m_fUnk8 < 0.0f && m_fUnk170 >= 0.0f) ||
+            (pNode->m_fUnk8 >= 0.0f && m_fUnk170 < 0.0f)) {
             TFLOAT fScale = TMath::Min(g_fUnk80195C04, TMath::Abs(m_fUnk170 * pNode->m_fUnk8));
             TVector4 oVec;
             TUnk7F074AB4 *pMotor = pNode->m_pEntity->m_oComponents.m_pMotor;
             TVector4 oPos;
             pMotor->Unk17(oPos);
-            if (!(oPos.y <= -fScale * g_fUnk80195BFC)) {
+            if (oPos.y > -fScale * g_fUnk80195BFC) {
                 oPos.y = -fScale * g_fUnk80195BFC;
-                if (!(oPos.y >= g_fUnk80195C08))
+                if (oPos.y < g_fUnk80195C08)
                     oPos.y = g_fUnk80195C08;
                 pMotor->Unk18(oPos);
             }
@@ -348,7 +348,7 @@ void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)
 
 TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if (!(a_rcVec.y > 0.0f))
+    if (a_rcVec.y <= 0.0f)
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
     const TVector4 &rTranslation = pEntity->m_vTranslation;
@@ -362,8 +362,8 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     TFLOAT fValue = m_fUnk170 * oVec.x;
     TFLOAT fDiff = 0.0f;
     bool bNegative = false;
-    if (!(fValue < 0.0f)) {
-        if (!(fValue >= a_rcVec.y)) {
+    if (fValue >= 0.0f) {
+        if (fValue < a_rcVec.y) {
             fDiff = fValue - oOut.y;
         } else {
             return TVector4(0.0f, 0.0f, 0.0f, -1.0f);
@@ -374,9 +374,9 @@ TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     }
     TFLOAT fFactor = 0.0f;
     TFLOAT fUnk174 = m_fUnk174;
-    bool bPositive = (!(oVec.x < 0.0f) && fUnk174 > 0.0f) || (!(oVec.x >= 0.0f) && !(fUnk174 >= 1.0f));
+    bool bPositive = (oVec.x >= 0.0f && fUnk174 > 0.0f) || (oVec.x < 0.0f && fUnk174 < 1.0f);
     if (bPositive && !bNegative) {
-        if (!(fabs(m_fUnk170) > g_fUnk801984F0))
+        if (fabs(m_fUnk170) <= g_fUnk801984F0)
             fFactor = g_fUnk80195C0C;
         else
             fFactor = g_fUnk80195C10;

@@ -105,12 +105,12 @@ void ABarHudElement::Unk7F016258()
     TFLOAT f1 = (TFLOAT)m_oColour90.GetRed() * 0.00392156886f;
     TFLOAT f2 = (TFLOAT)m_oColour90.GetGreen() * 0.00392156886f;
     TFLOAT f3 = (TFLOAT)m_oColour90.GetBlue() * 0.00392156886f;
-    if (!(f > 0.0f)) {
+    if (f <= 0.0f) {
         f = 0.0f;
         TUnk80195668::ms_iValue = 1;
     }
     TFLOAT fLow = m_oColour8C.GetAlpha() * 0.00392156886f;
-    if (!(f < fLow)) {
+    if (f >= fLow) {
         f = fLow;
         TUnk80195668::ms_iValue = 0;
     }
@@ -131,12 +131,12 @@ void ABarHudElement::Unk7F0163E8()
     m_oColour90.Get(f, f1, f2, f3);
     TFLOAT fLow, fLow1, fLow2, fLow3;
     m_oColour8C.Get(fLow, fLow1, fLow2, fLow3);
-    if (!(m_fUnkA4 <= m_fUnkA0)) {
+    if (m_fUnkA4 > m_fUnkA0) {
         f = f - 0.02f;
         fLow = fLow - 0.02f;
         TMath::Clip(f, 0.0f, 1.0f);
         TMath::Clip(fLow, 0.0f, 1.0f);
-        if (!(fLow > 0.0f)) {
+        if (fLow <= 0.0f) {
             f = fLow = 0.0f;
             Unk7F016610(0);
         }

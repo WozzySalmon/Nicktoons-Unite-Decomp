@@ -114,7 +114,7 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
     switch (m_iUnk170) {
     case 1: {
         m_fUnk174 += a_fDeltaTime;
-        if (!(m_fUnk174 <= 2.0f)) {
+        if (m_fUnk174 > 2.0f) {
             for (TINT i = 0; i < 3; i++) {
                 if (m_aModels19C[i])
                     m_aModels19C[i]->Unk7F05C010(0);
@@ -140,7 +140,7 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fAlpha = Unk7F312518(m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f;
         fAlpha *= 0.5f;
         fAlpha = fAlpha * (m_fUnk184 - m_fUnk180) + m_fUnk180;
-        if (!(fAlpha <= fMaxAlpha))
+        if (fAlpha > fMaxAlpha)
             fAlpha = fMaxAlpha;
 
         m_pAnimD0->GetModelRef()->Unk7F05C808();

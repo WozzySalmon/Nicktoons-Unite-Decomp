@@ -83,7 +83,7 @@ void APropSwitchPressure::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk198 == 3)
         return;
     m_fUnk1A0 -= a_fDeltaTime;
-    if (!(m_fUnk1A0 > 0.0f)) {
+    if (m_fUnk1A0 <= 0.0f) {
         if (m_iUnk198 == 1) {
             Unk7F1577D8(lbl_80196E6C);
             m_iUnk198 = 2;

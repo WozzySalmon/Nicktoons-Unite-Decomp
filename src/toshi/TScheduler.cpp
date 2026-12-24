@@ -49,9 +49,9 @@ void TScheduler::Update()
     m_uiNumFrames += 1;
     m_DeltaTime = fDeltaTime;
 
-    if (!(fDeltaTime >= 0.0f))
+    if (fDeltaTime < 0.0f)
         m_DeltaTime = 0.0f;
-    else if (!(fDeltaTime <= m_MaxDeltaTime))
+    else if (fDeltaTime > m_MaxDeltaTime)
         m_DeltaTime = m_MaxDeltaTime;
 
     if (m_UseDebugDeltaTime)

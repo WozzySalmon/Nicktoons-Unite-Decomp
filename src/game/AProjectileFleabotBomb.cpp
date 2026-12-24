@@ -151,7 +151,7 @@ void AProjectileFleabotBomb::Unk03(TFLOAT a_fDeltaTime)
 
     if (m_iUnk50 != 0) {
         m_fUnk58 += a_fDeltaTime;
-        if (!(m_fUnk58 <= 1.0f))
+        if (m_fUnk58 > 1.0f)
             m_fUnk58 = 1.0f;
 
         TMatrix44 oMatrix;

@@ -18,9 +18,9 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection)
 {
     TFLOAT fAngle = TMath::AngleBetweenXZ(TVector4::VEC_POSZ, a_rvDirection) * 57.295776f;
-    if (!(fAngle >= 0.0f))
+    if (fAngle < 0.0f)
         fAngle += 360.0f;
-    if (!(fAngle <= 360.0f))
+    if (fAngle > 360.0f)
         fAngle -= 360.0f;
     return fAngle;
 }
@@ -53,7 +53,7 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
     TFLOAT fDistance = vDir.Magnitude();
     vDir.Divide(fDistance);
     TUnk7F068444 *pHit = TNULL;
-    if (!(a_fRadius > 0.0f)) {
+    if (a_fRadius <= 0.0f) {
         pHit = TUnk801958E8::ms_pSingleton->Unk7F063D0C(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
                                                         -0xB1, 0x27);
     } else {

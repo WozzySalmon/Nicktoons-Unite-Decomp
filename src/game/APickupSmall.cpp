@@ -36,7 +36,7 @@ void APickupSmall::Unk7F082B5C(TFLOAT a_fUnk)
     APickupSphere::Unk7F082B5C(a_fUnk);
 
     m_fUnk240 += a_fUnk;
-    if (!(m_fUnk240 < 2.0f)) {
+    if (m_fUnk240 >= 2.0f) {
         do {
             m_fUnk240 -= 2.0f;
         } while (m_fUnk240 >= 2.0f);
@@ -45,7 +45,7 @@ void APickupSmall::Unk7F082B5C(TFLOAT a_fUnk)
     m_aUnk180[0]->Unk7F05C5A0(Unk7F147968(0, m_fUnk240));
 
     TFLOAT fValue = m_fUnk240 + 0.5f;
-    if (!(fValue < 2.0f)) {
+    if (fValue >= 2.0f) {
         do {
             fValue -= 2.0f;
         } while (fValue >= 2.0f);

@@ -184,7 +184,7 @@ TVector4 AFleabotBoss::Unk7F0FF730()
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
             TFLOAT f = Unk7F0C3818(v, 8.0f);
-            if (!(f <= fBest)) {
+            if (f > fBest) {
                 fBest = f;
                 vBest = m_apWaypoints[i]->m_vTranslation;
             }
@@ -250,7 +250,7 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
         // A bomb is held: drop it after 2.2 seconds or once the target is
         // more than 45 degrees off the boss's facing.
         m_fUnk438 += a_fDeltaTime;
-        if (!(m_fUnk438 <= 2.2f))
+        if (m_fUnk438 > 2.2f)
             Unk7F101F50();
         TUnk7F074AC0 &rComponents = m_oComponents;
         if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
@@ -261,7 +261,7 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
             vTarget.NormaliseXZ();
             vForward = Unk7F084050();
             vForward.NormaliseXZ();
-            if (!(vForward.GetAngleBetweenVector(vTarget) <= g_fPi * 0.25f)) {
+            if (vForward.GetAngleBetweenVector(vTarget) > g_fPi * 0.25f) {
                 Unk7F101F50();
                 FindComponent<AFleabotBossSchedule>()->Unk7F1C1548(0x66);
             }
@@ -269,22 +269,22 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk410 == 4) {
-        if (!(m_fUnk448 <= 0.0f))
+        if (m_fUnk448 > 0.0f)
             m_fUnk448 -= a_fDeltaTime;
-        if (m_iUnk41C != 0 && !(m_fUnk434 <= 0.0f))
+        if (m_iUnk41C != 0 && m_fUnk434 > 0.0f)
             m_fUnk434 -= a_fDeltaTime;
-    } else if (!(m_fUnk434 <= 0.0f)) {
+    } else if (m_fUnk434 > 0.0f) {
         m_fUnk434 -= a_fDeltaTime;
     }
 
     if (Unk7F084624() == 0x61) {
         // Jumping up: once above the tuning height, come down.
-        if (!(m_vTranslation.y >= -g_pUnk80195B1C->m_pUnkC->m_fUnk54)) {
+        if (m_vTranslation.y < -g_pUnk80195B1C->m_pUnkC->m_fUnk54) {
             Unk7F084810(0x62, -1.0f);
             m_fUnk444 = g_pUnk80195B1C->m_pUnkC->m_fUnk50;
         }
     } else if (Unk7F084624() == 0x62) {
-        if (!(m_fUnk444 >= 0.0f)) {
+        if (m_fUnk444 < 0.0f) {
             TVector4 vPosition = m_vTranslation;
             vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
             Unk7F084118(vPosition);
@@ -307,9 +307,9 @@ void AFleabotBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (!(m_fUnk440 <= 0.0f))
+    if (m_fUnk440 > 0.0f)
         m_fUnk440 -= a_fDeltaTime;
-    if (!(m_fUnk444 <= 0.0f))
+    if (m_fUnk444 > 0.0f)
         m_fUnk444 -= a_fDeltaTime;
 
     if (m_iUnk428 >= g_pUnk80195B1C->m_pUnkC->m_iUnk78 &&
@@ -325,17 +325,17 @@ void AFleabotBoss::Unk7F10036C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C) {
         if (m_fUnk434 < 0.0f ||
-            !((TFLOAT)m_iUnk42C <= ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk6C)) {
+            (TFLOAT)m_iUnk42C > ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
             Unk7F100590(3);
         }
     } else if (m_iUnk410 == 4) {
         if (m_fUnk434 < 0.0f || ((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C) {
-            if (!((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68)) {
+            if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68) {
                 Unk7F100590(6);
             } else {
                 Unk7F100590(1);
             }
-        } else if (!(m_fUnk448 >= 0.0f) && m_iUnk41C != 0) {
+        } else if (m_fUnk448 < 0.0f && m_iUnk41C != 0) {
             ((ANTCharEntity *)this)->Unk7F07DA44(1);
             TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
             m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iUnk17C);
@@ -353,7 +353,7 @@ void AFleabotBoss::Unk7F100590(TINT a_iState)
     switch (a_iState) {
     case 2: {
         TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
-        if (!((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C * pTuning->m_fUnk68))
+        if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * pTuning->m_fUnk68)
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk60, pTuning->m_fUnk64);
         else
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk58, pTuning->m_fUnk5C);
@@ -375,57 +375,57 @@ void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
     // Shakes the camera in phases (m_iUnk414, 1 to 7) while m_fUnk440 is
     // positive. Each phase waits for the tuning's start time (0x8C), then
     // swings the angle over the tuning's duration (0x88) and moves on.
-    if (!(m_fUnk440 <= 0.0f)) {
+    if (m_fUnk440 > 0.0f) {
         TUnk7F0F5E48Object *pTuning = g_pUnk80195B1C->m_pUnkC;
         TFLOAT fTime = (m_fUnk44C - pTuning->m_fUnk8C) / pTuning->m_fUnk88;
         TFLOAT fAngle;
         switch (m_iUnk414) {
         case 1:
             fAngle = 0.0f;
-            if (!(m_fUnk44C < pTuning->m_fUnk84)) {
+            if (m_fUnk44C >= pTuning->m_fUnk84) {
                 m_fUnk44C = 0.0f;
                 m_iUnk414 = 2;
             }
             break;
         case 2:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = 0.0f;
             } else {
                 fAngle = fTime * pTuning->m_fUnk98;
-                if (!(fTime <= 1.0f)) {
+                if (fTime > 1.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 3;
                 }
             }
             break;
         case 3:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = pTuning->m_fUnk98;
             } else {
                 fAngle = fTime * -pTuning->m_fUnk98 + pTuning->m_fUnk98;
-                if (!(fTime <= 2.0f)) {
+                if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 4;
                 }
             }
             break;
         case 4:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = -pTuning->m_fUnk98;
             } else {
                 fAngle = fTime * (pTuning->m_fUnk9C + pTuning->m_fUnk98) * 0.5f - pTuning->m_fUnk98;
-                if (!(fTime <= 2.0f)) {
+                if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 5;
                 }
             }
             break;
         case 5:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = pTuning->m_fUnk9C;
             } else {
                 fAngle = fTime * -pTuning->m_fUnk9C + pTuning->m_fUnk9C;
-                if (!(fTime <= 2.0f)) {
+                if (fTime > 2.0f) {
                     m_iUnk414 = 6;
                     m_fUnk44C = 0.0f;
                     if (m_iUnk410 == 4) {
@@ -439,22 +439,22 @@ void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
             }
             break;
         case 6:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = -pTuning->m_fUnk9C;
             } else {
                 fAngle = fTime * (pTuning->m_fUnkA0 + pTuning->m_fUnk9C) * 0.5f - pTuning->m_fUnk9C;
-                if (!(fTime <= 2.0f)) {
+                if (fTime > 2.0f) {
                     m_fUnk44C = 0.0f;
                     m_iUnk414 = 7;
                 }
             }
             break;
         case 7:
-            if (!(m_fUnk44C >= pTuning->m_fUnk8C)) {
+            if (m_fUnk44C < pTuning->m_fUnk8C) {
                 fAngle = pTuning->m_fUnkA0;
             } else {
                 fAngle = fTime * -pTuning->m_fUnkA0 + pTuning->m_fUnkA0;
-                if (!(fTime <= 1.0f)) {
+                if (fTime > 1.0f) {
                     m_iUnk414 = 0;
                     m_fUnk44C = 0.0f;
                     for (TINT i = 0; i <= 3; i++) {
@@ -534,7 +534,7 @@ void AFleabotBoss::Unk7F100E68()
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
             TFLOAT f = Unk7F0C3818(v, 8.0f);
-            if (!(f <= fBest)) {
+            if (f > fBest) {
                 fBest = f;
                 iBest = i;
             }
@@ -590,7 +590,7 @@ void AFleabotBoss::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk
         oTransform.GetTranslation(vGun);
         vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
         TFLOAT fSpeed;
-        if (!(vVelocity.Magnitude() <= g_pUnk80195B1C->m_pUnk8->m_afUnk10[0]))
+        if (vVelocity.Magnitude() > g_pUnk80195B1C->m_pUnk8->m_afUnk10[0])
             fSpeed = vVelocity.Magnitude();
         else
             fSpeed = g_pUnk80195B1C->m_pUnk8->m_afUnk10[0];
@@ -653,9 +653,9 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
         TFLOAT fAngle = vForward.GetAngleBetweenVector(vToTarget);
         vToTarget.NormaliseXZ();
         vCross.CrossProduct(vToTarget, vForward);
-        if (!(vCross.y < 0.0f) && !m_pAnimD0->Unk7F020E64(lbl_80197290))
+        if (vCross.y >= 0.0f && !m_pAnimD0->Unk7F020E64(lbl_80197290))
             m_pAnimD0->PlayAnimation(lbl_80197290);
-        else if (!(vCross.y >= 0.0f) && !m_pAnimD0->Unk7F020E64(lbl_8019728C))
+        else if (vCross.y < 0.0f && !m_pAnimD0->Unk7F020E64(lbl_8019728C))
             m_pAnimD0->PlayAnimation(lbl_8019728C);
         break;
     }
@@ -706,7 +706,7 @@ void AFleabotBoss::Unk7F07C2F0(TINT a_iUnk)
         } else if (m_iUnk410 == 3) {
             Unk7F100590(4);
         } else if (m_iUnk410 == 5) {
-            if (!((TFLOAT)m_iUnk180 >= (TFLOAT)m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68))
+            if ((TFLOAT)m_iUnk180 < (TFLOAT)m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68)
                 Unk7F100590(6);
             else
                 Unk7F100590(2);
@@ -762,7 +762,7 @@ void AFleabotBoss::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() == 2) {
         m_fUnk43C -= a_fDeltaTime;
-        if (!(m_fUnk43C > 0.0f) && m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0) {
+        if (m_fUnk43C <= 0.0f && m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0) {
             m_pAnimD0->PlayAnimation(lbl_801970A0);
             m_fUnk43C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(2.0f, 6.0f);
         } else if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0 && m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0) {
@@ -796,7 +796,7 @@ void AFleabotBoss::Unk7F101F50()
 }
 void AFleabotBoss::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (!(m_fUnk440 >= 0.0f)) {
+    if (m_fUnk440 < 0.0f) {
         m_iUnk414 = 1;
         m_fUnk440 = 6.0f;
         m_fUnk44C = 0.0f;

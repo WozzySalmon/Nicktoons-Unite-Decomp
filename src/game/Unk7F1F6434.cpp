@@ -74,18 +74,18 @@ void TUnk7F1F6434::Update(TFLOAT a_fDeltaTime)
     if (m_fTime < 0.0f)
         return;
     m_fTime += a_fDeltaTime;
-    if (!(m_fTime < 1.33f)) {
+    if (m_fTime >= 1.33f) {
         Stop();
         return;
     }
     TFLOAT fAlpha;
-    if (!(m_fTime >= 1.0f))
+    if (m_fTime < 1.0f)
         fAlpha = 1.0f;
     else
         fAlpha = 1.0f - (m_fTime - 1.0f) * 3.0303025f;
     m_pParticle->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, fAlpha);
     TFLOAT fScale;
-    if (!(m_fTime >= 0.25f))
+    if (m_fTime < 0.25f)
         fScale = m_fTime * 3.5f + 0.125f;
     else
         fScale = (1.0f - (m_fTime - 0.25f) * 0.9259259f) * 0.75f + 0.25f;

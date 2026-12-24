@@ -42,13 +42,13 @@ void TUnk7F1E50DC::Unk7F1E51C4(TFLOAT a_fDelta)
         m_fUnk24 = (fSpeedChange * 0.5f + m_fSpeed) * a_fDelta + m_fUnk24;
         m_fSpeed = m_fSpeed + fSpeedChange;
         if (pKey->m_bRising) {
-            if (!(pKey->m_fTarget > m_fUnk24 + 0.01f)) {
+            if (pKey->m_fTarget <= m_fUnk24 + 0.01f) {
                 if (pKey->m_bRising != GetKey(iCurrent + 1)->m_bRising)
                     m_fSpeed = 0.0f;
                 m_iCurrent++;
             }
         } else {
-            if (!(pKey->m_fTarget < m_fUnk24 - 0.01f))
+            if (pKey->m_fTarget >= m_fUnk24 - 0.01f)
                 m_iCurrent++;
         }
     }

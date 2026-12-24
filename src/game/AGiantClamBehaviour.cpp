@@ -105,8 +105,8 @@ void AGiantClamBehaviour::Unk7F1B7760()
         if (((ANTCharEntity *)Unk7F1B9338())->IsA(&APlayerEntity::ms_oClass)
             && ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0) {
             iSchedule = 0x3F;
-        } else if (!(fHeight < -0.5f) && !(fHeight > 1.0f)
-                   && !(fDistance > TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04)) {
+        } else if (fHeight >= -0.5f && fHeight <= 1.0f
+                   && fDistance <= TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04) {
             iSchedule = 0x3C;
             Unk7F1B7F84(&sDelta);
             sDelta -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
@@ -149,8 +149,8 @@ T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()
         vFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
-        if (!(fDistance >= fBest) &&
-            !(fAngle >= (180.0f - TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f)) {
+        if (fDistance < fBest &&
+            fAngle < (180.0f - TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f) {
             pBest = &*it;
             fBest = fDistance;
         }

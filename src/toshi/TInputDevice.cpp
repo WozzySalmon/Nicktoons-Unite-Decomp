@@ -76,7 +76,7 @@ TINT TInputDevice::ProcessRepeats(EventEmitter &a_rEmitter, TFLOAT a_fDeltaTime)
                 m_Repeats.Pop();
         } else {
             rRepeat.fLeftTime -= a_fDeltaTime;
-            if (!(rRepeat.fLeftTime > 0.0f)) {
+            if (rRepeat.fLeftTime <= 0.0f) {
                 rRepeat.fLeftTime = rRepeat.fRepeatTime;
                 ThrowRepeatEvent(a_rEmitter, &rRepeat, a_fDeltaTime);
                 iNumProcessed += 1;

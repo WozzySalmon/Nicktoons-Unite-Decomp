@@ -128,7 +128,7 @@ void TUnk7F01DBCC::Unk7F01E054(TFLOAT a_fDeltaTime)
         Unk7F209E5C(&m_pElement28->m_oText, fValue);
     if (m_iUnk34 == 1)
         Unk7F01EC5C(fValue);
-    if (!(fValue > 0.0f)) {
+    if (fValue <= 0.0f) {
         m_iUnk18 = 0;
         Unk7F01E7E4(0);
         Unk7F01E840(0);
@@ -170,7 +170,7 @@ void TUnk7F01DBCC::Unk7F01E2D4(const TWCHAR *a_wszText)
 
 void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk1C < 0.0f || !((m_fUnk1C -= a_fDeltaTime) >= 0.0f)) {
+    if (m_fUnk1C < 0.0f || (m_fUnk1C -= a_fDeltaTime) < 0.0f) {
         if (m_iUnk18 == 1)
             Unk7F01E054(a_fDeltaTime);
     }

@@ -139,7 +139,7 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
     switch (m_iUnk194) {
     case 0:
         m_fUnk190 += a_fDeltaTime;
-        if (!(m_fUnk190 < 0.25f)) {
+        if (m_fUnk190 >= 0.25f) {
             m_iUnk194 = 4;
             m_fUnk190 = 0.0f;
             return;
@@ -148,13 +148,13 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     case 4:
         m_fUnk190 += a_fDeltaTime;
-        if (!(m_fUnk190 < 0.1f))
+        if (m_fUnk190 >= 0.1f)
             m_iUnk194 = 2;
         Unk7F1336C4(1.3f - m_fUnk190 * 2.9999995f);
         return;
     case 1:
         m_fUnk190 += a_fDeltaTime;
-        if (!(m_fUnk190 < 0.25f)) {
+        if (m_fUnk190 >= 0.25f) {
             m_iUnk194 = 3;
             Unk7F08461C(0);
             return;
@@ -163,7 +163,7 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     case 5:
         m_fUnk190 += a_fDeltaTime;
-        if (!(m_fUnk190 < 0.1f)) {
+        if (m_fUnk190 >= 0.1f) {
             m_iUnk194 = 1;
             m_fUnk190 = 0.0f;
             return;

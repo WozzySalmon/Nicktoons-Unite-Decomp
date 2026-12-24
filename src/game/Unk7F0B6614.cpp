@@ -156,14 +156,14 @@ void AGndMotorComponent::Unk7F0B6918()
         for (TINT i = 0; i < 3; i++) {
             TFLOAT fGap = TMath::Abs(vMine.AsArray()[i] + vBox.AsArray()[i] -
                                      (vTheirs.AsArray()[i] - pTheirBox->AsArray()[i]));
-            if (!(fGap <= 0.0f) && !(fGap >= fBest)) {
+            if (fGap > 0.0f && fGap < fBest) {
                 fBest = fGap;
                 iAxis = i;
                 iSign = -1;
             }
             fGap = TMath::Abs(vMine.AsArray()[i] - vBox.AsArray()[i] -
                               (vTheirs.AsArray()[i] + pTheirBox->AsArray()[i]));
-            if (!(fGap <= 0.0f) && !(fGap >= fBest)) {
+            if (fGap > 0.0f && fGap < fBest) {
                 fBest = fGap;
                 iAxis = i;
                 iSign = 1;
@@ -249,7 +249,7 @@ void AGndMotorComponent::Unk7F0B6F5C()
             }
             m_vUnk90 = oHit.m_vNormal;
             TFLOAT fUp = -oHit.m_vNormal.y;
-            if (!(fUp >= 1.0f))
+            if (fUp < 1.0f)
                 m_fUnk88 = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
             else
                 m_fUnk88 = 0.0f;
@@ -271,7 +271,7 @@ void AGndMotorComponent::Unk7F0B717C(const TVector4 &a_rcPosition)
     TVector4 vOld = pOwner->m_vTranslation;
     pOwner->Unk7F084118(a_rcPosition);
     TVector4 vMove = a_rcPosition - vOld;
-    if (!(vMove.MagnitudeSqXZ() <= 0.0f)) {
+    if (vMove.MagnitudeSqXZ() > 0.0f) {
         m_vUnk50 = vMove;
         m_vUnk50.NormaliseXZ();
     }
@@ -281,7 +281,7 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
 {
     TVector4 vDir = m_vUnk40;
     if (m_bUnk140 == TTRUE) {
-        if (!(vDir.NormaliseXZ() <= 0.0f)) {
+        if (vDir.NormaliseXZ() > 0.0f) {
             m_vUnk150 *= 5.0f;
             m_vUnk150.Add(vDir);
             m_vUnk150 /= 6.0f;
@@ -296,23 +296,23 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
     TBOOL bStop = TFALSE;
     TFLOAT fPushSq = m_vUnk40.MagnitudeSqXZ();
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
-    if (!(m_vVelocity.y < 0.0f) && !(m_fUnk84 < 0.0f)) {
+    if (m_vVelocity.y >= 0.0f && m_fUnk84 >= 0.0f) {
         if (m_iUnk80 == 1) {
-            if (!(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C))
+            if (m_fUnk84 <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iUnk10) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (!(fPushSq > g_fUnk80195AA4 * g_fUnk80195AA4)) {
+            } else if (fPushSq <= g_fUnk80195AA4 * g_fUnk80195AA4) {
                 bStop = TTRUE;
             }
-        } else if (m_iUnk80 == 2 && !(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)) {
+        } else if (m_iUnk80 == 2 && m_fUnk84 <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C) {
             TVector4 vPlatform = m_pUnk8C->Unk7F084834(TVector4::VEC_POSY, this);
-            if (!(vPlatform.w >= -0.95f)) {
+            if (vPlatform.w < -0.95f) {
                 m_vVelocity.y += vPlatform.y;
                 vPlatform.y = 0.0f;
-                if (!(m_vVelocity.y >= 0.001f) && !(m_vVelocity.y <= -0.001f))
+                if (m_vVelocity.y < 0.001f && m_vVelocity.y > -0.001f)
                     m_vVelocity.y = 0.0f;
             } else {
                 m_vVelocity.y = 0.0f;
@@ -322,14 +322,14 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
             if (pNavigator->m_iUnk10) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (!(fPushSq > g_fUnk80195AA8 * g_fUnk80195AA8)) {
+            } else if (fPushSq <= g_fUnk80195AA8 * g_fUnk80195AA8) {
                 bStop = TTRUE;
             }
             vCarry.w = 1.0f;
         }
     }
     if (m_bUnk140 == TTRUE) {
-        if (GetOwner()->Unk7F080388() && !(m_fUnk148 <= g_fUnk80195AAC) && Unk15() && bStop &&
+        if (GetOwner()->Unk7F080388() && m_fUnk148 > g_fUnk80195AAC && Unk15() && bStop &&
             GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
             if (Unk7F074A60(GetOwner()->Unk7F084624()) || GetOwner()->Unk7F084624() == 2)
                 GetOwner()->Unk7F084810(15, -1.0f);
@@ -340,19 +340,19 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
             vFacing.z = 0.0f;
         TFLOAT fTurn = vFacing.x * vDir.x + vFacing.z * vDir.z;
         TFLOAT fAlong = Unk24().x * vFacing.x + Unk24().z * vFacing.z;
-        if ((GetOwner()->Unk7F084624() == 1 || GetOwner()->Unk7F084624() == 15) && !(fTurn >= -0.8f) && Unk15() &&
-            !(fAlong <= 0.5f) && GetOwner()->Unk7F080388() && GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
+        if ((GetOwner()->Unk7F084624() == 1 || GetOwner()->Unk7F084624() == 15) && fTurn < -0.8f && Unk15() &&
+            fAlong > 0.5f && GetOwner()->Unk7F080388() && GetOwner()->IsA(&APlayerEntity::ms_oClass)) {
             GetOwner()->Unk7F084810(16, -1.0f);
             if (m_vVelocity.MagnitudeSqXZ() == 0.0f)
                 m_vVelocity = vFacing * Unk12() * 5.0f;
             m_fUnk148 = 0.0f;
         }
     }
-    if (m_bUnk134 && !(fPushSq <= g_fEpsilon)) {
+    if (m_bUnk134 && fPushSq > g_fEpsilon) {
         m_vVelocity.x += m_vUnk40.x * a_fDeltaTime * Unk22();
         m_vVelocity.z += m_vUnk40.z * a_fDeltaTime * Unk22();
         m_vVelocity.ClampLengthXZ(m_fUnk60);
-        if (m_bUnk130 && !(m_vVelocity.MagnitudeXZ() <= 0.0f)) {
+        if (m_bUnk130 && m_vVelocity.MagnitudeXZ() > 0.0f) {
             m_vUnk20 = m_vVelocity;
             m_vUnk20.NormaliseXZ();
         }
@@ -363,7 +363,7 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
             vFacing.z = 0.0f;
         Unk7F0B90F8(a_fDeltaTime, vFacing * -1.0f);
     }
-    if (!Unk15() && !(fPushSq >= g_fEpsilon)) {
+    if (!Unk15() && fPushSq < g_fEpsilon) {
         TVector4 vBrake = m_vVelocity;
         if (vBrake.NormaliseXZ() == 0.0f)
             vBrake.z = 0.0f;
@@ -387,7 +387,7 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
     static AGndMotorEntityFilter s_oFilter;
     TUnk7F068444 *pHit = TUnk801958E8::GetSingleton()->Unk7F062DA0(
         GetOwner()->Unk7F0847A8(), (void *)GetOwner()->Unk7F084640(), GetOwner()->m_pUnk20, &s_oFilter, 2, -0xB1, 0x27);
-    if (pHit == TNULL && !(vMove.MagnitudeSqXZ() <= 0.0f)) {
+    if (pHit == TNULL && vMove.MagnitudeSqXZ() > 0.0f) {
         TVector4 vDirection = vMove;
         TVector4 vNormal;
         fDistance = (vDirection.NormaliseMag() + g_fUnk80195AB0) * a_fDeltaTime;
@@ -400,10 +400,10 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
         TVector4 vAway = GetOwner()->Unk7F0847A8() - pHit->m_vUnk10;
         vAway.NormaliseXZ();
         TVector4 vPush = Unk7F069704(pHit)->Unk7F084834(vAway, this);
-        if (!(vPush.MagnitudeSq() <= 0.0f) &&
-            (fDistance < 0.0f || !(fDistance - vPush.Magnitude() * a_fDeltaTime >= vMove.Magnitude() * a_fDeltaTime)) &&
-            !(TVector4::DotProduct3(vMove, vPush) > 0.0f)) {
-            if (!(vMove.MagnitudeSq() <= 0.0f)) {
+        if (vPush.MagnitudeSq() > 0.0f &&
+            (fDistance < 0.0f || fDistance - vPush.Magnitude() * a_fDeltaTime < vMove.Magnitude() * a_fDeltaTime) &&
+            TVector4::DotProduct3(vMove, vPush) <= 0.0f) {
+            if (vMove.MagnitudeSq() > 0.0f) {
                 TVector4 vOld = vMove;
                 TVector4 vSlide = vPush;
                 vSlide.Normalise();
@@ -421,7 +421,7 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
     ANTCharEntity *pOwner = GetOwner();
     TVector4 vDone = pOwner->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, &oHits);
     m_iUnk16C = 0;
-    if (!(vDone.MagnitudeSq() <= 0.0f)) {
+    if (vDone.MagnitudeSq() > 0.0f) {
         // The hits are read through a pointer to the first one: the
         // original adds the index offset to it (offset first), where
         // oHits[i] adds it to a copy of the array's address.
@@ -439,13 +439,13 @@ void AGndMotorComponent::Unk7F0B7290(TFLOAT a_fDeltaTime)
                     pEntity->Unk7F084650((TObject *)GetOwner(), iUnk, &vPosition);
             }
             TFLOAT fUp = -pHits[i].m_vNormal.y;
-            if (!(m_vVelocity.y >= 0.0f) && !(fUp >= 0.0f))
+            if (m_vVelocity.y < 0.0f && fUp < 0.0f)
                 m_vVelocity.y = 0.0f;
             TUnk7F068444 *pRecordHit = pHits[i].m_pHit;
             if ((pRecordHit->m_iUnk3C == 0 ||
                  ((TUINT)(pRecordHit->m_iUnk3C - 1) <= 1 && pRecordHit->TestUnk38(-1) &&
                   !Unk7F069704(pRecordHit)->IsA(&ANTCharEntity::ms_oClass))) &&
-                !(fUp >= g_fUnk801981D0)) {
+                fUp < g_fUnk801981D0) {
                 m_iUnk16C = 1;
                 m_vUnk170 = pHits[i].m_vNormal;
             }
@@ -461,7 +461,7 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
 {
     TVector4 vDir = m_vUnk40;
     if (m_bUnk140 == TTRUE) {
-        if (!(vDir.NormaliseXZ() <= 0.0f)) {
+        if (vDir.NormaliseXZ() > 0.0f) {
             m_vUnk150 *= 5.0f;
             m_vUnk150.Add(vDir);
             m_vUnk150 /= 6.0f;
@@ -476,19 +476,19 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
     TBOOL bStop = TFALSE;
     TFLOAT fPushSq = m_vUnk40.MagnitudeSqXZ();
     TVector4 vCarry(0.0f, 0.0f, 0.0f, 1.0f);
-    if (!(m_vVelocity.y < 0.0f) && !(m_fUnk84 < 0.0f)) {
+    if (m_vVelocity.y >= 0.0f && m_fUnk84 >= 0.0f) {
         if (m_iUnk80 == 1) {
-            if (!(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C))
+            if (m_fUnk84 <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)
                 m_vVelocity.y = 0.0f;
             AAINavigator *pNavigator = GetOwner()->m_oComponents.GetNavigator();
             if (pNavigator->m_iUnk10 && (TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                 bStop = TTRUE;
-        } else if (m_iUnk80 == 2 && !(m_fUnk84 > m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C)) {
+        } else if (m_iUnk80 == 2 && m_fUnk84 <= m_fUnk88 * g_fUnk801981D0 + g_fUnk80195A9C) {
             {
                 TVector4 vPlatform = m_pUnk8C->Unk7F084834(m_vVelocity, this);
                 vCarry = vPlatform;
             }
-            if (!(vCarry.w >= -0.95f)) {
+            if (vCarry.w < -0.95f) {
                 m_vVelocity.y += vCarry.y;
                 vCarry.y = 0.0f;
                 vCarry.w = 1.0f;
@@ -499,17 +499,17 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
             if (pNavigator->m_iUnk10) {
                 if ((TUINT)(pNavigator->GetStateUnk18() - 1) > 1)
                     bStop = TTRUE;
-            } else if (!(fPushSq > g_fUnk80195AB4 * g_fUnk80195AB4)) {
+            } else if (fPushSq <= g_fUnk80195AB4 * g_fUnk80195AB4) {
                 bStop = TTRUE;
             }
             vCarry.w = 1.0f;
         }
     }
-    if (m_bUnk134 && !(fPushSq <= g_fEpsilon)) {
+    if (m_bUnk134 && fPushSq > g_fEpsilon) {
         m_vVelocity.x += m_vUnk40.x * a_fDeltaTime * Unk22();
         m_vVelocity.z += m_vUnk40.z * a_fDeltaTime * Unk22();
         m_vVelocity.ClampLengthXZ(m_fUnk60);
-        if (m_bUnk130 && !(m_vVelocity.MagnitudeXZ() <= 0.0f)) {
+        if (m_bUnk130 && m_vVelocity.MagnitudeXZ() > 0.0f) {
             m_vUnk20 = m_vVelocity;
             m_vUnk20.NormaliseXZ();
         }
@@ -528,7 +528,7 @@ void AGndMotorComponent::Unk7F0B856C(TFLOAT a_fDeltaTime)
         vMove.y += m_vVelocity.y;
     ANTCharEntity *pOwner = GetOwner();
     TVector4 vDone = pOwner->Unk7F0777E4(vMove * a_fDeltaTime, vPosition, &oHits);
-    if (!(vDone.MagnitudeSq() <= 0.0f)) {
+    if (vDone.MagnitudeSq() > 0.0f) {
         Unk7F0B717C(vPosition);
         m_vVelocity = vDone / a_fDeltaTime - (vCarry + m_vUnk120);
     } else {
@@ -542,7 +542,7 @@ void AGndMotorComponent::Unk7F0B8BC0(TFLOAT a_fDeltaTime)
     TVector4 vPosition;
     ANTCharEntity *pOwner = GetOwner();
     TVector4 vMove = pOwner->Unk7F0777E4(m_vVelocity * a_fDeltaTime, vPosition, &oHits);
-    if (!(vMove.MagnitudeSq() <= 0.0f)) {
+    if (vMove.MagnitudeSq() > 0.0f) {
         for (TINT i = 0; i < oHits.GetCount(); i++) {
             if ((TUINT)(oHits[i].m_pHit->m_iUnk3C - 1) <= 1) {
                 TObject &rObject = *oHits[i].m_pHit->m_pUnk34;
@@ -553,7 +553,7 @@ void AGndMotorComponent::Unk7F0B8BC0(TFLOAT a_fDeltaTime)
                     pEntity->Unk7F084650((TObject *)GetOwner(), iUnk, &vPosition);
             }
             TFLOAT fUp = -oHits[i].m_vNormal.y;
-            if (!(m_vVelocity.y >= 0.0f) && !(fUp >= 0.0f))
+            if (m_vVelocity.y < 0.0f && fUp < 0.0f)
                 m_vVelocity.y = 0.0f;
         }
         if (m_iUnk100 == 0) {
@@ -613,12 +613,12 @@ void AGndMotorComponent::Unk7F0B8FF8(TFLOAT a_fDeltaTime)
 
 void AGndMotorComponent::Unk7F0B90F8(TFLOAT a_fDeltaTime, const TVector4 &a_rcDirection)
 {
-    if (!(m_vVelocity.MagnitudeSqXZ() < g_fEpsilon)) {
+    if (m_vVelocity.MagnitudeSqXZ() >= g_fEpsilon) {
         TFLOAT fUnk = Unk21();
         m_vVelocity.Add(a_rcDirection * (fUnk * a_fDeltaTime / (m_vVelocity.MagnitudeXZ() / m_fUnk60)));
-        if (!(m_vVelocity.x * a_rcDirection.x <= 0.0f))
+        if (m_vVelocity.x * a_rcDirection.x > 0.0f)
             m_vVelocity.x = 0.0f;
-        if (!(m_vVelocity.z * a_rcDirection.z <= 0.0f))
+        if (m_vVelocity.z * a_rcDirection.z > 0.0f)
             m_vVelocity.z = 0.0f;
     }
 }
@@ -633,29 +633,29 @@ void AGndMotorComponent::Unk9(TFLOAT a_fDeltaTime)
     Unk7F0B8FF8(a_fDeltaTime);
     m_fUnk64 = TMath::Min(m_fUnk64, m_fUnk60);
 
-    if (!(m_fUnkB0 < 0.0f)) {
+    if (m_fUnkB0 >= 0.0f) {
         m_fUnkB0 -= a_fDeltaTime;
-        if (!(m_fUnkB0 >= 0.0f)) {
+        if (m_fUnkB0 < 0.0f) {
             m_fUnkB0 = 0.0f;
             m_vUnkA0 = TVector4::VEC_ZERO;
         }
     }
 
     ANTCharEntity *pOwner = GetOwner();
-    if (!(pOwner->m_vTranslation.y <= 200.0f) && !pOwner->Unk7F084608()) {
+    if (pOwner->m_vTranslation.y > 200.0f && !pOwner->Unk7F084608()) {
         TVector4 vPos = GetOwner()->m_vTranslation;
         vPos.y = -25.0f;
         m_vVelocity.y = 0.0f;
         GetOwner()->Unk7F084118(vPos);
     }
 
-    if (!(m_fUnk110 <= 0.0f)) {
+    if (m_fUnk110 > 0.0f) {
         m_fUnk110 -= a_fDeltaTime;
-        if (!(m_fUnk110 > 0.0f))
+        if (m_fUnk110 <= 0.0f)
             m_vUnk120 = TVector4::VEC_ZERO;
     }
 
-    if (!(m_vVelocity.MagnitudeSqXZ() <= 0.0f) && Unk15())
+    if (m_vVelocity.MagnitudeSqXZ() > 0.0f && Unk15())
         m_fUnk148 += a_fDeltaTime;
     else
         m_fUnk148 = 0.0f;
@@ -686,25 +686,25 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
     TVector4 vToGoal = a_rcGoal.GetGoal() - GetOwner()->m_vTranslation;
     vToGoal.w = 1.0f;
     TFLOAT fDistance = vToGoal.MagnitudeXZ();
-    if (!(fDistance <= g_fEpsilon)) {
+    if (fDistance > g_fEpsilon) {
         m_vVelocity.x = vToGoal.x / fDistance;
         m_vVelocity.z = vToGoal.z / fDistance;
         vToGoal.Normalise();
-        if (!(a_rcGoal.m_vFacing.MagnitudeSqXZ() <= g_fEpsilon)) {
+        if (a_rcGoal.m_vFacing.MagnitudeSqXZ() > g_fEpsilon) {
             m_vUnk20 = a_rcGoal.m_vFacing;
         } else {
             m_vUnk20 = m_vVelocity;
             m_vUnk20.NormaliseXZ();
         }
         TBOOL bSpeedUp = TTRUE;
-        if (GetOwner()->Unk7F07FABC() && !(GetOwner()->Unk7F07FAB0() <= 0.0f) && !(m_fUnk64 <= 0.0f)) {
-            if (!(m_fUnk64 / GetOwner()->Unk7F07FAB0() < fDistance / m_fUnk64)) {
+        if (GetOwner()->Unk7F07FABC() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
+            if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
                 m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
                 m_fUnk64 = TMath::Max(m_fUnk64, 0.25f);
                 bSpeedUp = TFALSE;
             }
         }
-        if (bSpeedUp && !(m_fUnk64 >= m_fUnk60)) {
+        if (bSpeedUp && m_fUnk64 < m_fUnk60) {
             TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
             TFLOAT fRoom = m_fUnk60 - m_fUnk64;
             m_fUnk64 += TMath::Min(fStep, fRoom);
@@ -714,7 +714,7 @@ TINT AGndMotorComponent::Unk7F0B957C(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
         m_vUnk50.y = 0.0f;
         m_vVelocity.x *= m_fUnk64;
         m_vVelocity.z *= m_fUnk64;
-        if (!(m_fUnk64 * a_fDeltaTime <= fDistance)) {
+        if (m_fUnk64 * a_fDeltaTime > fDistance) {
             TFLOAT fScale = fDistance / (m_fUnk64 * a_fDeltaTime);
             m_vVelocity.x *= fScale;
             m_vVelocity.z *= fScale;
@@ -772,7 +772,7 @@ TINT AGndMotorComponent::Unk7F0B9AEC(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
         pJump->m_fUnk38 = 0.8f;
         m_vUnk20 = vGoal - GetOwner()->m_vTranslation;
         m_vUnk20.NormaliseXZ();
-    } else if (!(pJump->m_fUnk30 <= pJump->m_fUnk34)) {
+    } else if (pJump->m_fUnk30 > pJump->m_fUnk34) {
         pJump->m_iUnk3C = 0;
         m_iUnk80 = 0;
         return 3;
@@ -844,7 +844,7 @@ void AGndMotorComponent::Unk7F0BB150(TINT a_iUnk)
     if (GetOwner()->Unk7F084624() == 2)
         Unk26();
     TVector4 vJump(0.0f, -8.0f, 0.0f, 1.0f);
-    if (!(Unk7F0BB168().MagnitudeSq() <= 0.0f))
+    if (Unk7F0BB168().MagnitudeSq() > 0.0f)
         vJump = Unk7F0BB168();
     Unk7F0BB154(vJump, 0.0f, -15.0f);
     GetOwner()->Unk7F084810(0x14, -1.0f);
@@ -889,14 +889,14 @@ TINT AGndMotorComponent::Unk7F0BB158()
 
 void AGndMotorComponent::Unk7F0BB154(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
-    if (!(a_fUnk1 <= 0.0f)) {
+    if (a_fUnk1 > 0.0f) {
         m_vUnk120 = a_rVec;
-        if (!(m_vVelocity.y + m_vUnk120.y >= a_fUnk2))
+        if (m_vVelocity.y + m_vUnk120.y < a_fUnk2)
             m_vUnk120.y = a_fUnk2 - m_vVelocity.y;
         m_fUnk110 = a_fUnk1;
     } else {
         m_vVelocity.Add(a_rVec);
-        if (!(m_vVelocity.y >= a_fUnk2))
+        if (m_vVelocity.y < a_fUnk2)
             m_vVelocity.y = a_fUnk2;
     }
 }
@@ -946,7 +946,7 @@ TINT AGndMotorComponent::Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
     pDir->Divide(fDistance);
     m_vVelocity = *pDir;
     const TVector4 &rcFacing = a_rcGoal.m_vFacing;
-    if (!(rcFacing.MagnitudeSqXZ() <= g_fEpsilon)) {
+    if (rcFacing.MagnitudeSqXZ() > g_fEpsilon) {
         m_vUnk20 = rcFacing;
         m_vUnk20.NormaliseXZ();
     } else {
@@ -954,20 +954,20 @@ TINT AGndMotorComponent::Unk7F0BA764(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDel
         m_vUnk20.NormaliseXZ();
     }
     TBOOL bSpeedUp = TTRUE;
-    if (GetOwner()->Unk7F07FABC() && !(GetOwner()->Unk7F07FAB0() <= 0.0f) && !(m_fUnk64 <= 0.0f)) {
-        if (!(m_fUnk64 / GetOwner()->Unk7F07FAB0() < fDistance / m_fUnk64)) {
+    if (GetOwner()->Unk7F07FABC() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
+        if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
             bSpeedUp = TFALSE;
             m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
         }
     }
-    if (bSpeedUp && !(m_fUnk64 >= m_fUnk60)) {
+    if (bSpeedUp && m_fUnk64 < m_fUnk60) {
         TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
         TFLOAT fRoom = m_fUnk60 - m_fUnk64;
         m_fUnk64 += TMath::Min(fStep, fRoom);
     }
     m_vUnk50 = m_vVelocity;
     m_vVelocity *= m_fUnk64;
-    if (!(m_fUnk64 * a_fDeltaTime <= fDistance))
+    if (m_fUnk64 * a_fDeltaTime > fDistance)
         m_vVelocity.Multiply(fDistance / (m_fUnk64 * a_fDeltaTime));
     return 3;
 }

@@ -126,7 +126,7 @@ void AGiantClam::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fHeight = s_fNeg11_5 - vPosition.y;
         if (pPlayer->Unk7F080388() && pPlayer->Unk7F0846AC()) {
             APlayerInputComponent *pInput = pPlayer->FindComponent<APlayerInputComponent>();
-            if (!(pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 <= 0.0f))
+            if (pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f)
                 pMotor->Unk7F0BB154(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
             else
                 pMotor->Unk7F0BB154(TVector4(-vPosition.x, fHeight, -vPosition.z, s_fOne2), 0.0f, s_fNeg15);
@@ -175,7 +175,7 @@ void AGiantClam::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
         static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->Unk7F1C1548(0x3E);
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
         const TVector4 &rPosition = m_vTranslation;
-        if (!(pEntity->m_vTranslation.y > rPosition.y)
+        if (pEntity->m_vTranslation.y <= rPosition.y
             && !(static_cast<TVector4 *>(a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY) <= 0.0f))
             m_vecPlayers.PushBack(pEntity);
     }

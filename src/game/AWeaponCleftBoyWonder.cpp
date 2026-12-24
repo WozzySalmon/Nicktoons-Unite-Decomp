@@ -177,13 +177,13 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
 {
     TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->Unk7F0847A8();
     for (TINT i = 0; i <= 3; i++) {
-        if (!(m_afTrailTimes[i] <= 0.0f)) {
+        if (m_afTrailTimes[i] > 0.0f) {
             TFLOAT fTime = m_afTrailTimes[i] - a_fDeltaTime;
             m_afTrailTimes[i] = fTime;
-            if (!(fTime > 0.0f)) {
+            if (fTime <= 0.0f) {
                 m_aTrails[i]->Unk7F05C010(0);
                 m_afTrailTimes[i] = 0.0f;
-            } else if (!(fTime > 0.4f)) {
+            } else if (fTime <= 0.4f) {
                 m_aTrails[i]->Unk7F05C5A0(fTime * 2.5f);
                 TVector4 vPos = vCentre;
                 switch (i) {
@@ -293,7 +293,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
         TUnk7F063540Hits oHits;
         TUnk7F068444 *pResult = TUnk801958E8::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
-        if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && !(fDistance < 0.0f)) {
+        if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && fDistance >= 0.0f) {
             ANTWorldEntity *pGround = Unk7F069704(pResult);
             TBOOL bGround = TTRUE;
             if (!(pGround->m_ucUnkB8 & 0x80))

@@ -112,7 +112,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_pUnk58 != TNULL) {
         if (m_pUnk58->Unk09() != TFALSE) {
             m_fUnk68 += a_fDeltaTime;
-            if (!(m_fUnk68 <= 30.0f)) {
+            if (m_fUnk68 > 30.0f) {
                 TUnk7F0115C4::ms_pSingleton->Shutdown();
                 TUnk7F0115C4 *pController = TUnk7F0115C4::ms_pSingleton;
                 AFrontEndSplashState *pSplash = new AFrontEndSplashState();

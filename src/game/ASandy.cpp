@@ -193,7 +193,7 @@ void ASandy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->Unk25(vDiff);
     }
 
-    if (!(m_fUnk304 <= 0.0f))
+    if (m_fUnk304 > 0.0f)
         m_fUnk304 -= a_fDeltaTime;
     AFriendEntity::Unk7F082B5C(a_fDeltaTime);
 }
@@ -208,7 +208,7 @@ void ASandy::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         return;
     }
     if (pAnim->GetPtr() == s_strFollowMe.m_oString.GetPtr()) {
-        if (!(m_fUnk304 >= 0.0f))
+        if (m_fUnk304 < 0.0f)
             m_fUnk304 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(1.0f, 2.0f);
         return;
     }
@@ -235,7 +235,7 @@ void ASandy::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() == 0x6C ||
         (Unk7F084624() == 2 && ASSeqController::ms_pSingleton->Unk7F23AC40() == 0)) {
-        if (!(m_fUnk304 >= 0.0f) && Unk7F0A946C() != 0 &&
+        if (m_fUnk304 < 0.0f && Unk7F0A946C() != 0 &&
             static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->Unk7F0B5594() == 0 &&
             m_iUnk308 == 0) {
             if (m_pAnimD0->Unk7F020E64(s_strFollowMe.m_oString) == 0) {

@@ -267,7 +267,7 @@ void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f
     TFLOAT fTitleWidth = 0.0f;
     if (m_oUnk3C.Length()) {
         fTitleWidth = TUnk801956C0::ms_pUnk801956CC->GetWidth(m_oUnk3C.GetString(0), 1.0f) + a_f4;
-        if (!(fTitleWidth <= fWidthA))
+        if (fTitleWidth > fWidthA)
             fWidthA = fTitleWidth + a_f4;
     }
     if (a_f3 != -1.0f)

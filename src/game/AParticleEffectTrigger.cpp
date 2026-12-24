@@ -68,7 +68,7 @@ void AParticleEffectTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_bTriggerOnce) {
         if (m_bStartOn && !m_bUnkEC) {
             m_fUnkD4 -= a_fDeltaTime;
-            if (!(m_fUnkD4 > 0.0f)) {
+            if (m_fUnkD4 <= 0.0f) {
                 m_bUnkEC = 1;
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
@@ -79,7 +79,7 @@ void AParticleEffectTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
     } else if (m_bStartOn) {
         if (m_fUnkD4 != -1.0f && (m_ucUnkB8 & 0x10)) {
             m_fUnkD4 -= a_fDeltaTime;
-            if (!(m_fUnkD4 > 0.0f)) {
+            if (m_fUnkD4 <= 0.0f) {
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
                 m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();

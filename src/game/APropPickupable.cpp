@@ -157,7 +157,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         switch (m_iUnk1F0) {
         case 1:
             m_fUnk1F4 -= a_fDeltaTime;
-            if (!(m_fUnk1F4 >= 0.0f)) {
+            if (m_fUnk1F4 < 0.0f) {
                 Unk7F08461C(0);
                 m_iUnk1F0 = 2;
                 m_fUnk1F4 = 3.0f;
@@ -165,7 +165,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             break;
         case 2:
             m_fUnk1F4 -= a_fDeltaTime;
-            if (!(m_fUnk1F4 >= 0.0f)) {
+            if (m_fUnk1F4 < 0.0f) {
                 Unk7F08461C(1);
                 m_iUnk1F0 = 0;
                 Unk7F083FF4(m_oMat1B0);
@@ -184,7 +184,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
 
     // Turning towards the target while it is pulled in.
-    if (m_iUnk20C == 1 && !(m_fUnk244 * m_fUnk240 > 1.0f)) {
+    if (m_iUnk20C == 1 && m_fUnk244 * m_fUnk240 <= 1.0f) {
         m_fUnk244 += a_fDeltaTime;
         TFLOAT fProgress = TMath::Min(1.0f, m_fUnk244 * m_fUnk240);
         TQuaternion oQuat;
@@ -197,7 +197,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     // y grows by the weight each second, up to 18.
     m_vUnk170.y += m_fUnk184 * a_fDeltaTime;
-    if (!(m_vUnk170.y <= 18.0f))
+    if (m_vUnk170.y > 18.0f)
         m_vUnk170.y = 18.0f;
 
     if (m_vUnk170.MagnitudeSq() <= 0.0f)
@@ -225,7 +225,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         if (m_iUnk20C == 1) {
             ANTWorldEntity *pTarget = m_pUnk210;
-            if (!(TVector4::DistanceSqXZ(GetTranslation(), pTarget->GetTranslation()) >= 0.01f)) {
+            if (TVector4::DistanceSqXZ(GetTranslation(), pTarget->GetTranslation()) < 0.01f) {
                 m_vUnk170.x = m_vUnk170.z = 0.0f;
                 pTarget->Unk7F08467C(this, 0);
                 m_pUnk210 = TNULL;
@@ -254,7 +254,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             rEntity.Unk7F0836B8(*this, &pHit->m_vUnk10, &oHitNormal, &oName);
         }
 
-        if (!(m_vUnk170.Magnitude() > m_fUnk184 * a_fDeltaTime)) {
+        if (m_vUnk170.Magnitude() <= m_fUnk184 * a_fDeltaTime) {
             m_vUnk170 = TVector4::VEC_ZERO;
             m_iUnk204 = 1;
         } else {
@@ -265,7 +265,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_vUnk170 -= oReflect;
             m_vUnk170.Multiply(m_fUnk1F8);
             TFLOAT fUp = TMath::Abs(oHitNormal.Unk7F299154(TVector4(TVector4::VEC_NEGY)));
-            if (!(fUp <= g_fEpsilon)) {
+            if (fUp > g_fEpsilon) {
                 m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fUp;
                 m_vUnk170.z -= m_vUnk170.z * m_fUnk200 * fUp;
             }
@@ -300,7 +300,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             oDir.NormaliseXZ();
             TVector4 oFacing = m_pUnk194->Unk7F084050();
             if (DotProductXZ(oDir, oFacing) > 0.0f ||
-                !(TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) >= 0.25f))
+                TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) < 0.25f)
                 bFound = TTRUE;
             if (bFound) {
                 TFLOAT fTime = Unk7F312088(2.0f * TMath::Abs(GetTranslation().y - pEntity->GetTranslation().y) / m_fUnk184);
@@ -308,7 +308,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                 m_vUnk170.y = 0.0f;
                 m_vUnk170.Divide(fTime);
                 TFLOAT fSpeed = m_vUnk170.Magnitude();
-                if (fSpeed > 5.0f || !(fSpeed >= 0.5f)) {
+                if (fSpeed > 5.0f || fSpeed < 0.5f) {
                     TMath::Clip(fSpeed, 0.5f, 5.0f);
                     fTime = TVector4::DistanceXZ(m_vTranslation, pEntity->m_vTranslation) / fSpeed;
                     m_vUnk170 = (pEntity->m_vTranslation - m_vTranslation) / fTime;
@@ -316,7 +316,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                 }
                 m_iUnk20C = 1;
                 m_pUnk210 = pEntity;
-                if (!(fTime <= 0.3f)) {
+                if (fTime > 0.3f) {
                     m_qUnk230.Unk7F293890(Unk7F083F24());
                     m_qUnk220.Unk7F293890(pEntity->Unk7F083F24());
                     m_fUnk244 = 0.0f;

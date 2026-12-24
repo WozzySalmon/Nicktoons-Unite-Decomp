@@ -67,10 +67,10 @@ void ACamera::RotateAroundRight(TFLOAT a_fRotation, TFLOAT a_fLimit)
     TQuaternion::RotateVector(vDir, oQuat, vDir);
     TFLOAT fDot = TVector4::DotProduct3(vDir, s_oCameraDirection);
     TFLOAT fLimit = 1.0f - a_fLimit;
-    if (!(fDot <= fLimit)) {
+    if (fDot > fLimit) {
         oQuat.SetRotation(vAxis.AsVector3(), -Unk7F311134(fLimit));
         TQuaternion::RotateVector(vDir, oQuat, s_oCameraDirection);
-    } else if (!(fDot >= a_fLimit + -1.0f)) {
+    } else if (fDot < a_fLimit + -1.0f) {
         TVector4 vDown = s_oCameraDirection;
         vDown.Negate3(vDown);
         oQuat.SetRotation(vAxis.AsVector3(), Unk7F311134(fLimit));
@@ -131,7 +131,7 @@ TBOOL ACamera::IsPointInsideFrustum(const TVector4 &a_rcPoint)
 {
     for (TINT i = 0; i < 6; i++) {
         const TPlane &rPlane = m_aViewPlanes[i];
-        if (!(rPlane.m_Normal.x * a_rcPoint.x + rPlane.m_Normal.y * a_rcPoint.y + rPlane.m_Normal.z * a_rcPoint.z - rPlane.m_fDistance <= 0.0f))
+        if (rPlane.m_Normal.x * a_rcPoint.x + rPlane.m_Normal.y * a_rcPoint.y + rPlane.m_Normal.z * a_rcPoint.z - rPlane.m_fDistance > 0.0f)
             return TFALSE;
     }
     return TTRUE;

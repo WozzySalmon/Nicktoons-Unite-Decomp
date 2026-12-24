@@ -14,14 +14,14 @@ extern "C" TFLOAT fn_7F3125F4(TFLOAT a_fValue);
 template <class T>
 static inline const T &CamMax(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA >= a_rB)) return a_rB;
+    if (a_rA < a_rB) return a_rB;
     return a_rA;
 }
 
 template <class T>
 static inline const T &CamMin(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA <= a_rB)) return a_rB;
+    if (a_rA > a_rB) return a_rB;
     return a_rA;
 }
 

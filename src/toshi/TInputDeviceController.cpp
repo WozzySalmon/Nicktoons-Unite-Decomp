@@ -101,30 +101,30 @@ void TInputDeviceController::UpdateVirtualButtons()
     afY[1] = GetAxisFloat(STICK_RIGHT, 1);
 
     for (TINT i = 0; i < 2; i++) {
-        if (m_OldState[i * 4 + 3] == TFALSE && !(afX[i] >= -0.75f))
+        if (m_OldState[i * 4 + 3] == TFALSE && afX[i] < -0.75f)
             m_CurrentState[i * 4 + 3] = TTRUE;
-        else if (m_OldState[i * 4 + 3] == TTRUE && !(afX[i] <= -0.5f))
+        else if (m_OldState[i * 4 + 3] == TTRUE && afX[i] > -0.5f)
             m_CurrentState[i * 4 + 3] = TFALSE;
         else
             m_CurrentState[i * 4 + 3] = m_OldState[i * 4 + 3];
 
-        if (m_OldState[i * 4 + 1] == TFALSE && !(afX[i] <= 0.75f))
+        if (m_OldState[i * 4 + 1] == TFALSE && afX[i] > 0.75f)
             m_CurrentState[i * 4 + 1] = TTRUE;
-        else if (m_OldState[i * 4 + 1] == TTRUE && !(afX[i] >= 0.5f))
+        else if (m_OldState[i * 4 + 1] == TTRUE && afX[i] < 0.5f)
             m_CurrentState[i * 4 + 1] = TFALSE;
         else
             m_CurrentState[i * 4 + 1] = m_OldState[i * 4 + 1];
 
-        if (m_OldState[i * 4 + 0] == TFALSE && !(afY[i] >= -0.75f))
+        if (m_OldState[i * 4 + 0] == TFALSE && afY[i] < -0.75f)
             m_CurrentState[i * 4 + 0] = TTRUE;
-        else if (m_OldState[i * 4 + 0] == TTRUE && !(afY[i] <= -0.5f))
+        else if (m_OldState[i * 4 + 0] == TTRUE && afY[i] > -0.5f)
             m_CurrentState[i * 4 + 0] = TFALSE;
         else
             m_CurrentState[i * 4 + 0] = m_OldState[i * 4 + 0];
 
-        if (m_OldState[i * 4 + 2] == TFALSE && !(afY[i] <= 0.75f))
+        if (m_OldState[i * 4 + 2] == TFALSE && afY[i] > 0.75f)
             m_CurrentState[i * 4 + 2] = TTRUE;
-        else if (m_OldState[i * 4 + 2] == TTRUE && !(afY[i] >= 0.5f))
+        else if (m_OldState[i * 4 + 2] == TTRUE && afY[i] < 0.5f)
             m_CurrentState[i * 4 + 2] = TFALSE;
         else
             m_CurrentState[i * 4 + 2] = m_OldState[i * 4 + 2];

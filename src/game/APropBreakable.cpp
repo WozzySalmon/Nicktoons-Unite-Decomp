@@ -230,7 +230,7 @@ void APropBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     for (TINT i = 0; i < m_oVec270.Size(); i++) {
         m_oVec270.At(i).m_fUnk4 -= a_fDeltaTime;
-        if (!(m_oVec270.At(i).m_fUnk4 > 0.0f)) {
+        if (m_oVec270.At(i).m_fUnk4 <= 0.0f) {
             m_oVec270.Erase(m_oVec270.Find(m_oVec270.At(i)));
         }
     }

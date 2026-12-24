@@ -74,7 +74,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk24 == 1) {
         if (m_bUnk14 == 1) {
-            if (!(m_fUnk18 <= 0.0f)) {
+            if (m_fUnk18 > 0.0f) {
                 m_fUnk18 -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iUnk16C != 0) {
@@ -94,7 +94,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                         TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48 * 0.5f, -15.0f);
                     Unk7F18B8E0(1, 2, 2);
                 }
-                else if (!(m_fUnk18 > 0.0f)) {
+                else if (m_fUnk18 <= 0.0f) {
                     ((ANTWorldEntity *)m_pEntity)->Unk7F084810(0x88, -1.0f);
                     TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->Unk7F084050();
                     Unk7F198024(vDirection, TTRUE);
@@ -104,7 +104,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
 
         if (m_bUnk1C == 1) {
-            if (!(m_fUnk20 <= 0.0f)) {
+            if (m_fUnk20 > 0.0f) {
                 m_fUnk20 -= a_fDeltaTime;
                 AGndMotorComponent *pMotor = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>();
                 if (pMotor->m_iUnk16C != 0) {
@@ -120,7 +120,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 
     if (((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x87 || ((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x88) {
-        if (!(m_fUnk28 <= 0.0f)) {
+        if (m_fUnk28 > 0.0f) {
             m_fUnk28 = 0.0f;
         }
         else {
@@ -147,7 +147,7 @@ void AWeaponQuarterBackGear::Unk7F198024(const TVector4 &a_rDirection, TBOOL a_b
     if (a_bUnk == 1) {
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
         m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1);
-        if (!(m_fUnk48 < 1.0f)) {
+        if (m_fUnk48 >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)m_fUnk48);
             m_fUnk48 = 0.0f;
         }
@@ -193,7 +193,7 @@ void AWeaponQuarterBackGear::Unk7F19839C()
         TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;
         vDirection.NormaliseXZ();
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->Unk7F084050();
-        if (!(vForward.GetAngleBetweenVector(vDirection) > fLimit)) {
+        if (vForward.GetAngleBetweenVector(vDirection) <= fLimit) {
             TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xB), 0xB);
             if (m_bUnk14 == 1) {
                 switch (iType) {
@@ -281,7 +281,7 @@ void AWeaponQuarterBackGear::Unk7F198708()
 
 void AWeaponQuarterBackGear::Unk7F198BD0(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk44 < 0.0f)) {
+    if (m_fUnk44 >= 0.0f) {
         m_fUnk44 -= a_fDeltaTime;
     } else {
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44,

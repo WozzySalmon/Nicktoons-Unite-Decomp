@@ -113,7 +113,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
         case 2:
             Unk7F1EAD74(a_fDeltaTime);
             m_fTimer -= a_fDeltaTime;
-            if (!(m_fTimer > 0.0f)) {
+            if (m_fTimer <= 0.0f) {
                 m_iUnkF4 = 3;
                 m_fTimer = 10.0f;
                 for (TINT i = 0; i < 3; i++) {
@@ -131,7 +131,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
             break;
         case 3:
             m_fTimer -= a_fDeltaTime;
-            if (!(m_fTimer > 0.0f)) {
+            if (m_fTimer <= 0.0f) {
                 m_pOwner->Unk7F0A26D0(TNULL);
                 m_pOwner = TNULL;
                 m_iUnkF4 = 0;
@@ -162,7 +162,7 @@ void TUnk7F1EA950::Unk7F1EAD74(TFLOAT a_fDeltaTime)
         TMatrix44 oSpin;
         SetIdentity(oSpin);
         m_afAngle[i] = m_afSpeed[i] * a_fDeltaTime + m_afAngle[i];
-        if (!(g_fTwoPi > m_afAngle[i]))
+        if (g_fTwoPi <= m_afAngle[i])
             m_afAngle[i] -= g_fTwoPi;
         oSpin.Unk7F293218(g_afChainTilts[i]);
         oSpin.Unk7F2932B8(m_afAngle[i]);

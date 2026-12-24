@@ -185,7 +185,7 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     vEnd = vStart + a_vMove;
     vDir = vEnd - vStart;
     TFLOAT fLength = vDir.Magnitude();
-    if (!(fLength > 0.0f)) {
+    if (fLength <= 0.0f) {
         Unk7F078B88(this, vStart, a_rvPosition);
         return a_vMove;
     }
@@ -203,10 +203,10 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     } else {
         TVector4 vSavedStart = vStart;
         TVector4 vSavedEnd = vEnd;
-        if (!(vNormal.y > -g_fUnk801981D0)) {
+        if (vNormal.y <= -g_fUnk801981D0) {
             TFLOAT fUp = -vNormal.y;
             TFLOAT fSlope = 0.0f;
-            if (!(fUp >= 1.0f))
+            if (fUp < 1.0f)
                 fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
             fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
         } else {
@@ -303,8 +303,8 @@ void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
     TVector4 vDir = a_rvMove;
     vDir.Normalise();
     TFLOAT fPush = -TVector4::DotProduct3(a_vNormal, vDir);
-    if (!(-a_vNormal.y >= g_fUnk801981D0)) {
-        if (!(a_vNormal.y >= 0.0f)) {
+    if (-a_vNormal.y < g_fUnk801981D0) {
+        if (a_vNormal.y < 0.0f) {
             a_vNormal.y = 0.0f;
             a_vNormal.Normalise();
         }
@@ -341,7 +341,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             TBOOL bAllUp = TTRUE;
             vMoveDir.Normalise();
             for (TINT j = 0; j < oFilter.m_oNormals.GetCount(); j++) {
-                if (!(-oFilter.m_oNormals.GetVectors()[j].y >= g_fUnk801981D0)
+                if (-oFilter.m_oNormals.GetVectors()[j].y < g_fUnk801981D0
                     && TVector4::DotProduct3(oFilter.m_oNormals.GetVectors()[j], vMoveDir) < 0.0f) {
                     bAllUp = TFALSE;
                     break;
@@ -353,7 +353,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             } else {
                 for (TINT k = 0; k < oFilter.m_oNormals.GetCount(); k++) {
                     TVector4 &rNormal = oFilter.m_oNormals.GetVectors()[k];
-                    if (!(-rNormal.y > g_fUnk801981D0) && !(TVector4::DotProduct3(rNormal, vMoveDir) >= 0.0f))
+                    if (-rNormal.y <= g_fUnk801981D0 && TVector4::DotProduct3(rNormal, vMoveDir) < 0.0f)
                         Unk7F07802C(a_rvMove, rNormal, fLength - fDist);
                 }
             }
@@ -361,13 +361,13 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
             TFLOAT fPush = fLength - fDist;
             Unk7F07802C(a_rvMove, vNormal, fPush);
         }
-        if (!(TVector4::DotProduct3(a_rvMove, vOriginal) > g_cvCollisionOscillateDot.m_fValue))
+        if (TVector4::DotProduct3(a_rvMove, vOriginal) <= g_cvCollisionOscillateDot.m_fValue)
             return TFALSE;
         if (a_pHits)
             a_pHits->Unk7F077F10(pHit, vNormal, oFilter.m_strGroup);
     }
     TFLOAT fLength = a_rvMove.Magnitude();
-    if (!(fLength > 0.0f))
+    if (fLength <= 0.0f)
         return TFALSE;
     vDir = a_rvMove;
     fDist = fLength;

@@ -807,9 +807,9 @@ void TUnk7F21D4E8::Unk7F21F6E0()
         // effect gets its most particles (the original keeps the unused
         // conversion's range test).
         TUINT uiCount;
-        if (!(fNear < 0.0f)) {
+        if (fNear >= 0.0f) {
             TFLOAT fRange = pObj->V2() - pObj->V3();
-            if (!(fNear < fFull))
+            if (fNear >= fFull)
                 fNear = 1.0f;
             else
                 fNear *= fScale;

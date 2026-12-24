@@ -98,7 +98,7 @@ void ASSeqState::Unk7F23D43C()
 
 TBOOL ASSeqState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    if ((a_iCommand == 7 || a_iCommand == 0xA) && !(m_fUnk39C > 0.0f)) {
+    if ((a_iCommand == 7 || a_iCommand == 0xA) && m_fUnk39C <= 0.0f) {
         if (m_iUnk12C == 1)
             Unk7F23D43C();
         m_fUnk39C = 0.75f;
@@ -209,7 +209,7 @@ void ASSeqState::OnDeactivate()
 TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
-    if (!(m_fUnk39C <= 0.0f))
+    if (m_fUnk39C > 0.0f)
         m_fUnk39C -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
@@ -280,7 +280,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fUnk3A8 += a_fDeltaTime;
     else
         m_fUnk3A8 = 0.0f;
-    if (!(m_fUnk3A8 <= 5.0f))
+    if (m_fUnk3A8 > 5.0f)
         m_pUnkC4->Stop(m_iUnk388);
     m_fUnkCC += a_fDeltaTime;
     m_oUnkD0.Unk7F218E44(a_fDeltaTime);

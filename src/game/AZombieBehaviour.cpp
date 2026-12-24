@@ -29,7 +29,7 @@ void AZombieBehaviour::Unk7F1B7760()
 {
     // m_pUnk0C is the zombie that owns this behaviour. Its slot 24 gives a
     // state; 3 restarts the timer. AAIBehaviour's slot 36 runs afterwards.
-    if (!(m_fUnk18 > 0.0f)) {
+    if (m_fUnk18 <= 0.0f) {
         if (((AZombieBase *)m_pUnk0C)->Unk7F084624() == 3)
             m_fUnk18 = 0.2f;
         Unk7F1B8028();

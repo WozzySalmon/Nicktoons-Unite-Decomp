@@ -45,7 +45,7 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     pUnk->Unk7F1E504C(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);
-    if (!(fValue > 0.0f)) {
+    if (fValue <= 0.0f) {
         Unk06();
         return;
     }

@@ -61,23 +61,23 @@ void TUnk7F1F5F20::Update(TFLOAT a_fTime)
 {
     if (m_fStart >= a_fTime)
         return;
-    if (!(m_fEnd > a_fTime)) {
+    if (m_fEnd <= a_fTime) {
         m_oModel->Unk7F05C010(0);
         return;
     }
     m_oModel->Unk7F05C010(1);
 
     TFLOAT fAlpha;
-    if (!(m_fFadeInEnd <= a_fTime))
+    if (m_fFadeInEnd > a_fTime)
         fAlpha = (a_fTime - m_fStart) / (m_fFadeInEnd - m_fStart);
-    else if (!(m_fFadeOutStart <= a_fTime))
+    else if (m_fFadeOutStart > a_fTime)
         fAlpha = 1.0f;
     else
         fAlpha = 1.0f - (a_fTime - m_fFadeOutStart) / (m_fEnd - m_fFadeOutStart);
     m_oModel->Unk7F05C5A0(m_fAlpha * fAlpha);
 
     TFLOAT fScale;
-    if (!(m_fFadeOutStart <= a_fTime))
+    if (m_fFadeOutStart > a_fTime)
         fScale = m_fScaleStart + (m_fScaleMiddle - m_fScaleStart) * ((a_fTime - m_fStart) / (m_fFadeOutStart - m_fStart));
     else
         fScale = m_fScaleMiddle + (m_fScaleEnd - m_fScaleMiddle) * ((a_fTime - m_fFadeOutStart) / (m_fEnd - m_fFadeOutStart));

@@ -146,11 +146,11 @@ void TUnk7F20A894::Tick(TFLOAT a_fDeltaTime)
     if (TUnk80195D0C::IsSingletonCreated()) {
         if (m_iUnk110 == 1) {
             m_fUnk114 += a_fDeltaTime;
-            if (!(m_fUnk114 <= TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk190))
+            if (m_fUnk114 > TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk190)
                 m_iUnk110 = 0;
         }
         TUnk7F20DA24::Tick(a_fDeltaTime);
-        if (!(m_fUnk104 >= 0.25f)) {
+        if (m_fUnk104 < 0.25f) {
             m_fUnk104 += a_fDeltaTime;
         } else {
             m_fUnk104 = 0.0f;

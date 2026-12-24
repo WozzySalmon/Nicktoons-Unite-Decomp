@@ -54,9 +54,9 @@ TFLOAT TUnk7F0882E4::Unk7F0883A8()
     TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_vTranslation;
     TFLOAT fDistance = TVector4::Distance(vCamera, m_vPos);
     TFLOAT fScale;
-    if (!(fDistance >= cvIconMinRange.m_fValue)) {
+    if (fDistance < cvIconMinRange.m_fValue) {
         fScale = cvIconMinScale.m_fValue;
-    } else if (!(fDistance <= cvIconMaxRange.m_fValue)) {
+    } else if (fDistance > cvIconMaxRange.m_fValue) {
         fScale = cvIconMaxScale.m_fValue;
     } else {
         TFLOAT fT = (fDistance - cvIconMinRange.m_fValue) / (cvIconMaxRange.m_fValue - cvIconMinRange.m_fValue);

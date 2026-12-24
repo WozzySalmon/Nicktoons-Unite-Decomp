@@ -209,7 +209,7 @@ TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::Unk7F1B9C6C()
                                                     it->m_pUnk08->m_vTranslation);
             if (g_oUnk80128060.Unk7F1C2AA4(it->m_pUnk08) <= 3) {
                 TFLOAT fRadius = g_pUnk80195B7C->m_pUnk4->m_fUnk0;
-                if (!(fDistance >= fRadius * fRadius))
+                if (fDistance < fRadius * fRadius)
                     return it;
             }
         }
@@ -282,11 +282,11 @@ TINT ASyndicateGruntBehaviour::Unk7F0CBE38(TFLOAT a_fDistance)
         fInner = g_pUnk80195B7C->m_pUnkC->m_fUnk10;
         fOuter = g_pUnk80195B7C->m_pUnkC->m_fUnk20;
     }
-    if (!(a_fDistance >= 0.0f))
+    if (a_fDistance < 0.0f)
         return -1;
     TINT iResult;
-    if (!(a_fDistance > fInner * fInner)) {
-        if (!(a_fDistance < fOuter * fOuter)) {
+    if (a_fDistance <= fInner * fInner) {
+        if (a_fDistance >= fOuter * fOuter) {
             iResult = 6;
             if (ARandom::GetSingleton()->m_oRandom.GetInt(0x64) <= 0x3B)
                 iResult = 7;

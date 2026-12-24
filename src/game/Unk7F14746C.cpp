@@ -46,10 +46,10 @@ void TUnk7F14746C::Unk7F1476DC(TFLOAT a_fUnk)
 {
     Unk7F147674();
     TFLOAT fValue = a_fUnk + m_fUnk0C;
-    if (!(fValue <= 2.0f))
+    if (fValue > 2.0f)
         fValue -= 2.0f;
     TFLOAT fScale;
-    if (!(fValue >= 1.0f))
+    if (fValue < 1.0f)
         fScale = (1.0f - fValue) * 0.85f + 0.15f;
     else
         fScale = (fValue - 1.0f) * 0.85f + 0.15f;

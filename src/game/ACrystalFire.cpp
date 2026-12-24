@@ -68,7 +68,7 @@ void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         pUnk144->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
-        if (!(fValue > 0.0f)) {
+        if (fValue <= 0.0f) {
             m_iUnk188 = 0;
             Unk7F08461C(0);
             AParticle *pParticle = m_pUnk1D0;
@@ -88,7 +88,7 @@ void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
             pUnk100->Unk7F1E504C(a_fDeltaTime);
             TFLOAT fColour = pUnk100->m_fUnk38 * m_fUnk1D4;
-            if (!(g_fUnk0 <= fColour))
+            if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
             m_oUnkD0.m_vUnk10.Set(fColour, fColour, fColour, 1.0f);
             m_pUnk1D0->m_fUnk5C = fColour;

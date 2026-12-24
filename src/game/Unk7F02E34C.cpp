@@ -129,7 +129,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
     TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
         TUnk7F02F74CEntry *p = &pEntries[i];
-        if (!(p->m_f04 >= 0.0f)) {
+        if (p->m_f04 < 0.0f) {
             if (p->m_i10 == 1)
                 p->m_f04 = p->m_f08;
             else {
@@ -172,7 +172,7 @@ void TUnk801956B8::Unk7F02F408(TFLOAT a_fDeltaTime)
     }
     for (TINT i = 0; i < 32; i++) {
         TUnk7F02F74CEntry *p = &pEntries[i];
-        if (p->m_i14 != -1 && !(p->m_f04 < 0.0f))
+        if (p->m_i14 != -1 && p->m_f04 >= 0.0f)
             p->m_f04 -= a_fDeltaTime;
     }
 }

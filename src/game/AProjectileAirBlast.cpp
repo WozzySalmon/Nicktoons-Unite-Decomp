@@ -134,7 +134,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fOld = m_fUnk54;
     m_fUnk54 -= a_fDeltaTime;
     // The blast fires once, in the frame its timer passes fRemaining.
-    if (!(fRemaining >= fOld) && !(fRemaining < m_fUnk54)) {
+    if (fRemaining < fOld && fRemaining >= m_fUnk54) {
         TMatrix44 oMatrix;
         m_pUnk40->GetModelRef()->Unk7F05C25C(m_iUnk50, oMatrix);
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
@@ -147,7 +147,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     }
 
     TFLOAT fDuration = m_fUnk58 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk28;
-    if (!(fDuration < m_fUnk54)) {
+    if (fDuration >= m_fUnk54) {
         TFLOAT fRatio = m_fUnk54 / fDuration;
         m_pUnk40->GetModelRef()->Unk7F05C5A0(fRatio);
     }

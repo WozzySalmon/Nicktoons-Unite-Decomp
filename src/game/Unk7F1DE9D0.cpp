@@ -130,7 +130,7 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     m_fUnk7C -= a_fDeltaTime;
     switch (m_iUnk78) {
     case 1:
-        if (!(m_fUnk7C > 0.0f)) {
+        if (m_fUnk7C <= 0.0f) {
             m_iUnk78 = 2;
             m_fUnk7C = m_fUnk84;
             TVector4 vDirection = m_vUnk40 - a_rStart;
@@ -140,14 +140,14 @@ void TUnk7F1DE9D0::Unk7F1DF154(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        if (!(m_fUnk7C > 0.0f)) {
+        if (m_fUnk7C <= 0.0f) {
             m_iUnk78 = 3;
             m_fUnk7C = 1.0f;
             m_oEffect.Stop();
         }
         break;
     default:
-        if (!(m_fUnk7C > 0.0f)) {
+        if (m_fUnk7C <= 0.0f) {
             m_iUnk78 = 0;
             for (TINT i = 0; i < 3; i++) {
                 m_aoModels[i][0]->Unk7F05C010(0);

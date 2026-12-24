@@ -559,7 +559,7 @@ void TUnk7F055728::Unk7F0568A8(TVector3 *a_pPoint)
     TVector3 vView;
     const TRenderContext::PROJECTIONPARAMS &rProj = pContext->m_ProjParams;
     TMatrix44::TransformVector(vView, pContext->m_oWorldViewMatrix, *a_pPoint);
-    if (!(vView.z >= rProj.m_fNearClip)) {
+    if (vView.z < rProj.m_fNearClip) {
         a_pPoint->x = -100.0f;
         a_pPoint->y = -100.0f;
     } else {
@@ -589,7 +589,7 @@ TBOOL TUnk7F055728::Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a
     TFLOAT fInv = 1.0f / vView.z;
     a_pOut->x = pProj->m_Proj.x * (vView.x * fInv) + pProj->m_Centre.x;
     a_pOut->y = pProj->m_Proj.y * (vView.y * fInv) + pProj->m_Centre.y;
-    if (vView.z < pProj->m_fNearClip || !(vView.z <= pProj->m_fFarClip))
+    if (vView.z < pProj->m_fNearClip || vView.z > pProj->m_fFarClip)
         return TFALSE;
     return TTRUE;
 }
@@ -621,7 +621,7 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
     TVector4 vDelta;
     vDelta.Substract(*a_pPoint, vCamera);
     vDelta.Normalise();
-    if (!(vDelta.AsVector3().MagnitudeSq() >= 0.1f * 0.1f)) {
+    if (vDelta.AsVector3().MagnitudeSq() < 0.1f * 0.1f) {
         a_pScreen->y = a_pScreen->x = -1.0f;
         return 9;
     }
@@ -640,11 +640,11 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
     TFLOAT fMaxBottom = fHalfFOVY * (fHalfHeight - a_fBottom) / fHalfHeight;
     TFLOAT fUp = TVector4::DotProduct3(vDown, vDelta);
     TVector4 vFlat = vDelta - vDown * fUp;
-    if (!(vFlat.MagnitudeSq() >= 0.0001f)) {
+    if (vFlat.MagnitudeSq() < 0.0001f) {
         a_pScreen->x = fHalfWidth;
         bInX = TFALSE;
         bInY = TFALSE;
-        if (!(fUp <= 0.0f))
+        if (fUp > 0.0f)
             a_pScreen->y = a_fTop;
         else
             a_pScreen->y = fHeight - a_fBottom;
@@ -656,10 +656,10 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
         vSide.CrossProduct(vFlat, vForward);
         TFLOAT fSide = vSide.Unk7F299154(vDown);
         TFLOAT fAngle = Unk7F311134(fCos) * TMath::Sign(fSide);
-        if (!(fAngle < -fMaxLeft) && !(fAngle > fMaxRight)) {
+        if (fAngle >= -fMaxLeft && fAngle <= fMaxRight) {
             bInX = TTRUE;
             a_pScreen->x = (fWidth * fAngle / fHalfFOV + fWidth) * 0.5f;
-        } else if (!(fAngle >= 0.0f)) {
+        } else if (fAngle < 0.0f) {
             a_pScreen->x = a_fLeft;
             bInX = TFALSE;
             bLeft = TTRUE;
@@ -671,10 +671,10 @@ TINT TUnk7F055728::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a
         TFLOAT fCosY = TVector4::DotProduct3(vFlat, vDelta);
         TMath::Clip(fCosY, -1.0f, 1.0f);
         TFLOAT fAngleY = Unk7F311134(fCosY) * TMath::Sign(-fUp);
-        if (!(fAngleY < -fMaxTop) && !(fAngleY > fMaxBottom)) {
+        if (fAngleY >= -fMaxTop && fAngleY <= fMaxBottom) {
             bInY = TTRUE;
             a_pScreen->y = (fHeight * fAngleY / fHalfFOVY + fHeight) * 0.5f;
-        } else if (!(fAngleY >= 0.0f)) {
+        } else if (fAngleY < 0.0f) {
             a_pScreen->y = a_fTop;
             bTop = TTRUE;
             bInY = TFALSE;

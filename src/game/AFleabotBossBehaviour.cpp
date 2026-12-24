@@ -74,9 +74,9 @@ void AFleabotBossBehaviour::Unk7F1B7760()
         TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
         if (pBoss->m_iUnk410 == 2) {
             TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnkC;
-            if (!(fDistSq < fRadius * fRadius)) {
+            if (fDistSq >= fRadius * fRadius) {
                 iSchedule = 0x67;
-                if (!(fAngle <= lbl_801984C8 * 0.25f))
+                if (fAngle > lbl_801984C8 * 0.25f)
                     iSchedule = 0x66;
             } else {
                 iSchedule = 0x68;

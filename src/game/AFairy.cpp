@@ -124,7 +124,7 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_pUnk188) {
         m_fUnk184 += a_fDeltaTime;
-        if (!(m_fUnk184 <= 0.2f)) {
+        if (m_fUnk184 > 0.2f) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             AParticle *pParticle = m_pUnk188->Unk7F233D80();
             if (pParticle) {

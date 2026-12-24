@@ -182,7 +182,7 @@ void ANTWorldEntityAnimated::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
         TUnk7F023748 oParams;
         oParams.m_iUnk10 = 1;
         a_pProperties->Unk7F069C10(oParams.m_oVec.w, "Speed");
-        if (!(oParams.m_oVec.w >= 0.0f))
+        if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;
         if (m_pUnkE8->Unk7F02322C(&m_strUnkEC, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams)) {
             pSet->Unk7F023B34(m_pUnkE8);
@@ -229,7 +229,7 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
         SetUnkCC(0);
-    else if (!(TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) >= 2500.0f))
+    else if (TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);
@@ -337,7 +337,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F085EEC(void *a_pEvent)
     if (m_pAnimD0->Unk7F020E64(strName)) {
         TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->Unk7F024674();
-        if (!(pRef->Unk7F02470C() <= fEnd - 0.1f)) {
+        if (pRef->Unk7F02470C() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {
                 if (--m_iUnkF4 > 0) {
                     pRef->Unk7F024680(0.0f);

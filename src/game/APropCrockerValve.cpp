@@ -91,7 +91,7 @@ void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_fUnk184 != 0.0f) {
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fValue = (1.0f - Unk7F312390(m_fUnk184 * lbl_801984D0)) * 0.5f;
-            if (!(fValue > 0.1f)) {
+            if (fValue <= 0.1f) {
                 m_fUnk184 = 0.0f;
                 return;
             }

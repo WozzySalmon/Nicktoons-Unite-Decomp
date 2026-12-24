@@ -91,7 +91,7 @@ void TUnk7F1DB0E0::Update(TFLOAT a_fDeltaTime)
         m_fPhase -= 2.0f * m_fPeriod;
     }
     TFLOAT fScale;
-    if (!(m_fPeriod < m_fPhase))
+    if (m_fPeriod >= m_fPhase)
         fScale = (m_fMax - m_fMin) * (m_fPhase / m_fPeriod) + m_fMin;
     else
         fScale = (m_fMax - m_fMin) * (1.0f - (m_fPhase / m_fPeriod - 1.0f)) + m_fMin;

@@ -213,7 +213,7 @@ void AWorldPropAnimated::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else if (m_fGlowTime != 0.0f) {
             m_fGlowTime += a_fDeltaTime;
             TFLOAT fGlow = (1.0f - Unk7F312390(m_fGlowTime * lbl_801984D0)) * 0.5f;
-            if (!(fGlow > 0.1f)) {
+            if (fGlow <= 0.1f) {
                 m_fGlowTime = 0.0f;
                 return;
             }

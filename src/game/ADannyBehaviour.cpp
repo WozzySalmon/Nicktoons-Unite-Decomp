@@ -77,7 +77,7 @@ T2GenericDList::Node *ADannyBehaviour::Unk7F1B9280()
                 || ((ANTCharEntity *)m_pUnk0C)->m_iUnk174 == 3)) {
             TFLOAT fDist = TVector4::DistanceSq(((ANTCharEntity *)m_pUnk0C)->m_vTranslation,
                                                 ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->m_vTranslation);
-            if (!(fDist >= fMin)) {
+            if (fDist < fMin) {
                 pBest = (TUnk7F0AEBDCNode *)it.m_pNode;
                 fMin = fDist;
             }

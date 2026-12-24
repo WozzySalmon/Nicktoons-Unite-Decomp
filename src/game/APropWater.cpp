@@ -86,7 +86,7 @@ void APropWater::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
     TClass *pSprayClass = &AProjectileWaterSpray::ms_oClass;
     if (a_rObject.GetClass()->IsA(pSprayClass)) {
         m_iUnk140++;
-        if (m_iUnk140 > m_iUnk154 && !(m_fUnk144 > 0.0f)) {
+        if (m_iUnk140 > m_iUnk154 && m_fUnk144 <= 0.0f) {
             Unk7F084650(&a_rObject, 0x22, TNULL);
             m_iUnk140 = 0;
             m_fUnk144 = m_fUnk150;
@@ -133,13 +133,13 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         }
     }
 
-    if (!(m_fUnk110 <= 0.0f)) {
+    if (m_fUnk110 > 0.0f) {
         m_fUnk110 -= a_fDelta;
     } else {
         switch (m_iUnk124) {
         case 0: {
             m_fUnk114 -= a_fDelta * m_fUnk158;
-            if (!(m_fUnk114 <= m_fUnk118)) {
+            if (m_fUnk114 > m_fUnk118) {
                 AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             } else {
                 m_fUnk114 = m_fUnk118;
@@ -149,7 +149,7 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         }
         case 1: {
             m_fUnk114 += a_fDelta * m_fUnk158;
-            if (!(m_fUnk114 < m_fUnk118)) {
+            if (m_fUnk114 >= m_fUnk118) {
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
             } else {
@@ -163,7 +163,7 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         }
     }
 
-    if (!(m_fUnk144 <= 0.0f))
+    if (m_fUnk144 > 0.0f)
         m_fUnk144 -= a_fDelta;
     AWorldPropStatic::Unk7F082B5C(a_fDelta);
 }

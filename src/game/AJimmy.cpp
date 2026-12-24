@@ -213,7 +213,7 @@ void AJimmy::Unk7F079A08()
     case 0x16:
         m_oComponents.m_pMotor->Unk17(vVelocity);
         if (m_oComponents.m_pMotor->Unk14(0.2f, TNULL) != 0 || m_oComponents.m_pMotor->Unk15() != 0) {
-            if (!(vVelocity.y < 0.0f)) {
+            if (vVelocity.y >= 0.0f) {
                 m_pAnimD0->Unk7F020DF4(lbl_801970E4);
                 m_pAnimD0->Unk7F020DF4(lbl_801970EC);
                 m_pAnimD0->Unk7F020DF4(lbl_801970CC);
@@ -247,9 +247,9 @@ void AJimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pUnk550->Unk7F19AFD8(vTarget);
         m_oComponents.m_pMotor->Unk25(vTarget);
     }
-    if (!(m_fUnk55C <= 0.0f)) {
+    if (m_fUnk55C > 0.0f) {
         m_fUnk55C -= a_fDeltaTime;
-        if (!(m_fUnk55C > 0.0f)) {
+        if (m_fUnk55C <= 0.0f) {
             m_pUnk550->Unk7F19AF24();
             Unk7F084810(7, -1.0f);
             m_oComponents.m_pMotor->Unk26();
@@ -261,9 +261,9 @@ void AJimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->Unk37(1);
     if (m_pUnk554 && m_pUnk554->m_bUnk14 == TTRUE && !m_pUnk554->Unk7F198C40())
         Unk7F099AB4(0);
-    if (!(m_fUnk564 <= 0.0f)) {
+    if (m_fUnk564 > 0.0f) {
         m_fUnk564 -= a_fDeltaTime;
-        if (!(m_fUnk564 > 0.0f)) {
+        if (m_fUnk564 <= 0.0f) {
             m_fUnk564 = 0.0f;
             Unk7F0803DC(m_iUnk558);
         }
@@ -709,7 +709,7 @@ void AJimmy::Unk7F098020(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0x16:
-        if (!(fSpeed >= 0.1f)) {
+        if (fSpeed < 0.1f) {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterStatJumpDown.m_oString);
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpDown.m_oString);
@@ -726,7 +726,7 @@ void AJimmy::Unk7F098020(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0x17:
-        if (!(fSpeed >= 0.1f)) {
+        if (fSpeed < 0.1f) {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterStatJumpLand.m_oString);
             if (!pRef)
                 pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpLand.m_oString);
@@ -747,7 +747,7 @@ void AJimmy::Unk7F098020(TINT a_iState, TFLOAT a_fTime)
             pRef = m_pAnimD0->PlayAnimation(g_strBlasterSkidTurn.m_oString);
         break;
     }
-    if (!(a_fTime <= 0.0f) && pRef)
+    if (a_fTime > 0.0f && pRef)
         pRef->Unk7F024750(a_fTime);
 }
 
@@ -792,7 +792,7 @@ void AJimmy::Unk7F0983E8(TINT a_iState, TFLOAT a_fTime)
             pRef = m_pAnimD0->PlayAnimation(g_strFlareGunIdle.m_oString);
         break;
     case 0x14:
-        if (!(fSpeed >= 0.1f)) {
+        if (fSpeed < 0.1f) {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpUp.m_oString);
             if (!pRef)
                 pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpUp.m_oString);
@@ -803,7 +803,7 @@ void AJimmy::Unk7F0983E8(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0x16:
-        if (!(fSpeed >= 0.1f)) {
+        if (fSpeed < 0.1f) {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpDown.m_oString);
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpDown.m_oString);
@@ -820,7 +820,7 @@ void AJimmy::Unk7F0983E8(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0x17:
-        if (!(fSpeed >= 0.1f)) {
+        if (fSpeed < 0.1f) {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunStatJumpLand.m_oString);
             if (!pRef)
                 pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpLand.m_oString);
@@ -841,7 +841,7 @@ void AJimmy::Unk7F0983E8(TINT a_iState, TFLOAT a_fTime)
             pRef = m_pAnimD0->PlayAnimation(g_strFlareGunSkidTurn.m_oString);
         break;
     }
-    if (!(a_fTime <= 0.0f) && pRef)
+    if (a_fTime > 0.0f && pRef)
         pRef->Unk7F024750(a_fTime);
 }
 
@@ -1180,7 +1180,7 @@ void AJimmy::Unk7F09C968(TINT a_iUnk)
                 m_iUnk560 = a_iUnk;
             }
         }
-    } else if (!(m_fUnk55C <= 0.0f)) {
+    } else if (m_fUnk55C > 0.0f) {
         Unk7F0803DC(m_iUnk558);
     }
     APlayerEntity::Unk7F09C968(a_iUnk);

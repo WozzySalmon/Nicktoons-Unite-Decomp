@@ -99,7 +99,7 @@ void TUnk7F1E16F0::Unk7F1E194C(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 
     TFLOAT fHeight = m_pUnk0->Unk08();
     TFLOAT fAlpha = 0.0f;
-    if (!(fHeight <= fAlpha)) {
+    if (fHeight > fAlpha) {
         TVector4 vPosition = m_pUnk0->m_vUnk10;
         vPosition += a_rOffset;
 

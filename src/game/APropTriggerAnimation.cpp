@@ -19,12 +19,12 @@ APropTriggerAnimation::~APropTriggerAnimation()
 
 void APropTriggerAnimation::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk114 <= 0.0f))
+    if (m_fUnk114 > 0.0f)
         m_fUnk114 -= a_fDeltaTime;
 
     TINT iState = m_iState120;
     if (iState == 1) {
-        if (!(m_fUnk11C <= 0.0f))
+        if (m_fUnk11C > 0.0f)
             m_fUnk11C -= a_fDeltaTime;
         else {
             ANTWorldEntity *pEntity = Unk7F13F218();

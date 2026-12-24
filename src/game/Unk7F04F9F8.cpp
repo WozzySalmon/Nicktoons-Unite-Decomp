@@ -209,7 +209,7 @@ void AFXMaterialHAL::PreRender()
     TTexture *pTexture1 = m_pTextures[1];
     TTexture *pTexture = m_pTextures[0];
 
-    if (pTexture1 == TNULL && !(m_fUnk98 > 0.0f)) {
+    if (pTexture1 == TNULL && m_fUnk98 <= 0.0f) {
         Unk8003D640(0, 0);
         pTexture->Unk7F2B4AC8(0, 0);
     } else {
@@ -353,7 +353,7 @@ TBOOL AFXMeshHAL::Render()
 {
     TRenderInterface *pRenderer = TRenderInterface::GetSingleton();
     TRenderContext *pContext = pRenderer->GetCurrentContext();
-    if (!(lbl_80195824 < pContext->m_fUnk3B0))
+    if (lbl_80195824 >= pContext->m_fUnk3B0)
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;

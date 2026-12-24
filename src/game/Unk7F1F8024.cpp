@@ -62,13 +62,13 @@ void TUnk7F1F8024::Unk7F1F828C(const TVector4 &a_rPosition)
 void TUnk7F1F8024::Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
     TFLOAT fTime = a_fFirst + m_fValue;
-    if (!(fTime < 0.5f))
+    if (fTime >= 0.5f)
         fTime -= 0.5f;
     TFLOAT fScale = (fTime + fTime) * 0.65f + 1.0f;
     TVector4 vScale(fScale, fScale, 1.0f, 1.0f);
     m_pModel->m_vUnk20 = vScale;
     TFLOAT fAlpha;
-    if (!(fTime >= 0.33f))
+    if (fTime < 0.33f)
         fAlpha = fTime * 3.0303030014f;
     else
         fAlpha = 1.0f - (fTime - 0.33f) * 5.8823533058f;

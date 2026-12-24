@@ -98,7 +98,7 @@ void APropDoor::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk184 != 0) {
         m_fUnk180 -= a_fDeltaTime;
-        if (!(m_fUnk180 > 0.0f)) {
+        if (m_fUnk180 <= 0.0f) {
             m_iUnk184 = 0;
             m_pUnk194->Unk7F0246C8(1.0f);
         }

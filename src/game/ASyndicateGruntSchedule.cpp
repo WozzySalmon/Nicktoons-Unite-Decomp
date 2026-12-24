@@ -132,9 +132,9 @@ void ASyndicateGruntSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fDistance = ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C3568();
         TFLOAT fRange = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
         TBOOL bInRange = TFALSE;
-        if (!(fDistance > fRange * fRange))
+        if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
-        if (bInRange || (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())))
+        if (bInRange || (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()))
             Unk7F1C0C58(m_pUnk18->GetCurrentTask(), TFALSE);
         break;
     }

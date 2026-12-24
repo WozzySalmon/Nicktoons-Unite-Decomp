@@ -96,9 +96,9 @@ void APropPlatform::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
             oEntry.m_af20[1] = pData[i + 4];
             oEntry.m_af20[2] = pData[i + 5];
             oEntry.m_af20[3] = pData[i + 6];
-            if (!(__builtin_fabsf(oEntry.m_af20[2]) >= g_fEpsilon))
+            if (__builtin_fabsf(oEntry.m_af20[2]) < g_fEpsilon)
                 oEntry.m_af20[2] = 0.3f;
-            if (!(oEntry.m_af20[1] <= 0.0f) && !(oEntry.m_af20[1] > oEntry.m_af20[3]))
+            if (oEntry.m_af20[1] > 0.0f && oEntry.m_af20[1] <= oEntry.m_af20[3])
                 oEntry.m_af20[3] = oEntry.m_af20[1] - 0.1f;
             m_oEntries.PushBack(oEntry);
         }
@@ -268,7 +268,7 @@ void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
 {
     TFLOAT fUnk = fabs(m_fUnk218);
     m_iUnk224 = 0;
-    if (!(fUnk >= 0.0001f) && m_iUnk220 == 1) {
+    if (fUnk < 0.0001f && m_iUnk220 == 1) {
         m_iUnk224 = 1;
         m_iUnk220 = 0;
         m_fUnk210 = 0.0f;
@@ -282,7 +282,7 @@ void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
     }
     TMatrix44 oMatrix = Unk7F083F24();
     TFLOAT fStep = (a_fDeltaTime / m_fUnk214) * m_fUnk218;
-    if (!(m_fUnk21C + a_fDeltaTime < m_fUnk214)) {
+    if (m_fUnk21C + a_fDeltaTime >= m_fUnk214) {
         oMatrix.Unk7F2932B8(m_fUnk218 - m_fUnk210);
         m_iUnk224 = 1;
         m_iUnk220 = 0;
@@ -311,14 +311,14 @@ void APropPlatform::Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
             m_iUnk1FC = 1;
         }
         m_fUnk200 -= a_fDeltaTime;
-        if (!(m_fUnk200 > 0.0f)) {
+        if (m_fUnk200 <= 0.0f) {
             m_iUnk198 = 0;
             m_iUnk1FC = 0;
             m_iUnk228 = 0;
             return;
         }
         m_fUnk204 -= a_fDeltaTime;
-        if (!(m_fUnk204 > 0.0f) && m_iUnk228 == 0) {
+        if (m_fUnk204 <= 0.0f && m_iUnk228 == 0) {
             m_iUnk224 = 0;
             m_iUnk228 = 1;
         }
@@ -343,10 +343,10 @@ void APropPlatform::Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
         TFLOAT fX = a_rcTo.x - a_rcFrom.x;
         TFLOAT fY = a_rcTo.y - a_rcFrom.y;
         TFLOAT fMax = fX;
-        if (!(TMath::Abs(fY) <= TMath::Abs(fMax)))
+        if (TMath::Abs(fY) > TMath::Abs(fMax))
             fMax = fY;
         TFLOAT fZ = a_rcTo.z - a_rcFrom.z;
-        if (!(TMath::Abs(fZ) <= TMath::Abs(fMax)))
+        if (TMath::Abs(fZ) > TMath::Abs(fMax))
             fMax = fZ;
         m_iUnk1F4 = (TINT)(TMath::Abs(fMax) / a_fStep);
         if (m_iUnk1F4 == 0)
@@ -364,27 +364,27 @@ void APropPlatform::Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
 TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vStep,
                                  TVector4 &a_rPos, TVector4 &a_rOffset)
 {
-    if (!(a_vStep.x <= -0.001f) && a_vStep.x < 0.0f)
+    if (a_vStep.x > -0.001f && a_vStep.x < 0.0f)
         a_vStep.x = -0.001f;
-    else if (!(a_vStep.x >= 0.001f) && !(a_vStep.x <= 0.0f))
+    else if (a_vStep.x < 0.001f && a_vStep.x > 0.0f)
         a_vStep.x = 0.001f;
-    if (!(a_vStep.y <= -0.001f) && a_vStep.y < 0.0f)
+    if (a_vStep.y > -0.001f && a_vStep.y < 0.0f)
         a_vStep.y = -0.001f;
-    else if (!(a_vStep.y >= 0.001f) && !(a_vStep.y <= 0.0f))
+    else if (a_vStep.y < 0.001f && a_vStep.y > 0.0f)
         a_vStep.y = 0.001f;
-    if (!(a_vStep.z <= -0.001f) && a_vStep.z < 0.0f)
+    if (a_vStep.z > -0.001f && a_vStep.z < 0.0f)
         a_vStep.z = -0.001f;
-    else if (!(a_vStep.z >= 0.001f) && !(a_vStep.z <= 0.0f))
+    else if (a_vStep.z < 0.001f && a_vStep.z > 0.0f)
         a_vStep.z = 0.001f;
 
     // One difference variable for the three axes (the original keeps the
     // loaded a_vTo component apart from the difference's register).
     TFLOAT fDelta = a_vTo.x - a_vFrom.x;
-    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
+    if (TMath::Abs(fDelta) > 0.0001f) {
         a_rPos.x += a_vStep.x;
         a_rOffset.x += a_vStep.x;
-        if ((!(a_vTo.x <= a_vFrom.x) && a_rPos.x >= a_vTo.x) ||
-            (!(a_vTo.x >= a_vFrom.x) && !(a_rPos.x > a_vTo.x))) {
+        if ((a_vTo.x > a_vFrom.x && a_rPos.x >= a_vTo.x) ||
+            (a_vTo.x < a_vFrom.x && a_rPos.x <= a_vTo.x)) {
             a_rPos.x = a_vTo.x;
             a_rOffset.x = 0.0f;
             m_iUnk1D4 = 1;
@@ -394,11 +394,11 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     }
 
     fDelta = a_vTo.y - a_vFrom.y;
-    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
+    if (TMath::Abs(fDelta) > 0.0001f) {
         a_rPos.y += a_vStep.y;
         a_rOffset.y += a_vStep.y;
-        if ((!(a_vTo.y <= a_vFrom.y) && a_rPos.y >= a_vTo.y) ||
-            (!(a_vTo.y >= a_vFrom.y) && !(a_rPos.y > a_vTo.y))) {
+        if ((a_vTo.y > a_vFrom.y && a_rPos.y >= a_vTo.y) ||
+            (a_vTo.y < a_vFrom.y && a_rPos.y <= a_vTo.y)) {
             a_rPos.y = a_vTo.y;
             a_rOffset.y = 0.0f;
             m_iUnk1D8 = 1;
@@ -408,11 +408,11 @@ TBOOL APropPlatform::Unk7F15000C(TVector4 a_vFrom, TVector4 a_vTo, TVector4 a_vS
     }
 
     fDelta = a_vTo.z - a_vFrom.z;
-    if (!(TMath::Abs(fDelta) <= 0.0001f)) {
+    if (TMath::Abs(fDelta) > 0.0001f) {
         a_rPos.z += a_vStep.z;
         a_rOffset.z += a_vStep.z;
-        if ((!(a_vTo.z <= a_vFrom.z) && a_rPos.z >= a_vTo.z) ||
-            (!(a_vTo.z >= a_vFrom.z) && !(a_rPos.z > a_vTo.z))) {
+        if ((a_vTo.z > a_vFrom.z && a_rPos.z >= a_vTo.z) ||
+            (a_vTo.z < a_vFrom.z && a_rPos.z <= a_vTo.z)) {
             a_rPos.z = a_vTo.z;
             a_rOffset.z = 0.0f;
             m_iUnk1DC = 1;
@@ -485,11 +485,11 @@ TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_
     TFLOAT fOne = 1.0f;
     if (m_iUnk198 == 1 && m_iUnk22C == 0) {
         TFLOAT f = DotProductXZ(a_rcVec, m_vUnk1E0);
-        if (!(f <= 0.0f)) {
+        if (f > 0.0f) {
             z = m_vUnk1E0.z * 3.0f;
             x = m_vUnk1E0.x * 3.0f;
         }
-        if (!(a_rcVec.y <= 0.0f)) {
+        if (a_rcVec.y > 0.0f) {
             x = m_vUnk1E0.x;
             z = m_vUnk1E0.z;
             y = m_vUnk1E0.y;
@@ -530,7 +530,7 @@ TBOOL APropPlatform::Unk7F150660()
         AFreeCamera *pObject = TUnk80195670::ms_pSingleton->GetUnk4();
         TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - GetTranslation();
         TFLOAT fDistance = fabs(vDistance.Magnitude());
-        if (!(fDistance <= m_fUnk254)) {
+        if (fDistance > m_fUnk254) {
             Unk7F150758(fDistance);
             return TTRUE;
         }
@@ -541,7 +541,7 @@ TBOOL APropPlatform::Unk7F150660()
 
 void APropPlatform::Unk7F150758(TFLOAT a_fDistance)
 {
-    if (!(a_fDistance <= m_fUnk254)) {
+    if (a_fDistance > m_fUnk254) {
         TFLOAT fOne = 1.0f;
         ASoundManager::ms_pSingleton->Unk7F03D2F4(m_iSound,
             fOne - (a_fDistance - m_fUnk254) / (m_fUnk250 - m_fUnk254));

@@ -185,7 +185,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                     vNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
             }
 
-            if (!(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) < 0.5f)) {
+            if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f) {
                 TUnk8008BBF0 oCallback;
                 TUINT32 uiCount = 0;
                 AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vHit, &uiCount,
@@ -224,7 +224,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
                 TMatrix44 oMatrix;
                 oMatrix.SetTranslation(vPosition);
-                if (!(TMath::Abs(TVector4::DotProduct3(vUp, TVector4::VEC_NEGY)) <= 0.9f))
+                if (TMath::Abs(TVector4::DotProduct3(vUp, TVector4::VEC_NEGY)) > 0.9f)
                     oMatrix.Unk7F2933F8(vUp, TVector4::VEC_POSZ);
                 else
                     oMatrix.Unk7F2933F8(vUp, TVector4::VEC_NEGY);

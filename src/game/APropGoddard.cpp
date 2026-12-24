@@ -59,7 +59,7 @@ void APropGoddard::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (!(m_fTimer18C <= 0.0f))
+    if (m_fTimer18C > 0.0f)
         m_fTimer18C -= a_fDeltaTime;
 
     switch (m_iState188) {

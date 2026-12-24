@@ -141,11 +141,11 @@ void TUnk7F1D9EBC::Unk7F1DA2C8()
 TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOld = m_fTimer;
-    if (!(fOld > 0.0f)) {
+    if (fOld <= 0.0f) {
         return TFALSE;
     }
     m_fTimer = fOld - a_fDeltaTime;
-    if (!(m_fTimer > 0.0f)) {
+    if (m_fTimer <= 0.0f) {
         m_apModels[0]->Unk7F05C010(0);
         m_apModels[1]->Unk7F05C010(0);
         return TFALSE;
@@ -162,12 +162,12 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
     vScale.Set(fFirst, 1.0f, fSecond, 1.0f);
     m_apModels[0]->m_vUnk20 = vScale;
     TFLOAT fAlpha = 1.0f;
-    if (!(m_fTimer >= 0.225f)) {
+    if (m_fTimer < 0.225f) {
         fAlpha = m_fTimer * (1.0f / 0.225f);
     }
     m_apModels[0]->Unk7F05C5A0(fAlpha);
-    if (!(m_fTimer > 0.5f - 0.066f)) {
-        if (!(fOld <= 0.5f - 0.066f)) {
+    if (m_fTimer <= 0.5f - 0.066f) {
+        if (fOld > 0.5f - 0.066f) {
             m_apModels[1]->Unk7F05C010(1);
         }
         TUnk7F1E4F50 *pThird = &m_oUnk90;
@@ -187,7 +187,7 @@ TBOOL TUnk7F1D9EBC::Unk7F1DA328(TFLOAT a_fDeltaTime)
 
 void TUnk7F1D9EBC::Unk7F1DA56C()
 {
-    if (!(m_fTimer <= 0.0f)) {
+    if (m_fTimer > 0.0f) {
         TVector4 vColour;
         Unk7F07F95C(m_iKey, &vColour);
         for (TINT i = 0; i < 2; i++) {

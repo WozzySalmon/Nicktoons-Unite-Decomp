@@ -86,7 +86,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 for (TUINT32 i = 0; i < uiCount; i++) {
                     ANTWorldEntity *pCandidate = pFound[i].m_pEntity;
                     TFLOAT fDistance = TVector4::DistanceXZ(oBase, pCandidate->m_vTranslation);
-                    if (!(fDistance >= fBest)) {
+                    if (fDistance < fBest) {
                         fBest = fDistance;
                         pBest = pCandidate;
                     }
@@ -96,7 +96,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     TVector4 oBestPos = pBest->m_vTranslation;
                     oBestPos.y -= pBest->Unk7F084640()->y;
                     TVector4 oDiff = oBestPos - oBase;
-                    if (!(oDiff.Magnitude() <= 0.0f)) {
+                    if (oDiff.Magnitude() > 0.0f) {
                         m_aUnk10[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
                         pBest->Unk7F084650(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
                         ppTargets[m_iUnk2E4] = pBest;

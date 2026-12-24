@@ -226,9 +226,9 @@ void ANickToonsWorldState::OnResume(AGameState *a_pPreviousState)
 
 TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk9C <= 0.0f)) {
+    if (m_fUnk9C > 0.0f) {
         m_fUnk9C -= a_fDeltaTime;
-        if (!(m_fUnk9C > 0.0f)) {
+        if (m_fUnk9C <= 0.0f) {
             if (m_pUnk58->m_uiUnk08 == 0xC) {
                 g_oTheApp.SetUnk74(0);
                 AGameLoader::Unk7F00FE58(0x12, 1);
@@ -467,7 +467,7 @@ void ANickToonsWorldState::Unk7F06E900(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk7C + a_fDeltaTime * 5.0f;
     m_fUnk7C = fValue;
-    if (!(fValue < 1.0f)) {
+    if (fValue >= 1.0f) {
         m_iUnk80 = 0;
         return;
     }
@@ -478,7 +478,7 @@ void ANickToonsWorldState::Unk7F06E96C(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk7C - a_fDeltaTime;
     m_fUnk7C = fValue;
-    if (!(fValue > 0.0f)) {
+    if (fValue <= 0.0f) {
         m_iUnk80 = 0;
         TUnk7F0115C4::ms_pSingleton->GetCurrentState()->SetColourIndex(0);
         return;

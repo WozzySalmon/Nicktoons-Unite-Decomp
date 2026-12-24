@@ -81,7 +81,7 @@ TINT AEnemyBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
                 TBOOL bFlag = IsUnk1CSet(4);
                 if (bFlag)
                     return a_pEntity->Unk7F084688();
-                if ((a_pEntity->Unk7F0803D4() == 0 || !(a_pEntity->m_fUnk168 <= g_fUnk80195ADC)) &&
+                if ((a_pEntity->Unk7F0803D4() == 0 || a_pEntity->m_fUnk168 > g_fUnk80195ADC) &&
                     a_pEntity->Unk7F084688() == 0)
                     goto players;
                 goto friends;
@@ -122,13 +122,13 @@ TUnk7F0AEBDCNode *AEnemyBehaviour::Unk7F1B9C6C()
             continue;
         if (pChar->Unk7F080388() || rObject.IsA(&AFriendEntity::ms_oClass)) {
             TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pUnk08->m_vTranslation);
-            if (fFriendDist == -1.0f || !(fDist >= fFriendDist)) {
+            if (fFriendDist == -1.0f || fDist < fFriendDist) {
                 fFriendDist = fDist;
                 pFriend = it;
             }
         } else {
             TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pUnk08->m_vTranslation);
-            if (fPlayerDist == -1.0f || !(fDist >= fPlayerDist)) {
+            if (fPlayerDist == -1.0f || fDist < fPlayerDist) {
                 pPlayer = it;
                 fPlayerDist = fDist;
             }
@@ -298,7 +298,7 @@ TBOOL AEnemyBehaviour::Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
     Unk7F1B7F64(&fMin, &fMax);
     fMax *= a_fUnk;
     TBOOL bResult = TFALSE;
-    if (!(fDist > fMax * fMax))
+    if (fDist <= fMax * fMax)
         bResult = fDist >= fMin * fMin;
     return bResult;
 }

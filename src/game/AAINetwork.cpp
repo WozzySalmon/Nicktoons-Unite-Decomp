@@ -147,7 +147,7 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
             }
         }
 
-        if (!bIgnored && !(pRefs[i].fDistSq >= fClosestSq)) {
+        if (!bIgnored && pRefs[i].fDistSq < fClosestSq) {
             pClosest = pRefs[i].pNode;
             fClosestSq = pRefs[i].fDistSq;
         }
@@ -974,7 +974,7 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
     TFLOAT fArea = Unk7F312088(fS * (fS - fA) * (fS - fB) * (fS - fC));
 
     const TFLOAT fThird = 1.0f / 3.0f;
-    if (!(fArea <= s_fMaxArea)) {
+    if (fArea > s_fMaxArea) {
         TVector3 vMiddle(0.0f, 0.0f, 0.0f);
         for (TINT i = 0; i < 3; i++)
             vMiddle += *a_ppVertices[i];

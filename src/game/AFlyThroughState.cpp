@@ -95,9 +95,9 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
-    if (!(m_Unk58.m_fUnk5C <= 0.0f)) {
+    if (m_Unk58.m_fUnk5C > 0.0f) {
         m_Unk58.m_fUnk5C -= a_fDeltaTime;
-        if (!(m_Unk58.m_fUnk5C > 0.0f)) {
+        if (m_Unk58.m_fUnk5C <= 0.0f) {
             Unk7F0111E8();
             return TTRUE;
         }
@@ -108,14 +108,14 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (!(m_Unk58.m_fUnk58 <= 0.0f)) {
+    if (m_Unk58.m_fUnk58 > 0.0f) {
         m_Unk58.m_fUnk58 -= a_fDeltaTime;
-        if (!(m_Unk58.m_fUnk58 >= 0.0f))
+        if (m_Unk58.m_fUnk58 < 0.0f)
             m_Unk58.m_fUnk58 = 0.0f;
         AGameState::SetColour(1, (TINT)(2.0f * m_Unk58.m_fUnk58 * 255.0f));
     }
 
-    if (!(m_Unk58.m_fUnk5C > 0.5f))
+    if (m_Unk58.m_fUnk5C <= 0.5f)
         AGameState::SetColour(1, (TINT)((1.0f - 2.0f * m_Unk58.m_fUnk5C) * 255.0f));
 
     return AGameState::OnUpdate(a_fDeltaTime);

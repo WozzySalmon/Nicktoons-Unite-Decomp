@@ -48,13 +48,13 @@ void TUnk7F2AE338::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         TFLOAT fMaxY = lbl_801984E8;
         TFLOAT *pf = m_pFloats54;
         for (TINT i = 0; i < m_iUnk50; i++) {
-            if (!(fMinX <= pf[0]))
+            if (fMinX > pf[0])
                 fMinX = pf[0];
-            if (!(fMaxX >= pf[0]))
+            if (fMaxX < pf[0])
                 fMaxX = pf[0];
-            if (!(fMinY <= pf[1]))
+            if (fMinY > pf[1])
                 fMinY = pf[1];
-            if (!(fMaxY >= pf[1]))
+            if (fMaxY < pf[1])
                 fMaxY = pf[1];
             pf += 2;
         }

@@ -244,40 +244,40 @@ void ACrockerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xA3:
     case 0xA6:
     case 0xAA:
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0x9A:
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
             Unk7F1C0C58(a_iUnk, TFALSE);
         } else {
             TFLOAT fTime = m_pUnk18->m_fUnkC;
-            if (!(fTime <= Unk7F110898(pBoss)))
+            if (fTime > Unk7F110898(pBoss))
                 Unk7F1C0C58(a_iUnk, TFALSE);
         }
         break;
     case 0xA4:
         if (((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10EBA8())
             Unk7F1C0C58(a_iUnk, TFALSE);
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0xA5:
         if (pBoss->Unk7F10EBC4())
             Unk7F1C0C58(0xA5, TFALSE);
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0xA7:
         if (pBoss->Unk7F10F0B0())
             Unk7F1C0C58(0xA7, TFALSE);
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0xA9:
         if (pBoss->Unk7F10F14C())
             Unk7F1C0C58(0xA9, TFALSE);
-        if (!(m_pUnk18->Unk7F0E8424() <= 0.0f) && !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424()))
+        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
             Unk7F1C0C58(a_iUnk, TFALSE);
         break;
     case 0x9D:

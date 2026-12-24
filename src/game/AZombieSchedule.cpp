@@ -125,7 +125,7 @@ void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
-        if (!(m_fUnk40 >= m_pUnk18->m_fUnkC))
+        if (m_fUnk40 < m_pUnk18->m_fUnkC)
             Unk7F1A7EB0(0xF);
         return;
     case 9:
@@ -135,9 +135,9 @@ void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x98: {
         TFLOAT fTask = m_pUnk18->Unk7F0E8424();
         TFLOAT fZero = 0.0f;
-        if (!(fTask <= fZero)) {
+        if (fTask > fZero) {
             TFLOAT fTime = m_pUnk18->m_fUnkC;
-            if (!(fTime <= m_pUnk18->Unk7F0E8424()))
+            if (fTime > m_pUnk18->Unk7F0E8424())
                 Unk7F1A7EB0(a_iUnk);
         }
         return;

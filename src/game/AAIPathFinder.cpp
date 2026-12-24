@@ -63,7 +63,7 @@ TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rv
 TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius)
 {
     a_pPath->ClearPath();
-    if (!(TVector4::DistanceSq(a_rvStart, a_rvGoal) >= a_fRadius * a_fRadius))
+    if (TVector4::DistanceSq(a_rvStart, a_rvGoal) < a_fRadius * a_fRadius)
         return 2;
 
     TUINT uiFlags = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.m_Values[0];
@@ -157,10 +157,10 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             const TVector4 &rvStart = vStart;
             TFLOAT fDistSq = (vGoal.x - rvStart.x) * (vGoal.x - rvStart.x) + (vGoal.z - rvStart.z) * (vGoal.z - rvStart.z);
             AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
-            if (!(fDistSq <= 4.0f)) {
+            if (fDistSq > 4.0f) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if (!(pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) <= 0.0f) &&
-                       !(pOurMotor->Unk11() <= 0.1f) &&
+            } else if (pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) > 0.0f &&
+                       pOurMotor->Unk11() > 0.1f &&
                        (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
                         pTheirMotor->Unk11() > pOurMotor->Unk11())) {
                 vGoal = a_rvGoal;
@@ -316,7 +316,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
                                                 TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags)
 {
     if (a_rCache.m_iFilledSize == 0 ||
-        !(TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) <= 0.04f * 1.0000001f)) {
+        TVector4::DistanceSq(a_rCache.m_vPosition, a_rvPosition) > 0.04f * 1.0000001f) {
         AAINetwork::ClosestNodes &rNodes = AAINetwork::GetSingleton()->GetClosestNodes2(a_rvPosition, 4, lbl_801981C4, 0xFF);
         for (TINT i = 0; i < rNodes.Size(); i++)
             a_rCache.m_apNodes[i] = rNodes.At(i).pNode;

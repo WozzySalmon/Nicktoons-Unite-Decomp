@@ -76,7 +76,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
         pLook = m_pPlayer->m_pUnk44C->Unk7F084640();
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
-    if (!(fReach <= 0.15f))
+    if (fReach > 0.15f)
         vForward *= fReach + lbl_80195A40;
     else
         vForward *= lbl_80195A40;

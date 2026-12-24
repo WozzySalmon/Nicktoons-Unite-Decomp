@@ -105,7 +105,7 @@ void TUnk7F2034D0::Init(TUnk7F2103A4 a_oText)
         TFLOAT fNewWidth, fNewHeight;
         itLine.Value()->GetDimensions(fNewWidth, fNewHeight);
         fWidth += fNewWidth;
-        if (!(fNewHeight <= fHeight))
+        if (fNewHeight > fHeight)
             fHeight = fNewHeight;
     }
     SetDimensions(fWidth, fHeight);

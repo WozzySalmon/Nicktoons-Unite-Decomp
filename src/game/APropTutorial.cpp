@@ -122,7 +122,7 @@ void APropTutorial::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pUnk228->Unk7F1F8520(pGlow->m_fUnk8 + 1.75f);
     }
 
-    if (m_pUnk224 && !(TVector4::DistanceSq(m_pUnk224->m_vTranslation, m_vTranslation) < 25.0f)) {
+    if (m_pUnk224 && TVector4::DistanceSq(m_pUnk224->m_vTranslation, m_vTranslation) >= 25.0f) {
         m_pUnk224 = TNULL;
         TUnk80195958::ms_pSingleton->HideMessage();
         m_fUnk220 = 0.0f;
@@ -147,12 +147,12 @@ void APropTutorial::Unk7F13AA34()
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
         if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
             TFLOAT fDistSq = DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation);
-            if (!(fMinDistSq < fDistSq))
+            if (fMinDistSq >= fDistSq)
                 fMinDistSq = fDistSq;
         }
     }
 
-    if (!(fMinDistSq >= 25.0f)) {
+    if (fMinDistSq < 25.0f) {
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
         if (m_pUnk228)
             m_pUnk228->Unk7F1F84D8(fGlow * 0.15f);

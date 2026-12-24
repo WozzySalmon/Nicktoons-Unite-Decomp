@@ -126,7 +126,7 @@ void ACalamitousSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xAC: {
         if (((TUnk7F11BAB0 *)m_pUnk0C)->m_pUnk850 == TNULL) {
             TFLOAT f = m_pUnk18->Unk7F0E8424();
-            if (!(f <= 0.0f)) {
+            if (f > 0.0f) {
                 TFLOAT fTime = m_pUnk18->Unk7F0E8438();
                 TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
                 if (fTime <= fLimit)
@@ -144,17 +144,17 @@ void ACalamitousSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         Unk7F1C0C58(a_iUnk, 0);
         return;
     case 0xAF:
-        if (!(m_pUnk18->m_fUnkC <= g_pUnk80195B1C->m_pUnkC->m_fUnk128))
+        if (m_pUnk18->m_fUnkC > g_pUnk80195B1C->m_pUnkC->m_fUnk128)
             Unk7F1C0C58(0xAF, 0);
         return;
     case 0xF:
     case 0xAD:
     case 0xB0: {
         TFLOAT f = m_pUnk18->Unk7F0E8424();
-        if (!(f <= 0.0f)) {
+        if (f > 0.0f) {
             TFLOAT fTime = m_pUnk18->Unk7F0E8438();
             TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
-            if (!(fTime <= fLimit)) {
+            if (fTime > fLimit) {
                 Unk7F1C0C58(a_iUnk, 0);
                 return;
             }

@@ -175,7 +175,7 @@ void ASyndicateGrunt::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_fUnk410 += a_fDeltaTime;
     if (m_pUnk420 != 0) {
         m_fUnk41C += a_fDeltaTime;
-        if (!(m_fUnk41C <= 2.2f))
+        if (m_fUnk41C > 2.2f)
             Unk7F0C9E34();
     }
     TINT eState = Unk7F084624();
@@ -315,7 +315,7 @@ void ASyndicateGrunt::Unk7F07C86C(TFLOAT a_fDeltaTime)
 {
     if (Unk7F084624() == 2) {
         m_fUnk414 -= a_fDeltaTime;
-        if (!(m_fUnk414 > 0.0f) && m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0) {
+        if (m_fUnk414 <= 0.0f && m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0) {
             m_pAnimD0->PlayAnimation(s_strIdle2SG.m_oString);
             m_fUnk414 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
         } else if (m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0 &&

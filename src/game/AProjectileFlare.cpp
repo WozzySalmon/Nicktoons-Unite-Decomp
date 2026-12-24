@@ -77,7 +77,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
 
     if (m_iUnk7C == 1) {
         m_fUnk80 -= a_fDeltaTime;
-        if (!(m_fUnk80 < 0.0f)) {
+        if (m_fUnk80 >= 0.0f) {
             TVector4 vDirection(m_vUnk20);
             vDirection.Normalise();
             vDirection.w = 1.0f;
@@ -90,7 +90,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         AProjectile::Unk03(a_fDeltaTime);
 
         m_fUnk54 = 2.0f * m_vUnk20.Magnitude() * a_fDeltaTime + m_fUnk54;
-        if (!(lbl_801984D0 > m_fUnk54))
+        if (lbl_801984D0 <= m_fUnk54)
             m_fUnk54 -= lbl_801984D0;
 
         TVector4 vRot;
@@ -103,7 +103,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         oMatrix.GetTranslation() = TVector4::VEC_ZERO;
         const TVector4 &rNegY = TVector4::VEC_NEGY;
-        if (!(TMath::Abs(vDirection.Unk7F299154(rNegY)) <= 0.9f))
+        if (TMath::Abs(vDirection.Unk7F299154(rNegY)) > 0.9f)
             oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_POSZ);
         else
             oMatrix.Unk7F2933F8(vDirection, rNegY);
@@ -123,7 +123,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
 
         m_oUnk88.Unk7F1E18F0();
         if (m_vUnk20.y >= 1.0f || (m_iUnkB4 != 0 &&
-            !(TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) > 1.0f))) {
+            TVector4::DistanceSqXZ(m_vUnkC0, m_vUnk10) <= 1.0f)) {
             Unk7F1802D0();
             return;
         }

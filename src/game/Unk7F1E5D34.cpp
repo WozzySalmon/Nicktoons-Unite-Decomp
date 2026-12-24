@@ -188,10 +188,10 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
         m_afSwing[i] = a_fDeltaTime * ((1.0f - TMath::Abs(m_afSwing[i]) * 4.0f) * 0.8f + 0.2f) * m_afSwingDir[i] +
                        m_afSwing[i];
         TFLOAT fSwing = m_afSwing[i];
-        if (!(fSwing < 0.25f)) {
+        if (fSwing >= 0.25f) {
             m_afSwing[i] = 0.25f - (fSwing - 0.25f);
             m_afSwingDir[i] = -m_afSwingDir[i];
-        } else if (!(fSwing > -0.25f)) {
+        } else if (fSwing <= -0.25f) {
             m_afSwing[i] = -0.25f - (fSwing + 0.25f);
             m_afSwingDir[i] = -m_afSwingDir[i];
         }
@@ -204,12 +204,12 @@ void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
         TMatrix44 oSpin = oTilt;
 
         m_afSpin[i] = s_afSpinSpeed[i] * a_fDeltaTime + m_afSpin[i];
-        if (!(g_fTwoPi > m_afSpin[i]))
+        if (g_fTwoPi <= m_afSpin[i])
             m_afSpin[i] -= g_fTwoPi;
         oTilt.Unk7F2932B8(m_afSpin[i]);
 
         m_afTwist[i] = s_afTwistSpeed[i] * a_fDeltaTime + m_afTwist[i];
-        if (!(g_fTwoPi > m_afTwist[i]))
+        if (g_fTwoPi <= m_afTwist[i])
             m_afTwist[i] -= g_fTwoPi;
         oSpin.Unk7F2932B8(m_afTwist[i]);
 

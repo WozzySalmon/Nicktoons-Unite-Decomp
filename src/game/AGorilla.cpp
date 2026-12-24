@@ -97,10 +97,10 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTCharEntity *pEntity = (ANTCharEntity *)AEntityHashResultAt(pResults, i).m_pEntity;
         if (pEntity->m_pUnk20 != TNULL && pEntity->m_pUnk20->TestUnk38(0xC1)) {
-            if (!(TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 >= a_f1)) {
+            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 < a_f1) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
-                if (!(TVector4::DotProduct3(a_rcDirection, vDirection) <= a_f2)) {
+                if (TVector4::DotProduct3(a_rcDirection, vDirection) > a_f2) {
                     iHits++;
                     TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fUnk80;
                     pEntity->Unk7F084650(static_cast<TObject *>(this), a_iUnk, &vHit);
@@ -135,7 +135,7 @@ void AGorilla::Unk7F07C86C(TFLOAT a_fDeltaTime)
         break;
     case 2:
         m_fUnk2F0 -= a_fDeltaTime;
-        if (!(m_fUnk2F0 > 0.0f)) {
+        if (m_fUnk2F0 <= 0.0f) {
             switch (ARandom::GetSingleton()->m_oRandom.GetInt(4)) {
             case 0:
                 if (m_pAnimD0->Unk7F020E64(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())

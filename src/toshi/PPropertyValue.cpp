@@ -241,11 +241,11 @@ TBOOL PPropertyValue::CanBeType(const TClass *a_pType) const
 
     if (pType == TYPE_INT)
         return a_pType == TYPE_INT || a_pType == TYPE_UINT32 ||
-               (a_pType == TYPE_FLOAT && !(TFLOAT(m_uValue.m_iValue) >= 1e+08f));
+               (a_pType == TYPE_FLOAT && TFLOAT(m_uValue.m_iValue) < 1e+08f);
 
     if (pType == TYPE_UINT32)
         return a_pType == TYPE_INT || a_pType == TYPE_UINT32 ||
-               (a_pType == TYPE_FLOAT && !(TFLOAT(m_uValue.m_iValue) >= 1e+08f));
+               (a_pType == TYPE_FLOAT && TFLOAT(m_uValue.m_iValue) < 1e+08f);
 
     if (pType == TYPE_FLOAT)
         return a_pType == TYPE_FLOAT ||

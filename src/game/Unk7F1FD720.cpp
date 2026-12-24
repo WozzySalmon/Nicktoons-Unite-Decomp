@@ -92,17 +92,17 @@ void TUnk7F1FD720::Unk7F1FDC24(TFLOAT a_fDeltaTime)
     if (m_aModels[7]) {
         TFLOAT fAlpha;
         TFLOAT fHeight;
-        if (!(m_fTime > 0.25f)) {
+        if (m_fTime <= 0.25f) {
             fAlpha = 1.0f;
             fHeight = m_fTime * 7.5757575f;
-        } else if (!(m_fTime > 0.33f)) {
+        } else if (m_fTime <= 0.33f) {
             fAlpha = 1.0f - (m_fTime - 0.25f) * 0.92592592f;
             fHeight = m_fTime * 7.5757575f;
         } else {
             fAlpha = 1.0f - (m_fTime - 0.25f) * 0.92592592f;
             fHeight = 2.5f - (m_fTime - 0.33f);
         }
-        if (!(fHeight <= 0.0f)) {
+        if (fHeight > 0.0f) {
             TVector4 vScale(2.0f, fHeight, 2.0f, 1.0f);
             m_aModels[7]->m_vUnk20 = vScale;
         } else {
@@ -111,19 +111,19 @@ void TUnk7F1FD720::Unk7F1FDC24(TFLOAT a_fDeltaTime)
         m_aModels[7]->Unk7F05C5A0(fAlpha);
     }
 
-    if (!(m_fTime <= 0.0f))
+    if (m_fTime > 0.0f)
         Unk7F1FDF9C(a_fDeltaTime, 0);
-    if (!(m_fTime <= 0.25f)) {
+    if (m_fTime > 0.25f) {
         Unk7F1FDF9C(a_fDeltaTime, 1);
         Unk7F1FE190(a_fDeltaTime, 5);
     }
-    if (!(m_fTime <= 0.5f))
+    if (m_fTime > 0.5f)
         Unk7F1FDF9C(a_fDeltaTime, 2);
-    if (!(m_fTime <= 0.75f)) {
+    if (m_fTime > 0.75f) {
         Unk7F1FDF9C(a_fDeltaTime, 3);
         Unk7F1FE190(a_fDeltaTime, 6);
     }
-    if (!(m_fTime <= 1.0f))
+    if (m_fTime > 1.0f)
         Unk7F1FDF9C(a_fDeltaTime, 4);
     m_fTime += a_fDeltaTime;
 }
@@ -153,7 +153,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
     TVector4 vPos;
     Unk7F05BF24(m_aModels[a_iRing], vPos);
     m_afSpeed[a_iRing] += a_fDeltaTime * -2.0f;
-    if (!(m_afSpeed[a_iRing] >= 0.0f))
+    if (m_afSpeed[a_iRing] < 0.0f)
         m_afSpeed[a_iRing] = 0.0f;
     vPos.Add(TVector4::VEC_NEGY * m_afSpeed[a_iRing] * a_fDeltaTime);
     m_aModels[a_iRing]->Unk7F05BEC0(vPos);
@@ -161,7 +161,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
         m_apEffects[a_iRing]->m_vPosition = vPos;
 
     m_afLife[a_iRing] -= a_fDeltaTime;
-    if (!(m_afLife[a_iRing] >= 0.0f)) {
+    if (m_afLife[a_iRing] < 0.0f) {
         m_afLife[a_iRing] = 0.0f;
         if (m_apEffects[a_iRing]) {
             m_apEffects[a_iRing]->Unk7F22CF48(0, 1);
@@ -169,7 +169,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
         }
     }
     TFLOAT fFade = m_afLife[a_iRing] * 0.6666667f;
-    if (!(fFade <= 0.5f))
+    if (fFade > 0.5f)
         m_aModels[a_iRing]->Unk7F05C5A0(1.0f);
     else
         m_aModels[a_iRing]->Unk7F05C5A0(fFade + fFade);
@@ -181,10 +181,10 @@ void TUnk7F1FD720::Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing)
     TFLOAT fScale = m_afScale[a_iRing - 5];
     SetModelUnk20(m_aModels[a_iRing], fScale);
     m_afLife[a_iRing] -= a_fDeltaTime;
-    if (!(m_afLife[a_iRing] >= 0.0f))
+    if (m_afLife[a_iRing] < 0.0f)
         m_afLife[a_iRing] = 0.0f;
     TFLOAT fFade = m_afLife[a_iRing] * 0.6666667f;
-    if (!(fFade <= 0.66f))
+    if (fFade > 0.66f)
         m_aModels[a_iRing]->Unk7F05C5A0(1.0f);
     else
         m_aModels[a_iRing]->Unk7F05C5A0(fFade * 1.5151515f);

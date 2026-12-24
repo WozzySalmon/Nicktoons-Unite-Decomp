@@ -77,7 +77,7 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     for (TINT i = 1; i <= iSteps; i++) {
         TFLOAT fTime = (TFLOAT)i * m_fUnk38;
         TFLOAT fFraction = fTime / m_fUnk30;
-        if (!(fFraction <= 1.0f))
+        if (fFraction > 1.0f)
             fFraction = 1.0f;
 
         TVector4 vLerp;
@@ -103,9 +103,9 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 // AParticle.cpp would then emit its -1.0f constant.
 static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 {
-    if (a_pParticle->m_fLifeTime != -1.0f && !(a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)) {
+    if (a_pParticle->m_fLifeTime != -1.0f && a_pParticle->m_fAge < a_pParticle->m_fLifeTime) {
         a_pParticle->m_fAge += a_fDeltaTime;
-        if (!(a_pParticle->m_fAge < a_pParticle->m_fLifeTime))
+        if (a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)
             a_pParticle->Unk7F22C33C();
     }
 }

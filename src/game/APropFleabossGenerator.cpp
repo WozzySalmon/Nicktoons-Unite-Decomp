@@ -158,7 +158,7 @@ void APropFleabossGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
     AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
 
     m_fUnk188 += a_fDeltaTime;
-    if (!(m_fUnk188 < 0.05f)) {
+    if (m_fUnk188 >= 0.05f) {
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         for (TINT i = 0; i < 3; i++) {
             if (m_aUnk118[i]) {

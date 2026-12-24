@@ -83,7 +83,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
         TINT iNumSteps = TINT(pCur->m_oArc.m_fSpan * (60.0f / 360.0f));
         TFLOAT fStart = pCur->m_oArc.m_fCenter - fHalfSpan;
 
-        if (!(fStart >= 0.0f))
+        if (fStart < 0.0f)
             fStart += 360.0f;
 
         TINT iStart = TINT(fStart * (60.0f / 360.0f));
@@ -92,7 +92,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
             TINT iDist = iOffset - j;
             TFLOAT fWeight = 0.0f;
 
-            if (!(pCur->m_fWeight <= 0.0f)) {
+            if (pCur->m_fWeight > 0.0f) {
                 TFLOAT fFalloff = TFLOAT(iDist < 0 ? -iDist : iDist) * 0.0016666668f;
 
                 // Steering away from what blocks the move falls off slower.
@@ -107,7 +107,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
             TINT iBucket = (iStart + j) % 60;
             aBuckets[iBucket].fSum += fWeight;
 
-            if (!(fWeight <= aBuckets[iBucket].fMax)) {
+            if (fWeight > aBuckets[iBucket].fMax) {
                 aBuckets[iBucket].fMax = fWeight;
                 aBuckets[iBucket].pBest = &it.Value();
             }
@@ -118,7 +118,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
     TFLOAT fBest = 0.0f;
 
     for (TINT i = 0; i < 60; i++) {
-        if (!(aBuckets[i].fSum <= fBest)) {
+        if (aBuckets[i].fSum > fBest) {
             fBest = aBuckets[i].fSum;
             iBest = i;
         }
@@ -133,7 +133,7 @@ TBOOL AAIMoveSolver::Solve(ConstraintList &a_rSuggestions, TFLOAT &a_rfSolution)
     // The exact center of the best constraint when it's inside the bucket.
     TFLOAT fCenter = aBuckets[iBest].pBest->m_oArc.m_fCenter;
 
-    if (!(fCenter <= fYaw) && !(fCenter > fYaw + 6.0f))
+    if (fCenter > fYaw && fCenter <= fYaw + 6.0f)
         a_rfSolution = fCenter;
 
     return TTRUE;
@@ -149,13 +149,13 @@ void AAIMoveSolver::NormaliseContraints(ConstraintList &a_rConstraints)
         TFLOAT fWeight0 = s_aContraintTypeWeights[pCur->m_eType][0];
         TFLOAT fWeight1 = s_aContraintTypeWeights[pCur->m_eType][1];
 
-        if (!(pCur->m_fWeight <= 0.0f))
+        if (pCur->m_fWeight > 0.0f)
             pCur->m_fWeight = pCur->m_fWeight * (fWeight1 - fWeight0) + fWeight0;
 
-        if (!(pCur->m_oArc.m_fCenter >= 0.0f))
+        if (pCur->m_oArc.m_fCenter < 0.0f)
             pCur->m_oArc.m_fCenter += 360.0f;
 
-        if (!(pCur->m_oArc.m_fCenter < 360.0f))
+        if (pCur->m_oArc.m_fCenter >= 360.0f)
             pCur->m_oArc.m_fCenter -= 360.0f;
     }
 }

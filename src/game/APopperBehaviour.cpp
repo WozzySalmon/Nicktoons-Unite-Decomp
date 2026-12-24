@@ -56,17 +56,17 @@ void APopperBehaviour::Unk7F1B7760()
         vDir.NormaliseXZ();
         vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
         vForward.NormaliseXZ();
-        if (!(vForward.GetAngleBetweenVector(vDir) <= 0.785f)) {
+        if (vForward.GetAngleBetweenVector(vDir) > 0.785f) {
             iSchedule = 0x6C;
         } else {
             TUnk80195B70 *pTable = TUnk80195B70::ms_pSingleton;
-            if (!(m_fUnk120 >= 0.0f) && !(fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8)) {
+            if (m_fUnk120 < 0.0f && fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
                 iSchedule = 0x6E;
                 m_fUnk120 = pTable->m_pUnk0->m_fUnk24;
-            } else if (!(fDistSq < pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4)) {
+            } else if (fDistSq >= pTable->m_pUnk4->m_fUnk4 * pTable->m_pUnk4->m_fUnk4) {
                 iSchedule = 0xD;
-            } else if (!(fDistSq >= pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8)) {
-                if (!(m_fUnk120 >= 0.0f)) {
+            } else if (fDistSq < pTable->m_pUnk4->m_fUnk8 * pTable->m_pUnk4->m_fUnk8) {
+                if (m_fUnk120 < 0.0f) {
                     iSchedule = 0x6E;
                     m_fUnk120 = pTable->m_pUnk0->m_fUnk4;
                 } else {
@@ -86,7 +86,7 @@ void APopperBehaviour::Unk7F1B7760()
 
 void APopperBehaviour::Unk9(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk120 <= 0.0f))
+    if (m_fUnk120 > 0.0f)
         m_fUnk120 -= a_fDeltaTime;
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }

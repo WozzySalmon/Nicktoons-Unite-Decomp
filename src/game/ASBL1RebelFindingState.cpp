@@ -115,7 +115,7 @@ void ASBL1RebelFindingState::Unk7F201C00()
 void ASBL1RebelFindingState::Unk7F201C7C(TFLOAT a_fDeltaTime)
 {
     m_fTimer -= a_fDeltaTime;
-    if (!(m_fTimer > 0.0f)) {
+    if (m_fTimer <= 0.0f) {
         m_vecRebels.Clear();
         TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(0);
         m_bUnk58 = TFALSE;

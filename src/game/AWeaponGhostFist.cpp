@@ -30,10 +30,10 @@ AWeaponGhostFist::~AWeaponGhostFist()
 void AWeaponGhostFist::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk30;
-    if (!(fValue < 0.0f)) {
+    if (fValue >= 0.0f) {
         TFLOAT fNew = a_fDeltaTime * 3.0f + fValue;
         m_fUnk30 = fNew;
-        if (!(fNew <= 1.0f)) {
+        if (fNew > 1.0f) {
             m_iUnk34 = 0;
             m_fUnk30 = -1.0f;
         }

@@ -70,7 +70,7 @@ void AMiniFleabotBehaviour::Unk7F1B7760()
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
             TUnk80195B58Data *pData = g_pUnk80195B58->m_pUnk4;
-            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || !(fAngle <= 0.3f * lbl_801984C8))
+            if (fDistance >= pData->m_fUnk8 || fDistance < pData->m_fUnk4 || fAngle > 0.3f * lbl_801984C8)
                 iSchedule = 0x64;
             else
                 iSchedule = 0x63;

@@ -209,7 +209,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             break;
         case 1: {
             m_fUnkC4 += a_fDeltaTime;
-            if (!(m_fUnkC4 < 0.5f)) {
+            if (m_fUnkC4 >= 0.5f) {
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(
                     &((ANTWorldEntity *)m_pEntity)->m_vTranslation, &uCount, 2.0f, TNULL, 0, 500, 0);
@@ -237,7 +237,7 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             }
 
             m_fUnkC8 -= a_fDeltaTime;
-            if (!(m_fUnkC8 > 0.0f)) {
+            if (m_fUnkC8 <= 0.0f) {
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                 m_fUnkC8 = pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk100,
                                                    TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk104);
@@ -276,9 +276,9 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 m_pUnk88->m_pUnkC->m_vUnk90 = vDir;
             }
 
-            if (!(m_fUnkCC <= 0.0f)) {
+            if (m_fUnkCC > 0.0f) {
                 m_fUnkCC -= a_fDeltaTime;
-                if (!(m_fUnkCC > 0.0f))
+                if (m_fUnkCC <= 0.0f)
                     m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                         lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (m_fUnkCC > 0.0f)

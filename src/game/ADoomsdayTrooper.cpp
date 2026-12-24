@@ -262,7 +262,7 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
         case 2:
             // The slide slows down by 50 a second.
             m_fUnk5F0 -= a_fDeltaTime * 50.0f;
-            if (!(m_fUnk5F0 >= 0.0f))
+            if (m_fUnk5F0 < 0.0f)
                 m_fUnk5F0 = 0.0f;
         case 1:
             Unk7F0D0AF4(a_fDeltaTime);
@@ -276,9 +276,9 @@ void ADoomsdayTrooper::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
 
-    if (!(m_fUnk444 <= 0.0f)) {
+    if (m_fUnk444 > 0.0f) {
         m_fUnk444 -= a_fDeltaTime;
-        if (!(m_fUnk444 >= 0.0f)) {
+        if (m_fUnk444 < 0.0f) {
             Unk7F0D10E0(1);
             if (m_pAnimD0->Unk7F020E64(s_strBlockStart.m_oString) != 0
                 || m_pAnimD0->Unk7F020E64(s_strBlockLoop.m_oString) != 0)
@@ -748,9 +748,9 @@ void ADoomsdayTrooper::Unk7F0D0744(TFLOAT a_fDeltaTime)
     }
     vTip = mBone.GetTranslation();
     if (Unk7F0D11F4(0, &m_pModel428) != 0) {
-        if (!(m_fUnk42C <= 0.0f)) {
+        if (m_fUnk42C > 0.0f) {
             m_fUnk42C -= a_fDeltaTime;
-            if (!(m_fUnk42C >= 0.0f)) {
+            if (m_fUnk42C < 0.0f) {
                 m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
                 TFLOAT fTwoPi = lbl_801984D0;
                 m_pModel428->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();

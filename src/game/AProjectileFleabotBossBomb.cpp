@@ -161,7 +161,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         m_fUnk58 += a_fDeltaTime;
         if (m_pUnk44)
             fMax = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4)->m_pUnkC->m_pUnk4->m_afSize[1];
-        if (!(fMax >= m_fUnk58))
+        if (fMax < m_fUnk58)
             m_fUnk58 = fMax;
 
         TMatrix44 oMatrix;

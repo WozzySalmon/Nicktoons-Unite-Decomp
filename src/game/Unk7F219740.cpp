@@ -150,7 +150,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     TFLOAT fWidth = 0.0f;
     TFLOAT fW, fH;
     m_pUnkB8->GetDimensions(fW, fH);
-    if (!(fH <= fWidth))
+    if (fH > fWidth)
         fWidth = fW;
     m_pUnkC0->GetDimensions(fW, fH);
     fWidth += fW;
@@ -210,7 +210,7 @@ TUnk7F219740::~TUnk7F219740()
 
 void TUnk7F219740::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!(m_oCounter.m_fTarget <= m_oCounter.m_fShown)) {
+    if (m_oCounter.m_fTarget > m_oCounter.m_fShown) {
         SetSound(1);
         m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)TUnk8019565C::ms_pSingleton->m_pUnk2C->m_iUnk124 + m_oCounter.m_fShown;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);

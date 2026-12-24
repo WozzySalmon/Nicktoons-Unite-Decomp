@@ -262,7 +262,7 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
             break;
         }
         case 2:
-            if (!(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 > m_fUnk1C0)) {
+            if (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
                 Unk7F136FC8();
                 m_iUnk170 = 0;
                 m_fUnk1C0 = 0.0f;

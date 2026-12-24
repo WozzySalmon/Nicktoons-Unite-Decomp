@@ -72,7 +72,7 @@ void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
             if (pEmitter) {
                 if (pEmitter->m_pUnkC->m_iUnk8C == 1) {
                     m_aPair0C[i].m_fTimer -= a_fDeltaTime;
-                    if (!(m_aPair0C[i].m_fTimer > 0.0f)) {
+                    if (m_aPair0C[i].m_fTimer <= 0.0f) {
                         m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk8C = 0;
                         m_aPair0C[i].m_fTimer = 0.0f;
                     }
@@ -83,12 +83,12 @@ void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
             }
         }
         m_fUnk04 += a_fDeltaTime;
-        if (!(m_fUnk04 < 1.0f)) {
+        if (m_fUnk04 >= 1.0f) {
             Unk7F1FFE94();
             m_fUnk04 -= 1.0f;
         }
         m_fUnk08 += a_fDeltaTime;
-        if (!(m_fUnk08 < 0.066f)) {
+        if (m_fUnk08 >= 0.066f) {
             Unk7F1FFDC8();
             m_fUnk08 -= 0.066f;
         }
@@ -104,7 +104,7 @@ void TUnk7F1FFB9C::Unk7F1FFDC8()
             TNodeList<AParticle>::Iterator it = TNULL;
             for (it = pList->Begin(); it != pList->End(); it++) {
                 TINT iFrame = it->m_iUnk60;
-                if (!(it->m_fLifeTime - it->m_fAge > 0.198f)) {
+                if (it->m_fLifeTime - it->m_fAge <= 0.198f) {
                     if (iFrame <= 5)
                         iFrame = 6;
                     else

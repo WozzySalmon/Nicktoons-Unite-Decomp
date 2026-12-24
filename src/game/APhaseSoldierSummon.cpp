@@ -130,7 +130,7 @@ void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 1: {
         TFLOAT fTime = m_fUnk154 - a_fDeltaTime;
         m_fUnk154 = fTime;
-        if (!(fTime > 0.0f)) {
+        if (fTime <= 0.0f) {
             m_iUnk150 = 2;
             Unk7F1E7BB8(1.0f);
         } else {
@@ -141,7 +141,7 @@ void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 3: {
         TFLOAT fTime = m_fUnk154 - a_fDeltaTime;
         m_fUnk154 = fTime;
-        if (!(fTime > 0.0f)) {
+        if (fTime <= 0.0f) {
             Unk7F1E7910();
         } else {
             Unk7F1E7BB8(fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188);

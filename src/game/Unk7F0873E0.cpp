@@ -33,7 +33,7 @@ TUnk7F0873E0::~TUnk7F0873E0() {}
 void TUnk7F0873E0::Unk7F087464(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk04 != -1) {
-        if (!(m_fUnk0C <= 0.0f))
+        if (m_fUnk0C > 0.0f)
             m_fUnk0C = m_fUnk0C - a_fDeltaTime;
         else
             Unk7F0875C8();

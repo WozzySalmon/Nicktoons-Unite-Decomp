@@ -17,7 +17,7 @@ AGorillaBehaviour::AGorillaBehaviour() {}
 
 void AGorillaBehaviour::Unk7F1B7760()
 {
-    if (!(m_fUnk18 > 0.0f)) {
+    if (m_fUnk18 <= 0.0f) {
         Unk7F1B8028();
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0);
     }

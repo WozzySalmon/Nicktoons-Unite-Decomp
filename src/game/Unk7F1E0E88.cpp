@@ -75,7 +75,7 @@ void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
     if (m_fTimer == 0.6f)
         m_oModel->Unk7F05C010(1);
     m_fTimer -= a_fDeltaTime;
-    if (!(m_fTimer > 0.0f)) {
+    if (m_fTimer <= 0.0f) {
         m_oModel->Unk7F05C010(0);
         return;
     }

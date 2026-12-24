@@ -319,7 +319,7 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
         Unk7F1CD1EC(m_pUnk130->m_iValue, 0, 0);
 
     // Every 0.1 seconds, the volumes follow the sliders.
-    if (!(m_fUnk134 >= 0.1f)) {
+    if (m_fUnk134 < 0.1f) {
         m_fUnk134 += a_fDeltaTime;
     } else {
         m_fUnk134 = 0.0f;

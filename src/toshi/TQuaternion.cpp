@@ -141,7 +141,7 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
 
     TFLOAT fDot = a_rStart.x * a_rEnd.x + a_rStart.y * a_rEnd.y + a_rStart.z * a_rEnd.z + a_rStart.w * a_rEnd.w;
     TVector4 vEnd;
-    if (!(fDot >= 0.0f)) {
+    if (fDot < 0.0f) {
         vEnd.Set(-a_rEnd.x, -a_rEnd.y, -a_rEnd.z, -a_rEnd.w);
         fDot = -fDot;
     } else {
@@ -150,7 +150,7 @@ void TQuaternion::Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const 
 
     TFLOAT fScale0;
     TFLOAT fScale1;
-    if (!(1.0f - fDot <= 0.001f)) {
+    if (1.0f - fDot > 0.001f) {
         TFLOAT fOmega = fn_7F311134(fDot);
         TFLOAT fOneOverSin = 1.0f / fn_7F312518(fOmega);
         fScale0 = fn_7F312518((1.0f - a_fProgress) * fOmega) * fOneOverSin;

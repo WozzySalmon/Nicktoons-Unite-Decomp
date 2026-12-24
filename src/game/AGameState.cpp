@@ -168,10 +168,10 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
         // The tests are written negated: `x > 0.0f` compiles to a `ble`
         // over the block, the original tests `<=` (and then `>=`) with a
         // cror (as an early return in an inline function does).
-        if (m_pMessageBox && !(m_fMessageTime <= 0.0f)) {
+        if (m_pMessageBox && m_fMessageTime > 0.0f) {
             m_fMessageTime -= a_fDeltaTime;
 
-            if (!(m_fMessageTime >= 0.0f))
+            if (m_fMessageTime < 0.0f)
                 HideMessage();
         }
 
@@ -185,7 +185,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 void AGameState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPriority)
 {
     if (m_fMessageTime <= 0.0f || a_iPriority > m_iMessagePriority) {
-        if (m_pMessageBox && !(m_fMessageTime <= 0.0f))
+        if (m_pMessageBox && m_fMessageTime > 0.0f)
             HideMessage();
 
         m_fMessageTime = a_fTime;

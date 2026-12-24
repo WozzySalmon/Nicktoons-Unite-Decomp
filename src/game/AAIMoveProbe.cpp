@@ -154,15 +154,15 @@ static void ProjectTriangle(const TVector4 &a_rcAxis, const TVector3 *const *a_p
     a_rfMax = a_rfMin = TVector3::DotProduct(a_rcAxis.AsVector3(), *a_ppTriangle[0]);
 
     TFLOAT fDot1 = TVector3::DotProduct(a_rcAxis.AsVector3(), *a_ppTriangle[1]);
-    if (!(fDot1 >= a_rfMin))
+    if (fDot1 < a_rfMin)
         a_rfMin = fDot1;
-    else if (!(fDot1 <= a_rfMax))
+    else if (fDot1 > a_rfMax)
         a_rfMax = fDot1;
 
     TFLOAT fDot2 = TVector3::DotProduct(a_rcAxis.AsVector3(), *a_ppTriangle[2]);
-    if (!(fDot2 >= a_rfMin))
+    if (fDot2 < a_rfMin)
         a_rfMin = fDot2;
-    else if (!(fDot2 <= a_rfMax))
+    else if (fDot2 > a_rfMax)
         a_rfMax = fDot2;
 }
 
@@ -217,7 +217,7 @@ static TBOOL TriangleIntersectsBox(const TVector3 *const *a_ppTriangle, const TV
             vAxis.CrossProduct(avEdges[i], *(const TVector4 *)s_afAxes[j]);
             ProjectTriangle(vAxis, a_ppTriangle, fTriMin, fTriMax);
             ProjectBox(vAxis, a_rcCentre, a_rcExtents, fBoxMin, fBoxMax);
-            if (fBoxMax < fTriMin || !(fTriMax >= fBoxMin))
+            if (fBoxMax < fTriMin || fTriMax < fBoxMin)
                 return TFALSE;
         }
     }
@@ -361,9 +361,9 @@ TINT AAIMoveProbe::TestGroundStep(const TVector4 &a_rvStart, const TVector4 &a_r
 
     // A slope can be climbed a little higher.
     TBOOL bSlope = TFALSE;
-    if (!(vNormal.y > -g_fProbeGroundCos)) {
+    if (vNormal.y <= -g_fProbeGroundCos) {
         TFLOAT fUp = -vNormal.y;
-        if (!(fUp >= 1.0f))
+        if (fUp < 1.0f)
             fT = (1.0f - fUp) / (1.0f - g_fProbeGroundCos);
         bSlope = TTRUE;
         fClimb = fT * g_fSqrt2 + a_fStepHeight;
@@ -480,7 +480,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
     if (s_bLowerGoal)
         a_rvGoal.y -= static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
     TINT iResult;
-    if (!(TMath::Abs(vPosition.y - a_rvGoal.y) - g_fProbeSkin > 2.0f * a_fStepHeight)) {
+    if (TMath::Abs(vPosition.y - a_rvGoal.y) - g_fProbeSkin <= 2.0f * a_fStepHeight) {
         a_rvGoal = vPosition;
         a_rvGoal.y += static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
         iResult = PROBERESULT_Clear;
@@ -557,7 +557,7 @@ TBOOL AAIMoveProbe::ProbeGround(TFLOAT &a_rfProbeDst, const TVector4 &a_rvPositi
                 continue;
             TFLOAT fDistance = a_rfProbeDst + a_rvHalfExtents.y + g_fProbeSkin;
             if (Unk7F0672DC(vStart, TVector4::VEC_POSY, &fDistance, (AAIProbeEntry *)pEntries->AtUnsafe(i), &oFilter) &&
-                !(fDistance >= fNearest)) {
+                fDistance < fNearest) {
                 fNearest = fDistance;
                 bFound = TTRUE;
             }
@@ -613,7 +613,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     ResetObstruction();
     static TVector4 s_vJumpGravity(0.0f, 9.8f * 3.0f, 0.0f);
 
-    if (!(TMath::Abs(a_rvStart.y - a_rvGoal.y) <= 2.0f))
+    if (TMath::Abs(a_rvStart.y - a_rvGoal.y) > 2.0f)
         return PROBERESULT_Wall;
 
     TUnk7F1ACC00 oTrajectory(s_vJumpGravity, a_rvStart, a_rvGoal, TMath::Min(a_rvStart.y, a_rvGoal.y) - 1.6f);
@@ -642,7 +642,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
         vNext.y -= pBBox->y;
         vStep = vNext - vPosition;
         fLength = fDistance = vStep.Magnitude();
-        if (!(fLength > g_fEpsilon))
+        if (fLength <= g_fEpsilon)
             break;
 
         vStep.Divide(fLength);
@@ -658,7 +658,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
                 return PROBERESULT_PushableObject;
             }
             if (oTrajectory.GetTime() < oTrajectory.GetTotalTime() * s_fJumpLandTime ||
-                vNormal.y > -g_fProbeGroundCos || !(fDistance > fLength * 0.5f)) {
+                vNormal.y > -g_fProbeGroundCos || fDistance <= fLength * 0.5f) {
                 m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
                 m_oObstruction.m_fUnk24 = -1.0f;
                 m_oObstruction.m_pObject = pHit;

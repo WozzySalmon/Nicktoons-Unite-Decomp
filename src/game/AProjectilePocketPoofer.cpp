@@ -112,7 +112,7 @@ void AProjectilePocketPoofer::Unk07()
 void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk40 > 1.0f ||
-        !((m_fUnk40 = m_fUnk40 + a_fDeltaTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk74) <= 1.0f)) {
+        (m_fUnk40 = m_fUnk40 + a_fDeltaTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk74) > 1.0f) {
         Unk06();
         return;
     }

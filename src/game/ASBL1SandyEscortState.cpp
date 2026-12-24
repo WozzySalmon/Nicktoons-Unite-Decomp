@@ -91,7 +91,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
     }
 
     case 2: {
-        if (!(m_fUnk64 <= 0.0f)) {
+        if (m_fUnk64 > 0.0f) {
             m_fUnk64 -= a_fDeltaTime * 0.5f;
             m_fUnk64 = TMath::Max(0.0f, m_fUnk64);
             SetFadeAlpha(m_fUnk64);
@@ -101,14 +101,14 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 
         m_fUnk68 += a_fDeltaTime;
 
-        if (!(TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) >= 10.0f)) {
+        if (TVector4::Distance(m_vecUnk70, m_pUnk5C->m_vTranslation) < 10.0f) {
             m_vecUnk70 -= m_vecUnk80 * a_fDeltaTime;
             ((TUnk7F01F518 *)pController->m_pUnk164)->Unk7F01F518(m_vecUnk70, m_pUnk5C->m_vTranslation);
         }
 
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
-        if (!(m_fUnk68 <= 10.0f)) {
+        if (m_fUnk68 > 10.0f) {
             AGameLoader::Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
             return TFALSE;
         }

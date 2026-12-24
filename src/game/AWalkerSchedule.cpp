@@ -152,15 +152,15 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
             // 3.5, 1 beyond 2.5, else no step.
             TFLOAT fForce = oTarget.MagnitudeXZ();
             oTarget.NormaliseXZ();
-            if (!(fForce <= 4.5f))
+            if (fForce > 4.5f)
                 fForce = 3.0f;
-            else if (!(fForce <= 3.5f))
+            else if (fForce > 3.5f)
                 fForce = 2.0f;
-            else if (!(fForce <= 2.5f))
+            else if (fForce > 2.5f)
                 fForce = 1.0f;
             else
                 fForce = 0.0f;
-            if (!(fForce <= 0.0f)) {
+            if (fForce > 0.0f) {
                 AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
                 return !pNavigator->Unk7F1BD1FC(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
@@ -185,7 +185,7 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         goto check;
     case 0xF: {
         TFLOAT fTime = m_fUnk58;
-        if (!(fTime <= 0.0f) && m_pUnk18->m_fUnkC > fTime)
+        if (fTime > 0.0f && m_pUnk18->m_fUnkC > fTime)
             goto change;
         if (fTime >= 0.0f)
             return;

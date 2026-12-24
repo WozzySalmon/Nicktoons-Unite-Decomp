@@ -71,7 +71,7 @@ void APropShrinkable::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069E78(m_fUnk168, "ShrinkTime");
 
     TFLOAT fScale;
-    if (a_pProperties->Unk7F069C10(fScale, "ShrinkScale") == TTRUE && !(fScale <= 0.0f)) {
+    if (a_pProperties->Unk7F069C10(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {
         m_vUnk170.z = fScale * 0.01f;
         m_vUnk170.y = fScale * 0.01f;
         m_vUnk170.x = fScale * 0.01f;
@@ -97,7 +97,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk160) {
     case 1:
-        if (!(m_fUnk184 >= 1.0f)) {
+        if (m_fUnk184 < 1.0f) {
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fTime = m_fUnk184;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
@@ -112,7 +112,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        if (!(2.0f * m_fUnk184 >= 1.0f)) {
+        if (2.0f * m_fUnk184 < 1.0f) {
             m_fUnk184 += a_fDeltaTime;
             TFLOAT fTime = 2.0f * m_fUnk184;
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
@@ -124,7 +124,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 3:
         if (m_iUnk180 == 0) {
             m_fUnk164 -= a_fDeltaTime;
-            if (!(m_fUnk164 > 0.0f)) {
+            if (m_fUnk164 <= 0.0f) {
                 if (Unk7F16BDA4() != 0) {
                     m_iUnk160 = 2;
                     m_pUnk20 = m_pUnk144;

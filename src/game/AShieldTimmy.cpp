@@ -78,7 +78,7 @@ void AShieldTimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk15C != 0) {
         AShield::Unk7F082B5C(a_fDeltaTime);
         m_fUnk184 -= a_fDeltaTime;
-        if (!(m_fUnk184 > 0.0f)) {
+        if (m_fUnk184 <= 0.0f) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
             TFLOAT fMin = 0.25f;
             TFLOAT fMax = 0.45f;

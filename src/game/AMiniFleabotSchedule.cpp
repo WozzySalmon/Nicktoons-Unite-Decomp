@@ -104,7 +104,7 @@ void AMiniFleabotSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             Unk7F1C0C58(a_iUnk, 0);
         // fall through
     case 0x87:
-        if (!(m_pUnk18->m_fUnkC <= g_pUnk80195B58->m_pUnk0->m_fUnk20))
+        if (m_pUnk18->m_fUnkC > g_pUnk80195B58->m_pUnk0->m_fUnk20)
             Unk7F1C0C58(a_iUnk, 0);
         return;
     case 0x10:
@@ -113,7 +113,7 @@ void AMiniFleabotSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0xF: {
         TUnk7F1C2810 *pManager = m_pUnk18;
-        if (!(pManager->m_fUnkC <= m_fUnk58)) {
+        if (pManager->m_fUnkC > m_fUnk58) {
             Unk7F1C0C58(pManager->m_pUnk4 != TNULL
                             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
         }

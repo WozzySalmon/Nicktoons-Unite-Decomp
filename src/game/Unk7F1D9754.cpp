@@ -181,7 +181,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9D60(TINT a_iKey)
 {
     TUnk7F1D9EBC *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
-        if (!(pGlow->m_fTimer <= 0.0f) && a_iKey == pGlow->m_iKey)
+        if (pGlow->m_fTimer > 0.0f && a_iKey == pGlow->m_iKey)
             return pGlow;
     }
     return TNULL;
@@ -190,7 +190,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::Unk7F1D9D60(TINT a_iKey)
 TUnk7F1DA5E4 *TUnk7F1D9754::Unk7F1D9DA0(TINT a_iKey, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (!(m_aRings[a_iRow][i].m_fTimer <= 0.0f) && a_iKey == m_aRings[a_iRow][i].m_iKey)
+        if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)
             return &m_aRings[a_iRow][i];
     }
     return TNULL;

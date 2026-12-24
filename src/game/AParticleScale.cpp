@@ -53,18 +53,18 @@ void AParticleScale::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     } else {
         TFLOAT fStep = a_fDeltaTime * m_fRate;
 
-        if (!(fScale <= m_fTargetSize)) {
+        if (fScale > m_fTargetSize) {
             fScale -= fStep;
-            if (!(fScale >= m_fTargetSize))
+            if (fScale < m_fTargetSize)
                 fScale = m_fTargetSize;
         } else {
             fScale += fStep;
-            if (!(fScale <= m_fTargetSize))
+            if (fScale > m_fTargetSize)
                 fScale = m_fTargetSize;
         }
     }
 
-    if (!(fScale >= 0.0f))
+    if (fScale < 0.0f)
         fScale = 0.0f;
 
     a_pParticle->m_fUnk5C = fScale;

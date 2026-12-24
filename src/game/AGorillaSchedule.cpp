@@ -76,10 +76,10 @@ TBOOL AGorillaSchedule::Unk7F1A9AEC()
     TBOOL bResult = 0;
     TFLOAT fValue = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
 
-    if (!(fValue <= 0.0f)) {
+    if (fValue > 0.0f) {
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
         TFLOAT fCurrent = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
-        if (!(fLimit <= fCurrent))
+        if (fLimit > fCurrent)
             bResult = 1;
     }
     return bResult;

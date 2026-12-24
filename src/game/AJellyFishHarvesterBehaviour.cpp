@@ -91,7 +91,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
                 iStateId = 0x41;
             break;
         case 2:
-                        if (!(fMagnitude >= 1.4f)) {
+                        if (fMagnitude < 1.4f) {
                 if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
                     Unk7F0E7DB8(3);
                     iStateId = 0x43;

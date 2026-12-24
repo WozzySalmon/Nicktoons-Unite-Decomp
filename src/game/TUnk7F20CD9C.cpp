@@ -162,7 +162,7 @@ void TUnk7F20CD9C::Unk7F20D260(TINT a_iMode)
 
 void TUnk7F20CD9C::Unk7F20D374()
 {
-    if (!(m_fUnkC4 < TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkAC)) {
+    if (m_fUnkC4 >= TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkAC) {
         Unk7F20D4DC(1);
         Unk7F20D508(0);
     }

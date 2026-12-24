@@ -66,7 +66,7 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
         TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
         if (pCollision->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
-            if (!(__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+            if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 mtx(TMatrix44::IDENTITY);
                 mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
                 vHit.y += -0.02f;
@@ -103,12 +103,12 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
     TBOOL bUnk = m_fUnk10 == 0.1f;
     m_fUnk0C = a_fDeltaTime * -2.5f + m_fUnk0C;
     m_fUnk08 = fTime;
-    if (!(fTime <= 2.0f)) {
+    if (fTime > 2.0f) {
         Release();
         return;
     }
     TFLOAT fAlpha = 0.0f;
-    if (!(fTime >= 0.5f))
+    if (fTime < 0.5f)
         fAlpha = fTime + fTime;
     else
         fAlpha = 1.0f - (fTime - 0.5f) * 0.6666667f;
@@ -118,7 +118,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
     SetModelUnk20(m_aoRefs[0], m_fUnk10);
     SetModelUnk20(m_aoRefs[1], m_fUnk10);
     TFLOAT fValue = a_fDeltaTime * -0.125f + m_oUnk14.GetUnkC();
-    if (!(fValue >= 0.0f))
+    if (fValue < 0.0f)
         fValue = 0.0f;
     m_oUnk14.Set(fValue, 0.0f);
     m_oUnk14.Unk7F1F6ED4(a_fDeltaTime);

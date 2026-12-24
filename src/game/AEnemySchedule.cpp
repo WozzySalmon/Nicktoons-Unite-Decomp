@@ -286,7 +286,7 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x1F:
     case 0x20:
-        if (!(m_pUnk18->Unk7F0E8438() <= m_fUnk40)) {
+        if (m_pUnk18->Unk7F0E8438() > m_fUnk40) {
             Unk7F1C0C58(a_iUnk, 0);
             return;
         }
@@ -318,7 +318,7 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x1D:
-        if (!(m_pUnk18->Unk7F0E8438() > Unk7F0C7630())) {
+        if (m_pUnk18->Unk7F0E8438() <= Unk7F0C7630()) {
             if (Unk7F0C59F8()->Unk7F0C3568() > Unk7F0C59F8()->Unk7F0C35C8()) {
                 Unk7F1C1A70(a_fDeltaTime);
                 return;
@@ -333,7 +333,7 @@ void AEnemySchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_pUnk18->Unk7F0E8424() <= 0.0f)
             return;
         if (!(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10) ||
-            !(m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())) {
+            m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
             Unk7F1C0C58(a_iUnk, 0);
             return;
         }
@@ -509,7 +509,7 @@ TBOOL AEnemySchedule::Unk7F0C72B4(TFLOAT a_fDeltaTime)
     case 9: {
         bDone = TFALSE;
         TFLOAT fTime = m_pUnk18->m_fUnkC;
-        if (!(fTime < Unk7F0C763C()))
+        if (fTime >= Unk7F0C763C())
             bDone = OwnerMotor(this)->Unk15() == TTRUE;
         return bDone;
     }

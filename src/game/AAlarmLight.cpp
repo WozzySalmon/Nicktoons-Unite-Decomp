@@ -40,17 +40,17 @@ void AAlarmLight::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_iUnkD0 != 0) {
         if (m_iUnkD8 != 0) {
-            if (!(m_fUnkD4 > 0.2f)) {
+            if (m_fUnkD4 <= 0.2f) {
                 m_fUnkD4 += a_fDeltaTime;
-                if (!(m_fUnkD4 < 0.2f)) {
+                if (m_fUnkD4 >= 0.2f) {
                     m_fUnkD4 = 0.2f;
                     m_iUnkD8 = 0;
                 }
             }
         } else {
-            if (!(m_fUnkD4 < 0.0f)) {
+            if (m_fUnkD4 >= 0.0f) {
                 m_fUnkD4 -= a_fDeltaTime;
-                if (!(m_fUnkD4 > 0.0f)) {
+                if (m_fUnkD4 <= 0.0f) {
                     m_fUnkD4 = 0.0f;
                     m_iUnkD8 = 1;
                 }

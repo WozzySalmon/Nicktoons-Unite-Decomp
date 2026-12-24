@@ -110,11 +110,11 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     TUnk7F1E4F50 *pFade = &m_oUnk48;
     pFade->Unk7F1E504C(a_fDeltaTime);
     TFLOAT fValue = pFade->m_fUnk38;
-    if (!(fValue > 0.0f)) {
+    if (fValue <= 0.0f) {
         Unk06();
         return;
     }
-    if (!(fValue < 1.0f))
+    if (fValue >= 1.0f)
         m_iUnkC0 = 1;
     TMath::Clip(fValue, 0.0f, 1.0f);
     TUnk7F1E50DC *pColour = &m_oUnk8C;

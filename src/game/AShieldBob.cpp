@@ -99,12 +99,12 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F084118(((ANTWorldEntity *)m_pUnk160)->m_vTranslation);
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
     m_fUnk188 += a_fDeltaTime;
-    if (!(m_fUnk188 < 6.0f))
+    if (m_fUnk188 >= 6.0f)
         m_fUnk188 -= 6.0f;
     TFLOAT fMax = Unk7F1EDE8C(m_apUnk150[0]);
     for (TINT i = 1; i < 3; i++) {
         TFLOAT f = Unk7F1EDE8C(m_apUnk150[i]);
-        if (!(fMax >= f))
+        if (fMax < f)
             fMax = f;
     }
     if (lbl_80198398 == fMax)
@@ -116,7 +116,7 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i]->Unk7F1EDCD8(a_fDeltaTime);
     m_fUnk190 -= a_fDeltaTime;
-    if (!(m_fUnk190 > 0.0f)) {
+    if (m_fUnk190 <= 0.0f) {
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
         m_fUnk190 = rRandom.GetFloatMinMax(0.45f, 0.65f);
         if (m_pUnk18C != TNULL) {
@@ -140,7 +140,7 @@ void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
 TFLOAT AShieldBob::Unk7F1F18F4()
 {
     TFLOAT fResult;
-    if (!(m_fUnk188 > 3.0f))
+    if (m_fUnk188 <= 3.0f)
         fResult = m_fUnk188 * (1.0f / 6.0f) + 0.2f;
     else
         fResult = ((1.0f - (m_fUnk188 - 3.0f) * (1.0f / 3.0f)) * 0.5f) + 0.2f;

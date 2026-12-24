@@ -120,7 +120,7 @@ void TUnk7F218EAC::Unk7F219108()
         TFLOAT fWidth2, fHeight2;
         it.Value()->GetDimensions(fWidth2, fHeight2);
         fHeight += fHeight2;
-        if (!(fWidth2 <= fWidth))
+        if (fWidth2 > fWidth)
             fWidth = fWidth2;
         ++it;
     }

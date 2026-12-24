@@ -175,7 +175,7 @@ void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
 void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
 {
     m_fUnk68 -= a_fDeltaTime;
-    if (!(m_fUnk68 > 0.0f)) {
+    if (m_fUnk68 <= 0.0f) {
         m_fUnk68 = 0.1f;
         TUnk7F063540Hits oHits;
         TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
@@ -183,7 +183,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         const TVector4 &rPos = m_pOwner->Unk7F082C48();
         TVector4 vDir = rPos - rCamera;
         TFLOAT fDistance = vDir.Magnitude();
-        if (!(fDistance > 0.0f)) {
+        if (fDistance <= 0.0f) {
             m_pFrame->m_uiFlags &= ~1u;
             m_pIcon->m_uiFlags &= ~1u;
             return;
@@ -193,7 +193,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         TBOOL bHidden = TFALSE;
         TUnk7F063540Hits *pHits = &oHits;
         for (TINT i = 0; i < pHits->Unk7F00FCA4(); i++) {
-            if (!(TVector4::DotProduct3(Unk7F067D3C(&pHits->m_aHits[i]), vDir) >= 0.0f)) {
+            if (TVector4::DotProduct3(Unk7F067D3C(&pHits->m_aHits[i]), vDir) < 0.0f) {
                 bHidden = TTRUE;
                 break;
             }

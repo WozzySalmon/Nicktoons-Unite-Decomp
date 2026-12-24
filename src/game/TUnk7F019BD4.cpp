@@ -201,13 +201,13 @@ void TUnk7F019BD4::Update(TFLOAT a_fDeltaTime)
         break;
     case 2:
         m_fUnkC8 += a_fDeltaTime * fSpeed / fSpeedUpTime;
-        if (!(m_fUnkC8 <= fSpeed))
+        if (m_fUnkC8 > fSpeed)
             m_fUnkC8 = fSpeed;
         Unk7F01A148(a_fDeltaTime);
         break;
     case 3:
         m_fUnkC8 -= a_fDeltaTime * fSpeed / fSlowDownTime;
-        if (!(m_fUnkC8 >= fMinSpeed))
+        if (m_fUnkC8 < fMinSpeed)
             m_fUnkC8 = fMinSpeed;
         Unk7F01A148(a_fDeltaTime);
         if (m_fUnkC8 == fMinSpeed && m_iUnkD8 == iCharacter)
@@ -233,7 +233,7 @@ void TUnk7F019BD4::Unk7F01A130()
 void TUnk7F019BD4::Unk7F01A148(TFLOAT a_fDeltaTime)
 {
     m_fUnkC4 += m_fUnkC8 * a_fDeltaTime;
-    if (!(m_fUnkC4 < 4.0f)) {
+    if (m_fUnkC4 >= 4.0f) {
         do {
             m_fUnkC4 -= 4.0f;
         } while (m_fUnkC4 >= 4.0f);

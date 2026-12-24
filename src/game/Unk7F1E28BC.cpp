@@ -41,9 +41,9 @@ void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
     case 1:
         Unk7F1E2B10(a_fDeltaTime);
         m_fUnk2C8 -= a_fDeltaTime;
-        if (!(m_fUnk2C8 >= 0.0f))
+        if (m_fUnk2C8 < 0.0f)
             m_fUnk2C8 = 0.0f;
-        if (!(m_fUnk2C8 > 0.0f) && !(m_fUnk2CC > 0.0f)) {
+        if (m_fUnk2C8 <= 0.0f && m_fUnk2CC <= 0.0f) {
             Unk7F1E2F08();
             m_iState = 0;
         }
@@ -62,7 +62,7 @@ void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
 void TUnk7F1E28BC::Unk7F1E2B10(TFLOAT a_fDeltaTime)
 {
     m_fUnk2CC -= a_fDeltaTime;
-    if (!(m_fUnk2CC > 0.0f)) {
+    if (m_fUnk2CC <= 0.0f) {
         m_fUnk2CC = 0.0f;
         if (Unk7F1E2B98(m_iCount == 0 ? 1 : 2) == TTRUE) {
             m_fUnk2CC = g_pUnk80195B1C->m_pUnkC->m_fUnk120;
@@ -120,7 +120,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
                 TVector4 vDelta = pPlayer->m_vTranslation - aoCandidates[e].m_vPos;
                 TFLOAT fDistanceSq = vDelta.MagnitudeSq();
                 TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk30;
-                if (!(fDistanceSq > fRadius * fRadius)) {
+                if (fDistanceSq <= fRadius * fRadius) {
                     iPlayers &= ~(1 << k);
                     TUnk7F1E30B4 *pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_iUnkA0 = aoCandidates[e].m_iIndex;

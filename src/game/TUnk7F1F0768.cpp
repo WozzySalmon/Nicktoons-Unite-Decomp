@@ -64,7 +64,7 @@ void TUnk7F1F0768::Unk7F1F0B9C()
 void TUnk7F1F0768::Unk7F1F0BC4(TFLOAT a_fUnk)
 {
     m_fUnk4 += a_fUnk;
-    if (!(m_fUnk4 < 1.6f))
+    if (m_fUnk4 >= 1.6f)
         m_fUnk4 -= 1.6f;
     m_pModel0->Unk7F05C5A0(Unk7F1F0C58());
     TMatrix44 matrix;
@@ -75,7 +75,7 @@ void TUnk7F1F0768::Unk7F1F0BC4(TFLOAT a_fUnk)
 TFLOAT TUnk7F1F0768::Unk7F1F0C58()
 {
     TFLOAT fResult;
-    if (!(m_fUnk4 > 0.8f))
+    if (m_fUnk4 <= 0.8f)
         fResult = m_fUnk4 * 0.85f;
     else
         fResult = (1.6f - m_fUnk4) * 0.85f;

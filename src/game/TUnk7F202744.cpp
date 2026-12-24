@@ -38,7 +38,7 @@ void TUnk7F202744::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsVisible()) {
         m_fUnk68 -= a_fDeltaTime * 25.0f;
-        if (!(-m_fUnk68 <= m_fUnk64))
+        if (-m_fUnk68 > m_fUnk64)
             m_uiFlags &= ~1;
         Unk7F2AC944(0.0f, m_fUnk68, 0.0f);
         TUnkGUIElement::Tick(a_fDeltaTime);

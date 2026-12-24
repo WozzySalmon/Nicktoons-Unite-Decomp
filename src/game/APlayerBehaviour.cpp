@@ -213,7 +213,7 @@ TINT APlayerBehaviour::Unk7F0AFDF0()
         TFLOAT fDist = (rPos.x * rPlane.x + rPos.y * rPlane.y + rPos.z * rPlane.z) - rPlane.w;
         fBest = TMath::Max(fDist, fBest);
     }
-    if (!(fBest <= s_fAPlayerBehaviourBound)) {
+    if (fBest > s_fAPlayerBehaviourBound) {
         m_fUnk120 = s_fAPlayerBehaviourSpeed;
         return Unk7F0B1CB0() ? 1 : 2;
     }
@@ -250,10 +250,10 @@ void APlayerBehaviour::Unk7F1B8028()
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL && pPlayer->Unk7F080388() && pPlayer->m_pUnk16C != TNULL &&
             Unk7F1B833C((ANTCharEntity *)pPlayer->m_pUnk16C) &&
-            (pPlayer->Unk7F0803D4() || !(pPlayer->m_fUnk168 > 4.0f)) && pPlayer->Unk7F0804A8()) {
+            (pPlayer->Unk7F0803D4() || pPlayer->m_fUnk168 <= 4.0f) && pPlayer->Unk7F0804A8()) {
             bFound = TTRUE;
             m_afUnkE0[i] = s_fAPlayerBehaviourAccel;
-        } else if (!(m_afUnkE0[i] <= 0.0f) && pPlayer->Unk7F0804A8()) {
+        } else if (m_afUnkE0[i] > 0.0f && pPlayer->Unk7F0804A8()) {
             bFound = TTRUE;
         }
     }
@@ -465,7 +465,7 @@ TBOOL APlayerBehaviour::Unk7F0B0F9C(ANTWorldEntity *a_pEntity, APropSeesaw *a_pS
     const TVector4 &rPosition = a_pEntity->m_vTranslation;
     TFLOAT fDistA = TVector4::DistanceSq(rPosition, pA->m_vPosition);
     AAINode *pNode;
-    if (!(fDistA <= TVector4::DistanceSq(rPosition, pB->m_vPosition)))
+    if (fDistA > TVector4::DistanceSq(rPosition, pB->m_vPosition))
         pNode = pA;
     else
         pNode = pB;
@@ -565,7 +565,7 @@ TBOOL APlayerBehaviour::Unk7F0B192C()
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
         if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer &&
-            !(TVector4::Distance(pPlayer->m_vTranslation, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation) >= s_fAPlayerBehaviourCloseRange))
+            TVector4::Distance(pPlayer->m_vTranslation, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation) < s_fAPlayerBehaviourCloseRange)
             return TFALSE;
     }
     return TTRUE;

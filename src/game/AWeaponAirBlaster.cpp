@@ -261,7 +261,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         TFLOAT fValue = m_fCharge + a_fDeltaTime;
         m_fCharge = fValue;
         TFLOAT fCharge = 1.0f;
-        if (!(fValue < 1.0f)) {
+        if (fValue >= 1.0f) {
             m_iState = 2;
         }
         else {
@@ -272,7 +272,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_pUnk14->SetUnk20(v);
         if (m_bSound == 1) {
             TFLOAT fValue2 = m_fSoundValue;
-            if (!(fValue2 >= 3.0f)) {
+            if (fValue2 < 3.0f) {
                 TFLOAT fNew = (1.0f / (3.0f - fValue2)) * a_fDeltaTime * 2.5f + fValue2;
                 m_fSoundValue = fNew;
                 ASoundManager::ms_pSingleton->Unk7F03D768(m_iSound, fNew);
@@ -287,10 +287,10 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 3; i++) {
             if (m_aEffects[i].HasParticle()) {
                 TFLOAT fValue = m_afCharge[i];
-                if (!(fValue >= 0.75f)) {
+                if (fValue < 0.75f) {
                     fValue += a_fDeltaTime;
                     m_afCharge[i] = fValue;
-                    if (!(m_afCharge[i] <= 0.75f))
+                    if (m_afCharge[i] > 0.75f)
                         m_afCharge[i] = 0.75f;
                 }
                 m_aEffects[i].Unk7F1E9388(m_afCharge[i] * 1.33333337f);
@@ -302,7 +302,7 @@ void AWeaponAirBlaster::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
     }
     m_fAngle += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
-    if (!(lbl_801984D0 > m_fAngle))
+    if (lbl_801984D0 <= m_fAngle)
         m_fAngle -= lbl_801984D0;
     oMatrix.Unk7F293358(m_fAngle);
     m_pUnk10->Unk7F05BBDC(oMatrix);

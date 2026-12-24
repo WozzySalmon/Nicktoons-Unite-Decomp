@@ -40,7 +40,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
     case 1:
         m_iUnk60 = 0;
         Unk7F1C7D10(m_fUnk5C * 1.4285715f);
-        if (!(m_fUnk5C < 0.7f)) {
+        if (m_fUnk5C >= 0.7f) {
             Unk28();
             m_iUnk58 = 2;
             m_fUnk5C = 0.0f;
@@ -61,7 +61,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnk60 = 1;
         }
         Unk7F1C7D10(1.0f - m_fUnk5C * 1.4285715f);
-        if (!(m_fUnk5C < 0.7f)) {
+        if (m_fUnk5C >= 0.7f) {
             m_iUnk58 = 0;
             m_fUnk5C = 0.0f;
             bDone = TTRUE;
@@ -108,9 +108,9 @@ TBOOL AFadeTransitionState::ProcessCommand(TINT a_iCommand, const TInputInterfac
 
 void AFadeTransitionState::Unk7F1C7D10(TFLOAT a_fAlpha)
 {
-    if (!(a_fAlpha >= 0.0f))
+    if (a_fAlpha < 0.0f)
         a_fAlpha = 0.0f;
-    if (!(a_fAlpha < 1.0f))
+    if (a_fAlpha >= 1.0f)
         a_fAlpha = 1.0f;
     AGameState::SetColour(1, (TINT)(a_fAlpha * 255.0f));
 }

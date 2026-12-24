@@ -407,10 +407,10 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ((ACrockerBehaviour *)m_oComponents.GetBehaviour())->Unk7F111D2C(vMove);
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (!(m_fUnk550 <= 10.0f))
+        if (m_fUnk550 > 10.0f)
             m_fUnk550 = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (!(fSpeed <= m_fUnk550))
+        if (fSpeed > m_fUnk550)
             fSpeed = m_fUnk550;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vUnk610);
@@ -424,7 +424,7 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vMove = m_vUnk620;
         vMove -= m_vUnk5A0;
         TFLOAT fSpeed = vMove.Magnitude() + 1.0f;
-        if (!(fSpeed <= 6.0f))
+        if (fSpeed > 6.0f)
             fSpeed = 6.0f;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vUnk5A0);
@@ -458,7 +458,7 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vMove = m_vUnk620;
         vMove -= m_vUnk610;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (!(fSpeed <= 6.0f))
+        if (fSpeed > 6.0f)
             fSpeed = 6.0f;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vUnk610);
@@ -484,10 +484,10 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F10EC74(vMove);
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (!(m_fUnk550 <= 10.0f))
+        if (m_fUnk550 > 10.0f)
             m_fUnk550 = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (!(fSpeed <= m_fUnk550))
+        if (fSpeed > m_fUnk550)
             fSpeed = m_fUnk550;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vUnk610);
@@ -500,10 +500,10 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vMove = m_vUnk640;
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
-        if (!(m_fUnk550 <= 10.0f))
+        if (m_fUnk550 > 10.0f)
             m_fUnk550 = 10.0f;
         TFLOAT fSpeed = vMove.Magnitude() * 4.0f + 1.0f;
-        if (!(fSpeed <= m_fUnk550))
+        if (fSpeed > m_fUnk550)
             fSpeed = m_fUnk550;
         vMove.ClampLength(fSpeed * a_fDeltaTime);
         vMove.Add(m_vUnk610);
@@ -521,7 +521,7 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 0xA0:
         m_fUnk660 += m_fUnk670 * a_fDeltaTime;
         m_fUnk670 -= a_fDeltaTime * 3.25f;
-        if (!(m_fUnk670 >= 0.0f))
+        if (m_fUnk670 < 0.0f)
             m_fUnk670 = 0.0f;
         break;
     case 2:
@@ -545,7 +545,7 @@ void ACrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pUnk20->m_vUnk10 = vPosition;
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
     Unk7F10E594();
-    if (!(m_fUnk66C <= 0.0f))
+    if (m_fUnk66C > 0.0f)
         m_fUnk66C -= a_fDeltaTime;
 }
 
@@ -828,7 +828,7 @@ void ACrocker::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         vTarget.NormaliseXZ();
         TVector4 vLeft = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT);
         vLeft.Negate3(vLeft);
-        if (!(vTarget.Unk7F299154(vLeft) >= 0.0f))
+        if (vTarget.Unk7F299154(vLeft) < 0.0f)
             m_iUnk414 = 2;
         else
             m_iUnk414 = 1;
@@ -1001,7 +1001,7 @@ APlayerEntity *ACrocker::Unk7F10E47C()
             TFLOAT fX = pPlayer->m_vTranslation.x - rcPosition.x;
             TFLOAT fZ = pPlayer->m_vTranslation.z - rcPosition.z;
             TFLOAT fDistanceSq = fX * fX + fZ * fZ;
-            if (!(fDistanceSq >= fClosest)) {
+            if (fDistanceSq < fClosest) {
                 fClosest = fDistanceSq;
                 pClosest = pPlayer;
                 iClosest = i;
@@ -1284,21 +1284,21 @@ void TUnk7F10F500::Unk7F10F524(TFLOAT a_fDeltaTime)
     switch (m_iUnkC) {
     case 0:
         m_fUnk8 -= a_fDeltaTime;
-        if (!(m_fUnk8 >= 0.0f))
+        if (m_fUnk8 < 0.0f)
             m_fUnk8 = 0.0f;
         break;
     case 1:
         m_fUnk8 += a_fDeltaTime;
-        if (!(m_fUnk8 <= 1.0f))
+        if (m_fUnk8 > 1.0f)
             m_fUnk8 = 1.0f;
         break;
     }
     m_fUnk0 += a_fDeltaTime * lbl_801973F8;
     TFLOAT fTwoPi = lbl_801984C8 * 2.0f;
-    if (!(m_fUnk0 <= fTwoPi))
+    if (m_fUnk0 > fTwoPi)
         m_fUnk0 -= fTwoPi;
     m_fUnk4 += a_fDeltaTime * lbl_801973FC;
-    if (!(m_fUnk4 <= fTwoPi))
+    if (m_fUnk4 > fTwoPi)
         m_fUnk4 -= fTwoPi;
 }
 
@@ -1386,11 +1386,11 @@ void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
         m_oRecharge564->Unk7F05CFAC(rFade.m_fUnk0, 0, rFade.m_fUnk4, 0);
         m_fUnk568 += a_fDeltaTime;
         TFLOAT fAlpha = 0.0f;
-        if (!(m_fUnk568 > 1.0f))
+        if (m_fUnk568 <= 1.0f)
             fAlpha = 1.0f - (1.0f - m_fUnk568);
-        else if (!(m_fUnk568 > 3.0f))
+        else if (m_fUnk568 <= 3.0f)
             fAlpha = 1.0f;
-        else if (!(m_fUnk568 > 3.66f))
+        else if (m_fUnk568 <= 3.66f)
             fAlpha = 1.0f - (m_fUnk568 - 3.0f) * 1.5151513f;
         else
             m_oRecharge564->Unk7F05C010(0);
@@ -1447,7 +1447,7 @@ TBOOL ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
         vMove.x = -vMove.x;
         const TVector4 &rcPosition = pEntity->m_vTranslation;
         vMove -= rcPosition;
-        if (!(vMove.MagnitudeSqXZ() >= 0.010000001f)) {
+        if (vMove.MagnitudeSqXZ() < 0.010000001f) {
             m_iUnk30 = 0;
             return TTRUE;
         }

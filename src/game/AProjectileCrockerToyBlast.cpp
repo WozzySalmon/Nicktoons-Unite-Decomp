@@ -209,10 +209,10 @@ void AProjectileCrockerToyBlast::Unk7F171DA8(TFLOAT a_fDeltaTime)
     m_fUnkA4 += a_fDeltaTime * 8.0f;
     SetModelUnk20(m_pUnkA0, m_fUnkA4);
     m_fUnkA8 -= a_fDeltaTime;
-    if (!(m_fUnkA8 >= 0.0f))
+    if (m_fUnkA8 < 0.0f)
         m_fUnkA8 = 0.0f;
     TFLOAT fScale = m_fUnkA8 * (4.0f / 3.0f);
-    if (!(fScale <= 0.5f))
+    if (fScale > 0.5f)
         m_pUnkA0->Unk7F05C5A0(1.0f);
     else
         m_pUnkA0->Unk7F05C5A0(fScale + fScale);

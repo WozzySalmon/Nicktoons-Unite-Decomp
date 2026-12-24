@@ -132,7 +132,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
         case 0: {
             TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
             TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
-            if (!(fDistSq > fRange * fRange) && !(fDistSq >= fBestAmbient)) {
+            if (fDistSq <= fRange * fRange && fDistSq < fBestAmbient) {
                 fBestAmbient = fDistSq;
                 iAmbient = i;
             }
@@ -141,7 +141,7 @@ void TUnk7F053798::Unk7F053968(AModelInstance *a_pObject)
         case 1: {
             TFLOAT fDistSq = TVector4::DistanceSq(m_pUnk1C[i].m_vec00, vPos);
             TFLOAT fRange = m_pUnk1C[i].m_fUnk10;
-            if (!(fDistSq > fRange * fRange) && !(fDistSq >= fBestSun)) {
+            if (fDistSq <= fRange * fRange && fDistSq < fBestSun) {
                 fBestSun = fDistSq;
                 iSun = i;
             }
@@ -215,7 +215,7 @@ void TUnk7F053E80::Unk7F053E80(const TVector4 &a_rPos, TFLOAT a_fDistance, TUINT
 {
     TFLOAT fNear = m_fUnk10 * 0.5f;
     TFLOAT fBlend = 1.0f;
-    if (!(a_fDistance <= fNear)) {
+    if (a_fDistance > fNear) {
         TFLOAT fRange = m_fUnk10 - fNear;
         fBlend = (m_fUnk10 - a_fDistance) / fRange;
     }

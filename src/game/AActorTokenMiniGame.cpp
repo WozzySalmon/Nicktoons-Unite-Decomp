@@ -113,9 +113,9 @@ void AActorTokenMiniGame::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (Unk7F1A1A24(a_fDeltaTime))
             Unk7F1A1AAC();
 
-        if (!(m_fUnk288 < 0.0f)) {
+        if (m_fUnk288 >= 0.0f) {
             m_fUnk288 -= a_fDeltaTime;
-            if (!(m_fUnk288 >= 0.0f)) {
+            if (m_fUnk288 < 0.0f) {
                 if (m_iUnk284 == 0)
                     Unk7F1A1E54();
                 else if (m_iUnk284 == 3)
@@ -125,10 +125,10 @@ void AActorTokenMiniGame::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         if (m_pUnk4A8 && m_iUnk4B0 == 1) {
             m_fUnk4AC -= a_fDeltaTime;
-            if (!(TVector4::DistanceSq(m_vTranslation, m_pUnk4A8->m_vTranslation) <= 25.0f)) {
+            if (TVector4::DistanceSq(m_vTranslation, m_pUnk4A8->m_vTranslation) > 25.0f) {
                 TUnk80195958::ms_pSingleton->HideMessage();
                 Unk7F1A217C();
-            } else if (!(m_fUnk4AC > 0.0f)) {
+            } else if (m_fUnk4AC <= 0.0f) {
                 Unk7F1A217C();
             }
         }
@@ -252,7 +252,7 @@ void AActorTokenMiniGame::Unk7F1A1F24()
 
 TVector4 AActorTokenMiniGame::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if (!(a_rcVec.y <= 0.0f)) {
+    if (a_rcVec.y > 0.0f) {
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
         TVector4 oVec = pEntity->GetTranslation() - GetTranslation();
         oVec.NormaliseXZ();

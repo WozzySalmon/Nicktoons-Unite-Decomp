@@ -92,7 +92,7 @@ void ANTWorldEntity::Unk7F082450(TFLOAT a_fDeltaTime)
         ANTEntityComponent *pComponent = it;
         if (pComponent->m_iUnk10 == 1) {
             pComponent->m_fUnk14 += a_fDeltaTime;
-            if (!(pComponent->m_fUnk14 < pComponent->m_fUnk08)) {
+            if (pComponent->m_fUnk14 >= pComponent->m_fUnk08) {
                 pComponent->Unk9(pComponent->m_fUnk14);
                 pComponent->m_fUnk14 = 0.0f;
             }
@@ -105,25 +105,25 @@ TINT ANTWorldEntity::Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaT
 {
     TVector4 vForward = Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);
     TFLOAT fAngle = Unk7F28FEA4(vForward, a_rcDirection);
-    if (Unk7F084624() == 0x10 && !(fAngle >= -a_f1))
+    if (Unk7F084624() == 0x10 && fAngle < -a_f1)
         fAngle = g_fPi - fAngle;
-    if (!(TMath::Abs(fAngle) <= 0.08f) && !(a_rfOut >= a_f2))
+    if (TMath::Abs(fAngle) > 0.08f && a_rfOut < a_f2)
         a_rfOut = a_f4 * a_fDeltaTime + a_rfOut;
-    else if (!(TMath::Abs(fAngle) > 0.3f) && !(a_rfOut <= a_f3))
+    else if (TMath::Abs(fAngle) <= 0.3f && a_rfOut > a_f3)
         a_rfOut = a_rfOut - a_f5 * a_fDeltaTime;
-    if (!(a_rfOut >= a_f3))
+    if (a_rfOut < a_f3)
         a_rfOut = a_f3;
-    if (!(a_rfOut <= a_f2))
+    if (a_rfOut > a_f2)
         a_rfOut = a_f2;
     TFLOAT fSpeed = a_rfOut;
-    if (!(fAngle <= a_f1)) {
+    if (fAngle > a_f1) {
         TFLOAT fTurn = g_fPi * fSpeed * a_fDeltaTime;
-        if (!(fTurn <= fAngle))
+        if (fTurn > fAngle)
             fTurn = fAngle;
         m_qRotation.Unk7F294BB0(TVector4::VEC_POSY, fTurn);
-    } else if (!(fAngle >= -a_f1)) {
+    } else if (fAngle < -a_f1) {
         TFLOAT fTurn = -g_fPi * fSpeed * a_fDeltaTime;
-        if (!(fTurn >= fAngle))
+        if (fTurn < fAngle)
             fTurn = fAngle;
         m_qRotation.Unk7F294BB0(TVector4::VEC_POSY, fTurn);
     } else {
@@ -196,7 +196,7 @@ TINT ANTWorldEntity::Unk7F082A9C(const TCHAR *a_szName)
 void ANTWorldEntity::Unk7F082B04(const TVector4 &a_rcColour)
 {
     m_vUnk70 = a_rcColour;
-    if (!(m_fUnk80 > 0.0f))
+    if (m_fUnk80 <= 0.0f)
         Unk7F0827A0();
 }
 
@@ -205,7 +205,7 @@ void ANTWorldEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     Unk7F083ED0();
     Unk7F082450(a_fDeltaTime);
     m_fUnk8C += a_fDeltaTime;
-    if (!(m_fUnk90 < 0.0f) && !(m_fUnk8C < m_fUnk90)) {
+    if (m_fUnk90 >= 0.0f && m_fUnk8C >= m_fUnk90) {
         m_fUnk90 = -1.0f;
         Unk7F084794();
         m_ucUnkB8 |= 1;
@@ -317,7 +317,7 @@ TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTi
         vMove.Multiply(-1.0f);
         vMove.x = -vMove.x;
         vMove -= GetTranslation();
-        if (!(vMove.MagnitudeSqXZ() >= 0.010000001f)) {
+        if (vMove.MagnitudeSqXZ() < 0.010000001f) {
             m_iUnk30 = 0;
             return TTRUE;
         }
@@ -335,7 +335,7 @@ TBOOL ANTWorldEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
 {
     TVector4 vCentre = Unk7F0847A8();
     for (TINT i = 0; i < a_iCount; i++) {
-        if (!(TVector3::DotProduct(a_pPlanes[i].AsVector3(), vCentre.AsVector3()) - a_pPlanes[i].w >= -m_fUnk80))
+        if (TVector3::DotProduct(a_pPlanes[i].AsVector3(), vCentre.AsVector3()) - a_pPlanes[i].w < -m_fUnk80)
             return TFALSE;
     }
     return TTRUE;
@@ -349,7 +349,7 @@ void ANTWorldEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
     m_fUnk34 = fDistSq;
     if (bVisible)
         SetUnkCC(0);
-    else if (!(fDistSq >= 2500.0f))
+    else if (fDistSq < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);
@@ -458,7 +458,7 @@ TVector4 ANTWorldEntity::Unk7F083B04()
     vToCamera.Normalise();
     TFLOAT fDot = TMath::Abs(vToCamera.Unk7F299154(TVector4::VEC_POSX));
     TVector4 vOffset(0.0f, 0.0f, 0.0f, 1.0f);
-    if (!(fDot <= 0.707f))
+    if (fDot > 0.707f)
         vOffset.z = m_vUnk70.z;
     else
         vOffset.x = m_vUnk70.x;

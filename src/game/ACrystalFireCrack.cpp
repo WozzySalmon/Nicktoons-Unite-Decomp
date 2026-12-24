@@ -57,7 +57,7 @@ void ACrystalFireCrack::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
         pUnk100->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fValue = pUnk100->m_fUnk38;
-        if (!(fValue > 0.0f)) {
+        if (fValue <= 0.0f) {
             m_iUnk188 = 0;
             Unk7F08461C(0);
         } else {

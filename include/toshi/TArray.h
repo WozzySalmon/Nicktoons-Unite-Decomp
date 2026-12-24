@@ -293,7 +293,7 @@ public:
     static const TINT &TArrayMin(const TINT &a_rA, const TINT &a_rB)
     {
         const TINT *p = &a_rA;
-        if (!(a_rA <= a_rB))
+        if (a_rA > a_rB)
             p = &a_rB;
         return *p;
     }
@@ -301,7 +301,7 @@ public:
     static const TINT &TArrayMax(const TINT &a_rA, const TINT &a_rB)
     {
         const TINT *p = &a_rA;
-        if (!(a_rA >= a_rB))
+        if (a_rA < a_rB)
             p = &a_rB;
         return *p;
     }

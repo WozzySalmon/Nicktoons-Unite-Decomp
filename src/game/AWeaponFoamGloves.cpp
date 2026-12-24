@@ -162,33 +162,33 @@ void AWeaponFoamGloves::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
 void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3C == 1) {
-        if (!(m_afUnk60[0] <= 0.0f)) {
+        if (m_afUnk60[0] > 0.0f) {
             m_fUnk50 = m_fUnk6C * a_fDeltaTime + m_fUnk50;
-            if (!(m_fUnk50 <= 2.5f))
+            if (m_fUnk50 > 2.5f)
                 m_fUnk50 = 2.5f;
         }
-        if (!(m_afUnk60[1] <= 0.0f)) {
+        if (m_afUnk60[1] > 0.0f) {
             m_fUnk4C = m_fUnk6C * a_fDeltaTime + m_fUnk4C;
-            if (!(m_fUnk4C <= 2.5f))
+            if (m_fUnk4C > 2.5f)
                 m_fUnk4C = 2.5f;
         }
     } else if (m_fUnk4C != 1.0f || m_fUnk50 != 1.0f) {
         m_fUnk50 -= a_fDeltaTime * m_fUnk6C;
-        if (!(m_fUnk50 >= 1.0f))
+        if (m_fUnk50 < 1.0f)
             m_fUnk50 = 1.0f;
         m_fUnk4C -= a_fDeltaTime * m_fUnk6C;
-        if (!(m_fUnk4C >= 1.0f))
+        if (m_fUnk4C < 1.0f)
             m_fUnk4C = 1.0f;
     }
     if (m_iUnk24 != 0) {
         m_fUnk20 += a_fDeltaTime;
-        if (!(m_fUnk20 <= 2.0f))
+        if (m_fUnk20 > 2.0f)
             m_fUnk20 = 2.0f;
         m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
         m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
     } else if (m_fUnk20 != 1.0f) {
         m_fUnk20 -= a_fDeltaTime * 3.0f;
-        if (!(m_fUnk20 >= 1.0f))
+        if (m_fUnk20 < 1.0f)
             m_fUnk20 = 1.0f;
         m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk4C;
         m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk20 * m_fUnk50;
@@ -278,16 +278,16 @@ void AWeaponFoamGloves::Unk7F1914BC(TFLOAT a_fDeltaTime)
         oRef.Get()->Unk7F05C25C(m_iUnk54, oBone);
     }
     for (TINT i = 0; i <= 1; i++) {
-        if (!(m_afUnk60[i] <= 0.0f)) {
+        if (m_afUnk60[i] > 0.0f) {
             TFLOAT fTimer = m_afUnk60[i] -= a_fDeltaTime;
-            if (!(fTimer > 0.0f)) {
+            if (fTimer <= 0.0f) {
                 m_apUnk58[i]->Unk7F05C010(0);
                 m_afUnk60[i] = 0.0f;
             } else {
                 TFLOAT fValue = 0.33f - fTimer;
-                if (!(fValue > 0.1f))
+                if (fValue <= 0.1f)
                     m_apUnk58[i]->Unk7F05C5A0(fValue * 10.0f);
-                else if (!(fValue < 0.18f))
+                else if (fValue >= 0.18f)
                     m_apUnk58[i]->Unk7F05C5A0(fTimer * 6.6666665f);
                 else
                     m_apUnk58[i]->Unk7F05C5A0(1.0f);

@@ -29,7 +29,7 @@ void AActorPatrick::Unk7F1A1AAC()
 {
     if (!m_pAnimD0->Unk7F020E64(s_strFollow.m_oString) &&
         ARandom::GetSingleton()->m_oRandom.GetInt(2) == 1 &&
-        !(m_fUnk4C0 >= 0.0f))
+        m_fUnk4C0 < 0.0f)
     {
         m_pAnimD0->PlayAnimation(s_strFollow.m_oString);
     }
@@ -45,7 +45,7 @@ void AActorPatrick::Unk7F1A1AAC()
 
 void AActorPatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if ((m_ucUnkB8 & 0x10) && !(m_fUnk4C0 <= 0.0f)) {
+    if ((m_ucUnkB8 & 0x10) && m_fUnk4C0 > 0.0f) {
         m_fUnk4C0 -= a_fDeltaTime;
     }
     AActorTokenMiniGame::Unk7F082B5C(a_fDeltaTime);

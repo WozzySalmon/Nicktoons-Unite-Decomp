@@ -54,7 +54,7 @@ void TUnk7F037D6C::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 void TUnk7F037D6C::Unk13(TFLOAT a_fDeltaTime)
 {
     m_fTimeLeft -= a_fDeltaTime;
-    if (!(m_fTimeLeft > 0.0f)) {
+    if (m_fTimeLeft <= 0.0f) {
         m_fTimeLeft = m_fFrameTime;
         m_oPicture.Unk7F2AE710(m_ppFrames[m_iFrame++]);
         if (m_iFrame >= m_iNumFrames)

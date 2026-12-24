@@ -275,7 +275,7 @@ void ABob::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F07B1D0();
     APlayerEntity::Unk7F082B5C(a_fDeltaTime);
 
-    if (!(m_fUnk59C <= 0.25f) && m_iUnk55C == 1)
+    if (m_fUnk59C > 0.25f && m_iUnk55C == 1)
         Unk7F084810(0x90, -1.0f);
 
     if (Unk7F084624() != 0x85 && Unk7F084624() != 0x86 && Unk7F084624() != 0x90 &&
@@ -796,7 +796,7 @@ void ABob::Unk7F07C86C(TFLOAT a_fDeltaTime)
     TBOOL bHandled = TFALSE;
     if (m_iUnk55C == 1) {
         m_fUnk590 -= a_fDeltaTime;
-        if (!(m_fUnk590 > 0.0f))
+        if (m_fUnk590 <= 0.0f)
             Unk7F08DCC4();
         TINT iState = Unk7F084624();
         if (iState >= 0 && (iState <= 1 || iState == 0xE))

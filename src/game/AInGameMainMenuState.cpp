@@ -155,7 +155,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     if (m_iUnk88 == 1) {
         if (m_iUnk8C == 1) {
-            if (!(m_fUnk94 <= 0.0f))
+            if (m_fUnk94 > 0.0f)
                 m_fUnk94 -= a_fDeltaTime;
             else
                 Unk7F1CAD0C(a_fDeltaTime);
@@ -318,7 +318,7 @@ void AInGameMainMenuState::Unk7F1CAD0C(TFLOAT a_fDeltaTime)
     TBOOL bFading = TFALSE;
     TFLOAT fAlpha = a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->Unk7F20303C(2);
     TMath::Clip(fAlpha, 0.0f, 1.0f);
-    if (!(fAlpha >= TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80)) {
+    if (fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80) {
         m_pUnk58->Unk7F202FE0(fAlpha);
         bFading = fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80;
     }

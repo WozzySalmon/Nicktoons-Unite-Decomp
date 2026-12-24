@@ -153,7 +153,7 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
         TUnk7F132398Entry *pEntry = &m_oPlayers.At(i);
         TFLOAT fDelay = pEntry->m_fDelay - a_fDelta;
         pEntry->m_fDelay = fDelay;
-        if (a_iArg == 1 || !(fDelay > 0.0f)) {
+        if (a_iArg == 1 || fDelay <= 0.0f) {
             APlayerEntity *pPlayer = pEntry->m_pPlayer;
             pPlayer->Unk7F0A33DC();
 

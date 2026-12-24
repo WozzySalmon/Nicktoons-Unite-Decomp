@@ -755,7 +755,7 @@ void AAINetworkCreationState::OnPointerButtonHeld(TINT a_iButton)
     switch (m_iMode) {
     case MODE_SELECT:
         // Held long enough on the selected node: drag it.
-        if (m_pSelectedNode && !(m_aPointerButtons[a_iButton].m_fTime <= 0.2f))
+        if (m_pSelectedNode && m_aPointerButtons[a_iButton].m_fTime > 0.2f)
             SetMode(MODE_DRAG);
         break;
     case MODE_DRAG: {
@@ -870,7 +870,7 @@ void AAINetworkCreationState::UpdateHover()
     AAILink *pLink = TNULL;
     TBOOL bOnNode = TTRUE;
     vToPointer.Normalise();
-    if (!(TVector4::Distance(vPosition, pNode->m_vPosition) < s_fNodePickDistance)) {
+    if (TVector4::Distance(vPosition, pNode->m_vPosition) >= s_fNodePickDistance) {
         bOnNode = TFALSE;
         // Through a reference made before the loop: pNode->m_oLinks in the
         // loop test leaves GCSE inserting &m_oLinks inside the loop's

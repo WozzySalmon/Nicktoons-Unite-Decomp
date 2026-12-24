@@ -55,9 +55,9 @@ void APatrick::Unk7F08467C(ANTWorldEntity *a_pEntity, void *a_pUnk2)
 
 void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk310 <= 2.13f)) {
+    if (m_fUnk310 > 2.13f) {
         Unk7F08461C(1);
-    } else if (!(m_fUnk310 < 0.0f)) {
+    } else if (m_fUnk310 >= 0.0f) {
         m_fUnk310 += a_fDeltaTime;
     }
 
@@ -67,7 +67,7 @@ void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pUnk2F0->m_iUnk6C = 0;
 
         if (Unk7F09AD78() && Unk7F084624() == 1) {
-            if (!(m_fUnk314 >= 0.0f)) {
+            if (m_fUnk314 < 0.0f) {
                 Unk7F076760(0x289, 1);
                 m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
             } else {

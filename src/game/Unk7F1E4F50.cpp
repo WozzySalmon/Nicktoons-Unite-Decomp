@@ -43,10 +43,10 @@ void TUnk7F1E4F50::Unk7F1E504C(TFLOAT a_fDelta)
         Key *pKey = &m_aKeys[iCurrent];
         m_fUnk38 = pKey->m_fRate * a_fDelta + m_fUnk38;
         if (pKey->m_bRising) {
-            if (!(pKey->m_fTarget > m_fUnk38))
+            if (pKey->m_fTarget <= m_fUnk38)
                 m_iCurrent = iCurrent + 1;
         } else {
-            if (!(pKey->m_fTarget < m_fUnk38))
+            if (pKey->m_fTarget >= m_fUnk38)
                 m_iCurrent = iCurrent + 1;
         }
     }

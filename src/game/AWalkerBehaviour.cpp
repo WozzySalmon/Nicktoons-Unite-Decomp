@@ -66,7 +66,7 @@ void AWalkerBehaviour::Unk7F1B7760()
             TFLOAT fDZ = oTarget.z - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.z;
             TFLOAT fDistSq = fDX * fDX + fDZ * fDZ;
             TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk00;
-            if (!(fDistSq <= fRadius * fRadius)) {
+            if (fDistSq > fRadius * fRadius) {
                 iTask = 0xD;
             } else {
                 TFLOAT fFar = g_pUnk80195B1C->m_pUnk8->m_fUnk8;
@@ -115,7 +115,7 @@ void AWalkerBehaviour::Unk7F1B7760()
 
 void AWalkerBehaviour::Unk9(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk124 <= 0.0f))
+    if (m_fUnk124 > 0.0f)
         m_fUnk124 -= a_fDeltaTime;
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }

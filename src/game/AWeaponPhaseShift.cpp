@@ -36,22 +36,22 @@ AWeaponPhaseShift::~AWeaponPhaseShift()
 
 void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk14 <= 0.0f)) {
+    if (m_fUnk14 > 0.0f) {
         m_fUnk14 -= a_fDeltaTime;
-        if (!(m_fUnk14 > 0.0f))
+        if (m_fUnk14 <= 0.0f)
             ((APlayerEntity *)m_pEntity)->Unk7F07F678(m_iUnk10);
     }
 
     if (m_iUnk10 != 1 || ((APlayerEntity *)m_pEntity)->m_pUnk44C != TNULL)
         return;
 
-    if (!(m_fUnk28 <= 0.0f)) {
+    if (m_fUnk28 > 0.0f) {
         m_fUnk28 -= a_fDeltaTime;
     } else {
         TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
         m_fUnk18 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->Unk7F1965B0(Unk7F18BA04(), 1);
-        if (!(fAmount < 1.0f)) {
+        if (fAmount >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)fAmount);
             m_fUnk18 = 0.0f;
         }
@@ -66,11 +66,11 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk1C == 1) {
         m_fUnk24 += a_fDeltaTime;
-        if (!(m_fUnk24 <= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04))
+        if (m_fUnk24 > TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04)
             Unk7F197320(0);
         m_fUnk20 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk20 * -(TFLOAT)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk0C;
-        if (!(fAmount >= -1.0f)) {
+        if (fAmount < -1.0f) {
             ((APlayerEntity *)m_pEntity)->Unk7F0A0190((TINT)fAmount);
             m_fUnk20 = 0.0f;
         }

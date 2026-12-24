@@ -71,26 +71,26 @@ void TUnk7F089CDC::Reset()
 void TUnk7F089CDC::Unk7(TFLOAT a_fDeltaTime)
 {
     m_fUnk48 += a_fDeltaTime;
-    if (!(m_fUnk48 <= 1.33f))
+    if (m_fUnk48 > 1.33f)
         m_fUnk48 -= 1.33f;
 
-    if (!(m_fUnk48 >= 0.5f))
+    if (m_fUnk48 < 0.5f)
         m_fUnk3C = 1.0f - (m_fUnk48 + m_fUnk48);
-    else if (!(m_fUnk48 <= 1.16f))
+    else if (m_fUnk48 > 1.16f)
         m_fUnk3C = (m_fUnk48 - 1.16f) * 6.0f;
     else
         m_fUnk3C = 0.0f;
 
-    if (!(m_fUnk48 >= 0.33f))
+    if (m_fUnk48 < 0.33f)
         m_fUnk40 = m_fUnk48 * 3.0f;
-    else if (!(m_fUnk48 >= 0.83f))
+    else if (m_fUnk48 < 0.83f)
         m_fUnk40 = 1.0f - ((m_fUnk48 - 0.33f) + (m_fUnk48 - 0.33f));
     else
         m_fUnk40 = 0.0f;
 
-    if (!(m_fUnk48 >= 0.66f))
+    if (m_fUnk48 < 0.66f)
         m_fUnk44 = m_fUnk48 * 1.5f;
-    else if (!(m_fUnk48 >= 1.16f))
+    else if (m_fUnk48 < 1.16f)
         m_fUnk44 = 1.0f - ((m_fUnk48 - 0.66f) + (m_fUnk48 - 0.66f));
     else
         m_fUnk44 = 0.0f;

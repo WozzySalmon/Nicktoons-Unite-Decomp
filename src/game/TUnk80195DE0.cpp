@@ -294,21 +294,21 @@ TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT
     TFLOAT fTargetG = (TFLOAT)(TINT)((a_uiTarget >> 16) & 0xFF) / (TFLOAT)iMax;
     TFLOAT fTargetB = (TFLOAT)(TINT)((a_uiTarget >> 8) & 0xFF) / (TFLOAT)iMax;
     TFLOAT fTargetA = (TFLOAT)(TINT)(a_uiTarget & 0xFF) / (TFLOAT)iMax;
-    if (!(fR <= fTargetR)) {
+    if (fR > fTargetR) {
         fR -= a_fStep;
         TMath::Clip(fR, fTargetR, g_fMaxFloat);
     } else {
         fR += a_fStep;
         TMath::Clip(fR, 0.0f, fTargetR);
     }
-    if (!(fG <= fTargetG)) {
+    if (fG > fTargetG) {
         fG -= a_fStep;
         TMath::Clip(fG, fTargetG, g_fMaxFloat);
     } else {
         fG += a_fStep;
         TMath::Clip(fG, 0.0f, fTargetG);
     }
-    if (!(fB <= fTargetB)) {
+    if (fB > fTargetB) {
         fB -= a_fStep;
         TMath::Clip(fB, fTargetB, g_fMaxFloat);
     } else {
@@ -316,7 +316,7 @@ TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT
         TMath::Clip(fB, 0.0f, fTargetB);
     }
     if (a_iAlpha == 1) {
-        if (!(fA <= fTargetA)) {
+        if (fA > fTargetA) {
             fA -= a_fStep;
             TMath::Clip(fA, fTargetA, g_fMaxFloat);
         } else {
@@ -406,7 +406,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
             if (pPlayer->m_iUnk310) {
                 TUnk7F20CD9C *pBar = (TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310);
                 pPicture = pBar->m_pUnkB4;
-                if (!((TFLOAT)pPlayer->m_iUnk180 >= (TFLOAT)pPlayer->m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218)) {
+                if ((TFLOAT)pPlayer->m_iUnk180 < (TFLOAT)pPlayer->m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218) {
                     if (pPicture->m_iUnk4C == 0) {
                         m_aiUnk30[i] = 1;
                         pBar->Unk7F20D6DC(1);
@@ -422,7 +422,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
                 }
             }
         }
-        if (!(m_fUnk2C <= 0.0f)) {
+        if (m_fUnk2C > 0.0f) {
             m_fUnk2C -= a_fDeltaTime;
         } else {
             m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk224;

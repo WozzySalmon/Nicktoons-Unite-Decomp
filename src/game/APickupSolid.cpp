@@ -61,7 +61,7 @@ void APickupSolid::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk184 == 1) {
         m_fUnk190 -= a_fDeltaTime;
-        if (!(m_fUnk190 > 0.0f)) {
+        if (m_fUnk190 <= 0.0f) {
             switch (m_iUnk130) {
             case 0:
                 m_iUnk130 = 3;
@@ -111,14 +111,14 @@ void APickupSolid::Unk7F147EC4(TFLOAT a_fDeltaTime)
         if (m_iUnk188 != 0) {
             if (m_oUnkD0.Unk2C())
                 m_oUnkD0.m_fUnk28 = 1.0f;
-            if (!(m_fUnk194 > 0.0f)) {
+            if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 0;
                 m_fUnk194 = 0.1f;
             }
         } else {
             if (m_oUnkD0.Unk2C())
                 m_oUnkD0.m_fUnk28 = 0.1f;
-            if (!(m_fUnk194 > 0.0f)) {
+            if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 1;
                 m_fUnk194 = 0.1f;
                 m_iUnk198--;

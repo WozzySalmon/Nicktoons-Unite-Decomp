@@ -117,22 +117,22 @@ void AAIBehaviour::Unk7F1B75E4(TFLOAT a_fTime)
 
 void AAIBehaviour::Unk9(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk18 <= 0.0f))
+    if (m_fUnk18 > 0.0f)
         m_fUnk18 -= a_fDeltaTime;
     TFLOAT fTime = m_fUnkC0 + a_fDeltaTime;
     m_fUnkC0 = fTime;
-    if (!(fTime < 0.5f)) {
+    if (fTime >= 0.5f) {
         Unk7F1B8A80(fTime);
         m_fUnkC0 = 0.0f;
     }
     if (m_oFlags20.IsSet(2)) {
         m_fAttackedTimer -= a_fDeltaTime;
-        if (!(m_fAttackedTimer > 0.0f))
+        if (m_fAttackedTimer <= 0.0f)
             m_oFlags20.m_Values[0] &= ~4;
     }
     if (m_oFlags1C.IsSet(4)) {
         m_fUnkDC -= a_fDeltaTime;
-        if (!(m_fUnkDC > 0.0f))
+        if (m_fUnkDC <= 0.0f)
             m_oFlags1C.m_Values[0] &= ~0x10;
     }
 }
@@ -147,7 +147,7 @@ TBOOL AAIBehaviour::Unk7F1B7758() { return TFALSE; }
 
 void AAIBehaviour::Unk7F1B7760()
 {
-    if (!(m_fUnk18 > 0.0f))
+    if (m_fUnk18 <= 0.0f)
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0);
 }
 
@@ -425,7 +425,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
         TUnk7F068444 *pHit = pWorld->Unk7F063D0C(vEye, vDir, fRange, pIgnore, Unk7F1B9C5C(), 0, -0xB1, 0x27);
         if (fRange > Unk7F1B9C14() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
-            if (!(pEnemy->m_fLostTime <= 10.0f)) {
+            if (pEnemy->m_fLostTime > 10.0f) {
                 pEnemy->Remove();
                 m_oEnemyPool.Delete(pEnemy);
                 if (m_pUnkC4 == (TUnk7F0AEBDCNode *)pEnemy)
@@ -446,7 +446,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
         AAIBehaviourEnemy *pEnemy = (AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)itEnemy;
         pEnemy->m_fDistanceSq = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                      pEnemy->m_pEnemy->m_vTranslation);
-        if (!(((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)itEnemy)->m_fDistanceSq <= fMax))
+        if (((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)itEnemy)->m_fDistanceSq > fMax)
             fMax = ((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)itEnemy)->m_fDistanceSq;
     }
     itEnemy = oSorted.Begin();
@@ -464,7 +464,7 @@ void AAIBehaviour::Unk7F1B8A80(TFLOAT a_fDeltaTime)
 
     m_oFlags20.SetBit(0, TFALSE);
     for (it = m_pUnk24.Begin(); it != m_pUnk24.End(); ++it) {
-        if (!(((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)it)->m_fLostTime > 20.0f))
+        if (((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)it)->m_fLostTime <= 20.0f)
             m_oFlags20.Set(0, TTRUE);
     }
     m_oFlags1C.SetBit(5, !m_pUnk24.IsEmpty());
@@ -491,7 +491,7 @@ T2GenericDList::Node *AAIBehaviour::Unk7F1B9280()
     for (; it != itEnd; ++it) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                             ((AAIBehaviourEnemy *)(TUnk7F0AEBDCNode *)it)->m_pEnemy->m_vTranslation);
-        if (!(fDist >= fMin)) {
+        if (fDist < fMin) {
             pBest = it;
             fMin = fDist;
         }
@@ -513,7 +513,7 @@ TBOOL AAIBehaviour::Unk7F1B9350(TINT a_iUnk, TFLOAT a_fDistSq)
     TFLOAT fMin, fMax;
     Unk7F1B7F64(&fMin, &fMax);
     TBOOL bInRange = TFALSE;
-    if (!(a_fDistSq - 0.5f > fMax * fMax))
+    if (a_fDistSq - 0.5f <= fMax * fMax)
         bInRange = a_fDistSq + 0.5f >= fMin * fMin;
     return bInRange;
 }
@@ -553,7 +553,7 @@ void AAIBehaviour::Unk7F1B9520(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFL
     TVector4 vDir;
     Unk7F1B6F5C(vDir, a_fUnk1);
     TVector4 vStart;
-    if (!(fMin <= 0.0f))
+    if (fMin > 0.0f)
         vStart = a_rvTarget + vDir * fMin;
     else
         vStart = a_rvTarget;
@@ -579,9 +579,9 @@ TBOOL AAIBehaviour::Unk7F1B97F0(TVector4 *a_pOut)
             vDir.NormaliseXZ();
             TFLOAT fAngle = Unk7F1B6EEC(vDir);
             fAngle += ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(-60.0f, 60.0f);
-            if (!(fAngle >= 0.0f))
+            if (fAngle < 0.0f)
                 fAngle += 360.0f;
-            if (!(fAngle <= 360.0f))
+            if (fAngle > 360.0f)
                 fAngle -= 360.0f;
             Unk7F1B9520(pTarget->m_vTranslation, *a_pOut, fAngle, fDistance);
             a_pOut->y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F082CE0();

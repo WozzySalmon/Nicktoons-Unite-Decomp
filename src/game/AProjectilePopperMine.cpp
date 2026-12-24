@@ -137,7 +137,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                 if (TUnk801958E8::ms_pSingleton->Unk7F063950(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
                                                              &vHitNormal)) {
                     TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                    if (!(TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) >= 0.9f)) {
+                    if (TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) < 0.9f) {
                         oMatrix.Unk7F2933F8(vHitNormal, TVector4::VEC_POSZ);
                         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                         oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = oMatrix.AsBasisVector4(BASISVECTOR_UP);
@@ -174,10 +174,10 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         Unk7F16C540();
         m_fUnk60 += a_fDeltaTime;
         TFLOAT fScale = 1.0f;
-        if (!(m_fUnk60 > 0.1f)) {
+        if (m_fUnk60 <= 0.1f) {
             TFLOAT fT = m_fUnk60 / 0.1f;
             fScale = fT * 0.75f + 0.5f;
-        } else if (!(m_fUnk60 > 0.2f)) {
+        } else if (m_fUnk60 <= 0.2f) {
             TFLOAT fT = (m_fUnk60 - 0.1f) / 0.1f;
             fScale = fT * -0.25f + 1.25f;
             SetModelUnk20(m_pUnk4C, fScale);
@@ -204,7 +204,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         m_fUnk60 += a_fDeltaTime;
         m_fUnk64 += a_fDeltaTime;
         if (m_pUnk50) {
-            if (!(m_fUnk64 <= 1.0f)) {
+            if (m_fUnk64 > 1.0f) {
                 m_fUnk64 = 0.0f;
                 SetModelUnk20(m_pUnk50, 0.01f);
                 m_pUnk50->Unk7F05C5A0(1.0f);
@@ -213,18 +213,18 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
                 TFLOAT fSize = m_fUnk64 * 3.0f;
                 SetModelUnk20(m_pUnk50, fSize);
                 TFLOAT fAlpha = 1.0f - m_fUnk64;
-                if (!(fAlpha > 0.0f))
+                if (fAlpha <= 0.0f)
                     m_pUnk50->Unk7F05C010(0);
                 else
                     m_pUnk50->Unk7F05C5A0(fAlpha);
             }
         }
         TFLOAT fLimit = TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk4;
-        if (!(m_fUnk60 < fLimit)) {
+        if (m_fUnk60 >= fLimit) {
             Unk7F188B00();
         } else {
             TFLOAT fLeft = fLimit - m_fUnk60;
-            if (!(fLeft > 3.0f)) {
+            if (fLeft <= 3.0f) {
                 TFLOAT fElapsed = 3.0f - fLeft;
                 TFLOAT fRatio = fElapsed * 0.33333334f;
                 TFLOAT fSin, fCos;
@@ -244,7 +244,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
     }
     case 4:
         m_fUnk60 += a_fDeltaTime;
-        if (!(m_fUnk60 < 0.3f)) {
+        if (m_fUnk60 >= 0.3f) {
             Unk7F1888E0();
         } else {
             AProjectile::Unk03(a_fDeltaTime);

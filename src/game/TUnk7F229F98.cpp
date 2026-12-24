@@ -53,7 +53,7 @@ TBOOL TUnk7F229F98::Unk14(TFLOAT a_fDeltaTime)
             if (m_oAges[i] <= 0.0f)
                 continue;
             m_oAges[i] -= fAge;
-            if (!(m_oAges[i] > 0.0f)) {
+            if (m_oAges[i] <= 0.0f) {
                 m_oAges[i] = 0.0f;
             } else if (!bFound) {
                 m_uiTail = i;
@@ -65,7 +65,7 @@ TBOOL TUnk7F229F98::Unk14(TFLOAT a_fDeltaTime)
             if (m_oAges[i] <= 0.0f)
                 continue;
             m_oAges[i] -= fAge;
-            if (!(m_oAges[i] > 0.0f)) {
+            if (m_oAges[i] <= 0.0f) {
                 m_oAges[i] = 0.0f;
             } else if (!bFound) {
                 m_uiTail = i;
@@ -76,7 +76,7 @@ TBOOL TUnk7F229F98::Unk14(TFLOAT a_fDeltaTime)
             if (m_oAges[i] <= 0.0f)
                 continue;
             m_oAges[i] -= fAge;
-            if (!(m_oAges[i] > 0.0f)) {
+            if (m_oAges[i] <= 0.0f) {
                 m_oAges[i] = 0.0f;
             } else if (!bFound) {
                 m_uiTail = i;
@@ -195,11 +195,11 @@ void TUnk7F229F98::Unk15()
             TINT iCount = m_uiUnk2;
             if (iPoint + iFadeOut > iCount) {
                 TFLOAT fFade = TMath::Lerp(1.0f, 0.0f, ((TFLOAT)iPoint + 1.0f + (TFLOAT)iFadeOut - (TFLOAT)iCount) / (TFLOAT)iFadeOut);
-                if (!(fFade >= fAlpha))
+                if (fFade < fAlpha)
                     fAlpha = fFade;
             }
             if (m_usFlags & 1) {
-                if (!(m_oAges[uiIndex] >= fAlpha))
+                if (m_oAges[uiIndex] < fAlpha)
                     fAlpha = m_oAges[uiIndex];
             }
             TFLOAT fValue = fAlpha * 255.0f;

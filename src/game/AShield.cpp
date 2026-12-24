@@ -201,7 +201,7 @@ void AShield::Unk7F082B5C(TFLOAT a_fDeltaTime)
     TFLOAT fLargest = m_apUnk150[0]->Unk7F1EDE8C();
     for (TINT i = 1; i < 3; i++) {
         TFLOAT f = m_apUnk150[i]->Unk7F1EDE8C();
-        if (!(fLargest >= f))
+        if (fLargest < f)
             fLargest = f;
     }
     {

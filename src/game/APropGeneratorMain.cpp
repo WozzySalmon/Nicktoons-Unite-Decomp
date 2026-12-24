@@ -233,7 +233,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else if (m_fUnk238 != 0.0f) {
             m_fUnk238 += a_fDeltaTime;
             TFLOAT fScale = (1.0f - Unk7F312390(m_fUnk238 * lbl_801984D0)) * 0.5f;
-            if (!(fScale > 0.1f)) {
+            if (fScale <= 0.1f) {
                 m_fUnk238 = 0.0f;
             } else {
                 TVector4 vScale = lbl_8012A6D0 * fScale;
@@ -249,16 +249,16 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 0)
         return;
     if (m_iState1E0 == 3) {
-        if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && !(m_pUnk38->m_oUnk100.m_fUnk38 >= 0.7f))
+        if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && m_pUnk38->m_oUnk100.m_fUnk38 < 0.7f)
             m_pUnk38->Unk7F1FD024();
         return;
     }
     m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
     if (m_pModel1C4)
         m_pModel1C4->Unk7F05CFAC(m_oValue224.m_fUnk0, 0, m_oValue224.GetUnk4(), 0);
-    if (!(m_fTimer1F4 <= 0.0f)) {
+    if (m_fTimer1F4 > 0.0f) {
         m_fTimer1F4 -= a_fDeltaTime;
-        if (!(m_fTimer1F4 > 0.0f)) {
+        if (m_fTimer1F4 <= 0.0f) {
             if (m_pModel1CC)
                 m_pModel1CC->Unk7F05C010(0);
             m_fTimer1F4 = 0.0f;
@@ -269,7 +269,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 1) {
         m_fTimer1E4 += a_fDeltaTime;
         Unk7F12F144(a_fDeltaTime);
-        if (!(m_fTimer1E4 <= m_fUnk23C)) {
+        if (m_fTimer1E4 > m_fUnk23C) {
             m_iState1E0 = 2;
             m_fTimer1E8 = 0.0f;
             Unk7F12F3F4(1);
@@ -280,7 +280,7 @@ void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 2) {
         TINT iCount = Unk7F12F624();
         m_fTimer1E8 += a_fDeltaTime;
-        if ((iCount > 1 && m_fTimer1E8 > m_fUnk240) || (iCount == 1 && !(m_fTimer1E8 <= m_fUnk244))) {
+        if ((iCount > 1 && m_fTimer1E8 > m_fUnk240) || (iCount == 1 && m_fTimer1E8 > m_fUnk244)) {
             m_iState1E0 = 1;
             m_fTimer1E4 = 0.0f;
             m_iIndex1F8++;
@@ -647,7 +647,7 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
     if (m_pModel1BC && m_pModel1C0) {
         m_fTimer1EC += a_fDeltaTime;
-        if (!(m_fTimer1EC <= 0.05f)) {
+        if (m_fTimer1EC > 0.05f) {
             TFLOAT fRand = pRandom->GetFloatRange(0.0f, 1.0f);
             TFLOAT f1 = fRand * 0.25f + 0.75f;
             TFLOAT f2 = (1.05f - 1.0f) * fRand + 1.0f;
@@ -660,7 +660,7 @@ void APropGeneratorMain::Unk7F12F144(TFLOAT a_fDeltaTime)
     }
     if (m_pModel1D0 && m_pModel1D4) {
         m_fTimer1F0 += a_fDeltaTime;
-        if (!(m_fTimer1F0 <= 0.05f)) {
+        if (m_fTimer1F0 > 0.05f) {
             TFLOAT f = pRandom->GetFloatMinMax(0.8f, 1.0f);
             m_pModel1D0->Unk7F05C5A0(f);
             m_pModel1D4->Unk7F05C5A0(f);

@@ -125,7 +125,7 @@ void TUnk7F08861C::Unk7F0887D8()
             Vector::Iterator itLast = m_oTargets.End();
             TUnk7F08861CEntry oLast = (--itLast).Value();
             m_oTargets.PopBack();
-            if (!(oLast.m_fDistance >= oNew.m_fDistance)) {
+            if (oLast.m_fDistance < oNew.m_fDistance) {
                 m_oTargets.PushBack(oLast);
             } else {
                 TUnk7F0882E4 *pMarker = oLast.m_pEntity->Unk7F08394C(Unk3());

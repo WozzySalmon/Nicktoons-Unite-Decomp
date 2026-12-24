@@ -25,7 +25,7 @@ void ATimer::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fRemaining = m_fUnkE4 - a_fDeltaTime;
         m_fUnkE4 = fRemaining;
 
-        if (!(fRemaining > 0.0f)) {
+        if (fRemaining <= 0.0f) {
             if (Unk7F13F218()) {
                 Unk7F13F218()->Unk7F08467C(this, TNULL);
                 m_iUnkE8 = 0;

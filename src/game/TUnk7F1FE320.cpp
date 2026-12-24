@@ -39,12 +39,12 @@ TUnk7F1FD720 *TUnk7F1FE320::Unk7F1FE384(void *a_pPlayer)
     // most two of each.
     TFLOAT fDistSq = TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), pPlayer->m_vTranslation);
     TINT iType = 0;
-    if (!(fDistSq >= 100.0f)) {
+    if (fDistSq < 100.0f) {
         if (iNumType2 <= 1)
             iType = 2;
         else if (iNumType1 <= 1)
             iType = 1;
-    } else if (!(fDistSq >= 625.0f)) {
+    } else if (fDistSq < 625.0f) {
         if (iNumType1 <= 1)
             iType = 1;
     }

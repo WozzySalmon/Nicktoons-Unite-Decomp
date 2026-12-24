@@ -99,7 +99,7 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
         TUnk801958E8 *pCollision = TUnk801958E8::ms_pSingleton;
         TVector4 vStart = a_rPosition + TVector4::VEC_NEGY;
         if (pCollision->Unk7F063950(fDistance, a_pFilter, &vStart, &vHit, &vNormal) == 1) {
-            if (!(TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) >= 0.9f)) {
+            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
                 oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
 
@@ -164,13 +164,13 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         break;
     }
 
-    if (!(m_fUnk10 <= 2.0f)) {
+    if (m_fUnk10 > 2.0f) {
         Unk7F1E4D84();
         return;
     }
 
     TFLOAT fAlpha = 0.0f;
-    if (!(m_fUnk10 >= 0.5f))
+    if (m_fUnk10 < 0.5f)
         fAlpha = m_fUnk10 + m_fUnk10;
     else
         fAlpha = 1.0f - (m_fUnk10 - 0.5f) * 0.6666667f;
@@ -193,7 +193,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
 
     if (m_iUnk30 != 1) {
         TFLOAT fValue = m_oUnk1C.GetUnkC() + a_fDeltaTime * -0.125f;
-        if (!(fValue >= 0.0f))
+        if (fValue < 0.0f)
             fValue = 0.0f;
         m_oUnk1C.Set(fValue, 0.0f);
         m_oUnk1C.Unk7F1F6ED4(a_fDeltaTime);

@@ -98,7 +98,7 @@ void APopperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pEnemy->Unk7F0C0840() != 0) {
-            if (!(m_pUnk18->m_fUnkC <= 0.67f)) {
+            if (m_pUnk18->m_fUnkC > 0.67f) {
                 Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
             }
         } else {

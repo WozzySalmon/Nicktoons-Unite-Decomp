@@ -131,7 +131,7 @@ void ACrockerBehaviour::Unk7F111BB4(TVector4 *a_pUnk)
     while (TTRUE) {
         iWaypoint = m_pUnk128->Unk7F11232C();
         TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->Unk7F11248C(iWaypoint);
-        if (!(TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) <= 100.0f)) {
+        if (TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
             if (((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }

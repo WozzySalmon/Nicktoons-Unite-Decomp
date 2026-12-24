@@ -101,7 +101,7 @@ TBOOL APropSwitchSlamRepeating::Unk7F158D78()
     while (uiIndex < uiCount) {
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 oDelta = pResults[uiIndex].m_pEntity->m_vTranslation - rcPosition;
-        if (!(oDelta.MagnitudeSq() > 1.0f)) {
+        if (oDelta.MagnitudeSq() <= 1.0f) {
             if (pResults[uiIndex].m_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass))
                 return TTRUE;
         }

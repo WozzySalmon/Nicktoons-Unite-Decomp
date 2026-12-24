@@ -91,7 +91,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
     TMatrix44 oMatrix;
     oMatrix.SetTranslation(vPosition);
-    if (!(TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) <= 0.9f))
+    if (TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) > 0.9f)
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
     else
         oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_NEGY);
@@ -106,10 +106,10 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
 // the shot has ended.
 TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk0C > 0.0f))
+    if (m_fUnk0C <= 0.0f)
         return TFALSE;
     m_fUnk0C -= a_fDeltaTime;
-    if (!(m_fUnk0C > 0.0f)) {
+    if (m_fUnk0C <= 0.0f) {
         m_pParticle->Reset();
         m_pParticle = TNULL;
         return TFALSE;
@@ -120,7 +120,7 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
     m_fUnk14 = TMath::Max(m_fUnk14, fMinSpeed);
     m_fUnk10 += m_fUnk14 * a_fDeltaTime;
     m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;
-    if (!(m_fUnk88 <= m_fUnk0C)) {
+    if (m_fUnk88 > m_fUnk0C) {
         TUINT32 uiColour = m_iUnk80;
         TFLOAT fAlpha = m_fUnk0C / m_fUnk88;
         TINT iR = uiColour >> 24;
@@ -142,7 +142,7 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
         AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, &uiCount, fRadius, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         TFLOAT fHeight = m_fUnk94 - aResults[i].m_pEntity->m_vTranslation.y;
-        if ((!(fHeight >= 0.0f) && fHeight > -1.0f) || (!(fHeight <= 0.0f) && !(fHeight >= 1.0f))) {
+        if ((fHeight < 0.0f && fHeight > -1.0f) || (fHeight > 0.0f && fHeight < 1.0f)) {
             if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
                 if ((TINT)pChar->Unk7F0803B8() == m_iUnk18) {

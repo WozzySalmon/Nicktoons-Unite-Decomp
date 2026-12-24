@@ -83,7 +83,7 @@ update:
 
     if (m_pUnk4C) {
         m_pUnk4C->m_vUnk10 = m_vUnk10;
-        if (!(m_fUnk40 >= 0.5f)) {
+        if (m_fUnk40 < 0.5f) {
             TINT iMask = 0xFFFFFF00;
             m_pUnk4C->m_uiColour = (TINT)((m_fUnk40 + m_fUnk40) * 255.0f) | iMask;
         }

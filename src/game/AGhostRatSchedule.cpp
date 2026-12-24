@@ -98,7 +98,7 @@ void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0x6F:
         m_fUnk5C -= a_fDeltaTime;
-        if (!(m_fUnk5C > 0.0f)) {
+        if (m_fUnk5C <= 0.0f) {
             if (((AAINavigator *)m_pUnk24)
                     ->Unk7F1BD1FC(((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
                 Unk7F1C0C58(0x6F, TFALSE);

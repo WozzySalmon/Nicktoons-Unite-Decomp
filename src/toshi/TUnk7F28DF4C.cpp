@@ -34,7 +34,7 @@ TBOOL TUnk7F28DF4C::IntersectsSphere(const TSphere &a_rcSphere) const
         TFLOAT fValue = a_rcSphere.m_Origin[i];
         if (fValue <= vMin[i])
             vOffset[i] = fValue - vMin[i];
-        else if (!(fValue < vMax[i]))
+        else if (fValue >= vMax[i])
             vOffset[i] = fValue - vMax[i];
     }
 
@@ -47,8 +47,8 @@ TBOOL TUnk7F28DF4C::ContainsPoint(const TVector3 &a_rcPoint) const
     TVector3 vMax = m_oCentre + m_oHalfExtents;
     TBOOL bInside = TFALSE;
 
-    if (!(a_rcPoint.x < vMin.x) && !(a_rcPoint.y < vMin.y) && !(a_rcPoint.z < vMin.z) &&
-        !(a_rcPoint.x > vMax.x) && !(a_rcPoint.y > vMax.y))
+    if (a_rcPoint.x >= vMin.x && a_rcPoint.y >= vMin.y && a_rcPoint.z >= vMin.z &&
+        a_rcPoint.x <= vMax.x && a_rcPoint.y <= vMax.y)
         bInside = a_rcPoint.z <= vMax.z;
 
     return bInside;

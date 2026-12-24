@@ -358,7 +358,7 @@ void TMatrix44::TransformPlane(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, cons
 
     // Two vectors on the plane and a point on it.
     TVector4 v1;
-    if (!(TMath::Abs(vPlane.x) >= TMath::Abs(vPlane.y)))
+    if (TMath::Abs(vPlane.x) < TMath::Abs(vPlane.y))
         v1.Set(0.0f, vPlane.z, -vPlane.y, 1.0f);
     else
         v1.Set(-vPlane.z, 0.0f, vPlane.x, 1.0f);
@@ -399,7 +399,7 @@ void TMatrix44::TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMa
 void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 {
     TFLOAT fTrace = a_rcMatrix.m_f11 + a_rcMatrix.m_f22 + a_rcMatrix.m_f33;
-    if (!(fTrace <= 0.0f)) {
+    if (fTrace > 0.0f) {
         TFLOAT fRoot = fn_7F312088(fTrace + 1.0f) * 0.5f;
         a_rOut.w = fRoot;
         TFLOAT fScale = 0.25f / fRoot;
@@ -411,8 +411,8 @@ void TMatrix44::Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix)
 
     TFLOAT fRoot;
     TFLOAT fScale;
-    if (!(a_rcMatrix.m_f22 <= a_rcMatrix.m_f11)) {
-        if (!(a_rcMatrix.m_f33 <= a_rcMatrix.m_f22)) {
+    if (a_rcMatrix.m_f22 > a_rcMatrix.m_f11) {
+        if (a_rcMatrix.m_f33 > a_rcMatrix.m_f22) {
         caseZ:
             fRoot = fn_7F312088(a_rcMatrix.m_f33 - a_rcMatrix.m_f11 - a_rcMatrix.m_f22 + 1.0f) * 0.5f;
             a_rOut.z = fRoot;

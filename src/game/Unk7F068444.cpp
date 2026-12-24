@@ -143,7 +143,7 @@ TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a
     apVertices[2] = &aCorners[C];                                                                      \
     oPlane.Unk7F294944(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
     if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
-        !(fDistance > *a_pDistance)) {                                                                \
+        (fDistance <= *a_pDistance)) {                                                                \
         fNearest = fDistance;                                                                          \
         bHit = TTRUE;                                                                                  \
         SetNormal(*a_pOut, oPlane.AsVector4());                                                        \

@@ -383,7 +383,7 @@ TBOOL ASkinMeshHAL::Render()
 
     // The original tests the shared 0.2f global, not a literal: it is in
     // .sdata (lbl_801957BC), reached with sda21.
-    if (!(lbl_801957BC < pContext->m_fUnk3B0))
+    if (lbl_801957BC >= pContext->m_fUnk3B0)
         return TTRUE;
 
     TRegMaterial *pReg = (TRegMaterial *)m_pMaterial->m_pRegMaterial;

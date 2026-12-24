@@ -119,7 +119,7 @@ void TUnk7F21863C::Tick(TFLOAT a_fDeltaTime)
     if (m_iEnabled == 0)
         return;
     m_fTime += a_fDeltaTime;
-    if (!(m_fTime <= 0.25f)) {
+    if (m_fTime > 0.25f) {
         m_fTime = 0.0f;
         TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
         TFLOAT fX = pPos[4];

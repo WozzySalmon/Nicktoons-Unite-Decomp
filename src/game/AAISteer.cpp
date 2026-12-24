@@ -92,9 +92,9 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             TVector4 vCross;
             vCross.CrossProduct(m_vToGoal, vToBlocker);
 
-            if (!(vCross.y >= 0.0f))
+            if (vCross.y < 0.0f)
                 m_uiBlockerSide |= AAIMoveSolver::SIDE_Right;
-            else if (!(vCross.y <= 0.0f))
+            else if (vCross.y > 0.0f)
                 m_uiBlockerSide |= AAIMoveSolver::SIDE_Left;
         }
 
@@ -174,10 +174,10 @@ void AAISteer::AdjustSuggestions()
         AAIMoveSolver::Constraint *pSuggestion = &m_lSuggestions[i];
 
         // Don't turn back on the last solution while the same entity blocks.
-        if (bSameBlocker && !(AAIMoveSolver::YawDelta(pSuggestion->m_oArc.m_fCenter, m_fLastSolution) <= 100.0f))
+        if (bSameBlocker && AAIMoveSolver::YawDelta(pSuggestion->m_oArc.m_fCenter, m_fLastSolution) > 100.0f)
             pSuggestion->m_fWeight *= lbl_80195CB4;
 
-        if (!(pSuggestion->m_fWeight <= 0.0f)) {
+        if (pSuggestion->m_fWeight > 0.0f) {
             TVector4 vDirection;
             vDirection = AAIMoveSolver::YawToDirection(pSuggestion->m_oArc.m_fCenter);
 
@@ -188,15 +188,15 @@ void AAISteer::AdjustSuggestions()
                 if (pMotor != TNULL) {
                     TFLOAT fBlockerSpeed = pMotor->Unk11();
 
-                    if (!(fBlockerSpeed <= 0.0f)) {
+                    if (fBlockerSpeed > 0.0f) {
                         TFLOAT fDot = TVector4::DotProduct3(pMotor->Unk23(), vDirection);
 
-                        if (!(fDot <= 0.85f)) {
-                            if (!(TMath::Abs(fBlockerSpeed - fSpeed) >= 0.2f))
+                        if (fDot > 0.85f) {
+                            if (TMath::Abs(fBlockerSpeed - fSpeed) < 0.2f)
                                 pSuggestion->m_fWeight *= 0.1f;
                             else
                                 pSuggestion->m_fWeight *= 0.2f;
-                        } else if (!(fDot <= 0.0f)) {
+                        } else if (fDot > 0.0f) {
                             pSuggestion->m_fWeight *= 0.5f;
                         }
                     }
@@ -246,7 +246,7 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
     // and name are guesses.
     TVector3 vUnused;
 
-    if (!(vFacing.MagnitudeSqXZ() <= 0.0f)) {
+    if (vFacing.MagnitudeSqXZ() > 0.0f) {
         const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
 
         // The original sets this up at run time (a guard and an int-to-float
@@ -261,12 +261,12 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
         TFLOAT fWeight = (m_uiBlockerSide & AAIMoveSolver::SIDE_Left) ? 1.0f : 0.5f;
 
         // Probe to one side until a free direction is found...
-        while (!(fProbed >= 180.0f) && !bFound) {
+        while (fProbed < 180.0f && !bFound) {
             bFound = ProbeYaw(fYaw, cfObstructionArc, rcPosition, a_fDistance, fWeight);
             fYaw -= 30.0f;
             fProbed += 30.0f;
 
-            if (!(fYaw >= 0.0f))
+            if (fYaw < 0.0f)
                 fYaw += 360.0f;
         }
 
@@ -276,12 +276,12 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
         fProbed = 0.0f;
         bFound = TFALSE;
 
-        while (!(fProbed >= 180.0f) && !bFound) {
+        while (fProbed < 180.0f && !bFound) {
             bFound = ProbeYaw(fYaw, cfObstructionArc, rcPosition, a_fDistance, fWeight);
             fYaw += 30.0f;
             fProbed += 30.0f;
 
-            if (!(fYaw < 360.0f))
+            if (fYaw >= 360.0f)
                 fYaw -= 360.0f;
         }
     }
@@ -296,9 +296,9 @@ void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDista
         TVector4 vCross;
         vCross.CrossProduct(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_vNormal,
                             m_vToGoal);
-        if (!(vCross.y >= 0.0f))
+        if (vCross.y < 0.0f)
             uiSide = AAIMoveSolver::SIDE_Right;
-        else if (!(vCross.y <= 0.0f))
+        else if (vCross.y > 0.0f)
             uiSide = AAIMoveSolver::SIDE_Left;
     }
 
@@ -319,9 +319,9 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
     TVector4 vCross;
     vCross.CrossProduct(m_vToGoal, vToBlocker);
 
-    if (!(vCross.y >= 0.0f))
+    if (vCross.y < 0.0f)
         uiSide = AAIMoveSolver::SIDE_Right;
-    else if (!(vCross.y <= 0.0f))
+    else if (vCross.y > 0.0f)
         uiSide = AAIMoveSolver::SIDE_Left;
 
     AAIMoveSolver::Constraint oConstraint(1.0f, AAIMoveSolver::CONSTRAINTTYPE_NPC, a_fYaw, a_fSpan, uiSide, a_fDistance);

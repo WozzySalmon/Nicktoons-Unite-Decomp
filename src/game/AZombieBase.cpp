@@ -172,15 +172,15 @@ void AZombieBase::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_iNumGhosts--;
         }
     }
-    if (!(m_fUnk2E8 <= 0.0f))
+    if (m_fUnk2E8 > 0.0f)
         m_fUnk2E8 -= a_fDeltaTime;
-    if (!(m_fUnk2EC <= 0.0f))
+    if (m_fUnk2EC > 0.0f)
         m_fUnk2EC -= a_fDeltaTime;
     if (m_iUnk328) {
         m_pUnk334->Unk7F1E621C(a_fDeltaTime);
         if (m_fUnk32C == 0.0f) {
             m_fUnk330 -= a_fDeltaTime;
-            if (!(m_fUnk330 > 0.0f))
+            if (m_fUnk330 <= 0.0f)
                 Unk7F1A5FAC(TFALSE);
         }
     }
@@ -198,7 +198,7 @@ void AZombieBase::Unk7F07C86C(TFLOAT a_fDeltaTime)
     if (IsPossessed() || Unk7F084624() != 2)
         return;
     m_fUnk2E4 -= a_fDeltaTime;
-    if (!(m_fUnk2E4 > 0.0f) && !m_pAnimD0->Unk7F020E64(s_strUnk8012C54C.m_oString) &&
+    if (m_fUnk2E4 <= 0.0f && !m_pAnimD0->Unk7F020E64(s_strUnk8012C54C.m_oString) &&
         !m_pAnimD0->Unk7F020E64(s_strUnk8012C558.m_oString)) {
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 5)
             m_pAnimD0->PlayAnimation(s_strUnk8012C54C.m_oString);
@@ -322,7 +322,7 @@ TBOOL AZombieBase::Unk7F1A5760(TINT a_iType)
 TBOOL AZombieBase::Unk7F1A5858()
 {
     TBOOL bResult = TFALSE;
-    if (!(m_fUnk2E8 > 0.0f)) {
+    if (m_fUnk2E8 <= 0.0f) {
         if (IsPossessed() && Unk7F1A58D0())
             bResult = TTRUE;
     }
@@ -406,7 +406,7 @@ void AZombieBase::Unk7F1A5FAC(TBOOL a_bStunned)
 {
     m_iUnk328 = a_bStunned;
     if (a_bStunned) {
-        if (!(m_fUnk32C <= 0.0f)) {
+        if (m_fUnk32C > 0.0f) {
             m_fUnk330 = m_fUnk32C;
             m_fUnk32C = 0.0f;
         }

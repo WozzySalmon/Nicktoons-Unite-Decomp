@@ -36,7 +36,7 @@ void TUnk7F1F6A24::SetIndex(TINT a_iIndex)
 void TUnk7F1F6A24::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     m_fElapsed += a_fDelta;
-    while (!(m_fDuration > m_fElapsed)) {
+    while (m_fDuration <= m_fElapsed) {
         m_fElapsed -= m_fDuration;
         m_iIndex = (m_iIndex + 1) % m_oVector.Size();
     }

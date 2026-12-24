@@ -121,7 +121,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
     case 4:
         m_fUnk150 -= a_fDeltaTime;
-        if (!(m_fUnk150 >= 0.0f)) {
+        if (m_fUnk150 < 0.0f) {
             Unk7F08461C(1);
             m_iUnk130 = 0;
             Unk7F142384();
@@ -192,7 +192,7 @@ void APickup2::Unk7F1428AC()
     }
 
     Unk7F08461C(0);
-    if (!(m_fUnk154 <= 0.0f)) {
+    if (m_fUnk154 > 0.0f) {
         Unk7F1423E4();
         m_iUnk130 = 4;
         m_fUnk150 = m_fUnk154;
@@ -230,7 +230,7 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27);
     if (pHit != TNULL) {
-        if (!(m_vUnk120.Magnitude() > 1.5f)) {
+        if (m_vUnk120.Magnitude() <= 1.5f) {
             m_vUnk120 = TVector4::VEC_ZERO;
             Unk7F142F50();
             m_iUnk130 = 0;

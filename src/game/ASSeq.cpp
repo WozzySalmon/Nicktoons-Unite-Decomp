@@ -492,7 +492,7 @@ TBOOL ASSeq::UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     VoiceUpdateInstruction *pVoice = (VoiceUpdateInstruction *)m_ppTracks[a_iTrack];
     if (pVoice->m_iSoundType == 0) {
-        if (!(m_fUnk5C > 0.0f) && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0) {
+        if (m_fUnk5C <= 0.0f && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0) {
             if (pVoice->m_iUnk1C != 0)
                 TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
             return TTRUE;
@@ -537,7 +537,7 @@ TBOOL ASSeq::Unk7F239F24(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     VoiceUpdateInstruction *pVoice = (VoiceUpdateInstruction *)m_ppTracks[a_iTrack];
     if (pVoice->m_iUnk48 != 0) {
-        if (!(m_fUnk5C > 0.0f) && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0 &&
+        if (m_fUnk5C <= 0.0f && ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iSound) == 0 &&
             ASoundManager::ms_pSingleton->Unk7F03E370(m_iSound) == 0)
             TUnk7F0115C4::ms_pSingleton->GetCurrentState()->HideMessage();
     }

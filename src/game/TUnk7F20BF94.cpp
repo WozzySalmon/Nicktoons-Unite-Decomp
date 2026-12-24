@@ -78,7 +78,7 @@ void TUnk7F20BF94::Init()
         TFLOAT fNewWidth, fNewHeight;
         itIcon.Value()->GetDimensions(fNewWidth, fNewHeight);
         fWidth += fNewWidth;
-        if (!(fNewHeight <= fHeight))
+        if (fNewHeight > fHeight)
             fHeight = fNewHeight;
     }
     SetDimensions(fWidth, fHeight);

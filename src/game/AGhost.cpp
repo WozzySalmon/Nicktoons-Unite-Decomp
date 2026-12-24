@@ -185,14 +185,14 @@ void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
     AEnemy::Unk7F082B5C(a_fDeltaTime);
     ANTCharEntity *pChar = GHOST_CHAR;
-    if (pChar->m_iUnk2B4 != 0 && m_iUnk430 == 3 && GHOST_CHAR->Unk7F084624() != 0x32 && !(m_fUnk43C <= 0.0f)) {
+    if (pChar->m_iUnk2B4 != 0 && m_iUnk430 == 3 && GHOST_CHAR->Unk7F084624() != 0x32 && m_fUnk43C > 0.0f) {
         m_fUnk43C -= a_fDeltaTime;
-        if (!(m_fUnk43C > 0.0f))
+        if (m_fUnk43C <= 0.0f)
             Unk7F0D7B20(0);
     }
-    if (!(m_fUnk444 <= 0.0f)) {
+    if (m_fUnk444 > 0.0f) {
         m_fUnk444 -= a_fDeltaTime;
-        if (!(m_fUnk444 > 0.0f)) {
+        if (m_fUnk444 <= 0.0f) {
             m_iUnk440 = 0;
             static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0C16F8();
         }
@@ -207,7 +207,7 @@ void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0D77A8(a_fDeltaTime);
         } else if (m_iUnk428 == 2) {
             m_fUnk464 -= m_fUnk468 * a_fDeltaTime;
-            if (!(m_fUnk464 >= 0.0f))
+            if (m_fUnk464 < 0.0f)
                 m_fUnk464 = 0.0f;
             Unk7F0D77A8(a_fDeltaTime);
         }
@@ -291,7 +291,7 @@ void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     if (GHOST_CHAR->Unk7F084624() == 3 && m_iUnk430 != 1) {
         TVector4 vFacing = a_pEntity->Unk7F084050();
         TVector4 vToGhost = GHOST_CHAR->GetTranslation() - a_pEntity->GetTranslation();
-        if (!(TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) >= 0.25f)) {
+        if (TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) < 0.25f) {
             TVector4 vAway = a_pEntity->GetTranslation() - GHOST_CHAR->GetTranslation();
             vAway.NormaliseXZ();
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vAway);
@@ -344,9 +344,9 @@ void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
 
         TVector4 vSize = *((ANTWorldEntity *)pBehaviour->m_pUnk124)->Unk7F084640();
         TFLOAT fScale = vSize.z;
-        if (!(fScale >= vSize.x))
+        if (fScale < vSize.x)
             fScale = vSize.x;
-        if (!(fScale >= 1.6f))
+        if (fScale < 1.6f)
             fScale = 1.6f;
         m_vUnk450.Multiply(fScale);
         pBehaviour->Unk7F0DA0C4(a_iUnk1, a_iUnk2, a_pVector);

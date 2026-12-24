@@ -99,7 +99,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
         if (m_iUnk60 == 1) {
             TVector4 vOffset = (vHit + vDirection) - m_vUnk50;
             TFLOAT fDistance = vOffset.NormaliseMag();
-            if (!(fDistance <= 0.8f * 0.8f)) {
+            if (fDistance > 0.8f * 0.8f) {
                 do {
                     m_vUnk50.Add(vOffset * 0.8f * 0.8f);
                     fDistance -= 0.8f * 0.8f;

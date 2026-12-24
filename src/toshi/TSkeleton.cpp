@@ -17,7 +17,7 @@ TINT fn_7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
 template <class T>
 static inline const T &AnimMax(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA >= a_rB))
+    if (a_rA < a_rB)
         return a_rB;
     return a_rA;
 }
@@ -25,7 +25,7 @@ static inline const T &AnimMax(const T &a_rA, const T &a_rB)
 template <class T>
 static inline const T &AnimMin(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA <= a_rB))
+    if (a_rA > a_rB)
         return a_rB;
     return a_rA;
 }
@@ -353,7 +353,7 @@ TAnimation *TSkeletonInstance::AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT 
             }
             pAnimation = it++;
             for (; it != end; ++it) {
-                if (!(it->m_fWeight >= pAnimation->m_fWeight))
+                if (it->m_fWeight < pAnimation->m_fWeight)
                     pAnimation = it;
             }
             pAnimation->RemoveAnimation(0.0f);
@@ -402,7 +402,7 @@ void TSkeletonInstance::RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlen
     if (a_pAnimation == TNULL)
         return;
 
-    if (!(a_fBlendOutSpeed <= 0.0f)) {
+    if (a_fBlendOutSpeed > 0.0f) {
         a_pAnimation->m_fBlendOutSpeed = a_fBlendOutSpeed;
         a_pAnimation->m_fDestWeight = 0.0f;
         a_pAnimation->m_eState = TAnimation::STATE_BLENDING_OUT;
@@ -426,7 +426,7 @@ void TSkeletonInstance::RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlen
 
 void TSkeletonInstance::RemoveAllAnimations(TFLOAT a_fBlendOutSpeed)
 {
-    if (!(a_fBlendOutSpeed <= 0.0f)) {
+    if (a_fBlendOutSpeed > 0.0f) {
         TQList<TAnimation>::Iterator it = m_BaseAnimations.Begin();
         TAnimation *pAnimation;
         while (it != m_BaseAnimations.End()) {
@@ -769,20 +769,20 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
     m_fSeqTime += fDelta;
 
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
-        if (!(m_fSpeed >= 0.0f) && !(m_fSeqTime >= 0.0f)) {
+        if (m_fSpeed < 0.0f && m_fSeqTime < 0.0f) {
             m_fSeqTime = pSequence->m_fDuration;
-        } else if (!(m_fSeqTime < pSequence->GetDuration())) {
+        } else if (m_fSeqTime >= pSequence->GetDuration()) {
             m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
             for (TINT i = 0; i < iCount; i++)
                 GetBones()[i] = 0;
         }
     } else {
-        if (!(m_fSeqTime >= 0.0f) && !(m_fSpeed >= 0.0f))
+        if (m_fSeqTime < 0.0f && m_fSpeed < 0.0f)
             m_fSeqTime = pSequence->m_fDuration;
-        if (!(m_fSeqTime >= 0.0f))
+        if (m_fSeqTime < 0.0f)
             m_fSeqTime = 0.0f;
-        else if (!(m_fSeqTime <= pSequence->m_fDuration))
+        else if (m_fSeqTime > pSequence->m_fDuration)
             m_fSeqTime = pSequence->m_fDuration;
     }
 
@@ -792,13 +792,13 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
             m_fWeight = m_fDestWeight;
         else
             m_fWeight += a_fDeltaTime * (1.0f / m_fBlendInSpeed);
-        if (!(m_fWeight < m_fDestWeight)) {
+        if (m_fWeight >= m_fDestWeight) {
             m_fWeight = m_fDestWeight;
             m_eState = STATE_PLAYING;
         }
         break;
     case STATE_PLAYING:
-        if ((m_eFlags & Flags_Managed) && !(m_fTotalTime < pSequence->m_fDuration))
+        if ((m_eFlags & Flags_Managed) && m_fTotalTime >= pSequence->m_fDuration)
             m_eState = STATE_BLENDING_OUT;
         break;
     case STATE_BLENDING_OUT:
@@ -806,7 +806,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
             m_fWeight = -1.0f;
         else
             m_fWeight -= a_fDeltaTime * (1.0f / m_fBlendOutSpeed);
-        if (!(m_fWeight > 0.0f)) {
+        if (m_fWeight <= 0.0f) {
             bResult = (m_eFlags >> 3) & 1;
             m_pSkeletonInstance->RemoveAnimation(this, 0.0f);
         }
@@ -882,7 +882,7 @@ TFLOAT TAnimation::SetTime(TFLOAT a_fTime)
         m_fSeqTime -= fn_7F28FD88(a_fTime / pSequence->m_fDuration) * pSequence->m_fDuration;
     } else if (m_fSeqTime < 0.0f) {
         m_fSeqTime = 0.0f;
-    } else if (!(m_fSeqTime <= pSequence->m_fDuration)) {
+    } else if (m_fSeqTime > pSequence->m_fDuration) {
         m_fSeqTime = pSequence->m_fDuration;
     }
 

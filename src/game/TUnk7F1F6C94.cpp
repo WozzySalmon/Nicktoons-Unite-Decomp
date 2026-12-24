@@ -12,7 +12,7 @@ TUnk7F1F6C94::TUnk7F1F6C94(TFLOAT a_fDuration)
 void TUnk7F1F6C94::Unk7F1F6ED4(TFLOAT a_fDelta)
 {
     m_fElapsed += a_fDelta;
-    while (!(m_fDuration > m_fElapsed)) {
+    while (m_fDuration <= m_fElapsed) {
         m_fElapsed -= m_fDuration;
         TINT iRandom;
         do {

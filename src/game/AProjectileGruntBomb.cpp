@@ -156,7 +156,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
 
     if (m_iUnk50 != 0) {
         m_fUnk58 += a_fDeltaTime;
-        if (!(m_fUnk58 <= 1.0f))
+        if (m_fUnk58 > 1.0f)
             m_fUnk58 = 1.0f;
 
         TMatrix44 oMatrix;
@@ -260,7 +260,7 @@ void AProjectileGruntBomb::Unk7F186ADC(TBOOL a_bStart)
 void AProjectileGruntBomb::Unk7F186B90(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk74 == 1) {
-        if (!(m_fUnk78 >= 3.0f)) {
+        if (m_fUnk78 < 3.0f) {
             TFLOAT fRemaining = 3.0f - m_fUnk78;
             TFLOAT fVolume = (1.0f / fRemaining) * a_fDeltaTime * 2.5f + m_fUnk78;
             m_fUnk78 = fVolume;

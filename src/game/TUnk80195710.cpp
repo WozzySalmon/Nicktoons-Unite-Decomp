@@ -78,7 +78,7 @@ public:
     {
         m_pManager->Unk7F03A444();
         m_pManager->Unk7F03A490(m_iTrack);
-        if (!(m_fDuration > 0.0f)) {
+        if (m_fDuration <= 0.0f) {
             m_pManager->Unk7F03A568(1.0f);
             return;
         }
@@ -156,7 +156,7 @@ public:
     {
         if (m_pManager->Unk7F03A5E8() != 0) {
             m_pManager->Unk7F03A600(0);
-            if (!(m_fDuration > 0.0f)) {
+            if (m_fDuration <= 0.0f) {
                 m_pManager->Unk7F03A568(1.0f);
                 return;
             }
@@ -206,7 +206,7 @@ public:
     {
         m_pManager->Unk7F03A444();
         m_pManager->Unk7F03A65C(m_iTrack, m_iUnk1C, m_iUnk10);
-        if (!(m_fDuration > 0.0f)) {
+        if (m_fDuration <= 0.0f) {
             m_pManager->Unk7F03A568(1.0f);
             return;
         }
@@ -270,7 +270,7 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
         TINT iPlaying = ASoundManager::ms_pSingleton->Unk7F03E3D0(m_iUnk4);
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
-            if (!(fGap < 0.0f)) {
+            if (fGap >= 0.0f) {
                 m_fUnk10 = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
                 m_iUnk18 = 2;
                 return;
@@ -283,7 +283,7 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
     }
     case 2:
         m_fUnk10 -= a_fDeltaTime;
-        if (!(m_fUnk10 > 0.0f))
+        if (m_fUnk10 <= 0.0f)
             Unk7F03A21C(m_iUnk8, 1.0f, 30.0f);
         break;
     case 0:

@@ -176,7 +176,7 @@ void TUnk7F06FAC0::Unk7F06FAC0(const TVector4 &a_rcVec, TFLOAT a_fStart, TFLOAT 
 TBOOL TUnk7F06FAC0::Unk7F06FB10(TFLOAT a_fDeltaTime)
 {
     m_fTime += a_fDeltaTime;
-    if (!(m_fTime <= m_fDuration))
+    if (m_fTime > m_fDuration)
         return 0;
     if (m_iMode != 0) {
         TFLOAT fRatio = 1.0f - m_fTime / m_fDuration;
@@ -308,10 +308,10 @@ void TUnk80195960::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F070BCC(a_fDeltaTime);
         if (m_iUnk160 == 2) {
             TVector4 vMove = m_vUnk1A0 - vOldPosition;
-            if (!(vMove.MagnitudeSq() < lbl_801984F0)) {
+            if (vMove.MagnitudeSq() >= lbl_801984F0) {
                 for (TINT i = 0; i < m_iUnk470; i++) {
                     TFLOAT fDot = TVector4::DotProduct3(vMove, m_aUnk3F0[i]);
-                    if (!(fDot > 0.0f)) {
+                    if (fDot <= 0.0f) {
                         TVector4 vPush = m_aUnk3F0[i] * -fDot;
                         m_vUnk1A0.Add(vPush);
                     }
@@ -633,7 +633,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
                 && ((m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 4 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 5)
                     || m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == 0)) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                if (!(fD >= afBest[0])) {
+                if (fD < afBest[0]) {
                     a_piOut[0] = j;
                     iResult = 1;
                     afBest[0] = fD;
@@ -645,7 +645,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
                 && ((m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 4 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 5)
                     || m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == 0)) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                if (!(fD >= afBest[1])) {
+                if (fD < afBest[1]) {
                     a_piOut[1] = j;
                     iResult = 2;
                     afBest[1] = fD;
@@ -661,7 +661,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
         for (j = 0; j < iNodes; j++) {
             if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                if (!(fD >= afBest[0])) {
+                if (fD < afBest[0]) {
                     a_piOut[0] = j;
                     iResult = 1;
                     afBest[0] = fD;
@@ -673,7 +673,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
             for (j = 0; j < iNodes; j++) {
                 if (m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
                     TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                    if (!(fD >= afBest[0])) {
+                    if (fD < afBest[0]) {
                         a_piOut[0] = j;
                         iResult = 1;
                         afBest[0] = fD;
@@ -684,7 +684,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
         for (j = 0; j < iNodes; j++) {
             if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pArea->m_iUnk00) {
                 TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                if (!(fD >= afBest[1])) {
+                if (fD < afBest[1]) {
                     a_piOut[1] = j;
                     iResult = 2;
                     afBest[1] = fD;
@@ -696,7 +696,7 @@ TINT TUnk80195960::Unk7F071978(const TVector4 *a_pPosition, TINT *a_piOut, TFLOA
             for (j = 0; j < iNodes; j++) {
                 if (j != a_piOut[0] && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk24 != 3 && m_pUnk168->Unk7F06CDB0(j, 0)->m_iUnk28 == pOther->m_iUnk00) {
                     TFLOAT fD = DistanceSq3(*a_pPosition, m_pUnk168->Unk7F06CDB0(j, 0)->m_vPosition);
-                    if (!(fD >= afBest[1])) {
+                    if (fD < afBest[1]) {
                         a_piOut[1] = j;
                         iResult = 2;
                         afBest[1] = fD;
@@ -733,9 +733,9 @@ void TUnk80195960::Unk7F071FC8()
             vDelta.y = vDelta.y - vCamera.y;
             vDelta.z = vDelta.z - vCamera.z;
             TFLOAT fMagnitudeSq = vDelta.MagnitudeSq();
-            if (!(fMagnitudeSq >= pShake->m_fUnk1C)) {
+            if (fMagnitudeSq < pShake->m_fUnk1C) {
                 TFLOAT fDistance = fn_7F312088(fMagnitudeSq);
-                if (!(fDistance >= pShake->m_fUnk14))
+                if (fDistance < pShake->m_fUnk14)
                     fTotal += pShake->m_fValue;
                 else
                     fTotal += pShake->m_fValue * fn_7F312088(1.0f - (fDistance - pShake->m_fUnk14) / (pShake->m_fUnk18 - pShake->m_fUnk14));
@@ -814,7 +814,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         ++itNode;
         if (pNode->GetUnk10() != 0) {
             pNode->SetValue(pNode->GetValue() - a_fDeltaTime * 4.0f);
-            if (!(pNode->GetValue() > 0.2f)) {
+            if (pNode->GetValue() <= 0.2f) {
                 pNode->SetValue(0.2f);
                 pNode->Remove();
                 m_oUnk3CC.PushBack(pNode);
@@ -842,7 +842,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         pNode = itNode;
         ++itNode;
         pNode->SetValue(pNode->GetValue() + a_fDeltaTime);
-        if (!(pNode->GetValue() < 1.0f)) {
+        if (pNode->GetValue() >= 1.0f) {
             pNode->GetEntity()->Unk7F084620(1.0f);
             pNode->GetEntity()->m_pUnkBCList = TNULL;
             pNode->Remove();
@@ -868,7 +868,7 @@ TBOOL TUnk80195960::Unk5(TINT a_iType, void *a_pCommand)
         TUnk7F0729ACCommand *pCommand = (TUnk7F0729ACCommand *)a_pCommand;
         if (TStringManager::String8CompareNoCase(pCommand->m_szName, "changeFOV", -1) == 0) {
             TFLOAT fAngle = TStringManager::String8ToFloat(pCommand->m_szValue1);
-            if (!(fAngle >= 180.0f) && !(fAngle <= 0.0f))
+            if (fAngle < 180.0f && fAngle > 0.0f)
                 ((ACamera *)m_pUnk164)->m_oMatrix.m_fFOV = fAngle * 0.017453294f;
             return 1;
         }
@@ -1044,7 +1044,7 @@ TFLOAT TUnk80195960::Unk7F0736D4(const TPString8 &a_rName)
 void TUnk80195960::Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     TFLOAT fRatio = (a_fUnk2 * 3.75f) / a_fUnk1;
-    if (!(fRatio < 1.0f)) {
+    if (fRatio >= 1.0f) {
         *a_pPosition = *a_pTarget;
         a_pVelocity->Set(0.0f, 0.0f, 0.0f, 1.0f);
         return;
@@ -1061,13 +1061,13 @@ void TUnk80195960::Unk7F073968(TINT a_iDirection, TFLOAT a_fDeltaTime, TFLOAT a_
     const TVector4 &rPlane = pCamera->m_aViewPlanes[1].AsVector4();
     TFLOAT fDot = Dot3(m_vUnk1A0, rPlane);
     TFLOAT fDistance = rPlane.w - fDot;
-    if (!(a_fDistance <= fDistance - 1.0f) && a_iDirection == 1)
+    if (a_fDistance > fDistance - 1.0f && a_iDirection == 1)
         m_fUnk54C = a_fDeltaTime * 0.25f + m_fUnk54C;
-    else if (!(a_fDistance >= fDistance - 1.5f))
+    else if (a_fDistance < fDistance - 1.5f)
         m_fUnk54C = m_fUnk54C - a_fDeltaTime * 0.25f;
-    if (!(m_fUnk54C >= 0.0f))
+    if (m_fUnk54C < 0.0f)
         m_fUnk54C = 0.0f;
-    else if (!(m_fUnk54C <= 1.0f))
+    else if (m_fUnk54C > 1.0f)
         m_fUnk54C = 1.0f;
 }
 
@@ -1106,7 +1106,7 @@ TINT TUnk80195960::Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_
             if (lbl_80195978 != 0 || IsNotId4(pPlayer) == 1) {
                 if (pPlayer->m_uiFlags528 == 0) {
                     TFLOAT fDistance = TVector4::Distance(pPlayer->m_vTranslation, m_vUnk1A0);
-                    if (!(fDistance <= *a_pfOut))
+                    if (fDistance > *a_pfOut)
                         *a_pfOut = fDistance;
                 }
             }
@@ -1124,13 +1124,13 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
         s_vUnk80126A70.Set(vTemp.AsVector3());
     }
     TFLOAT fLength = s_vUnk80126A70.Magnitude();
-    if (!(fLength <= m_fUnk4E0 * a_fDeltaTime))
+    if (fLength > m_fUnk4E0 * a_fDeltaTime)
         m_fUnk4E0 = a_fDeltaTime * 0.75f + m_fUnk4E0;
-    else if (!(fLength >= m_fUnk4E0 * a_fDeltaTime))
+    else if (fLength < m_fUnk4E0 * a_fDeltaTime)
         m_fUnk4E0 = m_fUnk4E0 - 2.0f * a_fDeltaTime;
     if (m_fUnk4E0 > 7.0f)
         m_fUnk4E0 = 7.0f;
-    else if (!(m_fUnk4E0 >= 3.0f))
+    else if (m_fUnk4E0 < 3.0f)
         m_fUnk4E0 = 3.0f;
     s_vUnk80126A70.ClampLength(m_fUnk4E0 * a_fDeltaTime);
     {
@@ -1143,14 +1143,14 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
     // the extra use keeps a_pfFOV ahead of the vector copy's pointer in
     // global allocation.
     TFLOAT fDiff = *a_pfFOV - fFOV;
-    if (!(fDiff >= 0.0f)) {
+    if (fDiff < 0.0f) {
         TFLOAT fLimit = -(a_fDeltaTime * DegToRad(15.0f));
-        if (!(fDiff >= fLimit))
+        if (fDiff < fLimit)
             fDiff = fLimit;
         *a_pfFOV = fFOV + fDiff;
     } else {
         TFLOAT fLimit = a_fDeltaTime * DegToRad(15.0f);
-        if (!(fDiff <= fLimit))
+        if (fDiff > fLimit)
             fDiff = fLimit;
         *a_pfFOV = fFOV + fDiff;
     }

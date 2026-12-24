@@ -74,7 +74,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
              ->IsEnabled())
         Unk7F0BC4B0();
 
-    if (!(m_fUnk98 <= 0.0f))
+    if (m_fUnk98 > 0.0f)
         m_fUnk98 -= a_fDeltaTime;
 
     if (m_pUnk18 == TNULL)
@@ -86,7 +86,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (!(m_vUnk1C.MagnitudeSq() < lbl_801984F0)) {
+    if (m_vUnk1C.MagnitudeSq() >= lbl_801984F0) {
         TFLOAT fScale = 40.0f;
         if (m_iUnk30 != 0)
             m_vUnk1C.Multiply(1.0f / (TFLOAT)m_iUnk30);
@@ -103,7 +103,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
                             (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
             if (((AMotorComponent *)m_pUnk18)->Unk36() == 0) {
-                if (!(m_vUnk1C.Magnitude() <= fLimit))
+                if (m_vUnk1C.Magnitude() > fLimit)
                     pPlayer->Unk7F084810(1, -1.0f);
                 else
                     pPlayer->Unk7F084810(0, -1.0f);
@@ -151,7 +151,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk60 = 0;
     }
     if (m_iUnk40 != 0) {
-        if (!(m_fUnk90 <= 0.0f)) {
+        if (m_fUnk90 > 0.0f) {
             m_fUnk90 -= a_fDeltaTime;
         } else {
             m_fUnk90 = 0.3f;
@@ -163,7 +163,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         }
     }
     if (m_iUnk44 != 0) {
-        if (!(m_fUnk94 <= 0.0f)) {
+        if (m_fUnk94 > 0.0f) {
             m_fUnk94 -= a_fDeltaTime;
         } else {
             m_fUnk94 = 0.3f;
@@ -231,7 +231,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             m_vUnk80.Normalize();
         }
         TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_LEFT);
-        if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && !(oStick.MagnitudeSq() <= 0.0f)) {
+        if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
             m_iUnk68 = 1;
             ((APlayerEntity *)m_pUnk0C)->Unk7F09C8C8();
         }

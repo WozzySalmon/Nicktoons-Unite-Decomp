@@ -58,7 +58,7 @@ void TUnk7F1E6E18::Unk7F1E7084(TFLOAT a_fDeltaTime)
 {
     if (m_fUnkC != -1.0f) {
         m_fUnkC -= a_fDeltaTime;
-        if (!(m_fUnkC > 0.0f)) {
+        if (m_fUnkC <= 0.0f) {
             m_fUnkC = -1.0f;
             Unk7F1E6F14();
         }

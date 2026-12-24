@@ -168,7 +168,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
 
     if (m_iUnk50 != 0) {
         m_fUnk58 += a_fDeltaTime;
-        if (!(m_fUnk58 <= 1.0f))
+        if (m_fUnk58 > 1.0f)
             m_fUnk58 = 1.0f;
         if (m_pUnk44)
             SetScale(((AAnimatableObject *)m_pUnk44)->GetModelRef()->m_vUnk20, m_fUnk58);

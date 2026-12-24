@@ -108,7 +108,7 @@ TBOOL TUnk7F1ACC00::Unk7F1ACF14(TFLOAT a_fDeltaTime)
 void TUnk7F1ACC00::Unk7F1ACF3C(TVector4 &a_rOut, TFLOAT a_fValue)
 {
     TFLOAT fTime = m_fUnk30 + a_fValue;
-    if (!(fTime <= m_fUnk34))
+    if (fTime > m_fUnk34)
         fTime = m_fUnk34;
     a_rOut = m_vUnk00 * (fTime * fTime) + m_vUnk10 * fTime + m_vUnk20;
 }

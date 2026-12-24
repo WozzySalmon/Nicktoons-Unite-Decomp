@@ -52,7 +52,7 @@ TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
         if (apFound[i].m_pEntity->GetClass()->IsA(&ANTCharEntity::ms_oClass)
             && apFound[i].m_pEntity != this) {
             TFLOAT fDist = TVector4::DistanceSq(a_rPosition, apFound[i].m_pEntity->m_vTranslation);
-            if (!(fDist >= fMin))
+            if (fDist < fMin)
                 fMin = fDist;
         }
         ++i;
@@ -74,7 +74,7 @@ void AEnemyBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_pUnk408 != TNULL)
         m_pUnk408->Unk7F087464(a_fDeltaTime);
 
-    if (!(m_fUnk400 <= 0.0f))
+    if (m_fUnk400 > 0.0f)
         m_fUnk400 -= a_fDeltaTime;
 }
 

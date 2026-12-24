@@ -99,7 +99,7 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
         SetUnkCC(0);
-    else if (!(TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) >= 2500.0f))
+    else if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);

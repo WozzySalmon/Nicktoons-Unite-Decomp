@@ -96,7 +96,7 @@ void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
     TUnkGUIElement::Tick(a_fDeltaTime);
     if (m_iUnk4C == 1) {
         if (m_iUnk6C == 1) {
-            if (!(m_fUnk64 >= m_fUnk68))
+            if (m_fUnk64 < m_fUnk68)
                 m_fUnk64 += a_fDeltaTime;
             else
                 m_iUnk6C = 0;
@@ -104,7 +104,7 @@ void TUnk7F20DA24::Tick(TFLOAT a_fDeltaTime)
             Unk7F20DCDC(a_fDeltaTime);
         }
     }
-    if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, !(m_fUnk7C >= 0.0f))) {
+    if (m_fUnk7C < 0.0f || (m_fUnk7C -= a_fDeltaTime, (m_fUnk7C < 0.0f))) {
         if (m_iUnk78 == 1)
             Unk17(a_fDeltaTime);
     }
@@ -205,14 +205,14 @@ void TUnk7F20DA24::Unk17(TFLOAT a_fDeltaTime)
         fAlpha = a_fDeltaTime * m_fUnk80 + Unk16();
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (m_iUnk88 == 1) {
-        if (!(fAlpha < m_fUnk74)) {
+        if (fAlpha >= m_fUnk74) {
             Unk15(fAlpha);
-            if (!(fAlpha < m_fUnk74) && fAlpha != 0.0f)
+            if (fAlpha >= m_fUnk74 && fAlpha != 0.0f)
                 iRunning = 1;
         }
-    } else if (!(fAlpha > m_fUnk74)) {
+    } else if (fAlpha <= m_fUnk74) {
         Unk15(fAlpha);
-        if (!(fAlpha > m_fUnk74) && fAlpha != 1.0f)
+        if (fAlpha <= m_fUnk74 && fAlpha != 1.0f)
             iRunning = 1;
     }
     m_iUnk78 = iRunning;
@@ -234,13 +234,13 @@ void TUnk7F20DA24::Unk7F20E028(TFLOAT a_fDeltaTime)
         m_fUnk8C = a_fDeltaTime * m_fUnkA0 + m_fUnk8C;
     else
         m_fUnk8C = m_fUnk8C - a_fDeltaTime * m_fUnkA0;
-    if (m_iUnk98 == 1 && m_iUnk90 == 0 && !(m_fUnk8C > m_fUnk9C)) {
+    if (m_iUnk98 == 1 && m_iUnk90 == 0 && m_fUnk8C <= m_fUnk9C) {
         Unk7F20E10C();
         return;
     }
-    if (!(m_fUnk8C <= m_fUnkA4))
+    if (m_fUnk8C > m_fUnkA4)
         m_iUnk90 = 0;
-    if (!(m_fUnk8C >= m_fUnkA8))
+    if (m_fUnk8C < m_fUnkA8)
         m_iUnk90 = 1;
     TMath::Clip(m_fUnk8C, m_fUnkA8, m_fUnkA4);
     Unk7F20E14C(m_fUnk8C);

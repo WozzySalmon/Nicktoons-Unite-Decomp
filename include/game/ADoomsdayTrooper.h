@@ -108,7 +108,7 @@ public:
         // Counts a running time down; true once it drops below 0.
         TBOOL Tick(TFLOAT a_fDeltaTime)
         {
-            if (!(m_fTime <= 0.0f)) {
+            if (m_fTime > 0.0f) {
                 m_fTime -= a_fDeltaTime;
                 return m_fTime < 0.0f;
             }

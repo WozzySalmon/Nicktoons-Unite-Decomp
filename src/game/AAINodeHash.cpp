@@ -10,10 +10,10 @@ AAINodeHash::AAINodeHash(TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX, TFLOAT 
     m_fOffsetY = 0.0f;
     m_uiDivY = a_uiDivY;
 
-    if (!(a_fMinX >= 0.0f))
+    if (a_fMinX < 0.0f)
         m_fOffsetX = -a_fMinX;
 
-    if (!(a_fMinY >= 0.0f))
+    if (a_fMinY < 0.0f)
         m_fOffsetY = -a_fMinY;
 
     TFLOAT fRangeX = a_fMaxX - a_fMinX;

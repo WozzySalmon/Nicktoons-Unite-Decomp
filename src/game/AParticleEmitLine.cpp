@@ -37,9 +37,9 @@ void AParticleEmitLine::Unk4(const PProperties *a_pProperties, AParticleEmitterT
     TFLOAT fAngle = fFirst * 0.01745329424738884f;
     m_fUnk4 = fAngle;
     m_fUnk8 = fSecond * 0.01745329424738884f;
-    if (!(g_fHalfPi >= fAngle))
+    if (g_fHalfPi < fAngle)
         m_fUnk4 = g_fHalfPi;
-    if (!(g_fHalfPi >= m_fUnk8))
+    if (g_fHalfPi < m_fUnk8)
         m_fUnk8 = g_fHalfPi;
 }
 
@@ -58,7 +58,7 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
         TMath::Clip(fDot, -1.0f, 1.0f);
 
         TVector4 vAxis;
-        if (!(1.0f - TMath::Abs(fDot) >= 0.001f)) {
+        if (1.0f - TMath::Abs(fDot) < 0.001f) {
             vAxis = TVector4::VEC_POSX;
         } else {
             vAxis.CrossProduct(vDirection, g_vUnk800E8A70);
@@ -85,7 +85,7 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TFLOAT fDotY = TMath::Abs(TVector4::DotProduct3(*a_pDirection, TVector4::VEC_NEGY));
 
     TMatrix44 mMatrix;
-    if (!(fDotY <= 0.9f))
+    if (fDotY > 0.9f)
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_POSZ);
     else
         mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);

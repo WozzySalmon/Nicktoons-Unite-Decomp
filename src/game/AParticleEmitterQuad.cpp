@@ -43,16 +43,16 @@ AParticleEmitterQuad::AParticleEmitterQuad() {}
 static inline void GetEulerXYZ(const TMatrix44 &a_rMatrix, TVector3 &a_rOutVec)
 {
     TFLOAT fVal1 = a_rMatrix.m_f31;
-    if (!(fVal1 >= -1.0f))
+    if (fVal1 < -1.0f)
         fVal1 = -1.0f;
-    if (!(fVal1 <= 1.0f))
+    if (fVal1 > 1.0f)
         fVal1 = 1.0f;
 
     TFLOAT fVal2 = TMath::Unk7F312088(1.0f - fVal1 * fVal1);
-    if (!(a_rMatrix.m_f11 >= 0.0f) && !(a_rMatrix.m_f33 >= 0.0f))
+    if (a_rMatrix.m_f11 < 0.0f && a_rMatrix.m_f33 < 0.0f)
         fVal2 = -fVal2;
 
-    if (fVal2 > 0.001f || !(fVal2 >= -0.001f)) {
+    if (fVal2 > 0.001f || fVal2 < -0.001f) {
         TFLOAT fVal3 = 1.0f / fVal2;
         a_rOutVec.x = TMath::Unk7F3115AC(a_rMatrix.m_f32 * fVal3, a_rMatrix.m_f33 * fVal3);
         a_rOutVec.y = TMath::Unk7F3115AC(fVal1, fVal2);
@@ -184,7 +184,7 @@ AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
     TVector4 vDir = m_pUnkC->m_pUnk0->m_vDirection;
     TVector4 vRight;
     TVector4 vUp = TVector4::VEC_NEGY;
-    if (!(lbl_801984E8 >= TMath::Abs(TVector4::DotProduct3(vDir, vUp))))
+    if (lbl_801984E8 < TMath::Abs(TVector4::DotProduct3(vDir, vUp)))
         vUp = TVector4::VEC_POSZ;
 
     vRight.CrossProduct(vDir, vUp);

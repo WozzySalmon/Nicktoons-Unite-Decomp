@@ -64,7 +64,7 @@ void TUnk7F1E8A5C::Unk7F1E8DC0(TFLOAT a_fDeltaTime)
         TUnk7F1E50DC *pAlpha = &m_oAlpha;
         pAlpha->Unk7F1E51C4(a_fDeltaTime);
         TFLOAT fAlpha = pAlpha->m_fUnk24;
-        if (!(fAlpha > 0.0f)) {
+        if (fAlpha <= 0.0f) {
             Unk7F1E8EA8();
         } else {
             TMath::Clip(fAlpha, 0.0f, 1.0f);

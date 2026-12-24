@@ -104,7 +104,7 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             break;
         }
         m_fUnk44 -= a_fDeltaTime;
-        if (!(m_fUnk44 > 0.0f)) {
+        if (m_fUnk44 <= 0.0f) {
             m_fUnk44 = Unk7F0C7624();
             TVector4 vPoint;
             if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)

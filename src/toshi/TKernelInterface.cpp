@@ -49,7 +49,7 @@ void TKernelInterface::Update()
     TFLOAT fDelta = pTimer->GetDelta();
     m_fDeltaTime += fDelta;
     TFLOAT fFPS = 1.0f / fDelta;
-    if (!(m_fDeltaTime <= 1.0f)) {
+    if (m_fDeltaTime > 1.0f) {
         m_fAvgFPS += fFPS;
         m_fAvgFPS *= 0.5f;
         m_fDeltaTime = 0.0f;

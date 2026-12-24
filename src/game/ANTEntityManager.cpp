@@ -119,7 +119,7 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
             if (pEntity->m_ucUnkB8 & 4) {
                 TFLOAT fX = rPosition.x - vOldPosition.x;
                 TFLOAT fZ = rPosition.z - vOldPosition.z;
-                if (!(fX * fX + fZ * fZ <= fZero))
+                if (fX * fX + fZ * fZ > fZero)
                     pSearch->Unk7F075594(pEntity, 0);
             }
         }

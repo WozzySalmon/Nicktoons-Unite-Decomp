@@ -104,7 +104,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
     if (m_fTime < 0.0f)
         return;
     m_fTime += a_fDeltaTime;
-    if (!(m_fTime < 1.5f)) {
+    if (m_fTime >= 1.5f) {
         m_fTime = -1.0f;
         for (TINT i = 0; i < 4; i++)
             m_aModels[i].Hide();
@@ -115,7 +115,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
 
     if (m_iSplashesLeft > 0) {
         m_fSpawnTime += a_fDeltaTime;
-        if (!(m_fSpawnTime < 0.166f)) {
+        if (m_fSpawnTime >= 0.166f) {
             do {
                 m_fSpawnTime -= 0.166f;
                 m_iSplashesLeft--;
@@ -136,7 +136,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (!(m_fTime >= 1.0f)) {
+    if (m_fTime < 1.0f) {
         TVector4 vSphere = m_vPosition;
         vSphere.w = m_fTime * m_fRadius;
         TFLOAT fDistance = 0.0f;

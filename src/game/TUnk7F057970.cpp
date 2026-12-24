@@ -386,7 +386,7 @@ void TUnk7F057970::Unk7F059058(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, cons
     m_iUnk18 = m_iUnk1C;
     m_iUnk1C = a_iState;
     m_iUnk19C = 1;
-    if (!(m_fUnk194 < m_fUnk190)) {
+    if (m_fUnk194 >= m_fUnk190) {
         m_iUnk198 = 0;
         m_oUnk20 = m_oUnkA0;
         m_oUnk60 = m_oUnkE0;
@@ -399,7 +399,7 @@ TBOOL TUnk7F057970::Unk7F0592D4(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk198 != 0) {
         m_fUnk194 = m_fUnk194 + a_fDeltaTime;
-        if (!(m_fUnk194 < m_fUnk190)) {
+        if (m_fUnk194 >= m_fUnk190) {
             m_iUnk198 = 0;
             m_oUnk20 = m_oUnkA0;
             m_oUnk60 = m_oUnkE0;

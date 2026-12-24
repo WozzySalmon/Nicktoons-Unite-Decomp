@@ -21,7 +21,7 @@ static TFLOAT s_fContextFade2End __asm__("lbl_801960D0") = 23.0f;
 template <class T>
 static inline const T &SceneMax(const T &a_rA, const T &a_rB)
 {
-    if (!(a_rA >= a_rB))
+    if (a_rA < a_rB)
         return a_rB;
     return a_rA;
 }
@@ -89,9 +89,9 @@ static inline void ClearFade(TRenderContext *a_pContext, TUINT32 a_eFlag, TFLOAT
 static inline void SetFade(TRenderContext *a_pContext, TUINT32 a_eFlag, TFLOAT &a_rfFade, TFLOAT a_fDistance,
                            TFLOAT a_fStart, TFLOAT a_fEnd)
 {
-    if (!(a_fDistance >= a_fEnd)) {
+    if (a_fDistance < a_fEnd) {
         a_pContext->m_eFlags |= a_eFlag;
-        if (!(a_fDistance <= a_fStart))
+        if (a_fDistance > a_fStart)
             a_rfFade = 1.0f - (a_fDistance - a_fStart) / (a_fEnd - a_fStart);
         else
             a_rfFade = 1.0f;
@@ -133,7 +133,7 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     pTransform->GetLocalMatrixImp(oMatrix);
     TransformSphere(oBounding, oMatrix);
 
-    if (!(oBounding.m_fRadius <= 0.0f)) {
+    if (oBounding.m_fRadius > 0.0f) {
         iClipFlags = TRenderContext::CullSphereToFrustum(oBounding, pContext->GetWorldPlanes(), uiOldClipFlags, -1);
         if (iClipFlags < 0)
             return TFALSE;
@@ -151,9 +151,9 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TFLOAT fDistance = vDiff.Magnitude();
 
     if (m_eFlags & FLAGS_OPACITY) {
-        if (!(m_fOpacity > 0.0f))
+        if (m_fOpacity <= 0.0f)
             return TFALSE;
-    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && !(fDistance < m_fFadeStart) && !(m_fFadeStart >= m_fFadeEnd) &&
+    } else if ((m_eFlags & FLAGS_DISTANCE_CULLING) && fDistance >= m_fFadeStart && m_fFadeStart < m_fFadeEnd &&
                fDistance > m_fFadeEnd) {
         return TFALSE;
     }
@@ -171,11 +171,11 @@ TBOOL TUnk7F2A40E0::RenderIfVisible()
     TINT iLOD = 0;
     TFLOAT fLODDistance = fDistance;
     TFLOAT fFOV = pContext->m_pCamera->GetFOV();
-    if (!(fFOV >= fReferenceFOV))
+    if (fFOV < fReferenceFOV)
         fLODDistance = fDistance - (fReferenceFOV - fFOV) * 16.0f;
 
     for (TINT i = pModel->m_iNumLODs - 1; i > 0; i--) {
-        if (!(fLODDistance <= pModel->m_aLODDistances[i - 1])) {
+        if (fLODDistance > pModel->m_aLODDistances[i - 1]) {
             iLOD = i;
             break;
         }

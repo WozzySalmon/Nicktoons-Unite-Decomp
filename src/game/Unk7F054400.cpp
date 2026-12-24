@@ -162,7 +162,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
         TINT iSunB = BlendChannel(uiSun, pDefaults->m_uiDest0, 8, 1.0f);
 
         const TVector4 &rAmbient = a_pData->m_pModel->m_vUnk60;
-        if (!(rAmbient.MagnitudeSq() <= lbl_801984F0)) {
+        if (rAmbient.MagnitudeSq() > lbl_801984F0) {
             iAmbientR = (TINT)(rAmbient.x * 255.0f);
             iAmbientG = (TINT)(rAmbient.y * 255.0f);
             iAmbientB = (TINT)(rAmbient.z * 255.0f);
@@ -170,7 +170,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
 
         TBOOL bSun = TTRUE;
         const TVector4 &rSun = a_pData->m_pModel->m_vUnk80;
-        if (!(rSun.MagnitudeSq() <= lbl_801984F0)) {
+        if (rSun.MagnitudeSq() > lbl_801984F0) {
             iSunR = (TINT)(rSun.x * 255.0f);
             iSunG = (TINT)(rSun.y * 255.0f);
             iSunB = (TINT)(rSun.z * 255.0f);
@@ -186,7 +186,7 @@ void Unk7F054764(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
         }
 
         const TVector4 &rExtra = a_pData->m_pModel->m_vUnk50;
-        if (!(rExtra.MagnitudeSq() <= lbl_801984F0)) {
+        if (rExtra.MagnitudeSq() > lbl_801984F0) {
             bSun = TTRUE;
             TINT iRed = TMath::Round(rExtra.x * 255.0f);
             TINT iGreen = TMath::Round(rExtra.y * 255.0f);

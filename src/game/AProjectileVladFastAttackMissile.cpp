@@ -128,7 +128,7 @@ void AProjectileVladFastAttackMissile::Unk07()
 void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
 {
     m_fUnk140 -= a_fDeltaTime;
-    if (!(m_fUnk140 > 0.0f)) {
+    if (m_fUnk140 <= 0.0f) {
         Unk7F174F58();
         Unk06();
         return;

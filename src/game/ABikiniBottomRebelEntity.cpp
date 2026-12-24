@@ -177,9 +177,9 @@ void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
         return;
     case 2: {
         TFLOAT fRand = ARandom::ms_pSingleton->m_oRandom.GetFloatRange(0.0f, 5.0f);
-        if (!(fRand >= 3.0f))
+        if (fRand < 3.0f)
             Unk146(s_strABikiniBottomRebelEntityIdleLP.m_oString);
-        else if (!(fRand >= 4.0f))
+        else if (fRand < 4.0f)
             Unk146(s_strABikiniBottomRebelEntityIdle2.m_oString);
         else
             Unk146(s_strABikiniBottomRebelEntityIdle3.m_oString);
@@ -199,7 +199,7 @@ void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
         // idle3 plays once. When it ends (or the timer passes -7), idle_lp
         // starts again with the timer at 7.
         m_fUnk3FC -= a_fDeltaTime;
-        if (!(m_fUnk3FC > 0.0f) && m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
+        if (m_fUnk3FC <= 0.0f && m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
             TINT iTime = ARandom::ms_pSingleton->m_oRandom.GetInt(5) + 7;
             m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdleLP.m_oString);
             m_pAnimD0->PlayAnimation(iTime <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString
@@ -212,7 +212,7 @@ void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
             return;
 
         TBOOL bDone = TFALSE;
-        if (!(m_fUnk3FC > -7.0f)) {
+        if (m_fUnk3FC <= -7.0f) {
             bDone = TTRUE;
             m_fUnk3FC = 7.0f;
         }

@@ -141,7 +141,7 @@ void APropPrism::Unk7F084654()
 
 void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) <= 625.0f))
+    if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         Unk7F1347CC(0);
     else if (m_iUnk170 == 1)
         Unk7F1347CC(1);

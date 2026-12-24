@@ -213,7 +213,7 @@ void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
     TFLOAT fBackRed = (TFLOAT)(TINT)(uiBackColour >> 24) / (TFLOAT)iMax;
     fAlpha -= a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk04;
     TMath::Clip(fAlpha, 0.0f, 1.0f);
-    if (!(fAlpha > 0.0f)) {
+    if (fAlpha <= 0.0f) {
         m_iUnk5C = 0;
         Hide();
         return;
@@ -250,7 +250,7 @@ void TUnk801959B8::Update(TFLOAT a_fDeltaTime)
     } else {
         m_pUnk1C->m_oTransform.SetTranslation(m_vUnkE8.x, m_vUnkE8.y);
     }
-    if (!(m_fUnk60 < 0.0f)) {
+    if (m_fUnk60 >= 0.0f) {
         m_fUnk60 -= a_fDeltaTime;
         if (m_fUnk60 >= 0.0f)
             return;

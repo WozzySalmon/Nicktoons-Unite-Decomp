@@ -158,7 +158,7 @@ void APropShakable::Unk7F084654()
 
 void APropShakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
 {
-    if (!(m_fUnk1A8 <= 0.0f))
+    if (m_fUnk1A8 > 0.0f)
         m_fUnk1A8 -= a_fDeltaTime;
     AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
 }

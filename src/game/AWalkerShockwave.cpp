@@ -110,20 +110,20 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_fUnk158 = fTime;
     TFLOAT fScale = -1.0f;
 
-    if (!(fTime < 2.0f)) {
+    if (fTime >= 2.0f) {
         m_fUnk158 = -1.0f;
         Unk7F08461C(0);
         m_pAnimD0->KillAllAnimations();
         return;
     }
 
-    if (!(fTime < 1.3300000429153442f)) {
+    if (fTime >= 1.3300000429153442f) {
         {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             oModel->Unk7F05C5A0(0.0f);
         }
     } else {
-        if (!(fTime >= 1.0f))
+        if (fTime < 1.0f)
             fScale = fTime * 11.0f + 1.0f;
         else
             fScale = (fTime - 1.0f) * 3.0303025245666504f * 2.0f + 12.0f;
@@ -134,7 +134,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
 
         TFLOAT fAlpha;
-        if (!(m_fUnk158 >= 0.5f))
+        if (m_fUnk158 < 0.5f)
             fAlpha = 1.0f;
         else
             fAlpha = 1.0f - (m_fUnk158 - 0.5f) * 1.2048192024230957f;
@@ -147,9 +147,9 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
 
-    if (!(m_fUnk158 < 0.16500000655651093f)) {
+    if (m_fUnk158 >= 0.16500000655651093f) {
         TFLOAT fAnim;
-        if (!(m_fUnk158 >= 1.1649999618530273f))
+        if (m_fUnk158 < 1.1649999618530273f)
             fAnim = (m_fUnk158 - 0.16500000655651093f) * 8.500000953674316f + 1.0f;
         else
             fAnim = (m_fUnk158 - 1.1649999618530273f) * 4.191616535186768f + 9.5f;
@@ -157,7 +157,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pModel->SetUnk20(TVector4(fAnim, fAnim, 1.0f, 1.0f));
 
         TFLOAT fAlpha2;
-        if (!(m_fUnk158 >= 1.0f))
+        if (m_fUnk158 < 1.0f)
             fAlpha2 = 0.8500000238418579f;
         else
             fAlpha2 = (1.0f - (m_fUnk158 - 1.0f)) * 0.8500000238418579f;

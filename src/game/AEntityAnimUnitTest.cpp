@@ -63,7 +63,7 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     TVector4 oVector = GetTranslation();
     oVector.y -= fDelta;
-    if (!(oVector.y >= m_fUnkD0 - 4.0f))
+    if (oVector.y < m_fUnkD0 - 4.0f)
         oVector.y = m_fUnkD0;
     Unk7F084118(oVector);
     TVector4 oResult = Unk7F0847A8();

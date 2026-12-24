@@ -93,7 +93,7 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     for (TINT i = 0; i < m_oUnk1B8.Size(); i++) {
-        if (!(m_oUnk1B8.At(i).m_fUnk20 <= 0.0f)) {
+        if (m_oUnk1B8.At(i).m_fUnk20 > 0.0f) {
             m_oUnk1B8.At(i).m_fUnk20 -= a_fDeltaTime;
         }
         else if (APropTransporter::Unk7F13A280(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
@@ -174,7 +174,7 @@ TINT APropStamper::Unk7F139284(const char *a_pName)
 
 void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkCC != 0 && !(m_fUnk230 >= 1.0f)) {
+    if (m_iUnkCC != 0 && m_fUnk230 < 1.0f) {
         m_fUnk230 += a_fDeltaTime;
         return;
     }
@@ -194,7 +194,7 @@ void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (!(m_fUnk17C <= 0.0f)) {
+    if (m_fUnk17C > 0.0f) {
         m_fUnk17C -= fTime;
         return;
     }

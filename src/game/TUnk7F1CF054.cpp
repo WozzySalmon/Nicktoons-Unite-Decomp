@@ -102,7 +102,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
     switch (m_iUnk88) {
     case 0:
         m_fUnkE4 += a_fDeltaTime * 8.0f;
-        if (!(m_fUnkE4 <= g_fUnk80197494)) {
+        if (m_fUnkE4 > g_fUnk80197494) {
             m_fUnkE4 = g_fUnk80197494;
             m_iUnk88 = 1;
             m_fUnkE8 = 0.0f;
@@ -116,7 +116,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
         break;
     case 1:
         m_fUnkE8 += a_fDeltaTime * 4.0f;
-        if (!(m_fUnkE8 <= 1.0f)) {
+        if (m_fUnkE8 > 1.0f) {
             m_fUnkE8 = 1.0f;
             m_iUnk88 = 2;
             m_fUnkE4 = 0.0f;
@@ -127,7 +127,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
         break;
     case 3:
         m_fUnkE8 -= a_fDeltaTime * 4.0f;
-        if (!(m_fUnkE8 >= 0.0f)) {
+        if (m_fUnkE8 < 0.0f) {
             m_fUnkE8 = 0.0f;
             m_iUnk88 = 4;
             m_fUnkE4 = g_fUnk80197494;
@@ -136,7 +136,7 @@ void TUnk7F1CF054::Tick(TFLOAT a_fDeltaTime)
         break;
     case 4:
         m_fUnkE4 -= a_fDeltaTime * 8.0f;
-        if (!(m_fUnkE4 >= 0.0f)) {
+        if (m_fUnkE4 < 0.0f) {
             m_fUnkE4 = 0.0f;
             m_iUnk88 = 5;
             m_fUnkE8 = 1.0f;

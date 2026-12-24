@@ -86,11 +86,11 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
         TFLOAT fD = TMath::AngleBetweenXZ(v2, vDir);
         const TVector4 &rDir = vDir;
         TFLOAT fCross = v2.x * rDir.z - v2.z * rDir.x;
-        if (!(fCross >= 0.0f)) {
-            if (!(fC >= fA))
+        if (fCross < 0.0f) {
+            if (fC < fA)
                 vDir = v0;
-        } else if (!(fCross <= 0.0f)) {
-            if (!(fD >= fB))
+        } else if (fCross > 0.0f) {
+            if (fD < fB)
                 vDir = v1;
         }
     }
@@ -119,13 +119,13 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
             continue;
         if (pEntity->Unk7F080388()) {
             TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
-            if (fBest == -1.0f || !(fDistance >= fBest)) {
+            if (fBest == -1.0f || fDistance < fBest) {
                 fBest = fDistance;
                 pBest = it;
             }
         } else {
             TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
-            if (fAlternate == -1.0f || !(fDistance >= fAlternate)) {
+            if (fAlternate == -1.0f || fDistance < fAlternate) {
                 pAlternate = it;
                 fAlternate = fDistance;
             }

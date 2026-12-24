@@ -324,7 +324,7 @@ void APhaseSoldier::Unk7F0EC950(TINT a_iState)
     switch (a_iState) {
     case 1:
         if (m_pAnimD0->Unk7F020E64(s_strIdle1.m_oString) == 0 && m_pAnimD0->Unk7F020E64(s_strIdleLP.m_oString) == 1) {
-            if (!(ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 10.0f) >= 3.0f))
+            if (ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 10.0f) < 3.0f)
                 m_pAnimD0->PlayAnimation(s_strIdle1.m_oString);
         }
         // fallthrough
