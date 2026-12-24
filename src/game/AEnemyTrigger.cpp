@@ -19,16 +19,6 @@ static TPString8Static s_strAEnemyTrigger = "";
 
 TDEFINE_CLASS(AEnemyTrigger, ANTWorldEntity, 0x10000, 16);
 
-template <>
-void T2DynamicVector<TUnk7F0C84BC>::PushBack(const TUnk7F0C84BC &a_rEntry)
-{
-    Grow(1, sizeof(TUnk7F0C84BC));
-    TUnk7F0C84BC *pEntry = (TUnk7F0C84BC *)(m_iNumElements * sizeof(TUnk7F0C84BC) + (TUINT)m_poElements);
-    if (pEntry != TNULL)
-        new (pEntry) TUnk7F0C84BC(a_rEntry);
-    m_iNumElements++;
-}
-
 AEnemyTrigger::AEnemyTrigger()
     : TUnk7F13ED24()
     , m_oWaves(&lbl_80197624, 0xA, 0xA)
@@ -275,23 +265,4 @@ void AEnemyTrigger::Unk7F0C8380()
         if (iCount > 0)
             pManager->Unk7F08186C(i, iCount + 4, 0);
     }
-}
-
-// Not linked: the original has this between the vector's Clear and PushBack,
-// so it is the compiler's own copy constructor and PushBack the header's. That
-// gives the original's code and order here only with the string copied through
-// its TRef (`m_oRef(a_rOther.m_oRef)` in TPString8's copy constructor), which
-// seven matched functions elsewhere don't have.
-TUnk7F0C84BC::TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther)
-    : m_iUnk00(a_rOther.m_iUnk00)
-    , m_vUnk10(a_rOther.m_vUnk10)
-    , m_qUnk20(a_rOther.m_qUnk20)
-    , m_ucUnk30(a_rOther.m_ucUnk30)
-    , m_ucUnk31(a_rOther.m_ucUnk31)
-    , m_ucUnk32(a_rOther.m_ucUnk32)
-    , m_strUnk34(a_rOther.m_strUnk34)
-    , m_pUnk38(a_rOther.m_pUnk38)
-    , m_iUnk3C(a_rOther.m_iUnk3C)
-    , m_pUnk40(a_rOther.m_pUnk40)
-{
 }

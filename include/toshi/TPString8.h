@@ -117,30 +117,6 @@ public:
     // empty string's address in the fall-through (APropIgnitableBreakable).
     operator const TString8 *() const { return m_oRef.m_pPtr ? &m_oRef.m_pPtr->m_oString : &ms_sEmpty; }
 
-    // The other pointer is read first (TPString8Static::DeinitialiseStatic)
-    // and again for the store; the new reference is added through that
-    // second read, held in a local. Testing the stored member instead
-    // (OpenBarnyard's Increment) lets GCC see that a GetString8 test after
-    // a copy is the same test and jump straight to the empty string; the
-    // original doesn't (ANickToonsWorldState's fn_7F06EE14,
-    // ASoundBank::LoadBank). Testing the first read differs where the two
-    // reads stay separate loads (ACalamitous's generator callbacks: the
-    // second goes through an address kept from an earlier copy).
-    // APickupUnlimitedPower's name arrays need the folded release of the
-    // old pointer kept.
-    TPString8 &operator=(const TPString8 &a_rOther)
-    {
-        TPooledString8 *pOther = a_rOther.m_oRef.m_pPtr;
-        if (m_oRef.m_pPtr != pOther) {
-            if (m_oRef.m_pPtr && --m_oRef.m_pPtr->m_iRefCount == 0)
-                m_oRef.m_pPtr->Delete();
-            TPooledString8 *pNew = a_rOther.m_oRef.m_pPtr;
-            m_oRef.m_pPtr = pNew;
-            if (pNew)
-                pNew->m_iRefCount++;
-        }
-        return *this;
-    }
     // As in OpenBarnyard. Without a user-declared copy constructor, GCC
     // returns TPString8 like a plain 4-byte struct: a call to Create then
     // gets a crclr (the PowerPC flag that no float arguments are passed in

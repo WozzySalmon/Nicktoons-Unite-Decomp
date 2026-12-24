@@ -30,17 +30,23 @@ public:
     // when it is a known 0 (~AWeapon, ABoxGhost's temporaries).
     ~TRef() { *this = (T *)TNULL; }
 
-    // a_rOther's pointer is read again after the release (AWeaponWaterSpray's
-    // fn_7F19C988 reloads it: the delete could have changed it).
-    // The other pointer is read first, as in TPString8 (AAnimatableObject's
-    // fn_7F0207F8 loads it before its own).
+    // The other pointer is read first (AAnimatableObject's fn_7F0207F8 loads
+    // it before its own) and again after the release (AWeaponWaterSpray's
+    // fn_7F19C988 reloads it: the delete could have changed it). The new
+    // reference is added through that second read, held in a local: testing
+    // the stored member instead (OpenBarnyard's Increment) lets GCC see that
+    // a GetString8 test after a TPString8 copy is the same test and jump
+    // straight to the empty string; the original doesn't
+    // (ANickToonsWorldState's fn_7F06EE14, ASoundBank::LoadBank).
     TRef &operator=(const TRef &a_rOther)
     {
         T *pOther = a_rOther.m_pPtr;
         if (m_pPtr != pOther) {
             Destroy();
-            m_pPtr = a_rOther.m_pPtr;
-            Increment();
+            T *pNew = a_rOther.m_pPtr;
+            m_pPtr = pNew;
+            if (pNew)
+                pNew->IncRefCount();
         }
         return *this;
     }

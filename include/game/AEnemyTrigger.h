@@ -33,11 +33,9 @@ public:
         , m_pUnk40(TNULL)
     {
     }
-    TUnk7F0C84BC(const TUnk7F0C84BC &a_rOther);
 
     TINT m_iUnk00; // 0x00: enemy type number, then the spawned AEnemy
-    TUINT8 m_aUnk04[0xC]; // 0x04
-    TVector4 m_vUnk10; // 0x10
+    TVector4 m_vUnk10 __attribute__((aligned(16))); // 0x10
     TQuaternion m_qUnk20; // 0x20
     TINT8 m_ucUnk30; // 0x30
     TINT8 m_ucUnk31; // 0x31
@@ -46,7 +44,6 @@ public:
     ANTWorldEntity *m_pUnk38; // 0x38: entity pointer, or type number when m_strUnk34 gives an id
     TINT m_iUnk3C; // 0x3C: state (1 requested, 2 alive, 3 dead, 4 failed)
     void *m_pUnk40; // 0x40: name, then the entity it names
-    TUINT8 m_aUnk44[0xC]; // 0x44
 };
 
 typedef T2DynamicVector<TUnk7F0C84BC> AEnemyTriggerWaveVector;
