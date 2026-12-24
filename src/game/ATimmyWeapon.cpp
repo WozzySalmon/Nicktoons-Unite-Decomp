@@ -22,18 +22,18 @@ TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 AAnimatableObject *ATimmyWeapon::CreateModel(TPString8 *a_pString)
 {
     TUnk80195678 *pUnk = s_pUnk;
-    void *pFound = pUnk->Unk7F021938(a_pString);
+    void *pFound = pUnk->FindType(a_pString);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pString->GetString8().m_pBuffer;
-        return pUnk->Unk7F021524(szName, 0, 0);
+        return pUnk->CreateObjectFromModel(szName, 0, 0);
     }
-    return pUnk->Unk7F02149C(pFound, 0, 0);
+    return pUnk->CreateObjectFromType(pFound, 0, 0);
 }
 
 void ATimmyWeapon::DestroyModel(void *a_pObj)
 {
     if (a_pObj)
-        s_pUnk->Unk7F0218E8(a_pObj);
+        s_pUnk->DestroyObject(a_pObj);
 }
 
 void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag)

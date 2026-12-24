@@ -27,49 +27,49 @@ TUnk80195F10::~TUnk80195F10()
     TFree(m_pUnk410);
 }
 
-void TUnk80195F10::Unk7F23F04C()
+void TUnk80195F10::RunJobs()
 {
     if (m_pCurrentJob != TNULL) {
         TBOOL bDone = m_pCurrentJob->RunJob();
         if (bDone == 1) {
             m_pCurrentJob->m_bIsFinished = bDone;
             m_pCurrentJob = TNULL;
-            if (Unk7F23F7A4(&m_PendingJobs)) {
-                TUnk80195710::ms_pSingleton->Unk7F03A078(0);
-                TUnk80195710::ms_pSingleton->Unk7F03A324(0, 1.0f);
+            if (IsListEmpty(&m_PendingJobs)) {
+                TUnk80195710::ms_pSingleton->HoldCommands(0);
+                TUnk80195710::ms_pSingleton->SetPausedOverTime(0, 1.0f);
             }
         }
     }
     else {
-        if (!Unk7F23F7A4(&m_PendingJobs)) {
-            m_pCurrentJob = (AMainThreadJob *)Unk7F23F7B8(&m_PendingJobs);
+        if (!IsListEmpty(&m_PendingJobs)) {
+            m_pCurrentJob = (AMainThreadJob *)PopListFront(&m_PendingJobs);
             m_pCurrentJob->BeginJob();
         }
     }
 }
 
-TBOOL TUnk80195F10::Unk7F23F120()
+TBOOL TUnk80195F10::HasJobs()
 {
-    if (!Unk7F23F7A4(&m_PendingJobs) || m_pCurrentJob != TNULL) {
+    if (!IsListEmpty(&m_PendingJobs) || m_pCurrentJob != TNULL) {
         return TTRUE;
     }
     return TFALSE;
 }
 
-void TUnk80195F10::Unk7F23F170(T2GenericDList::Node *a_pNode)
+void TUnk80195F10::AddActiveJob(T2GenericDList::Node *a_pNode)
 {
     ((AMainThreadJob *)a_pNode)->m_bIsFinished = TFALSE;
-    Unk7F23F7EC(&m_ActiveJobs, a_pNode);
+    PushListBack(&m_ActiveJobs, a_pNode);
 }
 
-void TUnk80195F10::Unk7F23F19C(T2GenericDList::Node *a_pNode)
+void TUnk80195F10::AddPendingJob(T2GenericDList::Node *a_pNode)
 {
-    if (!Unk7F23F120()) {
-        TUnk80195710::ms_pSingleton->Unk7F03A324(1, 1.0f);
-        TUnk80195710::ms_pSingleton->Unk7F03A078(1);
+    if (!HasJobs()) {
+        TUnk80195710::ms_pSingleton->SetPausedOverTime(1, 1.0f);
+        TUnk80195710::ms_pSingleton->HoldCommands(1);
     }
     ((AMainThreadJob *)a_pNode)->m_bIsFinished = TFALSE;
-    Unk7F23F818(&m_PendingJobs, a_pNode);
+    PushPendingBack(&m_PendingJobs, a_pNode);
 }
 
 // --- AKeyframeLibStreamJob ---
@@ -90,7 +90,7 @@ void TUnk7F23F250::Process()
     m_oStep54.m_pJob = this;
     m_unk50 = 0;
     TTRBStreamJob::Process();
-    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oStep54);
+    TUnk80195F10::ms_pSingleton->AddActiveJob(&m_oStep54);
 }
 
 // fn_7F23F294
@@ -105,7 +105,7 @@ void TUnk7F23F2D8::Process()
     m_pModel50 = TRenderInterface::ms_pSingleton->CreateModel(m_szFileName, 0);
     m_oStep54.m_pJob = this;
     TTRBStreamJob::Process();
-    TUnk80195F10::ms_pSingleton->Unk7F23F170(&m_oStep54);
+    TUnk80195F10::ms_pSingleton->AddActiveJob(&m_oStep54);
 }
 
 // fn_7F23F340
@@ -119,9 +119,9 @@ void TUnk7F23F36C::Process()
 {
     TUnk7F23F2D8::Process();
     TUnk80195F10 *pQueue = TUnk80195F10::ms_pSingleton;
-    pQueue->Unk7F23F170(&m_oStep6C);
+    pQueue->AddActiveJob(&m_oStep6C);
     if (m_pUnk80 != TNULL)
-        pQueue->Unk7F23F170(m_pUnk80);
+        pQueue->AddActiveJob(m_pUnk80);
 }
 
 // fn_7F23F3BC
@@ -203,24 +203,24 @@ void AMatLibLoaderJob::InitJob(const TCHAR *a_szFileName, TTRB *a_pTRB)
     m_pMatLib = TNULL;
 }
 
-TBOOL TUnk80195F10::Unk7F23F7A4(T2GenericDList *a_pList)
+TBOOL TUnk80195F10::IsListEmpty(T2GenericDList *a_pList)
 {
     return a_pList->m_oRoot.m_pNext == &a_pList->m_oRoot;
 }
 
-T2GenericDList::Node *TUnk80195F10::Unk7F23F7B8(T2GenericDList *a_pList)
+T2GenericDList::Node *TUnk80195F10::PopListFront(T2GenericDList *a_pList)
 {
     T2GenericDList::Node *pNode = a_pList->m_oRoot.m_pNext;
     pNode->Remove();
     return pNode;
 }
 
-void TUnk80195F10::Unk7F23F7EC(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode)
+void TUnk80195F10::PushListBack(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode)
 {
     a_pNode->InsertBefore(&a_pList->m_oRoot);
 }
 
-void TUnk80195F10::Unk7F23F818(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode)
+void TUnk80195F10::PushPendingBack(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode)
 {
     a_pNode->InsertBefore(&a_pList->m_oRoot);
 }

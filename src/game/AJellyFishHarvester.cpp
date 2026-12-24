@@ -453,10 +453,10 @@ void AJellyFishHarvester::AimCannon()
             else
                 fBlend = 1.0f;
         }
-        pRef->Unk7F024750(fBlend);
+        pRef->SetWeight(fBlend);
     } else {
         if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1)
-            m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C)->Unk7F024750(0.5f);
+            m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C)->SetWeight(0.5f);
         vTarget = TVector4::VEC_POSX;
         vDelta = TVector4::VEC_POSX;
     }
@@ -835,7 +835,7 @@ void AJellyFishHarvester::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
 void AJellyFishHarvester::OnDeath()
 {
-    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
+    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

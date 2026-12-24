@@ -20,7 +20,7 @@ TINT fn_80034D6C(TUnk7F24187CFile *a_pFile);
 }
 
 // game/SaveLoad.cpp.
-void Unk7F240648(TUnk7F240314_C0 *a_pThis);
+void ApplyVolumes(TUnk7F240314_C0 *a_pThis);
 
 // The game and company codes a save file must have (GNOE78).
 extern const TCHAR g_acSaveGameName[4] = { 'G', 'N', 'O', 'E' };
@@ -96,10 +96,10 @@ GCSaveLoadState *TUnk7F243160::Unk27(TFLOAT a_fDeltaTime)
                 m_pSKU->m_iResult = -6;
                 delete this;
                 return new TUnk7F24359C(0);
-            } else if (m_pSKU->m_pSaveData->Unk7F2404E0()) {
+            } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->GetMode() == 0 || m_pSKU->GetMode() == 1)
-                    Unk7F240648(&m_pSKU->m_pSaveData->m_pUnkC->m_oUnkC0);
+                    ApplyVolumes(&m_pSKU->m_pSaveData->m_pUnkC->m_oUnkC0);
                 delete this;
                 return new TUnk7F24359C(1);
             }

@@ -53,18 +53,18 @@ public:
     TUnk80195710() __asm__("fn_7F039DC4");
     ~TUnk80195710();
 
-    void Unk7F03A2AC(TFLOAT a_fUnk);
+    void FadeOut(TFLOAT a_fUnk);
     // The first argument is the music id AMusicTrigger stores at +0xC.
-    void Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     void Update(TFLOAT a_fDeltaTime);
-    void Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
-    TINT Unk7F03A3F4();
-    void Unk7F03A078(TINT a_iUnk);
+    void SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
+    TINT IsPaused();
+    void HoldCommands(TINT a_iUnk);
     // TTRUE when the track a_iTrack is the one playing (the front-end
     // screens test 0x2A, their music, before starting it).
-    TBOOL Unk7F03A6AC(TINT a_iTrack);
+    TBOOL IsTrackPlaying(TINT a_iTrack);
     // Stops the music.
-    void Unk7F03A780();
+    void Stop();
     // Stand-ins for two functions the original linker removed (their
     // constants are still in .rodata): UnkStripped0 queues a streamed
     // track (a TUnk80195710Stream) with a fade in of a_fDuration, and
@@ -77,15 +77,15 @@ public:
     // Queues a command (on the second list while the queue is held).
     void QueueCommand(TUnk80195710Command *a_pCommand);
     // Deletes every queued command and the current one.
-    void Unk7F03A134();
+    void DeleteCommands();
     // Stops the sound.
-    void Unk7F03A444();
+    void StopTrack();
     // Starts track a_iTrack.
-    void Unk7F03A490(TINT a_iTrack);
+    void StartTrack(TINT a_iTrack);
     // The "Music" group's volume (the manager isn't used).
-    TFLOAT Unk7F03A4D8();
+    TFLOAT GetMusicVolume();
     // Sets the sound's volume to a_fVolume times the group's.
-    void Unk7F03A568(TFLOAT a_fVolume);
+    void SetTrackVolume(TFLOAT a_fVolume);
     // Same as IsPlaying (nothing uses the result).
     void Unk7F03A5C8();
     // TTRUE while a sound is playing.

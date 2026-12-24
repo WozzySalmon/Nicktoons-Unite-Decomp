@@ -29,7 +29,7 @@ TUnk7F00F128::TUnk7F00F128(AFrontEndMainMenuState *a_pState)
     m_iUnk08 = 3;
 }
 
-void Unk7F00F57C(void *a_pData);
+void MovieChosenCallback(void *a_pData);
 
 void TUnk7F00F128::Unk01()
 {
@@ -41,7 +41,7 @@ void TUnk7F00F128::Unk01()
     for (TINT i = 1; i <= 4; i++) {
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x110 + i), Unk7F00F57C, &m_aEntries[i], 0, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x110 + i), MovieChosenCallback, &m_aEntries[i], 0, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 
@@ -82,7 +82,7 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
         SwitchTo(new TUnk7F00ACE8(m_pState));
         break;
     case 1: {
-        Unk7F00B7E4(0);
+        SetMenuMusic(0);
         ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
         const TCHAR *szRegion = "_NTSC";
         TString8 strName;
@@ -95,7 +95,7 @@ void TUnk7F00F128::Unk06(TFLOAT a_fDeltaTime)
         if (!AMoviePlayer::ms_pSingleton->IsMoviePlaying()) {
             ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
             m_iUnk08 = 3;
-            Unk7F00B7E4(1);
+            SetMenuMusic(1);
         }
         break;
     }
@@ -132,7 +132,7 @@ TBOOL TUnk7F00F128::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 }
 
 // The entries' callback: a_pData is one of the screen's m_aEntries.
-void Unk7F00F57C(void *a_pData)
+void MovieChosenCallback(void *a_pData)
 {
     TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = 1;

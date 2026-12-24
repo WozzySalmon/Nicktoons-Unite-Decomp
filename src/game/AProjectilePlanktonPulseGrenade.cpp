@@ -58,11 +58,11 @@ void AProjectilePlanktonPulseGrenade::Unk05(const TVector4 &a_rUnk10, const TVec
     m_iUnk30 = 1;
     ResetLifeTime();
     TUnk80195678 *pTable = lbl_80195678;
-    void *pFound = pTable->Unk7F021938(&lbl_80197018);
+    void *pFound = pTable->FindType(&lbl_80197018);
     if (pFound == TNULL)
-        m_pUnk44 = (TUnk7F021524 *)pTable->Unk7F021524("fx_laserpulseeye", 0, 0);
+        m_pUnk44 = (TUnk7F021524 *)pTable->CreateObjectFromModel("fx_laserpulseeye", 0, 0);
     else
-        m_pUnk44 = (TUnk7F021524 *)pTable->Unk7F02149C(pFound, 0, 0);
+        m_pUnk44 = (TUnk7F021524 *)pTable->CreateObjectFromType(pFound, 0, 0);
 
     if (m_pUnk44) {
         CreateAnimations();
@@ -132,7 +132,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
             delete m_pUnk4C;
         m_pUnk4C = TNULL;
         ((AAnimatableObject *)m_pUnk44)->SetVisible(0);
-        lbl_80195678->Unk7F0218E8(m_pUnk44);
+        lbl_80195678->DestroyObject(m_pUnk44);
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {

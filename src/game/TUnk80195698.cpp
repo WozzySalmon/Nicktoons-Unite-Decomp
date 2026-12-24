@@ -19,40 +19,40 @@
 #include "toshi/TUtil.h"
 
 // The cheat that opens every level (game/Unk7F00C614.cpp).
-void Unk7F00D3BC();
+void OpenAllLevels();
 void ToggleInfiniteEnergy(TINT a_iValue) __asm__("fn_7F0A0CD4");
 
-void Unk7F027188();
+void GiveTokens();
 void Unk7F0271FC();
 void Unk7F027268();
 void Unk7F0272D4();
 void Unk7F027340();
-void Unk7F0273AC();
-void Unk7F0273D0();
-void Unk7F0273F8();
-void Unk7F027420();
-void Unk7F027448();
-void Unk7F02746C();
-void Unk7F027490();
-void Unk7F0274B8();
+void UnlockAllWeapons();
+void SetAllWeapons0();
+void SetAllWeapons1();
+void SetAllWeapons2();
+void CheatInfiniteEnergy();
+void CheatSkipLevel();
+void CheatExtraLife();
+void CheatOpenLevels();
 
 static const TUnk80195698Sequence s_aTUnk80195698Sequences[] = {
-    {{16, 17, 17, 17, 2, 2, 0, 0, 0, 0}, 6, Unk7F027188},
+    {{16, 17, 17, 17, 2, 2, 0, 0, 0, 0}, 6, GiveTokens},
     {{2, 17, 18, 18, 33, 1, 0, 0, 0, 0}, 6, Unk7F0271FC},
     {{2, 17, 18, 18, 31, 1, 0, 0, 0, 0}, 6, Unk7F0272D4},
     {{2, 17, 18, 18, 2, 1, 0, 0, 0, 0}, 6, Unk7F027268},
     {{2, 17, 18, 18, 1, 1, 0, 0, 0, 0}, 6, Unk7F027340},
-    {{16, 16, 16, 2, 2, 33, 0, 0, 0, 0}, 6, Unk7F0273AC},
-    {{2, 16, 16, 17, 33, 2, 0, 0, 0, 0}, 6, Unk7F0273D0},
-    {{2, 16, 16, 17, 31, 2, 0, 0, 0, 0}, 6, Unk7F0273F8},
-    {{2, 16, 16, 17, 1, 2, 0, 0, 0, 0}, 6, Unk7F027420},
-    {{2, 2, 16, 17, 16, 2, 0, 0, 0, 0}, 6, Unk7F027448},
-    {{2, 2, 18, 19, 17, 31, 0, 0, 0, 0}, 6, Unk7F02746C},
-    {{2, 18, 2, 19, 2, 18, 0, 0, 0, 0}, 6, Unk7F027490},
+    {{16, 16, 16, 2, 2, 33, 0, 0, 0, 0}, 6, UnlockAllWeapons},
+    {{2, 16, 16, 17, 33, 2, 0, 0, 0, 0}, 6, SetAllWeapons0},
+    {{2, 16, 16, 17, 31, 2, 0, 0, 0, 0}, 6, SetAllWeapons1},
+    {{2, 16, 16, 17, 1, 2, 0, 0, 0, 0}, 6, SetAllWeapons2},
+    {{2, 2, 16, 17, 16, 2, 0, 0, 0, 0}, 6, CheatInfiniteEnergy},
+    {{2, 2, 18, 19, 17, 31, 0, 0, 0, 0}, 6, CheatSkipLevel},
+    {{2, 18, 2, 19, 2, 18, 0, 0, 0, 0}, 6, CheatExtraLife},
 };
 
 static const TUnk80195698Sequence s_aTUnk80195698Sequence = {
-    {2, 2, 2, 16, 16, 16, 0, 0, 0, 0}, 6, Unk7F0274B8
+    {2, 2, 2, 16, 16, 16, 0, 0, 0, 0}, 6, CheatOpenLevels
 };
 
 TUnk80195698 *TUnk80195698::ms_pSingleton = TNULL;
@@ -63,7 +63,7 @@ TUnk80195698::TUnk80195698()
     m_iSequenceLength = 0;
     m_iEnabled = 0;
     m_iMode = 1;
-    Unk7F027148();
+    ClearSequence();
 }
 
 TUnk80195698::~TUnk80195698()
@@ -71,15 +71,15 @@ TUnk80195698::~TUnk80195698()
     ms_pSingleton = TNULL;
 }
 
-void TUnk80195698::Unk7F026EB8(TINT a_iEnabled, TINT a_iMode)
+void TUnk80195698::SetEnabled(TINT a_iEnabled, TINT a_iMode)
 {
     if (m_iEnabled == 0 && a_iEnabled != 0)
-        Unk7F027148();
+        ClearSequence();
     m_iEnabled = a_iEnabled;
     m_iMode = a_iMode;
 }
 
-void TUnk80195698::Unk7F026F08(const TInputInterface::InputEvent &a_rEvent)
+void TUnk80195698::OnButton(const TInputInterface::InputEvent &a_rEvent)
 {
     if (m_iEnabled == 0)
         return;
@@ -87,15 +87,15 @@ void TUnk80195698::Unk7F026F08(const TInputInterface::InputEvent &a_rEvent)
     if (iType != TInputInterface::EVENT_TYPE_GONE_DOWN)
         return;
 
-    TINT iDoodad = Unk7F026F80(a_rEvent.m_iDoodad);
+    TINT iDoodad = GetButtonCode(a_rEvent.m_iDoodad);
     TINT iIndex = m_iSequenceLength++;
     m_aSequence[iIndex] = iDoodad;
     if (m_iSequenceLength > 9)
         m_iSequenceLength = iType;
-    Unk7F027054();
+    CheckSequences();
 }
 
-TINT TUnk80195698::Unk7F026F80(const TInputDevice::Doodad &a_rDoodad)
+TINT TUnk80195698::GetButtonCode(const TInputDevice::Doodad &a_rDoodad)
 {
     switch (a_rDoodad) {
     case TInputDeviceController::BUTTON_DPAD_UP: return 16;
@@ -110,7 +110,7 @@ TINT TUnk80195698::Unk7F026F80(const TInputDevice::Doodad &a_rDoodad)
     }
 }
 
-void TUnk80195698::Unk7F027054()
+void TUnk80195698::CheckSequences()
 {
     const TUnk80195698Sequence *pSequences = s_aTUnk80195698Sequences;
     TINT iNumSequences = 12;
@@ -136,69 +136,69 @@ void TUnk80195698::Unk7F027054()
         }
         if (iMatches) {
             pSequences[i].m_pCallback();
-            Unk7F027148();
+            ClearSequence();
             return;
         }
     }
 }
 
-void TUnk80195698::Unk7F027148()
+void TUnk80195698::ClearSequence()
 {
     TUtil::MemSet(m_aSequence.GetArray(), 0, sizeof(m_aSequence));
     m_iSequenceLength = 0;
 }
 
-void Unk7F027188()
+void GiveTokens()
 {
     TUnk80195D1C *pSingleton = TUnk80195D1C::ms_pSingleton;
     TBOOL bCreated = TTRUE;
     if (pSingleton == TNULL)
         bCreated = TFALSE;
     if (bCreated) {
-        TUnk80195D1C::ms_pSingleton->Unk7F1C7740(0, 999);
-        TUnk80195D1C::ms_pSingleton->Unk7F1C7740(1, 999);
-        TUnk80195D1C::ms_pSingleton->Unk7F1C7740(2, 999);
-        TUnk80195D1C::ms_pSingleton->Unk7F1C7740(3, 999);
+        TUnk80195D1C::ms_pSingleton->AddTokens(0, 999);
+        TUnk80195D1C::ms_pSingleton->AddTokens(1, 999);
+        TUnk80195D1C::ms_pSingleton->AddTokens(2, 999);
+        TUnk80195D1C::ms_pSingleton->AddTokens(3, 999);
     }
 }
 
 void Unk7F0271FC()
 {
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(1, 3, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(2, 3, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(3, 3, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(0, 3, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(1, 3, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(2, 3, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(3, 3, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(0, 3, 1);
 }
 
 void Unk7F027268()
 {
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(14, 1, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(15, 1, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(13, 1, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(6, 1, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(14, 1, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(15, 1, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(13, 1, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(6, 1, 1);
 }
 
 void Unk7F0272D4()
 {
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(9, 0, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(10, 0, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(11, 0, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(8, 0, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(9, 0, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(10, 0, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(11, 0, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(8, 0, 1);
 }
 
 void Unk7F027340()
 {
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(5, 2, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(6, 2, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(7, 2, 1);
-    TUnk80195C40::ms_pSingleton->Unk7F194F78(4, 2, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(5, 2, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(6, 2, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(7, 2, 1);
+    TUnk80195C40::ms_pSingleton->SetUnlocked(4, 2, 1);
 }
 
-void Unk7F0273AC() { TUnk80195C40::ms_pSingleton->Unk7F196138(); }
-void Unk7F0273D0() { TUnk80195C40::ms_pSingleton->Unk7F196180(0); }
-void Unk7F0273F8() { TUnk80195C40::ms_pSingleton->Unk7F196180(1); }
-void Unk7F027420() { TUnk80195C40::ms_pSingleton->Unk7F196180(2); }
-void Unk7F027448() { ToggleInfiniteEnergy(0); }
-void Unk7F02746C() { ANickToonsWorldState::Unk7F06E9E4(0); }
-void Unk7F027490() { TUnk80195D0C::ms_pSingleton->Unk7F1C549C(1); }
-void Unk7F0274B8() { Unk7F00D3BC(); }
+void UnlockAllWeapons() { TUnk80195C40::ms_pSingleton->UnlockAll(); }
+void SetAllWeapons0() { TUnk80195C40::ms_pSingleton->SetAllLevels(0); }
+void SetAllWeapons1() { TUnk80195C40::ms_pSingleton->SetAllLevels(1); }
+void SetAllWeapons2() { TUnk80195C40::ms_pSingleton->SetAllLevels(2); }
+void CheatInfiniteEnergy() { ToggleInfiniteEnergy(0); }
+void CheatSkipLevel() { ANickToonsWorldState::Unk7F06E9E4(0); }
+void CheatExtraLife() { TUnk80195D0C::ms_pSingleton->AddLives(1); }
+void CheatOpenLevels() { OpenAllLevels(); }

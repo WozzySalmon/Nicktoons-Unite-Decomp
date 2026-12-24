@@ -26,7 +26,7 @@ void fn_7F2D7C44(TFLOAT);
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 
 // The music commands (their create functions are the manager's
-// Unk7F03A21C, Unk7F03A2AC and Unk7F03A324, the constructors inline).
+// Play, FadeOut and SetPausedOverTime, the constructors inline).
 
 // Type 1: fades the music out and stops it.
 class TUnk80195710FadeOut : public TUnk80195710Command {
@@ -43,17 +43,17 @@ public:
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
         if (m_fDuration <= 0.0f) {
-            m_pManager->Unk7F03A444();
+            m_pManager->StopTrack();
             return TTRUE;
         }
         if (m_pManager->IsPlaying() == 0)
             return TTRUE;
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft > 0.0f) {
-            m_pManager->Unk7F03A568(m_fTimeLeft / m_fDuration);
+            m_pManager->SetTrackVolume(m_fTimeLeft / m_fDuration);
             return TFALSE;
         }
-        m_pManager->Unk7F03A444();
+        m_pManager->StopTrack();
         return TTRUE;
     }
 
@@ -76,13 +76,13 @@ public:
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
     {
-        m_pManager->Unk7F03A444();
-        m_pManager->Unk7F03A490(m_iTrack);
+        m_pManager->StopTrack();
+        m_pManager->StartTrack(m_iTrack);
         if (m_fDuration <= 0.0f) {
-            m_pManager->Unk7F03A568(1.0f);
+            m_pManager->SetTrackVolume(1.0f);
             return;
         }
-        m_pManager->Unk7F03A568(0.0f);
+        m_pManager->SetTrackVolume(0.0f);
     }
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
@@ -93,11 +93,11 @@ public:
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
-            m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+            m_pManager->SetTrackVolume(m_fElapsed / m_fDuration);
             bDone = TFALSE;
             return bDone;
         }
-        m_pManager->Unk7F03A568(1.0f);
+        m_pManager->SetTrackVolume(1.0f);
         return bDone;
     }
 
@@ -120,7 +120,7 @@ public:
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
-        if (m_pManager->IsPlaying() == 0 || m_pManager->Unk7F03A3F4() == 1)
+        if (m_pManager->IsPlaying() == 0 || m_pManager->IsPaused() == 1)
             return TTRUE;
         if (m_fDuration <= 0.0f) {
             m_pManager->SetPaused(1);
@@ -130,7 +130,7 @@ public:
             return TTRUE;
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft > 0.0f) {
-            m_pManager->Unk7F03A568(m_fTimeLeft / m_fDuration);
+            m_pManager->SetTrackVolume(m_fTimeLeft / m_fDuration);
             return TFALSE;
         }
         m_pManager->SetPaused(1);
@@ -157,10 +157,10 @@ public:
         if (m_pManager->IsPlaying() != 0) {
             m_pManager->SetPaused(0);
             if (m_fDuration <= 0.0f) {
-                m_pManager->Unk7F03A568(1.0f);
+                m_pManager->SetTrackVolume(1.0f);
                 return;
             }
-            m_pManager->Unk7F03A568(0.0f);
+            m_pManager->SetTrackVolume(0.0f);
         }
     }
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
@@ -174,11 +174,11 @@ public:
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
-            m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+            m_pManager->SetTrackVolume(m_fElapsed / m_fDuration);
             bDone = TFALSE;
             return bDone;
         }
-        m_pManager->Unk7F03A568(1.0f);
+        m_pManager->SetTrackVolume(1.0f);
         return bDone;
     }
 
@@ -204,13 +204,13 @@ public:
     virtual TINT GetTrack() { return m_iTrack; }
     virtual void Start()
     {
-        m_pManager->Unk7F03A444();
+        m_pManager->StopTrack();
         m_pManager->PlayStreamed(m_iTrack, m_iUnk1C, m_iUnk10);
         if (m_fDuration <= 0.0f) {
-            m_pManager->Unk7F03A568(1.0f);
+            m_pManager->SetTrackVolume(1.0f);
             return;
         }
-        m_pManager->Unk7F03A568(0.0f);
+        m_pManager->SetTrackVolume(0.0f);
     }
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
@@ -221,11 +221,11 @@ public:
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
-            m_pManager->Unk7F03A568(m_fElapsed / m_fDuration);
+            m_pManager->SetTrackVolume(m_fElapsed / m_fDuration);
             bDone = TFALSE;
             return bDone;
         }
-        m_pManager->Unk7F03A568(1.0f);
+        m_pManager->SetTrackVolume(1.0f);
         return bDone;
     }
 
@@ -284,14 +284,14 @@ void TUnk80195710::Update(TFLOAT a_fDeltaTime)
     case 2:
         m_fUnk10 -= a_fDeltaTime;
         if (m_fUnk10 <= 0.0f)
-            Unk7F03A21C(m_iUnk8, 1.0f, 30.0f);
+            Play(m_iUnk8, 1.0f, 30.0f);
         break;
     case 0:
         break;
     }
 }
 
-void TUnk80195710::Unk7F03A078(TINT a_iHold)
+void TUnk80195710::HoldCommands(TINT a_iHold)
 {
     if (a_iHold != 0) {
         m_iUnk20 = 1;
@@ -312,7 +312,7 @@ void TUnk80195710::QueueCommand(TUnk80195710Command *a_pCommand)
         m_oUnk24.PushBack(a_pCommand);
 }
 
-void TUnk80195710::Unk7F03A134()
+void TUnk80195710::DeleteCommands()
 {
     T2SList<TUnk80195710Command> *pList = &m_oUnk24;
     while (!pList->IsEmpty()) {
@@ -328,7 +328,7 @@ void TUnk80195710::Unk7F03A134()
     m_pUnk1C = TNULL;
 }
 
-void TUnk80195710::Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void TUnk80195710::Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk8 = a_iUnk;
@@ -340,12 +340,12 @@ void TUnk80195710::UnkStripped0(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFL
     QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Stream(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fDuration));
 }
 
-void TUnk80195710::Unk7F03A2AC(TFLOAT a_fUnk)
+void TUnk80195710::FadeOut(TFLOAT a_fUnk)
 {
     QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710FadeOut(this, a_fUnk));
 }
 
-void TUnk80195710::Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk)
+void TUnk80195710::SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk)
 {
     if (a_iUnk != 0)
         QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Pause(this, a_fUnk));
@@ -353,7 +353,7 @@ void TUnk80195710::Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk)
         QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Resume(this, a_fUnk));
 }
 
-TINT TUnk80195710::Unk7F03A3F4()
+TINT TUnk80195710::IsPaused()
 {
     TINT iResult = 0;
     if (m_iUnk18 == 3 || ASoundManager::ms_pSingleton->IsCuePaused(m_iUnk4) != 0)
@@ -361,7 +361,7 @@ TINT TUnk80195710::Unk7F03A3F4()
     return iResult;
 }
 
-void TUnk80195710::Unk7F03A444()
+void TUnk80195710::StopTrack()
 {
     if (m_iUnk4 != -1) {
         ASoundManager::ms_pSingleton->StopCue(m_iUnk4);
@@ -370,7 +370,7 @@ void TUnk80195710::Unk7F03A444()
     }
 }
 
-void TUnk80195710::Unk7F03A490(TINT a_iTrack)
+void TUnk80195710::StartTrack(TINT a_iTrack)
 {
     m_iUnk4 = ASoundManager::ms_pSingleton->PlayMusic(a_iTrack);
     if (m_iUnk4 != -1)
@@ -379,17 +379,17 @@ void TUnk80195710::Unk7F03A490(TINT a_iTrack)
         m_iUnk18 = 0;
 }
 
-TFLOAT TUnk80195710::Unk7F03A4D8()
+TFLOAT TUnk80195710::GetMusicVolume()
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     return pSound->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"));
 }
 
-void TUnk80195710::Unk7F03A568(TFLOAT a_fVolume)
+void TUnk80195710::SetTrackVolume(TFLOAT a_fVolume)
 {
     if (IsPlaying() != 0) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
-        pSound->SetCueVolume(m_iUnk4, a_fVolume * Unk7F03A4D8());
+        pSound->SetCueVolume(m_iUnk4, a_fVolume * GetMusicVolume());
     }
 }
 
@@ -422,7 +422,7 @@ void TUnk80195710::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
         m_iUnk18 = 0;
 }
 
-TBOOL TUnk80195710::Unk7F03A6AC(TINT a_iTrack)
+TBOOL TUnk80195710::IsTrackPlaying(TINT a_iTrack)
 {
     TBOOL bPlaying = TFALSE;
     if (m_iUnk4 != -1)
@@ -437,10 +437,10 @@ TBOOL TUnk80195710::Unk7F03A6AC(TINT a_iTrack)
     return bPlaying;
 }
 
-void TUnk80195710::Unk7F03A780()
+void TUnk80195710::Stop()
 {
-    Unk7F03A134();
-    Unk7F03A444();
+    DeleteCommands();
+    StopTrack();
     ASoundManager::ms_pSingleton->Reset();
 }
 

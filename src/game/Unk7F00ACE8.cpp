@@ -13,7 +13,7 @@ TUnk7F00ACE8::TUnk7F00ACE8(AFrontEndMainMenuState *a_pState)
     m_iUnk08 = 5;
 }
 
-void Unk7F00AFA4(void *a_pData);
+void ExtrasEntryCallback(void *a_pData);
 
 void TUnk7F00ACE8::Unk01()
 {
@@ -23,9 +23,9 @@ void TUnk7F00ACE8::Unk01()
     }
 
     TUnk7F038B90 *pEntry;
-    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x103), Unk7F00AFA4, &m_aEntries[1], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x103), ExtrasEntryCallback, &m_aEntries[1], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
-    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x101), Unk7F00AFA4, &m_aEntries[2], 0, -1.0f, -1.0f);
+    pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x101), ExtrasEntryCallback, &m_aEntries[2], 0, -1.0f, -1.0f);
     pEntry->SetEnabled(TTRUE);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
@@ -72,7 +72,7 @@ TBOOL TUnk7F00ACE8::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 }
 
 // The entries' callback: a_pData is one of the screen's m_aEntries.
-void Unk7F00AFA4(void *a_pData)
+void ExtrasEntryCallback(void *a_pData)
 {
     TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;

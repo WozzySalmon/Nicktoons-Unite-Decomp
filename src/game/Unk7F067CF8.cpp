@@ -85,7 +85,7 @@ TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT 
 {
     TINT iFirst = m_pSet->m_iFirstMesh8C;
     TBOOL bResult = TFALSE;
-    TINT iEnd = m_pSet->Unk7F00FCC8();
+    TINT iEnd = m_pSet->Size();
     for (TINT i = iFirst; i < iEnd; i++)
         bResult = (bResult != 0) | (MESH(i)->Unk7F0650D0(this, a_i1, a_i2, a_i3, a_i4, a_i5) != 0);
     return bResult;

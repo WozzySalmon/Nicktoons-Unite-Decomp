@@ -185,7 +185,7 @@ void ASandyBehaviourEscort::ResetPathProgress()
 
 TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
-    TFLOAT f = TUnk80195D14::ms_pSingleton->Unk7F1C6710(
+    TFLOAT f = TUnk80195D14::ms_pSingleton->GetClosestPlayerDistanceSq(
         ((ANTCharEntity *)m_pUnk0C)->m_vTranslation, 1);
     return f >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk0C * 1.1f;
 }

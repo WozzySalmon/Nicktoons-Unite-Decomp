@@ -93,7 +93,7 @@ TBOOL TUnk801959B8::OnAttach()
 
     m_pUnk1C = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
-    Unk7F01B0E8(fWidth, fHeight);
+    GetSize(fWidth, fHeight);
     m_pUnk1C->Create(fWidth, fHeight);
     m_pUnk1C->Show();
     m_pUnk1C->SetAttachment(2, 2);
@@ -140,28 +140,28 @@ void TUnk801959B8::OnDetach()
 
 TBOOL TUnk801959B8::Show()
 {
-    Unk7F01A8DC(1);
+    ShowCounter(1);
     TUnk7F015928::ms_pSingleton->m_iUnk8 = 1;
     if (m_iUnkF0 == 1)
-        Unk7F01AA38(1);
+        ShowComplete(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
 
 void TUnk801959B8::Hide()
 {
-    Unk7F01A8DC(0);
+    ShowCounter(0);
     TUnk7F015928::ms_pSingleton->m_iUnk8 = 0;
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags & 0xFFFFFEFF);
     if (m_pUnk24 != TNULL) {
         TINT iSaved = m_iUnkF0;
-        Unk7F01AA38(0);
+        ShowComplete(0);
         m_iUnkF0 = iSaved;
     }
     m_bCurrentlyVisible = TFALSE;
 }
 
-void TUnk801959B8::Unk7F01A8DC(TINT a_iValue)
+void TUnk801959B8::ShowCounter(TINT a_iValue)
 {
     if (m_pUnk28 && m_pUnk2C && m_pUnk20) {
         m_iUnk18 = a_iValue;
@@ -180,7 +180,7 @@ void TUnk801959B8::Unk7F01A8DC(TINT a_iValue)
     }
 }
 
-void TUnk801959B8::Unk7F01AA38(TINT a_iValue)
+void TUnk801959B8::ShowComplete(TINT a_iValue)
 {
     m_iUnkF0 = a_iValue;
     if (a_iValue == 1) {
@@ -193,7 +193,7 @@ void TUnk801959B8::Unk7F01AA38(TINT a_iValue)
     m_pUnk24->SetFlag(1, a_iValue);
 }
 
-void TUnk801959B8::Unk7F01AB14(TINT a_iValue)
+void TUnk801959B8::StartFadeOut(TINT a_iValue)
 {
     m_iUnk5C = a_iValue;
     m_fUnk60 = TUnk8019565C::ms_pSingleton->m_pUnk24->m_fUnk00;
@@ -201,7 +201,7 @@ void TUnk801959B8::Unk7F01AB14(TINT a_iValue)
         m_pUnk24->Unk14(a_iValue, 0, 1);
 }
 
-void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
+void TUnk801959B8::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiCountColour = m_pUnk28->m_iUnk3C;
     TUINT32 uiShadowColour = m_pUnk2C->m_iUnk3C;
@@ -231,7 +231,7 @@ void TUnk801959B8::Unk7F01AB70(TFLOAT a_fDeltaTime)
     m_pUnk2C->m_iUnk3C = uiShadowColour;
 }
 
-void TUnk801959B8::Unk7F01AD98(const TWCHAR *a_wszText)
+void TUnk801959B8::SetCounterText(const TWCHAR *a_wszText)
 {
     m_pUnk28->SetText(a_wszText);
     m_pUnk2C->SetText(a_wszText);
@@ -256,18 +256,18 @@ void TUnk801959B8::Update(TFLOAT a_fDeltaTime)
             return;
     }
     if (m_iUnk5C == 1)
-        Unk7F01AB70(a_fDeltaTime);
+        UpdateFadeOut(a_fDeltaTime);
 }
 
-void TUnk801959B8::Unk7F01AEE8()
+void TUnk801959B8::UpdateCounter()
 {
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(TUnk80195958::ms_pSingleton->m_HUDParams.m_uiFlags | 0x100);
     if (TUnk80195D08::IsSingletonCreated() == TTRUE) {
-        m_iUnkE4 = TUnk80195D08::ms_pSingleton->Unk7F1C5084();
+        m_iUnkE4 = TUnk80195D08::ms_pSingleton->GetTokenTotal();
         Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(m_iUnkE4));
-        Unk7F01AD98(m_wszText);
-        m_oStyle.m_pUnk08 = TUnk80195D08::ms_pSingleton->Unk7F1C5104();
-        m_oStyle.m_uiColour = TUnk80195D08::ms_pSingleton->Unk7F1C5268();
+        SetCounterText(m_wszText);
+        m_oStyle.m_pUnk08 = TUnk80195D08::ms_pSingleton->GetIcon();
+        m_oStyle.m_uiColour = TUnk80195D08::ms_pSingleton->GetIconColour();
         if (m_oStyle.m_pUnk08) {
             m_pUnk20->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
                                   (TFLOAT)(m_oStyle.m_pUnk08->m_iUnk14 - m_oStyle.m_pUnk08->m_iUnk0C));
@@ -275,7 +275,7 @@ void TUnk801959B8::Unk7F01AEE8()
         }
         if (m_pUnk28 && m_pUnk2C)
             m_pUnk28->m_iUnk3C = m_oStyle.m_uiColour;
-        Unk7F01B090();
+        UpdateSize();
         m_pUnk20->SetAlpha(1.0f);
         m_pUnk28->SetAlpha(1.0f);
         m_pUnk2C->SetAlpha(1.0f);
@@ -286,14 +286,14 @@ void TUnk801959B8::Unk7F01AEE8()
     }
 }
 
-void TUnk801959B8::Unk7F01B090()
+void TUnk801959B8::UpdateSize()
 {
     TFLOAT fWidth, fHeight;
-    Unk7F01B0E8(fWidth, fHeight);
+    GetSize(fWidth, fHeight);
     m_pUnk1C->SetDimensions(fWidth, fHeight);
 }
 
-void TUnk801959B8::Unk7F01B0E8(TFLOAT &a_rfX, TFLOAT &a_rfY)
+void TUnk801959B8::GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY)
 {
     TFLOAT fX1, fY1, fX2, fY2;
     m_pUnk28->GetDimensions(fX1, fY1);

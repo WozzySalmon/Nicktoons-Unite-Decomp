@@ -274,7 +274,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
         TUnk80195C40 *pUpgrades = TUnk80195C40::ms_pSingleton;
         TINT iWeapon = GetWeaponType();
         TFLOAT fRange;
-        if (pUpgrades->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 1)
+        if (pUpgrades->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) == 1)
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk14;
         else
             fRange = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk18;

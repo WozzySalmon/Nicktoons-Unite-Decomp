@@ -218,7 +218,7 @@ void APropBreakable::Tick(TFLOAT a_fDeltaTime)
                 m_pAnimD0->PlayAnimation(lbl_80196E78);
                 m_iUnk290 = iState;
             }
-            TBOOL bReady = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL;
+            TBOOL bReady = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL;
             if (!bReady) {
                 Unk96();
                 DropPickup();

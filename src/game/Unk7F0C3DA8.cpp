@@ -100,9 +100,9 @@ extern void *lbl_80195B70 __asm__("lbl_80195B70");
 extern const TCHAR *lbl_80195B74 __asm__("lbl_80195B74");
 
 // The TRB file helpers (game/Unk7F006B28.cpp).
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 TUnk80195AE0::TUnk80195AE0()
 {
@@ -358,28 +358,28 @@ void TUnk80195AE0::Unk7F0C4894(TINT a_iIndex)
 
 void TUnk80195AE0::Unk7F0C48FC(TINT a_iUnk)
 {
-    Unk7F006B28(&lbl_80195B78, &lbl_80195B7C, lbl_80195B80);
-    Unk7F006B28(&lbl_80195B30, &lbl_80195B34, lbl_80195B38);
-    Unk7F006B28(&lbl_80195B24, &lbl_80195B28, lbl_80195B2C);
-    Unk7F006B28(&lbl_80195B60, &lbl_80195B64, lbl_80195B68);
-    Unk7F006B28(&lbl_80195B48, &lbl_80195B4C, lbl_80195B50);
-    Unk7F006B28(&lbl_80195B3C, &lbl_80195B40, lbl_80195B44);
-    Unk7F006B28(&lbl_80195AF8, &lbl_80195AFC, lbl_80195B00);
-    Unk7F006B28(&lbl_80195B54, &lbl_80195B58, lbl_80195B5C);
-    Unk7F006B28(&lbl_80195B6C, &lbl_80195B70, lbl_80195B74);
+    LoadTRB(&lbl_80195B78, &lbl_80195B7C, lbl_80195B80);
+    LoadTRB(&lbl_80195B30, &lbl_80195B34, lbl_80195B38);
+    LoadTRB(&lbl_80195B24, &lbl_80195B28, lbl_80195B2C);
+    LoadTRB(&lbl_80195B60, &lbl_80195B64, lbl_80195B68);
+    LoadTRB(&lbl_80195B48, &lbl_80195B4C, lbl_80195B50);
+    LoadTRB(&lbl_80195B3C, &lbl_80195B40, lbl_80195B44);
+    LoadTRB(&lbl_80195AF8, &lbl_80195AFC, lbl_80195B00);
+    LoadTRB(&lbl_80195B54, &lbl_80195B58, lbl_80195B5C);
+    LoadTRB(&lbl_80195B6C, &lbl_80195B70, lbl_80195B74);
 }
 
 void TUnk80195AE0::Unk7F0C49A8(TINT a_iUnk)
 {
-    Unk7F006BC0(&lbl_80195B78, &lbl_80195B7C);
-    Unk7F006BC0(&lbl_80195B30, &lbl_80195B34);
-    Unk7F006BC0(&lbl_80195B24, &lbl_80195B28);
-    Unk7F006BC0(&lbl_80195B60, &lbl_80195B64);
-    Unk7F006BC0(&lbl_80195B48, &lbl_80195B4C);
-    Unk7F006BC0(&lbl_80195B3C, &lbl_80195B40);
-    Unk7F006BC0(&lbl_80195AF8, &lbl_80195AFC);
-    Unk7F006BC0(&lbl_80195B54, &lbl_80195B58);
-    Unk7F006BC0(&lbl_80195B6C, &lbl_80195B70);
+    UnloadTRB(&lbl_80195B78, &lbl_80195B7C);
+    UnloadTRB(&lbl_80195B30, &lbl_80195B34);
+    UnloadTRB(&lbl_80195B24, &lbl_80195B28);
+    UnloadTRB(&lbl_80195B60, &lbl_80195B64);
+    UnloadTRB(&lbl_80195B48, &lbl_80195B4C);
+    UnloadTRB(&lbl_80195B3C, &lbl_80195B40);
+    UnloadTRB(&lbl_80195AF8, &lbl_80195AFC);
+    UnloadTRB(&lbl_80195B54, &lbl_80195B58);
+    UnloadTRB(&lbl_80195B6C, &lbl_80195B70);
 }
 
 ANTWorldEntity *TUnk80195AE0::Unk7F0C4A30(TINT a_iId)
@@ -404,7 +404,7 @@ ANTWorldEntity *TUnk80195AE0::Unk7F0C4AF8(const TString8 &a_rName)
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
-            if (it->m_pUnk08->Unk7F23A12C()->CompareNoCase(a_rName, -1) == 0) {
+            if (it->m_pUnk08->GetActorName()->CompareNoCase(a_rName, -1) == 0) {
                 pFound = it->m_pUnk08;
                 break;
             }

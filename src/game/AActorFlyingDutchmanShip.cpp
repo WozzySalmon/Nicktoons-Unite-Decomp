@@ -41,20 +41,20 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     m_iUnk164 = m_pAnimD0->GetModelRef()->GetBone(TString8("locator04"));
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
-    void *pFound = pManager->Unk7F021938(&s_strDMAnchor.m_oString);
+    void *pFound = pManager->FindType(&s_strDMAnchor.m_oString);
     if (pFound == TNULL)
-        m_pUnk16C = (AAnimatableObject *)pManager->Unk7F021524(s_strDMAnchor.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
+        m_pUnk16C = (AAnimatableObject *)pManager->CreateObjectFromModel(s_strDMAnchor.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
     else
-        m_pUnk16C = (AAnimatableObject *)pManager->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pUnk16C = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     m_pUnk178 = new TUnk7F022F6C(&lbl_80197624);
     ANamedAnimationSet *pSet = m_pUnk16C->m_oUnk18.GetNamedAnimationSet();
 
-    pFound = pManager->Unk7F021938(&s_strSails.m_oString);
+    pFound = pManager->FindType(&s_strSails.m_oString);
     if (pFound == TNULL)
-        m_pUnk170 = (AAnimatableObject *)pManager->Unk7F021524(s_strSails.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
+        m_pUnk170 = (AAnimatableObject *)pManager->CreateObjectFromModel(s_strSails.m_oString.GetString8().m_pBuffer, (TINT)this, 0);
     else
-        m_pUnk170 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pUnk170 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
     pSet->RemoveAnimation(m_pUnk178);
     m_pUnk178->Create(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->GetSkeleton(), lbl_800E8B40);
@@ -74,10 +74,10 @@ AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
 {
     if (m_pUnk16C) {
         m_pUnk16C->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk178);
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk16C);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk16C);
     }
     if (m_pUnk170)
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk170);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk170);
     if (m_pUnk178)
         delete m_pUnk178;
 }

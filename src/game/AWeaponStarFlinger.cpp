@@ -130,7 +130,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     static TFLOAT s_fSin = Unk7F312390(
         TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk48 * 0.017453294f);
 
-    TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
+    TINT iType = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xC), 0xC);
     TINT iMode;
     if (iType == 2 && a_bUnk == 1)
         iMode = 0x10;

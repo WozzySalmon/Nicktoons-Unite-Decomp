@@ -119,13 +119,13 @@ inline TBOOL AControllerRemovedState::Unk13() { return TTRUE; }
 
 // Helpers in this source file, named after their first address.
 TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
-TBOOL Unk7F012F60(TObject *a_pDevice);
-TBOOL Unk7F013040(TObject *a_pDevice, AInGameMainMenuState *a_pState);
-TUnkCommand Unk7F013154(TInputDevice *a_pDevice);
-void Unk7F013228();
-void Unk7F0132AC(TINT a_iController);
-void Unk7F0132FC(TObject *a_pDevice);
-void *Unk7F013368(void *a_pOut, void *a_pHead);
-void Unk7F013378(TUnk7F013228Node **a_pOut, TUnk7F013228Node *a_pEnd);
+TBOOL HasFreePlayer(TObject *a_pDevice);
+TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState);
+TUnkCommand MakeCommand(TInputDevice *a_pDevice);
+void RumbleAllDevices();
+void RumblePlayer(TINT a_iController);
+void RumbleDevice(TObject *a_pDevice);
+void *Begin(void *a_pOut, void *a_pHead);
+void End(TUnk7F013228Node **a_pOut, TUnk7F013228Node *a_pEnd);
 
 #endif

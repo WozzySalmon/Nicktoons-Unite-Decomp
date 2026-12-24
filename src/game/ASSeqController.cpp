@@ -458,7 +458,7 @@ void ASSeqController::RemoveUnusedActors()
                 AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AActor::ms_oClass));
                 if (pActor->ConnectToModel(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
                     SetActor(iActor, pActor, 0);
-                    pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
+                    pActor->SetActorName(itActor->GetSecond().m_strId.m_pBuffer);
                 } else {
                     ANTEntityManager::ms_pSingleton->HideEntity(pActor);
                 }

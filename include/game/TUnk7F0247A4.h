@@ -56,21 +56,21 @@ public:
     // play, the new one is queued after each of them instead (TNULL).
     TUnk7F02496C *PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight);
     // Finds the ref of the animation called a_rName in a_rList.
-    TUnk7F02496C *Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName);
+    TUnk7F02496C *FindRef(RefList &a_rList, const TPString8 &a_rName);
     // Returns the first main animation's ref, or TNULL.
-    TUnk7F02496C *Unk7F024BC8();
+    TUnk7F02496C *GetMainAnimation();
     // TTRUE while a main animation plays (AGorilla's fidgets test it).
-    TBOOL HasMainAnim() { return Unk7F024BC8() ? TTRUE : TFALSE; }
+    TBOOL HasMainAnim() { return GetMainAnimation() ? TTRUE : TFALSE; }
     // The sequence time of the ref's animation, 0 if it doesn't play.
-    TFLOAT Unk7F024C08(TUnk7F02496C *a_pRef);
+    TFLOAT GetRefTime(TUnk7F02496C *a_pRef);
     // Blends the ref's animation out; TFALSE if it doesn't play.
-    TBOOL Unk7F024C40(TUnk7F02496C *a_pRef);
-    TBOOL Unk7F024C7C(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed);
+    TBOOL StopRef(TUnk7F02496C *a_pRef);
+    TBOOL SetRefSpeed(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed);
     void UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7F022DFCList &a_rEvents);
     void UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TAnimation *a_pAnimation,
                          TUnk7F022DFCList &a_rEvents);
     // Sends the ref's end event.
-    void Unk7F02504C(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents);
+    void SendEndEvent(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents);
     void SetSkeletonInstance(TSkeletonInstance *a_pInstance);
     TAnimation *GetAnimation(TUnk7F02496C *a_pRef);
     // TTRUE if the ref's animation finishes blending out within the time
@@ -87,16 +87,16 @@ public:
     TBOOL IsAllStatic();
     // The duration of the ref's sequence, -1 if it doesn't play.
     TFLOAT GetAnimDuration(TUnk7F02496C *a_pRef);
-    TUnk7F02496C *Unk7F0256D4(const TPString8 &a_rName) __asm__("fn_7F0256D4");
+    TUnk7F02496C *FindQueued(const TPString8 &a_rName) __asm__("fn_7F0256D4");
     void Unk7F0257F0();
 
     TRef<ANamedAnimationSet> GetNamedAnimationSet() const { return m_pNamedAnimationSet; }
 
     TUnk7F02496C *FindAnimationRef(const TPString8 &a_rName)
     {
-        TUnk7F02496C *pRef = Unk7F024B3C(m_llAnimRefs, a_rName);
+        TUnk7F02496C *pRef = FindRef(m_llAnimRefs, a_rName);
         if (pRef == TNULL)
-            pRef = Unk7F024B3C(m_llOverlayAnimRefs, a_rName);
+            pRef = FindRef(m_llOverlayAnimRefs, a_rName);
         return pRef;
     }
 

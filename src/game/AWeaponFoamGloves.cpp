@@ -152,7 +152,7 @@ void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         s_fFoamGlovesAimCache = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk3C * 0.017453294f);
         s_iFoamGlovesAimInitialised = 1;
     }
-    TINT iEquipped = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(7), 7);
+    TINT iEquipped = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(7), 7);
     TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
     HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
     ReleaseGloves();
@@ -318,7 +318,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     TINT iWeapon = GetWeaponType();
     TINT iType;
     TFLOAT fSpeed;
-    if (pWeapons->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) == 2) {
+    if (pWeapons->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) == 2) {
         iType = 0x27;
         fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk7C;
     } else {

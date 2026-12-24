@@ -100,7 +100,7 @@ void APropDoor::Tick(TFLOAT a_fDeltaTime)
         m_fUnk180 -= a_fDeltaTime;
         if (m_fUnk180 <= 0.0f) {
             m_iUnk184 = 0;
-            m_pUnk194->Unk7F0246C8(1.0f);
+            m_pUnk194->SetSpeed(1.0f);
         }
     }
 }
@@ -142,35 +142,35 @@ void APropDoor::CloseAtOnce()
 void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 {
     AAnimatableObject *pObject = m_pAnimD0;
-    TUnk7F02496C *pAnimation = pObject->m_oUnk18.Unk7F024BC8();
+    TUnk7F02496C *pAnimation = pObject->m_oUnk18.GetMainAnimation();
     TFLOAT fSpeed;
     if (pAnimation == TNULL) {
         fSpeed = 0.0f;
     } else {
-        TFLOAT fDuration = pAnimation->Unk7F024674();
-        TFLOAT fTime = pAnimation->Unk7F02470C();
+        TFLOAT fDuration = pAnimation->GetDuration();
+        TFLOAT fTime = pAnimation->GetTime();
         fSpeed = fDuration - fTime;
-        TFLOAT fDuration2 = pAnimation->Unk7F024674();
+        TFLOAT fDuration2 = pAnimation->GetDuration();
         TFLOAT fAnimLength = pObject->GetAnimationDuration(a_rName);
         fSpeed = (fSpeed / fDuration2) * fAnimLength;
     }
 
     pObject->KillAllAnimations();
     m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(a_rName);
-    m_pUnk194->Unk7F024680(fSpeed);
-    m_pUnk194->Unk7F024750(1.0f);
+    m_pUnk194->SetTime(fSpeed);
+    m_pUnk194->SetWeight(1.0f);
 }
 
 void APropDoor::FinishDoorAnimation()
 {
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     TFLOAT fTime;
     if (pAnimation == TNULL)
         fTime = 0.0f;
     else
-        fTime = pAnimation->Unk7F024674();
-    m_pUnk194->Unk7F024680(fTime);
-    m_pUnk194->Unk7F024750(1.0f);
+        fTime = pAnimation->GetDuration();
+    m_pUnk194->SetTime(fTime);
+    m_pUnk194->SetWeight(1.0f);
 }
 
 void APropDoor::SetHalfSize(const TVector4 &a_rcColour)

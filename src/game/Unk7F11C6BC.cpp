@@ -106,7 +106,7 @@ AAbilityPod::AAbilityPod()
 AAbilityPod::~AAbilityPod()
 {
     if (m_pAnim1BC) {
-        TUnk7F02132C::ms_pSingleton->Unk7F0218E8(m_pAnim1BC);
+        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pAnim1BC);
         m_pAnim1BC = TNULL;
     }
     if (m_pModel1C8) {
@@ -175,7 +175,7 @@ void AAbilityPod::Unk7F11EE58()
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
     }
-    TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+    TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     Unk7F11FAC4(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
     Unk7F11FAC4(&s_strAnimClose.m_oString, m_pAnimD0, 0);
     m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
@@ -227,11 +227,11 @@ void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TI
 AAnimatableObject *AAbilityPod::Unk7F11FC60(TPString8 *a_pName)
 {
     TUnk7F02132C *pManager = TUnk7F02132C::ms_pSingleton;
-    void *pFound = pManager->Unk7F021938(a_pName);
+    void *pFound = pManager->FindType(a_pName);
     if (pFound == TNULL) {
-        return pManager->Unk7F021524(a_pName->GetString8().m_pBuffer, (TINT)this, 0);
+        return pManager->CreateObjectFromModel(a_pName->GetString8().m_pBuffer, (TINT)this, 0);
     }
-    return pManager->Unk7F02149C(pFound, (TINT)this, 0);
+    return pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 }
 
 AModelInstance *AAbilityPod::Unk7F11FCE4(TPString8 *a_pName)
@@ -325,7 +325,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
     const char *pAbility;
     a_pProperties->Unk7F06A0F4(pAbility, "Ability");
     m_iUnk174 = GetSprayType(pAbility);
-    m_iUnk190 = TUnk80195C40::Unk7F196500(m_iUnk174);
+    m_iUnk190 = TUnk80195C40::GetWeaponOwner(m_iUnk174);
 
     const char *pHint;
     a_pProperties->Unk7F069ED8(pHint, "HintID");
@@ -439,7 +439,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                         it->m_pUnk4->OnTriggered(this, TNULL);
                 }
                 Unk7F11FFF4();
-                TUnk80195C40::ms_pSingleton->Unk7F194F78(m_iUnk174, m_iUnk190, 1);
+                TUnk80195C40::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
                 Unk7F11FD24(1);
             }
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
@@ -502,7 +502,7 @@ TINT AAbilityPod::Unk7F121038()
 
 TBOOL AAbilityPod::Unk7F121040()
 {
-    return (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
+    return (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
 }
 
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)

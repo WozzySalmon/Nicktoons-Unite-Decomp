@@ -57,7 +57,7 @@ public:
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
     TBOOL Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec);
     // AWalkerShockwave passes its animation to this function when it is placed.
-    void Unk7F0246C8(TFLOAT a_fUnk) __asm__("Unk7F0246C8__12TUnk7F02496Cf");
+    void SetSpeed(TFLOAT a_fUnk) __asm__("SetSpeed__12TUnk7F02496Cf");
     // Gives the animation the name "null" and no sequence (fn_7F02312C).
     TBOOL CreateNull();
     // Reads the "NamedAnimation" properties (fn_7F02338C).
@@ -69,8 +69,8 @@ public:
     // Adds the breakpoint to this named animation, in time order (the
     // second argument isn't used).
     void AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused);
-    TFLOAT Unk7F024674() __asm__("Unk7F024674__12TUnk7F02496C");
-    TFLOAT Unk7F02470C() __asm__("Unk7F02470C__12TUnk7F02496C");
+    TFLOAT GetDuration() __asm__("GetDuration__12TUnk7F02496C");
+    TFLOAT GetTime() __asm__("GetTime__12TUnk7F02496C");
     // Lists the sound breakpoints (the original linker left it out; only its
     // text is in .rodata).
     void ListBreakpoints() TSTRIPPED;

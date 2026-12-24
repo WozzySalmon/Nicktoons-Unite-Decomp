@@ -73,7 +73,7 @@ TUnk7F20A894::TUnk7F20A894()
     m_iUnk110 = 0;
     m_fUnk114 = 0.0f;
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    m_iUnk108 = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
+    m_iUnk108 = TUnk80195D0C::ms_pSingleton->GetLives();
     Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
 
     m_pUnkB8 = new TUnk7F20E4B0();
@@ -187,7 +187,7 @@ void TUnk7F20A894::SetTextColour(TUINT32 a_uiColour)
 // Shows the lives count; it flashes when the count changed.
 void TUnk7F20A894::UpdateLives()
 {
-    TINT iLives = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
+    TINT iLives = TUnk80195D0C::ms_pSingleton->GetLives();
     if (m_iUnk108 != iLives) {
         m_iUnk110 = 1;
         m_pUnkB8->SetPulsing(1);

@@ -80,7 +80,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             Unk7F013E98(iValue, GetControllerPort(pDevice), iState);
         m_pUnk58->SetFlag(1, TTRUE);
     } else {
-        if (TUnk801956A0::ms_pSingleton->Unk7F027FD4() > 0) {
+        if (TUnk801956A0::ms_pSingleton->CountControllers() > 0) {
             Unk7F013AA0();
             return TTRUE;
         }
@@ -95,7 +95,7 @@ void AControllerRemovedState::Unk7F013AA0()
     if (m_iUnk2C0 != 0) {
         AGameState::RemoveSelf();
         TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
-        Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->Unk7F027F8C());
+        Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->GetLastDevice());
         g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
     } else {
         AGameState::RemoveSelf();

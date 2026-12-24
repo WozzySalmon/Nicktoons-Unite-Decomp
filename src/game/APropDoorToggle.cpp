@@ -17,7 +17,7 @@ APropDoorToggle::~APropDoorToggle() {}
 void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
 {
     APropDoor::Tick(a_fDeltaTime);
-    TBOOL bValid = m_pAnimD0->m_oUnk18.Unk7F024BC8() ? TTRUE : TFALSE;
+    TBOOL bValid = m_pAnimD0->m_oUnk18.GetMainAnimation() ? TTRUE : TFALSE;
     if (!bValid) {
         if (m_iUnk170 == 0)
             m_iUnk170 = 1;

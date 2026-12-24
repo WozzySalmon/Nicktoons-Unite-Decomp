@@ -83,14 +83,14 @@ class TUnk80195F10 : public TSingleton<TUnk80195F10> {
 public:
     TUnk80195F10();
     ~TUnk80195F10();
-    void Unk7F23F04C();
-    TBOOL Unk7F23F120();
-    void Unk7F23F170(T2GenericDList::Node *a_pNode);
-    void Unk7F23F19C(T2GenericDList::Node *a_pNode);
-    static TBOOL Unk7F23F7A4(T2GenericDList *a_pList);
-    static T2GenericDList::Node *Unk7F23F7B8(T2GenericDList *a_pList);
-    static void Unk7F23F7EC(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
-    static void Unk7F23F818(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
+    void RunJobs();
+    TBOOL HasJobs();
+    void AddActiveJob(T2GenericDList::Node *a_pNode);
+    void AddPendingJob(T2GenericDList::Node *a_pNode);
+    static TBOOL IsListEmpty(T2GenericDList *a_pList);
+    static T2GenericDList::Node *PopListFront(T2GenericDList *a_pList);
+    static void PushListBack(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
+    static void PushPendingBack(T2GenericDList *a_pList, T2GenericDList::Node *a_pNode);
 
     // 0x00: the empty TSingleton base still takes 4 bytes
     T2DList<AMainThreadJob> m_ActiveJobs; // 0x04

@@ -213,8 +213,8 @@ struct TUnk7F063540Hits {
     TUnk7F063540HitsIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
-    TINT Unk7F00FCA4() __asm__("fn_7F00FCA4");
-    TUnk7F0649Hit *Unk7F00FCAC() __asm__("fn_7F00FCAC");
+    TINT Size() __asm__("fn_7F00FCA4");
+    TUnk7F0649Hit *PushBack() __asm__("fn_7F00FCAC");
     TUnk7F063540HitsIterator Unk7F0675DC(const TUnk7F063540HitsIterator &a_rIterator);
     // The record added last (fn_7F069710).
     TUnk7F0649Hit *Unk7F069710();

@@ -65,14 +65,14 @@ public:
 
     class DeviceList : public T2DList<DeviceNode> {
     public:
-        Iterator Unk7F013368() const __asm__("Unk7F013368__CQ212TUnk801956A010DeviceList");
-        Iterator Unk7F013378() const __asm__("Unk7F013378__CQ212TUnk801956A010DeviceList");
-        void Unk7F028064(DeviceNode *a_pNode);
-        TBOOL Unk7F028090() const;
-        DeviceNode *Unk7F0280A4();
-        void Unk7F0280D8();
-        DeviceNode *Unk7F028128();
-        DeviceNode *Unk7F02815C() const;
+        Iterator Begin() const __asm__("Begin__CQ212TUnk801956A010DeviceList");
+        Iterator End() const __asm__("End__CQ212TUnk801956A010DeviceList");
+        void PushBack(DeviceNode *a_pNode);
+        TBOOL IsEmpty() const;
+        DeviceNode *PopFront();
+        void DeleteAll();
+        DeviceNode *PopBack();
+        DeviceNode *Back() const;
     };
 
     struct DeviceEvent {
@@ -87,11 +87,11 @@ public:
     void Shutdown(); // fn_7F02779C
     void Update(TFLOAT a_fDeltaTime); // fn_7F0277D4
 
-    void Unk7F0278CC(TInputDevice *a_pDevice); // fn_7F0278CC, defined here
+    void AddDevice(TInputDevice *a_pDevice); // fn_7F0278CC, defined here
 
-    TBOOL Unk7F02783C(TInputDevice *a_pDevice) const;
-    void Unk7F027944(TInputDevice *a_pDevice);
-    TInputDevice *Unk7F0279E0() const;
+    TBOOL IsActive(TInputDevice *a_pDevice) const;
+    void RemoveDevice(TInputDevice *a_pDevice);
+    TInputDevice *GetFirstDevice() const;
     // Registered as plain callbacks through TGenericListener::Connect (with
     // a cast to its TBOOL(void *, void *, void *) type). The receiver comes
     // first, the event last.
@@ -99,24 +99,24 @@ public:
                                          TInputInterface::DeviceStatusEvent *);
     typedef TBOOL t_InputCallback(TUnk801956A0 *, void *,
                                   const TInputInterface::InputEvent *);
-    static t_DeviceStatusCallback Unk7F027A38;
-    static t_InputCallback Unk7F027B70;
-    TUnkCommand Unk7F027BF4(TInputDevice *a_pDevice); // this unit's definition
-    void Unk7F027CD8(TInputDevice *a_pDevice, TINT a_iIndex);
-    TINT Unk7F027D10(const TUnkCommand &a_rCommand);
-    TVibrator *Unk7F027D18(TInputDevice *a_pDevice);
+    static t_DeviceStatusCallback DeviceStatusCallback;
+    static t_InputCallback InputCallback;
+    TUnkCommand GetCommandFor(TInputDevice *a_pDevice); // this unit's definition
+    void TakeVibrator(TInputDevice *a_pDevice, TINT a_iIndex);
+    TINT GetPort(const TUnkCommand &a_rCommand);
+    TVibrator *GetVibrator(TInputDevice *a_pDevice);
     void RunScript(void *a_pUnk1, void *a_pUnk2) __asm__("RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
     static TINT Unk7F027DA0();
-    // The same function called as a member with the device (TUnk80195D14::Unk7F1C6060 does).
+    // The same function called as a member with the device (TUnk80195D14::SetController does).
     TINT Unk7F027DA0Dev(TInputDevice *a_pDevice) __asm__("Unk7F027DA0__12TUnk801956A0");
-    TINT Unk7F027DA8(TInputDevice *a_pDevice);
+    TINT GetPortOf(TInputDevice *a_pDevice);
     // The first argument isn't used (the menu passes a command's second word).
-    TInputDevice *Unk7F027E24(TINT a_iUnk, TINT a_iPort);
-    TBOOL Unk7F027F20(TUINT a_uiIndex) const;
-    void Unk7F027F50(TINT a_iUnk, TUINT a_uiIndex);
-    TInputDevice *Unk7F027F8C() const;
+    TInputDevice *FindDevice(TINT a_iUnk, TINT a_iPort);
+    TBOOL IsVibrationOn(TUINT a_uiIndex) const;
+    void SetVibration(TINT a_iUnk, TUINT a_uiIndex);
+    TInputDevice *GetLastDevice() const;
     // Counts the enabled GameCube controllers (`this` is not used).
-    TINT Unk7F027FD4();
+    TINT CountControllers();
 
     static TINT ms_iUnk00;
     static TINT ms_iUnk04;

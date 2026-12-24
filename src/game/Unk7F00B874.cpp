@@ -77,7 +77,7 @@ void TUnk7F00B874::Unk01()
 
     m_iUnk10 = 3;
     TUnk7F00B270::Unk01();
-    Unk7F00B7E4(1);
+    SetMenuMusic(1);
 }
 
 TUnk7F00B874::~TUnk7F00B874()

@@ -26,9 +26,9 @@
 TINT Unk7F076FD0(TINT a_iId) __asm__("fn_7F076FD0");
 TINT Unk7F077050(TINT a_iId) __asm__("fn_7F077050");
 // Functions of the players object (lbl_80195D14) not in TUnk80195D14.h.
-TBOOL Unk7F1C6E40(TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C6E40__12TUnk80195D14");
-TBOOL Unk7F1C6BE0(TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C6BE0__12TUnk80195D14");
-TBOOL Unk7F1C6D38(TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C6D38__12TUnk80195D14");
+TBOOL IsAnyInChains(TUnk80195D14 *a_pPlayers) __asm__("IsAnyInChains__12TUnk80195D14");
+TBOOL AreAllControlledDead(TUnk80195D14 *a_pPlayers) __asm__("AreAllControlledDead__12TUnk80195D14");
+TBOOL IsOnlyDannyPossessing(TUnk80195D14 *a_pPlayers) __asm__("IsOnlyDannyPossessing__12TUnk80195D14");
 
 extern TINT g_iUnk80195CC4 __asm__("lbl_80195CC4");
 extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
@@ -67,7 +67,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     if (a_pEntity->IsA(&AEnemy::ms_oClass))
         return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
-        if (Unk7F1C6E40(TUnk80195D14::ms_pSingleton)) {
+        if (IsAnyInChains(TUnk80195D14::ms_pSingleton)) {
             bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pUnk4E0;
             return !bUnk;
         }
@@ -88,8 +88,8 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
             }
         players:
             TBOOL bResult = TFALSE;
-            if (!Unk7F1C6BE0(TUnk80195D14::ms_pSingleton))
-                bResult = Unk7F1C6D38(TUnk80195D14::ms_pSingleton) == 0;
+            if (!AreAllControlledDead(TUnk80195D14::ms_pSingleton))
+                bResult = IsOnlyDannyPossessing(TUnk80195D14::ms_pSingleton) == 0;
             return bResult;
         }
         if (a_pEntity->IsDead() == 0)

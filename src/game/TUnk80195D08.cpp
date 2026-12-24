@@ -44,14 +44,14 @@ static inline void AddEntry(TUnk80195D08Table &a_rTable, TINT a_iNumber, const T
 
 TUnk80195D08::TUnk80195D08() : m_oUnk4(10, 0), m_iUnk14(11)
 {
-    Unk7F1C305C();
+    InitItems();
 }
 
 TUnk80195D08::~TUnk80195D08()
 {
 }
 
-void TUnk80195D08::Unk7F1C305C()
+void TUnk80195D08::InitItems()
 {
     TUnk80195D08Info oInfo;
 
@@ -87,7 +87,7 @@ void TUnk80195D08::Unk7F1C305C()
     AddEntry(m_oUnk4, 9, oInfo);
 }
 
-TINT TUnk80195D08::Unk7F1C5084()
+TINT TUnk80195D08::GetTokenTotal()
 {
     TINT iTotal = 0;
     for (TINT i = 0; i < 4; i++)
@@ -95,13 +95,13 @@ TINT TUnk80195D08::Unk7F1C5084()
     return iTotal;
 }
 
-void TUnk80195D08::Unk7F1C50C4()
+void TUnk80195D08::ClearTokens()
 {
     for (TINT i = 0; i < 4; i++)
         TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_iUnk4DC = 0;
 }
 
-T2GUITextureSection *TUnk80195D08::Unk7F1C5104()
+T2GUITextureSection *TUnk80195D08::GetIcon()
 {
     if (m_iUnk14 != 11) {
         Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
@@ -110,7 +110,7 @@ T2GUITextureSection *TUnk80195D08::Unk7F1C5104()
     return TNULL;
 }
 
-TINT TUnk80195D08::Unk7F1C5268()
+TINT TUnk80195D08::GetIconColour()
 {
     if (m_iUnk14 != 11) {
         Iterator it = m_oUnk4.Find(TUnk80195D08Entry(m_iUnk14));
@@ -125,10 +125,10 @@ const TCHAR *s_apszSubQuestTokenNames[10] = {
     "PRISM", "GENERATOR", "GHOST_PIRATE", "GODDARD", "LEVER",
 };
 
-TINT Unk7F1C53B8(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
+TINT GetItemByName(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
 
 // The number of the item named a_szName, or 11 for none.
-TINT Unk7F1C53B8(const TCHAR *a_szName)
+TINT GetItemByName(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 10; i++) {
         if (TStringManager::String8CompareNoCase(s_apszSubQuestTokenNames[i], a_szName, -1) == 0)

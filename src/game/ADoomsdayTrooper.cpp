@@ -465,7 +465,7 @@ void ADoomsdayTrooper::OnDeath()
     pChar->m_iUnk294 = 0;
     m_iUnk180 = 0;
     SetStunEffect(0);
-    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
+    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                              TString8("fx_ddaytrooperexplosion"),
                                              TString8("fx_ddaytrooperexplosionadd"), 0,
                                              TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
@@ -635,7 +635,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
         SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strMissileAim.m_oString && GetUnk2B4() == 1) {
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
+        if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
             m_oUnk400.Unk7F1E363C();

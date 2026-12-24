@@ -42,7 +42,7 @@ TUnk7F08A78C::~TUnk7F08A78C() {}
 
 TINT TUnk7F08A78C::Unk7()
 {
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) != 0)
+    if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) != 0)
         return 5;
     return 1;
 }
@@ -61,7 +61,7 @@ void *TUnk7F08A78C::Unk4()
 TINT TUnk7F08A78C::Unk5()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    if (pManager->Unk7F19620C(TUnk80195C40::Unk7F196500(9), 9)) {
+    if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(9), 9)) {
         ANTWorldEntity *pOwner = GetOwner();
         return pOwner == Unk7F0892D8() ? 2 : 1;
     }

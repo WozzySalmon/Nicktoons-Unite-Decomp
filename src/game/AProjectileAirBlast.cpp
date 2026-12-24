@@ -37,11 +37,11 @@ AProjectileAirBlast::AProjectileAirBlast()
     TUnk80195678 *pUnk = s_pUnk;
     m_iUnk48 = 0;
     m_fUnk54 = -1.0f;
-    void *pFound = pUnk->Unk7F021938(&lbl_801970C4);
+    void *pFound = pUnk->FindType(&lbl_801970C4);
     if (pFound == TNULL) {
-        m_pUnk40 = (AAnimatableObject *)pUnk->Unk7F021524("jimmy_wpncone", 0, 0);
+        m_pUnk40 = (AAnimatableObject *)pUnk->CreateObjectFromModel("jimmy_wpncone", 0, 0);
     } else {
-        m_pUnk40 = (AAnimatableObject *)pUnk->Unk7F02149C(pFound, 0, 0);
+        m_pUnk40 = (AAnimatableObject *)pUnk->CreateObjectFromType(pFound, 0, 0);
     }
 
     {
@@ -74,7 +74,7 @@ AProjectileAirBlast::~AProjectileAirBlast()
             oSet = m_pUnk40->m_oUnk18.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pUnk44);
         }
-        s_pUnk->Unk7F0218E8(m_pUnk40);
+        s_pUnk->DestroyObject(m_pUnk40);
     }
     if (m_pUnk44)
         delete m_pUnk44;
@@ -90,7 +90,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     m_pUnk40->GetModelRef()->SetOpacity(1.0f);
     m_pUnk40->SetVisible(1);
 
-    TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->Unk7F024674();
+    TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->GetDuration();
     m_fUnk54 = m_fUnk58 = fTime;
     if (m_iUnk48 != 0) {
         m_fUnk5C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk34;
@@ -125,7 +125,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     }
     m_pUnk40->Update(a_fDeltaTime);
 
-    if (m_pUnk40->m_oUnk18.Unk7F024BC8() == 0) {
+    if (m_pUnk40->m_oUnk18.GetMainAnimation() == 0) {
         Unk06();
         return;
     }

@@ -23,14 +23,14 @@ TUnkCommand Unk7F012F1C(void *a_pInputEvent)
     return oCommand;
 }
 
-TBOOL Unk7F012F60(TObject *a_pDevice)
+TBOOL HasFreePlayer(TObject *a_pDevice)
 {
     if (TUnk80195D14::IsSingletonCreated() == 1) {
         TInputDeviceController *pDevice = TNULL;
         if (a_pDevice != TNULL && a_pDevice->IsA(&TInputDeviceController::ms_oClass) == 1)
             pDevice = static_cast<TInputDeviceController *>(a_pDevice);
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-        TINT iPlayer = pPlayers->Unk7F1C69C4(pDevice);
+        TINT iPlayer = pPlayers->GetPlayerIndex(pDevice);
         APlayerEntity *pPlayer = pPlayers->GetPlayer(iPlayer);
         if (pPlayer != TNULL) {
             if (pPlayer->IsPlayerControlled() == 1)
@@ -40,32 +40,32 @@ TBOOL Unk7F012F60(TObject *a_pDevice)
     return TFALSE;
 }
 
-TBOOL Unk7F013040(TObject *a_pDevice, AInGameMainMenuState *a_pState)
+TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState)
 {
     TBOOL bResult = TFALSE;
     TInputDeviceController *pDevice = TNULL;
     if (a_pDevice != TNULL && a_pDevice->IsA(&TInputDeviceController::ms_oClass) == 1)
         pDevice = static_cast<TInputDeviceController *>(a_pDevice);
 
-    if (Unk7F012F60(a_pDevice) == 1) {
+    if (HasFreePlayer(a_pDevice) == 1) {
         bResult = TTRUE;
         if (TUnk80195958::IsSingletonCreated() == 1)
             TUnk80195958::ms_pSingleton->m_iUnk94 = bResult;
         a_pState->Unk25(static_cast<TInputDevice *>(a_pDevice));
         if (pDevice != TNULL) {
             TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-            pPlayers->Unk7F1C60F4(pPlayers->Unk7F1C69C4(pDevice));
+            pPlayers->ClearController(pPlayers->GetPlayerIndex(pDevice));
         }
     } else if (TUnk80195D14::IsSingletonCreated() == 1) {
         if (pDevice != TNULL)
-            TUnk80195D14::ms_pSingleton->Unk7F1C5E64(pDevice);
+            TUnk80195D14::ms_pSingleton->OnDeviceRemoved(pDevice);
     }
     return bResult;
 }
 
-TUnkCommand Unk7F013154(TInputDevice *a_pDevice)
+TUnkCommand MakeCommand(TInputDevice *a_pDevice)
 {
-    TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(a_pDevice);
+    TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->GetCommandFor(a_pDevice);
     oCommand.m_pUnk0C = a_pDevice;
     if (a_pDevice == TNULL) {
         oCommand.m_iCommand = 6;
@@ -76,32 +76,32 @@ TUnkCommand Unk7F013154(TInputDevice *a_pDevice)
     return oCommand;
 }
 
-void Unk7F013228()
+void RumbleAllDevices()
 {
     TUnk801956A0::DeviceList *pList = &TUnk801956A0::ms_pSingleton->m_oActiveDevices;
-    TUnk801956A0::DeviceList::Iterator it = pList->Unk7F013368();
-    TUnk801956A0::DeviceList::Iterator end = pList->Unk7F013378();
+    TUnk801956A0::DeviceList::Iterator it = pList->Begin();
+    TUnk801956A0::DeviceList::Iterator end = pList->End();
     while (it != end) {
-        Unk7F0132FC(it->m_pDevice);
+        RumbleDevice(it->m_pDevice);
         ++it;
     }
 }
 
-void Unk7F0132AC(TINT a_iController)
+void RumblePlayer(TINT a_iController)
 {
     if (TUnk80195D14::IsSingletonCreated() == 1 && a_iController != 5) {
-        Unk7F0132FC(reinterpret_cast<TObject *>(TUnk80195D14::ms_pSingleton->m_aiControllers[a_iController]));
+        RumbleDevice(reinterpret_cast<TObject *>(TUnk80195D14::ms_pSingleton->m_aiControllers[a_iController]));
     }
 }
 
-void Unk7F0132FC(TObject *a_pDevice)
+void RumbleDevice(TObject *a_pDevice)
 {
     if (a_pDevice != TNULL) {
         const TUnk800B7048Float *pSounds = TNULL;
         TINT iCount = 0;
         if (TUnk7F02FA7C::ms_pSingleton->Unk7F02FE44(0, &pSounds, &iCount) == 1) {
             TVibrator *pEntry = reinterpret_cast<TVibrator *>(
-                TUnk801956A0::ms_pSingleton->Unk7F027D18(static_cast<TInputDevice *>(a_pDevice)));
+                TUnk801956A0::ms_pSingleton->GetVibrator(static_cast<TInputDevice *>(a_pDevice)));
             pEntry->RunScript(
                 reinterpret_cast<TInputGCDeviceController::MotorCommand *>(const_cast<TUnk800B7048Float *>(pSounds)),
                 iCount);
@@ -109,12 +109,12 @@ void Unk7F0132FC(TObject *a_pDevice)
     }
 }
 
-TUnk801956A0::DeviceList::Iterator TUnk801956A0::DeviceList::Unk7F013368() const
+TUnk801956A0::DeviceList::Iterator TUnk801956A0::DeviceList::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
-TUnk801956A0::DeviceList::Iterator TUnk801956A0::DeviceList::Unk7F013378() const
+TUnk801956A0::DeviceList::Iterator TUnk801956A0::DeviceList::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }

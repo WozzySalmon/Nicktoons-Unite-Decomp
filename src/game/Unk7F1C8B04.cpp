@@ -125,8 +125,8 @@ void TUnk7F1C8B04::Unk7F1C90E4(TUnk7F1C8B04 **a_ppScreen)
     pScreen->SetMenuMusic(0);
     pScreen->SetMenuPaused(0);
     TUnk80195710::ms_pSingleton->Unk7F03A5C8();
-    TUnk801956B4::ms_pSingleton->Unk7F02F074();
-    TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);
+    TUnk801956B4::ms_pSingleton->ClearLost();
+    TUnk801956B4::ms_pSingleton->JoinAllDevices(0);
     pScreen->m_pState->Unk7F1CAAAC();
     pScreen->SwitchTo(TNULL);
     g_oTheApp.SetUnk78(0);
@@ -138,7 +138,7 @@ TBOOL TUnk7F1C8B04::Unk07(void *a_pUnk)
     TUnkCommand oCommand = Unk7F012F1C(pDevice);
     TBOOL bClose;
     if (TUnk801956B4::ms_pSingleton->m_iUnkEC == 0)
-        bClose = Unk7F1C9470(TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice)) == TTRUE;
+        bClose = Unk7F1C9470(TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice)) == TTRUE;
     else
         bClose = TTRUE;
     if (pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE && bClose == TTRUE) {
@@ -158,14 +158,14 @@ TBOOL TUnk7F1C8B04::Unk06(void *a_pUnk)
 {
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
     TUnk801956B4 *pManager = TUnk801956B4::ms_pSingleton;
-    TUnkCommand oCommand = Unk7F013154(pDevice);
+    TUnkCommand oCommand = MakeCommand(pDevice);
     if (pManager->m_iUnkEC == 0 || TUnk801956B4::ms_pSingleton->m_iUnkEC == 1) {
-        if (pManager->Unk7F02E7E8(TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice))) {
+        if (pManager->HasJoined(TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice))) {
             if (pDevice->IsA(&TInputDeviceController::ms_oClass) == TTRUE) {
                 if (TUnk80195D14::IsSingletonCreated() == TTRUE)
-                    pManager->Unk7F02E498(oCommand, TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice));
+                    pManager->AddLost(oCommand, TUnk80195D14::ms_pSingleton->GetPlayerIndex(pDevice));
                 else
-                    pManager->Unk7F02E498(oCommand, 5);
+                    pManager->AddLost(oCommand, 5);
                 if (TUnk801956A0::ms_pSingleton->m_iUnk48 == 0) {
                     TUnk7F1C9628 *pScreen = new TUnk7F1C9628(m_pState, oCommand);
                     pScreen->SetDevice(m_pDevice);
@@ -183,9 +183,9 @@ TBOOL TUnk7F1C8B04::Unk7F1C9470(TUnkCommand a_oCommand)
     if (pManager->m_iUnkEC != 0)
         return TFALSE;
     TINT iPlayer = 5;
-    pManager->Unk7F02E58C(a_oCommand, &iPlayer);
+    pManager->TakeLost(a_oCommand, &iPlayer);
     if (TUnk80195D14::IsSingletonCreated() == TTRUE)
-        TUnk80195D14::ms_pSingleton->Unk7F1C6060(iPlayer, TUnk801956A0::ms_pSingleton->Unk7F027E24(a_oCommand.m_iUnk04, a_oCommand.m_iUnk00));
+        TUnk80195D14::ms_pSingleton->SetController(iPlayer, TUnk801956A0::ms_pSingleton->FindDevice(a_oCommand.m_iUnk04, a_oCommand.m_iUnk00));
     TUnkCommand oNext;
     ClearCommand(&oNext);
     if (pManager->m_oUnk04.IsEmpty() == TTRUE)

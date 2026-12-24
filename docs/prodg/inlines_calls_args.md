@@ -260,7 +260,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## A float constant used several times in a constructor
 
 <!-- archive: L1030-L1030 -->
-- **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`). But `TDList<PProperty>::Iterator it(p->m_llProperties.Begin());` (direct initialisation) passed as `(void **)&it` got its slot at the declaration, where a `void *pState` passed as `&pState` got it at the first `&`, after the locals declared in between (`TUnk7F021D50::Unk7F021E68`).
+- **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`). But `TDList<PProperty>::Iterator it(p->m_llProperties.Begin());` (direct initialisation) passed as `(void **)&it` got its slot at the declaration, where a `void *pState` passed as `&pState` got it at the first `&`, after the locals declared in between (`TUnk7F021D50::Load`).
 
 <!-- archive: L1033-L1033 -->
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
@@ -400,7 +400,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   index"). APropGeneratorMain's target and barrier slots verified that way
   (`slwi r9,r9,2; lwzx r10,r8,r9`); ASoundManager's `m_aGroups` lookup in
   `PauseAllCues` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and AVibrationManager's
-  entry store in `Unk7F02F81C` (`slwi r9,r3,5; addi r11,r30,4` before the
+  entry store in `AddRequest` (`slwi r9,r3,5; addi r11,r30,4` before the
   copy) match through such an accessor as well.
 
 <!-- archive: L1294-L1296 -->
@@ -802,7 +802,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   then reuses it, computed once before the branch. The original computes
   the address in each arm: write the assignments in the function itself
   (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
-  (Unk7F20A09C: one instruction more, 161 off, until the helper went).
+  (BlendColour: one instruction more, 161 off, until the helper went).
 
 ## Struct copies into locals, and loop counters
 

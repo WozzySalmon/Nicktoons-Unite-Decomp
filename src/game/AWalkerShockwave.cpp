@@ -96,7 +96,7 @@ void AWalkerShockwave::StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVe
     m_pModel->SetOpacity(0.0f);
 
     SetVisible(1);
-    m_pAnimD0->PlayAnimation(lbl_80196E64)->Unk7F0246C8(1.5f);
+    m_pAnimD0->PlayAnimation(lbl_80196E64)->SetSpeed(1.5f);
 }
 
 void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)

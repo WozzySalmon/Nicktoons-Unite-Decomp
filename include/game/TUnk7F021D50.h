@@ -23,19 +23,19 @@ typedef T2Vector<TRef<ANamedAnimationSet>, 4> TUnk7F021D50Sets;
 
 // TTRUE when a_rRef holds a_pSet (the properties loader calls it with
 // TNULL; it may be a free operator== of TRef).
-TBOOL Unk7F0228EC(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef);
+TBOOL IsSameSet(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef);
 
 class TUnk7F021D50 : public T2DList<TUnk7F021D50>::Node {
 public:
     TUnk7F021D50();
     ~TUnk7F021D50();
 
-    TBOOL Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName);
-    TBOOL Unk7F022520(PProperties *a_pProperties);
-    void Unk7F0227B8();
-    TRef<ANamedAnimationSet> Unk7F022808();
+    TBOOL Load(TFile *a_pFile, const TCHAR *a_szName);
+    TBOOL CreateSet(PProperties *a_pProperties);
+    void ClearSets();
+    TRef<ANamedAnimationSet> GetFirstSet();
     typedef TRef<ANamedAnimationSet> SetRef;
-    SetRef Unk7F022838(const TPString8 *a_pName);
+    SetRef FindSet(const TPString8 *a_pName);
 
     TPString8 m_strName;               // 0x8
     TUnk7F021D50Sets m_oSets;          // 0xC..0x1F

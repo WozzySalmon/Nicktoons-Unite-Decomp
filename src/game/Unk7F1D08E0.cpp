@@ -139,7 +139,7 @@ void TUnk7F1D08E0::Unk7F1D0D3C(T2GUIElement *a_pParent, TBOOL a_bUnk)
         // array address its own register).
         TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
         m_iUnkB0 = pManager->m_aiControllers[GetPlayerIndex()];
-        iColourB = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iCharacter);
+        iColourB = TUnk80195D14::ms_pSingleton->GetColour(iCharacter);
         m_iUnkB4 = 1;
         m_iUnk9C = 1;
     }
@@ -289,7 +289,7 @@ void TUnk7F1D08E0::SetCaption(const TWCHAR *a_wszText)
 TINT TUnk7F1D08E0::Unk7F1D16D0()
 {
     if (Unk7F1D2654() != 4)
-        return TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(Unk7F1D2654());
+        return TUnk80195D1C::ms_pSingleton->GetTokens(Unk7F1D2654());
     return 0;
 }
 
@@ -326,7 +326,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
             m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0, (TINT)(m_fUnkC0 * 255.0f));
         }
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-        Unk7F1D260C(-1, pPlayers->Unk7F1C7440(Unk7F1D2654()));
+        Unk7F1D260C(-1, pPlayers->GetColour(Unk7F1D2654()));
         for (TINT i = 0; i < 2; i++)
             m_apUnk90[i]->Show();
     } else {
@@ -580,7 +580,7 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     TUnk7F1D2778 *pItem = m_ppItems[m_iUnkC4];
                     TINT iWeapon = pItem->m_iUnk9C;
                     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-                    if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) != 2) {
+                    if (pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) != 2) {
                         AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
                         pInfo->SetWeapon(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
                         AGameStateController::ms_pSingleton->Unk7F011918(pInfo);
@@ -615,9 +615,9 @@ void TUnk7F1D08E0::Unk7F1D24F0(TINT a_iController)
     m_iUnkB0 = a_iController;
     m_iUnkB4 = 1;
     m_iUnk9C = 1;
-    TINT iCharacter = pPlayers->Unk7F1C6990(a_iController);
+    TINT iCharacter = pPlayers->GetCharacterOfController(a_iController);
     m_pUnk74->SetColourA(m_iUnk5C);
-    m_pUnk74->SetColourB(pPlayers->Unk7F1C7440(iCharacter));
+    m_pUnk74->SetColourB(pPlayers->GetColour(iCharacter));
     m_iUnkC4 = 0;
     for (TINT i = 0; i < m_iCount; i++) {
         m_ppItems[i]->m_iUnkA0 = 0;
@@ -640,7 +640,7 @@ void TUnk7F1D08E0::Unk7F1D260C(TINT a_iColourA, TINT a_iColourB)
 TINT TUnk7F1D08E0::Unk7F1D2654()
 {
     if (m_iUnkB0 != 0)
-        return TUnk80195D14::ms_pSingleton->Unk7F1C6990(m_iUnkB0);
+        return TUnk80195D14::ms_pSingleton->GetCharacterOfController(m_iUnkB0);
     return 4;
 }
 
@@ -812,7 +812,7 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
 
     TINT iWeapon = m_iUnk9C;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    m_iUnkB8 = m_iUnkB4 = pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iWeapon), iWeapon) + 1;
+    m_iUnkB8 = m_iUnkB4 = pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) + 1;
     Unk7F1D3274();
 
     T2GUITextureSection *pHighlight = Unk7F2AECAC("HighlightBar");
@@ -831,24 +831,24 @@ TBOOL TUnk7F1D2778::Unk7F1D3094(TINT a_iAmount)
 {
     if (m_iUnkB8 <= 2) {
         TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-        TINT iTotal = pManager->Unk7F196594(m_iUnk9C, m_iUnkB8);
+        TINT iTotal = pManager->GetPhaseShiftValue(m_iUnk9C, m_iUnkB8);
         TINT iWeapon = m_iUnk9C;
         TUnk80195C40 *pManager2 = TUnk80195C40::ms_pSingleton;
-        TINT iHave = pManager2->Unk7F19624C(TUnk80195C40::Unk7F196500(iWeapon), iWeapon);
+        TINT iHave = pManager2->GetUses(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon);
         TINT iAmount = TMath::Min(a_iAmount, iTotal - iHave);
         a_iAmount = iAmount;
         TINT iAvailable = m_pUnkA4->Unk7F1D16D0();
         a_iAmount = TMath::Min(a_iAmount, iAvailable);
         if (a_iAmount > 0) {
             TUnk80195C40 *pManager3 = TUnk80195C40::ms_pSingleton;
-            TINT iNow = pManager3->Unk7F19643C(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, a_iAmount);
+            TINT iNow = pManager3->AddUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, a_iAmount);
             TUnk80195D1C *pCoins = TUnk80195D1C::ms_pSingleton;
-            pCoins->Unk7F1C779C(m_pUnkA4->Unk7F1D2654(), a_iAmount);
+            pCoins->RemoveTokens(m_pUnkA4->Unk7F1D2654(), a_iAmount);
             if (iNow >= iTotal) {
                 TUnk80195C40 *pManager4 = TUnk80195C40::ms_pSingleton;
-                pManager4->Unk7F1963E8(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, 0);
+                pManager4->SetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, 0);
                 TUnk80195C40 *pManager5 = TUnk80195C40::ms_pSingleton;
-                pManager5->Unk7F1964AC(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, m_iUnkB8);
+                pManager5->SetLevel(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, m_iUnkB8);
                 m_iUnkB8 = m_iUnkB8 + 1;
                 ASoundManager::ms_pSingleton->PlayCue(0xAA);
                 TInputDevice *pDevice = (TInputDevice *)m_pUnkA4->m_iUnkB0;
@@ -871,8 +871,8 @@ void TUnk7F1D2778::Unk7F1D3274()
             m_apUnk5C[i]->m_iUnk3C = g_uiUnk801974C4;
             m_apUnk68[i]->m_iUnk3C = g_uiUnk801974C8;
         }
-        TINT iTotal = TUnk80195C40::ms_pSingleton->Unk7F196594(m_iUnk9C, m_iUnkB8);
-        TINT iHave = TUnk80195C40::ms_pSingleton->Unk7F19624C(m_pUnkA4->GetPlayerIndex(), m_iUnk9C);
+        TINT iTotal = TUnk80195C40::ms_pSingleton->GetPhaseShiftValue(m_iUnk9C, m_iUnkB8);
+        TINT iHave = TUnk80195C40::ms_pSingleton->GetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C);
         TFLOAT fRatio = (TFLOAT)iHave / (TFLOAT)iTotal;
         if (i <= 2) {
             m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x * fRatio, m_aUnk74[i].y);
@@ -978,7 +978,7 @@ TBOOL TUnk7F1D2778::Unk7F1D39B8()
 {
     TINT iWeapon = m_iUnk9C;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    return pManager->Unk7F19620C(TUnk80195C40::Unk7F196500(iWeapon), iWeapon);
+    return pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon);
 }
 
 void TUnk7F1D0668::Clear()

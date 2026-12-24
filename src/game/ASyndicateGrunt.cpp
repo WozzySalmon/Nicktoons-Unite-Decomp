@@ -388,7 +388,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
     } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
         m_oComponents.m_pMotor->Unk37(0);
         ANTWorldEntityAnimated *pAnimated = this;
-        if (pAnimated->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
+        if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);

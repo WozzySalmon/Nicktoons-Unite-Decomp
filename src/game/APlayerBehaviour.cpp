@@ -489,7 +489,7 @@ TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
         bFree = TTRUE;
     TBOOL bResult = TFALSE;
     if (bFree || m_oFlags1C.IsSet(1) || IsFarFromPlayers() == 0) {
-        if (TUnk80195D14::ms_pSingleton->Unk7F1C6644(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
+        if (TUnk80195D14::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
             bResult = TTRUE;
     }
     return bResult;
@@ -551,7 +551,7 @@ void APlayerBehaviour::ChooseSchedule()
         iSchedule = 0;
     } else if (ShouldFollow(0)) {
         iSchedule = 2;
-    } else if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
+    } else if (TUnk80195D14::ms_pSingleton->GetNumControlled()) {
         iSchedule = Unk7F0B19B0();
     } else {
         iSchedule = 0;

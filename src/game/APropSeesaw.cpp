@@ -196,9 +196,9 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         m_oList19C.List()->PushBack(pNode);
     }
 
-    TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnim)
-        pAnim->Unk7F024680(m_fUnk174 * m_fUnk178);
+        pAnim->SetTime(m_fUnk174 * m_fUnk178);
 }
 
 void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -266,10 +266,10 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     CreateAnimations();
 
     TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
-    m_fUnk178 = pAnim->Unk7F024674();
-    pAnim->Unk7F0246C8(0.0f);
-    pAnim->Unk7F024680(0.0f);
-    pAnim->Unk7F024750(1.0f);
+    m_fUnk178 = pAnim->GetDuration();
+    pAnim->SetSpeed(0.0f);
+    pAnim->SetTime(0.0f);
+    pAnim->SetWeight(1.0f);
 
     SetVisible(1);
     ResetComponents();

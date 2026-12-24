@@ -107,13 +107,13 @@ static TPString8Static s_strMulticam("multicam");
 
 // The save-load unit's file reader (game/SaveLoad.cpp; its name lists four
 // arguments, the code reads five).
-void Unk7F23FA60(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, TUnk7F06A114Lists *a_pLists, TBOOL a_bUnk,
-                 TBOOL a_bUnk2) __asm__("Unk7F23FA60__FPviii");
+void OpenPack(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, TUnk7F06A114Lists *a_pLists, TBOOL a_bUnk,
+                 TBOOL a_bUnk2) __asm__("OpenPack__FPviii");
 
-TBOOL Unk7F23FBF0(void *a_pLoader);
+TBOOL UpdatePack(void *a_pLoader);
 
 // Loads the global TRB and its symbol (fn_7F006B28, game/Unk7F006B28.cpp).
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 
 extern TTRB *lbl_80195A50 __asm__("lbl_80195A50");
 
@@ -124,7 +124,7 @@ extern const TCHAR *lbl_80195A58 __asm__("lbl_80195A58");
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 
 // Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 
 // The skin textures of the two phase materials: the names of three textures
@@ -198,7 +198,7 @@ void TUnk7F06A114::Unk7F06A2F8()
         pDanny = (APlayerEntity *)pManager->CreateEntity(&ADanny::ms_oClass);
         pDanny->SetPosition(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
     }
-    TUnk80195D14::ms_pSingleton->Unk7F1C5AD4(pJimmy, pTimmy, pBob, pDanny);
+    TUnk80195D14::ms_pSingleton->SetPlayers(pJimmy, pTimmy, pBob, pDanny);
     TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
     pJimmy->Unk7F09F8C8();
     pTimmy->Unk7F09F8C8();
@@ -225,7 +225,7 @@ void TUnk7F06A114::Unk7F06A2F8()
     pBob->SetHumanControlled(0);
     pDanny->SetHumanControlled(0);
     pTimmy->SetHumanControlled(0);
-    TUnk801956B4::ms_pSingleton->Unk7F02ED38();
+    TUnk801956B4::ms_pSingleton->AssignPlayers();
 }
 
 TUnk7F06A114::~TUnk7F06A114()
@@ -240,7 +240,7 @@ TUnk7F06A114::~TUnk7F06A114()
         m_pRegions = TNULL;
         m_uiNumRegions = 0;
     }
-    Unk7F006BC0(&lbl_80195A50, &lbl_80195A54);
+    UnloadTRB(&lbl_80195A50, &lbl_80195A54);
     delete TUnk80195D14::ms_pSingleton;
     TUnk7F14A874::ms_pSingleton->DestroyPickups();
     delete TUnk7F14A874::ms_pSingleton;
@@ -268,12 +268,12 @@ TUnk7F06A114::~TUnk7F06A114()
         m_pTerrain->DestroyResource();
         m_pTerrain = TNULL;
     }
-    TUnk7F02132C::ms_pSingleton->Unk7F021478();
+    TUnk7F02132C::ms_pSingleton->DeleteTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk00.Size(); i++)
         TUnk7F05EF50::ms_pSingleton->Unk7F05FC38(m_oLists.m_oUnk00[i]);
     m_oLists.m_oUnk00.Clear();
     TUnk7F05EF50::ms_pSingleton->Unk7F05F45C();
-    TUnk7F02132C::ms_pSingleton->Unk7F021A2C();
+    TUnk7F02132C::ms_pSingleton->RemoveAllTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
     m_oLists.m_oUnk18.Clear();
@@ -302,7 +302,7 @@ void TUnk7F06A114::Unk7F06ADE0(TFLOAT a_fDeltaTime)
     pUnk80195C50->Unk7F1AC0D4(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
     AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195D14::ms_pSingleton->Unk7F1C63F8(a_fDeltaTime);
+    TUnk80195D14::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4028(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
@@ -651,19 +651,19 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         m_pLoader = new TUnk7F23FA40();
         TBOOL bNoDirectory = m_oParams.m_szUnk04 == TNULL;
         if (lbl_80195920 == 0)
-            Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[0], &m_oLists, bNoDirectory, TFALSE);
+            OpenPack(m_pLoader, m_oParams.m_apszUnk0C[0], &m_oLists, bNoDirectory, TFALSE);
         else
-            Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[1], &m_oLists, bNoDirectory, TFALSE);
+            OpenPack(m_pLoader, m_oParams.m_apszUnk0C[1], &m_oLists, bNoDirectory, TFALSE);
     }
         break;
     case LOADINGSTATE_NTARead2: {
         TUnk7F23FA40 oLoader;
-        Unk7F23FA60(&oLoader, m_oParams.m_apszUnk0C[2], &m_oLists, m_oParams.m_szUnk04 == TNULL, TTRUE);
+        OpenPack(&oLoader, m_oParams.m_apszUnk0C[2], &m_oLists, m_oParams.m_szUnk04 == TNULL, TTRUE);
         break;
     }
     case LOADINGSTATE_NTARead3a:
         m_pLoader = new TUnk7F23FA40();
-        Unk7F23FA60(m_pLoader, m_oParams.m_apszUnk0C[3], &m_oLists, m_oParams.m_szUnk04 == TNULL, TFALSE);
+        OpenPack(m_pLoader, m_oParams.m_apszUnk0C[3], &m_oLists, m_oParams.m_szUnk04 == TNULL, TFALSE);
         break;
     case LOADINGSTATE_NTARead1b:
     case LOADINGSTATE_NTARead1c:
@@ -679,11 +679,11 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
     case LOADINGSTATE_NTARead3f:
     case LOADINGSTATE_NTARead3g:
     case LOADINGSTATE_NTARead3h:
-        Unk7F23FBF0(m_pLoader);
+        UpdatePack(m_pLoader);
         break;
     case LOADINGSTATE_NTARead1i:
     case LOADINGSTATE_NTARead3i:
-        Unk7F23FBF0(m_pLoader);
+        UpdatePack(m_pLoader);
         delete m_pLoader;
         m_pLoader = TNULL;
         break;
@@ -712,13 +712,13 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         break;
     case LOADINGSTATE_CommonSound:
         m_oUnk218.Unk7F02816C();
-        TUnk8019570C::ms_pSingleton->Unk7F039A84(1);
-        TUnk8019570C::ms_pSingleton->Unk7F039B20(1);
-        TUnk8019570C::ms_pSingleton->Unk7F0397A4(m_oParams.m_apszUnk30, m_oParams.m_iUnk34);
+        TUnk8019570C::ms_pSingleton->UnloadLevelBanks(1);
+        TUnk8019570C::ms_pSingleton->UnloadCommonBanks(1);
+        TUnk8019570C::ms_pSingleton->LoadLevelBanks(m_oParams.m_apszUnk30, m_oParams.m_iUnk34);
         PrintMemInfo("LOADINGSTATE_CommonSound", TNULL);
         break;
     case LOADINGSTATE_LevelSound:
-        TUnk8019570C::ms_pSingleton->Unk7F039884(m_oParams.m_apszUnk38, m_oParams.m_iUnk3C);
+        TUnk8019570C::ms_pSingleton->LoadCommonBanks(m_oParams.m_apszUnk38, m_oParams.m_iUnk3C);
         PrintMemInfo("LOADINGSTATE_LevelSound", TNULL);
         break;
     case LOADINGSTATE_EntityManager:
@@ -758,7 +758,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         new AMultiViewportManager();
         new TUnk80195D08();
         ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
-        Unk7F006B28(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
+        LoadTRB(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
         (new TUnk7F14A874())->CreatePickups();
         m_oUnk218.Unk7F02816C();
         PrintMemInfo("LOADINGSTATE_Misc", TNULL);

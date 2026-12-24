@@ -192,7 +192,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         pWorld->CollideRay(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
         TBOOL bHidden = TFALSE;
         TUnk7F063540Hits *pHits = &oHits;
-        for (TINT i = 0; i < pHits->Unk7F00FCA4(); i++) {
+        for (TINT i = 0; i < pHits->Size(); i++) {
             if (TVector4::DotProduct3(Unk7F067D3C(&pHits->m_aHits[i]), vDir) < 0.0f) {
                 bHidden = TTRUE;
                 break;

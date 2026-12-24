@@ -166,7 +166,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
             pSection->m_pCollisionSet28E0->Create(*pEntity->m_ppModel);
-            pSection->m_pCollisionSet28E0->Unk7F00FCC8();
+            pSection->m_pCollisionSet28E0->Size();
             pSection->m_oList28E4.Unk7F067E24(pSection->m_pCollisionSet28E0, pEntity);
             ACollisionObject *pFilter = &pSection->m_oFilter2900;
             pFilter->m_pList = &pSection->m_oList28E4;

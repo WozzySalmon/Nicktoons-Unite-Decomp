@@ -26,7 +26,7 @@ class TWorldStateUnk64VTable : public TWorldStateUnk64Prefix {
 public:
     virtual ~TWorldStateUnk64VTable(); // slot 1 (fn_7F070468): the world state deletes it
     virtual void Delete__7TObject() = 0; // slot 2
-    virtual void Unk7F23A134(const TCHAR *a_szName) = 0; // slot 3
+    virtual void SetActorName(const TCHAR *a_szName) = 0; // slot 3
     virtual void Unk7F0846D4() = 0;  // slot 4
     virtual void Unk7F0729AC() = 0;  // slot 5
     virtual void Unk7F07169C() = 0;  // slot 6

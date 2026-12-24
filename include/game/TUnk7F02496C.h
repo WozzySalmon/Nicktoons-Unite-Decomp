@@ -18,18 +18,18 @@ public:
     ~TUnk7F02496C() {}
 
     // Starts the ref on a_pAnimation, played by a_pSkeleton.
-    void Unk7F02464C(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_pSkeleton, TFLOAT a_fWeight);
+    void Create(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_pSkeleton, TFLOAT a_fWeight);
     // The named animation's duration.
-    TFLOAT Unk7F024674();
+    TFLOAT GetDuration();
     // Sets the sequence time of the playing animation.
-    void Unk7F024680(TFLOAT a_fTime);
+    void SetTime(TFLOAT a_fTime);
     // Sets the speed of the playing animation.
-    void Unk7F0246C8(TFLOAT a_fSpeed);
+    void SetSpeed(TFLOAT a_fSpeed);
     // The sequence time of the playing animation (APropDoor uses it for the
     // open speed), 0 when it doesn't play.
-    TFLOAT Unk7F02470C();
+    TFLOAT GetTime();
     // Sets the weight of the ref and blends the playing animation to it.
-    void Unk7F024750(TFLOAT a_fWeight);
+    void SetWeight(TFLOAT a_fWeight);
 
     TBOOL HasNamedAnimation() const { return m_pNamedAnimation != TNULL; }
 

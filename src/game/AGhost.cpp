@@ -666,7 +666,7 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(1);
         ANTCharEntity *pChar = GHOST_CHAR;
-        if (pChar->m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL) {
+        if (pChar->m_pAnimD0->m_oUnk18.GetMainAnimation() == TNULL) {
             m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
             GHOST_CHAR->SetState(2, -1.0f);
         }

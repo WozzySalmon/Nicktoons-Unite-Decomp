@@ -134,7 +134,7 @@ class TUnk80195F10 {
 public:
     TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
     ~TUnk80195F10(); // fn_7F23EFE8
-    void Update() __asm__("Unk7F23F04C__12TUnk80195F10"); // fn_7F23F04C
+    void Update() __asm__("RunJobs__12TUnk80195F10"); // fn_7F23F04C
     UNK_SINGLETON_STATICS(TUnk80195F10, "_t10TSingleton1Z12TUnk80195F10.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
@@ -338,7 +338,7 @@ void AApplication::InitApp()
     Unk7F07496C();
     m_pUnk6C = new TUnk7F2402AC;
     m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
-    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F240914());
+    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
     m_pUnk48->Unk7F040F0C(0xFF);
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
@@ -547,7 +547,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pUnk28)
                     m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
                 if (m_pUnk2C)
-                    m_pUnk2C->Unk7F02F408(a_fDeltaTime);
+                    m_pUnk2C->Update(a_fDeltaTime);
                 if (TUnk80195DE0::IsSingletonCreated())
                     TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk30)
@@ -563,7 +563,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                     if (m_pUnk28)
                         m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
                     if (m_pUnk2C)
-                        m_pUnk2C->Unk7F02F408(a_fDeltaTime);
+                        m_pUnk2C->Update(a_fDeltaTime);
                 }
             }
             m_pUnk24->Update(a_fDeltaTime);

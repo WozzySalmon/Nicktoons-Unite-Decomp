@@ -36,9 +36,9 @@ void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
 {
     if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
-            TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
+            TUnk80195710::ms_pSingleton->FadeOut(3.0f);
         else if (m_iUnk100 != -1) {
-            TUnk80195710::ms_pSingleton->Unk7F03A21C(m_iUnk100, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
             TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
         }
         m_iUnk104 = 1;
@@ -49,9 +49,9 @@ void AMusicTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
-            TUnk80195710::ms_pSingleton->Unk7F03A2AC(3.0f);
+            TUnk80195710::ms_pSingleton->FadeOut(3.0f);
         else if (m_iUnk100 != -1) {
-            TUnk80195710::ms_pSingleton->Unk7F03A21C(m_iUnk100, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->Play(m_iUnk100, 1.0f, -1.0f);
             TUnk80195710::ms_pSingleton->m_iUnkC = m_iUnk100;
         }
         m_iUnk104 = 1;

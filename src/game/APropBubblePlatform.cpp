@@ -94,7 +94,7 @@ void APropBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     APropPlatform::Tick(a_fDeltaTime);
     m_pUnk260->Tick(a_fDeltaTime);
-    TBOOL bPlaying = (m_pAnimD0->m_oUnk18.Unk7F024BC8() != 0);
+    TBOOL bPlaying = (m_pAnimD0->m_oUnk18.GetMainAnimation() != 0);
     if (bPlaying == 0) {
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);

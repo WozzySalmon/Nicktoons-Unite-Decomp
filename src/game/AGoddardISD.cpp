@@ -151,7 +151,7 @@ void AGoddardISD::OnDeath()
 {
     SetHoverSound(0);
     SetStunEffect(0);
-    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(),
+    TUnk80195DB8::GetSingleton()->StartExplosion(GetCentre(),
         lbl_80196F18, lbl_80196F14,
         TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
@@ -413,7 +413,7 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024B3C(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
+        if (pEntity->m_pAnimD0->m_oUnk18.FindRef(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimD0->KillAllAnimations();
     } else {
         SetState(0x49, -1.0f);
@@ -502,7 +502,7 @@ void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
         m_iUnk400 = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
+        if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);

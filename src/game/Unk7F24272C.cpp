@@ -22,7 +22,7 @@ TUnk7F24272C::TUnk7F24272C()
         m_pSKU->m_pSaveData->m_pUnkC->GetSlot(i)->m_oData.Init();
         m_pSKU->m_pSaveData->m_pUnkC->GetSlot(i)->m_iState = 0;
     }
-    m_pSKU->m_pSaveData->Unk7F240424();
+    m_pSKU->m_pSaveData->InitData();
     SetStep(1);
 }
 

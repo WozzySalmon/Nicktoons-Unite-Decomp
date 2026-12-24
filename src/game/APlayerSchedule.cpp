@@ -221,7 +221,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk0C);
         if (pPlayer->m_iUnk174 != 0) {
             pPlayer->SetWeapon(0);
-            TUnk80195C40::ms_pSingleton->Unk7F19526C(pPlayer->m_pUnk318);
+            TUnk80195C40::ms_pSingleton->SelectFirst(pPlayer->m_pUnk318);
         }
         pPlayer->TryAttack(0, static_cast<ANTWorldEntity *>(m_pUnk20->GetSelectedEnemy()));
         return TTRUE;

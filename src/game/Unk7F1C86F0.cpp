@@ -15,7 +15,7 @@
 #include "toshi/TInputGCDeviceController.h"
 
 // The player's name (game/TUnk80195DE0.cpp).
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
+const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
 
 TUnk7F1C86F0::TUnk7F1C86F0(AInGameMainMenuState *a_pState) : TUnk7F1CAEC0(a_pState, 3)
 {
@@ -29,13 +29,13 @@ void TUnk7F1C86F0::Unk01()
 {
     TINT iPlayer = 4;
     if (m_pDevice != TNULL && m_pDevice->IsA(&TInputDeviceController::ms_oClass))
-        iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6990((TINT)m_pDevice);
+        iPlayer = TUnk80195D14::ms_pSingleton->GetCharacterOfController((TINT)m_pDevice);
     TINT iColour = -1;
     if (iPlayer == 4) {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
     } else {
-        Unk7F0124B0(m_wszUnk124, 0x40, 0x155, PPropertyValue((TWCHAR *)Unk7F20A47C(iPlayer), TFALSE));
-        iColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer);
+        Unk7F0124B0(m_wszUnk124, 0x40, 0x155, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
+        iColour = TUnk80195D14::ms_pSingleton->GetColour(iPlayer);
         m_pMenu->AddTextEntry(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }
     m_pMenu->SetEntryColour(0, iColour, 1);
@@ -65,8 +65,8 @@ void TUnk7F1C86F0::Unk08(TFLOAT a_fDeltaTime)
         m_iUnk08 = 1;
     switch (m_iUnk08) {
     case 0:
-        if (TUnk80195D14::ms_pSingleton->Unk7F1C6A0C() > 1) {
-            TUnk80195D14::ms_pSingleton->Unk7F1C5E64((TInputDeviceController *)m_pDevice);
+        if (TUnk80195D14::ms_pSingleton->GetNumControlled() > 1) {
+            TUnk80195D14::ms_pSingleton->OnDeviceRemoved((TInputDeviceController *)m_pDevice);
             SetMenuMusic(0);
             SetMenuPaused(0);
             TUnk80195710::ms_pSingleton->Unk7F03A5C8();

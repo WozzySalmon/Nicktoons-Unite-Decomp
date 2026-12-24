@@ -2243,7 +2243,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   then reuses it, computed once before the branch. The original computes
   the address in each arm: write the assignments in the function itself
   (`TFLOAT fR = ...;`). Nicktoons Unite!'s front-end colour step
-  (Unk7F20A09C: one instruction more, 161 off, until the helper went).
+  (BlendColour: one instruction more, 161 off, until the helper went).
 
 ## A float constant kept in a saved register from the top of a function
 

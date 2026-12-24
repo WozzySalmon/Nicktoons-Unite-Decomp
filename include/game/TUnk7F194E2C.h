@@ -16,7 +16,7 @@ public:
     TUnk7F1948BC() {}
     // Fills the slot (fn_7F1948BC): it assigns the name and returns nothing,
     // so it is not a constructor.
-    void Unk7F1948BC(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
+    void SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
 
     TINT m_iUnk0;          // 0x0
     TString8 m_oUnk4;      // 0x4
@@ -49,9 +49,9 @@ public:
         Iterator() {}
         Iterator(T2GenericRedBlackTreeNode *a_pNode) : m_pNode(a_pNode) {}
         Iterator(const Iterator &a_rOther) : m_pNode(a_rOther.m_pNode) {}
-        // Declared: the discarded iterator Unk7F196C18 returns then has a
+        // Declared: the discarded iterator Insert returns then has a
         // destructor to run, and GCC keeps its slot's address in a saved
-        // register across TUnk80195C40::Unk7F195E80's sixteen calls.
+        // register across TUnk80195C40::InitNames's sixteen calls.
         ~Iterator() {}
         T2GenericRedBlackTreeNode *GetNode() const { return m_pNode; }
         TBOOL operator==(const Iterator &a_rOther) const { return m_pNode == a_rOther.m_pNode; }
@@ -65,14 +65,14 @@ public:
         T2GenericRedBlackTreeNode *m_pNode;
     };
 
-    Iterator Unk7F1969C8();
-    Iterator Unk7F196A00();
-    void Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd);
-    void Unk7F196AA8();
+    Iterator Begin();
+    Iterator End();
+    void Erase(Iterator a_oIt, Iterator a_oEnd);
+    void Clear();
     // Inserts a copy of the value and returns its node.
-    Iterator Unk7F196AFC(const TUnk7F196C18 &a_rValue);
+    Iterator InsertValue(const TUnk7F196C18 &a_rValue);
     // Inserts the name and index.
-    Iterator Unk7F196C18(TCHAR *const &a_rpzName, const TINT &a_riIndex);
+    Iterator Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex);
 };
 
 // The tree the block keeps at 0x260: TUnk7F196928 with an out-of-line
@@ -110,7 +110,7 @@ public:
     // Out of line (fn_7F196C60): the tree, the groups, then the four slot
     // arrays, each destroyed by its own loop.
     ~TUnk7F194918();
-    TUnk7F194918 &Unk7F194C70(const TUnk7F194918 &a_rOther);
+    TUnk7F194918 &CopyFrom(const TUnk7F194918 &a_rOther);
 
     // Four groups of four slots (separate fixed arrays: the destructor has a
     // loop for each; as T2Array members, the extra class layer is what gives

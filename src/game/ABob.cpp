@@ -216,7 +216,7 @@ ABob::ABob()
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.3f);
     m_pUnk3A8 = new AShieldBob(this);
     ABob::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->Unk7F19526C(2);
+    TUnk80195C40::ms_pSingleton->SelectFirst(2);
     ABob::SetVisible(1);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -244,7 +244,7 @@ ABob::~ABob()
     if (m_pUnk560 != TNULL) {
         if (m_iUnk55C == 1)
             m_oListenerD4.Disconnect();
-        TUnk7F02132C::ms_pSingleton->Unk7F0218E8(m_pUnk560);
+        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pUnk560);
     }
 }
 
@@ -336,7 +336,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             TVector4 vPosition = oEmitter.GetTranslation();
             vPosition.y = m_vTranslation.y;
             TFLOAT fScale = 3.0f;
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(5), 5) == 2)
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(5), 5) == 2)
                 fScale = 5.0f;
             bHandled = TTRUE;
             m_pUnk558->Start(vPosition, fScale);
@@ -403,7 +403,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pUnk560->PlayAnimation(s_strSoak.m_oString);
             bHandled = TTRUE;
             if (m_iUnk5B0 == -1)
-                m_iUnk5B0 = AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 1, 2, 2, 1);
+                m_iUnk5B0 = AVibrationManager::ms_pSingleton->PlayByStrength(m_pUnk318, 1, 2, 2, 1);
         } else if (s_strSpatulaCharging.m_oString == pFrame->m_strName) {
             if (m_iUnk380 == 0) {
                 SetState(0x84, -1.0f);
@@ -499,7 +499,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_fUnk15C = 2.1f;
             SetState(2, -1.0f);
             if (m_iUnk5B0 != -1) {
-                AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
                 m_iUnk5B0 = -1;
             }
         } else if (s_strWaterbomb.m_oString == pFrame->m_strName) {
@@ -508,7 +508,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pAnimD0->KillAllAnimations();
             TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(s_strWaterbombSwappose.m_oString);
             if (pAnim)
-                pAnim->Unk7F024750(1.0f);
+                pAnim->SetWeight(1.0f);
             bHandled = TTRUE;
             SetSoaked(0);
         } else if (s_strJumpSoaked.m_oString == pFrame->m_strName) {
@@ -744,7 +744,7 @@ void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
         SetSoaked(0);
         m_fUnk15C = 3.0f;
         if (m_iUnk5B0 != -1) {
-            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+            AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
             m_iUnk5B0 = -1;
         }
     }
@@ -862,11 +862,11 @@ void ABob::CreateSoakedModel()
         strName = s_strBobSquirtcs.m_oString;
     else
         strName = s_strBobSquirt.m_oString;
-    void *pFound = pMgr->Unk7F021938(&strName);
+    void *pFound = pMgr->FindType(&strName);
     if (pFound == TNULL) {
-        m_pUnk560 = pMgr->Unk7F021524(strName.GetString(), (TINT)this, 0);
+        m_pUnk560 = pMgr->CreateObjectFromModel(strName.GetString(), (TINT)this, 0);
     } else {
-        m_pUnk560 = pMgr->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pUnk560 = pMgr->CreateObjectFromType(pFound, (TINT)this, 0);
     }
     TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
     m_iUnk544 = oModel->GetBone("emitter_splash");
@@ -1005,7 +1005,7 @@ void ABob::OnDeath()
         m_iUnk31C = 0;
         m_iUnk380 = 0;
         if (m_iUnk5B0 != -1) {
-            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+            AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
             m_iUnk5B0 = -1;
         }
     } else if (m_iUnk55C == 0) {
@@ -1157,7 +1157,7 @@ TBOOL ABob::CanSoak()
     if ((IsAtWater() || lbl_801959E8 != 0) && m_oComponents.m_pMotor->Unk15() != 0
         && GetState() != 0x84) {
         TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
-        if (pWeapons->Unk7F19620C(TUnk80195C40::Unk7F196500(5), 5) == 1)
+        if (pWeapons->IsUnlocked(TUnk80195C40::GetWeaponOwner(5), 5) == 1)
             bResult = TTRUE;
     }
     return bResult;
@@ -1242,7 +1242,7 @@ TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 SetSoaked(0);
                 m_fUnk15C = 3.0f;
                 if (m_iUnk5B0 != -1) {
-                    AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_iUnk5B0);
+                    AVibrationManager::ms_pSingleton->Stop(m_iUnk5B0);
                     m_iUnk5B0 = -1;
                 }
             }
@@ -1296,7 +1296,7 @@ void ABob::UseSpecial(TINT a_iUnk)
 TBOOL ABob::HasSoakUpgrade()
 {
     TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
-    TINT r = pWeapons->Unk7F196290(pWeapons->Unk7F196500(5), 5);
+    TINT r = pWeapons->GetLevel(pWeapons->GetWeaponOwner(5), 5);
     return r == 1 || r == 2;
 }
 

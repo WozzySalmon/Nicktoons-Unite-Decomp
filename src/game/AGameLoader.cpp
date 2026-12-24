@@ -28,8 +28,8 @@ void Unk7F13F0E4() __asm__("fn_7F13F0E4");
 void DestroyNodePool() __asm__("fn_7F13F178");
 void Unk7F1EF144();
 void Unk7F1EF1AC();
-void Unk7F025878() __asm__("fn_7F025878");
-void Unk7F0258CC() __asm__("fn_7F0258CC");
+void CreateRefPool() __asm__("fn_7F025878");
+void DestroyRefPool() __asm__("fn_7F0258CC");
 void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");
 void Unk7F1ABF0C() __asm__("Unk7F1ABF0C__Fv");
 
@@ -59,7 +59,7 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
     AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
     CreateLevelPools();
-    TUnk80195C40::ms_pSingleton->Unk7F1967B8(g_oTheApp.m_pUnk6C);
+    TUnk80195C40::ms_pSingleton->LoadFromSave(g_oTheApp.m_pUnk6C);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
     TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
@@ -71,7 +71,7 @@ void AGameLoader::CreateLevelPools()
     Unk7F13F0E4();
     Unk7F1EF144();
     TUnk7F1EF680List::CreatePool();
-    Unk7F025878();
+    CreateRefPool();
     Unk7F1ABE3C();
 }
 
@@ -84,7 +84,7 @@ void AGameLoader::DestroyLevelPools()
     TUnk7F1EF680List::DestroyPool();
     Unk7F1EF1AC();
     TUnk7F2B38EC::Unk7F2B3964();
-    Unk7F0258CC();
+    DestroyRefPool();
     Unk7F1ABF0C();
 }
 
@@ -92,8 +92,8 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 {
     TUnk80195F10 *pJobs = TUnk80195F10::ms_pSingleton;
     pJobs->m_iUnk414 = 1;
-    while (pJobs->Unk7F23F120())
-        pJobs->Unk7F23F04C();
+    while (pJobs->HasJobs())
+        pJobs->RunJobs();
 
     TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pUnk801958A0;
     while (pModels->Unk7F05F9DC())

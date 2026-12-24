@@ -36,10 +36,10 @@ ASBL1RebelFindingState::~ASBL1RebelFindingState()
 void ASBL1RebelFindingState::OnInsertion()
 {
     TUnk80195D08::ms_pSingleton->m_iUnk14 = 0;
-    TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
+    TUnk80195D08::ms_pSingleton->ClearTokens();
     TUnk80195958::ms_pSingleton->m_pUnk60->Show();
-    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
-    TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(1);
+    TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
+    TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(1);
 
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
@@ -116,7 +116,7 @@ void ASBL1RebelFindingState::UpdateEndTimer(TFLOAT a_fDeltaTime)
     m_fTimer -= a_fDeltaTime;
     if (m_fTimer <= 0.0f) {
         m_vecRebels.Clear();
-        TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01A8DC(0);
+        TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(0);
         m_bUnk58 = TFALSE;
     }
 }

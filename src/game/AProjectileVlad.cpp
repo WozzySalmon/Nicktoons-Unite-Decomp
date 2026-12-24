@@ -230,7 +230,7 @@ void AProjectileVlad::Unk06()
         delete m_pUnk4C;
         m_pUnk4C = TNULL;
         m_pUnk48->SetVisible(0);
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk48);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk48);
         m_pUnk48 = TNULL;
     }
     for (TINT i = 0; i < 2; ++i) {
@@ -276,11 +276,11 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
-    void *pFound = pManager->Unk7F021938(&lbl_8019702C);
+    void *pFound = pManager->FindType(&lbl_8019702C);
     if (pFound == TNULL)
-        m_pUnk48 = (AAnimatableObject *)pManager->Unk7F021524("fx_vladchargemissile", 0, 0);
+        m_pUnk48 = (AAnimatableObject *)pManager->CreateObjectFromModel("fx_vladchargemissile", 0, 0);
     else
-        m_pUnk48 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
+        m_pUnk48 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
 
     if (m_pUnk48) {
         CreateAnimations();

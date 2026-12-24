@@ -108,7 +108,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = 1;
             // Take the slots, but keep the options.
             TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
-            g_oTheApp.m_pUnk68->Unk7F2405BC(m_pUnk60);
+            g_oTheApp.m_pUnk68->CopyFrom(m_pUnk60);
             g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
             TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
@@ -179,7 +179,7 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_p08 = TUnk801956C0::ms_pUnk801956C4;
         oRecord.m_p0C = TUnk801956C0::ms_pSingleton;
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
-        oRecord.m_p14 = Unk7F2AECAC(Unk7F00F0F0(iLevel));
+        oRecord.m_p14 = Unk7F2AECAC(GetLevelIcon(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");
         oRecord.m_ui1C = uiColour2;
         oRecord.m_ui20 = uiColour1;
@@ -189,7 +189,7 @@ void AGoddardSlotSelect::OnInsertion()
 
         Unk7F0124B0(m_oProp150.m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
         oRecord.m_wsz30 = m_oProp150.m_wszText;
-        Unk7F012460(m_oProp1D0.m_wszText, 0x40, Unk7F00F0B8(iLevel));
+        Unk7F012460(m_oProp1D0.m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wsz34 = m_oProp1D0.m_wszText;
         Unk7F0124B0(m_oProp250.m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
         oRecord.m_wsz38 = m_oProp250.m_wszText;

@@ -103,11 +103,11 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
 
 void APropSwitchPressure::PlayAnimationFromSamePoint(const TPString8 &a_rName)
 {
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnimation) {
-        TFLOAT fTime = pAnimation->Unk7F024674() - pAnimation->Unk7F02470C();
+        TFLOAT fTime = pAnimation->GetDuration() - pAnimation->GetTime();
         m_pAnimD0->PlayAnimation(a_rName);
-        pAnimation->Unk7F024680(fTime);
+        pAnimation->SetTime(fTime);
     }
 }
 

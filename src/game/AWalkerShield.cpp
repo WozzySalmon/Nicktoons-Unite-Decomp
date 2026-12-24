@@ -28,7 +28,7 @@ AWalkerShield::AWalkerShield()
 {
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     BuildAnimation();
-    m_pAnimD0->PlayAnimation(lbl_80196E60)->Unk7F0246C8(2.0f);
+    m_pAnimD0->PlayAnimation(lbl_80196E60)->SetSpeed(2.0f);
 
     m_oModel15C = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->SetBlendModeByClass();

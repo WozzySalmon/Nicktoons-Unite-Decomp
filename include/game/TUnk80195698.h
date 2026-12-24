@@ -20,11 +20,11 @@ public:
     TUnk80195698(); // fn_7F026E40, defined in this unit
     ~TUnk80195698(); // fn_7F026E88, defined in this unit
 
-    void Unk7F026EB8(TINT a_iEnabled, TINT a_iMode);
-    void Unk7F026F08(const TInputInterface::InputEvent &a_rEvent);
-    TINT Unk7F026F80(const TInputDevice::Doodad &a_rDoodad);
-    void Unk7F027054();
-    void Unk7F027148();
+    void SetEnabled(TINT a_iEnabled, TINT a_iMode);
+    void OnButton(const TInputInterface::InputEvent &a_rEvent);
+    TINT GetButtonCode(const TInputDevice::Doodad &a_rDoodad);
+    void CheckSequences();
+    void ClearSequence();
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195698 *GetSingleton() { return ms_pSingleton; }

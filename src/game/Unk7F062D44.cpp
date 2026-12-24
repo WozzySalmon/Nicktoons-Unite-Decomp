@@ -188,7 +188,7 @@ class ACollisionModelSet {
 public:
     ACollisionModelSet() __asm__("fn_7F067434");
     virtual ~ACollisionModelSet();
-    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
+    TINT Size() __asm__("fn_7F00FCC8");
     ACollisionModel **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
     void Unk7F067A7C() __asm__("Unk7F067A7C__18ACollisionModelSet");
     void Unk7F067AB8(ACollisionModel **a_ppItem) __asm__("Unk7F067AB8__18ACollisionModelSetPP15ACollisionModel");

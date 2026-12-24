@@ -7,9 +7,9 @@
 // The inline virtual functions of TUnk7F23A0D8 (ANTWorldEntity's first base).
 TUnk7F23A0D8::~TUnk7F23A0D8() {}
 
-TString8 *TUnk7F23A0D8::Unk7F23A12C() { return &m_strUnk8; }
+TString8 *TUnk7F23A0D8::GetActorName() { return &m_strUnk8; }
 
-void TUnk7F23A0D8::Unk7F23A134(const TCHAR *a_szName) { m_strUnk8 = a_szName; }
+void TUnk7F23A0D8::SetActorName(const TCHAR *a_szName) { m_strUnk8 = a_szName; }
 
 TINT TUnk7F23A0D8::Unk7F23A158() { return 0; }
 

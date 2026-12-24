@@ -97,15 +97,15 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
     TPString8 strName;
     strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, TNULL);
     TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
-    void *pFound = pTable->Unk7F021938(&strName);
+    void *pFound = pTable->FindType(&strName);
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->Unk7F021524(a_szName, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromModel(a_szName, (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
@@ -174,11 +174,11 @@ TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a
         TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_pUnkE8);
-            TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+            TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
             m_pAnimD0->KillAllAnimations();
             TUnk7F02496C *pRef = m_pAnimD0->PlayAnimation(a_rName);
             if (pRef)
-                return pRef->Unk7F024674();
+                return pRef->GetDuration();
         }
     }
     return -1.0f;
@@ -243,7 +243,7 @@ TUnk7F022F6C *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLO
     TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     if (bResult == 1) {
         pSet->AddAnimation(pAnimation);
-        TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+        TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     } else {
         delete pAnimation;
         pAnimation = TNULL;

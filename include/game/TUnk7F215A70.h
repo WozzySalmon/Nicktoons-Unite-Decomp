@@ -160,25 +160,25 @@ public:
     // the vtable would otherwise write a copy of it).
     void SetColours(TColor a_oText, TColor a_oBack) TSTRIPPED;
     void SetVisible(TBOOL a_bVisible);
-    void Unk7F216430(TBOOL a_bVisible);
-    void Unk7F216604(TUnk7F215A70Piece *a_pPiece);
-    void Unk7F2167FC(TUnk7F215A70Back *a_pBack);
-    void Unk7F2168E8() __asm__("fn_7F2168E8");
-    void Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale);
-    void Unk7F2171B4(TUnk7F215A70Piece a_oPiece);
-    void Unk7F217220(TUnk7F215A70Back a_oBack);
-    void Unk7F21728C(TUnk7F215A70Piece a_oPiece);
-    void Unk7F2172EC(TUnk7F215A70Back a_oBack);
-    void Unk7F217324(const TWCHAR *a_wszText);
+    void ShowBox(TBOOL a_bVisible);
+    void CreatePiece(TUnk7F215A70Piece *a_pPiece);
+    void CreateBack(TUnk7F215A70Back *a_pBack);
+    void LayOutFrame() __asm__("fn_7F2168E8");
+    void ScalePiece(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale);
+    void AttachPiece(TUnk7F215A70Piece a_oPiece);
+    void AttachBack(TUnk7F215A70Back a_oBack);
+    void PlacePiece(TUnk7F215A70Piece a_oPiece);
+    void PlaceBack(TUnk7F215A70Back a_oBack);
+    void SetBoxText(const TWCHAR *a_wszText);
     void SetText(const TWCHAR *a_wszText, TINT a_iPriority);
-    void Unk7F217B1C(TUnk7F215A70Piece &a_rPiece);
-    void Unk7F217B64();
+    void SetPieceUVs(TUnk7F215A70Piece &a_rPiece);
+    void UpdateTitleSize();
 
-    static TBOOL Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL Unk7F218078(void *a_pOwner, void *a_pData);
+    static TBOOL EventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL OnEvent(void *a_pOwner, void *a_pData);
     // Attaches an element to the frame's first corner piece (the world
     // state's 0xB4 element).
-    void Unk7F218080(T2GUIElement *a_pElement);
+    void AttachToCorner(T2GUIElement *a_pElement);
 
     TGenericListener m_oListener;   // 0x18
     TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given

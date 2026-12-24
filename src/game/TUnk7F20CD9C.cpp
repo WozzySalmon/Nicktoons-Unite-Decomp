@@ -82,7 +82,7 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk00;
 
     m_pUnkB4 = new TUnk7F20E260();
-    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->GetCharacterIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
     m_pUnkB4->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkB4->SetAttachment(4, 4);
     m_pUnkB4->SetPicture(pEntry);
@@ -97,8 +97,8 @@ TUnk7F20CD9C::TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk)
     m_pUnkB4->m_fUnk84 = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnkD4;
 
     m_pUnkB8 = new TUnk7F20E260();
-    TINT iKey = TUnk80195C40::ms_pSingleton->Unk7F196324(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
-    T2GUITextureSection *pKeyEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(iKey);
+    TINT iKey = TUnk80195C40::ms_pSingleton->GetWeaponBySlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk174);
+    T2GUITextureSection *pKeyEntry = TUnk80195DE0::ms_pSingleton->GetWeaponIcon(iKey);
     m_pUnkB8->SetSize((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->SetPicture(pKeyEntry);
@@ -177,9 +177,9 @@ void TUnk7F20CD9C::ShowCharacter()
 
 void TUnk7F20CD9C::ShowWeapon()
 {
-    m_iUnkC0 = TUnk80195C40::ms_pSingleton->Unk7F194FCC(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
-    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F20992C(
-        TUnk80195C40::ms_pSingleton->Unk7F196394(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
+    m_iUnkC0 = TUnk80195C40::ms_pSingleton->GetCurrentSlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->GetWeaponIcon(
+        TUnk80195C40::ms_pSingleton->GetWeaponInSlot(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318, m_iUnkC0));
     m_pUnkB8->SetPicture(pEntry);
     ShowCharacterPicture(0);
     ShowWeaponPicture(1);
@@ -253,9 +253,9 @@ void TUnk7F20CD9C::SetCharacterMode(TINT a_iMode)
     if (m_iUnkCC != a_iMode) {
         T2GUITextureSection *pEntry;
         if (a_iMode == 0)
-            pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+            pEntry = TUnk80195DE0::ms_pSingleton->GetCharacterIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
         else
-            pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209C0C(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
+            pEntry = TUnk80195DE0::ms_pSingleton->GetCharacterBadIcon(((TUnk7F20CD9COwner *)m_pUnkBC)->m_iUnk318);
         if (pEntry) {
             m_pUnkB4->SetPicture(pEntry);
             m_iUnkCC = a_iMode;

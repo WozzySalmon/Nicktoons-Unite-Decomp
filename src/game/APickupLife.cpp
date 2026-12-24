@@ -44,7 +44,7 @@ APickupLife::APickupLife()
 APickupLife::~APickupLife()
 {
     if (m_pUnk240 != TNULL) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk240);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk240);
         m_pUnk240 = TNULL;
     }
 }
@@ -80,12 +80,12 @@ void APickupLife::CreateModel(const TString8 &a_rName)
     void *pFound;
     {
         TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rName.m_pBuffer, 0);
-        pFound = pManager->Unk7F021938(&strName);
+        pFound = pManager->FindType(&strName);
     }
     if (pFound == TNULL)
-        m_pUnk240 = (AAnimatableObject *)pManager->Unk7F021524(a_rName.m_pBuffer, 0, 0);
+        m_pUnk240 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rName.m_pBuffer, 0, 0);
     else
-        m_pUnk240 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
+        m_pUnk240 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
 
     m_pUnk240->GetModelRef()->SetBlendModeAlpha();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
@@ -132,7 +132,7 @@ void APickupLife::Tick(TFLOAT a_fDeltaTime)
 void APickupLife::OnCollected()
 {
     if (m_pUnk240 != TNULL) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk240);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk240);
         m_pUnk240 = TNULL;
     }
     APickupSphere::OnCollected();

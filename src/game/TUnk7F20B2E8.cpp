@@ -199,7 +199,7 @@ void TUnk7F20B2E8::Tick(TFLOAT a_fDeltaTime)
         TINT iCharacter = m_pUnkB4->m_iUnk314;
         if (iCharacter != 4) {
             if (m_iUnkB8 != iCharacter) {
-                TUINT32 uiColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iCharacter);
+                TUINT32 uiColour = TUnk80195D14::ms_pSingleton->GetColour(iCharacter);
                 SetPictureColour(uiColour);
                 if (m_pUnkC4->m_iUnk4C == 0)
                     m_pUnkC4->StartColourAnimationFrom(1, uiColour, 0);

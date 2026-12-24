@@ -29,7 +29,7 @@ TUnk7F087768::TUnk7F087768(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
 TUnk7F087768::~TUnk7F087768()
 {
     if (m_pUnk34) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk34);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk34);
         m_pUnk34 = TNULL;
     }
 }
@@ -37,12 +37,12 @@ TUnk7F087768::~TUnk7F087768()
 void TUnk7F087768::Unk7F087884(TPString8 a_oName)
 {
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
-    void *pFound = pManager->Unk7F021938(&a_oName);
+    void *pFound = pManager->FindType(&a_oName);
     if (pFound == TNULL) {
         const TCHAR *szName = a_oName.GetString8().m_pBuffer;
-        m_pUnk34 = (AAnimatableObject *)pManager->Unk7F021524(szName, 0, 0);
+        m_pUnk34 = (AAnimatableObject *)pManager->CreateObjectFromModel(szName, 0, 0);
     } else {
-        m_pUnk34 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
+        m_pUnk34 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
     }
     m_pUnk34->SetVisible(0);
     m_pUnk34->GetModelRef()->SetFXBlendMode2();

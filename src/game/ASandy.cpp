@@ -188,7 +188,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
-        TVector4 vDiff = TUnk80195D14::ms_pSingleton->Unk7F1C7134() - GetTranslation();
+        TVector4 vDiff = TUnk80195D14::ms_pSingleton->GetCentre() - GetTranslation();
         vDiff.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDiff);
     }
@@ -240,7 +240,7 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             m_iUnk308 == 0) {
             if (m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
                 m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
-                TVector4 vDiff = TUnk80195D14::ms_pSingleton->Unk7F1C7134() - GetTranslation();
+                TVector4 vDiff = TUnk80195D14::ms_pSingleton->GetCentre() - GetTranslation();
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->Unk25(vDiff);
                 Unk149();
@@ -282,7 +282,7 @@ void ASandy::OnDeath()
     if (m_pUnk300->m_iUnk18 == 0)
         m_pUnk300->Unk7F1E5FF8();
     AFriendEntity::OnDeath();
-    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
+    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->GetFirstDevice());
 }
 
 TBOOL ASandy::IsPlayingFollowMe()

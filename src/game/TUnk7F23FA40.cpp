@@ -8,7 +8,7 @@
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/ALoadingScreenState.h"
 
-// The texture file headers Unk7F23FA60 accepts (a null-ended list in .sdata).
+// The texture file headers OpenPack accepts (a null-ended list in .sdata).
 static const TCHAR *s_apszNTAHeaders[2] = { "NTA-File", TNULL };
 
 // --- Unk7F23FA40 ---
@@ -22,15 +22,15 @@ TUnk7F23FA40::TUnk7F23FA40()
 
 // --- Big save/load functions (rough) ---
 
-void Unk7F23FA60(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_pUnk4, TBOOL a_bUnk, TBOOL a_bUnk2) __asm__("Unk7F23FA60__FPviii");
-TBOOL Unk7F23FBF0(void *a_pThis);
-void Unk7F23FCDC(void *a_pThis);
-void Unk7F23FD54(void *a_pThis);
-void Unk7F23FEC0(void *a_pThis);
-void Unk7F23FFEC(void *a_pThis);
-void Unk7F240164(void *a_pThis);
+void OpenPack(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_pUnk4, TBOOL a_bUnk, TBOOL a_bUnk2) __asm__("OpenPack__FPviii");
+TBOOL UpdatePack(void *a_pThis);
+void LoadPackPart(void *a_pThis);
+void LoadPackEntry(void *a_pThis);
+void LoadPackModels(void *a_pThis);
+void LoadPackLibraries(void *a_pThis);
+void LoadPackTerrain(void *a_pThis);
 
-void Unk7F23FA60(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_pUnk4, TBOOL a_bUnk, TBOOL a_bUnk2)
+void OpenPack(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_pUnk4, TBOOL a_bUnk, TBOOL a_bUnk2)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     pCtx->m_pUnk4 = a_pUnk4;
@@ -58,22 +58,22 @@ void Unk7F23FA60(void *a_pThis, const TCHAR *a_szFileName, TUnk7F23FA60Unk4 *a_p
         pCtx->m_pFile->Seek(0x84D4, TSEEK_CUR);
 
         if (a_bUnk2) {
-            while (Unk7F23FBF0(a_pThis) == TFALSE) {
+            while (UpdatePack(a_pThis) == TFALSE) {
             }
         }
     }
 }
 
-TBOOL Unk7F23FBF0(void *a_pThis)
+TBOOL UpdatePack(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     switch (pCtx->m_iState) {
     case 0:
-        Unk7F23FEC0(a_pThis);
+        LoadPackModels(a_pThis);
         pCtx->m_iState = 1;
         break;
     case 1:
-        Unk7F23FFEC(a_pThis);
+        LoadPackLibraries(a_pThis);
         pCtx->m_iState = 2;
         break;
     case 2:
@@ -82,11 +82,11 @@ TBOOL Unk7F23FBF0(void *a_pThis)
     case 4:
     case 5:
     case 6:
-        Unk7F23FCDC(a_pThis);
+        LoadPackPart(a_pThis);
         pCtx->m_iState++;
         break;
     case 7:
-        Unk7F240164(a_pThis);
+        LoadPackTerrain(a_pThis);
         TFile::Destroy(pCtx->m_pFile);
         pCtx->m_pFile = TNULL;
         pCtx->m_pUnk4 = TNULL;
@@ -97,7 +97,7 @@ TBOOL Unk7F23FBF0(void *a_pThis)
     return TFALSE;
 }
 
-void Unk7F23FCDC(void *a_pThis)
+void LoadPackPart(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     TUINT32 uiState = (TUINT32)pCtx->m_iState;
@@ -108,11 +108,11 @@ void Unk7F23FCDC(void *a_pThis)
         uEnd = uiCount;
     }
     for (TUINT32 i = uVar; i < uEnd; i++) {
-        Unk7F23FD54(a_pThis);
+        LoadPackEntry(a_pThis);
     }
 }
 
-void Unk7F23FD54(void *a_pThis)
+void LoadPackEntry(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     TUnk7F23FEntry4C oEntry;
@@ -138,7 +138,7 @@ void Unk7F23FD54(void *a_pThis)
     }
 }
 
-void Unk7F23FEC0(void *a_pThis)
+void LoadPackModels(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     TUINT32 uiCount;
@@ -156,11 +156,11 @@ void Unk7F23FEC0(void *a_pThis)
         TTRB *pTrb = new TTRB;
         pTrb->Load(pCtx->m_pFile, 0);
         TModel *pModel = (TModel *)TUnk7F05A498::ms_pSingleton->RegisterLibrary(pTrb);
-        pCtx->m_pUnk4->m_oUnk30.Unk7F240244(&pModel);
+        pCtx->m_pUnk4->m_oUnk30.PushValue(&pModel);
     }
 }
 
-void Unk7F23FFEC(void *a_pThis)
+void LoadPackLibraries(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     TUINT32 uiCount;
@@ -184,7 +184,7 @@ void Unk7F23FFEC(void *a_pThis)
     }
 }
 
-void Unk7F240164(void *a_pThis)
+void LoadPackTerrain(void *a_pThis)
 {
     TUnk7F23FA60Context *pCtx = (TUnk7F23FA60Context *)a_pThis;
     TUINT32 uiCount;
@@ -198,13 +198,13 @@ void Unk7F240164(void *a_pThis)
         }
         pCtx->m_pFile->Tell();
         i++;
-        TUnk7F02132C::ms_pSingleton->Unk7F0219C4(pCtx->m_pFile, oEntry.m_szName);
+        TUnk7F02132C::ms_pSingleton->AddType(pCtx->m_pFile, oEntry.m_szName);
     }
 }
 
-// --- Unk7F240244 ---
+// --- PushValue ---
 // Pushes a 4-byte element: Grow(1,4), store, ++m_iNumElements.
-void T2GenericDynamicVector::Unk7F240244(void *a_pValue)
+void T2GenericDynamicVector::PushValue(void *a_pValue)
 {
     Grow(1, 4);
     TUINT32 *pElement = (TUINT32 *)(m_iNumElements * 4 + (TUINT)m_poElements);

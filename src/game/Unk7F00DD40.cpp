@@ -19,7 +19,7 @@ TUnk7F00DD40::TUnk7F00DD40(AFrontEndMainMenuState *a_pState)
     m_iUnk08 = 2;
 }
 
-void Unk7F00E164(void *a_pData);
+void BobColourLeaveCallback(void *a_pData);
 
 void TUnk7F00DD40::Unk01()
 {
@@ -44,10 +44,10 @@ void TUnk7F00DD40::Unk01()
     oEntry.m_fUnk18 = pLook->m_fUnk44;
     oEntry.m_fUnk1C = pLook->m_fUnk48;
     m_pToggle = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_aEntries[0]);
-    Unk7F00DFCC();
+    ShowValue();
 
     m_pSelf = this;
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00E164, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), BobColourLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();
@@ -57,7 +57,7 @@ TUnk7F00DD40::~TUnk7F00DD40()
 {
 }
 
-void TUnk7F00DD40::Unk7F00DFCC()
+void TUnk7F00DD40::ShowValue()
 {
     if (lbl_80195920) {
         m_pToggle->SetValue(0, 1);
@@ -74,7 +74,7 @@ void TUnk7F00DD40::Unk02()
 
 void TUnk7F00DD40::Unk06(TFLOAT a_fDeltaTime)
 {
-    Unk7F00E10C();
+    StoreValue();
 
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -82,7 +82,7 @@ void TUnk7F00DD40::Unk06(TFLOAT a_fDeltaTime)
     switch (m_iUnk08) {
     case 0:
         m_pToggle->SetValue(m_iOldValue, 1);
-        Unk7F00E10C();
+        StoreValue();
         SwitchTo(new TUnk7F00A9AC(m_pState));
         break;
     case 1:
@@ -91,7 +91,7 @@ void TUnk7F00DD40::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00DD40::Unk7F00E10C()
+void TUnk7F00DD40::StoreValue()
 {
     lbl_80195920 = m_pToggle->m_iValue == 0;
 }
@@ -110,7 +110,7 @@ TBOOL TUnk7F00DD40::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 }
 
 // The leave entry's callback: a_pData is the screen's m_pSelf.
-void Unk7F00E164(void *a_pData)
+void BobColourLeaveCallback(void *a_pData)
 {
     (*static_cast<TUnk7F00DD40 **>(a_pData))->m_iUnk08 = 1;
 }

@@ -118,7 +118,7 @@ void TUnk7F1CAEC0::SetDevice(TInputDevice *a_pDevice)
         if (bPlayers == TTRUE && a_pDevice != TNULL) {
             TClass *pClass = &TInputDeviceController::ms_oClass;
             if (a_pDevice->GetClass()->IsA(pClass) == TTRUE) {
-                iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(m_pDevice);
+                iPlayer = TUnk80195D14::ms_pSingleton->GetPlayerIndex(m_pDevice);
                 TClass *pGCClass = &TInputGCDeviceController::ms_oClass;
                 if (a_pDevice->GetClass()->IsA(pGCClass) == TTRUE) {
                     TInputDeviceController *pController = (TInputDeviceController *)a_pDevice;

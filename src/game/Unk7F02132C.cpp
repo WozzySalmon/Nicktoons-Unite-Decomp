@@ -105,30 +105,30 @@ void TUnk7F02132C::Shutdown()
     }
 }
 
-void TUnk7F02132C::Unk7F021478()
+void TUnk7F02132C::DeleteTypes()
 {
     m_oList0C.DeleteAll();
 }
 
-AAnimatableObject *TUnk7F02132C::Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2)
+AAnimatableObject *TUnk7F02132C::CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
     if (pObject->CreateFromType((TUnk7F021D50 *)a_pFound, a_iUnk1, a_iUnk2))
-        Unk7F0215AC(pObject);
+        AddBreakpoints(pObject);
     return pObject;
 }
 
-AAnimatableObject *TUnk7F02132C::Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2)
+AAnimatableObject *TUnk7F02132C::CreateObjectFromModel(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
     if (pObject->CreateFromModel(a_szName, a_iUnk1, a_iUnk2))
-        Unk7F0215AC(pObject);
+        AddBreakpoints(pObject);
     return pObject;
 }
 
-void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
+void TUnk7F02132C::AddBreakpoints(AAnimatableObject *a_pObject)
 {
     if (m_pMain1C == TNULL)
         return;
@@ -157,7 +157,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
     }
 }
 
-void TUnk7F02132C::Unk7F0218E8(void *a_pObject)
+void TUnk7F02132C::DestroyObject(void *a_pObject)
 {
     if (a_pObject) {
         static_cast<T2DList<AAnimatableObject>::Node *>((AAnimatableObject *)a_pObject)->Remove();
@@ -165,7 +165,7 @@ void TUnk7F02132C::Unk7F0218E8(void *a_pObject)
     }
 }
 
-void *TUnk7F02132C::Unk7F021938(const TPString8 *a_pName)
+void *TUnk7F02132C::FindType(const TPString8 *a_pName)
 {
     T2DList<TUnk7F021D50>::Iterator it = m_oList0C.Begin(), end = m_oList0C.End();
     while (it != end) {
@@ -177,14 +177,14 @@ void *TUnk7F02132C::Unk7F021938(const TPString8 *a_pName)
     return TNULL;
 }
 
-void TUnk7F02132C::Unk7F0219C4(TFile *a_pFile, const TCHAR *a_szName)
+void TUnk7F02132C::AddType(TFile *a_pFile, const TCHAR *a_szName)
 {
     TUnk7F021D50 *pEntry = new TUnk7F021D50;
     m_oList0C.PushBack(pEntry);
-    pEntry->Unk7F021E68(a_pFile, a_szName);
+    pEntry->Load(a_pFile, a_szName);
 }
 
-void TUnk7F02132C::Unk7F021A2C()
+void TUnk7F02132C::RemoveAllTypes()
 {
     while (!m_oList0C.IsEmpty()) {
         TUnk7F021D50 *pEntry = m_oList0C.PopBack();

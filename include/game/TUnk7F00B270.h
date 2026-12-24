@@ -26,11 +26,11 @@ public:
     TUnk7F00B270(AFrontEndMainMenuState *a_pState, TINT a_iNumItems);
 
     // Builds the menu again with a_iNumItems entries.
-    void Unk7F00B460(TINT a_iNumItems);
+    void RebuildMenu(TINT a_iNumItems);
     // Hands the main menu to a_pNext and deletes this screen.
     void SwitchTo(TUnk7F00B270 *a_pNext);
     // Starts (1) or stops the front end's music.
-    void Unk7F00B7E4(TINT a_iOn);
+    void SetMenuMusic(TINT a_iOn);
 
     AFrontEndMainMenuState *m_pState; // 0x0
     TUnk7F20EFA4 *m_pMenu;            // 0x4
@@ -110,7 +110,7 @@ public:
     virtual void Unk07();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Leaves the credits.
-    void Unk7F00A7E0();
+    void Leave();
     virtual void Unk06(TFLOAT a_fDeltaTime);
 
     TUnk7F202744 *m_apLines[20]; // 0x18
@@ -173,7 +173,7 @@ public:
     virtual void Unk07();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Shows the current picture.
-    void Unk7F00E5F4();
+    void ShowPicture();
 
     TUINT m_uiPicture;       // 0x18: counts down from the last picture
     TINT m_iText;            // 0x1C
@@ -189,7 +189,7 @@ public:
     virtual ~TUnk7F00E174();
     virtual void Unk06(TFLOAT a_fDeltaTime);
     // Makes the caption.
-    void Unk7F00E374(TUnk7F2103A4 a_oText);
+    void CreateCaption(TUnk7F2103A4 a_oText);
 
     TUnk7F2034D0 *m_pCaption; // 0x28
 };
@@ -205,11 +205,11 @@ public:
     virtual ~TUnk7F00DD40();
     virtual void Unk01();
     // Shows the stored value.
-    void Unk7F00DFCC();
+    void ShowValue();
     virtual void Unk02();
     virtual void Unk06(TFLOAT a_fDeltaTime);
     // Stores the toggle's value.
-    void Unk7F00E10C();
+    void StoreValue();
     virtual void Unk08();
     virtual void Unk07();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -249,9 +249,9 @@ public:
     virtual void Unk01();
     virtual ~TUnk7F009F24();
     // Shows the options' values.
-    void Unk7F00A1EC();
+    void ShowValues();
     // Sets the options from the toggles.
-    void Unk7F00A308();
+    void StoreValues();
     virtual void Unk02();
     virtual void Unk06(TFLOAT a_fDeltaTime);
     virtual void Unk08();
@@ -286,7 +286,7 @@ public:
     virtual void Unk12() = 0;
 
     // Shows the empty slots as empty.
-    void Unk7F00EF78();
+    void MarkEmptySlots();
 
     TUnk7F240314 *m_pMemory;  // 0x18
     TINT m_iSlot;             // 0x1C
@@ -347,20 +347,20 @@ public:
 
     // Up (0x10) and down (0x11) turn the page at its ends; TTRUE: the menu
     // handles the command.
-    TBOOL Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    TBOOL HandleCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Builds the page's entries.
-    void Unk7F00CB30();
+    void BuildPage();
     // Down: TTRUE if the next level is on this page.
-    TBOOL Unk7F00CCF0();
+    TBOOL IsNextLevelOnPage();
     // Shows the page from a_iFirst, with the first (a_bAtTop) or last entry
     // selected.
-    void Unk7F00CDE4(TINT a_iFirst, TBOOL a_bAtTop);
+    void ShowPage(TINT a_iFirst, TBOOL a_bAtTop);
     // Up: TTRUE if the previous level is on this page.
-    TBOOL Unk7F00CE64();
+    TBOOL IsPreviousLevelOnPage();
     // Makes the two arrows.
-    void Unk7F00CF20();
+    void CreateArrows();
     // Deletes the arrows.
-    void Unk7F00D33C();
+    void DeleteArrows();
 
     Entry m_aEntries[4];             // 0x18: the entries' callback data (screen, level)
     TINT m_iSelected;                // 0x38
@@ -385,13 +385,13 @@ public:
     virtual void Unk02();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Makes slot 0 of m_pMemory the game's save data.
-    void Unk7F00D78C();
+    void UseSlotZero();
     // 9: asks (text 0x3CC) into m_iAnswer; 10: deletes m_pMemory and
     // starts a new game. Other steps are only stored.
     virtual void Unk10(TINT a_iStep);
     virtual void Unk06(TFLOAT a_fDeltaTime);
     // Deletes m_pMemory.
-    void Unk7F00DC4C();
+    void DeleteMemory();
     virtual void Unk07();
     virtual void Unk08();
 

@@ -116,10 +116,10 @@ AVibrationManager::AVibrationManager()
 
 AVibrationManager::~AVibrationManager()
 {
-    Unk7F02F654();
+    Reset();
 }
 
-void AVibrationManager::Unk7F02F408(TFLOAT a_fDeltaTime)
+void AVibrationManager::Update(TFLOAT a_fDeltaTime)
 {
     TINT ai00[4], ai18[4];
     for (TINT i = 0; i < 4; i++) {
@@ -145,7 +145,7 @@ void AVibrationManager::Unk7F02F408(TFLOAT a_fDeltaTime)
         }
         if (p->m_f04 == p->m_f08 && p->m_i00 != 5) {
             TINT iIndex = p->m_i00;
-            if (Unk7F02F7FC(ai18[iIndex], p->m_i0C) == TTRUE) {
+            if (CheckHigherPriority(ai18[iIndex], p->m_i0C) == TTRUE) {
                 ai00[iIndex] = i;
                 ai18[iIndex] = p->m_i0C;
             }
@@ -160,7 +160,7 @@ void AVibrationManager::Unk7F02F408(TFLOAT a_fDeltaTime)
             if (pPlayer != TNULL && iIndex != -1) {
                 if (pPlayer->IsPlayerControlled() == TTRUE && pManager->m_aiControllers[i] != 0) {
                     TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
-                    TVibrator *pMap = pInput->Unk7F027D18(pDevice);
+                    TVibrator *pMap = pInput->GetVibrator(pDevice);
                     if (pMap != TNULL && m_iUnk408 == 0) {
                         TUnk7F02F74CEntry *p = &pEntries[iIndex];
                         reinterpret_cast<TVibrator *>(pMap)->RunScript(
@@ -177,7 +177,7 @@ void AVibrationManager::Unk7F02F408(TFLOAT a_fDeltaTime)
     }
 }
 
-void AVibrationManager::Unk7F02F654()
+void AVibrationManager::Reset()
 {
     TUnk7F02F74CEntry *p = m_aEntries.GetArray();
     for (TINT i = 0; i < 32; i++) {
@@ -193,50 +193,50 @@ void AVibrationManager::Unk7F02F654()
     }
 }
 
-void AVibrationManager::Unk7F02F6A8(TINT a_iIndex)
+void AVibrationManager::Stop(TINT a_iIndex)
 {
     TUnk7F02F74CEntry *pEntries = m_aEntries.GetArray();
     TUnk7F02F74CEntry *pEntry = &pEntries[a_iIndex];
     pEntry->Reset();
 }
 
-TINT AVibrationManager::Unk7F02F6F4(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TINT AVibrationManager::PlayByStrength(TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
-    return Unk7F02F74C(a_i0, Unk7F02F90C(a_i1, a_i2), a_i3, a_i4);
+    return Play(a_i0, ChooseEffect(a_i1, a_i2), a_i3, a_i4);
 }
 
-TINT AVibrationManager::Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
+TINT AVibrationManager::Play(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3)
 {
     TUnk7F02F74CEntry entry;
     entry.Reset();
     entry.m_i00 = a_i0;
     entry.m_i0C = a_i2;
     entry.m_i14 = a_iSound;
-    Unk7F02FA48(a_iSound, &entry.m_pSounds, &entry.m_iNumSounds);
-    TFLOAT f = Unk7F02F9EC(entry.m_i14);
+    GetEffect(a_iSound, &entry.m_pSounds, &entry.m_iNumSounds);
+    TFLOAT f = GetEffectLength(entry.m_i14);
     entry.m_i10 = a_i3;
     entry.m_f04 = f;
     entry.m_f08 = f;
-    return Unk7F02F81C(entry);
+    return AddRequest(entry);
 }
 
-TBOOL AVibrationManager::Unk7F02F7FC(TINT a_i0, TINT a_i1)
+TBOOL AVibrationManager::CheckHigherPriority(TINT a_i0, TINT a_i1)
 {
     if (a_i1 == 999)
         return TTRUE;
     return a_i1 > a_i0;
 }
 
-TINT AVibrationManager::Unk7F02F81C(const TUnk7F02F74CEntry &a_rEntry)
+TINT AVibrationManager::AddRequest(const TUnk7F02F74CEntry &a_rEntry)
 {
-    TINT i = Unk7F02F8A8();
+    TINT i = FindFreeRequest();
     if (i == -1)
         return -1;
     m_aEntries[i] = a_rEntry;
     return i;
 }
 
-TINT AVibrationManager::Unk7F02F8A8()
+TINT AVibrationManager::FindFreeRequest()
 {
     TINT iLast = m_i404;
     TINT i = iLast + 1;
@@ -257,7 +257,7 @@ TINT AVibrationManager::Unk7F02F8A8()
     return i;
 }
 
-TINT AVibrationManager::Unk7F02F90C(TINT a_i0, TINT a_i1)
+TINT AVibrationManager::ChooseEffect(TINT a_i0, TINT a_i1)
 {
     switch (a_i0) {
     case 0:
@@ -285,18 +285,18 @@ TINT AVibrationManager::Unk7F02F90C(TINT a_i0, TINT a_i1)
     return -1;
 }
 
-TFLOAT AVibrationManager::Unk7F02F9EC(TINT a_iIndex)
+TFLOAT AVibrationManager::GetEffectLength(TINT a_iIndex)
 {
     const TUnk800B7048Float *pSounds = TNULL;
     TINT iCount = 0;
-    if (Unk7F02FA48(a_iIndex, &pSounds, &iCount) == 1) {
+    if (GetEffect(a_iIndex, &pSounds, &iCount) == 1) {
         const TUnk800B7048Float *pEnd = pSounds + iCount;
         return pEnd[-1].m_fValue;
     }
     return -1.0f;
 }
 
-TBOOL AVibrationManager::Unk7F02FA48(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
+TBOOL AVibrationManager::GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
 {
     TUnk7F02FA7C *pSingleton = TUnk7F02FA7C::ms_pSingleton;
     if (pSingleton != TNULL)
@@ -352,7 +352,7 @@ void TUnk7F02FA7C::Unk7F02FC78(TINT a_iValue)
 
 void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
 {
-    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_iValue);
+    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController != TNULL)
             m_pEntries[i].Enable(a_iValue);

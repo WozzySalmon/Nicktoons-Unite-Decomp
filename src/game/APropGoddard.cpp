@@ -66,7 +66,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 0:
         if (m_fTimer18C > 0.0f)
             break;
-        if (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 1, 0, 25.0f) != TNULL)
+        if (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) != TNULL)
             SetGoddardState(1);
         else
             m_fTimer18C = 0.2f;
@@ -74,7 +74,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 2:
         if (m_fTimer18C > 0.0f)
             break;
-        if (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 1, 0, 25.0f) == TNULL) {
+        if (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) == TNULL) {
             SetGoddardState(6);
             break;
         }

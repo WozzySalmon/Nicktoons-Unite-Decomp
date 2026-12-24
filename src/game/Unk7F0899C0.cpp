@@ -37,7 +37,7 @@ void *TUnk7F0899C0::Unk4()
 TINT TUnk7F0899C0::Unk5()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    if (pManager->Unk7F19620C(TUnk80195C40::Unk7F196500(1), 1))
+    if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(1), 1))
         return GetOwner() == Unk7F0892F0() ? 2 : 1;
     return 0;
 }

@@ -126,7 +126,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     AddChildTail(m_pUnk50);
 
     TINT iPlayer = a_pOwner->m_iUnk314;
-    const TWCHAR *wszName = Unk7F20A504(iPlayer);
+    const TWCHAR *wszName = GetCharacterName(iPlayer);
     m_pFont = TUnk801956C0::ms_pSingleton;
     m_pName = new TUnk7F20E4B0();
     m_pName->SetUpText((TINT)m_pFont, wszName, m_pFont->GetWidth(wszName, 1.0f));
@@ -136,7 +136,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pName->m_fUnk80 = pBlock->m_fUnk22C;
     TBOOL bCreated = TUnk80195D14::IsSingletonCreated();
     if (bCreated == TTRUE && iPlayer != 4)
-        m_pName->Unk11(TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer));
+        m_pName->Unk11(TUnk80195D14::ms_pSingleton->GetColour(iPlayer));
     AddChildTail(m_pName);
     T2GUITransform &rTrans = m_pName->m_oTransform;
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
@@ -268,11 +268,11 @@ void TUnk7F204E20::UpdateName()
         TBOOL bCreated = TUnk80195D14::IsSingletonCreated();
         if (bCreated == TTRUE) {
             TINT iPlayer = m_pOwner->m_iUnk314;
-            const TWCHAR *wszName = Unk7F20A504(iPlayer);
+            const TWCHAR *wszName = GetCharacterName(iPlayer);
             m_pName->GetText()->SetText(wszName);
             m_pName->GetText()->SetLayoutWidth(m_pFont->GetWidth(wszName, 1.0f));
             if (iPlayer != 4)
-                m_pName->GetText()->m_iUnk3C = TUnk80195D14::ms_pSingleton->Unk7F1C7440(iPlayer);
+                m_pName->GetText()->m_iUnk3C = TUnk80195D14::ms_pSingleton->GetColour(iPlayer);
             m_pName->GetText()->SetAlpha(1.0f);
             m_pName->Unk14(TTRUE, 0, TTRUE);
         }

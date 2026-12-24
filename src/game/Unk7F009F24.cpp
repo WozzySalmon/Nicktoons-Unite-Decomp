@@ -20,7 +20,7 @@ TUnk7F009F24::TUnk7F009F24(AFrontEndMainMenuState *a_pState)
     m_iUnk08 = 2;
 }
 
-void Unk7F00A4D0(void *a_pData);
+void CheatScreenLeaveCallback(void *a_pData);
 
 void TUnk7F009F24::Unk01()
 {
@@ -46,10 +46,10 @@ void TUnk7F009F24::Unk01()
         oEntry.m_wszTitle = T2Locale::ms_pSingleton->GetString(aiTexts[i]);
         m_apToggles[i] = m_pMenu->AddToggleEntry(oEntry, TNULL, &m_aEntries[i]);
     }
-    Unk7F00A1EC();
+    ShowValues();
 
     m_pSelf = this;
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), Unk7F00A4D0, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), CheatScreenLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     TUnk7F00B270::Unk01();
@@ -59,7 +59,7 @@ TUnk7F009F24::~TUnk7F009F24()
 {
 }
 
-void TUnk7F009F24::Unk7F00A1EC()
+void TUnk7F009F24::ShowValues()
 {
     if (TUnk80195D0C::ms_bUnk80195D10) {
         m_apToggles[0]->SetValue(0, 0);
@@ -91,11 +91,11 @@ void TUnk7F009F24::Unk7F00A1EC()
     }
 }
 
-void TUnk7F009F24::Unk7F00A308()
+void TUnk7F009F24::StoreValues()
 {
-    TUnk80195D0C::Unk7F1C5578(m_apToggles[0]->m_iValue == 0);
+    TUnk80195D0C::SetInfiniteLives(m_apToggles[0]->m_iValue == 0);
     lbl_80195A0C = m_apToggles[1]->m_iValue == 0;
-    TUnk80195C40::ms_pSingleton->Unk7F1968F0(m_apToggles[2]->m_iValue == 0);
+    TUnk80195C40::ms_pSingleton->SetUnlockAllCheat(m_apToggles[2]->m_iValue == 0);
     lbl_80195A14 = m_apToggles[3]->m_iValue == 0;
 }
 
@@ -105,7 +105,7 @@ void TUnk7F009F24::Unk02()
 
 void TUnk7F009F24::Unk06(TFLOAT a_fDeltaTime)
 {
-    Unk7F00A308();
+    StoreValues();
 
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -116,7 +116,7 @@ void TUnk7F009F24::Unk06(TFLOAT a_fDeltaTime)
         m_apToggles[1]->SetValue(m_aiOldValues[1], 0);
         m_apToggles[2]->SetValue(m_aiOldValues[2], 0);
         m_apToggles[3]->SetValue(m_aiOldValues[3], 0);
-        Unk7F00A308();
+        StoreValues();
         SwitchTo(new TUnk7F00A9AC(m_pState));
         break;
     case 1:
@@ -139,7 +139,7 @@ TBOOL TUnk7F009F24::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 }
 
 // The leave entry's callback: a_pData is the screen's m_pSelf.
-void Unk7F00A4D0(void *a_pData)
+void CheatScreenLeaveCallback(void *a_pData)
 {
     (*static_cast<TUnk7F009F24 **>(a_pData))->m_iUnk08 = 1;
 }

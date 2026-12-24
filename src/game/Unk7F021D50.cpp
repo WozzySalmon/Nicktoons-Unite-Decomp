@@ -37,14 +37,14 @@ TUnk7F021D50::TUnk7F021D50()
 
 TUnk7F021D50::~TUnk7F021D50()
 {
-    Unk7F0227B8();
+    ClearSets();
 }
 
 // The model and model type folders.
 const TCHAR *g_szUnk80195688 __asm__("lbl_80195688") = "data\\models\\";
 const TCHAR *g_szUnk8019568C __asm__("lbl_8019568C") = "data\\modeltypes\\";
 
-TBOOL TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
+TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
 {
     TTRB oTrb;
     if (oTrb.Load(a_pFile, 0) != TTRB::ERROR_OK)
@@ -81,7 +81,7 @@ TBOOL TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
             if (oReader.Load(strPath, oIncluded, TFALSE)) {
                 it = oIncluded.m_llProperties.Begin();
                 while ((pSet = oIncluded.Unk7F285CBC(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
-                    Unk7F022520(pSet);
+                    CreateSet(pSet);
                     bFound = TTRUE;
                 }
                 it = oIncluded.m_llProperties.Begin();
@@ -89,23 +89,23 @@ TBOOL TUnk7F021D50::Unk7F021E68(TFile *a_pFile, const TCHAR *a_szName)
         }
         it = pType->m_llProperties.Begin();
         while ((pSet = pType->Unk7F285CBC(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
-            Unk7F022520(pSet);
+            CreateSet(pSet);
             bFound = TTRUE;
         }
         if (!bFound)
-            Unk7F022520(TNULL);
+            CreateSet(TNULL);
     } else {
         TString8 strPath;
         strPath.Format("%s%s", g_szUnk80195688, m_strName.GetString8().m_pBuffer);
         TPString8 strPooled;
         strPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), strPath, 0);
         m_pUnk20 = pModels->Unk7F05F088(TString8(strPooled.GetString8().m_pBuffer, 0));
-        Unk7F022520(TNULL);
+        CreateSet(TNULL);
     }
     return TTRUE;
 }
 
-// The original's .rodata has this format and a 0.0f after Unk7F021E68's,
+// The original's .rodata has this format and a 0.0f after Load's,
 // from functions the linker stripped.
 static TSTRIPPED const TCHAR *Unk7F021D50_StrippedFormat()
 {
@@ -117,7 +117,7 @@ static TSTRIPPED TFLOAT Unk7F021D50_StrippedZero()
     return 0.0f;
 }
 
-TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
+TBOOL TUnk7F021D50::CreateSet(PProperties *a_pProperties)
 {
     TSkeleton *pSkeleton = m_pUnk20->m_pModel->GetModel()->m_pSkeleton;
     TRef<ANamedAnimationSet> oSet;
@@ -125,9 +125,9 @@ TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
     if (a_pProperties != TNULL) {
         TPString8 strName;
         a_pProperties->GetRequiredPropertyValue(strName, g_strName);
-        oSet = Unk7F022838(&strName);
+        oSet = FindSet(&strName);
     }
-    if (Unk7F0228EC(TNULL, oSet)) {
+    if (IsSameSet(TNULL, oSet)) {
         oSet = new ANamedAnimationSet(&lbl_80197624);
         m_oSets.PushBack(oSet);
     }
@@ -136,19 +136,19 @@ TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
     return TTRUE;
 }
 
-void TUnk7F021D50::Unk7F0227B8()
+void TUnk7F021D50::ClearSets()
 {
     for (TINT i = 0; i < m_oSets.Size(); i++) {
     }
     m_oSets.Clear();
 }
 
-TRef<ANamedAnimationSet> TUnk7F021D50::Unk7F022808()
+TRef<ANamedAnimationSet> TUnk7F021D50::GetFirstSet()
 {
     return TRef<ANamedAnimationSet>(m_oSets.m_aItems[0]);
 }
 
-TUnk7F021D50::SetRef TUnk7F021D50::Unk7F022838(const TPString8 *a_pName)
+TUnk7F021D50::SetRef TUnk7F021D50::FindSet(const TPString8 *a_pName)
 {
     // Never read: the original still stores its two zeros (index and
     // vector) on entry.
@@ -161,7 +161,7 @@ TUnk7F021D50::SetRef TUnk7F021D50::Unk7F022838(const TPString8 *a_pName)
     return SetRef();
 }
 
-TBOOL Unk7F0228EC(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef)
+TBOOL IsSameSet(ANamedAnimationSet *a_pSet, const TRef<ANamedAnimationSet> &a_rRef)
 {
     return a_rRef.Get() == a_pSet;
 }

@@ -166,8 +166,8 @@ void SaveLoadSKU::Unk28()
 void SaveLoadSKU::Unk29()
 {
     FillSaveComment();
-    m_pSaveData->Unk7F240448();
-    m_pSaveData->Unk7F2404AC();
+    m_pSaveData->InitHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = 6;
     m_pJob = new TUnk7F24187C();
 }
@@ -175,8 +175,8 @@ void SaveLoadSKU::Unk29()
 void SaveLoadSKU::Unk33()
 {
     FillSaveComment();
-    m_pSaveData->Unk7F240448();
-    m_pSaveData->Unk7F2404AC();
+    m_pSaveData->InitHeader();
+    m_pSaveData->UpdateChecksum();
     m_iMode = 6;
     m_pJob = new TUnk7F24187C();
 }

@@ -30,9 +30,9 @@ T2DList<TUnk7F02496C> lbl_80196B68;
 // is the one it points to.
 TUnk7F0247A4 *lbl_80195690 = TNULL;
 
-void Unk7F025878() __asm__("fn_7F025878");
+void CreateRefPool() __asm__("fn_7F025878");
 
-void Unk7F0258CC() __asm__("fn_7F0258CC");
+void DestroyRefPool() __asm__("fn_7F0258CC");
 
 TUnk7F02496C::TUnk7F02496C()
 {
@@ -53,7 +53,7 @@ TSTRIPPED TFLOAT TUnk7F02496C_UnkStripped()
     return -1.0f;
 }
 
-void TUnk7F02496C::Unk7F02464C(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_pSkeleton, TFLOAT a_fWeight)
+void TUnk7F02496C::Create(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_pSkeleton, TFLOAT a_fWeight)
 {
     m_pNamedAnimation = a_pAnimation;
     m_fWeight = a_fWeight;
@@ -65,26 +65,26 @@ void TUnk7F02496C::Unk7F02464C(TUnk7F022F6C *a_pAnimation, TSkeletonInstance *a_
     m_pSkeleton = a_pSkeleton;
 }
 
-TFLOAT TUnk7F02496C::Unk7F024674()
+TFLOAT TUnk7F02496C::GetDuration()
 {
     return m_pNamedAnimation->m_fUnk28;
 }
 
-void TUnk7F02496C::Unk7F024680(TFLOAT a_fTime)
+void TUnk7F02496C::SetTime(TFLOAT a_fTime)
 {
     TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
     if (pAnimation)
         pAnimation->SetTime(a_fTime);
 }
 
-void TUnk7F02496C::Unk7F0246C8(TFLOAT a_fSpeed)
+void TUnk7F02496C::SetSpeed(TFLOAT a_fSpeed)
 {
     TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
     if (pAnimation)
         pAnimation->m_fSpeed = a_fSpeed;
 }
 
-TFLOAT TUnk7F02496C::Unk7F02470C()
+TFLOAT TUnk7F02496C::GetTime()
 {
     TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
     if (pAnimation)
@@ -92,7 +92,7 @@ TFLOAT TUnk7F02496C::Unk7F02470C()
     return 0.0f;
 }
 
-void TUnk7F02496C::Unk7F024750(TFLOAT a_fWeight)
+void TUnk7F02496C::SetWeight(TFLOAT a_fWeight)
 {
     m_fWeight = a_fWeight;
     TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
@@ -148,14 +148,14 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
         a_fWeight = pAnimation->m_fUnk20;
 
     if (pAnimation->m_iUnkC == 0) {
-        TBOOL bPlaying = Unk7F024BC8() != TNULL;
+        TBOOL bPlaying = GetMainAnimation() != TNULL;
         if (bPlaying) {
             for (RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; ++it) {
                 TUnk7F02496C *pPlaying = it;
                 if (pPlaying->m_iEnded == 0) {
                     pPlaying->m_pNextAnimation = pAnimation;
                     pPlaying->m_fWeight = a_fWeight;
-                    Unk7F024C40(pPlaying);
+                    StopRef(pPlaying);
                 }
             }
             return TNULL;
@@ -183,7 +183,7 @@ TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped1(TINT a_i)
     return a_i ? 1.0f : 0.0f;
 }
 
-TUnk7F02496C *TUnk7F0247A4::Unk7F024B3C(RefList &a_rList, const TPString8 &a_rName)
+TUnk7F02496C *TUnk7F0247A4::FindRef(RefList &a_rList, const TPString8 &a_rName)
 {
     for (RefList::Iterator it = a_rList.Begin(), itEnd = a_rList.End(); it != itEnd; ++it) {
         if (it->m_pNamedAnimation->m_oName == a_rName)
@@ -192,12 +192,12 @@ TUnk7F02496C *TUnk7F0247A4::Unk7F024B3C(RefList &a_rList, const TPString8 &a_rNa
     return TNULL;
 }
 
-TUnk7F02496C *TUnk7F0247A4::Unk7F024BC8()
+TUnk7F02496C *TUnk7F0247A4::GetMainAnimation()
 {
     return m_llAnimRefs.IsEmpty() ? TNULL : m_llAnimRefs.Front();
 }
 
-TFLOAT TUnk7F0247A4::Unk7F024C08(TUnk7F02496C *a_pRef)
+TFLOAT TUnk7F0247A4::GetRefTime(TUnk7F02496C *a_pRef)
 {
     TAnimation *pAnimation = GetAnimation(a_pRef);
     if (pAnimation)
@@ -210,7 +210,7 @@ TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped2(TINT a_i)
     return a_i ? 1.0f : 0.0f;
 }
 
-TBOOL TUnk7F0247A4::Unk7F024C40(TUnk7F02496C *a_pRef)
+TBOOL TUnk7F0247A4::StopRef(TUnk7F02496C *a_pRef)
 {
     TAnimation *pAnimation = GetAnimation(a_pRef);
     if (pAnimation) {
@@ -220,7 +220,7 @@ TBOOL TUnk7F0247A4::Unk7F024C40(TUnk7F02496C *a_pRef)
     return TFALSE;
 }
 
-TBOOL TUnk7F0247A4::Unk7F024C7C(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed)
+TBOOL TUnk7F0247A4::SetRefSpeed(TUnk7F02496C *a_pRef, TFLOAT a_fSpeed)
 {
     TAnimation *pAnimation = GetAnimation(a_pRef);
     if (pAnimation) {
@@ -240,9 +240,9 @@ void TUnk7F0247A4::UpdateAnimations(RefList &a_rList, TFLOAT a_fDeltaTime, TUnk7
         if (pAnimation == TNULL || pAnimation->m_eState == TAnimation::STATE_BLENDING_OUT ||
             IsAnimFinishing(pRef, a_fDeltaTime) ||
             (pRef->m_pNamedAnimation->m_fUnk18 == 0.0f &&
-             pRef->Unk7F02470C() + a_fDeltaTime >= pRef->Unk7F024674())) {
+             pRef->GetTime() + a_fDeltaTime >= pRef->GetDuration())) {
             pRef->m_iEnded = TTRUE;
-            Unk7F02504C(a_fDeltaTime, pRef, a_rEvents);
+            SendEndEvent(a_fDeltaTime, pRef, a_rEvents);
             TUnk7F022F6C *pNext = pRef->m_pNextAnimation;
             if (pNext) {
                 TFLOAT fWeight = pRef->m_fWeight;
@@ -266,7 +266,7 @@ void TUnk7F0247A4::UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TA
     TUnk7F022F6C *pNamed = a_pRef->m_pNamedAnimation;
 
     if (a_pRef->m_iStarted == 0) {
-        a_rEvents.Push().Unk7F022E28(0, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
+        a_rEvents.Push().Set(0, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
         a_pRef->m_iStarted = TTRUE;
     }
 
@@ -282,7 +282,7 @@ void TUnk7F0247A4::UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TA
         for (; iCurrent < iNumBreakpoints; iCurrent++) {
             AAnimationBreakpoint *pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
             TFLOAT fFromBreakpoint = pNamed->m_fUnk28 - pBreakpoint->m_fTime + fTime;
-            a_rEvents.Push().Unk7F022EC8((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName,
+            a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName,
                                          TMath::Max(0.0f, fFromBreakpoint));
         }
         iCurrent = 0;
@@ -296,7 +296,7 @@ void TUnk7F0247A4::UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TA
         if (fFromBreakpoint >= 0.0f) {
             do {
                 iCurrent++;
-                a_rEvents.Push().Unk7F022EC8((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName, fFromBreakpoint);
+                a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName, fFromBreakpoint);
                 if (iCurrent >= iNumBreakpoints)
                     break;
                 pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
@@ -312,11 +312,11 @@ void TUnk7F0247A4::UpdateAnimation(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TA
     }
 }
 
-void TUnk7F0247A4::Unk7F02504C(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents)
+void TUnk7F0247A4::SendEndEvent(TFLOAT a_fDeltaTime, TUnk7F02496C *a_pRef, TUnk7F022DFCList &a_rEvents)
 {
     m_fTime = 0.0f;
     TUnk7F022F6C *pNamed = a_pRef->m_pNamedAnimation;
-    a_rEvents.Push().Unk7F022E28(1, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
+    a_rEvents.Push().Set(1, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
 }
 
 void TUnk7F0247A4::SetSkeletonInstance(TSkeletonInstance *a_pInstance)
@@ -343,7 +343,7 @@ TBOOL TUnk7F0247A4::IsAnimFinishing(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime)
 TBOOL TUnk7F0247A4::IsAnimLoopEnding(TUnk7F02496C *a_pRef, TFLOAT a_fDeltaTime)
 {
     TFLOAT fDuration = GetAnimDuration(a_pRef);
-    TFLOAT fTime = Unk7F024C08(a_pRef);
+    TFLOAT fTime = GetRefTime(a_pRef);
     return fn_7F3117CC(fTime / fDuration, 1.0f) * fDuration + a_fDeltaTime >= fDuration;
 }
 
@@ -361,7 +361,7 @@ TAnimation *TUnk7F0247A4::PlayAnimImpl(TUnk7F022F6C *a_pAnimation, TFLOAT a_fWei
     pAnimation->m_fSpeed = a_pAnimation->m_fUnk24;
     if (a_pAnimation->m_fUnk1C < lbl_801984F0)
         pAnimation->SetWeight(1.0f);
-    a_pRef->Unk7F02464C(a_pAnimation, m_pSkeletonInstance, a_fWeight);
+    a_pRef->Create(a_pAnimation, m_pSkeletonInstance, a_fWeight);
     return pAnimation;
 }
 
@@ -392,15 +392,15 @@ void TUnk7F0247A4::KillAllAnimations(TUnk7F022DFCList &a_rEvents)
 
     for (it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; ++it) {
         it->m_pSkeleton->UpdateState();
-        it->Unk7F02470C();
-        it->Unk7F024674();
-        a_rEvents.Push().Unk7F022E28(1, 0, it->m_pNamedAnimation->m_oName, 0.0f);
+        it->GetTime();
+        it->GetDuration();
+        a_rEvents.Push().Set(1, 0, it->m_pNamedAnimation->m_oName, 0.0f);
     }
     for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; ++it) {
         it->m_pSkeleton->UpdateState();
-        it->Unk7F02470C();
-        it->Unk7F024674();
-        a_rEvents.Push().Unk7F022E28(1, 1, it->m_pNamedAnimation->m_oName, 0.0f);
+        it->GetTime();
+        it->GetDuration();
+        a_rEvents.Push().Set(1, 1, it->m_pNamedAnimation->m_oName, 0.0f);
     }
 
     while (!m_llAnimRefs.IsEmpty())
@@ -448,7 +448,7 @@ TSTRIPPED TFLOAT TUnk7F0247A4_UnkStripped5(TINT a_i)
     return a_i ? 1.0f : 0.0f;
 }
 
-TUnk7F02496C *TUnk7F0247A4::Unk7F0256D4(const TPString8 &a_rName)
+TUnk7F02496C *TUnk7F0247A4::FindQueued(const TPString8 &a_rName)
 {
     RefList *apLists[2] = { &m_llAnimRefs, &m_llOverlayAnimRefs };
     for (TINT i = 0; i <= 1; i++) {
@@ -474,13 +474,13 @@ void TUnk7F0247A4::Unk7F0257F0()
 }
 
 // Fills the pool with 0x200 refs.
-void Unk7F025878()
+void CreateRefPool()
 {
     for (TINT i = 0; i < 0x200; i++)
         lbl_80196B68.PushBack(new TUnk7F02496C);
 }
 
-void Unk7F0258CC()
+void DestroyRefPool()
 {
     lbl_80196B68.DeleteAll();
 }

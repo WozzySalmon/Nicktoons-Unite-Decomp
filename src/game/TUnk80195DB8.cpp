@@ -27,10 +27,10 @@ extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 
 TUnk80195DB8::TUnk80195DB8()
 {
-    Unk7F1FFACC();
+    StopAll();
 }
 
-TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
+TUnk7F1FE5D0 *TUnk80195DB8::StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
                                const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
                                const TString8 &a_rUnk5, TINT a_iUnk6,
                                const TVector4 &a_rUnk7, TINT a_iUnk8,
@@ -56,7 +56,7 @@ TUnk7F1FE5D0 *TUnk80195DB8::Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8
     return pFree;
 }
 
-void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)
+void TUnk80195DB8::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 8; i++) {
         if (m_aRat[i].IsDone() == 0)
@@ -64,7 +64,7 @@ void TUnk80195DB8::Unk7F1FFA1C(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk80195DB8::Unk7F1FFA7C()
+void TUnk80195DB8::UpdateBillboards()
 {
     for (TINT i = 0; i < 8; i++) {
         if (m_aRat[i].IsDone() == 0)
@@ -72,7 +72,7 @@ void TUnk80195DB8::Unk7F1FFA7C()
     }
 }
 
-void TUnk80195DB8::Unk7F1FFACC()
+void TUnk80195DB8::StopAll()
 {
     for (TINT i = 0; i < 8; i++) {
         if (m_aRat[i].IsDone() == 0)

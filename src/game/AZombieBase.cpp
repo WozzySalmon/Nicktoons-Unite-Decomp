@@ -48,8 +48,8 @@ static TPString8Static s_strUnk8012C588 __asm__("lbl_8012C588") = "zombie_male";
 // The zombies' tuning file (game/Unk7F006B28.cpp's helpers load it).
 extern TTRB *lbl_80195B84 __asm__("lbl_80195B84");
 extern const TCHAR *lbl_80195B8C __asm__("lbl_80195B8C");
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
@@ -92,12 +92,12 @@ AZombieBase::~AZombieBase()
 
 void AZombieBase::InitialiseClass()
 {
-    Unk7F006B28(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton, lbl_80195B8C);
+    LoadTRB(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton, lbl_80195B8C);
 }
 
 void AZombieBase::DeinitialiseClass()
 {
-    Unk7F006BC0(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton);
+    UnloadTRB(&lbl_80195B84, (void **)&TUnk80195B88::ms_pSingleton);
 }
 
 void *AZombieBase::CreateBehaviour()

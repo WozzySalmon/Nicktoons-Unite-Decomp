@@ -1151,7 +1151,7 @@ void APropInteractable::PostCreate()
     m_pAnimation304 = CreateNamedAnimation(lbl_80196E78, 1.0f, 0);
     if (m_strUnk338.GetString8().Length() > 0)
         m_pAnimation33C = CreateNamedAnimation(m_strUnk338, 1.0f, 0);
-    TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+    TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     m_qUnk320.MatToQuat(GetTransform());
     m_qUnk310.MatToQuat(GetTransform());
 }
@@ -1357,7 +1357,7 @@ void APropInteractable::Unk7F166D54()
         case 8:
             {
                 TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
-                pEffects->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
+                pEffects->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                     TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
                     TVector4(0.992157f, 0.55686f, 0.298039f, 1.0f), 1, 0.75f);
             }

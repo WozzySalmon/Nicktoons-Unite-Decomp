@@ -146,14 +146,14 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
 
     if (a_bUnk == 1) {
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
-        m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1);
+        m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
         if (m_fUnk48 >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fUnk48);
             m_fUnk48 = 0.0f;
         }
     }
     else {
-        ((APlayerEntity *)m_pEntity)->AddEnergy(-TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 0));
+        ((APlayerEntity *)m_pEntity)->AddEnergy(-TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 0));
     }
     TryDashAtTarget();
 }
@@ -194,7 +194,7 @@ void AWeaponQuarterBackGear::TryDashAtTarget()
         vDirection.NormaliseXZ();
         TVector4 vForward = ((APlayerEntity *)m_pEntity)->GetFacing();
         if (vForward.GetAngleBetweenVector(vDirection) <= fLimit) {
-            TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xB), 0xB);
+            TINT iType = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xB), 0xB);
             if (m_bUnk14 == 1) {
                 switch (iType) {
                 case 1:

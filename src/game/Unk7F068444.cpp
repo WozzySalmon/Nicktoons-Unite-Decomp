@@ -108,7 +108,7 @@ TBOOL ACollisionObject::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a
     } else {
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((TUnk7F063540Hits *)a_pHits)->Unk7F00FCAC()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+            ((TUnk7F063540Hits *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
     }
     return bResult;
 }

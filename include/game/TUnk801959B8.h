@@ -27,14 +27,14 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F01AA38(TINT a_iValue);
-    void Unk7F01AEE8();
-    void Unk7F01A8DC(TINT a_iValue);
-    void Unk7F01AB14(TINT a_iValue);
-    void Unk7F01AB70(TFLOAT a_fDeltaTime);
-    void Unk7F01AD98(const TWCHAR *a_wszText);
-    void Unk7F01B090();
-    void Unk7F01B0E8(TFLOAT &a_rfX, TFLOAT &a_rfY);
+    void ShowComplete(TINT a_iValue);
+    void UpdateCounter();
+    void ShowCounter(TINT a_iValue);
+    void StartFadeOut(TINT a_iValue);
+    void UpdateFadeOut(TFLOAT a_fDeltaTime);
+    void SetCounterText(const TWCHAR *a_wszText);
+    void UpdateSize();
+    void GetSize(TFLOAT &a_rfX, TFLOAT &a_rfY);
 
     TINT m_iUnk18;                     // 0x18
     T2GUIRectangle *m_pUnk1C;           // 0x1C: the frame, parent of the others
@@ -59,7 +59,7 @@ public:
 
         TINT m_iUnk00;            // 0x0 (0x30)
         T2GUIFont *m_pFont;       // 0x4 (0x34)
-        T2GUITextureSection *m_pUnk08;   // 0x8 (0x38): set by Unk7F01AEE8
+        T2GUITextureSection *m_pUnk08;   // 0x8 (0x38): set by UpdateCounter
         TUINT8 m_aUnk0C[0x8];     // 0xC (0x3C)
         TINT m_iX;                // 0x14 (0x44): the count's position in the frame
         TINT m_iY;                // 0x18 (0x48)

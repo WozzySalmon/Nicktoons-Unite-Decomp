@@ -35,9 +35,9 @@ TUnk801956B4::~TUnk801956B4()
     m_oUnk78.Clear();
 }
 
-void TUnk801956B4::Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue)
+void TUnk801956B4::AddLost(TUnkCommand a_oCommand, TINT a_iValue)
 {
-    if (Unk7F02E908(a_oCommand) == TFALSE) {
+    if (IsLost(a_oCommand) == TFALSE) {
         TUnk7F02E34CEntry oEntry;
         oEntry.SetCommand(a_oCommand);
         oEntry.m_i10 = a_iValue;
@@ -45,7 +45,7 @@ void TUnk801956B4::Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue)
     }
 }
 
-TBOOL TUnk801956B4::Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut)
+TBOOL TUnk801956B4::TakeLost(TUnkCommand a_oCommand, TINT *a_pOut)
 {
     TBOOL bFound = TFALSE;
     TBOOL bAgain;
@@ -64,16 +64,16 @@ TBOOL TUnk801956B4::Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut)
     return bFound;
 }
 
-void TUnk801956B4::Unk7F02E6FC(const TUnkCommand *a_pCommand)
+void TUnk801956B4::AddJoined(const TUnkCommand *a_pCommand)
 {
-    if (Unk7F02E7E8(*a_pCommand) == TFALSE) {
+    if (HasJoined(*a_pCommand) == TFALSE) {
         TUnk7F02E34CEntry oEntry;
         oEntry.SetCommand(*a_pCommand);
         m_oUnk78.PushBack(oEntry);
     }
 }
 
-TBOOL TUnk801956B4::Unk7F02E7E8(TUnkCommand a_oCommand)
+TBOOL TUnk801956B4::HasJoined(TUnkCommand a_oCommand)
 {
     for (TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin(); it != m_oUnk78.End(); ++it) {
         if ((it.Value().GetCommand() == a_oCommand) == TTRUE)
@@ -82,7 +82,7 @@ TBOOL TUnk801956B4::Unk7F02E7E8(TUnkCommand a_oCommand)
     return TFALSE;
 }
 
-TBOOL TUnk801956B4::Unk7F02E908(TUnkCommand a_oCommand)
+TBOOL TUnk801956B4::IsLost(TUnkCommand a_oCommand)
 {
     for (TUnk7F02F0BCArray::Iterator it = m_oUnk04.Begin(); it != m_oUnk04.End(); ++it) {
         if ((it.Value().GetCommand() == a_oCommand) == TTRUE)
@@ -91,7 +91,7 @@ TBOOL TUnk801956B4::Unk7F02E908(TUnkCommand a_oCommand)
     return TFALSE;
 }
 
-TBOOL TUnk801956B4::Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2)
+TBOOL TUnk801956B4::SetJoinedValues(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2)
 {
     for (TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin(); it != m_oUnk78.End(); ++it) {
         if ((it.Value().GetCommand() == *a_pCommand) == TTRUE) {
@@ -108,27 +108,27 @@ void TUnk801956B4::Update(TFLOAT a_fDeltaTime)
 {
 }
 
-void TUnk801956B4::Unk7F02EB94(TINT a_iUnk)
+void TUnk801956B4::JoinAllDevices(TINT a_iUnk)
 {
     if (m_iUnkEC == 0 || a_iUnk != 0) {
-        Unk7F02F098();
+        ClearJoined();
         TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
         TUnk801956A0::DeviceList *pList = &pInput->m_oActiveDevices;
-        TUnk801956A0::DeviceList::Iterator it = pList->Unk7F013368();
-        while (it != pList->Unk7F013378()) {
+        TUnk801956A0::DeviceList::Iterator it = pList->Begin();
+        while (it != pList->End()) {
             TInputDevice *pDevice = it->m_pDevice;
-            TUnkCommand oCommand = pInput->Unk7F027BF4(pDevice);
+            TUnkCommand oCommand = pInput->GetCommandFor(pDevice);
             {
                 TUnkCommand oCommandCopy = oCommand;
-                Unk7F02E6FC(&oCommandCopy);
+                AddJoined(&oCommandCopy);
             }
             if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
                 TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
-                TINT iPlayer = pManager->Unk7F1C69C4(pDevice);
+                TINT iPlayer = pManager->GetPlayerIndex(pDevice);
                 APlayerEntity *pPlayer = pManager->GetPlayer(iPlayer);
                 if (pPlayer != TNULL) {
                     TUnkCommand oCommandCopy = oCommand;
-                    Unk7F02EA28(&oCommandCopy, iPlayer, pPlayer->m_iUnk314,
+                    SetJoinedValues(&oCommandCopy, iPlayer, pPlayer->m_iUnk314,
                                  pManager->FindUnk2DC(iPlayer));
                 }
             }
@@ -137,18 +137,18 @@ void TUnk801956B4::Unk7F02EB94(TINT a_iUnk)
     }
 }
 
-void TUnk801956B4::Unk7F02ED38()
+void TUnk801956B4::AssignPlayers()
 {
     TUnk7F02F0BCArray::Iterator it = m_oUnk78.Begin();
     TUnk7F02F0BCArray::Iterator end = m_oUnk78.End();
     TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
     TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
     for (TUnk7F02F0BCArray::Iterator it2 = m_oUnk78.Begin(); it2 != m_oUnk78.End(); ++it2) {
-        if (pInput->Unk7F02783C(it2.Value().GetCommand().m_pUnk0C) == 0) {
+        if (pInput->IsActive(it2.Value().GetCommand().m_pUnk0C) == 0) {
             if (it2.Value().IsSet() == TTRUE) {
                 TUnkCommand oCommand = it2.Value().GetCommand();
                 oCommand.m_iCommand = 0;
-                Unk7F02E498(oCommand, it2.Value().m_i10);
+                AddLost(oCommand, it2.Value().m_i10);
             }
         }
     }
@@ -159,7 +159,7 @@ void TUnk801956B4::Unk7F02ED38()
                 TUnkCommand oCommand2 = it.Value().GetCommand();
                 if (oCommand2.m_pUnk0C->IsA(&TInputDeviceController::ms_oClass)) {
                     TUnkCommand oCommand3 = it.Value().GetCommand();
-                    pManager->Unk7F1C5D64(oCommand3.m_pUnk0C, it.Value().m_i10, it.Value().m_i14,
+                    pManager->JoinPlayer(oCommand3.m_pUnk0C, it.Value().m_i10, it.Value().m_i14,
                                           it.Value().m_i18);
                 }
             }
@@ -167,15 +167,15 @@ void TUnk801956B4::Unk7F02ED38()
         it.Value().Reset();
         ++it;
     }
-    Unk7F02EB94(0);
+    JoinAllDevices(0);
 }
 
-void TUnk801956B4::Unk7F02F074()
+void TUnk801956B4::ClearLost()
 {
     m_oUnk04.Clear();
 }
 
-void TUnk801956B4::Unk7F02F098()
+void TUnk801956B4::ClearJoined()
 {
     m_oUnk78.Clear();
 }

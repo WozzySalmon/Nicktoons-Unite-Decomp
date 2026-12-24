@@ -278,7 +278,7 @@ class ACollisionModelSet {
 public:
     ACollisionModelSet() __asm__("fn_7F067434");
     virtual ~ACollisionModelSet();
-    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
+    TINT Size() __asm__("fn_7F00FCC8");
     ACollisionModel **Unk7F067888(TINT a_iIndex);
     void Unk7F067A7C();
     void Unk7F067AB8(ACollisionModel **a_ppItem);
@@ -788,7 +788,7 @@ TBOOL ACollisionModel::Unk7F0650D0(ACollisionModelInstance *a_pList, TVector4 *a
         }
         if (iBest != -1) {
             if (a_pHits) {
-                for (TINT j = 0; j < a_pHits->Unk7F00FCA4(); j++) {
+                for (TINT j = 0; j < a_pHits->Size(); j++) {
                     if (a_pHits->m_aHits[j].m_fUnkC > fBest) {
                         a_pHits->Unk7F0675DC(a_pHits->GetIterator(j));
                     }
@@ -805,7 +805,7 @@ TBOOL ACollisionModel::Unk7F0650D0(ACollisionModelInstance *a_pList, TVector4 *a
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 if (pGroup->uiUnk3 & a_iMask) {
-                    TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
+                    TUnk7F0649Hit *pRecord = a_pHits->PushBack();
                     pRecord->m_iUnk0 = (TINT)a_pList;
                     pRecord->m_iUnk4 = m_iUnk18;
                     pRecord->m_iUnk8 = pHit->m_iUnk0;
@@ -813,7 +813,7 @@ TBOOL ACollisionModel::Unk7F0650D0(ACollisionModelInstance *a_pList, TVector4 *a
                 }
             }
             if (bFound) {
-                TUnk7F0649Hit *pRecord = a_pHits->Unk7F00FCAC();
+                TUnk7F0649Hit *pRecord = a_pHits->PushBack();
                 pRecord->m_iUnk0 = (TINT)a_pList;
                 pRecord->m_iUnk4 = m_iUnk18;
                 pRecord->m_iUnk8 = iBest;
@@ -1426,7 +1426,7 @@ ACollisionModelSet::ACollisionModelSet()
 
 ACollisionModelSet::~ACollisionModelSet()
 {
-    TINT iCount = Unk7F00FCC8();
+    TINT iCount = Size();
     for (TINT i = 0; i < iCount; i++) {
         ACollisionModel *pItem = m_apUnk04[i];
         if (pItem)

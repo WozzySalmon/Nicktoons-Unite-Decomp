@@ -24,31 +24,31 @@ TINT TUnk8019570C::UnkStripped()
     return m_oUnk4.Size();
 }
 
-void TUnk8019570C::Unk7F0397A4(const TCHAR **a_ppNames, TINT a_iCount)
+void TUnk8019570C::LoadLevelBanks(const TCHAR **a_ppNames, TINT a_iCount)
 {
     for (TINT i = 0; i < a_iCount; i++) {
         ASoundBank *pBank = ASoundBank::Find(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppNames[i]));
         if (pBank) {
             if (pBank->LoadSounds() == 0)
                 ASoundManager::ms_pSingleton->UpdateSampleFrequencies(pBank);
-            Unk7F039960(pBank, 1);
+            AddLevelBank(pBank, 1);
         }
     }
 }
 
-void TUnk8019570C::Unk7F039884(const TCHAR **a_ppNames, TINT a_iCount)
+void TUnk8019570C::LoadCommonBanks(const TCHAR **a_ppNames, TINT a_iCount)
 {
     for (TINT i = 0; i < a_iCount; i++) {
         ASoundBank *pBank = ASoundBank::Find(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppNames[i]));
         if (pBank) {
             if (pBank->LoadSounds() == 0)
                 ASoundManager::ms_pSingleton->UpdateSampleFrequencies(pBank);
-            Unk7F0399F0(pBank);
+            AddCommonBank(pBank);
         }
     }
 }
 
-void TUnk8019570C::Unk7F039960(void *a_pBank, TINT a_iFlag)
+void TUnk8019570C::AddLevelBank(void *a_pBank, TINT a_iFlag)
 {
     TUnk8019570CEntry oEntry(a_pBank, a_iFlag);
     Vector::Iterator itEnd = m_oUnk4.End();
@@ -57,7 +57,7 @@ void TUnk8019570C::Unk7F039960(void *a_pBank, TINT a_iFlag)
         m_oUnk4.PushBack(oEntry);
 }
 
-void TUnk8019570C::Unk7F0399F0(void *a_pBank)
+void TUnk8019570C::AddCommonBank(void *a_pBank)
 {
     TUnk8019570CEntry oEntry(a_pBank, 0);
     Vector::Iterator itEnd = m_oUnk1C.End();
@@ -66,7 +66,7 @@ void TUnk8019570C::Unk7F0399F0(void *a_pBank)
         m_oUnk1C.PushBack(oEntry);
 }
 
-void TUnk8019570C::Unk7F039A84(TINT a_iClear)
+void TUnk8019570C::UnloadLevelBanks(TINT a_iClear)
 {
     for (TINT i = 0; i < m_oUnk4.Size(); i++) {
         if (m_oUnk4.At(i).m_pBank) {
@@ -78,7 +78,7 @@ void TUnk8019570C::Unk7F039A84(TINT a_iClear)
         m_oUnk4.Clear();
 }
 
-void TUnk8019570C::Unk7F039B20(TINT a_iClear)
+void TUnk8019570C::UnloadCommonBanks(TINT a_iClear)
 {
     for (TINT i = 0; i < m_oUnk1C.Size(); i++) {
         if (m_oUnk1C.At(i).m_pBank) {

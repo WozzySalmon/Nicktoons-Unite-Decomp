@@ -17,10 +17,10 @@ public:
     virtual void Render();
 
     // Makes the text element (font "Rekord_16") and puts it in the middle.
-    void Unk7F218D74(TFLOAT a_fScale);
-    void Unk7F218E2C(TINT a_iUnk1, TFLOAT a_fUnk, const TWCHAR *a_wszText);
-    void Unk7F218E44(TFLOAT a_fDeltaTime);
-    void Unk7F218E98();
+    void CreateText(TFLOAT a_fScale);
+    void ShowText(TINT a_iUnk1, TFLOAT a_fUnk, const TWCHAR *a_wszText);
+    void UpdateTime(TFLOAT a_fDeltaTime);
+    void ResetTime();
 
     TFLOAT m_fUnk4C;      // 0x4C: time shown
     TFLOAT m_fUnk50;      // 0x50: time to show (0: not showing)

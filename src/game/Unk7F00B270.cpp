@@ -49,7 +49,7 @@ TUnk7F00B270::~TUnk7F00B270()
     }
 }
 
-void TUnk7F00B270::Unk7F00B460(TINT a_iNumItems)
+void TUnk7F00B270::RebuildMenu(TINT a_iNumItems)
 {
     if (m_pMenu)
         delete m_pMenu;
@@ -103,16 +103,16 @@ void TUnk7F00B270::Unk01()
     }
 }
 
-void TUnk7F00B270::Unk7F00B7E4(TINT a_iOn)
+void TUnk7F00B270::SetMenuMusic(TINT a_iOn)
 {
     TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
     if (a_iOn == 1) {
-        if (!pMusic->Unk7F03A6AC(0x2A)) {
-            pMusic->Unk7F03A780();
-            pMusic->Unk7F03A21C(0x2A, 1.0f, -1.0f);
+        if (!pMusic->IsTrackPlaying(0x2A)) {
+            pMusic->Stop();
+            pMusic->Play(0x2A, 1.0f, -1.0f);
         }
     } else {
-        pMusic->Unk7F03A780();
+        pMusic->Stop();
     }
 }
 

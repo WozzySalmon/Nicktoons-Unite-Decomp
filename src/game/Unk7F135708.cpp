@@ -102,16 +102,16 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     void *pFound;
     {
         TPString8 oTerminal = TPString8::Create(TUnk80196050::GetTPString8Pool(), strTerminal);
-        pFound = pTable->Unk7F021938(&oTerminal);
+        pFound = pTable->FindType(&oTerminal);
     }
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->Unk7F021524(strTerminal.m_pBuffer, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromModel(strTerminal.m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }

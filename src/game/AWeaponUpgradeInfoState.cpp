@@ -71,7 +71,7 @@ void AWeaponUpgradeInfoState::OnInsertion()
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     TINT iId, iName;
-    if (pManager->Unk7F196290(TUnk80195C40::Unk7F196500(iIndex), iIndex) == 1) {
+    if (pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iIndex), iIndex) == 1) {
         iId = ms_aUpgradeText[m_iUnk2C4].m_iId2;
         iName = ms_aUpgradeText[m_iUnk2C4].m_iName2;
     } else {

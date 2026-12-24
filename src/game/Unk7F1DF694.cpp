@@ -74,7 +74,7 @@ void TUnk7F1DF694::Unk7F1DF6DC(AParticle *a_pParticle, TINT a_iCharacter)
         a_pParticle->m_uiColour = 0xFFFFFF00;
         return;
     }
-    a_pParticle->m_uiColour = TUnk80195D14::ms_pSingleton->Unk7F1C7440(a_iCharacter - 1);
+    a_pParticle->m_uiColour = TUnk80195D14::ms_pSingleton->GetColour(a_iCharacter - 1);
     a_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
 }
 

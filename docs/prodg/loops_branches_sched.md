@@ -861,7 +861,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   is scheduled after `mr r3,this`. Writing the same store in each arm
   (`if (f() == 0) p->m = 2; else p->m = 4;`, the stores share one `stb`
   after cross-jumping) lets that load move above `mr r3` as in the original
-  (TUnk7F240314 `Unk7F240648`).
+  (TUnk7F240314 `ApplyVolumes`).
 
 - **A float picked from one of two globals: `const` decides the shape.**
   When the original reads `bgt L1; lfs f12,A; b L2; L1: lfs f12,B; L2:`

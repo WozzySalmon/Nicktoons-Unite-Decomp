@@ -25,8 +25,8 @@
 #include "toshi/TTRB.h"
 #include "toshi/TStringManager.h"
 
-extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
-extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
+extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
+extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
 extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("fn_7F059AFC");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("fn_7F05D294");
 extern void GetEnemyClass(TINT a_iKey);
@@ -140,7 +140,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
 {
     m_oTree.Clear();
     TTRB trb;
-    trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
+    trb.SetMemoryFunctions(MallocPool2, FreePool2, TNULL);
     trb.Load(a_rName, 0);
     TUnk7F053798::ms_pSingleton->ClearLights();
     TUnk7F069A64List *pTable = (TUnk7F069A64List *)trb.GetSymbolAddress("Main");
@@ -308,7 +308,7 @@ ANTWorldEntity *ANTEntityManager::FindByName(const TString8 &a_rName)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
-        if (it->Unk7F23A12C()->CompareNoCase(a_rName, -1) == 0) {
+        if (it->GetActorName()->CompareNoCase(a_rName, -1) == 0) {
             pResult = it;
             break;
         }

@@ -38,7 +38,7 @@ void TUnk7F1CD46C::Unk01()
 {
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TINT iSound = -1;
-    TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
+    TUnk80195710::ms_pSingleton->FadeOut(1.0f);
 
     const TWCHAR *wszName = (const TWCHAR *)L"";
     switch (m_iUnk1B4) {
@@ -71,20 +71,20 @@ void TUnk7F1CD46C::Unk01()
         m_pMenu->AddTextEntry(m_wszUnk134, TNULL, &m_pSelf, pFont, pColours->m_fUnkC8, pColours->m_fUnkB4);
         m_pMenu->SetEntryColour(1, uiColour, 1);
         if (iSound != -1)
-            TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     } else if (m_iUnk130 == 2) {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x160), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkB8);
         m_pMenu->SetEntryColour(0, uiColour, 1);
-        TUnk80195710::ms_pSingleton->Unk7F03A21C(0x25, 1.0f, -1.0f);
+        TUnk80195710::ms_pSingleton->Play(0x25, 1.0f, -1.0f);
     } else {
         RebuildMenu(3);
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15F), TNULL, &m_pSelf, pFont, -1.0f,
                              pColours->m_fUnkBC);
         m_pMenu->SetEntryColour(0, uiColour, 1);
         if (iSound != -1)
-            TUnk80195710::ms_pSingleton->Unk7F03A21C(iSound, 1.0f, -1.0f);
+            TUnk80195710::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     }
 
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))Unk7F1CDE2C, &m_pSelf,
@@ -143,17 +143,17 @@ void TUnk7F1CD46C::Unk08(TFLOAT a_fDeltaTime)
 
     switch (m_iUnk08) {
     case 0:
-        TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
-        TUnk80195D0C::ms_pSingleton->Unk7F1C551C();
+        TUnk80195710::ms_pSingleton->FadeOut(1.0f);
+        TUnk80195D0C::ms_pSingleton->Reset();
         m_pState->Unk7F1CAAB8();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
         break;
     case 1:
-        TUnk80195710::ms_pSingleton->Unk7F03A2AC(1.0f);
+        TUnk80195710::ms_pSingleton->FadeOut(1.0f);
         ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
-        TUnk80195D0C::ms_pSingleton->Unk7F1C551C();
+        TUnk80195D0C::ms_pSingleton->Reset();
         m_pState->Unk7F1CAAAC();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);

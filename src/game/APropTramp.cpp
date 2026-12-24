@@ -154,9 +154,9 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
         }
         if (m_pUnk194 != TNULL) {
             m_pAnimD0->PlayAnimation(lbl_80196E4C);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL)
-                pAnim->Unk7F0246C8(m_fUnk190);
+                pAnim->SetSpeed(m_fUnk190);
         }
         m_iUnk170 = 1;
     }

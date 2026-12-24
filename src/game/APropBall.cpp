@@ -33,7 +33,7 @@ APropBall::~APropBall()
 {
     TUnk7F021524 *pD0 = (TUnk7F021524 *)m_pAnimD0;
     if (pD0) {
-        lbl_80195678->Unk7F0218E8(pD0);
+        lbl_80195678->DestroyObject(pD0);
         m_pAnimD0 = TNULL;
     }
     if (m_oRef258) {
@@ -66,11 +66,11 @@ void APropBall::CreateCollision()
 void APropBall::CreateModel(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = lbl_80195678;
-    void *pFound = pTable->Unk7F021938(&a_rName);
+    void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
+        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
     else
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk254, 0);
+        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
     Unk7F086BE0(m_pAnimD0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }

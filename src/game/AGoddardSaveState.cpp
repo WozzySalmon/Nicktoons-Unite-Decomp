@@ -34,7 +34,7 @@ void AGoddardSaveState::StartSave()
 
     TINT iZero = 0;
     TUnk7F240314_C0 oUnk = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
-    g_oTheApp.m_pUnk68->Unk7F2405BC(m_pUnk5C);
+    g_oTheApp.m_pUnk68->CopyFrom(m_pUnk5C);
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oUnk;
     g_oTheApp.m_unk70 = iZero;
 }

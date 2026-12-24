@@ -96,7 +96,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
             it->m_iUnk6C = iOffset + (TINT)m_pMatrices;
         m_pRingEmitter->FaceCamera();
     }
-    AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pOwner->m_pUnk318, 0, 2, 2, 0);
+    AVibrationManager::ms_pSingleton->PlayByStrength(m_pOwner->m_pUnk318, 0, 2, 2, 0);
 }
 
 void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)

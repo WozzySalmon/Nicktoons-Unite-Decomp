@@ -102,7 +102,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                 oMatrix.Unk7F293218(-lbl_801984CC);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
-                TINT iUpgraded = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(3), 3);
+                TINT iUpgraded = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(3), 3);
                 // Left: the original tests this in a block of its own (mr r28;
                 // cmpwi), as if a test that GCC finds certain only in its combine
                 // pass stood between. `if ((iUpgraded & 511) < 0)` here gives
@@ -121,7 +121,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
         }
 
         m_fUnk24 += a_fDeltaTime;
-        TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1);
+        TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
         if (fDrain >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fDrain);
             m_fUnk24 = 0.0f;

@@ -18,7 +18,7 @@ TDEFINE_CLASS(ATriggerCounter, ANTWorldEntity, 0x10000, 16);
 
 // fn_7F1C53B8 maps the string property "CounterType" to a number, 0xB when
 // no name matches.
-TINT Unk7F1C53B8(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
+TINT GetItemByName(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
 
 ATriggerCounter::ATriggerCounter()
     : m_iCounter(0)
@@ -52,7 +52,7 @@ void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
     }
     const TCHAR *szCounterType = "";
     a_pProperties->Unk7F069ED8(szCounterType, "CounterType");
-    m_iCounterType = Unk7F1C53B8(szCounterType);
+    m_iCounterType = GetItemByName(szCounterType);
     if (m_iCounterType == 0xB)
         m_iCounterType = 0;
 }
@@ -82,9 +82,9 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         if (m_iUnk1B0 == 0) {
             m_iUnk1B0 = 1;
             TUnk80195D08::ms_pSingleton->m_iUnk14 = m_iCounterType;
-            TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
+            TUnk80195D08::ms_pSingleton->ClearTokens();
             if (m_bShowCounterHud) {
-                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(0);
+                TUnk80195958::ms_pSingleton->m_pUnk60->ShowComplete(0);
                 ShowCounterHud(1);
             }
             TINT i = 0;
@@ -111,13 +111,13 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         m_iCounter--;
         TUnk80195D14::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
         if (m_bShowCounterHud)
-            TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
+            TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
         if (m_iCounter == 0) {
             ATriggerUtil::TriggerAllTargets(this);
             if (!HasHud())
                 ShowCounterHud(0);
             else if (m_bShowCounterHud)
-                TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AA38(1);
+                TUnk80195958::ms_pSingleton->m_pUnk60->ShowComplete(1);
         }
     }
 }
@@ -144,10 +144,10 @@ void ATriggerCounter::ShowCounterHud(TBOOL a_bShow)
     m_bShowCounterHud = a_bShow;
     TUnk801959B8 *pHud = TUnk80195958::ms_pSingleton->m_pUnk60;
     if (a_bShow) {
-        pHud->Unk7F01AEE8();
-        pHud->Unk7F01A8DC(1);
+        pHud->UpdateCounter();
+        pHud->ShowCounter(1);
     } else {
-        pHud->Unk7F01AB14(1);
-        TUnk80195D08::ms_pSingleton->Unk7F1C50C4();
+        pHud->StartFadeOut(1);
+        TUnk80195D08::ms_pSingleton->ClearTokens();
     }
 }

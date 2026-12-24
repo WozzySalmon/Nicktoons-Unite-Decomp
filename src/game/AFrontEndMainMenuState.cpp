@@ -68,7 +68,7 @@ void AFrontEndMainMenuState::OnInsertion()
         m_pUnk58 = new TUnk7F00B874(this);
         m_pUnk58->Unk01();
     }
-    TUnk801956B4::ms_pSingleton->Unk7F02F098();
+    TUnk801956B4::ms_pSingleton->ClearJoined();
 }
 
 void AFrontEndMainMenuState::OnRemoval()
@@ -89,7 +89,7 @@ void AFrontEndMainMenuState::OnRemoval()
         m_pUnk58 = TNULL;
     }
 
-    TUnk80195710::ms_pSingleton->Unk7F03A2AC(0.0f);
+    TUnk80195710::ms_pSingleton->FadeOut(0.0f);
     for (;;) {
         TBOOL bLoop = (TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &TUnk80195710::ms_pSingleton->m_oUnk24.m_oRoot) ||
                       (TUnk80195710::ms_pSingleton->m_pUnk1C != TNULL);
@@ -126,7 +126,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk5C != TFALSE) {
-        TUnk801956B4::ms_pSingleton->Unk7F02F098();
+        TUnk801956B4::ms_pSingleton->ClearJoined();
         if (m_iUnk60 == 14 || m_iUnk60 == 4 || m_iUnk60 == 17) {
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
             pPre->SetLevel(m_iUnk60);

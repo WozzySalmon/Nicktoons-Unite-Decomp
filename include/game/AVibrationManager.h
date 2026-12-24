@@ -11,21 +11,21 @@ class AVibrationManager;
 
 class AVibrationManager : public TSingleton<AVibrationManager> {
 public:
-    TINT Unk7F02F6F4(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
+    TINT PlayByStrength(TINT a_iUnk, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4);
 
     AVibrationManager();
     virtual ~AVibrationManager();
 
-    void Unk7F02F408(TFLOAT a_fDeltaTime);
-    void Unk7F02F654();
-    void Unk7F02F6A8(TINT a_iIndex);
-    TINT Unk7F02F74C(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3);
-    TBOOL Unk7F02F7FC(TINT a_i0, TINT a_i1);
-    TINT Unk7F02F81C(const TUnk7F02F74CEntry &a_rEntry);
-    TINT Unk7F02F8A8();
-    TINT Unk7F02F90C(TINT a_i0, TINT a_i1);
-    TFLOAT Unk7F02F9EC(TINT a_iIndex);
-    TBOOL Unk7F02FA48(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
+    void Update(TFLOAT a_fDeltaTime);
+    void Reset();
+    void Stop(TINT a_iIndex);
+    TINT Play(TINT a_i0, TINT a_iSound, TINT a_i2, TINT a_i3);
+    TBOOL CheckHigherPriority(TINT a_i0, TINT a_i1);
+    TINT AddRequest(const TUnk7F02F74CEntry &a_rEntry);
+    TINT FindFreeRequest();
+    TINT ChooseEffect(TINT a_i0, TINT a_i1);
+    TFLOAT GetEffectLength(TINT a_iIndex);
+    TBOOL GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     // 0x000: the empty TSingleton base still takes 4 bytes
     T2Array<TUnk7F02F74CEntry, 32> m_aEntries; // 0x004

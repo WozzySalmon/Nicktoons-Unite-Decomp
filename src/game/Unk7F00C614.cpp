@@ -31,18 +31,18 @@ TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMe
 
 TUnk7F00C614::~TUnk7F00C614()
 {
-    Unk7F00D33C();
+    DeleteArrows();
 }
 
 void TUnk7F00C614::Unk01()
 {
-    Unk7F00CB30();
-    TUnk80195698::ms_pSingleton->Unk7F026EB8(1, 0);
+    BuildPage();
+    TUnk80195698::ms_pSingleton->SetEnabled(1, 0);
 }
 
 void TUnk7F00C614::Unk02()
 {
-    TUnk80195698::ms_pSingleton->Unk7F026EB8(0, 1);
+    TUnk80195698::ms_pSingleton->SetEnabled(0, 1);
 }
 
 void TUnk7F00C614::Unk08()
@@ -89,7 +89,7 @@ TBOOL TUnk7F00C614::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE))
         return TTRUE;
-    if (Unk7F00CAAC(a_iCommand, a_pEvent) == TTRUE)
+    if (HandleCommand(a_iCommand, a_pEvent) == TTRUE)
         return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
     return TFALSE;
 }
@@ -99,7 +99,7 @@ void TUnk7F00C614::Unk05(const TInputInterface::InputEvent *a_pEvent)
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE)) {
         if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN)
-            TUnk80195698::ms_pSingleton->Unk7F026F08(*a_pEvent);
+            TUnk80195698::ms_pSingleton->OnButton(*a_pEvent);
     }
 }
 
@@ -112,13 +112,13 @@ TBOOL TUnk7F00C614::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
     TINT iCommand = TUnk7F20EFA4::GetCommand(a_pEvent);
     TBOOL bPass = TFALSE;
     if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_REPEAT)
-        bPass = Unk7F00CAAC(iCommand, a_pEvent);
+        bPass = HandleCommand(iCommand, a_pEvent);
     if (bPass == TTRUE)
         return TUnk7F00B270::ProcessInput(a_pEvent);
     return TFALSE;
 }
 
-TBOOL TUnk7F00C614::Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL TUnk7F00C614::HandleCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TBOOL bResult = TTRUE;
 
@@ -127,10 +127,10 @@ TBOOL TUnk7F00C614::Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEve
         m_iSelected = m_pMenu->m_pUnkC->GetSelectedIndex();
         switch (a_iCommand) {
         case 0x10:
-            bResult = Unk7F00CE64();
+            bResult = IsPreviousLevelOnPage();
             break;
         case 0x11:
-            bResult = Unk7F00CCF0();
+            bResult = IsNextLevelOnPage();
             break;
         }
     }
@@ -138,9 +138,9 @@ TBOOL TUnk7F00C614::Unk7F00CAAC(TINT a_iCommand, const TInputInterface::InputEve
     return bResult;
 }
 
-void Unk7F00CCD4(void *a_pData);
+void LevelChosenCallback(void *a_pData);
 
-void TUnk7F00C614::Unk7F00CB30()
+void TUnk7F00C614::BuildPage()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
 
@@ -155,8 +155,8 @@ void TUnk7F00C614::Unk7F00CB30()
 
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
-        TUnk7F038B90 *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(Unk7F00F0B8(iLevel)),
-                                                   Unk7F00CCD4, pEntry, TUnk801956C0::ms_pUnk801956C4,
+        TUnk7F038B90 *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
+                                                   LevelChosenCallback, pEntry, TUnk801956C0::ms_pUnk801956C4,
                                                    TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);
@@ -171,19 +171,19 @@ void TUnk7F00C614::Unk7F00CB30()
     m_pMenu->m_pUnkC->Unk7F21B3A4(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->Unk7F21B3D0(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
-    Unk7F00CF20();
+    CreateArrows();
     TUnk7F00B270::Unk01();
 }
 
 // The entries' callback: a_pData is the entry's Entry (screen, level).
-void Unk7F00CCD4(void *a_pData)
+void LevelChosenCallback(void *a_pData)
 {
     TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     static_cast<TUnk7F00C614 *>(pEntry->m_pScreen)->m_iLevel = pEntry->m_iIndex;
     pEntry->m_pScreen->m_iUnk08 = 2;
 }
 
-TBOOL TUnk7F00C614::Unk7F00CCF0()
+TBOOL TUnk7F00C614::IsNextLevelOnPage()
 {
     TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst + 1;
@@ -197,13 +197,13 @@ TBOOL TUnk7F00C614::Unk7F00CCF0()
         bOnPage = TFALSE;
         ASoundManager::ms_pSingleton->PlayCue(1);
     } else {
-        Unk7F00CDE4(iLevel - m_iNumShown + 1, TFALSE);
+        ShowPage(iLevel - m_iNumShown + 1, TFALSE);
         bOnPage = TFALSE;
     }
     return bOnPage;
 }
 
-void TUnk7F00C614::Unk7F00CDE4(TINT a_iFirst, TBOOL a_bAtTop)
+void TUnk7F00C614::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
 {
     m_iFirst = a_iFirst;
     m_iUnk44 = 0;
@@ -213,13 +213,13 @@ void TUnk7F00C614::Unk7F00CDE4(TINT a_iFirst, TBOOL a_bAtTop)
         m_iSelected = 0;
     m_iNumShown = 0;
 
-    Unk7F00D33C();
+    DeleteArrows();
     ASoundManager::ms_pSingleton->PlayCue(7);
-    Unk7F00B460(4);
-    Unk7F00CB30();
+    RebuildMenu(4);
+    BuildPage();
 }
 
-TBOOL TUnk7F00C614::Unk7F00CE64()
+TBOOL TUnk7F00C614::IsPreviousLevelOnPage()
 {
     TUnk7F2402AC *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst - 1;
@@ -233,13 +233,13 @@ TBOOL TUnk7F00C614::Unk7F00CE64()
         bOnPage = TFALSE;
         ASoundManager::ms_pSingleton->PlayCue(1);
     } else {
-        Unk7F00CDE4(iLevel, TTRUE);
+        ShowPage(iLevel, TTRUE);
         bOnPage = TFALSE;
     }
     return bOnPage;
 }
 
-void TUnk7F00C614::Unk7F00CF20()
+void TUnk7F00C614::CreateArrows()
 {
     TFLOAT fWidth, fHeight;
     TVector2 oUV0, oUV1, oUV2, oUV3;
@@ -302,7 +302,7 @@ void TUnk7F00C614::Unk7F00CF20()
 }
 
 
-void TUnk7F00C614::Unk7F00D33C()
+void TUnk7F00C614::DeleteArrows()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_apArrows[i]) {
@@ -315,10 +315,10 @@ void TUnk7F00C614::Unk7F00D33C()
 
 // A cheat: opens every level and, when the level picker is showing, shows
 // its first page again.
-void Unk7F00D3BC()
+void OpenAllLevels()
 {
     g_oTheApp.m_pUnk6C->m_aUnk00[2] = 0xF;
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (pState->IsA(&AFrontEndMainMenuState::ms_oClass) == TTRUE)
-        static_cast<TUnk7F00C614 *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->Unk7F00CDE4(0, TTRUE);
+        static_cast<TUnk7F00C614 *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->ShowPage(0, TTRUE);
 }

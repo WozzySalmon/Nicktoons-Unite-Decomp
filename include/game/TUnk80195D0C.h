@@ -9,19 +9,19 @@ public:
     TUnk80195D0C(); // fn_7F1C5420
     virtual ~TUnk80195D0C();
 
-    void Unk7F1C549C(TINT a_iValue);
-    void Unk7F1C5508();
+    void AddLives(TINT a_iValue);
+    void LoadFromSave();
     // Takes a_iValue off the value (unless ms_bUnk80195D10).
-    void Unk7F1C54CC(TINT a_iValue);
-    void Unk7F1C551C();
-    TBOOL Unk7F1C5550();
-    TINT Unk7F1C555C();
+    void RemoveLives(TINT a_iValue);
+    void Reset();
+    TBOOL IsOut();
+    TINT GetLives();
     // Copies the value (not below 0) to the application's 0x6C object.
-    void Unk7F1C5580();
+    void StoreToSave();
     static TBOOL IsSingletonCreated() TSTRIPPED;
     static TUnk80195D0C *ms_pSingleton __asm__("lbl_80195D0C");
     // The first option of the main menu's options screen (TUnk7F009F24).
-    static void Unk7F1C5578(TBOOL a_bValue);
+    static void SetInfiniteLives(TBOOL a_bValue);
     static TBOOL ms_bUnk80195D10 __asm__("lbl_80195D10");
 
     TINT m_iUnk4; // 0x4: the value

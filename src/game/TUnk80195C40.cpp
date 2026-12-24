@@ -30,7 +30,7 @@ static const TINT s_aPhaseShiftValues[16][3] = {
 
 // ---------------------------------------------------------------- slot descriptors
 
-void TUnk7F1948BC::Unk7F1948BC(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20)
+void TUnk7F1948BC::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20)
 {
     m_iUnk0 = a_iUnk0;
     m_oUnk4 = a_szName;
@@ -45,25 +45,25 @@ TUnk7F194918::TUnk7F194918()
     : m_oGroups(0xA, 0)
     , m_oUnk260(&lbl_80197624)
 {
-    m_aGroup0[0].Unk7F1948BC(1, "VortexBlower", 8, 0, 1);
-    m_aGroup0[1].Unk7F1948BC(0, "ShrinkAScope", 9, 1, 0);
-    m_aGroup0[2].Unk7F1948BC(0, "NeutronFlare", 10, 3, 1);
-    m_aGroup0[3].Unk7F1948BC(0, "QuarterBackGear", 11, 2, 1);
+    m_aGroup0[0].SetUp(1, "VortexBlower", 8, 0, 1);
+    m_aGroup0[1].SetUp(0, "ShrinkAScope", 9, 1, 0);
+    m_aGroup0[2].SetUp(0, "NeutronFlare", 10, 3, 1);
+    m_aGroup0[3].SetUp(0, "QuarterBackGear", 11, 2, 1);
     m_apUnk240[0] = m_aGroup0.GetArray();
-    m_aGroup1[0].Unk7F1948BC(1, "PocketPoofer", 12, 0, 1);
-    m_aGroup1[1].Unk7F1948BC(0, "ToyZapper", 13, 1, 0);
-    m_aGroup1[2].Unk7F1948BC(0, "SuperSizer", 14, 2, 1);
-    m_aGroup1[3].Unk7F1948BC(0, "SlowTime", 15, 3, 1);
+    m_aGroup1[0].SetUp(1, "PocketPoofer", 12, 0, 1);
+    m_aGroup1[1].SetUp(0, "ToyZapper", 13, 1, 0);
+    m_aGroup1[2].SetUp(0, "SuperSizer", 14, 2, 1);
+    m_aGroup1[3].SetUp(0, "SlowTime", 15, 3, 1);
     m_apUnk240[1] = m_aGroup1.GetArray();
-    m_aGroup2[0].Unk7F1948BC(0, "BubbleBlower", 4, 1, 1);
-    m_aGroup2[1].Unk7F1948BC(0, "SoakSponge", 5, 2, 0);
-    m_aGroup2[2].Unk7F1948BC(0, "KrabbyPattyThrower", 6, 3, 1);
-    m_aGroup2[3].Unk7F1948BC(1, "FoamGlovesOfDoom", 7, 0, 1);
+    m_aGroup2[0].SetUp(0, "BubbleBlower", 4, 1, 1);
+    m_aGroup2[1].SetUp(0, "SoakSponge", 5, 2, 0);
+    m_aGroup2[2].SetUp(0, "KrabbyPattyThrower", 6, 3, 1);
+    m_aGroup2[3].SetUp(1, "FoamGlovesOfDoom", 7, 0, 1);
     m_apUnk240[2] = m_aGroup2.GetArray();
-    m_aGroup3[0].Unk7F1948BC(1, "GhostPunch", 0, 0, 1);
-    m_aGroup3[1].Unk7F1948BC(0, "OverShadow", 1, 3, 0);
-    m_aGroup3[2].Unk7F1948BC(0, "PhaseShift", 2, 1, 1);
-    m_aGroup3[3].Unk7F1948BC(0, "SplitKick", 3, 2, 1);
+    m_aGroup3[0].SetUp(1, "GhostPunch", 0, 0, 1);
+    m_aGroup3[1].SetUp(0, "OverShadow", 1, 3, 0);
+    m_aGroup3[2].SetUp(0, "PhaseShift", 2, 1, 1);
+    m_aGroup3[3].SetUp(0, "SplitKick", 3, 2, 1);
     m_apUnk240[3] = m_aGroup3.GetArray();
     m_aiUnk278[0] = 8;
     m_aiUnk278[1] = 0xC;
@@ -71,7 +71,7 @@ TUnk7F194918::TUnk7F194918()
     m_aiUnk278[3] = 0;
 }
 
-TUnk7F194918 &TUnk7F194918::Unk7F194C70(const TUnk7F194918 &a_rOther)
+TUnk7F194918 &TUnk7F194918::CopyFrom(const TUnk7F194918 &a_rOther)
 {
     for (TINT i = 0; i < 4; i++) {
         m_aGroup0[i] = a_rOther.m_aGroup0[i];
@@ -94,44 +94,44 @@ TUnk80195C40::TUnk80195C40()
 {
     m_iUnk514 = 0;
     m_iUnk518 = 0;
-    Unk7F1952B4();
-    Unk7F195E80();
-    Unk7F194F14();
-    Unk7F1966F4();
+    InitWeapons();
+    InitNames();
+    SaveState();
+    StoreToSave();
 }
 
 TUnk80195C40::~TUnk80195C40()
 {
-    m_oUnk4.m_oUnk260.Unk7F196AA8();
+    m_oUnk4.m_oUnk260.Clear();
 }
 
-void TUnk80195C40::Unk7F194F14()
+void TUnk80195C40::SaveState()
 {
-    m_oUnk28C.Unk7F194C70(m_oUnk4);
+    m_oUnk28C.CopyFrom(m_oUnk4);
 }
 
-void TUnk80195C40::Unk7F194F3C()
+void TUnk80195C40::RestoreState()
 {
-    m_oUnk4.Unk7F194C70(m_oUnk28C);
-    Unk7F1966F4();
+    m_oUnk4.CopyFrom(m_oUnk28C);
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F194F78(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
+void TUnk80195C40::SetUnlocked(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iGroup);
+    TUnk7F1948BC *p = GetWeapons(a_iGroup);
     p[GetSprayColour(a_iWeapon)].m_iUnk0 = a_iValue;
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-TINT TUnk80195C40::Unk7F194FCC(TINT a_iPlayer)
+TINT TUnk80195C40::GetCurrentSlot(TINT a_iPlayer)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
     return p[GetSprayColour(*pWeapon)].m_iUnk14;
 }
 
-TUnk7F1948BC *TUnk80195C40::Unk7F19501C(TINT a_iPlayer)
+TUnk7F1948BC *TUnk80195C40::GetWeapons(TINT a_iPlayer)
 {
     if (a_iPlayer == 0)
         return &m_oUnk4.m_aGroup0[0];
@@ -146,9 +146,9 @@ TUnk7F1948BC *TUnk80195C40::Unk7F19501C(TINT a_iPlayer)
     return TNULL;
 }
 
-TINT TUnk80195C40::Unk7F195064(TINT a_iPlayer, TINT a_iGroup)
+TINT TUnk80195C40::GetNextSlot(TINT a_iPlayer, TINT a_iGroup)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     TINT i;
     for (i = a_iGroup + 1; i <= 3; i++) {
         if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
@@ -163,10 +163,10 @@ TINT TUnk80195C40::Unk7F195064(TINT a_iPlayer, TINT a_iGroup)
     return i;
 }
 
-TINT TUnk80195C40::Unk7F195104(TINT a_iPlayer, TINT a_iGroup)
+TINT TUnk80195C40::GetPreviousSlot(TINT a_iPlayer, TINT a_iGroup)
 {
     TINT i = a_iGroup - 1;
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     for (; i >= 0; i--) {
         if (p[i].m_iUnk0 == 1 && p[i].m_iUnk20 == 1)
             break;
@@ -180,61 +180,61 @@ TINT TUnk80195C40::Unk7F195104(TINT a_iPlayer, TINT a_iGroup)
     return i;
 }
 
-void TUnk80195C40::Unk7F19519C(TINT a_iPlayer)
+void TUnk80195C40::SelectNext(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = Unk7F1962EC(a_iPlayer, Unk7F195064(a_iPlayer, GetSprayColour(*p)));
-    Unk7F1966F4();
+    *p = GetWeaponAt(a_iPlayer, GetNextSlot(a_iPlayer, GetSprayColour(*p)));
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F195204(TINT a_iPlayer)
+void TUnk80195C40::SelectPrevious(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = Unk7F1962EC(a_iPlayer, Unk7F195104(a_iPlayer, GetSprayColour(*p)));
-    Unk7F1966F4();
+    *p = GetWeaponAt(a_iPlayer, GetPreviousSlot(a_iPlayer, GetSprayColour(*p)));
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F19526C(TINT a_iPlayer)
+void TUnk80195C40::SelectFirst(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
-    *pWeapon = Unk7F196394(a_iPlayer, 0);
-    Unk7F1966F4();
+    *pWeapon = GetWeaponInSlot(a_iPlayer, 0);
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F1952B4()
+void TUnk80195C40::InitWeapons()
 {
     m_oUnk4.m_oGroups.Add(0, &m_oUnk4.m_aGroup0[0]);
     m_oUnk4.m_oGroups.Add(1, &m_oUnk4.m_aGroup1[0]);
     m_oUnk4.m_oGroups.Add(2, &m_oUnk4.m_aGroup2[0]);
     m_oUnk4.m_oGroups.Add(3, &m_oUnk4.m_aGroup3[0]);
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F195E80()
+void TUnk80195C40::InitNames()
 {
-    m_oUnk4.m_oUnk260.Unk7F196C18("GhostPunch", 0);
-    m_oUnk4.m_oUnk260.Unk7F196C18("OverShadow", 1);
-    m_oUnk4.m_oUnk260.Unk7F196C18("PhaseShift", 2);
-    m_oUnk4.m_oUnk260.Unk7F196C18("SplitKick", 3);
-    m_oUnk4.m_oUnk260.Unk7F196C18("BubbleBlower", 4);
-    m_oUnk4.m_oUnk260.Unk7F196C18("SoakSponge", 5);
-    m_oUnk4.m_oUnk260.Unk7F196C18("KrabbyPattyThrower", 6);
-    m_oUnk4.m_oUnk260.Unk7F196C18("FoamGlovesOfDoom", 7);
-    m_oUnk4.m_oUnk260.Unk7F196C18("VortexBlower", 8);
-    m_oUnk4.m_oUnk260.Unk7F196C18("ShrinkAScope", 9);
-    m_oUnk4.m_oUnk260.Unk7F196C18("NeutronFlare", 10);
-    m_oUnk4.m_oUnk260.Unk7F196C18("QuarterBackGear", 11);
-    m_oUnk4.m_oUnk260.Unk7F196C18("PocketPoofer", 12);
-    m_oUnk4.m_oUnk260.Unk7F196C18("ToyZapper", 13);
-    m_oUnk4.m_oUnk260.Unk7F196C18("SuperSizer", 14);
-    m_oUnk4.m_oUnk260.Unk7F196C18("SlowTime", 15);
-    Unk7F1966F4();
+    m_oUnk4.m_oUnk260.Insert("GhostPunch", 0);
+    m_oUnk4.m_oUnk260.Insert("OverShadow", 1);
+    m_oUnk4.m_oUnk260.Insert("PhaseShift", 2);
+    m_oUnk4.m_oUnk260.Insert("SplitKick", 3);
+    m_oUnk4.m_oUnk260.Insert("BubbleBlower", 4);
+    m_oUnk4.m_oUnk260.Insert("SoakSponge", 5);
+    m_oUnk4.m_oUnk260.Insert("KrabbyPattyThrower", 6);
+    m_oUnk4.m_oUnk260.Insert("FoamGlovesOfDoom", 7);
+    m_oUnk4.m_oUnk260.Insert("VortexBlower", 8);
+    m_oUnk4.m_oUnk260.Insert("ShrinkAScope", 9);
+    m_oUnk4.m_oUnk260.Insert("NeutronFlare", 10);
+    m_oUnk4.m_oUnk260.Insert("QuarterBackGear", 11);
+    m_oUnk4.m_oUnk260.Insert("PocketPoofer", 12);
+    m_oUnk4.m_oUnk260.Insert("ToyZapper", 13);
+    m_oUnk4.m_oUnk260.Insert("SuperSizer", 14);
+    m_oUnk4.m_oUnk260.Insert("SlowTime", 15);
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F196138()
+void TUnk80195C40::UnlockAll()
 {
     for (TINT i = 0; i < 4; i++) {
         m_oUnk4.m_aGroup0[i].m_iUnk0 = 1;
@@ -242,10 +242,10 @@ void TUnk80195C40::Unk7F196138()
         m_oUnk4.m_aGroup0[i + 8].m_iUnk0 = 1;
         m_oUnk4.m_aGroup0[i + 12].m_iUnk0 = 1;
     }
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-TINT TUnk80195C40::Unk7F196180(TINT a_iValue)
+TINT TUnk80195C40::SetAllLevels(TINT a_iValue)
 {
     for (TINT i = 0; i < 4; i++) {
         m_oUnk4.m_aGroup0[i].m_iUnk1C = a_iValue;
@@ -253,46 +253,46 @@ TINT TUnk80195C40::Unk7F196180(TINT a_iValue)
         m_oUnk4.m_aGroup0[i + 8].m_iUnk1C = a_iValue;
         m_oUnk4.m_aGroup0[i + 12].m_iUnk1C = a_iValue;
     }
-    Unk7F1966F4();
+    StoreToSave();
     return 1;
 }
 
-TINT TUnk80195C40::Unk7F1961C8(TINT a_iPlayer, TINT a_iWeapon)
+TINT TUnk80195C40::GetSlot(TINT a_iPlayer, TINT a_iWeapon)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     return p[GetSprayColour(a_iWeapon)].m_iUnk14;
 }
 
-TINT TUnk80195C40::Unk7F19620C(TINT a_iPlayer, TINT a_iWeapon)
+TINT TUnk80195C40::IsUnlocked(TINT a_iPlayer, TINT a_iWeapon)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     return p[GetSprayColour(a_iWeapon)].m_iUnk0;
 }
 
-TINT TUnk80195C40::Unk7F19624C(TINT a_iPlayer, TINT a_iWeapon)
+TINT TUnk80195C40::GetUses(TINT a_iPlayer, TINT a_iWeapon)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     return p[GetSprayColour(a_iWeapon)].m_iUnk18;
 }
 
-TINT TUnk80195C40::Unk7F196290(TINT a_iPlayer, TINT a_iWeapon)
+TINT TUnk80195C40::GetLevel(TINT a_iPlayer, TINT a_iWeapon)
 {
     if (a_iPlayer == 5 || a_iWeapon == 0x11)
         return 0;
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     return p[GetSprayColour(a_iWeapon)].m_iUnk1C;
 }
 
-TINT TUnk80195C40::Unk7F1962EC(TINT a_iPlayer, TINT a_iGroup)
+TINT TUnk80195C40::GetWeaponAt(TINT a_iPlayer, TINT a_iGroup)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     return p[a_iGroup].m_iUnk10;
 }
 
-TINT TUnk80195C40::Unk7F196324(TINT a_iWeapon)
+TINT TUnk80195C40::GetWeaponBySlot(TINT a_iWeapon)
 {
     for (TINT i = 0; i < 4; i++) {
-        TUnk7F1948BC *p = Unk7F19501C(i);
+        TUnk7F1948BC *p = GetWeapons(i);
         for (TINT j = 0; j < 4; j++) {
             if (a_iWeapon == p[j].m_iUnk14)
                 return p[j].m_iUnk10;
@@ -301,9 +301,9 @@ TINT TUnk80195C40::Unk7F196324(TINT a_iWeapon)
     return 0x11;
 }
 
-TINT TUnk80195C40::Unk7F196394(TINT a_iPlayer, TINT a_iWeapon)
+TINT TUnk80195C40::GetWeaponInSlot(TINT a_iPlayer, TINT a_iWeapon)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     for (TINT i = 0; i < 4; i++) {
         if (a_iWeapon == p[i].m_iUnk14)
             return p[i].m_iUnk10;
@@ -311,29 +311,29 @@ TINT TUnk80195C40::Unk7F196394(TINT a_iPlayer, TINT a_iWeapon)
     return 0x11;
 }
 
-void TUnk80195C40::Unk7F1963E8(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
+void TUnk80195C40::SetUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     p[GetSprayColour(a_iWeapon)].m_iUnk18 = a_iValue;
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-TINT TUnk80195C40::Unk7F19643C(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
+TINT TUnk80195C40::AddUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     p[GetSprayColour(a_iWeapon)].m_iUnk18 += a_iValue;
-    Unk7F1966F4();
+    StoreToSave();
     return p[GetSprayColour(a_iWeapon)].m_iUnk18;
 }
 
-void TUnk80195C40::Unk7F1964AC(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
+void TUnk80195C40::SetLevel(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
-    TUnk7F1948BC *p = Unk7F19501C(a_iPlayer);
+    TUnk7F1948BC *p = GetWeapons(a_iPlayer);
     p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-TINT TUnk80195C40::Unk7F196500(TINT a_iWeapon)
+TINT TUnk80195C40::GetWeaponOwner(TINT a_iWeapon)
 {
     switch (a_iWeapon) {
     case 0: return 3;
@@ -356,18 +356,18 @@ TINT TUnk80195C40::Unk7F196500(TINT a_iWeapon)
     }
 }
 
-TINT TUnk80195C40::Unk7F196594(TINT a_iGroup, TINT a_iIndex)
+TINT TUnk80195C40::GetPhaseShiftValue(TINT a_iGroup, TINT a_iIndex)
 {
     return s_aPhaseShiftValues[a_iGroup][a_iIndex];
 }
 
-TINT TUnk80195C40::Unk7F1965B0(TINT a_iWeapon, TINT a_iFlag)
+TINT TUnk80195C40::GetEnergyCost(TINT a_iWeapon, TINT a_iFlag)
 {
     if (a_iWeapon == 0x11)
         return 0;
-    TINT iValue = Unk7F196290(Unk7F196500(a_iWeapon), a_iWeapon);
-    TINT iResult = Unk7F1961C8(Unk7F196500(a_iWeapon), a_iWeapon);
-    TINT iGroup = Unk7F196500(a_iWeapon);
+    TINT iValue = GetLevel(GetWeaponOwner(a_iWeapon), a_iWeapon);
+    TINT iResult = GetSlot(GetWeaponOwner(a_iWeapon), a_iWeapon);
+    TINT iGroup = GetWeaponOwner(a_iWeapon);
     TINT *pTable = TUnk8019599C::ms_pSingleton->m_piUnk1C;
     TINT iIndex = 8;
     switch (iValue) {
@@ -390,7 +390,7 @@ TINT TUnk80195C40::Unk7F1965B0(TINT a_iWeapon, TINT a_iFlag)
     return pTable[iTableIndex];
 }
 
-void TUnk80195C40::Unk7F1966F4()
+void TUnk80195C40::StoreToSave()
 {
     if (m_iUnk514 != 0 || g_oTheApp.m_pUnk6C == TNULL)
         return;
@@ -398,20 +398,20 @@ void TUnk80195C40::Unk7F1966F4()
     TUINT8 *pState = g_oTheApp.m_pUnk6C->m_aUnk8;
     TUINT16 *pTimes = g_oTheApp.m_pUnk6C->m_aiUnk18;
     while (i <= 0xF) {
-        if (Unk7F19620C(Unk7F196500(i), i) != 0)
-            pState[i] = Unk7F196290(Unk7F196500(i), i);
+        if (IsUnlocked(GetWeaponOwner(i), i) != 0)
+            pState[i] = GetLevel(GetWeaponOwner(i), i);
         else
             pState[i] = 3;
-        *pTimes++ = Unk7F19624C(Unk7F196500(i), i);
+        *pTimes++ = GetUses(GetWeaponOwner(i), i);
         i++;
     }
 }
 
-void TUnk80195C40::Unk7F1967B8(const TUnk7F2402AC *a_pSave)
+void TUnk80195C40::LoadFromSave(const TUnk7F2402AC *a_pSave)
 {
     m_iUnk514 = 1;
     for (TINT i = 0; i <= 0xF; i++) {
-        TUnk7F1948BC *p = Unk7F19501C(Unk7F196500(i));
+        TUnk7F1948BC *p = GetWeapons(GetWeaponOwner(i));
         TUINT8 value;
         if (a_pSave->m_aUnk8[i] == 3) {
             p[GetSprayColour(i)].m_iUnk0 = 0;
@@ -420,23 +420,23 @@ void TUnk80195C40::Unk7F1967B8(const TUnk7F2402AC *a_pSave)
             p[GetSprayColour(i)].m_iUnk0 = 1;
             value = a_pSave->m_aUnk8[i];
         }
-        Unk7F19688C(i, value);
-        Unk7F1963E8(Unk7F196500(i), i, a_pSave->m_aiUnk18[i]);
+        UpgradeWeapon(i, value);
+        SetUses(GetWeaponOwner(i), i, a_pSave->m_aiUnk18[i]);
     }
     m_iUnk514 = 0;
 }
 
-void TUnk80195C40::Unk7F19688C(TINT a_iWeapon, TINT a_iValue)
+void TUnk80195C40::UpgradeWeapon(TINT a_iWeapon, TINT a_iValue)
 {
-    TUnk7F1948BC *p = Unk7F19501C(Unk7F196500(a_iWeapon));
+    TUnk7F1948BC *p = GetWeapons(GetWeaponOwner(a_iWeapon));
     p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
-    Unk7F1966F4();
+    StoreToSave();
 }
 
-void TUnk80195C40::Unk7F1968F0(TINT a_iValue)
+void TUnk80195C40::SetUnlockAllCheat(TINT a_iValue)
 {
     if (a_iValue != 0)
-        Unk7F196138();
+        UnlockAll();
     m_iUnk518 = a_iValue;
 }
 
@@ -460,17 +460,17 @@ TUnk7F1969A8::~TUnk7F1969A8()
 {
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Unk7F1969C8()
+TUnk7F196928::Iterator TUnk7F196928::Begin()
 {
     return Iterator((T2GenericRedBlackTreeNode *)GetFirstNode());
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Unk7F196A00()
+TUnk7F196928::Iterator TUnk7F196928::End()
 {
     return Iterator(&m_oRoot);
 }
 
-void TUnk7F196928::Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd)
+void TUnk7F196928::Erase(Iterator a_oIt, Iterator a_oEnd)
 {
     Iterator oIt = a_oIt;
     while (oIt != a_oEnd) {
@@ -480,12 +480,12 @@ void TUnk7F196928::Unk7F196A0C(Iterator a_oIt, Iterator a_oEnd)
     }
 }
 
-void TUnk7F196928::Unk7F196AA8()
+void TUnk7F196928::Clear()
 {
-    Unk7F196A0C(Unk7F1969C8(), Unk7F196A00());
+    Erase(Begin(), End());
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Unk7F196AFC(const TUnk7F196C18 &a_rValue)
+TUnk7F196928::Iterator TUnk7F196928::InsertValue(const TUnk7F196C18 &a_rValue)
 {
     TUnk7F196928 *a_pTree = this;
     const TUnk7F196C18 *pValue = &a_rValue;
@@ -513,9 +513,9 @@ TUnk7F196928::Iterator TUnk7F196928::Unk7F196AFC(const TUnk7F196C18 &a_rValue)
     return Iterator((T2GenericRedBlackTreeNode *)pNode);
 }
 
-TUnk7F196928::Iterator TUnk7F196928::Unk7F196C18(TCHAR *const &a_rpzName, const TINT &a_riIndex)
+TUnk7F196928::Iterator TUnk7F196928::Insert(TCHAR *const &a_rpzName, const TINT &a_riIndex)
 {
-    return Unk7F196AFC(TUnk7F196C18(a_rpzName, a_riIndex));
+    return InsertValue(TUnk7F196C18(a_rpzName, a_riIndex));
 }
 
 TUnk7F194918::~TUnk7F194918()

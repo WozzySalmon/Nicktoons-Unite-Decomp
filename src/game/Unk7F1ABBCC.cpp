@@ -17,9 +17,9 @@
 
 // The memory functions the terrain's files are loaded with (their unit is
 // still the original's code).
-void *Unk7F0067A8(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                   void *a_pUserData) __asm__("fn_7F0067A8");
-void Unk7F0067D0(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
+void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
                  void *a_pUserData) __asm__("fn_7F0067D0");
 
 // The renderer's function (TRenderGCInterface's) that the singleton is used with.
@@ -209,15 +209,15 @@ void TUnk80195C50::Unk7F1AC0D4(void *a_pUnk)
             oTtl += pNames->At(j)->m_pBuffer;
             oTtl += ".ttl";
             pNode->m_pTRB = new TTRB;
-            pNode->m_pTRB->SetMemoryFunctions(Unk7F0067A8, Unk7F0067D0, TNULL);
+            pNode->m_pTRB->SetMemoryFunctions(MallocDefault, FreeDefault, TNULL);
             pNode->m_oJob.InitJob(oTtl.m_pBuffer, pNode->m_pTRB);
-            TUnk80195F10::ms_pSingleton->Unk7F23F19C(&pNode->m_oJob);
+            TUnk80195F10::ms_pSingleton->AddPendingJob(&pNode->m_oJob);
             pNode->m_oMatLibName = oTtl;
             TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
             oTrb += pNames->At(j)->m_pBuffer;
             oTrb += ".trb";
             pNode->m_pEntry = TUnk7F05EF50::ms_pSingleton->Unk7F05FAA0(oTrb, TString8(pNames->At(j)->m_pBuffer, TNULL),
-                                                                        Unk7F0067A8, Unk7F0067D0);
+                                                                        MallocDefault, FreeDefault);
             pNode->m_oName = pNames->At(j)->m_pBuffer;
             m_oLoading.PushBack(pNode);
         }

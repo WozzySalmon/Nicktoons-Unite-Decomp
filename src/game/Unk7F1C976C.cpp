@@ -77,7 +77,7 @@ void TUnk7F1C976C::Unk01()
     pEntry->m_uiFlags &= ~1;
     TINT iController = 0;
     if (TUnk80195D0C::IsSingletonCreated() == TTRUE)
-        iController = TUnk80195D0C::ms_pSingleton->Unk7F1C555C();
+        iController = TUnk80195D0C::ms_pSingleton->GetLives();
     TFLOAT fPicW, fPicH;
     m_pUnk124->Unk7F21960C(fPicW, fPicH);
     m_pUnk130 = new TUnk7F20E668(iController, fPicW, fPicH);
@@ -143,8 +143,8 @@ void TUnk7F1C976C::Unk09()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
-        pPlayers->Unk7F1C7568();
-        pPlayers->Unk7F1C7650();
+        pPlayers->ReleaseAllButtons();
+        pPlayers->TickPlayers();
     }
     g_oTheApp.SetUnk78(1);
 }

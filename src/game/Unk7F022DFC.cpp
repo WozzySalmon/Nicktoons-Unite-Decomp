@@ -9,7 +9,7 @@ TUnk7F022DFC::TUnk7F022DFC()
 {
 }
 
-void TUnk7F022DFC::Unk7F022E28(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
+void TUnk7F022DFC::Set(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
 {
     m_iKind = a_iKind;
     m_iUnk4 = a_iUnk4;
@@ -18,7 +18,7 @@ void TUnk7F022DFC::Unk7F022E28(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rN
     m_fTime = a_fTime;
 }
 
-void TUnk7F022DFC::Unk7F022EC8(TINT a_iUnkC, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
+void TUnk7F022DFC::SetBreakpoint(TINT a_iUnkC, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime)
 {
     m_iKind = 2;
     m_iUnk4 = a_iUnk4;

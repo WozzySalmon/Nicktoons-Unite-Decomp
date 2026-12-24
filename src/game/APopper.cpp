@@ -213,24 +213,24 @@ void APopper::UpdateTurnAnimation()
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
     AAnimatableObject *pAnim = m_pAnimD0;
-    TUnk7F02496C *pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    TUnk7F02496C *pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
-        pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+        pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
     if (vCross.y <= 0.0f) {
         if (m_fUnk400 < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
-                pNode->Unk7F024680(m_fUnk400 / lbl_801984CC + 0.5f);
+                pNode->SetTime(m_fUnk400 / lbl_801984CC + 0.5f);
         } else {
             if (pNode != TNULL)
-                pNode->Unk7F024680(1.0f);
+                pNode->SetTime(1.0f);
         }
     } else {
         if (m_fUnk400 < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
-                pNode->Unk7F024680(0.5f - m_fUnk400 / lbl_801984CC);
+                pNode->SetTime(0.5f - m_fUnk400 / lbl_801984CC);
         } else {
             if (pNode != TNULL)
-                pNode->Unk7F024680(0.0f);
+                pNode->SetTime(0.0f);
         }
     }
 }
@@ -444,9 +444,9 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
         TUnk7F02496C *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
-                pNode->Unk7F024750(0.0f);
+                pNode->SetWeight(0.0f);
         } else if (pNode != TNULL) {
-            pNode->Unk7F024750(1.0f);
+            pNode->SetWeight(1.0f);
         }
     }
 }
@@ -463,7 +463,7 @@ void APopper::OnDeath()
     m_iUnk3A0 = 0;
     SetVisible(0);
     TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
-    pEffects->Unk7F1FF90C(
+    pEffects->StartExplosion(
         GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);

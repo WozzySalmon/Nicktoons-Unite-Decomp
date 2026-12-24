@@ -130,7 +130,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
     default:
         if (m_pUnk164 == TNULL) {
             if ((m_ucUnkB8 & 0x10) != 0) {
-                m_pUnk164 = TUnk80195D14::ms_pSingleton->Unk7F1C67D4(
+                m_pUnk164 = TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(
                     m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
                 if (m_pUnk164 != TNULL)
                     m_iUnk16C = m_pUnk164->m_iUnk314;
@@ -161,7 +161,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
 
 void APickup2::CollectByPlayer()
 {
-    APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(m_iUnk16C);
+    APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(m_iUnk16C);
     if (pPlayer != TNULL) {
         OnTouched(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
         if (pPlayer->IsPlayerControlled() != 0) {

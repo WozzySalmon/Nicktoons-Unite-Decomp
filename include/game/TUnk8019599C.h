@@ -207,7 +207,7 @@ public:
     TUnk8019599CInner *m_pUnk14; // 0x14: APlankton's slot 180 divides its 0x0 by m_pUnk18's
     TUnk8019599CInner *m_pUnk18; // 0x18
     TINT *m_piUnk1C;           // 0x1C: a table of ints (AWeaponPhaseShift's
-                               // Unk7F1965B0 indexes it by group)
+                               // GetEnergyCost indexes it by group)
     TUnk8019599CInner *m_pUnk20; // 0x20: AJellyFishSchedule's slot 17 reads its 0x94
     union {                // 0x24..0x27: APropWater reads its tuning block here
         TUINT8 m_aUnk24[0x4];

@@ -45,15 +45,15 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
     : m_pAnimD0(TNULL), m_pUnkE8(TNULL), m_iUnkF4(0), m_iNumAttachments(0), m_iNumParticles(0)
 {
     TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
-    void *pFound = pTable->Unk7F021938(&a_rName);
+    void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->Unk7F021524(a_rName.GetString(), (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromModel(a_rName.GetString(), (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
@@ -91,7 +91,7 @@ ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
         if (m_pUnkE8)
             m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnkE8);
         m_oListenerD4.Disconnect();
-        TUnk7F02132C::ms_pSingleton->Unk7F0218E8(m_pAnimD0);
+        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pAnimD0);
     }
     if (m_pUnkF8)
         delete m_pUnkF8;
@@ -162,15 +162,15 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
     TPString8 strModel;
     if (a_pProperties->Unk7F069F8C(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {
         TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
-        void *pFound = pTable->Unk7F021938(&strModel);
+        void *pFound = pTable->FindType(&strModel);
         if (pFound == TNULL) {
-            m_pAnimD0 = pTable->Unk7F021524(strModel.GetString(), (TINT)this, 0);
+            m_pAnimD0 = pTable->CreateObjectFromModel(strModel.GetString(), (TINT)this, 0);
             if (m_pAnimD0) {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
                 m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
             }
         } else {
-            m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+            m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
@@ -186,7 +186,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
             oParams.m_oVec.w = 1.0f;
         if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams)) {
             pSet->AddAnimation(m_pUnkE8);
-            TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+            TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
             m_pAnimD0->PlayAnimation(m_strUnkEC);
         }
     }
@@ -196,7 +196,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
 void ANTWorldEntityAnimated::PostCreate()
 {
     if (m_pAnimD0)
-        TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
+        TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
 }
 
 void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
@@ -336,11 +336,11 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
         TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
-        TFLOAT fEnd = pRef->Unk7F024674();
-        if (pRef->Unk7F02470C() > fEnd - 0.1f) {
+        TFLOAT fEnd = pRef->GetDuration();
+        if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {
                 if (--m_iUnkF4 > 0) {
-                    pRef->Unk7F024680(0.0f);
+                    pRef->SetTime(0.0f);
                 } else {
                     if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
                         m_pAnimD0->PlayAnimation(TPString8::Create(TUnk80196050::GetTPString8Pool(), "idle"));

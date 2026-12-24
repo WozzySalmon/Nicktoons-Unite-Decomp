@@ -66,12 +66,12 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 {
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
-    void *pObj = pManager->Unk7F021938(a_pString);
+    void *pObj = pManager->FindType(a_pString);
     if (pObj == TNULL) {
-        m_pUnkA8 = (AAnimatableObject *)pManager->Unk7F021524(a_pString->GetString(), 0, 0);
+        m_pUnkA8 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_pString->GetString(), 0, 0);
     }
     else {
-        m_pUnkA8 = (AAnimatableObject *)pManager->Unk7F02149C(pObj, 0, 0);
+        m_pUnkA8 = (AAnimatableObject *)pManager->CreateObjectFromType(pObj, 0, 0);
     }
 
     {
@@ -111,7 +111,7 @@ AWeaponRemedy::~AWeaponRemedy()
     }
 
     if (m_pUnkA8 != TNULL) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnkA8);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnkA8);
         m_pUnkA8 = TNULL;
     }
 }
@@ -213,7 +213,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(
                     &((ANTWorldEntity *)m_pEntity)->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
-                TINT iLevel = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(13), 13);
+                TINT iLevel = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(13), 13);
                 for (TUINT32 i = 0; i < uCount; i++) {
                     if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
                         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
@@ -232,7 +232,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 ((APlayerEntity *)m_pEntity)
-                    ->AddEnergy(-(TINT)(TUnk80195C40::ms_pSingleton->Unk7F1965B0(GetWeaponType(), 1) * m_fUnkC4));
+                    ->AddEnergy(-(TINT)(TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1) * m_fUnkC4));
                 m_fUnkC4 = 0.0f;
             }
 

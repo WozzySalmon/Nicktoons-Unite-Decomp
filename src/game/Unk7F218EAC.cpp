@@ -135,7 +135,7 @@ TINT TUnk7F218EAC::Unk7F219518(TINT a_iCharacter)
 {
     TINT iValue = 0;
     if (TUnk80195D1C::IsSingletonCreated() == TTRUE && a_iCharacter != 4)
-        iValue = TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(a_iCharacter);
+        iValue = TUnk80195D1C::ms_pSingleton->GetTokens(a_iCharacter);
     return iValue;
 }
 
@@ -164,7 +164,7 @@ APlayerEntity *TUnk7F218EAC::Unk7F2195C4(TINT a_iIndex)
 {
     APlayerEntity *pPlayer = TNULL;
     if (TUnk80195D14::IsSingletonCreated() == TTRUE)
-        pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(a_iIndex);
+        pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(a_iIndex);
     return pPlayer;
 }
 

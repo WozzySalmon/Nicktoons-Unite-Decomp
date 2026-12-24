@@ -31,7 +31,7 @@ TUnk80195D1C::TUnk80195D1C()
     // (addi r3); every form tried (the array, &m_aiOld[0], GetArray(), the
     // capacity) gives the other order.
     TUtil::MemClear(&m_aiOld[0], sizeof(m_aiOld));
-    Unk7F1C796C();
+    LoadFromSave();
 }
 
 TUnk80195D1C::~TUnk80195D1C()
@@ -39,34 +39,34 @@ TUnk80195D1C::~TUnk80195D1C()
     ms_pSingleton = TNULL;
 }
 
-void TUnk80195D1C::Unk7F1C7740(TINT a_iIndex, TINT a_iDelta)
+void TUnk80195D1C::AddTokens(TINT a_iIndex, TINT a_iDelta)
 {
     m_aiOld[a_iIndex] += a_iDelta;
     m_aiOld[a_iIndex] = TArray<TINT>::TArrayMin(999, m_aiOld[a_iIndex]);
-    Unk7F1C7934();
+    StoreToSave();
 }
 
-void TUnk80195D1C::Unk7F1C779C(TINT a_iIndex, TINT a_iAmount)
+void TUnk80195D1C::RemoveTokens(TINT a_iIndex, TINT a_iAmount)
 {
     m_aiOld[a_iIndex] -= a_iAmount;
     m_aiOld[a_iIndex] = TArray<TINT>::TArrayMax(0, m_aiOld[a_iIndex]);
-    Unk7F1C7934();
+    StoreToSave();
 }
 
-TINT TUnk80195D1C::Unk7F1C77F8(TINT a_iIndex)
+TINT TUnk80195D1C::GetTokens(TINT a_iIndex)
 {
     return m_aiOld[a_iIndex];
 }
 
-void TUnk80195D1C::Unk7F1C7808(TINT a_iIndex)
+void TUnk80195D1C::ShareTokens(TINT a_iIndex)
 {
     TINT iTotal = m_aiOld[a_iIndex];
-    TINT iPlayers = TUnk80195D14::ms_pSingleton->Unk7F1C6A0C();
+    TINT iPlayers = TUnk80195D14::ms_pSingleton->GetNumControlled();
     TBOOL bGaveRest = TFALSE;
     TINT iShare = TMath::FloorToInt((TFLOAT)iTotal / (TFLOAT)iPlayers);
     TINT iRest = iTotal - iShare * iPlayers;
     for (TINT i = 0; i < 4; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
+        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(i);
         if (pPlayer != TNULL && pPlayer->IsPlayerControlled()) {
             m_aiOld[i] += iShare;
             if (!bGaveRest) {
@@ -79,7 +79,7 @@ void TUnk80195D1C::Unk7F1C7808(TINT a_iIndex)
     m_aiOld[a_iIndex] = 0;
 }
 
-void TUnk80195D1C::Unk7F1C7934()
+void TUnk80195D1C::StoreToSave()
 {
     TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
     TINT16 iTotal = 0;
@@ -90,7 +90,7 @@ void TUnk80195D1C::Unk7F1C7934()
     pData->m_aUnk00[0] = iTotal;
 }
 
-void TUnk80195D1C::Unk7F1C796C()
+void TUnk80195D1C::LoadFromSave()
 {
     m_aiOld[0] = g_oTheApp.m_pUnk6C->m_aUnk00[0];
 }

@@ -158,7 +158,7 @@ AJimmy::AJimmy()
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
     m_pUnk3A8 = new AShieldJimmy(this, 1.0f);
     AJimmy::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->Unk7F19526C(0);
+    TUnk80195C40::ms_pSingleton->SelectFirst(0);
     AJimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "jimmy";
@@ -431,17 +431,17 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (GetState() == 0x17) {
         if (pFrame->m_strName == lbl_801970E0) {
             ReturnToIdle(1);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL) {
-                pAnim->Unk7F024750(1.0f);
+                pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(2, 1.0f);
                 pAnim->m_pSkeleton->UpdateState();
             }
         } else if (pFrame->m_strName == lbl_801970D8) {
             SetState(1, -1.0f);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL) {
-                pAnim->Unk7F024750(1.0f);
+                pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(1, 1.0f);
                 pAnim->m_pSkeleton->UpdateState();
             }
@@ -589,7 +589,7 @@ void AJimmy::OnWeaponCharged()
     case 0: {
         TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(g_strAirBlastCharged.m_oString);
         if (pAnim != TNULL)
-            pAnim->Unk7F024750(1.0f);
+            pAnim->SetWeight(1.0f);
         break;
     }
     case 3:
@@ -714,14 +714,14 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strBlasterStatJumpDown.m_oString);
                 if (pRef)
-                    pRef->Unk7F0246C8(1.3f);
+                    pRef->SetSpeed(1.3f);
             }
         } else {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strBlasterRunJumpDown.m_oString);
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strBlasterRunJumpDown.m_oString);
                 if (pRef)
-                    pRef->Unk7F0246C8(1.3f);
+                    pRef->SetSpeed(1.3f);
             }
         }
         break;
@@ -748,7 +748,7 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     if (a_fTime > 0.0f && pRef)
-        pRef->Unk7F024750(a_fTime);
+        pRef->SetWeight(a_fTime);
 }
 
 void AJimmy::StopBlasterAnimations()
@@ -808,14 +808,14 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strFlareGunStatJumpDown.m_oString);
                 if (pRef)
-                    pRef->Unk7F0246C8(1.3f);
+                    pRef->SetSpeed(1.3f);
             }
         } else {
             pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(g_strFlareGunRunJumpDown.m_oString);
             if (!pRef) {
                 pRef = m_pAnimD0->PlayAnimation(g_strFlareGunRunJumpDown.m_oString);
                 if (pRef)
-                    pRef->Unk7F0246C8(1.3f);
+                    pRef->SetSpeed(1.3f);
             }
         }
         break;
@@ -842,7 +842,7 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     if (a_fTime > 0.0f && pRef)
-        pRef->Unk7F024750(a_fTime);
+        pRef->SetWeight(a_fTime);
 }
 
 void AJimmy::StopFlareGunAnimations()
@@ -1337,22 +1337,22 @@ TFLOAT AJimmy::GetEyeHeight()
 TINT AJimmy::HasQuarterBackGear()
 {
     TUnk80195C40 *pCounters = TUnk80195C40::ms_pSingleton;
-    return pCounters->Unk7F19620C(TUnk80195C40::Unk7F196500(9), 9);
+    return pCounters->IsUnlocked(TUnk80195C40::GetWeaponOwner(9), 9);
 }
 
 TBOOL AJimmy::CanUseSpecial()
 {
     if (!HasQuarterBackGear() || m_iUnk31C != 0 || (GetState() != 2 && !Unk7F074A60(GetState())))
         return TFALSE;
-    if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) > 0) {
+    if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) > 0) {
         TINT iEnergy = m_iUnk2E4;
-        if (iEnergy >= TUnk80195C40::ms_pSingleton->Unk7F1965B0(m_pUnk550->GetWeaponType(), 2))
+        if (iEnergy >= TUnk80195C40::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 2))
             return TTRUE;
         SayOutOfEnergy();
         return TFALSE;
     }
     TINT iEnergy = m_iUnk2E4;
-    if (iEnergy < TUnk80195C40::ms_pSingleton->Unk7F1965B0(m_pUnk550->GetWeaponType(), 0)) {
+    if (iEnergy < TUnk80195C40::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 0)) {
         SayOutOfEnergy();
         return TFALSE;
     }

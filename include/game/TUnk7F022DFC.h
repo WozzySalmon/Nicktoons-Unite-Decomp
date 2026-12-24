@@ -11,9 +11,9 @@ class TUnk7F022DFC {
 public:
     TUnk7F022DFC();
     // Request of kind a_iKind for a_iUnk4 (the animation), named a_rName.
-    void Unk7F022E28(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime);
+    void Set(TINT a_iKind, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime);
     // Request of kind 2 with a_iUnkC.
-    void Unk7F022EC8(TINT a_iUnkC, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime);
+    void SetBreakpoint(TINT a_iUnkC, TINT a_iUnk4, const TPString8 &a_rName, TFLOAT a_fTime);
 
     TINT m_iKind;       // 0x0
     TINT m_iUnk4;       // 0x4

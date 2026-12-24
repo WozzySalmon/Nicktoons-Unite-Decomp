@@ -82,7 +82,7 @@ class ACollisionModelSet {
 public:
     ACollisionModelSet() __asm__("fn_7F067434");
     void Create(TModel *a_pModel) __asm__("Create__18ACollisionModelSetP6TModel");
-    TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
+    TINT Size() __asm__("fn_7F00FCC8");
     virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).

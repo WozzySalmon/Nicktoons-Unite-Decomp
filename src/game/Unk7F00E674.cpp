@@ -50,7 +50,7 @@ TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, TUnk7F240314 *a_pMe
     m_bDisableEmpty = a_bDisableEmpty;
 }
 
-void Unk7F00F06C(void *a_pData);
+void SaveSlotChosenCallback(void *a_pData);
 
 void TUnk7F00E674::Unk01()
 {
@@ -87,7 +87,7 @@ void TUnk7F00E674::Unk01()
         oRecord.m_p08 = TUnk801956C0::ms_pUnk801956C4;
         oRecord.m_p0C = TUnk801956C0::ms_pSingleton;
         oRecord.m_p10 = Unk7F2AECAC("HighlightBarMenu");
-        oRecord.m_p14 = Unk7F2AECAC(Unk7F00F0F0(iLevel));
+        oRecord.m_p14 = Unk7F2AECAC(GetLevelIcon(iLevel));
         oRecord.m_p18 = Unk7F2AECAC("LivesBg");
         oRecord.m_ui1C = uiColour2;
         oRecord.m_ui20 = uiColour1;
@@ -97,7 +97,7 @@ void TUnk7F00E674::Unk01()
 
         Unk7F0124B0(m_aTexts[0].m_wszText, 0x40, 0x5D, PPropertyValue(i + 1));
         oRecord.m_wsz30 = m_aTexts[0].m_wszText;
-        Unk7F012460(m_aTexts[1].m_wszText, 0x40, Unk7F00F0B8(iLevel));
+        Unk7F012460(m_aTexts[1].m_wszText, 0x40, GetLevelText(iLevel));
         oRecord.m_wsz34 = m_aTexts[1].m_wszText;
         Unk7F0124B0(m_aTexts[2].m_wszText, 0x40, 0x5D, PPropertyValue(oSlot.m_aUnk00[1]));
         oRecord.m_wsz38 = m_aTexts[2].m_wszText;
@@ -122,11 +122,11 @@ void TUnk7F00E674::Unk01()
         oRecord.m_f5C = pColours->m_fUnk44;
         oRecord.m_f60 = pColours->m_fUnk48;
         oRecord.m_f64 = pColours->m_fUnk80;
-        m_pMenu->AddSaveSlotEntry(&oRecord, Unk7F00F06C, &m_aEntries[i]);
+        m_pMenu->AddSaveSlotEntry(&oRecord, SaveSlotChosenCallback, &m_aEntries[i]);
     }
 
     m_pMenu->m_pUnkC->m_iUnkBC = 1;
-    Unk7F00EF78();
+    MarkEmptySlots();
     m_pMenu->m_pUnkC->Unk7F21A84C(0);
 
     m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
@@ -173,7 +173,7 @@ TBOOL TUnk7F00E674::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00E674::Unk7F00EF78()
+void TUnk7F00E674::MarkEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
@@ -187,7 +187,7 @@ void TUnk7F00E674::Unk7F00EF78()
 }
 
 // The entries' callback: a_pData is the entry's TUnk7F00B270::Entry.
-void Unk7F00F06C(void *a_pData)
+void SaveSlotChosenCallback(void *a_pData)
 {
     TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     TINT iSlot = pEntry->m_iIndex;
@@ -196,7 +196,7 @@ void Unk7F00F06C(void *a_pData)
         static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->Unk12();
 }
 
-TINT Unk7F00F0B8(TINT a_iLevel)
+TINT GetLevelText(TINT a_iLevel)
 {
     const TUnk80045010 *pLevel = g_aUnk80045010;
     for (TINT i = 0; i < 16; i++, pLevel++) {
@@ -206,7 +206,7 @@ TINT Unk7F00F0B8(TINT a_iLevel)
     return -1;
 }
 
-const TCHAR *Unk7F00F0F0(TINT a_iLevel)
+const TCHAR *GetLevelIcon(TINT a_iLevel)
 {
     const TUnk80045010 *pLevel = g_aUnk80045010;
     for (TINT i = 0; i < 16; i++, pLevel++) {

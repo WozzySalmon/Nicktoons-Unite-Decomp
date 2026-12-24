@@ -52,8 +52,8 @@ TBOOL AWeapon::IsUnlocked()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     TINT iParam = GetWeaponType();
-    void *pEntity = (void *)TUnk80195C40::Unk7F196500(iParam);
-    if (pManager->Unk7F196290((TINT)pEntity, iParam) == 0)
+    void *pEntity = (void *)TUnk80195C40::GetWeaponOwner(iParam);
+    if (pManager->GetLevel((TINT)pEntity, iParam) == 0)
         return TFALSE;
     return TTRUE;
 }
@@ -80,7 +80,7 @@ TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
                 pModel = (void *)GetWeaponType();
                 iFlags = 0;
             }
-            TINT iValue = pManager->Unk7F1965B0((TINT)pModel, iFlags);
+            TINT iValue = pManager->GetEnergyCost((TINT)pModel, iFlags);
             if (a_bUnk2 == 1)
                 ((APlayerEntity *)m_pEntity)->AddEnergy(-iValue);
             return iValue;
@@ -132,7 +132,7 @@ void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
-        AVibrationManager::ms_pSingleton->Unk7F02F6F4(((APlayerEntity *)m_pEntity)->m_pUnk318,
+        AVibrationManager::ms_pSingleton->PlayByStrength(((APlayerEntity *)m_pEntity)->m_pUnk318,
                                                   a_iUnk1, a_iUnk2, a_iUnk3, 0);
     }
 }

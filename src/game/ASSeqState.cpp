@@ -38,7 +38,7 @@ ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
       m_iUnk12C(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
       m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
 {
-    TUnk80195D14::ms_pSingleton->Unk7F1C7358();
+    TUnk80195D14::ms_pSingleton->RespawnDead();
     m_pUnk134 = TNULL;
     m_pUnk130 = TNULL;
     for (TINT i = 0; i < 4; i++) {
@@ -119,7 +119,7 @@ void ASSeqState::OnInsertion()
     m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.125f);
     if (g_oTheApp.m_unkBC)
         m_oUnkD0.Unk7F2AC9D8(fWidth, fHeight * 0.1f);
-    m_oUnkD0.Unk7F218D74(fWidth * 0.9f);
+    m_oUnkD0.CreateText(fWidth * 0.9f);
     pRoot->AddChildTail(&m_oUnkD0);
 
     TUnk80195F00 *pController = TUnk80195F00::ms_pSingleton;
@@ -132,7 +132,7 @@ void ASSeqState::OnInsertion()
     m_fUnkCC = 0.0f;
     TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(1);
     m_iUnkC0 = 1;
-    TUnk80195710::ms_pSingleton->Unk7F03A324(1, 1.0f);
+    TUnk80195710::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
 
     m_pUnk38C = new TUnk7F21863C;
@@ -187,7 +187,7 @@ void ASSeqState::OnRemoval()
     TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(0);
     TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
     TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
-    TUnk80195710::ms_pSingleton->Unk7F03A324(0, 1.0f);
+    TUnk80195710::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);
     AGameState::OnRemoval();
 }
@@ -238,14 +238,14 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         RemoveSelf();
         return TTRUE;
     }
-    if (TUnk80195F10::ms_pSingleton->Unk7F23F120()) {
+    if (TUnk80195F10::ms_pSingleton->HasJobs()) {
         m_iUnk3A4 = 1;
         return TFALSE;
     }
     TUnk80195710 *pMusic = TUnk80195710::ms_pSingleton;
-    if (TUnk80195710::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->Unk7F03A3F4() == 0) {
+    if (TUnk80195710::IsSingletonCreated() == TTRUE && m_iUnk3A4 == 1 && pMusic->IsPaused() == 0) {
         m_iUnk3A4 = 0;
-        pMusic->Unk7F03A324(1, 1.0f);
+        pMusic->SetPausedOverTime(1, 1.0f);
     }
     if (m_iUnkC0 == 1) {
         ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
@@ -283,7 +283,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_fUnk3A8 > 5.0f)
         m_pUnkC4->Stop(m_iUnk388);
     m_fUnkCC += a_fDeltaTime;
-    m_oUnkD0.Unk7F218E44(a_fDeltaTime);
+    m_oUnkD0.UpdateTime(a_fDeltaTime);
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
@@ -291,7 +291,7 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 {
     TINT iMode = m_iUnk12C;
     if (iMode == 0) {
-        m_oUnkD0.Unk7F218E2C(0, a_fTime, a_wszText);
+        m_oUnkD0.ShowText(0, a_fTime, a_wszText);
     } else if (iMode == 1) {
         m_pUnk38C->Unk7F218894(a_wszText, 1);
         m_pUnk38C->Unk7F218BB4(0);
@@ -305,7 +305,7 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
 void ASSeqState::HideMessage()
 {
     if (m_iUnk12C == 0) {
-        m_oUnkD0.Unk7F218E98();
+        m_oUnkD0.ResetTime();
     } else if (m_iUnk12C == 1) {
         if (m_iUnk398 == 1) {
             m_iUnk394 = 0;

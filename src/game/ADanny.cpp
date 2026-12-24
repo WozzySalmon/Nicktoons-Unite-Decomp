@@ -178,7 +178,7 @@ ADanny::ADanny()
     m_iUnk588 = 0;
     ADanny::SetWeapon(0);
     m_iUnk588 = 1;
-    TUnk80195C40::ms_pSingleton->Unk7F19526C(3);
+    TUnk80195C40::ms_pSingleton->SelectFirst(3);
     APlayerEntity::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "danny";
@@ -421,7 +421,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_iUnk31C = 1;
             if (GetUnk174() == 0 || GetUnk174() == 1) {
                 TVector4 vDirection = GetAimDirection(this, m_vTranslation);
-                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+                if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
@@ -448,7 +448,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             SetState(0x84, -1.0f);
             if (GetUnk174() == 0 || GetUnk174() == 1) {
                 TVector4 vDirection = GetAimDirection(this, m_vTranslation);
-                if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+                if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
                     m_pAnimD0->PlayAnimation(s_strComboRight.m_oString);
                 } else {
                     const TFLOAT fMinSpeed = 0.1f;
@@ -539,7 +539,7 @@ void ADanny::OnFistCharged()
     case 0:
     case 1:
         m_iUnk56C = 2;
-        if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+        if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
             if (GetState() == 2)
                 m_pAnimD0->PlayAnimation(s_strGhostFistCharged.m_oString);
             else
@@ -575,7 +575,7 @@ void ADanny::PlayChargeAnimation()
         m_pUnk554->StartFistEffects(vRight, vLeft);
         m_iUnk31C = 2;
         m_iUnk56C = 1;
-        if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+        if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
             if (GetState() == 2)
                 m_pAnimD0->PlayAnimation(s_strGhostFistCharging.m_oString);
             else
@@ -629,7 +629,7 @@ void ADanny::Attack(TINT a_iUnk)
         TFLOAT fDistance = 0.0f;
         switch (m_iUnk570) {
         case 0:
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) == 2 && a_iUnk != 0) {
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2 && a_iUnk != 0) {
                 const TFLOAT fMinSpeed = 0.1f;
                 if (m_oComponents.m_pMotor->Unk11() > fMinSpeed)
                     m_pAnimD0->PlayAnimation(s_strComboRight2O.m_oString);
@@ -649,7 +649,7 @@ void ADanny::Attack(TINT a_iUnk)
             m_iUnk570 = 3;
             break;
         case 2:
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1)
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1)
                 m_pAnimD0->PlayAnimation(s_strComboKick.m_oString);
             else
                 m_pAnimD0->PlayAnimation(s_strComboKick2.m_oString);
@@ -744,7 +744,7 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
     if (m_iUnk3B8 == 1) {
         if (GetState() == 2) {
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
                 if (m_iUnk56C == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistCharging.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistCharging.m_oString);
@@ -771,7 +771,7 @@ void ADanny::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             }
             bHandled = TTRUE;
         } else {
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0), 0) <= 1) {
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) <= 1) {
                 if (m_iUnk56C == 1) {
                     if (m_pAnimD0->IsAnimationDone(s_strGhostFistChargingO.m_oString)) {
                         m_pAnimD0->PlayAnimation(s_strGhostFistChargingO.m_oString);
@@ -900,7 +900,7 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
         }
         TINT iCharging = CanGhostWail();
         if (iCharging == 1) {
-            if (a_iUnk == 0 && HasEnergy(TUnk80195C40::ms_pSingleton->Unk7F1965B0(3, 1))) {
+            if (a_iUnk == 0 && HasEnergy(TUnk80195C40::ms_pSingleton->GetEnergyCost(3, 1))) {
                 m_iUnk31C = iCharging;
                 m_pUnk16C = FindTarget(10, 0);
                 m_pAnimD0->PlayAnimation(s_strGhostWailAttackStart.m_oString);
@@ -1111,7 +1111,7 @@ TINT ADanny::CanPossess()
     if (!bReady)
         SayOutOfEnergy();
     TINT iResult = 0;
-    if (TUnk80195C40::ms_pSingleton->Unk7F19620C(TUnk80195C40::Unk7F196500(1), 1) != 0 && bReady)
+    if (TUnk80195C40::ms_pSingleton->IsUnlocked(TUnk80195C40::GetWeaponOwner(1), 1) != 0 && bReady)
         iResult = 1;
     return iResult;
 }
@@ -1253,7 +1253,7 @@ void ADanny::SetHumanControlled(TINT a_iUnk)
 {
     if (a_iUnk == 0 && m_iUnk174 == 1) {
         SetWeapon(0);
-        TUnk80195C40::ms_pSingleton->Unk7F19526C(3);
+        TUnk80195C40::ms_pSingleton->SelectFirst(3);
     }
     APlayerEntity::SetHumanControlled(a_iUnk);
 }

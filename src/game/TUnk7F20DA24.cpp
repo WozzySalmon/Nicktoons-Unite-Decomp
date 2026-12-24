@@ -150,11 +150,11 @@ static inline void StartColourDelay(TUnk7F20DA24 *pThis, TINT iSame)
 void TUnk7F20DA24::UpdateColourAnimation(TFLOAT a_fDeltaTime)
 {
     TUINT32 uiColour;
-    TINT iDone = Unk7F20A09C(Unk12(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
+    TINT iDone = BlendColour(Unk12(), m_uiUnk58, &uiColour, m_iUnk70, a_fDeltaTime * m_fUnk54);
     Unk11(uiColour);
     if (iDone == 1) {
-        if (Unk7F20A424(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
-            TINT iSame = Unk7F20A424(uiColour, m_uiUnk58, m_iUnk70);
+        if (IsSameColour(m_uiUnk60, m_uiUnk58, m_iUnk70) != 1) {
+            TINT iSame = IsSameColour(uiColour, m_uiUnk58, m_iUnk70);
             if (iSame == 1) {
                 StartColourDelay(this, iSame);
                 return;

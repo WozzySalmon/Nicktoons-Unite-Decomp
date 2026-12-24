@@ -117,9 +117,9 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 // FMOD's FSOUND_SetReserved.
 extern "C" signed char fn_7F2D9D7C(TINT a_iChannel, signed char a_bReserved);
 
-void Unk7F006B28(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 
-void Unk7F006BC0(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
 
 // The TRB file whose "Main" symbol TUnk80195718::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single
@@ -1647,7 +1647,7 @@ void ASoundManager::SetSpeakerMode(TINT a_iMode)
 {
     m_iMusicMode = a_iMode;
     fn_7F2D7938(a_iMode);
-    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F0(a_iMode);
+    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetSpeakerMode(a_iMode);
     if (a_iMode == 2)
         fn_8001A088(0);
     else
@@ -1980,12 +1980,12 @@ TINT ASoundManager::FindSample(ASoundDef *a_pSound, TINT a_iIndex)
 
 void ASoundManager::LoadSoundData()
 {
-    Unk7F006B28(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton, g_szUnk8019571C);
+    LoadTRB(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton, g_szUnk8019571C);
 }
 
 void ASoundManager::UnloadSoundData()
 {
-    Unk7F006BC0(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton);
+    UnloadTRB(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton);
 }
 
 TFLOAT ASoundManager::GetDelta()

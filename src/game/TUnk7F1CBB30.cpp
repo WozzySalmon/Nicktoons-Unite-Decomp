@@ -263,8 +263,8 @@ void TUnk7F1CBB30::Unk08(TFLOAT a_fDeltaTime)
                                                   GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"),
                                                   GetMusicVolume(), 0.0f);
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E0(GetSoundVolume());
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408E8(GetMusicVolume());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetSoundVolume(GetSoundVolume());
+        g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetMusicVolume(GetMusicVolume());
         if (m_iUnk144 == 1) {
             TUnk7F1CDE44 *pScreen = new TUnk7F1CDE44(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -406,7 +406,7 @@ void TUnk7F1CBB30::SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest
     if (a_iValue == 0) {
         if (m_iUnk144 == 0) {
             if (((TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1) == 0 || a_iUnk == 1) && a_bNoTest == 0) {
-                Unk7F013228();
+                RumbleAllDevices();
                 TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(1);
             }
         } else {
@@ -428,15 +428,15 @@ void TUnk7F1CBB30::SetControllerVibration(TINT a_bOff)
         TClass *pClass = &TInputDeviceController::ms_oClass;
         if (m_pDevice->GetClass()->IsA(pClass) == TTRUE) {
             TInputDevice *pDevice = m_pDevice;
-            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->Unk7F027BF4(pDevice);
-            TINT iIndex = TUnk801956A0::ms_pSingleton->Unk7F027D10(oCommand);
-            if (a_bOff != TUnk801956A0::ms_pSingleton->Unk7F027F20(iIndex)) {
-                if (pDevice == TUnk801956A0::ms_pSingleton->Unk7F0279E0())
-                    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_bOff);
-                TUnk801956A0::ms_pSingleton->Unk7F027F50(a_bOff, iIndex);
-                TINT iController = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(pDevice);
+            TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice);
+            TINT iIndex = TUnk801956A0::ms_pSingleton->GetPort(oCommand);
+            if (a_bOff != TUnk801956A0::ms_pSingleton->IsVibrationOn(iIndex)) {
+                if (pDevice == TUnk801956A0::ms_pSingleton->GetFirstDevice())
+                    g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_bOff);
+                TUnk801956A0::ms_pSingleton->SetVibration(a_bOff, iIndex);
+                TINT iController = TUnk80195D14::ms_pSingleton->GetPlayerIndex(pDevice);
                 if (iController != 5 && a_bOff == 1)
-                    Unk7F0132AC(iController);
+                    RumblePlayer(iController);
             }
         }
     }
@@ -450,7 +450,7 @@ void TUnk7F1CBB30::UpdateVibrationOption()
         else
             m_pUnk130->SetValue(1, 0);
     } else {
-        TVibrator *pCommand = TUnk801956A0::ms_pSingleton->Unk7F027D18(m_pDevice);
+        TVibrator *pCommand = TUnk801956A0::ms_pSingleton->GetVibrator(m_pDevice);
         if (pCommand) {
             if (pCommand->m_uiFlags & 1)
                 m_pUnk130->SetValue(0, 0);

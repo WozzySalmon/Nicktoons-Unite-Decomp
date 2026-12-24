@@ -7,16 +7,16 @@
 #include "string.h"
 
 // The memory functions the game gives its TRB files (game/Unk7F00668C.cpp).
-void *Unk7F006844(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void *MallocPool2Too(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
     __asm__("fn_7F006844");
-void Unk7F006870(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
+void FreePool2Too(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData)
     __asm__("fn_7F006870");
 
 TUnk80195F28 *TUnk80195F28::ms_pSingleton = TNULL;
 
 TUnk80195F28::TUnk80195F28(const TCHAR *a_szFile)
 {
-    m_oTRB.SetMemoryFunctions(Unk7F006844, Unk7F006870, TNULL);
+    m_oTRB.SetMemoryFunctions(MallocPool2Too, FreePool2Too, TNULL);
     m_oTRB.Load(a_szFile, 0);
     m_pNames = (Names *)m_oTRB.GetSymbolAddress("LocaleStrings");
 }

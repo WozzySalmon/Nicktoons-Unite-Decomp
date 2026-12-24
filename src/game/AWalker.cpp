@@ -643,10 +643,10 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         fSpeed = 1.0f;
     }
     AAnimatableObject *pAnim = m_pAnimD0;
-    TUnk7F02496C *pRef = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    TUnk7F02496C *pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pRef == TNULL)
-        pRef = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
-    pRef->Unk7F024750(fSpeed);
+        pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
+    pRef->SetWeight(fSpeed);
     if (GetState() == 0x57 && m_pAnimD0->IsPlayingAnimation(lbl_801972D8) != 0)
         m_pAnimD0->SetAnimationSpeed(lbl_801972D8, 2.0f);
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -767,11 +767,11 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
         TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
-        TFLOAT fEnd = pRef->Unk7F024674();
-        if (pRef->Unk7F02470C() > fEnd - 0.1f) {
+        TFLOAT fEnd = pRef->GetDuration();
+        if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {
                 if (--m_iUnkF4 > 0)
-                    pRef->Unk7F024680(0.0f);
+                    pRef->SetTime(0.0f);
                 else
                     bDone = TTRUE;
             } else {

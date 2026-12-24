@@ -14,7 +14,7 @@ TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
     m_iUnk08 = 4;
 }
 
-void Unk7F00ACD4(void *a_pData);
+void MainMenuEntryCallback(void *a_pData);
 
 void TUnk7F00A9AC::Unk01()
 {
@@ -32,7 +32,7 @@ void TUnk7F00A9AC::Unk01()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        TUnk7F038B90 *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(aiTexts[i]), Unk7F00ACD4, &m_aEntries[i], 0, -1.0f, -1.0f);
+        TUnk7F038B90 *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(aiTexts[i]), MainMenuEntryCallback, &m_aEntries[i], 0, -1.0f, -1.0f);
 
         if (i + 1 <= iNumEnabled)
             pEntry->SetEnabled(TTRUE);
@@ -87,7 +87,7 @@ TBOOL TUnk7F00A9AC::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 }
 
 // The entries' callback: a_pData is one of the screen's m_aEntries.
-void Unk7F00ACD4(void *a_pData)
+void MainMenuEntryCallback(void *a_pData)
 {
     TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;

@@ -49,11 +49,11 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
     m_iUnk84 = 0;
 
     TUnk7F02132C *pSingleton = TUnk80195678::ms_pSingleton;
-    void *pFound = pSingleton->Unk7F021938(a_pName);
+    void *pFound = pSingleton->FindType(a_pName);
     if (pFound == TNULL) {
-        m_pUnk04 = pSingleton->Unk7F021524(a_pName->GetString(), 0, 0);
+        m_pUnk04 = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
     } else {
-        m_pUnk04 = pSingleton->Unk7F02149C(pFound, 0, 0);
+        m_pUnk04 = pSingleton->CreateObjectFromType(pFound, 0, 0);
     }
 
     {
@@ -66,7 +66,7 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
     }
 
     Unk7F129A04();
-    TUnk80195678::ms_pSingleton->Unk7F0215AC(m_pUnk04);
+    TUnk80195678::ms_pSingleton->AddBreakpoints(m_pUnk04);
     m_pUnk60 = TUnk8019599C::ms_pSingleton->m_pUnk20;
     Unk7F12A244(a_rVec);
 }
@@ -75,7 +75,7 @@ TUnk7F129738::~TUnk7F129738()
 {
     AAnimatableObject *pModel = m_pUnk04;
     if (pModel != TNULL) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(pModel);
+        TUnk80195678::ms_pSingleton->DestroyObject(pModel);
         m_pUnk04 = TNULL;
     }
 }

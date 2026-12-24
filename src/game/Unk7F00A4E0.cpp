@@ -81,8 +81,8 @@ void TUnk7F00A524::Unk01()
     TINT iStyle = *m_oStyles.Next();
     m_apLines[m_iLine]->SetText(T2Locale::ms_pSingleton->GetString(m_iText), m_aStyles[iStyle].m_pFont, m_aStyles[iStyle].m_fSpacing);
 
-    TUnk80195710::ms_pSingleton->Unk7F03A780();
-    TUnk80195710::ms_pSingleton->Unk7F03A21C(0x28, 1.0f, 1.0f);
+    TUnk80195710::ms_pSingleton->Stop();
+    TUnk80195710::ms_pSingleton->Play(0x28, 1.0f, 1.0f);
 }
 
 void TUnk7F00A524::Unk02()
@@ -115,9 +115,9 @@ TBOOL TUnk7F00A524::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F00A524::Unk7F00A7E0()
+void TUnk7F00A524::Leave()
 {
-    Unk7F00B7E4(1);
+    SetMenuMusic(1);
 
     if (m_bToFirst)
         SwitchTo(new TUnk7F00B874(m_pState));
@@ -128,13 +128,13 @@ void TUnk7F00A524::Unk7F00A7E0()
 void TUnk7F00A524::Unk06(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk08 == 0) {
-        Unk7F00A7E0();
+        Leave();
         return;
     }
 
     if (m_oStyles.IsDone()) {
         if (!m_apLines[m_iLine]->IsVisible())
-            Unk7F00A7E0();
+            Leave();
     } else if (m_apLines[m_iLine]->IsNextLineDue()) {
         m_iLine = (m_iLine + 1) % 20;
         TINT iStyle = *m_oStyles.Next();

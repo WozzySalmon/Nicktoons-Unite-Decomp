@@ -83,20 +83,20 @@ void TUnk7F1CDE44::Unk01()
 
     SetMenuMusic(1);
     SetMenuPaused(1);
-    TUnk80195698::ms_pSingleton->Unk7F026EB8(1, 1);
+    TUnk80195698::ms_pSingleton->SetEnabled(1, 1);
     TUnk7F1CAEC0::Unk01();
 }
 
 void TUnk7F1CDE44::Unk02()
 {
-    TUnk80195698::ms_pSingleton->Unk7F026EB8(0, 1);
+    TUnk80195698::ms_pSingleton->SetEnabled(0, 1);
 }
 
 void TUnk7F1CDE44::Unk05(const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_pSource->IsDown(0x1000D) == TTRUE || a_pEvent->m_pSource->IsDown(0x2002D)) {
         if (a_pEvent->m_eEventType == 0)
-            TUnk80195698::ms_pSingleton->Unk7F026F08(*a_pEvent);
+            TUnk80195698::ms_pSingleton->OnButton(*a_pEvent);
     }
 }
 

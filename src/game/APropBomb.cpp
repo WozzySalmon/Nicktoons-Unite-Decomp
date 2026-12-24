@@ -91,7 +91,7 @@ APropBomb::APropBomb()
 APropBomb::~APropBomb()
 {
     if (m_pAnimD0) {
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pAnimD0);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pAnimD0);
         m_pAnimD0 = TNULL;
     }
     if (m_oRef260) {
@@ -314,7 +314,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
             for (TINT i = 0; i < 4; i++) {
                 APlayerEntity *pPlayer = pManager->m_apPlayers[i];
                 if (pPlayer)
-                    AVibrationManager::ms_pSingleton->Unk7F02F6F4(pPlayer->m_pUnk318, 0, 2, 1, 0);
+                    AVibrationManager::ms_pSingleton->PlayByStrength(pPlayer->m_pUnk318, 0, 2, 1, 0);
             }
         }
         // A cast, not AsVector3: through the inline the address goes into a
@@ -410,11 +410,11 @@ void APropBomb::CreateCollision()
 void APropBomb::CreateModel(TPString8 &a_rName)
 {
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
-    void *pFound = pTable->Unk7F021938(&a_rName);
+    void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL)
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F021524(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
+        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
     else
-        m_pAnimD0 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, m_iUnk25C, 0);
+        m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
     Unk7F086BE0(m_pAnimD0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }

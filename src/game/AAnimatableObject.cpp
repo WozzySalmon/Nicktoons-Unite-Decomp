@@ -110,7 +110,7 @@ TBOOL AAnimatableObject::CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TI
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
         m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
-        m_oUnk18.m_pNamedAnimationSet = a_pType->Unk7F022808();
+        m_oUnk18.m_pNamedAnimationSet = a_pType->GetFirstSet();
     }
     return m_bCreated;
 }
@@ -138,7 +138,7 @@ TBOOL AAnimatableObject::StopAnimation(const TPString8 &a_rcName)
 {
     TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
     if (pRef)
-        return m_oUnk18.Unk7F024C40(pRef);
+        return m_oUnk18.StopRef(pRef);
     return TFALSE;
 }
 
@@ -149,14 +149,14 @@ TBOOL AAnimatableObject::IsPlayingAnimation(const TPString8 &a_rcName)
 
 TBOOL AAnimatableObject::IsAnimationDone(const TPString8 &a_rcName)
 {
-    return !IsPlayingAnimation(a_rcName) && m_oUnk18.Unk7F0256D4(a_rcName) == TNULL;
+    return !IsPlayingAnimation(a_rcName) && m_oUnk18.FindQueued(a_rcName) == TNULL;
 }
 
 TFLOAT AAnimatableObject::GetAnimationTime(const TPString8 &a_rcName)
 {
     TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
     if (pRef)
-        return m_oUnk18.Unk7F024C08(pRef);
+        return m_oUnk18.GetRefTime(pRef);
     return 0.0f;
 }
 
@@ -174,9 +174,9 @@ TFLOAT AAnimatableObject::GetAnimationDuration(const TPString8 &a_rcName)
 
 TBOOL AAnimatableObject::SetAnimationSpeed(const TPString8 &a_rcName, TFLOAT a_fSpeed)
 {
-    TUnk7F02496C *pRef = m_oUnk18.Unk7F024B3C(m_oUnk18.m_llAnimRefs, a_rcName);
+    TUnk7F02496C *pRef = m_oUnk18.FindRef(m_oUnk18.m_llAnimRefs, a_rcName);
     if (pRef)
-        return m_oUnk18.Unk7F024C7C(pRef, a_fSpeed);
+        return m_oUnk18.SetRefSpeed(pRef, a_fSpeed);
     return TFALSE;
 }
 

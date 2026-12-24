@@ -161,9 +161,9 @@ extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
 
 extern TINT lbl_80195E00 __asm__("lbl_80195E00");
 
-extern void *Unk7F0067F4(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
+extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
 
-extern void Unk7F006820(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
+extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
 
 // A block of a paged particle array: 32 elements.
 template <class T>
@@ -514,7 +514,7 @@ void TUnk7F21D4E8::Unk7F21DC90()
 TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
 {
     TTRB trb;
-    trb.SetMemoryFunctions(Unk7F0067F4, Unk7F006820, TNULL);
+    trb.SetMemoryFunctions(MallocPool2, FreePool2, TNULL);
     if (trb.Load(a_szFile, 0) == 0) {
         void *pSymbol = trb.GetSymbolAddress("Main");
         if (pSymbol) {

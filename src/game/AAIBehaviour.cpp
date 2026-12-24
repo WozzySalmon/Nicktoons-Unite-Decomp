@@ -35,9 +35,9 @@ extern const TINT lbl_801984F8;
 
 TBOOL Unk7F07768C(TINT a_iId) __asm__("fn_7F07768C");
 
-APlayerEntity *Unk7F1C68D4(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("Unk7F1C68D4__12TUnk80195D14iPii");
+APlayerEntity *GetLeastFollowedPlayer(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("GetLeastFollowedPlayer__12TUnk80195D14iPii");
 
-TINT Unk7F1C7450(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("Unk7F1C7450__12TUnk80195D14iRC8TVector4");
+TINT GetClosestSlot(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__12TUnk80195D14iRC8TVector4");
 
 TFLOAT Unk7F1B6EEC(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
 
@@ -45,7 +45,7 @@ void Unk7F1B6F5C(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
 
 TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");
 
-ANTWorldEntity *Unk7F1C6644(TUnk80195D14 *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("Unk7F1C6644__12TUnk80195D14RC8TVector4i");
+ANTWorldEntity *GetClosestPlayer(TUnk80195D14 *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__12TUnk80195D14RC8TVector4i");
 
 TUnk7F063540Result *CollideRaySolidFast(void *a_pWorld, TVector4 *a_pOld, TVector4 *a_pDirection, TFLOAT *a_pMagnitude,
                                 TINT a_iUnk, void *a_pCallback, TINT a_iFlags1, TINT a_iFlags2,
@@ -180,20 +180,20 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
             iCandidate = 0;
     }
     TINT iFound = 0;
-    APlayerEntity *pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, iCandidate);
+    APlayerEntity *pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, iCandidate);
     if (pPlayer == TNULL) {
         TINT iLast = m_iUnkD4;
         if (iLast <= 3)
             pPlayer = pPlayers->m_apPlayers[iLast];
         iFound = iLast;
         if (!((ANTCharEntity *)pPlayer)->IsPlayerControlled())
-            pPlayer = Unk7F1C68D4(pPlayers, 1, &iFound, lbl_801984F8);
+            pPlayer = GetLeastFollowedPlayer(pPlayers, 1, &iFound, lbl_801984F8);
     }
     if (m_iUnkD4 != -1)
         pPlayers->m_aUnk60[m_iUnkD4].ReleaseOwner(m_pUnk0C);
 
     if (pPlayer != TNULL) {
-        TINT iRange = Unk7F1C7450(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
+        TINT iRange = GetClosestSlot(pPlayers, iFound, &((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.x);
         TFLOAT fRadius = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(lbl_80195CC8, lbl_80195CCC);
         TVector4 vDir;
         if (ClaimSlot(pPlayers, iFound, vDir, iRange, m_pUnk0C, fRadius) != -1) {
@@ -270,7 +270,7 @@ static inline void SetOwner(TUnk7F1B8028Callback &a_rCallback, void *a_pOwner)
 
 void AAIBehaviour::UpdateEnvironment()
 {
-    ANTWorldEntity *pNear = Unk7F1C6644(TUnk80195D14::ms_pSingleton, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1);
+    ANTWorldEntity *pNear = GetClosestPlayer(TUnk80195D14::ms_pSingleton, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1);
     if (pNear != TNULL) {
         TFLOAT fDistSq = TVector4::DistanceSq(pNear->m_vTranslation, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
         m_oFlags1C.SetBit(0, fDistSq <= m_fUnkCC * m_fUnkCC);

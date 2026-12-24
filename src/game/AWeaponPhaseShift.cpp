@@ -50,14 +50,14 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     } else {
         TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
         m_fUnk18 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->Unk7F1965B0(GetWeaponType(), 1);
+        TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->GetEnergyCost(GetWeaponType(), 1);
         if (fAmount >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fAmount);
             m_fUnk18 = 0.0f;
         }
         if (((APlayerEntity *)m_pEntity)->IsEmpty() == TTRUE) {
             m_fUnk18 = 0.0f;
-            TUnk80195C40::ms_pSingleton->Unk7F19526C(((APlayerEntity *)m_pEntity)->m_pUnk318);
+            TUnk80195C40::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->Unk7F0A55FC();
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);

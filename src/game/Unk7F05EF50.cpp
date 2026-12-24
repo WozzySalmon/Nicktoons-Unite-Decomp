@@ -194,7 +194,7 @@ TUnk7F05ABDC *TUnk7F05EF50::Unk7F05FAA0(const TString8 &a_rName, const TString8 
     if (a_fnAlloc != TNULL)
         pTRB->SetMemoryFunctions(a_fnAlloc, a_fnDealloc, TNULL);
     pNode->m_oJob.InitJob(pEntry->m_pModel, pTRB, a_rName.m_pBuffer);
-    TUnk80195F10::ms_pSingleton->Unk7F23F19C(&pNode->m_oJob);
+    TUnk80195F10::ms_pSingleton->AddPendingJob(&pNode->m_oJob);
     pNode->m_pEntry = pEntry;
     m_oActive.PushBack(pNode);
     return pEntry;

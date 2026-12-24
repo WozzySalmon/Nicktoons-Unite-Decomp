@@ -27,7 +27,7 @@
 
 TUnk80195D0C::TUnk80195D0C()
 {
-    Unk7F1C5508();
+    LoadFromSave();
 }
 
 TUnk80195D0C::~TUnk80195D0C()
@@ -35,47 +35,47 @@ TUnk80195D0C::~TUnk80195D0C()
     ms_pSingleton = TNULL;
 }
 
-void TUnk80195D0C::Unk7F1C549C(TINT a_iValue)
+void TUnk80195D0C::AddLives(TINT a_iValue)
 {
     m_iUnk4 += a_iValue;
-    Unk7F1C5580();
+    StoreToSave();
 }
 
-void TUnk80195D0C::Unk7F1C54CC(TINT a_iValue)
+void TUnk80195D0C::RemoveLives(TINT a_iValue)
 {
     if (ms_bUnk80195D10 == 0) {
         m_iUnk4 -= a_iValue;
-        Unk7F1C5580();
+        StoreToSave();
     }
 }
 
-void TUnk80195D0C::Unk7F1C5508()
+void TUnk80195D0C::LoadFromSave()
 {
     m_iUnk4 = g_oTheApp.m_pUnk6C->m_aUnk00[1];
 }
 
-void TUnk80195D0C::Unk7F1C551C()
+void TUnk80195D0C::Reset()
 {
     m_iUnk4 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_iUnk64;
-    Unk7F1C5580();
+    StoreToSave();
 }
 
-TBOOL TUnk80195D0C::Unk7F1C5550()
+TBOOL TUnk80195D0C::IsOut()
 {
     return m_iUnk4 < 0;
 }
 
-TINT TUnk80195D0C::Unk7F1C555C()
+TINT TUnk80195D0C::GetLives()
 {
     return ms_bUnk80195D10 != 0 ? 99 : m_iUnk4;
 }
 
-void TUnk80195D0C::Unk7F1C5578(TBOOL a_bValue)
+void TUnk80195D0C::SetInfiniteLives(TBOOL a_bValue)
 {
     ms_bUnk80195D10 = a_bValue;
 }
 
-void TUnk80195D0C::Unk7F1C5580()
+void TUnk80195D0C::StoreToSave()
 {
     TUnk7F2402AC *pData = g_oTheApp.m_pUnk6C;
     pData->m_aUnk00[1] = TArray<TINT>::TArrayMax(0, m_iUnk4);

@@ -10,15 +10,15 @@ public:
     TUnk80195D1C();
     virtual ~TUnk80195D1C();
 
-    TINT Unk7F1C77F8(TINT a_iIndex);
-    void Unk7F1C779C(TINT a_iIndex, TINT a_iAmount);
-    void Unk7F1C7740(TINT a_iIndex, TINT a_iDelta);
+    TINT GetTokens(TINT a_iIndex);
+    void RemoveTokens(TINT a_iIndex, TINT a_iAmount);
+    void AddTokens(TINT a_iIndex, TINT a_iDelta);
     // Stores the 16-bit sum of the four counters in g_oTheApp's 0x6C object.
-    void Unk7F1C7934();
+    void StoreToSave();
     // Shares counter a_iIndex out between the players that are there, then clears it.
-    void Unk7F1C7808(TINT a_iIndex);
-    void Unk7F1C796C();
-    // Inline: Unk7F1C7934's sum loads the whole word through it (a direct
+    void ShareTokens(TINT a_iIndex);
+    void LoadFromSave();
+    // Inline: StoreToSave's sum loads the whole word through it (a direct
     // m_aiOld[i] is narrowed to an lhz before inlining).
     TINT GetOld(TINT a_iIndex) const TSTRIPPED;
     static TBOOL IsSingletonCreated() TSTRIPPED;

@@ -29,7 +29,7 @@ TUnk7F218C84::~TUnk7F218C84()
     }
 }
 
-void TUnk7F218C84::Unk7F218D74(TFLOAT a_fScale)
+void TUnk7F218C84::CreateText(TFLOAT a_fScale)
 {
     m_pFont = Unk7F2ADD64("Rekord_16");
     TFLOAT fWidth, fHeight;
@@ -41,7 +41,7 @@ void TUnk7F218C84::Unk7F218D74(TFLOAT a_fScale)
     AddChildTail(m_pText);
 }
 
-void TUnk7F218C84::Unk7F218E2C(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
+void TUnk7F218C84::ShowText(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pText;
     pText->m_pUnk4C = (void *)a_wszText;
@@ -49,18 +49,18 @@ void TUnk7F218C84::Unk7F218E2C(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
     m_fUnk50 = a_fUnk;
 }
 
-void TUnk7F218C84::Unk7F218E44(TFLOAT a_fDeltaTime)
+void TUnk7F218C84::UpdateTime(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk50 > 0.0f) {
         m_fUnk4C += a_fDeltaTime;
         if (m_fUnk4C > m_fUnk50)
-            Unk7F218E98();
+            ResetTime();
     }
 }
 
 void TUnk7F218C84::Render() {}
 
-void TUnk7F218C84::Unk7F218E98()
+void TUnk7F218C84::ResetTime()
 {
     m_fUnk50 = 0.0f;
     m_fUnk4C = 0.0f;

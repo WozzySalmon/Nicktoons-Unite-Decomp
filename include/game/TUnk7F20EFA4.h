@@ -288,8 +288,8 @@ void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyVa
 // Copies text a_iText into a_wszOut (a_iSize characters).
 void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("FormatTags__FPUsii");
 // A level's name text and icon material name (game/Unk7F00E674.cpp).
-TINT Unk7F00F0B8(TINT a_iLevel);
-const TCHAR *Unk7F00F0F0(TINT a_iLevel);
+TINT GetLevelText(TINT a_iLevel);
+const TCHAR *GetLevelIcon(TINT a_iLevel);
 T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 #endif

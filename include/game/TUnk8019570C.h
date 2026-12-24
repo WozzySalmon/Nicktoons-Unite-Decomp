@@ -31,14 +31,14 @@ public:
     static TUnk8019570C *ms_pSingleton __asm__("lbl_8019570C");
 
     // Remembers a bank (once).
-    void Unk7F039960(void *a_pBank, TINT a_iFlag);
-    void Unk7F0399F0(void *a_pBank);
+    void AddLevelBank(void *a_pBank, TINT a_iFlag);
+    void AddCommonBank(void *a_pBank);
     // Load the named banks and remember them in the first / second list.
-    void Unk7F0397A4(const TCHAR **a_ppNames, TINT a_iCount);
-    void Unk7F039884(const TCHAR **a_ppNames, TINT a_iCount);
+    void LoadLevelBanks(const TCHAR **a_ppNames, TINT a_iCount);
+    void LoadCommonBanks(const TCHAR **a_ppNames, TINT a_iCount);
     // Unload the banks of the first / second list (and empty it for 1).
-    void Unk7F039A84(TINT a_iClear);
-    void Unk7F039B20(TINT a_iClear);
+    void UnloadLevelBanks(TINT a_iClear);
+    void UnloadCommonBanks(TINT a_iClear);
     // A stand-in for a function the original linker removed: it used the
     // vector's Size before the other vector functions, so the Size
     // instance comes right after Clear (it returned the first list's size).

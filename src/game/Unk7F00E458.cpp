@@ -18,7 +18,7 @@ TUnk7F00E458::TUnk7F00E458(AFrontEndMainMenuState *a_pState, TINT a_iText, TUINT
 
 void TUnk7F00E458::Unk01()
 {
-    Unk7F00E5F4();
+    ShowPicture();
 }
 
 TUnk7F00E458::~TUnk7F00E458()
@@ -46,14 +46,14 @@ TBOOL TUnk7F00E458::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     switch (a_iCommand) {
     case 1:
         m_uiPicture = (m_uiPicture + 1) % m_uiNumPictures;
-        Unk7F00E5F4();
+        ShowPicture();
         return TTRUE;
     case 6:
         if (m_uiPicture == 0)
             m_uiPicture = m_uiNumPictures - 1;
         else
             m_uiPicture--;
-        Unk7F00E5F4();
+        ShowPicture();
         return TTRUE;
     case 2:
         m_iUnk08 = 0;
@@ -63,7 +63,7 @@ TBOOL TUnk7F00E458::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F00E458::Unk7F00E5F4()
+void TUnk7F00E458::ShowPicture()
 {
     // "NTSC" comes before the format in .rodata, and the original keeps the
     // string's address in a saved register for its destructor: a local

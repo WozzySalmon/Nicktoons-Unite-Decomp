@@ -731,7 +731,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
                 ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
-                    TUnk80195D14::ms_pSingleton->Unk7F1C6644(m_vTranslation, 0)->m_vTranslation);
+                    TUnk80195D14::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
                 pShot->m_pUnk44 = this;
                 StartWandEffect(2);
             }

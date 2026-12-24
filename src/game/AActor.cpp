@@ -42,16 +42,16 @@ TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString);
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
-    void *pFound = pManager->Unk7F021938(&strName);
+    void *pFound = pManager->FindType(&strName);
 
     if (pFound == TNULL) {
-        m_pAnimD0 = (AAnimatableObject *)pManager->Unk7F021524(a_rString.m_pBuffer, (TINT)this, 0);
+        m_pAnimD0 = (AAnimatableObject *)pManager->CreateObjectFromModel(a_rString.m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0 == TNULL)
             return TFALSE;
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     } else {
-        m_pAnimD0 = pManager->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pAnimD0 = pManager->CreateObjectFromType(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }

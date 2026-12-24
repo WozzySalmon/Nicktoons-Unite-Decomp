@@ -199,7 +199,7 @@ void APhaseSoldier::OnDeath()
         TString8 sEffect1("fx_phasesoldierexplosion");
         TString8 sEffect2("fx_phasesoldierexplosionadd");
         TVector4 oColour(0.607843f, 0.607843f, 1.0f, 1.0f);
-        pEffects->Unk7F1FF90C(vTransform, lbl_80197150, lbl_8019714C, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
+        pEffects->StartExplosion(vTransform, lbl_80197150, lbl_8019714C, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
     }
     AEnemy::OnDeath();
 }

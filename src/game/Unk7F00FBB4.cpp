@@ -37,17 +37,17 @@ bool TUnk7F0AEBDCNodeList::IsEmpty() const
     return m_oRoot.m_pNext == &m_oRoot;
 }
 
-TINT TUnk7F063540Hits::Unk7F00FCA4()
+TINT TUnk7F063540Hits::Size()
 {
     return m_iCount;
 }
 
-TUnk7F0649Hit *TUnk7F063540Hits::Unk7F00FCAC()
+TUnk7F0649Hit *TUnk7F063540Hits::PushBack()
 {
     return &m_aHits[m_iCount++];
 }
 
-TINT ACollisionModelSet::Unk7F00FCC8()
+TINT ACollisionModelSet::Size()
 {
     return m_iCount;
 }

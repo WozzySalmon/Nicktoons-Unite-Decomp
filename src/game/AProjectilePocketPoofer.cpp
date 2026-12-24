@@ -61,7 +61,7 @@ void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
         lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_801971B0);
-        TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
+        TINT iType = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xC), 0xC);
         AParticle *pParticle = (AParticle *)pObj->EmitOne();
         if ((m_pUnk50 = pParticle) != TNULL) {
             TFLOAT fUnk5C;
@@ -128,7 +128,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vCurrent = m_vUnk10;
     TVector4 vDirection = vCurrent - vPrev;
     TFLOAT fDistance = vDirection.NormaliseMag();
-    TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
+    TINT iType = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xC), 0xC);
     TBOOL bBoth = iType == 2 && m_iUnk54 == 1;
 
     TVector4 vHit;

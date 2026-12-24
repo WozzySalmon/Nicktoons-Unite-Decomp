@@ -80,7 +80,7 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
         // the enemy behaviour refuses it.
         if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
             return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
-        GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
+        GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->GetFirstControlled(), 0);
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
     }
     return AEnemySchedule::StartTask(a_iUnk);

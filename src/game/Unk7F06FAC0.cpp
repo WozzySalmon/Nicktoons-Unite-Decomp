@@ -38,7 +38,7 @@ public:
 
 extern TUnk801956D8Local *lbl_801956D8 __asm__("_t10TSingleton1Z10AGUISystem.ms_pSingleton");
 
-void Unk7F1C70C4(TUnk80195D14 *a_pPlayers) __asm__("Unk7F1C70C4__12TUnk80195D14");
+void TeleportAIPlayers(TUnk80195D14 *a_pPlayers) __asm__("TeleportAIPlayers__12TUnk80195D14");
 
 extern TUnk80195858Local *lbl_80195858;
 
@@ -75,8 +75,8 @@ extern const TFLOAT lbl_801984EC;
 
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 
-// AVibrationManager::Unk7F02F6F4, which returns the rumble handle.
-TINT Unk7F02F6F4Handle(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("Unk7F02F6F4__17AVibrationManageriiiii");
+// AVibrationManager::PlayByStrength, which returns the rumble handle.
+TINT Unk7F02F6F4Handle(AVibrationManager *a_pThis, TINT a_i0, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("PlayByStrength__17AVibrationManageriiiii");
 
 // Float globals of other units.
 extern TFLOAT lbl_80195988;
@@ -196,15 +196,15 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
         oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "ss_cam", TNULL);
 
     TUnk80195678 *pTable = TUnk80195678::ms_pSingleton;
-    void *pFound = pTable->Unk7F021938(&oName);
+    void *pFound = pTable->FindType(&oName);
     if (pFound == TNULL) {
-        m_pAnimD0 = pTable->Unk7F021524(oName.GetString8().m_pBuffer, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromModel(oName.GetString8().m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0 != TNULL) {
             TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
             m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
-        m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pAnimD0 = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
@@ -222,12 +222,12 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
         m_iUnk174 = oModel->GetBone(TString8("ss_cam", TNULL));
     }
 
-    pFound = pTable->Unk7F021938(&s_strUnk80126A80.m_oString);
+    pFound = pTable->FindType(&s_strUnk80126A80.m_oString);
     if (pFound == TNULL) {
         const TString8 *pString = s_strUnk80126A80.m_oString.GetPtr() ? &s_strUnk80126A80.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty;
-        m_pUnk51C = pTable->Unk7F021524((const TCHAR *)*pString, (TINT)this, 0);
+        m_pUnk51C = pTable->CreateObjectFromModel((const TCHAR *)*pString, (TINT)this, 0);
     } else {
-        m_pUnk51C = pTable->Unk7F02149C(pFound, (TINT)this, 0);
+        m_pUnk51C = pTable->CreateObjectFromType(pFound, (TINT)this, 0);
     }
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
@@ -265,7 +265,7 @@ TUnk80195960::~TUnk80195960()
             oSet = m_pUnk51C->m_oUnk18.m_pNamedAnimationSet;
             oSet->RemoveAnimation(m_pUnk520);
         }
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk51C);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk51C);
     }
     if (m_pUnk520)
         delete m_pUnk520;
@@ -403,7 +403,7 @@ void TUnk80195960::Unk7F070DB4(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_pAnimD0->GetModelRef()->GetSkeletonInstance()->UpdateState();
-    TBOOL bAnimating = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL ? 1 : 0;
+    TBOOL bAnimating = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL ? 1 : 0;
     if (bAnimating) {
         TMatrix44 oMatrix;
         {
@@ -434,7 +434,7 @@ void TUnk80195960::Unk7F070FF4(TINT a_iMode)
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
         m_iUnk1B8 = m_iUnk160;
         m_pUnk1BC = (ANTWorldEntity *)m_iUnk160;
-        Unk7F1C70C4(pPlayers);
+        TeleportAIPlayers(pPlayers);
     }
     m_iUnk160 = a_iMode;
     switch (a_iMode) {
@@ -736,7 +736,7 @@ void TUnk80195960::Unk7F071FC8()
     }
     for (TINT i = 0; i < 4; i++) {
         if (m_aiUnk550[i] != -1) {
-            AVibrationManager::ms_pSingleton->Unk7F02F6A8(m_aiUnk550[i]);
+            AVibrationManager::ms_pSingleton->Stop(m_aiUnk550[i]);
             m_aiUnk550[i] = -1;
         }
     }
@@ -764,7 +764,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
     const TFLOAT fFade = 1.0f;
     ACamera *pCamera = (ACamera *)m_pUnk164;
     pWorld->CollideRay(pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD), fRange, &oHits, TNULL, TNULL, 2, -0xB1, 0x27);
-    for (TINT i = 0; i < oHits.Unk7F00FCA4(); i++) {
+    for (TINT i = 0; i < oHits.Size(); i++) {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)oHits.m_aHits[i].m_iUnk10;
         if (pEntity != TNULL && pEntity->TestUnkB8(2)) {
             if (pEntity->m_pUnkBCList == TNULL) {
@@ -1013,10 +1013,10 @@ void TUnk80195960::Unk7F073538(TFLOAT a_fDeltaTime)
 TFLOAT TUnk80195960::Unk7F0736D4(const TPString8 &a_rName)
 {
     TUnk7F0247A4 *pSet = &m_pUnk51C->m_oUnk18;
-    TUnk7F02496C *pAnim = pSet->Unk7F024B3C(pSet->m_llAnimRefs, a_rName);
+    TUnk7F02496C *pAnim = pSet->FindRef(pSet->m_llAnimRefs, a_rName);
     if (pAnim == TNULL)
-        pAnim = pSet->Unk7F024B3C(pSet->m_llOverlayAnimRefs, a_rName);
-    return pAnim->Unk7F024674();
+        pAnim = pSet->FindRef(pSet->m_llOverlayAnimRefs, a_rName);
+    return pAnim->GetDuration();
 }
 
 void TUnk80195960::Unk7F073730(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2)

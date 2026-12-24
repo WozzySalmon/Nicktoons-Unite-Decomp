@@ -41,8 +41,8 @@ public:
     virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
     // ANTEntityManager::FindByName calls this slot and passes the returned
     // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
-    virtual TString8 *Unk7F23A12C(); // slot 2
-    virtual void Unk7F23A134(const TCHAR *a_szName); // slot 3
+    virtual TString8 *GetActorName(); // slot 2
+    virtual void SetActorName(const TCHAR *a_szName); // slot 3
     // Slot 4 takes the frame time (ANTWorldEntity's passes f1 on to slot 11;
     // ASSeqController's update passes it to the actors).
     virtual void Unk4(TFLOAT a_fDeltaTime) = 0;

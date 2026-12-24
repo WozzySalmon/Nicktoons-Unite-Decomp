@@ -97,7 +97,7 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
             TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
             if (pAnimation)
-                pAnimation->Unk7F0246C8(0.5f);
+                pAnimation->SetSpeed(0.5f);
 
             TFLOAT fLength = m_pAnimD0->GetAnimationDuration(lbl_80196E80);
             m_pAnimD0->GetModelRef()->BlendToState(0, fLength);
@@ -180,11 +180,11 @@ void APropAnemone::Unk7F07DB8C()
     if (m_iUnk1AC == 0) {
         TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
         if (pAnimation)
-            pAnimation->Unk7F0246C8(0.0f);
+            pAnimation->SetSpeed(0.0f);
     } else {
         TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E4C);
         if (pAnimation)
-            pAnimation->Unk7F0246C8(0.0f);
+            pAnimation->SetSpeed(0.0f);
     }
 }
 

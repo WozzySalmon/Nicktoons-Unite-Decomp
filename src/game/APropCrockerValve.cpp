@@ -144,7 +144,7 @@ void APropCrockerValve::Unk7F084718()
         TString8 strExplosion("fx_ddaytrooperexplosion");
         TString8 strExplosionAdd("fx_ddaytrooperexplosionadd");
         TVector4 vColour(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f);
-        pMgr->Unk7F1FF90C(
+        pMgr->StartExplosion(
             vUnk, lbl_80196F18, lbl_80196F14, strExplosion, strExplosionAdd,
             0, vColour, 1, 0.75f);
     }

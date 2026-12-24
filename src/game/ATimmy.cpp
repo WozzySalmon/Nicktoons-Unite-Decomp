@@ -43,7 +43,7 @@ extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 void Unk7F09BD5C() __asm__("SetVisible__13APlayerEntityi");
 TBOOL Unk7F074A30(TINT a_iIndex);
 TBOOL Unk7F074A60(TINT a_iIndex);
-/* fn_7F024B3C is TUnk7F0247A4::Unk7F024B3C, declared in TUnk7F0247A4.h. */
+/* fn_7F024B3C is TUnk7F0247A4::FindRef, declared in TUnk7F0247A4.h. */
 void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
 // Pooled animation names, defined at the end of this file in the order of
@@ -134,7 +134,7 @@ ATimmy::ATimmy()
     m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
     m_pUnk3A8 = new AShieldTimmy(this);
     ATimmy::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->Unk7F19526C(1);
+    TUnk80195C40::ms_pSingleton->SelectFirst(1);
     ATimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "timmy";
@@ -168,12 +168,12 @@ ATimmy::~ATimmy()
 
 static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
-    return a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llAnimRefs, a_rName);
+    return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llAnimRefs, a_rName);
 }
 
 static inline TUnk7F02496C *FindOverlayAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
-    return a_pAnim->m_oUnk18.Unk7F024B3C(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rName);
+    return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rName);
 }
 
 void *ATimmy::CreateBehaviour()
@@ -1031,7 +1031,7 @@ TBOOL ATimmy::CanUseRemedy()
     if ((GetState() == 2 || Unk7F074A60(GetState())) && m_iUnk340 == 0) {
         TBOOL bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0;
         if (!bEmpty && m_iUnk578 == 0 && m_iUnk430 == 0 && m_iUnk40C == 0 &&
-            TUnk80195C40::ms_pSingleton->Unk7F19620C(TUnk80195C40::Unk7F196500(0xD), 0xD) != 0)
+            TUnk80195C40::ms_pSingleton->IsUnlocked(TUnk80195C40::GetWeaponOwner(0xD), 0xD) != 0)
             return TTRUE;
     }
     return TFALSE;

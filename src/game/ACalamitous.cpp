@@ -278,10 +278,10 @@ ACalamitous::ACalamitous()
     AEnemyBoss::Reset(1);
     m_pUnk404->ShowElement(0);
     m_strUnk8 = "CalamitousBoss";
-    m_apTurret[0]->Unk7F23A134("CalamitousB1");
-    m_apTurret[1]->Unk7F23A134("CalamitousB2");
-    m_apTurret[2]->Unk7F23A134("CalamitousB3");
-    m_apTurret[3]->Unk7F23A134("CalamitousB4");
+    m_apTurret[0]->SetActorName("CalamitousB1");
+    m_apTurret[1]->SetActorName("CalamitousB2");
+    m_apTurret[2]->SetActorName("CalamitousB3");
+    m_apTurret[3]->SetActorName("CalamitousB4");
     m_pCollision854 = (ACalamitousCollisionEntity *)ANTEntityManager::ms_pSingleton->CreateEntity(&ACalamitousCollisionEntity::ms_oClass);
     m_pCollision854->SetPosition(m_vecUnk880);
     GetModelRef(pChar)->Unk7F05D0AC();

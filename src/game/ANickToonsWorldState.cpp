@@ -55,10 +55,10 @@ void *Unk7F01A1A0(void) __asm__("__12TUnk801959B8");
 // TUnk7F01CC28's constructor (game/ACamera.cpp).
 void *Unk7F01CC28(void) __asm__("__12TUnk7F01CC28");
 void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
-// The message box's Unk7F218080 (game/TUnk7F215A70.cpp). Its header can't be
+// The message box's AttachToCorner (game/TUnk7F215A70.cpp). Its header can't be
 // included here: game/ACamera.h still has a stand-in of TUnk7F038C88.
-void Unk7F218080(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
-    __asm__("Unk7F218080__12TUnk7F215A70P12T2GUIElement");
+void AttachToCorner(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
+    __asm__("AttachToCorner__12TUnk7F215A70P12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
 TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
 void Unk7F070F60(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("Unk7F070F60__12TUnk80195960P7ACamera");
@@ -100,7 +100,7 @@ void ANickToonsWorldState::OnActivate()
     ((TGUIScreen *)TUnk801956D8::ms_pSingleton->m_pUnk4)->SetPointerVisible(TFALSE);
     m_iUnk78 = 0;
     if (TUnk801956B4::ms_pSingleton->m_oUnk04.IsEmpty() == TTRUE)
-        TUnk801956B4::ms_pSingleton->Unk7F02EB94(0);
+        TUnk801956B4::ms_pSingleton->JoinAllDevices(0);
 }
 
 void ANickToonsWorldState::OnDeactivate()
@@ -112,7 +112,7 @@ void ANickToonsWorldState::OnDeactivate()
     }
 
     TUnk801956D8::ms_pSingleton->m_iUnkD0 = 2;
-    AVibrationManager::ms_pSingleton->Unk7F02F654();
+    AVibrationManager::ms_pSingleton->Reset();
     AGameState *pState = AGameStateController::ms_pSingleton->m_pCurrentState;
     if (pState != TNULL) {
         // Leaving for anything but a fly-through (or the in-game menu in
@@ -134,7 +134,7 @@ void ANickToonsWorldState::OnDeactivate()
             }
         }
         if (TUnk80195D14::IsSingletonCreated() == TTRUE)
-            TUnk80195D14::ms_pSingleton->Unk7F1C7568();
+            TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
     }
 
     m_iUnkA8 = m_HUDParams.m_uiFlags;
@@ -172,22 +172,22 @@ void ANickToonsWorldState::OnInsertion()
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     lbl_80195F34 = 1;
-    TUnk80195D14::ms_pSingleton->m_vecUnk2F0 = TUnk80195D14::ms_pSingleton->Unk7F1C7134();
+    TUnk80195D14::ms_pSingleton->m_vecUnk2F0 = TUnk80195D14::ms_pSingleton->GetCentre();
     StartOpeningSequence();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 0;
     TriggerRoomEntities();
     m_oUnkB4.SetAttachment(3, 6);
     Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
-    Unk7F218080(m_pMessageBox, &m_oUnkB4);
+    AttachToCorner(m_pMessageBox, &m_oUnkB4);
     m_oUnkB4.SetFlag(1, TFALSE);
     if (TUnk80195C40::ms_pSingleton->m_iUnk518 == 1)
-        TUnk80195C40::ms_pSingleton->Unk7F196138();
+        TUnk80195C40::ms_pSingleton->UnlockAll();
 }
 
 void ANickToonsWorldState::OnRemoval()
 {
-    TUnk80195710::ms_pSingleton->Unk7F03A2AC(0.0f);
-    AVibrationManager::ms_pSingleton->Unk7F02F654();
+    TUnk80195710::ms_pSingleton->FadeOut(0.0f);
+    AVibrationManager::ms_pSingleton->Reset();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 2;
     lbl_80195F34 = 0;
     g_oTheApp.SetUnk74(0);
@@ -242,14 +242,14 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_iUnkA4 == 0) {
             AGameStateController::ms_pSingleton->GetUnk()->Unk13();
             AInGameMainMenuState *pMenu = new AInGameMainMenuState(6);
-            pMenu->SetInputEvent(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
+            pMenu->SetInputEvent(TUnk801956A0::ms_pSingleton->GetFirstDevice());
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iUnkA4 = 1;
             return TTRUE;
         }
         TINT iCmd = Unk7F06D3D4(m_pUnk58->m_uiUnk08);
         if (m_iUnkA0 == 0) {
-            g_oTheApp.m_pUnk6C->Unk7F24091C(iCmd);
+            g_oTheApp.m_pUnk6C->ReachLevel(iCmd);
             if (m_iUnk90 != 0)
                 AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
             m_iUnkA0 = 1;
@@ -358,7 +358,7 @@ TBOOL ANickToonsWorldState::Unk7F06E48C(TInputDevice *a_pDevice)
         if (TUnk80195D14::ms_pSingleton == TNULL)
             bUnk = 0;
         if (bUnk == 1)
-            TUnk80195D14::ms_pSingleton->Unk7F1C7568();
+            TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(2);
         pMenu->SetInputEvent(a_pDevice);
@@ -374,7 +374,7 @@ TBOOL ANickToonsWorldState::Unk7F06E538(TInputDevice *a_pDevice)
         if (TUnk80195D14::ms_pSingleton == TNULL)
             bUnk = 0;
         if (bUnk == 1)
-            TUnk80195D14::ms_pSingleton->Unk7F1C7568();
+            TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(4);
         pMenu->SetInputEvent(a_pDevice);
@@ -390,7 +390,7 @@ TBOOL ANickToonsWorldState::Unk7F06E5E4(TInputDevice *a_pDevice)
         if (TUnk80195D14::ms_pSingleton == TNULL)
             bUnk = 0;
         if (bUnk == 1)
-            TUnk80195D14::ms_pSingleton->Unk7F1C7568();
+            TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
         AGameStateController::ms_pSingleton->GetUnk()->Unk13();
         AInGameMainMenuState *pMenu = new AInGameMainMenuState(3);
         pMenu->SetInputEvent(a_pDevice);
@@ -583,8 +583,8 @@ void TUnk80195958::Unk7F06EFE8(TINT a_iValue)
 void ANickToonsWorldState::Unk7F06EFF8()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    if (pPlayers->Unk7F1C64D0() == 0 && lbl_80195DE4 != 0)
-        pPlayers->Unk7F1C5B08((TInputDevice *)lbl_80195DE4);
+    if (pPlayers->IsAnyControlled() == 0 && lbl_80195DE4 != 0)
+        pPlayers->AssignDevice((TInputDevice *)lbl_80195DE4);
 }
 
 inline TBOOL ANickToonsWorldState::Unk23() { return TTRUE; }

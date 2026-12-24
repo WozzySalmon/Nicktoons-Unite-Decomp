@@ -69,64 +69,64 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L16833-L16841 -->
 - Player manager (`game/Unk7F1C27E4.cpp`): the nearest-player searches
-  `Unk7F1C6644` (player, ground distance), `Unk7F1C6710` (that distance),
-  `Unk7F1C67D4` (full distance, two virtual tests and a maximum) and
-  `Unk7F1C68D4` (fewest claimed slots, the index out through a pointer)
+  `GetClosestPlayer` (player, ground distance), `GetClosestPlayerDistanceSq` (that distance),
+  `GetClosestPlayerWithin` (full distance, two virtual tests and a maximum) and
+  `GetLeastFollowedPlayer` (fewest claimed slots, the index out through a pointer)
   match. Shapes: each test is its own `if (...) continue;` (the bool
   parameters then live in saved CR fields, `mfcr`/`mtcrf`), the distance
   test is `if (fDistance >= fClosest) continue;` (`cror eq,gt; bso`), the
   start value is the shared `.sdata2` FLT_MAX `lbl_801984EC` (a literal
-  goes to `.rodata`), and `Unk7F1C68D4`'s loop is `i <= 3`.
+  goes to `.rodata`), and `GetLeastFollowedPlayer`'s loop is `i <= 3`.
 
 <!-- archive: L16842-L16848 -->
-- Player manager: the all-player checks `Unk7F1C6B18`, `Unk7F1C6BE0`,
-  `Unk7F1C6D38` and `Unk7F1C6E40` match. They test the players in the
-  order 2, 3, 0, 1 (`Unk7F1C6D38`: 2, 0, 1, then 3). Shapes: one combined
+- Player manager: the all-player checks `AreAllDead`, `AreAllControlledDead`,
+  `IsOnlyDannyPossessing` and `IsAnyInChains` match. They test the players in the
+  order 2, 3, 0, 1 (`IsOnlyDannyPossessing`: 2, 0, 1, then 3). Shapes: one combined
   condition per function (`TBOOL b = TFALSE; if (a && b && ...) b = TTRUE;`
   or `if ((...) || (...)) return TFALSE;`: separate `if`s give separate
   `li r3,0` blocks); the 0x4E0 test goes through an inline that returns
   `!= TNULL` (the original materialises the bool).
 
 <!-- archive: L16849-L16856 -->
-- Player manager: `Unk7F1C7134` (the players' average position) and
-  `Unk7F1C7450` (a player's claim slot nearest a position) match.
-  `Unk7F1C7134` is a static that fills and returns its output reference
+- Player manager: `GetCentre` (the players' average position) and
+  `GetClosestSlot` (a player's claim slot nearest a position) match.
+  `GetCentre` is a static that fills and returns its output reference
   (the callers have no `crclr`); its scale is `vSum *= 0.25f` (calling
-  `Multiply` directly loads the address again). `Unk7F1C7450` binds the
+  `Multiply` directly loads the address again). `GetClosestSlot` binds the
   returned matrix to a `const TMatrix44 &`, declares the slot vector before
   the loop and assigns it inside, and indexes the claim slots base first,
   so `m_aUnk60` is now a `T2Array` (like `m_apPlayers`).
 
 <!-- archive: L16857-L16868 -->
-- Player manager (`game/Unk7F1C27E4.cpp`), five more: `Unk7F1C6ED8`
+- Player manager (`game/Unk7F1C27E4.cpp`), five more: `SetSwapChoice`
   (switch on the controller, nested tests on the chosen player, calls the
   empty `Unk7F1C6ED4` with a pair number 0 to 5, then `GetPlayer(...)->
-  ResetCommandButton()` for both), `Unk7F1C7218` (marks the five nearest AI nodes
+  ResetCommandButton()` for both), `MarkClosestNodes` (marks the five nearest AI nodes
   of a player with flag 0x80; `GetClosestNodes2` is called before the two
   iterators are declared, and the player pointer is a local),
-  `Unk7F1C7568` (each player's `FindComponent<APlayerInputComponent>()->
-  ReleaseAllButtons()`), `Unk7F1C653C` (the event source is loaded once before
+  `ReleaseAllButtons` (each player's `FindComponent<APlayerInputComponent>()->
+  ReleaseAllButtons()`), `ProcessInput` (the event source is loaded once before
   the loop and is the left operand of `==`; the parameter is
   `const InputEvent *` like `ProcessCommand`'s, cast for
   `APlayerInputComponent::HandleDoodad`). `ANickToonsWorldState` now calls
-  `Unk7F1C7568` as a member.
+  `ReleaseAllButtons` as a member.
 
 <!-- archive: L16869-L16879 -->
-- Player manager, three more: `Unk7F1C6060` (the 0x24 words are a
+- Player manager, three more: `SetController` (the 0x24 words are a
   `T2Array` of four 8-byte `TUnk80195D14Device` entries: the original adds
-  the array base first), `Unk7F1C63F8` (per-frame update; the timer test is
+  the array base first), `Update` (per-frame update; the timer test is
   an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
-  `cror`), `Unk7F1C64D0` (any player's `IsPlayerControlled`, no null check; the
+  `cror`), `IsAnyControlled` (any player's `IsPlayerControlled`, no null check; the
   world state now calls it as a member). Near miss: the `TUnk80195D1C`
   constructor (`li r4` and `addi r3` for `MemClear` in the other order).
-  `Unk7F1C7934` (was `fn_7F1C7934`, the 16-bit sum of the counters) matches
+  `StoreToSave` (was `fn_7F1C7934`, the 16-bit sum of the counters) matches
   with `TUINT16 uiValue = GetOld(i); iTotal += uiValue;` through an inline
   `GetOld` accessor: `m_aiOld[i]` read directly is narrowed to `lhz` before
   inlining, as `docs/prodg_notes.md` describes for `u16 = u16 + u32`.
 
 <!-- archive: L16880-L16893 -->
 - Player manager destructor (`_._12TUnk80195D14`, was `fn_7F1C5968`) and
-  `Unk7F1C5D64` match. Layout facts behind them: `TUnk80195D14` derives
+  `JoinPlayer` match. Layout facts behind them: `TUnk80195D14` derives
   from `TUnkSingletonBaseD` (the singleton is cleared after the members'
   destructors) and has a virtual destructor, vtable pointer at 0x310, size
   0x320; 0x300 is a `TArray<TINT>` (the characters' colours, was
@@ -154,11 +154,11 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   declaration don't do it.
 
 <!-- archive: L16905-L16916 -->
-- Player manager: `Unk7F1C5EB0` (takes a player's device away) and
-  `Unk7F1C6110` (moves a device from one player to another) match.
-  `Unk7F1C5EB0`'s search of `m_aUnk2DC` is the inline `ReplaceUnk2DC`
+- Player manager: `ReleasePlayer` (takes a player's device away) and
+  `SwapPlayer` (moves a device from one player to another) match.
+  `ReleasePlayer`'s search of `m_aUnk2DC` is the inline `ReplaceUnk2DC`
   (a `return` inside it; a `break` written in the function makes GCC peel
-  the first test). `Unk7F1C6110` writes its two "play sound 1 and return"
+  the first test). `SwapPlayer` writes its two "play sound 1 and return"
   exits separately (GCC merges them), declares the vector after the
   schedule check (it gets the slot above the component iterator), and
   copies the device words one by one (a struct copy loads them through a

@@ -33,7 +33,7 @@
 // ---- TUnk7F219740 ----
 
 // The player's name (game/TUnk80195DE0.cpp).
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer) __asm__("Unk7F20A47C__Fi");
+const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
 
 // Two of the game's fonts.
 extern T2GUIFont *lbl_801956C4 __asm__("lbl_801956C4");
@@ -58,7 +58,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
 
     // The name.
     m_pUnkB4 = new TUnk7F20E4B0();
-    const TWCHAR *wszName = Unk7F20A47C(a_pPlayer->m_iUnk314);
+    const TWCHAR *wszName = GetPlayerName(a_pPlayer->m_iUnk314);
     m_pUnkB4->SetUpText((TINT)pFont, wszName, pData->m_fUnk110);
     m_pUnkB4->SetAttachment(3, 3);
     m_pUnkB4->m_oText.SetAttachment(3, 3);
@@ -75,7 +75,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkB8->m_iUnk3C = 0;
 
     // The character's picture.
-    T2GUITextureSection *pSection = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(m_pPlayer->m_pUnk318);
+    T2GUITextureSection *pSection = TUnk80195DE0::ms_pSingleton->GetCharacterIcon(m_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));

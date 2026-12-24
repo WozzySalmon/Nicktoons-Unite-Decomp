@@ -51,11 +51,11 @@ void TUnk7F00D43C::OnRemoval()
             TUnk7F00AFB8 *pNext = new TUnk7F00AFB8(m_pScreen->m_pState, m_pMemory);
             m_pScreen->SwitchTo(pNext);
         } else {
-            m_pScreen->Unk7F00DC4C();
+            m_pScreen->DeleteMemory();
             m_pScreen->Unk10(8);
         }
     } else {
-        m_pScreen->Unk7F00DC4C();
+        m_pScreen->DeleteMemory();
         m_pScreen->Unk10(0);
     }
 }
@@ -100,7 +100,7 @@ TBOOL TUnk7F00D59C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00D59C::Unk7F00D78C()
+void TUnk7F00D59C::UseSlotZero()
 {
     TINT iSlot = 0;
 
@@ -109,12 +109,12 @@ void TUnk7F00D59C::Unk7F00D78C()
 
     // Take the slots, but keep the options.
     TUnk7F240314_C0 oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0;
-    g_oTheApp.m_pUnk68->Unk7F2405BC(m_pMemory);
+    g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
 
     TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(TUnk7F2402AC));
-    TUnk80195D1C::ms_pSingleton->Unk7F1C796C();
-    TUnk80195D0C::ms_pSingleton->Unk7F1C5508();
+    TUnk80195D1C::ms_pSingleton->LoadFromSave();
+    TUnk80195D0C::ms_pSingleton->LoadFromSave();
     g_oTheApp.m_unk70 = iSlot;
 }
 
@@ -128,7 +128,7 @@ void TUnk7F00D59C::Unk10(TINT a_iStep)
         break;
     }
     case 10: {
-        Unk7F00DC4C();
+        DeleteMemory();
         g_oTheApp.m_unk70 = 0;
         g_oTheApp.m_pUnk6C->Init();
         TUnk7F240314_C *pData = g_oTheApp.m_pUnk68->m_pUnkC;
@@ -165,7 +165,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
             Unk10(10);
         break;
     case 6: {
-        Unk7F00D78C();
+        UseSlotZero();
         if (m_pMemory)
             delete m_pMemory;
         m_pMemory = TNULL;
@@ -216,7 +216,7 @@ void TUnk7F00D59C::Unk06(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00D59C::Unk7F00DC4C()
+void TUnk7F00D59C::DeleteMemory()
 {
     if (m_pMemory)
         delete m_pMemory;

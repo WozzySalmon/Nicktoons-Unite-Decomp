@@ -62,13 +62,13 @@ public:
     virtual ~TUnk80195D08();
 
     // Fills the table.
-    void Unk7F1C305C() __asm__("fn_7F1C305C");
+    void InitItems() __asm__("fn_7F1C305C");
     // The sub-quest tokens the four players hold.
-    TINT Unk7F1C5084();
-    void Unk7F1C50C4();
+    TINT GetTokenTotal();
+    void ClearTokens();
     // The icon of the current item, and its colour.
-    T2GUITextureSection *Unk7F1C5104();
-    TINT Unk7F1C5268();
+    T2GUITextureSection *GetIcon();
+    TINT GetIconColour();
 
     typedef TUnk80195D08Table::Iterator Iterator;
 

@@ -72,7 +72,7 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
         TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iUnk2E4];
         TUINT uiState = (TUINT)(rEffect.m_iUnk6C - 2);
         if (uiState <= 1 && m_iUnk2E4 <= 3) {
-            if (TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(9), 9) == 2) {
+            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
                 ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
                 TUnk7F0A7CCC oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
@@ -136,8 +136,8 @@ void AWeaponShrinkGun::GetMaxTargets()
 {
     TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
-    TINT iType = TUnk80195C40::Unk7F196500(9);
-    TBOOL bValue = pManager->Unk7F196290(iType, 9) == 0;
+    TINT iType = TUnk80195C40::GetWeaponOwner(9);
+    TBOOL bValue = pManager->GetLevel(iType, 9) == 0;
     TINT iValue = 5;
     if (bValue)
         iValue = 4;

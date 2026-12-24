@@ -182,10 +182,10 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fUnk230 + a_fDeltaTime;
     m_fUnk230 = 0.0f;
 
-    TUnk7F022F6C *pAnim = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F022F6C *pAnim = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.GetMainAnimation();
     TFLOAT fVar;
     if (pAnim != TNULL) {
-        fVar = pAnim->Unk7F024674() - pAnim->Unk7F02470C();
+        fVar = pAnim->GetDuration() - pAnim->GetTime();
     } else {
         fVar = 0.0f;
     }
@@ -200,9 +200,9 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     }
 
     m_pAnimD0->PlayAnimation(lbl_80196E7C);
-    TUnk7F022F6C *pAnim2 = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F022F6C *pAnim2 = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnim2 != TNULL) {
-        pAnim2->Unk7F0246C8(m_fUnk224);
+        pAnim2->SetSpeed(m_fUnk224);
     }
     m_fUnk17C = m_fUnk178;
     m_oUnk1A0.Clear();

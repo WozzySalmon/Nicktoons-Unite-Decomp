@@ -209,11 +209,11 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
             break;
         }
     }
-    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->Unk7F1C6A0C()) {
+    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->GetNumControlled()) {
         for (TINT i = 0; i < 4; i++) {
-            if (TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i) &&
-                TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i)->IsPlayerControlled()) {
-                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
+            if (TUnk80195D14::ms_pSingleton->FindByCharacter(i) &&
+                TUnk80195D14::ms_pSingleton->FindByCharacter(i)->IsPlayerControlled()) {
+                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(i);
                 pNearby->PushBack(pPlayer);
             }
         }

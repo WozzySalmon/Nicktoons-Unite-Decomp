@@ -11,17 +11,17 @@ public:
     virtual ~TUnk801956B4();
 
     // The commands are passed by value (the callers copy them).
-    void Unk7F02E498(TUnkCommand a_oCommand, TINT a_iValue);
-    TBOOL Unk7F02E58C(TUnkCommand a_oCommand, TINT *a_pOut);
-    void Unk7F02E6FC(const TUnkCommand *a_pCommand);
-    TBOOL Unk7F02E7E8(TUnkCommand a_oCommand);
-    TBOOL Unk7F02E908(TUnkCommand a_oCommand);
-    TBOOL Unk7F02EA28(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
+    void AddLost(TUnkCommand a_oCommand, TINT a_iValue);
+    TBOOL TakeLost(TUnkCommand a_oCommand, TINT *a_pOut);
+    void AddJoined(const TUnkCommand *a_pCommand);
+    TBOOL HasJoined(TUnkCommand a_oCommand);
+    TBOOL IsLost(TUnkCommand a_oCommand);
+    TBOOL SetJoinedValues(const TUnkCommand *a_pCommand, TINT a_i0, TINT a_i1, TINT a_i2);
     void Update(TFLOAT a_fDeltaTime);
-    void Unk7F02EB94(TINT a_iUnk);
-    void Unk7F02ED38();
-    void Unk7F02F074();
-    void Unk7F02F098();
+    void JoinAllDevices(TINT a_iUnk);
+    void AssignPlayers();
+    void ClearLost();
+    void ClearJoined();
 
     // 0x000: the empty TSingleton base still takes 4 bytes
     TUnk7F02F0BCArray m_oUnk04; // 0x004

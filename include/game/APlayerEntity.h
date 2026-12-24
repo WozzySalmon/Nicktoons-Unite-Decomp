@@ -255,7 +255,7 @@ public:
     TINT m_iUnk394;                  // 0x394
     TFLOAT m_fUnk398;                // 0x398
     TINT m_iUnk39C;                  // 0x39C
-    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (TUnk80195D14::Unk7F1C708C)
+    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (TUnk80195D14::HasChosen)
     TINT m_iUnk3A4;                  // 0x3A4
     AShield *m_pUnk3A8;              // 0x3A8: the player's shield
     AShield *m_pUnk3AC;              // 0x3AC: the invulnerability shield

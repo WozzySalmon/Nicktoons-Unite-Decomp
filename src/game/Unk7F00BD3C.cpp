@@ -63,8 +63,8 @@ void TUnk7F00BD3C::Unk7F00C014()
 {
 }
 
-void Unk7F00C5F4(void *a_pData);
-void Unk7F00C604(void *a_pData);
+void QuestionAnswer0Callback(void *a_pData);
+void QuestionAnswer1Callback(void *a_pData);
 
 void TUnk7F00BD3C::OnInsertion()
 {
@@ -92,18 +92,18 @@ void TUnk7F00BD3C::OnInsertion()
 
     if (m_iNumAnswers == 2) {
         if (m_bNoFirst) {
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         } else {
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x156), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
-            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), Unk7F00C604, &m_pSelf, TNULL, -1.0f, -1.0f)
+            m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), QuestionAnswer1Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
                 ->SetEnabled(TTRUE);
         }
     } else {
-        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0), Unk7F00C5F4, &m_pSelf, TNULL, -1.0f, -1.0f)
+        m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0), QuestionAnswer0Callback, &m_pSelf, TNULL, -1.0f, -1.0f)
             ->SetEnabled(TTRUE);
     }
 
@@ -190,12 +190,12 @@ void TUnk7F00BD3C::Unk4(const TInputInterface::InputEvent *a_pInputEvent)
 }
 
 // The answers' callbacks: a_pData is the dialog's m_pSelf.
-void Unk7F00C5F4(void *a_pData)
+void QuestionAnswer0Callback(void *a_pData)
 {
     (*static_cast<TUnk7F00BD3C **>(a_pData))->m_iAnswer = 0;
 }
 
-void Unk7F00C604(void *a_pData)
+void QuestionAnswer1Callback(void *a_pData)
 {
     (*static_cast<TUnk7F00BD3C **>(a_pData))->m_iAnswer = 1;
 }

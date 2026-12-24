@@ -107,10 +107,10 @@ TUnk80195DE0::TUnk80195DE0()
     m_pUnk28->m_uiUnk44 = 1;
     pRoot->AddChildTail(m_pUnk28);
 
-    Unk7F205DE8();
-    Unk7F208C7C();
-    Unk7F20A01C(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
-    Unk7F20A088(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
+    InitWeaponIcons();
+    InitCharacterIcons();
+    ScaleRoot(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk138);
+    MoveRoot(TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk144, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk148);
 }
 
 TUnk80195DE0::~TUnk80195DE0()
@@ -132,7 +132,7 @@ TUnk80195DE0::~TUnk80195DE0()
 }
 
 // Fills the table of the power-up icons' texture section names.
-void TUnk80195DE0::Unk7F205DE8()
+void TUnk80195DE0::InitWeaponIcons()
 {
     m_oUnk04.Add(0, "GhostPunch");
     m_oUnk04.Add(1, "OverShadow");
@@ -154,7 +154,7 @@ void TUnk80195DE0::Unk7F205DE8()
 
 // Fills the table of the characters' names and their "bad" variants (here
 // the names are set before the key, as the original stores them).
-void TUnk80195DE0::Unk7F208C7C()
+void TUnk80195DE0::InitCharacterIcons()
 {
     m_oUnk14.Add(0, TUnk80195DE0Names("Jimmy", "JimmyBad"));
     m_oUnk14.Add(1, TUnk80195DE0Names("Timmy", "TimmyBad"));
@@ -162,7 +162,7 @@ void TUnk80195DE0::Unk7F208C7C()
     m_oUnk14.Add(2, TUnk80195DE0Names("Bob", "BobBad"));
 }
 
-T2GUITextureSection *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::GetWeaponIcon(TINT a_iKey)
 {
     TUnk80195DE0Icons::Iterator itEnd = m_oUnk04.End();
     TUnk80195DE0Icons::Iterator it = m_oUnk04.FindKey(a_iKey);
@@ -172,7 +172,7 @@ T2GUITextureSection *TUnk80195DE0::Unk7F20992C(TINT a_iKey)
     return pSection;
 }
 
-T2GUITextureSection *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::GetCharacterIcon(TINT a_iKey)
 {
     TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
@@ -182,7 +182,7 @@ T2GUITextureSection *TUnk80195DE0::Unk7F209A9C(TINT a_iKey)
     return pSection;
 }
 
-T2GUITextureSection *TUnk80195DE0::Unk7F209C0C(TINT a_iKey)
+T2GUITextureSection *TUnk80195DE0::GetCharacterBadIcon(TINT a_iKey)
 {
     TUnk80195DE0Icons2::Iterator itEnd = m_oUnk14.End();
     TUnk80195DE0Icons2::Iterator it = m_oUnk14.FindKey(a_iKey);
@@ -227,19 +227,19 @@ void T2GUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
     m_iUnk3C = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
 }
 
-void TUnk80195DE0::Unk7F20A01C(TFLOAT a_fScale)
+void TUnk80195DE0::ScaleRoot(TFLOAT a_fScale)
 {
     m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);
 }
 
-void TUnk80195DE0::Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY)
+void TUnk80195DE0::MoveRoot(TFLOAT a_fX, TFLOAT a_fY)
 {
     m_pUnk24->m_oTransform.SetTranslation(a_fX, a_fY);
 }
 
 // Moves a colour's parts towards a target's by a_fStep (alpha too when
 // a_iAlpha is 1) into *a_puiOut; TTRUE once it is the target.
-TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep)
+TINT BlendColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep)
 {
     TINT iMax = 0xFF;
     TFLOAT fR = (TFLOAT)(TINT)(a_uiColour >> 24) / (TFLOAT)iMax;
@@ -292,7 +292,7 @@ TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT
 }
 
 // TTRUE if the two colours are the same (with a_iAlpha 1, alpha too).
-TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
+TINT IsSameColour(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
 {
     if (a_iAlpha == 1)
         return a_uiColour1 == a_uiColour2;
@@ -305,11 +305,11 @@ TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha)
     return uiR1 == uiR2 && uiG1 == uiG2 && uiB1 == uiB2;
 }
 
-// A stripped function's int-to-float constant comes before Unk7F20A47C's.
+// A stripped function's int-to-float constant comes before GetPlayerName's.
 static TSTRIPPED TFLOAT TUnk80195DE0_StrippedToFloat(TINT a_iValue) { return (TFLOAT)a_iValue; }
 
 // Player a_iPlayer's name (texts 0x178 to 0x17B; TS16_LITERAL("") for another number).
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
+const TWCHAR *GetPlayerName(TINT a_iPlayer)
 {
     const TWCHAR *wszName = TS16_LITERAL("");
     switch (a_iPlayer) {
@@ -330,7 +330,7 @@ const TWCHAR *Unk7F20A47C(TINT a_iPlayer)
 }
 
 // Another text of each player (texts 0x127 to 0x12A; TS16_LITERAL("") for another number).
-const TWCHAR *Unk7F20A504(TINT a_iPlayer)
+const TWCHAR *GetCharacterName(TINT a_iPlayer)
 {
     const TWCHAR *wszText = TS16_LITERAL("");
     switch (a_iPlayer) {
@@ -405,7 +405,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
 }
 
 // TTRUE while a fly-through plays (the pushed state, else the current one).
-TBOOL TUnk80195DE0::Unk7F20A7EC()
+TBOOL TUnk80195DE0::IsFlyThroughPlaying()
 {
     AGameStateController *pStates = AGameStateController::ms_pSingleton;
     if (pStates->m_pCurrentState) {

@@ -62,9 +62,9 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 void APropTrampPlatform::Bounce()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E4C);
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnimation != TNULL)
-        pAnimation->Unk7F0246C8(m_fUnk278);
+        pAnimation->SetSpeed(m_fUnk278);
 }
 
 void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)

@@ -277,7 +277,7 @@ void AProjectilePopperMine::Unk06()
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     TUnk80195DB8 *pExplosions = TUnk80195DB8::ms_pSingleton;
-    pExplosions->Unk7F1FF90C(
+    pExplosions->StartExplosion(
         m_vUnk10, lbl_801971C0, lbl_801971BC, TString8("fx_ddaytrooperexplosion"),
         TString8("fx_ddaytrooperexplosionadd"), -1,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.35f);

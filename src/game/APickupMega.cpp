@@ -34,12 +34,12 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     m_fUnk2D4 = 0.0f;
 
     TUnk80195678 *pStrings = TUnk80195678::ms_pSingleton;
-    void *pFound = pStrings->Unk7F021938(a_pStr);
+    void *pFound = pStrings->FindType(a_pStr);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pStr->GetString8().m_pBuffer;
-        m_pUnk240 = pStrings->Unk7F021524(szName, 0, 0);
+        m_pUnk240 = pStrings->CreateObjectFromModel(szName, 0, 0);
     } else {
-        m_pUnk240 = pStrings->Unk7F02149C(pFound, 0, 0);
+        m_pUnk240 = pStrings->CreateObjectFromType(pFound, 0, 0);
     }
 
     m_pUnk240->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
@@ -76,7 +76,7 @@ APickupMega::~APickupMega()
 {
     if (m_pUnk240) {
         m_pUnk240->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk244);
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk240);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk240);
     }
     delete m_pUnk244;
 

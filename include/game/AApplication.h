@@ -145,14 +145,14 @@ public:
     void Shutdown();                  // fn_7F021430
     void Update(TFLOAT a_fDeltaTime); // fn_7F021A80
 
-    void Unk7F021478();
-    AAnimatableObject *Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2);
-    AAnimatableObject *Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F0215AC(AAnimatableObject *a_pObject);
-    void Unk7F0218E8(void *a_pObject);
-    void *Unk7F021938(const TPString8 *a_pName);
-    void Unk7F0219C4(TFile *a_pFile, const TCHAR *a_szName);
-    void Unk7F021A2C();
+    void DeleteTypes();
+    AAnimatableObject *CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2);
+    AAnimatableObject *CreateObjectFromModel(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2);
+    void AddBreakpoints(AAnimatableObject *a_pObject);
+    void DestroyObject(void *a_pObject);
+    void *FindType(const TPString8 *a_pName);
+    void AddType(TFile *a_pFile, const TCHAR *a_szName);
+    void RemoveAllTypes();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
@@ -190,19 +190,19 @@ struct TUnk7F240314_C0 {
     TUINT8 m_iUnk8;  // 0x08
     TUINT8 m_bUnk9;  // 0x09
 
-    void Unk7F2405E8();
-    void Unk7F2408E0(TFLOAT a_fValue);
-    void Unk7F2408E8(TFLOAT a_fValue);
-    void Unk7F2408F0(TUINT8 a_iValue);
-    void Unk7F2408F8(TBOOL a_bValue);
-    TUINT8 Unk7F240914();
-    TBOOL Unk7F240878();
+    void SetDefaults();
+    void SetSoundVolume(TFLOAT a_fValue);
+    void SetMusicVolume(TFLOAT a_fValue);
+    void SetSpeakerMode(TUINT8 a_iValue);
+    void SetFlag(TBOOL a_bValue);
+    TUINT8 GetSpeakerMode();
+    TBOOL IsValid();
 };
 class TUnk7F2402AC { // 0x38 bytes, at AApplication+0x6C; freed without a destructor
 public:
     TUnk7F2402AC() { Init(); }
     void Init();
-    void Unk7F24091C(TINT a_iValue);
+    void ReachLevel(TINT a_iValue);
 
     // 0x00..0x07; in a save slot, [1] is shown with text 0x5D, [2] is the
     // level (bit 15 set: none) and bit 0 of [3] hides the percentage.
@@ -232,7 +232,7 @@ public:
 
 class TUnk7F240314_C {
 public:
-    void Unk7F240400();
+    void Init();
     // The main menu's save screens reach the slots through this (an inline
     // accessor: indexing m_aSlots directly folds the 0xC offset into the
     // base, not the index).
@@ -249,12 +249,12 @@ class TUnk7F240314 { // 0x10 bytes, at AApplication+0x68
 public:
     TUnk7F240314(TUINT a_uiAlignment, TUINT a_uiSize, TUINT a_uiDataOffset, TUINT a_uiHeaderSize);
     ~TUnk7F240314();
-    void Unk7F240424();
-    void Unk7F240448();
-    void Unk7F2404AC();
-    TBOOL Unk7F2404E0();
-    TUINT32 Unk7F240570();
-    void Unk7F2405BC(TUnk7F240314 *a_pOther);
+    void InitData();
+    void InitHeader();
+    void UpdateChecksum();
+    TBOOL IsValid();
+    TUINT32 CalculateChecksum();
+    void CopyFrom(TUnk7F240314 *a_pOther);
 
     TUINT m_uiSize;             // 0x00
     TUINT m_uiAllocSize;        // 0x04

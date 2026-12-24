@@ -54,7 +54,7 @@ public:
         // The key is compared through its address, which the original keeps
         // in a register (`addi r4, r1, ...` then `lwz r10, 0(r4)`); using
         // a_rcValue directly lets the compiler fold the frame offset into
-        // the load instead (TUnk80195D08::Unk7F1C5104/Unk7F1C5268 only differ
+        // the load instead (TUnk80195D08::GetIcon/Unk7F1C5268 only differ
         // by this).
         const T *pValue = &a_rcValue;
         TINT iStart = 0;

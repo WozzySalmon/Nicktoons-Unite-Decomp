@@ -79,7 +79,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkB8->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
     m_pUnkB8->m_oText.SetUnk58(0);
 
-    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->Unk7F209A9C(a_pPlayer->m_pUnk318);
+    T2GUITextureSection *pEntry = TUnk80195DE0::ms_pSingleton->GetCharacterIcon(a_pPlayer->m_pUnk318);
     m_pUnkBC = new TUnk7F20E260();
     m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkBC->SetAttachment(4, 7);
@@ -160,7 +160,7 @@ void TUnk7F20C4B8::Tick(TFLOAT a_fDeltaTime)
         TINT iController = m_pPlayer->m_iUnk314;
         if (iController != 4) {
             if (m_iUnkD4 != iController) {
-                SetPictureColour(TUnk80195D14::ms_pSingleton->Unk7F1C7440(iController));
+                SetPictureColour(TUnk80195D14::ms_pSingleton->GetColour(iController));
                 m_pUnkC4->m_uiFlags |= 1;
             }
         } else if (m_pUnkC4->IsVisible() == TTRUE) {
@@ -175,7 +175,7 @@ void TUnk7F20C4B8::UpdateCount(APlayerEntity *a_pPlayer)
 {
     if (TUnk80195D1C::IsSingletonCreated() == TTRUE) {
         if (a_pPlayer->m_iUnk314 != 4)
-            m_iUnkCC = TUnk80195D1C::ms_pSingleton->Unk7F1C77F8(a_pPlayer->m_iUnk314);
+            m_iUnkCC = TUnk80195D1C::ms_pSingleton->GetTokens(a_pPlayer->m_iUnk314);
         else
             m_iUnkCC = 0;
     }

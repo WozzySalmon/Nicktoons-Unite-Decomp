@@ -17,14 +17,14 @@ public:
     TUnk80195DB8();
     virtual ~TUnk80195DB8();
     // Starts an effect and returns it (APlayerEntity uses the result).
-    TUnk7F1FE5D0 *Unk7F1FF90C(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
+    TUnk7F1FE5D0 *StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
                      const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
                      const TString8 &a_rUnk5, TINT a_iUnk6,
                      const TVector4 &a_rUnk7, TINT a_iUnk8,
                      TFLOAT a_fUnk9);
-    void Unk7F1FFA1C(TFLOAT a_fDeltaTime);
-    void Unk7F1FFA7C();
-    void Unk7F1FFACC();
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
+    void StopAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     TUINT8 m_aUnk04[0xC]; // 0x4

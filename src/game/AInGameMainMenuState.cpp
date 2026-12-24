@@ -228,10 +228,10 @@ TBOOL AInGameMainMenuState::Unk8(void *a_pInputEvent)
 TBOOL AInGameMainMenuState::Unk7(void *a_pUnk)
 {
     if (m_pMenu && m_iKind == 5 && TUnk801956B4::IsSingletonCreated() == TTRUE &&
-        TUnk801956B4::ms_pSingleton->m_iUnkEC == 0 && Unk7F012F60(static_cast<TObject *>(a_pUnk)) == TTRUE)
+        TUnk801956B4::ms_pSingleton->m_iUnkEC == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
         return m_pMenu->Unk06(a_pUnk);
     if (m_iKind != 0) {
-        Unk7F013040(static_cast<TObject *>(a_pUnk), this);
+        TryJoin(static_cast<TObject *>(a_pUnk), this);
         if (TUnk80195958::IsSingletonCreated())
             TUnk80195958::ms_pSingleton->m_iUnk94 = 0;
     } else {

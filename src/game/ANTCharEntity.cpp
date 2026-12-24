@@ -767,16 +767,16 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
             const TPString8 &rName = static_cast<TUnkBreakpointEvent *>(a_pEntry)->m_strName;
             if (rName == lbl_801970E0 || rName == lbl_801970DC) {
                 ReturnToIdle(1);
-                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
                 if (pAnim != TNULL) {
-                    pAnim->Unk7F024750(1.0f);
+                    pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
             } else if (rName == lbl_801970D8) {
                 SetState(1, -1.0f);
-                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+                TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
                 if (pAnim != TNULL) {
-                    pAnim->Unk7F024750(1.0f);
+                    pAnim->SetWeight(1.0f);
                     pAnim->m_pSkeleton->UpdateState();
                 }
             } else {
@@ -892,15 +892,15 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
             AAnimatableObject *pAnim = m_pAnimD0;
             TUnk7F02496C *pRef = pAnim->m_oUnk18.FindAnimationRef(GetJumpAnimation(a_iState));
             if (pRef)
-                pRef->Unk7F0246C8(1.3f);
+                pRef->SetSpeed(1.3f);
         }
         break;
     case 23:
         if (!m_pAnimD0->IsPlayingAnimation(GetJumpAnimation(23))) {
             m_pAnimD0->PlayAnimation(GetJumpAnimation(a_iState));
-            TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.Unk7F024BC8();
+            TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pRef) {
-                pRef->Unk7F024750(1.0f);
+                pRef->SetWeight(1.0f);
                 pRef->m_pSkeleton->UpdateState();
             }
         }
@@ -993,7 +993,7 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
         m_pAnimD0->PlayAnimation(lbl_801972C4);
         return;
     case 2:
-        TBOOL bPlaying = m_pAnimD0->m_oUnk18.Unk7F024BC8() != TNULL;
+        TBOOL bPlaying = m_pAnimD0->m_oUnk18.GetMainAnimation() != TNULL;
         if (bPlaying == 0)
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         break;

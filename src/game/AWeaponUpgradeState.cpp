@@ -22,7 +22,7 @@ AWeaponUpgradeState::AWeaponUpgradeState()
     if (TUnk80195D14::ms_pSingleton == TNULL)
         bCreated = TFALSE;
     if (bCreated == TTRUE)
-        TUnk80195D14::ms_pSingleton->Unk7F1C7568();
+        TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
 
     TUnk801956AC *pInput = TUnk801956AC::ms_pSingleton;
     void *pMap;
@@ -96,7 +96,7 @@ void AWeaponUpgradeState::OnInsertion()
         TUnk80195678::ms_pSingleton->m_iUnk14 = 1;
 
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
-    TUnk80195C40::ms_pSingleton->Unk7F194F14();
+    TUnk80195C40::ms_pSingleton->SaveState();
 
     TUnk80195D1C::ms_pSingleton->m_aiNew = TUnk80195D1C::ms_pSingleton->m_aiOld;
 }
@@ -247,11 +247,11 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         break;
     case 10:
         if (m_iUnk70 == 1) {
-            TUnk80195C40::ms_pSingleton->Unk7F194F3C();
+            TUnk80195C40::ms_pSingleton->RestoreState();
             TUnk80195D1C::ms_pSingleton->m_aiOld = TUnk80195D1C::ms_pSingleton->m_aiNew;
-            TUnk80195D1C::ms_pSingleton->Unk7F1C7934();
+            TUnk80195D1C::ms_pSingleton->StoreToSave();
         } else if (m_iUnk70 == 0) {
-            TUnk80195C40::ms_pSingleton->Unk7F194F14();
+            TUnk80195C40::ms_pSingleton->SaveState();
             TUnk80195D1C::ms_pSingleton->m_aiNew = TUnk80195D1C::ms_pSingleton->m_aiOld;
         }
     case 7:

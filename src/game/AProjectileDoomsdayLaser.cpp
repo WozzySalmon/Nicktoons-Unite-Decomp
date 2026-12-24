@@ -74,12 +74,12 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
 
     {
         TUnk80195678 *pUnk = TUnk80195678::ms_pSingleton;
-        void *pFound = pUnk->Unk7F021938(&lbl_80197004);
+        void *pFound = pUnk->FindType(&lbl_80197004);
         if (pFound == TNULL) {
-            m_pUnk44 = pUnk->Unk7F021524("fx_ddaytroopermissile", 0, 0);
+            m_pUnk44 = pUnk->CreateObjectFromModel("fx_ddaytroopermissile", 0, 0);
         }
         else {
-            m_pUnk44 = pUnk->Unk7F02149C(pFound, 0, 0);
+            m_pUnk44 = pUnk->CreateObjectFromType(pFound, 0, 0);
         }
     }
 
@@ -295,7 +295,7 @@ void AProjectileDoomsdayLaser::Unk06()
             delete m_pUnk48;
             m_pUnk48 = TNULL;
         }
-        TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk44);
+        TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk44);
         m_pUnk44 = TNULL;
     }
     if (m_pUnk4C) {

@@ -18,16 +18,16 @@ TUnk7F00E174::TUnk7F00E174(AFrontEndMainMenuState *a_pState)
     TUnk7F2103A4 oText;
     TUnk7F2103A4 *pText = &oText;
     GetMenuText(5, pText);
-    Unk7F00E374(*pText);
+    CreateCaption(*pText);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 
-    TUnk80195710::ms_pSingleton->Unk7F03A780();
-    TUnk80195710::ms_pSingleton->Unk7F03A21C(0x29, 1.0f, 1.0f);
+    TUnk80195710::ms_pSingleton->Stop();
+    TUnk80195710::ms_pSingleton->Play(0x29, 1.0f, 1.0f);
 }
 
 TUnk7F00E174::~TUnk7F00E174()
 {
-    Unk7F00B7E4(1);
+    SetMenuMusic(1);
 
     if (m_pCaption) {
         m_pCaption->RemoveFromParent();
@@ -43,7 +43,7 @@ void TUnk7F00E174::Unk06(TFLOAT a_fDeltaTime)
         SwitchTo(new TUnk7F00A9AC(m_pState));
 }
 
-void TUnk7F00E174::Unk7F00E374(TUnk7F2103A4 a_oText)
+void TUnk7F00E174::CreateCaption(TUnk7F2103A4 a_oText)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TUnk7F2034D0 *pCaption = new TUnk7F2034D0(a_oText, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk1C);

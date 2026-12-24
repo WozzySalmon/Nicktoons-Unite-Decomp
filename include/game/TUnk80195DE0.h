@@ -34,19 +34,19 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     virtual ~TUnk80195DE0();
     // Fill the icon tables (not written yet).
-    void Unk7F205DE8() __asm__("fn_7F205DE8");
+    void InitWeaponIcons() __asm__("fn_7F205DE8");
     // Written, not matching (see docs/unit_notes.md).
-    void Unk7F208C7C() __asm__("fn_7F208C7C");
+    void InitCharacterIcons() __asm__("fn_7F208C7C");
     // TTRUE while a fly-through state is on.
-    TBOOL Unk7F20A7EC();
+    TBOOL IsFlyThroughPlaying();
     // Scales the HUD's root (0x24), and moves it.
-    void Unk7F20A01C(TFLOAT a_fScale);
-    void Unk7F20A088(TFLOAT a_fX, TFLOAT a_fY);
+    void ScaleRoot(TFLOAT a_fScale);
+    void MoveRoot(TFLOAT a_fX, TFLOAT a_fY);
     // Texture sections of the HUD's icon tables (sorted by key): the name
     // in 0x4's table, and the first and second names in 0x14's.
-    T2GUITextureSection *Unk7F20992C(TINT a_iKey) __asm__("fn_7F20992C");
-    T2GUITextureSection *Unk7F209A9C(TINT a_iKey) __asm__("fn_7F209A9C");
-    T2GUITextureSection *Unk7F209C0C(TINT a_iKey) __asm__("fn_7F209C0C");
+    T2GUITextureSection *GetWeaponIcon(TINT a_iKey) __asm__("fn_7F20992C");
+    T2GUITextureSection *GetCharacterIcon(TINT a_iKey) __asm__("fn_7F209A9C");
+    T2GUITextureSection *GetCharacterBadIcon(TINT a_iKey) __asm__("fn_7F209C0C");
 
     // 0x0: the singleton base
     TUnk80195DE0Icons m_oUnk04;  // 0x4
@@ -58,9 +58,9 @@ public:
 };
 
 // The HUD's colour and player-name helpers (code in game/TUnk80195DE0.cpp).
-TINT Unk7F20A09C(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep);
-TINT Unk7F20A424(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha);
-const TWCHAR *Unk7F20A47C(TINT a_iPlayer);
-const TWCHAR *Unk7F20A504(TINT a_iPlayer);
+TINT BlendColour(TUINT32 a_uiColour, TUINT32 a_uiTarget, TUINT32 *a_puiOut, TINT a_iAlpha, TFLOAT a_fStep);
+TINT IsSameColour(TUINT32 a_uiColour1, TUINT32 a_uiColour2, TINT a_iAlpha);
+const TWCHAR *GetPlayerName(TINT a_iPlayer);
+const TWCHAR *GetCharacterName(TINT a_iPlayer);
 
 #endif

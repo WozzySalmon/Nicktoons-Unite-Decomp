@@ -113,35 +113,35 @@ void TUnk7F215A70::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wszText, TIN
         m_pTitle->SetAttachment(0, 1);
         m_pText->RemoveFromParent();
         m_pText->SetAttachment(0, 6);
-        Unk7F217B64();
+        UpdateTitleSize();
     }
 
-    Unk7F2167FC(&m_oFrame.m_oBack);
-    Unk7F216604(&m_oFrame.m_oBar0);
-    Unk7F216604(&m_oFrame.m_oBar1);
-    Unk7F216604(&m_oFrame.m_oBar2);
-    Unk7F216604(&m_oFrame.m_oBar3);
-    Unk7F216604(&m_oFrame.m_oCorner0);
-    Unk7F216604(&m_oFrame.m_oCorner1);
-    Unk7F216604(&m_oFrame.m_oCorner2);
-    Unk7F216604(&m_oFrame.m_oCorner3);
-    Unk7F2168E8();
+    CreateBack(&m_oFrame.m_oBack);
+    CreatePiece(&m_oFrame.m_oBar0);
+    CreatePiece(&m_oFrame.m_oBar1);
+    CreatePiece(&m_oFrame.m_oBar2);
+    CreatePiece(&m_oFrame.m_oBar3);
+    CreatePiece(&m_oFrame.m_oCorner0);
+    CreatePiece(&m_oFrame.m_oCorner1);
+    CreatePiece(&m_oFrame.m_oCorner2);
+    CreatePiece(&m_oFrame.m_oCorner3);
+    LayOutFrame();
 
-    Unk7F2172EC(m_oFrame.m_oBack);
-    Unk7F21728C(m_oFrame.m_oBar1);
-    Unk7F21728C(m_oFrame.m_oBar0);
-    Unk7F21728C(m_oFrame.m_oBar2);
-    Unk7F21728C(m_oFrame.m_oBar3);
-    Unk7F21728C(m_oFrame.m_oCorner0);
-    Unk7F21728C(m_oFrame.m_oCorner1);
-    Unk7F21728C(m_oFrame.m_oCorner2);
-    Unk7F21728C(m_oFrame.m_oCorner3);
+    PlaceBack(m_oFrame.m_oBack);
+    PlacePiece(m_oFrame.m_oBar1);
+    PlacePiece(m_oFrame.m_oBar0);
+    PlacePiece(m_oFrame.m_oBar2);
+    PlacePiece(m_oFrame.m_oBar3);
+    PlacePiece(m_oFrame.m_oCorner0);
+    PlacePiece(m_oFrame.m_oCorner1);
+    PlacePiece(m_oFrame.m_oCorner2);
+    PlacePiece(m_oFrame.m_oCorner3);
 
     pRoot->AddChildTail(m_pTitle);
     pRoot->AddChildTail(m_pText);
     m_pTitle->m_uiUnk44 = 9;
     m_pText->m_uiUnk44 = 9;
-    Unk7F216430(TFALSE);
+    ShowBox(TFALSE);
 }
 
 void TUnk7F215A70::SetVisible(TBOOL a_bVisible)
@@ -160,10 +160,10 @@ void TUnk7F215A70::SetVisible(TBOOL a_bVisible)
         }
     }
 
-    Unk7F216430(a_bVisible);
+    ShowBox(a_bVisible);
 }
 
-void TUnk7F215A70::Unk7F216430(TBOOL a_bVisible)
+void TUnk7F215A70::ShowBox(TBOOL a_bVisible)
 {
     if (m_oFrame.m_oBack.m_pElement)
         m_oFrame.m_oBack.m_pElement->SetFlag(1, a_bVisible);
@@ -189,7 +189,7 @@ void TUnk7F215A70::Unk7F216430(TBOOL a_bVisible)
         m_pText->SetFlag(1, TFALSE);
 }
 
-void TUnk7F215A70::Unk7F216604(TUnk7F215A70Piece *a_pPiece)
+void TUnk7F215A70::CreatePiece(TUnk7F215A70Piece *a_pPiece)
 {
     if (a_pPiece->m_pElement == TNULL) {
         a_pPiece->m_pElement = new TUnk7F038C88();
@@ -201,11 +201,11 @@ void TUnk7F215A70::Unk7F216604(TUnk7F215A70Piece *a_pPiece)
         a_pPiece->m_pElement->m_oPicture.Unk7F2AE748(&vMin, &vMax, &vUnk3, &vUnk4);
         a_pPiece->m_vUnk3C = TVector2(vMax.x - vMin.x, vMax.y - vMin.y);
         a_pPiece->m_fUnk44 = a_pPiece->m_pSection->GetWidth();
-        Unk7F2171B4(*a_pPiece);
+        AttachPiece(*a_pPiece);
     }
 }
 
-void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
+void TUnk7F215A70::CreateBack(TUnk7F215A70Back *a_pBack)
 {
     if (a_pBack->m_pElement == TNULL) {
         a_pBack->m_pElement = new T2GUIPolygon();
@@ -213,7 +213,7 @@ void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
         a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->GetMaterial();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetHeight();
-        Unk7F217220(*a_pBack);
+        AttachBack(*a_pBack);
     }
 }
 
@@ -226,7 +226,7 @@ extern const TFLOAT lbl_801984CC;
 // four corner pieces (turned by -pi/2, 0, pi and pi/2), and each bar at the
 // middle of its two ends, turned to their direction and stretched to their
 // distance.
-void TUnk7F215A70::Unk7F2168E8()
+void TUnk7F215A70::LayOutFrame()
 {
     if (!m_pTitle)
         return;
@@ -300,7 +300,7 @@ void TUnk7F215A70::Unk7F2168E8()
     TVector2 vLeft = v2 - v0;
     m_oFrame.m_oBar1.m_fUnk08 = vLeft.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar1Scale = TMath::Abs((v0 - v2).Magnitude()) / m_oFrame.m_oBar1.m_fUnk44;
-    Unk7F21712C(&m_oFrame.m_oBar1, fBar1Scale);
+    ScalePiece(&m_oFrame.m_oBar1, fBar1Scale);
 
     // The top bar.
     v2 = vTopLeft + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
@@ -310,7 +310,7 @@ void TUnk7F215A70::Unk7F2168E8()
     m_oFrame.m_oBar0.m_vUnk0C = (v2 + v3) * 0.5f;
     m_oFrame.m_oBar0.m_fUnk08 = 0.0f;
     TFLOAT fBar0Scale = TMath::Abs((v3 - v2).Magnitude()) / m_oFrame.m_oBar0.m_fUnk44;
-    Unk7F21712C(&m_oFrame.m_oBar0, fBar0Scale);
+    ScalePiece(&m_oFrame.m_oBar0, fBar0Scale);
 
     // The right bar.
     v3 = vTopRight + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
@@ -321,7 +321,7 @@ void TUnk7F215A70::Unk7F2168E8()
     TVector2 vRight = v3 - v1;
     m_oFrame.m_oBar3.m_fUnk08 = vRight.GetVector3XY().GetAngleBetweenVector(TVector3::VEC_NEGX);
     TFLOAT fBar3Scale = TMath::Abs((v3 - v1).Magnitude()) / m_oFrame.m_oBar3.m_fUnk44;
-    Unk7F21712C(&m_oFrame.m_oBar3, fBar3Scale);
+    ScalePiece(&m_oFrame.m_oBar3, fBar3Scale);
 
     // The bottom bar.
     v0 = vBottomLeft + TVector2(TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk00,
@@ -331,10 +331,10 @@ void TUnk7F215A70::Unk7F2168E8()
     m_oFrame.m_oBar2.m_vUnk0C = (v0 + v1) * 0.5f;
     m_oFrame.m_oBar2.m_fUnk08 = 0.0f;
     TFLOAT fBar2Scale = TMath::Abs((v0 - v1).Magnitude()) / m_oFrame.m_oBar2.m_fUnk44;
-    Unk7F21712C(&m_oFrame.m_oBar2, fBar2Scale);
+    ScalePiece(&m_oFrame.m_oBar2, fBar2Scale);
 }
 
-void TUnk7F215A70::Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
+void TUnk7F215A70::ScalePiece(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
 {
     TFLOAT fNewWidth = a_pPiece->m_fUnk44 * a_fScale;
     TFLOAT fWidth, fHeight;
@@ -342,7 +342,7 @@ void TUnk7F215A70::Unk7F21712C(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale)
     a_pPiece->m_pElement->GetPicture()->SetDimensions(fNewWidth, fHeight);
 }
 
-void TUnk7F215A70::Unk7F2171B4(TUnk7F215A70Piece a_oPiece)
+void TUnk7F215A70::AttachPiece(TUnk7F215A70Piece a_oPiece)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     a_oPiece.m_pElement->RemoveFromParent();
@@ -351,7 +351,7 @@ void TUnk7F215A70::Unk7F2171B4(TUnk7F215A70Piece a_oPiece)
     a_oPiece.m_pElement->m_uiUnk44 = 9;
 }
 
-void TUnk7F215A70::Unk7F217220(TUnk7F215A70Back a_oBack)
+void TUnk7F215A70::AttachBack(TUnk7F215A70Back a_oBack)
 {
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     a_oBack.m_pElement->RemoveFromParent();
@@ -360,22 +360,22 @@ void TUnk7F215A70::Unk7F217220(TUnk7F215A70Back a_oBack)
     a_oBack.m_pElement->m_uiUnk44 = 9;
 }
 
-void TUnk7F215A70::Unk7F21728C(TUnk7F215A70Piece a_oPiece)
+void TUnk7F215A70::PlacePiece(TUnk7F215A70Piece a_oPiece)
 {
     if (a_oPiece.m_pElement) {
         a_oPiece.m_pElement->SetTransform(a_oPiece.m_vUnk0C.x, a_oPiece.m_vUnk0C.y, a_oPiece.m_fUnk08);
         if (a_oPiece.m_iUnk14 == 0)
-            Unk7F217B1C(a_oPiece);
+            SetPieceUVs(a_oPiece);
     }
 }
 
-void TUnk7F215A70::Unk7F2172EC(TUnk7F215A70Back a_oBack)
+void TUnk7F215A70::PlaceBack(TUnk7F215A70Back a_oBack)
 {
     if (a_oBack.m_pElement)
         a_oBack.m_pElement->SetTransform(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
 }
 
-void TUnk7F215A70::Unk7F217324(const TWCHAR *a_wszText)
+void TUnk7F215A70::SetBoxText(const TWCHAR *a_wszText)
 {
     if (m_pText && m_pFont2C8) {
         m_pText->GetText()->SetText(a_wszText);
@@ -390,7 +390,7 @@ void TUnk7F215A70::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
         return;
 
     m_pTitle->GetText()->SetText(a_wszText);
-    Unk7F217324(TS16_LITERAL("\000h\000e\000l\000l\000o\000:\000"));
+    SetBoxText(TS16_LITERAL("\000h\000e\000l\000l\000o\000:\000"));
 
     TUnk8019565C30 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk30;
     TFLOAT fScreenWidth, fScreenHeight;
@@ -425,27 +425,27 @@ void TUnk7F215A70::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
     }
 
     m_oFrame.m_oBack.m_pElement->SetColour(m_oFrame.m_oBack.m_uiUnk38);
-    Unk7F217B64();
-    Unk7F2168E8();
+    UpdateTitleSize();
+    LayOutFrame();
 
-    Unk7F2172EC(m_oFrame.m_oBack);
-    Unk7F21728C(m_oFrame.m_oBar1);
-    Unk7F21728C(m_oFrame.m_oBar0);
-    Unk7F21728C(m_oFrame.m_oBar2);
-    Unk7F21728C(m_oFrame.m_oBar3);
-    Unk7F21728C(m_oFrame.m_oCorner0);
-    Unk7F21728C(m_oFrame.m_oCorner1);
-    Unk7F21728C(m_oFrame.m_oCorner2);
-    Unk7F21728C(m_oFrame.m_oCorner3);
+    PlaceBack(m_oFrame.m_oBack);
+    PlacePiece(m_oFrame.m_oBar1);
+    PlacePiece(m_oFrame.m_oBar0);
+    PlacePiece(m_oFrame.m_oBar2);
+    PlacePiece(m_oFrame.m_oBar3);
+    PlacePiece(m_oFrame.m_oCorner0);
+    PlacePiece(m_oFrame.m_oCorner1);
+    PlacePiece(m_oFrame.m_oCorner2);
+    PlacePiece(m_oFrame.m_oCorner3);
 }
 
-void TUnk7F215A70::Unk7F217B1C(TUnk7F215A70Piece &a_rPiece)
+void TUnk7F215A70::SetPieceUVs(TUnk7F215A70Piece &a_rPiece)
 {
     if (a_rPiece.m_iUnk14 == 0)
         a_rPiece.m_pElement->m_oPicture.Unk7F2AE6CC(&a_rPiece.m_vUnk18, &a_rPiece.m_vUnk20, &a_rPiece.m_vUnk30, &a_rPiece.m_vUnk28);
 }
 
-void TUnk7F215A70::Unk7F217B64()
+void TUnk7F215A70::UpdateTitleSize()
 {
     TFLOAT fWidth, fHeight;
     m_pTitle->GetDimensions(fWidth, fHeight);
@@ -499,7 +499,7 @@ void TUnk7F215A70::OnDetach()
 TBOOL TUnk7F215A70::Show()
 {
     TUnk801956D8_4 *pScreen = TUnk801956D8::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pScreen->m_oUnkC0, this, Unk7F218058, 0);
+    m_oListener.Connect(&pScreen->m_oUnkC0, this, EventCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -510,17 +510,17 @@ void TUnk7F215A70::Hide()
     m_bCurrentlyVisible = TFALSE;
 }
 
-TBOOL TUnk7F215A70::Unk7F218058(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL TUnk7F215A70::EventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return ((TUnk7F215A70 *)a_pCaller)->Unk7F218078(a_pOwner, a_pData);
+    return ((TUnk7F215A70 *)a_pCaller)->OnEvent(a_pOwner, a_pData);
 }
 
-TBOOL TUnk7F215A70::Unk7F218078(void *a_pOwner, void *a_pData)
+TBOOL TUnk7F215A70::OnEvent(void *a_pOwner, void *a_pData)
 {
     return TTRUE;
 }
 
-void TUnk7F215A70::Unk7F218080(T2GUIElement *a_pElement)
+void TUnk7F215A70::AttachToCorner(T2GUIElement *a_pElement)
 {
     m_oFrame.m_oCorner0.m_pElement->AddChildTail(a_pElement);
     a_pElement->m_uiUnk44 = 9;

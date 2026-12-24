@@ -156,9 +156,9 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         } else {
             m_fUnk90 = 0.3f;
             if (pPlayer->Unk7F0A3BDC()) {
-                TUnk80195C40::ms_pSingleton->Unk7F19519C(pPlayer->m_pUnk318);
+                TUnk80195C40::ms_pSingleton->SelectNext(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
+                    ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
             }
         }
     }
@@ -168,9 +168,9 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         } else {
             m_fUnk94 = 0.3f;
             if (pPlayer->Unk7F0A3BDC()) {
-                TUnk80195C40::ms_pSingleton->Unk7F195204(pPlayer->m_pUnk318);
+                TUnk80195C40::ms_pSingleton->SelectPrevious(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
+                    ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
             }
         }
     }
@@ -218,7 +218,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     TVector2 oAxes = TVector2::VEC_ZERO;
     TINT iResult = 1;
     TBOOL bRepeat = TFALSE;
-    TINT iPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C69C4(a_pEvent->m_pSource);
+    TINT iPlayer = TUnk80195D14::ms_pSingleton->GetPlayerIndex(a_pEvent->m_pSource);
 
     switch (a_iDoodad) {
     case 0xF: {
@@ -270,7 +270,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x3C:
         if (a_pEvent->m_eEventType == 0) {
-            TUnk80195C40::ms_pSingleton->Unk7F19519C(iPlayer);
+            TUnk80195C40::ms_pSingleton->SelectNext(iPlayer);
             m_fUnk90 = 0.3f;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
@@ -287,7 +287,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x3D:
         if (a_pEvent->m_eEventType == 0) {
-            TUnk80195C40::ms_pSingleton->Unk7F195204(iPlayer);
+            TUnk80195C40::ms_pSingleton->SelectPrevious(iPlayer);
             m_fUnk94 = 0.3f;
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
@@ -327,16 +327,16 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
                     return 0;
                 switch (a_iDoodad) {
                 case 0x10:
-                    TUnk80195D14::ms_pSingleton->Unk7F1C6110(iPlayer, 1);
+                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 1);
                     break;
                 case 0x12:
-                    TUnk80195D14::ms_pSingleton->Unk7F1C6110(iPlayer, 3);
+                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 3);
                     break;
                 case 0x11:
-                    TUnk80195D14::ms_pSingleton->Unk7F1C6110(iPlayer, 0);
+                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 0);
                     break;
                 case 0x13:
-                    TUnk80195D14::ms_pSingleton->Unk7F1C6110(iPlayer, 2);
+                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 2);
                     break;
                 }
                 return 0;

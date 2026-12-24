@@ -43,7 +43,7 @@ public:
     void InsertGap(TINT a_iIndex, TINT a_iCount, TINT a_iElementSize);
     // Pushes a 4-byte element (fn_7F240244): grows by 1, copies 4 bytes,
     // increments count.
-    void Unk7F240244(void *a_pValue);
+    void PushValue(void *a_pValue);
 
 protected:
     // For the game's vectors whose constructor isn't decompiled yet.

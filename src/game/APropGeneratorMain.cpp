@@ -202,7 +202,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         TString8 str1("fx_ddaytrooperexplosion");
         TString8 str2("fx_ddaytrooperexplosionadd");
         TVector4 oVec(0.992157f, 0.55686f, 0.298039f, 1.0f);
-        pMgr->Unk7F1FF90C(oPos, lbl_80196F18, lbl_80196F14, str1, str2, 0, oVec, 1, 1.0f);
+        pMgr->StartExplosion(oPos, lbl_80196F18, lbl_80196F14, str1, str2, 0, oVec, 1, 1.0f);
     }
     TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.05f, 2.0f);
 }

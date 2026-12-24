@@ -205,7 +205,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
     oMatrix.Unk7F293358(pRandom->GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
         Rumble(1, 2, 4);
-    TBOOL bGrenade = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(8), 8) == 2;
+    TBOOL bGrenade = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(8), 8) == 2;
     if (m_iState == 2 && bGrenade == TTRUE) {
         TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vDir.NormaliseXZ();
