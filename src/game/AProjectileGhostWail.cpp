@@ -43,7 +43,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 {
     AKeyframedValue *pUnk = &m_oUnk48;
     pUnk->Update(a_fDeltaTime);
-    TFLOAT fValue = pUnk->m_fUnk38;
+    TFLOAT fValue = pUnk->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (fValue <= 0.0f) {
         Finish();
@@ -64,7 +64,7 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
     ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->CollideSphere(
-        &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
+        &oQuery, &fDist, &oUnk, m_pUnk44->m_pCollision, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
         TObject &rObject = *pFound->m_pOwner;
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);

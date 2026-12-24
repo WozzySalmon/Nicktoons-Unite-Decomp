@@ -56,10 +56,10 @@ void AJellyFishBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (((AJellyFish *)m_pUnk0C)->ChooseDestination() == 1)
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
+    if (((AJellyFish *)m_pOwner)->ChooseDestination() == 1)
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
     else
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
 }
 
 void AJellyFishBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
@@ -80,7 +80,7 @@ TINT AJellyFishBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
         TClass *pPlankton = &APlankton::ms_oClass;
         if (a_pEntity->GetClass()->IsA(pPlankton))
             return 1;
-        return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
+        return static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     }
     return 0;
 }
@@ -88,11 +88,11 @@ TINT AJellyFishBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 void AJellyFishBehaviour::HandleMessage(TObject *, TINT a_iId, const TVector4 &)
 {
     if (a_iId == 0x22) {
-        if (((AJellyFish *)m_pUnk0C)->m_iUnk264 != 2)
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
+        if (((AJellyFish *)m_pOwner)->m_iFishState != 2)
+            ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
     } else if (IsPlayerAttack(a_iId) != 0) {
-        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
+        if (((ANTWorldEntity *)m_pOwner)->GetState() != 3)
+            ((ANTWorldEntity *)m_pOwner)->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
     }
 }
 

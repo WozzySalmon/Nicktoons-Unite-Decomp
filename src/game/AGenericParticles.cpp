@@ -36,7 +36,7 @@ void AGenericParticles::ApplySettings(void *a_pNode)
     pSystem->m_pType = pType;
     pSystem->Init(&oData);
     pType->AddSystem(pSystem);
-    SetUnk24(pType->m_oEmitterType.m_iUnk10);
+    SetUnk24(pType->m_oEmitterType.m_iMaterial);
     pSystem->Update(0.0f);
     pSystem->Start();
 }

@@ -55,7 +55,7 @@ void ACrockerBehaviour::SelectSchedule()
     TINT iSchedule = 1;
     TBOOL bLowHealth = TFALSE;
     TINT iState = m_iStage;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
     ACrocker *pBoss = (ACrocker *)((TUINT8 *)pEntity - 0x10);
 
     switch (iState) {
@@ -65,8 +65,8 @@ void ACrockerBehaviour::SelectSchedule()
         break;
     case 0:
         if (pBoss->IsStageTimeUp()) {
-            if (((ANTCharEntity *)pEntity)->m_iUnk180 + ((ANTCharEntity *)pEntity)->m_iUnk294 <
-                ((ANTCharEntity *)pEntity)->m_iUnk17C)
+            if (((ANTCharEntity *)pEntity)->m_iHealth + ((ANTCharEntity *)pEntity)->m_iUnk294 <
+                ((ANTCharEntity *)pEntity)->m_iMaxHealth)
                 bLowHealth = TTRUE;
             else
                 iState = 2;
@@ -108,17 +108,17 @@ void ACrockerBehaviour::SelectSchedule()
         if (iSchedule == 0x96 && pBoss->m_iStage == 0)
             iSchedule = 0x93;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->StartSchedule(iSchedule);
 }
 
 void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    if (((ANTCharEntity *)m_pUnk0C)->m_iUnk180 == 0) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);
+    if (((ANTCharEntity *)m_pOwner)->m_iHealth == 0) {
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);
         m_iSearchState = 0;
-        ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->SetStageTime(0.0f);
+        ((ACrocker *)((TUINT8 *)m_pOwner - 0x10))->SetStageTime(0.0f);
     } else {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x97);
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->StartSchedule(0x97);
         m_iSearchState = 1;
     }
 }
@@ -153,7 +153,7 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
 
 void ACrockerBehaviour::GoToNearestWaypoint(TVector4 *a_pUnk)
 {
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
     m_pStages->SetCurrentWaypoint(m_pStages->FindNearestWaypoint(pEntity->m_vTranslation));
     m_vTargetPosition = *a_pUnk;
 }
@@ -173,14 +173,14 @@ void ACrockerBehaviour::SetStage(TINT a_iStage)
     m_iSearchState = 0;
     m_pStages->SetStage(a_iStage);
     m_pStages->SetCurrentWaypoint(0);
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->FailCurrentTask();
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<ACrockerSchedule>()->FailCurrentTask();
 }
 
 TBOOL ACrockerBehaviour::IsAtWaypoint()
 {
     // Within 0.1 units: the square folds to 0.010000001f, not 0.01f.
     const TFLOAT fLimit = 0.1f * 0.1f;
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
     TVector4 vTarget;
     GetWaypointPosition(vTarget);
     TVector4 vDelta = vTarget - pOwner->m_vTranslation;

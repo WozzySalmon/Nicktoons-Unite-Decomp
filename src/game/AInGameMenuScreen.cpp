@@ -48,7 +48,7 @@ AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNum
     m_pMenu = TNULL;
     m_pElement = TNULL;
     m_pDevice = TNULL;
-    m_iUnk118 = 2;
+    m_iHintText = 2;
     m_wszName = (const TWCHAR *)L"";
 
     if (a_iNumItems > 0) {
@@ -84,18 +84,18 @@ AInGameMenuScreen::~AInGameMenuScreen()
 void AInGameMenuScreen::Open()
 {
     if (m_pMenu->m_pTitle != TNULL) {
-        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-        m_pMenu->m_pTitle->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
-                                     (TINT)(pColours->m_afUnk2C[1] * 255.0f) << 16 |
-                                     (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
+        m_pMenu->m_pTitle->SetColourB((TINT)(pColours->m_afTitleColour[0] * 255.0f) << 24 |
+                                     (TINT)(pColours->m_afTitleColour[1] * 255.0f) << 16 |
+                                     (TINT)(pColours->m_afTitleColour[2] * 255.0f) << 8 | 0xFF);
     }
 
     T2GUIElement *pBar = m_pMenu->m_pUnk2C;
     if (pBar != TNULL) {
-        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-        pBar->m_iUnk3C = (TINT)(pColours->m_afUnk38[0] * 255.0f) << 24 |
-                         (TINT)(pColours->m_afUnk38[1] * 255.0f) << 16 |
-                         (TINT)(pColours->m_afUnk38[2] * 255.0f) << 8 | 0xFF;
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
+        pBar->m_iUnk3C = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
+                         (TINT)(pColours->m_afBarColour[1] * 255.0f) << 16 |
+                         (TINT)(pColours->m_afBarColour[2] * 255.0f) << 8 | 0xFF;
     }
 
     if (Unk12())
@@ -185,7 +185,7 @@ void AInGameMenuScreen::UpdateScrollText()
         AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
-        GetMenuText(m_iUnk118, pData);
+        GetMenuText(m_iHintText, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
         AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();

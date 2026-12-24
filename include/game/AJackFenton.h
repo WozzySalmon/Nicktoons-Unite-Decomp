@@ -49,11 +49,11 @@ public:
     virtual TINT IsKnockedDown(); // slot 158
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
 
-    TINT m_iUnk400; // 0x400: the glove state
+    TINT m_iGloveState; // 0x400: the glove state
     TRef<AModelInstance> m_aGloves[2]; // 0x404: the left and right gloves
     TFLOAT m_afGloveTimes[2]; // 0x40C: how long each glove has been out (see Tick)
-    TINT m_iUnk414; // 0x414: the left glove's hand bone
-    TINT m_iUnk418; // 0x418: the right glove's hand bone
+    TINT m_iLeftGloveBone; // 0x414: the left glove's hand bone
+    TINT m_iRightGloveBone; // 0x418: the right glove's hand bone
     ALinearPair m_oUnk41C; // 0x41C
     ALinearPair m_oUnk430; // 0x430
     TUINT8 m_aUnk444[0xC]; // 0x444..0x44F

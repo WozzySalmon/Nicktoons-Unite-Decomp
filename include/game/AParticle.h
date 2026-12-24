@@ -70,7 +70,7 @@ public:
     TFLOAT m_fUnk5C;      // 0x5C: 2 at first
     TINT m_iUnk60;        // 0x60
     TUINT32 m_uiColour;   // 0x64: a TColor's word, the alpha in its low byte
-    TUINT32 m_uiUnk68;    // 0x68: flags (the emitter sets 0x2)
+    TUINT32 m_uiFlags;    // 0x68: flags (the emitter sets 0x2)
     // Has the particle follow a matrix (the projectiles' rings of effect
     // matrices). Taking a reference keeps the array element's address in
     // the original's form, (index * 64 + this) + offset. Stripped: as an
@@ -83,7 +83,7 @@ public:
     union {
         TINT m_iUnk6C;
         TFLOAT m_fUnk6C;
-        class TMatrix44 *m_pUnk6C; // ACrystalCentre and ACrystalFire set their effect matrix here
+        class TMatrix44 *m_pMatrix; // ACrystalCentre and ACrystalFire set their effect matrix here
     };
     TFLOAT m_fUnk70;      // 0x70
     TFLOAT m_fUnk74;      // 0x74
@@ -98,9 +98,9 @@ inline void AParticle::SetUnk30(const TVector4 &a_rVec) { m_vUnk30 = a_rVec; }
 inline void AParticle::SetUnk40(const TVector4 &a_rVec) { m_vUnk40 = a_rVec; }
 inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
-    if (m_uiUnk68 & 1) {
+    if (m_uiFlags & 1) {
         m_vUnk40.z = a_fZ;
-    } else if (!(m_uiUnk68 & 4)) {
+    } else if (!(m_uiFlags & 4)) {
         m_vUnk40.x = a_fX;
         m_vUnk40.y = a_fY;
         m_vUnk40.z = a_fZ;
@@ -108,15 +108,15 @@ inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 }
 inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
-    if (m_uiUnk68 & 1) {
+    if (m_uiFlags & 1) {
         m_vUnk30.z = a_fZ;
-    } else if (!(m_uiUnk68 & 4)) {
+    } else if (!(m_uiFlags & 4)) {
         m_vUnk30.x = a_fX;
         m_vUnk30.y = a_fY;
         m_vUnk30.z = a_fZ;
     }
 }
-inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }
+inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pMatrix = &a_rMatrix; }
 inline const TVector4 &AParticle::GetUnk40() const { return m_vUnk40; }
 inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
 

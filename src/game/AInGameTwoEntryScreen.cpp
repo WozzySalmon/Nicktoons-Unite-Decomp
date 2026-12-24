@@ -21,7 +21,7 @@ void AInGameTwoEntryScreen::Open()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
     SetMenuMusic(1);
     SetMenuPaused(1);
-    m_iUnk118 = 3;
+    m_iHintText = 3;
     AInGameMenuScreen::Open();
 }
 

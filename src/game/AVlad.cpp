@@ -94,11 +94,11 @@ AVlad::AVlad()
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.5f, 1.2f, 0.5f, 1.0f));
 
         TINT iHealth = *g_pUnk80195B1C->m_piHealth;
-        pChar->m_iUnk17C = iHealth;
-        m_iUnk180 = iHealth;
+        pChar->m_iMaxHealth = iHealth;
+        m_iHealth = iHealth;
         m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
         m_iUnk498 = 0;
-        pChar->m_oUnk84.Set(2, TFALSE);
+        pChar->m_oEntityFlags.Set(2, TFALSE);
         GetModel(pChar)->SetPhase1();
     }
     ANTCharEntity::ShowPhased(0);
@@ -144,7 +144,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AEntityComponentList *pComponents = &m_oComponents;
-    if (pComponents->m_pUnk14->m_iUnk10 != 0) {
+    if (pComponents->m_pUnk14->m_iEnabled != 0) {
         pChar->ANTCharEntity::Tick(a_fDeltaTime);
         return;
     }
@@ -237,7 +237,7 @@ void AVlad::UpdatePhase()
             SetPhase(3);
             break;
         case 4:
-            if ((TFLOAT)m_iUnk180 > (TFLOAT)m_iUnk17C * 0.5f)
+            if ((TFLOAT)m_iHealth > (TFLOAT)m_iMaxHealth * 0.5f)
                 SetPhase(1);
             else
                 SetPhase(5);
@@ -324,7 +324,7 @@ void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
 
 void AVlad::FireAtTarget()
 {
-    if (GetState() != 0x4F && m_oComponents.m_pUnk14->m_iUnk10 == 0)
+    if (GetState() != 0x4F && m_oComponents.m_pUnk14->m_iEnabled == 0)
         return;
 
     TVector4 vHand;
@@ -385,7 +385,7 @@ AVladBehaviour *AVlad::CreateBehaviour()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AVladBehaviour *pBehaviour = (AVladBehaviour *)AVladBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pChar);
-    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -396,7 +396,7 @@ void AVlad::CreateSchedule()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     AVladSchedule *pSchedule = (AVladSchedule *)AVladSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pChar);
-    pSchedule->m_pUnk0C = pChar;
+    pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
 }
@@ -429,8 +429,8 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_iUnk414 = 1;
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             ShowPhased(1);
-            pChar->m_pUnk20->m_iFlags = 0x10;
-            pChar->m_iUnk24 = 0x50;
+            pChar->m_pCollision->m_iFlags = 0x10;
+            pChar->m_iCollisionFlags = 0x50;
             SetPhasedOut(1);
             FindComponent<AVladSchedule>()->StartSchedule(4);
         } else {
@@ -456,8 +456,8 @@ void AVlad::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         m_iUnk414 = 1;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
-        pChar->m_pUnk20->m_iFlags = 0x10;
-        pChar->m_iUnk24 = 0x50;
+        pChar->m_pCollision->m_iFlags = 0x10;
+        pChar->m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -481,8 +481,8 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
             }
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
+            pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+            pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
             if (m_iUnk498 == 1)
                 SetPhase(2);
             else if (m_iUnk498 == 3)
@@ -495,8 +495,8 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         } else if (GetState() == 0x53) {
             ShowPhased(0);
             SetPhasedOut(0);
-            pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-            pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0xA;
+            pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+            pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
             if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
                 SetPhase(2);
@@ -565,8 +565,8 @@ void AVlad::PlayStateAnimation(TINT a_iState)
             m_pAnimD0->PlayAnimation(AVladStrings::ms_strPhaseOut);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         ShowPhased(1);
-        pChar->m_pUnk20->m_iFlags = 0x10;
-        pChar->m_iUnk24 = 0x50;
+        pChar->m_pCollision->m_iFlags = 0x10;
+        pChar->m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
         break;
     }
@@ -699,10 +699,10 @@ void AVlad::StopHelperEffect()
 
 TFLOAT AVlad::GetAttackDelay()
 {
-    if (m_iUnk180 >= m_iUnk17C)
+    if (m_iHealth >= m_iMaxHealth)
         return g_pUnk80195B1C->m_pUnkC->m_fVladBarSpeed;
-    TFLOAT fCurrent = (TFLOAT)m_iUnk180;
-    TFLOAT fMax = (TFLOAT)m_iUnk17C;
+    TFLOAT fCurrent = (TFLOAT)m_iHealth;
+    TFLOAT fMax = (TFLOAT)m_iMaxHealth;
     if (fCurrent < fMax * 0.1f)
         return g_pUnk80195B1C->m_pUnkC->m_fUnkAC;
     TFLOAT fLow = g_pUnk80195B1C->m_pUnkC->m_fVladBarSpeed;

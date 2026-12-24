@@ -441,7 +441,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            pObject = pResults[i].m_pEntity->m_pUnk20;
+            pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnore == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -495,7 +495,7 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
+            ACollisionObject *pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnored == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -581,7 +581,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
+            ACollisionObject *pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnored == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -594,11 +594,11 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
                 TBOOL bMask = (pObject->m_iFlags & a_iUnk4) != 0;
                 if (bMask || (pFilter && pFilter->HitNonSolidObject(pObject))) {
                     if (a_pHits == TNULL)
-                        return pResults[i].m_pEntity->m_pUnk20;
+                        return pResults[i].m_pEntity->m_pCollision;
                     if (*pfDistance >= fBest)
                         continue;
                     fBest = *pfDistance;
-                    pResult = pResults[i].m_pEntity->m_pUnk20;
+                    pResult = pResults[i].m_pEntity->m_pCollision;
                     if (fBest > 0.0f)
                         continue;
                     *pfDistance = 0.0f;
@@ -704,7 +704,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
+            ACollisionObject *pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnored == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -719,7 +719,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
                     if (a_rDistance >= fBest)
                         continue;
                     fBest = a_rDistance;
-                    pResult = pResults[i].m_pEntity->m_pUnk20;
+                    pResult = pResults[i].m_pEntity->m_pCollision;
                     if (fBest > 0.0f)
                         continue;
                     a_rDistance = 0.0f;
@@ -775,7 +775,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
+            ACollisionObject *pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnored == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -854,7 +854,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
+            ACollisionObject *pObject = pResults[i].m_pEntity->m_pCollision;
             if (pIgnored == pObject || pObject == TNULL)
                 continue;
             TBOOL bSkip = TFALSE;
@@ -953,7 +953,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
                 if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
-            pObject = pResults[i].m_pEntity->m_pUnk20;
+            pObject = pResults[i].m_pEntity->m_pCollision;
             if (pQuery->m_pUnk3C == pObject || pObject == TNULL)
                 continue;
             TINT iMask = pQuery->m_iUnk34;

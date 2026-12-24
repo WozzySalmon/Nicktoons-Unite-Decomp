@@ -30,12 +30,12 @@ AGoddardSaveState::~AGoddardSaveState()
 void AGoddardSaveState::StartSave()
 {
     m_pUnk5C->m_pUnkC->m_aSlots[0].m_iState = 1;
-    TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_aSlots[0].m_oData, g_oTheApp.m_pUnk6C, 0x38);
+    TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_aSlots[0].m_oData, g_oTheApp.m_pProgress, 0x38);
 
     TINT iZero = 0;
-    AGameSettings oUnk = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
-    g_oTheApp.m_pUnk68->CopyFrom(m_pUnk5C);
-    g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oUnk;
+    AGameSettings oUnk = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+    g_oTheApp.m_pSaveFile->CopyFrom(m_pUnk5C);
+    g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oUnk;
     g_oTheApp.m_unk70 = iZero;
 }
 
@@ -104,7 +104,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         StartSave();
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
-        ASavePrompt *pMenu = new ASavePrompt(&m_iUnk60, g_oTheApp.m_pUnk68);
+        ASavePrompt *pMenu = new ASavePrompt(&m_iUnk60, g_oTheApp.m_pSaveFile);
         pMenu->SaveGame();
         AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
         m_iStep = 3;

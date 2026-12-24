@@ -64,8 +64,8 @@ extern TFLOAT lbl_80195DDC;
 
 APlasmaBackground::APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive)
 {
-    m_fUnk5C = m_fUnk58 = 0.0f;
-    m_iUnk60 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(a_szMatLib);
+    m_fCloudOffset = m_fCloudAngle = 0.0f;
+    m_iLibrary = ATextureLibraryManager::ms_pSingleton->LoadLibrary(a_szMatLib);
     Unk7F2AEFB4();
     TUtil::MemClear(m_apPicture, 0xC);
     Init(a_szGradient, a_szCloud, a_szCloudAdditive);
@@ -74,7 +74,7 @@ APlasmaBackground::APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szG
 APlasmaBackground::~APlasmaBackground()
 {
     Clear();
-    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk60);
+    ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iLibrary);
     Unk7F2AEFB4();
 }
 
@@ -153,11 +153,11 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     }
     case 1: {
-        m_fUnk58 = a_fDeltaTime * lbl_80195DD8 + m_fUnk58;
-        TMath::NormaliseAngle(m_fUnk58);
+        m_fCloudAngle = a_fDeltaTime * lbl_80195DD8 + m_fCloudAngle;
+        TMath::NormaliseAngle(m_fCloudAngle);
         TVector2 vOffset;
         vOffset.Set(0.0f, 1.0f);
-        vOffset.Rotate(m_fUnk58);
+        vOffset.Rotate(m_fCloudAngle);
         TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
         pPos[0].Set(0.0f, 0.0f);
         pPos[1].Set(fWidth, 0.0f);
@@ -171,20 +171,20 @@ void APlasmaBackground::UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime)
         return;
     }
     case 2: {
-        TFLOAT fScroll = a_fDeltaTime * lbl_80195DDC + m_fUnk5C;
-        m_fUnk5C = fScroll;
+        TFLOAT fScroll = a_fDeltaTime * lbl_80195DDC + m_fCloudOffset;
+        m_fCloudOffset = fScroll;
         if (fScroll >= 1.0f)
-            m_fUnk5C = 0.0f;
+            m_fCloudOffset = 0.0f;
         TVector2 *pPos = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats54);
         pPos[0].Set(0.0f, 0.0f);
         pPos[1].Set(fWidth, 0.0f);
         pPos[2].Set(0.0f, fHeight);
         pPos[3].Set(fWidth, fHeight);
         TVector2 *pUV = reinterpret_cast<TVector2 *>(m_apPicture[a_iIndex]->m_pFloats58);
-        pUV[0].Set(0.0f, m_fUnk5C);
-        pUV[1].Set(1.0f, m_fUnk5C);
-        pUV[2].Set(0.0f, m_fUnk5C + 1.0f);
-        pUV[3].Set(1.0f, m_fUnk5C + 1.0f);
+        pUV[0].Set(0.0f, m_fCloudOffset);
+        pUV[1].Set(1.0f, m_fCloudOffset);
+        pUV[2].Set(0.0f, m_fCloudOffset + 1.0f);
+        pUV[3].Set(1.0f, m_fCloudOffset + 1.0f);
         return;
     }
     }

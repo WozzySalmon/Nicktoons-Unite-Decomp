@@ -16,7 +16,7 @@ AUnlockOptionScreen::AUnlockOptionScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)
 {
     m_pToggle = TNULL;
-    m_iUnk08 = 2;
+    m_iStep = 2;
 }
 
 void BobColourLeaveCallback(void *a_pData);
@@ -28,7 +28,7 @@ void AUnlockOptionScreen::Open()
         m_aEntries[i].m_iIndex = i;
     }
 
-    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIMenuToggleRecord oEntry;
     oEntry.m_pFont = AMenuFont::ms_pUnk801956C4;
     oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
@@ -77,9 +77,9 @@ void AUnlockOptionScreen::Update(TFLOAT a_fDeltaTime)
     StoreValue();
 
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iStep = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 0:
         m_pToggle->SetValue(m_iOldValue, 1);
         StoreValue();
@@ -112,5 +112,5 @@ TBOOL AUnlockOptionScreen::ProcessCommand(TINT a_iCommand, const TInputInterface
 // The leave entry's callback: a_pData is the screen's m_pSelf.
 void BobColourLeaveCallback(void *a_pData)
 {
-    (*static_cast<AUnlockOptionScreen **>(a_pData))->m_iUnk08 = 1;
+    (*static_cast<AUnlockOptionScreen **>(a_pData))->m_iStep = 1;
 }

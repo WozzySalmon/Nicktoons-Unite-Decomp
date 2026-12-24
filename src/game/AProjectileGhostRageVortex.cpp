@@ -71,7 +71,7 @@ void AProjectileGhostRageVortex::Finish()
     m_aRefUnk40[0]->SetVisible(0);
     m_aRefUnk40[1]->SetVisible(0);
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        m_pUnk48->m_pUnkC->m_pSystem->StopEmitting(0, 1);
         m_pUnk48 = TNULL;
     }
 }
@@ -136,7 +136,7 @@ void AProjectileGhostRageVortex::Update(TFLOAT a_fDeltaTime)
         m_aRefUnk40[i]->SetPosition(oPosition);
     }
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(oPosition);
+        m_pUnk48->m_pUnkC->m_vVelocity = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
+        m_pUnk48->m_pUnkC->m_pSystem->SetPosition(oPosition);
     }
 }

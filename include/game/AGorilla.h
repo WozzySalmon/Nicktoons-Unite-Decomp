@@ -36,9 +36,9 @@ public:
     // Called by slot 138 for the "smashImpact" animation breakpoint.
     void SmashGround();
 
-    TFLOAT m_fUnk2F0;    // 0x2F0: countdown reduced by slot 141
-    TINT m_iUnk2F4;      // 0x2F4: "c_l_hand" bone
-    TINT m_iUnk2F8;      // 0x2F8: "c_r_hand" bone
+    TFLOAT m_fCountdown;    // 0x2F0: countdown reduced by slot 141
+    TINT m_iLeftHandBone;      // 0x2F4: "c_l_hand" bone
+    TINT m_iRightHandBone;      // 0x2F8: "c_r_hand" bone
     TINT m_iUnk2FC;      // 0x2FC
 };
 

@@ -65,7 +65,7 @@ void AGhostGuard::UpdateAttachments()
     TMatrix44 mBone, mLocal, mOut;
 
     static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iWeaponBone, mBone);
-    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(mLocal);
+    static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(mLocal);
 
     mOut = Multiply(mLocal, mBone);
 

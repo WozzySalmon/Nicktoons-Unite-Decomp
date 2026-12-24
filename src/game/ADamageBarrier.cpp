@@ -21,10 +21,10 @@ ADamageBarrier::~ADamageBarrier()
         AModelManagerView::ms_pSingleton->DestroyInstance((TUnk7F05F25C *)pModel);
     }
 
-    if (m_pUnk20 != TNULL) {
-        if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Destruct(3);
-        delete m_pUnk20;
+    if (m_pCollision != TNULL) {
+        if (m_pCollision->m_pList)
+            m_pCollision->m_pList->Destruct(3);
+        delete m_pCollision;
     }
 }
 
@@ -42,21 +42,21 @@ void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), -1);
 
     TVector4 oVec;
     a_pProperties->GetVector(oVec, "AABBDimensions");
     SetHalfSize(oVec);
     UpdateRadius();
 
-    TINT iUnk44 = (TINT)m_pModel.Get()->m_pUnk18->m_pCollision;
+    TINT iUnk44 = (TINT)m_pModel.Get()->m_pModel->m_pCollision;
     ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
     if (pSet != TNULL) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pModel.Get()->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)m_pModel.Get()->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     } else {
-        m_pUnk20->SetUnk20(oVec);
+        m_pCollision->SetUnk20(oVec);
     }
 }
 
@@ -66,7 +66,7 @@ void ADamageBarrier::PostCreate()
     TMatrix44 oMatrix = GetTransform();
     pModel->SetMatrix(oMatrix);
     m_pModel.Get()->SetPosition(m_vTranslation);
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
 }
 
 void ADamageBarrier::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -123,8 +123,8 @@ void ADamageBarrier::TouchEntitiesInside()
 static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
     TVector4 oVec = a_pThis->GetCentre();
-    a_pThis->m_pUnk20->m_vCentre = oVec;
-    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
+    a_pThis->m_pCollision->m_vCentre = oVec;
+    if ((a_pThis->m_ucEntityBits & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)

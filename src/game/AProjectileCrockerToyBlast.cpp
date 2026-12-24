@@ -65,7 +65,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk94->SetBlendModeByClass();
     m_pUnk94->SetPosition(a_rUnk10);
     m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk94->m_uiUnk14 |= 0x10;
+    m_pUnk94->m_iFlags |= 0x10;
 
     {
         AModelManager *pManager = lbl_801958A0;
@@ -84,7 +84,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk9C->SetVisible(0);
     m_pUnk9C->SetBlendModeAlpha();
     m_pUnk9C->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk9C->m_uiUnk14 |= 0x10;
+    m_pUnk9C->m_iFlags |= 0x10;
 
     m_iUnk40 = 1;
     m_apHit[0] = TNULL;
@@ -105,7 +105,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
 
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
+            m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iInstruction, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
             m_pUnk90->SetVisible(0);
@@ -116,7 +116,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
-                (void *)m_pUnk44->m_iUnk30, TNULL, 1, -0xB1, 0x27);
+                (void *)m_pUnk44->m_iInstruction, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
                 oPosition = m_vUnk10 + TVector4::VEC_POSY * fGroundDistance;

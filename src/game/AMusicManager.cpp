@@ -237,7 +237,7 @@ public:
 };
 
 AMusicManager::AMusicManager()
-    : m_iUnk4(-1), m_iUnk8(-1), m_iUnkC(-1), m_fUnk10(0.0f), m_fUnk14(0.0f), m_iUnk18(0), m_pUnk1C(TNULL), m_iUnk20(0)
+    : m_iVoice(-1), m_iTrack(-1), m_iUnkC(-1), m_fUnk10(0.0f), m_fUnk14(0.0f), m_iState(0), m_pCommand(TNULL), m_iHeld(0)
 {
     m_oUnk2C.Reset();
     m_iUnk44 = 1;
@@ -251,32 +251,32 @@ AMusicManager::~AMusicManager()
 // restarts the track after a random pause when it has ended.
 void AMusicManager::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_pUnk1C != TNULL) {
-        if (m_pUnk1C->Update(a_fDeltaTime) != 0) {
-            delete m_pUnk1C;
-            m_pUnk1C = TNULL;
+    if (m_pCommand != TNULL) {
+        if (m_pCommand->Update(a_fDeltaTime) != 0) {
+            delete m_pCommand;
+            m_pCommand = TNULL;
         }
-        if (m_pUnk1C == TNULL)
+        if (m_pCommand == TNULL)
             goto NextCommand;
     } else {
     NextCommand:
         if (!m_oUnk24.IsEmpty()) {
-            m_pUnk1C = static_cast<AMusicCommand *>(m_oUnk24.PopFront());
-            m_pUnk1C->Start();
+            m_pCommand = static_cast<AMusicCommand *>(m_oUnk24.PopFront());
+            m_pCommand->Start();
         }
     }
-    switch (m_iUnk18) {
+    switch (m_iState) {
     case 1: {
-        TINT iPlaying = ASoundManager::ms_pSingleton->IsCueActive(m_iUnk4);
+        TINT iPlaying = ASoundManager::ms_pSingleton->IsCueActive(m_iVoice);
         if (iPlaying == 0 && m_iUnk44 == 1) {
             TFLOAT fGap = m_fUnk14;
             if (fGap >= 0.0f) {
                 m_fUnk10 = fGap * ARandom::ms_pSingleton->m_oRandom.GetFloat();
-                m_iUnk18 = 2;
+                m_iState = 2;
                 return;
             }
-            m_iUnk18 = iPlaying;
-            m_iUnk4 = -1;
+            m_iState = iPlaying;
+            m_iVoice = -1;
             return;
         }
         return;
@@ -284,7 +284,7 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
     case 2:
         m_fUnk10 -= a_fDeltaTime;
         if (m_fUnk10 <= 0.0f)
-            Play(m_iUnk8, 1.0f, 30.0f);
+            Play(m_iTrack, 1.0f, 30.0f);
         break;
     case 0:
         break;
@@ -294,20 +294,20 @@ void AMusicManager::Update(TFLOAT a_fDeltaTime)
 void AMusicManager::HoldCommands(TINT a_iHold)
 {
     if (a_iHold != 0) {
-        m_iUnk20 = 1;
+        m_iHeld = 1;
         return;
     }
-    if (m_iUnk20 != 0) {
-        m_iUnk20 = a_iHold;
-        while (!m_oUnk28.IsEmpty())
-            m_oUnk24.PushBack(m_oUnk28.PopFront());
+    if (m_iHeld != 0) {
+        m_iHeld = a_iHold;
+        while (!m_oHeldCommands.IsEmpty())
+            m_oUnk24.PushBack(m_oHeldCommands.PopFront());
     }
 }
 
 void AMusicManager::QueueCommand(AMusicCommand *a_pCommand)
 {
-    if (m_iUnk20 != 0)
-        m_oUnk28.PushBack(a_pCommand);
+    if (m_iHeld != 0)
+        m_oHeldCommands.PushBack(a_pCommand);
     else
         m_oUnk24.PushBack(a_pCommand);
 }
@@ -319,19 +319,19 @@ void AMusicManager::DeleteCommands()
         AMusicCommand *pCommand = static_cast<AMusicCommand *>(pList->PopFront());
         delete pCommand;
     }
-    pList = &m_oUnk28;
+    pList = &m_oHeldCommands;
     while (!pList->IsEmpty()) {
         AMusicCommand *pCommand = static_cast<AMusicCommand *>(pList->PopFront());
         delete pCommand;
     }
-    delete m_pUnk1C;
-    m_pUnk1C = TNULL;
+    delete m_pCommand;
+    m_pCommand = TNULL;
 }
 
 void AMusicManager::Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
-    m_iUnk8 = a_iUnk;
+    m_iTrack = a_iUnk;
     QueueCommand(new (g_pUnk800E86D0[0]) AMusicPlayCommand(this, a_iUnk, a_fUnk1));
 }
 
@@ -356,27 +356,27 @@ void AMusicManager::SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk)
 TINT AMusicManager::IsPaused()
 {
     TINT iResult = 0;
-    if (m_iUnk18 == 3 || ASoundManager::ms_pSingleton->IsCuePaused(m_iUnk4) != 0)
+    if (m_iState == 3 || ASoundManager::ms_pSingleton->IsCuePaused(m_iVoice) != 0)
         iResult = 1;
     return iResult;
 }
 
 void AMusicManager::StopTrack()
 {
-    if (m_iUnk4 != -1) {
-        ASoundManager::ms_pSingleton->StopCue(m_iUnk4);
-        m_iUnk4 = -1;
-        m_iUnk18 = 0;
+    if (m_iVoice != -1) {
+        ASoundManager::ms_pSingleton->StopCue(m_iVoice);
+        m_iVoice = -1;
+        m_iState = 0;
     }
 }
 
 void AMusicManager::StartTrack(TINT a_iTrack)
 {
-    m_iUnk4 = ASoundManager::ms_pSingleton->PlayMusic(a_iTrack);
-    if (m_iUnk4 != -1)
-        m_iUnk18 = 1;
+    m_iVoice = ASoundManager::ms_pSingleton->PlayMusic(a_iTrack);
+    if (m_iVoice != -1)
+        m_iState = 1;
     else
-        m_iUnk18 = 0;
+        m_iState = 0;
 }
 
 TFLOAT AMusicManager::GetMusicVolume()
@@ -389,7 +389,7 @@ void AMusicManager::SetTrackVolume(TFLOAT a_fVolume)
 {
     if (IsPlaying() != 0) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
-        pSound->SetCueVolume(m_iUnk4, a_fVolume * GetMusicVolume());
+        pSound->SetCueVolume(m_iVoice, a_fVolume * GetMusicVolume());
     }
 }
 
@@ -400,33 +400,33 @@ void AMusicManager::Unk7F03A5C8()
 
 TBOOL AMusicManager::IsPlaying()
 {
-    return m_iUnk4 != -1;
+    return m_iVoice != -1;
 }
 
 // Pauses (a_iPause 1) or unpauses the track.
 void AMusicManager::SetPaused(TINT a_iPause)
 {
     if (IsPlaying()) {
-        ASoundManager::ms_pSingleton->PauseCue(m_iUnk4, a_iPause);
-        m_iUnk18 = a_iPause ? 3 : 1;
+        ASoundManager::ms_pSingleton->PauseCue(m_iVoice, a_iPause);
+        m_iState = a_iPause ? 3 : 1;
     }
 }
 
 void AMusicManager::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
-    m_iUnk8 = a_iTrack;
-    m_iUnk4 = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_iUnk1, a_iUnk2);
-    if (m_iUnk4 != -1)
-        m_iUnk18 = 1;
+    m_iTrack = a_iTrack;
+    m_iVoice = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_iUnk1, a_iUnk2);
+    if (m_iVoice != -1)
+        m_iState = 1;
     else
-        m_iUnk18 = 0;
+        m_iState = 0;
 }
 
 TBOOL AMusicManager::IsTrackPlaying(TINT a_iTrack)
 {
     TBOOL bPlaying = TFALSE;
-    if (m_iUnk4 != -1)
-        bPlaying = m_iUnk8 == a_iTrack;
+    if (m_iVoice != -1)
+        bPlaying = m_iTrack == a_iTrack;
     T2SList<AMusicCommand>::Iterator it(m_oUnk24.Begin());
     T2SList<AMusicCommand>::Iterator itEnd(m_oUnk24.End());
     while (it != itEnd) {

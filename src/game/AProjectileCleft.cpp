@@ -31,7 +31,7 @@ AProjectileCleft::AProjectileCleft()
 AProjectileCleft::~AProjectileCleft()
 {
     if (m_pUnk64 != TNULL) {
-        m_pUnk64->m_pUnkC->m_iUnk88 = 1;
+        m_pUnk64->m_pUnkC->m_iEndTrail = 1;
         m_pUnk64 = TNULL;
     }
 }
@@ -54,7 +54,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     vDelta.Multiply(1.0f / fMag);
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(
-        vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
+        vStart, vDelta, fMag, m_pUnk40->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         if (pHit->m_iOwnerKind - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
@@ -69,12 +69,12 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fCleftHitDistance;
     TBOOL bHit = TFALSE;
-    if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
+    if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pCollision, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {
         if (m_pUnk64 != TNULL) {
-            m_pUnk64->m_pUnkC->m_pUnk0->SetPosition(vHit);
+            m_pUnk64->m_pUnkC->m_pSystem->SetPosition(vHit);
             m_fUnk68 = m_pUnk64->m_pUnkC->m_pUnk4->m_afEmitRate[0] * a_fDeltaTime + m_fUnk68;
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
@@ -163,7 +163,7 @@ void AProjectileCleft::Finish()
     AProjectile::Finish();
     m_pUnk40 = TNULL;
     if (m_pUnk64 != TNULL) {
-        m_pUnk64->m_pUnkC->m_iUnk88 = 1;
+        m_pUnk64->m_pUnkC->m_iEndTrail = 1;
         m_pUnk64 = TNULL;
     }
 }

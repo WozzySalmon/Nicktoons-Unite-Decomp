@@ -29,7 +29,7 @@ public:
     TBOOL FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_ppTarget);
     TBOOL StartMoveToNode(AAINode *a_pUnk);
 
-    AAINode *m_pUnk40; // 0x40: steering node used by the see-saw task
+    AAINode *m_pSteerNode; // 0x40: steering node used by the see-saw task
     TUINT8 m_aUnk44[0xC];  // 0x44..0x4F
     TFLOAT m_fUnk50;       // 0x50: saved owner position
     TUINT8 m_aUnk54[0x4];  // 0x54..0x57

@@ -103,15 +103,15 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnk58 = 2;
         } else {
             m_iUnk58 = 2;
-            TUtil::MemCopy(&m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_oData, g_oTheApp.m_pUnk6C, 0x38);
+            TUtil::MemCopy(&m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_oData, g_oTheApp.m_pProgress, 0x38);
             m_iUnk350 = m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState;
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = 1;
             // Take the slots, but keep the options.
-            AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
-            g_oTheApp.m_pUnk68->CopyFrom(m_pUnk60);
-            g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oOptions;
+            AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+            g_oTheApp.m_pSaveFile->CopyFrom(m_pUnk60);
+            g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
-            ASavePrompt *pMenu = new ASavePrompt(&m_iAnswer5C, g_oTheApp.m_pUnk68);
+            ASavePrompt *pMenu = new ASavePrompt(&m_iAnswer5C, g_oTheApp.m_pSaveFile);
             pMenu->SaveGame();
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iStep144 = 4;
@@ -144,7 +144,7 @@ void AGoddardSlotSelect::OnInsertion()
 {
     m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
 
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     AGUISaveSlotRecord oRecord;
 
     // The same code as the main menu's save-slot screens' (ASaveSlotScreen::Open).
@@ -222,9 +222,9 @@ void AGoddardSlotSelect::OnInsertion()
     m_pMenu148->m_pHighlightBar->Unk7F21A84C(0);
 
     m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
-                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
-                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
-                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+                            (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[0] * 255.0f) << 24 |
+                            (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[1] * 255.0f) << 16 |
+                            (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[2] * 255.0f) << 8 | 0xFF);
 
     AButtonHintTexts oData;
     GetMenuText(4, &oData);
@@ -271,7 +271,7 @@ void AGoddardSlotSelect::UpdateEmptySlots()
             ((AGUISaveSlot *)m_pMenu148->GetEntry(i))->SetUsed(0);
         }
     }
-    m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
 void SlotChosenCallback(TUnk7F1D8838Data *a_pData)

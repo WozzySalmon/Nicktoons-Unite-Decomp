@@ -38,7 +38,7 @@ APropPortal::APropPortal()
     m_refUnk18C->SetVisible(1);
     m_refUnk18C->SetFXMaterialFlag(1);
 
-    m_strUnk8 = "portal";
+    m_strActorName = "portal";
 }
 
 APropPortal::~APropPortal()
@@ -84,7 +84,7 @@ void APropPortal::ProcessParams(AEntityParams *a_pProperties)
         }
     }
 
-    m_pUnk20->m_vHalfSize = vScale;
+    m_pCollision->m_vHalfSize = vScale;
 }
 
 void APropPortal::PostCreate()
@@ -120,7 +120,7 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     m_fUnk170 += a_fDeltaTime;
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         m_oUnk178.Update(a_fDeltaTime);
         if (m_iUnk174 == 1) {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());

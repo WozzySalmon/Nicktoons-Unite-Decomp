@@ -116,7 +116,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             m_pUnk54->SetPosition(m_vUnk10);
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10) + 0.1f;
-        TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
+        TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed ? 0xC1 : -0x93;
 
         ACollisionHitList oHits;
 
@@ -125,7 +125,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         TINT iOut;
         ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
             vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
-            m_pUnk7C->m_pUnk20, TNULL, 0, iMask, 0x27);
+            m_pUnk7C->m_pCollision, TNULL, 0, iMask, 0x27);
         if (pHit) {
             TFLOAT fHeight = m_vUnk20.y + 0.25f;
             if (pHit->m_pOwner->IsA(&AShield::ms_oClass) &&
@@ -134,7 +134,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vHit;
                 TVector4 vHitNormal;
-                if (ACollisionManager2::ms_pSingleton->CollideRayUp(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
+                if (ACollisionManager2::ms_pSingleton->CollideRayUp(fHeight, m_pUnk7C->m_pCollision, &vStart, &vHit,
                                                              &vHitNormal)) {
                     TMatrix44 oMatrix = TMatrix44::IDENTITY;
                     if (TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) < 0.9f) {
@@ -316,8 +316,8 @@ void AProjectilePopperMine::CheckTargetsNear()
             // The two cases have their own copies of the same body (jump2
             // merges them); the extra uses decide the register order of
             // this, rObject, apFound and the loop's offset.
-            if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
-                ((pChar->IsHostile() && pChar->m_iUnk2B4 != 0) ||
+            if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed == 0 &&
+                ((pChar->IsHostile() && pChar->m_iPossessed != 0) ||
                  rObject.IsA(&APlayerEntity::ms_oClass))) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
@@ -327,8 +327,8 @@ void AProjectilePopperMine::CheckTargetsNear()
                     HitCharactersNearby();
                     return;
                 }
-            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->IsHostile() &&
-                       pChar->m_iUnk2B4 == 0) {
+            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed != 0 && pChar->IsHostile() &&
+                       pChar->m_iPossessed == 0) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
                         StartFalling();
@@ -344,7 +344,7 @@ void AProjectilePopperMine::CheckTargetsNear()
 
 void AProjectilePopperMine::HitCharactersNearby()
 {
-    TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0x33 : 0x4F;
+    TINT iType = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iPossessed ? 0x33 : 0x4F;
     TVector4 v(m_vUnk10);
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk10,
@@ -394,7 +394,7 @@ void AProjectilePopperMine::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a
     if (!m_pUnk54) {
         m_pUnk54 = lbl_801958A0->CreateInstance(TString8("planktonpoppermineglow"));
         m_pUnk54->SetBlendModeAlpha();
-        m_pUnk54->m_uiUnk14 |= 0x10;
+        m_pUnk54->m_iFlags |= 0x10;
         m_pUnk54->SetVisible(0);
     }
 

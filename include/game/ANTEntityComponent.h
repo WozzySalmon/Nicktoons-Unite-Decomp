@@ -35,8 +35,8 @@ public:
     // 0x0C: TNULL at first. An object whose vtable pointer is at 0x14
     // (AGndMotorComponent calls its virtual functions), perhaps the entity
     // that owns the component.
-    void *m_pUnk0C;
-    TINT m_iUnk10;   // 0x10: 1, set by SetUnk10
+    void *m_pOwner;
+    TINT m_iEnabled;   // 0x10: 1, set by SetUnk10
     TFLOAT m_fUnk14; // 0x14: 0
 };
 
@@ -44,7 +44,7 @@ public:
 // keep their address names. They are emitted once, with the vtable, in the
 // unit that defines GetClass (src/game/ANTEntityComponent.cpp); derived
 // classes' vtables point there.
-inline void ANTEntityComponent::SetUnk10(TINT a_iUnk) { m_iUnk10 = a_iUnk; }
+inline void ANTEntityComponent::SetUnk10(TINT a_iUnk) { m_iEnabled = a_iUnk; }
 inline void ANTEntityComponent::Unk5() {}
 inline void ANTEntityComponent::Unk6() {}
 inline void ANTEntityComponent::OnVisibilityChanged(TBOOL a_bVisible) {}

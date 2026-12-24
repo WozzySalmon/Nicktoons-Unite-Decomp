@@ -73,7 +73,7 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
     m_aoModels[1] = lbl_801958A0->CreateInstance(a_rName2);
     for (TINT i = 0; i < 2; i++) {
         m_aoModels[i]->SetVisible(0);
-        m_aoModels[i]->m_uiUnk14 |= 0x10;
+        m_aoModels[i]->m_iFlags |= 0x10;
         m_aoModels[i]->SetBlendModeAlpha();
         m_aoModels[i]->SetUVWrap(0, 0);
         m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
@@ -84,7 +84,7 @@ AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rNa
         m_oEnd = pManager->CreateInstance(oName);
     }
     m_oEnd->SetVisible(0);
-    m_oEnd->m_uiUnk14 |= 0x10;
+    m_oEnd->m_iFlags |= 0x10;
     m_oEnd->SetBlendModeAlpha();
     m_oEnd->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     m_oEnd->m_vScale = TVector4(1.0f, 0.4f, 1.0f, 1.0f);
@@ -110,7 +110,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     {
-        TVector4 vTarget = a_pOwner->m_pUnk16C->GetCentre();
+        TVector4 vTarget = a_pOwner->m_pAttackTarget->GetCentre();
         m_vUnk40 = vTarget;
     }
     m_iUnk7C = 1;
@@ -121,7 +121,7 @@ void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = m_pOwner->m_pUnk20;
+        pFilter = m_pOwner->m_pCollision;
     // DEADLOCAL: 16 bytes of the original's frame that no instruction touches;
     // the function matches only with an unused local here. The type and name
     // are guesses, from ABeamEffect::Update, which declares and
@@ -238,7 +238,7 @@ void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = m_pOwner->m_pUnk20;
+        pFilter = m_pOwner->m_pCollision;
     ACollisionHitList oHits;
     ACollisionHitView *pHitA = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
@@ -280,8 +280,8 @@ found:
             }
         }
         TClass *pEnemyClass = &AEnemy::ms_oClass;
-        if (pEntity->GetClass()->IsA(pEnemyClass) && pEntity->m_iUnk2B4 != 0) {
-            ((APlayerEntity *)(void *)pEntity->m_pUnk2B8)->EndPossession();
+        if (pEntity->GetClass()->IsA(pEnemyClass) && pEntity->m_iPossessed != 0) {
+            ((APlayerEntity *)(void *)pEntity->m_pPossessor)->EndPossession();
             m_iUnk84 = 1;
         }
     }

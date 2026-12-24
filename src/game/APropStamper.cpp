@@ -174,7 +174,7 @@ TINT APropStamper::GetStamperType(const char *a_pName)
 
 void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkCC != 0 && m_fUnk230 < 1.0f) {
+    if (m_iLOD != 0 && m_fUnk230 < 1.0f) {
         m_fUnk230 += a_fDeltaTime;
         return;
     }
@@ -232,20 +232,20 @@ void APropStamper::UpdateStampBox()
     TMatrix44 oWorld;
     TVector4 vPosition;
     m_pAnimD0->GetModelRef()->GetBoneLocalMatrix(m_iUnk200, oBone);
-    m_pAnimD0->GetModelRef()->m_pUnk04->GetLocalMatrixImp(oLocal);
+    m_pAnimD0->GetModelRef()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     oWorld = oLocal * oBone;
     // The getter and the setter: the copy into vPosition stores through r1
     // and the setter's copy reuses its four words (a plain assignment goes
     // through an address register and reloads them).
     oWorld.GetTranslation(vPosition);
-    m_pUnk20->SetUnk10(vPosition);
+    m_pCollision->SetUnk10(vPosition);
 
     m_oUnk1D0.ReturnOwners();
 
     TVector4 vCentre;
     TVector4 vExtents;
     vExtents = *GetHalfSize();
-    vCentre = m_pUnk20->m_vCentre;
+    vCentre = m_pCollision->m_vCentre;
     vExtents.Abs4();
 
     ACollisionManager2BoxQuery oQuery;
@@ -253,9 +253,9 @@ void APropStamper::UpdateStampBox()
     oQuery.m_iUnk00 = 2;
     oQuery.m_vCentre = vCentre;
     oQuery.m_vExtents = vExtents;
-    oQuery.m_iMask = m_iUnk24;
+    oQuery.m_iMask = m_iCollisionFlags;
     oQuery.m_iFlags = 0;
-    oQuery.m_pIgnored = m_pUnk20;
+    oQuery.m_pIgnored = m_pCollision;
     ACollisionManager2::ms_pSingleton->CollectInBox(&m_oUnk1D0, &oQuery, 0x27);
 
     for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
@@ -264,7 +264,7 @@ void APropStamper::UpdateStampBox()
             ANTWorldEntity *pEntity = (ANTWorldEntity *)((TUINT8 *)pObject->m_pOwner - 0x18);
             if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
                 m_oUnk1A0.PushBack(pEntity);
-                const TVector4 &rPosition = m_pUnk20->m_vCentre;
+                const TVector4 &rPosition = m_pCollision->m_vCentre;
                 TVector4 vHit = rPosition - TVector4::VEC_NEGY * GetHalfSize()->y;
                 pEntity->HandleMessage(static_cast<TObject *>(this), 0x59, &vHit);
             }
@@ -274,11 +274,11 @@ void APropStamper::UpdateStampBox()
 
 void APropStamper::SetHalfSize(const TVector4 &a_rcColour)
 {
-    if (m_pUnk20) {
-        m_pUnk20->m_vHalfSize = a_rcColour;
+    if (m_pCollision) {
+        m_pCollision->m_vHalfSize = a_rcColour;
     }
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 // A stripped function's constant (-1.0) after UpdateStampBox's.

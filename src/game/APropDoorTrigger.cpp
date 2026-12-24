@@ -26,7 +26,7 @@ void APropDoorTrigger::ProcessParams(AEntityParams *a_pProperties)
 void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
 {
     APropDoor::Tick(a_fDeltaTime);
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         switch (m_iUnk170) {
         case 0:
             m_fUnk1A4 = m_fUnk1A0;
@@ -54,7 +54,7 @@ void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             TINT iResult;
             {
                 TPString8 strOther;
-                strOther = a_pUnk->m_strUnkB4;
+                strOther = a_pUnk->m_strEntityName;
                 const TString8 &oOther = strOther.GetString8();
                 iResult = oThis.CompareNoCase(oOther.m_pBuffer, -1);
             }

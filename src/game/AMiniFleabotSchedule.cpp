@@ -47,7 +47,7 @@ void AMiniFleabotSchedule::OnTaskFailed(TINT a_iUnk)
     if (a_iUnk == 0x63) {
         // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
         // null check the original doesn't have (as in AFleabotBossSchedule).
-        ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->StopJumpEffect();
+        ((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->StopJumpEffect();
         return;
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
@@ -56,7 +56,7 @@ void AMiniFleabotSchedule::OnTaskFailed(TINT a_iUnk)
 void AMiniFleabotSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
-        TUINT8 *pBytes = (TUINT8 *)m_pUnk0C - 0x10;
+        TUINT8 *pBytes = (TUINT8 *)m_pOwner - 0x10;
         ((AEnemy *)pBytes)->NotifyRemoved();
         return;
     }
@@ -68,7 +68,7 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
     switch (a_iUnk) {
     case 4:
     case 0x86: {
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x60, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
         TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk10;
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnkC;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
@@ -80,14 +80,14 @@ TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
     }
     case 0x87: {
         m_iUnk5C = 0;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x65, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
         TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk1C;
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnk18;
         m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
     case 0xF:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iUnk);
@@ -99,8 +99,8 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 4:
     case 0x86:
-        if (((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk400 == 0
-            && ((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x63)
+        if (((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk400 == 0
+            && ((ANTWorldEntity *)m_pOwner)->GetState() == 0x63)
             OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
@@ -120,7 +120,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x1E:
-        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x1B)
+        if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x1B)
             OnTaskFinished(a_iUnk, 0);
         return;
     default:

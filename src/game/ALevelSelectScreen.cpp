@@ -24,7 +24,7 @@ ALevelSelectScreen::ALevelSelectScreen(AFrontEndMainMenuState *a_pState, ASaveFi
     m_iUnk44 = 0;
     m_iNumShown = 0;
     m_pMemory = a_pMemory;
-    m_iUnk08 = 3;
+    m_iStep = 3;
     for (TINT i = 0; i < 2; i++)
         m_apArrows[i] = TNULL;
 }
@@ -60,12 +60,12 @@ void ALevelSelectScreen::OnActivate()
 void ALevelSelectScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 1;
+        m_iStep = 1;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 1:
         SwitchTo(new ALoadGameScreen(m_pState, m_pMemory));
-        m_iUnk08 = 0;
+        m_iStep = 0;
         break;
     case 2:
         if (m_pMemory)
@@ -144,7 +144,7 @@ void ALevelSelectScreen::BuildPage()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
 
-    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pProgress;
     for (TINT i = 0; i <= 3; i++) {
         Entry *pEntry = &m_aEntries[i];
         TINT iLevel = m_iFirst + i;
@@ -157,7 +157,7 @@ void ALevelSelectScreen::BuildPage()
         pEntry->m_pScreen = this;
         AGUIMenuEntry *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
                                                    LevelChosenCallback, pEntry, AMenuFont::ms_pUnk801956C4,
-                                                   AHudData::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
+                                                   AHudData::ms_pSingleton->m_pMenu->m_fLevelTextScale, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);
             m_iNumShown++;
@@ -166,10 +166,10 @@ void ALevelSelectScreen::BuildPage()
         }
     }
 
-    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
-    m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
-    m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pHighlightBar->SetGlowAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
+    m_pMenu->m_pHighlightBar->SetTextAlpha(AHudData::ms_pSingleton->m_pMenu->m_fUnk74);
     m_pMenu->m_pHighlightBar->m_iUnkB0 = 1;
     CreateArrows();
     AMainMenuScreen::Open();
@@ -180,12 +180,12 @@ void LevelChosenCallback(void *a_pData)
 {
     AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
     static_cast<ALevelSelectScreen *>(pEntry->m_pScreen)->m_iLevel = pEntry->m_iIndex;
-    pEntry->m_pScreen->m_iUnk08 = 2;
+    pEntry->m_pScreen->m_iStep = 2;
 }
 
 TBOOL ALevelSelectScreen::IsNextLevelOnPage()
 {
-    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pProgress;
     TINT iLevel = m_iSelected + m_iFirst + 1;
     while (iLevel < GetNumLevels() && iLevel > pSave->GetLevel())
         iLevel++;
@@ -221,7 +221,7 @@ void ALevelSelectScreen::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
 
 TBOOL ALevelSelectScreen::IsPreviousLevelOnPage()
 {
-    AGameProgress *pSave = g_oTheApp.m_pUnk6C;
+    AGameProgress *pSave = g_oTheApp.m_pProgress;
     TINT iLevel = m_iSelected + m_iFirst - 1;
     while (iLevel >= 0 && iLevel > pSave->GetLevel())
         iLevel--;
@@ -244,8 +244,8 @@ void ALevelSelectScreen::CreateArrows()
     TFLOAT fWidth, fHeight;
     TVector2 oUV0, oUV1, oUV2, oUV3;
 
-    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-    TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnk48[0], pColours->m_afUnk48[1], pColours->m_afUnk48[2], 1.0f);
+    AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
+    TUINT32 uiColour = Unk7F211480Colour(pColours->m_afArrowColour[0], pColours->m_afArrowColour[1], pColours->m_afArrowColour[2], 1.0f);
 
     T2GUITextureSection *pMaterial = Unk7F2AECAC("LocationIcon");
 
@@ -274,7 +274,7 @@ void ALevelSelectScreen::CreateArrows()
 
     // Up while earlier levels are hidden, down while later ones the save has
     // reached are.
-    TINT iLast = g_oTheApp.m_pUnk6C->GetLevel();
+    TINT iLast = g_oTheApp.m_pProgress->GetLevel();
     if (iLast > 12)
         iLast = 12;
     if (m_iNumShown > 3 && iLast >= m_iNumShown) {
@@ -293,12 +293,12 @@ void ALevelSelectScreen::CreateArrows()
         m_apArrows[1]->m_uiFlags &= ~1;
     }
 
-    m_apArrows[0]->SetTransform(0.0f, -fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
-    m_apArrows[1]->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
+    m_apArrows[0]->SetTransform(0.0f, -fHeight * AHudData::ms_pSingleton->m_pMenu->m_fArrowDistance, 0.0f);
+    m_apArrows[1]->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fArrowDistance, 0.0f);
 
     // Both arrows scaled in height.
-    m_apArrows[0]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk6C);
-    m_apArrows[1]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk6C);
+    m_apArrows[0]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fArrowScale);
+    m_apArrows[1]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fArrowScale);
 }
 
 
@@ -317,7 +317,7 @@ void ALevelSelectScreen::DeleteArrows()
 // its first page again.
 void OpenAllLevels()
 {
-    g_oTheApp.m_pUnk6C->m_aUnk00[2] = 0xF;
+    g_oTheApp.m_pProgress->m_aUnk00[2] = 0xF;
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (pState->IsA(&AFrontEndMainMenuState::ms_oClass) == TTRUE)
         static_cast<ALevelSelectScreen *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->ShowPage(0, TTRUE);

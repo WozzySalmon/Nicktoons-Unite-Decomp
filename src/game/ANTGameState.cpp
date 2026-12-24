@@ -42,7 +42,7 @@ TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
 
     ADeviceCommand oCommand = MakeNoDeviceCommand(a_pInputEvent);
 
-    if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
+    if (oCommand.m_pDevice == TNULL && oCommand.m_iCommand == 6) {
         if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iUnkEC) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);

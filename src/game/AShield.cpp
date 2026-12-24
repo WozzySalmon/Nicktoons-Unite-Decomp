@@ -35,20 +35,20 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
       m_iUnk16C(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
 {
     ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     ACollisionModelSet *pSet;
     {
         TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
-        pSet = oModel1->m_pUnk18->m_pCollision;
+        pSet = oModel1->m_pModel->m_pCollision;
     }
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
-            pList->Create(pSet, (AModelInstanceView *)oModel2->m_pUnk04);
+            pList->Create(pSet, (AModelInstanceView *)oModel2->m_pSceneObject);
         }
-        m_pUnk20->m_pList = pList;
+        m_pCollision->m_pList = pList;
     }
 
     SetHalfSize(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
@@ -62,7 +62,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
 
     m_pModel168 = (AModelInstance *)AModelManagerView::ms_pSingleton->CreateInstance(a_rGlowName);
     m_pModel168->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel168->m_uiUnk14 |= 0x10;
+    m_pModel168->m_iFlags |= 0x10;
     m_pModel168->SetVisible(0);
     m_pModel168->SetBlendModeAlpha();
     m_pModel168->SetFXMaterialFlag(1);
@@ -84,9 +84,9 @@ AShield::~AShield()
     }
     if (m_pAnimation)
         delete m_pAnimation;
-    if (m_pUnk20->m_pList)
-        m_pUnk20->m_pList->Destruct(3);
-    delete m_pUnk20;
+    if (m_pCollision->m_pList)
+        m_pCollision->m_pList->Destruct(3);
+    delete m_pCollision;
 }
 
 void AShield::CreateAnimations()
@@ -101,7 +101,7 @@ void AShield::CreateAnimations()
 
 void AShield::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pCollision->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
@@ -110,7 +110,7 @@ void AShield::Raise()
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     m_iUnk15C = 1;
     SetVisible(1);
-    m_pUnk20->m_iFlags = 0x20;
+    m_pCollision->m_iFlags = 0x20;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->SetOpacity(lbl_80198398);
@@ -127,7 +127,7 @@ void AShield::Lower()
     SetInHash(0);
     m_iUnk15C = 0;
     SetVisible(0);
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
     m_pModel168->SetVisible(0);
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
@@ -186,7 +186,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AShield::UpdateHumSound()
 {
-    if (m_pUnk160->m_iUnkCC == 2) {
+    if (m_pUnk160->m_iLOD == 2) {
         SetHumSound(0);
     } else if (m_iUnk15C == 1) {
         SetHumSound(1);
@@ -236,7 +236,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     TVector4 v(a_rcPosition);
     v.y += m_fUnk174 * -0.65f;
-    m_pUnk20->m_vCentre = v;
+    m_pCollision->m_vCentre = v;
     m_pModel168->SetPosition(v);
     AShieldEffect **pp = m_apUnk150;
     TINT i = 3;

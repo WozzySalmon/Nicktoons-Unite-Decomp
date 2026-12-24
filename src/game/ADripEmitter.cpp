@@ -71,13 +71,13 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
 
-    if ((m_ucUnkB8 & 0x10) != 0 && m_bStartOn) {
+    if ((m_ucEntityBits & 0x10) != 0 && m_bStartOn) {
         TFLOAT fRemaining = m_fUnkD4 - a_fDeltaTime;
         m_fUnkD4 = fRemaining;
         if (fRemaining <= 0.0f)
             EmitDrip();
     } else if (m_pEffect) {
-        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pSystem->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }

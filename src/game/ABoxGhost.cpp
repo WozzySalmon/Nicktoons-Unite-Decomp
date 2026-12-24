@@ -28,7 +28,7 @@ void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
 {
     AActorTokenMiniGame::Tick(a_fDeltaTime);
 
-    if ((m_ucUnkB8 >> 4) & 1) {
+    if ((m_ucEntityBits >> 4) & 1) {
         if (m_iUnk4C0 == 0) {
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 1.75f);
             m_iUnk4C0 = 1;

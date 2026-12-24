@@ -54,7 +54,7 @@ void SaveSlotChosenCallback(void *a_pData);
 
 void ASaveSlotScreen::Open()
 {
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     AGUISaveSlotRecord oRecord;
 
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
@@ -130,11 +130,11 @@ void ASaveSlotScreen::Open()
     m_pMenu->m_pHighlightBar->Unk7F21A84C(0);
 
     m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
-                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
-                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
-                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+                         (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[0] * 255.0f) << 24 |
+                         (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[1] * 255.0f) << 16 |
+                         (TINT)(AHudData::ms_pSingleton->m_pMenu->m_afSaveTitleColour[2] * 255.0f) << 8 | 0xFF);
 
-    m_iUnk10 = 4;
+    m_iHintText = 4;
     AMainMenuScreen::Open();
 }
 
@@ -183,7 +183,7 @@ void ASaveSlotScreen::MarkEmptySlots()
                 m_pMenu->GetEntry(i)->SetEnabled(TFALSE);
         }
     }
-    m_pMenu->LayOut(0, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(0, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
 // The entries' callback: a_pData is the entry's AMainMenuScreen::Entry.

@@ -29,12 +29,12 @@ public:
     // Replaces the particle by a new one with the stored values.
     void UpdateParticle();
 
-    AParticleEmitter *m_pUnk00; // 0x0: the effect's emitter
-    AParticle *m_pUnk04;        // 0x4: the particle it made
+    AParticleEmitter *m_pEmitter; // 0x0: the effect's emitter
+    AParticle *m_pParticle;        // 0x4: the particle it made
     TUINT8 m_aUnk08[0x8];       // 0x8..0xF
-    TVector4 m_vUnk10;          // 0x10: the particle's position
-    TINT m_iUnk20;              // 0x20: its colour word
-    TFLOAT m_fUnk24;            // 0x24: its size
+    TVector4 m_vPosition;          // 0x10: the particle's position
+    TINT m_iColour;              // 0x20: its colour word
+    TFLOAT m_fSize;            // 0x24: its size
 };
 
 #endif

@@ -55,8 +55,8 @@ public:
 };
 
 inline TBOOL ASandy::Unk145() { return TTRUE; }
-inline TFLOAT ASandy::GetAcceleration() { return (m_ucUnkB8 & 0x10) ? 8.0f : 30.0f; }
-inline TFLOAT ASandy::GetDeceleration() { return (m_ucUnkB8 & 0x10) ? 16.0f : 50.0f; }
+inline TFLOAT ASandy::GetAcceleration() { return (m_ucEntityBits & 0x10) ? 8.0f : 30.0f; }
+inline TFLOAT ASandy::GetDeceleration() { return (m_ucEntityBits & 0x10) ? 16.0f : 50.0f; }
 inline const TCHAR *ASandy::UnkStrippedEmpty() { return ""; }
 inline const TCHAR *ASandy::GetFaceName() { return "Sandy"; }
 

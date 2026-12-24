@@ -71,10 +71,10 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 {
     if ((m_uiFlags & 1) == 0) {
         TFLOAT fNow = g_oTheApp.m_fUnk84;
-        m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pUnk0C)->GetSteerTime();
+        m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pOwner)->GetSteerTime();
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->ResetComponent();
+        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pSteer->ResetComponent();
     } else if (m_fSteerEndTime < g_oTheApp.m_fUnk84) {
         m_uiFlags &= ~1;
         m_fSteerEndTime = 0.0f;
@@ -82,9 +82,9 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
     }
 
     AAIWaypoint *pWaypoint =
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->AttemptSteer(a_fDeltaTime, m_SteerGoal);
+        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pSteer->AttemptSteer(a_fDeltaTime, m_SteerGoal);
     if (AAINavigator::cvShowSteering.GetBool())
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->RenderConstraints();
+        static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pSteer->RenderConstraints();
 
     if (pWaypoint != TNULL) {
         m_pPath->m_Path.InsertBefore(m_pPath->m_Path.IteratorAt(m_pCurrentWaypoint), pWaypoint);
@@ -98,7 +98,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 
 void AAINavigator::CheckProgress()
 {
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
+    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pOwner);
     const TVector4 &rvPosition = pEntity->m_vTranslation;
     switch (m_CurrentGoal.m_eMoveType) {
     case 0: {
@@ -111,7 +111,7 @@ void AAINavigator::CheckProgress()
     }
     case 1: {
         const TVector4 &vGoal = m_CurrentGoal.GetGoal();
-        const TVector4 &rvTranslation = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+        const TVector4 &rvTranslation = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
         TFLOAT fX = rvTranslation.x - vGoal.x;
         TFLOAT fZ = rvTranslation.z - vGoal.z;
         if (fX * fX + fZ * fZ <= TMath::Max(lbl_80195CE8, m_CurrentGoal.m_fRadius))
@@ -142,7 +142,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
 
         TINT eMoveResult = m_pMotor->MoveToGoal(m_CurrentGoal, a_fDeltaTime, m_CurrentGoal.m_eMoveType);
         m_fStuckTime += a_fDeltaTime;
-        if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation,
+        if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation,
                                    m_vLastPosition) > lbl_80195CEC)
             m_fStuckTime = 0.0f;
         if (m_fStuckTime >= 5.0f) {
@@ -156,7 +156,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
         switch (eMoveResult) {
         case 2:
             if (m_CurrentGoal.m_eMoveType != 1 &&
-                !static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIBehaviour>()->OnMoveBlocked(eMoveResult) &&
+                !static_cast<ANTWorldEntity *>(m_pOwner)->FindComponent<AAIBehaviour>()->OnMoveBlocked(eMoveResult) &&
                 AttemptSteer(a_fDeltaTime))
                 break;
         case 0:
@@ -173,7 +173,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
     } else {
         m_fUnk08 = lbl_80197D78;
     }
-    m_vLastPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+    m_vLastPosition = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
 }
 
 void AAINavigator::DrawWaypoints() {}
@@ -199,7 +199,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
     m_pCurrentWaypoint = a_pWaypoint;
 
     if (a_pWaypoint != TNULL) {
-        if (cvOptimisePath.GetBool() && static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnkCC == 0) {
+        if (cvOptimisePath.GetBool() && static_cast<ANTWorldEntity *>(m_pOwner)->m_iLOD == 0) {
             TBOOL bOptimise = !AAIWaypointIsFlagSet(a_pWaypoint->m_auiFlags, 0);
 
             if (bOptimise) {
@@ -251,7 +251,7 @@ void AAINavigator::SetGoalWaypoint(AAIWaypoint *a_pWaypoint, const TVector4 *a_p
         }
 
         if (m_CurrentGoal.m_eMoveType == 0 &&
-            !static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(4))
+            !static_cast<ANTWorldEntity *>(m_pOwner)->m_oEntityFlags.IsSet(4))
             m_CurrentGoal.m_eMoveType = 2;
 
         m_CurrentGoal.m_fRadius = m_pCurrentWaypoint->m_fRadius;
@@ -270,8 +270,8 @@ TBOOL AAINavigator::BuildPathNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode
 
     m_fUnkE4 = 0.0f;
     Stop(TFALSE);
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
-    if (pEntity->m_oUnk84.IsSet(1)) {
+    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pOwner);
+    if (pEntity->m_oEntityFlags.IsSet(1)) {
         pEntity->SetPosition(a_pStartNode->m_vPosition);
         if (m_pPathFinder->PathFindNetwork(a_pStartNode, a_pGoalNode, m_pPath) == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -292,7 +292,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
     m_fUnkE4 = 0.0f;
     Stop(TFALSE);
     TVector4 vStart;
-    static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
+    static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
     TINT eResult;
     if (TVector4::DistanceSq(a_pGoalNode->m_vPosition, vStart) <= lbl_801981C8) {
         eResult = m_pPathFinder->PathFindLocal(vStart, a_pGoalNode->m_vPosition, m_pPath, a_fRadius);
@@ -308,8 +308,8 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
             return TFALSE;
         }
     }
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
+    if (static_cast<ANTWorldEntity *>(m_pOwner)->m_oEntityFlags.IsSet(1)) {
+        static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
         eResult = m_pPathFinder->PathFindNetwork(vStart, a_pGoalNode, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -324,7 +324,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
 TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
                                 const TVector4 *a_pFacing)
 {
-    if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround())
+    if (!static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->IsOnGround())
         return TTRUE;
     if (m_fUnkE4 <= 0.1f)
         return TTRUE;
@@ -335,7 +335,7 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
     // The ray query that puts the goal on the ground.
     ACollisionObject *pGround = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vRayStart,
                                TVector4::VEC_POSY, fDistance,
-                               static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
+                               static_cast<ANTWorldEntity *>(m_pOwner)->m_pCollision,
                                TNULL, 0, -0xB1, 0x27);
     TVector4 vGoal = TVector4::VEC_ZERO;
     if (pGround == TNULL)
@@ -345,7 +345,7 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
     m_fUnkE4 = 0.0f;
     Stop(TFALSE);
     TVector4 vStart;
-    static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
+    static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
     TINT eResult;
     if (TVector4::DistanceSq(vGoal, vStart) <= lbl_801981C8) {
         eResult = m_pPathFinder->PathFindLocal(vStart, vGoal, m_pPath, a_fRadius);
@@ -361,8 +361,8 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
             return TFALSE;
         }
     }
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
+    if (static_cast<ANTWorldEntity *>(m_pOwner)->m_oEntityFlags.IsSet(1)) {
+        static_cast<ANTWorldEntity *>(m_pOwner)->GetPosition(vStart);
         eResult = m_pPathFinder->PathFindNetwork(vStart, vGoal, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -376,10 +376,10 @@ TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_f
 
 void AAINavigator::ResetComponent()
 {
-    m_pPathFinder = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPathFinder>();
-    m_pPath = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPath>();
+    m_pPathFinder = static_cast<ANTWorldEntity *>(m_pOwner)->FindComponent<AAIPathFinder>();
+    m_pPath = static_cast<ANTWorldEntity *>(m_pOwner)->FindComponent<AAIPath>();
     m_pMotor = static_cast<AGndMotorComponent *>(
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AMotorComponent>());
+        static_cast<ANTWorldEntity *>(m_pOwner)->FindComponent<AMotorComponent>());
     Stop(TTRUE);
 }
 
@@ -411,7 +411,7 @@ TBOOL AAINavigator::IsNearEndGoal(TFLOAT a_fDistance)
         TINT iSize = m_pPath->m_Path.Size();
         if (iSize > 0)
             return TVector4::DistanceSq(m_pPath->m_Path.Back()->m_vPosition,
-                                        static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) <=
+                                        static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation) <=
                    a_fDistance * a_fDistance;
         return TFALSE;
     }

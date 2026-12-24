@@ -56,7 +56,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
             TFLOAT fScale = lbl_801984D0;
             m_mtx1A0.RotateZ2(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
             m_mtx1A0.SetTranslation(v);
-            pObj->m_pUnk6C = &m_mtx1A0;
+            pObj->m_pMatrix = &m_mtx1A0;
         }
     }
     m_iUnk1E0 = 1;
@@ -68,7 +68,7 @@ void ACrystalCentre::Hide()
     m_iActive = 0;
     m_iUnk1E0 = 0;
     if (m_pUnk1E4 != 0) {
-        m_pUnk1E4->m_pUnkC->m_pUnk0->Kill();
+        m_pUnk1E4->m_pUnkC->m_pSystem->Kill();
         m_pUnk1E4 = 0;
     }
 }
@@ -84,7 +84,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         m_iActive = 0;
         m_iUnk1E0 = 0;
         if (m_pUnk1E4 != 0) {
-            m_pUnk1E4->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pUnk1E4->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pUnk1E4 = 0;
         }
         return;
@@ -92,7 +92,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
 
     AKeyframedValue *pObj144 = &m_oUnk144;
     pObj144->Update(a_fTime);
-    TFLOAT fValue = pObj144->m_fUnk38;
+    TFLOAT fValue = pObj144->m_fValue;
     if (fValue <= 0.0f) {
         SetVisible(0);
         m_iUnk1E0 = 2;
@@ -100,7 +100,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         m_oUnkD0.m_fUnk28 = fValue;
         AKeyframedValue *pObj100 = &m_oUnk100;
         pObj100->Update(a_fTime);
-        TFLOAT fScaled = pObj100->m_fUnk38;
+        TFLOAT fScaled = pObj100->m_fValue;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;
         m_oUnkD0.m_vUnk10.Set(fScaled, fScaled, fScaled, 1.0f);

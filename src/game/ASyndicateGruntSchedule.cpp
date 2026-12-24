@@ -77,7 +77,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
             ((ASyndicateGruntBehaviour *)m_pBehaviour)->GetRetreatPosition(&oPoint, 0);
             if (!m_pNavigator->BuildPath(oPoint, TNULL, 0.01f, 0)) {
                 m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x38);
-                ((ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
+                ((ASyndicateGrunt *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk40C = 1;
                 return TTRUE;
             }
         }
@@ -89,7 +89,7 @@ TBOOL ASyndicateGruntSchedule::StartTask(TINT a_iUnk)
         return bResult;
     }
     case 0x3A:
-        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pUnk0C)->m_iUnk40C = 0;
+        static_cast<ASyndicateGrunt *>((ANTCharEntity *)m_pOwner)->m_iUnk40C = 0;
         return TTRUE;
     case 0x3B:
     case 0x3C:
@@ -116,8 +116,8 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             ((AEnemyBehaviour *)m_pBehaviour)->FaceSelectedEnemy(0);
         break;
     case 0x3B: {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-        if (pEntity->GetState() != 0x21 || (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1))
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
+        if (pEntity->GetState() != 0x21 || (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1))
             OnTaskFinished(0x3B, TFALSE);
         break;
     }
@@ -147,7 +147,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void ASyndicateGruntSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x38)
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
     AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
@@ -157,7 +157,7 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
     TFLOAT fRadius = pData->m_pUnk10->m_fUnk8;
     TVector4 oPoint;
     if (((AAIBehaviour *)m_pBehaviour)->GetEnemyPosition(&oPoint)) {
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
         TFLOAT fDx = oPoint.x - pEntity->m_vTranslation.x;
         TFLOAT fDz = oPoint.z - pEntity->m_vTranslation.z;
         return (fDx * fDx + fDz * fDz) >= fRadius * fRadius;
@@ -167,11 +167,11 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
 
 TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
 {
-    ASyndicateGrunt *pGrunt = (ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10);
-    ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
+    ASyndicateGrunt *pGrunt = (ASyndicateGrunt *)((TUINT8 *)m_pOwner - 0x10);
+    ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
     switch (pGrunt->m_iUnk400) {
     case 0:
-        switch (pChar->m_iUnk174) {
+        switch (pChar->m_iWeapon) {
         case 6:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
         case 7:
@@ -180,7 +180,7 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
             return 0.5f;
         }
     case 1:
-        switch (pChar->m_iUnk174) {
+        switch (pChar->m_iWeapon) {
         case 6:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk14;
         case 7:
@@ -189,7 +189,7 @@ TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
             return 0.5f;
         }
     case 2:
-        switch (pChar->m_iUnk174) {
+        switch (pChar->m_iWeapon) {
         case 6:
             return g_pUnk80195B7C->m_pUnk8->m_fUnk4;
         case 7:

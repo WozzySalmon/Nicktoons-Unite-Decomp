@@ -76,7 +76,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_iUnk78 = 0;
     m_fUnk7C = 0.0f;
     m_pOwner = a_pOwner;
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     Unk7F2AC9D8(a_fWidth, a_fHeight);
 
     const TCHAR *szArrow = "SelectArrow";
@@ -93,7 +93,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
 
     const TCHAR *szBar = "Bar";
     m_pBarHolder = new T2GUIRectangle();
-    m_pBarHolder->Create(fW * pBlock->m_fUnk70, fH);
+    m_pBarHolder->Create(fW * pBlock->m_fCharacterBarWidth, fH);
     m_pBarHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pBarHolder->SetAttachment(5, 5);
     m_pBarHolder->Show();
@@ -111,7 +111,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pBarHolder->AddChildTail(m_pUnk5C);
 
     m_pWeaponHolder = new T2GUIRectangle();
-    m_pWeaponHolder->Create(fW * pBlock->m_fUnk78, fH);
+    m_pWeaponHolder->Create(fW * pBlock->m_fPowerWidth, fH);
     m_pWeaponHolder->SetAttachment(3, 3);
     m_pWeaponHolder->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pWeaponHolder->Show();
@@ -125,7 +125,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     m_pRoot->m_oTransform.Rotate(a_fAngle);
     AddChildTail(m_pRoot);
 
-    TINT iPlayer = a_pOwner->m_iUnk314;
+    TINT iPlayer = a_pOwner->m_iCharacterId;
     const TWCHAR *wszName = GetCharacterName(iPlayer);
     m_pFont = AMenuFont::ms_pSingleton;
     m_pName = new AGUIFadingText();
@@ -140,7 +140,7 @@ ACharacterHud::ACharacterHud(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TF
     AddChildTail(m_pName);
     T2GUITransform &rTrans = m_pName->m_oTransform;
     rTrans.SetTranslation(rTrans.m_aVectors[2].x + a_vNameOffset.x, rTrans.m_aVectors[2].y + a_vNameOffset.y);
-    m_oTransform.Scale(pBlock->m_fUnk3C, pBlock->m_fUnk3C);
+    m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
     m_pUnk64->ScaleWeaponPicture(pBlock->m_fUnkF4);
     Show();
 }
@@ -240,15 +240,15 @@ void ACharacterHud::SetFadesRunning(TINT a_iRunning)
 
 void ACharacterHud::SetFadeSpeeds(TFLOAT a_fUnk)
 {
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_pUnk54->SetFaceFadeSpeed(pBlock->m_fUnk118);
-    m_pUnk54->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnk11C);
-    m_pUnk54->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnk120);
-    m_pUnk54->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnk168);
-    m_pUnk58->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnkB8);
-    m_pUnk58->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnkBC);
-    m_pUnk5C->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnkB8);
-    m_pUnk5C->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pUnk00->m_fUnkBC);
+    m_pUnk54->SetTokenFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk11C);
+    m_pUnk54->SetCountFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk120);
+    m_pUnk54->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnk168);
+    m_pUnk58->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
+    m_pUnk58->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
+    m_pUnk5C->SetFrontFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkB8);
+    m_pUnk5C->SetBackFadeSpeed(AHudData::ms_pSingleton->m_pBars->m_fUnkBC);
     m_pUnk64->SetFadeSpeed(a_fUnk);
 }
 
@@ -267,7 +267,7 @@ void ACharacterHud::UpdateName()
     if (m_pOwner) {
         TBOOL bCreated = APlayerManager::IsSingletonCreated();
         if (bCreated == TTRUE) {
-            TINT iPlayer = m_pOwner->m_iUnk314;
+            TINT iPlayer = m_pOwner->m_iCharacterId;
             const TWCHAR *wszName = GetCharacterName(iPlayer);
             m_pName->GetText()->SetText(wszName);
             m_pName->GetText()->SetLayoutWidth(m_pFont->GetWidth(wszName, 1.0f));

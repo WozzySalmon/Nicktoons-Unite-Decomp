@@ -392,11 +392,11 @@ TINT AWeaponManager::GetEnergyCost(TINT a_iWeapon, TINT a_iFlag)
 
 void AWeaponManager::StoreToSave()
 {
-    if (m_iUnk514 != 0 || g_oTheApp.m_pUnk6C == TNULL)
+    if (m_iUnk514 != 0 || g_oTheApp.m_pProgress == TNULL)
         return;
     TINT i = 0;
-    TUINT8 *pState = g_oTheApp.m_pUnk6C->m_auiWeapons;
-    TUINT16 *pTimes = g_oTheApp.m_pUnk6C->m_auiWeaponTimers;
+    TUINT8 *pState = g_oTheApp.m_pProgress->m_auiWeapons;
+    TUINT16 *pTimes = g_oTheApp.m_pProgress->m_auiWeaponTimers;
     while (i <= 0xF) {
         if (IsUnlocked(GetWeaponOwner(i), i) != 0)
             pState[i] = GetLevel(GetWeaponOwner(i), i);

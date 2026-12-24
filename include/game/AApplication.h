@@ -385,26 +385,26 @@ public:
     static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData);
 
     TINT m_unk1C;
-    ALoadingIcon *m_pUnk20;
-    ARenderer *m_pUnk24;
-    AVibratorManager *m_pUnk28;
-    AVibrationManager *m_pUnk2C;
-    AParticleManager *m_pUnk30;
-    ACameraManager *m_pUnk34;
+    ALoadingIcon *m_pLoadingIcon;
+    ARenderer *m_pRenderer;
+    AVibratorManager *m_pVibrators;
+    AVibrationManager *m_pVibration;
+    AParticleManager *m_pParticles;
+    ACameraManager *m_pCameras;
     ARandom *m_pRandom;
     TUnk7F028A38 *m_pUnk3C;
-    AModelManager *m_pUnk40;
-    AEntityHash *m_pUnk44;
-    ASoundManagerStartView *m_pUnk48;
+    AModelManager *m_pModels;
+    AEntityHash *m_pEntityHash;
+    ASoundManagerStartView *m_pSoundManager;
     TUnk7F039648 *m_pUnk4C;
-    AAnimatableObjectManager *m_pUnk50;
-    AHudElementManager *m_pUnk54;
-    AGameStateController *m_pUnk58;
-    AGUISystem *m_pUnk5C;
-    AInputDeviceManager *m_pUnk60;
-    TUnk7F0516D4 *m_pUnk64;
-    ASaveFile *m_pUnk68;
-    AGameProgress *m_pUnk6C;
+    AAnimatableObjectManager *m_pAnimatables;
+    AHudElementManager *m_pHudElements;
+    AGameStateController *m_pGameStates;
+    AGUISystem *m_pGUISystem;
+    AInputDeviceManager *m_pInputDevices;
+    TUnk7F0516D4 *m_pMoviePlayer;
+    ASaveFile *m_pSaveFile;
+    AGameProgress *m_pProgress;
     TINT m_unk70;
     TINT m_unk74, m_unk78, m_unk7C;
     TFLOAT m_unk80;  // the longest frame time OnUpdate passes on
@@ -413,7 +413,7 @@ public:
     TString8 m_strScriptPath; // set by -script: the script path without its first character
     TString8 m_strScriptName; // set by -script: the script's file name without folder and extension
     TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
-    ADebugDisplay *m_pUnkD0;
+    ADebugDisplay *m_pDebugDisplay;
     TGenericListener m_unkD4;
 };
 

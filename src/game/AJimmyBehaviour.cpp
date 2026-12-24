@@ -35,7 +35,7 @@ void AJimmyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 TBOOL AJimmyBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     if (a_iArg2 == 6) {
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         return TTRUE;
     }
     return APlayerBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -48,7 +48,7 @@ TBOOL AJimmyBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFa
 
 TBOOL AJimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
-    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0:
         *a_pf1 = 0.0f;
         *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk00;

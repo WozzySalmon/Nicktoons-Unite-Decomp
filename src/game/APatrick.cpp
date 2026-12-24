@@ -23,9 +23,9 @@ APatrick::APatrick()
     m_fUnk314 = -1.0f;
 
     SetVisible(0);
-    m_fUnk15C = 3.0f;
+    m_fMoveSpeed = 3.0f;
     m_fUnk158 = 2.5f;
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
     pBehaviour->m_iUnkF0 = 1;
     pBehaviour->m_iUnkF4 = 0;
@@ -42,7 +42,7 @@ APatrick::APatrick()
         m_pHudElement = TNULL;
     }
 
-    m_strUnk8 = "patrick";
+    m_strActorName = "patrick";
 }
 
 void APatrick::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk2)
@@ -86,7 +86,7 @@ TBOOL APatrick::IsPlayingFlyThrough()
     const TCHAR *sz;
     {
         TPString8 str;
-        str = pState->m_strUnkB4;
+        str = pState->m_strEntityName;
         const TString8 *pStr = str;
         sz = pStr->m_pBuffer;
     }

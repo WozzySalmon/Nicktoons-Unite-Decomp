@@ -54,7 +54,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_pUnk94->SetBlendModeAlpha();
     m_pUnk94->SetPosition(a_rUnk10);
     m_pUnk94->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk94->m_uiUnk14 |= 0x10;
+    m_pUnk94->m_iFlags |= 0x10;
 }
 
 // The enemy type the owner spawns: 2 while its m_iUnk410 is 0, else 1.

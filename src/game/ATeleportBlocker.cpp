@@ -17,7 +17,7 @@ ATeleportBlocker::ATeleportBlocker()
 
 ATeleportBlocker::~ATeleportBlocker()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 // Stand-in, not code: the 0.0f follows this file's "bad_alloc" in the
@@ -36,7 +36,7 @@ void ATeleportBlocker::ProcessParams(AEntityParams *a_pProperties)
     SetHalfSize(oVec);
     UpdateRadius();
 
-    m_pUnk20 = new ACollisionObject(this, 0);
+    m_pCollision = new ACollisionObject(this, 0);
     a_pProperties->GetFlag(m_iUnkD0, "PreventTeleportIntoArea");
     a_pProperties->GetFlag(m_iUnkD4, "PreventTeleportOutOfArea");
 }
@@ -51,6 +51,6 @@ TFLOAT ATeleportBlocker::UnkStrippedNegOne()
 void ATeleportBlocker::PostCreate()
 {
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vCentre = oVec;
-    m_pUnk20->m_vHalfSize = *GetHalfSize();
+    m_pCollision->m_vCentre = oVec;
+    m_pCollision->m_vHalfSize = *GetHalfSize();
 }

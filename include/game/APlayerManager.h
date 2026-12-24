@@ -15,8 +15,8 @@ class ANTWorldEntity;
 // The players and their controllers: the object in lbl_80195D14 (its unit
 // is not decompiled yet). Only the members decompiled units use.
 struct TUnk80195D14Device {
-    TINT m_iUnk0; // GetPortOf
-    TINT m_iUnk4; // Unk7F027DA0Dev
+    TINT m_iPort; // GetPortOf
+    TINT m_iSubPort; // Unk7F027DA0Dev
 };
 
 // 0x320 bytes (16-aligned); its vtable pointer, at 0x310, holds only the
@@ -92,7 +92,7 @@ public:
                      APlayerEntity *a_pUnk3);
     // Takes player a_iIndex's device away (AssignDevice in reverse).
     void ReleasePlayer(TINT a_iIndex);
-    // Gives out the first free slot of m_aiUnk2A0 (4 when there is none).
+    // Gives out the first free slot of m_aiColourSlots (4 when there is none).
     TINT TakeColourSlot();
     void FreeColourSlot(TINT a_iSlot);
 
@@ -123,14 +123,14 @@ public:
     TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim
     // (AAIBehaviour::GetFollowPosition).
-    T2Array<AAttackSlots, 4> m_aUnk60;
-    T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots TakeColourSlot has given out
+    T2Array<AAttackSlots, 4> m_aAttackSlots;
+    T2Array<TINT, 4> m_aiColourSlots;   // 0x2A0: which of the four slots TakeColourSlot has given out
     AColourMarkers m_Unk2B0;        // 0x2B0
     T2Array<TUINT8, 4> m_aUnk2DC;  // 0x2DC: JoinPlayer stores the player index here
-    TINT m_iUnk2E0;                // 0x2E0: the player whose nearby AI nodes Update marks next
-    TFLOAT m_fUnk2E4;              // 0x2E4: time left before the next marking
+    TINT m_iMarkedPlayer;                // 0x2E0: the player whose nearby AI nodes Update marks next
+    TFLOAT m_fMarkTime;              // 0x2E4: time left before the next marking
     TUINT8 m_aUnk2E8[0x2F0 - 0x2E8];
-    TVector4 m_vecUnk2F0;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
+    TVector4 m_vSpawnPosition;          // 0x2F0: APropSectionRespawnPoint's slot 43 copies its spawn position here
     TArray<TINT> m_aColours;       // 0x300: the characters' colours (GetColour)
 
     static APlayerManager *ms_pSingleton __asm__("lbl_80195D14");

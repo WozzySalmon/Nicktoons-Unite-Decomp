@@ -81,7 +81,7 @@ void ATokenManager::ShareTokens(TINT a_iIndex)
 
 void ATokenManager::StoreToSave()
 {
-    AGameProgress *pData = g_oTheApp.m_pUnk6C;
+    AGameProgress *pData = g_oTheApp.m_pProgress;
     TINT16 iTotal = 0;
     for (TINT i = 0; i < 4; i++) {
         TUINT16 uiValue = GetOld(i);
@@ -92,5 +92,5 @@ void ATokenManager::StoreToSave()
 
 void ATokenManager::LoadFromSave()
 {
-    m_aiOld[0] = g_oTheApp.m_pUnk6C->m_aUnk00[0];
+    m_aiOld[0] = g_oTheApp.m_pProgress->m_aUnk00[0];
 }

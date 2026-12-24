@@ -14,7 +14,7 @@ ACharacterHudElement::ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair 
                            TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
     : AHudElement(2), m_pElement(TNULL)
 {
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     ACharacterHud *pElement = new ACharacterHud(a_i0, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
     m_pElement = pElement;
     pElement->m_iUnk2C = 0;

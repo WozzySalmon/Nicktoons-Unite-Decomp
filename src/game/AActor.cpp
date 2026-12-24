@@ -28,8 +28,8 @@ AActor::~AActor()
 
 TBOOL AActor::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    if (TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS") == 0 ||
-        TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS_02") == 0) {
+    if (TStringManager::String8CompareNoCase(m_strActorName.m_pBuffer, "harvester_SS") == 0 ||
+        TStringManager::String8CompareNoCase(m_strActorName.m_pBuffer, "harvester_SS_02") == 0) {
         if (a_iUnk1 == 1)
             SetSoundPlaying(1, 0x104);
         else
@@ -56,7 +56,7 @@ TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
         m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
 
-    m_iUnk04 = a_iId;
+    m_iEntityId = a_iId;
     SetVisible(0);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);

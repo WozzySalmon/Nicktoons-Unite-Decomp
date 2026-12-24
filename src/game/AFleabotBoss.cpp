@@ -99,13 +99,13 @@ AFleabotBoss::AFleabotBoss()
     {
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 2.0f;
-        pChar->m_fUnk15C = 2.0f;
-        pChar->m_iUnk17C = g_pUnk80195B1C->m_piHealth[3];
-        m_iUnk180 = pChar->m_iUnk17C;
+        pChar->m_fMoveSpeed = 2.0f;
+        pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[3];
+        m_iHealth = pChar->m_iMaxHealth;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     ANTCharEntity *pChar = this;
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk420 = oModel->GetBone(TString8("c_r_foot", TNULL));
@@ -297,7 +297,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
                 for (TINT i = 0; i <= 1; i++) {
                     AFleabotShockwave *pLeg = &m_aLegs[i];
                     if (!pLeg->HasModels()) {
-                        pLeg->Start(m_vTranslation, pChar->m_pUnk20, 0, pChar);
+                        pLeg->Start(m_vTranslation, pChar->m_pCollision, 0, pChar);
                         break;
                     }
                 }
@@ -323,14 +323,14 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 }
 void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C) {
+    if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth) {
         if (m_fUnk434 < 0.0f ||
-            (TFLOAT)m_iUnk42C > ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
+            (TFLOAT)m_iUnk42C > ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
             SetPhase(3);
         }
     } else if (m_iUnk410 == 4) {
-        if (m_fUnk434 < 0.0f || ((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C) {
-            if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68) {
+        if (m_fUnk434 < 0.0f || ((ANTCharEntity *)this)->m_iHealth >= ((ANTCharEntity *)this)->m_iMaxHealth) {
+            if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk68) {
                 SetPhase(6);
             } else {
                 SetPhase(1);
@@ -338,7 +338,7 @@ void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
         } else if (m_fUnk448 < 0.0f && m_iUnk41C != 0) {
             ((ANTCharEntity *)this)->AddLife(1);
             AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
-            m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iUnk17C);
+            m_fUnk448 = pTuning->m_fUnk70 / (pTuning->m_fUnk74 * (TFLOAT)((ANTCharEntity *)this)->m_iMaxHealth);
         }
     } else if (m_iUnk410 == 6 && m_iUnk430 > 4) {
         m_iUnk430 = 0;
@@ -353,7 +353,7 @@ void AFleabotBoss::SetPhase(TINT a_iState)
     switch (a_iState) {
     case 2: {
         AWalkerData *pTuning = g_pUnk80195B1C->m_pUnkC;
-        if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * pTuning->m_fUnk68)
+        if ((TFLOAT)((ANTCharEntity *)this)->m_iHealth < ((ANTCharEntity *)this)->m_iMaxHealth * pTuning->m_fUnk68)
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk60, pTuning->m_fUnk64);
         else
             m_fUnk434 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(pTuning->m_fUnk58, pTuning->m_fUnk5C);
@@ -487,7 +487,7 @@ void *AFleabotBoss::CreateBehaviour()
     AFleabotBossBehaviour *pBehaviour =
         (AFleabotBossBehaviour *)AFleabotBossBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pOwner);
-    pBehaviour->m_pUnk0C = pOwner;
+    pBehaviour->m_pOwner = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -498,7 +498,7 @@ void AFleabotBoss::CreateSchedule()
     AFleabotBossSchedule *pSchedule =
         (AFleabotBossSchedule *)AFleabotBossSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pOwner);
-    pSchedule->m_pUnk0C = pOwner;
+    pSchedule->m_pOwner = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pOwner->m_oComponents.AddComponent(pSchedule);
 }
@@ -706,7 +706,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         } else if (m_iUnk410 == 3) {
             SetPhase(4);
         } else if (m_iUnk410 == 5) {
-            if ((TFLOAT)m_iUnk180 < (TFLOAT)m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68)
+            if ((TFLOAT)m_iHealth < (TFLOAT)m_iMaxHealth * g_pUnk80195B1C->m_pUnkC->m_fUnk68)
                 SetPhase(6);
             else
                 SetPhase(2);
@@ -732,7 +732,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         ANTCharEntity *pChar = this;
         m_oComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         m_iLastAttack = -1;
-        pChar->m_iUnk280 = 0;
+        pChar->m_iKnockbackKind = 0;
         break;
     }
     case 0x66:

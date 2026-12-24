@@ -44,6 +44,6 @@ void APropTriggerText::ShowText()
 
     AWorldStateView::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iUnk100),
-        AHudData::ms_pSingleton->m_pUnk30->m_fUnk5C,
+        AHudData::ms_pSingleton->m_pMessageBox->m_fTriggerTextTime,
         2);
 }

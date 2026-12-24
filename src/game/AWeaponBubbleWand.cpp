@@ -143,6 +143,6 @@ TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
         &a_rOut,
         &AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk54,
         &oNegY,
-        static_cast<ANTWorldEntity *>(m_pEntity)->m_pUnk20,
+        static_cast<ANTWorldEntity *>(m_pEntity)->m_pCollision,
         TNULL, 0, 0xC1, 0x27) != TNULL;
 }

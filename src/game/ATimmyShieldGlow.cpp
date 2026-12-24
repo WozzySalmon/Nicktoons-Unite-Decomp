@@ -49,7 +49,7 @@ void ATimmyShieldGlow::Stop()
 void ATimmyShieldGlow::ClearSparks()
 {
     if (m_pUnk44) {
-        m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        m_pUnk44->m_pUnkC->m_pSystem->StopEmitting(0, 1);
         m_pUnk44 = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {

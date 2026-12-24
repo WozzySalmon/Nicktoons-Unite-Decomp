@@ -56,7 +56,7 @@ AGUIMenuToggle::~AGUIMenuToggle()
 
 void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
 {
-    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     AGUIPictureEntryRecord oPicture;
     oPicture.m_pMaterial = a_rEntry.m_pMaterial;
     oPicture.m_fWidth = a_rEntry.m_fUnk20;

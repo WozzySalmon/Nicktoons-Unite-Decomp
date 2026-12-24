@@ -51,7 +51,7 @@ ANTEntityManager::~ANTEntityManager()
     m_oTree.Clear();
     while (!m_oEntities.IsEmpty()) {
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_oEntities.T2GenericSList::PopBack());
-        pEntity->m_ucUnkB8 &= ~0x20;
+        pEntity->m_ucEntityBits &= ~0x20;
         delete pEntity;
     }
     ms_iUnk04 = 0;
@@ -62,7 +62,7 @@ ANTWorldEntity *ANTEntityManager::CreateEntity(TClass *a_pClass)
     ANTWorldEntity *pEntity = EntityFromObject(*a_pClass->CreateObject());
     pEntity->GetEntityNode()->InsertAfter(&m_oEntities.m_oRoot);
     AEntityHash::ms_pSingleton->InsertEntity(pEntity, 0);
-    pEntity->m_ucUnkB8 |= 0x20;
+    pEntity->m_ucEntityBits |= 0x20;
     return pEntity;
 }
 
@@ -75,7 +75,7 @@ void ANTEntityManager::HideEntity(ANTWorldEntity *a_pEntity)
 void ANTEntityManager::AddEntity(ANTWorldEntity *a_pEntity)
 {
     m_oEntities.T2GenericSList::PushBack(a_pEntity->GetEntityNode());
-    a_pEntity->m_ucUnkB8 |= 0x20;
+    a_pEntity->m_ucEntityBits |= 0x20;
     AEntityHash::ms_pSingleton->InsertEntity(a_pEntity, 0);
 }
 
@@ -85,7 +85,7 @@ void ANTEntityManager::RemoveEntity(ANTWorldEntity *a_pEntity)
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
         if (it == a_pEntity) {
-            a_pEntity->m_ucUnkB8 &= ~0x20;
+            a_pEntity->m_ucEntityBits &= ~0x20;
             m_oEntities.Erase(it);
             return;
         }
@@ -111,12 +111,12 @@ void ANTEntityManager::Update(TFLOAT a_fDeltaTime)
     while (it != T2SList<ANTWorldEntity>::Iterator(m_oEntities.End())) {
         ANTWorldEntity *pEntity = it;
         it++;
-        if ((pEntity->m_ucUnkB8 & 4) && (pEntity->TestUnkB8(0x40) || pEntity->m_iUnkCC != 2)) {
+        if ((pEntity->m_ucEntityBits & 4) && (pEntity->TestUnkB8(0x40) || pEntity->m_iLOD != 2)) {
             const TVector4 &rPosition = pEntity->m_vTranslation;
             TVector4 vOldPosition;
             vOldPosition = rPosition;
             pEntity->Tick(a_fDeltaTime);
-            if (pEntity->m_ucUnkB8 & 4) {
+            if (pEntity->m_ucEntityBits & 4) {
                 TFLOAT fX = rPosition.x - vOldPosition.x;
                 TFLOAT fZ = rPosition.z - vOldPosition.z;
                 if (fX * fX + fZ * fZ > fZero)
@@ -131,7 +131,7 @@ void ANTEntityManager::SetAllTimeStamps(TUINT a_uiUnk)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++)
-        it->m_uiUnk94 = a_uiUnk;
+        it->m_uiQueryStamp = a_uiUnk;
 }
 
 // Loads a level's entity file: the detail meshes, section volumes and lights
@@ -294,7 +294,7 @@ ANTWorldEntity *ANTEntityManager::FindById(TINT a_iId)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++) {
-        if (it->m_iUnk04 == a_iId) {
+        if (it->m_iEntityId == a_iId) {
             pResult = it;
             break;
         }

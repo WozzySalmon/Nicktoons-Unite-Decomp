@@ -48,11 +48,11 @@ public:
 
     AEnemy *m_pOwner;                       // 0x00
     AHitAnimationNames *m_apAnims[2][3];     // 0x04: [side][kind]
-    TINT m_iUnk1C;                          // 0x1C: the part being played
-    TINT m_iUnk20;                          // 0x20: the kind
-    TINT m_iUnk24;                          // 0x24: the side
-    TINT m_iUnk28;                          // 0x28: 1 while playing
-    TINT m_iUnk2C;                          // 0x2C: 1 when the part ended
+    TINT m_iPart;                          // 0x1C: the part being played
+    TINT m_iKind;                          // 0x20: the kind
+    TINT m_iSide;                          // 0x24: the side
+    TINT m_iPlaying;                          // 0x28: 1 while playing
+    TINT m_iPartEnded;                          // 0x2C: 1 when the part ended
 };
 
 #endif

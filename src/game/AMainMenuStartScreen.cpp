@@ -17,7 +17,7 @@
 class AFrontEndCardCheck : public SaveLoadSKU {
 public:
     AFrontEndCardCheck(AMainMenuStartScreen *a_pScreen)
-        : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
+        : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1)
     {
         m_pScreen = a_pScreen;
     }
@@ -56,7 +56,7 @@ public:
 AMainMenuStartScreen::AMainMenuStartScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 3)
 {
-    m_iUnk08 = 6;
+    m_iStep = 6;
     m_pSelf = this;
 }
 
@@ -75,7 +75,7 @@ void AMainMenuStartScreen::Open()
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF4));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    m_iUnk10 = 3;
+    m_iHintText = 3;
     AMainMenuScreen::Open();
     SetMenuMusic(1);
 }
@@ -96,9 +96,9 @@ TBOOL AMainMenuStartScreen::ProcessCommand(TINT a_iCommand, const TInputInterfac
 void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iStep = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 1:
         SwitchTo(new ASaveLoadScreen(m_pState, 0));
         break;
@@ -107,7 +107,7 @@ void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
         pSaveLoad->CheckCard();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
-        m_iUnk08 = 4;
+        m_iStep = 4;
         break;
     }
     case 4:
@@ -133,15 +133,15 @@ void AMainMenuStartScreen::OnDeactivate()
 // The three entries' callbacks: a_pData is the screen's m_pSelf.
 void SetMainMenuStep1(void *a_pData)
 {
-    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 1;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iStep = 1;
 }
 
 void SetMainMenuStep3(void *a_pData)
 {
-    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 3;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iStep = 3;
 }
 
 void SetMainMenuStep5(void *a_pData)
 {
-    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 5;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iStep = 5;
 }

@@ -39,7 +39,7 @@ public:
     TINT m_iNumKeys;      // 0x18
     TFLOAT m_fStart;      // 0x1C
     TFLOAT m_fStartSpeed; // 0x20
-    TFLOAT m_fUnk24;      // 0x24: the current value
+    TFLOAT m_fValue;      // 0x24: the current value
     TFLOAT m_fSpeed;      // 0x28
     TINT m_iCurrent;      // 0x2C: the current keyframe
 };
@@ -56,7 +56,7 @@ inline TBOOL AKeyframedSpeed::IsFinished() const
 
 inline TFLOAT AKeyframedSpeed::GetValue() const
 {
-    return m_fUnk24;
+    return m_fValue;
 }
 
 #endif

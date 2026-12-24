@@ -19,5 +19,5 @@ AActorWanda::AActorWanda()
 {
     // The entity's name string at 0x8 is set to "wanda" after the pooled
     // name has been passed to the parent constructor.
-    m_strUnk8 = "wanda";
+    m_strActorName = "wanda";
 }

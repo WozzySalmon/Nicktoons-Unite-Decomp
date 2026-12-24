@@ -45,11 +45,11 @@ void AMiniFleabotBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (!((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround()) {
+    if (!((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround()) {
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
+    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
 
     UpdateEnvironment();
@@ -61,12 +61,12 @@ void AMiniFleabotBehaviour::SelectSchedule()
         } else {
             TVector4 oPos;
             GetEnemyPosition(&oPos);
-            TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, oPos);
+            TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pOwner)->m_vTranslation, oPos);
             TVector4 vDir;
             TVector4 vForward;
-            vDir = oPos - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+            vDir = oPos - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
             vDir.NormaliseXZ();
-            vForward = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
+            vForward = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
             TUnk80195B58Data *pData = g_pUnk80195B58->m_pUnk4;
@@ -78,13 +78,13 @@ void AMiniFleabotBehaviour::SelectSchedule()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
 }
 
 void AMiniFleabotBehaviour::OnLureStarted()
 {
     AEnemyBehaviour::OnLureStarted();
-    ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk404 = 1;
+    ((AMiniFleabot *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk404 = 1;
 }
 
 inline TFLOAT AMiniFleabotBehaviour::GetSightRange()

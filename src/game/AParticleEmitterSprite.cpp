@@ -40,23 +40,23 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
+    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
-        m_pUnkC->m_pUnk0->GetPosition(vPosition);
-        vDirection = m_pUnkC->m_vUnk90;
+        m_pUnkC->m_pSystem->GetPosition(vPosition);
+        vDirection = m_pUnkC->m_vVelocity;
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
         vPosition -= vOrigin;
     }
 
     TFLOAT fMin, fMax;
-    if (m_pUnkC->m_afUnk70[0] != -1.0f && m_pUnkC->m_afUnk70[1] != -1.0f) {
-        fMin = m_pUnkC->m_afUnk70[0];
-        fMax = m_pUnkC->m_afUnk70[1];
+    if (m_pUnkC->m_afSizeOverride[0] != -1.0f && m_pUnkC->m_afSizeOverride[1] != -1.0f) {
+        fMin = m_pUnkC->m_afSizeOverride[0];
+        fMax = m_pUnkC->m_afSizeOverride[1];
     } else {
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
@@ -69,7 +69,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
     vPosition += vDirection * a_fUnused;
 
-    if (m_pUnkC->m_iUnk14 == 0) {
+    if (m_pUnkC->m_iInBox == 0) {
         pParticle->SetUnk10(vPosition);
     } else {
         TVector4 vRandom;
@@ -93,10 +93,10 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
         pParticle->m_fLifeTime = pRandom->GetFloatBetween(fMin, fMax);
 
     TINT iIndex;
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
+    if ((m_pUnkC->m_pUnk4->m_uiFlags & 2) || m_pUnkC->m_pUnk4->m_oFrames.IsEmpty() == TTRUE)
         iIndex = 0;
     else
-        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oFrames.Size());
     pParticle->m_iUnk60 = iIndex;
 
     fMin = m_pUnkC->m_pUnk4->m_afInitAngle[4];
@@ -110,8 +110,8 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
     TFLOAT fRotation = pRandom->GetFloatBetween(fMin, fMax);
     pParticle->SetAngularSpeed(0.0f, 0.0f, fRotation);
 
-    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
-    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;
+    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiStartColour;
+    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiEndColour;
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
@@ -130,14 +130,14 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
                                 ((TINT)((iToD - iFromD) * fT) + iFromD);
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 8) {
-        pParticle->m_uiUnk68 |= 4;
-        const TFLOAT *pScale = &m_pUnkC->m_pUnk4->m_vUnkC0.x;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 8) {
+        pParticle->m_uiFlags |= 4;
+        const TFLOAT *pScale = &m_pUnkC->m_pUnk4->m_vAxis.x;
         TFLOAT *pOut = &pParticle->m_fUnk6C;
         for (TINT i = 0; i < 4; i++)
             pOut[i] = pScale[i];
     } else {
-        pParticle->m_uiUnk68 |= 1;
+        pParticle->m_uiFlags |= 1;
     }
     return pParticle;
 }
@@ -147,12 +147,12 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
                                    TFLOAT a_fUnk)
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
         vPosition += vOrigin;
     }
 
-    if (a_pParticle->m_uiUnk68 & 4) {
+    if (a_pParticle->m_uiFlags & 4) {
         TFLOAT fHalf = a_pParticle->m_fUnk5C * 0.5f;
         a_rCorner0.AsVector3().Set(-fHalf, fHalf, 0.0f);
         a_rCorner2.AsVector3().Set(fHalf, fHalf, 0.0f);

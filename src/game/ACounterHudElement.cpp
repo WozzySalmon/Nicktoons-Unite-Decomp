@@ -71,8 +71,8 @@ TBOOL ACounterHudElement::OnAttach()
     m_pIcon->SetPicture(pSection);
     TFLOAT fScale = 1.75f;
     m_pIcon->SetFlag(1, TFALSE);
-    m_pIcon->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
-    m_pIcon->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk24->m_fUnk04;
+    m_pIcon->m_fUnk84 = AHudData::ms_pSingleton->m_pCounter->m_fUnk00;
+    m_pIcon->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pCounter->m_fUnk04;
     T2GUITransform &rTransform = m_pIcon->m_oTransform;
     T2GUITransform oScale;
     oScale.m_aVectors[0].x = fScale;
@@ -196,7 +196,7 @@ void ACounterHudElement::ShowComplete(TINT a_iValue)
 void ACounterHudElement::StartFadeOut(TINT a_iValue)
 {
     m_iUnk5C = a_iValue;
-    m_fFadeTime = AHudData::ms_pSingleton->m_pUnk24->m_fUnk00;
+    m_fFadeTime = AHudData::ms_pSingleton->m_pCounter->m_fUnk00;
     if (m_pIcon)
         m_pIcon->SetAlphaAnimation(a_iValue, 0, 1);
 }
@@ -211,7 +211,7 @@ void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / (TFLOAT)iMax;
     TFLOAT fShadowRed = (TFLOAT)(TINT)(uiShadowColour >> 24) / (TFLOAT)iMax;
     TFLOAT fBackRed = (TFLOAT)(TINT)(uiBackColour >> 24) / (TFLOAT)iMax;
-    fAlpha -= a_fDeltaTime * AHudData::ms_pSingleton->m_pUnk24->m_fUnk04;
+    fAlpha -= a_fDeltaTime * AHudData::ms_pSingleton->m_pCounter->m_fUnk04;
     TMath::Clip(fAlpha, 0.0f, 1.0f);
     if (fAlpha <= 0.0f) {
         m_iUnk5C = 0;
@@ -246,7 +246,7 @@ void ACounterHudElement::Update(TFLOAT a_fDeltaTime)
     TBOOL bRaised = TUnk7F015928::ms_pSingleton->m_iUnk4 == 1 && TUnk7F015928::ms_pSingleton->m_iUnk8 == 1;
     if (bRaised == TTRUE) {
         T2GUITransform &rTransform = m_pFrame->m_oTransform;
-        rTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y + AHudData::ms_pSingleton->m_pUnk24->m_fUnk08);
+        rTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y + AHudData::ms_pSingleton->m_pCounter->m_fUnk08);
     } else {
         m_pFrame->m_oTransform.SetTranslation(m_vFramePosition.x, m_vFramePosition.y);
     }

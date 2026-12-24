@@ -67,26 +67,26 @@ void AToshiAnimationRef::Create(ANamedAnimation *a_pAnimation, TSkeletonInstance
 
 TFLOAT AToshiAnimationRef::GetDuration()
 {
-    return m_pNamedAnimation->m_fUnk28;
+    return m_pNamedAnimation->m_fDuration;
 }
 
 void AToshiAnimationRef::SetTime(TFLOAT a_fTime)
 {
-    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
+    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iSequence);
     if (pAnimation)
         pAnimation->SetTime(a_fTime);
 }
 
 void AToshiAnimationRef::SetSpeed(TFLOAT a_fSpeed)
 {
-    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
+    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iSequence);
     if (pAnimation)
         pAnimation->m_fSpeed = a_fSpeed;
 }
 
 TFLOAT AToshiAnimationRef::GetTime()
 {
-    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
+    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iSequence);
     if (pAnimation)
         return pAnimation->m_fSeqTime;
     return 0.0f;
@@ -95,7 +95,7 @@ TFLOAT AToshiAnimationRef::GetTime()
 void AToshiAnimationRef::SetWeight(TFLOAT a_fWeight)
 {
     m_fWeight = a_fWeight;
-    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iUnk8);
+    TAnimation *pAnimation = m_pSkeleton->GetAnimation(m_pNamedAnimation->m_iSequence);
     if (pAnimation)
         pAnimation->SetDestWeight(a_fWeight, 0.0f);
 }
@@ -145,9 +145,9 @@ AToshiAnimationRef *AToshiAnimationInterface::PlayAnim(const TPString8 &a_rName,
         return TNULL;
 
     if (a_fWeight < 0.0f)
-        a_fWeight = pAnimation->m_fUnk20;
+        a_fWeight = pAnimation->m_fWeight;
 
-    if (pAnimation->m_iUnkC == 0) {
+    if (pAnimation->m_iOverlay == 0) {
         TBOOL bPlaying = GetMainAnimation() != TNULL;
         if (bPlaying) {
             for (RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End(); it != itEnd; ++it) {
@@ -239,7 +239,7 @@ void AToshiAnimationInterface::UpdateAnimations(RefList &a_rList, TFLOAT a_fDelt
         UpdateAnimation(a_fDeltaTime, pRef, pAnimation, a_rEvents);
         if (pAnimation == TNULL || pAnimation->m_eState == TAnimation::STATE_BLENDING_OUT ||
             IsAnimFinishing(pRef, a_fDeltaTime) ||
-            (pRef->m_pNamedAnimation->m_fUnk18 == 0.0f &&
+            (pRef->m_pNamedAnimation->m_fBlendOut == 0.0f &&
              pRef->GetTime() + a_fDeltaTime >= pRef->GetDuration())) {
             pRef->m_iEnded = TTRUE;
             SendEndEvent(a_fDeltaTime, pRef, a_rEvents);
@@ -266,7 +266,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
     ANamedAnimation *pNamed = a_pRef->m_pNamedAnimation;
 
     if (a_pRef->m_iStarted == 0) {
-        a_rEvents.Push().Set(0, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
+        a_rEvents.Push().Set(0, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
         a_pRef->m_iStarted = TTRUE;
     }
 
@@ -281,8 +281,8 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
         TFLOAT fTime = a_pAnimation->m_fSeqTime;
         for (; iCurrent < iNumBreakpoints; iCurrent++) {
             AAnimationBreakpoint *pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
-            TFLOAT fFromBreakpoint = pNamed->m_fUnk28 - pBreakpoint->m_fTime + fTime;
-            a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName,
+            TFLOAT fFromBreakpoint = pNamed->m_fDuration - pBreakpoint->m_fTime + fTime;
+            a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName,
                                          TMath::Max(0.0f, fFromBreakpoint));
         }
         iCurrent = 0;
@@ -296,7 +296,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
         if (fFromBreakpoint >= 0.0f) {
             do {
                 iCurrent++;
-                a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iUnkC, pNamed->m_oName, fFromBreakpoint);
+                a_rEvents.Push().SetBreakpoint((TINT)pBreakpoint, pNamed->m_iOverlay, pNamed->m_oName, fFromBreakpoint);
                 if (iCurrent >= iNumBreakpoints)
                     break;
                 pBreakpoint = pNamed->m_oBreakpoints.At(iCurrent);
@@ -306,7 +306,7 @@ void AToshiAnimationInterface::UpdateAnimation(TFLOAT a_fDeltaTime, AToshiAnimat
         a_pRef->m_iBreakpoint = iCurrent;
     }
 
-    if (pNamed->m_iUnk14 == TTRUE) {
+    if (pNamed->m_iLoop == TTRUE) {
         if (IsAnimLoopEnding(a_pRef, a_fDeltaTime) == TTRUE)
             a_pRef->m_iLoopEnding = TTRUE;
     }
@@ -316,7 +316,7 @@ void AToshiAnimationInterface::SendEndEvent(TFLOAT a_fDeltaTime, AToshiAnimation
 {
     m_fTime = 0.0f;
     ANamedAnimation *pNamed = a_pRef->m_pNamedAnimation;
-    a_rEvents.Push().Set(1, pNamed->m_iUnkC, pNamed->m_oName, 0.0f);
+    a_rEvents.Push().Set(1, pNamed->m_iOverlay, pNamed->m_oName, 0.0f);
 }
 
 void AToshiAnimationInterface::SetSkeletonInstance(TSkeletonInstance *a_pInstance)
@@ -328,7 +328,7 @@ TAnimation *AToshiAnimationInterface::GetAnimation(AToshiAnimationRef *a_pRef)
 {
     ANamedAnimation *pNamed = a_pRef->m_pNamedAnimation;
     if (pNamed)
-        return m_pSkeletonInstance->GetAnimation(pNamed->m_iUnk8);
+        return m_pSkeletonInstance->GetAnimation(pNamed->m_iSequence);
     return TNULL;
 }
 
@@ -350,16 +350,16 @@ TBOOL AToshiAnimationInterface::IsAnimLoopEnding(AToshiAnimationRef *a_pRef, TFL
 TAnimation *AToshiAnimationInterface::PlayAnimImpl(ANamedAnimation *a_pAnimation, TFLOAT a_fWeight, AToshiAnimationRef *a_pRef)
 {
     m_fTime = 0.0f;
-    TFLOAT fBlendIn = a_pAnimation->m_fUnk1C;
-    TFLOAT fBlendOut = a_pAnimation->m_fUnk18;
+    TFLOAT fBlendIn = a_pAnimation->m_fBlendIn;
+    TFLOAT fBlendOut = a_pAnimation->m_fBlendOut;
     TAnimation *pAnimation;
-    if (a_pAnimation->m_iUnk14 == 0)
-        pAnimation = m_pSkeletonInstance->AddManagedAnimation(a_pAnimation->m_iUnk8, a_fWeight, fBlendIn, fBlendOut);
+    if (a_pAnimation->m_iLoop == 0)
+        pAnimation = m_pSkeletonInstance->AddManagedAnimation(a_pAnimation->m_iSequence, a_fWeight, fBlendIn, fBlendOut);
     else
-        pAnimation = m_pSkeletonInstance->AddAnimation(a_pAnimation->m_iUnk8, a_fWeight, fBlendIn);
+        pAnimation = m_pSkeletonInstance->AddAnimation(a_pAnimation->m_iSequence, a_fWeight, fBlendIn);
     pAnimation->m_fBlendOutSpeed = fBlendOut;
-    pAnimation->m_fSpeed = a_pAnimation->m_fUnk24;
-    if (a_pAnimation->m_fUnk1C < lbl_801984F0)
+    pAnimation->m_fSpeed = a_pAnimation->m_fSpeed;
+    if (a_pAnimation->m_fBlendIn < lbl_801984F0)
         pAnimation->SetWeight(1.0f);
     a_pRef->Create(a_pAnimation, m_pSkeletonInstance, a_fWeight);
     return pAnimation;
@@ -415,11 +415,11 @@ TBOOL AToshiAnimationInterface::IsAllStatic()
 {
     RefList::Iterator it = m_llAnimRefs.Begin(), itEnd = m_llAnimRefs.End();
     for (; it != itEnd; ++it) {
-        if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iUnk10 == 0)
+        if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iStatic == 0)
             return TFALSE;
     }
     for (it = m_llOverlayAnimRefs.Begin(), itEnd = m_llOverlayAnimRefs.End(); it != itEnd; ++it) {
-        if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iUnk10 == 0)
+        if (it->HasNamedAnimation() && it->m_pNamedAnimation->m_iStatic == 0)
             return TFALSE;
     }
     return TTRUE;

@@ -71,15 +71,15 @@ void AInGamePauseScreen::Open()
     m_pMenu->AddTextEntry(m_wszUnk98, TNULL, &m_pSelf, AMenuFont::ms_pSingleton, 0.0f, -1.0f);
     m_pMenu->SetEntryColour(3, -1, 1);
     m_pMenu->SetEntryColour(4, -1, 1);
-    TUnk8019565C38 *pLayout = AHudData::ms_pSingleton->m_pUnk38;
+    TUnk8019565C38 *pLayout = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pMenu->LayOut(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
 
-    m_pUnk124 = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pUnk38->m_fSpacing);
+    m_pUnk124 = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pPlayerIcons->m_fSpacing);
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
     m_pMenu->m_pHighlightBar->AddChildTail(m_pUnk124);
     TFLOAT fWidth, fHeight;
     m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);
-    m_pUnk124->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
+    m_pUnk124->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pPlayerIcons->m_fUnk28, 0.0f);
 
     SetMenuMusic(1);
     SetMenuPaused(1);

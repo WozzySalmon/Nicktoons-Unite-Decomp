@@ -21,47 +21,47 @@ class AMenuFont;
 // constructor (GCC 2.95 doesn't inline a member into an inline function
 // defined before it).
 struct AMessageBoxPiece {
-    AMessageBoxPiece() : m_pElement(TNULL), m_pSection(TNULL), m_fUnk08(0.0f)
+    AMessageBoxPiece() : m_pElement(TNULL), m_pSection(TNULL), m_fAngle(0.0f)
     {
-        m_vUnk0C = TVector2::VEC_ZERO;
-        m_iUnk14 = 1;
-        m_vUnk18 = TVector2::VEC_ZERO;
+        m_vOffset = TVector2::VEC_ZERO;
+        m_iWholeSection = 1;
+        m_vCorner = TVector2::VEC_ZERO;
         m_vUnk20 = TVector2::VEC_ZERO;
         m_vUnk28 = TVector2::VEC_ZERO;
         m_vUnk30 = TVector2::VEC_ZERO;
-        m_vUnk3C = TVector2::VEC_ZERO;
-        m_fUnk44 = 0.0f;
+        m_vSize = TVector2::VEC_ZERO;
+        m_fSectionWidth = 0.0f;
     }
     AMessageBoxPiece &operator=(const AMessageBoxPiece &a_rOther)
     {
         m_pElement = a_rOther.m_pElement;
         m_pSection = a_rOther.m_pSection;
-        m_fUnk08 = a_rOther.m_fUnk08;
-        m_vUnk0C = a_rOther.m_vUnk0C;
-        m_iUnk14 = a_rOther.m_iUnk14;
-        m_vUnk18 = a_rOther.m_vUnk18;
+        m_fAngle = a_rOther.m_fAngle;
+        m_vOffset = a_rOther.m_vOffset;
+        m_iWholeSection = a_rOther.m_iWholeSection;
+        m_vCorner = a_rOther.m_vCorner;
         m_vUnk20 = a_rOther.m_vUnk20;
         m_vUnk28 = a_rOther.m_vUnk28;
         m_vUnk30 = a_rOther.m_vUnk30;
-        m_uiUnk38 = a_rOther.m_uiUnk38;
-        m_vUnk3C = a_rOther.m_vUnk3C;
-        m_fUnk44 = a_rOther.m_fUnk44;
+        m_uiColour = a_rOther.m_uiColour;
+        m_vSize = a_rOther.m_vSize;
+        m_fSectionWidth = a_rOther.m_fSectionWidth;
         return *this;
     }
     AMessageBoxPiece(const AMessageBoxPiece &a_rOther) { *this = a_rOther; }
 
     AGUIPicture *m_pElement;  // 0x00
     T2GUITextureSection *m_pSection;  // 0x04
-    TFLOAT m_fUnk08;           // 0x08: the angle (the layout sets it)
-    TVector2 m_vUnk0C;         // 0x0C: the offset in the box
-    TINT m_iUnk14;             // 0x14: 1: the whole section; 0: the corners below
-    TVector2 m_vUnk18;         // 0x18: the texture's corners
+    TFLOAT m_fAngle;           // 0x08: the angle (the layout sets it)
+    TVector2 m_vOffset;         // 0x0C: the offset in the box
+    TINT m_iWholeSection;             // 0x14: 1: the whole section; 0: the corners below
+    TVector2 m_vCorner;         // 0x18: the texture's corners
     TVector2 m_vUnk20;         // 0x20
     TVector2 m_vUnk28;         // 0x28
     TVector2 m_vUnk30;         // 0x30
-    TUINT32 m_uiUnk38;         // 0x38: a colour, not set here
-    TVector2 m_vUnk3C;         // 0x3C: the picture's size
-    TFLOAT m_fUnk44;           // 0x44: the section's width
+    TUINT32 m_uiColour;         // 0x38: a colour, not set here
+    TVector2 m_vSize;         // 0x3C: the picture's size
+    TFLOAT m_fSectionWidth;           // 0x44: the section's width
 };
 
 // The message box's background (0x54 bytes): the same fields for a plain
@@ -93,7 +93,7 @@ struct AMessageBoxBack {
         m_vUnk20 = a_rOther.m_vUnk20;
         m_vUnk28 = a_rOther.m_vUnk28;
         m_vUnk30 = a_rOther.m_vUnk30;
-        m_uiUnk38 = a_rOther.m_uiUnk38;
+        m_uiColour = a_rOther.m_uiColour;
         m_vUnk3C = a_rOther.m_vUnk3C;
         m_fUnk44 = a_rOther.m_fUnk44;
         m_vUnk48 = a_rOther.m_vUnk48;
@@ -112,7 +112,7 @@ struct AMessageBoxBack {
     TVector2 m_vUnk20;         // 0x20
     TVector2 m_vUnk28;         // 0x28
     TVector2 m_vUnk30;         // 0x30
-    TUINT32 m_uiUnk38;         // 0x38: the background's colour
+    TUINT32 m_uiColour;         // 0x38: the background's colour
     TVector2 m_vUnk3C;         // 0x3C
     TFLOAT m_fUnk44;           // 0x44
     TVector2 m_vUnk48;         // 0x48
@@ -181,7 +181,7 @@ public:
     void AttachToCorner(T2GUIElement *a_pElement);
 
     TGenericListener m_oListener;   // 0x18
-    TINT m_iUnk2C;                  // 0x2C: what SetVisible was last given
+    TINT m_iShown;                  // 0x2C: what SetVisible was last given
     TUnk7F215A70Frame m_oFrame;     // 0x30
     AMenuFont *m_pFont2C4;       // 0x2C4: the title's font
     AMenuFont *m_pFont2C8;       // 0x2C8: the text's font
@@ -201,7 +201,7 @@ public:
 inline void AMessageBoxHudElement::SetColours(TColor a_oText, TColor a_oBack)
 {
     m_uiTextColour = a_oText.m_uiValue;
-    m_oFrame.m_oBack.m_uiUnk38 = a_oBack.m_uiValue;
+    m_oFrame.m_oBack.m_uiColour = a_oBack.m_uiValue;
 }
 
 #endif

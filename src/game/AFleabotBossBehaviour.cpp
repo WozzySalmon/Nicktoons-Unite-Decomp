@@ -40,18 +40,18 @@ void AFleabotBossBehaviour::SelectSchedule()
 
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
+    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
 
     iSchedule = -1;
     UpdateEnvironment();
-    AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)m_pUnk0C - 0x10);
+    AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)m_pOwner - 0x10);
     if (pBoss->m_iUnk410 == 1 || pBoss->m_iUnk410 == 3) {
-        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>();
+        AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)m_pOwner)->FindComponent<AFleabotBossSchedule>();
         iSchedule = 1;
         if (pSchedule->CanScheduleInterrupt(0x68))
             iSchedule = 0x68;
@@ -66,10 +66,10 @@ void AFleabotBossBehaviour::SelectSchedule()
         TVector4 oDirection;
         TVector4 oFacing;
         GetEnemyPosition(&oTarget);
-        TFLOAT fDistSq = TVector4::DistanceSqXZ(oTarget, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
-        oDirection = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        TFLOAT fDistSq = TVector4::DistanceSqXZ(oTarget, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
+        oDirection = oTarget - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         oDirection.NormaliseXZ();
-        oFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
+        oFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
         oFacing.NormaliseXZ();
         TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
         if (pBoss->m_iUnk410 == 2) {
@@ -86,13 +86,13 @@ void AFleabotBossBehaviour::SelectSchedule()
         iSchedule = 1;
     }
 
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AFleabotBossSchedule>()->StartSchedule(iSchedule);
 }
 
 TINT AFleabotBossBehaviour::CountMiniFleabots()
 {
     TINT iCount = 0;
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
     AExcludeEntityCallback oCallback(pEntity);
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;

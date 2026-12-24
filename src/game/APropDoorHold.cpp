@@ -66,8 +66,8 @@ void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         const TClass *pClass = &APropSwitchPressure::ms_oClass;
         if (a_pUnk->GetClass()->IsA(pClass)) {
             for (i = 0; i < m_iUnk1B0; i++) {
-                TINT iCompare = TPString8(m_apUnk1A8[i]->m_strUnkB4).GetString8().CompareNoCase(
-                    TPString8(a_pUnk->m_strUnkB4).GetString8().m_pBuffer, -1);
+                TINT iCompare = TPString8(m_apUnk1A8[i]->m_strEntityName).GetString8().CompareNoCase(
+                    TPString8(a_pUnk->m_strEntityName).GetString8().m_pBuffer, -1);
                 if (iCompare == 0)
                     m_afUnk1A0[i] = g_fUnk80197FF0;
             }
@@ -99,7 +99,7 @@ void APropDoorHold::Tick(TFLOAT a_fDeltaTime)
 
     TBOOL bHeld = TFALSE;
     for (TINT i = 0; i < m_iUnk1B0 && m_apUnk1A8.GetArray()[i]; i++) {
-        if (m_apUnk1A8.GetArray()[i]->m_ucUnkB8 & 0x10) {
+        if (m_apUnk1A8.GetArray()[i]->m_ucEntityBits & 0x10) {
             bHeld = TTRUE;
             break;
         }

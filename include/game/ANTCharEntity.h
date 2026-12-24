@@ -15,8 +15,8 @@ struct TUnkTrailState {
     TINT m_iOn;          // 0x0
     TFLOAT m_fTimer;     // 0x4: counts down to the next sample
     TUINT8 m_aUnk08[8];  // 0x8
-    TVector4 m_vUnk10;   // 0x10: the weighted mean of the steps between the samples
-    TVector4 m_vUnk20;   // 0x20: the last one long enough, flattened
+    TVector4 m_vMeanStep;   // 0x10: the weighted mean of the steps between the samples
+    TVector4 m_vLastStep;   // 0x20: the last one long enough, flattened
 };
 class AWeaponTrail;
 
@@ -191,28 +191,28 @@ public:
     // ANTCharEntity has no constants for them.
     TFLOAT GetUnk17C() const TSTRIPPED;
     TFLOAT GetUnk180() const TSTRIPPED;
-    // The movement speed with its boost (m_fUnk15C * m_fUnk160 + m_fUnk15C):
+    // The movement speed with its boost (m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed):
     // AGhostPirate's constructor reads both through `this + 0x10`.
     TFLOAT GetMotorSpeed() const TSTRIPPED;
 
     TFLOAT m_fUnk150;        // 0x150
     TFLOAT m_fUnk154;        // 0x154
     TFLOAT m_fUnk158;        // 0x158: copied from the rat's tuning data
-    TFLOAT m_fUnk15C;        // 0x15C: movement speed
-    TFLOAT m_fUnk160;        // 0x160 (read by the player behaviours)
+    TFLOAT m_fMoveSpeed;        // 0x15C: movement speed
+    TFLOAT m_fSpeedBoost;        // 0x160 (read by the player behaviours)
     // AWeaponShrinkGun reads the aiming target here and calls this function
     // on the entity when no effect is active.
     void EndShrinkGun() __asm__("EndShrinkGun__6AJimmy"); // AJimmy's (game/AJimmy.cpp)
 
     TINT m_iUnk164;                // 0x164
-    TFLOAT m_fUnk168;              // 0x168
-    ANTWorldEntity *m_pUnk16C;     // 0x16C
+    TFLOAT m_fTimeSinceAttack;              // 0x168
+    ANTWorldEntity *m_pAttackTarget;     // 0x16C
     void *m_pUnk170;               // 0x170: the Doomsday trooper's behaviour
-    TINT m_iUnk174;          // 0x174: a state ATimmyBehaviour switches on
-    TFLOAT m_fUnk178;        // 0x178: the escort's event cooldown
-    TINT m_iUnk17C;          // 0x17C (AEnemy's 0x18C)
-    TINT m_iUnk180;          // 0x180 (AEnemy's 0x190)
-    class AHudElement *m_pUnk184; // 0x184: a message box on the HUD
+    TINT m_iWeapon;          // 0x174: a state ATimmyBehaviour switches on
+    TFLOAT m_fHitCooldown;        // 0x178: the escort's event cooldown
+    TINT m_iMaxHealth;          // 0x17C (AEnemy's 0x18C)
+    TINT m_iHealth;          // 0x180 (AEnemy's 0x190)
+    class AHudElement *m_pMessageBox; // 0x184: a message box on the HUD
     TINT m_iUnk188;          // 0x188
     TUINT8 m_aUnk18C[4];     // 0x18C..0x18F
     TINT m_iUnk190;          // 0x190
@@ -222,43 +222,43 @@ public:
     TGenericListener m_oListener210; // 0x210..0x223: the model's event listener
     void *m_pUnk224;          // 0x224
     TFLOAT m_fUnk228;        // 0x228
-    TINT m_iUnk22C;          // 0x22C: set to 1 on a character in a death zone
+    TINT m_iInDeathZone;          // 0x22C: set to 1 on a character in a death zone
     TFLOAT m_fUnk230;        // 0x230: counted down by slot 132
     TFLOAT m_fUnk234;        // 0x234
-    TFLOAT m_fUnk238;        // 0x238: the scale slot 132 starts from
-    TFLOAT m_fUnk23C;        // 0x23C: the scale it moves to
-    TFLOAT m_fUnk240;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
+    TFLOAT m_fStartScale;        // 0x238: the scale slot 132 starts from
+    TFLOAT m_fTargetScale;        // 0x23C: the scale it moves to
+    TFLOAT m_fCurrentScale;        // 0x240 (0x250 in AEnemy's 0x10-based entities): the current scale
     TUINT8 m_aUnk244[0xC];   // 0x244..0x24F
-    TVector4 m_vUnk250;      // 0x250: the model's full-size scale
-    TFLOAT m_fUnk260;        // 0x260: the time spent scaling
+    TVector4 m_vFullScale;      // 0x250: the model's full-size scale
+    TFLOAT m_fScalingTime;        // 0x260: the time spent scaling
     TUINT8 m_aUnk264[0x270 - 0x264]; // 0x264..0x26F
-    TVector4 m_vUnk270;      // 0x270..0x27F: the offset to the target
-    TINT m_iUnk280;          // 0x280: Jack clears it in slot 140
+    TVector4 m_vKnockback;      // 0x270..0x27F: the offset to the target
+    TINT m_iKnockbackKind;          // 0x280: Jack clears it in slot 140
     TINT m_iUnk284;          // 0x284
     TINT m_iUnk288;          // 0x288
     TINT m_iUnk28C;          // 0x28C
     TFLOAT m_fUnk290;        // 0x290
-    TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
+    TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iHealth; ACrockerBehaviour's slot 14 reads it
     // The two weapon-swing trails (made by ANTCharEntity::EnableTrail, sampled by
     // UpdateTrail): their state blocks and their lists of samples. Both are
     // T2Arrays: the destructor's loop index and UpdateTrail's list reloads
     // match only through operator[].
     // APropPlayerTeleport and AProjectileVlad test the second state.
-    T2Array<TUnkTrailState *, 2> m_apUnk298; // 0x298
+    T2Array<TUnkTrailState *, 2> m_apTrails; // 0x298
     T2Array<T2SList<AWeaponTrail> *, 2> m_apUnk2A0; // 0x2A0
     TFLOAT m_fUnk2A8;        // 0x2A8
     TFLOAT m_fUnk2AC;        // 0x2AC
     TINT m_iUnk2B0;          // 0x2B0
-    TINT m_iUnk2B4;          // 0x2B4: blocks AGhostRat's interrupt
+    TINT m_iPossessed;          // 0x2B4: blocks AGhostRat's interrupt
     // The entity whose component list AGiantClam walks (its TObject
     // subobject is at +0x18); main's padding covered 0x2B8..0x2CF.
-    TObject *m_pUnk2B8;      // 0x2B8
+    TObject *m_pPossessor;      // 0x2B8
     TINT m_iUnk2BC;          // 0x2BC
-    TINT m_iUnk2C0;          // 0x2C0: Goddard copies a bone index here
-    TINT m_iUnk2C4;          // 0x2C4
+    TINT m_iTargetBone;          // 0x2C0: Goddard copies a bone index here
+    TINT m_iCallingForHelp;          // 0x2C4
     TFLOAT m_fUnk2C8;        // 0x2C8
-    TINT m_iUnk2CC;          // 0x2CC: set with m_iUnk22C by ADeathZone
-    TVector4 m_vUnk2D0;      // 0x2D0: APropPlayerTeleport's new position
+    TINT m_iUnk2CC;          // 0x2CC: set with m_iInDeathZone by ADeathZone
+    TVector4 m_vTeleportPosition;      // 0x2D0: APropPlayerTeleport's new position
 
     // A by-value parameter: the caller copies the position to the stack
     // first (APropPlayerTeleport::UpdateTeleports).
@@ -271,13 +271,13 @@ inline ANTCharEntity::ANTCharEntity()
 
 inline void ANTCharEntity::SetUnk2D0(TVector4 a_vPosition)
 {
-    m_vUnk2D0 = a_vPosition;
+    m_vTeleportPosition = a_vPosition;
 }
 
 inline ANTCharEntity &ANTCharEntity::GetChar() { return *this; }
-inline TINT ANTCharEntity::GetUnk2B4() const { return m_iUnk2B4; }
-inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pUnk2B8; }
-inline TINT ANTCharEntity::GetUnk174() const { return m_iUnk174; }
-inline TFLOAT ANTCharEntity::GetMotorSpeed() const { return m_fUnk15C * m_fUnk160 + m_fUnk15C; }
+inline TINT ANTCharEntity::GetUnk2B4() const { return m_iPossessed; }
+inline TObject *ANTCharEntity::GetUnk2B8() const { return m_pPossessor; }
+inline TINT ANTCharEntity::GetUnk174() const { return m_iWeapon; }
+inline TFLOAT ANTCharEntity::GetMotorSpeed() const { return m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed; }
 
 #endif

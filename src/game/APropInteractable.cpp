@@ -167,12 +167,12 @@ inline TINT APropInteractable::GetSplashDamage() { return m_iUnk1BC; }
 inline TINT APropInteractable::IsVisible()
 {
     TINT iResult = 0;
-    if (m_pAnimD0->GetModelInstance()->m_uiUnk14 & 1) {
+    if (m_pAnimD0->GetModelInstance()->m_iFlags & 1) {
         iResult = 1;
     } else {
         TBOOL bModel = m_pFilter1F4 != TNULL;
         if (bModel) {
-            if (m_pFilter1F4->m_uiUnk14 & 1)
+            if (m_pFilter1F4->m_iFlags & 1)
                 iResult = 1;
         }
     }
@@ -259,7 +259,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
       m_iUnk35C(0),
       m_iUnk360(-1)
 {
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
     TUnk7F161D0 &rFlags = m_oFlags1D0;
     rFlags.Set(24, a_iUnk1);
     rFlags.Set(25, a_iUnk2);
@@ -271,7 +271,7 @@ APropInteractable::APropInteractable(TINT a_iUnk1, TINT a_iUnk2)
 
 APropInteractable::~APropInteractable()
 {
-    m_pUnk20 = m_pUnk1FC;
+    m_pCollision = m_pUnk1FC;
     AModelInstance *pModel = m_pFilter1F4;
     if (pModel) {
         m_pFilter1F4 = TNULL;
@@ -298,10 +298,10 @@ APropInteractable::~APropInteractable()
 void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropAnimated::ProcessParams(a_pProperties);
-    if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
+    if (m_iTouchKnockback != 0 || m_iTouchDamage > 0)
         m_oFlags1D0.Set(7, TTRUE);
     TUnk7F161D0 &rFlags = m_oFlags1D0;
-    m_pUnk1FC = m_pUnk20;
+    m_pUnk1FC = m_pCollision;
     a_pProperties->GetFloat(m_fUnk180, "ObjectWeight");
     TBOOL bThrow;
     a_pProperties->GetIntAsBool(bThrow, "BreakOnThrow");
@@ -451,9 +451,9 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         a_pProperties->GetValue(strModel, "ShrukenModel");
         m_pFilter1F4 = lbl_801958A0->CreateInstance(TString8(strModel.GetString()));
         m_pFilter1F4->SetVisible(0);
-        ACollisionModelSet *pSet = m_pFilter1F4->m_pUnk18->m_pCollision;
+        ACollisionModelSet *pSet = m_pFilter1F4->m_pModel->m_pCollision;
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
         m_pFilter1F8->m_pList = pList;
         TFLOAT fScale;
         if (a_pProperties->GetFloat(fScale, "ShrinkScale") == TTRUE && fScale > 0.0f) {
@@ -558,7 +558,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
         m_fUnk1A8 -= a_fDeltaTime;
         if (m_fUnk1A8 <= 0.0f) {
             RespawnProp();
-            m_ucUnkB8 &= ~0x40;
+            m_ucEntityBits &= ~0x40;
         }
         break;
     case 5:
@@ -590,9 +590,9 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
             TVector4 vScale = lbl_8012B340 - (lbl_8012B340 - m_vUnk230) * fT;
             m_pAnimD0->GetModelRef()->m_vScale = vScale;
             if (*m_pAnimD0->GetModelRef()->GetModelName() == *(const TString8 *)s_strCarShrink.m_oString) {
-                if (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString)
+                if (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
-                else if (TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString)
+                else if (TPString8(m_strEntityName) == s_strEntityInstance111.m_oString)
                     ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else
                     ANTWorldEntity::SetHalfSize(m_vUnk210 * vScale);
@@ -625,7 +625,7 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
                 // name is a guess.
                 TINT iStateGrowBack = 4;
                 if (HasRoomToGrow()) {
-                    m_pUnk20 = m_pUnk1FC;
+                    m_pCollision = m_pUnk1FC;
                     m_iUnk200 = iStateGrowBack;
                     m_pFilter1F4->SetVisible(0);
                     m_pAnimD0->GetModelRef()->SetVisible(1);
@@ -663,7 +663,7 @@ void APropInteractable::PreRenderUpdate()
 // argument and vtable load in another order.
 void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
 {
-    if (((m_ucUnkB8 >> 4) & 1) == 0 && m_oFlags1D0.IsBitSet(30) == TTRUE)
+    if (((m_ucEntityBits >> 4) & 1) == 0 && m_oFlags1D0.IsBitSet(30) == TTRUE)
         return;
     if (GetTranslation().y > 200.0f)
         return;
@@ -694,8 +694,8 @@ void APropInteractable::UpdatePhysics(TFLOAT a_fDeltaTime)
     TINT iOut;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
-        GetCentre(), *GetHalfSize(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pUnk20, &oCallback, 0,
-        m_iUnk24, 0x27);
+        GetCentre(), *GetHalfSize(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pCollision, &oCallback, 0,
+        m_iCollisionFlags, 0x27);
     if (m_oFlags1D0.IsBitSet(27) == TTRUE && oCallback.m_iUnkC == 0)
         m_oFlags1D0.Set(27, TFALSE);
 
@@ -777,8 +777,8 @@ void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
         TFLOAT fDelay = m_fUnk2D0;
         ARandom::GetSingleton()->m_oRandom.RandRaw();
         m_fUnk2B8 = fDelay;
-        if (m_pAnimD0->HasAnimation(m_strUnkEC))
-            m_pAnimD0->PlayAnimation(m_strUnkEC);
+        if (m_pAnimD0->HasAnimation(m_strDefaultAnimation))
+            m_pAnimD0->PlayAnimation(m_strDefaultAnimation);
     }
 }
 
@@ -873,7 +873,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
     case 5:
         if (CanBeShrunk()) {
             m_iUnk200 = 2;
-            m_pUnk20 = m_pFilter1F8;
+            m_pCollision = m_pFilter1F8;
             m_fUnk220 = m_fUnk224;
             m_fUnk240 = 0.0f;
             ASoundManager::ms_pSingleton->PlayCue3D(0x48, m_vTranslation.AsVector3(), -1.0f);
@@ -884,9 +884,9 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         }
         break;
     case 0x11:
-        if (m_iUnk1A0 == 10 && m_pUnk38) {
-            m_pUnk38->Explode();
-            m_pUnk38 = TNULL;
+        if (m_iUnk1A0 == 10 && m_pIceCube) {
+            m_pIceCube->Explode();
+            m_pIceCube = TNULL;
         }
         break;
     case 0x8E:
@@ -1096,16 +1096,16 @@ void APropInteractable::SetHeldLook(TINT a_iUnk)
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         AModelInstance *pModel = oModel;
         if (iShow)
-            pModel->m_uiUnk14 |= 8;
+            pModel->m_iFlags |= 8;
         else
-            pModel->m_uiUnk14 &= ~8;
+            pModel->m_iFlags &= ~8;
     }
     if (a_iUnk == 1) {
-        m_pUnk20->m_iFlags = 0x10;
-        m_iUnk24 = 0x50;
+        m_pCollision->m_iFlags = 0x10;
+        m_iCollisionFlags = 0x50;
     } else {
-        m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-        m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
+        m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
 
@@ -1133,7 +1133,7 @@ void APropInteractable::PostCreate()
             m_pFilter1F4->HasSkinMaterial();
     }
     m_pAnimD0->GetModelRef()->SetPhase1();
-    m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
+    m_pAnimD0->GetModelRef()->m_iFlags &= ~8;
     m_vUnk190 = m_vTranslation;
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     for (TINT i = 0; i < m_iUnk2BC; i++) {
@@ -1178,7 +1178,7 @@ TBOOL APropInteractable::CanBePickedUpBy(ANTWorldEntity *a_pOther)
         return TFALSE;
     TBOOL bTimmy = TFALSE;
     if (a_pOther && m_iType1D4 == 1 && m_oFlags1D0.IsBitSet(1) && a_pOther->IsA(&ATimmy::ms_oClass) &&
-        ((ANTCharEntity *)a_pOther)->m_iUnk174 == 2)
+        ((ANTCharEntity *)a_pOther)->m_iWeapon == 2)
         bTimmy = TTRUE;
     if (!(m_oFlags1D0.IsBitSet(1) && (m_iType1D4 != 1 || bTimmy) && !IsBusy() &&
           !m_oFlags1D0.IsBitSet(26)))
@@ -1307,12 +1307,12 @@ void APropInteractable::FinishBreaking()
     SetVisible(0);
     if (m_pFilter1F4)
         m_pFilter1F4->SetVisible(0);
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
     if (m_oFlags1D0.IsBitSet(3)) {
         m_iUnk1A0 = 1;
         m_fUnk1A8 = m_fUnk1A4;
         SetVisible(0);
-        m_ucUnkB8 |= 0x40;
+        m_ucEntityBits |= 0x40;
     } else {
         m_iUnk1A0 = 7;
         ANTWorldEntity::SetInHash(TFALSE);
@@ -1449,7 +1449,7 @@ TBOOL APropInteractable::HasRoomToGrow()
         return TFALSE;
     TVector4 vPos = m_vTranslation;
     vPos.y -= m_vUnk210.y;
-    return ACollisionManager2::ms_pSingleton->CollideAABB(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vPos, &m_vUnk210, m_pCollision, TNULL, 2, 1, 0x27) == TNULL;
 }
 
 void APropInteractable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
@@ -1599,7 +1599,7 @@ void APropInteractable::OnReleased()
 
 TFLOAT APropInteractable::GetMarkerHeight()
 {
-    TBOOL bExtra = (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString || TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString) && m_iUnk200 == 3;
+    TBOOL bExtra = (TPString8(m_strEntityName) == s_strEntityInstance15.m_oString || TPString8(m_strEntityName) == s_strEntityInstance111.m_oString) && m_iUnk200 == 3;
     if (bExtra)
         return ANTWorldEntity::GetMarkerHeight() + 0.5f;
     return ANTWorldEntity::GetMarkerHeight();

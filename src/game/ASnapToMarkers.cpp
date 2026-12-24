@@ -40,7 +40,7 @@ void *ASnapToMarkers::CreateMarker()
 
 TINT ASnapToMarkers::GetMode()
 {
-    return ((APlayerEntity *)GetOwner())->m_iUnk340 == 1 ? 2 : 0;
+    return ((APlayerEntity *)GetOwner())->m_iHoldingProp == 1 ? 2 : 0;
 }
 
 

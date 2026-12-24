@@ -92,7 +92,7 @@ void AFrontEndMainMenuState::OnRemoval()
     AMusicManager::ms_pSingleton->FadeOut(0.0f);
     for (;;) {
         TBOOL bLoop = (AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot.m_pNext != &AMusicManager::ms_pSingleton->m_oUnk24.m_oRoot) ||
-                      (AMusicManager::ms_pSingleton->m_pUnk1C != TNULL);
+                      (AMusicManager::ms_pSingleton->m_pCommand != TNULL);
         if (bLoop == TFALSE)
             break;
         AMusicManager::ms_pSingleton->Update(1.0f);

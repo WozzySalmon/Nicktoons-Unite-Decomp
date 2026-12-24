@@ -20,8 +20,8 @@ static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";
 APopperShieldEffect::APopperShieldEffect()
     : AShieldEffect(TString8("fx_dpshieldimpact", TNULL), 1.4f)
 {
-    m_fUnk40 = 0.0f;
-    m_pUnk44 = TNULL;
+    m_fTimeLeft = 0.0f;
+    m_pStarEmitter = TNULL;
 }
 
 APopperShieldEffect::~APopperShieldEffect()
@@ -32,15 +32,15 @@ APopperShieldEffect::~APopperShieldEffect()
 void APopperShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
-    m_fUnk40 = 3.0f;
-    m_vUnk50 = *a_pUnk - a_rcPosition;
-    m_vUnk50.Normalise();
-    m_vUnk50.w = 1.0f;
-    m_fUnk60 = 0.0f;
+    m_fTimeLeft = 3.0f;
+    m_vBurstDirection = *a_pUnk - a_rcPosition;
+    m_vBurstDirection.Normalise();
+    m_vBurstDirection.w = 1.0f;
+    m_fStarTime = 0.0f;
     void *pEffect = lbl_80195DF0->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
                                               TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
-        m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);
+        m_pStarEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);
 }
 
 void APopperShieldEffect::Stop()
@@ -51,9 +51,9 @@ void APopperShieldEffect::Stop()
 
 void APopperShieldEffect::StopStars()
 {
-    if (m_pUnk44) {
-        m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
-        m_pUnk44 = TNULL;
+    if (m_pStarEmitter) {
+        m_pStarEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
+        m_pStarEmitter = TNULL;
     }
 }
 
@@ -62,21 +62,21 @@ void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk8 == 0)
         return;
     AShieldEffect::Update(a_fDeltaTime);
-    m_fUnk40 -= a_fDeltaTime;
-    m_iUnk8 = m_fUnk40 > 0.0f;
+    m_fTimeLeft -= a_fDeltaTime;
+    m_iUnk8 = m_fTimeLeft > 0.0f;
     if (m_iUnk8 == 0) {
-        m_fUnk40 = 0.0f;
+        m_fTimeLeft = 0.0f;
         StopStars();
         return;
     }
-    TFLOAT fInterval = 1.0f / (m_fUnk40 * 3.3333335f);
-    m_fUnk60 += a_fDeltaTime;
-    if (fInterval > m_fUnk60)
+    TFLOAT fInterval = 1.0f / (m_fTimeLeft * 3.3333335f);
+    m_fStarTime += a_fDeltaTime;
+    if (fInterval > m_fStarTime)
         return;
     do {
-        m_fUnk60 -= fInterval;
-        if (m_pUnk44) {
-            AParticle *pParticle = m_pUnk44->EmitOne();
+        m_fStarTime -= fInterval;
+        if (m_pStarEmitter) {
+            AParticle *pParticle = m_pStarEmitter->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
                 GetModelPosition(m_refModel0, vBase);
@@ -85,13 +85,13 @@ void APopperShieldEffect::Update(TFLOAT a_fDeltaTime)
                 TFLOAT fY = rRandom.GetFloatMinMax(-0.5f, 0.5f);
                 TFLOAT fZ = rRandom.GetFloatMinMax(-0.5f, 0.5f);
                 TVector4 vDirection(fX, fY, fZ, 1.0f);
-                vDirection.Add(m_vUnk50);
+                vDirection.Add(m_vBurstDirection);
                 vDirection.Normalise();
                 TVector4 vOffset = vDirection * lbl_80198388;
                 pParticle->SetPosition(vBase + vOffset);
             }
         }
-    } while (fInterval <= m_fUnk60);
+    } while (fInterval <= m_fStarTime);
 }
 
 void APopperShieldEffect::SetPosition(const TVector4 &a_rcPosition)

@@ -37,7 +37,7 @@ APropGoddard::APropGoddard()
 
     SetVisible(1);
 
-    m_strUnk8 = "Goddard";
+    m_strActorName = "Goddard";
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 }
 
@@ -120,7 +120,7 @@ void APropGoddard::SetGoddardState(TINT a_iState)
         break;
     case 1:
         m_pAnimD0->PlayAnimation(m_apAnimation170[1]->m_oName);
-        m_fTimer18C = m_apAnimation170[1]->m_fUnk28;
+        m_fTimer18C = m_apAnimation170[1]->m_fDuration;
         break;
     case 2:
         m_pAnimD0->PlayAnimation(m_apAnimation170[2]->m_oName);
@@ -129,11 +129,11 @@ void APropGoddard::SetGoddardState(TINT a_iState)
     case 3:
         AWorldStateView::ms_pSingleton->m_iUnk98++;
         m_pAnimD0->PlayAnimation(m_apAnimation170[3]->m_oName);
-        m_fTimer18C = m_apAnimation170[3]->m_fUnk28;
+        m_fTimer18C = m_apAnimation170[3]->m_fDuration;
         break;
     case 5:
         m_pAnimD0->PlayAnimation(m_apAnimation170[4]->m_oName);
-        m_fTimer18C = m_apAnimation170[4]->m_fUnk28;
+        m_fTimer18C = m_apAnimation170[4]->m_fDuration;
         break;
     case 4:
         m_fTimer18C = 0.1f;
@@ -141,7 +141,7 @@ void APropGoddard::SetGoddardState(TINT a_iState)
         break;
     case 6:
         m_pAnimD0->PlayAnimation(m_apAnimation170[5]->m_oName);
-        m_fTimer18C = m_apAnimation170[5]->m_fUnk28;
+        m_fTimer18C = m_apAnimation170[5]->m_fDuration;
         break;
     }
 

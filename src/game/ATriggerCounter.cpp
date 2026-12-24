@@ -103,11 +103,11 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         // Each entity counts once: its name is kept in the first free slot.
         TINT i;
         for (i = 0; i < 16 && m_aUnkE8[i].Length(); i++) {
-            if (m_aUnkE8[i].CompareNoCase(TPString8(a_pUnk->m_strUnkB4).GetString(), -1) == 0)
+            if (m_aUnkE8[i].CompareNoCase(TPString8(a_pUnk->m_strEntityName).GetString(), -1) == 0)
                 return;
         }
         if (i < 16)
-            m_aUnkE8[i] = TPString8(a_pUnk->m_strUnkB4).GetString();
+            m_aUnkE8[i] = TPString8(a_pUnk->m_strEntityName).GetString();
         m_iCounter--;
         APlayerManager::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
         if (m_bShowCounterHud)

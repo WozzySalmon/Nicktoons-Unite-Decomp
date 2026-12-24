@@ -89,7 +89,7 @@ ANickToonsWorldState::~ANickToonsWorldState()
 void ANickToonsWorldState::OnActivate()
 {
     g_oTheApp.SetUnk74(1);
-    SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
+    SetCamera(m_pUnk64, g_oTheApp.m_pCameras->GetUnk4());
     if (m_iUnk88 == 0 && m_iUnk8C == 0) {
         m_HUDParams.SetFlags(m_iUnkA8);
         AGUISystemView::ms_pSingleton->m_iUnkD0 = 1;
@@ -106,7 +106,7 @@ void ANickToonsWorldState::OnActivate()
 void ANickToonsWorldState::OnDeactivate()
 {
     for (TINT i = 0; i <= 3; i++) {
-        ACharacterHudElement *pUnk = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(i)->m_iUnk310;
+        ACharacterHudElement *pUnk = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(i)->m_iHudElement;
         if (pUnk != TNULL)
             pUnk->ShowCharacterPicture();
     }
@@ -129,8 +129,8 @@ void ANickToonsWorldState::OnDeactivate()
         } else if (APlayerManager::IsSingletonCreated() == TTRUE) {
             for (TUINT i = 0; i <= 3; i++) {
                 APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-                if (pPlayer != TNULL && pPlayer->m_iUnk310 != 0)
-                    pPlayer->m_pUnk458->Hide();
+                if (pPlayer != TNULL && pPlayer->m_iHudElement != 0)
+                    pPlayer->m_pPlayerMarker->Hide();
             }
         }
         if (APlayerManager::IsSingletonCreated() == TTRUE)
@@ -159,7 +159,7 @@ void ANickToonsWorldState::OnInsertion()
     m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
     ASSeqController::ms_pSingleton->FindActors();
     SetFreeMode(m_pUnk64, APlayerManager::ms_pSingleton->GetPlayer(0));
-    SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
+    SetCamera(m_pUnk64, g_oTheApp.m_pCameras->GetUnk4());
     AssignFirstDevice();
     CreateTokenHUD();
     CreateTimerHUD();
@@ -172,7 +172,7 @@ void ANickToonsWorldState::OnInsertion()
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     lbl_80195F34 = 1;
-    APlayerManager::ms_pSingleton->m_vecUnk2F0 = APlayerManager::ms_pSingleton->GetCentre();
+    APlayerManager::ms_pSingleton->m_vSpawnPosition = APlayerManager::ms_pSingleton->GetCentre();
     StartOpeningSequence();
     AJoinManager::ms_pSingleton->m_iUnkEC = 0;
     TriggerRoomEntities();
@@ -249,7 +249,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         TINT iCmd = GetLevelOrder(m_pUnk58->m_uiUnk08);
         if (m_iUnkA0 == 0) {
-            g_oTheApp.m_pUnk6C->ReachLevel(iCmd);
+            g_oTheApp.m_pProgress->ReachLevel(iCmd);
             if (m_iUnk90 != 0)
                 AGameStateController::ms_pSingleton->Unk7F011918(new AWeaponUpgradeState());
             m_iUnkA0 = 1;
@@ -405,7 +405,7 @@ void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
         for (TUINT i = 0; i <= 3; ++i) {
             APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL) {
-                ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iUnk310;
+                ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iHudElement;
                 if (pUnk != TNULL) {
                     pUnk->StartFades();
                     pUnk->StartFades();
@@ -415,7 +415,7 @@ void AWorldStateView::StartPlayerHudFades(TINT a_iPlayer)
     } else {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(a_iPlayer);
         if (pPlayer != TNULL) {
-            ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iUnk310;
+            ACharacterHudElement *pUnk = (ACharacterHudElement *)pPlayer->m_iHudElement;
             if (pUnk != TNULL) {
                 pUnk->StartFades();
                 pUnk->StartFades();
@@ -434,8 +434,8 @@ void AWorldStateView::ShowHUD()
     TUINT j = 0;
     for (; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-        if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_iUnk310)->SetFadesRunning(1);
+        if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
+            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadesRunning(1);
     }
     if (m_pUnkAC != TNULL)
         ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadesRunning(1);
@@ -447,15 +447,15 @@ void ANickToonsWorldState::FadeOutHUD()
 {
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-        if (pPlayer != TNULL && (void *)pPlayer->m_iUnk310 != TNULL)
-            ((ACharacterHudElement *)pPlayer->m_iUnk310)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pUnk00->m_fUnkDC);
+        if (pPlayer != TNULL && (void *)pPlayer->m_iHudElement != TNULL)
+            ((ACharacterHudElement *)pPlayer->m_iHudElement)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fFadeSpeed);
     }
     if (m_pUnkAC != TNULL)
-        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pUnk00->m_fUnk170);
+        ((TUnk7F01D5E0 *)m_pUnkAC)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fShadowFadeSpeed);
     if (m_pUnkB0 != TNULL) {
-        ((AScrewHudElement *)m_pUnkB0)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pUnk00->m_fUnk1D4);
-        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pUnk00->m_fUnk1D8);
-        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pUnk00->m_fUnk1DC);
+        ((AScrewHudElement *)m_pUnkB0)->SetFadeSpeeds(AHudData::ms_pSingleton->m_pBars->m_fUnk1D4);
+        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1C4(AHudData::ms_pSingleton->m_pBars->m_fUnk1D8);
+        ((AScrewHudElement *)m_pUnkB0)->Unk7F01D1FC(AHudData::ms_pSingleton->m_pBars->m_fUnk1DC);
     }
 }
 
@@ -497,7 +497,7 @@ TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 
 void ANickToonsWorldState::CreateTokenHUD()
 {
-    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
     TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
     m_pUnkAC = new TUnk7F01D5E0(vPosition, pUnk->m_fUnk178, pUnk->m_fUnk17C);
     AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
@@ -548,7 +548,7 @@ void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)
         ANTWorldEntity *pEntity = it;
         TINT iResult;
         {
-            TPString8 strName = pEntity->m_strUnkB4;
+            TPString8 strName = pEntity->m_strEntityName;
             iResult = TStringManager::String8CompareNoCase(a_szName, strName.GetString(), iLength);
         }
         if (iResult == 0) {

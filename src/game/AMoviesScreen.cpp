@@ -26,7 +26,7 @@ static const TCHAR *s_apszMovies[5] = { "xsave", "tak", "byard", "sb_lcp", "nick
 AMoviesScreen::AMoviesScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 4)
 {
-    m_iUnk08 = 3;
+    m_iStep = 3;
 }
 
 void MovieChosenCallback(void *a_pData);
@@ -73,9 +73,9 @@ void AMoviesScreen::Close()
 void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iStep = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 0:
         if (AMoviePlayer::ms_pSingleton->IsMoviePlaying())
             AMoviePlayer::ms_pSingleton->StopMovie();
@@ -88,13 +88,13 @@ void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
         TString8 strName;
         strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
         AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
-        m_iUnk08 = 2;
+        m_iStep = 2;
         break;
     }
     case 2:
         if (!AMoviePlayer::ms_pSingleton->IsMoviePlaying()) {
             ARenderer::ms_pSingleton->m_bRenderWorld = TTRUE;
-            m_iUnk08 = 3;
+            m_iStep = 3;
             SetMenuMusic(1);
         }
         break;
@@ -111,7 +111,7 @@ void AMoviesScreen::OnActivate()
 
 TBOOL AMoviesScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 3:
         return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
     case 2:
@@ -135,6 +135,6 @@ TBOOL AMoviesScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inpu
 void MovieChosenCallback(void *a_pData)
 {
     AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
-    pEntry->m_pScreen->m_iUnk08 = 1;
+    pEntry->m_pScreen->m_iStep = 1;
     static_cast<AMoviesScreen *>(pEntry->m_pScreen)->m_iMovie = pEntry->m_iIndex;
 }

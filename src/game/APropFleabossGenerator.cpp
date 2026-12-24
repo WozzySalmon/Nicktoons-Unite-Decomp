@@ -107,7 +107,7 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oUnk124->SetVisible(1);
         m_oUnk124->SetBlendModeAlpha();
         m_oUnk124->SetMatrix(TMatrix44::IDENTITY);
-        m_oUnk124->m_uiUnk14 |= 0x10;
+        m_oUnk124->m_iFlags |= 0x10;
     }
     if (!m_oUnk128) {
         m_oUnk128 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgensphere"));

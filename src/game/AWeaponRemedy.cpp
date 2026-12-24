@@ -89,7 +89,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
     m_pUnk8C->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk8C->SetVisible(0);
     m_pUnk8C->SetBlendModeAlpha();
-    m_pUnk8C->m_uiUnk14 |= 0x10;
+    m_pUnk8C->m_iFlags |= 0x10;
 
     m_pUnk8C->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
@@ -186,7 +186,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 
             TFLOAT f118 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118;
             TFLOAT f11C = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C;
-            TFLOAT fScale = (pGlow->m_fUnk8 + 1.0f) * f118;
+            TFLOAT fScale = (pGlow->m_fValue + 1.0f) * f118;
             TVector4 vScale;
             vScale.x = fScale;
             vScale.y = f11C;
@@ -269,7 +269,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                     m_pUnk88 = pEff->GetEmitter(lbl_801971E4);
             }
             if (m_pUnk88 != TNULL) {
-                m_pUnk88->m_pUnkC->m_pUnk0->m_vPosition = oMat.GetTranslation();
+                m_pUnk88->m_pUnkC->m_pSystem->m_vPosition = oMat.GetTranslation();
                 TVector4 vDir = oMat.AsBasisVector4(BASISVECTOR_UP);
                 vDir.Negate3();
                 m_pUnk88->m_pUnkC->SetVelocity(vDir);
@@ -315,7 +315,7 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
         m_pUnk80 = TNULL;
         m_pUnk8C->SetVisible(0);
         if (m_pUnk88 != TNULL) {
-            m_pUnk88->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pUnk88->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pUnk88 = TNULL;
         }
         if (m_pUnk84 != TNULL) {

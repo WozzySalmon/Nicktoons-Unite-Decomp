@@ -54,7 +54,7 @@ TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 extern const TINT lbl_80197CFC;
 
 AGhostRat::AGhostRat()
-    : AEnemy(s_strAGhostRatName.m_oString), m_pUnk400(TNULL)
+    : AEnemy(s_strAGhostRatName.m_oString), m_pChased(TNULL)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     pChar->CreateBaseComponents();
@@ -68,11 +68,11 @@ AGhostRat::AGhostRat()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
     GetChar().m_fUnk158 = g_pUnk80195B40->m_fUnk4;
-    GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
+    GetChar().m_fMoveSpeed = g_pUnk80195B40->m_fUnk8;
     GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar2, 0.85f);
-    m_iUnk180 = pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
+    m_iHealth = pChar2->m_iMaxHealth = g_pUnk80195B40->m_iUnk0;
 }
 
 AGhostRat::~AGhostRat()
@@ -86,8 +86,8 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
         FindComponent<AGhostRatSchedule>()->StartSchedule(0x5E);
     }
 
-    if (m_fUnk420 > 0.0f)
-        m_fUnk420 -= a_fDeltaTime;
+    if (m_fChaseTime > 0.0f)
+        m_fChaseTime -= a_fDeltaTime;
 
     TVector4 oDirection = m_oComponents.m_pMotor->GetFacing();
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
@@ -115,7 +115,7 @@ AGhostRatBehaviour *AGhostRat::CreateBehaviour()
     AGhostRatBehaviour *pBehaviour = (AGhostRatBehaviour *)AGhostRatBehaviour::ms_oClass.CreateObject();
 
     pBehaviour->SetOwner(pChar);
-    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     pChar->m_oComponents.AddComponent(pBehaviour);
@@ -128,7 +128,7 @@ void AGhostRat::CreateSchedule()
     AGhostRatSchedule *pSchedule = (AGhostRatSchedule *)AGhostRatSchedule::ms_oClass.CreateObject();
 
     pSchedule->SetOwner(pChar);
-    pSchedule->m_pUnk0C = pChar;
+    pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     pChar->m_oComponents.AddComponent(pSchedule);
@@ -139,8 +139,8 @@ void AGhostRat::Reset(TINT a_iUnk)
     AEnemy::Reset(a_iUnk);
     static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iUnk);
     if (a_iUnk != 0) {
-        m_fUnk420 = g_pUnk80195B40->m_fUnkC;
-        m_pUnk400 = TNULL;
+        m_fChaseTime = g_pUnk80195B40->m_fUnkC;
+        m_pChased = TNULL;
     }
     FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
 }
@@ -152,7 +152,7 @@ void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     if (IsPlayerAttack((TINT)a_iUnk) || IsPropAttack((TINT)a_iUnk)) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        if (pChar->m_iUnk2B4 == 0 && IsInHitCooldown(-1) == TFALSE) {
+        if (pChar->m_iPossessed == 0 && IsInHitCooldown(-1) == TFALSE) {
             OnDeath();
             AGhostRatSchedule *pSchedule = ((ANTWorldEntity *)pChar)->FindComponent<AGhostRatSchedule>();
             pSchedule->StartSchedule(0x5E);
@@ -177,8 +177,8 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     ShowPhased(a_iUnk);
 
     if (a_iUnk != 0) {
-        pChar->m_pUnk20->m_iFlags = 0;
-        pChar->m_iUnk24 = 0x40;
+        pChar->m_pCollision->m_iFlags = 0;
+        pChar->m_iCollisionFlags = 0x40;
         return;
     }
 
@@ -186,8 +186,8 @@ void AGhostRat::SetPhasedOut(TINT a_iUnk)
     if (bHasSoundManager == 1)
         ASoundManager::ms_pSingleton->PlayCue3D(0x3B, m_vTranslation.AsVector3(), -1.0f);
 
-    pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-    pChar->m_iUnk24 = lbl_80197CFC | 8;
+    pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+    pChar->m_iCollisionFlags = lbl_80197CFC | 8;
 }
 
 void AGhostRat::PlayStateAnimation(TINT a_iUnk)
@@ -209,9 +209,9 @@ void AGhostRat::PlayStateAnimation(TINT a_iUnk)
 TBOOL AGhostRat::CanSteal()
 {
     TBOOL bResult = TFALSE;
-    if (m_fUnk420 <= 0.0f) {
-        if (m_pUnk400 != TNULL) {
-            TFLOAT fDistance = TVector4::DistanceXZ(m_vTranslation, m_pUnk400->m_vTranslation);
+    if (m_fChaseTime <= 0.0f) {
+        if (m_pChased != TNULL) {
+            TFLOAT fDistance = TVector4::DistanceXZ(m_vTranslation, m_pChased->m_vTranslation);
             bResult = fDistance <= g_pUnk80195B40->m_fUnk18 * g_pUnk80195B40->m_fUnk18;
         }
     }
@@ -225,14 +225,14 @@ void AGhostRat::Disappear()
     pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
     NotifyRemoved();
 
-    m_pUnk400->m_iUnk1AC -= (m_pUnk400->m_iUnk1AC > 0 ? 1 : 0);
+    m_pChased->m_iUnk1AC -= (m_pChased->m_iUnk1AC > 0 ? 1 : 0);
 }
 
 void AGhostRat::Unk7F0F7FA0()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    m_fUnk420 = g_pUnk80195B40->m_fUnkC;
+    m_fChaseTime = g_pUnk80195B40->m_fUnkC;
     pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
 }
 

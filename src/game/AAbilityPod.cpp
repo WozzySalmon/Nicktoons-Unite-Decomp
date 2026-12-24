@@ -140,7 +140,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRing.m_oString);
-        m_oUnk200.m_strUnk00 = s_strAbilityPodChargeTT;
+        m_oUnk200.m_strEffect = s_strAbilityPodChargeTT;
         m_pStr260 = s_strAbilityPodGasCloseTT;
         m_pStr264 = s_strWidth;
         break;
@@ -150,7 +150,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingSB.m_oString);
-        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseJN;
+        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseJN;
         m_pStr260 = s_strAbilityPodGasCloudJN;
         m_pStr264 = s_strAbilityPodChargeJN;
         break;
@@ -160,7 +160,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingJN.m_oString);
-        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseDP;
+        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseDP;
         m_pStr260 = s_strAbilityPodGasCloudDP;
         m_pStr264 = s_strAbilityPodChargeDP;
         break;
@@ -170,7 +170,7 @@ void AAbilityPod::CreateModels()
         m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
         m_pAnim1BC = CreateAnimatedModel(&s_strRingTT.m_oString);
-        m_oUnk200.m_strUnk00 = s_strAbilityPodGasCloseSB;
+        m_oUnk200.m_strEffect = s_strAbilityPodGasCloseSB;
         m_pStr260 = s_strAbilityPodGasCloudSB;
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
@@ -178,12 +178,12 @@ void AAbilityPod::CreateModels()
     AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
     AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
-    m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
-    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -191,7 +191,7 @@ void AAbilityPod::CreateModels()
     }
     m_pModel1C8->SetVisible(1);
     m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel1C8->m_uiUnk14 |= 0x10;
+    m_pModel1C8->m_iFlags |= 0x10;
     m_pModel1C8->SetBlendModeAlpha();
     m_pModel1C4->SetBlendModeAlpha();
     m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
@@ -290,7 +290,7 @@ void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
             if (((TObject *)a_pUnk)->GetClass()->IsA(pClass) != 0) {
                 TObject &oObject = *static_cast<TObject *>(a_pUnk);
                 APlayerEntity *pPlayer = static_cast<APlayerEntity *>(&static_cast<ANTWorldEntity &>(oObject));
-                if (pPlayer->m_pUnk318 == m_iAbilityOwner) {
+                if (pPlayer->m_iPlayerIndex == m_iAbilityOwner) {
                     m_pPlayer194 = pPlayer;
                     if (m_iPickupState == 0)
                         SetPodState(1);
@@ -310,7 +310,7 @@ void AAbilityPod::ShowPodMessage()
         return;
 
     AInGameMainMenuStateView *pState = new AInGameMainMenuStateView(7);
-    pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
+    pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_iPlayerIndex]);
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 
     AInGameMessageScreenView *pUnk5C = pState->m_pUnk5C;
@@ -376,7 +376,7 @@ void AAbilityPod::PreRenderUpdate()
 void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
-    if ((m_ucUnkB8 & 0x10) || m_iPickupState == 0) {
+    if ((m_ucEntityBits & 0x10) || m_iPickupState == 0) {
         m_oUnk268.Update(a_fDeltaTime);
         m_oUnk27C.Update(a_fDeltaTime);
         m_fUnk18C += a_fDeltaTime;
@@ -391,7 +391,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
         TVector4 vDiff = mBone.GetTranslation();
         vDiff -= m_vUnk1A0;
 
-        if (m_pModel1C8->m_uiUnk14 & 1) {
+        if (m_pModel1C8->m_iFlags & 1) {
             mBone.Translate(0.0f, -((sinf(m_fUnk198) + 1.0f) * 0.1875f + -0.1f), 0.0f);
             m_pModel1C8->SetMatrix(mBone);
             m_pModel1C8->SetOpacity((sinf(m_fUnk198 * 3.0f) + 1.0f) * 0.25f + 0.5f);
@@ -502,16 +502,16 @@ TINT AAbilityPod::IsForAnyPlayer()
 
 TBOOL AAbilityPod::IsPlayerNear()
 {
-    return (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
+    return (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fEntityRadius) != TNULL);
 }
 
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if ((m_iPickupState == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
-        (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
+        (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     if (a_rcVec.y > 0.95f) {
-        TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();
+        TVector4 v = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner)->GetTranslation() - GetTranslation();
         v.NormaliseXZ();
         return v * 4.0f;
     }

@@ -84,25 +84,25 @@ public:
 // The 0x50 bytes the loading screen hands to the world (its copy of the
 // state's request).
 struct ALevelLoadParams {
-    TINT m_iUnk00;              // 0x00: passed to AWeatherManager::SetWeather
-    const TCHAR *m_szUnk04;     // 0x04: the level's directory ("%slevelnfo.trb")
-    const TCHAR *m_szUnk08;     // 0x08: a texture file
-    const TCHAR **m_apszUnk0C;  // 0x0C: the four files of the NTA steps
+    TINT m_iWeather;              // 0x00: passed to AWeatherManager::SetWeather
+    const TCHAR *m_szDirectory;     // 0x04: the level's directory ("%slevelnfo.trb")
+    const TCHAR *m_szTextures;     // 0x08: a texture file
+    const TCHAR **m_apszPacks;  // 0x0C: the four files of the NTA steps
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14
     TINT m_iUnk18;              // 0x18
-    const TCHAR *m_szUnk1C;     // 0x1C: the AI network
-    const TCHAR *m_szUnk20;     // 0x20: levelnfo
-    const TCHAR *m_szUnk24;     // 0x24: entity manager's file
-    const TCHAR *m_szUnk28;     // 0x28: the particles file
+    const TCHAR *m_szNetwork;     // 0x1C: the AI network
+    const TCHAR *m_szLevelInfo;     // 0x20: levelnfo
+    const TCHAR *m_szEntities;     // 0x24: entity manager's file
+    const TCHAR *m_szParticles;     // 0x28: the particles file
     const TCHAR *m_szUnk2C;     // 0x2C
-    const TCHAR **m_apszUnk30;  // 0x30: the common sounds
-    TINT m_iUnk34;              // 0x34: their count
-    const TCHAR **m_apszUnk38;  // 0x38: the level's sounds
-    TINT m_iUnk3C;              // 0x3C: their count
-    const TCHAR *m_szUnk40;     // 0x40: the ASSeqController file
+    const TCHAR **m_apszCommonSounds;  // 0x30: the common sounds
+    TINT m_iNumCommonSounds;              // 0x34: their count
+    const TCHAR **m_apszLevelSounds;  // 0x38: the level's sounds
+    TINT m_iNumLevelSounds;              // 0x3C: their count
+    const TCHAR *m_szSequences;     // 0x40: the ASSeqController file
     const TCHAR *m_szUnk44;     // 0x44
-    const TINT *m_piUnk48;      // 0x48: AProjectileManager's counts
+    const TINT *m_piProjectileCounts;      // 0x48: AProjectileManager's counts
     TINT m_iUnk4C;              // 0x4C
 };
 
@@ -201,7 +201,7 @@ public:
 
     ATerrainInterface *m_pTerrain;     // 0x4
     ALevelLoadParams m_oParams;      // 0x8
-    void *m_pUnk58;                    // 0x58: the "Main" symbol of levelnfo.trb
+    void *m_pLevelInfo;                    // 0x58: the "Main" symbol of levelnfo.trb
     TTRB *m_pTRB;                      // 0x5C
     TUINT32 m_uiNumCameras;            // 0x60
     ALevelCamera *m_pCameras;    // 0x64
@@ -209,7 +209,7 @@ public:
     ACameraRegion *m_pRegions;    // 0x6C
     TUINT8 m_aUnk70[4];                // 0x70
     TUnk7F06A114Lists m_oLists;        // 0x74
-    TINT m_iUnkD4;                     // 0xD4: the step the loader is at
+    TINT m_iLoadingStep;                     // 0xD4: the step the loader is at
     TUnk7F06A114Step m_aSteps[33];     // 0xD8: each step's time and memory
     TINT m_iUnk1E0;                    // 0x1E0
     TUnk7F06A114Phase m_aPhases[2];    // 0x1E4

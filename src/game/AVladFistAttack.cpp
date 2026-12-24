@@ -58,7 +58,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     m_oGlow->SetMatrix(TMatrix44::IDENTITY);
     m_oGlow->SetBlendModeAlpha();
     m_oGlow->SetFXMaterialFlag(1);
-    m_oGlow->m_uiUnk14 |= 0x10;
+    m_oGlow->m_iFlags |= 0x10;
     {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackglowadd", 0);
@@ -67,7 +67,7 @@ AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     m_oGlowAdd->SetMatrix(TMatrix44::IDENTITY);
     m_oGlowAdd->SetBlendModeAlpha();
     m_oGlowAdd->SetFXMaterialFlag(1);
-    m_oGlowAdd->m_uiUnk14 |= 0x10;
+    m_oGlowAdd->m_iFlags |= 0x10;
     m_oGlowAdd->SetBillboardUp(TVector4::VEC_NEGY);
     ShowModels(0);
 
@@ -243,7 +243,7 @@ void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
 
 void AVladFistAttack::UpdateBillboards()
 {
-    if (m_oGlow->m_uiUnk14 & 1) {
+    if (m_oGlow->m_iFlags & 1) {
         m_oGlow->UpdateBillboard();
         m_oGlowAdd->UpdateBillboard();
     }

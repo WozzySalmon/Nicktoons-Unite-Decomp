@@ -95,11 +95,11 @@ public:
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0;   // 0xD0
     TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
-    ANamedAnimation *m_pUnkE8;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)
-    TPString8 m_strUnkEC;           // 0xEC: "Animation"; APropGeneratorMain passes it to PlayAnimation
-    TINT m_iUnkF0;                  // 0xF0: the sequence animation plays until stopped
-    TINT m_iUnkF4;                  // 0xF4: the sequence animation's loops left
-    ANamedAnimation *m_pUnkF8;         // 0xF8: the sequence animation
+    ANamedAnimation *m_pDefaultAnimation;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)
+    TPString8 m_strDefaultAnimation;           // 0xEC: "Animation"; APropGeneratorMain passes it to PlayAnimation
+    TINT m_iSequenceEndless;                  // 0xF0: the sequence animation plays until stopped
+    TINT m_iSequenceLoops;                  // 0xF4: the sequence animation's loops left
+    ANamedAnimation *m_pSequenceAnimation;         // 0xF8: the sequence animation
     TINT m_iNumAttachments;         // 0xFC
     Attachment m_aAttachments[2];   // 0x100
     TINT m_iNumParticles;           // 0x110

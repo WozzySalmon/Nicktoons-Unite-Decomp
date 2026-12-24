@@ -77,23 +77,23 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
+    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
-        m_pUnkC->m_pUnk0->GetPosition(vPosition);
-        vDirection = m_pUnkC->m_vUnk90;
+        m_pUnkC->m_pSystem->GetPosition(vPosition);
+        vDirection = m_pUnkC->m_vVelocity;
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
         vPosition -= vOrigin;
     }
 
     TFLOAT fMin, fMax;
-    if (m_pUnkC->m_afUnk70[0] != -1.0f && m_pUnkC->m_afUnk70[1] != -1.0f) {
-        fMin = m_pUnkC->m_afUnk70[0];
-        fMax = m_pUnkC->m_afUnk70[1];
+    if (m_pUnkC->m_afSizeOverride[0] != -1.0f && m_pUnkC->m_afSizeOverride[1] != -1.0f) {
+        fMin = m_pUnkC->m_afSizeOverride[0];
+        fMax = m_pUnkC->m_afSizeOverride[1];
     } else {
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
@@ -106,8 +106,8 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 
     vPosition += vDirection * a_fUnused;
 
-    if (m_pUnkC->m_iUnk14 == 0) {
-        pParticle->SetPosition(vPosition + m_pUnkC->m_pUnk0->m_vDirection * 0.005f);
+    if (m_pUnkC->m_iInBox == 0) {
+        pParticle->SetPosition(vPosition + m_pUnkC->m_pSystem->m_vDirection * 0.005f);
     } else {
         TVector4 vRandom;
         vRandom.Multiply(m_pUnkC->m_avUnk50[0], pRandom->GetFloat());
@@ -130,10 +130,10 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         pParticle->m_fLifeTime = pRandom->GetFloatMinMax(fMinLife, fMaxLife);
 
     TINT iIndex;
-    if ((m_pUnkC->m_pUnk4->m_uiUnkDC & 2) || m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty() == TTRUE)
+    if ((m_pUnkC->m_pUnk4->m_uiFlags & 2) || m_pUnkC->m_pUnk4->m_oFrames.IsEmpty() == TTRUE)
         iIndex = 0;
     else
-        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oUnkD0.Size());
+        iIndex = pRandom->GetInt(m_pUnkC->m_pUnk4->m_oFrames.Size());
     pParticle->m_iUnk60 = iIndex;
 
     AParticleEmitterData *pData = m_pUnkC;
@@ -142,9 +142,9 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     TVector2 vAngleRangeZ(&pData->m_pUnk4->m_afInitAngularSpeed[4]);
     TVector4 vAngle(pRandom->GetFloatMinMax(vAngleRangeX.x, vAngleRangeX.y), pRandom->GetFloatMinMax(vAngleRangeY.x, vAngleRangeY.y),
                     pRandom->GetFloatMinMax(vAngleRangeZ.x, vAngleRangeZ.y), 1.0f);
-    if (pParticle->m_uiUnk68 & 1)
+    if (pParticle->m_uiFlags & 1)
         pParticle->m_vUnk40.z = vAngle.z;
-    else if (!(pParticle->m_uiUnk68 & 4))
+    else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk40(vAngle);
 
     pData = m_pUnkC;
@@ -153,13 +153,13 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     TVector2 vSpeedRangeZ(&pData->m_pUnk4->m_afInitAngularSpeed[4]);
     TVector4 vSpeed(pRandom->GetFloatMinMax(vSpeedRangeX.x, vSpeedRangeX.y), pRandom->GetFloatMinMax(vSpeedRangeY.x, vSpeedRangeY.y),
                     pRandom->GetFloatMinMax(vSpeedRangeZ.x, vSpeedRangeZ.y), 1.0f);
-    if ((pParticle->m_uiUnk68 & 1) || (pParticle->m_uiUnk68 & 4))
+    if ((pParticle->m_uiFlags & 1) || (pParticle->m_uiFlags & 4))
         pParticle->m_vUnk30.z = vSpeed.z;
-    else if (!(pParticle->m_uiUnk68 & 4))
+    else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk30(vSpeed);
 
-    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
-    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;
+    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiStartColour;
+    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiEndColour;
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
@@ -181,7 +181,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     // The quad's remaining data: an orthonormal basis around the emitter's
     // direction, turned into the Euler angles the particle renders with.
     TVector3 vEuler;
-    TVector4 vDir = m_pUnkC->m_pUnk0->m_vDirection;
+    TVector4 vDir = m_pUnkC->m_pSystem->m_vDirection;
     TVector4 vRight;
     TVector4 vUp = TVector4::VEC_NEGY;
     if (lbl_801984E8 < TMath::Abs(TVector4::DotProduct3(vDir, vUp)))
@@ -201,9 +201,9 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     oBasis.SetBasisVector4(BASISVECTOR_FORWARD, vDir);
     GetEulerXYZ(oBasis, vEuler);
     TVector4 vAngles(vEuler.x, vEuler.y, vEuler.z, 1.0f);
-    if (pParticle->m_uiUnk68 & 1)
+    if (pParticle->m_uiFlags & 1)
         pParticle->m_vUnk40.z = vAngles.z;
-    else if (!(pParticle->m_uiUnk68 & 4))
+    else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk40(vAngles);
     return pParticle;
 }
@@ -212,12 +212,12 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
                                  TVector4 &a_rC, TVector4 &a_rD, TFLOAT a_fAngle)
 {
     TVector4 vPosition = a_pParticle->m_vUnk10;
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
         vPosition += vOrigin;
     }
 
-    if (a_pParticle->m_uiUnk68 & 1) {
+    if (a_pParticle->m_uiFlags & 1) {
         TFLOAT fScale = TMath::Lerp(0.70710677f, 1.0f, 2.0f * TMath::Abs(a_fAngle - 0.5f)) *
                         a_pParticle->m_fUnk5C;
         AParticleManager *pManager = AParticleManager::ms_pSingleton;
@@ -240,14 +240,14 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
     a_rD.AsVector3().Set(fHalf, -fHalf, 0.0f);
 
     TVector4 vRotation = a_pParticle->GetUnk40();
-    if (a_pParticle->m_pUnk6C != TNULL) {
+    if (a_pParticle->m_pMatrix != TNULL) {
         if (vRotation.z != 0.0f) {
             a_rA.AsVector3().RotateZ(vRotation.z);
             a_rC.AsVector3().RotateZ(vRotation.z);
             a_rB.AsVector3().RotateZ(vRotation.z);
             a_rD.AsVector3().RotateZ(vRotation.z);
         }
-        TMatrix44 *pMatrix = (TMatrix44 *)a_pParticle->m_pUnk6C;
+        TMatrix44 *pMatrix = (TMatrix44 *)a_pParticle->m_pMatrix;
         pMatrix->GetTranslation() = vPosition;
         TMatrix44::TransformVector(a_rA.AsVector3(), *pMatrix, a_rA.AsVector3());
         TMatrix44::TransformVector(a_rC.AsVector3(), *pMatrix, a_rC.AsVector3());

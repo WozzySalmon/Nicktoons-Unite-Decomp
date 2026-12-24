@@ -83,7 +83,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     TBOOL bVisible = TTRUE;
     // The model's bounding sphere, turned from the file's z-up axes.
     TSphere oSphere;
-    oSphere = m_oUnkD0.GetModel()->m_pUnk04->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
+    oSphere = m_oUnkD0.GetModel()->m_pSceneObject->m_pModelInstance->m_pModel->m_LODs[0].m_BoundingSphere;
     TFLOAT fZ = oSphere.m_Origin.z;
     oSphere.m_Origin.z = oSphere.m_Origin.y;
     oSphere.m_Origin.y = -fZ;
@@ -116,7 +116,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     m_oUnkD0.m_iUnk24 = bVisible;
 
     if (IsVisible()) {
-        if (m_ucUnkB8 & 0x10)
+        if (m_ucEntityBits & 0x10)
             PreRenderUpdate();
         else
             UpdateAttachments();

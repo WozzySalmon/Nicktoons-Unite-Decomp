@@ -50,15 +50,15 @@ void APropBall::Tick(TFLOAT a_fDeltaTime)
 
 void APropBall::CreateCollision()
 {
-    if (!m_pUnk20) {
-        m_pUnk20 = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
-        TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    if (!m_pCollision) {
+        m_pCollision = new ACollisionObject((ACameraCollisionEdge *)(TObject *)this, lbl_80197CFC);
+        TUINT32 iSet = (TUINT32)m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (iSet != 0) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-            m_pUnk20->m_pList = pList;
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            m_pCollision->m_pList = pList;
         } else {
-            m_pUnk20->m_vHalfSize = *GetHalfSize();
+            m_pCollision->m_vHalfSize = *GetHalfSize();
         }
     }
 }

@@ -20,13 +20,13 @@ APropTrigger::APropTrigger()
     , m_bTriggerOnce(TFALSE)
     , m_oClasses(&lbl_80197624, 8, 8)
 {
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
     SetMatrix(TMatrix44::IDENTITY);
 }
 
 APropTrigger::~APropTrigger()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 void APropTrigger::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -36,7 +36,7 @@ void APropTrigger::SetMatrix(const TMatrix44 &a_rcTransform)
     ANTWorldEntity::SetMatrix(a_rcTransform);
 
     TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
-    m_pUnk20->m_vCentre = oPos;
+    m_pCollision->m_vCentre = oPos;
 }
 
 void APropTrigger::SetPosition(const TVector4 &a_rcPosition)
@@ -46,14 +46,14 @@ void APropTrigger::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntity::SetPosition(a_rcPosition);
 
     TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
-    m_pUnk20->m_vCentre = oPos;
+    m_pCollision->m_vCentre = oPos;
 }
 
 void APropTrigger::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pCollision->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
@@ -117,8 +117,8 @@ TBOOL APropTrigger::AcceptsObject(TObject &a_rObject)
                 if (!a_rObject.IsA(&ANTCharEntity::ms_oClass))
                     continue;
                 ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
-                if (rChar.m_iUnk2B4 == 0 ||
-                    !reinterpret_cast<ANTCharEntity *>(rChar.m_pUnk2B8)->IsExactly(m_oClasses.At(i)))
+                if (rChar.m_iPossessed == 0 ||
+                    !reinterpret_cast<ANTCharEntity *>(rChar.m_pPossessor)->IsExactly(m_oClasses.At(i)))
                     continue;
             }
             bFound = TTRUE;

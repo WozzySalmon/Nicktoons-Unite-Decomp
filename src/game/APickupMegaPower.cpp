@@ -17,7 +17,7 @@ APickupMegaPower::APickupMegaPower()
                   TVector4(0.965f, 0.369f, 1.0f, 1.0f), &g_str801971CC,
                   TString8("powerupmegarays"), 1.5f, 0.15f, 0.02f)
 {
-    m_uiUnk15C = 3;
+    m_uiCue = 3;
 }
 
 // Inline: the original emits it after the static initialiser and the inline

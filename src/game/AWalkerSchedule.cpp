@@ -93,7 +93,7 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     case 0x10: {
         // The owner is the enemy's entity part, 0x10 into AEnemy. The
         // pointer step is written out to avoid a compiler null check.
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
@@ -116,37 +116,37 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x7D:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x7E:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x55, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x55, -1.0f);
         return TTRUE;
     case 0x7F:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x54, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x54, -1.0f);
         return TTRUE;
     case 0x81:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x56, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x56, -1.0f);
         return TTRUE;
     case 0x80:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x57, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x57, -1.0f);
         return TTRUE;
     case 0x82: {
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x58, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x58, -1.0f);
         ((AWalkerBehaviour *)m_pBehaviour)->m_fUnk124 = 4.0f;
         return TTRUE;
     }
     case 0x83:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x59, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x59, -1.0f);
         return TTRUE;
     case 0x84:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x5A, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x5A, -1.0f);
         return TTRUE;
     case 0x1B: {
         if (m_pBehaviour->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
             ((AAIBehaviour *)GetEnemyBehaviour())->GetEnemyPosition(&oTarget);
-            ((ANTWorldEntity *)m_pUnk0C)->GetPosition(oPos);
+            ((ANTWorldEntity *)m_pOwner)->GetPosition(oPos);
             oTarget -= oPos;
             // The distance becomes the step length: 3 beyond 4.5, 2 beyond
             // 3.5, 1 beyond 2.5, else no step.
@@ -161,14 +161,14 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
             else
                 fForce = 0.0f;
             if (fForce > 0.0f) {
-                AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
+                AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pNavigator;
                 return !pNavigator->BuildPath(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
         }
         return TTRUE;
     }
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     }
     return AEnemySchedule::StartTask(a_iUnk);
@@ -180,7 +180,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 9:
-        if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1)
+        if (((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1)
             OnTaskFinished(9, 0);
         goto check;
     case 0xF: {

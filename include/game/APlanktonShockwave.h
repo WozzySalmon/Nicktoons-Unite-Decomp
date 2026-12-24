@@ -29,13 +29,13 @@ public:
     TBOOL IsActive();
 
     TRef<AModelInstance> m_aoRefs[2]; // 0x00, 0x04
-    TFLOAT m_fUnk08;                  // 0x08: the time since the start
-    TFLOAT m_fUnk0C;                  // 0x0C: how fast the ring grows
-    TFLOAT m_fUnk10;                  // 0x10: the ring's radius
+    TFLOAT m_fTime;                  // 0x08: the time since the start
+    TFLOAT m_fGrowth;                  // 0x0C: how fast the ring grows
+    TFLOAT m_fRadius;                  // 0x10: the ring's radius
     ALinearPair m_oUnk14;            // 0x14..0x27
     TUINT8 m_aUnk28[0x8];             // 0x28..0x2F
-    TVector4 m_vUnk30;                // 0x30: where the wave started
-    ANTCharEntity *m_pUnk40;          // 0x40: who made it
+    TVector4 m_vOrigin;                // 0x30: where the wave started
+    ANTCharEntity *m_pOwner;          // 0x40: who made it
     TUINT8 m_aUnk44[0xC];             // 0x44..0x4F
 };
 

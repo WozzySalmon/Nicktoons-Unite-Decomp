@@ -18,14 +18,14 @@ APropSprinkler::APropSprinkler()
     ACollisionModelSet *pSet;
     ACollisionModelInstance *pList;
     m_iUnk188 = 1;
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
-    pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
     pList = TNULL;
     if (pSet) {
         pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     }
 
     SetVisible(1);
@@ -47,7 +47,7 @@ void APropSprinkler::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vCentre = vPos;
+    m_pCollision->m_vCentre = vPos;
 }
 
 void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
@@ -56,7 +56,7 @@ void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
     TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vCentre = vPos;
+    m_pCollision->m_vCentre = vPos;
 }
 
 void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
@@ -67,9 +67,9 @@ void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
 
 void APropSprinkler::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pCollision->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
@@ -115,7 +115,7 @@ void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk188)
         Stop();
-    else if (m_ucUnkB8 & 0x10)
+    else if (m_ucEntityBits & 0x10)
         Start();
     m_iUnk188 ^= 1;
 }

@@ -53,7 +53,7 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
         return;
 
     ANTWorldEntity::Tick(a_fDeltaTime);
-    if ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2) {
+    if ((m_ucEntityBits & 0x10) != 0 || m_iUnk130 == 2) {
         TMatrix44 oTransform = GetTransform();
         oTransform.RotateY2(a_fDeltaTime);
         SetMatrix(oTransform);
@@ -157,7 +157,7 @@ void APickupSolid::CreateTrail()
     AGameplayData *pSingleton = AGameplayData::ms_pSingleton;
     pEffect->m_fUnk60 = 1.0f / pSingleton->m_pUnk34->m_fUnk18C;
     UpdateRadius();
-    TFLOAT fRadius = m_fUnk80 * 1.6f;
+    TFLOAT fRadius = m_fEntityRadius * 1.6f;
         pEffect->m_fUnk64 = fRadius * 0.5f;
     pEffect->Unk7F229B7C(1.0f / 60.0f);
     pEffect->m_uUnk74 = 7;

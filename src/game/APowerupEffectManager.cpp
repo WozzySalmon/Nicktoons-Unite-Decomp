@@ -16,7 +16,7 @@ APowerupEffect *APowerupEffectManager::StartEffect(TINT a_iType, void *a_pUnk)
 {
     APowerupEffect *pSlot = TNULL;
     for (TINT i = 0; i < 16; i++) {
-        if ((m_aSlot + i)->m_uiUnk10 == 0) {
+        if ((m_aSlot + i)->m_uiType == 0) {
             pSlot = m_aSlot + i;
             break;
         }
@@ -32,7 +32,7 @@ void APowerupEffectManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 16; i++) {
         APowerupEffect *pSlot = Slot(i);
-        if (pSlot->m_uiUnk10 != 0)
+        if (pSlot->m_uiType != 0)
             pSlot->Update(a_fDeltaTime);
     }
 }
@@ -41,7 +41,7 @@ void APowerupEffectManager::StopAll()
 {
     for (TINT i = 0; i < 16; i++) {
         APowerupEffect *pSlot = Slot(i);
-        if (pSlot->m_uiUnk10 != 0)
+        if (pSlot->m_uiType != 0)
             pSlot->Stop();
     }
 }

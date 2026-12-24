@@ -31,7 +31,7 @@ public:
     const TWCHAR *m_wszName;        // 0x14
     TWCHAR m_wszUnk18[0x40];        // 0x18
     TWCHAR m_wszUnk98[0x40];        // 0x98
-    TINT m_iUnk118;                 // 0x118: 2 at first (the menu's text set)
+    TINT m_iHintText;                 // 0x118: 2 at first (the menu's text set)
 
     virtual ~AInGameMenuScreen();
     // Colours the menu and loads its text.

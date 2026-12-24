@@ -21,7 +21,7 @@ void AGlowController::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDura
 {
     m_fUnk4 = a_fChangeAcc;
     m_fUnk0 = a_fMinMax;
-    m_fUnk8 = a_fMinMax;
+    m_fGlow = a_fMinMax;
     m_fUnkC = 0.0f;
     m_fUnk14 = 0.0f;
     m_fUnk10 = 1.0f / a_fDuration;
@@ -29,22 +29,22 @@ void AGlowController::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDura
 
 void AOscillatingValue::StartAtMaximum()
 {
-    StartAt(1, m_fUnk0);
+    StartAt(1, m_fLimit);
 }
 
 void AOscillatingValue::StartAt(TINT a_iMode, TFLOAT a_fValue)
 {
-    m_fUnk8 = m_fUnk0;
-    m_fUnkC = 0.0f;
-    m_fUnk14 = 0.0f;
-    if (a_fValue < m_fUnk0) {
+    m_fValue = m_fLimit;
+    m_fSpeed = 0.0f;
+    m_fTimeLeft = 0.0f;
+    if (a_fValue < m_fLimit) {
         do {
-            Update(m_fUnk10);
-        } while (a_fValue < m_fUnk8);
+            Update(m_fStep);
+        } while (a_fValue < m_fValue);
     }
     if (a_iMode == 0) {
-        while (a_fValue > m_fUnk8)
-            Update(m_fUnk10);
+        while (a_fValue > m_fValue)
+            Update(m_fStep);
     }
 }
 
@@ -59,13 +59,13 @@ void AGlowController::Update(TFLOAT a_fDelta)
     TFLOAT fStep = m_fUnk10;
     TFLOAT fTime = m_fUnk14;
     TFLOAT fVel = m_fUnkC;
-    TFLOAT fPos = m_fUnk8;
+    TFLOAT fPos = m_fGlow;
     do {
         fPos += fVel * fStep;
         fTime -= fStep;
         fVel -= fK * (fPos / m_fUnk0);
     } while (fStep <= fTime);
-    m_fUnk8 = fPos;
+    m_fGlow = fPos;
     m_fUnkC = fVel;
     m_fUnk14 = fTime;
 }

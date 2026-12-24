@@ -28,17 +28,17 @@ APickupLife::APickupLife()
                     g_vUnk8012A970, 1.75f, 0.0f, 0.02f,
                     0.5f, 0.0f, 0.0f, 0.0f, 0.0f)
 {
-    m_fUnk248 = 1.0f;
+    m_fGlow = 1.0f;
     m_pUnk240 = TNULL;
-    m_pUnk244 = TNULL;
-    m_oUnkD0.m_pUnk2C->m_uiUnk14 = (TUINT8)(m_oUnkD0.m_pUnk2C->m_uiUnk14 | 0x10);
+    m_pAnimation = TNULL;
+    m_oUnkD0.m_pUnk2C->m_iFlags = (TUINT8)(m_oUnkD0.m_pUnk2C->m_iFlags | 0x10);
     SetRippleFade(0.78f);
     SetMeshFade(0.0f);
     {
         TString8 strName("LifePickUp");
         CreateModel(strName);
     }
-    m_uiUnk15C = 0xB;
+    m_uiCue = 0xB;
 }
 
 APickupLife::~APickupLife()
@@ -52,11 +52,11 @@ APickupLife::~APickupLife()
 void APickupLife::Activate()
 {
     APickupSphere::Activate();
-    m_fUnk248 = 1.0f;
+    m_fGlow = 1.0f;
     m_pUnk240->SetVisible(1);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
     m_pUnk240->GetModelRef()->SetBlendModeAlpha();
-    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
 }
 
 void APickupLife::Deactivate()
@@ -88,21 +88,21 @@ void APickupLife::CreateModel(const TString8 &a_rName)
         m_pUnk240 = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, 0, 0);
 
     m_pUnk240->GetModelRef()->SetBlendModeAlpha();
-    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
     CreateAnimations();
     m_pUnk240->SetVisible(0);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
-    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk240->GetModelRef()->m_iFlags |= 0x10;
 }
 
 void APickupLife::CreateAnimations()
 {
     ANamedAnimationSet *pAnim = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk244 = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
-    pAnim->AddAnimation(m_pUnk244);
+    m_pAnimation->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
+    pAnim->AddAnimation(m_pAnimation);
 }
 
 void APickupLife::SetPosition(const TVector4 &a_rcPosition)
@@ -116,15 +116,15 @@ void APickupLife::SetPosition(const TVector4 &a_rcPosition)
 void APickupLife::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 == 0) {
-        TINT iFlag = m_ucUnkB8 & 0x10;
+        TINT iFlag = m_ucEntityBits & 0x10;
         if (iFlag == 0)
             return;
         if (GetRandomInt(0, 2) == 0)
-            m_fUnk248 -= a_fDeltaTime * 0.5f;
+            m_fGlow -= a_fDeltaTime * 0.5f;
         else
-            m_fUnk248 += a_fDeltaTime * 0.5f;
-        TMath::Clip(m_fUnk248, 1.0f, 1.5f);
-        (*(AModelInstance **)&m_aUnk180)->m_vScale.Set(m_fUnk248, m_fUnk248, m_fUnk248, 1.0f);
+            m_fGlow += a_fDeltaTime * 0.5f;
+        TMath::Clip(m_fGlow, 1.0f, 1.5f);
+        (*(AModelInstance **)&m_aModels)->m_vScale.Set(m_fGlow, m_fGlow, m_fGlow, 1.0f);
         APickupSphere::Tick(a_fDeltaTime);
     }
 }

@@ -102,7 +102,7 @@ void ALocationIcon::Tick(TFLOAT a_fDeltaTime)
             m_uiFlags |= 1;
         else
             m_uiFlags &= ~1u;
-        if (!(m_pOwner->m_ucUnkB8 & 0x10)) {
+        if (!(m_pOwner->m_ucEntityBits & 0x10)) {
             m_fUnk64 = 1.0f;
             ShowAlways(a_fDeltaTime);
         } else {

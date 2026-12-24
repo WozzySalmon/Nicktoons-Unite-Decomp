@@ -41,7 +41,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
 
     AWorldPropStatic::Tick(a_fDeltaTime);
 
-    if ((m_ucUnkB8 & 0x10) && IsVisible() != 0 && m_iUnk118 > 0) {
+    if ((m_ucEntityBits & 0x10) && IsVisible() != 0 && m_iUnk118 > 0) {
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oUnkD0.m_pUnk2C->GetBoneMatrix(m_iUnk118, oMatrix);
@@ -75,7 +75,7 @@ void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(fWaterScaleY, "WaterScaleY");
     a_pProperties->GetValue(m_fUnk114, "WaterOffset");
 
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
 }
 
 void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour,
@@ -101,15 +101,15 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
 
     SetVisible(1);
 
-    ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pUnk18->m_pCollision;
+    ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_oUnkD0.GetModel()->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)m_oUnkD0.GetModel()->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     } else {
-        m_pUnk20->m_vHalfSize = a_rColour;
+        m_pCollision->m_vHalfSize = a_rColour;
     }
-    m_pUnk20->m_iFlags = lbl_80197CFC;
+    m_pCollision->m_iFlags = lbl_80197CFC;
 
     m_iUnk118 = m_oUnkD0.m_pUnk2C->GetBone(TString8("ch_nozzle"));
 }

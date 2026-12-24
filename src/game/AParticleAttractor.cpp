@@ -78,7 +78,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     oMatrix.TransformVector(vTarget);
 
     TVector4 vPosition = a_pParticle->m_vUnk10;
-    if (m_pEmitterType->m_uiUnkDC & 0x10)
+    if (m_pEmitterType->m_uiFlags & 0x10)
         vPosition += GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
 
     TVector4 vDelta = vTarget - vPosition;
@@ -105,7 +105,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
     if (vStep.MagnitudeSq() >= fDistance * fDistance) {
         a_pParticle->SetUnk20(TVector4::VEC_ZERO);
-        if (m_pEmitterType->m_uiUnkDC & 0x10)
+        if (m_pEmitterType->m_uiFlags & 0x10)
             a_pParticle->SetPosition(vTarget - GetEmitter(a_pParticle)->m_pHolder->m_vUnk20);
         else
             a_pParticle->SetUnk10(vTarget);

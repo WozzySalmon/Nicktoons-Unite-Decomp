@@ -96,7 +96,7 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
+            oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pCollision,
             TNULL, 0, iMask, lbl_80198068);
         if (pRayHit) {
             if (!pRayHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {

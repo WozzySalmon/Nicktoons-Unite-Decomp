@@ -14,7 +14,7 @@ public:
     virtual void *CreateMarker();
     virtual TINT GetMode();
     virtual TINT GetMaxTargets() { return 1; }
-    virtual TFLOAT GetRange() { return GetOwner()->m_fUnk80 + 0.75f; }
+    virtual TFLOAT GetRange() { return GetOwner()->m_fEntityRadius + 0.75f; }
     virtual TINT RateTarget(ANTWorldEntity &a_rTarget);
 };
 

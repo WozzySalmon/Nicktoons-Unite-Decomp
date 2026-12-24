@@ -55,7 +55,7 @@ void APropTransporter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 TBOOL APropTransporter::MoveEntityTo(ANTWorldEntity *a_pEntity, TVector4 *a_pVector)
 {
     if (ACollisionManager2::ms_pSingleton->CollideAABB(*a_pVector, a_pEntity->GetHalfSize(),
-                                                  a_pEntity->m_pUnk20, TNULL, 0, -0x41, 0x27) != 0)
+                                                  a_pEntity->m_pCollision, TNULL, 0, -0x41, 0x27) != 0)
         return TFALSE;
     a_pEntity->SetPosition(*a_pVector);
     return TTRUE;

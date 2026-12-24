@@ -86,12 +86,12 @@ AHudHealthIcon::~AHudHealthIcon()
 void AHudHealthIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner) {
-        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iUnk180 / (TFLOAT)m_pOwner->m_iUnk17C);
-        TBOOL bLow = (TFLOAT)m_pOwner->m_iUnk180 < (TFLOAT)m_pOwner->m_iUnk17C * 0.5f;
+        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iHealth / (TFLOAT)m_pOwner->m_iMaxHealth);
+        TBOOL bLow = (TFLOAT)m_pOwner->m_iHealth < (TFLOAT)m_pOwner->m_iMaxHealth * 0.5f;
         if (m_iUnkD4 == 1) {
             if (bLow == 1) {
-                StartFades(((APlayerEntity *)m_pOwner)->m_iUnk310);
-                SetFadesRunning(((APlayerEntity *)m_pOwner)->m_iUnk310, 1);
+                StartFades(((APlayerEntity *)m_pOwner)->m_iHudElement);
+                SetFadesRunning(((APlayerEntity *)m_pOwner)->m_iHudElement, 1);
                 m_iUnkD4 = 0;
             }
         } else if (bLow == 0) {

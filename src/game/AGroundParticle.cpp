@@ -35,7 +35,7 @@ void AGroundParticle::Init(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 
 void AGroundParticle::SetParticle(AParticle *a_pParticle)
 {
     m_pParticle = a_pParticle;
-    a_pParticle->m_pUnk6C = &m_oMatrix;
+    a_pParticle->m_pMatrix = &m_oMatrix;
     m_oMatrix = TMatrix44::IDENTITY;
     m_fAngle = 0.0f;
 }

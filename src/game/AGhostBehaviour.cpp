@@ -54,7 +54,7 @@ AEnemy *AGhostBehaviour::GetGhostEnemy()
 {
     // The behaviour sits at +0x20 of its owner component; the AEnemy part
     // of the entity starts 0x10 before that component (docs/prodg_notes.md).
-    return (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    return (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
 }
 
 void AGhostBehaviour::OnScheduleStarted(TINT a_iUnk)
@@ -76,7 +76,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     if (a_iUnk == 0x33 && a_pUnk != TNULL) {
         if (m_pPossessTarget != TNULL) {
             if (static_cast<TObject *>((ANTWorldEntity *)m_pPossessTarget)->IsA(&AZombieBase::ms_oClass))
-                ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pUnk0C);
+                ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         }
         {
             TRef<AModelInstance> oModel = GetGhostEnemy()->m_pAnimD0->GetModelRef();
@@ -100,7 +100,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 0x34: {
         ANTCharEntity *pChar = GetOwner();
         AGhost *pGhost = GetGhost();
-        pChar->m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
+        pChar->m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed * pChar->m_fSpeedBoost + pChar->m_fMoveSpeed);
         pChar->m_iUnk164 = pGhost->GetMoveProbeFlags() & ~4;
         break;
     }
@@ -112,7 +112,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void AGhostBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pUnk0C)->GetState() == 0x83)
+    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pOwner)->GetState() == 0x83)
         return;
     if (GetGhost()->m_iUnk430 == 1) {
         GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
@@ -186,15 +186,15 @@ void AGhostBehaviour::SelectPossessSchedule()
 TBOOL AGhostBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
-    case 0x26: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1F, -1.0f); break;
-    case 0x28: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f); break;
-    case 0x29: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f); break;
-    case 0x4C: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x32, -1.0f); break;
-    case 0x4F: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x33, -1.0f); break;
-    case 0x48: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x34, -1.0f); break;
-    case 0x53: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x35, -1.0f); break;
-    case 0x46: ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f); break;
-    case 0x55: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x37, -1.0f); break;
+    case 0x26: ((ANTWorldEntity *)m_pOwner)->SetState(0x1F, -1.0f); break;
+    case 0x28: ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f); break;
+    case 0x29: ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f); break;
+    case 0x4C: ((ANTWorldEntity *)m_pOwner)->SetState(0x32, -1.0f); break;
+    case 0x4F: ((ANTWorldEntity *)m_pOwner)->SetState(0x33, -1.0f); break;
+    case 0x48: ((ANTWorldEntity *)m_pOwner)->SetState(0x34, -1.0f); break;
+    case 0x53: ((ANTWorldEntity *)m_pOwner)->SetState(0x35, -1.0f); break;
+    case 0x46: ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f); break;
+    case 0x55: ((ANTWorldEntity *)m_pOwner)->SetState(0x37, -1.0f); break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
@@ -222,7 +222,7 @@ TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk
 
 TBOOL AGhostBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3)
 {
-    AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10); // the enemy owner starts 0x10 before its behaviour component
+    AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10); // the enemy owner starts 0x10 before its behaviour component
     pEnemy->Die();
     return TTRUE;
 }
@@ -250,7 +250,7 @@ void AGhostBehaviour::ReleaseTarget()
 TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     AGhostTuning *pOffsets = AGhostData::ms_pSingleton->m_pAttackRanges;
     switch (a_iUnk) {
     case 0xD:
@@ -287,7 +287,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
 
 TINT AGhostBehaviour::GetNumPointsAroundTarget()
 {
-    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0xD:
         return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[4];
     case 0xC:
@@ -315,7 +315,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         void *pHit = pCollision->CollideSweptAABB(GetGhostEnemy()->m_vTranslation + vStep, *GetGhostEnemy()->GetHalfSize(),
                                              vDirection, &fDistance, &vHit, 0.0f, &iOut,
-                                             ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, TNULL, 0, -0x93, 0x27);
+                                             ((ANTWorldEntity *)m_pOwner)->m_pCollision, TNULL, 0, -0x93, 0x27);
         if (pHit == TNULL)
             return GetGhostEnemy()->m_vTranslation + vStep;
         vStep.Multiply(-1.0f);
@@ -356,19 +356,19 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
 
 TINT AGhostBehaviour::FindPossessTarget()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
     AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&pOwner->m_vTranslation, 5.0f, &uiCount,
                                                                           &oCallback, 0, 0x1F4, 0);
     TINT iBest = -1;
-    TVector4 vPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    TVector4 vPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
     TVector4 vDir;
     TVector4 vTarget;
     TVector4 vOrigin = vPosition;
     TFLOAT fBest = -1.0f;
-    vOrigin.y -= ((ANTWorldEntity *)m_pUnk0C)->GetHalfSize()->y;
-    void *pFilter = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
+    vOrigin.y -= ((ANTWorldEntity *)m_pOwner)->GetHalfSize()->y;
+    void *pFilter = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (CanPossess(pResults[i].m_pEntity) == TTRUE) {
             TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
@@ -402,7 +402,7 @@ TINT AGhostBehaviour::FindPossessTarget()
 void AGhostBehaviour::CancelPossession()
 {
     if (m_iPursuitState == 0) {
-        ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pUnk0C);
+        ((AZombieBase *)m_pPossessTarget)->Unreserve((ANTCharEntity *)m_pOwner);
         static_cast<AGhost *>(GetGhostEnemy())->m_pPossessed = m_pPossessTarget;
         ((ANTWorldEntity *)m_pPossessTarget)->m_oComponents.m_pMotor->SetMovementLocked(0);
     }
@@ -416,7 +416,7 @@ TBOOL AGhostBehaviour::SetPossessTarget(void *a_pEntity)
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
     if (pEntity->IsA(&AZombieBase::ms_oClass)) {
         m_iPursuitState = 0;
-        ((AZombieBase *)pEntity)->SetGhost((ANTCharEntity *)m_pUnk0C);
+        ((AZombieBase *)pEntity)->SetGhost((ANTCharEntity *)m_pOwner);
         return TTRUE;
     }
     return TFALSE;
@@ -438,7 +438,7 @@ TBOOL AGhostBehaviour::CanPossess(void *a_pEntity)
             TBOOL bBusy = TFALSE;
             if (pZombie->m_oSpawn.m_iType != -1 || pZombie->m_pGhost != TNULL)
                 bBusy = TTRUE;
-            if (!bBusy && pZombie->Reserve((ANTCharEntity *)m_pUnk0C))
+            if (!bBusy && pZombie->Reserve((ANTCharEntity *)m_pOwner))
                 bResult = TTRUE;
         }
         return bResult;

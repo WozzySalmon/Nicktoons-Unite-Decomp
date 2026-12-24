@@ -13,5 +13,5 @@ TDEFINE_CLASS(APickupNickTokenGold, APickupSolid, 0x10000, 16);
 APickupNickTokenGold::APickupNickTokenGold()
     : APickupSolid(0x7E, TString8("nicktokengold", TNULL), 0.0f)
 {
-    m_uiUnk15C = 2;
+    m_uiCue = 2;
 }

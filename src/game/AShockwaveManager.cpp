@@ -56,7 +56,7 @@ void AShockwaveManager::Update(TFLOAT a_fDeltaTime)
     if (!bActive) {
         for (TINT i = 0; i < NUM_KINDS; i++) {
             if (m_apEmitters[i]) {
-                m_apEmitters[i]->m_pUnkC->m_pUnk0->Kill();
+                m_apEmitters[i]->m_pUnkC->m_pSystem->Kill();
                 m_apEmitters[i] = TNULL;
             }
         }

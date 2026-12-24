@@ -64,7 +64,7 @@
 AHudLivesCounter::AHudLivesCounter()
 {
     m_iUnk108 = -1;
-    m_iUnkB4 = 0;
+    m_iFont = 0;
     m_pUnkB8 = TNULL;
     m_pUnkBC = TNULL;
     m_pUnkC0 = TNULL;
@@ -72,14 +72,14 @@ AHudLivesCounter::AHudLivesCounter()
     m_uiUnk10C = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_iUnk110 = 0;
     m_fUnk114 = 0.0f;
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     m_iUnk108 = ALivesManager::ms_pSingleton->GetLives();
-    Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
+    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iUnk108));
 
     m_pUnkB8 = new AGUIFadingText();
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C4;
-    m_iUnkB4 = (TINT)pFont;
-    m_pUnkB8->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszUnkC4, 1.0f));
+    m_iFont = (TINT)pFont;
+    m_pUnkB8->SetUpText((TINT)pFont, TS16_LITERAL("\000\000\000"), pFont->GetWidth(m_awszNumber, 1.0f));
     m_pUnkB8->SetAttachment(4, 4);
     m_pUnkB8->SetFlag(1, TTRUE);
     m_pUnkB8->m_oTransform.Scale(pBlock->m_fUnk18C, pBlock->m_fUnk18C);
@@ -102,8 +102,8 @@ AHudLivesCounter::AHudLivesCounter()
     m_pUnkBC->SetAttachment(4, 4);
     m_pUnkBC->SetPicture(pEntry);
     m_pUnkBC->SetFlag(1, TTRUE);
-    m_pUnkBC->m_fUnk84 = AHudData::ms_pSingleton->m_pUnk00->m_fUnk174;
-    m_pUnkBC->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pUnk00->m_fUnk16C;
+    m_pUnkBC->m_fUnk84 = AHudData::ms_pSingleton->m_pBars->m_fUnk174;
+    m_pUnkBC->m_fAlphaSpeed = AHudData::ms_pSingleton->m_pBars->m_fUnk16C;
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
     Unk7F2AC9D8(fW, fH);
@@ -146,7 +146,7 @@ void AHudLivesCounter::Tick(TFLOAT a_fDeltaTime)
     if (ALivesManager::IsSingletonCreated()) {
         if (m_iUnk110 == 1) {
             m_fUnk114 += a_fDeltaTime;
-            if (m_fUnk114 > AHudData::ms_pSingleton->m_pUnk00->m_fUnk190)
+            if (m_fUnk114 > AHudData::ms_pSingleton->m_pBars->m_fLivesFlashTime)
                 m_iUnk110 = 0;
         }
         AGUIFader::Tick(a_fDeltaTime);
@@ -196,9 +196,9 @@ void AHudLivesCounter::UpdateLives()
     m_iUnk108 = iLives;
     if (iLives < 0)
         m_iUnk108 = 0;
-    Unk7F0124B0(m_awszUnkC4, 0x20, 0x5D, PPropertyValue(m_iUnk108));
-    m_pUnkB8->GetText()->SetText(m_awszUnkC4);
-    m_pUnkB8->GetText()->SetLayoutWidth(((AMenuFont *)m_iUnkB4)->GetWidth(m_awszUnkC4, 1.0f));
+    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iUnk108));
+    m_pUnkB8->GetText()->SetText(m_awszNumber);
+    m_pUnkB8->GetText()->SetLayoutWidth(((AMenuFont *)m_iFont)->GetWidth(m_awszNumber, 1.0f));
 }
 
 void AHudLivesCounter::Render()

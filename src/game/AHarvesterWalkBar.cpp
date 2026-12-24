@@ -9,7 +9,7 @@ AHarvesterWalkBar::AHarvesterWalkBar(void *a_pUnk)
     : AWalkBarHudElement(a_pUnk)
 {
     AHudRecord oRecord;
-    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk1C;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pHarvester;
     oRecord.m_p1C = pUnk->m_pUnk20;
     oRecord.m_p20 = pUnk->m_pUnk24;
     oRecord.m_p0C = pUnk->m_pUnk08;

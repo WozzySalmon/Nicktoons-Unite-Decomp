@@ -16,7 +16,7 @@ class T2GUIElement;
 class AMainMenuScreen {
 public:
     // What a menu entry's callback gets in some screens: the entry's
-    // number sets the screen's step (m_iUnk08).
+    // number sets the screen's step (m_iStep).
     struct Entry {
         AMainMenuScreen *m_pScreen;
         TINT m_iIndex;
@@ -34,9 +34,9 @@ public:
 
     AFrontEndMainMenuState *m_pState; // 0x0
     AGUIMenu *m_pMenu;            // 0x4
-    TINT m_iUnk08;                    // 0x8: -1 at first (slot 10 sets it)
+    TINT m_iStep;                    // 0x8: -1 at first (slot 10 sets it)
     T2GUIElement *m_pElement;       // 0xC: the menu's GUI element
-    TINT m_iUnk10;                    // 0x10: 2 at first (the menu's text set)
+    TINT m_iHintText;                    // 0x10: 2 at first (the menu's text set)
 
     virtual ~AMainMenuScreen();
     // Colours the menu and loads its text.
@@ -56,7 +56,7 @@ public:
 };
 
 // The first screen of the main menu (0x20 bytes, game/AMainMenuStartScreen.cpp):
-// three entries (text 0x119, 0xFA and 0x10F); each sets m_iUnk08 to the
+// three entries (text 0x119, 0xFA and 0x10F); each sets m_iStep to the
 // step Unk06 takes next.
 class AMainMenuStartScreen : public AMainMenuScreen {
 public:

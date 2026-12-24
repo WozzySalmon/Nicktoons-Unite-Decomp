@@ -100,7 +100,7 @@ APhaseSoldier::APhaseSoldier()
     SetHalfSize(TVector4(0.2f, 0.6f, 0.2f, 1.0f));
 
     pChar->m_fUnk158 = g_pUnk80195B64->m_pUnk0->m_fUnk8;
-    pChar->m_fUnk15C = g_pUnk80195B64->m_pUnk0->m_fUnkC;
+    pChar->m_fMoveSpeed = g_pUnk80195B64->m_pUnk0->m_fUnkC;
 
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
     m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
@@ -109,7 +109,7 @@ APhaseSoldier::APhaseSoldier()
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 0.85f);
-    m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth = g_pUnk80195B64->m_pUnk0->m_iUnk0;
     SetIdleMode(0);
     oModelRef->SetCallback(UpdateAttachmentsCallback, this);
 }
@@ -122,7 +122,7 @@ APhaseSoldierBehaviour *APhaseSoldier::CreateBehaviour()
 {
     APhaseSoldierBehaviour *pBehaviour = (APhaseSoldierBehaviour *)APhaseSoldierBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -132,7 +132,7 @@ void APhaseSoldier::CreateSchedule()
 {
     APhaseSoldierSchedule *pSchedule = (APhaseSoldierSchedule *)APhaseSoldierSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&this->m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -161,7 +161,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
         pEnemy->MeleeAttack(GetFacing(), g_pUnk80195B64->m_pUnk8->m_fUnk0, Unk7F311134(g_pUnk80195B64->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
-    TBOOL bActive = pSummon->m_iUnk150 != 0;
+    TBOOL bActive = pSummon->m_iPhase != 0;
     if (bActive)
         pSummon->APhaseSoldierSummon::Tick(a_fDeltaTime);
 }
@@ -212,7 +212,7 @@ void APhaseSoldier::StartSummon()
     TVector4 vDir = GetFacing();
     vDir.NormaliseXZ();
     vDir.y = 0.0f;
-    vDir.Multiply(pChar->m_fUnk80);
+    vDir.Multiply(pChar->m_fEntityRadius);
     TQuaternion oQuat;
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
@@ -225,7 +225,7 @@ void APhaseSoldier::StartSummon()
 void APhaseSoldier::CancelSummon()
 {
     APhaseSoldierSummon *pSummon = &m_oSummon;
-    TBOOL bActive = pSummon->m_iUnk150 != 0;
+    TBOOL bActive = pSummon->m_iPhase != 0;
     if (bActive)
         pSummon->APhaseSoldierSummon::StopSummon();
 }
@@ -270,7 +270,7 @@ void APhaseSoldier::SetState(TINT a_iState, TFLOAT a_fTime)
             break;
         case 0x45: {
             APhaseSoldierSummon *pSummon = &m_oSummon;
-            if ((TUINT)(pSummon->m_iUnk150 - 1) <= 1U)
+            if ((TUINT)(pSummon->m_iPhase - 1) <= 1U)
                 pSummon->APhaseSoldierSummon::StopSummon();
             break;
         }
@@ -332,8 +332,8 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 3;
         ShowPhased(1);
-        pChar->m_pUnk20->m_iFlags = 0x10;
-        pChar->m_iUnk24 = 0x50;
+        pChar->m_pCollision->m_iFlags = 0x10;
+        pChar->m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
         break;
     }
@@ -341,8 +341,8 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 1;
         ShowPhased(0);
-        pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-        pChar->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
+        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
         SetPhasedOut(0);
         break;
     }
@@ -413,7 +413,7 @@ inline TBOOL APhaseSoldier::CanBeLaunched() { return TTRUE; }
 
 inline void APhaseSoldier::StartHitCooldown()
 {
-    m_fUnk178 = g_pUnk80195B64->m_pUnk0->m_fUnk10;
+    m_fHitCooldown = g_pUnk80195B64->m_pUnk0->m_fUnk10;
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

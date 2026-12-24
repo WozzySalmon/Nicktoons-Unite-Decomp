@@ -120,10 +120,10 @@ void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     ANTWorldEntity *p = this;
     TINT iZero = 0;
     AEnemy::UpdateVisibility(a_pUnk, a_iCount);
-    TINT iUnk = p->m_iUnkCC;
+    TINT iUnk = p->m_iLOD;
     if (iZero != iUnk)
         p->OnLODChanging((void *)iUnk, 0);
-    p->m_iUnkCC = iZero;
+    p->m_iLOD = iZero;
 }
 
 void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)

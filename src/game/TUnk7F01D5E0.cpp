@@ -20,8 +20,8 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight)
     : AHudElement(2), m_pElement(TNULL)
 {
-    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     AHudLivesCounter *pElement = new AHudLivesCounter();
     m_pElement = pElement;
     pElement->m_iUnk2C = 0;
@@ -29,7 +29,7 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeig
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
     m_pElement->SetDimensions(a_fWidth, a_fHeight);
-    m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, AHudData::ms_pSingleton->m_pUnk00->m_fUnk188);
+    m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, AHudData::ms_pSingleton->m_pBars->m_fUnk188);
     m_pElement->SetTextColour(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
                                        (TINT)(pUnk->m_fUnk1A0 * 255.0f), 0xFF));
     m_pElement->m_oTransform.SetTranslation(a_vPosition.x, a_vPosition.y);

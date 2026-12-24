@@ -60,113 +60,113 @@
 // ---- AHudPlayerIcon: a player's HUD icon ----
 
 AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
-    : m_pFont(TNULL), m_pUnkB8(TNULL), m_pUnkBC(TNULL), m_pUnkC0(TNULL), m_pUnkC4(TNULL), m_pUnkC8(TNULL),
-      m_iUnkCC(0), m_pPlayer(a_pPlayer), m_iUnkD4(4)
+    : m_pFont(TNULL), m_pNumber(TNULL), m_pPortrait(TNULL), m_pPortrait2(TNULL), m_pArrow(TNULL), m_pHolder(TNULL),
+      m_iNumber(0), m_pPlayer(a_pPlayer), m_iLastController(4)
 {
-    TUnk8019565C38 *pBlock = AHudData::ms_pSingleton->m_pUnk38;
+    TUnk8019565C38 *pBlock = AHudData::ms_pSingleton->m_pPlayerIcons;
     m_pFont = AMenuFont::ms_pUnk801956C4;
     UpdateCount(a_pPlayer);
-    Unk7F0124B0(m_awszUnkD8, 0x20, 0x5D, PPropertyValue(m_iUnkCC));
+    Unk7F0124B0(m_awszNumber, 0x20, 0x5D, PPropertyValue(m_iNumber));
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fNameR, pBlock->m_fNameG, pBlock->m_fNameB, 1.0f);
 
-    m_pUnkB8 = new AGUIFadingText();
-    m_pUnkB8->SetUpText((TINT)m_pFont, m_awszUnkD8, m_pFont->GetWidth(m_awszUnkD8, 1.0f));
-    m_pUnkB8->m_iUnk30 = m_pUnkB8->m_iUnk2C = 8;
-    m_pUnkB8->m_uiFlags |= 1;
-    m_pUnkB8->m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
-    m_pUnkB8->m_oText.m_iUnk3C = uiColour;
-    m_pUnkB8->m_oText.SetFixedSize(1, pBlock->m_fNameWidth, m_pFont->GetLineHeight());
-    m_pUnkB8->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
-    m_pUnkB8->m_oText.SetUnk58(0);
+    m_pNumber = new AGUIFadingText();
+    m_pNumber->SetUpText((TINT)m_pFont, m_awszNumber, m_pFont->GetWidth(m_awszNumber, 1.0f));
+    m_pNumber->m_iUnk30 = m_pNumber->m_iUnk2C = 8;
+    m_pNumber->m_uiFlags |= 1;
+    m_pNumber->m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
+    m_pNumber->m_oText.m_iUnk3C = uiColour;
+    m_pNumber->m_oText.SetFixedSize(1, pBlock->m_fNameWidth, m_pFont->GetLineHeight());
+    m_pNumber->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
+    m_pNumber->m_oText.SetUnk58(0);
 
-    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(a_pPlayer->m_pUnk318);
-    m_pUnkBC = new AGUIFadingPicture();
-    m_pUnkBC->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkBC->SetAttachment(4, 7);
-    m_pUnkBC->SetPicture(pEntry);
-    m_pUnkBC->m_uiFlags |= 1;
-    m_pUnkBC->SetTransform(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
-    m_pUnkBC->m_oTransform.Scale(a_fScale, a_fScale);
+    T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(a_pPlayer->m_iPlayerIndex);
+    m_pPortrait = new AGUIFadingPicture();
+    m_pPortrait->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPortrait->SetAttachment(4, 7);
+    m_pPortrait->SetPicture(pEntry);
+    m_pPortrait->m_uiFlags |= 1;
+    m_pPortrait->SetTransform(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
+    m_pPortrait->m_oTransform.Scale(a_fScale, a_fScale);
 
-    m_pUnkC0 = new AGUIFadingPicture();
-    m_pUnkC0->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pUnkC0->SetAttachment(4, 7);
-    m_pUnkC0->SetPicture(pEntry);
-    m_pUnkC0->m_uiFlags |= 1;
-    m_pUnkC0->SetTransform(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
-    m_pUnkC0->m_oTransform.Scale(a_fScale, a_fScale);
-    m_pUnkC0->m_oPicture.m_iUnk3C = 0xFF;
+    m_pPortrait2 = new AGUIFadingPicture();
+    m_pPortrait2->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPortrait2->SetAttachment(4, 7);
+    m_pPortrait2->SetPicture(pEntry);
+    m_pPortrait2->m_uiFlags |= 1;
+    m_pPortrait2->SetTransform(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
+    m_pPortrait2->m_oTransform.Scale(a_fScale, a_fScale);
+    m_pPortrait2->m_oPicture.m_iUnk3C = 0xFF;
 
     T2GUITextureSection *pArrow = Unk7F2AECAC("SelectArrow");
-    m_pUnkC4 = new AGUIFadingPicture();
-    m_pUnkC4->SetSize((TFLOAT)(pArrow->m_iUnk10 - pArrow->m_iUnk08), (TFLOAT)(pArrow->m_iUnk14 - pArrow->m_iUnk0C));
-    m_pUnkC4->m_iUnk30 = m_pUnkC4->m_iUnk2C = 7;
-    m_pUnkC4->SetPicture(pArrow);
-    m_pUnkC4->m_uiFlags |= 1;
-    m_pUnkC4->m_oTransform.Scale(pBlock->m_fArrowScale, pBlock->m_fArrowScale);
+    m_pArrow = new AGUIFadingPicture();
+    m_pArrow->SetSize((TFLOAT)(pArrow->m_iUnk10 - pArrow->m_iUnk08), (TFLOAT)(pArrow->m_iUnk14 - pArrow->m_iUnk0C));
+    m_pArrow->m_iUnk30 = m_pArrow->m_iUnk2C = 7;
+    m_pArrow->SetPicture(pArrow);
+    m_pArrow->m_uiFlags |= 1;
+    m_pArrow->m_oTransform.Scale(pBlock->m_fArrowScale, pBlock->m_fArrowScale);
     TFLOAT fWidth, fHeight;
-    m_pUnkC4->GetDimensions(fWidth, fHeight);
+    m_pArrow->GetDimensions(fWidth, fHeight);
 
-    m_pUnkC8 = new T2GUIRectangle();
-    m_pUnkC8->Create(fWidth, fHeight);
-    m_pUnkC8->m_iUnk30 = m_pUnkC8->m_iUnk2C = 6;
-    m_pUnkC8->m_uiFlags |= 1;
-    m_pUnkC8->m_iUnk3C = 0;
+    m_pHolder = new T2GUIRectangle();
+    m_pHolder->Create(fWidth, fHeight);
+    m_pHolder->m_iUnk30 = m_pHolder->m_iUnk2C = 6;
+    m_pHolder->m_uiFlags |= 1;
+    m_pHolder->m_iUnk3C = 0;
     SetDimensions(pBlock->m_fWidth, pBlock->m_fHeight);
-    m_pUnkC8->AddChildTail(m_pUnkC4);
-    m_pUnkC8->AddChildTail(m_pUnkC0);
-    m_pUnkC8->AddChildTail(m_pUnkBC);
-    AddChildTail(m_pUnkC8);
-    AddChildTail(m_pUnkB8);
+    m_pHolder->AddChildTail(m_pArrow);
+    m_pHolder->AddChildTail(m_pPortrait2);
+    m_pHolder->AddChildTail(m_pPortrait);
+    AddChildTail(m_pHolder);
+    AddChildTail(m_pNumber);
 }
 
 AHudPlayerIcon::~AHudPlayerIcon()
 {
-    if (m_pUnkC0) {
-        m_pUnkC0->RemoveFromParent();
-        if (m_pUnkC0)
-            delete m_pUnkC0;
-        m_pUnkC0 = TNULL;
+    if (m_pPortrait2) {
+        m_pPortrait2->RemoveFromParent();
+        if (m_pPortrait2)
+            delete m_pPortrait2;
+        m_pPortrait2 = TNULL;
     }
-    if (m_pUnkBC) {
-        m_pUnkBC->RemoveFromParent();
-        if (m_pUnkBC)
-            delete m_pUnkBC;
-        m_pUnkBC = TNULL;
+    if (m_pPortrait) {
+        m_pPortrait->RemoveFromParent();
+        if (m_pPortrait)
+            delete m_pPortrait;
+        m_pPortrait = TNULL;
     }
-    if (m_pUnkC4) {
-        m_pUnkC4->RemoveFromParent();
-        if (m_pUnkC4)
-            delete m_pUnkC4;
-        m_pUnkC4 = TNULL;
+    if (m_pArrow) {
+        m_pArrow->RemoveFromParent();
+        if (m_pArrow)
+            delete m_pArrow;
+        m_pArrow = TNULL;
     }
-    if (m_pUnkC8) {
-        m_pUnkC8->RemoveFromParent();
-        if (m_pUnkC8)
-            delete m_pUnkC8;
-        m_pUnkC8 = TNULL;
+    if (m_pHolder) {
+        m_pHolder->RemoveFromParent();
+        if (m_pHolder)
+            delete m_pHolder;
+        m_pHolder = TNULL;
     }
-    if (m_pUnkB8) {
-        m_pUnkB8->RemoveFromParent();
-        if (m_pUnkB8)
-            delete m_pUnkB8;
-        m_pUnkB8 = TNULL;
+    if (m_pNumber) {
+        m_pNumber->RemoveFromParent();
+        if (m_pNumber)
+            delete m_pNumber;
+        m_pNumber = TNULL;
     }
 }
 
 void AHudPlayerIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pPlayer) {
-        TINT iController = m_pPlayer->m_iUnk314;
+        TINT iController = m_pPlayer->m_iCharacterId;
         if (iController != 4) {
-            if (m_iUnkD4 != iController) {
+            if (m_iLastController != iController) {
                 SetPictureColour(APlayerManager::ms_pSingleton->GetColour(iController));
-                m_pUnkC4->m_uiFlags |= 1;
+                m_pArrow->m_uiFlags |= 1;
             }
-        } else if (m_pUnkC4->IsVisible() == TTRUE) {
-            m_pUnkC4->m_uiFlags &= ~1;
+        } else if (m_pArrow->IsVisible() == TTRUE) {
+            m_pArrow->m_uiFlags &= ~1;
         }
-        m_iUnkD4 = iController;
+        m_iLastController = iController;
     }
     AGUIFader::Tick(a_fDeltaTime);
 }
@@ -174,15 +174,15 @@ void AHudPlayerIcon::Tick(TFLOAT a_fDeltaTime)
 void AHudPlayerIcon::UpdateCount(APlayerEntity *a_pPlayer)
 {
     if (ATokenManager::IsSingletonCreated() == TTRUE) {
-        if (a_pPlayer->m_iUnk314 != 4)
-            m_iUnkCC = ATokenManager::ms_pSingleton->GetTokens(a_pPlayer->m_iUnk314);
+        if (a_pPlayer->m_iCharacterId != 4)
+            m_iNumber = ATokenManager::ms_pSingleton->GetTokens(a_pPlayer->m_iCharacterId);
         else
-            m_iUnkCC = 0;
+            m_iNumber = 0;
     }
 }
 
 void AHudPlayerIcon::SetPictureColour(TUINT32 a_uiColour)
 {
-    if (m_pUnkC4)
-        m_pUnkC4->m_oPicture.m_iUnk3C = a_uiColour;
+    if (m_pArrow)
+        m_pArrow->m_oPicture.m_iUnk3C = a_uiColour;
 }

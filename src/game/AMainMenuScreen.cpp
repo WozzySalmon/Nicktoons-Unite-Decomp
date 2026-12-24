@@ -15,10 +15,10 @@
 AMainMenuScreen::AMainMenuScreen(AFrontEndMainMenuState *a_pState, TINT a_iNumItems)
 {
     m_pState = a_pState;
-    m_iUnk08 = -1;
+    m_iStep = -1;
     m_pMenu = TNULL;
     m_pElement = TNULL;
-    m_iUnk10 = 2;
+    m_iHintText = 2;
 
     if (a_iNumItems != 0) {
         TFLOAT fWidth, fHeight;
@@ -78,25 +78,25 @@ TBOOL AMainMenuScreen::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 void AMainMenuScreen::Open()
 {
     if (m_pMenu->m_pTitle != TNULL) {
-        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-        m_pMenu->m_pTitle->SetColourB((TINT)(pColours->m_afUnk2C[0] * 255.0f) << 24 |
-                                     (TINT)(pColours->m_afUnk2C[1] * 255.0f) << 16 |
-                                     (TINT)(pColours->m_afUnk2C[2] * 255.0f) << 8 | 0xFF);
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
+        m_pMenu->m_pTitle->SetColourB((TINT)(pColours->m_afTitleColour[0] * 255.0f) << 24 |
+                                     (TINT)(pColours->m_afTitleColour[1] * 255.0f) << 16 |
+                                     (TINT)(pColours->m_afTitleColour[2] * 255.0f) << 8 | 0xFF);
     }
 
     T2GUIElement *pBar = m_pMenu->m_pUnk2C;
     if (pBar != TNULL) {
-        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pUnk2C;
-        pBar->m_iUnk3C = (TINT)(pColours->m_afUnk38[0] * 255.0f) << 24 |
-                         (TINT)(pColours->m_afUnk38[1] * 255.0f) << 16 |
-                         (TINT)(pColours->m_afUnk38[2] * 255.0f) << 8 | 0xFF;
+        AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
+        pBar->m_iUnk3C = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
+                         (TINT)(pColours->m_afBarColour[1] * 255.0f) << 16 |
+                         (TINT)(pColours->m_afBarColour[2] * 255.0f) << 8 | 0xFF;
     }
 
     if (HasScrollText()) {
         AInputMapManagerView::ms_pSingleton->Unk7F02D464(m_pState->m_pInputMap);
         AButtonHintTexts oData;
         AButtonHintTexts *pData = &oData;
-        GetMenuText(m_iUnk10, pData);
+        GetMenuText(m_iHintText, pData);
         AButtonHintTexts oCopy = *pData;
         m_pMenu->SetScrollText(&oCopy);
         AInputMapManagerView::ms_pSingleton->Unk7F02D4A8();
@@ -127,7 +127,7 @@ TBOOL AMainMenuScreen::HasIdleTimeout()
 
 void AMainMenuScreen::SetStep(TINT a_iUnk)
 {
-    m_iUnk08 = a_iUnk;
+    m_iStep = a_iUnk;
 }
 
 TBOOL AMainMenuScreen::HasScrollText()

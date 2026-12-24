@@ -92,10 +92,10 @@ public:
     // ANTCharEntity's declaration).
     void EndShrinkGun();
 
-    TINT m_iUnk540;                    // 0x540: bone "ch_r_locator"
-    TINT m_iUnk544;                    // 0x544: bone "c_head"
+    TINT m_iHandBone;                    // 0x540: bone "ch_r_locator"
+    TINT m_iHeadBone;                    // 0x544: bone "c_head"
     // Jimmy's weapons (the destructor deletes them).
-    AWeaponAirBlaster *m_pUnk548;      // 0x548
+    AWeaponAirBlaster *m_pAirBlaster;      // 0x548
     AWeaponFlareGun *m_pUnk54C;        // 0x54C
     AWeaponShrinkGun *m_pUnk550;       // 0x550
     AWeaponQuarterBackGear *m_pUnk554; // 0x554

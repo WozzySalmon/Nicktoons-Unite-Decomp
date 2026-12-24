@@ -21,7 +21,7 @@ struct ADeviceCommand {
     TINT m_iUnk00;   // 0x0
     TINT m_iUnk04;   // 0x4
     TINT m_iCommand; // 0x8
-    TInputDevice *m_pUnk0C; // 0xC: the device the command came from
+    TInputDevice *m_pDevice; // 0xC: the device the command came from
 
     // The same device and index (the command queue compares copies).
     TBOOL operator==(ADeviceCommand a_oOther) const
@@ -37,7 +37,7 @@ struct ADeviceCommand {
         m_iUnk00 = a_rOther.m_iUnk00;
         m_iUnk04 = a_rOther.m_iUnk04;
         m_iCommand = a_rOther.m_iCommand;
-        m_pUnk0C = a_rOther.m_pUnk0C;
+        m_pDevice = a_rOther.m_pDevice;
         return *this;
     }
 };
@@ -49,7 +49,7 @@ inline void ClearCommand(ADeviceCommand *a_pCommand)
     a_pCommand->m_iUnk00 = -1;
     a_pCommand->m_iUnk04 = -1;
     a_pCommand->m_iCommand = 7;
-    a_pCommand->m_pUnk0C = TNULL;
+    a_pCommand->m_pDevice = TNULL;
 }
 
 // The input map singleton at lbl_801956A0 (its unit is game/Unk7F026E40.cpp),

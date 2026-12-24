@@ -43,14 +43,14 @@ TDEFINE_CLASS(AJellyFish, APropPlatform, 0x10000, 16);
 AJellyFish::AJellyFish()
     : APropPlatform(s_strAJellyFishName.m_oString, 1)
 {
-    m_iUnk268 = -1;
+    m_iWaypoint = -1;
     SetVisible(1);
     CreateBehaviour();
     CreateSchedule();
     CreateMotor();
     ResetComponents();
     APropPlatform::SetHalfSize(TVector4(0.64f, 1.0f, 0.64f, 1.0f));
-    m_fUnk80 = 1.0f;
+    m_fEntityRadius = 1.0f;
     m_fUnk190 = 0.9f;
     SetStage(0);
 
@@ -58,9 +58,9 @@ AJellyFish::AJellyFish()
     m_pTramp->m_fUnk190 = 3.5f;
     m_pTramp->SetVisible(0);
     m_pTramp->SetInHash(0);
-    m_pTramp->m_pUnk20->m_iFlags = lbl_80197CF8;
-    m_pTramp->m_iUnk24 = lbl_80197CF8;
-    m_pUnk260 = TNULL;
+    m_pTramp->m_pCollision->m_iFlags = lbl_80197CF8;
+    m_pTramp->m_iCollisionFlags = lbl_80197CF8;
+    m_pDoodleLure = TNULL;
     AShadowManagerView::ms_pSingleton->AddShadow(this, 1.85f);
 }
 
@@ -85,7 +85,7 @@ TObject *AJellyFish::CreateBehaviour()
 {
     AJellyFishBehaviour *pBehaviour = (AJellyFishBehaviour *)AJellyFishBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -95,7 +95,7 @@ void AJellyFish::CreateSchedule()
 {
     AJellyFishSchedule *pSchedule = (AJellyFishSchedule *)AJellyFishSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -104,7 +104,7 @@ void AJellyFish::CreateMotor()
 {
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->SetOwner(this);
-    pMotor->m_pUnk0C = this;
+    pMotor->m_pOwner = this;
     pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pMotor);
 }
@@ -113,14 +113,14 @@ void AJellyFish::CreateNavigator()
 {
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
     pNavigator->SetOwner(this);
-    pNavigator->m_pUnk0C = this;
+    pNavigator->m_pOwner = this;
     pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pNavigator);
 }
 
 void AJellyFish::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkCC != 0)
+    if (m_iLOD != 0)
         return;
 
     AWorldPropAnimated::Tick(a_fDeltaTime);
@@ -130,10 +130,10 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
         return;
     }
 
-    if (m_pUnk260 != TNULL) {
-        TVector4 vGoal = m_pUnk260->GetDoodlePosition();
+    if (m_pDoodleLure != TNULL) {
+        TVector4 vGoal = m_pDoodleLure->GetDoodlePosition();
         if (TVector4::VEC_ZERO.IsEqual(vGoal) != 0) {
-            m_pUnk260 = TNULL;
+            m_pDoodleLure = TNULL;
             EndMove(1);
         }
     }
@@ -148,7 +148,7 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
         }
         break;
     case 0x2D:
-        if (m_iUnk264 == 0 || m_iUnk264 == 5)
+        if (m_iFishState == 0 || m_iFishState == 5)
             CheckContact();
         break;
     }
@@ -156,7 +156,7 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
 
 void AJellyFish::CheckContact()
 {
-    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideAABB(m_vTranslation, GetHalfSize(), m_pUnk20, TNULL, 0, -0x93, 0x27);
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideAABB(m_vTranslation, GetHalfSize(), m_pCollision, TNULL, 0, -0x93, 0x27);
     if (pResult == TNULL)
         return;
 
@@ -172,7 +172,7 @@ void AJellyFish::CheckContact()
 
 void AJellyFish::SetStage(TINT a_iUnk)
 {
-    m_iUnk264 = a_iUnk;
+    m_iFishState = a_iUnk;
     if (a_iUnk == 2) {
         m_pTramp->SetMatrix(GetTransform());
         m_pTramp->SetPosition(m_vTranslation);
@@ -185,7 +185,7 @@ void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
     if (a_rObject.GetClass()->IsA(pCharClass) == 0)
         return;
 
-    TINT iState = m_iUnk264;
+    TINT iState = m_iFishState;
     switch (iState) {
     case 0:
     case 5: {
@@ -215,7 +215,7 @@ void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
 
 void AJellyFish::OnSteppedOn(ANTWorldEntity *a_pEntity)
 {
-    if (m_iUnk264 != 0 && m_iUnk264 != 5)
+    if (m_iFishState != 0 && m_iFishState != 5)
         return;
     if (GetState() == 0x2D)
         return;
@@ -269,7 +269,7 @@ void AJellyFish::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 2:
-        switch (m_iUnk264) {
+        switch (m_iFishState) {
         case 2: PlayLoopingAnimation(s_strAJellyFishStunnedLp.m_oString); break;
         case 3: PlayLoopingAnimation(s_strAJellyFishAwake1.m_oString); break;
         case 4: PlayLoopingAnimation(s_strAJellyFishAwake2.m_oString); break;
@@ -297,7 +297,7 @@ void AJellyFish::UpdateIdleAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() != 2)
         return;
-    switch (m_iUnk264) {
+    switch (m_iFishState) {
     case 2: PlayLoopingAnimation(s_strAJellyFishStunnedLp.m_oString); break;
     case 0: PlayLoopingAnimation(s_strAJellyFishIdle.m_oString); break;
     case 3: PlayLoopingAnimation(s_strAJellyFishAwake1.m_oString); break;
@@ -307,13 +307,13 @@ void AJellyFish::UpdateIdleAnimation(TFLOAT a_fDeltaTime)
 
 TINT AJellyFish::ChooseDestination()
 {
-    if (m_pUnk260 != TNULL) {
-        TVector4 vDir = GetTranslation() - m_pUnk260->GetDoodlePosition();
+    if (m_pDoodleLure != TNULL) {
+        TVector4 vDir = GetTranslation() - m_pDoodleLure->GetDoodlePosition();
         vDir.Normalise();
-        vDir.Multiply(m_fUnk80);
-        TVector4 vResult = m_pUnk260->GetDoodlePosition() + vDir;
+        vDir.Multiply(m_fEntityRadius);
+        TVector4 vResult = m_pDoodleLure->GetDoodlePosition() + vDir;
         m_oUnk1C0 = vResult;
-        m_iUnk268 = 2;
+        m_iWaypoint = 2;
         return 1;
     }
 
@@ -322,28 +322,28 @@ TINT AJellyFish::ChooseDestination()
             m_oUnk1C0 = m_oEntries.Data()[0].m_oUnk10.m_oPos;
         else
             m_oUnk1C0 = m_oEntries.Data()[m_iUnk194 + 1].m_oUnk10.m_oPos;
-        m_iUnk268 = 1;
+        m_iWaypoint = 1;
         return 1;
     }
 
     m_oUnk1C0 = TVector4::VEC_ZERO;
-    m_iUnk268 = -1;
+    m_iWaypoint = -1;
     return 0;
 }
 
 void AJellyFish::EndMove(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        if (m_pUnk260 != TNULL)
-            ClearLure(m_pUnk260);
-        if (m_iUnk268 == 1) {
+        if (m_pDoodleLure != TNULL)
+            ClearLure(m_pDoodleLure);
+        if (m_iWaypoint == 1) {
             m_iUnk194++;
             if (m_iUnk194 >= m_oEntries.Size() - 1)
                 m_iUnk194 = 0;
         }
     }
     ResetArrival();
-    m_iUnk268 = -1;
+    m_iWaypoint = -1;
     m_iUnk1F0 = 0;
     m_vUnk1E0 = TVector4::VEC_ZERO;
     m_oUnk1B0 = TVector4::VEC_ZERO;
@@ -353,8 +353,8 @@ void AJellyFish::EndMove(TINT a_iUnk)
 
 void AJellyFish::SetLure(ADoodleLure *a_pUnk)
 {
-    if (m_pUnk260 == TNULL) {
-        m_pUnk260 = a_pUnk;
+    if (m_pDoodleLure == TNULL) {
+        m_pDoodleLure = a_pUnk;
         m_iUnk1F0 = 0;
 
         ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
@@ -364,12 +364,12 @@ void AJellyFish::SetLure(ADoodleLure *a_pUnk)
 
     TVector4 vNew = a_pUnk->GetDoodlePosition();
     TFLOAT fNew = TVector4::DistanceSq(vNew, m_vTranslation);
-    TVector4 vOld = m_pUnk260->GetDoodlePosition();
+    TVector4 vOld = m_pDoodleLure->GetDoodlePosition();
     TFLOAT fOld = TVector4::DistanceSq(vOld, m_vTranslation);
     if (fNew >= fOld)
         return;
 
-    m_pUnk260 = a_pUnk;
+    m_pDoodleLure = a_pUnk;
     m_iUnk1F0 = 0;
 
     ANTEntityComponent *pComponent = FindComponent<AJellyFishSchedule>();
@@ -378,8 +378,8 @@ void AJellyFish::SetLure(ADoodleLure *a_pUnk)
 
 void AJellyFish::ClearLure(ADoodleLure *a_pUnk)
 {
-    if (m_pUnk260 == a_pUnk)
-        m_pUnk260 = TNULL;
+    if (m_pDoodleLure == a_pUnk)
+        m_pDoodleLure = TNULL;
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

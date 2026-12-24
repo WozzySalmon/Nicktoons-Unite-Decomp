@@ -69,7 +69,7 @@ void AShrinkAimEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2
         m_aoModels[i][1] = lbl_801958A0->CreateInstance(a_rName2);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
-            m_aoModels[i][j]->m_uiUnk14 |= 0x10;
+            m_aoModels[i][j]->m_iFlags |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
             m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));
@@ -141,7 +141,7 @@ void AShrinkAimEffect::Update(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
             TFLOAT fLength = vDirection.Magnitude();
             vDirection.Multiply(1.0f / fLength);
             TVector4 vPosition;
-            if (m_pTarget->m_pUnk20->CollideRay(a_rPos, vDirection, fLength, 2) == 1) {
+            if (m_pTarget->m_pCollision->CollideRay(a_rPos, vDirection, fLength, 2) == 1) {
                 vPosition = a_rPos + vDirection * fLength;
             } else {
                 vPosition = vTarget;

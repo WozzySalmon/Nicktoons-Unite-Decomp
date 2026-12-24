@@ -24,11 +24,11 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
+    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == TFALSE) {
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
+    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
     UpdateEnvironment();
     TINT iSchedule;
@@ -50,12 +50,12 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
 }
 
 TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    static_cast<ADoomsdayTrooperView *>(m_pUnk0C)->m_oUnk42C.Restart();
+    static_cast<ADoomsdayTrooperView *>(m_pOwner)->m_oUnk42C.Restart();
     GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
@@ -90,7 +90,7 @@ AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
     TFLOAT fBest = lbl_801984EC;
     AAIEnemyNode *pBest = TNULL;
     for (AAIEnemyList::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
-        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
+        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pUnk08->m_vTranslation);
         if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
             pBest = it;
             fBest = fDist;
@@ -105,7 +105,7 @@ TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
 {
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
-    AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     if (pEnemy->HasShield() != 0) {
         AAIEnemyNode *pTarget = (AAIEnemyNode *)FindBestEnemy();
@@ -122,50 +122,50 @@ TBOOL ADoomsdayTrooperBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x2D:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x23, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x23, -1.0f);
         break;
     case 0x34:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x24, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x24, -1.0f);
         break;
     case 0x35:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x25, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x25, -1.0f);
         break;
     case 0x36:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x26, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x26, -1.0f);
         break;
     case 0x2E:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x27, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x27, -1.0f);
         break;
     case 0x2F:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x28, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x28, -1.0f);
         break;
     case 0x30:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x29, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x29, -1.0f);
         break;
     case 0x31:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x2A, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x2A, -1.0f);
         break;
     case 0x2C:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x2C, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x2C, -1.0f);
         break;
     case 0x32:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x7C, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x7C, -1.0f);
         break;
     case 0x26:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1F, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x1F, -1.0f);
         break;
     case 0x28:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f);
         break;
     case 0x29:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         break;
     case 0x22:
     case 0x33:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x7A, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x7A, -1.0f);
         break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -178,7 +178,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(
     TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(100);
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
-    AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     TINT iFlag = pEnemy->TakeKnockbackFlag();
     TUnk80195AFCObject *pTuning = g_pUnk80195AFC->m_pUnkC;
@@ -212,7 +212,7 @@ TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2,
 {
     TINT iState = a_iUnk;
     if (iState == -1)
-        iState = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+        iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 10:
         *a_pf1 = g_pUnk80195AFC->m_pUnkC->m_fUnk14;

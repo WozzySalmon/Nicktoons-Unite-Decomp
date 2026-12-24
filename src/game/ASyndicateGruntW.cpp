@@ -19,7 +19,7 @@ ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
 {
     AModelManager *pManager = lbl_801958A0;
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
-    m_iUnk180 = m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnkC;
+    m_iHealth = m_iMaxHealth = g_pUnk80195B7C->m_pUnk0->m_iUnkC;
     {
         TString8 oName("gruntwhlmt", TNULL);
         m_pModel430 = pManager->CreateInstance(oName);
@@ -88,5 +88,5 @@ void ASyndicateGruntW::UpdateScale(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::UpdateScale(a_fDeltaTime);
     AModelInstance *pModel = m_pModel430;
-    pModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+    pModel->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
 }

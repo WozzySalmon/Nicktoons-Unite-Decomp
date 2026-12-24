@@ -46,7 +46,7 @@ public:
     static void QuitYesCallback(ADropOutScreen **a_ppScreen);
 
     ADropOutScreen *m_pSelf;  // 0x120
-    TWCHAR m_wszUnk124[0x40]; // 0x124: the title with the player's name
+    TWCHAR m_wszTitle[0x40]; // 0x124: the title with the player's name
 };
 
 class AGUIText;
@@ -115,10 +115,10 @@ public:
     static void MessageOkCallback(AInGameQuitScreen **a_ppScreen);
 
     AInGameQuitScreen *m_pSelf;    // 0x120
-    AEndLevelScores *m_pUnk124;  // 0x124: the picture row
-    T2GUIRectangle *m_pUnk128;  // 0x128: the highlight bar
-    TFLOAT m_fUnk12C;         // 0x12C: the time shown
-    AHudCountIcon *m_pUnk130;  // 0x130: the controller picture
+    AEndLevelScores *m_pPictures;  // 0x124: the picture row
+    T2GUIRectangle *m_pBar;  // 0x128: the highlight bar
+    TFLOAT m_fShownTime;         // 0x12C: the time shown
+    AHudCountIcon *m_pControllerPicture;  // 0x130: the controller picture
 };
 
 #endif

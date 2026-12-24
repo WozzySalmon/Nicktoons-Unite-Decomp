@@ -38,7 +38,7 @@ TClass AJackFentonBehaviour::ms_oClass("AJackFentonBehaviour", &AEnemyBehaviour:
 void AJackFentonBehaviour::SelectSchedule()
 {
     TBOOL bFlag = ARandom::GetSingleton()->m_oRandom.GetInt(10) == 1;
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(bFlag);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(bFlag);
 }
 
 TFLOAT AJackFentonBehaviour::UnkStripped() { return -1.0f; }

@@ -67,22 +67,22 @@ public:
     // Fades the background in by a_fDeltaTime.
     void UpdateBackgroundFade(TFLOAT a_fDeltaTime);
 
-    APlasmaBackground *m_pUnk58;       // 0x58: the plasma background
+    APlasmaBackground *m_pPlasma;       // 0x58: the plasma background
     AInGameMenuScreen *m_pMenu;        // 0x5C: the screen showing
     TINT m_iUnk60;                // 0x60
-    TINT m_iUnk64;                // 0x64
+    TINT m_iCloseRequested;                // 0x64
     TINT m_iUnk68;                // 0x68
-    TINT m_iUnk6C;                // 0x6C
+    TINT m_iQuitRequested;                // 0x6C
     TInputDevice *m_pDevice;      // 0x70: the device that opened the menu
     TINT m_iKind;                 // 0x74
     ADeviceCommand m_oCommand;       // 0x78
-    TINT m_iUnk88;                // 0x88: 1 once the background is made
-    TINT m_iUnk8C;                // 0x8C: 1 while it fades in
+    TINT m_iBackgroundMade;                // 0x88: 1 once the background is made
+    TINT m_iFadingIn;                // 0x8C: 1 while it fades in
     TINT m_iUnk90;                // 0x90
-    TFLOAT m_fUnk94;              // 0x94: the time before the fade
+    TFLOAT m_fFadeDelay;              // 0x94: the time before the fade
     T2GUIPolygon *m_pUnk98;       // 0x98
-    T2GUIPolygon *m_pUnk9C;       // 0x9C: the pulsing picture
-    TFLOAT m_fUnkA0;              // 0xA0: its pulse angle
+    T2GUIPolygon *m_pPulse;       // 0x9C: the pulsing picture
+    TFLOAT m_fPulseAngle;              // 0xA0: its pulse angle
 };
 
 inline TBOOL AInGameMainMenuState::Unk13() { return TTRUE; }

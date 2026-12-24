@@ -34,7 +34,7 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
 
     // The record is passed on before its members are set, so OnAttach makes
     // nothing: the loops below make the four pictures and texts.
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk18;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pCalamitous;
     AHudRecord oRecord;
     oRecord.m_p1C = TNULL;
     oRecord.m_p20 = TNULL;
@@ -54,9 +54,9 @@ ACalamitousWalkBar::ACalamitousWalkBar(void *a_pUnk)
     oRecord.m_p08 = ATitleFont::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEF);
 
-    AHudBarData *pCrocker = AHudData::ms_pSingleton->m_pUnk14;
-    AHudBarData *pVlad = AHudData::ms_pSingleton->m_pUnk08;
-    AHudBarData *pPlankton = AHudData::ms_pSingleton->m_pUnk10;
+    AHudBarData *pCrocker = AHudData::ms_pSingleton->m_pCrocker;
+    AHudBarData *pVlad = AHudData::ms_pSingleton->m_pVlad;
+    AHudBarData *pPlankton = AHudData::ms_pSingleton->m_pPlankton;
     for (TINT i = 0; i <= 3; i++) {
         const TCHAR *szName = TNULL;
         TINT iX = 0;

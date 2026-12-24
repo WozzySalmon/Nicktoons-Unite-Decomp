@@ -145,7 +145,7 @@ TBOOL AControllerMessageScreen::OnDeviceInserted(void *a_pUnk)
         ClosePauseCallback(&m_pSelf);
         return TTRUE;
     }
-    if (oCommand.m_pUnk0C != TNULL || oCommand.m_iCommand != 6) {
+    if (oCommand.m_pDevice != TNULL || oCommand.m_iCommand != 6) {
         return TTRUE;
     }
     AControllerLostScreen *pScreen = new AControllerLostScreen(m_pState, oCommand);

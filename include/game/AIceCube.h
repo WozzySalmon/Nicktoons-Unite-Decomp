@@ -40,7 +40,7 @@ public:
     ANTWorldEntity *m_pUnk210; // 0x210
     TUINT8 m_aUnk214[0xC];    // 0x214..0x21F
     TVector4 m_vUnk220;       // 0x220
-    TINT m_iUnk230;           // 0x230: -1 idle, 0 growing, 1 waiting, 2 fading
+    TINT m_iPhase;           // 0x230: -1 idle, 0 growing, 1 waiting, 2 fading
     TFLOAT m_fUnk234;         // 0x234
     TRef<AModelInstance> m_pUnk238; // 0x238
     TUINT8 m_aUnk23C[0x4];    // 0x23C
@@ -49,7 +49,7 @@ public:
 
 inline TBOOL AIceCube::IsInUse()
 {
-    return m_iUnk230 != -1;
+    return m_iPhase != -1;
 }
 
 #endif

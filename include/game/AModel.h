@@ -41,7 +41,7 @@ public:
     // Always returns TFALSE.
     TBOOL CreateCollision();
 
-    TINT m_iUnk00;                     // 0x0: a running number
+    TINT m_iNumber;                     // 0x0: a running number
     TManagedModel *m_pModel;           // 0x4
     TString8 m_oName;                  // 0x8
     RefVector m_oRefs;                 // 0x14: vptr at 0x28

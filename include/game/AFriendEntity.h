@@ -63,7 +63,7 @@ public:
 
 // The original emits these after the static initialiser, in this order.
 inline TBOOL AFriendEntity::Unk145() { return TFALSE; }
-inline TBOOL AFriendEntity::IsPlayerControlled() { return m_iUnk2B4; }
+inline TBOOL AFriendEntity::IsPlayerControlled() { return m_iPossessed; }
 inline void AFriendEntity::Unk148() {}
 inline void AFriendEntity::Unk149() {}
 

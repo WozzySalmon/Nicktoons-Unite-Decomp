@@ -33,7 +33,7 @@ public:
     // Stand-in for the stripped inline member whose -1.0f is in .rodata.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    TINT m_iUnk120; // 0x120: the behaviour's state
+    TINT m_iHarvestState; // 0x120: the behaviour's state
     TUINT8 m_aUnk124[0xC]; // 0x124..0x12F
     TVector4 m_vec130; // 0x130
 };

@@ -127,8 +127,8 @@ extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 class AWeaponTrail : public T2GenericSList::Node {
 public:
     TUINT8 m_aUnk04[0xC];
-    TVector4 m_vUnk10;
-    TFLOAT m_fUnk20;
+    TVector4 m_vPosition;
+    TFLOAT m_fTime;
     TUINT8 m_aUnk24[0xC];
 };
 
@@ -139,7 +139,7 @@ const TFLOAT g_aTrailTimes[2][2] = { { 0.25f, 0.0f }, { 0.1f, 0.05f } };
 
 // The original copies the position into a parameter on the stack before
 // storing it: a by-value setter.
-static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vUnk2D0 = a_vPosition; }
+static inline void SetRespawn(ANTCharEntity *a_pChar, TVector4 a_vPosition) { a_pChar->m_vTeleportPosition = a_vPosition; }
 
 static inline void SetCentre(ACollisionObject *a_pCollision, TVector4 a_vCentre) { a_pCollision->m_vCentre = a_vCentre; }
 
@@ -167,28 +167,28 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_fUnk150(0.6f)
     , m_fUnk154(0.8f)
     , m_fUnk158(2.0f)
-    , m_fUnk15C(3.0f)
-    , m_fUnk160(0.0f)
+    , m_fMoveSpeed(3.0f)
+    , m_fSpeedBoost(0.0f)
     , m_iUnk164(1)
-    , m_fUnk168(lbl_801984EC)
-    , m_pUnk16C(TNULL)
+    , m_fTimeSinceAttack(lbl_801984EC)
+    , m_pAttackTarget(TNULL)
     , m_pUnk170(TNULL)
-    , m_iUnk174(-1)
-    , m_fUnk178(0.0f)
-    , m_iUnk17C(0x64)
-    , m_iUnk180(0x64)
-    , m_pUnk184(TNULL)
+    , m_iWeapon(-1)
+    , m_fHitCooldown(0.0f)
+    , m_iMaxHealth(0x64)
+    , m_iHealth(0x64)
+    , m_pMessageBox(TNULL)
     , m_iUnk188(0)
     , m_pUnk224(TNULL)
     , m_fUnk228(0.0f)
-    , m_iUnk22C(0)
+    , m_iInDeathZone(0)
     , m_fUnk230(0.0f)
     , m_fUnk234(0.0f)
-    , m_fUnk238(1.0f)
-    , m_fUnk23C(1.0f)
-    , m_fUnk240(1.0f)
-    , m_vUnk250(TVector4::VEC_ZERO)
-    , m_fUnk260(0.0f)
+    , m_fStartScale(1.0f)
+    , m_fTargetScale(1.0f)
+    , m_fCurrentScale(1.0f)
+    , m_vFullScale(TVector4::VEC_ZERO)
+    , m_fScalingTime(0.0f)
     , m_iUnk284(1)
     , m_iUnk288(0)
     , m_iUnk28C(3)
@@ -197,45 +197,45 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_fUnk2A8(10.0f)
     , m_fUnk2AC(0.0f)
     , m_iUnk2B0(0)
-    , m_iUnk2B4(0)
-    , m_pUnk2B8(TNULL)
+    , m_iPossessed(0)
+    , m_pPossessor(TNULL)
     , m_iUnk2BC(0)
     , m_fUnk2C8(0.0f)
     , m_iUnk2CC(0)
-    , m_vUnk2D0(TVector4::VEC_ZERO)
+    , m_vTeleportPosition(TVector4::VEC_ZERO)
 {
-    TUtil::MemClear(m_apUnk298.GetArray(), 8);
+    TUtil::MemClear(m_apTrails.GetArray(), 8);
     TUtil::MemClear(m_apUnk2A0.GetArray(), 8);
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), lbl_80197CF8);
 
     TINT iSet;
     {
         TRef<AModelInstance> oModel1(m_pAnimD0->GetModelRef());
-        iSet = (TINT)oModel1->m_pUnk18->m_pCollision;
+        iSet = (TINT)oModel1->m_pModel->m_pCollision;
     }
     if (iSet != 0) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
         {
             TRef<AModelInstance> oModel2(m_pAnimD0->GetModelRef());
-            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)oModel2->m_pUnk04);
+            pList->Create((ACollisionModelSet *)iSet, (AModelInstanceView *)oModel2->m_pSceneObject);
         }
-        m_pUnk20->m_pList = pList;
+        m_pCollision->m_pList = pList;
     }
-    m_fUnk80 = 0.4f;
+    m_fEntityRadius = 0.4f;
     ANTCharEntity::SetHalfSize(TVector4(0.1f, 0.4f, 0.1f, 1.0f));
-    m_oUnk84.Set(0, TTRUE);
-    m_oUnk84.Set(1, TTRUE);
-    m_oUnk84.Set(2, TTRUE);
-    m_oUnk84.Set(4, TTRUE);
+    m_oEntityFlags.Set(0, TTRUE);
+    m_oEntityFlags.Set(1, TTRUE);
+    m_oEntityFlags.Set(2, TTRUE);
+    m_oEntityFlags.Set(4, TTRUE);
     m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
-    ANTCharEntity::PlayStateAnimation(m_iUnk88);
-    m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 8;
+    ANTCharEntity::PlayStateAnimation(m_iEntityState);
+    m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;
     TBOOL bTuning = APowerupData::ms_pSingleton != TNULL;
     if (bTuning == 1)
         m_fUnk2A8 = APowerupData::ms_pSingleton->GetValue(6);
     {
         TRef<AModelInstance> oModel3(m_pAnimD0->GetModelRef());
-        m_iUnk2C0 = oModel3->FindBone(TString8("c_spine"));
+        m_iTargetBone = oModel3->FindBone(TString8("c_spine"));
     }
     {
         TRef<AModelInstance> oModel4(m_pAnimD0->GetModelRef());
@@ -251,18 +251,18 @@ ANTCharEntity::~ANTCharEntity()
             if (m_apUnk2A0[i] != TNULL)
                 delete m_apUnk2A0[i];
         }
-        if (m_apUnk298[i] != TNULL)
-            delete (TUINT8 *)m_apUnk298[i];
+        if (m_apTrails[i] != TNULL)
+            delete (TUINT8 *)m_apTrails[i];
     }
     m_oListener210.Disconnect();
-    if (m_pUnk20->m_pList != TNULL)
-        m_pUnk20->m_pList->Destruct(3);
-    if (m_pUnk20 != TNULL)
-        delete m_pUnk20;
-    if (m_pUnk184 != TNULL) {
-        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk184);
-        if (m_pUnk184 != TNULL)
-            delete m_pUnk184;
+    if (m_pCollision->m_pList != TNULL)
+        m_pCollision->m_pList->Destruct(3);
+    if (m_pCollision != TNULL)
+        delete m_pCollision;
+    if (m_pMessageBox != TNULL) {
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pMessageBox);
+        if (m_pMessageBox != TNULL)
+            delete m_pMessageBox;
     }
 }
 
@@ -276,7 +276,7 @@ void ANTCharEntity::CreateInputComponent()
 {
     APlayerInputComponent *pInput = (APlayerInputComponent *)APlayerInputComponent::ms_oClass.CreateObject();
     static_cast<ANTEntityComponent *>(pInput)->SetOwner(this);
-    pInput->m_pUnk0C = this;
+    pInput->m_pOwner = this;
     pInput->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pInput);
     pInput->m_pUnk18 = m_oComponents.m_pMotor;
@@ -287,27 +287,27 @@ void ANTCharEntity::CreateAIComponents()
     m_pUnk170 = CreateBehaviour();
     AAIPathFinder *pPathFinder = (AAIPathFinder *)AAIPathFinder::ms_oClass.CreateObject();
     pPathFinder->SetOwner(this);
-    pPathFinder->m_pUnk0C = this;
+    pPathFinder->m_pOwner = this;
     pPathFinder->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pPathFinder);
     AAIPath *pPath = (AAIPath *)AAIPath::ms_oClass.CreateObject();
     pPath->SetOwner(this);
-    pPath->m_pUnk0C = this;
+    pPath->m_pOwner = this;
     pPath->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pPath);
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
     pProbe->SetOwner(this);
-    pProbe->m_pUnk0C = this;
+    pProbe->m_pOwner = this;
     pProbe->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pProbe);
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
     pNavigator->SetOwner(this);
-    pNavigator->m_pUnk0C = this;
+    pNavigator->m_pOwner = this;
     pNavigator->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pNavigator);
     AAISteer *pSteer = (AAISteer *)AAISteer::ms_oClass.CreateObject();
     pSteer->SetOwner(this);
-    pSteer->m_pUnk0C = this;
+    pSteer->m_pOwner = this;
     pSteer->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSteer);
     CreateSchedule();
@@ -317,7 +317,7 @@ void *ANTCharEntity::CreateBehaviour()
 {
     AAIBehaviour *pBehaviour = (AAIBehaviour *)AAIBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -327,7 +327,7 @@ void ANTCharEntity::CreateSchedule()
 {
     AAISchedule *pSchedule = (AAISchedule *)AAISchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -336,7 +336,7 @@ void *ANTCharEntity::CreateMotor()
 {
     AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
     pMotor->SetOwner(this);
-    pMotor->m_pUnk0C = this;
+    pMotor->m_pOwner = this;
     pMotor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pMotor);
     return pMotor;
@@ -346,7 +346,7 @@ void *ANTCharEntity::CreateActorComponent()
 {
     AActorComponent *pActor = (AActorComponent *)AActorComponent::ms_oClass.CreateObject();
     pActor->SetOwner(this);
-    pActor->m_pUnk0C = this;
+    pActor->m_pOwner = this;
     pActor->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pActor);
     pActor->SetUnk10(0);
@@ -413,19 +413,19 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
         ANTWorldEntityAnimated::Tick(a_fDeltaTime);
         return;
     }
-    if (m_fUnk178 > 0.0f)
-        m_fUnk178 -= a_fDeltaTime;
+    if (m_fHitCooldown > 0.0f)
+        m_fHitCooldown -= a_fDeltaTime;
     if (IsPlayerControlled())
         UpdateJumpStates(a_fDeltaTime);
     UpdateStateAnimation(a_fDeltaTime);
-    SetCentre(m_pUnk20, GetCentre());
+    SetCentre(m_pCollision, GetCentre());
     UpdateFacing(a_fDeltaTime);
     UpdateScale(a_fDeltaTime);
     if (m_iUnk188 == 1) {
-        if (m_iUnk180 < m_iUnk17C / 4)
-            static_cast<ABarHudElement *>(m_pUnk184)->SetFlashing(1);
-        else if (static_cast<ABarHudElement *>(m_pUnk184)->m_iUnk20 == 1)
-            static_cast<ABarHudElement *>(m_pUnk184)->SetFlashing(0);
+        if (m_iHealth < m_iMaxHealth / 4)
+            static_cast<ABarHudElement *>(m_pMessageBox)->SetFlashing(1);
+        else if (static_cast<ABarHudElement *>(m_pMessageBox)->m_iUnk20 == 1)
+            static_cast<ABarHudElement *>(m_pMessageBox)->SetFlashing(0);
     }
     if (!m_oComponents.m_pMotor->IsOnGround()) {
         if (m_fUnk228 > 0.0f) {
@@ -437,14 +437,14 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
         }
     }
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    m_fUnk168 += a_fDeltaTime;
+    m_fTimeSinceAttack += a_fDeltaTime;
     if (IsAttacking()) {
-        m_fUnk168 = 0.0f;
+        m_fTimeSinceAttack = 0.0f;
         if (AttackDrawsHelp() == 1)
             SetCallingForHelp(1);
     }
     for (TINT i = 0; i <= 1; i++) {
-        if (m_apUnk298[i] != TNULL && m_apUnk298[i]->m_iOn != 0)
+        if (m_apTrails[i] != TNULL && m_apTrails[i]->m_iOn != 0)
             UpdateTrail(i, a_fDeltaTime);
     }
     if (IsPlayerControlled()) {
@@ -478,11 +478,11 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
     AMotorComponentView *pMotor = m_oComponents.GetMotor();
     if (pMotor->IsOnGround() && pMotor->IsOnTerrain()) {
         if (m_oComponents.GetMoveProbe()->IsStandablePosition(GetCentre(), g_fUnk80195A9C, 0, 2.0f)) {
-            GetPosition(m_vUnk2D0);
-            m_vUnk2D0.y -= 0.2f;
-            if (m_iUnk2B4 != 0) {
-                ANTCharEntity *pOther = reinterpret_cast<ANTCharEntity *>(m_pUnk2B8);
-                SetRespawn(pOther, m_vUnk2D0);
+            GetPosition(m_vTeleportPosition);
+            m_vTeleportPosition.y -= 0.2f;
+            if (m_iPossessed != 0) {
+                ANTCharEntity *pOther = reinterpret_cast<ANTCharEntity *>(m_pPossessor);
+                SetRespawn(pOther, m_vTeleportPosition);
             }
         }
     }
@@ -495,25 +495,25 @@ void ANTCharEntity::PreRenderUpdate()
 
 void ANTCharEntity::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk240 != m_fUnk23C) {
-        m_fUnk260 += a_fDeltaTime;
-        if (m_fUnk260 >= 1.0f)
-            m_fUnk240 = m_fUnk23C;
+    if (m_fCurrentScale != m_fTargetScale) {
+        m_fScalingTime += a_fDeltaTime;
+        if (m_fScalingTime >= 1.0f)
+            m_fCurrentScale = m_fTargetScale;
         else
-            m_fUnk240 = m_fUnk240 - (m_fUnk238 - m_fUnk23C) * a_fDeltaTime;
-        if (m_fUnk23C < m_fUnk238) {
+            m_fCurrentScale = m_fCurrentScale - (m_fStartScale - m_fTargetScale) * a_fDeltaTime;
+        if (m_fTargetScale < m_fStartScale) {
             {
-                TVector4 vScaled = m_vUnk250 * m_fUnk240;
-                m_pUnk20->m_vHalfSize = vScaled;
+                TVector4 vScaled = m_vFullScale * m_fCurrentScale;
+                m_pCollision->m_vHalfSize = vScaled;
             }
             {
-                TVector4 vScaled = m_vUnk250 * m_fUnk240;
+                TVector4 vScaled = m_vFullScale * m_fCurrentScale;
                 ANTWorldEntity::SetHalfSize(vScaled);
             }
             UpdateRadius();
         }
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->m_vScale.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
+        oModel->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     }
     if (IsResized() != 0) {
         if (m_fUnk230 < 0.0f) {
@@ -540,7 +540,7 @@ void ANTCharEntity::SetPlayerControlled(TINT a_iMode)
         FindComponent<AAINavigator>()->SetUnk10(0);
         if (FindComponent<APlayerInputComponent>())
             FindComponent<APlayerInputComponent>()->SetUnk10(1);
-        m_fUnk160 = 0.0f;
+        m_fSpeedBoost = 0.0f;
     } else {
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
@@ -549,7 +549,7 @@ void ANTCharEntity::SetPlayerControlled(TINT a_iMode)
             FindComponent<APlayerInputComponent>()->SetUnk10(0);
         if (!IsDead())
             ResetComponents();
-        m_fUnk160 = 0.0f;
+        m_fSpeedBoost = 0.0f;
     }
     m_iUnk284 = a_iMode;
     if (!IsDead())
@@ -558,10 +558,10 @@ void ANTCharEntity::SetPlayerControlled(TINT a_iMode)
 
 void ANTCharEntity::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pCollision->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
     UpdateRadius();
-    m_vUnk250 = a_rcColour;
+    m_vFullScale = a_rcColour;
 }
 
 void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
@@ -571,10 +571,10 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         AMotorComponentView *pMotor = m_oComponents.m_pMotor;
         switch (a_iState) {
         case 0:
-            pMotor->SetMaxSpeed(m_fUnk158 * m_fUnk160 + m_fUnk158);
+            pMotor->SetMaxSpeed(m_fUnk158 * m_fSpeedBoost + m_fUnk158);
             break;
         case 1:
-            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             break;
         case 0x14:
             m_iUnk2B0 = 0;
@@ -584,17 +584,17 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
         // a_iState in global allocation (this in r31, as in the original).
         case 2:
         case 3:
-            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             break;
         case 0xB:
         case 0xE:
         case 0x16:
         case 0x81:
-            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             break;
         case 0xC:
         case 0xD:
-            pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+            pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
             LaunchKnockback(0);
             break;
         case 0x17:
@@ -636,8 +636,8 @@ TBOOL ANTCharEntity::IsBusy()
 // moves away from it (its direction on XZ points the other way).
 void ANTCharEntity::TurnTowardsTarget()
 {
-    if (m_pUnk16C) {
-        TVector4 vFacing = m_pUnk16C->GetTranslation() - GetTranslation();
+    if (m_pAttackTarget) {
+        TVector4 vFacing = m_pAttackTarget->GetTranslation() - GetTranslation();
         vFacing.NormaliseXZ();
         TVector4 vVelocity;
         m_oComponents.m_pMotor->GetVelocity(vVelocity);
@@ -701,7 +701,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     }
     if (IsKnockedBack() == 1)
         return;
-    if (m_fUnk178 <= 0.0f && (IsEnemyAttack(a_iId) == 1 || IsPropAttack(a_iId) == 1) && !IsDead() &&
+    if (m_fHitCooldown <= 0.0f && (IsEnemyAttack(a_iId) == 1 || IsPropAttack(a_iId) == 1) && !IsDead() &&
         GetState() != 0x85 && GetState() != 0x86 && (!IsShielding() || ShowsHitEffect(a_iId) == 0)) {
         StartHitFlash();
         TVector4 vDir = *a_pOut - GetTranslation();
@@ -710,15 +710,15 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         AGlowManagerView::ms_pSingleton->StartStunRing(this);
         if (a_pOut != TNULL) {
             if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iUnkC4 != 0)
-                    StartKnockback(SenderEntity(a_pUnk)->m_iUnkC4, &(GetTranslation() - *a_pOut));
+                if (SenderEntity(a_pUnk)->m_iTouchKnockback != 0)
+                    StartKnockback(SenderEntity(a_pUnk)->m_iTouchKnockback, &(GetTranslation() - *a_pOut));
             } else {
                 StartKnockback(GetAttackKnockback(a_iId), &(GetTranslation() - *a_pOut));
             }
         } else if (SenderEntity(a_pUnk) != TNULL) {
             if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iUnkC4 != 0)
-                    StartKnockback(SenderEntity(a_pUnk)->m_iUnkC4, &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
+                if (SenderEntity(a_pUnk)->m_iTouchKnockback != 0)
+                    StartKnockback(SenderEntity(a_pUnk)->m_iTouchKnockback, &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
             } else {
                 StartKnockback(GetAttackKnockback(a_iId), &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
             }
@@ -727,8 +727,8 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         TINT iDamage = 0;
         if (!IsInvulnerable()) {
             if (a_iId == 0x69) {
-                if (SenderEntity(a_pUnk)->m_iUnkC8 > 0)
-                    iDamage = -SenderEntity(a_pUnk)->m_iUnkC8;
+                if (SenderEntity(a_pUnk)->m_iTouchDamage > 0)
+                    iDamage = -SenderEntity(a_pUnk)->m_iTouchDamage;
             } else {
                 iDamage = -GetAttackDamage(a_iId);
             }
@@ -748,7 +748,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
                IsA(&APlayerEntity::ms_oClass)) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
         if (!pPlayer->HasUnk2F4()) {
-            TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iUnkC8 : -GetAttackDamage(a_iId);
+            TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iTouchDamage : -GetAttackDamage(a_iId);
             pPlayer->AddEnergy((TINT)(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk88 * (TFLOAT)iDamage));
         }
     }
@@ -795,7 +795,7 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         return;
     }
     if (pName == s_strANTCharEntityRestart.m_oString.GetPtr()) {
-        if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
+        if (m_oComponents.m_pUnk14->m_iEnabled == 0) {
             m_oComponents.m_pMotor->SetFaceVelocity(1);
             m_oComponents.m_pMotor->SetSteeringEnabled(1);
             m_oComponents.m_pMotor->StopImmediate();
@@ -933,7 +933,7 @@ void ANTCharEntity::PlayStateAnimation(TINT a_iState)
             m_pAnimD0->PlayAnimation(lbl_80197104);
         break;
     case 13:
-        switch (m_iUnk280) {
+        switch (m_iKnockbackKind) {
         case 5:
         case 6:
             if (!m_pAnimD0->IsPlayingAnimation(lbl_80197104))
@@ -1002,19 +1002,19 @@ void ANTCharEntity::UpdateStateAnimation(TFLOAT)
 
 void ANTCharEntity::SetScale(TFLOAT a_fScale)
 {
-    TFLOAT fCurrent = m_fUnk240;
+    TFLOAT fCurrent = m_fCurrentScale;
     if (a_fScale != fCurrent) {
         TBOOL bGrow = a_fScale > fCurrent;
-        m_fUnk238 = fCurrent;
-        m_fUnk260 = 0.0f;
-        m_fUnk23C = a_fScale;
+        m_fStartScale = fCurrent;
+        m_fScalingTime = 0.0f;
+        m_fTargetScale = a_fScale;
         if (bGrow) {
             {
-                TVector4 vScaled = m_vUnk250 * m_fUnk23C;
-                m_pUnk20->m_vHalfSize = vScaled;
+                TVector4 vScaled = m_vFullScale * m_fTargetScale;
+                m_pCollision->m_vHalfSize = vScaled;
             }
             {
-                TVector4 vScaled = m_vUnk250 * m_fUnk23C;
+                TVector4 vScaled = m_vFullScale * m_fTargetScale;
                 ANTWorldEntity::SetHalfSize(vScaled);
             }
             UpdateRadius();
@@ -1025,10 +1025,10 @@ void ANTCharEntity::SetScale(TFLOAT a_fScale)
 TINT ANTCharEntity::CanGrow()
 {
     TVector4 vStart = m_vTranslation;
-    TVector4 *pExtent = &m_vUnk250;
+    TVector4 *pExtent = &m_vFullScale;
     AGroundSearchFunctorBase oFilter;
     vStart.y -= pExtent->y;
-    return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, pExtent, m_pUnk20, &oFilter, 0, -0xB1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, pExtent, m_pCollision, &oFilter, 0, -0xB1, 0x27) == TNULL;
 }
 
 // The scripted sequence instructions (slot 5): 0 places the character, 2
@@ -1045,13 +1045,13 @@ TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
         vPos.x = -vPos.x;
         SetMatrix(TMatrix44::IDENTITY);
         SetPosition(vPos);
-        m_vUnk2D0 = vPos;
+        m_vTeleportPosition = vPos;
         m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TMatrix44 mTransform = GetTransform();
         mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
         SetMatrix(mTransform);
         m_oComponents.m_pMotor->SetFacing(GetFacing());
-        m_iUnk30 = a_iType;
+        m_iInstruction = a_iType;
         break;
     }
     case 2: {
@@ -1060,13 +1060,13 @@ TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
         vPos.Multiply(-1.0f);
         vPos.x = -vPos.x;
         FindComponent<AActorComponent>()->StartMove(vPos.x, vPos.y, vPos.z, pWalk->m_iUnk18 == 1);
-        m_iUnk30 = 1;
+        m_iInstruction = 1;
         break;
     }
     case 1: {
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
         ((AActorComponent *)m_oComponents.m_pUnk14)->StartTurn(pTurn->m_fAngle, pTurn->m_fTime);
-        m_iUnk30 = 2;
+        m_iInstruction = 2;
         break;
     }
     default:
@@ -1093,22 +1093,22 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     }
     m_iNumParticles = 0;
     if (a_iUnk1 != 0) {
-        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
+        if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
+            m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             if (IsVisible())
-                m_ucUnkB8 |= 8;
+                m_ucEntityBits |= 8;
             else
-                m_ucUnkB8 &= ~8;
+                m_ucEntityBits &= ~8;
             SetState(5, -1.0f);
-            m_pUnk2C->m_oUnk10 = GetTransform();
-            m_pUnk2C->m_iUnk54 = m_iUnk24;
-            m_iUnk24 = 0x240;
+            m_pActorSlot->m_oUnk10 = GetTransform();
+            m_pActorSlot->m_iUnk54 = m_iCollisionFlags;
+            m_iCollisionFlags = 0x240;
             SetVisible(1);
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
+                m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
                 it->SetUnk10(0);
                 i++;
             }
@@ -1116,17 +1116,17 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             FindComponent<AActorComponent>()->SetUnk10(1);
             return TTRUE;
         }
-    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
-        m_iUnk30 = 0;
+    } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
+        m_iInstruction = 0;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
+            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-            SetMatrix(m_pUnk2C->m_oUnk10);
-            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            SetMatrix(m_pActorSlot->m_oUnk10);
+            TVector4 vDirection = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1138,8 +1138,8 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         FindComponent<AActorComponent>()->SetUnk10(0);
         m_oComponents.GetNavigator()->Stop(1);
         SetVisible(TestUnkB8(8));
-        m_iUnk24 = m_pUnk2C->m_iUnk54;
-        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
+        m_iCollisionFlags = m_pActorSlot->m_iUnk54;
+        ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }
     return TFALSE;
@@ -1148,18 +1148,18 @@ TBOOL ANTCharEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 TBOOL ANTCharEntity::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 {
     TINT iValue;
-    switch (m_iUnk30) {
+    switch (m_iInstruction) {
     case 1:
         iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x44);
         if (iValue == 0) {
-            m_iUnk30 = iValue;
+            m_iInstruction = iValue;
             return TTRUE;
         }
         break;
     case 2:
         iValue = *(TINT *)((TUINT8 *)m_oComponents.m_pUnk14 + 0x18);
         if (iValue == 0) {
-            m_iUnk30 = iValue;
+            m_iInstruction = iValue;
             return TTRUE;
         }
         break;
@@ -1176,38 +1176,38 @@ void ANTCharEntity::UpdatePendingLife(TFLOAT a_fDeltaTime)
         m_fUnk290 = m_fUnk290 + 0.01f;
         if (m_iUnk294 > 0) {
             if (m_iUnk294 >= (TINT)GetLifeStep()) {
-                m_iUnk180 += (TINT)GetLifeStep();
+                m_iHealth += (TINT)GetLifeStep();
                 m_iUnk294 -= (TINT)GetLifeStep();
             } else {
-                m_iUnk180 += m_iUnk294;
+                m_iHealth += m_iUnk294;
                 m_iUnk294 = 0;
             }
         } else if (m_iUnk294 < 0) {
             if (m_iUnk294 > -(TINT)GetLifeStep()) {
-                m_iUnk180 += m_iUnk294;
+                m_iHealth += m_iUnk294;
                 m_iUnk294 = 0;
             } else {
-                m_iUnk180 -= (TINT)GetLifeStep();
+                m_iHealth -= (TINT)GetLifeStep();
                 m_iUnk294 += (TINT)GetLifeStep();
             }
         }
     }
-    if (m_iUnk180 < 0)
-        m_iUnk180 = 0;
-    if (m_iUnk180 > m_iUnk17C)
-        m_iUnk180 = m_iUnk17C;
+    if (m_iHealth < 0)
+        m_iHealth = 0;
+    if (m_iHealth > m_iMaxHealth)
+        m_iHealth = m_iMaxHealth;
 }
 
 void ANTCharEntity::AddLife(TINT a_iUnk)
 {
     m_iUnk294 += a_iUnk;
-    m_fUnk178 = 0.75f;
+    m_fHitCooldown = 0.75f;
 }
 
 TVector4 ANTCharEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
-        ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
+        ANTWorldEntity *pOwner = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner);
         TVector4 vDir = pOwner->GetTranslation() - GetTranslation();
         vDir.NormaliseXZ();
         return vDir;
@@ -1218,18 +1218,18 @@ TVector4 ANTCharEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponen
 TBOOL ANTCharEntity::SetInvulnerable(TINT a_iUnk)
 {
     m_fUnk2AC = a_iUnk == 1 ? m_fUnk2A8 : 0.0f;
-    if (m_iUnk22C == 1 && a_iUnk == 0) {
-        m_iUnk22C = a_iUnk;
+    if (m_iInDeathZone == 1 && a_iUnk == 0) {
+        m_iInDeathZone = a_iUnk;
         return 1;
     }
-    m_iUnk22C = a_iUnk;
+    m_iInDeathZone = a_iUnk;
     return 0;
 }
 
 TBOOL ANTCharEntity::IsGuarded()
 {
-    if (m_pUnk2B8 != TNULL)
-        return reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->IsGuarded();
+    if (m_pPossessor != TNULL)
+        return reinterpret_cast<ANTCharEntity *>(m_pPossessor)->IsGuarded();
     return 0;
 }
 
@@ -1244,9 +1244,9 @@ TINT ANTCharEntity::ChooseKnockbackState(TINT a_iState, TINT a_iSet, const TVect
             a_iState = 1;
     }
     if (a_iSet != 0) {
-        m_iUnk280 = a_iState;
+        m_iKnockbackKind = a_iState;
         if (a_pTarget != TNULL)
-            m_vUnk270 = *a_pTarget - GetTranslation();
+            m_vKnockback = *a_pTarget - GetTranslation();
     }
     return a_iState;
 }
@@ -1265,8 +1265,8 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
     TINT iState = ChooseKnockbackState(a_iState, 1, &vTarget);
     switch (iState) {
     case 1: {
-        m_iUnk280 = iState;
-        m_vUnk270 = vTarget;
+        m_iKnockbackKind = iState;
+        m_vKnockback = vTarget;
         StartKnockback1();
         TVector4 vJump = vTarget;
         vJump.y = 0.0f;
@@ -1352,8 +1352,8 @@ void ANTCharEntity::StartKnockback3(const TVector4 &a_rcDirection)
 
 void ANTCharEntity::StartKnockbackFall(TINT a_iState, const TVector4 &a_rcTarget)
 {
-    m_iUnk280 = a_iState;
-    m_vUnk270 = a_rcTarget;
+    m_iKnockbackKind = a_iState;
+    m_vKnockback = a_rcTarget;
     if (IsPlayerControlled() == 1) {
         switch (a_iState) {
         case 4:
@@ -1431,27 +1431,27 @@ TBOOL ANTCharEntity::CanStandOn(ANTWorldEntity *a_pOther)
 // direction becomes the weighted mean of the steps between the samples.
 void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
 {
-    TUnkTrailState *pState = m_apUnk298[a_iIndex];
+    TUnkTrailState *pState = m_apTrails[a_iIndex];
     pState->m_fTimer -= a_fDeltaTime;
     if (pState->m_fTimer > 0.0f)
         return;
     pState->m_fTimer = g_aTrailTimes[a_iIndex][0];
     TINT iCount = 0;
     AWeaponTrail *pNode = static_cast<AWeaponTrail *>(m_apUnk2A0[a_iIndex]->PopBack());
-    pNode->m_vUnk10 = m_vTranslation;
-    pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
+    pNode->m_vPosition = m_vTranslation;
+    pNode->m_fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
     pNode->InsertAfter(&m_apUnk2A0[a_iIndex]->m_oRoot);
     T2SList<AWeaponTrail>::Iterator it = m_apUnk2A0[a_iIndex]->Begin();
     T2SList<AWeaponTrail>::Iterator itPrev = it;
     T2SList<AWeaponTrail>::Iterator itEnd = m_apUnk2A0[a_iIndex]->End();
     it++;
-    pState->m_vUnk10 = TVector4::VEC_ZERO;
+    pState->m_vMeanStep = TVector4::VEC_ZERO;
     TFLOAT fWeight = 1.0f;
     while (it != itEnd) {
         TVector4 vStep;
-        vStep = itPrev->m_vUnk10 - it->m_vUnk10;
+        vStep = itPrev->m_vPosition - it->m_vPosition;
         if (vStep.MagnitudeSq() > 0.01f) {
-            pState->m_vUnk10.Add((itPrev->m_vUnk10 - it->m_vUnk10) * fWeight);
+            pState->m_vMeanStep.Add((itPrev->m_vPosition - it->m_vPosition) * fWeight);
             fWeight -= g_aTrailTimes[a_iIndex][1];
             fWeight = TMath::Max(0.0f, fWeight);
             iCount++;
@@ -1460,39 +1460,39 @@ void ANTCharEntity::UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime)
         itPrev++;
     }
     if (iCount != 0) {
-        pState->m_vUnk10.Divide(iCount);
-        if (pState->m_vUnk10.MagnitudeSqXZ() > 0.01f) {
-            pState->m_vUnk20 = pState->m_vUnk10;
-            pState->m_vUnk20.y = 0.0f;
+        pState->m_vMeanStep.Divide(iCount);
+        if (pState->m_vMeanStep.MagnitudeSqXZ() > 0.01f) {
+            pState->m_vLastStep = pState->m_vMeanStep;
+            pState->m_vLastStep.y = 0.0f;
         }
     }
 }
 
 void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
 {
-    if (m_apUnk298[a_iIndex] == TNULL && a_iOn != 0) {
+    if (m_apTrails[a_iIndex] == TNULL && a_iOn != 0) {
         TUINT8 *pState = new TUINT8[0x30];
         TUtil::MemClear(pState, 0x30);
-        m_apUnk298[a_iIndex] = (TUnkTrailState *)pState;
+        m_apTrails[a_iIndex] = (TUnkTrailState *)pState;
         m_apUnk2A0[a_iIndex] = new T2SList<AWeaponTrail>;
         for (TINT i = 0; i < 0x14; i++) {
             AWeaponTrail *pNode = new AWeaponTrail;
-            pNode->m_vUnk10 = m_vTranslation;
-            pNode->m_fUnk20 = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
+            pNode->m_vPosition = m_vTranslation;
+            pNode->m_fTime = TKernelInterface::ms_pSingleton->m_pScheduler->m_TotalTime;
             m_apUnk2A0[a_iIndex]->PushBack(pNode);
         }
-        m_apUnk298[a_iIndex]->m_iOn = 1;
+        m_apTrails[a_iIndex]->m_iOn = 1;
         return;
     }
-    TUnkTrailState *pState = m_apUnk298[a_iIndex];
+    TUnkTrailState *pState = m_apTrails[a_iIndex];
     if (pState != TNULL && pState->m_iOn != 0 && a_iOn == 0) {
         T2SList<AWeaponTrail> *pList = m_apUnk2A0[a_iIndex];
         pList->DeleteAll();
         if (m_apUnk2A0[a_iIndex] != TNULL)
             delete m_apUnk2A0[a_iIndex];
         m_apUnk2A0[a_iIndex] = TNULL;
-        delete (TUINT8 *)m_apUnk298[a_iIndex];
-        m_apUnk298[a_iIndex] = TNULL;
+        delete (TUINT8 *)m_apTrails[a_iIndex];
+        m_apTrails[a_iIndex] = TNULL;
     }
 }
 
@@ -1502,13 +1502,13 @@ void ANTCharEntity::EnableTrail(TINT a_iIndex, TINT a_iOn)
 // upward speed.
 void ANTCharEntity::LaunchKnockback(TINT a_iType)
 {
-    TVector4 vJump = m_vUnk270;
+    TVector4 vJump = m_vKnockback;
     vJump.Normalise();
     TINT iType;
     if (a_iType != 0)
         iType = a_iType;
     else
-        iType = m_iUnk280;
+        iType = m_iKnockbackKind;
     switch (iType) {
     case 1:
         vJump.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
@@ -1549,7 +1549,7 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
         return;
     }
     TVector4 vFacing;
-    vFacing.Set(m_vUnk270.AsVector3());
+    vFacing.Set(m_vKnockback.AsVector3());
     vFacing.Negate3();
     vFacing.w = 1.0f;
     vFacing.NormaliseXZ();
@@ -1580,11 +1580,11 @@ void ANTCharEntity::ShowPhased(TINT a_iUnk)
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         AModelInstance *pModel = oModel;
         if (a_iUnk != 0)
-            pModel->m_uiUnk14 |= 8;
+            pModel->m_iFlags |= 8;
         else
-            pModel->m_uiUnk14 &= ~8;
+            pModel->m_iFlags &= ~8;
     }
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         if (a_iUnk != 0)
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         else
@@ -1598,7 +1598,7 @@ void ANTCharEntity::OnVisibilityChanged(TBOOL a_bOn)
     TBOOL bFlag;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        if (!(oModel->m_uiUnk14 & 8))
+        if (!(oModel->m_iFlags & 8))
             bFlag = 0;
         else
             bFlag = 1;
@@ -1613,7 +1613,7 @@ void ANTCharEntity::OnVisibilityChanged(TBOOL a_bOn)
 
 void ANTCharEntity::GetTargetPosition(TVector4 &a_rOut)
 {
-    if (m_iUnk2C0 == -1) {
+    if (m_iTargetBone == -1) {
         ANTWorldEntity::GetTargetPosition(a_rOut);
     } else {
         GetTargetBonePosition(a_rOut);
@@ -1623,13 +1623,13 @@ void ANTCharEntity::GetTargetPosition(TVector4 &a_rOut)
 void ANTCharEntity::GetTargetBonePosition(TVector4 &a_rOut)
 {
     TMatrix44 oMatrix;
-    if (m_iUnk2C0 == -1) {
+    if (m_iTargetBone == -1) {
         GetPosition(a_rOut);
         return;
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->GetBoneMatrix(m_iUnk2C0, oMatrix);
+        oModel->GetBoneMatrix(m_iTargetBone, oMatrix);
     }
     a_rOut = oMatrix.GetTranslation();
 }
@@ -1664,16 +1664,16 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
     if (!CanBeControlled())
         return;
     if (a_iOn == 1) {
-        m_iUnk2B4 = a_iOn;
-        m_pUnk2B8 = a_pOther;
+        m_iPossessed = a_iOn;
+        m_pPossessor = a_pOther;
         FindComponent<AAISchedule>()->SetUnk10(0);
         FindComponent<AAIBehaviour>()->SetUnk10(0);
         FindComponent<AAINavigator>()->SetUnk10(0);
         FindComponent<AMotorComponent>()->SetGroundFriction(10.0f);
         ResetComponents();
     } else {
-        m_iUnk2B4 = 0;
-        m_pUnk2B8 = TNULL;
+        m_iPossessed = 0;
+        m_pPossessor = TNULL;
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
@@ -1684,15 +1684,15 @@ void ANTCharEntity::SetControlled(TINT a_iOn, TObject *a_pOther)
 
 void ANTCharEntity::ReturnToSafePosition()
 {
-    SetPosition(m_vUnk2D0);
+    SetPosition(m_vTeleportPosition);
     m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
 }
 
 inline TBOOL ANTCharEntity::IsPlayerControlled() { return m_iUnk284; }
 
-inline TINT ANTCharEntity::IsDead() { return m_iUnk180 + m_iUnk294 <= 0; }
+inline TINT ANTCharEntity::IsDead() { return m_iHealth + m_iUnk294 <= 0; }
 
-inline TINT ANTCharEntity::IsInvulnerable() { return m_iUnk22C; }
+inline TINT ANTCharEntity::IsInvulnerable() { return m_iInDeathZone; }
 
 inline void *ANTCharEntity::GetPhasedOut() { return m_pUnk224; }
 
@@ -1702,11 +1702,11 @@ inline TINT ANTCharEntity::GetMoveProbeFlags() { return m_iUnk164; }
 
 inline TINT ANTCharEntity::IsAttacking() { return 0; }
 
-inline TBOOL ANTCharEntity::SetWeapon(TINT a_iState) { m_iUnk174 = a_iState; return 1; }
+inline TBOOL ANTCharEntity::SetWeapon(TINT a_iState) { m_iWeapon = a_iState; return 1; }
 
-inline bool ANTCharEntity::IsResizing() { return m_fUnk240 != m_fUnk23C; }
+inline bool ANTCharEntity::IsResizing() { return m_fCurrentScale != m_fTargetScale; }
 
-inline TINT ANTCharEntity::IsResized() { return m_fUnk240 != 1.0f && !IsResizing(); }
+inline TINT ANTCharEntity::IsResized() { return m_fCurrentScale != 1.0f && !IsResizing(); }
 
 inline TINT ANTCharEntity::IsShielding() { return 0; }
 
@@ -1728,15 +1728,15 @@ inline TFLOAT ANTCharEntity::GetChargeTime() { return -1.0f; }
 
 inline TBOOL ANTCharEntity::AttackDrawsHelp() { return 1; }
 
-inline TINT ANTCharEntity::IsCallingForHelp() { return m_iUnk2C4; }
+inline TINT ANTCharEntity::IsCallingForHelp() { return m_iCallingForHelp; }
 
-inline void ANTCharEntity::SetCallingForHelp(TINT a_iUnk) { m_iUnk2C4 = a_iUnk; }
+inline void ANTCharEntity::SetCallingForHelp(TINT a_iUnk) { m_iCallingForHelp = a_iUnk; }
 
 inline TINT ANTCharEntity::CanBeKnockedBack() { return 1; }
 
 inline void ANTCharEntity::OnPossessed() {}
 
-inline void ANTCharEntity::StartHitCooldown() { m_fUnk178 = lbl_80197CDC; }
+inline void ANTCharEntity::StartHitCooldown() { m_fHitCooldown = lbl_80197CDC; }
 
 // The word at 0x24 of the object at 0xC of the tuning-data singleton: the
 // other units read it as a float (ADannyBehaviour), this one as a word.

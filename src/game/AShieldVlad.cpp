@@ -64,7 +64,7 @@ AShieldVlad::~AShieldVlad()
 void AShieldVlad::Raise()
 {
     AShield::Raise();
-    m_pUnk20->m_iFlags = 0x80;
+    m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)

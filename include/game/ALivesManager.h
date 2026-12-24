@@ -24,7 +24,7 @@ public:
     static void SetInfiniteLives(TBOOL a_bValue);
     static TBOOL ms_bUnk80195D10 __asm__("lbl_80195D10");
 
-    TINT m_iUnk4; // 0x4: the value
+    TINT m_iLives; // 0x4: the value
 };
 
 inline TBOOL ALivesManager::IsSingletonCreated()

@@ -69,12 +69,12 @@ TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 
 AMiniFleabot::AMiniFleabot()
     : AEnemy(lbl_80197138), m_iUnk400(0), m_iUnk404(0), m_iUnk408(0),
-      m_iUnk40C(1), m_iUnk410(-1), m_iUnk414(-1), m_pUnk478(TNULL),
-      m_fUnk470(0.0f), m_fUnk474(0.0f), m_fUnk484(0.0f), m_fUnk488(0.0f),
-      m_fUnk48C(0.0f),
+      m_iLineOfSight(1), m_iFootBone(-1), m_iGunBone(-1), m_pBomb(TNULL),
+      m_fAttackTime(0.0f), m_fAttackRunning(0.0f), m_fScale1(0.0f), m_fScale2(0.0f),
+      m_fScale3(0.0f),
       // The effect's second argument is loaded as an integer, as in
       // AProjectileAirBlastGrenade and AProjectileFreezeRayCharged.
-      m_oUnk490(0.5f, 0.0f), m_oUnk4B0(lbl_80196F48, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
+      m_oPulse(0.5f, 0.0f), m_oShockwave(lbl_80196F48, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
 {
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
@@ -88,18 +88,18 @@ AMiniFleabot::AMiniFleabot()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = 6.0f;
-    pChar->m_fUnk15C = 6.0f;
-    pChar->m_iUnk17C = g_pUnk80195B58->m_pUnk0->m_iUnk0;
-    m_iUnk180 = pChar->m_iUnk17C;
+    pChar->m_fMoveSpeed = 6.0f;
+    pChar->m_iMaxHealth = g_pUnk80195B58->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(6.0f);
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk414 = oModel->GetBone(TString8("ch_locator_gun"));
+        m_iGunBone = oModel->GetBone(TString8("ch_locator_gun"));
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        m_iUnk410 = oModel->GetBone(TString8("c_r_foot"));
+        m_iFootBone = oModel->GetBone(TString8("c_r_foot"));
     }
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
@@ -128,16 +128,16 @@ static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
 
 void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk400 != 0 && m_oUnk420.m_iUnk3C != 0)
+    if (m_iUnk400 != 0 && m_oJump.m_iUnk3C != 0)
         UpdateJump(a_fDeltaTime);
 
     if (m_oUnk3D4.IsSet(3) && m_iUnk400 != 0) {
         SetState(0x63, -1.0f);
-        m_oUnk420.Cancel();
+        m_oJump.Cancel();
     }
 
     TVector4 vTarget;
-    if (m_pUnk478 != TNULL && m_oComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
+    if (m_pBomb != TNULL && m_oComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
         m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
         vTarget.Substract(GetTranslation());
         vTarget.NormaliseXZ();
@@ -161,9 +161,9 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
     }
 
     vTarget.Set(0.0f, a_fDeltaTime * 10.0f, 0.0f, 1.0f);
-    if (m_pUnk478 != TNULL) {
-        m_fUnk470 += a_fDeltaTime;
-        if (m_fUnk470 > 5.0f)
+    if (m_pBomb != TNULL) {
+        m_fAttackTime += a_fDeltaTime;
+        if (m_fAttackTime > 5.0f)
             StopJumpEffect();
     }
     UpdateShockwave(a_fDeltaTime);
@@ -174,7 +174,7 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
 {
     TFLOAT fLookAhead = 0.0f;
     TVector4 vTarget;
-    AAIJumpTrajectory *pPlanner = &m_oUnk420;
+    AAIJumpTrajectory *pPlanner = &m_oJump;
     pPlanner->Update(a_fDeltaTime);
     pPlanner->GetPosition(vTarget, fLookAhead);
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
@@ -197,7 +197,7 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
     if (pHit1 != TNULL || pHit2 != TNULL || !CanBeSeenFrom(&vTarget)) {
         SetState(0x63, -1.0f);
-        m_oUnk420.m_iUnk3C = 0;
+        m_oJump.m_iUnk3C = 0;
     } else {
         SetPosition(vTarget);
     }
@@ -205,10 +205,10 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
 
 void AMiniFleabot::StopJumpEffect()
 {
-    if (m_pUnk478 != TNULL) {
-        m_fUnk470 = 0.0f;
-        m_pUnk478->Finish();
-        m_pUnk478 = TNULL;
+    if (m_pBomb != TNULL) {
+        m_fAttackTime = 0.0f;
+        m_pBomb->Finish();
+        m_pBomb = TNULL;
     }
 }
 
@@ -219,7 +219,7 @@ AMiniFleabotBehaviour *AMiniFleabot::CreateBehaviour()
         static_cast<AMiniFleabotBehaviour *>(AMiniFleabotBehaviour::ms_oClass.CreateObject());
 
     pBehaviour->SetOwner(pChar);
-    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -232,7 +232,7 @@ void AMiniFleabot::CreateSchedule()
         static_cast<AMiniFleabotSchedule *>(AMiniFleabotSchedule::ms_oClass.CreateObject());
 
     pSchedule->SetOwner(pChar);
-    pSchedule->m_pUnk0C = pChar;
+    pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
 }
@@ -258,7 +258,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
-    if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pUnk478 != TNULL) {
+    if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pBomb != TNULL) {
         TVector4 vVelocity;
         ANTCharEntity &rChar = GetChar();
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
@@ -269,7 +269,7 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             // local here. Its type and name are guesses.
             TVector4 vUnused;
             TVector4 vGun;
-            rChar.GetAnimatable()->GetModelRef()->GetBoneMatrix(m_iUnk414, oMatrix);
+            rChar.GetAnimatable()->GetModelRef()->GetBoneMatrix(m_iGunBone, oMatrix);
             oMatrix.GetTranslation(vGun);
             vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
             TFLOAT fMagnitude = vVelocity.Magnitude();
@@ -281,9 +281,9 @@ void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             vVelocity = vDirection;
             vVelocity.y = -5.0f;
         }
-        m_fUnk470 = 0.0f;
-        m_pUnk478->Launch(vVelocity);
-        m_pUnk478 = TNULL;
+        m_fAttackTime = 0.0f;
+        m_pBomb->Launch(vVelocity);
+        m_pBomb = TNULL;
     }
 }
 
@@ -297,7 +297,7 @@ void AMiniFleabot::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_p
 
 void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
 {
-    if (m_pUnk478 != TNULL)
+    if (m_pBomb != TNULL)
         StopJumpEffect();
 
     switch (a_iUnk) {
@@ -309,16 +309,16 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(GetModelRef(this));
-            oModel->GetBoneMatrix(m_iUnk414, oMatrix);
+            oModel->GetBoneMatrix(m_iGunBone, oMatrix);
         }
         ANTCharEntity *pChar = this;
         oMatrix.GetTranslation(vGun);
         vDirection = pChar->GetFacing();
-        m_pUnk478 = (AProjectileFleabotBomb *)AProjectileManager::ms_pSingleton->Fire(0x18, vGun, vDirection);
-        if (m_pUnk478 != TNULL) {
-            m_fUnk470 = 0.0f;
-            m_pUnk478->m_pOwner40 = pChar;
-            FollowBone(m_pUnk478, m_iUnk414);
+        m_pBomb = (AProjectileFleabotBomb *)AProjectileManager::ms_pSingleton->Fire(0x18, vGun, vDirection);
+        if (m_pBomb != TNULL) {
+            m_fAttackTime = 0.0f;
+            m_pBomb->m_pOwner40 = pChar;
+            FollowBone(m_pBomb, m_iGunBone);
         }
         return;
     }
@@ -326,7 +326,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         if (m_pAnimD0->IsPlayingAnimation(lbl_801970EC) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970EC);
         AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
-        m_vUnk460 = m_vTranslation;
+        m_vJumpStart = m_vTranslation;
         m_iUnk408 = 0;
         PlanJump();
         m_iUnk400 = 1;
@@ -343,7 +343,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(GetModelRef(this));
-            oModel->GetBoneMatrix(m_iUnk410, oMatrix);
+            oModel->GetBoneMatrix(m_iFootBone, oMatrix);
         }
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
@@ -361,13 +361,13 @@ void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     switch (GetState()) {
     case 2:
-        m_fUnk474 -= a_fDeltaTime;
-        if (m_fUnk474 <= 0.0f) {
+        m_fAttackRunning -= a_fDeltaTime;
+        if (m_fAttackRunning <= 0.0f) {
             if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0) {
                 m_pAnimD0->PlayAnimation(lbl_801970A0);
                 TFLOAT fMin = 2.0f;
                 TFLOAT fMax = 6.0f;
-                m_fUnk474 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
+                m_fAttackRunning = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
             }
         } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
             m_pAnimD0->PlayAnimation(lbl_801970A8);
@@ -466,16 +466,16 @@ void AMiniFleabot::PlanJump()
             TVector4 vNext;
             TVector4 vNode;
             vNode = pNode->m_vPosition;
-            m_iUnk40C = 1;
+            m_iLineOfSight = 1;
             TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
             TFLOAT fHeight =
                 TVector4::DistanceXZ(vNode, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
-            m_oUnk420.SetTimeScale(0.7f);
-            m_oUnk420.Create(vGravity, m_vTranslation, vNode,
+            m_oJump.SetTimeScale(0.7f);
+            m_oJump.Create(vGravity, m_vTranslation, vNode,
                                   TMath::Min(m_vTranslation.y, vNode.y) - fHeight);
-            m_oUnk420.GetPosition(vStart, 0.0f);
-            for (TFLOAT fTime = 0.1f; fTime <= m_oUnk420.GetTotalTime() - 0.1f; fTime += 0.1f) {
-                m_oUnk420.GetPosition(vNext, fTime);
+            m_oJump.GetPosition(vStart, 0.0f);
+            for (TFLOAT fTime = 0.1f; fTime <= m_oJump.GetTotalTime() - 0.1f; fTime += 0.1f) {
+                m_oJump.GetPosition(vNext, fTime);
                 fLength = TVector4::Distance(vStart, vNext);
                 fLength += GetUnk80();
                 ACollisionHitList oPathHits;
@@ -484,13 +484,13 @@ void AMiniFleabot::PlanJump()
                 if (pHit != TNULL) {
                     TObject *pObject = pHit->m_pOwner;
                     if (pObject != static_cast<TObject *>(this)) {
-                        m_iUnk40C = 0;
+                        m_iLineOfSight = 0;
                         break;
                     }
                 }
                 vStart = vNext;
             }
-            if (m_iUnk40C != 0)
+            if (m_iLineOfSight != 0)
                 pBest = pNode;
         }
 
@@ -508,12 +508,12 @@ void AMiniFleabot::PlanJump()
 
     TVector4 vGravity(0.0f, g_pUnk80195B58->m_pUnk0->m_fUnk8, 0.0f, 1.0f);
     TFLOAT fHeight = TVector4::DistanceXZ(vTarget, m_vTranslation) / g_pUnk80195B58->m_pUnk0->m_fUnk4 + 2.0f;
-    m_oUnk420.SetTimeScale(0.7f);
+    m_oJump.SetTimeScale(0.7f);
     TFLOAT fApex = (GetTranslation().y + vTarget.y) * 0.5f - fHeight;
     const TFLOAT &rLowest = TMath::Min(m_vTranslation.y, vTarget.y);
     if (fApex >= rLowest)
         fApex = rLowest - 0.1f;
-    m_oUnk420.Create(vGravity, m_vTranslation, vTarget, fApex);
+    m_oJump.Create(vGravity, m_vTranslation, vTarget, fApex);
     if (m_iUnk408 == 1)
         PlanJump();
 }
@@ -555,7 +555,7 @@ void AMiniFleabot::StartShockwave()
         TVector4 vHit;
         TVector4 vNormal;
         TFLOAT fDistance = 5.0f;
-        void *pFilter = m_pUnk20;
+        void *pFilter = m_pCollision;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
         if (pCollision->CollideRayUp(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
@@ -566,7 +566,7 @@ void AMiniFleabot::StartShockwave()
                 TVector4 vPosition = vHit;
                 vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
                 oMatrix.SetTranslation(vPosition);
-                m_oUnk4B0.StartDelayed(oMatrix);
+                m_oShockwave.StartDelayed(oMatrix);
 
                 vHit.y += -0.02f;
                 oMatrix.SetTranslation(vHit);
@@ -590,9 +590,9 @@ void AMiniFleabot::StartShockwave()
         }
     }
 
-    m_fUnk484 = 0.0f;
-    m_fUnk488 = 2.5f;
-    m_fUnk48C = 0.1f;
+    m_fScale1 = 0.0f;
+    m_fScale2 = 2.5f;
+    m_fScale3 = 0.1f;
 }
 
 void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
@@ -600,34 +600,34 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     if (m_oModelRefs[0].Get() == TNULL || m_oModelRefs[1].Get() == TNULL)
         return;
 
-    m_oUnk4B0.Update(a_fDeltaTime);
-    m_fUnk488 += a_fDeltaTime * -2.5f;
-    m_fUnk484 += a_fDeltaTime;
-    m_oUnk490.Update(a_fDeltaTime);
-    m_oModelRefs[1]->SetFXMeshValues(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
-    if (m_fUnk484 > 0.6f) {
+    m_oShockwave.Update(a_fDeltaTime);
+    m_fScale2 += a_fDeltaTime * -2.5f;
+    m_fScale1 += a_fDeltaTime;
+    m_oPulse.Update(a_fDeltaTime);
+    m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fUnk0, 0, m_oPulse.GetUnk4(), 0);
+    if (m_fScale1 > 0.6f) {
         StopShockwave();
         return;
     }
 
     TFLOAT fAlpha = 0.0f;
-    if (m_fUnk484 < 0.05f)
-        fAlpha = m_fUnk484 * 20.0f;
+    if (m_fScale1 < 0.05f)
+        fAlpha = m_fScale1 * 20.0f;
     else
-        fAlpha = 1.0f - (m_fUnk484 - 0.05f) * 1.8181818f;
+        fAlpha = 1.0f - (m_fScale1 - 0.05f) * 1.8181818f;
     m_oModelRefs[0]->SetOpacity(fAlpha);
     m_oModelRefs[1]->SetOpacity(fAlpha);
 
-    m_fUnk48C += m_fUnk488 * a_fDeltaTime;
+    m_fScale3 += m_fScale2 * a_fDeltaTime;
     TVector4 vScale = TVector4::VEC_ZERO;
-    vScale.x = m_fUnk48C;
-    vScale.z = m_fUnk48C;
+    vScale.x = m_fScale3;
+    vScale.z = m_fScale3;
     vScale.y = 0.8f;
-    m_oModelRefs[0]->m_vScale.Set(m_fUnk48C, m_fUnk48C, m_fUnk48C, 1.0f);
+    m_oModelRefs[0]->m_vScale.Set(m_fScale3, m_fScale3, m_fScale3, 1.0f);
     m_oModelRefs[1]->m_vScale = vScale;
 
     TVector4 vSphere = m_vTranslation;
-    TFLOAT fRadius = m_fUnk48C * 0.44f;
+    TFLOAT fRadius = m_fScale3 * 0.44f;
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =

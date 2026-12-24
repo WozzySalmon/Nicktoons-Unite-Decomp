@@ -9,9 +9,9 @@
 class ALightingData {
 public:
     TVector4 m_vNormal;       // 0x0..0xF
-    TFLOAT m_fUnk10;          // 0x10: scaled by the render manager's fog distance
+    TFLOAT m_fFogScale;          // 0x10: scaled by the render manager's fog distance
     TFLOAT m_fUnk14;          // 0x14
-    TUINT8 m_aucUnk18[4];     // 0x18..0x1B: the fog colour
+    TUINT8 m_aucFogColour[4];     // 0x18..0x1B: the fog colour
     union {
         TUINT32 m_uiSource0; // 0x1C..0x1F: first packed colour
         TUINT8 m_aucSource0[4];

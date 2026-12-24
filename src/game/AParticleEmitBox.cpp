@@ -55,7 +55,7 @@ void AParticleEmitBox::LoadProperties(const PProperties *a_pProperties, AParticl
 
 void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
-    TVector4 vVelocity = a_pEmitter->m_pUnkC->m_vUnk90;
+    TVector4 vVelocity = a_pEmitter->m_pUnkC->m_vVelocity;
     vVelocity.w = 1.0f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
@@ -68,16 +68,16 @@ void AParticleEmitBox::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TV
     TVector4 vRight = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
 
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
     *a_pPosition += vRight * pRandom->GetFloatMinMax(-m_fUnk4, m_fUnk4);
     *a_pPosition += vUp * pRandom->GetFloatMinMax(-m_fUnk8, m_fUnk8);
     *a_pPosition += vVelocity * pRandom->GetFloatMinMax(-m_fUnkC, m_fUnkC);
 
     if (m_iUnk18 == 1) {
-        if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition) == 0.0f) {
+        if (TVector4::DistanceSq(*a_pPosition, a_pEmitter->m_pUnkC->m_pSystem->m_vPosition) == 0.0f) {
             *a_pDirection = vVelocity;
         } else {
-            *a_pDirection = *a_pPosition - a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
+            *a_pDirection = *a_pPosition - a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
             a_pDirection->Normalise();
         }
     } else {

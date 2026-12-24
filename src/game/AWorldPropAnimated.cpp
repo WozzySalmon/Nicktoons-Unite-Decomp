@@ -45,10 +45,10 @@ AWorldPropAnimated::AWorldPropAnimated(const TPString8 &a_rName)
 
 AWorldPropAnimated::~AWorldPropAnimated()
 {
-    if (m_pUnk20) {
-        if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Destruct(3);
-        delete m_pUnk20;
+    if (m_pCollision) {
+        if (m_pCollision->m_pList)
+            m_pCollision->m_pList->Destruct(3);
+        delete m_pCollision;
     }
 }
 
@@ -63,33 +63,33 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
         UpdateRadius();
     }
 
-    if (m_pUnk20 == TNULL) {
-        m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
-        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    if (m_pCollision == TNULL) {
+        m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-            m_pUnk20->m_pList = pList;
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            m_pCollision->m_pList = pList;
         } else {
-            m_pUnk20->m_vHalfSize = oVec;
+            m_pCollision->m_vHalfSize = oVec;
         }
     }
 
     m_bPhaseable = TFALSE;
     if (a_pProperties->GetIntAsBool(m_bPhaseable, "Phaseable")) {
-        TINT iFlags = m_pUnk20->m_iFlags;
+        TINT iFlags = m_pCollision->m_iFlags;
         if (m_bPhaseable == TFALSE)
             iFlags |= 0x10;
         else
             iFlags &= ~0x10;
-        m_pUnk20->m_iFlags = iFlags;
+        m_pCollision->m_iFlags = iFlags;
     }
 
-    m_pUnk20->m_iFlags |= 0x200;
+    m_pCollision->m_iFlags |= 0x200;
     TBOOL bSolid = TTRUE;
     a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
-        m_pUnk20->m_iFlags = bSolid;
+        m_pCollision->m_iFlags = bSolid;
 }
 
 void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
@@ -113,19 +113,19 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
     SetHalfSize(*a_pAABB);
     UpdateRadius();
 
-    if (m_pUnk20 == TNULL) {
-        m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
-        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    if (m_pCollision == TNULL) {
+        m_pCollision = new ACollisionObject(this, lbl_80197CF8);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-            m_pUnk20->m_pList = pList;
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            m_pCollision->m_pList = pList;
         } else {
-            m_pUnk20->m_vHalfSize = *a_pAABB;
+            m_pCollision->m_vHalfSize = *a_pAABB;
         }
     }
 
-    m_pUnk20->m_iFlags &= ~0x10;
+    m_pCollision->m_iFlags &= ~0x10;
     SetMatrix(*a_pTransform);
 }
 
@@ -133,7 +133,7 @@ void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a
 // prop moved when it is hashed and its XZ position changed.
 static inline void AWorldPropAnimated_HashCheck(AWorldPropAnimated *a_pThis, const TVector4 &a_rOld)
 {
-    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
+    if ((a_pThis->m_ucEntityBits & 4) != 0) {
         TFLOAT fDistSq = (a_pThis->m_vTranslation.x - a_rOld.x) * (a_pThis->m_vTranslation.x - a_rOld.x) +
                          (a_pThis->m_vTranslation.z - a_rOld.z) * (a_pThis->m_vTranslation.z - a_rOld.z);
         if (fDistSq <= 0.0f)
@@ -146,8 +146,8 @@ void AWorldPropAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
-    if (m_pUnk20)
-        m_pUnk20->SetUnk10(GetCentre());
+    if (m_pCollision)
+        m_pCollision->SetUnk10(GetCentre());
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
@@ -156,8 +156,8 @@ void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
-    if (m_pUnk20)
-        m_pUnk20->SetUnk10(GetCentre());
+    if (m_pCollision)
+        m_pCollision->SetUnk10(GetCentre());
     m_pAnimD0->GetModelRef()->SetMatrix(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
@@ -166,14 +166,14 @@ TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a
 {
     if (((const TString8 *)a_rName)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-        pSet->RemoveAnimation(m_pUnkE8);
+        pSet->RemoveAnimation(m_pDefaultAnimation);
         ANamedAnimationSettings oVec;
-        ANamedAnimation *pAnimation = m_pUnkE8;
+        ANamedAnimation *pAnimation = m_pDefaultAnimation;
         oVec.m_iUnk10 = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
         TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
-            pSet->AddAnimation(m_pUnkE8);
+            pSet->AddAnimation(m_pDefaultAnimation);
             AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
             m_pAnimD0->KillAllAnimations();
             AToshiAnimationRef *pRef = m_pAnimD0->PlayAnimation(a_rName);

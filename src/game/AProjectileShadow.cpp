@@ -81,7 +81,7 @@ void AProjectileShadow::Stop()
         m_pUnk8 = TNULL;
     }
     if (lbl_80195D6C == 0 && lbl_80195D68) {
-        lbl_80195D68->m_pUnkC->m_pUnk0->Kill();
+        lbl_80195D68->m_pUnkC->m_pSystem->Kill();
         lbl_80195D68 = TNULL;
     }
 }

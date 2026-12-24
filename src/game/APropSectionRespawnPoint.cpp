@@ -41,6 +41,6 @@ void APropSectionRespawnPoint::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (a_pUnk->GetClass()->IsA(pClass))
     {
-        APlayerManager::ms_pSingleton->m_vecUnk2F0 = m_vecUnk110;
+        APlayerManager::ms_pSingleton->m_vSpawnPosition = m_vecUnk110;
     }
 }

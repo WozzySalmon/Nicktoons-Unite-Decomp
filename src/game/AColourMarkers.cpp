@@ -129,7 +129,7 @@ void AColourMarkers::Update()
             TFLOAT fDistance = 10.0f;
             ACollisionHitList oHits;
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
+                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pCollision, TNULL, 2, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1U && fDistance >= 0.0f) {
                 if (GetHitEntity(pHit)->TestUnkB8(0x80)) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
@@ -144,7 +144,7 @@ void AColourMarkers::Update()
             TFLOAT fDistance = 10.0f;
             ACollisionHitList oHits;
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+                vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pCollision, TNULL, 1, -0xB1, 0x27);
             ACollisionHitListIterator oCur = oHits.Begin();
             if (pHit != TNULL) {
                 ACollisionHitListIterator oEnd = oHits.End();

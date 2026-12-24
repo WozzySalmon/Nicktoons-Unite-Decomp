@@ -9,12 +9,12 @@ TDEFINE_CLASS(ABarrier, ANTWorldEntity, 0x10000, 16);
 
 ABarrier::ABarrier()
 {
-    m_pUnk20 = new ACollisionObject(this, 0);
+    m_pCollision = new ACollisionObject(this, 0);
 }
 
 ABarrier::~ABarrier()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 void ABarrier::ProcessParams(AEntityParams *a_pProperties)
@@ -25,7 +25,7 @@ void ABarrier::ProcessParams(AEntityParams *a_pProperties)
     pVec->Multiply(0.5f);
     SetHalfSize(*pVec);
 
-    m_pUnk20->m_vHalfSize = *pVec;
+    m_pCollision->m_vHalfSize = *pVec;
 
     AEntityParam *pMask = a_pProperties->FindParam("CollisionMask");
     if (pMask) {
@@ -37,9 +37,9 @@ void ABarrier::ProcessParams(AEntityParams *a_pProperties)
         } else {
             iMask = GetCollisionMask((const char *)pMask->m_pUnk10);
         }
-        m_pUnk20->m_iFlags = iMask;
+        m_pCollision->m_iFlags = iMask;
     } else {
-        m_pUnk20->m_iFlags = lbl_80197CF8;
+        m_pCollision->m_iFlags = lbl_80197CF8;
     }
 }
 
@@ -54,12 +54,12 @@ void ABarrier::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     ANTWorldEntity::SetMatrix(a_rcTransform);
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vCentre = oVec;
+    m_pCollision->m_vCentre = oVec;
 }
 
 void ABarrier::SetPosition(const TVector4 &a_rcPosition)
 {
     ANTWorldEntity::SetPosition(a_rcPosition);
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vCentre = oVec;
+    m_pCollision->m_vCentre = oVec;
 }

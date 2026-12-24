@@ -89,7 +89,7 @@ void AGoddardISDSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void AGoddardISDSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x72) {
-        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C));
+        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
         static_cast<AGoddardISD &>(oEntity).StopBeam();
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
@@ -99,13 +99,13 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     switch (a_iUnk) {
     case 0x73: {
-        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C));
+        ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner));
         static_cast<AGoddardISD &>(oEntity).m_iUnk400 = 0;
         break;
     }
     case 0x10: {
-        AGoddardISD *pEnemy = m_pUnk0C
-            ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C)))
+        AGoddardISD *pEnemy = m_pOwner
+            ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pOwner)))
             : TNULL;
         pEnemy->NotifyRemoved();
         break;
@@ -116,7 +116,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 
 TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
 {
-    TINT iState = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+    TINT iState = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     switch (iState) {
     case 0x19:
         return g_pUnk80195B4C->m_pUnk4->m_afUnk0[0];

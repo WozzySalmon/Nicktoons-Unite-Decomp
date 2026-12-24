@@ -25,33 +25,33 @@ public:
     // Sets the fields back to their starting values.
     void Reset();
 
-    AParticleSystemGeneric *m_pUnk0; // 0x0: the system the emitter belongs to
+    AParticleSystemGeneric *m_pSystem; // 0x0: the system the emitter belongs to
     AParticleEmitterType *m_pUnk4;  // 0x4
-    void SetVelocity(const TVector4 &a_rcVelocity) { m_vUnk90 = a_rcVelocity; }
+    void SetVelocity(const TVector4 &a_rcVelocity) { m_vVelocity = a_rcVelocity; }
 
     TINT m_iUnk8;                   // 0x8
-    TINT m_iUnkC;                   // 0xC: the particle limit divided by the emitter's slot 8
+    TINT m_iLimit;                   // 0xC: the particle limit divided by the emitter's slot 8
     TINT m_iUnk10;                  // 0x10: 1 at first
-    TINT m_iUnk14;                  // 0x14: nonzero: emit inside a box
+    TINT m_iInBox;                  // 0x14: nonzero: emit inside a box
     TUINT8 m_aUnk18[0x20 - 0x18];
     // Arrays: the constructor builds them with loops. The first vector is
     // the emitter's position.
     TVector4 m_avUnk20[3];          // 0x20
     TVector4 m_avUnk50[2];          // 0x50
-    TFLOAT m_afUnk70[2];            // 0x70: size range override (-1.0f: none)
-    TFLOAT m_fUnk78;                // 0x78: the emitter's age (AParticleEmitter::IsFinished)
+    TFLOAT m_afSizeOverride[2];            // 0x70: size range override (-1.0f: none)
+    TFLOAT m_fAge;                // 0x78: the emitter's age (AParticleEmitter::IsFinished)
     TFLOAT m_fUnk7C;                // 0x7C
     TFLOAT m_fUnk80;                // 0x80
-    TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Kill sets it to 1
-    TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail
-    TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::StopEmitting's first argument
-    TVector4 m_vUnk90;              // 0x90: the emitter's velocity
-    TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::CanEmit)
+    TINT m_iKilled;                  // 0x84: AParticleSystemGeneric::Kill sets it to 1
+    TINT m_iEndTrail;                  // 0x88: set to 1 by the projectiles that end their trail
+    TINT m_iStopEmitting;                  // 0x8C: AParticleSystemGeneric::StopEmitting's first argument
+    TVector4 m_vVelocity;              // 0x90: the emitter's velocity
+    TINT m_iNumAlive;                  // 0xA0: the live particles (AParticleEmitter::CanEmit)
     TUINT8 m_aUnkA4[0xB0 - 0xA4];
-    TVector4 m_vUnkB0;              // 0xB0: the particles' mean position (AParticleEmitter::Update)
-    TINT m_iUnkC0;                  // 0xC0: the particles updated this frame
-    TINT m_iUnkC4;                  // 0xC4: the visible ones among them
-    TINT m_iUnkC8;                  // 0xC8
+    TVector4 m_vMeanPosition;              // 0xB0: the particles' mean position (AParticleEmitter::Update)
+    TINT m_iNumUpdated;                  // 0xC0: the particles updated this frame
+    TINT m_iNumVisible;                  // 0xC4: the visible ones among them
+    TINT m_iRenderCount;                  // 0xC8
 };
 
 // The particle emitter (0x20 bytes; its code is in game/AParticleEmitter.cpp).

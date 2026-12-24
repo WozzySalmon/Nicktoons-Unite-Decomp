@@ -77,15 +77,15 @@ public:
 
     TPString8 m_oExportedName;       // 0x0
     TPString8 m_oName;               // 0x4
-    TINT16 m_iUnk8;                  // 0x8: the sequence number, -1 if none
-    TINT m_iUnkC;                    // 0xC: 1 if the sequence is an overlay
-    TINT m_iUnk10;                   // 0x10: "Static"
-    TINT m_iUnk14;                   // 0x14: "Loop"
-    TFLOAT m_fUnk18;                 // 0x18: the blend-out time
-    TFLOAT m_fUnk1C;                 // 0x1C: the blend-in time
-    TFLOAT m_fUnk20;                 // 0x20: the weight
-    TFLOAT m_fUnk24;                 // 0x24: the speed
-    TFLOAT m_fUnk28;                 // 0x28: the animation's duration, read by APropGoddard's timer
+    TINT16 m_iSequence;                  // 0x8: the sequence number, -1 if none
+    TINT m_iOverlay;                    // 0xC: 1 if the sequence is an overlay
+    TINT m_iStatic;                   // 0x10: "Static"
+    TINT m_iLoop;                   // 0x14: "Loop"
+    TFLOAT m_fBlendOut;                 // 0x18: the blend-out time
+    TFLOAT m_fBlendIn;                 // 0x1C: the blend-in time
+    TFLOAT m_fWeight;                 // 0x20: the weight
+    TFLOAT m_fSpeed;                 // 0x24: the speed
+    TFLOAT m_fDuration;                 // 0x28: the animation's duration, read by APropGoddard's timer
     T2Allocator *m_pUnk2C;           // 0x2C
     BreakpointList m_oBreakpoints;   // 0x30
     TINT m_iUnk44;                   // 0x44

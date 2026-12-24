@@ -148,8 +148,8 @@ ADanny::ADanny()
     , m_pUnk584(TNULL)
     , m_iUnk588(1)
 {
-    m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk04;
-    m_iUnk180 = m_iUnk17C;
+    m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk04;
+    m_iHealth = m_iMaxHealth;
     CreateBaseComponents();
     CreateInputComponent();
     CreateAIComponents();
@@ -157,7 +157,7 @@ ADanny::ADanny()
     ADanny::SetHumanControlled(0);
     m_oComponents.m_pMotor->SetMaxSpeed(2.0f);
     {
-        m_fUnk80 = 0.4f;
+        m_fEntityRadius = 0.4f;
         TVector4 vColour(0.15f, 0.6f, 0.15f, 1.0f);
         ANTCharEntity::SetHalfSize(vColour);
     }
@@ -167,10 +167,10 @@ ADanny::ADanny()
     m_pUnk558->SetOwner(this);
     m_pUnk55C = new AWeaponGhostWail;
     m_pUnk55C->SetOwner(this);
-    m_pUnk3B0 = new AMissileEffect(this, 0x2A, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pRibbonEffect = new AMissileEffect(this, 0x2A, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
     m_pUnk584 = new AMissileEffect(this, 0x18, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk3B4 = new ADizzyStars(this, -0.4f);
-    m_pUnk3A8 = new AShieldDanny(this);
+    m_pPlayerDizzyStars = new ADizzyStars(this, -0.4f);
+    m_pShield = new AShieldDanny(this);
     m_iRightHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
     m_iLeftHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_l_locator"));
     m_iOverlayHandBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator01"));
@@ -181,22 +181,22 @@ ADanny::ADanny()
     AWeaponManager::ms_pSingleton->SelectFirst(3);
     APlayerEntity::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
-    m_strUnk8 = "danny";
+    m_strActorName = "danny";
     m_pAnimD0->GetModelRef()->SetPhase0();
-    m_pAnimD0->GetModelRef()->m_uiUnk14 &= ~8;
+    m_pAnimD0->GetModelRef()->m_iFlags &= ~8;
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
     m_iUnk3CC = 0x83;
-    m_iUnk3D0 = 0x8C;
+    m_iVoiceCue = 0x8C;
 }
 
 ADanny::~ADanny()
 {
-    if (m_pUnk3A8)
-        delete m_pUnk3A8;
-    if (m_pUnk3B4)
-        delete m_pUnk3B4;
-    if (m_pUnk3B0)
-        delete m_pUnk3B0;
+    if (m_pShield)
+        delete m_pShield;
+    if (m_pPlayerDizzyStars)
+        delete m_pPlayerDizzyStars;
+    if (m_pRibbonEffect)
+        delete m_pRibbonEffect;
     if (m_pUnk584)
         delete m_pUnk584;
     if (m_pUnk554)
@@ -211,7 +211,7 @@ void *ADanny::CreateBehaviour()
 {
     ADannyBehaviour *pBehaviour = (ADannyBehaviour *)ADannyBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
     ((AEntityComponentList *)((TUINT8 *)this + 0x9C))->AddComponent(pBehaviour);
     return pBehaviour;
@@ -221,7 +221,7 @@ void ADanny::CreateSchedule()
 {
     APlayerSchedule *pSchedule = (APlayerSchedule *)APlayerSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter((T2GenericSList::Node *)((TUINT8 *)this + 0x28));
     ((AEntityComponentList *)((TUINT8 *)this + 0x9C))->AddComponent(pSchedule);
 }
@@ -233,7 +233,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
     APlayerEntity::Tick(a_fDeltaTime);
     m_pUnk558->Update(a_fDeltaTime);
 
-    switch (m_iUnk174) {
+    switch (m_iWeapon) {
     case 0:
     case 1: {
         // The combo window closes after m_fUnk574 seconds.
@@ -286,7 +286,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 SetState(2, -1.0f);
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
             } else if (!(TVector4::DistanceXZ(m_vTranslation, m_pSpecialTarget->m_vTranslation) >=
-                         m_fUnk80 + m_pSpecialTarget->m_fUnk80)) {
+                         m_fEntityRadius + m_pSpecialTarget->m_fEntityRadius)) {
                 FindComponent<APlayerInputComponent>()->SetUnk10(1);
                 TINT iResult = TryPossess(m_pSpecialTarget);
                 m_pSpecialTarget = TNULL;
@@ -298,7 +298,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
                 TFLOAT fDistance = vDirection.NormaliseXZ();
                 SetState(1, -1.0f);
                 m_oComponents.m_pMotor->SetStick(TVector2(vDirection.x, vDirection.z) * 40.0f, a_fDeltaTime);
-                TFLOAT fScale = fDistance * 0.5f / (m_fUnk80 + m_pSpecialTarget->m_fUnk80);
+                TFLOAT fScale = fDistance * 0.5f / (m_fEntityRadius + m_pSpecialTarget->m_fEntityRadius);
                 TMath::Clip(fScale, 0.0f, 1.0f);
                 m_pAnimD0->GetModelRef()->SetOpacity(fScale);
             }
@@ -535,7 +535,7 @@ void ADanny::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 
 void ADanny::OnFistCharged()
 {
-    switch (m_iUnk174) {
+    switch (m_iWeapon) {
     case 0:
     case 1:
         m_iUnk56C = 2;
@@ -556,7 +556,7 @@ void ADanny::OnFistCharged()
 
 void ADanny::PlayChargeAnimation()
 {
-    switch (m_iUnk174) {
+    switch (m_iWeapon) {
     case 0:
     case 1: {
         TMatrix44 oMatrix;
@@ -593,15 +593,15 @@ void ADanny::PlayChargeAnimation()
 
 TBOOL ADanny::CanAttack(TINT a_iUnk)
 {
-    if ((m_iUnk174 == 0 && m_iUnk570 != 3) || m_iUnk174 == 2 ||
-        (m_iUnk174 == 1 && m_iUnk570 != 3))
+    if ((m_iWeapon == 0 && m_iUnk570 != 3) || m_iWeapon == 2 ||
+        (m_iWeapon == 1 && m_iUnk570 != 3))
         return APlayerEntity::CanAttack(a_iUnk);
     return 0;
 }
 
 void ADanny::Attack(TINT a_iUnk)
 {
-    switch (m_iUnk174) {
+    switch (m_iWeapon) {
     case 0:
     case 1: {
         if (m_iUnk56C == 1 && !m_pAnimD0->IsPlayingAnimation(s_strGhostFistCharging.m_oString) &&
@@ -682,21 +682,21 @@ void ADanny::Attack(TINT a_iUnk)
 TBOOL ADanny::SetWeapon(TINT a_iState)
 {
     ClearQueuedVoice();
-    if (m_pUnk44C)
+    if (m_pPossessedCharacter)
         EndPossession();
     switch (a_iState) {
     case 1:
-        m_pUnk444 = m_pUnk554;
+        m_pWeaponInUse = m_pUnk554;
         TrySetPhased(1);
         QueueVoice(0x86, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk0C);
         break;
     case 0:
     case 2:
-        m_pUnk444 = m_pUnk554;
+        m_pWeaponInUse = m_pUnk554;
         TrySetPhased(0);
         break;
     default:
-        m_pUnk444 = m_pUnk554;
+        m_pWeaponInUse = m_pUnk554;
         TrySetPhased(0);
         break;
     }
@@ -809,7 +809,7 @@ void ADanny::UpdateAttackState()
 {
     if (m_iUnk31C != 1)
         return;
-    if (m_iUnk174 == 2 && !m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttack.m_oString)
+    if (m_iWeapon == 2 && !m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttack.m_oString)
         && !m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttackStart.m_oString)) {
         if (!m_pAnimD0->IsPlayingAnimation(s_strGhostWailAttackEnd.m_oString))
             m_iUnk31C = 0;
@@ -840,7 +840,7 @@ void ADanny::OnDeath()
 void ADanny::StopAttack()
 {
     m_iUnk56C = 0;
-    switch (m_iUnk174) {
+    switch (m_iWeapon) {
     case 0:
     case 1:
     case 2:
@@ -861,12 +861,12 @@ void ADanny::StopAttack()
 
 void ADanny::OnActionButton(TINT a_iUnk)
 {
-    if (m_pUnk44C != TNULL && a_iUnk == 0) {
-    TVector4 vPos = m_pUnk44C->m_vTranslation;
-    TVector4 *pOther = m_pUnk44C->GetHalfSize();
+    if (m_pPossessedCharacter != TNULL && a_iUnk == 0) {
+    TVector4 vPos = m_pPossessedCharacter->m_vTranslation;
+    TVector4 *pOther = m_pPossessedCharacter->GetHalfSize();
     vPos.y -= pOther->y + pOther->y + GetHalfSize()->y + g_cvCollisionVerticalPushback.m_fValue;
-    if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, GetHalfSize(), m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL) {
-        if (m_pUnk44C == TNULL || m_iUnk454 == 0)
+    if (ACollisionManager2::ms_pSingleton->CollideAABB(vPos, GetHalfSize(), m_pCollision, TNULL, 0, -0xB1, 0x27) == TNULL) {
+        if (m_pPossessedCharacter == TNULL || m_iUnk454 == 0)
             EndPossession();
     }
     } else {
@@ -876,20 +876,20 @@ void ADanny::OnActionButton(TINT a_iUnk)
 
 void ADanny::OnCommandButton(TINT a_iUnk)
 {
-    if (!m_pUnk44C)
+    if (!m_pPossessedCharacter)
         APlayerEntity::OnCommandButton(a_iUnk);
 }
 
 TINT ADanny::OnShieldButton(TINT a_iOn, TINT a_iRetry)
 {
-    if (m_pUnk44C)
+    if (m_pPossessedCharacter)
         return 0;
     return APlayerEntity::OnShieldButton(a_iOn, a_iRetry);
 }
 
 void ADanny::UpdateAttackButton(TINT a_iUnk)
 {
-    if (m_pUnk44C == TNULL) {
+    if (m_pPossessedCharacter == TNULL) {
         if ((m_iUnk570 == 1 || m_iUnk570 == 2) && a_iUnk == 1) {
             m_iUnk380 = 0;
             if (m_iUnk3B8 == 1)
@@ -902,14 +902,14 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
         if (iCharging == 1) {
             if (a_iUnk == 0 && HasEnergy(AWeaponManager::ms_pSingleton->GetEnergyCost(3, 1))) {
                 m_iUnk31C = iCharging;
-                m_pUnk16C = FindTarget(10, 0);
+                m_pAttackTarget = FindTarget(10, 0);
                 m_pAnimD0->PlayAnimation(s_strGhostWailAttackStart.m_oString);
                 SetState(0x8A, -1.0f);
                 m_pUnk55C->SetWailState(1);
                 m_oComponents.m_pMotor->SetMovementLocked(1);
                 m_oComponents.m_pMotor->SetFaceVelocity(0);
             }
-        } else if (a_iUnk == 1 && m_iUnk174 == 2) {
+        } else if (a_iUnk == 1 && m_iWeapon == 2) {
             StopGhostWail();
         }
     } else {
@@ -920,7 +920,7 @@ void ADanny::UpdateAttackButton(TINT a_iUnk)
 TINT ADanny::CanGhostWail()
 {
     TINT iState = GetState();
-    if (m_iUnk174 == 2 && (IsMoveState(iState) != 0 || iState == 2))
+    if (m_iWeapon == 2 && (IsMoveState(iState) != 0 || iState == 2))
         return 1;
     return 0;
 }
@@ -951,23 +951,23 @@ void ADanny::StopGhostWail()
 
 TFLOAT ADanny::GetRunSpeed()
 {
-    if (m_pUnk44C)
-        return m_pUnk44C->m_fUnk15C + m_pUnk44C->m_fUnk15C * m_pUnk44C->m_fUnk160;
-    return m_fUnk15C + m_fUnk15C * m_fUnk160;
+    if (m_pPossessedCharacter)
+        return m_pPossessedCharacter->m_fMoveSpeed + m_pPossessedCharacter->m_fMoveSpeed * m_pPossessedCharacter->m_fSpeedBoost;
+    return m_fMoveSpeed + m_fMoveSpeed * m_fSpeedBoost;
 }
 
 TFLOAT ADanny::GetWalkSpeed()
 {
-    if (m_pUnk44C)
-        return m_pUnk44C->m_fUnk158 + m_pUnk44C->m_fUnk158 * m_pUnk44C->m_fUnk160;
-    return m_fUnk158 + m_fUnk158 * m_fUnk160;
+    if (m_pPossessedCharacter)
+        return m_pPossessedCharacter->m_fUnk158 + m_pPossessedCharacter->m_fUnk158 * m_pPossessedCharacter->m_fSpeedBoost;
+    return m_fUnk158 + m_fUnk158 * m_fSpeedBoost;
 }
 
 TINT ADanny::GetState()
 {
-    if (m_pUnk44C)
-        return m_pUnk44C->GetState();
-    return m_iUnk88;
+    if (m_pPossessedCharacter)
+        return m_pPossessedCharacter->GetState();
+    return m_iEntityState;
 }
 
 void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
@@ -979,8 +979,8 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
         if (m_pSpecialTarget != TNULL)
             return;
         ShowPhased(0);
-        m_pUnk20->m_iFlags = lbl_80197CF8;
-        m_iUnk24 = lbl_80197CFC | 8;
+        m_pCollision->m_iFlags = lbl_80197CF8;
+        m_iCollisionFlags = lbl_80197CFC | 8;
         SetPhasedOut(0);
         m_oComponents.m_pMotor->SetMaxSpeed(GetRunSpeed());
         FindComponent<APlayerInputComponent>()->SetUnk10(1);
@@ -989,8 +989,8 @@ void ADanny::SetState(TINT a_iState, TFLOAT a_fTime)
 
     if (a_iState == 0x13) {
         FindComponent<APlayerInputComponent>()->SetUnk10(0);
-        m_pUnk20->m_iFlags = 0x10;
-        m_iUnk24 = 0x50;
+        m_pCollision->m_iFlags = 0x10;
+        m_iCollisionFlags = 0x50;
         SetPhasedOut(1);
         m_oComponents.m_pMotor->SetMaxSpeed(lbl_801959F0);
         TVector4 vDirection = m_pSpecialTarget->m_vTranslation - m_vTranslation;
@@ -1040,7 +1040,7 @@ TINT ADanny::TrySetPhased(TINT a_iUnk)
 TBOOL ADanny::CanSwitchWeapon()
 {
     TBOOL bPhased = TFALSE;
-    if (m_iUnk174 == 1 && IsInsideObstacle() != 0)
+    if (m_iWeapon == 1 && IsInsideObstacle() != 0)
         bPhased = TTRUE;
     TBOOL bResult = TFALSE;
     if (APlayerEntity::CanSwitchWeapon() && !bPhased)
@@ -1101,12 +1101,12 @@ void ADanny::UpdateAttachments()
 
 TINT ADanny::CanPossess()
 {
-    if (!IsPlayerControlled() || m_pUnk44C != TNULL)
+    if (!IsPlayerControlled() || m_pPossessedCharacter != TNULL)
         return 0;
     TINT iState = GetState();
     if ((iState != 2 && !IsMoveState(iState)) || m_iUnk380 == 1)
         return 0;
-    TINT iValue = m_iUnk2E4;
+    TINT iValue = m_iEnergy;
     TBOOL bReady = iValue > GetPossessionCost();
     if (!bReady)
         SayOutOfEnergy();
@@ -1149,7 +1149,7 @@ void ADanny::UseSpecial(TINT a_iUnk)
             fClosest = fDistSq;
         }
     }
-    if (TVector4::Distance(m_vTranslation, pClosest->m_vTranslation) > m_fUnk80 + pClosest->m_fUnk80 + 0.75f)
+    if (TVector4::Distance(m_vTranslation, pClosest->m_vTranslation) > m_fEntityRadius + pClosest->m_fEntityRadius + 0.75f)
         return;
     m_pSpecialTarget = pClosest;
     SetState(0x13, -1.0f);
@@ -1157,20 +1157,20 @@ void ADanny::UseSpecial(TINT a_iUnk)
 
 TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    if (a_iUnk1 != 0 && m_pUnk44C != TNULL) {
+    if (a_iUnk1 != 0 && m_pPossessedCharacter != TNULL) {
         // Let go of the possessed entity: put Danny back beside it.
-        m_pUnk20->m_iFlags = lbl_80197CFC;
+        m_pCollision->m_iFlags = lbl_80197CFC;
         {
-            ANTCharEntity *pPossessed = m_pUnk44C;
+            ANTCharEntity *pPossessed = m_pPossessedCharacter;
             const TVector4 &rPosition = pPossessed->m_vTranslation;
             SetPosition(rPosition - *pPossessed->GetHalfSize() * TVector4(0.0f, 2.0f, 0.0f, 1.0f));
         }
-        m_pUnk44C->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
+        m_pPossessedCharacter->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
         const TClass *pClass = &AEnemy::ms_oClass;
-        if (m_pUnk44C->GetClass()->IsA(pClass))
+        if (m_pPossessedCharacter->GetClass()->IsA(pClass))
         {
             // The possessed entity is AEnemy's entity part, 0x10 into it.
-            AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk44C - 0x10);
+            AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pPossessedCharacter - 0x10);
             pEnemy->NotifyRemoved();
         }
         FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
@@ -1183,7 +1183,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_oComponents.GetBehaviour()->SetUnk10(1);
         ANTCharEntity::ResetComponents();
         SetVisible(1);
-        m_pUnk44C = TNULL;
+        m_pPossessedCharacter = TNULL;
         SetState(2, -1.0f);
         SetHumanControlled(IsPlayerControlled());
     }
@@ -1195,7 +1195,7 @@ TBOOL ADanny::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     }
     if (m_pUnk554 != TNULL)
         m_pUnk554->StopCharge();
-    if (m_iUnk174 == 1)
+    if (m_iWeapon == 1)
         m_pUnk558->SetPhased(a_iUnk1 ^ 1);
     return APlayerEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
@@ -1217,12 +1217,12 @@ TINT ADanny::IsAttacking()
 
 TINT ADanny::TryPossess(void *a_pUnk)
 {
-    TINT iValue = m_iUnk2E4;
+    TINT iValue = m_iEnergy;
     if (iValue <= GetPossessionCost())
         return 0;
     TINT iRet = StartPossession((ANTCharEntity *)a_pUnk);
     if (iRet == 1)
-        m_fUnk450 = -1.0f;
+        m_fHoldTime = -1.0f;
     return iRet;
 }
 
@@ -1251,7 +1251,7 @@ TINT ADanny::PlayIdleAnimation(TINT a_iUnk)
 
 void ADanny::SetHumanControlled(TINT a_iUnk)
 {
-    if (a_iUnk == 0 && m_iUnk174 == 1) {
+    if (a_iUnk == 0 && m_iWeapon == 1) {
         SetWeapon(0);
         AWeaponManager::ms_pSingleton->SelectFirst(3);
     }

@@ -36,22 +36,22 @@ void AParticleEmitCone::LoadProperties(const PProperties *a_pProperties, APartic
     TFLOAT fMin = pAngles->GetValue(0)->GetFloat();
     TFLOAT fMax = pAngles->GetValue(1)->GetFloat();
 
-    m_fUnk4 = fMin * s_fDegToRad;
-    m_fUnk8 = fMax * s_fDegToRad;
+    m_fHalfAngleMin = fMin * s_fDegToRad;
+    m_fHalfAngleMax = fMax * s_fDegToRad;
 
-    if (g_fHalfPi < m_fUnk4)
-        m_fUnk4 = g_fHalfPi;
-    if (g_fHalfPi < m_fUnk8)
-        m_fUnk8 = g_fHalfPi;
+    if (g_fHalfPi < m_fHalfAngleMin)
+        m_fHalfAngleMin = g_fHalfPi;
+    if (g_fHalfPi < m_fHalfAngleMax)
+        m_fHalfAngleMax = g_fHalfPi;
 }
 
 void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
-    TVector4 vEmitterDirection = a_pEmitter->m_pUnkC->m_vUnk90;
+    TVector4 vEmitterDirection = a_pEmitter->m_pUnkC->m_vVelocity;
     TRandom oRandom;
     TVector4 vDirection = TVector4::VEC_ZERO;
 
-    if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
+    if (m_fHalfAngleMin == 0.0f && m_fHalfAngleMax == 0.0f) {
         vDirection = vEmitterDirection;
     } else {
         TFLOAT fDot = TVector4::DotProduct3(vEmitterDirection, g_vUnk800E8A70);
@@ -65,8 +65,8 @@ void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
             vAxis.Normalise();
         }
 
-        TFLOAT fMinAngle = m_fUnk4;
-        TFLOAT fMaxAngle = m_fUnk8;
+        TFLOAT fMinAngle = m_fHalfAngleMin;
+        TFLOAT fMaxAngle = m_fHalfAngleMax;
         TFLOAT fAngle;
         if (fMinAngle == fMaxAngle)
             fAngle = fMinAngle;
@@ -88,5 +88,5 @@ void AParticleEmitCone::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
     }
 
     *a_pDirection = vDirection;
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
 }

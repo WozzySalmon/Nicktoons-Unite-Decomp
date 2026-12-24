@@ -28,7 +28,7 @@ void AKeyframedSpeed::AddKey(TFLOAT a_fAccel, TFLOAT a_fTarget)
 
 void AKeyframedSpeed::Reset()
 {
-    m_fUnk24 = m_fStart;
+    m_fValue = m_fStart;
     m_fSpeed = m_fStartSpeed;
     m_iCurrent = 0;
 }
@@ -39,16 +39,16 @@ void AKeyframedSpeed::Update(TFLOAT a_fDelta)
     if (m_iNumKeys > iCurrent) {
         Key *pKey = GetKey(iCurrent);
         TFLOAT fSpeedChange = pKey->m_fAccel * a_fDelta;
-        m_fUnk24 = (fSpeedChange * 0.5f + m_fSpeed) * a_fDelta + m_fUnk24;
+        m_fValue = (fSpeedChange * 0.5f + m_fSpeed) * a_fDelta + m_fValue;
         m_fSpeed = m_fSpeed + fSpeedChange;
         if (pKey->m_bRising) {
-            if (pKey->m_fTarget <= m_fUnk24 + 0.01f) {
+            if (pKey->m_fTarget <= m_fValue + 0.01f) {
                 if (pKey->m_bRising != GetKey(iCurrent + 1)->m_bRising)
                     m_fSpeed = 0.0f;
                 m_iCurrent++;
             }
         } else {
-            if (pKey->m_fTarget >= m_fUnk24 - 0.01f)
+            if (pKey->m_fTarget >= m_fValue - 0.01f)
                 m_iCurrent++;
         }
     }

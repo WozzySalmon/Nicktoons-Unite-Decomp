@@ -96,7 +96,7 @@ void AControllerRemovedState::OnControllersBack()
         AGameState::RemoveSelf();
         AInGameMainMenuStateView *pUnk = new AInGameMainMenuStateView(1);
         Unk7F1CAAEC(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
-        g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
+        g_oTheApp.m_pGameStates->Unk7F011918(pUnk);
     } else {
         AGameState::RemoveSelf();
     }

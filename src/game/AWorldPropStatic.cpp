@@ -17,8 +17,8 @@ TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
 static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
     TVector4 oVec = a_pThis->GetCentre();
-    a_pThis->m_pUnk20->m_vCentre = oVec;
-    if ((a_pThis->m_ucUnkB8 & 4) != 0) {
+    a_pThis->m_pCollision->m_vCentre = oVec;
+    if ((a_pThis->m_ucEntityBits & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)
@@ -29,22 +29,22 @@ static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVect
 
 AWorldPropStatic::AWorldPropStatic()
 {
-    m_pUnk20 = new ACollisionObject(this, 7);
+    m_pCollision = new ACollisionObject(this, 7);
 }
 
 AWorldPropStatic::AWorldPropStatic(const TPString8 &a_rName)
     : ANTWorldEntityStaticMesh(a_rName)
 {
-    m_pUnk20 = new ACollisionObject(this, 7);
+    m_pCollision = new ACollisionObject(this, 7);
 }
 
 AWorldPropStatic::~AWorldPropStatic()
 {
-    if (m_pUnk20) {
-        if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Destruct(3);
+    if (m_pCollision) {
+        if (m_pCollision->m_pList)
+            m_pCollision->m_pList->Destruct(3);
     }
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
@@ -61,20 +61,20 @@ void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
     // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
     // word as an int and cast it to the collision set; the model's 0x4 is
     // passed as the list's opaque entity pointer (Create only stores it).
-    ACollisionModelSet *pSet = pMesh->m_pUnk2C->m_pUnk18->m_pCollision;
+    ACollisionModelSet *pSet = pMesh->m_pUnk2C->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)pMesh->m_pUnk2C->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)pMesh->m_pUnk2C->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     } else {
-        m_pUnk20->m_vHalfSize = oVec;
+        m_pCollision->m_vHalfSize = oVec;
     }
 
-    m_pUnk20->m_iFlags |= 0x200;
+    m_pCollision->m_iFlags |= 0x200;
     TBOOL bSolid = TTRUE;
     a_pProperties->GetIntAsBool(bSolid, "Solid");
     if (bSolid == TFALSE)
-        m_pUnk20->m_iFlags = bSolid;
+        m_pCollision->m_iFlags = bSolid;
 }
 
 void AWorldPropStatic::SetMatrix(const TMatrix44 &a_rcTransform)

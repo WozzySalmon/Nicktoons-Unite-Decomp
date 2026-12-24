@@ -33,7 +33,7 @@ void AKeyframedValue::ClearKeys()
 void AKeyframedValue::Reset()
 {
     m_iCurrent = 0;
-    m_fUnk38 = m_fStart;
+    m_fValue = m_fStart;
 }
 
 void AKeyframedValue::Update(TFLOAT a_fDelta)
@@ -41,12 +41,12 @@ void AKeyframedValue::Update(TFLOAT a_fDelta)
     TINT iCurrent = m_iCurrent;
     if (m_iNumKeys > iCurrent) {
         Key *pKey = &m_aKeys[iCurrent];
-        m_fUnk38 = pKey->m_fRate * a_fDelta + m_fUnk38;
+        m_fValue = pKey->m_fRate * a_fDelta + m_fValue;
         if (pKey->m_bRising) {
-            if (pKey->m_fTarget <= m_fUnk38)
+            if (pKey->m_fTarget <= m_fValue)
                 m_iCurrent = iCurrent + 1;
         } else {
-            if (pKey->m_fTarget >= m_fUnk38)
+            if (pKey->m_fTarget >= m_fValue)
                 m_iCurrent = iCurrent + 1;
         }
     }

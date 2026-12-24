@@ -74,7 +74,7 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem) {
         m_pRingEmitter = pSystem->GetEmitter(lbl_80197234);
-        m_pRingEmitter->m_pUnkC->m_pUnk0->m_vPosition = a_rPosition;
+        m_pRingEmitter->m_pUnkC->m_pSystem->m_vPosition = a_rPosition;
     }
 
     a_fScale = TMath::Min(a_fScale, 2.0f);
@@ -96,7 +96,7 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
             it->m_iUnk6C = iOffset + (TINT)m_pMatrices;
         m_pRingEmitter->FaceCamera();
     }
-    AVibrationManager::ms_pSingleton->PlayByStrength(m_pOwner->m_pUnk318, 0, 2, 2, 0);
+    AVibrationManager::ms_pSingleton->PlayByStrength(m_pOwner->m_iPlayerIndex, 0, 2, 2, 0);
 }
 
 void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
@@ -129,7 +129,7 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (m_iSplashesLeft == 0 && m_pSplashEmitter) {
-                    m_pSplashEmitter->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+                    m_pSplashEmitter->m_pUnkC->m_pSystem->StopEmitting(0, 1);
                     m_pSplashEmitter = TNULL;
                 }
             } while (m_fSpawnTime >= 0.166f);
@@ -141,7 +141,7 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
         vSphere.w = m_fTime * m_fRadius;
         TFLOAT fDistance = 0.0f;
         TUINT8 aUnk[0x10];
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSphere(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSphere(&vSphere, &fDistance, aUnk, m_pOwner->m_pCollision, TNULL, 0, -0xB1, 0x27);
         if (pHit && pHit->m_pOwner->IsA(&AEnemy::ms_oClass)) {
             TObject &oObject = *pHit->m_pOwner;
             static_cast<ANTWorldEntity &>(oObject).HandleMessage(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
@@ -149,7 +149,7 @@ void ASoakSlamShockwave::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_pRingEmitter) {
-        AParticleSystemGeneric *pSystem = m_pRingEmitter->m_pUnkC->m_pUnk0;
+        AParticleSystemGeneric *pSystem = m_pRingEmitter->m_pUnkC->m_pSystem;
         if (!pSystem->m_pEmitter->GetNumParticles()) {
             TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;

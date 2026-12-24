@@ -24,7 +24,7 @@ TDEFINE_CLASS(AHardDeathZone, ADeathZone, 0x10000, 16);
 
 AHardDeathZone::AHardDeathZone()
 {
-    m_fUnk1D0 = 0.0f;
+    m_fTimer = 0.0f;
     m_pEntity1D4 = TNULL;
 }
 
@@ -44,14 +44,14 @@ void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
     TBOOL bFound = TFALSE;
     TDeathZoneNodeRef end = m_oList.End();
     while (it != end) {
-        TINT iCompare = TPString8(static_cast<ANTWorldEntity &>(a_rObject).m_strUnkB4).GetString8().CompareNoCase(
-            TPString8(it.m_pNode->m_pUnk08->m_strUnkB4).GetString8().m_pBuffer, -1);
+        TINT iCompare = TPString8(static_cast<ANTWorldEntity &>(a_rObject).m_strEntityName).GetString8().CompareNoCase(
+            TPString8(it.m_pNode->m_pUnk08->m_strEntityName).GetString8().m_pBuffer, -1);
         if (iCompare == 0) {
             if (it.m_pNode->m_iState == 2)
                 bFound = TTRUE;
             else {
                 it.m_pNode->m_iState = 2;
-                it.m_pNode->m_pUnk08->m_iUnk24 = 0;
+                it.m_pNode->m_pUnk08->m_iCollisionFlags = 0;
             }
         }
         it.m_pNode = it.m_pNode->NextEntry();
@@ -77,19 +77,19 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
 
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (m_iState1C8 == 2) {
-        m_fUnk1D0 += a_fDeltaTime * 5.0f;
-        if (m_fUnk1D0 >= 1.0f)
+        m_fTimer += a_fDeltaTime * 5.0f;
+        if (m_fTimer >= 1.0f)
             m_iState1C8 = 1;
         else
-            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fUnk1D0));
+            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fTimer));
     } else if (m_iState1C8 == 1) {
         RespawnPlayers();
-        m_fUnk1D0 -= a_fDeltaTime;
-        if (m_fUnk1D0 <= 0.0f) {
+        m_fTimer -= a_fDeltaTime;
+        if (m_fTimer <= 0.0f) {
             pState->SetColourIndex(0);
             m_iState1C8 = 3;
         } else {
-            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, TMath::Min(1.0f, m_fUnk1D0)));
+            AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, TMath::Min(1.0f, m_fTimer)));
         }
     }
     Unk7F15F814();
@@ -101,7 +101,7 @@ void AHardDeathZone::RespawnPlayers()
         return;
 
     m_pEntity1D4->m_uiFlags528 = 0;
-    m_pEntity1D4->m_iUnk24 = lbl_80197CFC | 0x108;
+    m_pEntity1D4->m_iCollisionFlags = lbl_80197CFC | 0x108;
     TVector4 vPos = GetClosestRespawnPoint();
     APlayerManager::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
     APlayerManager::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));

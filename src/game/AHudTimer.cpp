@@ -13,9 +13,9 @@ void Unk7F2ADDA4(void *a_pFont) __asm__("ReleaseFont__16T2GUIFontManagerP9T2GUIF
 
 AHudTimer::AHudTimer()
 {
-    m_fUnk4C = 0.0f;
+    m_fShownTime = 0.0f;
     m_pFont = TNULL;
-    m_fUnk50 = 0.0f;
+    m_fDuration = 0.0f;
     m_pText = TNULL;
 }
 
@@ -46,14 +46,14 @@ void AHudTimer::ShowText(TINT, TFLOAT a_fUnk, const TWCHAR *a_wszText)
     T2GUITextBox *pText = m_pText;
     pText->m_pUnk4C = (void *)a_wszText;
     pText->m_iUnk5C = 1;
-    m_fUnk50 = a_fUnk;
+    m_fDuration = a_fUnk;
 }
 
 void AHudTimer::UpdateTime(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnk50 > 0.0f) {
-        m_fUnk4C += a_fDeltaTime;
-        if (m_fUnk4C > m_fUnk50)
+    if (m_fDuration > 0.0f) {
+        m_fShownTime += a_fDeltaTime;
+        if (m_fShownTime > m_fDuration)
             ResetTime();
     }
 }
@@ -62,6 +62,6 @@ void AHudTimer::Render() {}
 
 void AHudTimer::ResetTime()
 {
-    m_fUnk50 = 0.0f;
-    m_fUnk4C = 0.0f;
+    m_fDuration = 0.0f;
+    m_fShownTime = 0.0f;
 }

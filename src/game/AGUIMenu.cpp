@@ -465,7 +465,7 @@ void AGUIMenu::MoveHint(TFLOAT a_fUnk)
 
 void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
 {
-    AButtonHintRow *pText = new AButtonHintRow(*a_pData, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk1C);
+    AButtonHintRow *pText = new AButtonHintRow(*a_pData, AHudData::ms_pSingleton->m_pMenu->m_fUnk1C);
     m_pHintRow = pText;
     pText->SetAttachment(4, 1);
     m_pHighlightBar->AddChildTail(m_pHintRow);
@@ -473,8 +473,8 @@ void AGUIMenu::SetScrollText(const AButtonHintTexts *a_pData)
     m_pHighlightBar->GetDimensions(fWidth, fHeight);
     TFLOAT fX, fY;
     m_pHighlightBar->m_oTransform.GetTranslation(fX, fY);
-    m_pHintRow->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pUnk2C->m_fUnk14 +
-                                                  AHudData::ms_pSingleton->m_pUnk2C->m_fUnk18);
+    m_pHintRow->m_oTransform.SetTranslation(fX, fHeight * 0.5f + fY + AHudData::ms_pSingleton->m_pMenu->m_fUnk14 +
+                                                  AHudData::ms_pSingleton->m_pMenu->m_fUnk18);
 }
 
 void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
@@ -492,7 +492,7 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_pUnk54->m_iUnk3C = a_uiColour;
     TFLOAT fWidth, fHeight;
     m_pUnk54->GetDimensions(fWidth, fHeight);
-    m_pUnk58->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk44);
+    m_pUnk58->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fUnk44);
     m_pUnk58->AddChildTail(m_pUnk54);
     m_pUnk58->m_iUnk3C = 0;
     T2GUIRectangle *pPicture = m_pUnk58;
@@ -535,7 +535,7 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
     TFLOAT fWidth, fHeight;
     m_pUnk30->GetDimensions(fWidth, fHeight);
-    m_pUnk34->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk14C);
+    m_pUnk34->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fSubtitleHeight);
     m_pUnk34->AddChildTail(m_pUnk30);
     m_pUnk34->m_iUnk3C = 0;
     m_pUnk34->m_iUnk30 = m_pUnk34->m_iUnk2C = 7;

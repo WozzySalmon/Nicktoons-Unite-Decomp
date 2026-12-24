@@ -72,12 +72,12 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     m_fUnk128 = a_f1;
     m_fUnk114 = m_fUnk118;
     m_iUnk148 = a_iInfinite;
-    m_pUnk20->m_vHalfSize = a_rcColour;
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_vHalfSize = a_rcColour;
+    m_pCollision->m_iFlags = 0;
     m_oUnk164.Set(a_f2, a_f3);
     SetPosition(a_rcPosition);
     SetVisible(0);
-    TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
+    TVector4 v(0.0f, 0.0f, 0.0f, m_fEntityRadius);
     pModel->m_pUnk2C->SetBoundingSphere(v);
 }
 
@@ -117,7 +117,7 @@ void APropWater::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
 void APropWater::Tick(TFLOAT a_fDelta)
 {
     if (m_iUnk160 == 0) {
-        if (m_ucUnkB8 & 0x10) {
+        if (m_ucEntityBits & 0x10) {
             if (m_oUnkD0.GetModel()->HasFXMaterial() == 1) {
                 m_oUnk164.Update(a_fDelta);
                 m_oUnkD0.GetModel()->SetFXMeshValues(m_oUnk164.m_fUnk0, 0, m_oUnk164.GetUnk4(), 0);
@@ -196,7 +196,7 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
             m_aRef178[i]->SetVisible(1);
             if (m_aRef178[i]->HasFXMaterial() == 1)
                 m_aRef178[i]->SetUVWrap(0, 0);
-            m_aRef178[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
+            m_aRef178[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fEntityRadius));
         }
         fDefault = 0.0f;
         fV = 0.0f;
@@ -214,8 +214,8 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     m_fUnk114 = m_fUnk118;
     a_pProperties->GetValue(m_fUnk128, "WaterDepth");
     a_pProperties->GetFlag(m_iUnk148, "InfiniteWater");
-    m_pUnk20->m_iFlags = 0;
-    m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
+    m_pCollision->m_iFlags = 0;
+    m_oUnkD0.GetModel()->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fEntityRadius));
 }
 
 void APropWater::PostCreate()

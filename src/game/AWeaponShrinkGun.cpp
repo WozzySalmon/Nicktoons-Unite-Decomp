@@ -120,7 +120,7 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         TVector4 oPos = oMatrix.GetTranslation();
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
         TObject &rObject = *pEntity;
-        ANTWorldEntity *pTarget = pEntity->m_pUnk16C;
+        ANTWorldEntity *pTarget = pEntity->m_pAttackTarget;
         if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->IsResizing()) {
             TVector4 *pPos = &oPos;
             pEffect->Fire(*pPos, pTarget);

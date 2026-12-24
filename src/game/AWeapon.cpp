@@ -38,7 +38,7 @@ AModelInstance *AWeapon::GetModel() { return m_pUnk04; }
 TBOOL AWeapon::IsVisible()
 {
     if (m_pUnk04)
-        return m_pUnk04->m_uiUnk14 & 1;
+        return m_pUnk04->m_iFlags & 1;
     return TFALSE;
 }
 
@@ -132,7 +132,7 @@ void AWeapon::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (((ANTWorldEntity *)m_pEntity)->GetClass()->IsA(pClass)) {
-        AVibrationManager::ms_pSingleton->PlayByStrength(((APlayerEntity *)m_pEntity)->m_pUnk318,
+        AVibrationManager::ms_pSingleton->PlayByStrength(((APlayerEntity *)m_pEntity)->m_iPlayerIndex,
                                                   a_iUnk1, a_iUnk2, a_iUnk3, 0);
     }
 }

@@ -632,7 +632,7 @@ void AAINetworkCreationState::OnToggleEntityVisButton(ADebugButton *a_pButton, C
             ANTWorldEntity *pEntity = it;
             HiddenEntity oHidden;
             oHidden.m_pEntity = pEntity;
-            oHidden.m_bUnk4 = (pEntity->m_ucUnkB8 >> 2) & 1;
+            oHidden.m_bUnk4 = (pEntity->m_ucEntityBits >> 2) & 1;
             oHidden.m_iUnk0 = pEntity->IsVisible();
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
             pEntity->SetInHash(TFALSE);

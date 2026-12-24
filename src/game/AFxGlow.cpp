@@ -23,7 +23,7 @@ void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
     ANTWorldEntityStaticMesh::ProcessParams(a_pProperties);
 
     m_oUnkD0.GetModel()->SetBlendModeAlpha();
-    m_oUnkD0.GetModel()->m_uiUnk14 |= 0x10;
+    m_oUnkD0.GetModel()->m_iFlags |= 0x10;
 
     TVector4 oVec(0.0f, 0.0f, 0.0f, 1.0f);
     m_oUnkD0.GetModel()->SetBoundingSphere(oVec);

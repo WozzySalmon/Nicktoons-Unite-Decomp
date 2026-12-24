@@ -102,7 +102,7 @@ AEnemy *AEnemySchedule::GetEnemy() const
 {
     // m_pUnk0C points at the owner's ANTCharEntity base; AEnemy starts 0x10
     // bytes before it (its first base is a 0x10-byte list node).
-    return (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    return (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
 }
 
 AEnemyBehaviour *AEnemySchedule::GetEnemyBehaviour()
@@ -149,9 +149,9 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         TVector4 vGoal;
         TVector4 vDirection;
         m_pBehaviour->GetEnemyPosition(&vGoal);
-        vDirection = vGoal - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        vDirection = vGoal - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         vDirection.NormaliseXZ();
-        vGoal = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + vDirection;
+        vGoal = ((ANTWorldEntity *)m_pOwner)->m_vTranslation + vDirection;
         return !m_pNavigator->BuildPath(vGoal, TNULL, 0.01f, TNULL);
     }
     case 0x19: {
@@ -159,18 +159,18 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         if (!m_pBehaviour->GetEnemyPosition(&vTarget))
             break;
         TVector4 vOffset = m_pBehaviour->GetWanderPosition(1.5f);
-        TVector4 vDirection = vTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        TVector4 vDirection = vTarget - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         vDirection.NormaliseXZ();
         vDirection.y = 0.0f;
         vDirection.Multiply(3.0f);
         vDirection.Add(vOffset);
-        return !m_pNavigator->BuildPath(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation + vDirection, TNULL, 0.01f, TNULL);
+        return !m_pNavigator->BuildPath(((ANTWorldEntity *)m_pOwner)->m_vTranslation + vDirection, TNULL, 0.01f, TNULL);
     }
     case 0x1B: {
         if (m_pBehaviour->GetSelectedEnemy() == TNULL)
             break;
         TFLOAT fRadius;
-        if (GetEnemy()->m_iUnk174 == -1)
+        if (GetEnemy()->m_iWeapon == -1)
             fRadius = 1.4f;
         else
             fRadius = -1.0f;
@@ -184,7 +184,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         ANTWorldEntity *pTarget = (ANTWorldEntity *)m_pBehaviour->GetSelectedEnemy();
         if (pTarget == TNULL)
             break;
-        TFLOAT fRadius = ((ANTWorldEntity *)m_pUnk0C)->m_fUnk80 + pTarget->m_fUnk80;
+        TFLOAT fRadius = ((ANTWorldEntity *)m_pOwner)->m_fEntityRadius + pTarget->m_fEntityRadius;
         TVector4 vPoint;
         if (!GetEnemyBehaviour()->FindPointAroundTarget(&vPoint, fRadius, -1, TNULL, TTRUE, TTRUE, TTRUE))
             break;
@@ -224,7 +224,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         return !pNavigator->BuildPath(m_pBehaviour->GetWanderPosition(2.0f), TNULL, 0.01f, TNULL);
     }
     case 1: {
-        if (((TObject *)((TUINT8 *)m_pUnk0C + 0x18))->IsA(&AEnemy::ms_oClass)) {
+        if (((TObject *)((TUINT8 *)m_pOwner + 0x18))->IsA(&AEnemy::ms_oClass)) {
             const TVector4 &rTarget = m_pBehaviour->GetPathNodePosition();
             if (rTarget.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
                 if (m_pNavigator->BuildPath(rTarget, TNULL, 0.01f, TNULL)) {
@@ -264,7 +264,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
-        if (!IsTaskTimeUp() && (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
+        if (!IsTaskTimeUp() && (static_cast<ANTWorldEntity *>(m_pOwner)->m_ucEntityBits & 0x10))
             return;
         OnTaskFinished(0x10, 0);
         return;
@@ -332,7 +332,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x22:
         if (m_pManager->GetTaskTimeLimit() <= 0.0f)
             return;
-        if (!(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10) ||
+        if (!(static_cast<ANTWorldEntity *>(m_pOwner)->m_ucEntityBits & 0x10) ||
             m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit()) {
             OnTaskFinished(a_iUnk, 0);
             return;
@@ -352,17 +352,17 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         return;
     case 9:
-        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 3)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pOwner)->GetState() == 3)
             return;
         OnTaskFinished(m_pManager->GetCurrentTask(), 0);
         return;
     case 0xA:
-        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0x81)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pOwner)->GetState() == 0x81)
             return;
         OnTaskFinished(m_pManager->GetCurrentTask(), 0);
         return;
     case 0xB:
-        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0xB)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pOwner)->GetState() == 0xB)
             return;
         OnTaskFinished(m_pManager->GetCurrentTask(), 0);
         return;
@@ -376,7 +376,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         TVector4 oTarget;
         static_cast<ANTWorldEntity *>(m_pBehaviour->GetSelectedEnemy())->GetPosition(oTarget);
-        if (TVector4::DistanceSq(oTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) >
+        if (TVector4::DistanceSq(oTarget, static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation) >
             GetBackOffDistance() * GetBackOffDistance())
             return;
         OnTaskFinished(m_pManager->GetCurrentTask(), 0);
@@ -393,19 +393,19 @@ void AEnemySchedule::OnTaskFailed(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x1D:
         m_pNavigator->Stop(1);
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(2, -1.0f);
+        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
         break;
     case 0x1B:
     case 0x1C:
     case 0x20:
     case 0x21:
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(2, -1.0f);
+        static_cast<ANTWorldEntity *>(m_pOwner)->SetState(2, -1.0f);
         break;
     case 0x19:
         OnTaskFinished(0x19, 0);
         break;
     }
-    ANTCharEntity &rOwner = *static_cast<ANTCharEntity *>(m_pUnk0C);
+    ANTCharEntity &rOwner = *static_cast<ANTCharEntity *>(m_pOwner);
     static_cast<AEnemy &>(rOwner).StopHitAnimation();
     if (GetEnemy()->m_oUnk3D4.IsSet(3)) {
         m_iRunning = 0;
@@ -423,7 +423,7 @@ static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 static inline void ClearAttack(AEnemy *a_pEnemy)
 {
     a_pEnemy->m_iLastAttack = -1;
-    a_pEnemy->m_iUnk280 = 0;
+    a_pEnemy->m_iKnockbackKind = 0;
 }
 
 void AEnemySchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
@@ -463,7 +463,7 @@ void AEnemySchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 
 TBOOL AEnemySchedule::StartKnockbackTask()
 {
-    TINT iUnk = GetEnemy()->m_iUnk280;
+    TINT iUnk = GetEnemy()->m_iKnockbackKind;
     GetEnemy()->LaunchKnockback(iUnk);
     switch (iUnk) {
     case 0:
@@ -499,7 +499,7 @@ TBOOL AEnemySchedule::StartKnockbackTask()
 // The owner's motor component.
 static inline AMotorComponentView *OwnerMotor(const AEnemySchedule *a_pSchedule)
 {
-    return static_cast<ANTWorldEntity *>(a_pSchedule->m_pUnk0C)->m_oComponents.GetMotor();
+    return static_cast<ANTWorldEntity *>(a_pSchedule->m_pOwner)->m_oComponents.GetMotor();
 }
 
 TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)

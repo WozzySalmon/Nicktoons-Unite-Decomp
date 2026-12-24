@@ -18,6 +18,6 @@ ASyndicateGruntMelee::ASyndicateGruntMelee()
     : ASyndicateGrunt(0, 2)
 {
     TINT iUnk = g_pUnk80195B7C->m_pUnk0->m_iUnk4;
-    m_iUnk17C = iUnk;
-    m_iUnk180 = iUnk;
+    m_iMaxHealth = iUnk;
+    m_iHealth = iUnk;
 }

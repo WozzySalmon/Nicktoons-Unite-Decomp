@@ -67,7 +67,7 @@ void AShieldTimmy::Lower()
         AShield::Lower();
         ClearBolts();
         if (m_pUnk180 != TNULL) {
-            m_pUnk180->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pUnk180->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pUnk180 = TNULL;
         }
     }
@@ -139,7 +139,7 @@ void AShieldTimmy::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80197208, a_rPosition, a_rDirection, 1);
     AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197208);
-    pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
+    pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iNumToPreEmit);
 }
 
 void ATimmySparkList::CreatePool()

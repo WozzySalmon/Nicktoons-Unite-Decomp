@@ -194,7 +194,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TriggerGeneratorTargets();
     SetVisible(0);
     SetInHash(TFALSE);
-    m_pUnk38->Explode();
+    m_pIceCube->Explode();
 
     AExplosionManager *pMgr = AExplosionManager::ms_pSingleton;
     TVector4 oPos = GetCentre();
@@ -209,7 +209,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkCC == 2)
+    if (m_iLOD == 2)
         return;
     AWorldPropAnimated::Tick(a_fDeltaTime);
     if (CanBeFrozen() && m_iState1E0 != 3) {
@@ -249,8 +249,8 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (m_iState1E0 == 0)
         return;
     if (m_iState1E0 == 3) {
-        if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && m_pUnk38->m_oUnk100.m_fUnk38 < 0.7f)
-            m_pUnk38->Explode();
+        if (m_pIceCube && m_pIceCube->m_iPhase == 2 && m_pIceCube->m_oUnk100.m_fValue < 0.7f)
+            m_pIceCube->Explode();
         return;
     }
     m_oValue224.Update(a_fDeltaTime);
@@ -306,7 +306,7 @@ void APropGeneratorMain::OnFrozen(TINT a_iUnk)
         SetTargetsShielded(1);
         if (m_iState1E0 != 0) {
             m_iState1E0 = 2;
-            m_pAnimD0->PlayAnimation(m_strUnkEC);
+            m_pAnimD0->PlayAnimation(m_strDefaultAnimation);
             SetFastCycle(1);
         }
     }
@@ -405,7 +405,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B8->SetVisible(0);
         m_pModel1B8->SetBlendModeAlpha();
         m_pModel1B8->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1B8->m_uiUnk14 |= 0x10;
+        m_pModel1B8->m_iFlags |= 0x10;
     }
     if (!m_pModel1BC) {
         AModelManager *pManager = AModelManager::ms_pSingleton;
@@ -718,9 +718,9 @@ TINT APropGeneratorMain::GetNumVisibleTargets()
 
 void APropGeneratorMain::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (m_iState1E0 == 3 && m_pUnk38) {
-        m_pUnk38->Explode();
-        m_pUnk38 = TNULL;
+    if (m_iState1E0 == 3 && m_pIceCube) {
+        m_pIceCube->Explode();
+        m_pIceCube = TNULL;
     }
 }
 

@@ -178,7 +178,7 @@ void APropPickupable::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iUnk198 == 1)
         return;
-    if ((m_ucUnkB8 & 0x10) == 0 && m_iUnk204 == 1)
+    if ((m_ucEntityBits & 0x10) == 0 && m_iUnk204 == 1)
         return;
     if (GetTranslation().y > 200.0f)
         return;
@@ -351,7 +351,7 @@ void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOu
             }
         }
     done:
-        m_ucUnkB8 |= 0x40;
+        m_ucEntityBits |= 0x40;
         m_iUnk204 = 0;
         m_iUnk180 = a_iId == 0x8A;
         m_iUnk19C = 1;
@@ -384,16 +384,16 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         AModelInstance *pModel = oModel;
         if (iFlag)
-            pModel->m_uiUnk14 |= 8;
+            pModel->m_iFlags |= 8;
         else
-            pModel->m_uiUnk14 &= ~8;
+            pModel->m_iFlags &= ~8;
     }
     if (a_iUnk == 1) {
-        m_pUnk20->m_iFlags = 0x10;
-        m_iUnk24 = 0x50;
+        m_pCollision->m_iFlags = 0x10;
+        m_iCollisionFlags = 0x50;
     } else {
-        m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-        m_iUnk24 = ADefaultCollisionFlags::ms_iFlags & ~0x10;
+        m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags & ~0x10;
     }
 }
 
@@ -409,7 +409,7 @@ void APropPickupable::PostCreate()
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->m_uiUnk14 &= ~8;
+        oModel->m_iFlags &= ~8;
     }
     m_oMat1B0 = GetTransform();
     AWorldPropAnimated::PostCreate();

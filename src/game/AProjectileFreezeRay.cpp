@@ -136,7 +136,7 @@ void AProjectileFreezeRay::Finish()
     m_pUnk40 = TNULL;
     AParticleEmitter *pEffect = m_pUnk68;
     if (pEffect != TNULL) {
-        pEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
         m_pUnk68 = TNULL;
     }
 }

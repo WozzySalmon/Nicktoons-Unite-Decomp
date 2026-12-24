@@ -26,8 +26,8 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::ProcessParams(a_pProperties);
 
-    if (m_pUnk20->m_iFlags != 0)
-        m_pUnk20->m_iFlags |= 0x10;
+    if (m_pCollision->m_iFlags != 0)
+        m_pCollision->m_iFlags |= 0x10;
 
     TFLOAT fMin;
     TFLOAT fMax;
@@ -40,7 +40,7 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(fChangeAcc, "GlowChangeAcc");
     pGlow->Init((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
 
-    TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
+    TFLOAT fGlow = m_fUnk128 + pGlow->m_fGlow;
     TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oUnkD0.SetUpMeshOpacity(fGlow);
 }
@@ -50,7 +50,7 @@ void APropGlowStatic::Tick(TFLOAT a_fDelta)
     AGlowController *pGlow = &m_oUnk110;
     pGlow->Update(a_fDelta);
 
-    TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
+    TFLOAT fGlow = m_fUnk128 + pGlow->m_fGlow;
     TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oUnkD0.SetMeshOpacity(fGlow);
     AWorldPropStatic::Tick(a_fDelta);

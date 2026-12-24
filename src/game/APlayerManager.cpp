@@ -33,12 +33,12 @@ static inline TBOOL HasUnk4E0(APlayerEntity *a_pPlayer)
 }
 
 APlayerManager::APlayerManager()
-    : m_iUnk2E0(0)
-    , m_fUnk2E4(0.2f)
-    , m_vecUnk2F0(TVector4::VEC_ZERO)
+    : m_iMarkedPlayer(0)
+    , m_fMarkTime(0.2f)
+    , m_vSpawnPosition(TVector4::VEC_ZERO)
     , m_aColours(0, 4)
 {
-    AHudBarData *pHud = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pHud = AHudData::ms_pSingleton->m_pBars;
     m_aColours.SetNumElements(4);
     m_aColours[0] = Unk7F211480Colour(pHud->m_aafPlayerColours[0][0], pHud->m_aafPlayerColours[0][1],
                                       pHud->m_aafPlayerColours[0][2], 1.0f);
@@ -52,11 +52,11 @@ APlayerManager::APlayerManager()
     TUtil::MemSet(&m_aiControllers[0], 0, sizeof(m_aiControllers));
     TUtil::MemSet(&m_aDevices[0], 0, sizeof(m_aDevices));
     TUtil::MemSet(&m_aiUnk44[0], 0, sizeof(m_aiUnk44));
-    TUtil::MemSet(&m_aiUnk2A0[0], 0, sizeof(m_aiUnk2A0));
+    TUtil::MemSet(&m_aiColourSlots[0], 0, sizeof(m_aiColourSlots));
     for (TINT i = 0; i < 4; i++)
         m_aUnk2DC[i] = 4;
     for (TINT i = 0; i < 4; i++)
-        m_aiUnk2A0[i] = 0;
+        m_aiColourSlots[i] = 0;
 }
 
 // Before the players go, tells AJoinManager which device, character and
@@ -65,7 +65,7 @@ APlayerManager::~APlayerManager()
 {
     for (TINT i = 0; i <= 3; i++) {
         if (m_apPlayers[i]->IsPlayerControlled() == TTRUE) {
-            TINT iCharacter = GetPlayer(i)->m_iUnk314;
+            TINT iCharacter = GetPlayer(i)->m_iCharacterId;
             TUINT8 uiSlot = FindUnk2DC(i);
             ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor((TInputDevice *)m_aiControllers[i]);
             AJoinManager::GetSingleton()->SetJoinedValues(&oCommand, i, iCharacter, uiSlot);
@@ -103,8 +103,8 @@ TBOOL APlayerManager::AssignDevice(TInputDevice *a_pDevice)
         m_apPlayers[i]->SetPosition(vPosition);
         m_apPlayers[i]->SetHumanControlled(1);
         m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
-        m_aDevices[i].m_iUnk4 = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
-        m_aDevices[i].m_iUnk0 = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
+        m_aDevices[i].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+        m_aDevices[i].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         m_aiControllers[i] = (TINT)a_pDevice;
         m_Unk2B0.SetFollowed(i, m_apPlayers[i], uiSlot);
         m_Unk2B0.ShowFor(m_apPlayers[i], 1);
@@ -119,11 +119,11 @@ void APlayerManager::JoinPlayer(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_
     if (m_apPlayers[a_iPlayer]->FindRegroupPosition(vPosition) == 2)
         return;
     m_apPlayers[a_iPlayer]->SetCharacterId(a_iSlot);
-    m_aiUnk2A0[a_iSlot] = 1;
+    m_aiColourSlots[a_iSlot] = 1;
     m_apPlayers[a_iPlayer]->SetPosition(vPosition);
     m_apPlayers[a_iPlayer]->SetHumanControlled(1);
-    m_aDevices[a_iPlayer].m_iUnk4 = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
-    m_aDevices[a_iPlayer].m_iUnk0 = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
+    m_aDevices[a_iPlayer].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+    m_aDevices[a_iPlayer].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
     m_aUnk2DC[a_iUnk18] = a_iPlayer;
     m_aiControllers[a_iPlayer] = (TINT)a_pDevice;
     m_Unk2B0.SetFollowed(a_iPlayer, m_apPlayers[a_iPlayer], a_iUnk18);
@@ -143,15 +143,15 @@ void APlayerManager::OnDeviceRemoved(TInputDeviceController *a_pController)
 
 void APlayerManager::ReleasePlayer(TINT a_iIndex)
 {
-    TINT iCharacter = m_apPlayers[a_iIndex]->m_iUnk314;
+    TINT iCharacter = m_apPlayers[a_iIndex]->m_iCharacterId;
     m_apPlayers[a_iIndex]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
     m_apPlayers[a_iIndex]->SetHumanControlled(0);
     if (iCharacter != 4)
         ATokenManager::ms_pSingleton->ShareTokens(iCharacter);
-    FreeColourSlot(GetPlayer(a_iIndex)->m_iUnk314);
+    FreeColourSlot(GetPlayer(a_iIndex)->m_iCharacterId);
     m_apPlayers[a_iIndex]->SetCharacterId(4);
-    m_aDevices[a_iIndex].m_iUnk0 = -1;
-    m_aDevices[a_iIndex].m_iUnk4 = -1;
+    m_aDevices[a_iIndex].m_iPort = -1;
+    m_aDevices[a_iIndex].m_iSubPort = -1;
     m_aiControllers[a_iIndex] = 0;
     m_Unk2B0.ClearSlot(a_iIndex);
     ReplaceUnk2DC(a_iIndex, 4);
@@ -161,11 +161,11 @@ void APlayerManager::SetController(TINT a_iIndex, TInputDevice *a_pDevice)
 {
     if (a_iIndex != 5) {
         if (a_pDevice != TNULL) {
-            m_aDevices[a_iIndex].m_iUnk4 = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
-            m_aDevices[a_iIndex].m_iUnk0 = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
+            m_aDevices[a_iIndex].m_iSubPort = AInputDeviceManager::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
+            m_aDevices[a_iIndex].m_iPort = AInputDeviceManager::ms_pSingleton->GetPortOf(a_pDevice);
         } else {
-            m_aDevices[a_iIndex].m_iUnk4 = -1;
-            m_aDevices[a_iIndex].m_iUnk0 = -1;
+            m_aDevices[a_iIndex].m_iSubPort = -1;
+            m_aDevices[a_iIndex].m_iPort = -1;
         }
         m_aiControllers[a_iIndex] = (TINT)a_pDevice;
     }
@@ -187,7 +187,7 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
 {
     if (a_iFrom == a_iTo)
         return;
-    if (m_apPlayers[a_iTo]->FindComponent<AAISchedule>()->m_iUnk10 == 0) {
+    if (m_apPlayers[a_iTo]->FindComponent<AAISchedule>()->m_iEnabled == 0) {
         ASoundManager::ms_pSingleton->PlayCue(1);
         return;
     }
@@ -201,17 +201,17 @@ void APlayerManager::SwapPlayer(TINT a_iFrom, TINT a_iTo)
     }
     m_apPlayers[a_iTo]->SetPosition(vPosition);
     m_apPlayers[a_iFrom]->SetHumanControlled(0);
-    TINT iCharacter = GetPlayer(a_iFrom)->m_iUnk314;
-    m_apPlayers[a_iFrom]->SetCharacterId(GetPlayer(a_iTo)->m_iUnk314);
+    TINT iCharacter = GetPlayer(a_iFrom)->m_iCharacterId;
+    m_apPlayers[a_iFrom]->SetCharacterId(GetPlayer(a_iTo)->m_iCharacterId);
     TUINT8 uiSlot = FindUnk2DC(a_iFrom);
     m_apPlayers[a_iTo]->SetCharacterId(iCharacter);
     m_apPlayers[a_iTo]->SetHumanControlled(1);
     m_aiControllers[a_iTo] = m_aiControllers[a_iFrom];
     m_aiControllers[a_iFrom] = 0;
-    m_aDevices[a_iTo].m_iUnk0 = m_aDevices[a_iFrom].m_iUnk0;
-    m_aDevices[a_iTo].m_iUnk4 = m_aDevices[a_iFrom].m_iUnk4;
-    m_aDevices[a_iFrom].m_iUnk0 = -1;
-    m_aDevices[a_iFrom].m_iUnk4 = -1;
+    m_aDevices[a_iTo].m_iPort = m_aDevices[a_iFrom].m_iPort;
+    m_aDevices[a_iTo].m_iSubPort = m_aDevices[a_iFrom].m_iSubPort;
+    m_aDevices[a_iFrom].m_iPort = -1;
+    m_aDevices[a_iFrom].m_iSubPort = -1;
     m_Unk2B0.ClearSlot(a_iFrom);
     ReplaceUnk2DC(a_iFrom, a_iTo);
     m_Unk2B0.SetFollowed(a_iTo, m_apPlayers[a_iTo], uiSlot);
@@ -222,16 +222,16 @@ void APlayerManager::Update(TFLOAT a_fDeltaTime)
     if (AJoinManager::IsSingletonCreated() != TTRUE || AJoinManager::GetSingleton()->m_iUnkEC != 0)
         return;
     for (TINT i = 0; i <= 3; i++)
-        m_aUnk60[i].UpdateSlots(a_fDeltaTime);
+        m_aAttackSlots[i].UpdateSlots(a_fDeltaTime);
     m_Unk2B0.Update();
-    m_fUnk2E4 -= a_fDeltaTime;
-    if (m_fUnk2E4 > 0.2f)
+    m_fMarkTime -= a_fDeltaTime;
+    if (m_fMarkTime > 0.2f)
         return;
-    MarkClosestNodes(m_iUnk2E0);
-    m_iUnk2E0++;
-    if (m_iUnk2E0 > 3)
-        m_iUnk2E0 = 0;
-    m_fUnk2E4 = 0.2f;
+    MarkClosestNodes(m_iMarkedPlayer);
+    m_iMarkedPlayer++;
+    if (m_iMarkedPlayer > 3)
+        m_iMarkedPlayer = 0;
+    m_fMarkTime = 0.2f;
 }
 
 TBOOL APlayerManager::IsAnyControlled()
@@ -327,7 +327,7 @@ APlayerEntity *APlayerManager::GetLeastFollowedPlayer(TBOOL a_bActive, TINT *a_p
             continue;
         if (a_bActive && !m_apPlayers[i]->IsPlayerControlled())
             continue;
-        TINT iClaimed = m_aUnk60[i].GetNumTaken();
+        TINT iClaimed = m_aAttackSlots[i].GetNumTaken();
         if (iClaimed >= a_iFewest)
             continue;
         a_iFewest = iClaimed;
@@ -342,7 +342,7 @@ TINT APlayerManager::GetCharacterOfController(TINT a_iController)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aiControllers[i] == a_iController)
-            return m_apPlayers[i]->m_iUnk314;
+            return m_apPlayers[i]->m_iCharacterId;
     }
     return 4;
 }
@@ -352,7 +352,7 @@ TINT APlayerManager::GetPlayerIndex(void *a_pController)
     if (a_pController != TNULL) {
         for (TINT i = 0; i < 4; i++) {
             if (m_aiControllers[i] == (TINT)a_pController)
-                return m_apPlayers[i]->m_pUnk318;
+                return m_apPlayers[i]->m_iPlayerIndex;
         }
     }
     return 5;
@@ -372,16 +372,16 @@ TUINT APlayerManager::GetNumControlled()
 TINT APlayerManager::TakeColourSlot()
 {
     TINT iSlot = 0;
-    if (m_aiUnk2A0[0] != 0) {
+    if (m_aiColourSlots[0] != 0) {
         do {
             iSlot++;
             if (iSlot > 3)
                 break;
-        } while (m_aiUnk2A0[iSlot] != 0);
+        } while (m_aiColourSlots[iSlot] != 0);
     }
     if (iSlot == 4)
         return 4;
-    m_aiUnk2A0[iSlot] = 1;
+    m_aiColourSlots[iSlot] = 1;
     return iSlot;
 }
 
@@ -390,14 +390,14 @@ extern TFLOAT lbl_80195D18 __asm__("lbl_80195D18");
 void APlayerManager::FreeColourSlot(TINT a_iSlot)
 {
     if (a_iSlot != 4) {
-        m_aiUnk2A0[a_iSlot] = 0;
+        m_aiColourSlots[a_iSlot] = 0;
     }
 }
 
 APlayerEntity *APlayerManager::FindByCharacter(TINT a_iId)
 {
     for (TINT i = 0; i < 4; i++) {
-        if (a_iId == m_apPlayers[i]->m_iUnk314)
+        if (a_iId == m_apPlayers[i]->m_iCharacterId)
             return m_apPlayers[i];
     }
     return TNULL;
@@ -429,8 +429,8 @@ TBOOL APlayerManager::IsOnlyDannyPossessing()
     if (m_apPlayers[2]->IsPlayerControlled() || m_apPlayers[0]->IsPlayerControlled() || m_apPlayers[1]->IsPlayerControlled())
         return TFALSE;
     if (m_apPlayers[3]->IsPlayerControlled()) {
-        if (m_apPlayers[3]->m_pUnk44C)
-            return (TBOOL)m_apPlayers[3]->m_pUnk44C->GetPhasedOut();
+        if (m_apPlayers[3]->m_pPossessedCharacter)
+            return (TBOOL)m_apPlayers[3]->m_pPossessedCharacter->GetPhasedOut();
         return (TBOOL)m_apPlayers[3]->GetPhasedOut();
     }
     return TTRUE;
@@ -579,7 +579,7 @@ TINT APlayerManager::GetClosestSlot(TINT a_iPlayer, const TVector4 &a_rcPos)
     TINT iClosest = -1;
     TVector4 vSlot;
     for (TINT i = 0; i <= 3; i++) {
-        vSlot = m_aUnk60[a_iPlayer].GetSlot(i)->m_vUnk00;
+        vSlot = m_aAttackSlots[a_iPlayer].GetSlot(i)->m_vUnk00;
         TMatrix44::RotateVector(vSlot, mWorld, vSlot);
         vSlot.Add(mWorld.GetTranslation());
         TFLOAT fDistance = TVector4::DistanceSq(a_rcPos, vSlot);

@@ -44,8 +44,8 @@ TBOOL AAIPathFinder::AskToStepAside(const TVector4 &a_rvStart, const TVector4 &a
             vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
             // The larger of the bounding box's z and x extents.
-            TFLOAT fSize = TMath::Max(((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->z,
-                                      ((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->x);
+            TFLOAT fSize = TMath::Max(((ANTCharEntity *)m_pOwner)->GetHalfSize()->z,
+                                      ((ANTCharEntity *)m_pOwner)->GetHalfSize()->x);
 
             vSide.Multiply(fSize * 2.5f);
             TFLOAT fRadius = fSize * 1.1f;
@@ -66,7 +66,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     if (TVector4::DistanceSq(a_rvStart, a_rvGoal) < a_fRadius * a_fRadius)
         return 2;
 
-    TUINT uiFlags = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.m_Values[0];
+    TUINT uiFlags = ((ANTCharEntity *)m_pOwner)->m_oEntityFlags.m_Values[0];
     TBOOL bWalk = 1;
     if ((uiFlags & 0x10) == 0)
         bWalk = 0;
@@ -76,7 +76,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
     TBOOL bJump = 1;
     if ((uiFlags & 0x4) == 0)
         bJump = 0;
-    TBOOL bOnGround = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround();
+    TBOOL bOnGround = ((ANTCharEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround();
 
     TINT iResult = -1;
     if (bWalk && bOnGround) {
@@ -84,7 +84,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
         if (iResult > 0)
             return iResult;
     }
-    if (bJump && bOnGround && ((ANTCharEntity *)m_pUnk0C)->CanJumpBetween(a_rvStart, a_rvGoal) != 0) {
+    if (bJump && bOnGround && ((ANTCharEntity *)m_pOwner)->CanJumpBetween(a_rvStart, a_rvGoal) != 0) {
         iResult = PathFindLocal_Imp(a_rvStart, a_rvGoal, a_pPath, a_fRadius, 1);
         if (iResult > 0)
             return iResult;
@@ -117,7 +117,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
 
     switch (a_eMoveKind) {
     case 0:
-        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
+        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pOwner)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, vGoal, a_fRadius);
@@ -126,7 +126,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
         break;
     case 1:
-        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
+        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pOwner)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, vGoal, a_fRadius);
@@ -136,7 +136,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
         break;
     case 2:
-        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
+        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pOwner)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, a_rvGoal, a_fRadius);
@@ -156,7 +156,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             // start's address register here.
             const TVector4 &rvStart = vStart;
             TFLOAT fDistSq = (vGoal.x - rvStart.x) * (vGoal.x - rvStart.x) + (vGoal.z - rvStart.z) * (vGoal.z - rvStart.z);
-            AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
+            AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pOwner)->FindComponent<AMotorComponent>();
             if (fDistSq > 4.0f) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
             } else if (pTheirMotor->GetMoveDirection().DotProduct3(pOurMotor->GetMoveDirection()) > 0.0f &&
@@ -180,7 +180,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
     // The success return is last: every return 1 jumps to the original's one
     // `li r3,1` at the end, so the PushBack calls before them stay separate.
     if (IsBlocked(iResult)) {
-        if (((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(0)) {
+        if (((ANTCharEntity *)m_pOwner)->m_oEntityFlags.IsSet(0)) {
             TVector4 vApex;
             TVector4 vDelta = vGoal - a_rvStart;
             if (Triangulate(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
@@ -194,7 +194,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             }
         }
         if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
-            ((ANTCharEntity *)m_pUnk0C)->OnPathObstructed(m_pProbe->m_oObstruction.m_pObject);
+            ((ANTCharEntity *)m_pOwner)->OnPathObstructed(m_pProbe->m_oObstruction.m_pObject);
             TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iOwnerKind;
             if ((uiType - 1) <= 1)
                 return -2;
@@ -234,7 +234,7 @@ TINT AAIPathFinder::PathFindNetwork(AAINode *a_pStartNode, AAINode *a_pEndNode, 
 {
     m_oNodes.Clear();
     if (AAINetwork::GetSingleton()->FindPath(a_pStartNode, a_pEndNode, &m_oNodes,
-                                             (ANTCharEntity *)m_pUnk0C, m_iMoveMask, 0, TNULL)) {
+                                             (ANTCharEntity *)m_pOwner, m_iMoveMask, 0, TNULL)) {
         a_pPath->ClearPath();
         T2DynamicVector<AAINode *>::Iterator it = m_oNodes.End();
         AAIWaypoint *pPrevious = TNULL;
@@ -324,9 +324,9 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
         a_rCache.m_vPosition = a_rvPosition;
     }
 
-    AAIMoveProbe *pProbe = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMoveProbe;
+    AAIMoveProbe *pProbe = ((ANTCharEntity *)m_pOwner)->m_oComponents.m_pMoveProbe;
     // Built from the bounding box and never read (a stripped debug use).
-    TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->y, 0.0f, 1.0f);
+    TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pOwner)->GetHalfSize()->y, 0.0f, 1.0f);
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
@@ -334,9 +334,9 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     // touches; the function matches only with an unused local here. Its type
     // and name are guesses.
     TVector4 vUnused;
-    TBOOL bJump = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(2);
-    TBOOL bGround = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(4);
-    TBOOL bFly = ((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(3);
+    TBOOL bJump = ((ANTCharEntity *)m_pOwner)->m_oEntityFlags.IsSet(2);
+    TBOOL bGround = ((ANTCharEntity *)m_pOwner)->m_oEntityFlags.IsSet(4);
+    TBOOL bFly = ((ANTCharEntity *)m_pOwner)->m_oEntityFlags.IsSet(3);
 
     if (bGround) {
         for (TINT i = 0; i < iNumNodes; i++) {
@@ -363,7 +363,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
                 vStart = a_rCache.m_apNodes[i]->m_vPosition;
             else
                 vGoal = a_rCache.m_apNodes[i]->m_vPosition;
-            if (((ANTCharEntity *)m_pUnk0C)->CanJumpBetween(vStart, vGoal) != 0 &&
+            if (((ANTCharEntity *)m_pOwner)->CanJumpBetween(vStart, vGoal) != 0 &&
                 pProbe->CheckJumpMove(vStart, vGoal, a_uiProbeFlags) == 5) {
                 a_rMoveKind = 1;
                 return a_rCache.m_apNodes[i];
@@ -403,7 +403,7 @@ TBOOL AAIPathFinder::Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rv
     TVector4 vGoal;
     vEnd = a_rvStart + vDirection * a_fDistance;
 
-    TFLOAT fStep = ((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->x * 4.0f;
+    TFLOAT fStep = ((ANTCharEntity *)m_pOwner)->GetHalfSize()->x * 4.0f;
     TVector4 avApexes[2];
     TINT iNumApexes = 0;
     TINT iApex = -1;
@@ -454,7 +454,7 @@ TBOOL AAIPathFinder::IsBlocked(TINT a_eProbeResult)
 
 void AAIPathFinder::ResetComponent()
 {
-    ANTCharEntity *pEntity = (ANTCharEntity *)m_pUnk0C;
+    ANTCharEntity *pEntity = (ANTCharEntity *)m_pOwner;
     m_pProbe = pEntity->FindComponent<AAIMoveProbe>();
 }
 

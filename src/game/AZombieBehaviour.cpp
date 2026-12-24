@@ -22,7 +22,7 @@ AZombieBehaviour::AZombieBehaviour() {}
 
 AZombieBase *AZombieBehaviour::GetZombie()
 {
-    return (AZombieBase *)m_pUnk0C;
+    return (AZombieBase *)m_pOwner;
 }
 
 void AZombieBehaviour::SelectSchedule()
@@ -30,18 +30,18 @@ void AZombieBehaviour::SelectSchedule()
     // m_pUnk0C is the zombie that owns this behaviour. Its slot 24 gives a
     // state; 3 restarts the timer. AAIBehaviour's slot 36 runs afterwards.
     if (m_fUnk18 <= 0.0f) {
-        if (((AZombieBase *)m_pUnk0C)->GetState() == 3)
+        if (((AZombieBase *)m_pOwner)->GetState() == 3)
             m_fUnk18 = 0.2f;
         UpdateEnvironment();
-        TBOOL bBusy = ((AZombieBase *)m_pUnk0C)->m_oSpawn.m_iType != -1 ||
-                      ((AZombieBase *)m_pUnk0C)->m_pGhost != TNULL;
+        TBOOL bBusy = ((AZombieBase *)m_pOwner)->m_oSpawn.m_iType != -1 ||
+                      ((AZombieBase *)m_pOwner)->m_pGhost != TNULL;
         TINT iUnk;
         if (bBusy)
             iUnk = ChoosePossessedSchedule();
         else
             iUnk = ChooseFreeSchedule();
 
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(iUnk);
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(iUnk);
     }
 }
 
@@ -82,23 +82,23 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     switch (a_iArg2) {
     case 0x26:
     case 0xF:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
         break;
     case 0x6:
     case 0x9:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
         break;
     case 0x95:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x72, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x72, -1.0f);
         break;
     case 0x96:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x71, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x71, -1.0f);
         break;
     case 0x98:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         break;
     case 0x97:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x73, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x73, -1.0f);
         break;
     case 0x4: {
         AZombieBase *pZombie = GetZombie();
@@ -114,7 +114,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
                 iState = fDistance <= fRange * fRange;
             }
         }
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(iState, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(iState, -1.0f);
         break;
     }
     }
@@ -124,7 +124,7 @@ TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 TFLOAT AZombieBehaviour::GetSelectedEnemyDistanceSq()
 {
     if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL)
-        return TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
+        return TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
                                     ((ANTWorldEntity *)GetSelectedEnemy())->m_vTranslation);
     return -1.0f;
 }
@@ -149,10 +149,10 @@ TINT AZombieBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
         if (a_pEntity->IsA(&APlayerEntity::ms_oClass))
             return 1;
         if (a_pEntity->IsA(&AEnemy::ms_oClass))
-            return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
+            return static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     } else {
         if (a_pEntity->IsA(&AEnemy::ms_oClass))
-            return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4 ^ 1;
+            return static_cast<AEnemy *>(a_pEntity)->m_iPossessed ^ 1;
     }
     return 0;
 }

@@ -107,7 +107,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (ASSeqController::ms_pSingleton->IsPlaying() == 1) {
-        if (m_iUnk30 != 3)
+        if (m_iInstruction != 3)
             PlayIdleAnimation();
     } else {
         if (HasTalkFinished(a_fDeltaTime))
@@ -253,7 +253,7 @@ void AActorTokenMiniGame::TriggerCompleteTargets()
 TVector4 AActorTokenMiniGame::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
-        ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C);
+        ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(a_pMotor->m_pOwner);
         TVector4 oVec = pEntity->GetTranslation() - GetTranslation();
         oVec.NormaliseXZ();
         return oVec;
@@ -280,7 +280,7 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
     if (a_pObject) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_pObject->GetClass()->IsA(pClass)) {
-            TFLOAT fTime = AHudData::ms_pSingleton->m_pUnk30->m_fUnk58;
+            TFLOAT fTime = AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime;
             m_pTalkingPlayer = static_cast<ANTWorldEntity *>(a_pObject);
             m_fUnk4AC = fTime;
             return;

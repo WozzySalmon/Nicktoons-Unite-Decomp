@@ -7,7 +7,7 @@
 TDEFINE_CLASS(ALetterBoxHudElement, AHudElement, 0x10000, 4);
 
 ALetterBoxHudElement::ALetterBoxHudElement(TFLOAT a_fUnk0, TFLOAT a_fUnk1)
-    : AHudElement(0x20), m_iUnk2C(0), m_oUnk30(0, 0, 0, 0), m_oUnk40(0, 0, 0, 0),
+    : AHudElement(0x20), m_iUnk2C(0), m_oTopBar(0, 0, 0, 0), m_oBottomBar(0, 0, 0, 0),
       m_fUnk50(a_fUnk0), m_fUnk54(a_fUnk1)
 {
 }
@@ -26,8 +26,8 @@ TBOOL ALetterBoxHudElement::OnAttach()
     iSize = (TINT)((TFLOAT)iWidth * m_fUnk54);
     TINT iBottom = iHeight - iSize - iTop;
 
-    m_oUnk30.Set(0, 0, iWidth, iTop);
-    m_oUnk40.Set(0, iHeight - iBottom, iWidth, iBottom);
+    m_oTopBar.Set(0, 0, iWidth, iTop);
+    m_oBottomBar.Set(0, iHeight - iBottom, iWidth, iBottom);
     return TTRUE;
 }
 
@@ -61,8 +61,8 @@ TBOOL ALetterBoxHudElement::Draw(void *a_pOwner, TINT *a_pData)
         TGUIColour oColour(0, 0, 0, 0xFF);
         TGUIDisplayContext *pContext = ((AGUISystemView *)a_pOwner)->m_pUnkCC;
 
-        Unk0(pContext, m_oUnk30, oColour);
-        Unk0(pContext, m_oUnk40, oColour);
+        Unk0(pContext, m_oTopBar, oColour);
+        Unk0(pContext, m_oBottomBar, oColour);
     }
     return TTRUE;
 }

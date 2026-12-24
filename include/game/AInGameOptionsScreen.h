@@ -46,8 +46,8 @@ public:
     void UpdateVibrationOption();
 
     AInGameOptionsScreen *m_pSelf;    // 0x120
-    AGUIMenuSlider *m_pUnk124;  // 0x124: the "InGame" sounds' volume
-    AGUIMenuSlider *m_pUnk128;  // 0x128: the music's volume
+    AGUIMenuSlider *m_pSoundVolume;  // 0x124: the "InGame" sounds' volume
+    AGUIMenuSlider *m_pMusicVolume;  // 0x128: the music's volume
     AGUIMenuToggle *m_pUnk12C;  // 0x12C
     AGUIMenuToggle *m_pUnk130;  // 0x130
     TFLOAT m_fUnk134;         // 0x134
@@ -90,10 +90,10 @@ public:
 
     AInGamePlayerScreen *m_pSelf;       // 0x120
     TINT m_iUnk124;              // 0x124
-    AGUIFadingText *m_pUnk128;     // 0x128: the message
+    AGUIFadingText *m_pMessage;     // 0x128: the message
     TFLOAT m_fUnk12C;            // 0x12C
     TINT m_iUnk130;              // 0x130
-    TWCHAR m_wszUnk134[0x40];    // 0x134: the player's name line
+    TWCHAR m_wszPlayerName[0x40];    // 0x134: the player's name line
     TINT m_iUnk1B4;              // 0x1B4
     TINT m_iUnk1B8;              // 0x1B8
 };

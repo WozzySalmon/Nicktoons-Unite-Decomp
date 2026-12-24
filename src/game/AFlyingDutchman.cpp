@@ -34,7 +34,7 @@ void AFlyingDutchman::PostCreate()
     AActorTokenMiniGame::PostCreate();
 
     SetHalfSize(TVector4(1.0f, 1.7f, 1.0f, 1.0f));
-    ACollisionObject *pFilter = m_pUnk20;
+    ACollisionObject *pFilter = m_pCollision;
     pFilter->m_vHalfSize = *GetHalfSize();
     UpdateRadius();
 }
@@ -42,7 +42,7 @@ void AFlyingDutchman::PostCreate()
 void AFlyingDutchman::Tick(TFLOAT a_fDeltaTime)
 {
     AActorTokenMiniGame::Tick(a_fDeltaTime);
-    TBOOL bLit = (m_ucUnkB8 & 0x10) >> 4;
+    TBOOL bLit = (m_ucEntityBits & 0x10) >> 4;
     if (bLit) {
         if (m_iEffectState == 0) {
             AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 3.0f);

@@ -53,7 +53,7 @@ void ASBL1RebelFindingState::OnInsertion()
     }
 
     FormatTags(m_wszText, 0x40, 0xBF, PPropertyValue(m_vecRebels.Size()));
-    ShowMessage(m_wszText, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    ShowMessage(m_wszText, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
     AMiniGameState::OnInsertion();
 }
 
@@ -106,7 +106,7 @@ void ASBL1RebelFindingState::StartGame()
 
 void ASBL1RebelFindingState::OnAllFound()
 {
-    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
     m_iState = 3;
     m_fTimer = 4.0f;
 }

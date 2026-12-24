@@ -84,28 +84,28 @@ AHudEnergyIcon::~AHudEnergyIcon()
 void AHudEnergyIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pOwner) {
-        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iUnk2E4 / (TFLOAT)m_pOwner->m_iUnk2E0);
-        TFLOAT fEnergy = (TFLOAT)m_pOwner->m_iUnk2E4;
+        SetFraction(m_iIndex, (TFLOAT)m_pOwner->m_iEnergy / (TFLOAT)m_pOwner->m_iUnk2E0);
+        TFLOAT fEnergy = (TFLOAT)m_pOwner->m_iEnergy;
         TFLOAT fMax = (TFLOAT)m_pOwner->m_iUnk2E0;
         TBOOL bBelowHalf = fEnergy < fMax * 0.5f;
         TBOOL bBelowQuarter = fEnergy < fMax * 0.25f;
-        if (m_iUnkD8 == 1) {
+        if (m_iAboveHalf == 1) {
             if (bBelowHalf == TTRUE) {
-                StartFades(m_pOwner->m_iUnk310);
-                SetFadesRunning(m_pOwner->m_iUnk310, 1);
-                m_iUnkD8 = 0;
+                StartFades(m_pOwner->m_iHudElement);
+                SetFadesRunning(m_pOwner->m_iHudElement, 1);
+                m_iAboveHalf = 0;
             }
         } else if (bBelowHalf == TFALSE) {
-            m_iUnkD8 = 1;
+            m_iAboveHalf = 1;
         }
-        if (m_iUnkD4 == 1) {
+        if (m_iAboveQuarter == 1) {
             if (bBelowQuarter == TTRUE) {
-                StartFades(m_pOwner->m_iUnk310);
-                SetFadesRunning(m_pOwner->m_iUnk310, 1);
-                m_iUnkD4 = 0;
+                StartFades(m_pOwner->m_iHudElement);
+                SetFadesRunning(m_pOwner->m_iHudElement, 1);
+                m_iAboveQuarter = 0;
             }
         } else if (bBelowQuarter == TFALSE) {
-            m_iUnkD4 = 1;
+            m_iAboveQuarter = 1;
         }
         AHudIcon::Tick(a_fDeltaTime);
     }

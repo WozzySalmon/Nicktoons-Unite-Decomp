@@ -13,7 +13,7 @@ AWaterSplashManager::AWaterSplashManager()
     AWaterSplash *pSplashes = m_aSplashes.GetArray();
     for (TINT i = 0; i <= 15; i++)
         pSplashes[i].Init(AWaterSplash::KIND_WATER);
-    if (ALevelWorldView::ms_pSingleton->m_iUnk54) {
+    if (ALevelWorldView::ms_pSingleton->m_iToxicWater) {
         for (TINT i = 0; i < NUM_PER_KIND; i++)
             pSplashes[NUM_PER_KIND + i].Init(AWaterSplash::KIND_TOXIC);
     }

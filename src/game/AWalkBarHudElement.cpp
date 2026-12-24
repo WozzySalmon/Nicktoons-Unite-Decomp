@@ -217,7 +217,7 @@ void AWalkBarHudElement::ShowElement(TINT a_iUnk)
 void AWalkBarHudElement::Update(TFLOAT a_fDeltaTime)
 {
     if (IsElementShown() == (void *)1 && m_pUnk88 != TNULL && m_pUnkA4 != TNULL && m_pUnkA0 != TNULL) {
-        SetBackgroundFraction((TFLOAT)m_pUnk88->m_iUnk180 / (TFLOAT)m_pUnk88->m_iUnk17C);
+        SetBackgroundFraction((TFLOAT)m_pUnk88->m_iHealth / (TFLOAT)m_pUnk88->m_iMaxHealth);
         AEnemyBoss *pBoss = (AEnemyBoss *)((TUINT8 *)m_pUnk88 - 0x10);
         SetBarFraction(pBoss->GetBossHealthFraction());
     }

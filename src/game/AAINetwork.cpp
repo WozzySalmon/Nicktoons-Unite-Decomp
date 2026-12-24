@@ -34,7 +34,7 @@ extern T2GlobalAllocator lbl_80197624;
 // Tests one of the entity's flags (bit 2: it can jump).
 static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
 {
-    return a_pEntity->m_oUnk84.IsSet(a_iBit);
+    return a_pEntity->m_oEntityFlags.IsSet(a_iBit);
 }
 
 template <> AAINetwork *TSingleton<AAINetwork>::ms_pSingleton = TNULL;
@@ -784,10 +784,10 @@ void AAINetwork::AutoBuildLinks()
     AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
     AAIMoveProbe *pProbe = (AAIMoveProbe *)AAIMoveProbe::ms_oClass.CreateObject();
     pProbe->SetOwner(pEntity);
-    pProbe->m_pUnk0C = pEntity;
+    pProbe->m_pOwner = pEntity;
     pProbe->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pProbe);
-    pEntity->m_iUnk24 = 0x41;
+    pEntity->m_iCollisionFlags = 0x41;
 
     {
         T2SList<AAINode>::Iterator it = m_pNodes->Begin();
@@ -817,8 +817,8 @@ void AAINetwork::AutoBuildLinks()
         // Only the nodes the probe entity can stand at.
         TVector4 vPosition = pNode->m_vPosition;
         vPosition.y -= pEntity->GetHalfSize()->y;
-        if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->m_pUnk20, &oFilter, 8,
-                                pEntity->m_iUnk24, 0x27) != TNULL)
+        if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->m_pCollision, &oFilter, 8,
+                                pEntity->m_iCollisionFlags, 0x27) != TNULL)
             continue;
 
         iCount++;
@@ -1154,7 +1154,7 @@ void AAINetwork::AutoPlaceNodes()
 
 void AAINetwork::LinkToNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity)
 {
-    a_pProbeEntity->m_iUnk24 = 0x41;
+    a_pProbeEntity->m_iCollisionFlags = 0x41;
     AAIMoveProbe *pProbe = a_pProbeEntity->m_oComponents.m_pMoveProbe;
     TVector4 vToOther;
     TVector4 vToNode;

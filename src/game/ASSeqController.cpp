@@ -388,13 +388,13 @@ void ASSeqController::RemoveUnusedActors()
                 pEntity = AEnemyManager::ms_pSingleton->FindWaitingEnemy(itActor->GetSecond().m_strId);
             }
             if (pEntity != TNULL) {
-                pEntity->m_iUnk04 = iActor;
+                pEntity->m_iEntityId = iActor;
                 SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "dutchmanShip_rig", -1) == 0) {
                 ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorFlyingDutchmanShip::ms_oClass);
-                pShip->m_iUnk04 = iActor;
+                pShip->m_iEntityId = iActor;
                 SetActor(iActor, pShip, 0);
                 continue;
             }
@@ -403,7 +403,7 @@ void ASSeqController::RemoveUnusedActors()
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(3);
-                pTurret->m_iUnk04 = iActor;
+                pTurret->m_iEntityId = iActor;
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
@@ -411,7 +411,7 @@ void ASSeqController::RemoveUnusedActors()
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(0);
-                pTurret->m_iUnk04 = iActor;
+                pTurret->m_iEntityId = iActor;
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
@@ -419,7 +419,7 @@ void ASSeqController::RemoveUnusedActors()
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(2);
-                pTurret->m_iUnk04 = iActor;
+                pTurret->m_iEntityId = iActor;
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
@@ -427,7 +427,7 @@ void ASSeqController::RemoveUnusedActors()
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(1);
-                pTurret->m_iUnk04 = iActor;
+                pTurret->m_iEntityId = iActor;
                 SetActor(iActor, pTurret, 0);
                 continue;
             }
@@ -435,21 +435,21 @@ void ASSeqController::RemoveUnusedActors()
                 pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&APropPortal::ms_oClass);
                 pEntity->PostCreate();
                 pEntity->SetVisible(0);
-                pEntity->m_iUnk04 = iActor;
+                pEntity->m_iEntityId = iActor;
                 SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
-                pEntity->m_iUnk04 = iActor;
+                pEntity->m_iEntityId = iActor;
                 SetActor(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
-                pEntity->m_iUnk04 = iActor;
+                pEntity->m_iEntityId = iActor;
                 SetActor(iActor, pEntity, 0);
                 continue;
             }

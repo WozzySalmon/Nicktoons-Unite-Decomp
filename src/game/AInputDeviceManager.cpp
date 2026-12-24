@@ -182,7 +182,7 @@ ADeviceCommand AInputDeviceManager::GetCommandFor(TInputDevice *a_pDevice)
     if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass) == TTRUE)
         iPort = static_cast<TInputGCDeviceController *>(a_pDevice)->GetPortIndex();
     oCommand.m_iUnk00 = iPort;
-    oCommand.m_pUnk0C = a_pDevice;
+    oCommand.m_pDevice = a_pDevice;
     oCommand.m_iUnk04 = -1;
     return oCommand;
 }

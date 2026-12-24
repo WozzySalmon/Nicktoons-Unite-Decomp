@@ -70,7 +70,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[0] = AModelManager::ms_pSingleton->CreateInstance(a_rModel1);
         m_aModels[0]->SetBlendModeAlpha();
         m_aModels[0]->SetMatrix(TMatrix44::IDENTITY);
-        m_aModels[0]->m_uiUnk14 |= 0x10;
+        m_aModels[0]->m_iFlags |= 0x10;
         m_aModels[0]->m_vScale = TVector4(0.5f, 0.5f, 1.0f, 1.0f);
         m_aModels[0]->SetPosition(a_rPosition);
         m_aModels[0]->SetOpacity(0.0f);
@@ -80,7 +80,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[1] = AModelManager::ms_pSingleton->CreateInstance(a_rModel2);
         m_aModels[1]->SetBlendModeAlpha();
         m_aModels[1]->SetMatrix(TMatrix44::IDENTITY);
-        m_aModels[1]->m_uiUnk14 |= 0x10;
+        m_aModels[1]->m_iFlags |= 0x10;
         m_aModels[1]->SetPosition(a_rPosition);
         m_aModels[1]->m_vScale = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
         m_aModels[1]->SetPosition(a_rPosition);
@@ -91,7 +91,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[2] = AModelManager::ms_pSingleton->CreateInstance(a_rModel2);
         m_aModels[2]->SetBlendModeAlpha();
         m_aModels[2]->SetMatrix(TMatrix44::IDENTITY);
-        m_aModels[2]->m_uiUnk14 |= 0x10;
+        m_aModels[2]->m_iFlags |= 0x10;
         m_aModels[2]->SetPosition(a_rPosition);
         m_aModels[2]->m_vScale = TVector4(0.8f, 0.8f, 1.0f, 1.0f);
         m_aModels[2]->SetPosition(a_rPosition);
@@ -192,7 +192,7 @@ void AExplosionEffect::Stop()
     if (bActive)
         pShadow->ReleaseParticle();
     if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
-        lbl_80195DB0->m_pUnkC->m_pUnk0->Kill();
+        lbl_80195DB0->m_pUnkC->m_pSystem->Kill();
         lbl_80195DB0 = TNULL;
     }
     m_pShadowParticle = TNULL;

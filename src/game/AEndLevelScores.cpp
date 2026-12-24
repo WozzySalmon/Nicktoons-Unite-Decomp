@@ -32,26 +32,26 @@ AEndLevelScores::AEndLevelScores(TFLOAT a_fSpacing)
     pEntry = &m_aEntries[0];
     pEntry->m_pPlayer = GetPlayer(0);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[1];
     pEntry->m_pPlayer = GetPlayer(1);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[2];
     pEntry->m_pPlayer = GetPlayer(2);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
     pEntry = &m_aEntries[3];
     pEntry->m_pPlayer = GetPlayer(3);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_iPlayerIndex);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iCharacterId);
     }
 
     CreateItems();
@@ -141,20 +141,20 @@ TINT AEndLevelScores::GetTokens(TINT a_iCharacter)
 
 TFLOAT AEndLevelScores::GetScale(TINT a_iIndex)
 {
-    AHudMenuData *pData = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pData = AHudData::ms_pSingleton->m_pMenu;
     TFLOAT fValue = 1.0f;
     switch (a_iIndex) {
     case 0:
-        fValue = pData->m_afUnk100[0];
+        fValue = pData->m_afScoreColumns[0];
         break;
     case 1:
-        fValue = pData->m_afUnk100[1];
+        fValue = pData->m_afScoreColumns[1];
         break;
     case 3:
-        fValue = pData->m_afUnk100[2];
+        fValue = pData->m_afScoreColumns[2];
         break;
     case 2:
-        fValue = pData->m_afUnk100[3];
+        fValue = pData->m_afScoreColumns[3];
         break;
     }
     return fValue;

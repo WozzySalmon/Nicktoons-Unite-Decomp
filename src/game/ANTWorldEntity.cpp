@@ -34,7 +34,7 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
 // The base's constructor and destructor: inline here, as the original's (the
 // destructor's out-of-line copy is in game/ASSeqController.cpp).
-inline ASSeqActor::ASSeqActor() : m_iUnk00(0), m_iUnk04(-1), m_strUnk8("") {}
+inline ASSeqActor::ASSeqActor() : m_iUnk00(0), m_iEntityId(-1), m_strActorName("") {}
 inline ASSeqActor::~ASSeqActor() {}
 
 TClass *ANTWorldEntity::GetClass() const { return &ms_oClass; }
@@ -44,10 +44,10 @@ void ANTWorldEntity::InitialiseClass() {}
 void ANTWorldEntity::DeinitialiseClass() {}
 
 ANTWorldEntity::ANTWorldEntity()
-    : m_pUnk20(TNULL), m_iUnk24(0x41), m_pUnk2C(TNULL), m_fUnk34(g_fMaxFloat), m_pUnk38(TNULL),
+    : m_pCollision(TNULL), m_iCollisionFlags(0x41), m_pActorSlot(TNULL), m_fCameraDistanceSq(g_fMaxFloat), m_pIceCube(TNULL),
       m_pMarker(TNULL), m_pMarker2(TNULL), m_qRotation(lbl_8012EEC0), m_vTranslation(TVector4::VEC_ZERO),
-      m_vUnk70(TVector4::VEC_ZERO), m_fUnk80(0.0f), m_iUnk88(2), m_fUnk8C(0.0f), m_fUnk90(-1.0f), m_uiUnk94(0),
-      m_pHashRefs(TNULL), m_ucUnkB8(4), m_pUnkBCList(TNULL), m_fUnkC0(0.0f), m_iUnkC4(0), m_iUnkC8(0), m_iUnkCC(2)
+      m_vEntityHalfSize(TVector4::VEC_ZERO), m_fEntityRadius(0.0f), m_iEntityState(2), m_fTimeInState(0.0f), m_fStateDuration(-1.0f), m_uiQueryStamp(0),
+      m_pHashRefs(TNULL), m_ucEntityBits(4), m_pUnkBCList(TNULL), m_fTurnTime(0.0f), m_iTouchKnockback(0), m_iTouchDamage(0), m_iLOD(2)
 {
     AEntityHash::ms_pSingleton->InsertEntity(this, 0);
 }
@@ -80,9 +80,9 @@ void ANTWorldEntity::SetInHash(TBOOL a_bSet)
             AEntityHash::ms_pSingleton->InsertEntity(this, 0);
     }
     if (a_bSet)
-        m_ucUnkB8 |= 4;
+        m_ucEntityBits |= 4;
     else
-        m_ucUnkB8 &= ~4;
+        m_ucEntityBits &= ~4;
 }
 
 void ANTWorldEntity::UpdateComponentTimers(TFLOAT a_fDeltaTime)
@@ -90,7 +90,7 @@ void ANTWorldEntity::UpdateComponentTimers(TFLOAT a_fDeltaTime)
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++) {
         ANTEntityComponent *pComponent = it;
-        if (pComponent->m_iUnk10 == 1) {
+        if (pComponent->m_iEnabled == 1) {
             pComponent->m_fUnk14 += a_fDeltaTime;
             if (pComponent->m_fUnk14 >= pComponent->m_fUnk08) {
                 pComponent->Tick(pComponent->m_fUnk14);
@@ -142,7 +142,7 @@ void ANTWorldEntity::ResetComponents()
 void ANTWorldEntity::UpdateRadius()
 {
     TVector4 vSize = *GetHalfSize();
-    m_fUnk80 = vSize.Magnitude();
+    m_fEntityRadius = vSize.Magnitude();
 }
 
 void ANTWorldEntity::OnVisibilityChanged(TBOOL a_bOn)
@@ -151,31 +151,31 @@ void ANTWorldEntity::OnVisibilityChanged(TBOOL a_bOn)
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++)
         it->OnVisibilityChanged(a_bOn);
     if (a_bOn)
-        m_ucUnkB8 |= 0x10;
+        m_ucEntityBits |= 0x10;
     else
-        m_ucUnkB8 &= ~0x10;
+        m_ucEntityBits &= ~0x10;
 }
 
 void ANTWorldEntity::ProcessParams(AEntityParams *a_pProperties)
 {
-    if (a_pProperties->GetString(m_strUnkB4, "Name")) {
-        if (m_strUnkB4.GetString8().Length() != 0)
-            ms_oNameMap.Insert(m_strUnkB4, this);
+    if (a_pProperties->GetString(m_strEntityName, "Name")) {
+        if (m_strEntityName.GetString8().Length() != 0)
+            ms_oNameMap.Insert(m_strEntityName, this);
     }
     TPString8 strActorID;
     if (a_pProperties->GetString(strActorID, "ActorID") == TTRUE)
-        m_strUnk8 = *(const TString8 *)strActorID;
+        m_strActorName = *(const TString8 *)strActorID;
     TBOOL bCameraFade;
     if (a_pProperties->GetIntAsBool(bCameraFade, "CameraFade")) {
         if (bCameraFade)
-            m_ucUnkB8 |= 2;
+            m_ucEntityBits |= 2;
         else
-            m_ucUnkB8 &= ~2;
+            m_ucEntityBits &= ~2;
     }
-    a_pProperties->GetInt(m_iUnkC8, "Damage");
+    a_pProperties->GetInt(m_iTouchDamage, "Damage");
     TPString8 strKnockback;
     a_pProperties->GetString(strKnockback, "Knockback");
-    m_iUnkC4 = GetKnockbackType(strKnockback.GetString());
+    m_iTouchKnockback = GetKnockbackType(strKnockback.GetString());
 }
 
 // The knockback names, in the order of their indices.
@@ -195,8 +195,8 @@ TINT ANTWorldEntity::GetKnockbackType(const TCHAR *a_szName)
 
 void ANTWorldEntity::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_vUnk70 = a_rcColour;
-    if (m_fUnk80 <= 0.0f)
+    m_vEntityHalfSize = a_rcColour;
+    if (m_fEntityRadius <= 0.0f)
         UpdateRadius();
 }
 
@@ -204,11 +204,11 @@ void ANTWorldEntity::Tick(TFLOAT a_fDeltaTime)
 {
     NormaliseRotation();
     UpdateComponentTimers(a_fDeltaTime);
-    m_fUnk8C += a_fDeltaTime;
-    if (m_fUnk90 >= 0.0f && m_fUnk8C >= m_fUnk90) {
-        m_fUnk90 = -1.0f;
+    m_fTimeInState += a_fDeltaTime;
+    if (m_fStateDuration >= 0.0f && m_fTimeInState >= m_fStateDuration) {
+        m_fStateDuration = -1.0f;
         OnStateTimedOut();
-        m_ucUnkB8 |= 1;
+        m_ucEntityBits |= 1;
     }
     if (m_pMarker)
         m_pMarker->Update(a_fDeltaTime);
@@ -223,7 +223,7 @@ TVector4 ANTWorldEntity::GetEyePosition()
     return vPos;
 }
 
-TFLOAT ANTWorldEntity::GetEyeHeight() { return m_vUnk70.y * 1.9f; }
+TFLOAT ANTWorldEntity::GetEyeHeight() { return m_vEntityHalfSize.y * 1.9f; }
 
 TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
 {
@@ -240,7 +240,7 @@ TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
             TMatrix44 mTransform = GetTransform();
             mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
             SetMatrix(mTransform);
-            m_iUnk30 = a_iType;
+            m_iInstruction = a_iType;
             break;
         }
         case 10: {
@@ -249,23 +249,23 @@ TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
                 SetVisible(0);
             else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "show", -1) == 0)
                 SetVisible(1);
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             break;
         }
         case 1:
-            m_iUnk30 = 2;
-            m_fUnkC0 = 0.0f;
+            m_iInstruction = 2;
+            m_fTurnTime = 0.0f;
             break;
         case 2: {
             ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
             TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
             vPos.Multiply(-1.0f);
-            m_iUnk30 = 1;
+            m_iInstruction = 1;
             vPos.x = -vPos.x;
             break;
         }
         default:
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             break;
     }
     return TTRUE;
@@ -274,30 +274,30 @@ TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
 TBOOL ANTWorldEntity::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1) {
-        m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
+        m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
         if (IsVisible())
-            m_ucUnkB8 |= 8;
+            m_ucEntityBits |= 8;
         else
-            m_ucUnkB8 &= ~8;
-        m_pUnk2C->m_oUnk10 = GetTransform();
+            m_ucEntityBits &= ~8;
+        m_pActorSlot->m_oUnk10 = GetTransform();
         SetState(5, -1.0f);
-        m_iUnk30 = 0;
+        m_iInstruction = 0;
         SetVisible(1);
-        m_pUnk2C->m_iUnk54 = m_iUnk24;
-        m_iUnk24 = 0x240;
+        m_pActorSlot->m_iUnk54 = m_iCollisionFlags;
+        m_iCollisionFlags = 0x240;
         return TTRUE;
     }
-    m_iUnk30 = a_iUnk1;
+    m_iInstruction = a_iUnk1;
     if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-        SetMatrix(m_pUnk2C->m_oUnk10);
-        TVector4 vForward = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+        SetMatrix(m_pActorSlot->m_oUnk10);
+        TVector4 vForward = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
         SetFacing(vForward, TVector4::VEC_NEGY);
     }
     SetVisible(TestUnkB8(8));
     SetState(2, -1.0f);
-    m_iUnk24 = m_pUnk2C->m_iUnk54;
-    ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
+    m_iCollisionFlags = m_pActorSlot->m_iUnk54;
+    ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
     return TTRUE;
 }
 
@@ -305,11 +305,11 @@ TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLO
 {
     if (a_iMode == 1) {
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
-        m_fUnkC0 += a_fDeltaTime;
+        m_fTurnTime += a_fDeltaTime;
         TMatrix44 mTransform = GetTransform();
         mTransform.RotateY2(pTurn->m_fAngle * 0.017453294f / pTurn->m_fTime * a_fDeltaTime);
         SetMatrix(mTransform);
-        return m_fUnkC0 >= pTurn->m_fTime;
+        return m_fTurnTime >= pTurn->m_fTime;
     }
     if (a_iMode == 2) {
         ASSeq::PlaceInstruction *pPlace = (ASSeq::PlaceInstruction *)a_pInstruction;
@@ -318,7 +318,7 @@ TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLO
         vMove.x = -vMove.x;
         vMove -= GetTranslation();
         if (vMove.MagnitudeSqXZ() < 0.010000001f) {
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             return TTRUE;
         }
         vMove.ClampLength(a_fDeltaTime * 3.0f);
@@ -329,13 +329,13 @@ TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLO
     return TTRUE;
 }
 
-TBOOL ANTWorldEntity::IsIdle() { return m_iUnk30 == 0; }
+TBOOL ANTWorldEntity::IsIdle() { return m_iInstruction == 0; }
 
 TBOOL ANTWorldEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {
     TVector4 vCentre = GetCentre();
     for (TINT i = 0; i < a_iCount; i++) {
-        if (TVector3::DotProduct(a_pPlanes[i].AsVector3(), vCentre.AsVector3()) - a_pPlanes[i].w < -m_fUnk80)
+        if (TVector3::DotProduct(a_pPlanes[i].AsVector3(), vCentre.AsVector3()) - a_pPlanes[i].w < -m_fEntityRadius)
             return TFALSE;
     }
     return TTRUE;
@@ -346,21 +346,21 @@ void ANTWorldEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     TVector4 vCentre = GetCentre();
     TBOOL bVisible = IsInFrustum((const TVector4 *)a_pUnk, a_iCount);
     TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre);
-    m_fUnk34 = fDistSq;
+    m_fCameraDistanceSq = fDistSq;
     if (bVisible)
         SetUnkCC(0);
     else if (fDistSq < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         if (!bVisible) {
             OnVisibilityChanged(TFALSE);
-            m_ucUnkB8 &= ~0x10;
+            m_ucEntityBits &= ~0x10;
         }
     } else if (bVisible) {
         OnVisibilityChanged(TTRUE);
-        m_ucUnkB8 |= 0x10;
+        m_ucEntityBits |= 0x10;
     }
     if (IsVisible()) {
         if (bVisible)
@@ -383,7 +383,7 @@ void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
     TClass *pClass = &ANTCharEntity::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass)) {
         ANTWorldEntity &rOther = static_cast<ANTWorldEntity &>(a_rObject);
-        if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
+        if (m_iTouchKnockback != 0 || m_iTouchDamage > 0)
             rOther.HandleMessage(static_cast<TObject *>(this), 0x69, a_pUnk);
     }
 }
@@ -447,7 +447,7 @@ ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
 TVector4 ANTWorldEntity::GetMarkerPosition()
 {
     TVector4 vCentre = GetCentre();
-    TVector4 vOffset(0.0f, m_vUnk70.y + GetMarkerHeight(), 0.0f, 1.0f);
+    TVector4 vOffset(0.0f, m_vEntityHalfSize.y + GetMarkerHeight(), 0.0f, 1.0f);
     return vCentre - vOffset;
 }
 
@@ -459,9 +459,9 @@ TVector4 ANTWorldEntity::GetMarkerOffset()
     TFLOAT fDot = TMath::Abs(vToCamera.DotProduct3(TVector4::VEC_POSX));
     TVector4 vOffset(0.0f, 0.0f, 0.0f, 1.0f);
     if (fDot > 0.707f)
-        vOffset.z = m_vUnk70.z;
+        vOffset.z = m_vEntityHalfSize.z;
     else
-        vOffset.x = m_vUnk70.x;
+        vOffset.x = m_vEntityHalfSize.x;
     return vOffset;
 }
 
@@ -486,7 +486,7 @@ void ANTWorldEntity::PreRenderUpdate()
 
 TBOOL ANTWorldEntity::IsCollidable()
 {
-    return m_pUnk20->m_iFlags ? TTRUE : TFALSE;
+    return m_pCollision->m_iFlags ? TTRUE : TFALSE;
 }
 
 void ANTWorldEntity::UpdateAttachmentsCallback(void *a_pArg) { static_cast<ANTWorldEntity *>(a_pArg)->UpdateAttachments(); }

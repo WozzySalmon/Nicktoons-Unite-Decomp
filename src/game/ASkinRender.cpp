@@ -161,7 +161,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, ASkinRenderData *a_pData)
         TINT iSunG = BlendChannel(uiSun, pDefaults->m_uiDest0, 16, 1.0f);
         TINT iSunB = BlendChannel(uiSun, pDefaults->m_uiDest0, 8, 1.0f);
 
-        const TVector4 &rAmbient = a_pData->m_pModel->m_vUnk60;
+        const TVector4 &rAmbient = a_pData->m_pModel->m_vAmbientColour;
         if (rAmbient.MagnitudeSq() > lbl_801984F0) {
             iAmbientR = (TINT)(rAmbient.x * 255.0f);
             iAmbientG = (TINT)(rAmbient.y * 255.0f);

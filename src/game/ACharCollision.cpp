@@ -194,7 +194,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
     TUnk80054388 oHitFilter;
     oHitFilter.m_pHits = a_pHits;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
-        vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
+        vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pCollision, &oHitFilter, 0, m_iCollisionFlags, 4);
     if (pHit == TNULL) {
         CentreToFeet(this, vEnd, a_rvPosition);
         return a_vMove;
@@ -215,14 +215,14 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
         vEnd.y -= fRadius;
         fDist = fLength;
         pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
-            vStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
+            vStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pCollision, TNULL, 0, m_iCollisionFlags, 4);
         if (pHit == TNULL) {
             TUnk800543D8 oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
             fRadius += g_fUnk801959A8;
             pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
-                vEnd, *GetHalfSize(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
-                m_iUnk24, 4);
+                vEnd, *GetHalfSize(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pCollision, &oGroundFilter, 0,
+                m_iCollisionFlags, 4);
             if (pHit != TNULL) {
                 vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
                 PushOutOfSurface(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
@@ -331,7 +331,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
         vDir /= fLength;
         oFilter.m_oNormals.Clear();
         ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
-            a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
+            a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pCollision, &oFilter, 0, m_iCollisionFlags, 4);
         if (pHit == TNULL)
             return TTRUE;
         if (oFilter.m_oNormals.GetCount() > 0) {
@@ -371,7 +371,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
     fDist = fLength;
     vDir /= fLength;
     return ACollisionManager2::GetSingleton()->CollideSweptAABB(a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
-                                                     m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
+                                                     m_pCollision, &oFilter, 0, m_iCollisionFlags, 4) == TNULL;
 }
 
 void ACharCollisionHits::Clear()

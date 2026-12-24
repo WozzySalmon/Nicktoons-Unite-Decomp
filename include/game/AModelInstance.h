@@ -33,15 +33,15 @@ public:
     // OpenBarnyard's; inlined everywhere.
     class TModelSceneObject *GetSceneObject() const TSTRIPPED;
 
-    TModelSceneObjectView *m_pUnk04; // 0x4: the transform object a bone matrix is read from
+    TModelSceneObjectView *m_pSceneObject; // 0x4: the transform object a bone matrix is read from
     TGenericEmitter m_oEmitter8; // 0x8..0x13: AActor listens to this
     // 0x14: flag bits. A signed byte: clearing a bit (`&= ~8`) then gives the
     // original's `rlwinm` (an unsigned byte gives `andi.`).
-    TINT8 m_uiUnk14;
+    TINT8 m_iFlags;
     TUINT8 m_aUnk15[0x3];  // 0x15..0x17
     // 0x18: the model cache that made it (AModel::CreateInstance passes
     // itself; its name at 0x8 and collision set at 0x44 are read through it).
-    AModel *m_pUnk18;
+    AModel *m_pModel;
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
     // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
@@ -52,10 +52,10 @@ public:
     TVector4 m_vUnk40;     // 0x40..0x4F
     // ACalamitousTurret clears this vector when its timer expires.
     TVector4 m_vUnk50;     // 0x50
-    TVector4 m_vUnk60;     // 0x60: the model's aim position
+    TVector4 m_vAmbientColour;     // 0x60: the model's aim position
     TVector4 m_vUnk70;     // 0x70: AMultiViewportManager reads these two
     TVector4 m_vUnk80;     // 0x80
-    TVector4 *m_pUnk90;    // 0x90: set to 0x20 (the transform object's hook)
+    TVector4 *m_pvScale;    // 0x90: set to 0x20 (the transform object's hook)
     AModelInstance *m_pUnk94; // 0x94
     TINT m_aiUnk98[6];     // 0x98..0xAF
     TFLOAT m_fUnkB0;       // 0xB0
@@ -179,7 +179,7 @@ inline void AModelInstance::SetUnk50(const TVector4 &a_rVec)
 
 inline void AModelInstance::SetUnk60(const TVector4 &a_rVec)
 {
-    m_vUnk60 = a_rVec;
+    m_vAmbientColour = a_rVec;
 }
 
 inline void AModelInstance::SetUnk70(const TVector4 &a_rVec)
@@ -205,6 +205,6 @@ inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).
 TBOOL RefDiffers(TINT a_iUnk, TRef<AModelInstance> *a_pRef);
 
-inline class TModelSceneObject *AModelInstance::GetSceneObject() const { return (class TModelSceneObject *)m_pUnk04; }
+inline class TModelSceneObject *AModelInstance::GetSceneObject() const { return (class TModelSceneObject *)m_pSceneObject; }
 
 #endif

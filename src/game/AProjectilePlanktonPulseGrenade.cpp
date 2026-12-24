@@ -73,7 +73,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->m_uiUnk14 |= 0x10;
+            oRef->m_iFlags |= 0x10;
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
@@ -198,7 +198,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pCollision, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);

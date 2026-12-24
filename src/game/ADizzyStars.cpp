@@ -114,7 +114,7 @@ void ADizzyStars::Start()
                 lbl_80195D74 = pSystem->GetEmitter(lbl_80197088);
             } else {
                 if (lbl_80195D70) {
-                    lbl_80195D70->m_pUnkC->m_pUnk0->Kill();
+                    lbl_80195D70->m_pUnkC->m_pSystem->Kill();
                     lbl_80195D70 = TNULL;
                 }
                 lbl_80195D78 = 0;
@@ -135,7 +135,7 @@ void ADizzyStars::Start()
         if (m_apOrbits[j]) {
             // The constant is one bit above 0.96f (0x3F75C290).
             m_apOrbits[j]->m_fUnk5C = 0.96000004f;
-            m_apOrbits[j]->m_pUnk6C = &m_aRings[j];
+            m_apOrbits[j]->m_pMatrix = &m_aRings[j];
         }
     }
 }
@@ -157,11 +157,11 @@ void ADizzyStars::Stop()
     }
     if (--lbl_80195D78 == 0) {
         if (lbl_80195D70) {
-            lbl_80195D70->m_pUnkC->m_pUnk0->Kill();
+            lbl_80195D70->m_pUnkC->m_pSystem->Kill();
             lbl_80195D70 = TNULL;
         }
         if (lbl_80195D74) {
-            lbl_80195D74->m_pUnkC->m_pUnk0->Kill();
+            lbl_80195D74->m_pUnkC->m_pSystem->Kill();
             lbl_80195D74 = TNULL;
         }
     }

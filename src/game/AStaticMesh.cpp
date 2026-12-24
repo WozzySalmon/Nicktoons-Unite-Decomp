@@ -71,7 +71,7 @@ void DestroyInstance(AModelManager *a_pManager, TINT a_iKey) __asm__("DestroyIns
 // The model an instance draws.
 static inline TModel *ModelOf(AModelInstance *a_pInstance)
 {
-    return ((TModelSceneObject *)a_pInstance->m_pUnk04)->m_pModelInstance->m_pModel;
+    return ((TModelSceneObject *)a_pInstance->m_pSceneObject)->m_pModelInstance->m_pModel;
 }
 
 // The signed distance of a point from a plane (as a vector: normal, then
@@ -101,7 +101,7 @@ AStaticMesh::AStaticMesh(void *a_pUnk4, void *a_pUnk8)
 void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
 {
     TMatrix44 mBone;
-    ((TModelSceneObject *)m_pUnk2C->m_pUnk04)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
+    ((TModelSceneObject *)m_pUnk2C->m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vUnk10);
     a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pUnk4);
     a_rOut.GetTranslation() = m_pUnk8->m_vUnk00;
@@ -192,7 +192,7 @@ void AStaticMeshManager::UpdateMeshes()
                 pMesh->m_pUnk2C->SetUnk20(pMesh->m_vUnk10);
                 pMesh->m_pUnk2C->SetOpacity(pMesh->m_fUnk28);
                 pMesh->m_pUnk2C->UpdateBillboard();
-                ((TModelSceneObject *)pMesh->m_pUnk2C->m_pUnk04)->RenderIfVisible();
+                ((TModelSceneObject *)pMesh->m_pUnk2C->m_pSceneObject)->RenderIfVisible();
                 pMesh->m_pUnk2C->SetVisible(0);
             }
         }
@@ -206,7 +206,7 @@ void AStaticMeshManager::UpdateMeshes()
             ((AModelInstance *)pItem->m_iKey)->SetVisible(1);
             ((AModelInstance *)pItem->m_iKey)->SetOpacity(1.0f);
             ((AModelInstance *)pItem->m_iKey)->UpdateBillboard();
-            ((TModelSceneObject *)((AModelInstance *)pItem->m_iKey)->m_pUnk04)->RenderIfVisible();
+            ((TModelSceneObject *)((AModelInstance *)pItem->m_iKey)->m_pSceneObject)->RenderIfVisible();
             ((AModelInstance *)pItem->m_iKey)->SetVisible(0);
         }
     }

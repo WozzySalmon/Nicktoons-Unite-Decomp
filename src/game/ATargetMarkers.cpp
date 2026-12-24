@@ -82,7 +82,7 @@ void ATargetMarkers::UpdateTargets()
     while (it != m_oTargets.End()) {
         ATargetMarkerEntry oEntry = it.Value();
         ANTWorldEntity *pEntity = oEntry.m_pEntity;
-        oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
+        oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fEntityRadius;
         if (oEntry.m_fDistance > fRadius || !RateTarget(*pEntity) || !oEntry.m_pEntity->IsVisible()) {
             ATargetMarker *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
             ReturnMarker(pMarker);
@@ -102,7 +102,7 @@ void ATargetMarkers::UpdateTargets()
             continue;
         if (pEntity->HasMarker(GetMarkerSlot()))
             continue;
-        TFLOAT fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
+        TFLOAT fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fEntityRadius;
         TINT iRating = RateTarget(*pEntity);
         if (iRating == 0)
             continue;

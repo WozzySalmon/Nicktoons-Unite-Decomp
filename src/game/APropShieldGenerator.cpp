@@ -137,7 +137,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk180->SetBlendModeAlpha();
         m_pUnk180->SetVisible(1);
         m_pUnk180->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk180->m_uiUnk14 |= 0x10;
+        m_pUnk180->m_iFlags |= 0x10;
         m_pUnk180->SetBillboardUp(TVector4::VEC_NEGY);
     }
     if (!m_pUnk184) {
@@ -184,11 +184,11 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         break;
     case 3:
         if (m_pUnk178) {
-            m_pUnk178->m_uiUnk14 |= 0x10;
+            m_pUnk178->m_iFlags |= 0x10;
             m_pUnk178->SetBillboardUp(TVector4::VEC_NEGY);
         }
         if (m_pUnk17C) {
-            m_pUnk17C->m_uiUnk14 |= 0x10;
+            m_pUnk17C->m_iFlags |= 0x10;
             m_pUnk17C->SetBillboardUp(TVector4::VEC_NEGY);
         }
         m_oUnk190.Set(-0.5f, 0.0f);
@@ -205,7 +205,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 
     SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
     UpdateRadius();
-    m_pUnk20->SetUnk20(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
+    m_pCollision->SetUnk20(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
     m_pAnimD0->GetModelRef()->Unk7F05D0AC();
 }

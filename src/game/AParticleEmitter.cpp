@@ -70,15 +70,15 @@ TDEFINE_CLASS_NORUNTIME(AParticleEmitter, TObject, 0x10000, 1);
 TDEFINE_CLASS(AParticleEmitterType, TObject, 0x10000, 16);
 
 AParticleEmitterType::AParticleEmitterType()
-    : m_iUnk10(0), m_iUnkA8(0), m_pUnkAC(TNULL), m_iUnkB0(-1), m_fUnkD8(30.0f)
+    : m_iMaterial(0), m_iNumToPreEmit(0), m_pEmitStrategy(TNULL), m_iMaxEmitCount(-1), m_fFramesPerSecond(30.0f)
 {
     // This order gives the original's store order (found by trying every
     // order).
-    m_uiUnkDC = 1;
-    m_pUnkE0 = TNULL;
-    m_pUnkE4 = TNULL;
-    m_uiUnk74 = 0xFFFFFFFF;
-    m_uiUnk78 = 0xFFFFFFFF;
+    m_uiFlags = 1;
+    m_pModel = TNULL;
+    m_pSkeleton = TNULL;
+    m_uiStartColour = 0xFFFFFFFF;
+    m_uiEndColour = 0xFFFFFFFF;
     m_uiUnk6C = 0xFFFFFFFF;
     m_uiUnk70 = 0xFFFFFFFF;
     m_oAffectors.Clear();
@@ -93,46 +93,46 @@ AParticleEmitterType::~AParticleEmitterType()
             delete pAffector;
     }
 
-    while (!m_oUnkD0.IsEmpty()) {
-        ATextureFrame *pEntry = m_oUnkD0.PopBack();
+    while (!m_oFrames.IsEmpty()) {
+        ATextureFrame *pEntry = m_oFrames.PopBack();
         if (pEntry)
             TFree(pEntry);
     }
 
-    if (m_pUnkAC)
-        delete m_pUnkAC;
+    if (m_pEmitStrategy)
+        delete m_pEmitStrategy;
 
-    if (m_pUnkE4)
-        m_pUnkE4->Delete();
+    if (m_pSkeleton)
+        m_pSkeleton->Delete();
 }
 
 void AParticleEmitterType::Create(const PProperties *a_pProperties)
 {
     TPString8 strClassName;
     a_pProperties->GetRequiredPropertyValue(strClassName, g_strClassName);
-    m_pUnkC = TClass::Find(strClassName.GetString(), &AParticleEmitter::ms_oClass);
+    m_pEmitterClass = TClass::Find(strClassName.GetString(), &AParticleEmitter::ms_oClass);
 
     TPString8 strMaterialName;
     if (a_pProperties->GetOptionalPropertyValue(strMaterialName, g_strMaterialName))
-        m_iUnk10 = AParticleManager::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
+        m_iMaterial = AParticleManager::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
     else
-        m_iUnk10 = AParticleManager::ms_pSingleton->FindDefinition("null");
+        m_iMaterial = AParticleManager::ms_pSingleton->FindDefinition("null");
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
-        m_pUnkE0 = AModelManager::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
-        m_pUnkE4 = m_pUnkE0->GetModel()->m_pSkeleton->CreateInstance(TTRUE);
+        m_pModel = AModelManager::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
+        m_pSkeleton = m_pModel->GetModel()->m_pSkeleton->CreateInstance(TTRUE);
     }
 
     TBOOL bCanBeCulled = TTRUE;
     a_pProperties->GetOptionalPropertyBool(bCanBeCulled, g_strCanBeCulled);
     if (bCanBeCulled)
-        m_uiUnkDC |= 1;
+        m_uiFlags |= 1;
     else
-        m_uiUnkDC &= ~1;
+        m_uiFlags &= ~1;
 
-    a_pProperties->GetRequiredPropertyValue(m_fUnk14, g_strEmitStartTime);
-    a_pProperties->GetRequiredPropertyValue(m_fUnk18, g_strEmitEndTime);
+    a_pProperties->GetRequiredPropertyValue(m_fEmitStartTime, g_strEmitStartTime);
+    a_pProperties->GetRequiredPropertyValue(m_fEmitEndTime, g_strEmitEndTime);
 
     const PPropertyValue *pEmitRate = a_pProperties->GetProperty(g_strEmitRate);
     if (pEmitRate->GetType() == PPropertyValue::TYPE_ARRAY) {
@@ -152,25 +152,25 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
         AParticleEmitStrategy *pEmitStrategy = static_cast<AParticleEmitStrategy *>(
             TClass::Find(strStrategyClass.GetString(), &AParticleEmitStrategy::ms_oClass)->CreateObject());
         pEmitStrategy->LoadProperties(pStrategyProperties, this);
-        m_pUnkAC = pEmitStrategy;
+        m_pEmitStrategy = pEmitStrategy;
     }
 
     TBOOL bAnimateUVs = TFALSE;
     a_pProperties->GetOptionalPropertyBool(bAnimateUVs, g_strAnimateUVs);
     if (bAnimateUVs)
-        m_uiUnkDC |= 2;
+        m_uiFlags |= 2;
     else
-        m_uiUnkDC &= ~2;
+        m_uiFlags &= ~2;
 
     TBOOL bLoopUVs = TFALSE;
     a_pProperties->GetOptionalPropertyBool(bLoopUVs, g_strLoopUVs);
     if (bLoopUVs)
-        m_uiUnkDC |= 4;
+        m_uiFlags |= 4;
     else
-        m_uiUnkDC &= ~4;
+        m_uiFlags &= ~4;
 
-    a_pProperties->GetOptionalPropertyValue(m_fUnkD8, g_strUVFramesPerSecond);
-    a_pProperties->GetOptionalPropertyValue(m_iUnkA8, g_strNumToPreEmit);
+    a_pProperties->GetOptionalPropertyValue(m_fFramesPerSecond, g_strUVFramesPerSecond);
+    a_pProperties->GetOptionalPropertyValue(m_iNumToPreEmit, g_strNumToPreEmit);
 
     PPropertyValueArray *pLifeTime =
         a_pProperties->GetOptionalProperty(g_strParticleLifeTime, PPropertyValue::TYPE_ARRAY)->GetArray();
@@ -242,8 +242,8 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
                 m_uiUnk70 = m_uiUnk6C;
             }
 
-            m_uiUnk74 = m_uiUnk6C;
-            m_uiUnk78 = m_uiUnk70;
+            m_uiStartColour = m_uiUnk6C;
+            m_uiEndColour = m_uiUnk70;
         }
     }
 
@@ -269,39 +269,39 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
             pEntry->m_vUV.y = pUV->GetValue(1)->GetFloat();
             pEntry->m_fWidth = pUV->GetValue(2)->GetFloat();
             pEntry->m_fHeight = pUV->GetValue(3)->GetFloat();
-            m_oUnkD0.PushBack(pEntry);
+            m_oFrames.PushBack(pEntry);
         }
     }
 
     TBOOL bSyncToEmitterPos = TFALSE;
     a_pProperties->GetOptionalPropertyBool(bSyncToEmitterPos, g_strSyncToEmitterPos);
     if (bSyncToEmitterPos)
-        m_uiUnkDC |= 0x10;
+        m_uiFlags |= 0x10;
     else
-        m_uiUnkDC &= ~0x10;
+        m_uiFlags &= ~0x10;
 
-    a_pProperties->GetOptionalPropertyValue(m_iUnkB0, g_strMaxEmitCount);
+    a_pProperties->GetOptionalPropertyValue(m_iMaxEmitCount, g_strMaxEmitCount);
 
     TBOOL bBillboard = TFALSE;
     a_pProperties->GetOptionalPropertyBool(bBillboard, g_strBillboard);
     if (bBillboard)
-        m_uiUnkDC |= 8;
+        m_uiFlags |= 8;
     else
-        m_uiUnkDC &= ~8;
+        m_uiFlags &= ~8;
 
     TBOOL bDisableAmbientEffect = TFALSE;
     a_pProperties->GetOptionalPropertyBool(bDisableAmbientEffect, g_strDisableAmbientEffect);
     if (bDisableAmbientEffect)
-        m_uiUnkDC |= 0x20;
+        m_uiFlags |= 0x20;
     else
-        m_uiUnkDC &= ~0x20;
+        m_uiFlags &= ~0x20;
 
     if (bBillboard) {
         PPropertyValueArray *pAxis = a_pProperties->GetProperty(g_strAxis)->GetArray();
         TFLOAT fX = pAxis->GetValue(0)->GetFloat();
         TFLOAT fY = pAxis->GetValue(1)->GetFloat();
         TFLOAT fZ = pAxis->GetValue(2)->GetFloat();
-        m_vUnkC0.Set(fX, fY, fZ, 1.0f);
+        m_vAxis.Set(fX, fY, fZ, 1.0f);
     }
 }
 
@@ -322,8 +322,8 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
     TFLOAT fG = (TFLOAT)(TINT)((a_uiColour >> 16) & 0xFF) * (1.0f / 255.0f);
     TFLOAT fB = (TFLOAT)(TINT)((a_uiColour >> 8) & 0xFF) * (1.0f / 255.0f);
 
-    m_uiUnk74 = TintColour(m_uiUnk6C, fR, fG, fB);
-    m_uiUnk78 = TintColour(m_uiUnk70, fR, fG, fB);
+    m_uiStartColour = TintColour(m_uiUnk6C, fR, fG, fB);
+    m_uiEndColour = TintColour(m_uiUnk70, fR, fG, fB);
 
     AffectorVector::Iterator it;
     AffectorVector::Iterator itBegin;
@@ -335,11 +335,11 @@ void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
 }
 
 AParticleEmitterData::AParticleEmitterData()
-    : m_pUnk4(TNULL), m_iUnk8(0), m_iUnk10(1), m_iUnk14(0), m_fUnk78(0.0f), m_fUnk7C(0.0f), m_fUnk80(0.0f),
-      m_iUnk84(0), m_iUnk88(0), m_iUnk8C(1), m_iUnkA0(0), m_iUnkC0(0), m_iUnkC4(0), m_iUnkC8(0)
+    : m_pUnk4(TNULL), m_iUnk8(0), m_iUnk10(1), m_iInBox(0), m_fAge(0.0f), m_fUnk7C(0.0f), m_fUnk80(0.0f),
+      m_iKilled(0), m_iEndTrail(0), m_iStopEmitting(1), m_iNumAlive(0), m_iNumUpdated(0), m_iNumVisible(0), m_iRenderCount(0)
 {
     for (TINT i = 0; i < 2; i++)
-        m_afUnk70[i] = -1.0f;
+        m_afSizeOverride[i] = -1.0f;
 }
 
 void AParticleEmitterData::Reset()
@@ -347,19 +347,19 @@ void AParticleEmitterData::Reset()
     m_pUnk4 = TNULL;
     m_iUnk8 = 0;
     m_iUnk10 = 1;
-    m_iUnk14 = 0;
-    m_fUnk78 = 0.0f;
+    m_iInBox = 0;
+    m_fAge = 0.0f;
     m_fUnk7C = 0.0f;
     m_fUnk80 = 0.0f;
-    m_iUnk84 = 0;
-    m_iUnk88 = 0;
-    m_iUnk8C = 1;
-    m_iUnkA0 = 0;
-    m_iUnkC0 = 0;
-    m_iUnkC4 = 0;
-    m_iUnkC8 = 0;
+    m_iKilled = 0;
+    m_iEndTrail = 0;
+    m_iStopEmitting = 1;
+    m_iNumAlive = 0;
+    m_iNumUpdated = 0;
+    m_iNumVisible = 0;
+    m_iRenderCount = 0;
     for (TINT i = 0; i < 2; i++)
-        m_afUnk70[i] = -1.0f;
+        m_afSizeOverride[i] = -1.0f;
 }
 
 AParticleEmitter::AParticleEmitter()
@@ -386,7 +386,7 @@ void AParticleEmitter::InitEmission()
     } else {
         m_pUnkC->m_fUnk80 = 1.0f / fMin;
     }
-    m_pUnkC->m_vUnk90 = m_pUnkC->m_pUnk0->m_vDirection;
+    m_pUnkC->m_vVelocity = m_pUnkC->m_pSystem->m_vDirection;
 }
 
 // Gives every particle back to the particle manager.
@@ -427,25 +427,25 @@ static inline TBOOL AgeParticle(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 // Stores the particle's new angles, as its flags allow (1: only z, 4: none).
 static inline void SetParticleAngles(AParticle *a_pParticle, const TVector4 &a_rAngles)
 {
-    if (a_pParticle->m_uiUnk68 & 1)
+    if (a_pParticle->m_uiFlags & 1)
         a_pParticle->m_vUnk40.z = a_rAngles.z;
-    else if (!(a_pParticle->m_uiUnk68 & 4))
+    else if (!(a_pParticle->m_uiFlags & 4))
         a_pParticle->m_vUnk40 = a_rAngles;
 }
 
 void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fOldAge = m_pUnkC->m_fUnk78;
-    m_pUnkC->m_fUnk78 = fOldAge + a_fDeltaTime;
+    TFLOAT fOldAge = m_pUnkC->m_fAge;
+    m_pUnkC->m_fAge = fOldAge + a_fDeltaTime;
 
-    TFLOAT fAge = m_pUnkC->m_fUnk78;
-    TFLOAT fEnd = m_pUnkC->m_pUnk4->m_fUnk18;
-    TFLOAT fStart = m_pUnkC->m_pUnk4->m_fUnk14;
+    TFLOAT fAge = m_pUnkC->m_fAge;
+    TFLOAT fEnd = m_pUnkC->m_pUnk4->m_fEmitEndTime;
+    TFLOAT fStart = m_pUnkC->m_pUnk4->m_fEmitStartTime;
     TBOOL bJustEnded = TFALSE;
     if (fAge >= fEnd)
         bJustEnded = fOldAge <= fEnd;
 
-    if (m_pUnkC->m_iUnk8C == 1 && fStart != -1.0f && fAge >= fStart &&
+    if (m_pUnkC->m_iStopEmitting == 1 && fStart != -1.0f && fAge >= fStart &&
         (fEnd == -1.0f || fAge < fEnd || bJustEnded)) {
         if (bJustEnded == TTRUE) {
             if (fOldAge >= fStart)
@@ -473,9 +473,9 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
 
     TVector4 vAngle = TVector4::VEC_ZERO;
     TVector4 vSpin = TVector4::VEC_ZERO;
-    m_pUnkC->m_vUnkB0 = TVector4::VEC_ZERO;
-    m_pUnkC->m_iUnkC0 = 0;
-    m_pUnkC->m_iUnkC4 = 0;
+    m_pUnkC->m_vMeanPosition = TVector4::VEC_ZERO;
+    m_pUnkC->m_iNumUpdated = 0;
+    m_pUnkC->m_iNumVisible = 0;
 
     TNodeList<AParticle>::Iterator it = TNULL;
     TNodeList<AParticle>::Iterator itNext = TNULL;
@@ -490,7 +490,7 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
             continue;
         }
 
-        m_pUnkC->m_iUnkC0++;
+        m_pUnkC->m_iNumUpdated++;
 
         AParticleEmitterType::AffectorVector::Iterator itAffector;
         AParticleEmitterType::AffectorVector::Iterator itBegin;
@@ -506,12 +506,12 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
         TVector4 vPosition = pParticle->m_vUnk10;
         vPosition.Add(pParticle->m_vUnk20 * a_fDeltaTime);
         pParticle->SetUnk10(vPosition);
-        m_pUnkC->m_vUnkB0.Add(vPosition);
+        m_pUnkC->m_vMeanPosition.Add(vPosition);
 
         vAngle = pParticle->m_vUnk40;
         const TVector4 &rSpin = pParticle->m_vUnk30;
         vSpin = rSpin;
-        if (pParticle->m_uiUnk68 & 1) {
+        if (pParticle->m_uiFlags & 1) {
             vSpin.z *= a_fDeltaTime;
             vAngle.z += vSpin.z;
             if (TMath::Abs(vAngle.z) >= lbl_801984D0)
@@ -532,11 +532,11 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
         SetParticleAngles(pParticle, vAngle);
 
         AParticleEmitterType *pType = m_pUnkC->m_pUnk4;
-        if ((pType->m_uiUnkDC & 2) && !pType->m_oUnkD0.IsEmpty()) {
-            TINT iFrame = TMath::FloorToInt(m_pUnkC->m_pUnk4->m_fUnkD8 * pParticle->m_fAge);
-            TINT iFrames = m_pUnkC->m_pUnk4->m_oUnkD0.Size();
+        if ((pType->m_uiFlags & 2) && !pType->m_oFrames.IsEmpty()) {
+            TINT iFrame = TMath::FloorToInt(m_pUnkC->m_pUnk4->m_fFramesPerSecond * pParticle->m_fAge);
+            TINT iFrames = m_pUnkC->m_pUnk4->m_oFrames.Size();
             if (iFrame > iFrames - 1) {
-                if (m_pUnkC->m_pUnk4->m_uiUnkDC & 4)
+                if (m_pUnkC->m_pUnk4->m_uiFlags & 4)
                     iFrame %= iFrames;
                 else
                     iFrame = iFrames - 1;
@@ -545,14 +545,14 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
         }
 
         if (pParticle->GetAlpha() == 0.0f || pParticle->m_fUnk5C == 0.0f) {
-            pParticle->m_uiUnk68 |= 2;
+            pParticle->m_uiFlags |= 2;
         } else {
-            pParticle->m_uiUnk68 &= ~2;
-            m_pUnkC->m_iUnkC4++;
+            pParticle->m_uiFlags &= ~2;
+            m_pUnkC->m_iNumVisible++;
         }
     }
 
-    m_pUnkC->m_vUnkB0.Divide(TFLOAT(m_pUnkC->m_iUnkC0));
+    m_pUnkC->m_vMeanPosition.Divide(TFLOAT(m_pUnkC->m_iNumUpdated));
 }
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
@@ -569,7 +569,7 @@ void AParticleEmitter::Render()
     TFLOAT fRadius = 0.0f;
     TFLOAT fMaxSize = 0.0f;
 
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 1) {
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 1) {
         TFLOAT fMaxDistSq = 0.0f;
         for (it = m_oParticleList.Begin(); it != m_oParticleList.End(); it++) {
             AParticle *pParticle = it;
@@ -580,7 +580,7 @@ void AParticleEmitter::Render()
                 bDead = TFALSE;
             if (bDead == TTRUE)
                 continue;
-            TVector4 vDelta = pParticle->m_vUnk10 - m_pUnkC->m_vUnkB0;
+            TVector4 vDelta = pParticle->m_vUnk10 - m_pUnkC->m_vMeanPosition;
             TFLOAT fDistSq = vDelta.MagnitudeSq();
             if (fDistSq > fMaxDistSq)
                 fMaxDistSq = fDistSq;
@@ -594,12 +594,12 @@ void AParticleEmitter::Render()
             m_pUnkC->m_iUnk10 = 0;
         } else {
             fRadius = Unk7F312088(fMaxDistSq);
-            if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-                TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
-                m_pUnkC->m_vUnkB0.Add(vOrigin);
-                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vUnkB0, fRadius);
+            if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+                TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
+                m_pUnkC->m_vMeanPosition.Add(vOrigin);
+                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vMeanPosition, fRadius);
             } else {
-                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vUnkB0, fRadius);
+                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vMeanPosition, fRadius);
             }
         }
     } else {
@@ -612,12 +612,12 @@ void AParticleEmitter::Render()
     TVector4 vCorner1, vCorner3, vCorner0, vCorner2;
     TUINT uiQuarter;
     TFLOAT fFraction;
-    TINT iCount = m_pUnkC->m_iUnkC4;
+    TINT iCount = m_pUnkC->m_iNumVisible;
     TINT iQuads;
-    if (iCount > m_pUnkC->m_iUnkC8)
-        iCount = m_pUnkC->m_iUnkC8;
+    if (iCount > m_pUnkC->m_iRenderCount)
+        iCount = m_pUnkC->m_iRenderCount;
 
-    if (m_oParticleList.Count() == 0 || m_pUnkC->m_iUnk10 == 0 || iCount == 0 || m_pUnkC->m_iUnkC0 == 0)
+    if (m_oParticleList.Count() == 0 || m_pUnkC->m_iUnk10 == 0 || iCount == 0 || m_pUnkC->m_iNumUpdated == 0)
         return;
 
     TINT iDone = 0;
@@ -625,8 +625,8 @@ void AParticleEmitter::Render()
     TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(iCount);
     it = m_oParticleList.Begin();
     do {
-        TINT iVertices = ((AParticleSystemBase *)m_pUnkC->m_pUnk0->m_pOwner)->GetDataSize(1);
-        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
+        TINT iVertices = ((AParticleSystemBase *)m_pUnkC->m_pSystem->m_pOwner)->GetDataSize(1);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iMaterial);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -642,7 +642,7 @@ void AParticleEmitter::Render()
         uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iQuads);
         while (i < iQuads && it != m_oParticleList.End()) {
             AParticle *pParticle = it;
-            if (pParticle->m_fUnk5C == 0.0f || IsDead(pParticle) == TTRUE || (pParticle->m_uiUnk68 & 2)) {
+            if (pParticle->m_fUnk5C == 0.0f || IsDead(pParticle) == TTRUE || (pParticle->m_uiFlags & 2)) {
                 it++;
                 continue;
             }
@@ -657,9 +657,9 @@ void AParticleEmitter::Render()
             pBatch->m_pColours[iVertex3] = uiColour;
 
             ATextureFrame oUV;
-            if (!m_pUnkC->m_pUnk4->m_oUnkD0.IsEmpty()) {
+            if (!m_pUnkC->m_pUnk4->m_oFrames.IsEmpty()) {
                 TINT n = pParticle->m_iUnk60;
-                T2DList<ATextureFrame>::Iterator itUV = m_pUnkC->m_pUnk4->m_oUnkD0.Begin();
+                T2DList<ATextureFrame>::Iterator itUV = m_pUnkC->m_pUnk4->m_oFrames.Begin();
                 for (TINT j = 0; j < n; j++)
                     ++itUV;
                 ATextureFrame *pUV = itUV;
@@ -704,11 +704,11 @@ TINT AParticleEmitter::IsInView(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 
 TBOOL AParticleEmitter::IsFinished()
 {
-    if (m_pUnkC->m_iUnk84 == 1 || (m_pUnkC->m_iUnk88 == 1 && m_pUnkC->m_iUnkC0 == 0))
+    if (m_pUnkC->m_iKilled == 1 || (m_pUnkC->m_iEndTrail == 1 && m_pUnkC->m_iNumUpdated == 0))
         return TTRUE;
 
-    if (m_pUnkC->m_pUnk4->m_fUnk18 != -1.0f && m_pUnkC->m_iUnkC0 == 0 &&
-        m_pUnkC->m_fUnk78 > m_pUnkC->m_pUnk4->m_fUnk18)
+    if (m_pUnkC->m_pUnk4->m_fEmitEndTime != -1.0f && m_pUnkC->m_iNumUpdated == 0 &&
+        m_pUnkC->m_fAge > m_pUnkC->m_pUnk4->m_fEmitEndTime)
         return TTRUE;
 
     return TFALSE;
@@ -716,24 +716,24 @@ TBOOL AParticleEmitter::IsFinished()
 
 void AParticleEmitter::Restart(AParticleSystemCreateData *a_pData)
 {
-    m_pUnkC->m_fUnk78 = 0.0f;
-    m_pUnkC->m_iUnk14 = 0;
+    m_pUnkC->m_fAge = 0.0f;
+    m_pUnkC->m_iInBox = 0;
 
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
         AParticleManager::ms_pSingleton->ReturnParticle(pParticle);
     }
 
-    m_pUnkC->m_iUnkC0 = 0;
-    m_pUnkC->m_iUnkC4 = 0;
-    m_pUnkC->m_iUnkC8 = 0;
-    m_pUnkC->m_iUnk84 = 0;
-    m_pUnkC->m_iUnk88 = 0;
-    m_pUnkC->m_iUnk8C = 1;
-    m_pUnkC->m_vUnk90 = a_pData->m_vDirection;
+    m_pUnkC->m_iNumUpdated = 0;
+    m_pUnkC->m_iNumVisible = 0;
+    m_pUnkC->m_iRenderCount = 0;
+    m_pUnkC->m_iKilled = 0;
+    m_pUnkC->m_iEndTrail = 0;
+    m_pUnkC->m_iStopEmitting = 1;
+    m_pUnkC->m_vVelocity = a_pData->m_vDirection;
     for (TINT i = 0; i < 2; i++)
-        m_pUnkC->m_afUnk70[i] = -1.0f;
-    m_pUnkC->m_iUnkA0 = 0;
+        m_pUnkC->m_afSizeOverride[i] = -1.0f;
+    m_pUnkC->m_iNumAlive = 0;
 }
 
 AParticle *AParticleEmitter::EmitOne()
@@ -751,17 +751,17 @@ void AParticleEmitter::EmitCount(TINT a_iCount)
 
 TBOOL AParticleEmitter::GetNumParticles()
 {
-    return m_pUnkC->m_iUnkC0;
+    return m_pUnkC->m_iNumUpdated;
 }
 
 void AParticleEmitter::SetRenderCount(TINT a_iValue)
 {
-    m_pUnkC->m_iUnkC8 = a_iValue;
+    m_pUnkC->m_iRenderCount = a_iValue;
 }
 
 TINT AParticleEmitter::GetCount()
 {
-    return m_pUnkC->m_iUnkC4;
+    return m_pUnkC->m_iNumVisible;
 }
 
 // Unread constants of functions the linker removed (see the .rodata pool).
@@ -784,7 +784,7 @@ AParticle *AParticleEmitter::NewParticle()
     pParticle->m_iUnk60 = 0;
     pParticle->m_vUnk30 = TVector4::VEC_ZERO;
     pParticle->m_uiColour = 0xFFFFFFFF;
-    pParticle->m_uiUnk68 = 0;
+    pParticle->m_uiFlags = 0;
     pParticle->m_iUnk6C = 0;
     pParticle->m_pUnk50 = this;
     m_oParticleList.InsertTail(pParticle);
@@ -795,13 +795,13 @@ static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstants(TBOOL a_bUnk) { retur
 
 TBOOL AParticleEmitter::CanEmit()
 {
-    TINT iMax = m_pUnkC->m_pUnk4->m_iUnkB0;
-    if (iMax > 0 && m_pUnkC->m_iUnkA0 >= iMax) {
-        m_pUnkC->m_iUnk88 = 1;
+    TINT iMax = m_pUnkC->m_pUnk4->m_iMaxEmitCount;
+    if (iMax > 0 && m_pUnkC->m_iNumAlive >= iMax) {
+        m_pUnkC->m_iEndTrail = 1;
         return TFALSE;
     }
 
-    m_pUnkC->m_iUnkA0++;
+    m_pUnkC->m_iNumAlive++;
     return TTRUE;
 }
 
@@ -817,7 +817,7 @@ void AParticleEmitter::FaceCamera()
     vDown.w = 1.0f;
 
     for (it = m_oParticleList.Begin(); it != m_oParticleList.End(); it++) {
-        TMatrix44 *pMatrix = it->m_pUnk6C;
+        TMatrix44 *pMatrix = it->m_pMatrix;
         if (pMatrix == TNULL)
             continue;
 

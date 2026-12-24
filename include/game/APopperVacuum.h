@@ -36,8 +36,8 @@ public:
     // Hides the models if running (AJellyFishHarvester's fn_7F0E5554).
     void HideIfRunning() TSTRIPPED;
 
-    TINT m_iUnk00;                   // 0x00: 1 while running
-    TINT m_iUnk04;                   // 0x04: 1 while growing
+    TINT m_iRunning;                   // 0x00: 1 while running
+    TINT m_iGrowing;                   // 0x04: 1 while growing
     TFLOAT m_fUnk08;                 // 0x08
     TUINT8 m_aUnk0C[0x4];            // 0x0C
     AParticleBurst m_oBurst;           // 0x10..0x63
@@ -47,11 +47,11 @@ public:
     TRef<AModelInstance> m_pModel2;  // 0x9C
 };
 
-inline TBOOL APopperVacuum::IsGrowing() const { return m_iUnk00 != 0 && m_iUnk04 != 0; }
+inline TBOOL APopperVacuum::IsGrowing() const { return m_iRunning != 0 && m_iGrowing != 0; }
 
 inline void APopperVacuum::HideIfRunning()
 {
-    if (m_iUnk00 != 0)
+    if (m_iRunning != 0)
         Hide();
 }
 

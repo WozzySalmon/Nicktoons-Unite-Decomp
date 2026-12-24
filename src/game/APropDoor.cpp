@@ -36,7 +36,7 @@ APropDoor::APropDoor()
     m_fUnk180 = 0.0f;
     m_pUnk190 = TNULL;
     m_pUnk194 = TNULL;
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
 }
 
 APropDoor::~APropDoor()
@@ -65,7 +65,7 @@ void APropDoor::SetMatrix(const TMatrix44 &a_rcTransform)
 
     const TVector4 &rcPosition = m_vTranslation;
     TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vCentre = oPosition;
+    m_pCollision->m_vCentre = oPosition;
 }
 
 void APropDoor::SetPosition(const TVector4 &a_rcPosition)
@@ -74,7 +74,7 @@ void APropDoor::SetPosition(const TVector4 &a_rcPosition)
 
     const TVector4 &rcPosition = m_vTranslation;
     TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
-    m_pUnk20->m_vCentre = oPosition;
+    m_pCollision->m_vCentre = oPosition;
 }
 
 void APropDoor::Tick(TFLOAT a_fDeltaTime)
@@ -175,10 +175,10 @@ void APropDoor::FinishDoorAnimation()
 
 void APropDoor::SetHalfSize(const TVector4 &a_rcColour)
 {
-    if (m_pUnk20)
-        m_pUnk20->m_vHalfSize = a_rcColour;
+    if (m_pCollision)
+        m_pCollision->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 void APropDoor::ProcessParams(AEntityParams *a_pProperties)
@@ -205,7 +205,7 @@ void APropDoor::ProcessParams(AEntityParams *a_pProperties)
     TModel *pModel;
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        pModel = oRef->m_pUnk04->m_pModelInstance->m_pModel;
+        pModel = oRef->m_pSceneObject->m_pModelInstance->m_pModel;
     }
     // Doubles the radius the model is culled with.
     TModelLOD &rLOD = pModel->m_LODs[0];

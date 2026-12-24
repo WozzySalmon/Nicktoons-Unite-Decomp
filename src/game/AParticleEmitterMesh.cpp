@@ -45,23 +45,23 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
 
     TVector4 vDirection;
     TVector4 vPosition;
-    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pUnkAC;
+    AParticleEmitStrategy *pStrategy = (AParticleEmitStrategy *)m_pUnkC->m_pUnk4->m_pEmitStrategy;
     if (pStrategy) {
         pStrategy->PickDirectionAndPosition(this, &vDirection, &vPosition);
     } else {
-        m_pUnkC->m_pUnk0->GetPosition(vPosition);
-        vDirection = m_pUnkC->m_vUnk90;
+        m_pUnkC->m_pSystem->GetPosition(vPosition);
+        vDirection = m_pUnkC->m_vVelocity;
     }
 
-    if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
-        TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
+    if (m_pUnkC->m_pUnk4->m_uiFlags & 0x10) {
+        TVector4 vOrigin = m_pUnkC->m_pSystem->m_vPosition;
         vPosition -= vOrigin;
     }
 
     TFLOAT fMin, fMax;
-    if (m_pUnkC->m_afUnk70[0] != -1.0f && m_pUnkC->m_afUnk70[1] != -1.0f) {
-        fMin = m_pUnkC->m_afUnk70[0];
-        fMax = m_pUnkC->m_afUnk70[1];
+    if (m_pUnkC->m_afSizeOverride[0] != -1.0f && m_pUnkC->m_afSizeOverride[1] != -1.0f) {
+        fMin = m_pUnkC->m_afSizeOverride[0];
+        fMax = m_pUnkC->m_afSizeOverride[1];
     } else {
         fMin = m_pUnkC->m_pUnk4->m_afInitSpeed[0];
         fMax = m_pUnkC->m_pUnk4->m_afInitSpeed[1];
@@ -74,7 +74,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
 
     vPosition += vDirection * a_fUnused;
 
-    if (m_pUnkC->m_iUnk14 == 0) {
+    if (m_pUnkC->m_iInBox == 0) {
         pParticle->SetUnk10(vPosition);
     } else {
         TVector4 vRandom;
@@ -102,9 +102,9 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
     TFLOAT fScale1 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
     TFLOAT fScale2 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
     TFLOAT fScale3 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
-    if (pParticle->m_uiUnk68 & 1) {
+    if (pParticle->m_uiFlags & 1) {
         pParticle->m_vUnk40.z = fScale3;
-    } else if (!(pParticle->m_uiUnk68 & 4)) {
+    } else if (!(pParticle->m_uiFlags & 4)) {
         pParticle->m_vUnk40.x = fScale1;
         pParticle->m_vUnk40.y = fScale2;
         pParticle->m_vUnk40.z = fScale3;
@@ -119,16 +119,16 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
     TFLOAT fRot1 = pRandom->GetFloatBetween(fMin, fMax);
     TFLOAT fRot2 = pRandom->GetFloatBetween(fRotMin2, fRotMax2);
     TFLOAT fRot3 = pRandom->GetFloatBetween(fRotMin3, fRotMax3);
-    if (pParticle->m_uiUnk68 & 1) {
+    if (pParticle->m_uiFlags & 1) {
         pParticle->m_vUnk30.z = fRot3;
-    } else if (!(pParticle->m_uiUnk68 & 4)) {
+    } else if (!(pParticle->m_uiFlags & 4)) {
         pParticle->m_vUnk30.x = fRot1;
         pParticle->m_vUnk30.y = fRot2;
         pParticle->m_vUnk30.z = fRot3;
     }
 
-    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiUnk74;
-    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiUnk78;
+    TUINT32 uiFrom = m_pUnkC->m_pUnk4->m_uiStartColour;
+    TUINT32 uiTo = m_pUnkC->m_pUnk4->m_uiEndColour;
     if (uiFrom == uiTo) {
         pParticle->m_uiColour = uiTo;
     } else {
@@ -157,10 +157,10 @@ void AParticleEmitterMesh::Render()
     TNodeList<AParticle>::Iterator it = TNULL;
     TMatrix44 &rWorldView = pContext->m_oWorldViewMatrix;
     TFLOAT fAlpha = pContext->m_fUnk3B0;
-    TModelLOD &rLOD = m_pUnkC->m_pUnk4->m_pUnkE0->GetModel()->m_LODs[0];
+    TModelLOD &rLOD = m_pUnkC->m_pUnk4->m_pModel->GetModel()->m_LODs[0];
 
-    m_pUnkC->m_pUnk4->m_pUnkE4->UpdateState();
-    pContext->m_pCurrentSkeletonInstance = m_pUnkC->m_pUnk4->m_pUnkE4;
+    m_pUnkC->m_pUnk4->m_pSkeleton->UpdateState();
+    pContext->m_pCurrentSkeletonInstance = m_pUnkC->m_pUnk4->m_pSkeleton;
     pContext->m_uiClipFlags = 0x3F;
 
     for (it = m_oParticleList.Begin(); it != m_oParticleList.End(); it++) {

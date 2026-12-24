@@ -48,7 +48,7 @@ AProjectileGruntBomb::~AProjectileGruntBomb()
 // three stores in reverse order (z, y, x).
 static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
-    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
         a_pParticle->m_vUnk40.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
@@ -60,7 +60,7 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 
 static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
-    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
         a_pParticle->m_vUnk30.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
@@ -187,7 +187,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TINT iMask;
         TINT iCode;
-        if (m_pUnk40->m_iUnk2B4 != 0) {
+        if (m_pUnk40->m_iPossessed != 0) {
             iMask = 0xC1;
             iCode = 0x2C;
         } else {
@@ -198,7 +198,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(
-            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
+            vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pCollision, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
             ASoundManager::ms_pSingleton->PlayCue3D(0x10A, *(const TVector3 *)&vSound, -1.0f);

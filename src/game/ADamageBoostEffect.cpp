@@ -62,7 +62,7 @@ void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rNam
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aUnk0[i])) {
             m_aUnk0[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_aUnk0[i]->m_uiUnk14 |= 0x10;
+            m_aUnk0[i]->m_iFlags |= 0x10;
             m_aUnk0[i]->SetVisible(1);
             m_aUnk0[i]->SetBlendModeAlpha();
             m_aUnk0[i]->SetFXMaterialFlag(1);

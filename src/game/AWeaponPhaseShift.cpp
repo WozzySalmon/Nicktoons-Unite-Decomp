@@ -42,7 +42,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             ((APlayerEntity *)m_pEntity)->ShowPhased(m_iUnk10);
     }
 
-    if (m_iUnk10 != 1 || ((APlayerEntity *)m_pEntity)->m_pUnk44C != TNULL)
+    if (m_iUnk10 != 1 || ((APlayerEntity *)m_pEntity)->m_pPossessedCharacter != TNULL)
         return;
 
     if (m_fUnk28 > 0.0f) {
@@ -57,7 +57,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
         }
         if (((APlayerEntity *)m_pEntity)->IsEmpty() == TTRUE) {
             m_fUnk18 = 0.0f;
-            AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
+            AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_iPlayerIndex);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
             AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
@@ -104,12 +104,12 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
 void AWeaponPhaseShift::SetPhasedCollision(TINT a_iMode)
 {
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iFlags = 0x10;
-        ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = 0x50;
+        ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = 0x10;
+        ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = 0x50;
         return;
     }
-    ((ANTWorldEntity *)m_pEntity)->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-    ((ANTWorldEntity *)m_pEntity)->m_iUnk24 = ADefaultCollisionFlags::ms_iFlags | 0x188;
+    ((ANTWorldEntity *)m_pEntity)->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+    ((ANTWorldEntity *)m_pEntity)->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 0x188;
 }
 
 void AWeaponPhaseShift::SetPhasedFist(TINT a_iMode)

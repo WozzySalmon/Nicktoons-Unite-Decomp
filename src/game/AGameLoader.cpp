@@ -59,7 +59,7 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
     AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
     CreateLevelPools();
-    AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pUnk6C);
+    AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pProgress);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
     AGUISystemView::ms_pSingleton->m_pUnk38->ValidateAll();
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
@@ -120,7 +120,7 @@ void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
     AGUISystemView::ms_pSingleton->m_pUnk38->ValidateAll();
 
     if (a_bUnk) {
-        g_oTheApp.m_pUnk6C->m_aUnk00[3] |= 1;
+        g_oTheApp.m_pProgress->m_aUnk00[3] |= 1;
         AFrontEndPreLevelMovieState *pMovie = new AFrontEndPreLevelMovieState(TTRUE);
         pMovie->SetLevel(0x12);
         AGameStateController::ms_pSingleton->Unk7F011918(pMovie);

@@ -54,15 +54,15 @@ TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANT
     vDir /= fLength;
     ACollisionObject *pHit = TNULL;
     if (a_fRadius <= 0.0f) {
-        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rvPosition, vDir, fDistance, a_pOwner->m_pCollision, TNULL, 0,
                                                         -0xB1, 0x27);
     } else {
         TVector4 vHit;
         TFLOAT fUnused;
         pHit = ACollisionManager2::ms_pSingleton->CollideSweptSphere(a_rvPosition, a_fRadius, 0.0f, &vDir, &fDistance, &vHit,
-                                                        &fUnused, TNULL, a_pOwner->m_pUnk20, -0xB1, 0, 0x27);
+                                                        &fUnused, TNULL, a_pOwner->m_pCollision, -0xB1, 0, 0x27);
     }
-    if (pHit == TNULL || pHit == a_pTarget->m_pUnk20)
+    if (pHit == TNULL || pHit == a_pTarget->m_pCollision)
         return TTRUE;
     return TFALSE;
 }
@@ -73,7 +73,7 @@ TBOOL ANTWorldEntity::CanBeSeenFrom(const TVector4 *a_pPosition)
     TFLOAT fLength = vDir.Magnitude();
     TFLOAT fDistance = fLength;
     vDir /= fLength;
-    return ACollisionManager2::ms_pSingleton->CollideRaySolidFast(*a_pPosition, vDir, fDistance, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
+    return ACollisionManager2::ms_pSingleton->CollideRaySolidFast(*a_pPosition, vDir, fDistance, m_pCollision, TNULL, 0, -0xB1, 0x27) ==
            TNULL;
 }
 

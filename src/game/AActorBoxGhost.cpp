@@ -40,7 +40,7 @@ AActorBoxGhost::AActorBoxGhost()
 
     SetVisible(1);
 
-    m_strUnk8 = "boxGhost";
+    m_strActorName = "boxGhost";
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
     m_pUnk178 = CreateNamedAnimation(s_strTalkBL6BoxGhost.m_oString, 1.0f, 0);
@@ -64,13 +64,13 @@ void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         } else {
             AWorldStateView::ms_pSingleton->ShowMessage(
                 T2Locale::ms_pSingleton->GetString(0xAE),
-                AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
+                AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
         }
     } else {
         m_pAnimD0->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
         AWorldStateView::ms_pSingleton->ShowMessage(
             T2Locale::ms_pSingleton->GetString(0xB0),
-            AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
+            AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 0x190);
     }
 }
 

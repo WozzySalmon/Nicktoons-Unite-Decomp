@@ -19,24 +19,24 @@ extern TPString8 g_strInheritDir __asm__("lbl_80196C9C");
 TDEFINE_CLASS(AParticleEmitSphere, AParticleEmitStrategy, 0x10000, 4);
 
 AParticleEmitSphere::AParticleEmitSphere()
-    : m_fUnk4(0.0f)
+    : m_fRadius(0.0f)
 {
-    m_bUnk8 = 0;
+    m_uiFlags = 0;
 }
 
 void AParticleEmitSphere::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    a_pProperties->GetOptionalPropertyValue(m_fUnk4, g_strRadius);
+    a_pProperties->GetOptionalPropertyValue(m_fRadius, g_strRadius);
 
     TBOOL bInwardVelocity = 0;
     a_pProperties->GetOptionalPropertyBool(bInwardVelocity, g_strInwardVelocity);
     if (bInwardVelocity)
-        m_bUnk8 |= 1;
+        m_uiFlags |= 1;
 
     TBOOL bInheritDir = 0;
     a_pProperties->GetOptionalPropertyBool(bInheritDir, g_strInheritDir);
     if (bInheritDir)
-        m_bUnk8 |= 2;
+        m_uiFlags |= 2;
 }
 
 // Tests one bit of the emitter's flags (inlined, so the test is a TBOOL value).
@@ -54,14 +54,14 @@ void AParticleEmitSphere::PickDirectionAndPosition(AParticleEmitter *a_pEmitter,
     vDirection.Normalise();
 
     TVector4 vOffset = vDirection;
-    vOffset.Multiply(m_fUnk4);
+    vOffset.Multiply(m_fRadius);
 
-    *a_pPosition = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition + vOffset;
+    *a_pPosition = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition + vOffset;
 
-    if (IsFlagSet(m_bUnk8, 2) == TTRUE) {
-        *a_pDirection = a_pEmitter->m_pUnkC->m_vUnk90;
+    if (IsFlagSet(m_uiFlags, 2) == TTRUE) {
+        *a_pDirection = a_pEmitter->m_pUnkC->m_vVelocity;
     } else {
-        if (IsFlagSet(m_bUnk8, 1) == TTRUE) {
+        if (IsFlagSet(m_uiFlags, 1) == TTRUE) {
             a_pDirection->Negate3(vDirection);
         } else {
             *a_pDirection = vDirection;

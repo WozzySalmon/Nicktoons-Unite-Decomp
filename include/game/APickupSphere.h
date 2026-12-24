@@ -39,16 +39,16 @@ public:
 
     void UpdateSpherePosition(TFLOAT a_fUnk);
 
-    TRef<AModelInstance> m_aUnk180[2]; // 0x180..0x187: the models by name
-    AOscillatingValue m_oUnk188;            // 0x188..0x19F: the glow controller
-    AGroundParticle m_oUnk1A0;            // 0x1A0..0x20F: the scale controller
-    TVector4 m_vUnk210;                // 0x210..0x21F: the followed translation
-    TFLOAT m_fUnk220;                  // 0x220: the effect's particle scale
-    TFLOAT m_fUnk224;                  // 0x224: rotation speed
-    TFLOAT m_fUnk228;                  // 0x228: rotation speed
-    TFLOAT m_fUnk22C;                  // 0x22C: model scale speed
-    TFLOAT m_fUnk230;                  // 0x230: second model scale speed
-    TINT m_iUnk234;                    // 0x234: the effect is running
+    TRef<AModelInstance> m_aModels[2]; // 0x180..0x187: the models by name
+    AOscillatingValue m_oGlow;            // 0x188..0x19F: the glow controller
+    AGroundParticle m_oGroundParticle;            // 0x1A0..0x20F: the scale controller
+    TVector4 m_vFollowed;                // 0x210..0x21F: the followed translation
+    TFLOAT m_fParticleScale;                  // 0x220: the effect's particle scale
+    TFLOAT m_fSpin1;                  // 0x224: rotation speed
+    TFLOAT m_fSpin2;                  // 0x228: rotation speed
+    TFLOAT m_fScaleSpeed1;                  // 0x22C: model scale speed
+    TFLOAT m_fScaleSpeed2;                  // 0x230: second model scale speed
+    TINT m_iEffectRunning;                    // 0x234: the effect is running
     TUINT8 m_aUnk238[8];               // 0x238..0x23F
 };
 

@@ -27,32 +27,32 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
                              TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4,
                              TFLOAT a_fUnk5, TFLOAT a_fUnk6, TFLOAT a_fUnk7, TFLOAT a_fUnk8)
     : APickup2(a_iUnk160, a_rName, 1, a_fUnk4)
-    , m_oUnk188(a_fUnk2, a_fUnk3, 30.0f)
-    , m_oUnk1A0()
-    , m_fUnk220(a_fUnk1)
-    , m_fUnk224(a_fUnk5)
-    , m_fUnk228(a_fUnk6)
-    , m_fUnk22C(a_fUnk7)
-    , m_fUnk230(a_fUnk8)
-    , m_iUnk234(1)
+    , m_oGlow(a_fUnk2, a_fUnk3, 30.0f)
+    , m_oGroundParticle()
+    , m_fParticleScale(a_fUnk1)
+    , m_fSpin1(a_fUnk5)
+    , m_fSpin2(a_fUnk6)
+    , m_fScaleSpeed1(a_fUnk7)
+    , m_fScaleSpeed2(a_fUnk8)
+    , m_iEffectRunning(1)
 {
-    m_aUnk180[0] = lbl_801958A0->CreateInstance(a_rName2);
+    m_aModels[0] = lbl_801958A0->CreateInstance(a_rName2);
     if (a_rName3.Length() == 0)
-        m_aUnk180[1] = TNULL;
+        m_aModels[1] = TNULL;
     else
-        m_aUnk180[1] = lbl_801958A0->CreateInstance(a_rName3);
+        m_aModels[1] = lbl_801958A0->CreateInstance(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk180[i])) {
-            m_aUnk180[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_aUnk180[i]->m_uiUnk14 |= 0x10;
-            m_aUnk180[i]->SetVisible(1);
-            m_aUnk180[i]->SetBlendModeAlpha();
-            m_aUnk180[i]->SetFXMaterialFlag(1);
+        if (RefDiffers(0, &m_aModels[i])) {
+            m_aModels[i]->SetMatrix(TMatrix44::IDENTITY);
+            m_aModels[i]->m_iFlags |= 0x10;
+            m_aModels[i]->SetVisible(1);
+            m_aModels[i]->SetBlendModeAlpha();
+            m_aModels[i]->SetFXMaterialFlag(1);
         }
     }
-    m_oUnk1A0.Init(1.4f, 0.67f, a_rVector);
-    m_oUnk1A0.SetAlpha(1.0f);
+    m_oGroundParticle.Init(1.4f, 0.67f, a_rVector);
+    m_oGroundParticle.SetAlpha(1.0f);
 }
 
 APickupSphere::~APickupSphere()
@@ -60,9 +60,9 @@ APickupSphere::~APickupSphere()
     lbl_80195BC8 = TNULL;
     lbl_80195BCC = 0;
     for (TINT i = 0; i < 2; i++) {
-        if (m_aUnk180[i]) {
-            AModelInstance *pModel = m_aUnk180[i].Get();
-            m_aUnk180[i] = TNULL;
+        if (m_aModels[i]) {
+            AModelInstance *pModel = m_aModels[i].Get();
+            m_aModels[i] = TNULL;
             lbl_801958A0->DestroyInstance(pModel);
         }
     }
@@ -70,24 +70,24 @@ APickupSphere::~APickupSphere()
 
 void APickupSphere::Activate()
 {
-    if (m_iUnk234 != 0)
+    if (m_iEffectRunning != 0)
         return;
 
-    m_iUnk234 = 1;
+    m_iEffectRunning = 1;
     APickup2::Activate();
-    m_aUnk180[0]->SetVisible(1);
-    if (RefDiffers(0, &m_aUnk180[1]))
-        m_aUnk180[1]->SetVisible(1);
-    m_oUnk188.StartAtMaximum();
+    m_aModels[0]->SetVisible(1);
+    if (RefDiffers(0, &m_aModels[1]))
+        m_aModels[1]->SetVisible(1);
+    m_oGlow.StartAtMaximum();
 
-    if ((m_ucUnkB8 & 0x10) != 0) {
-        TBOOL bUnk = (m_oUnk1A0.m_pParticle != TNULL) ? TTRUE : TFALSE;
+    if ((m_ucEntityBits & 0x10) != 0) {
+        TBOOL bUnk = (m_oGroundParticle.m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
                 AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL) {
-                    m_iUnk234 = 0;
+                    m_iEffectRunning = 0;
                     return;
                 }
                 lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
@@ -95,8 +95,8 @@ void APickupSphere::Activate()
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fUnk220;
-                m_oUnk1A0.SetParticle(pParticle);
+                pParticle->m_fUnk5C = m_fParticleScale;
+                m_oGroundParticle.SetParticle(pParticle);
             }
         }
         UpdateSpherePosition(0.0f);
@@ -105,26 +105,26 @@ void APickupSphere::Activate()
 
 void APickupSphere::Deactivate()
 {
-    if (m_iUnk234 == 0)
+    if (m_iEffectRunning == 0)
         return;
 
-    m_iUnk234 = 0;
+    m_iEffectRunning = 0;
     APickup2::Deactivate();
-    m_aUnk180[0]->SetVisible(0);
-    m_aUnk180[0]->SetPosition(m_vUnk140);
-    if (RefDiffers(0, &m_aUnk180[1])) {
-        m_aUnk180[1]->SetVisible(0);
-        m_aUnk180[1]->SetPosition(m_vUnk140);
+    m_aModels[0]->SetVisible(0);
+    m_aModels[0]->SetPosition(m_vUnk140);
+    if (RefDiffers(0, &m_aModels[1])) {
+        m_aModels[1]->SetVisible(0);
+        m_aModels[1]->SetPosition(m_vUnk140);
     }
-    AGroundParticle *pObj = &m_oUnk1A0;
+    AGroundParticle *pObj = &m_oGroundParticle;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk != 0)
         pObj->ReleaseParticle();
 
-    if (lbl_80195BC8 != TNULL && (m_ucUnkB8 & 0x10) != 0 && m_iUnk158 == 0) {
+    if (lbl_80195BC8 != TNULL && (m_ucEntityBits & 0x10) != 0 && m_iUnk158 == 0) {
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
+            lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
@@ -135,7 +135,7 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk158 != 0)
         return;
 
-    if ((m_ucUnkB8 & 0x10) == 0 && m_iUnk130 != 2 && m_iUnk130 != 4)
+    if ((m_ucEntityBits & 0x10) == 0 && m_iUnk130 != 2 && m_iUnk130 != 4)
         return;
 
     TVector4 vOld = GetTranslation();
@@ -144,49 +144,49 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
         return;
 
     TVector4 vNow = GetTranslation();
-    m_vUnk210 += vNow - vOld;
-    m_oUnk188.Update(a_fDeltaTime);
+    m_vFollowed += vNow - vOld;
+    m_oGlow.Update(a_fDeltaTime);
 
-    TVector4 vPos = m_vUnk210;
-    vPos.y += m_oUnk188.GetValue();
+    TVector4 vPos = m_vFollowed;
+    vPos.y += m_oGlow.GetValue();
     APickup2::SetPosition(vPos);
     UpdateSpherePosition(a_fDeltaTime);
 
     TMatrix44 mTransform = GetTransform();
     TMatrix44 *pTransform = &mTransform;
-    pTransform->RotateX2(m_fUnk224 * a_fDeltaTime);
-    pTransform->RotateY2(m_fUnk228 * a_fDeltaTime);
+    pTransform->RotateX2(m_fSpin1 * a_fDeltaTime);
+    pTransform->RotateY2(m_fSpin2 * a_fDeltaTime);
     SetMatrix(*pTransform);
-    m_aUnk180[0]->AddTurn(m_fUnk22C * a_fDeltaTime);
-    if (RefDiffers(0, &m_aUnk180[1]))
-        m_aUnk180[1]->AddTurn(m_fUnk230 * a_fDeltaTime);
+    m_aModels[0]->AddTurn(m_fScaleSpeed1 * a_fDeltaTime);
+    if (RefDiffers(0, &m_aModels[1]))
+        m_aModels[1]->AddTurn(m_fScaleSpeed2 * a_fDeltaTime);
 }
 
 void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
 {
     TVector4 vPos = m_vTranslation;
-    AGroundParticle *pObj = &m_oUnk1A0;
+    AGroundParticle *pObj = &m_oGroundParticle;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk)
         pObj->UpdateAt(vPos, a_fUnk);
-    m_aUnk180[0]->SetPosition(vPos);
-    if (RefDiffers(0, &m_aUnk180[1]))
-        m_aUnk180[1]->SetPosition(vPos);
+    m_aModels[0]->SetPosition(vPos);
+    if (RefDiffers(0, &m_aModels[1]))
+        m_aModels[1]->SetPosition(vPos);
 }
 
 void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
 {
-    m_vUnk210 = a_rcPosition;
-    m_vUnk210.y -= m_fUnk110;
-    TVector4 vPos = m_vUnk210;
-    vPos.y += m_oUnk188.m_fUnk8;
+    m_vFollowed = a_rcPosition;
+    m_vFollowed.y -= m_fUnk110;
+    TVector4 vPos = m_vFollowed;
+    vPos.y += m_oGlow.m_fValue;
     APickup2::SetPosition(vPos);
     UpdateSpherePosition(0.0f);
 }
 
 void APickupSphere::PostCreate()
 {
-    m_vUnk140 = m_vUnk210;
+    m_vUnk140 = m_vFollowed;
     m_vUnk140.y += m_fUnk110;
 }
 
@@ -197,12 +197,12 @@ void APickupSphere::OnCollected()
 
 void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
 {
-    if (IsVisible() == 0 || m_iUnk234 == 0)
+    if (IsVisible() == 0 || m_iEffectRunning == 0)
         return;
 
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn != 0) {
-        AGroundParticle *pObj = &m_oUnk1A0;
+        AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
@@ -215,7 +215,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fUnk220;
+                pParticle->m_fUnk5C = m_fParticleScale;
                 pObj->SetParticle(pParticle);
             }
         }
@@ -224,13 +224,13 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
     }
 
     if (lbl_80195BC8 != TNULL) {
-        AGroundParticle *pObj = &m_oUnk1A0;
+        AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk2 = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk2 != 0)
             pObj->ReleaseParticle();
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
+            lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
@@ -245,27 +245,27 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         return;
 
     if (a_iUnk != 0) {
-        if ((m_ucUnkB8 & 0x10) != 0 && lbl_80195BC8 != TNULL) {
-            AGroundParticle *pObj = &m_oUnk1A0;
+        if ((m_ucEntityBits & 0x10) != 0 && lbl_80195BC8 != TNULL) {
+            AGroundParticle *pObj = &m_oGroundParticle;
             TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
             if (bUnk != 0) {
                 pObj->ReleaseParticle();
                 lbl_80195BCC--;
                 if (lbl_80195BCC == 0) {
-                    lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
+                    lbl_80195BC8->m_pUnkC->m_pSystem->Kill();
                     lbl_80195BC8 = TNULL;
                 }
             }
         }
         for (TINT i = 0; i < 2; i++) {
-            if (RefDiffers(0, &m_aUnk180[i]))
-                m_aUnk180[i]->SetVisible(0);
+            if (RefDiffers(0, &m_aModels[i]))
+                m_aModels[i]->SetVisible(0);
         }
         return;
     }
 
-    if ((m_ucUnkB8 & 0x10) != 0) {
-        AGroundParticle *pObj = &m_oUnk1A0;
+    if ((m_ucEntityBits & 0x10) != 0) {
+        AGroundParticle *pObj = &m_oGroundParticle;
         TBOOL bUnk2 = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk2 == 0) {
             if (lbl_80195BC8 == TNULL) {
@@ -278,25 +278,25 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fUnk220;
+                pParticle->m_fUnk5C = m_fParticleScale;
                 pObj->SetParticle(pParticle);
             }
         }
         UpdateSpherePosition(0.0f);
     }
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk180[i]))
-            m_aUnk180[i]->SetVisible(1);
+        if (RefDiffers(0, &m_aModels[i]))
+            m_aModels[i]->SetVisible(1);
     }
 }
 
 void APickupSphere::PreRenderUpdate()
 {
     ANTWorldEntityStaticMesh::PreRenderUpdate();
-    if ((m_ucUnkB8 & 0x10) != 0) {
+    if ((m_ucEntityBits & 0x10) != 0) {
         for (TINT i = 0; i < 2; i++) {
-            if (RefDiffers(0, &m_aUnk180[i]))
-                m_aUnk180[i]->UpdateBillboard();
+            if (RefDiffers(0, &m_aModels[i]))
+                m_aModels[i]->UpdateBillboard();
         }
     }
 }
@@ -305,15 +305,15 @@ void APickupSphere::SetFade(TFLOAT a_fUnk)
 {
     m_oUnkD0.m_fUnk28 = a_fUnk;
     for (TINT i = 0; i < 2; i++) {
-        if (RefDiffers(0, &m_aUnk180[i]))
-            m_aUnk180[i]->SetOpacity(a_fUnk);
+        if (RefDiffers(0, &m_aModels[i]))
+            m_aModels[i]->SetOpacity(a_fUnk);
     }
-    m_oUnk1A0.SetAlpha(a_fUnk);
+    m_oGroundParticle.SetAlpha(a_fUnk);
 }
 
 void APickupSphere::SetRippleFade(TFLOAT a_fUnk)
 {
-    m_oUnk1A0.SetAlpha(a_fUnk);
+    m_oGroundParticle.SetAlpha(a_fUnk);
 }
 
 void APickupSphere::SetMeshFade(TFLOAT a_fUnk)

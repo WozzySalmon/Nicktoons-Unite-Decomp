@@ -104,7 +104,7 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     m_pFrame = new AGUIAnimatedPicture(3, 0.05f);
     T2GUITextureSection *pEntry = Unk7F2AECAC("zap1");
     m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_pFrame->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk194);
+    m_pFrame->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fTextFrameScale);
     m_pFrame->SetFramePicture(0, pEntry);
     T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
     m_pFrame->SetFramePicture(1, pZap2);

@@ -33,13 +33,13 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_oUnk10->SetMatrix(TMatrix44::IDENTITY);
     m_oUnk10->SetVisible(0);
     m_oUnk10->SetBlendModeAlpha();
-    m_oUnk10->m_uiUnk14 = (TUINT8)(m_oUnk10->m_uiUnk14 | 0x10);
+    m_oUnk10->m_iFlags = (TUINT8)(m_oUnk10->m_iFlags | 0x10);
     SetModelUnk20(m_oUnk10, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88);
     m_oUnk14 = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
     m_oUnk14->SetMatrix(TMatrix44::IDENTITY);
     m_oUnk14->SetVisible(0);
     m_oUnk14->SetBlendModeAlpha();
-    m_oUnk14->m_uiUnk14 = (TUINT8)(m_oUnk14->m_uiUnk14 | 0x10);
+    m_oUnk14->m_iFlags = (TUINT8)(m_oUnk14->m_iFlags | 0x10);
     m_oUnk14->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
         APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;

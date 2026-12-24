@@ -51,7 +51,7 @@ APhaseSoldierSchedule::APhaseSoldierSchedule()
 
 APhaseSoldier *APhaseSoldierSchedule::GetSoldier()
 {
-    return (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+    return (APhaseSoldier *)((TUINT8 *)m_pOwner - 0x10);
 }
 
 APhaseSoldierBehaviour *APhaseSoldierSchedule::GetSoldierBehaviour()
@@ -90,14 +90,14 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     }
     case 0x64:
     {
-        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pOwner - 0x10);
         if (pSoldier->m_iUnk408 != 3)
             pSoldier->SetIdleMode(3);
     }
         return 1;
     case 0x65:
     {
-        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
+        APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pOwner - 0x10);
         if (pSoldier->m_iUnk408 != 0)
             pSoldier->SetIdleMode(0);
     }

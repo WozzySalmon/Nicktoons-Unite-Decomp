@@ -27,18 +27,18 @@ AVladBehaviour::~AVladBehaviour() {}
 
 void AVladBehaviour::SelectSchedule()
 {
-    if (((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 == 8) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(1);
+    if (((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk498 == 8) {
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(1);
         return;
     }
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0
-        && ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 != 6) {
+    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0
+        && ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->m_iUnk498 != 6) {
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x83) {
+    if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x83) {
         UpdateEnvironment();
         TINT iSchedule;
         // The original materialises this bit as 0/1 before testing it.
@@ -46,7 +46,7 @@ void AVladBehaviour::SelectSchedule()
         if ((m_oFlags20.m_Values[0] & 1) == 0)
             bFlag = 0;
         if (bFlag != 0) {
-            AVlad *pVlad = (AVlad *)((TUINT8 *)m_pUnk0C - 0x10);
+            AVlad *pVlad = (AVlad *)((TUINT8 *)m_pOwner - 0x10);
             if (pVlad->m_iUnk414 == 1)
                 iSchedule = 0x53;
             else if (pVlad->m_iUnk498 == 2)
@@ -60,13 +60,13 @@ void AVladBehaviour::SelectSchedule()
         } else {
             iSchedule = 1;
         }
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(iSchedule);
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(iSchedule);
     }
 }
 
 TINT AVladBehaviour::CountEnemiesNear()
 {
-    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
+    ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pOwner;
     AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
@@ -83,15 +83,15 @@ TINT AVladBehaviour::CountEnemiesNear()
 
 void AVladBehaviour::HandleMessage(TObject *, TINT, const TVector4 &)
 {
-    AVlad *pVlad = (AVlad *)((TUINT8 *)m_pUnk0C - 0x10);
-    if (pVlad->m_iUnk180 <= 0) {
-        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x83) {
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(7);
-            ((ANTWorldEntity *)m_pUnk0C)->OnDeath();
+    AVlad *pVlad = (AVlad *)((TUINT8 *)m_pOwner - 0x10);
+    if (pVlad->m_iHealth <= 0) {
+        if (((ANTWorldEntity *)m_pOwner)->GetState() != 0x83) {
+            ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(7);
+            ((ANTWorldEntity *)m_pOwner)->OnDeath();
         }
-    } else if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(4);
-        AGlowManagerView::ms_pSingleton->StartStunRing(m_pUnk0C);
+    } else if (((ANTWorldEntity *)m_pOwner)->GetState() != 3) {
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AVladSchedule>()->StartSchedule(4);
+        AGlowManagerView::ms_pSingleton->StartStunRing(m_pOwner);
     }
 }
 

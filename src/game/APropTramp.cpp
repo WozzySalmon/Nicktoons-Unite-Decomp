@@ -31,20 +31,20 @@ TDEFINE_CLASS(APropTramp, AWorldPropAnimated, 0x10000, 16);
 APropTramp::APropTramp()
     : AWorldPropAnimated(), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f), m_pUnk194(TNULL), m_pUnk198(TNULL), m_iUnk19C(0x46)
 {
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
 }
 
 APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
     : AWorldPropAnimated(a_rName), m_iUnk170(0), m_aUnk174(&lbl_80197624, 4, 4), m_fUnk190(3.5f),
       m_pUnk194(TNULL), m_pUnk198(a_pOwner), m_iUnk19C(0x46)
 {
-    m_ucUnkB8 |= 0x80;
-    m_pUnk20 = new ACollisionObject(this, -1);
-    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+    m_ucEntityBits |= 0x80;
+    m_pCollision = new ACollisionObject(this, -1);
+    ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
     if (pSet) {
         ACollisionModelInstance *pList = new ACollisionModelInstance();
-        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-        m_pUnk20->m_pList = pList;
+        pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+        m_pCollision->m_pList = pList;
     }
     SetVisible(1);
     ResetComponents();
@@ -66,14 +66,14 @@ void APropTramp::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     TVector4 v = GetCentre();
-    m_pUnk20->m_vCentre = v;
+    m_pCollision->m_vCentre = v;
 }
 
 void APropTramp::SetPosition(const TVector4 &a_rcPosition)
 {
     AWorldPropAnimated::SetPosition(a_rcPosition);
     TVector4 v = GetCentre();
-    m_pUnk20->m_vCentre = v;
+    m_pCollision->m_vCentre = v;
 }
 
 void APropTramp::Tick(TFLOAT a_fDeltaTime)
@@ -111,7 +111,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
 
         if (m_aUnk174.At(i)->IsPlayerControlled()) {
             APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
-            if (pInput && pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
+            if (pInput && pInput->m_vMovement.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
                 // Steering: straight up.
                 pMotor->Push(TVector4(0.0f, fUp, 0.0f, 1.0f), 0.0f, -15.0f);
             } else {
@@ -177,7 +177,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     AEntityParams *pProps = a_pProperties;
     pProps->GetValue(v, szDims);
     SetHalfSize(v);
-    m_pUnk20->m_iFlags = lbl_80197CF8 | 0x10;
+    m_pCollision->m_iFlags = lbl_80197CF8 | 0x10;
 }
 
 void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
@@ -186,7 +186,7 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
     TMatrix44 oMatrix = *a_pTransform;
     TVector4 oVec = *a_pAABB;
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
-    m_pUnk20->m_iFlags = lbl_80197CF8 | 0x10;
+    m_pCollision->m_iFlags = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
     CreateAnimations();
 }
@@ -207,10 +207,10 @@ void APropTramp::CreateAnimations()
 
 void APropTramp::SetHalfSize(const TVector4 &a_rcColour)
 {
-    if (m_pUnk20 != TNULL)
-        m_pUnk20->m_vHalfSize = a_rcColour;
+    if (m_pCollision != TNULL)
+        m_pCollision->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 // Stand-in for the constant of a function stripped from the retail build.

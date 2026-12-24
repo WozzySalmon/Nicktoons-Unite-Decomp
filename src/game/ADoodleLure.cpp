@@ -62,7 +62,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     }
     {
         TRef<AModelInstance> oRef = m_pModel->GetModelRef();
-        oRef.Get()->m_uiUnk14 |= 0x10;
+        oRef.Get()->m_iFlags |= 0x10;
     }
 
     CreateAnimations();

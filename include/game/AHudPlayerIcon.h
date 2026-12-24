@@ -24,15 +24,15 @@ public:
     void SetPictureColour(TUINT32 a_uiColour);
 
     AMenuFont *m_pFont;       // 0xB4
-    AGUIFadingText *m_pUnkB8;      // 0xB8: the number
-    AGUIFadingPicture *m_pUnkBC;      // 0xBC: the portrait
-    AGUIFadingPicture *m_pUnkC0;      // 0xC0: the portrait again, offset
-    AGUIFadingPicture *m_pUnkC4;      // 0xC4: the arrow
-    T2GUIRectangle *m_pUnkC8;      // 0xC8: holds the pictures
-    TINT m_iUnkCC;               // 0xCC: the number
+    AGUIFadingText *m_pNumber;      // 0xB8: the number
+    AGUIFadingPicture *m_pPortrait;      // 0xBC: the portrait
+    AGUIFadingPicture *m_pPortrait2;      // 0xC0: the portrait again, offset
+    AGUIFadingPicture *m_pArrow;      // 0xC4: the arrow
+    T2GUIRectangle *m_pHolder;      // 0xC8: holds the pictures
+    TINT m_iNumber;               // 0xCC: the number
     APlayerEntity *m_pPlayer;    // 0xD0
-    TINT m_iUnkD4;               // 0xD4: the controller last seen
-    TWCHAR m_awszUnkD8[0x20];    // 0xD8: the number's text
+    TINT m_iLastController;               // 0xD4: the controller last seen
+    TWCHAR m_awszNumber[0x20];    // 0xD8: the number's text
 };
 
 #endif

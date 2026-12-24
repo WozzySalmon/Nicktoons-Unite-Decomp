@@ -73,7 +73,7 @@ APhaseGlow::APhaseGlow()
     }
     for (TINT i = 0; i < 2; i++) {
         m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
-        m_apModels[i]->m_uiUnk14 |= 0x10;
+        m_apModels[i]->m_iFlags |= 0x10;
         m_apModels[i]->SetBlendModeAlpha();
         m_apModels[i]->SetFXMaterialFlag(1);
         m_apModels[i]->SetVisible(0);
@@ -114,9 +114,9 @@ void APhaseGlow::Start(TINT a_iKey)
     GetTargetBonePosition(a_iKey, &vColour);
     m_apModels[0]->SetPosition(vColour);
     m_apModels[0]->SetOpacity(1.0f);
-    TFLOAT fFirst = pFirst->m_fUnk38;
+    TFLOAT fFirst = pFirst->m_fValue;
     TMath::Clip(fFirst, 0.001f, 3.0f);
-    TFLOAT fSecond = pSecond->m_fUnk38;
+    TFLOAT fSecond = pSecond->m_fValue;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale(fFirst, 1.0f, fSecond, 1.0f);
     m_apModels[0]->SetUnk20(vScale);
@@ -152,11 +152,11 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
     }
     AKeyframedValue *pFirst = &m_oUnk08;
     pFirst->Update(a_fDeltaTime);
-    TFLOAT fFirst = pFirst->m_fUnk38;
+    TFLOAT fFirst = pFirst->m_fValue;
     TMath::Clip(fFirst, 0.001f, 3.0f);
     AKeyframedValue *pSecond = &m_oUnk4C;
     pSecond->Update(a_fDeltaTime);
-    TFLOAT fSecond = pSecond->m_fUnk38;
+    TFLOAT fSecond = pSecond->m_fValue;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale;
     vScale.Set(fFirst, 1.0f, fSecond, 1.0f);
@@ -173,12 +173,12 @@ TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
         AKeyframedValue *pThird = &m_oUnk90;
         AKeyframedValue *pFourth = &m_oUnkD4;
         pThird->Update(a_fDeltaTime);
-        TFLOAT fThird = pThird->m_fUnk38;
+        TFLOAT fThird = pThird->m_fValue;
         TMath::Clip(fThird, 0.5f, 1.5f);
         vScale.Set(fThird, 0.9f, fThird, 1.0f);
         m_apModels[1]->m_vScale = vScale;
         pFourth->Update(a_fDeltaTime);
-        TFLOAT fFourth = pFourth->m_fUnk38;
+        TFLOAT fFourth = pFourth->m_fValue;
         TMath::Clip(fFourth, 0.0f, 1.0f);
         m_apModels[1]->SetOpacity(fFourth);
     }

@@ -26,7 +26,7 @@ extern const TFLOAT lbl_80198388;
 static ALinearPair s_oUnk7F1E8978(0.0f, -0.5f);
 
 APlanktonShockwave::APlanktonShockwave()
-    : m_fUnk08(0.0f), m_fUnk0C(0.0f), m_fUnk10(0.0f), m_oUnk14(0.25f, 0.0f)
+    : m_fTime(0.0f), m_fGrowth(0.0f), m_fRadius(0.0f), m_oUnk14(0.25f, 0.0f)
 {
 }
 
@@ -37,8 +37,8 @@ APlanktonShockwave::~APlanktonShockwave()
 
 void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
 {
-    m_vUnk30 = a_rPosition;
-    m_pUnk40 = a_pEntity;
+    m_vOrigin = a_rPosition;
+    m_pOwner = a_pEntity;
     if (!m_aoRefs[0]) {
         AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_planktonbossshockwave", 0);
@@ -89,9 +89,9 @@ void APlanktonShockwave::Start(const TVector4 &a_rPosition, void *a_pFilter, ANT
             m_aoRefs[1]->SetVisible(0);
         }
     }
-    m_fUnk08 = 0.0f;
-    m_fUnk0C = 5.0f;
-    m_fUnk10 = 0.1f;
+    m_fTime = 0.0f;
+    m_fGrowth = 5.0f;
+    m_fRadius = 0.1f;
     m_oUnk14.Set(0.25f, 0.0f);
 }
 
@@ -99,10 +99,10 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
 {
     if (!IsActive())
         return;
-    TFLOAT fTime = m_fUnk08 + a_fDeltaTime;
-    TBOOL bUnk = m_fUnk10 == 0.1f;
-    m_fUnk0C = a_fDeltaTime * -2.5f + m_fUnk0C;
-    m_fUnk08 = fTime;
+    TFLOAT fTime = m_fTime + a_fDeltaTime;
+    TBOOL bUnk = m_fRadius == 0.1f;
+    m_fGrowth = a_fDeltaTime * -2.5f + m_fGrowth;
+    m_fTime = fTime;
     if (fTime > 2.0f) {
         Release();
         return;
@@ -114,9 +114,9 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
         fAlpha = 1.0f - (fTime - 0.5f) * 0.6666667f;
     m_aoRefs[0]->SetOpacity(fAlpha);
     m_aoRefs[1]->SetOpacity(fAlpha);
-    m_fUnk10 = m_fUnk0C * a_fDeltaTime + m_fUnk10;
-    SetModelUnk20(m_aoRefs[0], m_fUnk10);
-    SetModelUnk20(m_aoRefs[1], m_fUnk10);
+    m_fRadius = m_fGrowth * a_fDeltaTime + m_fRadius;
+    SetModelUnk20(m_aoRefs[0], m_fRadius);
+    SetModelUnk20(m_aoRefs[1], m_fRadius);
     TFLOAT fValue = a_fDeltaTime * -0.125f + m_oUnk14.GetUnkC();
     if (fValue < 0.0f)
         fValue = 0.0f;
@@ -124,7 +124,7 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
     m_oUnk14.Update(a_fDeltaTime);
     m_aoRefs[0]->SetFXMeshValues(s_oUnk7F1E8978.m_fUnk0, 0, s_oUnk7F1E8978.m_fUnk4, 0);
 
-    TFLOAT fRadius = m_fUnk10 * 2.4974401f;
+    TFLOAT fRadius = m_fRadius * 2.4974401f;
     TFLOAT fMin;
     if (bUnk)
         fMin = 0.0f;
@@ -135,22 +135,22 @@ void APlanktonShockwave::Update(TFLOAT a_fDeltaTime)
         APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
-        TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk30);
+        TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vOrigin);
         if (fRadius < fDist || fMin > fDist)
             continue;
         AShield *pShield = pPlayer->GetShield();
         if (pShield->IsUp()) {
             if (pShield->GetPhase() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
-                TVector4 vDir = m_vUnk30;
+                TVector4 vDir = m_vOrigin;
                 vDir -= vShield;
                 vDir.w = 0.0f;
                 vDir.Normalise();
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
-                pShield->HandleMessage(static_cast<TObject *>(m_pUnk40), 0x57, &vTarget);
+                pShield->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &vTarget);
             }
         } else if (pPlayer->GetPhasedOut() == TNULL) {
-            pPlayer->HandleMessage(static_cast<TObject *>(m_pUnk40), 0x57, &m_vUnk30);
+            pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner), 0x57, &m_vOrigin);
         }
     }
 }

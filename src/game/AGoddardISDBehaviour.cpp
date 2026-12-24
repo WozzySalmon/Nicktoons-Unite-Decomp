@@ -32,14 +32,14 @@ void AGoddardISDBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
     {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         if (pOwner->m_oComponents.m_pMotor->IsOnGround() == 0) {
             m_fUnk18 = 0.2f;
             return;
         }
     }
     {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         if (pOwner->GetState() == 0x83)
             return;
     }
@@ -64,7 +64,7 @@ void AGoddardISDBehaviour::SelectSchedule()
             }
         }
     }
-    ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+    ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
     pOwner->FindComponent<AGoddardISDSchedule>()->StartSchedule(iSchedule);
 }
 
@@ -72,32 +72,32 @@ TBOOL AGoddardISDBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x71: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x49, -1.0f);
         break;
     }
     case 0x72: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x4a, -1.0f);
         break;
     }
     case 0x73: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x4b, -1.0f);
         break;
     }
     case 0x74: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x4c, -1.0f);
         break;
     }
     case 0x75: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x4d, -1.0f);
         break;
     }
     case 0x10: {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
         pOwner->SetState(0x83, -1.0f);
         break;
     }
@@ -123,7 +123,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
         AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
         pFloats = g_pUnk80195B4C->m_pUnk8;
         if (pNode != TNULL) {
-            ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+            ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
             TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
             if (fDist <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])
                 return 1;
@@ -152,7 +152,7 @@ TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
     } else {
         iState = 0x18;
     }
-    ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
+    ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
     pOwner->SetWeapon(iState);
     return iState;
 }
@@ -160,8 +160,8 @@ TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
 TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1) {
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        a_iUnk = pOwner->m_iUnk174;
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
+        a_iUnk = pOwner->m_iWeapon;
     }
     AGoddardISDData *pFloats = g_pUnk80195B4C->m_pUnk8;
     switch (a_iUnk) {

@@ -103,7 +103,7 @@ void APropTravelator::Tick(TFLOAT a_fDeltaTime)
         if (IsTouching(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(m_oEntries.At(i).m_afUnk20[3]);
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk15C = m_oEntries.At(i).m_afUnk20[3];
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = m_oEntries.At(i).m_afUnk20[3];
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk158 = m_oEntries.At(i).m_afUnk20[5];
             }
             m_oEntries.Erase(m_oEntries.Find(m_oEntries[i]));
@@ -152,7 +152,7 @@ void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
     oEntry.m_afUnk20[0] = 0.0f;
     if (oEntry.m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
         oEntry.m_afUnk20[1] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_oComponents.m_pMotor->GetMaxSpeed();
-        oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk15C;
+        oEntry.m_afUnk20[3] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fMoveSpeed;
         oEntry.m_afUnk20[5] = static_cast<ANTCharEntity *>(oEntry.m_pEntity)->m_fUnk158;
         // The largest of the three: each arm compares its own value with
         // [5] (the original picks [3] when [1] and [3] are equal).
@@ -199,7 +199,7 @@ void APropTravelator::MoveEntities(TFLOAT a_fDeltaTime)
                 TFLOAT fSpeed = TMath::Abs(oSum.Magnitude());
                 TMath::Clip(fSpeed, 0.0f, m_oEntries.At(i).m_afUnk20[2]);
                 pMotor->SetMaxSpeed(fSpeed);
-                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk15C = fSpeed;
+                static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fMoveSpeed = fSpeed;
                 static_cast<ANTCharEntity *>(m_oEntries.At(i).m_pEntity)->m_fUnk158 = fSpeed * 0.66f;
                 pMotor->SetVelocity(oSum);
             }
@@ -233,7 +233,7 @@ TBOOL APropTravelator::IsPathBlocked(ANTWorldEntity *a_pEntity, const TVector4 &
     TINT iOut2;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     ACollisionObject *pResult = (ACollisionObject *)pWorld->CollideSweptAABB(
-        a_pEntity->GetCentre(), *a_pEntity->GetHalfSize(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
+        a_pEntity->GetCentre(), *a_pEntity->GetHalfSize(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pCollision,
         0, 2, -0xB1, 0x27);
     if (pResult != TNULL && (TUINT)(pResult->m_iOwnerKind - 1) <= 1)
         return TFALSE;

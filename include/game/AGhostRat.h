@@ -37,9 +37,9 @@ public:
     void Disappear();
     void Unk7F0F7FA0();
 
-    ANTCharEntity *m_pUnk400; // 0x400: the character being chased
+    ANTCharEntity *m_pChased; // 0x400: the character being chased
     TUINT8 m_aUnk404[0x1C];   // 0x404..0x41F
-    TFLOAT m_fUnk420;         // 0x420: chase timer
+    TFLOAT m_fChaseTime;         // 0x420: chase timer
     TUINT8 m_aUnk424[0xC];    // 0x424..0x42F
 };
 

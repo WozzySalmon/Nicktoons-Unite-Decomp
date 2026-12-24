@@ -9,7 +9,7 @@ TDEFINE_CLASS_NORUNTIME(ANTEntityComponent, TObject, 0x10000, 1);
 ANTEntityComponent::ANTEntityComponent()
 {
     m_fUnk08 = 1.0f / 60.0f;
-    m_pUnk0C = TNULL;
-    m_iUnk10 = 1;
+    m_pOwner = TNULL;
+    m_iEnabled = 1;
     m_fUnk14 = 0.0f;
 }

@@ -54,10 +54,10 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
     m_pUnk48->m_vUnk10 = a_rUnk10;
-    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oUnk60.m_fUnk8;
-    if (m_pUnk48->m_uiUnk68 & 5)
+    m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oUnk60.m_fValue;
+    if (m_pUnk48->m_uiFlags & 5)
         m_pUnk48->m_vUnk30.z = pZero->z;
-    else if (!(m_pUnk48->m_uiUnk68 & 4))
+    else if (!(m_pUnk48->m_uiFlags & 4))
         m_pUnk48->m_vUnk30 = *pZero;
 
     m_oUnk50.Start();

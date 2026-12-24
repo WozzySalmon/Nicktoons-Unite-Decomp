@@ -98,14 +98,14 @@ AWalker::AWalker()
     {
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 3.0f;
-        pChar->m_fUnk15C = 6.0f;
-        pChar->m_iUnk17C = g_pUnk80195B1C->m_piHealth[1];
-        m_iUnk180 = pChar->m_iUnk17C;
+        pChar->m_fMoveSpeed = 6.0f;
+        pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[1];
+        m_iHealth = pChar->m_iMaxHealth;
         pChar->m_iUnk164 = 5;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     ANTCharEntity *pChar = this;
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iBoneA58 = oModel->GetBone(TString8("c_r_foot", TNULL));
@@ -137,8 +137,8 @@ AWalker::AWalker()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->SetCallback(Unk7F5A44, this);
     }
-    pChar->m_pUnk20->m_iFlags = 3;
-    pChar->m_iUnk24 = lbl_80197CFC | 2;
+    pChar->m_pCollision->m_iFlags = 3;
+    pChar->m_iCollisionFlags = lbl_80197CFC | 2;
     SetHudElement((AHarvesterWalkBar *)new AWalkerBossBar(pChar));
 }
 
@@ -267,10 +267,10 @@ void AWalker::SetPhase(TINT a_iState)
         SetPhasedOut(1);
         ShowPhased(1);
         pChar->m_iUnk164 = 7;
-        pChar->m_pUnk20->m_iFlags = 0x10;
-        pChar->m_iUnk24 = 0x50;
+        pChar->m_pCollision->m_iFlags = 0x10;
+        pChar->m_iCollisionFlags = 0x50;
         TurnTowardsSelectedEnemy();
-        TVector4 vDirection = m_pUnk16C->GetTranslation() - GetTranslation();
+        TVector4 vDirection = m_pAttackTarget->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         SetFacingDirection(vDirection);
         m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -281,8 +281,8 @@ void AWalker::SetPhase(TINT a_iState)
         SetPhasedOut(0);
         ShowPhased(0);
         pChar->m_iUnk164 = a_iState;
-        pChar->m_pUnk20->m_iFlags = 3;
-        pChar->m_iUnk24 = lbl_80197CFC | 2;
+        pChar->m_pCollision->m_iFlags = 3;
+        pChar->m_iCollisionFlags = lbl_80197CFC | 2;
         PickFarthestPoint();
         TVector4 vDirection = m_aPointsAA8[m_iUnkA74]->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
@@ -343,7 +343,7 @@ AWalkerBehaviour *AWalker::CreateBehaviour()
     AWalkerBehaviour *pBehaviour = (AWalkerBehaviour *)AWalkerBehaviour::ms_oClass.CreateObject();
 
     pBehaviour->SetOwner(pChar);
-    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -355,7 +355,7 @@ void AWalker::CreateSchedule()
     AWalkerSchedule *pSchedule = (AWalkerSchedule *)AWalkerSchedule::ms_oClass.CreateObject();
 
     pSchedule->SetOwner(pChar);
-    pSchedule->m_pUnk0C = pChar;
+    pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&pChar->m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
 }
@@ -449,13 +449,13 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
 void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (m_oComponents.m_pUnk14->m_iUnk10 == 1)
+    if (m_oComponents.m_pUnk14->m_iEnabled == 1)
         return;
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     const void *iId = pFrame->m_strName.GetPtr();
     if (iId == lbl_801972D4.GetPtr()) {
-        pChar->m_pUnk20->m_iFlags = lbl_80197CF8 & ~0x10;
-        pChar->m_iUnk24 = lbl_80197CFC | 2;
+        pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
+        pChar->m_iCollisionFlags = lbl_80197CFC | 2;
         m_aFlagsAB8[m_iUnkA74] = 1;
         PickFarthestPoint();
     } else if (iId == lbl_801972E4.GetPtr()) {
@@ -467,8 +467,8 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
             m_aFlagsAB8[2] != 0 && m_aFlagsAB8[3] != 0)
             SetPhase(6);
     } else if (iId == lbl_80197160.GetPtr()) {
-        pChar->m_pUnk20->m_iFlags = 0;
-        pChar->m_iUnk24 = 0x40;
+        pChar->m_pCollision->m_iFlags = 0;
+        pChar->m_iCollisionFlags = 0x40;
         ShowPhased(0);
         SetVisible(0);
     } else {
@@ -525,8 +525,8 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         vDirection = m_vUnkA80 * 1.965f * fDistance;
         m_oComponents.m_pMotor->Push(vDirection, 0.5f, -15.0f);
         ANTCharEntity *pChar = this;
-        pChar->m_iUnk24 = 0x40;
-        pChar->m_pUnk20->m_iFlags = 0x40;
+        pChar->m_iCollisionFlags = 0x40;
+        pChar->m_pCollision->m_iFlags = 0x40;
         m_oUnkAD0.Start(pChar->GetFacing());
         break;
     }
@@ -548,7 +548,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
     case 0x58:
         if (m_pAnimD0->IsPlayingAnimation(lbl_801972E0) == 0)
             m_pAnimD0->PlayAnimation(lbl_801972E0);
-        m_pUnk16C = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->GetSelectedEnemy());
+        m_pAttackTarget = static_cast<ANTWorldEntity *>(m_oComponents.m_pBehaviour->GetSelectedEnemy());
         break;
     case 0x81:
     case 3:
@@ -561,7 +561,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         break;
     }
     default:
-        if (m_oComponents.m_pUnk14->m_iUnk10 == 0)
+        if (m_oComponents.m_pUnk14->m_iEnabled == 0)
             AEnemy::PlayStateAnimation(a_iState);
         break;
     }
@@ -769,13 +769,13 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
         AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
-            if (m_iUnkF4 > 0) {
-                if (--m_iUnkF4 > 0)
+            if (m_iSequenceLoops > 0) {
+                if (--m_iSequenceLoops > 0)
                     pRef->SetTime(0.0f);
                 else
                     bDone = TTRUE;
             } else {
-                if (m_iUnkF0 == 0)
+                if (m_iSequenceEndless == 0)
                     m_pAnimD0->StopAnimation(pRef->m_pNamedAnimation->m_oName);
                 bDone = TTRUE;
             }
@@ -784,7 +784,7 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
         bDone = TTRUE;
     }
     if (bDone)
-        m_iUnk30 = 0;
+        m_iInstruction = 0;
     return bDone;
 }
 

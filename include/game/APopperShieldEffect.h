@@ -21,11 +21,11 @@ public:
     void StopStars();
 
     TUINT8 m_aUnk38[0x8];        // 0x38..0x3F
-    TFLOAT m_fUnk40;             // 0x40: time left
-    AParticleEmitter *m_pUnk44;  // 0x44: the star emitter
+    TFLOAT m_fTimeLeft;             // 0x40: time left
+    AParticleEmitter *m_pStarEmitter;  // 0x44: the star emitter
     TUINT8 m_aUnk48[0x8];        // 0x48..0x4F
-    TVector4 m_vUnk50;           // 0x50: the direction of the burst
-    TFLOAT m_fUnk60;             // 0x60: time since the last star
+    TVector4 m_vBurstDirection;           // 0x50: the direction of the burst
+    TFLOAT m_fStarTime;             // 0x60: time since the last star
     TUINT8 m_aUnk64[0xC];        // 0x64..0x6F
 };
 

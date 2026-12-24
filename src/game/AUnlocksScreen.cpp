@@ -11,7 +11,7 @@
 AUnlocksScreen::AUnlocksScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 3)
 {
-    m_iUnk08 = 4;
+    m_iStep = 4;
 }
 
 void MainMenuEntryCallback(void *a_pData);
@@ -19,7 +19,7 @@ void MainMenuEntryCallback(void *a_pData);
 void AUnlocksScreen::Open()
 {
     TINT iNumEnabled = 0;
-    TUINT8 uiBits = g_oTheApp.m_pUnk68->m_pUnkC->m_uiUnlocks;
+    TUINT8 uiBits = g_oTheApp.m_pSaveFile->m_pUnkC->m_uiUnlocks;
 
     for (TINT i = 0; i < 3; i++) {
         if ((uiBits >> i) & 1)
@@ -55,9 +55,9 @@ void AUnlocksScreen::Close()
 void AUnlocksScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iStep = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 0:
         SwitchTo(new AExtrasScreen(m_pState));
         break;
@@ -90,5 +90,5 @@ TBOOL AUnlocksScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inp
 void MainMenuEntryCallback(void *a_pData)
 {
     AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
-    pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;
+    pEntry->m_pScreen->m_iStep = pEntry->m_iIndex + 1;
 }

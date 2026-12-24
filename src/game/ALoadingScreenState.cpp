@@ -247,9 +247,9 @@ void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
 TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TFLOAT fScale = 0.0f;
-    if (m_pUnk58->m_iUnkD4) {
+    if (m_pUnk58->m_iLoadingStep) {
         TINT iDivisor = 0x21;
-        fScale = (TFLOAT)m_pUnk58->m_iUnkD4 / (TFLOAT)iDivisor;
+        fScale = (TFLOAT)m_pUnk58->m_iLoadingStep / (TFLOAT)iDivisor;
     }
 
     SetProgress(fScale);

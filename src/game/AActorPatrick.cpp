@@ -45,7 +45,7 @@ void AActorPatrick::PlayIdleAnimation()
 
 void AActorPatrick::Tick(TFLOAT a_fDeltaTime)
 {
-    if ((m_ucUnkB8 & 0x10) && m_fUnk4C0 > 0.0f) {
+    if ((m_ucEntityBits & 0x10) && m_fUnk4C0 > 0.0f) {
         m_fUnk4C0 -= a_fDeltaTime;
     }
     AActorTokenMiniGame::Tick(a_fDeltaTime);

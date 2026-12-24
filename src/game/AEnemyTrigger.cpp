@@ -40,7 +40,7 @@ AEnemyTrigger::AEnemyTrigger()
         pPair++;
     }
     m_szUnk1C0 = 0;
-    m_ucUnkB8 |= 0x40;
+    m_ucEntityBits |= 0x40;
 }
 
 AEnemyTrigger::~AEnemyTrigger()
@@ -123,7 +123,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         const TString8 &strSelf = m_strUnkFC.GetString8();
         TINT iCompare;
         {
-            TPString8 strOther(a_pUnk->m_strUnkB4);
+            TPString8 strOther(a_pUnk->m_strEntityName);
             iCompare = strSelf.CompareNoCase(strOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {

@@ -105,7 +105,7 @@ void APropSeesaw::SetMatrix(const TMatrix44 &a_rcTransform)
     AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     TVector4 oPos = GetTranslation() + TVector4::VEC_NEGY * 0.67f;
-    m_pUnk20->m_vCentre = oPos;
+    m_pCollision->m_vCentre = oPos;
     m_pUnk188->SetPosition(m_vTranslation);
 }
 
@@ -114,7 +114,7 @@ void APropSeesaw::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropAnimated::SetPosition(a_rcPosition);
 
     TVector4 oPos = a_rcPosition + TVector4::VEC_NEGY * 0.67f;
-    m_pUnk20->m_vCentre = oPos;
+    m_pCollision->m_vCentre = oPos;
     m_pUnk188->SetPosition(m_vTranslation);
 }
 
@@ -254,10 +254,10 @@ void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
 
 void APropSeesaw::SetHalfSize(const TVector4 &a_rcColour)
 {
-    if (m_pUnk20)
-        m_pUnk20->m_vHalfSize = a_rcColour;
+    if (m_pCollision)
+        m_pCollision->m_vHalfSize = a_rcColour;
     AWorldPropAnimated::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
@@ -350,7 +350,7 @@ TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent 
 {
     if (a_rcVec.y <= 0.0f)
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
-    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
+    ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pOwner;
     const TVector4 &rTranslation = pEntity->m_vTranslation;
     TMatrix44 oInverse;
     oInverse.InvertOrthogonal(GetTransform());

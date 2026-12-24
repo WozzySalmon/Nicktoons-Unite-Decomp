@@ -105,9 +105,9 @@ void ANetworkEditState::OnInsertion()
         m_pSet = new ACollisionModelSet();
         m_pList = new ACollisionModelInstance();
         m_pCollision = new ACollisionObject(this, -1);
-        AModelInstanceView *pEntity = (AModelInstanceView *)m_pModel->m_pUnk04;
+        AModelInstanceView *pEntity = (AModelInstanceView *)m_pModel->m_pSceneObject;
         m_pSet->Create(*pEntity->m_ppModel);
-        m_pList->Create(m_pSet, (AModelInstanceView *)m_pModel->m_pUnk04);
+        m_pList->Create(m_pSet, (AModelInstanceView *)m_pModel->m_pSceneObject);
         m_pCollision->m_pList = m_pList;
         ACollisionManager2::ms_pSingleton->AddObject(m_pCollision);
     }

@@ -147,7 +147,7 @@ TINT ANamedAnimationSet::GetNumLoaded()
         TBOOL bValid = it != oEnd;
         if (!bValid)
             break;
-        if (it->m_Second->m_iUnkC == 0)
+        if (it->m_Second->m_iOverlay == 0)
             iCount++;
         ++it;
     }
@@ -164,7 +164,7 @@ ANamedAnimation *ANamedAnimationSet::GetLoaded(TINT a_iIndex)
         if (!bValid)
             break;
         ANamedAnimation *pAnimation = it->m_Second;
-        if (pAnimation->m_iUnkC == 0) {
+        if (pAnimation->m_iOverlay == 0) {
             if (iIndex == a_iIndex)
                 return pAnimation;
             iIndex++;

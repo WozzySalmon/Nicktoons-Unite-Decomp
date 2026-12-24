@@ -69,7 +69,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_uiUnkC0 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
     m_pUnkC4 = TNULL;
     m_pUnkC8 = TNULL;
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pUnkB8 = new AGUIFadingPicture();

@@ -39,9 +39,9 @@ public:
     void Stop();
     void SetEffectOpacity(TFLOAT a_fUnk);
 
-    TINT m_iUnk150;                   // 0x150: summon phase
+    TINT m_iPhase;                   // 0x150: summon phase
     TFLOAT m_fUnk154;                 // 0x154
-    ANTWorldEntity *m_pUnk158;        // 0x158: the summoning soldier
+    ANTWorldEntity *m_pSoldier;        // 0x158: the summoning soldier
     TRef<AModelInstance> m_refUnk15C; // 0x15C
     ANamedAnimation *m_pUnk160;          // 0x160
     TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
@@ -52,7 +52,7 @@ public:
     TUINT8 m_aUnk1EC[4];              // 0x1EC..0x1EF
 };
 
-inline TINT APhaseSoldierSummon::IsSummoning() { return (TUINT)(m_iUnk150 - 1) < 2; }
-inline TBOOL APhaseSoldierSummon::IsActive() { return m_iUnk150 != 0; }
+inline TINT APhaseSoldierSummon::IsSummoning() { return (TUINT)(m_iPhase - 1) < 2; }
+inline TBOOL APhaseSoldierSummon::IsActive() { return m_iPhase != 0; }
 
 #endif

@@ -33,15 +33,15 @@ ACalamitousBehaviour::~ACalamitousBehaviour() {}
 
 void ACalamitousBehaviour::SelectSchedule()
 {
-    ((ANTWorldEntity *)m_pUnk0C)->SetState(0xAA, -1.0f);
-    ACalamitousView *pEntity = (ACalamitousView *)((TUINT8 *)m_pUnk0C - 0x10);
+    ((ANTWorldEntity *)m_pOwner)->SetState(0xAA, -1.0f);
+    ACalamitousView *pEntity = (ACalamitousView *)((TUINT8 *)m_pOwner - 0x10);
     if (pEntity->m_fUnk858 == 0.0f) {
         TINT iMask = 1 << pEntity->m_iCharacter;
         TBOOL bUsed = TTRUE;
         if (!(m_oUsedAttacks.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE) {
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
+            ((ANTWorldEntity *)m_pOwner)->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
             return;
         }
     }
@@ -75,7 +75,7 @@ void ACalamitousBehaviour::SelectSchedule()
         iSchedule = 0xA6;
         m_iUnk120 = 0;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
 }
 
 // NonMatching (1 instruction): the original reads and writes the used-attack
@@ -83,11 +83,11 @@ void ACalamitousBehaviour::SelectSchedule()
 // m_iUnk128 value and the IsBitSet result); ProDG folds the index here.
 void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);
-    ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
+    ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pOwner - 0x10);
+    ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
     if (m_iUnk128 != 0)
         return;
-    if (pChar->m_iUnk180 + pChar->m_iUnk294 > 0)
+    if (pChar->m_iHealth + pChar->m_iUnk294 > 0)
         return;
 
     if (m_oUsedAttacks.IsBitSet(pEntity->m_iCharacter))
@@ -111,7 +111,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
             TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         if (pBarrier != TNULL)
-            pBarrier->OnTriggered((ANTWorldEntity *)m_pUnk0C, TNULL);
+            pBarrier->OnTriggered((ANTWorldEntity *)m_pOwner, TNULL);
     }
 
     iIndex = -1;
@@ -150,7 +150,7 @@ TFLOAT ACalamitousBehaviour::UnkStripped() { return -1.0f; }
 
 TINT ACalamitousBehaviour::PickNextCharacter()
 {
-    ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);
+    ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pOwner - 0x10);
     TINT iTries = 0;
     TINT iCandidate = pEntity->m_iCharacter;
 

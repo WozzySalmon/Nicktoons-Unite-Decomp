@@ -55,7 +55,7 @@ AFairy::~AFairy()
     }
 
     if (m_pGlowEffect) {
-        m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+        m_pGlowEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
         m_pGlowEffect = TNULL;
     }
 }
@@ -71,7 +71,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
         m_pGlowModel->SetVisible(0);
         m_pGlowModel->SetMatrix(TMatrix44::IDENTITY);
         m_pGlowModel->SetBlendModeByClass();
-        m_pGlowModel->m_uiUnk14 |= 0x10;
+        m_pGlowModel->m_iFlags |= 0x10;
     }
 
     m_pAnim174 = CreateNamedAnimation(s_strAnimDestAFairy.m_oString, 1.0f, 0);
@@ -117,7 +117,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         ASoundManager::ms_pSingleton->PlayCue3D(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
         if (m_pGlowEffect) {
-            m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pGlowEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pGlowEffect = TNULL;
         }
     }
@@ -176,7 +176,7 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
         }
     } else {
         if (m_pGlowEffect) {
-            m_pGlowEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pGlowEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pGlowEffect = TNULL;
         }
     }

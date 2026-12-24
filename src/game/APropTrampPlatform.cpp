@@ -86,7 +86,7 @@ void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         TINT iCompare;
         {
             const TString8 *pOur = &m_strUnk280.GetString8();
-            TPString8 oOther(a_pUnk->m_strUnkB4);
+            TPString8 oOther(a_pUnk->m_strEntityName);
             iCompare = pOur->CompareNoCase(oOther.GetString8().m_pBuffer, -1);
         }
         if (iCompare == 0) {

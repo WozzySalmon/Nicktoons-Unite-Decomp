@@ -87,7 +87,7 @@ AGoddardISD::AGoddardISD()
     {
         ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
         pThis->m_fUnk158 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[1];
-        pThis->m_fUnk15C = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
+        pThis->m_fMoveSpeed = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
     }
 
     SetImmuneShield(1);
@@ -95,13 +95,13 @@ AGoddardISD::AGoddardISD()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
+    m_iHealth = pChar->m_iMaxHealth = g_pUnk80195B4C->m_pUnk0->m_iUnk00;
 
     m_iBone408 = GetAnimatable()->GetModelRef()->GetBone(TString8("ch_slow_missile"));
     m_iBone40C = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_l_finger02"));
     m_iBone410 = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_r_finger02"));
     m_iBone414 = GetAnimatable()->GetModelRef()->GetBone(TString8("cb_body"));
-    m_iUnk2C0 = m_iBone414;
+    m_iTargetBone = m_iBone414;
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
     SetImmuneShield(0);
@@ -121,7 +121,7 @@ void *AGoddardISD::CreateBehaviour()
     ANTCharEntity *pOwner = this;
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)AGoddardISDBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pOwner);
-    pBehaviour->m_pUnk0C = pOwner;
+    pBehaviour->m_pOwner = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -132,7 +132,7 @@ void AGoddardISD::CreateSchedule()
     ANTCharEntity *pOwner = this;
     AEnemySchedule *pSchedule = (AEnemySchedule *)AGoddardISDSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pOwner);
-    pSchedule->m_pUnk0C = pOwner;
+    pSchedule->m_pOwner = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -182,7 +182,7 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
     }
     // Far away (level of detail 2) the pulse is switched off.
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_iUnkCC == 2)
+    if (pEntity->m_iLOD == 2)
         SetHoverSound(TFALSE);
     else if (bPulse == TTRUE)
         SetHoverSound(TTRUE);
@@ -274,7 +274,7 @@ void AGoddardISD::FireAtTarget()
         vTarget = pTarget->m_vTranslation;
         TFLOAT fDistance = 5.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vTarget, TVector4::VEC_POSY, fDistance,
-                    rSelf.m_pUnk20, TNULL, 1, -0xB1, 0x27);
+                    rSelf.m_pCollision, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iOwnerKind == 0)
             vTarget.y += fDistance;
     }
@@ -289,7 +289,7 @@ void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirectio
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
     TFLOAT fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14] + 3.0f;
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rFrom, vDirection, fDistance, m_pCollision, TNULL,
                                                                     0, -0xB1, 0x27);
     if (pHit != TNULL) {
         if ((TUINT32)(pHit->m_iOwnerKind - 1) <= 1U) {
@@ -364,8 +364,8 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     }
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_iUnk2B4 != 0 && IsPickupMessage(a_iState) != 0) {
-        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->HandleMessage(a_pUnk, a_iState, a_pOut);
+    if (pEntity->m_iPossessed != 0 && IsPickupMessage(a_iState) != 0) {
+        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pPossessor)->HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
     if (TakesDamageFrom(a_iState) == 0) {
@@ -453,7 +453,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             if (pFrame->m_strName.GetPtr() == s_strImpactStart.m_oString.GetPtr()) {
                 m_iUnk400 = 1;
                 TINT iBone = 0x46;
-                if (pEntity->m_iUnk2B4 != 0)
+                if (pEntity->m_iPossessed != 0)
                     iBone = 0x34;
                 MeleeAttack(pEntity->GetFacing(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
                             TVector4::VEC_ZERO);
@@ -497,12 +497,12 @@ void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName.GetPtr() == s_strGoddardClaw.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_iUnk2B4 != 0)
+        if (pEntity->m_iPossessed != 0)
             SetState(2, -1.0f);
         m_iUnk400 = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
-        if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
+        if (pEntity->m_iPossessed != 0 && pEntity->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(2, -1.0f);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -527,7 +527,7 @@ inline TINT AGoddardISD::CanBeFrozen()
 }
 inline void AGoddardISD::StartHitCooldown()
 {
-    m_fUnk178 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[5];
+    m_fHitCooldown = g_pUnk80195B4C->m_pUnk0->m_afUnk04[5];
 }
 
 // Stand-in for a stripped function: its -1.0f sits after OnAnimationEnd's

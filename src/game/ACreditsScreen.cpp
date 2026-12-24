@@ -47,7 +47,7 @@ ACreditsScreen::ACreditsScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bToFirs
 {
     m_iText = 0x425;
     m_bToFirst = a_bToFirst;
-    m_iUnk08 = 1;
+    m_iStep = 1;
 
     for (TINT i = 19; i >= 0; i--)
         m_apLines[i] = TNULL;
@@ -108,7 +108,7 @@ TBOOL ACreditsScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inp
         return TFALSE;
 
     if (a_iCommand == 1 || a_iCommand == 7) {
-        m_iUnk08 = 0;
+        m_iStep = 0;
         return TTRUE;
     }
 
@@ -127,7 +127,7 @@ void ACreditsScreen::Leave()
 
 void ACreditsScreen::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk08 == 0) {
+    if (m_iStep == 0) {
         Leave();
         return;
     }

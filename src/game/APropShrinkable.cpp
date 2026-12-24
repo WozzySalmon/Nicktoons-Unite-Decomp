@@ -34,12 +34,12 @@ APropShrinkable::APropShrinkable()
     m_iUnk180 = 0;
     m_fUnk184 = 0.0f;
     m_pFilter = new ACollisionObject(this, -1);
-    m_pUnk144 = m_pUnk20;
+    m_pUnk144 = m_pCollision;
 }
 
 APropShrinkable::~APropShrinkable()
 {
-    m_pUnk20 = m_pUnk144;
+    m_pCollision = m_pUnk144;
 
     if (m_oUnk110.Unk2C())
         AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oUnk110);
@@ -63,9 +63,9 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
     }
 
     m_oUnk110.m_iUnk20 = 0;
-    ACollisionModelSet *pSet = m_oUnk110.GetModel()->m_pUnk18->m_pCollision;
+    ACollisionModelSet *pSet = m_oUnk110.GetModel()->m_pModel->m_pCollision;
     ACollisionModelInstance *pList = new ACollisionModelInstance();
-    pList->Create(pSet, (AModelInstanceView *)m_oUnk110.GetModel()->m_pUnk04);
+    pList->Create(pSet, (AModelInstanceView *)m_oUnk110.GetModel()->m_pSceneObject);
     m_pFilter->m_pList = pList;
 
     a_pProperties->GetValue(m_fUnk168, "ShrinkTime");
@@ -127,7 +127,7 @@ void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
             if (m_fUnk164 <= 0.0f) {
                 if (HasRoomToGrow() != 0) {
                     m_iUnk160 = 2;
-                    m_pUnk20 = m_pUnk144;
+                    m_pCollision = m_pUnk144;
                     m_oUnk110.m_iUnk20 = 0;
                     m_oUnkD0.m_iUnk20 = 1;
                     AWorldPropStatic::SetHalfSize(m_vUnk150);
@@ -151,7 +151,7 @@ void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             ACollisionObject *pFilter = m_pFilter;
             m_fUnk164 = m_fUnk168;
             m_iUnk160 = 1;
-            m_pUnk20 = pFilter;
+            m_pCollision = pFilter;
             ASoundManager::ms_pSingleton->PlayCue3D(0x48, m_vTranslation.AsVector3(), -1.0f);
             m_fUnk184 = 0.0f;
         }
@@ -175,7 +175,7 @@ TBOOL APropShrinkable::HasRoomToGrow()
 {
     TVector4 vStart = m_vTranslation;
     vStart.y -= m_vUnk150.y;
-    return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, &m_vUnk150, m_pUnk20, TNULL, 2, 1, 0x27) == 0;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, &m_vUnk150, m_pCollision, TNULL, 2, 1, 0x27) == 0;
 }
 
 TVector4 APropShrinkable::ms_vUnk(1.0f, 1.0f, 1.0f, 1.0f);

@@ -74,7 +74,7 @@ AHudCountIcon::AHudCountIcon(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_oCounter.m_iUnk50 = 1;
     m_oCounter.m_fShown = 0.0f;
     m_oCounter.m_pFont = TNULL;
-    AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pBlock = AHudData::ms_pSingleton->m_pMenu;
     TUINT32 uiColour = Unk7F211480Colour(pBlock->m_fUnk174, pBlock->m_fUnk178, pBlock->m_fUnk17C, 1.0f);
 
     AMenuFont *pFont = AMenuFont::ms_pUnk801956C8;
@@ -183,7 +183,7 @@ AHudCountIcon::~AHudCountIcon()
 void AHudCountIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_oCounter.m_fTarget > m_oCounter.m_fShown) {
-        m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / AHudData::ms_pSingleton->m_pUnk2C->m_fUnk190;
+        m_oCounter.m_fShown += m_oCounter.m_fTarget * a_fDeltaTime / AHudData::ms_pSingleton->m_pMenu->m_fRollUpTime;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         SetCountSound(1);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));

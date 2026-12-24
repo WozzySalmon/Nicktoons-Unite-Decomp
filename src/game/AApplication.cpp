@@ -208,7 +208,7 @@ void LoadFonts() __asm__("LoadFonts__Fv");
 // destructor (fn_7F006340) and OnRemoval (fn_7F006370) are in this unit.
 class AUnk80042AF0 : public SaveLoadSKU {
 public:
-    AUnk80042AF0() : SaveLoadSKU(g_oTheApp.m_pUnk68, 1) {}
+    AUnk80042AF0() : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1) {}
     virtual ~AUnk80042AF0() {}
     virtual void OnRemoval()
     {
@@ -251,12 +251,12 @@ void CreateHitBlocks();
 AApplication g_oTheApp;
 
 AApplication::AApplication()
-    : m_unk1C(0), m_pUnk20(0), m_pUnk24(0), m_pUnk28(0), m_pUnk2C(0), m_pUnk30(0), m_pUnk34(0),
-      m_pRandom(0), m_pUnk3C(0), m_pUnk40(0), m_pUnk44(0), m_pUnk48(0), m_pUnk4C(0), m_pUnk50(0),
-      m_pUnk54(0), m_pUnk58(0), m_pUnk5C(0), m_pUnk60(0), m_pUnk64(0), m_pUnk68(0), m_pUnk6C(0),
+    : m_unk1C(0), m_pLoadingIcon(0), m_pRenderer(0), m_pVibrators(0), m_pVibration(0), m_pParticles(0), m_pCameras(0),
+      m_pRandom(0), m_pUnk3C(0), m_pModels(0), m_pEntityHash(0), m_pSoundManager(0), m_pUnk4C(0), m_pAnimatables(0),
+      m_pHudElements(0), m_pGameStates(0), m_pGUISystem(0), m_pInputDevices(0), m_pMoviePlayer(0), m_pSaveFile(0), m_pProgress(0),
       m_unk70(-1), m_unk74(0), m_unk78(0), m_unk7C(0), m_unk80(0.25f),
       m_unk88(0), m_unk8C(-1), m_unk90(-1), m_unk94(0), m_unk98(0), m_unk9C(0), m_unkA0(0),
-      m_strScriptPath(), m_strScriptName(), m_unkBC(0), m_unkC0(-1), m_pUnkD0(0)
+      m_strScriptPath(), m_strScriptName(), m_unkBC(0), m_unkC0(-1), m_pDebugDisplay(0)
 {
     m_unk94 = 1;
 }
@@ -295,28 +295,28 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     PrintMemInfo("4", TNULL);
 
-    m_pUnk24 = new ARenderer;
-    if (!m_pUnk24->Init())
+    m_pRenderer = new ARenderer;
+    if (!m_pRenderer->Init())
         return TFALSE;
     new ADiscErrorScreen;
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
     CreateTGUIManager();
     fn_7F2BA7A4(0x20);
     fn_7F2ADC30();
-    if (!m_pUnk24->CreateShaders())
+    if (!m_pRenderer->CreateShaders())
         return TFALSE;
     PrintMemInfo("7", TNULL);
 
-    m_pUnk5C = new AGUISystem;
-    if (!m_pUnk5C->Init())
+    m_pGUISystem = new AGUISystem;
+    if (!m_pGUISystem->Init())
         return TFALSE;
     PrintMemInfo("8", TNULL);
-    lbl_80196140->SetUnk00(new A2GUIRenderer(m_pUnk5C->m_pDisplayContext));
+    lbl_80196140->SetUnk00(new A2GUIRenderer(m_pGUISystem->m_pDisplayContext));
     new ATextureLibraryManager;
     ATextureLibraryManager::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
 
-    m_pUnk20 = new ALoadingIcon;
+    m_pLoadingIcon = new ALoadingIcon;
     return TApplication::OnCreate(argc, argv);
 }
 
@@ -324,61 +324,61 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 void AApplication::InitApp()
 {
     CreatePool(1);
-    m_pUnk48 = new ASoundManagerStartView;
-    if (!m_pUnk48->Init())
+    m_pSoundManager = new ASoundManagerStartView;
+    if (!m_pSoundManager->Init())
         return;
 
     PrintMemInfo("sound_pre_load", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     ASoundManagerView::GetSingleton()->Load("Data/Sound/Sound.trb");
     PrintMemInfo("sound_post_load", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     m_pUnk4C = new TUnk7F039648;
     PrintMemInfo("sound_block", lbl_800E86D0[1]);
     LoadEntityData();
-    m_pUnk6C = new AGameProgress;
-    m_pUnk68 = new ASaveFile(0x2000, 0x20, 0x2040, 0);
-    m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.GetSpeakerMode());
-    m_pUnk48->SetMasterVolume(0xFF);
+    m_pProgress = new AGameProgress;
+    m_pSaveFile = new ASaveFile(0x2000, 0x20, 0x2040, 0);
+    m_pSoundManager->SetSpeakerMode(g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.GetSpeakerMode());
+    m_pSoundManager->SetMasterVolume(0xFF);
     {
-        ASoundManagerStartView *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
-        pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oSettings.m_fUnk4, 0.0f);
+        pUnk->SetCategoryVolume(oName, m_pSaveFile->m_pUnkC->m_oSettings.m_fUnk4, 0.0f);
     }
-    TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oSettings.m_fUnk0;
+    TFLOAT fUnk = m_pSaveFile->m_pUnkC->m_oSettings.m_fUnk0;
     {
-        ASoundManagerStartView *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        ASoundManagerStartView *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "VO");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
-        ASoundManagerStartView *pUnk = m_pUnk48;
+        ASoundManagerStartView *pUnk = m_pSoundManager;
         TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "InGame");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     new AWeaponManager;
     PrintMemInfo("10", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     if (!CallbackABC())
         return;
 
     PrintMemInfo("11", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     LoadTRB(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
     LoadHudData();
     new ALivesManager;
     new ATokenManager;
     PrintMemInfo("12", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     new AAssetStreaming;
     PrintMemInfo("13", TNULL);
-    m_pUnk60 = new AInputDeviceManager;
-    if (!m_pUnk60->Init())
+    m_pInputDevices = new AInputDeviceManager;
+    if (!m_pInputDevices->Init())
         return;
 
     new AJoinManager;
@@ -388,55 +388,55 @@ void AApplication::InitApp()
     m_unkC8 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
     m_unkCC = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_hud.ttl");
     PrintMemInfo("15", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     T2GUIFontManager::Open("data/gui/fonts.trb");
     T2GUITextureSectionManager::Open("data/gui/texsec.trb");
     LoadFonts();
     PrintMemInfo("16", TNULL);
-    m_pUnk20->Update(0.0f);
-    m_pUnkD0 = new ADebugDisplay;
-    ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pUnkD0);
-    m_pUnkD0->SetAttachment(8, 8);
-    m_pUnkD0->m_uiFlags &= ~1;
+    m_pLoadingIcon->Update(0.0f);
+    m_pDebugDisplay = new ADebugDisplay;
+    ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pDebugDisplay);
+    m_pDebugDisplay->SetAttachment(8, 8);
+    m_pDebugDisplay->m_uiFlags &= ~1;
     m_pUnk3C = new TUnk7F028A38;
-    m_pUnk54 = new AHudElementManager;
-    if (!m_pUnk54->Init())
+    m_pHudElements = new AHudElementManager;
+    if (!m_pHudElements->Init())
         return;
 
     new AInGameHud;
-    m_pUnk34 = new ACameraManager;
-    if (!m_pUnk34->Init())
+    m_pCameras = new ACameraManager;
+    if (!m_pCameras->Init())
         return;
 
     PrintMemInfo("17", TNULL);
-    m_pUnk28 = new AVibratorManager;
-    if (!m_pUnk28->CreateVibrators())
+    m_pVibrators = new AVibratorManager;
+    if (!m_pVibrators->CreateVibrators())
         return;
 
-    m_pUnk2C = new AVibrationManager;
+    m_pVibration = new AVibrationManager;
     PrintMemInfo("18", TNULL);
-    m_pUnk58 = new AGameStateController;
-    if (!m_pUnk58->Init())
+    m_pGameStates = new AGameStateController;
+    if (!m_pGameStates->Init())
         return;
 
     PrintMemInfo("19", TNULL);
-    m_pUnk30 = new AParticleManager;
-    m_pUnk30->CreatePools();
+    m_pParticles = new AParticleManager;
+    m_pParticles->CreatePools();
     PrintMemInfo("20", TNULL);
     PrintMemInfo("21", TNULL);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     m_pRandom = new ARandom;
-    m_pUnk40 = new AModelManager;
-    m_pUnk44 = new AEntityHash;
+    m_pModels = new AModelManager;
+    m_pEntityHash = new AEntityHash;
     AInputMapManagerView::GetSingleton()->Unk7F028C7C();
     PrintMemInfo("23", TNULL);
-    m_pUnk50 = new AAnimatableObjectManager;
-    if (!m_pUnk50->Init("data/animBPs.trb"))
+    m_pAnimatables = new AAnimatableObjectManager;
+    if (!m_pAnimatables->Init("data/animBPs.trb"))
         return;
 
     PrintMemInfo("24", TNULL);
-    m_pUnk64 = TUnk7F0516D4::Create();
-    if (!m_pUnk64 || !m_pUnk64->Init())
+    m_pMoviePlayer = TUnk7F0516D4::Create();
+    if (!m_pMoviePlayer || !m_pMoviePlayer->Init())
         return;
 
     ASoundBankView *pGui;
@@ -458,17 +458,17 @@ void AApplication::InitApp()
     new AMusicManager;
     m_unkD4.Connect(&lbl_8019606C->m_oUnk04, this, (TGenericListener::t_Callback)OnUnk7CEvent, 0);
     m_unk7C = 1;
-    m_pUnk60->Update(0.1f);
+    m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
-    m_pUnk60->Update(0.1f);
+    m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
-    m_pUnk60->Update(0.1f);
+    m_pInputDevices->Update(0.1f);
     TThread::Sleep(200);
-    m_pUnk60->Update(0.1f);
+    m_pInputDevices->Update(0.1f);
     AUnk80042AF0 *pUnk = new AUnk80042AF0;
     pUnk->CheckCardAtStart();
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
-    m_pUnk20->Update(0.0f);
+    m_pLoadingIcon->Update(0.0f);
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
@@ -511,10 +511,10 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
         if (!m_unk1C) {
-            if (!m_pUnk20->Update(a_fDeltaTime)) {
+            if (!m_pLoadingIcon->Update(a_fDeltaTime)) {
                 InitApp();
-                delete m_pUnk20;
-                m_pUnk20 = TNULL;
+                delete m_pLoadingIcon;
+                m_pLoadingIcon = TNULL;
                 m_unk1C = 1;
             }
         } else {
@@ -522,51 +522,51 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 AAssetStreaming::GetSingleton()->Update();
             if (AModelManagerView::IsSingletonCreated())
                 AModelManagerView::GetSingleton()->Update();
-            if (m_pUnk60)
-                m_pUnk60->Update(a_fDeltaTime);
-            if (m_pUnk5C)
-                m_pUnk5C->Update(a_fDeltaTime);
+            if (m_pInputDevices)
+                m_pInputDevices->Update(a_fDeltaTime);
+            if (m_pGUISystem)
+                m_pGUISystem->Update(a_fDeltaTime);
             if (lbl_80196140)
                 lbl_80196140->Update(a_fDeltaTime);
             if (AJoinManager::IsSingletonCreated())
                 AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
             if (!m_unk78 && m_unk7C) {
-                if (m_pUnk58)
-                    m_pUnk58->Update(a_fDeltaTime);
-                if (m_pUnk54)
-                    m_pUnk54->Update(a_fDeltaTime);
-                if (m_pUnk50)
-                    m_pUnk50->Update(a_fDeltaTime);
+                if (m_pGameStates)
+                    m_pGameStates->Update(a_fDeltaTime);
+                if (m_pHudElements)
+                    m_pHudElements->Update(a_fDeltaTime);
+                if (m_pAnimatables)
+                    m_pAnimatables->Update(a_fDeltaTime);
                 if (AMusicManager::IsSingletonCreated())
                     AMusicManager::GetSingleton()->Update(a_fDeltaTime);
-                if (m_pUnk48)
-                    m_pUnk48->Update(a_fDeltaTime);
-                if (m_pUnk34)
-                    m_pUnk34->Update(a_fDeltaTime);
-                if (m_pUnk28)
-                    m_pUnk28->UpdateVibrators(a_fDeltaTime);
-                if (m_pUnk2C)
-                    m_pUnk2C->Update(a_fDeltaTime);
+                if (m_pSoundManager)
+                    m_pSoundManager->Update(a_fDeltaTime);
+                if (m_pCameras)
+                    m_pCameras->Update(a_fDeltaTime);
+                if (m_pVibrators)
+                    m_pVibrators->UpdateVibrators(a_fDeltaTime);
+                if (m_pVibration)
+                    m_pVibration->Update(a_fDeltaTime);
                 if (AInGameHud::IsSingletonCreated())
                     AInGameHud::GetSingleton()->Update(a_fDeltaTime);
-                if (m_pUnk30)
-                    m_pUnk30->AddTime(a_fDeltaTime);
-                if (m_pUnk64)
-                    m_pUnk64->Update(a_fDeltaTime);
+                if (m_pParticles)
+                    m_pParticles->AddTime(a_fDeltaTime);
+                if (m_pMoviePlayer)
+                    m_pMoviePlayer->Update(a_fDeltaTime);
             } else {
-                TUnk7F011E50Object *pUnk = m_pUnk58->GetUnk();
+                TUnk7F011E50Object *pUnk = m_pGameStates->GetUnk();
                 if (pUnk && pUnk->Unk14()) {
                     AMusicManager::GetSingleton()->Update(a_fDeltaTime);
-                    m_pUnk48->Update(a_fDeltaTime);
-                    m_pUnk58->Update(a_fDeltaTime);
-                    if (m_pUnk28)
-                        m_pUnk28->UpdateVibrators(a_fDeltaTime);
-                    if (m_pUnk2C)
-                        m_pUnk2C->Update(a_fDeltaTime);
+                    m_pSoundManager->Update(a_fDeltaTime);
+                    m_pGameStates->Update(a_fDeltaTime);
+                    if (m_pVibrators)
+                        m_pVibrators->UpdateVibrators(a_fDeltaTime);
+                    if (m_pVibration)
+                        m_pVibration->Update(a_fDeltaTime);
                 }
             }
-            m_pUnk24->Update(a_fDeltaTime);
+            m_pRenderer->Update(a_fDeltaTime);
         }
         return TTRUE;
     }
@@ -588,8 +588,8 @@ TBOOL AApplication::OnDestroy()
             AModelManagerView::ms_pSingleton->UnloadAll();
         if (TRenderInterface::GetSingleton())
             TRenderInterface::GetSingleton()->FlushDyingResources();
-        delete m_pUnkD0;
-        m_pUnkD0 = TNULL;
+        delete m_pDebugDisplay;
+        m_pDebugDisplay = TNULL;
         T2GUITextureSectionManager::Close();
         FreeFonts();
         T2GUIFontManager::Close("data/gui/fonts.trb");
@@ -597,95 +597,95 @@ TBOOL AApplication::OnDestroy()
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC4);
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkC8);
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_unkCC);
-        if (m_pUnk58) {
-            m_pUnk58->Shutdown();
-            m_pUnk58->Unk7F0117E8();
-            delete m_pUnk58;
-            m_pUnk58 = TNULL;
+        if (m_pGameStates) {
+            m_pGameStates->Shutdown();
+            m_pGameStates->Unk7F0117E8();
+            delete m_pGameStates;
+            m_pGameStates = TNULL;
         }
         delete lbl_80196140->GetUnk00();
         delete AInGameHud::ms_pSingleton;
-        if (m_pUnk5C) {
-            m_pUnk5C->Shutdown();
-            m_pUnk5C->Destroy();
-            delete m_pUnk5C;
-            m_pUnk5C = TNULL;
+        if (m_pGUISystem) {
+            m_pGUISystem->Shutdown();
+            m_pGUISystem->Destroy();
+            delete m_pGUISystem;
+            m_pGUISystem = TNULL;
         }
-        if (m_pUnk48) {
-            m_pUnk48->Shutdown();
-            delete m_pUnk48;
-            m_pUnk48 = TNULL;
+        if (m_pSoundManager) {
+            m_pSoundManager->Shutdown();
+            delete m_pSoundManager;
+            m_pSoundManager = TNULL;
         }
         if (m_pUnk4C) {
             delete m_pUnk4C;
             m_pUnk4C = TNULL;
         }
-        if (m_pUnk50) {
-            m_pUnk50->Shutdown();
-            delete m_pUnk50;
-            m_pUnk50 = TNULL;
+        if (m_pAnimatables) {
+            m_pAnimatables->Shutdown();
+            delete m_pAnimatables;
+            m_pAnimatables = TNULL;
         }
-        if (m_pUnk54) {
-            m_pUnk54->Shutdown();
-            delete m_pUnk54;
-            m_pUnk54 = TNULL;
+        if (m_pHudElements) {
+            m_pHudElements->Shutdown();
+            delete m_pHudElements;
+            m_pHudElements = TNULL;
         }
-        delete m_pUnk44;
-        m_pUnk44 = TNULL;
-        delete m_pUnk40;
-        m_pUnk40 = TNULL;
+        delete m_pEntityHash;
+        m_pEntityHash = TNULL;
+        delete m_pModels;
+        m_pModels = TNULL;
         delete m_pUnk3C;
         m_pUnk3C = TNULL;
         delete m_pRandom;
         m_pRandom = TNULL;
-        if (m_pUnk30) {
-            m_pUnk30->Shutdown();
-            delete m_pUnk30;
-            m_pUnk30 = TNULL;
+        if (m_pParticles) {
+            m_pParticles->Shutdown();
+            delete m_pParticles;
+            m_pParticles = TNULL;
         }
-        if (m_pUnk28) {
-            m_pUnk28->DestroyVibrators();
-            delete m_pUnk28;
-            m_pUnk28 = TNULL;
+        if (m_pVibrators) {
+            m_pVibrators->DestroyVibrators();
+            delete m_pVibrators;
+            m_pVibrators = TNULL;
         }
-        if (m_pUnk2C) {
-            delete m_pUnk2C;
-            m_pUnk2C = TNULL;
+        if (m_pVibration) {
+            delete m_pVibration;
+            m_pVibration = TNULL;
         }
-        if (m_pUnk34) {
-            m_pUnk34->Shutdown();
-            delete m_pUnk34;
-            m_pUnk34 = TNULL;
+        if (m_pCameras) {
+            m_pCameras->Shutdown();
+            delete m_pCameras;
+            m_pCameras = TNULL;
         }
         delete ACheatManager::ms_pSingleton;
-        if (m_pUnk60) {
-            m_pUnk60->Shutdown();
-            delete m_pUnk60;
-            m_pUnk60 = TNULL;
+        if (m_pInputDevices) {
+            m_pInputDevices->Shutdown();
+            delete m_pInputDevices;
+            m_pInputDevices = TNULL;
         }
         delete AJoinManager::ms_pSingleton;
-        if (m_pUnk64) {
-            m_pUnk64->Shutdown();
-            delete m_pUnk64;
-            m_pUnk64 = TNULL;
+        if (m_pMoviePlayer) {
+            m_pMoviePlayer->Shutdown();
+            delete m_pMoviePlayer;
+            m_pMoviePlayer = TNULL;
         }
         lbl_8019606C->m_pUnk10->DestroyAllTasks();
         fn_7F2BA7F0();
         DestroyTGUIManager();
-        if (m_pUnk24) {
-            m_pUnk24->Shutdown();
-            delete m_pUnk24;
-            m_pUnk24 = TNULL;
+        if (m_pRenderer) {
+            m_pRenderer->Shutdown();
+            delete m_pRenderer;
+            m_pRenderer = TNULL;
         }
         delete AAssetStreaming::ms_pSingleton;
         delete ATextureLibraryManager::ms_pSingleton;
         delete AWeaponManager::ms_pSingleton;
         delete ALivesManager::ms_pSingleton;
         delete ATokenManager::ms_pSingleton;
-        delete m_pUnk68;
-        m_pUnk68 = TNULL;
-        delete m_pUnk6C;
-        m_pUnk6C = TNULL;
+        delete m_pSaveFile;
+        m_pSaveFile = TNULL;
+        delete m_pProgress;
+        m_pProgress = TNULL;
         UnloadEntityData();
         UnloadTRB(&lbl_80195B18, &lbl_80195B1C);
         FreeHudData();
@@ -699,10 +699,10 @@ TBOOL AApplication::OnDestroy()
 // fn_7F0058C0
 TBOOL AApplication::IsUnkReady()
 {
-    m_pUnk58->Unk7F012120();
+    m_pGameStates->Unk7F012120();
     bool bResult = true;
-    bResult &= m_pUnk48->IsReady();
-    bResult &= m_pUnk54->IsReady();
+    bResult &= m_pSoundManager->IsReady();
+    bResult &= m_pHudElements->IsReady();
     return bResult;
 }
 
@@ -864,7 +864,7 @@ TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
 // fn_7F005FD8
 void AApplication::SetUnkD0Flag(TINT a_iEnable)
 {
-    ADebugDisplay *pUnk = m_pUnkD0;
+    ADebugDisplay *pUnk = m_pDebugDisplay;
     if (pUnk) {
         if (a_iEnable == 1)
             pUnk->m_uiFlags |= 1;
@@ -876,7 +876,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 // fn_7F00600C
 TBOOL AApplication::GetUnkD0Flag()
 {
-    ADebugDisplay *pUnk = m_pUnkD0;
+    ADebugDisplay *pUnk = m_pDebugDisplay;
     return (pUnk && (!g_pfnIsVisible || g_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 

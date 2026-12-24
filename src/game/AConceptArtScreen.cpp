@@ -39,14 +39,14 @@ AConceptArtScreen::~AConceptArtScreen()
 
 void AConceptArtScreen::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk08 == 0)
+    if (m_iStep == 0)
         SwitchTo(new AUnlocksScreen(m_pState));
 }
 
 void AConceptArtScreen::CreateCaption(AButtonHintTexts a_oText)
 {
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
-    AButtonHintRow *pCaption = new AButtonHintRow(a_oText, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk1C);
+    AButtonHintRow *pCaption = new AButtonHintRow(a_oText, AHudData::ms_pSingleton->m_pMenu->m_fUnk1C);
     m_pCaption = pCaption;
     pCaption->m_iUnk2C = 7;
     pCaption->m_iUnk30 = 7;

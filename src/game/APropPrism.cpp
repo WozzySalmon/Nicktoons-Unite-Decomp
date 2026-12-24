@@ -54,7 +54,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
     TVector4 oColour(0.1f, 0.1f, 0.1f, 1.0f);
     SetHalfSize(oColour);
     UpdateRadius();
-    m_pUnk20->m_vHalfSize = oColour;
+    m_pCollision->m_vHalfSize = oColour;
 
     TPString8 strType;
     a_pProperties->GetValue(strType, "PrismType");
@@ -72,7 +72,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
             m_arefUnk110[i]->SetBlendModeAlpha();
             m_arefUnk110[i]->SetMatrix(TMatrix44::IDENTITY);
             m_arefUnk110[i]->SetUVWrap(0, 0);
-            m_arefUnk110[i]->m_uiUnk14 |= 0x10;
+            m_arefUnk110[i]->m_iFlags |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
             m_arefUnk110[i]->SetUnk20(oGlow);
         }
@@ -198,7 +198,7 @@ void APropPrism::Activate()
     }
     if (m_refUnk13C)
         m_refUnk13C->SetVisible(1);
-    m_fUnk80 = 54.1061630f;
+    m_fEntityRadius = 54.1061630f;
     m_fUnk144 = 0.0f;
 }
 

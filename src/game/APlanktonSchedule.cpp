@@ -101,24 +101,24 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xBB:
         if (!IsTaskTimeUp())
             return;
-        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;
         OnTaskFinished(a_iUnk, 0);
         break;
     case 0x26: {
         TFLOAT fLimit = m_pManager->m_fUnkC;
-        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
+        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pOwner;
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
         if (fLimit <= rBoss.GetMinionTime())
             return;
-        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;
         OnTaskFinished(0x26, 0);
         break;
     }
     case 0xB8: {
         TFLOAT fLimit = m_pManager->m_fUnkC;
-        if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->GetChargeTime())
+        if (fLimit <= ((ANTCharEntity *)m_pOwner)->GetChargeTime())
             return;
         OnTaskFinished(0xB8, 0);
         break;
@@ -131,8 +131,8 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, 0);
         break;
     case 0xB5: {
-        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
-        if (static_cast<APlankton &>(rOwner).m_iUnk434 != 1)
+        ANTCharEntity &rOwner = *(ANTCharEntity *)m_pOwner;
+        if (static_cast<APlankton &>(rOwner).m_iNumMinions != 1)
             return;
         OnTaskFinished(0xB5, 0);
         break;
@@ -149,7 +149,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 TFLOAT APlanktonSchedule::GetAttackWaitTime()
 {
     // m_pUnk0C is the ANTCharEntity part, 0x10 into the boss.
-    switch (((APlankton *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk428) {
+    switch (((APlankton *)((TUINT8 *)m_pOwner - 0x10))->m_iMoveState) {
     case 1:
         return 1.0f;
     case 2:

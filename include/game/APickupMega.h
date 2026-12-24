@@ -42,8 +42,8 @@ public:
     // The constructor stores fn_7F02149C's result here (stw r3, 0x240), and
     // APickupUnlimitedPower reads the counted model through it (lwz 0x240,
     // then lwz 0x3C): a pointer, not an embedded object.
-    AAnimatableObject *m_pUnk240;    // 0x240
-    ANamedAnimation *m_pUnk244; // 0x244: its named animation
+    AAnimatableObject *m_pAnimatable;    // 0x240
+    ANamedAnimation *m_pAnimation; // 0x244: its named animation
     ABoneGlow m_aUnk248[7]; // 0x248..0x2D3
     TFLOAT m_fUnk2D4;          // 0x2D4
     TUINT8 m_aUnk2D8[8];       // 0x2D8..0x2DF

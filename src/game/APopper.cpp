@@ -85,14 +85,14 @@ static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TP
 static inline void SetMotorSpeeds(ANTCharEntity *a_pChar, TFLOAT a_fSpeed158, TFLOAT a_fSpeed15C)
 {
     a_pChar->m_fUnk158 = a_fSpeed158;
-    a_pChar->m_fUnk15C = a_fSpeed15C;
+    a_pChar->m_fMoveSpeed = a_fSpeed15C;
 }
 
 APopper::APopper()
     : AEnemy(lbl_801971B8)
 {
     m_pUnk41C = TNULL;
-    m_fUnk404 = -1.0f;
+    m_fShotTime = -1.0f;
     SetVisible(1);
     CreateBaseComponents();
     CreateAIComponents();
@@ -102,10 +102,10 @@ APopper::APopper()
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
-    pChar->m_iUnk17C = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
-    m_iUnk180 = pChar->m_iUnk17C;
+    pChar->m_iMaxHealth = TUnk80195B70::ms_pSingleton->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
     m_pDizzyStars = new ADizzyStars(pSelf, -0.5f);
     AShadowManagerView::ms_pSingleton->AddShadow(pSelf, 2.5f);
@@ -130,11 +130,11 @@ void APopper::FindGunBones()
     for (TINT i = 0; i < 4; i++) {
         str.Format("ch_gun%d", i + 1);
         TRef<AModelInstance> oModel(GetModelRef(this));
-        m_aUnk408[i] = oModel->GetBone(str);
+        m_aiGunBones[i] = oModel->GetBone(str);
     }
     {
         TRef<AModelInstance> oModel(GetModelRef(this));
-        m_iUnk418 = oModel->GetBone(TString8("ch_guncentre"));
+        m_iCentreGunBone = oModel->GetBone(TString8("ch_guncentre"));
     }
 }
 
@@ -146,7 +146,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     // Turning on the spot towards the motor's goal: turn left or right
     // (states 0x6B / 0x6A) beyond half a radian, else walk (state 1) or
     // stand (state 2 from state 1).
-    if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->IsSteeringEnabled() != 0) {
+    if (pChar->m_iPossessed == 1 && m_oComponents.m_pMotor->IsSteeringEnabled() != 0) {
         TVector4 vGoal = m_oComponents.m_pMotor->GetFacing();
         TVector4 vFacing = pChar->GetFacing();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
@@ -173,7 +173,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
             {
                 ANTWorldEntityAnimated *pAnimated = this;
                 TRef<AModelInstance> oModel(pAnimated->m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk418, mGun);
+                oModel->GetBoneMatrix(m_iCentreGunBone, mGun);
             }
             TVector4 vPos = mGun.GetTranslation();
             vPos.y += GetHalfSize()->y * 0.85f;
@@ -186,8 +186,8 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     }
     if (m_pToy != TNULL)
         SetStunEffect(0);
-    if (m_fUnk404 > 0.0f)
-        m_fUnk404 -= a_fDeltaTime;
+    if (m_fShotTime > 0.0f)
+        m_fShotTime -= a_fDeltaTime;
 }
 
 void APopper::UpdateTurnAnimation()
@@ -208,7 +208,7 @@ void APopper::UpdateTurnAnimation()
     vDelta.NormaliseXZ();
     vFacing = pChar->GetFacing();
     vFacing.NormaliseXZ();
-    m_fUnk400 = vFacing.GetAngleBetweenVector(vDelta);
+    m_fFacingAngle = vFacing.GetAngleBetweenVector(vDelta);
     vCross.CrossProduct(vDelta, vFacing);
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
@@ -217,17 +217,17 @@ void APopper::UpdateTurnAnimation()
     if (pNode == TNULL)
         pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
     if (vCross.y <= 0.0f) {
-        if (m_fUnk400 < lbl_801984CC * 0.5f) {
+        if (m_fFacingAngle < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
-                pNode->SetTime(m_fUnk400 / lbl_801984CC + 0.5f);
+                pNode->SetTime(m_fFacingAngle / lbl_801984CC + 0.5f);
         } else {
             if (pNode != TNULL)
                 pNode->SetTime(1.0f);
         }
     } else {
-        if (m_fUnk400 < lbl_801984CC * 0.5f) {
+        if (m_fFacingAngle < lbl_801984CC * 0.5f) {
             if (pNode != TNULL)
-                pNode->SetTime(0.5f - m_fUnk400 / lbl_801984CC);
+                pNode->SetTime(0.5f - m_fFacingAngle / lbl_801984CC);
         } else {
             if (pNode != TNULL)
                 pNode->SetTime(0.0f);
@@ -240,7 +240,7 @@ void *APopper::CreateBehaviour()
     ANTWorldEntity *pOwner = this;
     APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pOwner);
-    pBehaviour->m_pUnk0C = pOwner;
+    pBehaviour->m_pOwner = pOwner;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -251,7 +251,7 @@ void APopper::CreateSchedule()
     ANTWorldEntity *pOwner = this;
     APopperSchedule *pSchedule = (APopperSchedule *)APopperSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pOwner);
-    pSchedule->m_pUnk0C = pOwner;
+    pSchedule->m_pOwner = pOwner;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -259,9 +259,9 @@ void APopper::CreateSchedule()
 void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 3) {
-        if (m_fUnk404 >= 0.0f)
+        if (m_fShotTime >= 0.0f)
             return;
-        m_fUnk404 = 3.0f;
+        m_fShotTime = 3.0f;
     }
     if (m_pUnk41C != TNULL && m_pUnk41C->IsUp() != 0) {
         m_pUnk41C->HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -282,7 +282,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
 
     if (GetState() == 0x67) {
         TMatrix44 mGun;
-        GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aUnk408[0], mGun);
+        GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aiGunBones[0], mGun);
         TVector4 vStart = mGun.GetTranslation();
         TVector4 vVelocity;
         TFLOAT fDistance;
@@ -321,7 +321,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             TVector4 vVelocity;
             TVector4 vTarget;
             TVector4 vStart;
-            GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aUnk408[i], mGun);
+            GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aiGunBones[i], mGun);
             mGun.GetTranslation(vStart);
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
@@ -467,8 +467,8 @@ void APopper::OnDeath()
         GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
-    m_pUnk20->m_iFlags = 0;
-    pChar->m_iUnk24 = 0;
+    m_pCollision->m_iFlags = 0;
+    pChar->m_iCollisionFlags = 0;
     SetStunEffect(0);
     AEnemy::OnDeath();
 }

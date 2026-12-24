@@ -23,8 +23,8 @@ TSTRIPPED TFLOAT APopperVacuum_UnkStripped()
 }
 
 APopperVacuum::APopperVacuum()
-    : m_iUnk00(0)
-    , m_iUnk04(1)
+    : m_iRunning(0)
+    , m_iGrowing(1)
     , m_fUnk08(0.0f)
     , m_oBurst(AShockwave::ms_strDustRing, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
                AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
@@ -74,10 +74,10 @@ APopperVacuum::~APopperVacuum()
 
 void APopperVacuum::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget)
 {
-    if (m_iUnk00 == 1)
+    if (m_iRunning == 1)
         return;
 
-    m_iUnk00 = 1;
+    m_iRunning = 1;
     Grow();
     m_pModel1->SetVisible(1);
     m_pModel1->SetPosition(*a_pPosition);
@@ -96,21 +96,21 @@ void APopperVacuum::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const T
 
 void APopperVacuum::Hide()
 {
-    m_iUnk00 = 0;
+    m_iRunning = 0;
     m_pModel1->SetVisible(0);
     m_pModel2->SetVisible(0);
 }
 
 void APopperVacuum::Grow()
 {
-    m_iUnk04 = 1;
+    m_iGrowing = 1;
     m_aScales[0].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fVacuumScaleSpeeds * 3.0f);
     m_aScales[1].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
 void APopperVacuum::Shrink()
 {
-    m_iUnk04 = 0;
+    m_iGrowing = 0;
     m_aScales[0].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fVacuumScaleSpeeds * 3.0f);
     m_aScales[1].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
@@ -118,7 +118,7 @@ void APopperVacuum::Shrink()
 void APopperVacuum::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
                                const TVector4 &a_rTarget)
 {
-    if (m_iUnk00 == 1) {
+    if (m_iRunning == 1) {
         ALinearPair *pScale1 = &m_aScales[0];
         ALinearPair *pScale2 = &m_aScales[1];
         m_aScales[0].Update(a_fDeltaTime);

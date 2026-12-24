@@ -79,7 +79,7 @@ AModelInstance *AModelManager::CreateInstanceOf(AModel *a_pEntry)
 
 void AModelManager::DestroyInstance(AModelInstance *a_pModel)
 {
-    ModelMap::Iterator it = FindByModel(&m_oModels, a_pModel->m_pUnk18);
+    ModelMap::Iterator it = FindByModel(&m_oModels, a_pModel->m_pModel);
     it->m_Second->RemoveInstance(a_pModel);
 }
 

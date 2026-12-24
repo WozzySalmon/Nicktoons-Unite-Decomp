@@ -114,7 +114,7 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
     if (m_pUnk40 == TNULL)
         pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else
-        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pCollision, TNULL, 1, -0xB1, 0x27);
 
     if (pHit != TNULL) {
         if (m_iUnk4C <= 1) {

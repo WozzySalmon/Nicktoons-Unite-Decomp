@@ -38,10 +38,10 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
 
-    TFLOAT m_fUnk400;         // 0x400: facing angle
-    TFLOAT m_fUnk404;         // 0x404: time until the next shot
-    TINT m_aUnk408[4];        // 0x408: the four gun bones
-    TINT m_iUnk418;           // 0x418: the centre gun bone
+    TFLOAT m_fFacingAngle;         // 0x400: facing angle
+    TFLOAT m_fShotTime;         // 0x404: time until the next shot
+    TINT m_aiGunBones[4];        // 0x408: the four gun bones
+    TINT m_iCentreGunBone;           // 0x418: the centre gun bone
     AShieldPopper *m_pUnk41C; // 0x41C
 
 private:

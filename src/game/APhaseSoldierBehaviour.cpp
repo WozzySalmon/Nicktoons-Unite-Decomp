@@ -37,7 +37,7 @@ APhaseSoldierBehaviour::~APhaseSoldierBehaviour() {}
 APhaseSoldier *APhaseSoldierBehaviour::GetSoldier()
 {
     // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
-    AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+    AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
     return static_cast<APhaseSoldier *>(pOwner);
 }
 
@@ -78,7 +78,7 @@ void APhaseSoldierBehaviour::SelectSchedule()
         if (m_pUnkC4)
             bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bC4) {
-            TBOOL bBusy = GetSoldier()->m_oSummon.m_iUnk150 != 0;
+            TBOOL bBusy = GetSoldier()->m_oSummon.m_iPhase != 0;
             if (bBusy == 0) {
                 if (m_iUnk120 <= 2) {
                     iMode = 0x45;
@@ -103,7 +103,7 @@ void APhaseSoldierBehaviour::SelectSchedule()
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
             iMode = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
 }
 
 void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
@@ -152,31 +152,31 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     case 0x1B:
     case 0x1D: {
         // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
-        AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (static_cast<APhaseSoldier *>(pOwner)->m_iUnk408 == 3) {
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
             break;
         }
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0, -1.0f);
         break;
     }
     case 0x66:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x41, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x41, -1.0f);
         break;
     case 0x67:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x42, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x42, -1.0f);
         break;
     case 0x69:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x43, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x43, -1.0f);
         break;
     case 0x6A:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x44, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x44, -1.0f);
         break;
     case 0x6B:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x45, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x45, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         break;
     default:
         return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -187,7 +187,7 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     TUnk80195B64B *pData = g_pUnk80195B64->m_pUnk8;
     switch (a_iUnk) {
     case 0x13:
@@ -207,7 +207,7 @@ TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TF
 
 TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 {
-    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0x13:
         return g_pUnk80195B64->m_pUnk8->m_iUnk8;
     case 0x11:
@@ -254,7 +254,7 @@ TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity 
 {
     TFLOAT fUnk = a_fUnk;
     APhaseSoldier *pOwner = GetSoldier();
-    if (pOwner->m_iUnk174 == 0x13)
+    if (pOwner->m_iWeapon == 0x13)
         return 0;
     return AEnemyBehaviour::IsWithinAttackRange(fUnk, a_pEntity);
 }

@@ -38,9 +38,9 @@ TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
 AIceCube::AIceCube()
     : ANTWorldEntityStaticMesh(lbl_8019700C), m_oUnk100(0.0f), m_oUnk144(1.0f), m_oUnk188(0.0f), m_oUnk1CC(1.0f),
-      m_pUnk210(TNULL), m_vUnk220(1.0f, 1.0f, 1.0f, 1.0f), m_iUnk230(-1), m_fUnk234(0.0f)
+      m_pUnk210(TNULL), m_vUnk220(1.0f, 1.0f, 1.0f, 1.0f), m_iPhase(-1), m_fUnk234(0.0f)
 {
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     m_oUnk100.AddKey(4.0f, 1.0f);
     m_oUnk100.AddKey(-2.5f, 0.8f);
@@ -72,7 +72,7 @@ AIceCube::AIceCube()
 
 AIceCube::~AIceCube()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
     if (m_pUnk238) {
         AModelInstance *pModel = m_pUnk238;
         m_pUnk238 = TNULL;
@@ -83,25 +83,25 @@ AIceCube::~AIceCube()
 void AIceCube::SetHalfSize(const TVector4 &a_rcColour)
 {
     ANTWorldEntityStaticMesh::SetHalfSize(a_rcColour);
-    m_pUnk20->m_vHalfSize = a_rcColour;
+    m_pCollision->m_vHalfSize = a_rcColour;
     TVector4 oVec = GetCentre();
-    m_pUnk20->m_vCentre = oVec;
+    m_pCollision->m_vCentre = oVec;
     UpdateRadius();
 }
 
 void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
 {
     m_pUnk210 = a_pEntity;
-    m_iUnk230 = 0;
+    m_iPhase = 0;
 
     TVector4 oPosition(a_pEntity->m_vTranslation);
     a_pEntity->HandleMessage(static_cast<TObject *>(this), 0x11, &oPosition);
     SetMatrix(a_pEntity->GetTransform());
 
     if (a_pEntity->IsHostile())
-        m_pUnk20->m_iFlags = 0x80;
+        m_pCollision->m_iFlags = 0x80;
     else
-        m_pUnk20->m_iFlags = -1;
+        m_pCollision->m_iFlags = -1;
 
     a_pEntity->GetIceCubeSize(m_vUnk220);
     TVector4 oColour = m_vUnk220 * 0.001f;
@@ -172,18 +172,18 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     if (!IsInUse())
         return;
 
-    switch (m_iUnk230) {
+    switch (m_iPhase) {
     case -1:
         break;
     case 0: {
         AKeyframedValue *pUnk = &m_oUnk100;
         pUnk->Update(a_fDeltaTime);
-        TFLOAT fGrow = pUnk->m_fUnk38;
+        TFLOAT fGrow = pUnk->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
         m_oUnkD0.m_fUnk28 = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
-            m_iUnk230 = 1;
+            m_iPhase = 1;
             m_fUnk234 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk14;
         }
         break;
@@ -198,7 +198,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
             pUnk->AddKey(-0.05f, 0.7f);
             pUnk->AddKey(-0.07f, 0.5f);
             pUnk->AddKey(-0.11f, 0.1f);
-            m_iUnk230 = 2;
+            m_iPhase = 2;
         }
         break;
     }
@@ -206,7 +206,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         AKeyframedValue *pUnk100 = &m_oUnk100;
         AKeyframedValue *pUnk188 = &m_oUnk188;
         pUnk100->Update(a_fDeltaTime);
-        TFLOAT fGrow = pUnk100->m_fUnk38;
+        TFLOAT fGrow = pUnk100->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         // The original computes this scaled colour and never reads it.
         TVector4 oScaled = m_vUnk220 * fGrow;
@@ -216,18 +216,18 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         SetHalfSize(oColour);
 
         pUnk188->Update(a_fDeltaTime);
-        TFLOAT fFade = pUnk188->m_fUnk38;
+        TFLOAT fFade = pUnk188->m_fValue;
         TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->SetUnk20(m_vUnk220 * fFade);
         if (fGrow < 0.7f) {
             AKeyframedValue *pUnk144 = &m_oUnk144;
             pUnk144->Update(a_fDeltaTime);
-            m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
+            m_oUnkD0.m_fUnk28 = pUnk144->m_fValue;
         }
         if (fGrow < 0.3f) {
             AKeyframedValue *pUnk1CC = &m_oUnk1CC;
             pUnk1CC->Update(a_fDeltaTime);
-            TFLOAT fAlpha = pUnk1CC->m_fUnk38;
+            TFLOAT fAlpha = pUnk1CC->m_fValue;
             m_pUnk238->SetOpacity(fAlpha);
             if (m_pUnk210)
                 ReleaseEntity();
@@ -249,7 +249,7 @@ void AIceCube::ReleaseEntity()
         m_pUnk210->OnFrozen(0);
         SetInHash(TFALSE);
         m_pUnk210 = TNULL;
-        m_pUnk20->m_iFlags = 0;
+        m_pCollision->m_iFlags = 0;
     }
 }
 
@@ -258,7 +258,7 @@ void AIceCube::Reset()
     AKeyframedValue *pUnk = &m_oUnk100;
     ReleaseEntity();
     SetVisible(0);
-    m_iUnk230 = -1;
+    m_iPhase = -1;
     pUnk->m_fStart = 0.0f;
     pUnk->ClearKeys();
     pUnk->AddKey(4.0f, 1.0f);
@@ -282,7 +282,7 @@ void AIceCube::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, vo
 
 void AIceCube::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    TBOOL bActive = m_iUnk230 != -1;
+    TBOOL bActive = m_iPhase != -1;
     if (bActive) {
         if (a_iUnk == 0x11) {
             Shatter();

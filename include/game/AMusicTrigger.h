@@ -16,8 +16,8 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3);                                  // slot 32
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    TINT m_iUnk100;        // 0x100: id from "Music", -1 until set
-    TINT m_iUnk104;        // 0x104: set to 1 when the music is first used
+    TINT m_iMusic;        // 0x100: id from "Music", -1 until set
+    TINT m_iUsed;        // 0x104: set to 1 when the music is first used
     TUINT8 m_aUnk108[0x8]; // 0x108
 };
 

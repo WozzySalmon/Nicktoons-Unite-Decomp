@@ -38,9 +38,9 @@ void APropDoorElectric::SwitchOff()
 {
     m_iUnk1AC = 1;
 
-    if (m_pUnk20)
-        delete m_pUnk20;
-    m_pUnk20 = TNULL;
+    if (m_pCollision)
+        delete m_pCollision;
+    m_pCollision = TNULL;
 
     for (TINT i = 0; i < 3; i++) {
         m_aUnk110[i].HideBeam();
@@ -77,7 +77,7 @@ void APropDoorElectric::SetMatrix(const TMatrix44 &a_rcTransform)
 
     SetHalfSize(v);
     UpdateRadius();
-    m_pUnk20->m_vHalfSize = v;
+    m_pCollision->m_vHalfSize = v;
 }
 
 void APropDoorElectric::SetPosition(const TVector4 &a_rcPosition)
@@ -95,7 +95,7 @@ void APropDoorElectric::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropStatic::Tick(a_fDeltaTime);
 
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         for (TINT i = 0; i < 3; i++)
             m_aUnk110[i].UpdateBeam(a_fDeltaTime);
     }
@@ -105,7 +105,7 @@ void APropDoorElectric::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     ANTWorldEntityStaticMesh::UpdateVisibility(a_pUnk, a_iCount);
 
-    if (m_iUnk1AC == 0 && (m_ucUnkB8 & 0x10)) {
+    if (m_iUnk1AC == 0 && (m_ucEntityBits & 0x10)) {
         for (TINT i = 0; i < 3; i++)
             m_aUnk110[i].UpdateBeamBillboard();
     }

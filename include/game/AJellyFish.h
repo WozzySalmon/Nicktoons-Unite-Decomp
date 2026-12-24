@@ -45,9 +45,9 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 98
     virtual void UpdateIdleAnimation(TFLOAT a_fDeltaTime); // slot 99
 
-    ADoodleLure *m_pUnk260;   // 0x260: the DoodleBob state being used, TNULL when none
-    TINT m_iUnk264;            // 0x264: the jellyfish's state (0..5)
-    TINT m_iUnk268;            // 0x268: the current waypoint, -1 when none
+    ADoodleLure *m_pDoodleLure;   // 0x260: the DoodleBob state being used, TNULL when none
+    TINT m_iFishState;            // 0x264: the jellyfish's state (0..5)
+    TINT m_iWaypoint;            // 0x268: the current waypoint, -1 when none
     class APropTramp *m_pTramp; // 0x26C
     TUINT8 m_aUnk270[0x10];     // 0x270..0x27F: alignment padding
 };

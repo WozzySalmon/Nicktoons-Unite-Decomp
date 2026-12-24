@@ -229,9 +229,9 @@ void AWeaponStarFlinger::SetVisible(TBOOL a_bUnk)
         return;
     }
     m_pUnk1C->SetVisible(
-        m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
+        m_pUnk14->GetModelInstance()->m_iFlags & 1);
     m_pUnk18->SetVisible(
-        m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
+        m_pUnk14->GetModelInstance()->m_iFlags & 1);
     SetFlingerState(1);
 }
 

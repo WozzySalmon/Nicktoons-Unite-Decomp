@@ -15,7 +15,7 @@ public:
 
     TFLOAT m_fUnk0;  // 0x0
     TFLOAT m_fUnk4;  // 0x4
-    TFLOAT m_fUnk8;  // 0x8: current glow, read by the owner at 0x128
+    TFLOAT m_fGlow;  // 0x8: current glow, read by the owner at 0x128
     TFLOAT m_fUnkC;  // 0xC
     TFLOAT m_fUnk10; // 0x10
     TFLOAT m_fUnk14; // 0x14

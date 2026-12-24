@@ -12,7 +12,7 @@ APickupHealth::APickupHealth()
                    TString8("healthsmallrays"), TVector4(0.84f, 1.0f, 0.0f, 0.0f),
                    1.0f, 0.1f, 0.02f)
 {
-    m_uiUnk15C = 4;
+    m_uiCue = 4;
 }
 
 // Inline: the original emits it after the static initialiser and the inline

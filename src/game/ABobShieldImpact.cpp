@@ -63,7 +63,7 @@ void ABobShieldImpact::Update(TFLOAT a_fDeltaTime)
 {
     AShieldEffect::Update(a_fDeltaTime);
     if (m_pEmitter != TNULL) {
-        AParticleSystemGeneric *pEffect = m_pEmitter->m_pUnkC->m_pUnk0;
+        AParticleSystemGeneric *pEffect = m_pEmitter->m_pUnkC->m_pSystem;
         if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {
             TNodeList<AParticle> *pList = &m_pEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;

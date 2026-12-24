@@ -29,12 +29,12 @@
 static const TFLOAT s_f_800466DC = 1.0f;
 
 APictureHudElement::APictureHudElement(TUINT32 a_uiUnk)
-    : AHudElement(2), m_iUnk18(0), m_pUnk1C((ANTCharEntity *)a_uiUnk), m_pUnk20(TNULL),
+    : AHudElement(2), m_iUnk18(0), m_pUnk1C((ANTCharEntity *)a_uiUnk), m_pShown(TNULL),
       m_oVector24(10, 0), m_pPair34(TNULL), m_oVector38(10, 0), m_iUnk48(0)
 {
     m_iUnk70 = 0xFF;
-    m_iUnk74 = -1;
-    m_iUnk78 = -1;
+    m_iPicture = -1;
+    m_iText = -1;
 }
 
 APictureHudElement::~APictureHudElement()
@@ -52,16 +52,16 @@ TBOOL APictureHudElement::OnAttach()
         TINT iWidth = (TINT)m_oRecord.m_pFont->GetTextWidth(m_oRecord.m_wszText, s_f_800466DC);
         AddText(m_oRecord.m_wszText, m_oRecord.m_pFont, m_oRecord.m_iTextX - iWidth,
                     m_oRecord.m_iTextY, m_oRecord.m_iShadowX, m_oRecord.m_iShadowY);
-        m_iUnk78 = 0;
+        m_iText = 0;
         m_pPair34 = &m_oVector38[0];
     }
     if (m_oRecord.m_szPicture) {
         AddPicture(m_oRecord.m_szPicture, m_oRecord.m_iPictureX, m_oRecord.m_iPictureY);
-        m_pUnk20 = m_oVector24[0];
-        m_iUnk74 = 0;
+        m_pShown = m_oVector24[0];
+        m_iPicture = 0;
     }
-    if (m_pUnk20)
-        m_iUnk70 = m_pUnk20->m_oPicture.m_iUnk3C;
+    if (m_pShown)
+        m_iUnk70 = m_pShown->m_oPicture.m_iUnk3C;
     return TTRUE;
 }
 
@@ -72,7 +72,7 @@ void APictureHudElement::OnDetach()
         delete *it;
     }
     m_oVector24.FreeData();
-    m_pUnk20 = TNULL;
+    m_pShown = TNULL;
 
     for (TArray<TextPair>::Iterator it = m_oVector38.Begin(); it != m_oVector38.End(); ++it) {
         if (it->m_pText) {
@@ -117,8 +117,8 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
 {
     m_iUnk18 = a_iUnk;
     if (a_iUnk == 1) {
-        if (m_pUnk20 && m_pUnk20->IsVisible() == TFALSE)
-            m_pUnk20->Show();
+        if (m_pShown && m_pShown->IsVisible() == TFALSE)
+            m_pShown->Show();
         if (m_pPair34) {
             if (m_pPair34->m_pText->IsVisible() == TFALSE)
                 m_pPair34->m_pText->Show();
@@ -128,8 +128,8 @@ void APictureHudElement::ShowElement(TINT a_iUnk)
         if (TUnk7F015928::IsSingletonCreated() == TTRUE)
             TUnk7F015928::ms_pSingleton->m_iUnk4 = TTRUE;
     } else {
-        if (m_pUnk20 && m_pUnk20->IsVisible() == TTRUE)
-            m_pUnk20->SetFlag(1, TFALSE);
+        if (m_pShown && m_pShown->IsVisible() == TTRUE)
+            m_pShown->SetFlag(1, TFALSE);
         if (m_pPair34) {
             if (m_pPair34->m_pText->IsVisible() == TTRUE)
                 m_pPair34->m_pText->SetFlag(1, TFALSE);
@@ -166,17 +166,17 @@ void APictureHudElement::AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
 
 void APictureHudElement::SetPicture(TINT a_iIndex)
 {
-    if (a_iIndex == m_iUnk74)
+    if (a_iIndex == m_iPicture)
         return;
-    if (m_pUnk20 && m_pUnk20->IsVisible() == TTRUE)
-        m_pUnk20->SetFlag(1, TFALSE);
-    m_iUnk74 = a_iIndex;
+    if (m_pShown && m_pShown->IsVisible() == TTRUE)
+        m_pShown->SetFlag(1, TFALSE);
+    m_iPicture = a_iIndex;
     if (a_iIndex == -1)
-        m_pUnk20 = TNULL;
+        m_pShown = TNULL;
     else
-        m_pUnk20 = m_oVector24[a_iIndex];
-    if (m_iUnk18 && m_pUnk20)
-        m_pUnk20->Show();
+        m_pShown = m_oVector24[a_iIndex];
+    if (m_iUnk18 && m_pShown)
+        m_pShown->Show();
 }
 
 void APictureHudElement::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT a_iX, TINT a_iY,
@@ -217,7 +217,7 @@ void APictureHudElement::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TI
 
 void APictureHudElement::SetText(TINT a_iIndex)
 {
-    if (a_iIndex == m_iUnk78)
+    if (a_iIndex == m_iText)
         return;
     if (m_pPair34) {
         if (m_pPair34->m_pShadow->IsVisible() == TTRUE)
@@ -225,7 +225,7 @@ void APictureHudElement::SetText(TINT a_iIndex)
         if (m_pPair34->m_pText->IsVisible() == TTRUE)
             m_pPair34->m_pText->SetFlag(1, TFALSE);
     }
-    m_iUnk78 = a_iIndex;
+    m_iText = a_iIndex;
     if (a_iIndex == -1)
         m_pPair34 = TNULL;
     else

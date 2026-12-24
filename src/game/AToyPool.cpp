@@ -128,8 +128,8 @@ AToyPool::AToyPool()
         m_apProps[i]->CreateWithHealth(oMatrix, vColour, szModel, 1);
         m_apProps[i]->SetVisible(0);
         m_apProps[i]->SetInHash(TFALSE);
-        m_apProps[i]->m_pUnk20->m_iFlags = 0;
-        m_apProps[i]->m_iUnk24 = 0;
+        m_apProps[i]->m_pCollision->m_iFlags = 0;
+        m_apProps[i]->m_iCollisionFlags = 0;
         m_aiFlags[i] = 1;
     }
     m_iUnk58 = ARandom::ms_pSingleton->m_oRandom.GetInt(9);

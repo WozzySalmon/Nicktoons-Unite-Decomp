@@ -38,8 +38,8 @@ void APropSmallBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, v
 
 void APropSmallBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
-    if (m_pUnk20 == 0) {
-        m_pUnk20 = new ACollisionObject((TObject *)this, -1);
+    if (m_pCollision == 0) {
+        m_pCollision = new ACollisionObject((TObject *)this, -1);
     }
     APropPlatform::ProcessParams(a_pProperties);
     SetHalfSize(*GetHalfSize() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));

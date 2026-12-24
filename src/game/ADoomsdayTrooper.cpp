@@ -175,9 +175,9 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     pChar->SetPlayerControlled(0);
     pChar->ANTCharEntity::SetHalfSize(TVector4(0.4f, 0.7f, 0.4f, 1.0f));
     pChar->m_fUnk158 = 2.0f;
-    pChar->m_fUnk15C = 2.0f;
-    pChar->m_iUnk17C = GetStartHealth();
-    m_iUnk180 = pChar->m_iUnk17C;
+    pChar->m_fMoveSpeed = 2.0f;
+    pChar->m_iMaxHealth = GetStartHealth();
+    m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -191,7 +191,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iForearmBone = oModel->GetBone(TString8("c_r_forearm"));
     }
-    m_oUnk84.Set(2, TFALSE);
+    m_oEntityFlags.Set(2, TFALSE);
     AShadowManagerView::ms_pSingleton->AddShadow(pChar, 1.0f);
     m_pDizzyStars = new ADizzyStars(pChar, -0.4f);
 }
@@ -213,7 +213,7 @@ void *ADoomsdayTrooper::CreateBehaviour()
     ADoomsdayTrooperBehaviour *pBehaviour =
         (ADoomsdayTrooperBehaviour *)ADoomsdayTrooperBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(pChar);
-    pBehaviour->m_pUnk0C = pChar;
+    pBehaviour->m_pOwner = pChar;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -225,7 +225,7 @@ void ADoomsdayTrooper::CreateSchedule()
     ADoomsdayTrooperSchedule *pSchedule =
         (ADoomsdayTrooperSchedule *)ADoomsdayTrooperSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(pChar);
-    pSchedule->m_pUnk0C = pChar;
+    pSchedule->m_pOwner = pChar;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     pChar->m_oComponents.AddComponent(pSchedule);
 }
@@ -251,7 +251,7 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
     if (m_oUnk43C.Tick(a_fDeltaTime)) {
         ANTCharEntity *pChar = this;
         m_iLastAttack = -1;
-        pChar->m_iUnk280 = 0;
+        pChar->m_iKnockbackKind = 0;
         m_oUnk43C.Reset();
     }
     ANTCharEntity *pChar = this;
@@ -398,7 +398,7 @@ void ADoomsdayTrooper::StartKnockback1()
     // schedule goes to 0x17 (slot 158 returns 1) or 0x1E.
     m_iUnk5F4 = 1;
     ANTCharEntity *pChar = this;
-    if (pChar->m_iUnk2B4 == 1)
+    if (pChar->m_iPossessed == 1)
         SetState(3, -1.0f);
     else if (IsKnockedDown() == 1)
         FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(0x17);
@@ -409,7 +409,7 @@ void ADoomsdayTrooper::StartKnockback1()
 void ADoomsdayTrooper::AttackFrontOrBack(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TINT iBone = pChar->m_iUnk2B4 != 0 ? 0x2F : 0x3E;
+    TINT iBone = pChar->m_iPossessed != 0 ? 0x2F : 0x3E;
     if (lbl_801973B8 == 0) {
         lbl_801973B4 = Unk7F312390(DegreesToRadians(90.0f));
         lbl_801973B8 = 1;
@@ -436,10 +436,10 @@ void ADoomsdayTrooper::FireMissile()
         return;
     ANTCharEntity *pChar = this;
     ANTWorldEntity *pTarget;
-    if (pChar->m_iUnk2B4 == 0)
+    if (pChar->m_iPossessed == 0)
         pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
     else
-        pTarget = reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->FindTarget(5, 0);
+        pTarget = reinterpret_cast<APlayerEntity *>(pChar->m_pPossessor)->FindTarget(5, 0);
     if (pTarget == TNULL)
         return;
     const TVector4 &rcPos = m_vTranslation;
@@ -463,7 +463,7 @@ void ADoomsdayTrooper::OnDeath()
     // centre, drops the shield and runs AEnemy's death handling.
     ANTCharEntity *pChar = this;
     pChar->m_iUnk294 = 0;
-    m_iUnk180 = 0;
+    m_iHealth = 0;
     SetStunEffect(0);
     AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
                                              TString8("fx_ddaytrooperexplosion"),
@@ -477,7 +477,7 @@ void ADoomsdayTrooper::OnDeath()
 void ADoomsdayTrooper::Die()
 {
     m_iUnk294 = 0;
-    m_iUnk180 = 0;
+    m_iHealth = 0;
     FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(0x10);
 }
 
@@ -506,7 +506,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
         break;
     case 0x23:
         if (PlayLoopingAnimation(s_strSpin.m_oString) == TFALSE) {
-            if (m_iUnk2B4 == 1) {
+            if (m_iPossessed == 1) {
                 m_oComponents.m_pMotor->StopImmediate();
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
@@ -514,7 +514,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
         }
         break;
     case 0x27:
-        if (PlayLoopingAnimation(s_strMissileAim.m_oString) == TFALSE && m_iUnk2B4 == 1) {
+        if (PlayLoopingAnimation(s_strMissileAim.m_oString) == TFALSE && m_iPossessed == 1) {
             m_oComponents.m_pMotor->StopImmediate();
             m_oComponents.m_pMotor->SetMovementLocked(1);
         }
@@ -542,7 +542,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             m_oComponents.m_pBehaviour->GetEnemyPosition(&vTarget);
             vVelocity = pChar->GetFacing();
             vVelocity.Multiply(10.0f);
-            if (pChar->m_iUnk2B4 == 0)
+            if (pChar->m_iPossessed == 0)
                 vVelocity.y = vTarget.y - m_vTranslation.y;
             AProjectileDoomsdayLaser *pShot =
                 (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, vStart, vVelocity);
@@ -609,7 +609,7 @@ void ADoomsdayTrooper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint
     } else if (pFrame->m_strName == s_strDashCharge.m_oString) {
         m_iUnk450 = 1;
         AGndMotorComponent *pMotor = (AGndMotorComponent *)m_oComponents.m_pMotor;
-        pMotor->m_fUnk64 = pMotor->m_vVelocity.MagnitudeXZ();
+        pMotor->m_fSpeed = pMotor->m_vVelocity.MagnitudeXZ();
         ((AGndMotorComponent *)m_oComponents.m_pMotor)->m_iUnk180 = 1;
         m_fRecoil = 13.0f;
         SetShieldUp(0);
@@ -669,18 +669,18 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iUnk164 = 0xF;
-        pChar->m_oUnk84.Set(0, TFALSE);
-        pChar->m_pUnk20->m_iFlags = 2;
-        pChar->m_iUnk24 = 0x240;
+        pChar->m_oEntityFlags.Set(0, TFALSE);
+        pChar->m_pCollision->m_iFlags = 2;
+        pChar->m_iCollisionFlags = 0x240;
         m_oComponents.m_pMotor->StopImmediate();
         m_iUnk450 = 0;
     } else {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         pChar->m_iUnk164 = 1;
-        pChar->m_oUnk84.Set(0, TTRUE);
-        pChar->m_pUnk20->m_iFlags = lbl_80197CF8;
-        pChar->m_iUnk24 = lbl_80197CFC | 8;
-        m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fUnk15C + pChar->m_fUnk15C * pChar->m_fUnk160);
+        pChar->m_oEntityFlags.Set(0, TTRUE);
+        pChar->m_pCollision->m_iFlags = lbl_80197CF8;
+        pChar->m_iCollisionFlags = lbl_80197CFC | 8;
+        m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed + pChar->m_fMoveSpeed * pChar->m_fSpeedBoost);
         m_fUnk44C = 0.0f;
         m_iUnk450 = -1;
     }
@@ -731,7 +731,7 @@ void ADoomsdayTrooper::StartMissileEffect()
         m_pModel428 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->SetVisible(1);
         m_pModel428->SetBlendModeAlpha();
-        m_pModel428->m_uiUnk14 |= 0x10;
+        m_pModel428->m_iFlags |= 0x10;
     }
     m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
 }
@@ -858,7 +858,7 @@ TBOOL ADoomsdayTrooper::TakesDamageFrom(TINT a_iKind)
 {
     TBOOL bResult = AEnemy::TakesDamageFrom(a_iKind);
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (pChar->m_iUnk2B4 == 0) {
+    if (pChar->m_iPossessed == 0) {
         switch (GetState()) {
         case 0x23:
         case 0x2C:
@@ -890,7 +890,7 @@ void ADoomsdayTrooper::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     // A player's kind-0x40 contact (when the player's 0x7F0A6F0C test or
     // slot 84 is set) sends the schedule to state 4.
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (pChar->m_iUnk2B4 == 0 && a_pEntity != TNULL) {
+    if (pChar->m_iPossessed == 0 && a_pEntity != TNULL) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_pEntity->GetClass()->IsA(pClass) && a_iUnk == 0x40) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
@@ -918,10 +918,10 @@ void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
     if (a_iUnk != 0) {
         if (!m_oShield.IsUp())
             m_oShield.Raise();
-        if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pUnk38 != TNULL) {
-            TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pUnk38->m_iUnk230 != -1;
+        if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pIceCube != TNULL) {
+            TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pIceCube->m_iPhase != -1;
             if (bValid)
-                static_cast<ANTCharEntity *>(this)->m_pUnk38->Explode();
+                static_cast<ANTCharEntity *>(this)->m_pIceCube->Explode();
         }
     } else if (m_oShield.IsUp()) {
         m_oShield.Lower();
@@ -931,7 +931,7 @@ void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
 void ADoomsdayTrooper::OnIceCubeBroken()
 {
     if (IsTrooperShieldUp() != 0) {
-        static_cast<ANTCharEntity *>(this)->m_pUnk38 = TNULL;
+        static_cast<ANTCharEntity *>(this)->m_pIceCube = TNULL;
         return;
     }
     AEnemy::OnIceCubeBroken();

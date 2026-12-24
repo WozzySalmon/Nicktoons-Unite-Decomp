@@ -14,18 +14,18 @@ public:
     void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__15AGlowControllerfff");
     void StartAtMaximum();
     void Update(TFLOAT a_fDelta) __asm__("Update__15AGlowControllerf");
-    // Sets a mode (0 or 1) and the current value read through m_fUnk8.
+    // Sets a mode (0 or 1) and the current value read through m_fValue.
     void StartAt(TINT a_iMode, TFLOAT a_fValue);
     // The current value (an inline read: the charged freeze ray keeps the
     // object's address from the Update call in a register).
-    TFLOAT GetValue() const { return m_fUnk8; }
+    TFLOAT GetValue() const { return m_fValue; }
 
-    TFLOAT m_fUnk0;        // 0x0: the limit
-    TFLOAT m_fUnk4;        // 0x4: the pull back
-    TFLOAT m_fUnk8;        // 0x8: current value
-    TFLOAT m_fUnkC;        // 0xC: its speed
-    TFLOAT m_fUnk10;       // 0x10: the step
-    TFLOAT m_fUnk14;       // 0x14: the time not used yet
+    TFLOAT m_fLimit;        // 0x0: the limit
+    TFLOAT m_fPull;        // 0x4: the pull back
+    TFLOAT m_fValue;        // 0x8: current value
+    TFLOAT m_fSpeed;        // 0xC: its speed
+    TFLOAT m_fStep;       // 0x10: the step
+    TFLOAT m_fTimeLeft;       // 0x14: the time not used yet
 };
 
 #endif

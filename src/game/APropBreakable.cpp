@@ -48,7 +48,7 @@ APropBreakable::APropBreakable()
       m_bUnk294(TTRUE)
 {
     m_iUnk298 = 0x11D;
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
     m_iUnk25C = 0xC;
     m_iUnk268 = m_iUnk264;
 }

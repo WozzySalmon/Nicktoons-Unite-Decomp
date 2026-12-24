@@ -135,7 +135,7 @@ void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
         break;
     }
 
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         m_fUnk17C += a_fDeltaTime;
         TFLOAT fAlpha = Unk7F312518(m_fUnk17C * lbl_801984D0 * m_fUnk178) + 1.0f;
         fAlpha *= 0.5f;

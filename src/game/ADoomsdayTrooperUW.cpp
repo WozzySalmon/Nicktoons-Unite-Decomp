@@ -12,7 +12,7 @@ TDEFINE_CLASS(ADoomsdayTrooperUW, ADoomsdayTrooper, 0x10000, 16);
 ADoomsdayTrooperUW::ADoomsdayTrooperUW()
     : ADoomsdayTrooper(1)
 {
-    m_iUnk180 = m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk10;
+    m_iHealth = m_iMaxHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk10;
 }
 
 inline ADoomsdayTrooperUW::~ADoomsdayTrooperUW() {}

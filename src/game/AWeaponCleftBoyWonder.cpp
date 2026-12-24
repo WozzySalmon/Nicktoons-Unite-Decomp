@@ -256,7 +256,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     oChin->GetBoneMatrix(m_iFingerBone, oBone);
     TVector4 vStart = oBone.GetTranslation();
     TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
-    ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pUnk16C;
+    ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pAttackTarget;
     if (pTarget) {
         TVector4 vToTarget = pTarget->GetCentre() - vStart;
         vDirection = vToTarget;
@@ -296,7 +296,7 @@ void AWeaponCleftBoyWonder::FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOu
         if (pResult && (TUINT)(pResult->m_iOwnerKind - 1) <= 1 && fDistance >= 0.0f) {
             ANTWorldEntity *pGround = GetHitEntity(pResult);
             TBOOL bGround = TTRUE;
-            if (!(pGround->m_ucUnkB8 & 0x80))
+            if (!(pGround->m_ucEntityBits & 0x80))
                 bGround = TFALSE;
             if (bGround) {
                 TVector4 vGround = a_rcFrom + TVector4::VEC_POSY * fDistance;

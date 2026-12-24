@@ -57,7 +57,7 @@ ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     SetVisible(1);
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
 
-    m_fUnk15C = 2.0f;
+    m_fMoveSpeed = 2.0f;
     m_fUnk158 = 0.8f;
     for (TINT i = 0; i < 16; i++)
         m_apTargets[i] = TNULL;
@@ -74,7 +74,7 @@ void *ABikiniBottomRebelEntity::CreateBehaviour()
     ABikiniBottomRebelBehaviour *pBehaviour =
         (ABikiniBottomRebelBehaviour *)ABikiniBottomRebelBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pBehaviour);
@@ -87,7 +87,7 @@ void ABikiniBottomRebelEntity::CreateSchedule()
     ABikiniBottomRebelSchedule *pSchedule =
         (ABikiniBottomRebelSchedule *)ABikiniBottomRebelSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pSchedule);
@@ -265,6 +265,6 @@ void ABikiniBottomRebelEntity::ShowBumpMessage()
 
     AWorldStateView::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(iUnk),
-        AHudData::ms_pSingleton->m_pUnk30->m_fUnk58,
+        AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime,
         400);
 }

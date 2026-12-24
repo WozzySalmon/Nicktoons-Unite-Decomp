@@ -94,7 +94,7 @@ void AWeaponWaterSpray::StopFiring()
         AParticleEmitter *pEffect = m_pUnk10;
         m_iState = 0;
         if (pEffect) {
-            pEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            pEffect->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pUnk10 = TNULL;
         }
     }

@@ -39,7 +39,7 @@ public:
     Key m_aKeys[4];  // 0x00
     TINT m_iNumKeys; // 0x30
     TFLOAT m_fStart; // 0x34
-    TFLOAT m_fUnk38; // 0x38: the current value
+    TFLOAT m_fValue; // 0x38: the current value
     TINT m_iCurrent; // 0x3C: the current keyframe
 };
 

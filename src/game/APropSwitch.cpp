@@ -73,7 +73,7 @@ void APropSwitch::Tick(TFLOAT a_fDeltaTime)
     }
     if (m_fUnk180 > 0.0f)
         m_fUnk180 -= a_fDeltaTime;
-    if (m_ucUnkB8 & 0x10)
+    if (m_ucEntityBits & 0x10)
         UpdateGlow(a_fDeltaTime);
 }
 

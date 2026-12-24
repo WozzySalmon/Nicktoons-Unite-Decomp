@@ -68,7 +68,7 @@ void ALineEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, con
         m_aoModels[i][1] = lbl_801958A0->CreateInstance(a_rName2);
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
-            m_aoModels[i][j]->m_uiUnk14 |= 0x10;
+            m_aoModels[i][j]->m_iFlags |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
             m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));

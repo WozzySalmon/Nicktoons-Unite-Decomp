@@ -89,7 +89,7 @@ AEntityHashRef *AEntityHash::InsertEntity(ANTWorldEntity *a_pEntity, TINT a_iUnk
 
     TVector4 vPos = a_pEntity->m_vTranslation;
 
-    TFLOAT fRadius = a_pEntity->m_fUnk80;
+    TFLOAT fRadius = a_pEntity->m_fEntityRadius;
     TFLOAT fX0 = vPos.x - fRadius;
     TFLOAT fX1 = vPos.x + fRadius;
     TFLOAT fY0 = vPos.z - fRadius;
@@ -123,12 +123,12 @@ TBOOL AEntityHash::AddIfInRange(ANTWorldEntity *a_pEntity, const TVector3 &a_rcP
 {
     TBOOL bResult = TTRUE;
     TFLOAT fRadius = a_fRadius;
-    if (ms_uiTimeStamp != a_pEntity->m_uiUnk94) {
-        a_pEntity->m_uiUnk94 = ms_uiTimeStamp;
+    if (ms_uiTimeStamp != a_pEntity->m_uiQueryStamp) {
+        a_pEntity->m_uiQueryStamp = ms_uiTimeStamp;
 
         TVector4 vPos;
         a_pEntity->GetPosition(vPos);
-        TFLOAT fEntityRadius = a_pEntity->m_fUnk80;
+        TFLOAT fEntityRadius = a_pEntity->m_fEntityRadius;
         TFLOAT fDistSq;
         if (a_iUnk == 0) {
             vPos.x -= a_rcPosition.x;
@@ -190,8 +190,8 @@ AEntityHashResult *AEntityHash::FindNearEntity(ANTWorldEntity *a_pEntity, TUINT3
     *a_pCount = 0;
 
     TVector4 vPos = a_pEntity->m_vTranslation;
-    TFLOAT fRadius = a_pEntity->m_fUnk80;
-    a_pEntity->m_uiUnk94 = uiStamp;
+    TFLOAT fRadius = a_pEntity->m_fEntityRadius;
+    a_pEntity->m_uiQueryStamp = uiStamp;
     AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
 
     if (pFirst == TNULL || pFirst->GetList() == &m_oRoot) {

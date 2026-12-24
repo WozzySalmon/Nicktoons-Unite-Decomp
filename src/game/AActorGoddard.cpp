@@ -18,5 +18,5 @@ TDEFINE_CLASS(AActorGoddard, AActorTokenMiniGame, 0x10000, 16);
 AActorGoddard::AActorGoddard()
     : AActorTokenMiniGame(s_strActorGoddard.m_oString)
 {
-    m_strUnk8 = "Goddard";
+    m_strActorName = "Goddard";
 }

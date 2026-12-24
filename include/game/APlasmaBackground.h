@@ -24,9 +24,9 @@ public:
     TFLOAT GetPictureAlpha(TINT a_iIndex);
 
     T2GUIPolygon *m_apPicture[3]; // 0x4C
-    TFLOAT m_fUnk58;              // 0x58: the turning cloud's angle
-    TFLOAT m_fUnk5C;              // 0x5C: the scrolling cloud's offset
-    TINT m_iUnk60;                // 0x60: the material library
+    TFLOAT m_fCloudAngle;              // 0x58: the turning cloud's angle
+    TFLOAT m_fCloudOffset;              // 0x5C: the scrolling cloud's offset
+    TINT m_iLibrary;                // 0x60: the material library
 };
 
 #endif

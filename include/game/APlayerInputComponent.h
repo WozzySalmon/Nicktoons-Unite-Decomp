@@ -28,10 +28,10 @@ public:
     void ReleaseAllButtons();
 
     class AMotorComponent *m_pUnk18; // 0x18
-    TVector2 m_vUnk1C;               // 0x1C: movement, in the entity's ground plane
-    TINT m_iUnk24;                   // 0x24
-    TINT m_iUnk28;                   // 0x28
-    TINT m_iUnk2C;                   // 0x2C
+    TVector2 m_vMovement;               // 0x1C: movement, in the entity's ground plane
+    TINT m_iJumpPressed;                   // 0x24
+    TINT m_iJumpHeld;                   // 0x28
+    TINT m_iJumpReleased;                   // 0x2C
     TINT m_iUnk30;                   // 0x30: input counter
     TINT m_iUnk34;                   // 0x34
     TINT m_iUnk38;                   // 0x38
@@ -39,22 +39,22 @@ public:
     TINT m_iUnk40;                   // 0x40: camera-left timer
     TINT m_iUnk44;                   // 0x44: camera-right timer
     TINT m_iUnk48;                   // 0x48
-    TINT m_iUnk4C;                   // 0x4C: shoulder-right held flag
+    TINT m_iShoulderHeld;                   // 0x4C: shoulder-right held flag
     TINT m_iUnk50;                   // 0x50
     TINT m_iUnk54;                   // 0x54
     TINT m_iUnk58;                   // 0x58
     TINT m_iUnk5C;                   // 0x5C
     TINT m_iUnk60;                   // 0x60
     TINT m_iUnk64;                   // 0x64
-    TINT m_iUnk68;                   // 0x68: use the camera's stick directions
+    TINT m_iUseCamera;                   // 0x68: use the camera's stick directions
     TUINT8 m_aUnk6C[4];              // 0x6C
-    TVector3 m_vUnk70;               // 0x70: camera's forward direction
+    TVector3 m_vCameraForward;               // 0x70: camera's forward direction
     TUINT8 m_aUnk7C[4];              // 0x7C
-    TVector3 m_vUnk80;               // 0x80: camera's right direction
+    TVector3 m_vCameraRight;               // 0x80: camera's right direction
     TUINT8 m_aUnk8C[4];              // 0x8C
-    TFLOAT m_fUnk90;                 // 0x90: remaining camera-left time
-    TFLOAT m_fUnk94;                 // 0x94: remaining camera-right time
-    TFLOAT m_fUnk98;                 // 0x98: remaining movement time
+    TFLOAT m_fNextWeaponTime;                 // 0x90: remaining camera-left time
+    TFLOAT m_fPreviousWeaponTime;                 // 0x94: remaining camera-right time
+    TFLOAT m_fMovementTime;                 // 0x98: remaining movement time
     TUINT8 m_aUnk9C[4];              // 0x9C..0x9F
 
     // Inlined (APlayerManager::AssignDevice clears it through it).

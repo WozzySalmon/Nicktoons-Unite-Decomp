@@ -155,7 +155,7 @@ void AModelLighting::LightInstance(AModelInstance *a_pObject)
         m_pUnk1C[iAmbient].GetColourAt(vPos, Unk7F312088(fBestAmbient), uiRed, uiGreen, uiBlue);
         a_pObject->SetUnk60(TVector4(uiRed * (1.0f / 255.0f), uiGreen * (1.0f / 255.0f), uiBlue * (1.0f / 255.0f), 1.0f));
     } else {
-        a_pObject->m_vUnk60 = TVector4::VEC_ZERO;
+        a_pObject->m_vAmbientColour = TVector4::VEC_ZERO;
     }
     if (iSun >= 0) {
         TVector4 vDir;
@@ -182,17 +182,17 @@ void AModelLighting::LightModelCallback(AModel *a_pModel)
     TVector4 vUnused;
     for (AModel::RefVector::Iterator it = a_pModel->m_oRefs.Begin(); it != itEnd; ++it) {
         AModelInstance *pInstance = it.Value();
-        if (pInstance->m_uiUnk14 & 1) {
-            pInstance->m_pUnk04->m_fUnk8C = lbl_80195848;
+        if (pInstance->m_iFlags & 1) {
+            pInstance->m_pSceneObject->m_fUnk8C = lbl_80195848;
             TBOOL bFlag = TTRUE;
-            if (!(pInstance->m_uiUnk14 & 0x40))
+            if (!(pInstance->m_iFlags & 0x40))
                 bFlag = TFALSE;
             if (bFlag) {
                 ms_pSingleton->LightInstance(pInstance);
             } else {
                 pInstance->m_vUnk70 = TVector4::VEC_ZERO;
                 pInstance->m_vUnk80 = TVector4::VEC_ZERO;
-                pInstance->m_vUnk60 = TVector4::VEC_ZERO;
+                pInstance->m_vAmbientColour = TVector4::VEC_ZERO;
             }
         }
     }

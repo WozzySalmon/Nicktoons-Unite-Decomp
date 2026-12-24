@@ -108,7 +108,7 @@ static inline TFLOAT DegToRad(TFLOAT a_fDegrees)
 static inline TBOOL IsNotId4(APlayerEntity *a_pPlayer)
 {
     TBOOL bResult = 1;
-    if (a_pPlayer->m_iUnk314 == 4)
+    if (a_pPlayer->m_iCharacterId == 4)
         bResult = 0;
     return bResult;
 }
@@ -133,7 +133,7 @@ static inline TFLOAT DistanceSq3(const TVector4 &a_rcA, const TVector4 &a_rcB)
 
 extern TINT lbl_80195978;
 
-static inline TVector4 GetRespawnPos(APlayerEntity *a_pPlayer) { return a_pPlayer->m_vUnk2D0; }
+static inline TVector4 GetRespawnPos(APlayerEntity *a_pPlayer) { return a_pPlayer->m_vTeleportPosition; }
 
 typedef T2DList<ACameraTargetNode> TFadeList;
 
@@ -210,7 +210,7 @@ ACameraController::ACameraController(ACameraWorldView *a_pWorld)
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->m_pUnk04->SetEuler(TVector3(lbl_801984CC, 0.0f, 0.0f));
+        oModel->m_pSceneObject->SetEuler(TVector3(lbl_801984CC, 0.0f, 0.0f));
     }
     m_oListener1C0.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     for (TINT i = 0; i < 20; i++) {

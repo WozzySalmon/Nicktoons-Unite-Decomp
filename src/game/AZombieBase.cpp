@@ -69,12 +69,12 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     ANTWorldEntityAnimated::SetVisible(1);
     SetPlayerControlled(0);
     ANTCharEntity::SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
-    m_oUnk84.SetBit(2, TFALSE);
+    m_oEntityFlags.SetBit(2, TFALSE);
     FindComponent<AAIPathFinder>()->m_iMoveMask = 2;
     m_fUnk158 = AZombieData::ms_pSingleton->m_fUnk00;
-    m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk04;
-    m_pUnk20->m_iFlags = lbl_80197CF8;
-    m_iUnk24 = lbl_80197CFC | 0xC1;
+    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk04;
+    m_pCollision->m_iFlags = lbl_80197CF8;
+    m_iCollisionFlags = lbl_80197CFC | 0xC1;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(0, 0.0f);
@@ -104,7 +104,7 @@ void *AZombieBase::CreateBehaviour()
 {
     AZombieBehaviour *pBehaviour = (AZombieBehaviour *)AZombieBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -114,7 +114,7 @@ void AZombieBase::CreateSchedule()
 {
     AZombieSchedule *pSchedule = (AZombieSchedule *)AZombieSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -257,7 +257,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
 {
     m_pGhost = a_pGhost;
     if (a_pGhost != TNULL) {
-        m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk04;
+        m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk04;
         m_pAnimD0->StopAnimation(s_strUnk8012C528.m_oString);
         {
             TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -267,7 +267,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
         AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         return;
     }
-    m_fUnk15C = AZombieData::ms_pSingleton->m_fUnk08;
+    m_fMoveSpeed = AZombieData::ms_pSingleton->m_fUnk08;
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(1, 0.0f);
@@ -376,7 +376,7 @@ TBOOL AZombieBase::IsSummonSpaceFree()
         // two loop pointers in the original (`stfs f30,0(r28)`).
         (avPoints + i)->w = 0.5f;
         TFLOAT fValue;
-        if (ACollisionManager2::ms_pSingleton->CollideSphere(&avPoints[i], &fValue, &vHit, m_pUnk20, TNULL, 0, -0xB1, 0x27))
+        if (ACollisionManager2::ms_pSingleton->CollideSphere(&avPoints[i], &fValue, &vHit, m_pCollision, TNULL, 0, -0xB1, 0x27))
             return TFALSE;
     }
     return TTRUE;

@@ -112,9 +112,9 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
-    pChar->m_fUnk15C = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
-    pChar->m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
-    m_iUnk180 = pChar->m_iUnk17C;
+    pChar->m_fMoveSpeed = g_pUnk80195B7C->m_pUnk10->m_fUnk4;
+    pChar->m_iMaxHealth = g_pUnk80195B7C->m_pUnk0->m_iUnk0;
+    m_iHealth = pChar->m_iMaxHealth;
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -147,7 +147,7 @@ void *ASyndicateGrunt::CreateBehaviour()
     ASyndicateGruntBehaviour *pBehaviour = (ASyndicateGruntBehaviour *)
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTWorldEntity *>(this));
-    pBehaviour->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
+    pBehaviour->m_pOwner = static_cast<ANTWorldEntity *>(this);
     pBehaviour->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((AEntityComponentList *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pBehaviour);
     return pBehaviour;
@@ -158,7 +158,7 @@ void ASyndicateGrunt::CreateSchedule()
     ASyndicateGruntSchedule *pSchedule = (ASyndicateGruntSchedule *)
         ASyndicateGruntSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(static_cast<ANTWorldEntity *>(this));
-    pSchedule->m_pUnk0C = static_cast<ANTWorldEntity *>(this);
+    pSchedule->m_pOwner = static_cast<ANTWorldEntity *>(this);
     pSchedule->GetListNode()->InsertAfter(&static_cast<ANTWorldEntity *>(this)->m_oComponentList.m_oRoot);
     ((AEntityComponentList *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->AddComponent(pSchedule);
 }
@@ -201,17 +201,17 @@ void ASyndicateGrunt::CheckShockContact()
     TINT iOut;
     TFLOAT fDelta = 0.05f;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
-        oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
+        oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pCollision, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iOwnerKind - 1) > 1)
         return;
     TObject &rObject = *pHit->m_pOwner;
     ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(rObject);
-    if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0) ||
-        (pChar->m_iUnk2B4 == 1 &&
-         reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0)) {
+    if ((pChar->m_iPossessed == 0 && FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0) ||
+        (pChar->m_iPossessed == 1 &&
+         reinterpret_cast<ANTWorldEntity *>(pChar->m_pPossessor)->FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0)) {
         TVector4 vHit = oMatrix.GetTranslation();
-        if (pChar->m_iUnk2B4 == 1)
+        if (pChar->m_iPossessed == 1)
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x2D, &vHit);
         else
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x3C, &vHit);
@@ -237,7 +237,7 @@ void ASyndicateGrunt::OnDeath()
 void ASyndicateGrunt::StartKnockback1()
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
-    if (pEntity->m_iUnk2B4 == 1) {
+    if (pEntity->m_iPossessed == 1) {
         SetState(3, -1.0f);
         return;
     }
@@ -249,7 +249,7 @@ void ASyndicateGrunt::StartKnockback1()
 
 void ASyndicateGrunt::StartHitCooldown()
 {
-    TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fUnk178;
+    TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fHitCooldown;
     switch (m_iUnk400) {
     case 0: *pf = g_pUnk80195B7C->m_pUnk10->m_fUnkC; return;
     case 2: *pf = g_pUnk80195B7C->m_pUnk10->m_fUnk10; return;
@@ -278,12 +278,12 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
             m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
-            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fUnk28);
+            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fDuration);
         }
         break;
     case 0x22:
         if (m_pAnimD0->IsPlayingAnimation(s_strSparkSG.m_oString) == 0) {
-            if (m_iUnk2B4 == 1) {
+            if (m_iPossessed == 1) {
                 m_oComponents.m_pMotor->StopImmediate();
                 m_oComponents.m_pMotor->SetMovementLocked(1);
             }
@@ -371,7 +371,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
         ANTCharEntity *pChar = this;
         vPosition = oBone.GetTranslation();
         TINT iId = 0x3D;
-        if (pChar->m_iUnk2B4 != 0)
+        if (pChar->m_iPossessed != 0)
             iId = 0x2E;
         AShockwaveManager::ms_pSingleton->StartShockwave(pChar, iId, &vPosition, 0, 1.0f, 16.0f, -90.0f, 0.35f);
     } else if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
@@ -432,7 +432,7 @@ void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)
 void ASyndicateGrunt::StartKnockback3(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
-    if (pEntity->m_iUnk2B4 == 1) {
+    if (pEntity->m_iPossessed == 1) {
         SetState(0xB, -1.0f);
         return;
     }
@@ -442,7 +442,7 @@ void ASyndicateGrunt::StartKnockback3(const TVector4 &a_rcDirection)
 void ASyndicateGrunt::StartKnockback2(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
-    if (pEntity->m_iUnk2B4 == 1) {
+    if (pEntity->m_iPossessed == 1) {
         SetState(0x81, -1.0f);
         return;
     }

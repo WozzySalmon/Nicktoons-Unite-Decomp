@@ -46,7 +46,7 @@ TINT AGiantClamBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
         return 1;
     TClass *pEnemyClass = &AEnemy::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pEnemyClass))
-        return a_pEntity->m_iUnk2B4;
+        return a_pEntity->m_iPossessed;
     return 0;
 }
 
@@ -65,7 +65,7 @@ TINT AGiantClamBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
         // 0x10-byte list node); the downcast must not add the downcast null
         // check the original does not have.
         AEnemy *pEnemy = static_cast<AEnemy *>(static_cast<void *>((TUINT8 *)a_pEntity - sizeof(TStubBaseNode10)));
-        if (a_pEntity->m_iUnk2B4 != 0)
+        if (a_pEntity->m_iPossessed != 0)
             return pEnemy->IsGuarded();
         return 0;
     }
@@ -77,22 +77,22 @@ void AGiantClamBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_pUnk430 != TNULL) {
+    if (((AGiantClam *)((TUINT8 *)m_pOwner - 0x10))->m_pVictim != TNULL) {
         SetSelectedEnemy(ChooseEnemy());
     }
 
     TINT iSchedule = 0x3F;
     UpdateEnvironment();
     TBOOL bSkipChecks = TTRUE;
-    if ((((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_oUnk3D4.m_Values[0] & 8) == 0)
+    if ((((AGiantClam *)((TUINT8 *)m_pOwner - 0x10))->m_oUnk3D4.m_Values[0] & 8) == 0)
         bSkipChecks = TFALSE;
     if (bSkipChecks == TFALSE && GetSelectedEnemy() != TNULL) {
         TVector4 sPos;
         TVector4 sDelta;
         TVector4 sFacing;
         GetEnemyPosition(&sPos);
-        TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
-        TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
+        TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pOwner)->m_vTranslation);
+        TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pOwner)->m_vTranslation.y;
 
         if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&ANTCharEntity::ms_oClass)) {
             if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0
@@ -109,9 +109,9 @@ void AGiantClamBehaviour::SelectSchedule()
                    && fDistance <= AGameplayData::ms_pSingleton->m_pUnk44->m_fUnk04) {
             iSchedule = 0x3C;
             GetEnemyPosition(&sDelta);
-            sDelta -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+            sDelta -= ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
             sDelta.NormaliseXZ();
-            sFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
+            sFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
             sFacing.NormaliseXZ();
             TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
             TFLOAT fFov = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
@@ -122,7 +122,7 @@ void AGiantClamBehaviour::SelectSchedule()
         }
     }
 
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
 }
 
 AAIEnemyNode *AGiantClamBehaviour::ChooseEnemy()
@@ -142,11 +142,11 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
     T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin();
     T2DList<AAIEnemyNode>::Iterator end = m_oEnemies.End();
     while (it != end) {
-        TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
+        TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
                                                 it->m_pUnk08->m_vTranslation);
-        vDirection = it->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+        vDirection = it->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         vDirection.NormaliseXZ();
-        vFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
+        vFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if (fDistance < fBest &&

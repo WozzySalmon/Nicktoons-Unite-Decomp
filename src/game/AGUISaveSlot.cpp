@@ -165,7 +165,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_fUnk90 = a_pRecord->m_f50;
 
     m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Create(fWidth * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
+    m_pUnk68->Create(fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk68, fHeight);
     m_pUnk68->SetAttachment(3, 3);
     m_pUnk68->m_iUnk3C = 0;
     m_pUnk68->m_uiFlags |= 1;
@@ -196,7 +196,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk68->AddChildTail(m_pUnk84);
     m_pUnk68->AddChildTail(m_pUnk6C);
 
-    TFLOAT fRight = fWidth * (1.0f - AHudData::ms_pSingleton->m_pUnk3C->m_fUnk68);
+    TFLOAT fRight = fWidth * (1.0f - AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk68);
     m_pUnk70 = new T2GUIRectangle();
     m_pUnk70->Create(fRight, fHeight);
     m_pUnk70->SetAttachment(5, 5);
@@ -267,7 +267,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk70->AddChildTail(m_pUnk78);
     m_pUnk70->AddChildTail(m_pUnk74);
     T2GUITransform *pTransform = &m_pUnk70->m_oTransform;
-    pTransform->SetTranslation(pTransform->m_aVectors[2].x + AHudData::ms_pSingleton->m_pUnk3C->m_fUnk64, pTransform->m_aVectors[2].y);
+    pTransform->SetTranslation(pTransform->m_aVectors[2].x + AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk64, pTransform->m_aVectors[2].y);
 
     m_pUnk64 = new T2GUIRectangle();
     m_pUnk64->Create(fWidth, fHeight);
@@ -281,8 +281,8 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk9C->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
-    m_pFrame->m_fUnkA8 = AHudData::ms_pSingleton->m_pUnk3C->m_fUnk84;
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
+    m_pFrame->m_fUnkA8 = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk84;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_pFrame->SetColourB(Unk7F211480Colour(pColours->m_afSaveSlotGlow[0], pColours->m_afSaveSlotGlow[1], pColours->m_afSaveSlotGlow[2], 1.0f));
     m_pUnk9C->AddChildTail(m_pFrame);
     m_pUnk64->AddChildTail(m_pUnk68);
@@ -292,7 +292,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     SetEnabled(TTRUE);
     m_uiFlags |= 1;
 
-    TFLOAT fScale = AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    TFLOAT fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
     m_oTransform.Scale(fScale, fScale);
     TFLOAT fFrameWidth, fFrameHeight;
     m_pUnk9C->GetDimensions(fFrameWidth, fFrameHeight);
@@ -359,8 +359,8 @@ void AGUISaveSlot::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     TFLOAT fWidth, fHeight;
     m_pUnk9C->GetDimensions(fWidth, fHeight);
-    a_rfWidth = fWidth * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C;
-    a_rfHeight = fHeight * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    a_rfWidth = fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
+    a_rfHeight = fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
 }
 
 void AGUISaveSlot::UpdateEntry(TFLOAT a_fDeltaTime)
@@ -380,8 +380,8 @@ void AGUISaveSlot::SetSecondText(const TWCHAR *a_wszText)
     TFLOAT fWidth, fHeight;
     m_pUnk88->GetDimensions(fWidth, fHeight);
     m_pUnk88->SetDimensions(m_pUnk88->m_oStyle.m_pFont->GetWidth(a_wszText, 1.0f) *
-                                AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C,
-                            fHeight * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C);
+                                AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C,
+                            fHeight * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C);
 }
 
 void AGUISaveSlot::SetUsed(TINT a_iUnk)
@@ -396,17 +396,17 @@ void AGUISaveSlot::SetUsed(TINT a_iUnk)
 
 void AGUISaveSlot::UpdatePulse(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnkB8 == 1 && m_iGrowing == 0 && m_fScale < AHudData::ms_pSingleton->m_pUnk3C->m_fUnk78)
+    if (m_iUnkB8 == 1 && m_iGrowing == 0 && m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk78)
         return;
     if (m_iGrowing == 1)
-        m_fScale += a_fDeltaTime * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk6C;
+        m_fScale += a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk6C;
     else
-        m_fScale -= a_fDeltaTime * AHudData::ms_pSingleton->m_pUnk3C->m_fUnk6C;
-    if (m_fScale > AHudData::ms_pSingleton->m_pUnk3C->m_fUnk74)
+        m_fScale -= a_fDeltaTime * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk6C;
+    if (m_fScale > AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk74)
         m_iGrowing = 0;
-    if (m_fScale < AHudData::ms_pSingleton->m_pUnk3C->m_fUnk70)
+    if (m_fScale < AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk70)
         m_iGrowing = 1;
-    TMath::Clip(m_fScale, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk70, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk74);
+    TMath::Clip(m_fScale, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk70, AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk74);
     SetEntryScale(m_fScale);
 }
 
@@ -414,7 +414,7 @@ void AGUISaveSlot::StopPulse()
 {
     m_iPulsing = 0;
     m_iGrowing = 1;
-    m_fScale = AHudData::ms_pSingleton->m_pUnk3C->m_fUnk5C;
+    m_fScale = AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk5C;
     SetEntryScale(m_fScale);
 }
 
@@ -481,7 +481,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
 {
     m_wszText = TStringManager::String16Duplicate(a_pRecord->m_wszText, -1);
     m_wszText2 = TStringManager::String16Duplicate(a_pRecord->m_wszText2, -1);
-    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pSaveSlots;
     m_fUnk6C = a_pRecord->m_fUnk20;
     TUINT32 uiSelected = Unk7F211480Colour(pColours->m_fUnk34, pColours->m_fUnk38, pColours->m_fUnk3C, 1.0f);
     m_uiColour = Unk7F211480Colour(pColours->m_fUnk28, pColours->m_fUnk2C, pColours->m_fUnk30, 1.0f);
@@ -611,7 +611,7 @@ TINT AGUISpinEntry::Unk14(const TUINT32 *a_puiFlags) { return AGUIMenuEntry::Unk
 
 void AGUISpinEntry::UpdateSpin(TFLOAT a_fDeltaTime)
 {
-    m_pPicture->m_oTransform.Rotate(AHudData::ms_pSingleton->m_pUnk3C->m_fSaveSlotSpin * a_fDeltaTime * 0.017453294f);
+    m_pPicture->m_oTransform.Rotate(AHudData::ms_pSingleton->m_pSaveSlots->m_fSaveSlotSpin * a_fDeltaTime * 0.017453294f);
 }
 
 void AGUISpinEntry::StopSpin()

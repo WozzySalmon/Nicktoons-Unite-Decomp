@@ -29,7 +29,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
                     a_rVector, a_f1, a_f2, a_f3, 0.75f,
                     lbl_801984D0 * 0.167f, lbl_801984D0 * 0.167f,
                     lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f),
-      m_pUnk240(TNULL), m_pUnk244(TNULL)
+      m_pAnimatable(TNULL), m_pAnimation(TNULL)
 {
     m_fUnk2D4 = 0.0f;
 
@@ -37,15 +37,15 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     void *pFound = pStrings->FindType(a_pStr);
     if (pFound == TNULL) {
         const TCHAR *szName = a_pStr->GetString8().m_pBuffer;
-        m_pUnk240 = pStrings->CreateObjectFromModel(szName, 0, 0);
+        m_pAnimatable = pStrings->CreateObjectFromModel(szName, 0, 0);
     } else {
-        m_pUnk240 = pStrings->CreateObjectFromType(pFound, 0, 0);
+        m_pAnimatable = pStrings->CreateObjectFromType(pFound, 0, 0);
     }
 
-    m_pUnk240->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
-    m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
-    m_pUnk240->GetModelRef()->SetVisible(1);
-    m_pUnk240->GetModelRef()->SetBlendModeAlpha();
+    m_pAnimatable->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
+    m_pAnimatable->GetModelRef()->m_iFlags |= 0x10;
+    m_pAnimatable->GetModelRef()->SetVisible(1);
+    m_pAnimatable->GetModelRef()->SetBlendModeAlpha();
     CreateAnimations();
 
     for (TINT i = 0; i < 7; i++) {
@@ -66,37 +66,37 @@ void APickupMega::OnVisibilityChanged(TBOOL a_bOn)
     if (IsVisible()) {
         APickupSphere::OnVisibilityChanged(a_bOn);
         if (a_bOn)
-            m_pUnk240->PlayAnimation(g_strIdle);
+            m_pAnimatable->PlayAnimation(g_strIdle);
         else
-            m_pUnk240->KillAllAnimations();
+            m_pAnimatable->KillAllAnimations();
     }
 }
 
 APickupMega::~APickupMega()
 {
-    if (m_pUnk240) {
-        m_pUnk240->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk244);
-        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pUnk240);
+    if (m_pAnimatable) {
+        m_pAnimatable->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation);
+        AAnimatableObjectManagerView::ms_pSingleton->DestroyObject(m_pAnimatable);
     }
-    delete m_pUnk244;
+    delete m_pAnimation;
 
 }
 
 void APickupMega::CreateAnimations()
 {
-    ANamedAnimationSet *pSet = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk244 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSet *pSet = m_pAnimatable->m_oUnk18.GetNamedAnimationSet();
+    m_pAnimation = new ANamedAnimation(&lbl_80197624);
 
     ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Create(&g_strIdle, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
-    pSet->AddAnimation(m_pUnk244);
+    m_pAnimation->Create(&g_strIdle, m_pAnimatable->GetModelRef()->GetSkeleton(), oVec);
+    pSet->AddAnimation(m_pAnimation);
 }
 
 void APickupMega::SetPosition(const TVector4 &a_rcPosition)
 {
     APickupSphere::SetPosition(a_rcPosition);
-    m_pUnk240->GetModelRef()->SetPosition(m_vTranslation);
+    m_pAnimatable->GetModelRef()->SetPosition(m_vTranslation);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].FollowBone();
 }
@@ -109,8 +109,8 @@ void APickupMega::OnCollected()
 void APickupMega::Activate()
 {
     APickupSphere::Activate();
-    m_pUnk240->PlayAnimation(g_strIdle);
-    m_pUnk240->SetVisible(1);
+    m_pAnimatable->PlayAnimation(g_strIdle);
+    m_pAnimatable->SetVisible(1);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].SetVisible(1);
 }
@@ -118,18 +118,18 @@ void APickupMega::Activate()
 void APickupMega::Deactivate()
 {
     APickupSphere::Deactivate();
-    m_pUnk240->KillAllAnimations();
-    m_pUnk240->SetVisible(0);
+    m_pAnimatable->KillAllAnimations();
+    m_pAnimatable->SetVisible(0);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].SetVisible(0);
 }
 
 void APickupMega::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk158 == 0 && ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
+    if (m_iUnk158 == 0 && ((m_ucEntityBits & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
         APickupSphere::Tick(a_fDeltaTime);
-        m_pUnk240->GetModelRef()->SetPosition(m_vTranslation);
-        m_pUnk240->Update(a_fDeltaTime);
+        m_pAnimatable->GetModelRef()->SetPosition(m_vTranslation);
+        m_pAnimatable->Update(a_fDeltaTime);
         m_fUnk2D4 += a_fDeltaTime;
         if (lbl_80197FA8 <= m_fUnk2D4)
             m_fUnk2D4 -= lbl_80197FA8;
@@ -141,7 +141,7 @@ void APickupMega::Tick(TFLOAT a_fDeltaTime)
 void APickupMega::PreRenderUpdate()
 {
     APickupSphere::PreRenderUpdate();
-    if (m_ucUnkB8 & 0x10) m_pUnk240->GetModelRef()->UpdateBillboard();
+    if (m_ucEntityBits & 0x10) m_pAnimatable->GetModelRef()->UpdateBillboard();
 }
 
 void APickupMega::SetPickupFrozen(TINT a_iUnk)
@@ -150,12 +150,12 @@ void APickupMega::SetPickupFrozen(TINT a_iUnk)
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         TINT iFlag = a_iUnk ^ 1;
-        m_pUnk240->SetVisible(iFlag);
+        m_pAnimatable->SetVisible(iFlag);
         for (TINT i = 0; i < 7; i++)
             m_aUnk248[i].SetVisible(iFlag);
-        m_pUnk240->KillAllAnimations();
+        m_pAnimatable->KillAllAnimations();
         if (a_iUnk == 0)
-            m_pUnk240->PlayAnimation(g_strIdle);
+            m_pAnimatable->PlayAnimation(g_strIdle);
     }
 }
 

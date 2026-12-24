@@ -25,16 +25,16 @@ APlanktonBehaviour::~APlanktonBehaviour() {}
 TBOOL APlanktonBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
-    case 0xB2: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x74, -1.0f); break;
-    case 0xB5: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f); break;
-    case 0xB6: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x75, -1.0f); break;
-    case 0xB3: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x67, -1.0f); break;
-    case 0xB4: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x68, -1.0f); break;
-    case 0xB7: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x76, -1.0f); break;
-    case 0xB8: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x77, -1.0f); break;
-    case 0xB9: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x78, -1.0f); break;
-    case 0xBA: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x79, -1.0f); break;
-    case 0xBB: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1D, -1.0f); break;
+    case 0xB2: ((ANTWorldEntity *)m_pOwner)->SetState(0x74, -1.0f); break;
+    case 0xB5: ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f); break;
+    case 0xB6: ((ANTWorldEntity *)m_pOwner)->SetState(0x75, -1.0f); break;
+    case 0xB3: ((ANTWorldEntity *)m_pOwner)->SetState(0x67, -1.0f); break;
+    case 0xB4: ((ANTWorldEntity *)m_pOwner)->SetState(0x68, -1.0f); break;
+    case 0xB7: ((ANTWorldEntity *)m_pOwner)->SetState(0x76, -1.0f); break;
+    case 0xB8: ((ANTWorldEntity *)m_pOwner)->SetState(0x77, -1.0f); break;
+    case 0xB9: ((ANTWorldEntity *)m_pOwner)->SetState(0x78, -1.0f); break;
+    case 0xBA: ((ANTWorldEntity *)m_pOwner)->SetState(0x79, -1.0f); break;
+    case 0xBB: ((ANTWorldEntity *)m_pOwner)->SetState(0x1D, -1.0f); break;
     default: return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return 1;
@@ -42,7 +42,7 @@ TBOOL APlanktonBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 
 void APlanktonBehaviour::SelectSchedule()
 {
-    APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
+    APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pOwner - 0x10);
     if (m_fUnk18 > 0.0f)
         return;
     if (ASSeqController::ms_pSingleton->IsPlaying() != 0)
@@ -51,7 +51,7 @@ void APlanktonBehaviour::SelectSchedule()
     UpdateEnvironment();
     pPlankton->UpdateMoveState();
     TINT iSchedule = 0x8A;
-    switch (pPlankton->m_iUnk428) {
+    switch (pPlankton->m_iMoveState) {
     case 0: break;
     case 1: iSchedule = 0x8B; break;
     case 2: iSchedule = 0x8C; break;
@@ -59,7 +59,7 @@ void APlanktonBehaviour::SelectSchedule()
     if (pPlankton->ChooseDestination() == 1)
         iSchedule = 0x8D;
 
-    APlanktonSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlanktonSchedule>();
+    APlanktonSchedule *pSchedule = ((ANTWorldEntity *)m_pOwner)->FindComponent<APlanktonSchedule>();
     pSchedule->StartSchedule(iSchedule);
 }
 
@@ -68,11 +68,11 @@ TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     if (a_pTarget == TNULL)
         return TFALSE;
 
-    TVector4 vDir = a_pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    TVector4 vDir = a_pTarget->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
     vDir.NormaliseXZ();
 
-    APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
-    if (pPlankton->m_iUnk428 == 2) {
+    APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pOwner - 0x10);
+    if (pPlankton->m_iMoveState == 2) {
         // Keep the direction between the floorway points on either side.
         TVector4 v0 = pPlankton->GetFloorway(1) - pPlankton->GetFloorway(0);
         TVector4 v1 = pPlankton->GetFloorway(5) - pPlankton->GetFloorway(0);
@@ -97,9 +97,9 @@ TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
 
     TBOOL bResult;
     if (a_iUnk == 0) {
-        bResult = !((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator->FaceDirection(vDir);
+        bResult = !((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pNavigator->FaceDirection(vDir);
     } else {
-        ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(vDir);
+        ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->SetFacing(vDir);
         bResult = TTRUE;
     }
     return bResult;
@@ -107,7 +107,7 @@ TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
 
 AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
 {
-    TVector4 oPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+    TVector4 oPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
     AAIEnemyNode *pBest = TNULL;
     AAIEnemyNode *pAlternate = TNULL;
     TFLOAT fBest = -1.0f;
@@ -143,7 +143,7 @@ AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
 TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
-        a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
+        a_iUnk = ((ANTCharEntity *)m_pOwner)->m_iWeapon;
     if (a_iUnk == 0x1C) {
         *a_pf1 = 0.0f;
         *a_pf2 = 3.5f;

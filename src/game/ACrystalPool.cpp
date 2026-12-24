@@ -107,7 +107,7 @@ void ACrystalPool::Update(TFLOAT a_fDeltaTime)
         }
 
         if (!bActive && m_pUnk284) {
-            m_pUnk284->m_pUnkC->m_pUnk0->Kill();
+            m_pUnk284->m_pUnkC->m_pSystem->Kill();
             m_pUnk284 = TNULL;
         }
     }

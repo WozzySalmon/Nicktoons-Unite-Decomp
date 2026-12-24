@@ -127,7 +127,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         if (pHit != TNULL) {
             if ((!pHit->m_pOwner->IsA(&AEnemy::ms_oClass) ||
                  (pHit->m_pOwner->IsA(&AEnemy::ms_oClass) &&
-                  AsCharEntity(*pHit->m_pOwner).m_iUnk2B4 != 0)) &&
+                  AsCharEntity(*pHit->m_pOwner).m_iPossessed != 0)) &&
                 !pHit->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                 StartImpactEffects(vStart + vDirection * fDistance);
                 m_iUnk44 = 2;
@@ -146,7 +146,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
             ANTWorldEntity *pEntity = aResults[i].m_pEntity;
             if (!pEntity->IsA(&AEnemy::ms_oClass) ||
                 (pEntity->IsA(&AEnemy::ms_oClass) &&
-                 static_cast<ANTCharEntity *>(pEntity)->m_iUnk2B4 != 0 &&
+                 static_cast<ANTCharEntity *>(pEntity)->m_iPossessed != 0 &&
                  !pEntity->IsA(&ACalamitous::ms_oClass))) {
                 StartImpactEffects(vStart + vDirection * fDistance);
                 m_iUnk44 = 2;
@@ -199,10 +199,10 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
             continue;
 
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(aResults[i].m_pEntity);
-        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0 && pChar->GetPhasedOut() == TNULL)
+        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iPossessed != 0 && pChar->GetPhasedOut() == TNULL)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
         else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->GetPhasedOut() == TNULL &&
-                 static_cast<APlayerEntity *>(pChar)->m_pUnk44C == TNULL)
+                 static_cast<APlayerEntity *>(pChar)->m_pPossessedCharacter == TNULL)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
     }
 }
@@ -291,7 +291,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-            oModel->m_uiUnk14 |= 0x10;
+            oModel->m_iFlags |= 0x10;
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
@@ -312,7 +312,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
         if (!m_aModel50[i]) {
             m_aModel50[i] = lbl_801958A0->CreateInstance(TString8("fx_vladchargemissileadd"));
             m_aModel50[i]->SetBlendModeByClass();
-            m_aModel50[i]->m_uiUnk14 |= 0x10;
+            m_aModel50[i]->m_iFlags |= 0x10;
             m_aModel50[i]->SetVisible(1);
             m_aModel50[i]->SetPosition(a_rUnk10);
             m_aModel50[i]->m_vScale.Set(0.5f, 0.5f, 0.5f, 1.0f);

@@ -19,7 +19,7 @@ TDEFINE_CLASS(AActorCosmo, AActorTokenMiniGame, 0x10000, 16);
 AActorCosmo::AActorCosmo()
     : AActorTokenMiniGame(s_strActorCosmo.m_oString)
 {
-    m_strUnk8 = "cosmo";
+    m_strActorName = "cosmo";
 }
 
 void AActorCosmo::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

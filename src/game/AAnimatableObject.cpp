@@ -86,11 +86,11 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
     AModelManager *pManager = lbl_801958A0;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
-        TModelSceneObjectView *pTransform = m_refModelInstance->m_pUnk04;
+        TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
-        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
+        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_refAnimationSet = new ANamedAnimationSet(&lbl_80197624);
         ANamedAnimationSet *pSet = m_refAnimationSet;
         pSet->m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), "default", TNULL);
@@ -105,11 +105,11 @@ TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_i
     m_pType = a_pType;
     m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pModel);
     if (m_refModelInstance) {
-        TModelSceneObjectView *pTransform = m_refModelInstance->m_pUnk04;
+        TModelSceneObjectView *pTransform = m_refModelInstance->m_pSceneObject;
         pTransform->m_uiFlags70 |= 4;
         pTransform->m_fUnk88 = 1.0f;
         m_bCreated = TTRUE;
-        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
+        m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pSceneObject->m_pModelInstance->m_pSkeletonInstance);
         m_oUnk18.m_pNamedAnimationSet = a_pType->GetFirstSet();
     }
     return m_bCreated;
@@ -168,7 +168,7 @@ TFLOAT AAnimatableObject::GetAnimationDuration(const TPString8 &a_rcName)
 {
     ANamedAnimation *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     if (pAnimation)
-        return pAnimation->m_fUnk28;
+        return pAnimation->m_fDuration;
     return -1.0f;
 }
 

@@ -57,7 +57,7 @@ AProjectileAirBlastGrenade::AProjectileAirBlastGrenade()
     m_oRef44 = lbl_801958A0->CreateInstance(TString8("jimmy_weaponglow", 0));
     m_oRef44->SetVisible(0);
     m_oRef44->SetBlendModeAlpha();
-    m_oRef44->m_uiUnk14 |= 0x10;
+    m_oRef44->m_iFlags |= 0x10;
 }
 
 AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
@@ -156,7 +156,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
+        vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pCollision, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {
@@ -285,7 +285,7 @@ void AProjectileAirBlastGrenade::OnLifeTimeEnd()
 
 void AProjectileAirBlastGrenade::UpdateBillboards()
 {
-    if (m_oRef44->m_uiUnk14 & 1)
+    if (m_oRef44->m_iFlags & 1)
         m_oRef44->UpdateBillboard();
 }
 

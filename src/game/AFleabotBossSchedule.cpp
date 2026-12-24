@@ -93,7 +93,7 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         // The owner is the enemy's entity part, 0x10 into AEnemy. Every cast
         // form (pointer, or reference from the dereferenced owner) adds a null
         // check the original doesn't have, so the step back is written out.
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->NotifyRemoved();
         if (m_iSequencePushed == 0) {
             AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
@@ -112,29 +112,29 @@ TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x88:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x64, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x64, -1.0f);
         return TTRUE;
     case 0x89:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x65, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x65, -1.0f);
         return TTRUE;
     case 0x8C:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x60, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x60, -1.0f);
         return TTRUE;
     case 0x8A:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x66, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x66, -1.0f);
         return TTRUE;
     case 0x8B:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x9:
     case 0xA:
     case 0xB:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x10))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iUnk);
@@ -147,8 +147,8 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0x8C: {
         // As in OnTaskFinished: a cast adds a null check.
-        AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pUnk0C - 0x10);
-        if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pUnk0C)->GetState() == 0x63)
+        AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pOwner - 0x10);
+        if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pOwner)->GetState() == 0x63)
             pThis->OnTaskFinished(a_iUnk, 0);
         if (pThis->IsTaskTimeUp())
             pThis->OnTaskFinished(a_iUnk, 0);

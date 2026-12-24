@@ -20,7 +20,7 @@ public:
     virtual ~AParticleEffectTrigger();
 
     void *StartEffect(); // returns the effect handle
-    void StopEffect(); // stops m_pUnkD0
+    void StopEffect(); // stops m_pEffect
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
@@ -29,14 +29,14 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    AParticleSystemGeneric *m_pUnkD0;      // 0xD0: the running effect
-    TFLOAT m_fUnkD4;                // 0xD4: the countdown
+    AParticleSystemGeneric *m_pEffect;      // 0xD0: the running effect
+    TFLOAT m_fCountdown;                // 0xD4: the countdown
     TFLOAT m_fMinTime;              // 0xD8, "MinTime"
     TFLOAT m_fMaxTime;              // 0xDC, "MaxTime"
     TPString8 m_strType;            // 0xE0, "Type"
     TBOOL m_bStartOn;               // 0xE4, "StartOn"
     TBOOL m_bTriggerOnce;           // 0xE8, "TriggerOnce"
-    TBOOL m_bUnkEC;                 // 0xEC: set while counting down
+    TBOOL m_bCounting;                 // 0xEC: set while counting down
 };
 
 #endif

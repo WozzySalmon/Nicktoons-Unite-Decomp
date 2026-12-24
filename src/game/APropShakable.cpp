@@ -78,7 +78,7 @@ APropShakable::APropShakable()
     m_iUnk1B8 = 0;
     m_iUnk1BC = 0;
     m_iUnk1C0 = 10;
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
     for (TINT i = 2; i >= 0; i--) {
         m_apUnk19C[i] = TNULL;
     }

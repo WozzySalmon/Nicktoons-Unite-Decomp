@@ -81,47 +81,47 @@ extern TClass g_oFlyThroughStateClass __asm__("_16AFlyThroughState.ms_oClass");
 // ---- AInGameHud: the in-game HUD's manager ----
 
 AInGameHud::AInGameHud()
-    : m_oUnk04(10, 0), m_oUnk14(10, 0)
+    : m_oIcons(10, 0), m_oUnk14(10, 0)
 {
-    m_fUnk2C = 0.0f;
-    m_pUnk24 = TNULL;
+    m_fFlashTime = 0.0f;
+    m_pRoot = TNULL;
     m_pUnk28 = TNULL;
-    m_aiUnk30[0] = 0;
-    m_aiUnk30[1] = 0;
-    m_aiUnk30[3] = 0;
-    m_aiUnk30[2] = 0;
+    m_aiEnergyFlashing[0] = 0;
+    m_aiEnergyFlashing[1] = 0;
+    m_aiEnergyFlashing[3] = 0;
+    m_aiEnergyFlashing[2] = 0;
 
     T2GUIElement *pRoot = AGUISystem::GetSingleton()->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk24 = new T2GUIElement();
-    m_pUnk24->SetDimensions(AHudData::ms_pSingleton->m_pUnk00->m_fUnk13C, AHudData::ms_pSingleton->m_pUnk00->m_fUnk140);
-    m_pUnk24->SetAttachment(6, 6);
-    m_pUnk24->m_uiUnk44 = 1;
-    pRoot->AddChildTail(m_pUnk24);
+    m_pRoot = new T2GUIElement();
+    m_pRoot->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk13C, AHudData::ms_pSingleton->m_pBars->m_fUnk140);
+    m_pRoot->SetAttachment(6, 6);
+    m_pRoot->m_uiUnk44 = 1;
+    pRoot->AddChildTail(m_pRoot);
 
     m_pUnk28 = new T2GUIElement();
-    m_pUnk28->SetDimensions(AHudData::ms_pSingleton->m_pUnk00->m_fUnk21C, AHudData::ms_pSingleton->m_pUnk00->m_fUnk220);
+    m_pUnk28->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk21C, AHudData::ms_pSingleton->m_pBars->m_fUnk220);
     m_pUnk28->SetAttachment(2, 2);
     m_pUnk28->m_uiUnk44 = 1;
     pRoot->AddChildTail(m_pUnk28);
 
     InitWeaponIcons();
     InitCharacterIcons();
-    ScaleRoot(AHudData::ms_pSingleton->m_pUnk00->m_fUnk138);
-    MoveRoot(AHudData::ms_pSingleton->m_pUnk00->m_fUnk144, AHudData::ms_pSingleton->m_pUnk00->m_fUnk148);
+    ScaleRoot(AHudData::ms_pSingleton->m_pBars->m_fHudScale);
+    MoveRoot(AHudData::ms_pSingleton->m_pBars->m_fUnk144, AHudData::ms_pSingleton->m_pBars->m_fUnk148);
 }
 
 AInGameHud::~AInGameHud()
 {
-    m_oUnk04.FreeData();
+    m_oIcons.FreeData();
     m_oUnk14.FreeData();
-    if (m_pUnk24) {
-        m_pUnk24->RemoveFromParent();
-        if (m_pUnk24)
-            delete m_pUnk24;
-        m_pUnk24 = TNULL;
+    if (m_pRoot) {
+        m_pRoot->RemoveFromParent();
+        if (m_pRoot)
+            delete m_pRoot;
+        m_pRoot = TNULL;
     }
     if (m_pUnk28) {
         m_pUnk28->RemoveFromParent();
@@ -134,22 +134,22 @@ AInGameHud::~AInGameHud()
 // Fills the table of the power-up icons' texture section names.
 void AInGameHud::InitWeaponIcons()
 {
-    m_oUnk04.Add(0, "GhostPunch");
-    m_oUnk04.Add(1, "OverShadow");
-    m_oUnk04.Add(2, "GhostThingy");
-    m_oUnk04.Add(3, "GhostWail");
-    m_oUnk04.Add(4, "BubbleBomb");
-    m_oUnk04.Add(5, "Soak");
-    m_oUnk04.Add(6, "DoodleBob");
-    m_oUnk04.Add(7, "KarateIcon");
-    m_oUnk04.Add(8, "VortexBlower");
-    m_oUnk04.Add(9, "ShrinkAScope");
-    m_oUnk04.Add(10, "FlareGun");
-    m_oUnk04.Add(11, "Helmet");
-    m_oUnk04.Add(12, "PocketPoofer");
-    m_oUnk04.Add(13, "Remedy");
-    m_oUnk04.Add(14, "CleftBoyWonder");
-    m_oUnk04.Add(15, "FreezeRay");
+    m_oIcons.Add(0, "GhostPunch");
+    m_oIcons.Add(1, "OverShadow");
+    m_oIcons.Add(2, "GhostThingy");
+    m_oIcons.Add(3, "GhostWail");
+    m_oIcons.Add(4, "BubbleBomb");
+    m_oIcons.Add(5, "Soak");
+    m_oIcons.Add(6, "DoodleBob");
+    m_oIcons.Add(7, "KarateIcon");
+    m_oIcons.Add(8, "VortexBlower");
+    m_oIcons.Add(9, "ShrinkAScope");
+    m_oIcons.Add(10, "FlareGun");
+    m_oIcons.Add(11, "Helmet");
+    m_oIcons.Add(12, "PocketPoofer");
+    m_oIcons.Add(13, "Remedy");
+    m_oIcons.Add(14, "CleftBoyWonder");
+    m_oIcons.Add(15, "FreezeRay");
 }
 
 // Fills the table of the characters' names and their "bad" variants (here
@@ -164,8 +164,8 @@ void AInGameHud::InitCharacterIcons()
 
 T2GUITextureSection *AInGameHud::GetWeaponIcon(TINT a_iKey)
 {
-    TUnk80195DE0Icons::Iterator itEnd = m_oUnk04.End();
-    TUnk80195DE0Icons::Iterator it = m_oUnk04.FindKey(a_iKey);
+    TUnk80195DE0Icons::Iterator itEnd = m_oIcons.End();
+    TUnk80195DE0Icons::Iterator it = m_oIcons.FindKey(a_iKey);
     T2GUITextureSection *pSection = TNULL;
     if (itEnd.Index() != it.Index())
         pSection = T2GUITextureSectionManager::GetTextureSection(it->m_Value);
@@ -229,12 +229,12 @@ void T2GUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
 
 void AInGameHud::ScaleRoot(TFLOAT a_fScale)
 {
-    m_pUnk24->m_oTransform.Scale(a_fScale, a_fScale);
+    m_pRoot->m_oTransform.Scale(a_fScale, a_fScale);
 }
 
 void AInGameHud::MoveRoot(TFLOAT a_fX, TFLOAT a_fY)
 {
-    m_pUnk24->m_oTransform.SetTranslation(a_fX, a_fY);
+    m_pRoot->m_oTransform.SetTranslation(a_fX, a_fY);
 }
 
 // Moves a colour's parts towards a target's by a_fStep (alpha too when
@@ -363,35 +363,35 @@ void AInGameHud::Update(TFLOAT a_fDeltaTime)
     if (APlayerManager::IsSingletonCreated()) {
         for (TINT i = 0; i <= 3; i++) {
             pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-            if (pPlayer->m_iUnk310) {
-                AHudWeaponIcon *pBar = (AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iUnk310);
+            if (pPlayer->m_iHudElement) {
+                AHudWeaponIcon *pBar = (AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement);
                 pPicture = pBar->m_pUnkB4;
-                if ((TFLOAT)pPlayer->m_iUnk180 < (TFLOAT)pPlayer->m_iUnk17C * AHudData::ms_pSingleton->m_pUnk00->m_fUnk218) {
+                if ((TFLOAT)pPlayer->m_iHealth < (TFLOAT)pPlayer->m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
                     if (pPicture->m_iColourRunning == 0) {
-                        m_aiUnk30[i] = 1;
+                        m_aiEnergyFlashing[i] = 1;
                         pBar->SetCharacterMode(1);
                     }
                 } else {
-                    m_aiUnk30[i] = 0;
+                    m_aiEnergyFlashing[i] = 0;
                     pBar->SetCharacterMode(0);
                     pBar->SetWarningColour(0);
                 }
                 if (pPlayer->IsDead() == 1) {
                     pBar->SetWarningColour(1);
-                    m_aiUnk30[i] = 0;
+                    m_aiEnergyFlashing[i] = 0;
                 }
             }
         }
-        if (m_fUnk2C > 0.0f) {
-            m_fUnk2C -= a_fDeltaTime;
+        if (m_fFlashTime > 0.0f) {
+            m_fFlashTime -= a_fDeltaTime;
         } else {
-            m_fUnk2C = AHudData::ms_pSingleton->m_pUnk00->m_fUnk224;
+            m_fFlashTime = AHudData::ms_pSingleton->m_pBars->m_fEnergyFlashTime;
             for (TINT i = 0; i <= 3; i++) {
                 pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
-                if (pPlayer->m_iUnk310) {
-                    pPicture = ((AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iUnk310))->m_pUnkB4;
-                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)Unk7F01D5D4(pPlayer->m_iUnk310))->m_pUnkB8;
-                    if (m_aiUnk30[i] == 1) {
+                if (pPlayer->m_iHudElement) {
+                    pPicture = ((AHudWeaponIcon *)Unk7F01D5C8(pPlayer->m_iHudElement))->m_pUnkB4;
+                    AGUIFadingPicture *pPicture2 = ((AHudWeaponIcon *)Unk7F01D5D4(pPlayer->m_iHudElement))->m_pUnkB8;
+                    if (m_aiEnergyFlashing[i] == 1) {
                         pPicture->StartColourAnimation(1, iLoop);
                         pPicture2->StartColourAnimation(1, iLoop);
                     } else {

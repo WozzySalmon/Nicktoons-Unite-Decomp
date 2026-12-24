@@ -168,7 +168,7 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
     vPos.w = fRadius;
 
     ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->CollideSphere(
-        &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
+        &vPos, &fDist, aUnk10, m_pUnk4C->m_pCollision, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iOwnerKind - 1) <= 1U) {
             TVector4 vSum = vPos + vDirection * fDist;

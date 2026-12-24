@@ -32,7 +32,7 @@ void AWaypointEntity::ProcessParams(AEntityParams *a_pProperties)
 
 static inline TPString8 GetWaypointName(const ANTWorldEntity &a_rEntity)
 {
-    return a_rEntity.m_strUnkB4;
+    return a_rEntity.m_strEntityName;
 }
 
 void AWaypointEntity::PostCreate()

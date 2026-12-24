@@ -31,13 +31,13 @@ public:
     // constant in that unit's .rodata.
     TFLOAT GetTimeLeft() const TSTRIPPED;
 
-    TPString8 m_strUnk00;     // 0x0: the pooled name of the effect
-    TINT m_iUnk4;             // 0x4: the number of particles
-    TFLOAT m_fUnk8;           // 0x8: the delay
-    TFLOAT m_fUnkC;           // 0xC: the time left (-1: not started)
+    TPString8 m_strEffect;     // 0x0: the pooled name of the effect
+    TINT m_iCount;             // 0x4: the number of particles
+    TFLOAT m_fDelay;           // 0x8: the delay
+    TFLOAT m_fTimeLeft;           // 0xC: the time left (-1: not started)
     TMatrix44 m_oUnk10;       // 0x10..0x4F
 };
 
-inline TFLOAT AParticleBurst::GetTimeLeft() const { return m_fUnkC; }
+inline TFLOAT AParticleBurst::GetTimeLeft() const { return m_fTimeLeft; }
 
 #endif

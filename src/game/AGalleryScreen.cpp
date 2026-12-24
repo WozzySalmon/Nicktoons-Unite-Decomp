@@ -13,7 +13,7 @@ AGalleryScreen::AGalleryScreen(AFrontEndMainMenuState *a_pState, TINT a_iText, T
     m_iText = a_iText;
     m_uiNumPictures = a_uiNumPictures;
     m_szPrefix = a_szPrefix;
-    m_iUnk08 = 1;
+    m_iStep = 1;
 }
 
 void AGalleryScreen::Open()
@@ -56,7 +56,7 @@ TBOOL AGalleryScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inp
         ShowPicture();
         return TTRUE;
     case 2:
-        m_iUnk08 = 0;
+        m_iStep = 0;
         return TTRUE;
     }
 

@@ -49,12 +49,12 @@ public:
     T2GUITextureSection *GetCharacterBadIcon(TINT a_iKey);
 
     // 0x0: the singleton base
-    TUnk80195DE0Icons m_oUnk04;  // 0x4
+    TUnk80195DE0Icons m_oIcons;  // 0x4
     TUnk80195DE0Icons2 m_oUnk14; // 0x14
-    T2GUIElement *m_pUnk24;        // 0x24: the HUD's root
+    T2GUIElement *m_pRoot;        // 0x24: the HUD's root
     T2GUIElement *m_pUnk28;        // 0x28
-    TFLOAT m_fUnk2C;                 // 0x2C: time to the next flash
-    T2Array<TINT, 4> m_aiUnk30; // 0x30: each player's energy bar is flashing
+    TFLOAT m_fFlashTime;                 // 0x2C: time to the next flash
+    T2Array<TINT, 4> m_aiEnergyFlashing; // 0x30: each player's energy bar is flashing
 };
 
 // The HUD's colour and player-name helpers (code in game/AInGameHud.cpp).

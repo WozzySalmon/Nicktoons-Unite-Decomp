@@ -34,7 +34,7 @@ void ATimmyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 TBOOL ATimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
-    switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
+    switch (((ANTCharEntity *)m_pOwner)->m_iWeapon) {
     case 0:
         *a_pf1 = 0.0f;
         *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk10;

@@ -31,7 +31,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_vUnk140 = TVector4::VEC_ZERO;
     m_fUnk150 = 0.0f;
     m_fUnk154 = -1.0f;
-    m_uiUnk15C = -1;
+    m_uiCue = -1;
     m_fUnk168 = 0.0f;
     m_iUnk16C = 4;
     m_iUnk158 = 0;
@@ -43,7 +43,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     TFLOAT fRadius = pInner->m_fDannyHealth;
     lbl_80195BC0 = fRadius * fRadius;
 
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
     AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
 
     if (a_iUnk != 0)
@@ -94,8 +94,8 @@ void APickup2::PostCreate()
 
 void APickup2::SetHalfSize(const TVector4 &a_rcColour)
 {
-    m_pUnk20->m_vHalfSize = a_rcColour;
-    m_fUnk80 = 2.0f;
+    m_pCollision->m_vHalfSize = a_rcColour;
+    m_fEntityRadius = 2.0f;
     ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
@@ -129,11 +129,11 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
         return;
     default:
         if (m_pUnk164 == TNULL) {
-            if ((m_ucUnkB8 & 0x10) != 0) {
+            if ((m_ucEntityBits & 0x10) != 0) {
                 m_pUnk164 = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
                     m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
                 if (m_pUnk164 != TNULL)
-                    m_iUnk16C = m_pUnk164->m_iUnk314;
+                    m_iUnk16C = m_pUnk164->m_iCharacterId;
             }
             return;
         }
@@ -146,7 +146,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             ScaleVector(vMove, vVelocity, a_fDeltaTime);
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
-            ACollisionObject *pCollision = m_pUnk164->m_pUnk20;
+            ACollisionObject *pCollision = m_pUnk164->m_pCollision;
             if (pCollision->CollideSweptBox(GetCentre(), GetHalfSize(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 CollectByPlayer();
@@ -180,10 +180,10 @@ void APickup2::SetPosition(const TVector4 &a_rcPosition)
 void APickup2::OnCollected()
 {
     ATriggerUtil *pBase;
-    if (m_uiUnk15C == 0xFFFFFFFF)
+    if (m_uiCue == 0xFFFFFFFF)
         SetPickupCue(1);
     else
-        ASoundManagerView::ms_pSingleton->PlayCue(m_uiUnk15C);
+        ASoundManagerView::ms_pSingleton->PlayCue(m_uiCue);
 
     pBase = static_cast<ATriggerUtil *>(this);
     if (pBase->GetFirstTarget() != TNULL) {
@@ -273,7 +273,7 @@ void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, vo
 void APickup2::SetPickupCue(TINT a_iUnk)
 {
     if (a_iUnk == 1)
-        m_uiUnk15C = 2;
+        m_uiCue = 2;
 }
 
 void APickup2::SetPickupFrozen(TINT a_iUnk)

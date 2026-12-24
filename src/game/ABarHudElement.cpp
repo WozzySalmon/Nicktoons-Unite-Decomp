@@ -8,8 +8,8 @@
 #include "game/ABarHudElement.h"
 
 // The character's two counters as floats (declared in ANTCharEntity.h).
-inline TFLOAT ANTCharEntity::GetUnk17C() const { return (TFLOAT)m_iUnk17C; }
-inline TFLOAT ANTCharEntity::GetUnk180() const { return (TFLOAT)m_iUnk180; }
+inline TFLOAT ANTCharEntity::GetUnk17C() const { return (TFLOAT)m_iMaxHealth; }
+inline TFLOAT ANTCharEntity::GetUnk180() const { return (TFLOAT)m_iHealth; }
 
 TDEFINE_CLASS_NORUNTIME(ABarHudElement, AHudElement, 0x10000, 1);
 
@@ -248,6 +248,6 @@ void ABarHudElement::UpdateScale()
 
 void ABarHudElement::CheckLowLife()
 {
-    if (m_pUnkAC->m_iUnk180 < m_pUnkAC->m_iUnk17C / 2)
+    if (m_pUnkAC->m_iHealth < m_pUnkAC->m_iMaxHealth / 2)
         SetFlashing(1);
 }

@@ -127,7 +127,7 @@ void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
 {
     TINT iColourA = m_iUnk5C;
     APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
-    TINT iCharacter = pPlayers->GetPlayer(GetPlayerIndex())->m_iUnk314;
+    TINT iCharacter = pPlayers->GetPlayer(GetPlayerIndex())->m_iCharacterId;
     TINT iColourB;
     if (iCharacter == 4) {
         iColourA = g_uiUnk801974B8;

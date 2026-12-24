@@ -51,7 +51,7 @@ public:
     TFLOAT m_fUnk150;                // 0x150
     TFLOAT m_fUnk154;                // 0x154
     TINT m_iUnk158;                  // 0x158: checked by APickupSolid's slot-11 override
-    TUINT32 m_uiUnk15C;              // 0x15C: set to 4 by APickupHealth
+    TUINT32 m_uiCue;              // 0x15C: set to 4 by APickupHealth
     TINT m_iUnk160;                  // 0x160
     class APlayerEntity *m_pUnk164;  // 0x164
     TFLOAT m_fUnk168;                // 0x168

@@ -31,8 +31,8 @@ APropIgnitableBreakable::APropIgnitableBreakable()
       m_strUnk2B0(lbl_80196F90), m_strUnk2B4(lbl_80197230), m_fUnk2BC(0.3f), m_pUnk2C0(TNULL),
       m_pUnk2C4(TNULL), m_iUnk2CC(-1), m_bUnk2D8(0), m_iSoundHandle(-1), m_iUnk2E0(1), m_iUnk2E4(0)
 {
-    m_fUnk254 = m_vUnk70.y;
-    m_fUnk250 = m_vUnk70.x;
+    m_fUnk254 = m_vEntityHalfSize.y;
+    m_fUnk250 = m_vEntityHalfSize.x;
     m_fUnk184 = 0.0f;
     m_iUnk204 = 1;
     m_vUnk170 = TVector4::VEC_ZERO;
@@ -133,7 +133,7 @@ void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk2C8->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk2C8->SetVisible(0);
         m_pUnk2C8->SetBlendModeAlpha();
-        m_pUnk2C8->m_uiUnk14 |= 0x10;
+        m_pUnk2C8->m_iFlags |= 0x10;
         m_pUnk2C8->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
         m_pUnk2C8->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }

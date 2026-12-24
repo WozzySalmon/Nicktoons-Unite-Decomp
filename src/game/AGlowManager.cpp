@@ -129,7 +129,7 @@ void AGlowManager::Update(TFLOAT a_fDeltaTime)
                 bActive = TTRUE;
         }
         if (!bActive && m_apUnk04[i] != TNULL) {
-            m_apUnk04[i]->m_pUnkC->m_pUnk0->Kill();
+            m_apUnk04[i]->m_pUnkC->m_pSystem->Kill();
             m_apUnk04[i] = TNULL;
         }
     }
@@ -142,7 +142,7 @@ void AGlowManager::Update(TFLOAT a_fDeltaTime)
             }
         }
         if (!bInUse) {
-            m_pUnk14->m_pUnkC->m_pUnk0->Kill();
+            m_pUnk14->m_pUnkC->m_pSystem->Kill();
             m_pUnk14 = TNULL;
         }
     }

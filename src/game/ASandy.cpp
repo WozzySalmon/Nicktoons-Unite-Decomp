@@ -88,29 +88,29 @@ ASandy::ASandy(const TCHAR *a_szName)
     SetPlayerControlled(0);
 
     m_oComponents.m_pMotor->SetMaxSpeed(2.0f);
-    m_fUnk80 = 0.4f;
+    m_fEntityRadius = 0.4f;
     SetHalfSize(TVector4(0.25f, 0.6f, 0.25f, 1.0f));
     SetVisible(1);
     AShadowManagerView::ms_pSingleton->AddShadow(this, 0.85f);
-    m_fUnk15C = 2.5f;
+    m_fMoveSpeed = 2.5f;
     m_fUnk158 = 1.2f;
 
-    m_iUnk17C = m_iUnk180 = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
+    m_iMaxHealth = m_iHealth = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
 
     SetHudElement(new ASandyHudBar(this));
     m_pHudElement->ShowElement(0);
 
     ASandyHudBar *pHud = m_pHudElement;
-    TUINT32 uiColour = ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
-                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk30 * 255.0f) << 16) |
-                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk34 * 255.0f) << 8) | 0xFF;
-    pHud->m_pUnk20->m_uiBaseColour = uiColour;
-    pHud->m_pUnk20->m_uiColourNow = uiColour;
-    m_pHudElement->m_pUnk20->m_fColourSpeed = AHudData::ms_pSingleton->m_pUnk20->m_fUnk28;
+    TUINT32 uiColour = ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pPlayers->m_fIconRed * 255.0f) << 24) |
+                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pPlayers->m_fIconGreen * 255.0f) << 16) |
+                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pPlayers->m_fIconBlue * 255.0f) << 8) | 0xFF;
+    pHud->m_pShown->m_uiBaseColour = uiColour;
+    pHud->m_pShown->m_uiColourNow = uiColour;
+    m_pHudElement->m_pShown->m_fColourSpeed = AHudData::ms_pSingleton->m_pPlayers->m_fIconOffsetY;
 
     m_pUnk300 = new ADizzyStars(this, -0.6f);
-    m_strUnk8 = "sandy";
-    m_ucUnkB8 |= 0x40;
+    m_strActorName = "sandy";
+    m_ucEntityBits |= 0x40;
 }
 
 ASandy::~ASandy()
@@ -127,7 +127,7 @@ void *ASandy::CreateBehaviour()
     ASandyBehaviourEscort *pBehaviour =
         static_cast<ASandyBehaviourEscort *>(ASandyBehaviourEscort::ms_oClass.CreateObject());
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -138,7 +138,7 @@ void ASandy::CreateSchedule()
     ASanyEscortSchedule *pSchedule =
         static_cast<ASanyEscortSchedule *>(ASanyEscortSchedule::ms_oClass.CreateObject());
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -173,15 +173,15 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
         m_pUnk2F0->m_iUnk6C = bFlag;
     }
 
-    if (m_ucUnkB8 & 0x10)
-        m_fUnk15C = 2.5f;
+    if (m_ucEntityBits & 0x10)
+        m_fMoveSpeed = 2.5f;
     else
-        m_fUnk15C = 12.0f;
-    m_oComponents.m_pMotor->SetMaxSpeed(m_fUnk15C * m_fUnk160 + m_fUnk15C);
+        m_fMoveSpeed = 12.0f;
+    m_oComponents.m_pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
 
     if (m_iUnk294 != 0) {
         if (m_pHudElement != TNULL)
-            m_pHudElement->m_pUnk20->StartColourAnimation(1, 0);
+            m_pHudElement->m_pShown->StartColourAnimation(1, 0);
         UpdatePendingLife(a_fDeltaTime);
     }
     m_pUnk300->Update(a_fDeltaTime);
@@ -327,7 +327,7 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         if (TStringManager::String8CompareNoCase(szName, "L5_CS_TXT2") == 0) {
             ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(),
                                                           "NToons Entity Instance05", 0));
-            m_iUnk22C = 1;
+            m_iInDeathZone = 1;
             SetVisible(0);
             m_iUnk2F4 = 0;
             HideHudElement();

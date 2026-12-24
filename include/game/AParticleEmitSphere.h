@@ -22,8 +22,8 @@ public:
     virtual void LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition);
 
-    TFLOAT m_fUnk4;  // 0x4: "Radius"
-    TUINT8 m_bUnk8;  // 0x8: bit 0 "InwardVelocity", bit 1 "InheritDir"
+    TFLOAT m_fRadius;  // 0x4: "Radius"
+    TUINT8 m_uiFlags;  // 0x8: bit 0 "InwardVelocity", bit 1 "InheritDir"
 };
 
 #endif

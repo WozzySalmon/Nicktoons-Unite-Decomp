@@ -18,6 +18,6 @@ ASyndicateGruntBomber::ASyndicateGruntBomber()
     : ASyndicateGrunt(0, 1)
 {
     TINT iUnk = g_pUnk80195B7C->m_pUnk0->m_iUnk8;
-    m_iUnk17C = iUnk;
-    m_iUnk180 = iUnk;
+    m_iMaxHealth = iUnk;
+    m_iHealth = iUnk;
 }

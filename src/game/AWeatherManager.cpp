@@ -44,7 +44,7 @@ AWeatherManager::~AWeatherManager()
 {
     for (TINT i = 0; i < 15; i++) {
         if (m_aPair0C[i].m_pTarget != TNULL) {
-            m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
+            m_aPair0C[i].m_pTarget->m_pUnkC->m_iKilled = 1;
             m_aPair0C[i].m_pTarget = TNULL;
             m_aPair0C[i].m_fTimer = 0.0f;
         }
@@ -71,14 +71,14 @@ void AWeatherManager::Update(TFLOAT a_fDeltaTime)
         for (TINT i = 0; i < 15; i++) {
             AParticleEmitter *pEmitter = m_aPair0C[i].m_pTarget;
             if (pEmitter) {
-                if (pEmitter->m_pUnkC->m_iUnk8C == 1) {
+                if (pEmitter->m_pUnkC->m_iStopEmitting == 1) {
                     m_aPair0C[i].m_fTimer -= a_fDeltaTime;
                     if (m_aPair0C[i].m_fTimer <= 0.0f) {
-                        m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk8C = 0;
+                        m_aPair0C[i].m_pTarget->m_pUnkC->m_iStopEmitting = 0;
                         m_aPair0C[i].m_fTimer = 0.0f;
                     }
                 } else if (!pEmitter->GetNumParticles()) {
-                    m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
+                    m_aPair0C[i].m_pTarget->m_pUnkC->m_iKilled = 1;
                     m_aPair0C[i].m_pTarget = TNULL;
                 }
             }

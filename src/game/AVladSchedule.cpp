@@ -90,7 +90,7 @@ void AVladSchedule::OnTaskFailed(TINT a_iUnk)
     case 0x79:
         break;
     case 0x7A:
-        ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->StopHelperEffect();
+        ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->StopHelperEffect();
         break;
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
@@ -99,7 +99,7 @@ void AVladSchedule::OnTaskFailed(TINT a_iUnk)
 void AVladSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         pSingleton->Unk7F011918(new ASSeqState(
@@ -115,25 +115,25 @@ TBOOL AVladSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x53, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x53, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4F, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x4F, -1.0f);
         return TTRUE;
     case 0x7A:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x50, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x50, -1.0f);
         return TTRUE;
     case 0x7B:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x51, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x51, -1.0f);
         return TTRUE;
     case 0x7C:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x52, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x52, -1.0f);
         return TTRUE;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
         return AEnemySchedule::StartTask(a_iUnk);
@@ -148,7 +148,7 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fTime = pManager->m_fUnkC;
         TFLOAT fDelta = pManager->m_ppTasks != TNULL
             ? (*pManager->m_ppTasks)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
-        if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->GetAttackDelay())
+        if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pOwner - 0x10))->GetAttackDelay())
             OnTaskFinished(a_iUnk, 0);
     }
     // fall through
@@ -162,7 +162,7 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         break;
     case 9:
-        if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || IsTaskTimeUp() != 0)
+        if ((((ANTWorldEntity *)m_pOwner)->m_ucEntityBits & 1) || IsTaskTimeUp() != 0)
             OnTaskFinished(9, 0);
         // fall through
     default:

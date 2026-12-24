@@ -131,7 +131,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
 
     oPos.Add(m_vUnkB0);
     m_pUnkD0->m_vUnk10 = oPos;
-    ((AParticle *)m_pUnkD4->m_pUnkC->m_pUnk0)->m_vUnk20 = oPos;
+    ((AParticle *)m_pUnkD4->m_pUnkC->m_pSystem)->m_vUnk20 = oPos;
 
     TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
@@ -162,7 +162,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             oQuat.RotateVector(oRot);
             oRot *= fScale;
             TVector4 oOut = oRot;
-            if (!(m_pUnkD4->m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10))
+            if (!(m_pUnkD4->m_pUnkC->m_pUnk4->m_uiFlags & 0x10))
                 oOut.Add(oPos);
             AParticle *pParticle = m_pUnkD4->EmitOne();
             if (pParticle)
@@ -190,7 +190,7 @@ void AProjectileGhostFist::Finish()
         m_pUnkD0 = TNULL;
     }
     if (m_pUnkD4) {
-        m_pUnkD4->m_pUnkC->m_iUnk88 = 1;
+        m_pUnkD4->m_pUnkC->m_iEndTrail = 1;
         m_pUnkD4 = TNULL;
     }
 }

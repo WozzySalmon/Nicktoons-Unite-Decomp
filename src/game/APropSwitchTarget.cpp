@@ -43,7 +43,7 @@ APropSwitchTarget::~APropSwitchTarget()
 
 void APropSwitchTarget::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_ucUnkB8 & 0x10)
+    if (m_ucEntityBits & 0x10)
         UpdateGlow(a_fDeltaTime);
 }
 

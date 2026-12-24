@@ -30,9 +30,9 @@ void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
     if (a_iUnk != 0x3A)
         return;
 
-    ((AGhostPirateView *)m_pUnk0C)->m_fUnk15C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
-    AGhostPirateView *pEntity = (AGhostPirateView *)m_pUnk0C;
-    pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
+    ((AGhostPirateView *)m_pOwner)->m_fMoveSpeed = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
+    AGhostPirateView *pEntity = (AGhostPirateView *)m_pOwner;
+    pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fMoveSpeed * pEntity->m_fSpeedBoost + pEntity->m_fMoveSpeed);
 }
 
 void AGhostPirateBehaviour::SelectSchedule()
@@ -41,50 +41,50 @@ void AGhostPirateBehaviour::SelectSchedule()
 
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
+    if (((ANTWorldEntity *)m_pOwner)->GetState() == 0x83)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->IsOnGround() == 0) {
+    if (((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->IsOnGround() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
 
-    if (((AGhostPirateView *)m_pUnk0C)->m_iUnk420 == 1) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
+    if (((AGhostPirateView *)m_pOwner)->m_iUnk420 == 1) {
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
         return;
     }
 
     UpdateEnvironment();
     iSchedule = 1;
     if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
-        ((AGhostPirateView *)m_pUnk0C)->SetWeapon(0xF);
+        ((AGhostPirateView *)m_pOwner)->SetWeapon(0xF);
         iSchedule = 0x3A;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
 }
 
 TBOOL AGhostPirateBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x56:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x38, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x38, -1.0f);
         break;
     case 0x57:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x39, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x39, -1.0f);
         break;
     case 0x58:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3A, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x3A, -1.0f);
         break;
     case 0x59:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3B, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x3B, -1.0f);
         break;
     case 0x5A:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x20, -1.0f);
         break;
     case 0x2A:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x1, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0x1E, -1.0f);
         break;
     default:
         return AGhostBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
@@ -99,7 +99,7 @@ TFLOAT AGhostPirateBehaviour::UnkStripped() { return -1.0f; }
 TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFLOAT *a_pfUnk3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
-        a_iUnk = ((AGhostPirateView *)m_pUnk0C)->m_iUnk174;
+        a_iUnk = ((AGhostPirateView *)m_pOwner)->m_iWeapon;
     if (a_iUnk == 0xF) {
         *a_pfUnk1 = AGhostPirateData::ms_pSingleton->m_fUnk24;
         *a_pfUnk2 = AGhostPirateData::ms_pSingleton->m_fUnk28;
@@ -119,7 +119,7 @@ void AGhostPirateBehaviour::SwitchEnemy()
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
         if ((void *)it->m_pUnk08 != GetSelectedEnemy()) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
+            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pUnk08->m_vTranslation);
             if (fDistance < fBest) {
                 pBest = it;
                 fBest = fDistance;

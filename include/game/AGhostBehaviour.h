@@ -73,6 +73,6 @@ inline AGhostBehaviour::~AGhostBehaviour() {}
 inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pUnk0->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
-inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }
+inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pOwner - 0x10); }
 
 #endif

@@ -65,7 +65,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     // The original xors the loaded word with 1 (`!` of a bool): ANTCharEntity's
     // 0x2B4 is probably a bool (4 bytes with this compiler).
     if (a_pEntity->IsA(&AEnemy::ms_oClass))
-        return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
+        return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
         if (IsAnyInChains(APlayerManager::ms_pSingleton)) {
             bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pUnk4E0;
@@ -81,7 +81,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
                 TBOOL bFlag = IsUnk1CSet(4);
                 if (bFlag)
                     return a_pEntity->IsDead();
-                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fUnk168 > g_fUnk80195ADC) &&
+                if ((a_pEntity->IsAttacking() == 0 || a_pEntity->m_fTimeSinceAttack > g_fUnk80195ADC) &&
                     a_pEntity->IsDead() == 0)
                     goto players;
                 goto friends;
@@ -158,7 +158,7 @@ TINT AEnemyBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
         a_pEntity->IsA(&AFriendEntity::ms_oClass))
         return 1;
     if (a_pEntity->IsA(&AEnemy::ms_oClass))
-        return static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
+        return static_cast<AEnemy *>(a_pEntity)->m_iPossessed;
     return 0;
 }
 
@@ -245,7 +245,7 @@ void AEnemyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 void AEnemyBehaviour::ResetTaskHistory()
 {
-    if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->m_iRunning == 0) {
+    if (((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->m_iRunning == 0) {
         for (TINT i = 0; i < 4; i++)
             m_aTasks[i].Reset();
         m_iNumTasks = 0;
@@ -357,7 +357,7 @@ TBOOL AEnemyBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     vDir.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
     GetOwner()->m_oComponents.m_pMotor->Push(vDir, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
     GetOwner()->m_oComponents.m_pMotor->SetSteeringEnabled(0);
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
+    ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
     return TTRUE;
 }
 
@@ -407,7 +407,7 @@ TBOOL AEnemyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
     ANTCharEntity *pOwner = GetOwner();
     TFLOAT fUnk;
-    TINT iKind = pOwner->IsA(&AEnemy::ms_oClass) ? pOwner->m_iUnk174 : -1;
+    TINT iKind = pOwner->IsA(&AEnemy::ms_oClass) ? pOwner->m_iWeapon : -1;
     return GetPreferredRange(a_pf1, a_pf2, &fUnk, iKind);
 }
 
@@ -468,7 +468,7 @@ TBOOL AEnemyBehaviour::FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TI
         TINT iHit;
         if (a_bUnk3)
             pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
-                vPoint, vUnk, TVector4::VEC_NEGY, &fRayDist, &vHit, 0.0f, &iHit, GetOwner()->m_pUnk20, TNULL, 0,
+                vPoint, vUnk, TVector4::VEC_NEGY, &fRayDist, &vHit, 0.0f, &iHit, GetOwner()->m_pCollision, TNULL, 0,
                 -0x93, 0x27);
         else
             pHit = TNULL;
@@ -499,7 +499,7 @@ TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoi
     TVector4 vStart = *a_pPoint;
     vStart.y -= fDown;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vStart, TVector4::VEC_POSY, fDist,
-                                                                  GetOwner()->m_pUnk20, TNULL, 0, -0xB1, 0x27);
+                                                                  GetOwner()->m_pCollision, TNULL, 0, -0xB1, 0x27);
     if (pHit == TNULL || pHit->m_iOwnerKind != 0)
         return TFALSE;
     a_pPoint->y = vStart.y + fDist;
@@ -510,7 +510,7 @@ TBOOL AEnemyBehaviour::IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoi
     TVector4 vDir = vTo - vFrom;
     TFLOAT fLength = vDir.Magnitude();
     vDir.Normalise();
-    void *pFilter = GetOwner()->m_pUnk20;
+    void *pFilter = GetOwner()->m_pCollision;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     return pWorld->CollideRaySolidFast(vFrom, vDir, fLength, pFilter, GetLOSCollisionFunctor(), 0, -0xB1, 0x27) == TNULL;
 }
@@ -543,7 +543,7 @@ TVector4 AEnemyBehaviour::GetGroundPosition(ANTWorldEntity *a_pTarget)
     if (!bOnGround) {
         TFLOAT fDist = 6.0f;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vPos, TVector4::VEC_POSY, fDist,
-                                                                      GetOwner()->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+                                                                      GetOwner()->m_pCollision, TNULL, 1, -0xB1, 0x27);
         if (pHit != TNULL && pHit->m_iOwnerKind == 0)
             vPos.y += fDist;
     }
@@ -576,14 +576,14 @@ void AEnemyBehaviour::OnLureStarted()
     ANTCharEntity *pOwner = GetOwner();
     GetEnemy()->SetLureStarted(TFALSE);
     if (pOwner->FindComponent<AEnemySchedule>()->StartSchedule(0x14) == 0)
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(1);
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(1);
 }
 
 void AEnemyBehaviour::OnLureEnded()
 {
     GetEnemy()->SetLureEnded(TFALSE);
-    if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(0x15) == 0)
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(1);
+    if (((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(0x15) == 0)
+        ((ANTWorldEntity *)m_pOwner)->FindComponent<AEnemySchedule>()->StartSchedule(1);
 }
 
 TBOOL AEnemyBehaviour::CheckLure()

@@ -18,29 +18,29 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
 {
-    m_strUnk00 = a_rName;
-    m_iUnk4 = a_iUnk;
-    m_fUnk8 = a_fUnk;
-    m_fUnkC = -1.0f;
+    m_strEffect = a_rName;
+    m_iCount = a_iUnk;
+    m_fDelay = a_fUnk;
+    m_fTimeLeft = -1.0f;
 }
 
 void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 {
     m_oUnk10 = a_rMatrix;
-    if (m_fUnk8 == 0.0f)
+    if (m_fDelay == 0.0f)
         Burst();
     else
-        m_fUnkC = m_fUnk8;
+        m_fTimeLeft = m_fDelay;
 }
 
 void AParticleBurst::Burst()
 {
     AParticleSystemGeneric *pSystem = lbl_80195DF0->StartEffect(
-        m_strUnk00, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
+        m_strEffect, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
-        AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strUnk00);
-        TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk4;
-        for (TUINT i = 0; i < (TUINT)m_iUnk4; i++) {
+        AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strEffect);
+        TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iCount;
+        for (TUINT i = 0; i < (TUINT)m_iCount; i++) {
             AParticle *pParticle = pEmitter->EmitOne();
             m_oUnk10.RotateZ2(fStep);
             if (pParticle) {
@@ -56,10 +56,10 @@ void AParticleBurst::Burst()
 
 void AParticleBurst::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_fUnkC != -1.0f) {
-        m_fUnkC -= a_fDeltaTime;
-        if (m_fUnkC <= 0.0f) {
-            m_fUnkC = -1.0f;
+    if (m_fTimeLeft != -1.0f) {
+        m_fTimeLeft -= a_fDeltaTime;
+        if (m_fTimeLeft <= 0.0f) {
+            m_fTimeLeft = -1.0f;
             Burst();
         }
     }
@@ -67,5 +67,5 @@ void AParticleBurst::Update(TFLOAT a_fDeltaTime)
 
 void AParticleBurst::Cancel()
 {
-    m_fUnkC = -1.0f;
+    m_fTimeLeft = -1.0f;
 }

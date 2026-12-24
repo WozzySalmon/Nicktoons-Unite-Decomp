@@ -31,7 +31,7 @@ AShieldCalamitous::~AShieldCalamitous()
 void AShieldCalamitous::Raise()
 {
     AShield::Raise();
-    m_pUnk20->m_iFlags = 0x80;
+    m_pCollision->m_iFlags = 0x80;
     TVector4 v = m_vTranslation;
     v.Add(m_vUnk1B0);
     AShieldTurningEffect *pUnk = m_aUnk180;

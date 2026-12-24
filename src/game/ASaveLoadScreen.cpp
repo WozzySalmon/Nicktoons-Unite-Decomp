@@ -66,7 +66,7 @@ ASaveLoadScreen::ASaveLoadScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bChec
     m_pMemory = TNULL;
     m_iSaveAnswer = 0;
     m_iAnswer = 1;
-    m_iUnk08 = a_bCheck ? 2 : 0;
+    m_iStep = a_bCheck ? 2 : 0;
     m_pSelf = this;
 }
 
@@ -83,7 +83,7 @@ void ASaveLoadScreen::Open()
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF5));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    m_iUnk10 = 3;
+    m_iHintText = 3;
     AMainMenuScreen::Open();
 }
 
@@ -108,11 +108,11 @@ void ASaveLoadScreen::UseSlotZero()
     m_pMemory->m_pUnkC->GetSlot(iSlot)->m_iState = 1;
 
     // Take the slots, but keep the options.
-    AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
-    g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
-    g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oOptions;
+    AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+    g_oTheApp.m_pSaveFile->CopyFrom(m_pMemory);
+    g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oOptions;
 
-    TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(AGameProgress));
+    TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(AGameProgress));
     ATokenManager::ms_pSingleton->LoadFromSave();
     ALivesManager::ms_pSingleton->LoadFromSave();
     g_oTheApp.m_unk70 = iSlot;
@@ -130,8 +130,8 @@ void ASaveLoadScreen::SetStep(TINT a_iStep)
     case 10: {
         DeleteMemory();
         g_oTheApp.m_unk70 = 0;
-        g_oTheApp.m_pUnk6C->Init();
-        ASaveFileData *pData = g_oTheApp.m_pUnk68->m_pUnkC;
+        g_oTheApp.m_pProgress->Init();
+        ASaveFileData *pData = g_oTheApp.m_pSaveFile->m_pUnkC;
         pData->GetSlot(0)->m_oData.Init();
         pData->GetSlot(0)->m_iState = 1;
         m_pState->StartLevel(0xE);
@@ -139,20 +139,20 @@ void ASaveLoadScreen::SetStep(TINT a_iStep)
         return;
     }
     }
-    m_iUnk08 = a_iStep;
+    m_iStep = a_iStep;
 }
 
 void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 1;
+        m_iStep = 1;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 8: {
         AMainMenuDialogState *pMessage = new AMainMenuDialogState(0x3CB, TNULL, 1, 0);
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pMessage);
-        m_iUnk08 = 0;
+        m_iStep = 0;
         break;
     }
     case 1:
@@ -160,7 +160,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         break;
     case 9:
         if (m_iAnswer == 0)
-            m_iUnk08 = 6;
+            m_iStep = 6;
         else
             SetStep(10);
         break;
@@ -169,20 +169,20 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         if (m_pMemory)
             delete m_pMemory;
         m_pMemory = TNULL;
-        ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
+        ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pSaveFile);
         pSave->SaveGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSave);
-        m_iUnk08 = 7;
+        m_iStep = 7;
         break;
     }
     case 7:
         switch (m_iSaveAnswer) {
         case 0:
-            m_iUnk08 = 0;
+            m_iStep = 0;
             break;
         case 2:
-            m_iUnk08 = 2;
+            m_iStep = 2;
             break;
         default:
             m_pState->StartLevel(0xE);
@@ -196,7 +196,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         pSaveLoad->LoadForNewGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSaveLoad);
-        m_iUnk08 = 3;
+        m_iStep = 3;
         break;
     }
     case 4: {
@@ -205,7 +205,7 @@ void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
         pLoad->LoadGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pLoad);
-        m_iUnk08 = 5;
+        m_iStep = 5;
         break;
     }
     case 3:
@@ -238,10 +238,10 @@ void ASaveLoadScreen::OnDeactivate()
 // The two entries' callbacks: a_pData is the screen's m_pSelf.
 void SetSaveMenuStep2(void *a_pData)
 {
-    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iUnk08 = 2;
+    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iStep = 2;
 }
 
 void SetSaveMenuStep4(void *a_pData)
 {
-    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iUnk08 = 4;
+    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iStep = 4;
 }

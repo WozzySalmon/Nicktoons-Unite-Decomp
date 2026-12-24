@@ -44,7 +44,7 @@ AShieldCalamitousCrocker::~AShieldCalamitousCrocker()
 void AShieldCalamitousCrocker::Raise()
 {
     AShield::Raise();
-    m_pUnk20->m_iFlags = 0x80;
+    m_pCollision->m_iFlags = 0x80;
 }
 
 void AShieldCalamitousCrocker::Lower()

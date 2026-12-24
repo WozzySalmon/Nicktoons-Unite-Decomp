@@ -12,7 +12,7 @@ static inline void InitNoDevice(ADeviceCommand *a_pCommand)
 {
     a_pCommand->m_iUnk04 = -1;
     a_pCommand->m_iCommand = 7;
-    a_pCommand->m_pUnk0C = TNULL;
+    a_pCommand->m_pDevice = TNULL;
 }
 
 ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent)
@@ -66,7 +66,7 @@ TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState)
 ADeviceCommand MakeCommand(TInputDevice *a_pDevice)
 {
     ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor(a_pDevice);
-    oCommand.m_pUnk0C = a_pDevice;
+    oCommand.m_pDevice = a_pDevice;
     if (a_pDevice == TNULL) {
         oCommand.m_iCommand = 6;
         return oCommand;

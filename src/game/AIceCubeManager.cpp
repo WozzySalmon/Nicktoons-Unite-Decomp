@@ -34,7 +34,7 @@ void AIceCubeManager::FreezeEntity(ANTWorldEntity *a_pEntity)
     } else {
         pCube->Shatter();
     }
-    a_pEntity->m_pUnk38 = pCube;
+    a_pEntity->m_pIceCube = pCube;
 }
 
 void AIceCubeManager::Update(TFLOAT a_fDeltaTime)

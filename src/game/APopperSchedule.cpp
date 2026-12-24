@@ -49,17 +49,17 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
     case 0x8e:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8e) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x67, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x67, -1.0f);
         return TTRUE;
     case 0x8f:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8f) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x68, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x68, -1.0f);
         return TTRUE;
     case 0x8d:
         if (m_pBehaviour->HandleTaskStart(
                 m_pManager->m_ppTasks != TNULL ? m_pManager->m_iUnk8 : -1, 0x8d) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x69, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x69, -1.0f);
         return TTRUE;
     case 9:
     case 0xA:
@@ -69,9 +69,9 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
     case 0xE: {
         // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
         // 0x10 bytes before it, as in the other enemy schedules.
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x1e, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pOwner)->SetState(0x1e, -1.0f);
             return TTRUE;
         }
         return AEnemySchedule::StartTask(a_iUnk);
@@ -96,7 +96,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xB: {
         // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
         // 0x10 bytes before it, as in the other enemy schedules.
-        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
+        AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pOwner - 0x10);
         if (pEnemy->IsKnockedDown() != 0) {
             if (m_pManager->m_fUnkC > 0.67f) {
                 OnTaskFinished(m_pManager->m_ppTasks != TNULL ? (*m_pManager->m_ppTasks)[m_pManager->m_iUnk0].m_iUnk0 : -1, 0);

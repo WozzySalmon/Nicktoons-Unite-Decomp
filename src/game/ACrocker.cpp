@@ -169,9 +169,9 @@ static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { re
 static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 {
     if (a_bSet)
-        a_pEntity->m_ucUnkB8 |= 8;
+        a_pEntity->m_ucEntityBits |= 8;
     else
-        a_pEntity->m_ucUnkB8 &= ~8;
+        a_pEntity->m_ucEntityBits &= ~8;
 }
 
 extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
@@ -266,16 +266,16 @@ ACrocker::ACrocker()
     m_oRecharge564 = (AModelInstance *)lbl_801958A0->CreateInstance(TString8("fx_crockerrecharge"));
     m_oRecharge564->SetVisible(0);
     m_oRecharge564->SetBlendModeAlpha();
-    m_oRecharge564->m_uiUnk14 |= 0x10;
+    m_oRecharge564->m_iFlags |= 0x10;
     m_oRecharge564->SetOpacity(0.0f);
     m_oRecharge564->SetBillboardUp(TVector4::VEC_NEGY);
     m_oRecharge564->SetUVWrap(0, 0);
     m_iMissileBone = m_oWand55C->GetBone(TString8("ch_locator_missile"));
 
     TINT iHealth = g_pUnk80195B1C->m_piHealth[5];
-    pChar->m_iUnk17C = iHealth;
-    m_iUnk180 = iHealth;
-    m_strUnk8 = "crocker";
+    pChar->m_iMaxHealth = iHealth;
+    m_iHealth = iHealth;
+    m_strActorName = "crocker";
     SetHudElement((AHarvesterWalkBar *)new ACrockerBossBar(static_cast<ANTCharEntity *>(this)));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
@@ -522,7 +522,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
 
     UpdateShieldEffects();
     UpdateRechargeEffect(a_fDeltaTime);
-    if (m_oComponents.GetUnk14()->m_iUnk10 == 0)
+    if (m_oComponents.GetUnk14()->m_iEnabled == 0)
         UpdateHover(a_fDeltaTime);
     UpdateStateAnimation(a_fDeltaTime);
     UpdateFacing(a_fDeltaTime);
@@ -533,7 +533,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     ((AAttackSlots *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);
     TVector4 vPosition = GetCentre();
-    m_pUnk20->m_vCentre = vPosition;
+    m_pCollision->m_vCentre = vPosition;
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     CheckStageComplete();
     if (m_fUnk66C > 0.0f)
@@ -606,7 +606,7 @@ void *ACrocker::CreateBehaviour()
 {
     ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)ACrockerBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -616,7 +616,7 @@ void ACrocker::CreateSchedule()
 {
     ACrockerSchedule *pSchedule = (ACrockerSchedule *)ACrockerSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -644,9 +644,9 @@ void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (!m_bUnk630)
         return;
     m_bUnk630 = TFALSE;
-    m_iUnk180 -= GetAttackDamage(a_iUnk);
-    if (m_iUnk180 <= 0) {
-        m_iUnk180 = 0;
+    m_iHealth -= GetAttackDamage(a_iUnk);
+    if (m_iHealth <= 0) {
+        m_iHealth = 0;
         SetStageValves(0);
     }
     GetBehaviour(this)->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
@@ -1111,7 +1111,7 @@ void ACrocker::StopWandEffect()
 void ACrocker::RestoreLife()
 {
     ANTCharEntity *pChar = this;
-    AddLife(pChar->m_iUnk17C);
+    AddLife(pChar->m_iMaxHealth);
 }
 
 void ACrocker::FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
@@ -1315,34 +1315,34 @@ void AHoverOffset::Stop() { m_iUnkC = 0; }
 TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
-        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
+        if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
+            m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
-            m_pUnk2C->m_oUnk10 = GetTransform();
+            m_pActorSlot->m_oUnk10 = GetTransform();
             SetVisible(1);
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
+                m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
                 it->SetUnk10(0);
                 i++;
             }
             FindComponent<AActorComponent>()->SetUnk10(1);
             return TTRUE;
         }
-    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
-        m_iUnk30 = 0;
+    } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
+        m_iInstruction = 0;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
+            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-            SetMatrix(m_pUnk2C->m_oUnk10);
-            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            SetMatrix(m_pActorSlot->m_oUnk10);
+            TVector4 vDirection = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1351,7 +1351,7 @@ TBOOL ACrocker::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
-        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
+        ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }
     return TFALSE;
@@ -1369,7 +1369,7 @@ void ACrocker::MoveToWaypoint()
 // fades out until 3.66 seconds and then stops. It follows the pelvis.
 void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
 {
-    if (m_oRecharge564 && (m_oRecharge564->m_uiUnk14 & 1)) {
+    if (m_oRecharge564 && (m_oRecharge564->m_iFlags & 1)) {
         // A direct (not virtual) call through a reference keeps the
         // member's address in a register, as the original does.
         ALinearPair &rFade = m_oUnk570;
@@ -1404,7 +1404,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectA->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+        m_pShieldEffectA->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vVelocity = vDown;
     }
     if (m_pShieldEffectB) {
         TVector4 vDown;
@@ -1414,7 +1414,7 @@ void ACrocker::UpdateShieldEffects()
         vDown = oMatrix.AsBasisVector4(BASISVECTOR_UP);
         vDown.Negate3();
         vDown.w = 1.0f;
-        m_pShieldEffectB->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vUnk90 = vDown;
+        m_pShieldEffectB->GetEmitter(lbl_80196EE4)->m_pUnkC->m_vVelocity = vDown;
     }
 }
 
@@ -1439,7 +1439,7 @@ TBOOL ACrocker::UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fDel
         const TVector4 &rcPosition = pEntity->m_vTranslation;
         vMove -= rcPosition;
         if (vMove.MagnitudeSqXZ() < 0.010000001f) {
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             return TTRUE;
         }
         vMove.ClampLength(a_fDeltaTime * 3.0f);
@@ -1470,13 +1470,13 @@ static void StartNextStage(ACrocker *a_pBoss)
 {
     TString8 sName;
     TINT iOldStage = a_pBoss->m_iStage;
-    if (APlayerManager::ms_pSingleton->m_apPlayers[2]->m_pUnk44C)
+    if (APlayerManager::ms_pSingleton->m_apPlayers[2]->m_pPossessedCharacter)
         APlayerManager::ms_pSingleton->m_apPlayers[2]->EndPossession();
-    if (APlayerManager::ms_pSingleton->m_apPlayers[3]->m_pUnk44C)
+    if (APlayerManager::ms_pSingleton->m_apPlayers[3]->m_pPossessedCharacter)
         APlayerManager::ms_pSingleton->m_apPlayers[3]->EndPossession();
-    if (APlayerManager::ms_pSingleton->m_apPlayers[0]->m_pUnk44C)
+    if (APlayerManager::ms_pSingleton->m_apPlayers[0]->m_pPossessedCharacter)
         APlayerManager::ms_pSingleton->m_apPlayers[0]->EndPossession();
-    if (APlayerManager::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
+    if (APlayerManager::ms_pSingleton->m_apPlayers[1]->m_pPossessedCharacter)
         APlayerManager::ms_pSingleton->m_apPlayers[1]->EndPossession();
     AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
     AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
@@ -1670,7 +1670,7 @@ void ACrockerCutSceneState::OnInsertion()
 TBOOL ACrockerCutSceneState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = AFadeTransitionState::OnUpdate(a_fDeltaTime);
-    g_oTheApp.m_pUnk30->AddTime(a_fDeltaTime);
+    g_oTheApp.m_pParticles->AddTime(a_fDeltaTime);
     ASpawnRingManager::ms_pSingleton->Update(a_fDeltaTime);
     return bResult;
 }

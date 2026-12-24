@@ -52,23 +52,23 @@ void ASandyBehaviourEscort::Tick(TFLOAT a_fDeltaTime)
 
 void ASandyBehaviourEscort::SelectSchedule()
 {
-    if (((ANTCharEntity *)m_pUnk0C)->IsDead() != 0)
+    if (((ANTCharEntity *)m_pOwner)->IsDead() != 0)
         return;
     if (m_fUnkE8 > 0.0f)
         return;
-    if (m_pUnk0C == TNULL)
+    if (m_pOwner == TNULL)
         return;
     TClass *pSandyClass = &ASandy::ms_oClass;
-    if (((ANTCharEntity *)m_pUnk0C)->GetClass()->IsA(pSandyClass) != TFALSE &&
-        ((ASandy *)m_pUnk0C)->IsPlayingFollowMe() != 0)
+    if (((ANTCharEntity *)m_pOwner)->GetClass()->IsA(pSandyClass) != TFALSE &&
+        ((ASandy *)m_pOwner)->IsPlayingFollowMe() != 0)
         return;
     if (m_pNextEscortTarget == TNULL)
         return;
 
     TFLOAT fDX = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.x -
-                 ((ANTCharEntity *)m_pUnk0C)->m_vTranslation.x;
+                 ((ANTCharEntity *)m_pOwner)->m_vTranslation.x;
     TFLOAT fDZ = ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation.z -
-                 ((ANTCharEntity *)m_pUnk0C)->m_vTranslation.z;
+                 ((ANTCharEntity *)m_pOwner)->m_vTranslation.z;
     if (fDX * fDX + fDZ * fDZ <= lbl_80195A90 * lbl_80195A90) {
         if (m_iUnkEC != TNULL)
             return;
@@ -82,17 +82,17 @@ void ASandyBehaviourEscort::SelectSchedule()
         m_pUnkE0 = m_pNextEscortTarget;
         m_pNextEscortTarget = static_cast<AEscortWaypointView *>(m_pNextEscortTarget)->m_pUnkD8;
         if (m_pNextEscortTarget == TNULL) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
+            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
     }
     if (m_iUnkEC == TNULL && Unk7F0B558C() == 0) {
-        AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
+        AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pOwner)->m_oComponents.m_pNavigator;
         if (pNav->BuildPath(((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, TNULL, 0.01f, 0) == 0) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x77);
+            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x77);
             return;
         }
-        ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x78);
+        ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x78);
         m_fUnkE8 = 1.0f;
     }
 
@@ -102,13 +102,13 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg1) {
     case 0x77:
-        ((ANTCharEntity *)m_pUnk0C)->SetState(1, -1.0f);
+        ((ANTCharEntity *)m_pOwner)->SetState(1, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTCharEntity *)m_pUnk0C)->SetState(0x6C, -1.0f);
+        ((ANTCharEntity *)m_pOwner)->SetState(0x6C, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTCharEntity *)m_pUnk0C)->SetState(0xE, -1.0f);
+        ((ANTCharEntity *)m_pOwner)->SetState(0xE, -1.0f);
         return TTRUE;
     }
     return TFALSE;
@@ -117,19 +117,19 @@ TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     if (IsEnemyAttack(a_iId) && m_iUnkF0 == 0) {
-        if (((ANTCharEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x79);
-        ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        if (pOwner->m_fUnk178 <= 0.0f) {
+        if (((ANTCharEntity *)m_pOwner)->m_ucEntityBits & 0x10)
+            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(0x79);
+        ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
+        if (pOwner->m_fHitCooldown <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
             AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
             AGlowManagerView::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }
-        if (((ANTCharEntity *)m_pUnk0C)->IsDead() && ((ANTCharEntity *)m_pUnk0C)->GetState() != 0x83) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(7);
-            ((ANTCharEntity *)m_pUnk0C)->OnDeath();
+        if (((ANTCharEntity *)m_pOwner)->IsDead() && ((ANTCharEntity *)m_pOwner)->GetState() != 0x83) {
+            ((ANTCharEntity *)m_pOwner)->FindComponent<AAISchedule>()->StartSchedule(7);
+            ((ANTCharEntity *)m_pOwner)->OnDeath();
         }
     }
 }
@@ -143,7 +143,7 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
 
     if (m_fUnkE4 < 0.0f) {
         if (m_pUnkE0 != TNULL) {
-            Unk7F28F824(((ANTCharEntity *)m_pUnk0C)->m_vTranslation,
+            Unk7F28F824(((ANTCharEntity *)m_pOwner)->m_vTranslation,
                         ((ANTCharEntity *)m_pUnkE0)->m_vTranslation,
                         ((ANTCharEntity *)m_pNextEscortTarget)->m_vTranslation, &m_fUnkE4);
             m_fUnkE4 = TMath::Max(m_fUnkE4, 0.0f);
@@ -186,7 +186,7 @@ void ASandyBehaviourEscort::ResetPathProgress()
 TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
     TFLOAT f = APlayerManager::ms_pSingleton->GetClosestPlayerDistanceSq(
-        ((ANTCharEntity *)m_pUnk0C)->m_vTranslation, 1);
+        ((ANTCharEntity *)m_pOwner)->m_vTranslation, 1);
     return f >= AGameplayData::ms_pSingleton->m_pUnk20->m_fEscortDistance * 1.1f;
 }
 

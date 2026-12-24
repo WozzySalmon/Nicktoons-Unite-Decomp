@@ -38,7 +38,7 @@ public:
 
     // 0x00..0x0B: a list node (nothing links the slots)
     ANTCharEntity *m_pOwner; // 0x0C
-    TUINT32 m_uiUnk10; // 0x10: the type (a TINT, 0 when the slot is free)
+    TUINT32 m_uiType; // 0x10: the type (a TINT, 0 when the slot is free)
     TRef<AModelInstance> m_aoModels[3]; // 0x14
     union {
         AParticleSystemGeneric *m_apSystems[1]; // 0x20: the orbit effects' particle effect
@@ -47,7 +47,7 @@ public:
     AParticle *m_pParticle;       // 0x24
     TUINT8 m_aUnk28[0x8];         // 0x28..0x2F
     AGroundParticle m_aoEffects[2];  // 0x30, 0xA0
-    TFLOAT m_fUnk110;             // 0x110: the angle of the next spiral particle
+    TFLOAT m_fSpiralAngle;             // 0x110: the angle of the next spiral particle
     TFLOAT m_fTime;               // 0x114
     TUINT8 m_aUnk118[0x8];        // 0x118..0x11F
 };

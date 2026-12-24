@@ -205,7 +205,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
         }
         if (!bFound) {
             ALoadingPiece *pNode = static_cast<ALoadingPiece *>(s_oFreeLoading.PopBack());
-            TString8 oTtl(lbl_80195918->m_oParams.m_szUnk04, TNULL);
+            TString8 oTtl(lbl_80195918->m_oParams.m_szDirectory, TNULL);
             oTtl += pNames->At(j)->m_pBuffer;
             oTtl += ".ttl";
             pNode->m_pTRB = new TTRB;
@@ -213,7 +213,7 @@ void ALevelPieceManager::Update(void *a_pUnk)
             pNode->m_oJob.InitJob(oTtl.m_pBuffer, pNode->m_pTRB);
             AAssetStreaming::ms_pSingleton->AddPendingJob(&pNode->m_oJob);
             pNode->m_oMatLibName = oTtl;
-            TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
+            TString8 oTrb(lbl_80195918->m_oParams.m_szDirectory, TNULL);
             oTrb += pNames->At(j)->m_pBuffer;
             oTrb += ".trb";
             pNode->m_pEntry = AModelManager::ms_pSingleton->LoadModelAsync(oTrb, TString8(pNames->At(j)->m_pBuffer, TNULL),
@@ -246,12 +246,12 @@ void ALevelPieceManager::Unk7F1AC5B8()
 // Brings a piece in at once.
 void ALevelPieceManager::LoadPieceNow(const TCHAR *a_szName)
 {
-    TString8 oTrb(lbl_80195918->m_oParams.m_szUnk04, TNULL);
+    TString8 oTrb(lbl_80195918->m_oParams.m_szDirectory, TNULL);
     oTrb += a_szName;
     oTrb += ".trb";
     ALoadedPiece *pNode = static_cast<ALoadedPiece *>(s_oFreeLoaded.PopBack());
     m_oLoaded.PushBack(pNode);
-    TString8 oTtl(lbl_80195918->m_oParams.m_szUnk04, TNULL);
+    TString8 oTtl(lbl_80195918->m_oParams.m_szDirectory, TNULL);
     oTtl += a_szName;
     oTtl += ".ttl";
     pNode->m_iMatLib = ATextureLibraryManager::ms_pSingleton->LoadLibrary(oTtl);

@@ -31,8 +31,8 @@ static inline TINT16 GetSequenceId(TSkeleton *a_pSkeleton, const TCHAR *a_szName
 }
 
 ANamedAnimation::ANamedAnimation(T2Allocator *a_pAllocator)
-    : m_iUnk8(-1), m_iUnkC(0), m_iUnk10(0), m_iUnk14(1), m_fUnk18(0.3f), m_fUnk1C(0.3f), m_fUnk20(1.0f),
-      m_fUnk24(1.0f), m_pUnk2C(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
+    : m_iSequence(-1), m_iOverlay(0), m_iStatic(0), m_iLoop(1), m_fBlendOut(0.3f), m_fBlendIn(0.3f), m_fWeight(1.0f),
+      m_fSpeed(1.0f), m_pUnk2C(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
 {
     m_iUnk44 = 0;
 }
@@ -49,12 +49,12 @@ TBOOL ANamedAnimation::CreateNull()
 {
     m_oName = g_strNull;
     m_oExportedName = g_strNull;
-    m_iUnk14 = 0;
-    m_iUnk8 = -1;
-    m_fUnk1C = 0.3f;
-    m_fUnk18 = 0.3f;
-    m_fUnk20 = 1.0f;
-    m_fUnk24 = 1.0f;
+    m_iLoop = 0;
+    m_iSequence = -1;
+    m_fBlendIn = 0.3f;
+    m_fBlendOut = 0.3f;
+    m_fWeight = 1.0f;
+    m_fSpeed = 1.0f;
     return TTRUE;
 }
 
@@ -63,15 +63,15 @@ TBOOL ANamedAnimation::Create(TPString8 *a_pString, TSkeletonView *a_pObj, const
     TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
     m_oName = *a_pString;
     m_oExportedName = *a_pString;
-    m_iUnk14 = a_rVec.m_iUnk10;
-    m_fUnk1C = a_rVec.m_oVec.x;
-    m_fUnk18 = a_rVec.m_oVec.y;
-    m_fUnk20 = a_rVec.m_oVec.z;
-    m_fUnk24 = a_rVec.m_oVec.w;
-    m_iUnk8 = GetSequenceId(pSkeleton, m_oExportedName.GetString());
-    if (m_iUnk8 == -1)
+    m_iLoop = a_rVec.m_iUnk10;
+    m_fBlendIn = a_rVec.m_oVec.x;
+    m_fBlendOut = a_rVec.m_oVec.y;
+    m_fWeight = a_rVec.m_oVec.z;
+    m_fSpeed = a_rVec.m_oVec.w;
+    m_iSequence = GetSequenceId(pSkeleton, m_oExportedName.GetString());
+    if (m_iSequence == -1)
         return TFALSE;
-    m_fUnk28 = pSkeleton->m_ppSequences[m_iUnk8]->m_fDuration;
+    m_fDuration = pSkeleton->m_ppSequences[m_iSequence]->m_fDuration;
     return TTRUE;
 }
 
@@ -79,23 +79,23 @@ TBOOL ANamedAnimation::CreateFromProperties(const PProperties *a_pProperties, TS
 {
     a_pProperties->GetRequiredPropertyValue(m_oName, g_strName);
     a_pProperties->GetRequiredPropertyValue(m_oExportedName, g_strExportedName);
-    m_iUnk14 = 0;
-    a_pProperties->GetOptionalPropertyBool(m_iUnk14, g_strLoop);
-    m_iUnk8 = GetSequenceId(a_pSkeleton, m_oExportedName.GetString());
-    if (m_iUnk8 == -1)
+    m_iLoop = 0;
+    a_pProperties->GetOptionalPropertyBool(m_iLoop, g_strLoop);
+    m_iSequence = GetSequenceId(a_pSkeleton, m_oExportedName.GetString());
+    if (m_iSequence == -1)
         return TFALSE;
 
-    m_iUnkC = a_pSkeleton->m_ppSequences[m_iUnk8]->IsOverlay();
-    m_fUnk28 = a_pSkeleton->m_ppSequences[m_iUnk8]->m_fDuration;
-    m_fUnk1C = 0.3f;
-    m_fUnk18 = 0.3f;
-    m_fUnk20 = 1.0f;
-    a_pProperties->GetOptionalPropertyValue(m_fUnk1C, g_strDefaultBlendInTime);
-    a_pProperties->GetOptionalPropertyValue(m_fUnk18, g_strDefaultBlendOutTime);
-    a_pProperties->GetOptionalPropertyValue(m_fUnk20, g_strDefaultWeight);
-    a_pProperties->GetOptionalPropertyValue(m_fUnk24, g_strDefaultSpeed);
-    a_pProperties->GetOptionalPropertyValue(m_fUnk24, g_strSpeed);
-    a_pProperties->GetOptionalPropertyBool(m_iUnk10, g_strStatic);
+    m_iOverlay = a_pSkeleton->m_ppSequences[m_iSequence]->IsOverlay();
+    m_fDuration = a_pSkeleton->m_ppSequences[m_iSequence]->m_fDuration;
+    m_fBlendIn = 0.3f;
+    m_fBlendOut = 0.3f;
+    m_fWeight = 1.0f;
+    a_pProperties->GetOptionalPropertyValue(m_fBlendIn, g_strDefaultBlendInTime);
+    a_pProperties->GetOptionalPropertyValue(m_fBlendOut, g_strDefaultBlendOutTime);
+    a_pProperties->GetOptionalPropertyValue(m_fWeight, g_strDefaultWeight);
+    a_pProperties->GetOptionalPropertyValue(m_fSpeed, g_strDefaultSpeed);
+    a_pProperties->GetOptionalPropertyValue(m_fSpeed, g_strSpeed);
+    a_pProperties->GetOptionalPropertyBool(m_iStatic, g_strStatic);
 
     TPString8 strFinishType;
     a_pProperties->GetOptionalPropertyValue(strFinishType, g_strDefaultFinishType);

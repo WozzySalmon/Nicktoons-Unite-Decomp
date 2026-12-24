@@ -13,7 +13,7 @@
 AScrewHudElement::AScrewHudElement()
     : AHudElement(2)
 {
-    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pUnk = AHudData::ms_pSingleton->m_pBars;
     for (TINT i = 0; i < 6; i++) {
         m_apElements[i] = new AGUIMaterialPicture("ScrewBit");
         m_apElements[i]->m_uiFlags &= ~1;
@@ -67,7 +67,7 @@ TBOOL AScrewHudElement::Show()
 
 void AScrewHudElement::AttachElements()
 {
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     for (TINT i = 0; i < 6; i++) {
         m_apElements[i]->RemoveFromParent();
         pRoot->AddChildTail(m_apElements[i]);
@@ -76,7 +76,7 @@ void AScrewHudElement::AttachElements()
 
 void AScrewHudElement::AttachText()
 {
-    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     m_pElement->RemoveFromParent();
     pRoot->AddChildTail(m_pElement);
 }

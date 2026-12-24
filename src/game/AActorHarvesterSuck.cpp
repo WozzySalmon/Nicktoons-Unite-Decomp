@@ -18,7 +18,7 @@ AActorHarvesterSuck::~AActorHarvesterSuck()
 void AActorHarvesterSuck::Tick(TFLOAT a_fDeltaTime)
 {
     APopperVacuum *pUnk = &m_oUnk170;
-    if (m_oUnk170.m_iUnk00 != 0) {
+    if (m_oUnk170.m_iRunning != 0) {
         TVector4 vDir = GetFacing();
         vDir.y = 0.0f;
         vDir.NormaliseXZ();

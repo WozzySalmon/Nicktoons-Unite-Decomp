@@ -69,7 +69,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
                 void *pVec = &m_wszMessage;
                 Unk7F0124B0(pVec, 0x80, 0xAF, &value);
             }
-            ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+            ShowMessage((const TWCHAR *)&m_wszMessage, AHudData::ms_pSingleton->m_pMessageBox->m_fBoxGhostTime, 400);
             m_iState5C = 1;
             m_fTimer60 = 4.0f;
             if (m_pBoxDoor != TNULL)

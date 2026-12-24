@@ -26,17 +26,17 @@ TFLOAT AEntityAnimUnitTest::UnkStripped1() { return 0.0f; }
 
 AEntityAnimUnitTest::AEntityAnimUnitTest()
 {
-    m_fUnk80 = 0.4f;
+    m_fEntityRadius = 0.4f;
     TFLOAT fOne = 1.0f;
     TFLOAT fHalf = 0.5f;
     SetHalfSize(TVector4(fOne, fHalf, fOne, fOne));
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
-    m_pUnk20->m_vHalfSize = TVector4(fOne, fHalf, fOne, fOne);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), -1);
+    m_pCollision->m_vHalfSize = TVector4(fOne, fHalf, fOne, fOne);
 }
 
 AEntityAnimUnitTest::~AEntityAnimUnitTest()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
@@ -48,8 +48,8 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
-        m_pUnk20->m_vCentre, m_pUnk20->m_vHalfSize, TVector4::VEC_NEGY,
-        &fDistance, &oOut18, 0.0f, &iOut4C, m_pUnk20, 0, 0, -0xB1, 0x27);
+        m_pCollision->m_vCentre, m_pCollision->m_vHalfSize, TVector4::VEC_NEGY,
+        &fDistance, &oOut18, 0.0f, &iOut4C, m_pCollision, 0, 0, -0xB1, 0x27);
 
     if (pHit && pHit->m_iOwnerKind == 2) {
         // m_pUnk34 is the entity's TObject part at +0x18. GCC knows the
@@ -67,7 +67,7 @@ void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
         oVector.y = m_fUnkD0;
     SetPosition(oVector);
     TVector4 oResult = GetCentre();
-    m_pUnk20->SetUnk10(oResult);
+    m_pCollision->SetUnk10(oResult);
 }
 
 TVector4 AEntityAnimUnitTest::GetReactionForce(const TVector4 &a_rVec, AMotorComponent *a_pMotor)

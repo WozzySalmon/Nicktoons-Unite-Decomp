@@ -70,10 +70,10 @@ void AFollowPositions::UpdatePositions()
 
     TVector4 vForward = m_pPlayer->GetFacing();
     TVector4 *pLook;
-    if (m_pPlayer->m_pUnk44C == TNULL)
+    if (m_pPlayer->m_pPossessedCharacter == TNULL)
         pLook = m_pPlayer->GetHalfSize();
     else
-        pLook = m_pPlayer->m_pUnk44C->GetHalfSize();
+        pLook = m_pPlayer->m_pPossessedCharacter->GetHalfSize();
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
     if (fReach > 0.15f)

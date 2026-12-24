@@ -80,37 +80,37 @@ TBOOL ACalamitousSchedule::StartTask(TINT a_iUnk)
     case 0xae:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xae))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa2, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa2, -1.0f);
         break;
     case 0xad:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa1, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa1, -1.0f);
         break;
     case 0xab:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xab))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa3, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa3, -1.0f);
         break;
     case 0xac:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xac))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa4, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa4, -1.0f);
         break;
     case 0xaf:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, a_iUnk))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa5, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa5, -1.0f);
         break;
     case 0xb0:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xb0))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa6, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa6, -1.0f);
         break;
     case 0xb1:
         if (m_pBehaviour->HandleTaskStart(m_pManager->m_ppTasks ? m_pManager->m_iUnk8 : -1, 0xb1))
             break;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(0xa9, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(0xa9, -1.0f);
         break;
     default:
 
@@ -124,7 +124,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0xAB:
     case 0xAC: {
-        if (((ACalamitousView *)m_pUnk0C)->m_pUnk850 == TNULL) {
+        if (((ACalamitousView *)m_pOwner)->m_pUnk850 == TNULL) {
             TFLOAT f = m_pManager->GetTaskTimeLimit();
             if (f > 0.0f) {
                 TFLOAT fTime = m_pManager->GetTaskTime();
@@ -139,7 +139,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0xAE:
-        if (((ACalamitousView *)m_pUnk0C)->m_pUnk850 == TNULL)
+        if (((ACalamitousView *)m_pOwner)->m_pUnk850 == TNULL)
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
@@ -162,7 +162,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0xB1:
-        if (((ACalamitousView *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedMoveStart() != 0)
+        if (((ACalamitousView *)((TUINT8 *)m_pOwner - 0x10))->HasReachedMoveStart() != 0)
             OnTaskFinished(0xB1, 0);
         return;
     default:

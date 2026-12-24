@@ -53,7 +53,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     const TFLOAT fTwoPi = g_fTwoPi;
     m_oUnk190.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
     m_oUnk190.GetTranslation() = vPosition;
-    m_pUnk1D0->m_pUnk6C = &m_oUnk190;
+    m_pUnk1D0->m_pMatrix = &m_oUnk190;
 
     APlayerData *pUnk34 = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pUnk34->m_fUnkEC;
@@ -67,7 +67,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
         AKeyframedValue *pUnk144 = &m_oUnk144;
 
         pUnk144->Update(a_fDeltaTime);
-        TFLOAT fValue = pUnk144->m_fUnk38;
+        TFLOAT fValue = pUnk144->m_fValue;
         if (fValue <= 0.0f) {
             m_iActive = 0;
             SetVisible(0);
@@ -87,7 +87,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
 
             AKeyframedValue *pUnk100 = &m_oUnk100;
             pUnk100->Update(a_fDeltaTime);
-            TFLOAT fColour = pUnk100->m_fUnk38 * m_fUnk1D4;
+            TFLOAT fColour = pUnk100->m_fValue * m_fUnk1D4;
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
             m_oUnkD0.m_vUnk10.Set(fColour, fColour, fColour, 1.0f);

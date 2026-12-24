@@ -81,7 +81,7 @@ void ABeamEffect::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
         }
         for (TINT j = 0; j < 2; j++) {
             m_aoModels[i][j]->SetVisible(0);
-            m_aoModels[i][j]->m_uiUnk14 |= 0x10;
+            m_aoModels[i][j]->m_iFlags |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
             m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk98));
@@ -146,7 +146,7 @@ void ABeamEffect::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
 
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
-        pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
+        pFilter = ((ANTWorldEntity *)m_pOwner)->m_pCollision;
     TVector4 vHitPosition;
     ACollisionHitList oHits;
     ACollisionHitView *pHit = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(

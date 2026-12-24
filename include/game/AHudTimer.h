@@ -22,8 +22,8 @@ public:
     void UpdateTime(TFLOAT a_fDeltaTime);
     void ResetTime();
 
-    TFLOAT m_fUnk4C;      // 0x4C: time shown
-    TFLOAT m_fUnk50;      // 0x50: time to show (0: not showing)
+    TFLOAT m_fShownTime;      // 0x4C: time shown
+    TFLOAT m_fDuration;      // 0x50: time to show (0: not showing)
     void *m_pFont;        // 0x54
     T2GUITextBox *m_pText; // 0x58
     // 0x5C bytes: its own functions never touch anything past m_pText (the

@@ -30,10 +30,10 @@ TDEFINE_CLASS(APlayerInputComponent, ANTEntityComponent, 0x10000, 16);
 APlayerInputComponent::APlayerInputComponent()
 {
     m_pUnk18 = TNULL;
-    m_vUnk1C = TVector2::VEC_ZERO;
-    m_iUnk24 = 0;
-    m_iUnk28 = 0;
-    m_iUnk2C = 0;
+    m_vMovement = TVector2::VEC_ZERO;
+    m_iJumpPressed = 0;
+    m_iJumpHeld = 0;
+    m_iJumpReleased = 0;
     m_iUnk30 = 0;
     m_iUnk34 = 0;
     m_iUnk38 = 0;
@@ -41,17 +41,17 @@ APlayerInputComponent::APlayerInputComponent()
     m_iUnk40 = 0;
     m_iUnk44 = 0;
     m_iUnk48 = 0;
-    m_iUnk4C = 0;
+    m_iShoulderHeld = 0;
     m_iUnk50 = 0;
     m_iUnk54 = 0;
     m_iUnk58 = 0;
     m_iUnk5C = 0;
     m_iUnk60 = 0;
     m_iUnk64 = 0;
-    m_iUnk68 = 1;
-    m_fUnk90 = 0.0f;
-    m_fUnk94 = 0.0f;
-    m_fUnk98 = 0.0f;
+    m_iUseCamera = 1;
+    m_fNextWeaponTime = 0.0f;
+    m_fPreviousWeaponTime = 0.0f;
+    m_fMovementTime = 0.0f;
     m_fUnk08 = 0.0f;
 }
 
@@ -70,40 +70,40 @@ void APlayerInputComponent::OnVisibilityChanged(TBOOL a_bVisible)
 void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 {
     if (!((TInputDevice *)APlayerManager::ms_pSingleton
-              ->m_aiControllers[(TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318])
+              ->m_aiControllers[(TINT)((APlayerEntity *)m_pOwner)->m_iPlayerIndex])
              ->IsEnabled())
         ReleaseAllButtons();
 
-    if (m_fUnk98 > 0.0f)
-        m_fUnk98 -= a_fDeltaTime;
+    if (m_fMovementTime > 0.0f)
+        m_fMovementTime -= a_fDeltaTime;
 
     if (m_pUnk18 == TNULL)
         return;
 
-    APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
+    APlayerEntity *pPlayer = (APlayerEntity *)m_pOwner;
     if (pPlayer->IsDead() != 0 || pPlayer->IsKnockedBack()) {
         ResetAxes();
         return;
     }
 
-    if (m_vUnk1C.MagnitudeSq() >= lbl_801984F0) {
+    if (m_vMovement.MagnitudeSq() >= lbl_801984F0) {
         TFLOAT fScale = 40.0f;
         if (m_iUnk30 != 0)
-            m_vUnk1C.Multiply(1.0f / (TFLOAT)m_iUnk30);
+            m_vMovement.Multiply(1.0f / (TFLOAT)m_iUnk30);
 
         TINT iState = pPlayer->GetState();
         if (iState == 0x10)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
-            ((AMotorComponent *)m_pUnk18)->SetStick(m_vUnk1C * fScale, a_fDeltaTime);
+            ((AMotorComponent *)m_pUnk18)->SetStick(m_vMovement * fScale, a_fDeltaTime);
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
-            (iState == 0x17 && ((APlayerEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
-            TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
-                            (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
+            (iState == 0x17 && ((APlayerEntity *)m_pOwner)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
+            TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fSpeedBoost + pPlayer->m_fUnk158) /
+                            (pPlayer->m_fMoveSpeed * pPlayer->m_fSpeedBoost + pPlayer->m_fMoveSpeed);
             if (((AMotorComponent *)m_pUnk18)->IsMovementLocked() == 0) {
-                if (m_vUnk1C.Magnitude() > fLimit)
+                if (m_vMovement.Magnitude() > fLimit)
                     pPlayer->SetState(1, -1.0f);
                 else
                     pPlayer->SetState(0, -1.0f);
@@ -115,16 +115,16 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
             pPlayer->SetState(2, -1.0f);
     }
 
-    if (m_iUnk24 != 0) {
+    if (m_iJumpPressed != 0) {
         pPlayer->OnJumpPressed();
-        m_iUnk24 = 0;
+        m_iJumpPressed = 0;
     }
-    if (m_iUnk28 != 0)
+    if (m_iJumpHeld != 0)
         pPlayer->OnJumpButton(0);
-    if (m_iUnk2C != 0) {
+    if (m_iJumpReleased != 0) {
         pPlayer->OnJumpButton(1);
-        m_iUnk2C = 0;
-        m_iUnk28 = 0;
+        m_iJumpReleased = 0;
+        m_iJumpHeld = 0;
     }
     if (m_iUnk34 != 0) {
         pPlayer->OnCommandButton(0);
@@ -151,26 +151,26 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         m_iUnk60 = 0;
     }
     if (m_iUnk40 != 0) {
-        if (m_fUnk90 > 0.0f) {
-            m_fUnk90 -= a_fDeltaTime;
+        if (m_fNextWeaponTime > 0.0f) {
+            m_fNextWeaponTime -= a_fDeltaTime;
         } else {
-            m_fUnk90 = 0.3f;
+            m_fNextWeaponTime = 0.3f;
             if (pPlayer->CanSwitchWeapon()) {
-                AWeaponManager::ms_pSingleton->SelectNext(pPlayer->m_pUnk318);
-                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
+                AWeaponManager::ms_pSingleton->SelectNext(pPlayer->m_iPlayerIndex);
+                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_iPlayerIndex)
+                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_iPlayerIndex));
             }
         }
     }
     if (m_iUnk44 != 0) {
-        if (m_fUnk94 > 0.0f) {
-            m_fUnk94 -= a_fDeltaTime;
+        if (m_fPreviousWeaponTime > 0.0f) {
+            m_fPreviousWeaponTime -= a_fDeltaTime;
         } else {
-            m_fUnk94 = 0.3f;
+            m_fPreviousWeaponTime = 0.3f;
             if (pPlayer->CanSwitchWeapon()) {
-                AWeaponManager::ms_pSingleton->SelectPrevious(pPlayer->m_pUnk318);
-                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
+                AWeaponManager::ms_pSingleton->SelectPrevious(pPlayer->m_iPlayerIndex);
+                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_iPlayerIndex)
+                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_iPlayerIndex));
             }
         }
     }
@@ -179,13 +179,13 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 
 void APlayerInputComponent::ResetAxes()
 {
-    m_vUnk1C = TVector2::VEC_ZERO;
+    m_vMovement = TVector2::VEC_ZERO;
     m_iUnk30 = 0;
 }
 
 void APlayerInputComponent::Unk7F0BBC9C()
 {
-    m_iUnk4C = 0;
+    m_iShoulderHeld = 0;
 }
 
 TVector2 GetStickAxes(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
@@ -199,7 +199,7 @@ TVector2 GetStickAxes(TInputInterface::InputEvent *a_pEvent, TINT a_iDoodad)
 
 TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputEvent *a_pEvent)
 {
-    if (m_iUnk10 == 0 || m_fUnk98 > 0.0f)
+    if (m_iEnabled == 0 || m_fMovementTime > 0.0f)
         return 0;
 
     if (m_iUnk64 != 0 && (TUINT)(a_iDoodad - 0x28) > 1U && a_iDoodad != 0x39) {
@@ -208,9 +208,9 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
         return 0;
     }
 
-    if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
+    if (((APlayerEntity *)m_pOwner)->HasUnk4E0() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
         a_iDoodad != 0x39 && a_iDoodad != 0x29 && a_iDoodad != 0x28) {
-        ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
+        ((APlayerEntity *)m_pOwner)->StruggleAgainstChains();
         ResetAxes();
         return 0;
     }
@@ -222,26 +222,26 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     switch (a_iDoodad) {
     case 0xF: {
-        if (m_iUnk68 == 1) {
-            m_vUnk70 = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk30;
-            m_vUnk80 = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk10;
-            m_vUnk70.y = 0.0f;
-            m_vUnk80.y = 0.0f;
-            m_vUnk70.Normalize();
-            m_vUnk80.Normalize();
+        if (m_iUseCamera == 1) {
+            m_vCameraForward = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk30;
+            m_vCameraRight = ((ACameraView *)ACameraController::ms_pSingleton->m_pCamera)->m_vecUnk10;
+            m_vCameraForward.y = 0.0f;
+            m_vCameraRight.y = 0.0f;
+            m_vCameraForward.Normalize();
+            m_vCameraRight.Normalize();
         }
         TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_LEFT);
-        if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
-            m_iUnk68 = 1;
-            ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
+        if (((APlayerEntity *)m_pOwner)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
+            m_iUseCamera = 1;
+            ((APlayerEntity *)m_pOwner)->StruggleAgainstChains();
         }
         if (oStick.x != 0.0f) {
-            oAxes.x += m_vUnk80.x * oStick.x;
-            oAxes.y += m_vUnk80.z * oStick.x;
+            oAxes.x += m_vCameraRight.x * oStick.x;
+            oAxes.y += m_vCameraRight.z * oStick.x;
         }
         if (oStick.y != 0.0f) {
-            oAxes.x += m_vUnk70.x * oStick.y;
-            oAxes.y += m_vUnk70.z * oStick.y;
+            oAxes.x += m_vCameraForward.x * oStick.y;
+            oAxes.y += m_vCameraForward.z * oStick.y;
         }
         m_iUnk30++;
         break;
@@ -261,24 +261,24 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x30:
         if (a_pEvent->m_eEventType == 0) {
-            m_iUnk24 = 1;
-            m_iUnk28 = 1;
+            m_iJumpPressed = 1;
+            m_iJumpHeld = 1;
         } else if (a_pEvent->m_eEventType == 1) {
-            m_iUnk2C = 1;
+            m_iJumpReleased = 1;
         }
         break;
 
     case 0x3C:
         if (a_pEvent->m_eEventType == 0) {
             AWeaponManager::ms_pSingleton->SelectNext(iPlayer);
-            m_fUnk90 = 0.3f;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            m_fNextWeaponTime = 0.3f;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk40 = 0;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             AWorldStateView::ms_pSingleton->ShowHUD();
@@ -288,14 +288,14 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     case 0x3D:
         if (a_pEvent->m_eEventType == 0) {
             AWeaponManager::ms_pSingleton->SelectPrevious(iPlayer);
-            m_fUnk94 = 0.3f;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            m_fPreviousWeaponTime = 0.3f;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk44 = 0;
-            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iHudElement;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             AWorldStateView::ms_pSingleton->ShowHUD();
@@ -323,7 +323,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
                     break;
                 }
             } else {
-                if (((APlayerEntity *)m_pUnk0C)->CanSwapPlayer() != TTRUE)
+                if (((APlayerEntity *)m_pOwner)->CanSwapPlayer() != TTRUE)
                     return 0;
                 switch (a_iDoodad) {
                 case 0x10:
@@ -348,10 +348,10 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x3B:
         if (a_pEvent->m_eEventType == 0) {
-            ((APlayerEntity *)m_pUnk0C)->OnShieldButton(0, 1);
+            ((APlayerEntity *)m_pOwner)->OnShieldButton(0, 1);
             m_iUnk48 = 1;
         } else if (a_pEvent->m_eEventType == 1) {
-            ((APlayerEntity *)m_pUnk0C)->OnShieldButton(1, 1);
+            ((APlayerEntity *)m_pOwner)->OnShieldButton(1, 1);
             m_iUnk48 = 0;
         }
         break;
@@ -370,10 +370,10 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     case 0x2E:
         if (a_pEvent->m_eEventType == 0) {
             m_iUnk5C = 1;
-            m_iUnk4C = 1;
+            m_iShoulderHeld = 1;
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk60 = 1;
-            m_iUnk4C = 0;
+            m_iShoulderHeld = 0;
         }
         break;
 
@@ -395,7 +395,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     if (bRepeat)
         a_pEvent->StartRepeat();
     oAxes.ClampMagnitude(1.0f);
-    m_vUnk1C += oAxes;
+    m_vMovement += oAxes;
     return iResult;
 }
 
@@ -409,20 +409,20 @@ void APlayerInputComponent::SetOwner(void *a_pUnk)
 
 void APlayerInputComponent::ReleaseAllButtons()
 {
-    if (m_iUnk4C == 1) {
+    if (m_iShoulderHeld == 1) {
         m_iUnk60 = 1;
-        m_iUnk4C = 0;
+        m_iShoulderHeld = 0;
     }
     if (m_iUnk50 == 1) {
         m_iUnk58 = 1;
         m_iUnk50 = 0;
     }
     if (m_iUnk48 == 1) {
-        ((APlayerEntity *)m_pUnk0C)->OnShieldButton(1, 1);
+        ((APlayerEntity *)m_pOwner)->OnShieldButton(1, 1);
         m_iUnk48 = 0;
     }
     if (m_iUnk3C == 1) {
-        APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
+        APlayerEntity *pPlayer = (APlayerEntity *)m_pOwner;
         m_iUnk3C = 0;
         m_iUnk38 = 1;
         if (pPlayer != TNULL)

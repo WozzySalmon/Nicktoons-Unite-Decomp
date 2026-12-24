@@ -135,7 +135,7 @@ public:
     TUINT8 m_aUnk114[0x120 - 0x114];  // 0x114..0x11F
 };
 
-inline ANTCharEntity *AEnemyBehaviour::GetOwner() const { return (ANTCharEntity *)m_pUnk0C; }
-inline AEnemy *AEnemyBehaviour::GetEnemy() const { return (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10); }
+inline ANTCharEntity *AEnemyBehaviour::GetOwner() const { return (ANTCharEntity *)m_pOwner; }
+inline AEnemy *AEnemyBehaviour::GetEnemy() const { return (AEnemy *)((TUINT8 *)m_pOwner - 0x10); }
 
 #endif

@@ -47,7 +47,7 @@ void AElectricBeam::CreateBeam(TINT a_iIndex)
     }
 
     m_oModel->SetBlendModeAlpha();
-    m_oModel->m_uiUnk14 |= 0x10;
+    m_oModel->m_iFlags |= 0x10;
     m_oModel->SetUVWrap(0, 0);
     m_oModel->SetVisible(1);
     ARandomKeyframedPair *pState = &m_oState;
@@ -77,7 +77,7 @@ void AElectricBeam::GetBeamPosition(TVector4 &a_rVector)
 
 void AElectricBeam::UpdateBeam(TFLOAT a_fUnk)
 {
-    if (m_oModel->m_uiUnk14 & 1) {
+    if (m_oModel->m_iFlags & 1) {
         ARandomKeyframedPair *pState = &m_oState;
         TINT iOldIndex = pState->m_iIndex;
         pState->ARandomKeyframedPair::Update(a_fUnk);

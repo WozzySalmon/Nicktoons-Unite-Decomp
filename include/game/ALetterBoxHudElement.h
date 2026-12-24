@@ -35,8 +35,8 @@ public:
 
     TGenericListener m_oListener; // 0x18
     TINT m_iUnk2C;             // 0x2C
-    TGUIRectangle m_oUnk30;    // 0x30: the top bar
-    TGUIRectangle m_oUnk40;    // 0x40: the bottom bar
+    TGUIRectangle m_oTopBar;    // 0x30: the top bar
+    TGUIRectangle m_oBottomBar;    // 0x40: the bottom bar
     TFLOAT m_fUnk50;           // 0x50
     TFLOAT m_fUnk54;           // 0x54
 };

@@ -49,7 +49,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
         m_aSnowflakes[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aSnowflakes[i]->SetVisible(0);
         m_aSnowflakes[i]->SetBlendModeAlpha();
-        m_aSnowflakes[i]->m_uiUnk14 |= 0x10;
+        m_aSnowflakes[i]->m_iFlags |= 0x10;
     }
 
     m_aSnowflakes[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f,

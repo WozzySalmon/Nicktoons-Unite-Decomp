@@ -36,7 +36,7 @@ APropPlatform::APropPlatform()
       m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
       m_fUnk250(30.0f), m_fUnk254(10.0f)
 {
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
 }
 
 APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
@@ -51,15 +51,15 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
       m_oEntries(&lbl_80197624, 0x20, 0x20), m_iSound(-1), m_iUnk24C(-1),
       m_fUnk250(30.0f), m_fUnk254(10.0f)
 {
-    m_ucUnkB8 |= 0x80;
+    m_ucEntityBits |= 0x80;
 
     if (a_iUnk == 1) {
-        m_pUnk20 = new ACollisionObject(this, -1);
-        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pUnk18->m_pCollision;
+        m_pCollision = new ACollisionObject(this, -1);
+        ACollisionModelSet *pSet = m_pAnimD0->GetModelRef()->m_pModel->m_pCollision;
         if (pSet) {
             ACollisionModelInstance *pList = new ACollisionModelInstance();
-            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pUnk04);
-            m_pUnk20->m_pList = pList;
+            pList->Create(pSet, (AModelInstanceView *)m_pAnimD0->GetModelRef()->m_pSceneObject);
+            m_pCollision->m_pList = pList;
         }
         SetVisible(1);
         ResetComponents();
@@ -236,7 +236,7 @@ void APropPlatform::MoveTowards(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
     ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
         GetCentre(), *GetHalfSize(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
-        m_pUnk20, TNULL, 2, -1, 0x27);
+        m_pCollision, TNULL, 2, -1, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iOwnerKind - 1) <= 1) {
         TObject &rObject = *pHit->m_pOwner;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
@@ -448,10 +448,10 @@ TUnk7F15039CGroup::TUnk7F15039CGroup() : m_iUnk1D4(0), m_iUnk1D8(0), m_iUnk1DC(0
 
 void APropPlatform::SetHalfSize(const TVector4 &a_rcColour)
 {
-    if (m_pUnk20)
-        m_pUnk20->m_vHalfSize = a_rcColour;
+    if (m_pCollision)
+        m_pCollision->m_vHalfSize = a_rcColour;
     ANTWorldEntity::SetHalfSize(a_rcColour);
-    m_fUnk80 = a_rcColour.Magnitude();
+    m_fEntityRadius = a_rcColour.Magnitude();
 }
 
 void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)

@@ -35,12 +35,12 @@ ACalamitousTurret::ACalamitousTurret(const TPString8 &a_rName)
 
 ACalamitousTurret::~ACalamitousTurret()
 {
-    if (m_pUnk20) {
-        if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Destruct(3);
+    if (m_pCollision) {
+        if (m_pCollision->m_pList)
+            m_pCollision->m_pList->Destruct(3);
     }
-    if (m_pUnk20)
-        delete m_pUnk20;
+    if (m_pCollision)
+        delete m_pCollision;
 }
 
 // Copies through a by-value parameter (the original reads the words

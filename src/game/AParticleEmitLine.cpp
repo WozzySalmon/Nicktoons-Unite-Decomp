@@ -27,31 +27,31 @@ TDEFINE_CLASS(AParticleEmitLine, AParticleEmitStrategy, 0x10000, 4);
 
 void AParticleEmitLine::LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType)
 {
-    a_pProperties->GetRequiredPropertyValue(m_fUnkC, g_strWidth);
-    m_fUnkC = m_fUnkC * 0.5f;
+    a_pProperties->GetRequiredPropertyValue(m_fHalfWidth, g_strWidth);
+    m_fHalfWidth = m_fHalfWidth * 0.5f;
 
     const PPropertyValue *pValue = a_pProperties->GetOptionalProperty(g_strHalfAngle, PPropertyValue::TYPE_ARRAY);
     PPropertyValueArray *pArray = pValue->GetArray();
     TFLOAT fFirst = pArray->GetValue(0)->GetFloat();
     TFLOAT fSecond = pArray->GetValue(1)->GetFloat();
     TFLOAT fAngle = fFirst * 0.01745329424738884f;
-    m_fUnk4 = fAngle;
-    m_fUnk8 = fSecond * 0.01745329424738884f;
+    m_fHalfAngleMin = fAngle;
+    m_fHalfAngleMax = fSecond * 0.01745329424738884f;
     if (g_fHalfPi < fAngle)
-        m_fUnk4 = g_fHalfPi;
-    if (g_fHalfPi < m_fUnk8)
-        m_fUnk8 = g_fHalfPi;
+        m_fHalfAngleMin = g_fHalfPi;
+    if (g_fHalfPi < m_fHalfAngleMax)
+        m_fHalfAngleMax = g_fHalfPi;
 }
 
 void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
 {
-    TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
+    TVector4 vDirection = a_pEmitter->m_pUnkC->m_vVelocity;
     vDirection.Negate3();
 
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
     TVector4 vResult = TVector4::VEC_ZERO;
-    if (m_fUnk4 == 0.0f && m_fUnk8 == 0.0f) {
+    if (m_fHalfAngleMin == 0.0f && m_fHalfAngleMax == 0.0f) {
         vResult = vDirection;
     } else {
         TFLOAT fDot = TVector4::DotProduct3(vDirection, g_vUnk800E8A70);
@@ -65,8 +65,8 @@ void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
             vAxis.Normalise();
         }
 
-        TFLOAT fMinAngle = m_fUnk4;
-        TFLOAT fMaxAngle = m_fUnk8;
+        TFLOAT fMinAngle = m_fHalfAngleMin;
+        TFLOAT fMaxAngle = m_fHalfAngleMax;
         TFLOAT fAngle;
         if (fMinAngle == fMaxAngle)
             fAngle = fMinAngle;
@@ -91,7 +91,7 @@ void AParticleEmitLine::PickDirectionAndPosition(AParticleEmitter *a_pEmitter, T
         mMatrix.LookAtDirection(*a_pDirection, TVector4::VEC_NEGY);
 
     TVector4 vLineDirection = mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-    const TVector4 &rOrigin = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;
-    TVector4 vPosition = rOrigin + vLineDirection * pRandom->GetFloatMinMax(-m_fUnkC, m_fUnkC);
+    const TVector4 &rOrigin = a_pEmitter->m_pUnkC->m_pSystem->m_vPosition;
+    TVector4 vPosition = rOrigin + vLineDirection * pRandom->GetFloatMinMax(-m_fHalfWidth, m_fHalfWidth);
     *a_pPosition = vPosition;
 }

@@ -56,7 +56,7 @@ ALoadingIcon::~ALoadingIcon()
 
 TBOOL ALoadingIcon::Update(TFLOAT a_fDeltaTime)
 {
-    ARenderer *pApp = g_oTheApp.m_pUnk24;
+    ARenderer *pApp = g_oTheApp.m_pRenderer;
     TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
     m_iFrame++;

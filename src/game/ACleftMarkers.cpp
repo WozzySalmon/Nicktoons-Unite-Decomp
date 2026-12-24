@@ -26,7 +26,7 @@ ACleftMarkers::~ACleftMarkers() {}
 
 TFLOAT ACleftMarkers::GetRange()
 {
-    return GetOwner()->m_fUnk80 + 1.0f;
+    return GetOwner()->m_fEntityRadius + 1.0f;
 }
 
 void *ACleftMarkers::CreateMarker()
@@ -39,7 +39,7 @@ TINT ACleftMarkers::GetMode()
     AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     if (!pManager->IsUnlocked(AWeaponManager::GetWeaponOwner(14), 14))
         return 0;
-    if (((ANTCharEntity *)GetTimmy())->m_iUnk174 != 2 || GetOwner() != GetTimmy())
+    if (((ANTCharEntity *)GetTimmy())->m_iWeapon != 2 || GetOwner() != GetTimmy())
         return 1;
     return 2;
 }

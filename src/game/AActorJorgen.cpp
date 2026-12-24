@@ -20,7 +20,7 @@ TDEFINE_CLASS(AActorJorgen, AActorTokenMiniGame, 0x10000, 16);
 AActorJorgen::AActorJorgen()
     : AActorTokenMiniGame(s_strActorJorgen.m_oString)
 {
-    m_strUnk8 = "jorgen";
+    m_strActorName = "jorgen";
 }
 
 void AActorJorgen::PostCreate()
@@ -29,7 +29,7 @@ void AActorJorgen::PostCreate()
 
     TVector4 vUnk(0.8f, 1.25f, 0.8f, 1.0f);
     SetHalfSize(vUnk);
-    m_pUnk20->m_vHalfSize = vUnk;
+    m_pCollision->m_vHalfSize = vUnk;
 }
 
 // Stand-in: the original's .rodata has this -1.0f after the slot-35

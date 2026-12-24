@@ -56,7 +56,7 @@ void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
         TObject &rObject = *(TObject *)a_pUnk;
         TClass *pTimmyClass = &ATimmy::ms_oClass;
         if (rObject.GetClass()->IsA(pTimmyClass)
-            && static_cast<APlayerEntity &>(rObject).m_iUnk174 == 2) {
+            && static_cast<APlayerEntity &>(rObject).m_iWeapon == 2) {
             if (m_pUnk190) {
                 m_pAnimD0->PlayAnimation(s_strAPropValveValveOpen.m_oString);
                 m_fUnk180 = 1.0f;

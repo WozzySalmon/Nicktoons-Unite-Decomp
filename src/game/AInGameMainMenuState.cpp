@@ -31,28 +31,28 @@ TDEFINE_CLASS_NORUNTIME(AInGameMainMenuState, ANTGameState, 0x10000, 1);
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
 {
     m_iKind = a_iKind;
-    m_pUnk58 = TNULL;
+    m_pPlasma = TNULL;
     m_pMenu = TNULL;
-    m_iUnk64 = 0;
+    m_iCloseRequested = 0;
     m_iUnk68 = 0;
-    m_iUnk6C = 0;
+    m_iQuitRequested = 0;
     m_pDevice = TNULL;
     ClearCommand(&m_oCommand);
-    m_iUnk88 = 0;
-    m_iUnk8C = 0;
+    m_iBackgroundMade = 0;
+    m_iFadingIn = 0;
     m_iUnk90 = 0;
     m_pUnk98 = TNULL;
-    m_pUnk9C = TNULL;
-    m_fUnk94 = 0.0f;
-    m_fUnkA0 = 0.0f;
+    m_pPulse = TNULL;
+    m_fFadeDelay = 0.0f;
+    m_fPulseAngle = 0.0f;
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
 AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_oCommand)
-    : m_pUnk58(TNULL), m_pMenu(TNULL), m_iUnk64(0), m_iUnk68(0), m_iUnk6C(0), m_pDevice(TNULL),
-      m_iKind(a_iKind), m_oCommand(a_oCommand), m_iUnk88(0), m_iUnk8C(0), m_fUnk94(0.0f),
-      m_pUnk98(TNULL), m_pUnk9C(TNULL), m_fUnkA0(0.0f)
+    : m_pPlasma(TNULL), m_pMenu(TNULL), m_iCloseRequested(0), m_iUnk68(0), m_iQuitRequested(0), m_pDevice(TNULL),
+      m_iKind(a_iKind), m_oCommand(a_oCommand), m_iBackgroundMade(0), m_iFadingIn(0), m_fFadeDelay(0.0f),
+      m_pUnk98(TNULL), m_pPulse(TNULL), m_fPulseAngle(0.0f)
 {
     void *pInputMap = AInputMapManagerView::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
@@ -108,20 +108,20 @@ void AInGameMainMenuState::OnInsertion()
 
 void AInGameMainMenuState::OnRemoval()
 {
-    if (m_pUnk58) {
-        m_pUnk58->RemoveFromParent();
-        delete m_pUnk58;
-        m_pUnk58 = TNULL;
+    if (m_pPlasma) {
+        m_pPlasma->RemoveFromParent();
+        delete m_pPlasma;
+        m_pPlasma = TNULL;
     }
     if (m_pUnk98) {
         m_pUnk98->RemoveFromParent();
         delete m_pUnk98;
         m_pUnk98 = TNULL;
     }
-    if (m_pUnk9C) {
-        m_pUnk9C->RemoveFromParent();
-        delete m_pUnk9C;
-        m_pUnk9C = TNULL;
+    if (m_pPulse) {
+        m_pPulse->RemoveFromParent();
+        delete m_pPulse;
+        m_pPulse = TNULL;
     }
     AGameState::OnRemoval();
 }
@@ -139,10 +139,10 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu == TNULL) {
-        if (m_iUnk64 == 1 || m_iUnk68 == 1) {
+        if (m_iCloseRequested == 1 || m_iUnk68 == 1) {
             Close();
             return TTRUE;
-        } else if (m_iUnk6C == 1) {
+        } else if (m_iQuitRequested == 1) {
             QuitToFrontEnd();
             return TFALSE;
         } else {
@@ -153,25 +153,25 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     m_pMenu->Update(a_fDeltaTime);
     if (m_pMenu == TNULL)
         return TTRUE;
-    if (m_iUnk88 == 1) {
-        if (m_iUnk8C == 1) {
-            if (m_fUnk94 > 0.0f)
-                m_fUnk94 -= a_fDeltaTime;
+    if (m_iBackgroundMade == 1) {
+        if (m_iFadingIn == 1) {
+            if (m_fFadeDelay > 0.0f)
+                m_fFadeDelay -= a_fDeltaTime;
             else
                 UpdateBackgroundFade(a_fDeltaTime);
         } else if (m_iUnk90 == 0) {
-            m_pUnk58->SetAlpha(1.0f);
+            m_pPlasma->SetAlpha(1.0f);
         } else {
-            m_pUnk58->SetAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80);
+            m_pPlasma->SetAlpha(AHudData::ms_pSingleton->m_pMenu->m_fBackgroundAlpha);
         }
     }
-    if (m_pUnk9C) {
-        m_fUnkA0 += a_fDeltaTime + a_fDeltaTime;
-        TMath::NormaliseAngle(m_fUnkA0);
-        TFLOAT fAlpha = (Unk7F312390(m_fUnkA0) + 1.0f) * 0.5f;
+    if (m_pPulse) {
+        m_fPulseAngle += a_fDeltaTime + a_fDeltaTime;
+        TMath::NormaliseAngle(m_fPulseAngle);
+        TFLOAT fAlpha = (Unk7F312390(m_fPulseAngle) + 1.0f) * 0.5f;
         fAlpha = TMath::Max(0.2f, fAlpha);
         TINT iAlpha = (TINT)(fAlpha * 255.0f);
-        m_pUnk9C->m_iUnk3C = MakeColour(iAlpha, 0xFF, iAlpha, 0xFF);
+        m_pPulse->m_iUnk3C = MakeColour(iAlpha, 0xFF, iAlpha, 0xFF);
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -185,10 +185,10 @@ void AInGameMainMenuState::OnActivate()
 
 void AInGameMainMenuState::OnDeactivate()
 {
-    if (m_pUnk58)
-        m_pUnk58->m_uiFlags &= ~1;
-    if (m_pUnk9C)
-        m_pUnk9C->m_uiFlags &= ~1;
+    if (m_pPlasma)
+        m_pPlasma->m_uiFlags &= ~1;
+    if (m_pPulse)
+        m_pPulse->m_uiFlags &= ~1;
     AGameState::OnDeactivate();
     if (m_pMenu)
         m_pMenu->OnDeactivate();
@@ -253,12 +253,12 @@ void AInGameMainMenuState::SetMenu(AInGameMenuScreen *a_pMenu)
 
 void AInGameMainMenuState::RequestClose()
 {
-    m_iUnk64 = 1;
+    m_iCloseRequested = 1;
 }
 
 void AInGameMainMenuState::RequestQuit()
 {
-    m_iUnk6C = 1;
+    m_iQuitRequested = 1;
 }
 
 void AInGameMainMenuState::QuitToFrontEnd()
@@ -273,13 +273,13 @@ void AInGameMainMenuState::SetInputEvent(void *a_pInputEvent)
 
 void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)
 {
-    m_iUnk88 = 1;
-    m_iUnk8C = a_iFadeIn;
+    m_iBackgroundMade = 1;
+    m_iFadingIn = a_iFadeIn;
     m_iUnk90 = a_iFadeIn;
     if (a_iFadeIn == 1)
-        m_fUnk94 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk7C;
+        m_fFadeDelay = AHudData::ms_pSingleton->m_pMenu->m_fBackgroundDelay;
     else
-        m_fUnk94 = 0.0f;
+        m_fFadeDelay = 0.0f;
     CreateBackground();
 }
 
@@ -288,11 +288,11 @@ void AInGameMainMenuState::CreateBackground()
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pUnk58 = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
-    m_pUnk58->SetDimensions(fWidth, fHeight);
-    pRoot->AddChildHead(m_pUnk58);
-    m_pUnk58->Tick(0.0f);
-    m_pUnk58->SetAlpha(0.0f);
+    m_pPlasma = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
+    m_pPlasma->SetDimensions(fWidth, fHeight);
+    pRoot->AddChildHead(m_pPlasma);
+    m_pPlasma->Tick(0.0f);
+    m_pPlasma->SetAlpha(0.0f);
 }
 
 void AInGameMainMenuState::CreateQuitPictures()
@@ -300,27 +300,27 @@ void AInGameMainMenuState::CreateQuitPictures()
     m_pUnk98 = new T2GUIPolygon();
     m_pUnk98->CreateMetalBackground();
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk98);
-    m_pUnk9C = new T2GUIPolygon();
-    m_pUnk9C->CreateMetalOverlay(&m_fUnkA0);
-    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk9C, m_pUnk98);
+    m_pPulse = new T2GUIPolygon();
+    m_pPulse->CreateMetalOverlay(&m_fPulseAngle);
+    lbl_80196140->m_pRootElement->InsertChildAfter(m_pPulse, m_pUnk98);
     m_pUnk98->m_uiFlags |= 1;
-    m_pUnk9C->m_uiFlags |= 1;
+    m_pPulse->m_uiFlags |= 1;
 }
 
 void AInGameMainMenuState::HideQuitPictures()
 {
     m_pUnk98->m_uiFlags &= ~1;
-    m_pUnk9C->m_uiFlags &= ~1;
+    m_pPulse->m_uiFlags &= ~1;
 }
 
 void AInGameMainMenuState::UpdateBackgroundFade(TFLOAT a_fDeltaTime)
 {
     TBOOL bFading = TFALSE;
-    TFLOAT fAlpha = a_fDeltaTime * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->GetPictureAlpha(2);
+    TFLOAT fAlpha = a_fDeltaTime * AHudData::ms_pSingleton->m_pMenu->m_fBackgroundFadeSpeed + m_pPlasma->GetPictureAlpha(2);
     TMath::Clip(fAlpha, 0.0f, 1.0f);
-    if (fAlpha < AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80) {
-        m_pUnk58->SetAlpha(fAlpha);
-        bFading = fAlpha < AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80;
+    if (fAlpha < AHudData::ms_pSingleton->m_pMenu->m_fBackgroundAlpha) {
+        m_pPlasma->SetAlpha(fAlpha);
+        bFading = fAlpha < AHudData::ms_pSingleton->m_pMenu->m_fBackgroundAlpha;
     }
-    m_iUnk8C = bFading;
+    m_iFadingIn = bFading;
 }

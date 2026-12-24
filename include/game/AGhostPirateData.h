@@ -7,13 +7,13 @@
 // fn_7F0DE790 are declared.
 class AGhostPirateData {
 public:
-    TINT m_iUnk00;        // 0x0: AGhostPirate's constructor copies it to the character's 0x17C and 0x180
-    TFLOAT m_fUnk4;       // 0x4: read by AGhostPirate's slot 121
+    TINT m_iHealth;        // 0x0: AGhostPirate's constructor copies it to the character's 0x17C and 0x180
+    TFLOAT m_fHitCooldown;       // 0x4: read by AGhostPirate's slot 121
     TFLOAT m_fUnk08;      // 0x8: AGhostPirate passes it to AEnemy's slot 173
     TFLOAT m_fUnk0C;      // 0x0C
     TFLOAT m_fUnk10;      // 0x10
     TFLOAT m_fUnk14;      // 0x14
-    TFLOAT m_fUnk18;      // 0x18: AGhostPirate scales its push-back by it
+    TFLOAT m_fPushScale;      // 0x18: AGhostPirate scales its push-back by it
     TFLOAT m_fUnk1C;      // 0x1C
     TFLOAT m_fUnk20;       // 0x20
     TFLOAT m_fUnk24;       // 0x24

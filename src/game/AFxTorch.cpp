@@ -63,7 +63,7 @@ void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
     m_pModel->SetMatrix(TMatrix44::IDENTITY);
     m_pModel->SetVisible(0);
     m_pModel->SetBlendModeAlpha();
-    m_pModel->m_uiUnk14 |= 0x10;
+    m_pModel->m_iFlags |= 0x10;
     AModelInstance *pGlowModel = m_pModel;
     TFLOAT fGlowW = fGlowSize * 0.5f + fGlowOffset;
     TVector4 oGlowVec(0.0f, 0.0f, 0.0f, fGlowW);
@@ -135,7 +135,7 @@ void AFxTorch::PreRenderUpdate()
 
 TINT AFxTorch::IsVisible()
 {
-    return m_pModel->m_uiUnk14 & 1;
+    return m_pModel->m_iFlags & 1;
 }
 
 void AFxTorch::SetFireSound(TINT a_iOn)

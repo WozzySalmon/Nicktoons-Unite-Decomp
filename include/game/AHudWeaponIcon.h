@@ -37,7 +37,7 @@ public:
 
     AGUIFadingPicture *m_pUnkB4; // 0xB4
     AGUIFadingPicture *m_pUnkB8; // 0xB8
-    void *m_pUnkBC;         // 0xBC: the owner
+    void *m_pIconOwner;         // 0xBC: the owner
     TINT m_iUnkC0;          // 0xC0
     TFLOAT m_fUnkC4;        // 0xC4
     TINT m_iUnkC8;          // 0xC8

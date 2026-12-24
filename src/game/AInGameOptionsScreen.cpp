@@ -43,7 +43,7 @@
 // --- AOptionsSave and the options screen AInGameOptionsScreen ---
 
 AOptionsSave::AOptionsSave(AInGameOptionsScreen *a_pScreen)
-    : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
+    : SaveLoadSKU(g_oTheApp.m_pSaveFile, 1)
 {
     m_pScreen = a_pScreen;
 }
@@ -60,14 +60,14 @@ void AInGameOptionsScreen::OnQuestionDone(TINT a_iFlag)
     if (a_iFlag == 1) {
         m_iUnk08 = 3;
     } else {
-        if (m_pState->m_pUnk58)
-            m_pState->m_pUnk58->m_uiFlags |= 1;
+        if (m_pState->m_pPlasma)
+            m_pState->m_pPlasma->m_uiFlags |= 1;
         m_iUnk08 = 5;
     }
 }
 
 AInGameOptionsScreen::AInGameOptionsScreen(AInGameMainMenuState *a_pState, TINT a_iFlag)
-    : AInGameMenuScreen(a_pState, 5), m_pUnk124(TNULL), m_pUnk128(TNULL), m_pUnk12C(TNULL),
+    : AInGameMenuScreen(a_pState, 5), m_pSoundVolume(TNULL), m_pMusicVolume(TNULL), m_pUnk12C(TNULL),
       m_pUnk130(TNULL), m_fUnk134(0.0f), m_fUnk138(0.0f), m_fUnk13C(0.0f), m_iUnk140(1), m_iUnk144(a_iFlag),
       m_iUnk148(0), m_iUnk14C(0)
 {
@@ -83,7 +83,7 @@ AInGameOptionsScreen::~AInGameOptionsScreen()
 
 void AInGameOptionsScreen::Open()
 {
-    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pUnk34;
+    AHudMenuColours *pLook = AHudData::ms_pSingleton->m_pColours;
     TUINT32 uiColour30 = Unk7F211480Colour(pLook->m_afUnk30[0], pLook->m_afUnk30[1], pLook->m_afUnk30[2], 1.0f);
     TUINT32 uiColour0C = Unk7F211480Colour(pLook->m_afUnk0C[0], pLook->m_afUnk0C[1], pLook->m_afUnk0C[2], 1.0f);
     TUINT32 uiColour18 = Unk7F211480Colour(pLook->m_afUnk18[0], pLook->m_afUnk18[1], pLook->m_afUnk18[2], 1.0f);
@@ -135,15 +135,15 @@ void AInGameOptionsScreen::Open()
         oRecord.m_uiUnk20 = uiColour24;
         oRecord.m_uiUnk24 = uiColour30;
         oRecord.m_uiUnk28 = uiColour;
-        oRecord.m_fUnk2C = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk00;
-        oRecord.m_fUnk30 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk0C;
-        oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk10;
-        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_fUnk2C = AHudData::ms_pSingleton->m_pMenu->m_fUnk00;
+        oRecord.m_fUnk30 = AHudData::ms_pSingleton->m_pMenu->m_fUnk0C;
+        oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pMenu->m_fUnk10;
+        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x164);
         oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
-        m_pUnk124 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
+        m_pSoundVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
     {
@@ -159,27 +159,27 @@ void AInGameOptionsScreen::Open()
         oRecord.m_uiUnk20 = uiColour24;
         oRecord.m_uiUnk24 = uiColour30;
         oRecord.m_uiUnk28 = uiColour;
-        oRecord.m_fUnk2C = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk04;
-        oRecord.m_fUnk30 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk0C;
-        oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk10;
-        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk08;
+        oRecord.m_fUnk2C = AHudData::ms_pSingleton->m_pMenu->m_fUnk04;
+        oRecord.m_fUnk30 = AHudData::ms_pSingleton->m_pMenu->m_fUnk0C;
+        oRecord.m_fUnk34 = AHudData::ms_pSingleton->m_pMenu->m_fUnk10;
+        oRecord.m_fUnk38 = AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
         oRecord.m_wszLabel = T2Locale::ms_pSingleton->GetString(0x165);
         oRecord.m_pFont = AMenuFont::ms_pUnk801956C4;
         oRecord.m_fUnk44 = pLook->m_fUnk44;
         oRecord.m_fScale = pLook->m_fUnk48;
-        m_pUnk128 = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
+        m_pMusicVolume = m_pMenu->AddSliderEntry(&oRecord, TNULL, &m_pSelf);
     }
 
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), (void (*)(void *))BackCallback, &m_pSelf,
                          TNULL, -1.0f, -1.0f)
         ->SetAttachment(3, 3);
 
-    m_pUnk124->SetValue(
+    m_pSoundVolume->SetValue(
         ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
-    m_pUnk128->SetValue(
+    m_pMusicVolume->SetValue(
         ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music")));
-    m_fUnk13C = m_pUnk124->m_fValue;
-    m_fUnk138 = m_pUnk128->m_fValue;
+    m_fUnk13C = m_pSoundVolume->m_fValue;
+    m_fUnk138 = m_pMusicVolume->m_fValue;
 
     UpdateSpeakerOption();
     if (m_iUnk144 == 1)
@@ -240,7 +240,7 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
     // The music plays only while its slider is not selected.
     if (m_iUnk144 == 1) {
         AMusicManager *pMusic = AMusicManager::ms_pSingleton;
-        if (m_pUnk128 == m_pMenu->m_pHighlightBar->m_pSelected) {
+        if (m_pMusicVolume == m_pMenu->m_pHighlightBar->m_pSelected) {
             if (m_iUnk140 == 1) {
                 ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
                 m_iUnk140 = 0;
@@ -263,8 +263,8 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
                                                   GetSoundVolume(), 0.0f);
         ASoundManager::ms_pSingleton->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"),
                                                   GetMusicVolume(), 0.0f);
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetSoundVolume(GetSoundVolume());
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetMusicVolume(GetMusicVolume());
+        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetSoundVolume(GetSoundVolume());
+        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetMusicVolume(GetMusicVolume());
         if (m_iUnk144 == 1) {
             AInGamePauseScreen *pScreen = new AInGamePauseScreen(m_pState);
             pScreen->SetDevice(m_pDevice);
@@ -280,8 +280,8 @@ void AInGameOptionsScreen::Update(TFLOAT a_fDeltaTime)
         }
         break;
     case 4:
-        m_pUnk124->SetValue(m_fUnk13C);
-        m_pUnk128->SetValue(m_fUnk138);
+        m_pSoundVolume->SetValue(m_fUnk13C);
+        m_pMusicVolume->SetValue(m_fUnk138);
         SetSpeakerOption(m_iUnk148);
         UpdateSpeakerOption();
         if (m_iUnk144 == 1) {
@@ -355,18 +355,18 @@ void AInGameOptionsScreen::BackCallback(AInGameOptionsEntry *a_pEntry)
 
 TFLOAT AInGameOptionsScreen::GetSoundVolume()
 {
-    return m_pUnk124->m_fValue;
+    return m_pSoundVolume->m_fValue;
 }
 
 TFLOAT AInGameOptionsScreen::GetMusicVolume()
 {
-    return m_pUnk128->m_fValue;
+    return m_pMusicVolume->m_fValue;
 }
 
 void AInGameOptionsScreen::PlayVolumeSound()
 {
     AGUIMenuSlider *pSelected = (AGUIMenuSlider *)m_pMenu->m_pHighlightBar->m_pSelected;
-    if (pSelected == m_pUnk124) {
+    if (pSelected == m_pSoundVolume) {
         ASoundManager::ms_pSingleton->PlayCueEx(7, pSelected->m_fValue, 0, 0.0f, -1, -2, -1);
     }
 }
@@ -394,8 +394,8 @@ void AInGameOptionsScreen::UpdateSpeakerOption()
 void AInGameOptionsScreen::ShowEntries(TINT a_bShow)
 {
     m_pMenu->Show(a_bShow);
-    m_pUnk124->SetFlag(1, a_bShow);
-    m_pUnk128->SetFlag(1, a_bShow);
+    m_pSoundVolume->SetFlag(1, a_bShow);
+    m_pMusicVolume->SetFlag(1, a_bShow);
     m_pUnk12C->SetFlag(1, a_bShow);
     if (m_iUnk144 == 1)
         m_pUnk130->SetFlag(1, a_bShow);
@@ -432,7 +432,7 @@ void AInGameOptionsScreen::SetControllerVibration(TINT a_bOff)
             TINT iIndex = AInputDeviceManager::ms_pSingleton->GetPort(oCommand);
             if (a_bOff != AInputDeviceManager::ms_pSingleton->IsVibrationOn(iIndex)) {
                 if (pDevice == AInputDeviceManager::ms_pSingleton->GetFirstDevice())
-                    g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings.SetFlag(a_bOff);
+                    g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings.SetFlag(a_bOff);
                 AInputDeviceManager::ms_pSingleton->SetVibration(a_bOff, iIndex);
                 TINT iController = APlayerManager::ms_pSingleton->GetPlayerIndex(pDevice);
                 if (iController != 5 && a_bOff == 1)

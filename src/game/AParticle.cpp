@@ -29,7 +29,7 @@ AParticle::AParticle()
     m_uiColour = s_uiStartColour;
     m_fLifeTime = 0.0f;
     m_iUnk60 = 0;
-    m_uiUnk68 = 0;
+    m_uiFlags = 0;
     m_fUnk78 = 0.0f;
     m_fUnk74 = 0.0f;
     m_fUnk70 = 0.0f;

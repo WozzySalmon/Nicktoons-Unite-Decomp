@@ -48,7 +48,7 @@ static TPString8Static s_strAGorillaSmashImpact = "smashImpact";
 AGorilla::AGorilla()
     : AFriendEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "gorilla"))
 {
-    m_fUnk2F0 = 0.0f;
+    m_fCountdown = 0.0f;
     CreateBaseComponents();
     CreateAIComponents();
     ResetComponents();
@@ -56,15 +56,15 @@ AGorilla::AGorilla()
     SetPlayerControlled(0);
     SetHalfSize(TVector4(0.6f, 0.6f, 0.6f, 1.0f));
     m_fUnk158 = 2.0f;
-    m_fUnk15C = 4.5f;
-    m_oUnk84.Set(2, TFALSE);
+    m_fMoveSpeed = 4.5f;
+    m_oEntityFlags.Set(2, TFALSE);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iUnk2F4 = oModel->GetBone(TString8("c_l_hand"));
+        m_iLeftHandBone = oModel->GetBone(TString8("c_l_hand"));
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iUnk2F8 = oModel->GetBone(TString8("c_r_hand"));
+        m_iRightHandBone = oModel->GetBone(TString8("c_r_hand"));
     }
     AShadowManagerView::ms_pSingleton->AddShadow(this, 1.0f);
 }
@@ -73,10 +73,10 @@ AGorilla::~AGorilla() {}
 
 void AGorilla::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 {
-    if (IsPickupMessage(a_iId) && m_iUnk2B4 != 0)
-        reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->HandleMessage(a_pUnk, a_iId, a_pOut);
+    if (IsPickupMessage(a_iId) && m_iPossessed != 0)
+        reinterpret_cast<ANTCharEntity *>(m_pPossessor)->HandleMessage(a_pUnk, a_iId, a_pOut);
     ANTCharEntity::HandleMessage(a_pUnk, a_iId, a_pOut);
-    AddLife(m_iUnk17C);
+    AddLife(m_iMaxHealth);
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -96,13 +96,13 @@ TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, 
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTCharEntity *pEntity = (ANTCharEntity *)AEntityHashResultAt(pResults, i).m_pEntity;
-        if (pEntity->m_pUnk20 != TNULL && pEntity->m_pUnk20->TestUnk38(0xC1)) {
-            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fUnk80 < a_f1) {
+        if (pEntity->m_pCollision != TNULL && pEntity->m_pCollision->TestUnk38(0xC1)) {
+            if (TVector4::Distance(m_vTranslation, pEntity->m_vTranslation) - pEntity->m_fEntityRadius < a_f1) {
                 TVector4 vDirection = pEntity->m_vTranslation - m_vTranslation;
                 vDirection.Normalise();
                 if (TVector4::DotProduct3(a_rcDirection, vDirection) > a_f2) {
                     iHits++;
-                    TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fUnk80;
+                    TVector4 vHit = pEntity->m_vTranslation - vDirection * pEntity->m_fEntityRadius;
                     pEntity->HandleMessage(static_cast<TObject *>(this), a_iUnk, &vHit);
                 }
             }
@@ -134,8 +134,8 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         }
         break;
     case 2:
-        m_fUnk2F0 -= a_fDeltaTime;
-        if (m_fUnk2F0 <= 0.0f) {
+        m_fCountdown -= a_fDeltaTime;
+        if (m_fCountdown <= 0.0f) {
             switch (ARandom::GetSingleton()->m_oRandom.GetInt(4)) {
             case 0:
                 if (m_pAnimD0->IsPlayingAnimation(s_strAGorillaIdle.m_oString) == TTRUE || !m_pAnimD0->m_oUnk18.HasMainAnim())
@@ -154,7 +154,7 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
                     m_pAnimD0->PlayAnimation(s_strAGorillaFidget4.m_oString);
                 break;
             }
-            m_fUnk2F0 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(3.0f, 5.0f);
+            m_fCountdown = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(3.0f, 5.0f);
         }
         break;
     }
@@ -198,11 +198,11 @@ void AGorilla::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strAGorillaSmash.m_oString) {
         m_oComponents.m_pMotor->SetMovementLocked(0);
-        if (m_iUnk2B4 != 0)
+        if (m_iPossessed != 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGorillaRecoil.m_oString) {
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
-        if (m_iUnk2B4 != 0)
+        if (m_iPossessed != 0)
             SetState(2, -1.0f);
     }
 }
@@ -213,17 +213,17 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass) {
         if (pFrame->m_strName == s_strAGorillaShakeCamera.m_oString) {
-            if (m_ucUnkB8 & 0x10)
+            if (m_ucEntityBits & 0x10)
                 ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
             TMatrix44 oLeft;
             TMatrix44 oRight;
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk2F4, oLeft);
+                oModel->GetBoneMatrix(m_iLeftHandBone, oLeft);
             }
             {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                oModel->GetBoneMatrix(m_iUnk2F8, oRight);
+                oModel->GetBoneMatrix(m_iRightHandBone, oRight);
             }
             TVector4 avHands[2];
             avHands[0] = oLeft.GetTranslation();
@@ -252,7 +252,7 @@ void *AGorilla::CreateBehaviour()
 {
     AGorillaBehaviour *pBehaviour = (AGorillaBehaviour *)AGorillaBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(this);
-    pBehaviour->m_pUnk0C = this;
+    pBehaviour->m_pOwner = this;
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pBehaviour);
@@ -263,7 +263,7 @@ void AGorilla::CreateSchedule()
 {
     AGorillaSchedule *pSchedule = (AGorillaSchedule *)AGorillaSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(this);
-    pSchedule->m_pUnk0C = this;
+    pSchedule->m_pOwner = this;
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     // The six component pointers start at m_pMotor (AMotorComponentView.h).
     m_oComponents.AddComponent(pSchedule);

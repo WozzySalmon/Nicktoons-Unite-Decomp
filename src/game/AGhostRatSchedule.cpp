@@ -29,7 +29,7 @@ AGhostRatSchedule::AGhostRatSchedule()
 
 void *AGhostRatSchedule::GetRat()
 {
-    return (void *)((TUINT8 *)m_pUnk0C - 0x10);
+    return (void *)((TUINT8 *)m_pOwner - 0x10);
 }
 
 void AGhostRatSchedule::InitialiseClass()
@@ -63,22 +63,22 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
     m_pManager->m_fUnkC = fZero;
     switch (a_iUnk) {
     case 0x6C: {
-        TVector4 oDir = ((ANTCharEntity *)m_pUnk0C)->GetFacing();
+        TVector4 oDir = ((ANTCharEntity *)m_pOwner)->GetFacing();
         oDir.Multiply(-3.0f);
         oDir.y = fZero;
-        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
+        ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pOwner;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
         return !((AAINavigator *)m_pNavigator)->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pNavigator)->BuildPath(((AGhostRat *)GetRat())->m_pUnk400->m_vTranslation, 0,
-                                                        ((AGhostRat *)GetRat())->m_pUnk400->m_fUnk80, 0);
+        return !((AAINavigator *)m_pNavigator)->BuildPath(((AGhostRat *)GetRat())->m_pChased->m_vTranslation, 0,
+                                                        ((AGhostRat *)GetRat())->m_pChased->m_fEntityRadius, 0);
     case 0x6E:
         ((AGhostRat *)GetRat())->Disappear();
         return TTRUE;
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         return !((AAINavigator *)m_pNavigator)
                     ->BuildPath(((AAIBehaviour *)m_pBehaviour)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
     }

@@ -91,7 +91,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 
                 ms_iUnkBBC--;
                 if (ms_iUnkBBC == 0) {
-                    ms_pUnk80195BB8->m_pUnkC->m_pUnk0->Kill();
+                    ms_pUnk80195BB8->m_pUnkC->m_pSystem->Kill();
                     ms_pUnk80195BB8 = TNULL;
                 }
             }
@@ -110,7 +110,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         pGlow->Update(a_fDeltaTime);
 
         TVector4 v = m_vUnk210;
-        v.y += pGlow->m_fUnk8;
+        v.y += pGlow->m_fValue;
 
         TMatrix44 m = GetTransform();
         m.RotateY2(a_fDeltaTime);
@@ -119,7 +119,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
 
         m_oUnk180.UpdateAt(m_vTranslation, a_fDeltaTime);
         if (m_pUnk228)
-            m_pUnk228->SetSize(pGlow->m_fUnk8 + 1.75f);
+            m_pUnk228->SetSize(pGlow->m_fValue + 1.75f);
     }
 
     if (m_pUnk224 && TVector4::DistanceSq(m_pUnk224->m_vTranslation, m_vTranslation) >= 25.0f) {
@@ -170,7 +170,7 @@ void APropTutorial::SetPosition(const TVector4 &a_rcPosition)
     m_vUnk210.y += -0.35f;
 
     TVector4 v = m_vUnk210;
-    v.y += m_oUnk1F0.m_fUnk8;
+    v.y += m_oUnk1F0.m_fValue;
     AWorldPropAnimated::SetPosition(v);
 }
 
@@ -191,10 +191,10 @@ void APropTutorial::ShowHint()
 {
     AWorldStateView::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iUnk174),
-        AHudData::ms_pSingleton->m_pUnk30->m_fUnk64, 0);
+        AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime, 0);
 
     ASoundManagerView::ms_pSingleton->PlayCue(5);
-    m_fUnk220 = AHudData::ms_pSingleton->m_pUnk30->m_fUnk64;
+    m_fUnk220 = AHudData::ms_pSingleton->m_pMessageBox->m_fTutorialTime;
 }
 
 void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
@@ -205,7 +205,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetString(szLocale, "Locale");
     m_iUnk174 = ALocaleEnumMap::ms_pSingleton->FindName(szLocale);
 
-    m_pUnk20->m_iFlags = 0;
+    m_pCollision->m_iFlags = 0;
 
     m_pAnimD0->GetModelRef()->SetBlendModeByClass();
 }

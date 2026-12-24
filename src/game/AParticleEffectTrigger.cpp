@@ -11,14 +11,14 @@
 TDEFINE_CLASS(AParticleEffectTrigger, ANTWorldEntity, 0x10000, 16);
 
 AParticleEffectTrigger::AParticleEffectTrigger()
-    : m_pUnkD0(TNULL)
-    , m_fUnkD4(-1.0f)
+    : m_pEffect(TNULL)
+    , m_fCountdown(-1.0f)
     , m_fMinTime(-1.0f)
     , m_fMaxTime(-1.0f)
     , m_strType()
     , m_bStartOn(1)
     , m_bTriggerOnce(TFALSE)
-    , m_bUnkEC(1)
+    , m_bCounting(1)
 {
 }
 
@@ -34,9 +34,9 @@ void AParticleEffectTrigger::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(m_fMinTime, "MinTime");
     a_pProperties->GetValue(m_fMaxTime, "MaxTime");
     if (m_fMinTime == -1.0f && m_fMaxTime == -1.0f)
-        m_fUnkD4 = -1.0f;
+        m_fCountdown = -1.0f;
     else
-        m_fUnkD4 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(m_fMinTime, m_fMaxTime);
+        m_fCountdown = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(m_fMinTime, m_fMaxTime);
     a_pProperties->GetValue(m_strType, "Type");
     TVector4 vAABB(6.0f, 6.0f, 6.0f);
     a_pProperties->GetVector(vAABB, "AABBDimensions");
@@ -65,23 +65,23 @@ void AParticleEffectTrigger::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 
     if (m_bTriggerOnce) {
-        if (m_bStartOn && !m_bUnkEC) {
-            m_fUnkD4 -= a_fDeltaTime;
-            if (m_fUnkD4 <= 0.0f) {
-                m_bUnkEC = 1;
+        if (m_bStartOn && !m_bCounting) {
+            m_fCountdown -= a_fDeltaTime;
+            if (m_fCountdown <= 0.0f) {
+                m_bCounting = 1;
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
-                m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+                m_fCountdown = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
                 StartEffect();
             }
         }
     } else if (m_bStartOn) {
-        if (m_fUnkD4 != -1.0f && (m_ucUnkB8 & 0x10)) {
-            m_fUnkD4 -= a_fDeltaTime;
-            if (m_fUnkD4 <= 0.0f) {
+        if (m_fCountdown != -1.0f && (m_ucEntityBits & 0x10)) {
+            m_fCountdown -= a_fDeltaTime;
+            if (m_fCountdown <= 0.0f) {
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
-                m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
+                m_fCountdown = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
                 StartEffect();
             }
         }
@@ -101,9 +101,9 @@ void *AParticleEffectTrigger::StartEffect()
 
 void AParticleEffectTrigger::StopEffect()
 {
-    if (m_pUnkD0) {
-        m_pUnkD0->StopEmitting(0, 1);
-        m_pUnkD0 = TNULL;
+    if (m_pEffect) {
+        m_pEffect->StopEmitting(0, 1);
+        m_pEffect = TNULL;
     }
 }
 
@@ -111,9 +111,9 @@ void AParticleEffectTrigger::OnVisibilityChanged(TBOOL a_bOn)
 {
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
-    if (m_bStartOn && m_fUnkD4 == -1.0f) {
+    if (m_bStartOn && m_fCountdown == -1.0f) {
         if (a_bOn) {
-            m_pUnkD0 = (AParticleSystemGeneric *)StartEffect();
+            m_pEffect = (AParticleSystemGeneric *)StartEffect();
         } else {
             StopEffect();
         }
@@ -125,15 +125,15 @@ void AParticleEffectTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TBOOL bStartOn = m_bStartOn ^ 1;
 
     m_bStartOn = bStartOn;
-    if (m_fUnkD4 == -1.0f && (m_ucUnkB8 & 0x10)) {
+    if (m_fCountdown == -1.0f && (m_ucEntityBits & 0x10)) {
         if (bStartOn) {
-            m_pUnkD0 = (AParticleSystemGeneric *)StartEffect();
+            m_pEffect = (AParticleSystemGeneric *)StartEffect();
         } else {
             StopEffect();
         }
         return;
     }
     if (m_bStartOn && m_bTriggerOnce) {
-        m_bUnkEC = 0;
+        m_bCounting = 0;
     }
 }

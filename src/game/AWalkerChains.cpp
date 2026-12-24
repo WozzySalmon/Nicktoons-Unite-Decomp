@@ -103,7 +103,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                 for (TINT j = 0; j < 3; j++) {
                     m_apChains[j] = lbl_80195D80->EmitOne();
                     if (m_apChains[j]) {
-                        m_apChains[j]->m_pUnk6C = &m_aRings[j];
+                        m_apChains[j]->m_pMatrix = &m_aRings[j];
                         m_apChains[j]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f);
                     }
                 }
@@ -144,7 +144,7 @@ void AWalkerChains::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (--lbl_80195D84 == 0 && lbl_80195D80) {
-                    lbl_80195D80->m_pUnkC->m_pUnk0->Kill();
+                    lbl_80195D80->m_pUnkC->m_pSystem->Kill();
                     lbl_80195D80 = TNULL;
                 }
             } else {

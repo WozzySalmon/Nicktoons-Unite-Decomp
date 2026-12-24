@@ -60,24 +60,24 @@ public:
     TINT m_iUnk400; // 0x400
     TINT m_iUnk404; // 0x404: set to 1 by AMiniFleabotBehaviour's slot 57
     TINT m_iUnk408; // 0x408
-    TINT m_iUnk40C; // 0x40C: the line-of-sight flag
-    TINT m_iUnk410; // 0x410: the "c_r_foot" locator
-    TINT m_iUnk414; // 0x414: the "ch_locator_gun" locator
+    TINT m_iLineOfSight; // 0x40C: the line-of-sight flag
+    TINT m_iFootBone; // 0x410: the "c_r_foot" locator
+    TINT m_iGunBone; // 0x414: the "ch_locator_gun" locator
     TUINT8 m_aUnk418[0x8]; // 0x418..0x41F
-    AAIJumpTrajectory m_oUnk420; // 0x420..0x45F: the flight planner
-    TVector4 m_vUnk460;     // 0x460..0x46F: where the jump started
-    TFLOAT m_fUnk470;       // 0x470: the attack timer
-    TFLOAT m_fUnk474;       // 0x474: how long the attack has been running
+    AAIJumpTrajectory m_oJump; // 0x420..0x45F: the flight planner
+    TVector4 m_vJumpStart;     // 0x460..0x46F: where the jump started
+    TFLOAT m_fAttackTime;       // 0x470: the attack timer
+    TFLOAT m_fAttackRunning;       // 0x474: how long the attack has been running
     // 0x478: the bomb being fired (PlayStateAnimation creates it with type 0x18 and
     // sets its owner and bone; StopJumpEffect calls its slot 7).
-    AProjectileFleabotBomb *m_pUnk478;
+    AProjectileFleabotBomb *m_pBomb;
     TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light
-    TFLOAT m_fUnk484; // 0x484: the model's first scale
-    TFLOAT m_fUnk488; // 0x488: the model's second scale
-    TFLOAT m_fUnk48C; // 0x48C: the model's third scale
-    ALinearPair m_oUnk490; // 0x490..0x4A3: two animated values
+    TFLOAT m_fScale1; // 0x484: the model's first scale
+    TFLOAT m_fScale2; // 0x488: the model's second scale
+    TFLOAT m_fScale3; // 0x48C: the model's third scale
+    ALinearPair m_oPulse; // 0x490..0x4A3: two animated values
     TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
-    AParticleBurst m_oUnk4B0; // 0x4B0..0x507: the shockwave effect
+    AParticleBurst m_oShockwave; // 0x4B0..0x507: the shockwave effect
     TUINT8 m_aUnk504[0xC];  // 0x504..0x50F
 };
 

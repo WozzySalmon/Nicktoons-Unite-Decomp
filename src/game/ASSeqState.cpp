@@ -335,7 +335,7 @@ void ASSeqState::HideMessage()
 TBOOL ASSeqState::IsMessageShown()
 {
     if (m_iUnk12C == 0)
-        return m_oUnkD0.m_fUnk50 > 0.0f;
+        return m_oUnkD0.m_fDuration > 0.0f;
     if (m_iUnk12C == 1)
         return m_pUnk38C->IsVisible();
     return TFALSE;

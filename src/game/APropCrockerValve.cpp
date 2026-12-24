@@ -55,7 +55,7 @@ void APropCrockerValve::SetMatrix(const TMatrix44 &a_rcTransform)
     TVector4 *pTranslation = &m_vTranslation;
     AWorldPropAnimated::SetMatrix(a_rcTransform);
     TVector4 v = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
-    m_pUnk20->m_vCentre = v;
+    m_pCollision->m_vCentre = v;
 }
 
 void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
@@ -117,12 +117,12 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
             if (m_pUnk170->IsUp() == 0)
                 m_pUnk170->Raise();
             m_iUnk17C = iUnk178;
-            if (m_iUnk180 == 1 && m_pUnk38 != TNULL) {
-                TBOOL bValid = (m_pUnk38->m_iUnk230 != -1);
+            if (m_iUnk180 == 1 && m_pIceCube != TNULL) {
+                TBOOL bValid = (m_pIceCube->m_iPhase != -1);
                 if (bValid)
-                    m_pUnk38->Explode();
+                    m_pIceCube->Explode();
             }
-            m_pUnk38 = TNULL;
+            m_pIceCube = TNULL;
         } else {
             if (m_pUnk170->IsUp() != 0)
                 m_pUnk170->Lower();
@@ -134,7 +134,7 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
 void APropCrockerValve::OnIceCubeBroken()
 {
     if (m_pUnk170->IsUp() == 1 || m_iUnk178 == 1) {
-        m_pUnk38 = TNULL;
+        m_pIceCube = TNULL;
         return;
     }
 

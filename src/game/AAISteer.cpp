@@ -59,18 +59,18 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
     m_lSuggestions.Clear();
 
     // The XZ direction to the goal is normalised and never used.
-    TVector4 vDirection = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+    TVector4 vDirection = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
     TFLOAT fLength = vDirection.MagnitudeXZ();
     vDirection.x /= fLength;
     vDirection.z /= fLength;
 
-    m_vToGoal = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+    m_vToGoal = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
 
-    AMotorComponentView *pMotor = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor;
-    TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize()->x,
-                                  static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize()->z) *
+    AMotorComponentView *pMotor = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor;
+    TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->x,
+                                  static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize()->z) *
                        lbl_80195CAC;
-    AAIObstruction &rObstruction = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction;
+    AAIObstruction &rObstruction = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe->m_oObstruction;
 
     m_uiBlockerSide = 0;
     m_pBlocker = TNULL;
@@ -87,7 +87,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
 
         fDistance += TMath::Max(pBlocker->GetHalfSize()->x, pBlocker->GetHalfSize()->z) * lbl_80195CB0;
 
-        TVector4 vToBlocker = pBlocker->m_vTranslation - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+        TVector4 vToBlocker = pBlocker->m_vTranslation - static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
         {
             TVector4 vCross;
             vCross.CrossProduct(m_vToGoal, vToBlocker);
@@ -109,7 +109,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
 
     if (m_oSolver.Solve(m_lSuggestions, fSolution)) {
         AIMoveGoal_t oGoal = a_rcGoal;
-        oGoal.m_vGoal = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetTranslation() +
+        oGoal.m_vGoal = static_cast<ANTWorldEntity *>(m_pOwner)->GetTranslation() +
                         AAIMoveSolver::YawToDirection(TINT(fSolution)) * fDistance;
         oGoal.m_fRadius = 0.0f;
 
@@ -142,7 +142,7 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
 
     // Solveable when the goal isn't inside both of us.
     const TVector4 &rcBlocker = *a_pBlocker->GetHalfSize();
-    const TVector4 &rcBBox = *static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize();
+    const TVector4 &rcBBox = *static_cast<ANTWorldEntity *>(m_pOwner)->GetHalfSize();
     TFLOAT fMinDist = TMath::Max(rcBlocker.x, rcBlocker.z) * 1.414f;
     fMinDist += TMath::Max(rcBBox.x, rcBBox.z) * 1.414f;
 
@@ -168,7 +168,7 @@ void AAISteer::AdjustSuggestions()
     if (m_pBlocker != TNULL)
         bSameBlocker = m_pBlocker == m_pLastBlocker;
 
-    TFLOAT fSpeed = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->GetCurrentSpeed();
+    TFLOAT fSpeed = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->GetCurrentSpeed();
 
     for (TINT i = 0; i < m_lSuggestions.Size(); i++) {
         AAIMoveSolver::Constraint *pSuggestion = &m_lSuggestions[i];
@@ -211,7 +211,7 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 {
     TVector4 vGoal = a_rcPosition + AAIMoveSolver::YawToDirection(a_fYaw) * a_fDistance;
 
-    switch (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->CheckGroundMove(a_rcPosition, vGoal, 1)) {
+    switch (static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe->CheckGroundMove(a_rcPosition, vGoal, 1)) {
     case AAIMoveProbe::PROBERESULT_PushableObject:
     case AAIMoveProbe::PROBERESULT_Object:
         AddNPCConstraint(a_fYaw, a_fSpan, a_fDistance);
@@ -240,14 +240,14 @@ TBOOL AAISteer::ProbeYaw(TFLOAT a_fYaw, TFLOAT a_fSpan, const TVector4 &a_rcPosi
 // slot at 0x18 (a TVector4 declared but never used gives it).
 void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 {
-    TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->GetMoveDirection();
+    TVector4 vFacing = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMotor->GetMoveDirection();
     // DEADLOCAL: 16 bytes of the original's frame that no instruction
     // touches; the function matches only with an unused local here. Its type
     // and name are guesses.
     TVector3 vUnused;
 
     if (vFacing.MagnitudeSqXZ() > 0.0f) {
-        const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
+        const TVector4 &rcPosition = static_cast<ANTWorldEntity *>(m_pOwner)->m_vTranslation;
 
         // The original sets this up at run time (a guard and an int-to-float
         // conversion of 30), so its initialiser is not a constant.
@@ -290,11 +290,11 @@ void AAISteer::AddMoveConstraints(TFLOAT a_fDistance)
 void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistance)
 {
     TUINT8 uiSide = 0;
-    AAIMoveProbe *pProbe = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe;
+    AAIMoveProbe *pProbe = static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe;
 
     if (pProbe->m_oObstruction.m_vNormal.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
         TVector4 vCross;
-        vCross.CrossProduct(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_vNormal,
+        vCross.CrossProduct(static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe->m_oObstruction.m_vNormal,
                             m_vToGoal);
         if (vCross.y < 0.0f)
             uiSide = AAIMoveSolver::SIDE_Right;
@@ -309,7 +309,7 @@ void AAISteer::AddWorldConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDista
 void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistance)
 {
     TUINT8 uiSide = 0;
-    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
+    ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pOwner);
     ACollisionObject *pObject = pEntity->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject;
     TObject &rOwner = *pObject->m_pOwner;
     ANTWorldEntity &rBlocker = static_cast<ANTWorldEntity &>(rOwner);
@@ -328,7 +328,7 @@ void AAISteer::AddNPCConstraint(TFLOAT a_fYaw, TFLOAT a_fSpan, TFLOAT a_fDistanc
     m_oSolver.AddConstraint(oConstraint);
 
     // Remember the ones that move (AdjustSuggestions).
-    if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject->m_iOwnerKind == 2 &&
+    if (static_cast<ANTWorldEntity *>(m_pOwner)->m_oComponents.m_pMoveProbe->m_oObstruction.m_pObject->m_iOwnerKind == 2 &&
         !m_lMovingBlockers.IsFull())
         m_lMovingBlockers.Push(pBlocker);
 }

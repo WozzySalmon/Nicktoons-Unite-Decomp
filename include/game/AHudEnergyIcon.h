@@ -16,8 +16,8 @@ public:
 
     APlayerEntity *m_pOwner; // 0xCC
     TINT m_iIndex;           // 0xD0
-    TINT m_iUnkD4;           // 0xD4: 1 until the energy falls below a quarter
-    TINT m_iUnkD8;           // 0xD8: 1 until it falls below half
+    TINT m_iAboveQuarter;           // 0xD4: 1 until the energy falls below a quarter
+    TINT m_iAboveHalf;           // 0xD8: 1 until it falls below half
 };
 
 #endif

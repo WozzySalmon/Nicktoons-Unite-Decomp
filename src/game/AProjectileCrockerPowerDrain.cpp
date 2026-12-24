@@ -133,7 +133,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         ACollisionHitList oHits;
 
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);
+            oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pCollision, TNULL, 0, -0x294, lbl_80198068);
         if (m_fTime > 3.0f || (pHit && !pHit->m_pOwner->IsA(&ACalamitous::ms_oClass))) {
             if (pHit && pHit->m_pOwner->IsA(&APlayerEntity::ms_oClass)) {
                 TObject &rObject = *pHit->m_pOwner;
@@ -147,7 +147,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             if (m_pHitPlayer) {
                 TFLOAT fHeight = 3.0f;
                 if (ACollisionManager2::ms_pSingleton->CollideRay(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
-                                                             m_pOwner->m_pUnk20, TNULL, 1, -0xB1, 0x27))
+                                                             m_pOwner->m_pCollision, TNULL, 1, -0xB1, 0x27))
                     oPosition = m_vUnk10 + TVector4::VEC_POSY * fHeight;
                 else
                     oPosition = m_vUnk10 + oDirection * fDistance;
@@ -170,7 +170,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
                 AParticle *pParticle = pEmitter->EmitOne();
                 if (pParticle) {
                     pParticle->m_vUnk10 = m_vUnk10;
-                    pParticle->m_pUnk6C = &m_oHitMatrix;
+                    pParticle->m_pMatrix = &m_oHitMatrix;
                 }
             }
 
@@ -206,7 +206,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         UpdateRing(a_fDeltaTime, 0);
         UpdateRing(a_fDeltaTime, 1);
         pBurst->Update(a_fDeltaTime);
-        if (pBurst->m_fUnkC == -1.0f && m_afRingTimes[0] == 0.0f && m_afRingTimes[1] == 0.0f)
+        if (pBurst->m_fTimeLeft == -1.0f && m_afRingTimes[0] == 0.0f && m_afRingTimes[1] == 0.0f)
             Finish();
         break;
     }
@@ -247,7 +247,7 @@ void AProjectileCrockerPowerDrain::StopEffects()
     }
     if (m_pUnk54) {
         m_pUnk54->Reset();
-        m_pUnk54->m_pUnk6C = TNULL;
+        m_pUnk54->m_pMatrix = TNULL;
         m_pUnk54 = TNULL;
     }
     if (m_pUnk4C) {

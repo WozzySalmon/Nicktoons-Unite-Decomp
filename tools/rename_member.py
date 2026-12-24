@@ -10,8 +10,8 @@ of it), until everything compiles. All pairs are done together. CLASS may be
 nested (A::B). FILE holds pairs, # starts a comment. Comments follow when the
 file's old name belongs to one class only.
 
-A line that uses the old name of two classes is done one use at a time. What
-can't be decided is listed, and nothing is written if anything is left. -n only
+A line that uses the old name of two classes is done by the declarations of its
+variables, or one use at a time. What can't be decided is listed, and nothing is written if anything is left. -n only
 says what it would do. Then run ninja: names aren't in the game, so every unit
 must still match.
 """
@@ -19,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -148,7 +149,15 @@ class Renamer:
 
     def fix(self, f, line, cls, old, bare):
         new = self.lookup(cls, old) if cls else None
-        if not new:
+        swap = False
+        if cls and not new:
+            # A use that got another class's new name: give it this class's.
+            for o in sorted({k[1] for k, v in self.new.items() if v == old}):
+                new = self.lookup(cls, o) or o
+                swap = new != old
+                if swap:
+                    break
+        if not new or (cls and new == old):
             return False
         text = self.files.get(f)
         if text is None:
@@ -166,23 +175,33 @@ class Renamer:
                 e = re.compile(r"(?m)^\}").search(code, max(a, at))
                 b = e.end() if e else len(code)
             use = re.compile(rf"(?<![\w.])(?<!->){old}\b|(?<=this->){old}\b")
-            hits = [m.start() for m in use.finditer(code, a, b)]
+            hits = {m.start() for m in use.finditer(code, a, b)}
+            if not inside:  # GCC reports a name once: do the class's other methods too
+                for m in re.finditer(rf"(?m)^[^\s#}}/{{][^\n;]*\b{cls.split('::')[-1]}::~?\w+\s*\(", code):
+                    e = re.compile(r"(?m)^\}").search(code, m.start())
+                    hits |= {h.start() for h in use.finditer(code, m.start(), e.end() if e else len(code))}
+            hits = sorted(hits)
         else:
             use = re.compile(rf"(?:\.|->)\s*(?:\w+::)?({old})\b")
-            hits = []
-            for back in range(0, 15):  # a statement's error is at one of its lines
-                for n in (line - back,) if back else (line,):
-                    if n < 1:
-                        break
+            hits, key = [], (f, line, cls, old)
+            for n in [line, *range(line - 1, line - 15, -1), line + 1, line + 2]:  # a statement's error is at one of its lines
+                if 1 <= n <= len(starts):
                     hits = [m.start(1) for m in use.finditer(code, starts[n - 1], starts[n] if n < len(starts) else len(code))]
+                    if n != line and (key, n) in self.tried:
+                        hits = []  # it was changed there before, and the error is still there
                 if hits:
+                    if n != line:
+                        self.tried[key, n].add(0)
                     break
             if len(hits) > 1:
                 owners = {self.lookup(k[0], old) for k in self.new if k[1] == old}
-                key = (f, starts[line - 1], old)
-                if len(owners) > 1 or self.tried[key]:
-                    hits = [h for h in hits if h not in self.tried[key]][:1]
-                    self.tried[key] |= set(hits)
+                declared = [h for h in hits if self.declared(code, h, cls)]
+                if declared:
+                    hits = declared
+                elif swap or len(owners) > 1 or self.tried[key]:
+                    who = {h: re.search(r"[\w.>\-\[\]():]*$", code[max(0, h - 80):h])[0] for h in hits}
+                    hits = [h for h in hits if who[h] not in self.tried[key]][:1]
+                    self.tried[key] |= {who[h] for h in hits}
             # The same object elsewhere in the function has the same class.
             for h in list(hits):
                 who = re.search(r"[\w.>\-\[\]():]*$", code[max(0, h - 80):h])[0]
@@ -197,7 +216,15 @@ class Renamer:
         self.files[f] = text
         return bool(hits)
 
-    def write(self, only=None):
+    def declared(self, code, at, cls):
+        """Whether the object before a use is a local or parameter declared with the class."""
+        who = re.search(r"(\w+)\s*(?:\.|->)\s*$", code[max(0, at - 80):at])
+        if not who:
+            return False
+        start = max([m.start() for m in re.finditer(r"(?m)^[^\s#}/{:].*\(", code[:at])] or [0])
+        return bool(re.search(rf"\b{cls.split('::')[-1]}\s*[*&]?\s*(?:const\s*)?{who[1]}\b", code[start:at]))
+
+    def write(self):
         for f, t in self.files.items():
             p = Path(f)
             if p.read_text(errors="surrogateescape") != t:
@@ -237,14 +264,21 @@ def main():
     if "-n" in args:
         return
     OUT.mkdir(exist_ok=True)
-    units = sorted(f for f in r.files if f.endswith(".cpp"))
-    left = []
+    # Some of the units first: they find what is wrong in the headers, which
+    # would otherwise fail (and compile) every unit in each of those rounds.
+    rest = sorted(f for f in r.files if f.endswith(".cpp"))
+    units = rest[::12]
+    left, best, stuck = [], None, 0
     for turn in range(60):
         r.write()
+        began = time.time()
         results = compile_units(units)
         bad = [(u, log) for u, ok, log in results if not ok]
         if not bad:
-            break
+            if not rest:
+                break
+            units, rest, best = rest, [], None
+            continue
         seen, fixed, left = set(), 0, []
         for u, log in bad:
             for e in r.errors(log):
@@ -255,9 +289,12 @@ def main():
                     fixed += 1
                 else:
                     left.append(e)
-        print(f"  round {turn + 1}: {len(bad)} units with errors, {fixed} places changed")
+        print(f"  round {turn + 1}: {len(units)} units, {len(bad)} with errors, {fixed} places changed, "
+              f"{time.time() - began:.0f} s", flush=True)
         units = [u for u, _ in bad]
-        if not fixed:
+        stuck = 0 if best is None or len(seen) < best else stuck + 1
+        best = len(seen) if best is None else min(best, len(seen))
+        if not fixed or stuck == 6:
             for u, log in bad[:12]:
                 left += [l for l in log.splitlines() if re.match(r"\S+:\d+: ", l) and "warning" not in l][:3]
             break

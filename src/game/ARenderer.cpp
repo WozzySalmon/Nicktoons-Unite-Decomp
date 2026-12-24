@@ -315,12 +315,12 @@ TBOOL ARenderer::CreateShaders()
     AModelLoader::CreateMaterials();
     new AKeyFrameLibraryManager;
     ALightingData *pLight = lbl_80195864;
-    TINT iR = pLight->m_aucUnk18[0];
-    TINT iG = pLight->m_aucUnk18[1];
-    TINT iB = pLight->m_aucUnk18[2];
+    TINT iR = pLight->m_aucFogColour[0];
+    TINT iG = pLight->m_aucFogColour[1];
+    TINT iB = pLight->m_aucFogColour[2];
     TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
     SetFogColour(pContext, iR, iG, iB);
-    pContext->SetFogDistance(m_fFogEnd * pLight->m_fUnk10, m_fFogEnd * pLight->m_fUnk14);
+    pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fUnk14);
     TBOOL bFog = TTRUE;
     if (pLight->m_ucUnk30 == 0)
         bFog = TFALSE;
@@ -424,15 +424,15 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     ACameraManager::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
     if (iUnk74 != 0) {
         ALightingData *pLight = lbl_80195864;
-        TINT iR = pLight->m_aucUnk18[0];
-        TINT iG = pLight->m_aucUnk18[1];
-        TINT iB = pLight->m_aucUnk18[2];
+        TINT iR = pLight->m_aucFogColour[0];
+        TINT iG = pLight->m_aucFogColour[1];
+        TINT iB = pLight->m_aucFogColour[2];
         TVector4 &rFog = pContext->m_FogColor;
         rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
         rFog.w = 0.0f;
         rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
         rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
-        pContext->SetFogDistance(m_fFogEnd * pLight->m_fUnk10, m_fFogEnd * pLight->m_fUnk14);
+        pContext->SetFogDistance(m_fFogEnd * pLight->m_fFogScale, m_fFogEnd * pLight->m_fUnk14);
         TBOOL bFog = TTRUE;
         if (pLight->m_ucUnk30 == 0)
             bFog = TFALSE;

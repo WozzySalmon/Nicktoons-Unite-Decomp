@@ -200,7 +200,7 @@ void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
     m_pUnk44->Update(a_fDeltaTime);
     UpdateInflateEffects(a_fDeltaTime);
     if (m_pUnk48) {
-        AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pUnk0;
+        AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pSystem;
         if (pObj->m_pEmitter->GetNumParticles() == 0) {
             TNodeList<AParticle>::Iterator it;
             TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
@@ -233,7 +233,7 @@ void AWeaponFoamGloves::UpdateGloves()
     oBase.Rotate(-0.0069f, -0.0151f, -3.1378f);
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
+        oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone * oBase;
     m_pUnk2C->SetMatrix(oOut);
@@ -243,7 +243,7 @@ void AWeaponFoamGloves::UpdateGloves()
     }
     {
         TRef<AModelInstance> oRef(((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef());
-        oRef.Get()->m_pUnk04->GetLocalMatrixImp(oLocal);
+        oRef.Get()->m_pSceneObject->GetLocalMatrixImp(oLocal);
     }
     oOut = oLocal * oBone;
     m_pUnk28->SetMatrix(oOut);
@@ -337,7 +337,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
     m_pUnk44->StartRibbon(vLeft, fSpeed, iType, 0);
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
+        m_pUnk48->m_pUnkC->m_pSystem->m_vPosition = vLeft;
         m_pUnk48->EmitCount(0x10);
     }
     m_pUnk28->GetBoneMatrix(m_iUnk34, oMatrix);
@@ -345,7 +345,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
     m_pUnk40->StartRibbon(vRight, fSpeed, iType, 0);
     if (m_pUnk48) {
-        m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(vRight);
+        m_pUnk48->m_pUnkC->m_pSystem->SetPosition(vRight);
         m_pUnk48->EmitCount(0x10);
         if (m_pUnk48) {
             TNodeList<AParticle>::Iterator it;

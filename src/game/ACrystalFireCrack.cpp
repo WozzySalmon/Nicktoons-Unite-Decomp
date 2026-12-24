@@ -53,10 +53,10 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
         AKeyframedValue *pUnk100 = &m_oUnk100;
 
         pUnk144->Update(a_fDeltaTime);
-        m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
+        m_oUnkD0.m_fUnk28 = pUnk144->m_fValue;
 
         pUnk100->Update(a_fDeltaTime);
-        TFLOAT fValue = pUnk100->m_fUnk38;
+        TFLOAT fValue = pUnk100->m_fValue;
         if (fValue <= 0.0f) {
             m_iActive = 0;
             SetVisible(0);

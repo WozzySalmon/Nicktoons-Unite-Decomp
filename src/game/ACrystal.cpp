@@ -62,7 +62,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
     if (m_iActive) {
         AKeyframedValue *pUnk144 = &m_oUnk144;
         pUnk144->Update(a_fDeltaTime);
-        TFLOAT fValue = pUnk144->m_fUnk38;
+        TFLOAT fValue = pUnk144->m_fValue;
         if (fValue <= 0.0f) {
             m_iActive = 0;
             SetVisible(0);
@@ -70,7 +70,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
             AKeyframedValue *pUnk100 = &m_oUnk100;
             m_oUnkD0.m_fUnk28 = fValue;
             pUnk100->Update(a_fDeltaTime);
-            TFLOAT fNew = pUnk100->m_fUnk38;
+            TFLOAT fNew = pUnk100->m_fValue;
             TMath::Clip(fNew, 0.001f, 1.0f);
             m_oUnkD0.m_vUnk10.Set(fNew, fNew, fNew, 1.0f);
         }

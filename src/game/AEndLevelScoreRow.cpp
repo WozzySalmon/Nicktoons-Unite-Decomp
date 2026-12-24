@@ -52,14 +52,14 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_oCounter.m_pFont = TNULL;
 
     const TFLOAT fTextScale = 1.0f;
-    AHudMenuData *pData = AHudData::ms_pSingleton->m_pUnk2C;
+    AHudMenuData *pData = AHudData::ms_pSingleton->m_pMenu;
     T2GUIFont *pFont = lbl_801956C8;
-    TUINT32 uiColour = Unk7F211480Colour(pData->m_afUnkE8[0], pData->m_afUnkE8[1], pData->m_afUnkE8[2], 1.0f);
+    TUINT32 uiColour = Unk7F211480Colour(pData->m_afScoreNameColour[0], pData->m_afScoreNameColour[1], pData->m_afScoreNameColour[2], 1.0f);
 
     // The name.
     m_pName = new AGUIFadingText();
-    const TWCHAR *wszName = GetPlayerName(a_pPlayer->m_iUnk314);
-    m_pName->SetUpText((TINT)pFont, wszName, pData->m_fUnk110);
+    const TWCHAR *wszName = GetPlayerName(a_pPlayer->m_iCharacterId);
+    m_pName->SetUpText((TINT)pFont, wszName, pData->m_fScoreNameScale);
     m_pName->SetAttachment(3, 3);
     m_pName->m_oText.SetAttachment(3, 3);
     m_pName->m_oText.m_iUnk3C = uiColour;
@@ -69,13 +69,13 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pName->GetDimensions(fNameWidth, fNameHeight);
 
     m_pFrame = new T2GUIRectangle();
-    m_pFrame->Create(pData->m_fUnk110, pFont->GetLineHeight());
+    m_pFrame->Create(pData->m_fScoreNameScale, pFont->GetLineHeight());
     m_pFrame->SetAttachment(3, 3);
     m_pFrame->Show();
     m_pFrame->m_iUnk3C = 0;
 
     // The character's picture.
-    T2GUITextureSection *pSection = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pPlayer->m_pUnk318);
+    T2GUITextureSection *pSection = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pPlayer->m_iPlayerIndex);
     m_pCharacter = new AGUIFadingPicture();
     m_pCharacter->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
                           (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
@@ -87,7 +87,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pCharacter->GetDimensions(fPictureWidth, fPictureHeight);
 
     m_pFrameAfterCharacter = new T2GUIRectangle();
-    m_pFrameAfterCharacter->Create(pData->m_fUnk170, fPictureHeight);
+    m_pFrameAfterCharacter->Create(pData->m_fScoreCountGap, fPictureHeight);
     m_pFrameAfterCharacter->SetAttachment(5, 3);
     m_pFrameAfterCharacter->Show();
     m_pFrameAfterCharacter->m_iUnk3C = 0;
@@ -95,7 +95,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     // The counter.
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
     m_oCounter.m_pFont = lbl_801956C4;
-    TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afUnkF4[0], pData->m_afUnkF4[1], pData->m_afUnkF4[2], 1.0f);
+    TUINT32 uiCounterColour = Unk7F211480Colour(pData->m_afScoreCountColour[0], pData->m_afScoreCountColour[1], pData->m_afScoreCountColour[2], 1.0f);
     m_pCounter = new AGUIFadingText();
     m_pCounter->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
     m_pCounter->SetAttachment(3, 5);
@@ -110,14 +110,14 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pToken->SetAttachment(5, 5);
     m_pToken->SetPicture(pSection);
     m_pToken->Show();
-    m_pToken->m_oTransform.Scale(pData->m_fUnk118, pData->m_fUnk118);
+    m_pToken->m_oTransform.Scale(pData->m_fScoreTokenScale, pData->m_fScoreTokenScale);
     TFLOAT fCounterWidth, fCounterHeight;
     m_pCounter->GetDimensions(fCounterWidth, fCounterHeight);
     TFLOAT fTokenWidth, fTokenHeight;
     m_pToken->GetDimensions(fTokenWidth, fTokenHeight);
 
     m_pFrameAfterCounter = new T2GUIRectangle();
-    m_pFrameAfterCounter->Create(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
+    m_pFrameAfterCounter->Create(pData->m_fScoreTokenGap, TMath::Max(fCounterHeight, fTokenHeight));
     m_pFrameAfterCounter->SetAttachment(5, 3);
     m_pFrameAfterCounter->Show();
     m_pFrameAfterCounter->m_iUnk3C = 0;
@@ -129,12 +129,12 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pStar->SetAttachment(4, 4);
     m_pStar->SetPicture(pSection);
     m_pStar->Show();
-    m_pStar->m_oTransform.Scale(pData->m_fUnk11C, pData->m_fUnk11C);
+    m_pStar->m_oTransform.Scale(pData->m_fScoreStarScale, pData->m_fScoreStarScale);
     TFLOAT fStarWidth, fStarHeight;
     m_pStar->GetDimensions(fStarWidth, fStarHeight);
 
     m_pFrameAfterStar = new T2GUIRectangle();
-    m_pFrameAfterStar->Create(pData->m_fUnk168, fStarHeight);
+    m_pFrameAfterStar->Create(pData->m_fScoreStarGap, fStarHeight);
     m_pFrameAfterStar->SetAttachment(5, 3);
     m_pFrameAfterStar->Show();
     m_pFrameAfterStar->m_iUnk3C = 0;
@@ -155,7 +155,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrameAfterCharacter->GetDimensions(fW, fH);
     fWidth += fW;
     m_pFrameAfterCounter->GetDimensions(fW, fH);
-    SetDimensions(fWidth + fW, pData->m_fUnk198);
+    SetDimensions(fWidth + fW, pData->m_fScoreRowHeight);
     Show();
 }
 
@@ -212,7 +212,7 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_oCounter.m_fTarget > m_oCounter.m_fShown) {
         SetSound(1);
-        m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)AHudData::ms_pSingleton->m_pUnk2C->m_iUnk124 + m_oCounter.m_fShown;
+        m_oCounter.m_fShown = a_fDeltaTime * (TFLOAT)AHudData::ms_pSingleton->m_pMenu->m_iCountSpeed + m_oCounter.m_fShown;
         TMath::Clip(m_oCounter.m_fShown, 0.0f, m_oCounter.m_fTarget);
         Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(TMath::Round(m_oCounter.m_fShown)));
         T2GUITextBox *pText = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);

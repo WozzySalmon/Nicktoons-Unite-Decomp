@@ -10,7 +10,7 @@
 AExtrasScreen::AExtrasScreen(AFrontEndMainMenuState *a_pState)
     : AMainMenuScreen(a_pState, 2)
 {
-    m_iUnk08 = 5;
+    m_iStep = 5;
 }
 
 void ExtrasEntryCallback(void *a_pData);
@@ -43,9 +43,9 @@ void AExtrasScreen::Close()
 void AExtrasScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
-        m_iUnk08 = 0;
+        m_iStep = 0;
 
-    switch (m_iUnk08) {
+    switch (m_iStep) {
     case 0:
         SwitchTo(new AMainMenuStartScreen(m_pState));
         break;
@@ -75,5 +75,5 @@ TBOOL AExtrasScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::Inpu
 void ExtrasEntryCallback(void *a_pData)
 {
     AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
-    pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;
+    pEntry->m_pScreen->m_iStep = pEntry->m_iIndex + 1;
 }

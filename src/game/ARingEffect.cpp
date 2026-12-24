@@ -58,7 +58,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 // 0.0f before the flag tests.
 static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
-    TUINT32 uiFlags = a_pParticle->m_uiUnk68;
+    TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
         a_pParticle->m_vUnk40.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
@@ -131,7 +131,7 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
     AKeyframedValue *pSecond = &m_oUnk60;
     m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
     pFirst->Update(a_fDeltaTime);
-    TFLOAT fValue = pFirst->m_fUnk38;
+    TFLOAT fValue = pFirst->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
     TFLOAT fScale = 255.0f;
     TINT iMask = 0xFFFFFF00;
@@ -139,7 +139,7 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
     m_apUnk04[0]->m_uiColour = iColour;
     m_apUnk04[1]->m_uiColour = iColour;
     pSecond->Update(a_fDeltaTime);
-    fValue = pSecond->m_fUnk38;
+    fValue = pSecond->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
     m_apUnk04[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;
     TFLOAT fAngle = a_fDeltaTime * 0.5f + m_fUnk10;

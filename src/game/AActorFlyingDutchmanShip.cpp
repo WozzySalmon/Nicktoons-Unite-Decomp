@@ -31,7 +31,7 @@ TDEFINE_CLASS(AActorFlyingDutchmanShip, ANTWorldEntityAnimated, 0x10000, 16);
 AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     : ANTWorldEntityAnimated(s_strDutchmanShipRig.m_oString)
 {
-    m_strUnk8 = "dutchman_ship";
+    m_strActorName = "dutchman_ship";
 
     m_iShipBone = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_ship"));
     m_iAnchorBone = m_pAnimD0->GetModelRef()->GetBone(TString8("locator_anchor"));

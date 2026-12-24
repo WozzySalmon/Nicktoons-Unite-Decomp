@@ -388,7 +388,7 @@ ANTWorldEntity *AEnemyManager::FindWaitingEnemy(TINT a_iId)
     for (TINT i = 0; i <= 26; i++) {
         for (T2DList<AEnemyManagerNode>::Iterator it = m_aoWaiting[i].Begin(), itEnd = m_aoWaiting[i].End(); it != itEnd; ++it) {
             ANTWorldEntity &rEntity = *it->m_pUnk08;
-            if (rEntity.m_iUnk04 == a_iId) {
+            if (rEntity.m_iEntityId == a_iId) {
                 pFound = it->m_pUnk08;
                 break;
             }

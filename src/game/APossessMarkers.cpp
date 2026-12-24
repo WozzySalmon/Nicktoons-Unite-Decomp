@@ -49,7 +49,7 @@ TINT APossessMarkers::RateTarget(ANTWorldEntity &a_rTarget)
         if (pEnemy->IsKnockedDown() && pEnemy->CanBeControlled())
             return 2;
     } else if (a_rTarget.IsA(&AFriendEntity::ms_oClass)) {
-        if (((AFriendEntity &)a_rTarget).CanBeControlled() && ((AFriendEntity &)a_rTarget).m_iUnk2B4 == 0)
+        if (((AFriendEntity &)a_rTarget).CanBeControlled() && ((AFriendEntity &)a_rTarget).m_iPossessed == 0)
             return 2;
     } else if (a_rTarget.IsA(&AZombieBase::ms_oClass)) {
         if (((AZombieBase &)a_rTarget).CanBeControlled())

@@ -14,7 +14,7 @@
 ALoadGameScreen::ALoadGameScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
     : ASaveSlotScreen(a_pState, a_pMemory, TTRUE)
 {
-    m_iUnk08 = 1;
+    m_iStep = 1;
 }
 
 ALoadGameScreen::~ALoadGameScreen()
@@ -25,17 +25,17 @@ void ALoadGameScreen::Update(TFLOAT a_fDeltaTime)
 {
     ASaveSlotScreen::Update(a_fDeltaTime);
 
-    if (m_pMemory && m_iUnk08 == 0) {
+    if (m_pMemory && m_iStep == 0) {
         // Take the slots, but keep the options.
-        AGameSettings oOptions = g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings;
-        g_oTheApp.m_pUnk68->CopyFrom(m_pMemory);
-        g_oTheApp.m_pUnk68->m_pUnkC->m_oSettings = oOptions;
+        AGameSettings oOptions = g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings;
+        g_oTheApp.m_pSaveFile->CopyFrom(m_pMemory);
+        g_oTheApp.m_pSaveFile->m_pUnkC->m_oSettings = oOptions;
 
         ASaveSlot *pSlot = m_pMemory->m_pUnkC->GetSlot(m_iSlot);
         if (pSlot->m_iState == 0)
             pSlot->m_oData.Init();
 
-        TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
+        TUtil::MemCopy(g_oTheApp.m_pProgress, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
         ATokenManager::ms_pSingleton->LoadFromSave();
         ALivesManager::ms_pSingleton->LoadFromSave();
         g_oTheApp.m_unk70 = m_iSlot;
@@ -59,5 +59,5 @@ void ALoadGameScreen::Open()
 
 void ALoadGameScreen::OnSlotChosen()
 {
-    m_iUnk08 = 0;
+    m_iStep = 0;
 }

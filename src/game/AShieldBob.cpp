@@ -86,7 +86,7 @@ void AShieldBob::Lower()
         for (TINT i = 0; i < 2; i++)
             m_aModel[i]->SetVisible(0);
         if (m_pUnk18C != TNULL) {
-            m_pUnk18C->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
+            m_pUnk18C->m_pUnkC->m_pSystem->StopEmitting(0, 1);
             m_pUnk18C = TNULL;
         }
     }
@@ -160,7 +160,7 @@ void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
-        pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);
+        pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iNumToPreEmit);
     }
 }
 

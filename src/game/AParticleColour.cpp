@@ -44,7 +44,7 @@ void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
     if (!m_pTest) {
         TINT iScale = TINT((1.0f - a_pParticle->m_fAge / a_pParticle->m_fLifeTime) * 255.0f);
-        TUINT32 uiColour = m_pEmitterType->m_uiUnk74;
+        TUINT32 uiColour = m_pEmitterType->m_uiStartColour;
 
         TINT iR = (uiColour >> 24);
         TINT iG = ((uiColour >> 16) & 0xFF);
@@ -58,7 +58,7 @@ void AParticleColour::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 
         a_pParticle->m_uiColour = (TUINT32(iNewR) << 24) | (TUINT32(iNewG) << 16) | (TUINT32(iNewB) << 8) | TUINT32(iNewA);
     } else if (m_pTest->Test(a_pParticle) == TTRUE) {
-        TUINT32 uiColour = m_pEmitterType->m_uiUnk74;
+        TUINT32 uiColour = m_pEmitterType->m_uiStartColour;
 
         TINT iR = (uiColour >> 24);
         TINT iG = ((uiColour >> 16) & 0xFF);

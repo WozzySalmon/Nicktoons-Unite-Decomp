@@ -35,9 +35,9 @@ TPString8Static g_strUnk8012D340 __asm__("lbl_8012D340") = "anim_up";
 
 APowerupEffect::APowerupEffect()
     : m_pOwner(TNULL)
-    , m_uiUnk10(0)
+    , m_uiType(0)
 {
-    m_fUnk110 = 0.0f;
+    m_fSpiralAngle = 0.0f;
     for (TINT i = 0; i < 3; i++)
         m_aoModels[i] = (AModelInstance *)TNULL;
     for (TINT i = 0; i < 1; i++)
@@ -52,7 +52,7 @@ APowerupEffect::~APowerupEffect()
 void APowerupEffect::Start(TINT a_iType, void *a_pUnk)
 {
     m_pOwner = (ANTCharEntity *)a_pUnk;
-    m_uiUnk10 = a_iType;
+    m_uiType = a_iType;
     switch (a_iType) {
     case 0:
         break;
@@ -121,7 +121,7 @@ static inline TBOOL IsRunning(const AGroundParticle &a_rcEffect)
 void APowerupEffect::Update(TFLOAT a_fDeltaTime)
 {
     TINT i;
-    switch ((TINT)m_uiUnk10) {
+    switch ((TINT)m_uiType) {
     case 0:
         break;
     case 1 ... 3: {
@@ -163,7 +163,7 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
             Stop();
             return;
         }
-        m_pEmitter->m_pUnkC->m_pUnk0->m_vPosition = m_pOwner->m_vTranslation;
+        m_pEmitter->m_pUnkC->m_pSystem->m_vPosition = m_pOwner->m_vTranslation;
         TFLOAT fAlpha = 0.0f;
         TFLOAT fSize = 0.0f;
         m_fTime += a_fDeltaTime;
@@ -176,12 +176,12 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
             if (m_fTime < 1.0f) {
                 TFLOAT fTarget = lbl_801984D0 * 3.0f * m_fTime;
                 TFLOAT fStep = lbl_801984D0 * 0.05f;
-                TINT iCount = (TINT)((fTarget - m_fUnk110) / fStep);
+                TINT iCount = (TINT)((fTarget - m_fSpiralAngle) / fStep);
                 TFLOAT fScale = 1.0f / (18.0f * lbl_801984C8 * lbl_801984C8);
                 for (TINT j = 0; j < iCount; j++) {
                     AParticle *pParticle1 = m_pEmitter->EmitOne();
                     AParticle *pParticle2 = m_pEmitter->EmitOne();
-                    TFLOAT fAngle = m_fUnk110;
+                    TFLOAT fAngle = m_fSpiralAngle;
                     TFLOAT fDrop = fAngle * fAngle * fScale;
                     TFLOAT fSin;
                     TFLOAT fCos;
@@ -194,7 +194,7 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
                         pParticle2->SetUnk10(TVector4::VEC_POSX * (-fCos * 0.3f) + TVector4::VEC_POSZ * (-fSin * 0.3f)
                                              + TVector4::VEC_NEGY * fDrop);
                     }
-                    m_fUnk110 += fStep;
+                    m_fSpiralAngle += fStep;
                 }
             }
             if (m_fTime <= 0.25f) {
@@ -246,10 +246,10 @@ void APowerupEffect::Stop()
         if (bEffect == 1)
             pEffect->ReleaseParticle();
     }
-    switch ((TINT)m_uiUnk10) {
+    switch ((TINT)m_uiType) {
     case 4 ... 11:
         if (m_pEmitter != TNULL) {
-            m_pEmitter->m_pUnkC->m_iUnk88 = 1;
+            m_pEmitter->m_pUnkC->m_iEndTrail = 1;
             m_pEmitter = TNULL;
         }
         break;
@@ -262,7 +262,7 @@ void APowerupEffect::Stop()
         }
         break;
     }
-    m_uiUnk10 = 0;
+    m_uiType = 0;
 }
 
 void APowerupEffect::CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel)
@@ -301,7 +301,7 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         if (pEmitter) {
             pEffect = &m_aoEffects[0];
             pParticle = pEmitter->EmitOne();
-            pEmitter->m_pUnkC->m_iUnk88 = 1;
+            pEmitter->m_pUnkC->m_iEndTrail = 1;
             pEffect->Init(5.0f, 0.0f, *a_pColour);
             if (pParticle)
                 pEffect->SetParticle(pParticle);
@@ -316,7 +316,7 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         if (pEmitter) {
             pEffect = &m_aoEffects[1];
             pParticle = pEmitter->EmitOne();
-            pEmitter->m_pUnkC->m_iUnk88 = 1;
+            pEmitter->m_pUnkC->m_iEndTrail = 1;
             TVector4 oWhite(1.0f, 1.0f, 1.0f, 0.0f);
             pEffect->Init(5.0f, 0.0f, oWhite);
             if (pParticle)
@@ -328,5 +328,5 @@ void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a
         m_aoModels[0]->SetVisible(1);
         m_aoModels[0]->SetBlendModeAlpha();
     }
-    m_fUnk110 = 0.0f;
+    m_fSpiralAngle = 0.0f;
 }

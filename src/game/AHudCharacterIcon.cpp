@@ -70,7 +70,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkCC = TNULL;
     m_pUnkD0 = TNULL;
     m_uiUnkD4 = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
-    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+    AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     T2GUITextureSection *pBack = T2GUITextureSectionManager::GetTextureSection("SelectArrowBack");
     TFLOAT fW = pSection->GetWidth();
@@ -85,7 +85,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkBC->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Create(fW * pBlock->m_fUnk150, fH);
+    m_pUnkC0->Create(fW * pBlock->m_fArrowWidth, fH);
     m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
     m_pUnkC0->Show();
@@ -120,7 +120,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkC8->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
     m_pUnkCC = new T2GUIRectangle();
-    m_pUnkCC->Create(fW * pBlock->m_fUnk154, fH);
+    m_pUnkCC->Create(fW * pBlock->m_fArrowBarWidth, fH);
     m_pUnkCC->SetAttachment(5, 5);
     m_pUnkCC->m_iUnk3C = 0;
     m_pUnkCC->Show();
@@ -136,7 +136,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pUnkD0->Show();
     m_pUnkD0->SetDimensions(fW * pBlock->m_fUnk14C, fH * pBlock->m_fUnk14C);
     m_pUnkD0->SetBaseColour(Unk7F211480Colour(pBlock->m_fUnk158, pBlock->m_fUnk15C, pBlock->m_fUnk160, 1.0f));
-    m_pUnkD0->m_oTransform.Scale(pBlock->m_fUnk164, pBlock->m_fUnk164);
+    m_pUnkD0->m_oTransform.Scale(pBlock->m_fArrowCircleScale, pBlock->m_fArrowCircleScale);
     m_pUnkD0->m_fUnk84 = pBlock->m_fUnkD4;
     m_pUnkD0->m_fAlphaSpeed = pBlock->m_fUnkD8;
 
@@ -196,7 +196,7 @@ void AHudCharacterIcon::SetPictureColour(TUINT32 a_uiColour)
 void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pUnkB4) {
-        TINT iCharacter = m_pUnkB4->m_iUnk314;
+        TINT iCharacter = m_pUnkB4->m_iCharacterId;
         if (iCharacter != 4) {
             if (m_iUnkB8 != iCharacter) {
                 TUINT32 uiColour = APlayerManager::ms_pSingleton->GetColour(iCharacter);
@@ -211,7 +211,7 @@ void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
             if (!m_pUnkC8->IsVisible())
                 m_pUnkC8->Show();
         } else {
-            AHudBarData *pBlock = AHudData::ms_pSingleton->m_pUnk00;
+            AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
             m_pUnkBC->m_oPicture.SetRGB(pBlock->m_fUnk108, pBlock->m_fUnk10C, pBlock->m_fUnk110);
             if (m_pUnkD0->IsVisible() == TTRUE)
                 m_pUnkD0->SetFlag(1, TFALSE);
@@ -223,10 +223,10 @@ void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
 
 void AHudCharacterIcon::StartFades()
 {
-    if (m_pUnkB4->m_iUnk314 != 4)
+    if (m_pUnkB4->m_iCharacterId != 4)
         m_pUnkBC->StartFade();
     else
-        m_pUnkBC->SetAnimatedAlpha(AHudData::ms_pSingleton->m_pUnk00->m_fUnk114);
+        m_pUnkBC->SetAnimatedAlpha(AHudData::ms_pSingleton->m_pBars->m_fUnk114);
     m_pUnkD0->StartFade();
     m_pUnkC4->StartFade();
     m_pUnkC8->StartFade();

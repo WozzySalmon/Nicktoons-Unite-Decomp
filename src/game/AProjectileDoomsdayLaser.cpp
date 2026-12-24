@@ -70,7 +70,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     }
     m_pUnk40->SetVisible(1);
     m_pUnk40->SetBlendModeAlpha();
-    m_pUnk40->m_uiUnk14 |= 0x10;
+    m_pUnk40->m_iFlags |= 0x10;
 
     {
         AAnimatableObjectManagerView *pUnk = AAnimatableObjectManagerView::ms_pSingleton;
@@ -86,7 +86,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     CreateAnimations();
 
     m_pUnk44->GetModelRef()->SetBlendModeByClass();
-    m_pUnk44->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk44->GetModelRef()->m_iFlags |= 0x10;
 
     m_pUnk44->PlayAnimation(lbl_80196E60);
     m_pUnk44->SetVisible(1);
@@ -133,7 +133,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
     TINT iUnk;
     TINT iType;
 
-    if (m_pUnkA4->m_iUnk2B4 != 0) {
+    if (m_pUnkA4->m_iPossessed != 0) {
         iUnk = m_iUnkC8;
         iType = 0xC1;
     }
@@ -264,7 +264,7 @@ ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
         &vPos,
         &fUnk30,
         aUnk20,
-        m_pUnkA4->m_pUnk20,
+        m_pUnkA4->m_pCollision,
         0,
         0,
         a_iUnk,
@@ -299,7 +299,7 @@ void AProjectileDoomsdayLaser::Finish()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk4C) {
-        m_pUnk4C->m_pUnkC->m_iUnk88 = 1;
+        m_pUnk4C->m_pUnkC->m_iEndTrail = 1;
         m_pUnk4C = TNULL;
     }
     m_oUnkCC.Stop();

@@ -111,7 +111,7 @@ void ACrockerSchedule::OnTaskFailed(TINT a_iUnk)
 void ACrockerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk >= 0x9D && a_iUnk <= 0x9E)
-        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+        ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
     AEnemySchedule::OnTaskFinished(a_iUnk, TFALSE);
 }
 
@@ -127,7 +127,7 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             return TTRUE;
         }
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         break;
     }
     case 0x9E: {
@@ -139,7 +139,7 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             return TTRUE;
         }
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x9E))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         break;
     }
     case 0xA8: {
@@ -151,76 +151,76 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
             return TTRUE;
         }
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA8))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
         break;
     }
     case 0x9A:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x9A))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x93, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x93, -1.0f);
         break;
     case 0x9B:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x9B))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x94, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x94, -1.0f);
         break;
     case 0x9C: {
         ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)m_pBehaviour;
         TVector4 vUnk(0.0f, 0.0f, 0.0f, 1.0f);
         pBehaviour->PickNextWaypoint(&vUnk);
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x9C))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x95, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x95, -1.0f);
         break;
     }
     case 0x9F:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0x9F))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x96, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x96, -1.0f);
         break;
     case 0xA0:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA0))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x97, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x97, -1.0f);
         break;
     case 0xA1:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA1))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x98, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x98, -1.0f);
         break;
     case 0xA2:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x99, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x99, -1.0f);
         break;
     case 0xA3:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA3))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9A, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9A, -1.0f);
         break;
     case 0xF:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xF))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(2, -1.0f);
         break;
     case 9:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 9))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x81, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x81, -1.0f);
         break;
     case 0xA4:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA4))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9B, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9B, -1.0f);
         break;
     case 0xA5:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA5))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9C, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9C, -1.0f);
         break;
     case 0xA6:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA6))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9D, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9D, -1.0f);
         break;
     case 0xA7:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9E, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9E, -1.0f);
         break;
     case 0xA9:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xA9))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9F, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0x9F, -1.0f);
         break;
     case 0xAA:
         if (!m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 0xAA))
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(0xA0, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(0xA0, -1.0f);
         break;
     default:
         return AEnemySchedule::StartTask(a_iUnk);
@@ -230,7 +230,7 @@ TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
 
 void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    ACrocker *pBoss = (ACrocker *)((TUINT8 *)m_pUnk0C - 0x10);
+    ACrocker *pBoss = (ACrocker *)((TUINT8 *)m_pOwner - 0x10);
 
     switch (a_iUnk) {
     case 9:
@@ -257,7 +257,7 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         break;
     case 0xA4:
-        if (((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedHeight())
+        if (((ACrocker *)((TUINT8 *)m_pOwner - 0x10))->HasReachedHeight())
             OnTaskFinished(a_iUnk, TFALSE);
         if (m_pManager->GetTaskTimeLimit() > 0.0f && m_pManager->GetTaskTime() > m_pManager->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);

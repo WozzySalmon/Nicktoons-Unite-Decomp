@@ -90,6 +90,6 @@ void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197204);
-        pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
+        pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iNumToPreEmit);
     }
 }

@@ -18,7 +18,7 @@ public:
     void RespawnPlayers();
     virtual void PostCreate(); // slot 35
 
-    TFLOAT m_fUnk1D0;    // 0x1D0: the timer
+    TFLOAT m_fTimer;    // 0x1D0: the timer
     APlayerEntity *m_pEntity1D4; // 0x1D4: the player caught in the zone
     TUINT8 m_aUnk1D8[8]; // 0x1D8..0x1DF
 };

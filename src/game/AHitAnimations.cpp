@@ -35,20 +35,20 @@ extern AHitAnimationNames lbl_8005DAF0 __asm__("lbl_8005DAF0");
 AHitAnimations::AHitAnimations(AEnemy *a_pOwner)
 {
     m_pOwner = a_pOwner;
-    m_iUnk20 = -1;
-    m_iUnk24 = -1;
-    m_iUnk28 = 0;
-    m_iUnk2C = 0;
+    m_iKind = -1;
+    m_iSide = -1;
+    m_iPlaying = 0;
+    m_iPartEnded = 0;
     TUtil::MemClear(m_apAnims, 0x18);
 }
 
 void AHitAnimations::Start(TINT a_iKind, TINT a_iSide)
 {
     if (m_pOwner->m_oComponents.m_pMotor->IsOnGround()) {
-        m_iUnk20 = a_iKind;
-        m_iUnk28 = 0;
-        m_iUnk24 = a_iSide;
-        m_iUnk2C = 0;
+        m_iKind = a_iKind;
+        m_iPlaying = 0;
+        m_iSide = a_iSide;
+        m_iPartEnded = 0;
         TINT iMirrored;
         Find(a_iKind, a_iSide, &iMirrored);
         if (iMirrored == 1) {
@@ -56,45 +56,45 @@ void AHitAnimations::Start(TINT a_iKind, TINT a_iSide)
             vFacing.Negate3();
             m_pOwner->m_oComponents.m_pMotor->SetFacing(vFacing);
         }
-        m_iUnk1C = 0;
+        m_iPart = 0;
         Play();
-        m_iUnk28 = 1;
+        m_iPlaying = 1;
     }
 }
 
 void AHitAnimations::Stop()
 {
-    m_iUnk28 = 0;
+    m_iPlaying = 0;
 }
 
 void AHitAnimations::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk28 == 0)
+    if (m_iPlaying == 0)
         return;
-    if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount <= m_iUnk1C) {
-        m_iUnk28 = 0;
+    if (m_apAnims[m_iSide][m_iKind]->m_iCount <= m_iPart) {
+        m_iPlaying = 0;
         ANTCharEntity &rChar = *m_pOwner;
-        rChar.m_iUnk280 = 0;
+        rChar.m_iKnockbackKind = 0;
         return;
     }
     if (m_pOwner->m_pAnimD0 == TNULL)
         return;
     if (GetEnded() != 1)
         return;
-    m_iUnk1C = m_iUnk1C + 1;
+    m_iPart = m_iPart + 1;
     Play();
-    if (m_apAnims[m_iUnk24][m_iUnk20]->m_iCount > m_iUnk1C)
+    if (m_apAnims[m_iSide][m_iKind]->m_iCount > m_iPart)
         return;
-    m_iUnk28 = 0;
+    m_iPlaying = 0;
     ANTCharEntity &rChar = *m_pOwner;
-    rChar.m_iUnk280 = 0;
+    rChar.m_iKnockbackKind = 0;
 }
 
 TBOOL AHitAnimations::IsDone()
 {
     TBOOL bDone = TFALSE;
-    if (m_iUnk28 != 0)
-        bDone = m_apAnims[m_iUnk24][m_iUnk20]->m_iUnk08 == 0;
+    if (m_iPlaying != 0)
+        bDone = m_apAnims[m_iSide][m_iKind]->m_iUnk08 == 0;
     return bDone;
 }
 
@@ -141,22 +141,22 @@ TBOOL AHitAnimations::Select(TINT a_iKind, TINT a_iSide)
 
 void AHitAnimations::Play()
 {
-    AHitAnimationNames *pAnims = m_apAnims[m_iUnk24][m_iUnk20];
-    if (pAnims->m_iCount > m_iUnk1C) {
-        m_pOwner->m_pAnimD0->PlayAnimation(pAnims->m_ppNames[m_iUnk1C]->m_oString);
-        m_iUnk2C = 0;
+    AHitAnimationNames *pAnims = m_apAnims[m_iSide][m_iKind];
+    if (pAnims->m_iCount > m_iPart) {
+        m_pOwner->m_pAnimD0->PlayAnimation(pAnims->m_ppNames[m_iPart]->m_oString);
+        m_iPartEnded = 0;
     }
 }
 
 TINT AHitAnimations::GetEnded()
 {
-    return m_iUnk2C;
+    return m_iPartEnded;
 }
 
 void AHitAnimations::OnAnimationEnded(const TPString8 &a_rName)
 {
-    if (m_iUnk28 == 0)
+    if (m_iPlaying == 0)
         return;
-    if (m_apAnims[m_iUnk24][m_iUnk20]->m_ppNames[m_iUnk1C]->m_oString == a_rName)
-        m_iUnk2C = 1;
+    if (m_apAnims[m_iSide][m_iKind]->m_ppNames[m_iPart]->m_oString == a_rName)
+        m_iPartEnded = 1;
 }

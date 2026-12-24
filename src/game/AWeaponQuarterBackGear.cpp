@@ -58,7 +58,7 @@ void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
     APlayerEntity *pEntity = (APlayerEntity *)a_pEntity;
     m_iUnk38 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_spine1", 0));
     m_iUnk34 = pEntity->m_pAnimD0->GetModelRef()->GetBone(TString8("c_head", 0));
-    m_fUnk2C = pEntity->m_fUnk15C;
+    m_fUnk2C = pEntity->m_fMoveSpeed;
     m_pEntity = a_pEntity;
 }
 
@@ -140,7 +140,7 @@ void AWeaponQuarterBackGear::StartDash(const TVector4 &a_rDirection, TBOOL a_bUn
     StopCharge();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->Push(vDirection,
         AGameplayData::ms_pSingleton->m_pUnk20->m_fGearAttackTime, -15.0f);
-    ((APlayerEntity *)m_pEntity)->m_fUnk15C = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20;
+    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk20;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetMaxSpeed(AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk40);
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pUnk20->m_fGearTraction);
 
@@ -179,7 +179,7 @@ void AWeaponQuarterBackGear::StopRun()
 {
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->StopImmediate();
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGroundTraction(AGameplayData::ms_pSingleton->m_pUnk30->m_fUnk04);
-    ((APlayerEntity *)m_pEntity)->m_fUnk15C = m_fUnk2C;
+    ((APlayerEntity *)m_pEntity)->m_fMoveSpeed = m_fUnk2C;
     ((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor->SetFaceVelocity(1);
     m_bUnk14 = TFALSE;
     m_bUnk1C = TFALSE;
@@ -262,7 +262,7 @@ void AWeaponQuarterBackGear::UpdateHelmet()
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->m_pUnk04->GetLocalMatrixImp(mLocal);
+        ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
     m_pUnk30->SetMatrix(mOut);
@@ -273,7 +273,7 @@ void AWeaponQuarterBackGear::UpdateHelmet()
     }
     {
         TRef<AModelInstance> ref = ((ANTWorldEntityAnimated *)m_pEntity)->m_pAnimD0->GetModelRef();
-        ref->m_pUnk04->GetLocalMatrixImp(mLocal);
+        ref->m_pSceneObject->GetLocalMatrixImp(mLocal);
     }
     mOut = mLocal * mBone;
     m_pUnk04->SetMatrix(mOut);
@@ -292,13 +292,13 @@ void AWeaponQuarterBackGear::UpdateDashDust(TFLOAT a_fDeltaTime)
 
 TBOOL AWeaponQuarterBackGear::HasEnergyLeft()
 {
-    if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iUnk174 == 2) {
+    if (m_pEntity != TNULL && ((APlayerEntity *)m_pEntity)->m_iWeapon == 2) {
         TBOOL bUnk = TFALSE;
         if (((APlayerEntity *)m_pEntity)->m_iUnk2F8 != 0 ||
             ((APlayerEntity *)m_pEntity)->m_iUnk2E8 != 0 || lbl_80195A0C != 0)
             bUnk = TTRUE;
         if (bUnk == TFALSE) {
-            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iUnk2E4 + ((APlayerEntity *)m_pEntity)->m_iUnk2F4 <= 0;
+            TBOOL bResult = ((APlayerEntity *)m_pEntity)->m_iEnergy + ((APlayerEntity *)m_pEntity)->m_iUnk2F4 <= 0;
             return !bResult;
         }
     }

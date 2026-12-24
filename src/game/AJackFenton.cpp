@@ -57,7 +57,7 @@ TDEFINE_CLASS(AJackFenton, AEnemy, 0x10000, 16);
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
 AJackFenton::AJackFenton()
-    : AEnemy(lbl_801970AC), m_iUnk400(0),
+    : AEnemy(lbl_801970AC), m_iGloveState(0),
       m_oUnk41C(0.0f, 1.5f), m_oUnk430(0.0f, 1.5f)
 {
     static_cast<ANTCharEntity *>(this)->CreateBaseComponents();
@@ -71,14 +71,14 @@ AJackFenton::AJackFenton()
     ANTCharEntity *pChar = this;
     pPath->m_iMoveMask = 4;
     pChar->m_fUnk158 = 1.0f;
-    pChar->m_fUnk15C = 1.0f;
+    pChar->m_fMoveSpeed = 1.0f;
 
     void *pGlobal = AGameplayData::ms_pSingleton->m_pUnk00->m_pUnk14;
-    pChar->m_iUnk17C = (TINT)pGlobal;
-    m_iUnk180 = (TINT)pGlobal;
+    pChar->m_iMaxHealth = (TINT)pGlobal;
+    m_iHealth = (TINT)pGlobal;
 
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
-    pChar->m_iUnk22C = 1;
+    pChar->m_iInDeathZone = 1;
 
     m_pDizzyStars = new ADizzyStars(pEntity, -1.0f);
 
@@ -97,7 +97,7 @@ AJackFenton::AJackFenton()
     m_afGloveTimes[0] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
-        m_iUnk414 = ref->GetBone(TString8("c_l_hand", TNULL));
+        m_iLeftGloveBone = ref->GetBone(TString8("c_l_hand", TNULL));
     }
     m_aGloves[1] = lbl_801958A0->CreateInstance(TString8("fx_jackfentongloveright", TNULL));
     m_aGloves[1]->SetVisible(0);
@@ -108,7 +108,7 @@ AJackFenton::AJackFenton()
     m_afGloveTimes[1] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
-        m_iUnk418 = ref->GetBone(TString8("c_r_hand", TNULL));
+        m_iRightGloveBone = ref->GetBone(TString8("c_r_hand", TNULL));
     }
     SetVisible(1);
 }
@@ -131,7 +131,7 @@ void *AJackFenton::CreateBehaviour()
     ANTWorldEntity *pEntity = this;
     AJackFentonBehaviour *pBehaviour = static_cast<AJackFentonBehaviour *>(AJackFentonBehaviour::ms_oClass.CreateObject());
     pBehaviour->SetOwner(pEntity);
-    pBehaviour->m_pUnk0C = pEntity;
+    pBehaviour->m_pOwner = pEntity;
     pBehaviour->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -142,7 +142,7 @@ void AJackFenton::CreateSchedule()
     ANTWorldEntity *pEntity = this;
     AEnemySchedule *pSchedule = static_cast<AEnemySchedule *>(AEnemySchedule::ms_oClass.CreateObject());
     pSchedule->SetOwner(pEntity);
-    pSchedule->m_pUnk0C = pEntity;
+    pSchedule->m_pOwner = pEntity;
     pSchedule->InsertAfter(&pEntity->m_oComponentList.m_oRoot);
     pEntity->m_oComponents.AddComponent(pSchedule);
 }
@@ -191,10 +191,10 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
                                                                               &oCallback, 0, 0x1F4, 0);
-        m_pUnk16C = TNULL;
+        m_pAttackTarget = TNULL;
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (pResults[i].m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass))
-                m_pUnk16C = pResults[i].m_pEntity;
+                m_pAttackTarget = pResults[i].m_pEntity;
         }
         TurnTowardsTarget();
     }
@@ -210,9 +210,9 @@ void AJackFenton::PreRenderUpdate()
     ANTCharEntity::PreRenderUpdate();
     TMatrix44 m;
     ANTCharEntity *pChar = this;
-    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk414, m);
+    pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iLeftGloveBone, m);
     m_aGloves[0]->SetMatrix(m);
-    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk418, m);
+    m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iRightGloveBone, m);
     m_aGloves[1]->SetMatrix(m);
 }
 
@@ -250,10 +250,10 @@ void AJackFenton::PossessedAttack()
     switch (pEnemy->GetState()) {
     case 0x5B:
     case 0x5C:
-        m_iUnk400 = 1;
+        m_iGloveState = 1;
         break;
     case 0x5D:
-        m_iUnk400 = 0;
+        m_iGloveState = 0;
         break;
     default:
         pEnemy->SetState(0x5B, -1.0f);
@@ -276,17 +276,17 @@ void AJackFenton::PlayStateAnimation(TINT a_iUnk)
     case 0x5B:
         if (m_pAnimD0->IsPlayingAnimation(lbl_80196F84) == 0)
             m_pAnimD0->PlayAnimation(lbl_80196F84);
-        m_iUnk400 = 0;
+        m_iGloveState = 0;
         break;
     case 0x5C:
         if (m_pAnimD0->IsPlayingAnimation(lbl_80196F88) == 0)
             m_pAnimD0->PlayAnimation(lbl_80196F88);
-        m_iUnk400 = 0;
+        m_iGloveState = 0;
         break;
     case 0x5D:
         if (m_pAnimD0->IsPlayingAnimation(lbl_80196F8C) == 0)
             m_pAnimD0->PlayAnimation(lbl_80196F8C);
-        m_iUnk400 = 0;
+        m_iGloveState = 0;
         break;
     case 3:
     case 0xB:
@@ -331,19 +331,19 @@ void AJackFenton::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     if (a_iState == 0x8B) {
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 3.0f;
-        pChar->m_fUnk15C = 3.0f;
+        pChar->m_fMoveSpeed = 3.0f;
         AEnemy::HandleMessage(pArg, 0x8B, pOut);
         return;
     }
     if (a_iState == 0x8C) {
         ANTCharEntity *pChar = this;
         pChar->m_fUnk158 = 1.0f;
-        pChar->m_fUnk15C = 1.0f;
+        pChar->m_fMoveSpeed = 1.0f;
         static_cast<ANTWorldEntity *>(this)->SetState(2, -1.0f);
         AEnemy::HandleMessage(pArg, 0x8C, pOut);
         return;
     }
-    if (static_cast<ANTCharEntity *>(this)->m_iUnk2B4 != 0)
+    if (static_cast<ANTCharEntity *>(this)->m_iPossessed != 0)
         AEnemy::HandleMessage(pArg, a_iState, pOut);
 }
 
@@ -360,10 +360,10 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
     // The last two names are joined with `|`, not `||`: the original
     // computes both bool results (one by xor/subfic/adde, one by
     // li 1/beq/li 0) and tests them with or.
-    if (m_iUnk2B4 == 1 && (pEvent->m_strName == lbl_80196F84 ||
+    if (m_iPossessed == 1 && (pEvent->m_strName == lbl_80196F84 ||
                            (pEvent->m_strName == lbl_80196F88) | (pEvent->m_strName == lbl_80196F8C))) {
         ANTCharEntity *pChar = this;
-        if (m_iUnk400 != 0) {
+        if (m_iGloveState != 0) {
             if (pEvent->m_strName == lbl_80196F84) {
                 SetState(0x5C, -1.0f);
                 return;
@@ -373,10 +373,10 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 return;
             }
             if (pEvent->m_strName == lbl_801971D8) {
-                if (pChar->m_iUnk2B4 != 0)
+                if (pChar->m_iPossessed != 0)
                     m_oComponents.m_pMotor->ResetComponent();
                 m_iLastAttack = -1;
-                pChar->m_iUnk280 = 0;
+                pChar->m_iKnockbackKind = 0;
             }
         }
         m_oComponents.m_pMotor->SetSlidingDisabled(0);
@@ -405,7 +405,7 @@ inline TBOOL AJackFenton::CanBeLaunched() { return TFALSE; }
 
 inline TINT AJackFenton::CanBeShrunk() { return 0; }
 
-inline TINT AJackFenton::IsKnockedDown() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4 ^ 1; }
+inline TINT AJackFenton::IsKnockedDown() { return static_cast<ANTCharEntity *>(this)->m_iPossessed ^ 1; }
 
 inline void AJackFenton::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 
@@ -419,7 +419,7 @@ inline TINT AJackFenton::IsAttacking()
     return iResult;
 }
 
-inline TBOOL AJackFenton::IsPlayerControlled() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4; }
+inline TBOOL AJackFenton::IsPlayerControlled() { return static_cast<ANTCharEntity *>(this)->m_iPossessed; }
 
 inline TFLOAT AJackFenton::GetChargeTime() { return 0.1f; }
 

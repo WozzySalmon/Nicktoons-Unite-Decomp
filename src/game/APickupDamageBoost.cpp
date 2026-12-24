@@ -23,19 +23,19 @@ APickupDamageBoost::APickupDamageBoost()
     for (TINT i = 0; i <= 2; i++) {
         TString8 oName("damageboostrays");
         TString8 oName2("damageboostrays");
-        m_aUnk250[i].Create(
+        m_aEffects[i].Create(
             oName, oName2, lbl_801984D0 * 0.1f, lbl_801984D0 * -0.12f,
             (TFLOAT)i * (1.0f / 3.0f));
     }
 
-    m_uiUnk15C = 9;
+    m_uiCue = 9;
 }
 
 void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 != 0)
         return;
-    if (!(m_ucUnkB8 & 0x10) && m_iUnk130 != 2 && m_iUnk130 != 4)
+    if (!(m_ucEntityBits & 0x10) && m_iUnk130 != 2 && m_iUnk130 != 4)
         return;
 
     APickupSmall::Tick(a_fDeltaTime);
@@ -43,7 +43,7 @@ void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
     m_mUnk3D0.GetTranslation() = m_vTranslation;
     for (TINT i = 0; i <= 2; i++) {
         TMatrix44 oMatrix = m_mUnk3D0;
-        m_aUnk250[i].Update(oMatrix, a_fDeltaTime);
+        m_aEffects[i].Update(oMatrix, a_fDeltaTime);
     }
     if (m_pUnk410)
         m_pUnk410->m_vPosition = m_vTranslation;
@@ -58,8 +58,8 @@ void APickupDamageBoost::Activate()
 {
     APickupSphere::Activate();
     for (TINT i = 0; i < 3; i++)
-        m_aUnk250[i].SetVisible(1);
-    if (m_ucUnkB8 & 0x10) {
+        m_aEffects[i].SetVisible(1);
+    if (m_ucEntityBits & 0x10) {
         m_pUnk410 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
     }
@@ -70,7 +70,7 @@ void APickupDamageBoost::Deactivate()
     APickupSphere::Deactivate();
     TINT i;
     for (i = 0; i < 3; i++)
-        m_aUnk250[i].SetVisible(0);
+        m_aEffects[i].SetVisible(0);
     if (m_pUnk410) {
         m_pUnk410->StopEmitting(0, 1);
         m_pUnk410 = TNULL;
@@ -83,7 +83,7 @@ void APickupDamageBoost::SetPosition(const TVector4 &a_rcPosition)
     m_mUnk3D0.GetTranslation() = m_vTranslation;
     for (TINT i = 0; i <= 2; i++) {
         TMatrix44 oMatrix = m_mUnk3D0;
-        m_aUnk250[i].PlaceModels(oMatrix);
+        m_aEffects[i].PlaceModels(oMatrix);
     }
     if (m_pUnk410)
         m_pUnk410->m_vPosition = m_vTranslation;
@@ -92,9 +92,9 @@ void APickupDamageBoost::SetPosition(const TVector4 &a_rcPosition)
 void APickupDamageBoost::PreRenderUpdate()
 {
     APickupSphere::PreRenderUpdate();
-    if (m_ucUnkB8 & 0x10) {
+    if (m_ucEntityBits & 0x10) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk250[i].UpdateBillboards();
+            m_aEffects[i].UpdateBillboards();
     }
 }
 
@@ -118,19 +118,19 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         for (TINT i = 0; i < 3; i++)
-            m_aUnk250[i].SetVisible(a_iUnk ^ 1);
+            m_aEffects[i].SetVisible(a_iUnk ^ 1);
         if (a_iUnk != 0) {
-            if (m_ucUnkB8 & 0x10) {
+            if (m_ucEntityBits & 0x10) {
                 for (TINT i = 0; i < 3; i++)
-                    m_aUnk250[i].SetVisible(0);
+                    m_aEffects[i].SetVisible(0);
                 if (m_pUnk410) {
                     m_pUnk410->StopEmitting(0, 1);
                     m_pUnk410 = TNULL;
                 }
             }
-        } else if (m_ucUnkB8 & 0x10) {
+        } else if (m_ucEntityBits & 0x10) {
             for (TINT i = 0; i < 3; i++)
-                m_aUnk250[i].SetVisible(1);
+                m_aEffects[i].SetVisible(1);
             if (!m_pUnk410) {
                 m_pUnk410 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);

@@ -128,7 +128,7 @@ void AJoinManager::JoinAllDevices(TINT a_iUnk)
                 APlayerEntity *pPlayer = pManager->GetPlayer(iPlayer);
                 if (pPlayer != TNULL) {
                     ADeviceCommand oCommandCopy = oCommand;
-                    SetJoinedValues(&oCommandCopy, iPlayer, pPlayer->m_iUnk314,
+                    SetJoinedValues(&oCommandCopy, iPlayer, pPlayer->m_iCharacterId,
                                  pManager->FindUnk2DC(iPlayer));
                 }
             }
@@ -144,7 +144,7 @@ void AJoinManager::AssignPlayers()
     APlayerManager *pManager = APlayerManager::ms_pSingleton;
     AInputDeviceManager *pInput = AInputDeviceManager::ms_pSingleton;
     for (TUnk7F02F0BCArray::Iterator it2 = m_oUnk78.Begin(); it2 != m_oUnk78.End(); ++it2) {
-        if (pInput->IsActive(it2.Value().GetCommand().m_pUnk0C) == 0) {
+        if (pInput->IsActive(it2.Value().GetCommand().m_pDevice) == 0) {
             if (it2.Value().IsSet() == TTRUE) {
                 ADeviceCommand oCommand = it2.Value().GetCommand();
                 oCommand.m_iCommand = 0;
@@ -155,11 +155,11 @@ void AJoinManager::AssignPlayers()
     while (it != end) {
         if (it.Value().IsSet() == TTRUE) {
             ADeviceCommand oCommand = it.Value().GetCommand();
-            if (oCommand.m_pUnk0C != TNULL) {
+            if (oCommand.m_pDevice != TNULL) {
                 ADeviceCommand oCommand2 = it.Value().GetCommand();
-                if (oCommand2.m_pUnk0C->IsA(&TInputDeviceController::ms_oClass)) {
+                if (oCommand2.m_pDevice->IsA(&TInputDeviceController::ms_oClass)) {
                     ADeviceCommand oCommand3 = it.Value().GetCommand();
-                    pManager->JoinPlayer(oCommand3.m_pUnk0C, it.Value().m_i10, it.Value().m_i14,
+                    pManager->JoinPlayer(oCommand3.m_pDevice, it.Value().m_i10, it.Value().m_i14,
                                           it.Value().m_i18);
                 }
             }

@@ -30,7 +30,7 @@ extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1);
 
 APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
-    : ANTWorldEntityAnimated(lbl_8019701C), m_iUnk150(0), m_fUnk154(0.0f), m_pUnk158(a_pOwner),
+    : ANTWorldEntityAnimated(lbl_8019701C), m_iPhase(0), m_fUnk154(0.0f), m_pSoldier(a_pOwner),
       m_oUnk170(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pUnk1E0(TNULL), m_pUnk1E4(TNULL), m_pUnk1E8(TNULL)
 {
@@ -41,7 +41,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     CreateAnimations();
     m_refUnk15C = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_phasesoldierchargeglow", TNULL));
     m_refUnk15C->SetMatrix(TMatrix44::IDENTITY);
-    m_refUnk15C->m_uiUnk14 |= 0x10;
+    m_refUnk15C->m_iFlags |= 0x10;
     m_refUnk15C->SetBlendModeAlpha();
     m_refUnk15C->SetFXMaterialFlag(1);
     SetVisible(0);
@@ -76,8 +76,8 @@ void APhaseSoldierSummon::CreateAnimations()
 void APhaseSoldierSummon::StartSummon()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E60);
-    if (m_iUnk150 == 0) {
-        m_iUnk150 = 1;
+    if (m_iPhase == 0) {
+        m_iPhase = 1;
         m_fUnk154 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184;
         SetEffectOpacity(0.0f);
         SetVisible(1);
@@ -87,7 +87,7 @@ void APhaseSoldierSummon::StartSummon()
             AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->EmitOne();
             m_oUnk170.SetParticle(pParticle);
         }
-        SetPosition(m_pUnk158->m_vTranslation);
+        SetPosition(m_pSoldier->m_vTranslation);
     }
     m_pUnk1E8 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
@@ -95,22 +95,22 @@ void APhaseSoldierSummon::StartSummon()
 
 void APhaseSoldierSummon::StopSummon()
 {
-    if (m_iUnk150 == 2) {
+    if (m_iPhase == 2) {
         m_fUnk154 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk188;
-    } else if (m_iUnk150 == 1) {
+    } else if (m_iPhase == 1) {
         APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
         m_fUnk154 = pInner->m_fUnk188 * (1.0f - m_fUnk154 / pInner->m_fUnk184);
     }
-    if (m_iUnk150 != 3 && m_pUnk1E8) {
+    if (m_iPhase != 3 && m_pUnk1E8) {
         ((AParticleSystemGeneric *)m_pUnk1E8)->StopEmitting(0, 1);
         m_pUnk1E8 = TNULL;
     }
-    m_iUnk150 = 3;
+    m_iPhase = 3;
 }
 
 void APhaseSoldierSummon::Stop()
 {
-    m_iUnk150 = 0;
+    m_iPhase = 0;
     SetVisible(0);
     m_pAnimD0->KillAllAnimations();
     m_oUnk170.ReleaseParticle();
@@ -126,12 +126,12 @@ void APhaseSoldierSummon::Stop()
 
 void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
 {
-    switch (m_iUnk150) {
+    switch (m_iPhase) {
     case 1: {
         TFLOAT fTime = m_fUnk154 - a_fDeltaTime;
         m_fUnk154 = fTime;
         if (fTime <= 0.0f) {
-            m_iUnk150 = 2;
+            m_iPhase = 2;
             SetEffectOpacity(1.0f);
         } else {
             SetEffectOpacity(1.0f - fTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184);

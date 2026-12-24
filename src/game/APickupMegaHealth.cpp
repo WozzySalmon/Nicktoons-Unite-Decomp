@@ -17,7 +17,7 @@ APickupMegaHealth::APickupMegaHealth()
                   TVector4(0.84f, 1.0f, 0.0f, 0.0f), &g_str8019708C,
                   TString8("healthmegarays"), 1.5f, 0.15f, 0.02f)
 {
-    m_uiUnk15C = 4;
+    m_uiCue = 4;
 }
 
 // Inline: the original emits it after the static initialiser and the inline

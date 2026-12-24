@@ -49,15 +49,15 @@ void AShrinkMarker::CreateModels()
 {
     m_pUnk30 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk30->SetBlendModeAlpha();
-    m_pUnk30->m_uiUnk14 |= 0x10;
+    m_pUnk30->m_iFlags |= 0x10;
     m_pUnk30->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pUnk34 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk34->SetBlendModeAlpha();
-    m_pUnk34->m_uiUnk14 |= 0x10;
+    m_pUnk34->m_iFlags |= 0x10;
     m_pUnk34->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
     m_pUnk38 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk38->SetBlendModeAlpha();
-    m_pUnk38->m_uiUnk14 |= 0x10;
+    m_pUnk38->m_iFlags |= 0x10;
     m_pUnk38->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
@@ -143,10 +143,10 @@ void AShrinkMarker::UpdateModel()
         TFLOAT fDistance = TVector3::Distance(vOrigin, m_vPos.AsVector3());
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_iUnk1C;
         TVector4 vHitInfo;
-        TFLOAT fRadius = m_pUnk30->m_pUnk04->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
-        TFLOAT fHit = fDistance + pEntity->m_fUnk80;
+        TFLOAT fRadius = m_pUnk30->m_pSceneObject->m_pModelRef->GetModel()->m_LODs[0].m_BoundingSphere.m_fRadius;
+        TFLOAT fHit = fDistance + pEntity->m_fEntityRadius;
         TFLOAT fUnk;
-        if (CollideSweptSphere(pEntity->m_pUnk20, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
+        if (CollideSweptSphere(pEntity->m_pCollision, vRayStart, fRadius, &vRayDirection, &fHit, &vHitInfo, 0.0f, &fUnk, TNULL, 0x27) == 1) {
             vPos = vRayStart + vRayDirection * fHit;
             vPos.w = 1.0f;
         } else {

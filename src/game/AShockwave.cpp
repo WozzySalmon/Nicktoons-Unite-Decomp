@@ -72,7 +72,7 @@ void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, co
     TFLOAT fDistance = 3.0f;
     ACollisionHitList oHits;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-        vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+        vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pCollision, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
         ACollisionHitListIterator oCur = oHits.Begin();
         ACollisionHitListIterator oEnd = oHits.End();

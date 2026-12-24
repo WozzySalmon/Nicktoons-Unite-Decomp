@@ -68,7 +68,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     }
     m_pUnk14->SetVisible(0);
     m_pUnk14->SetBlendModeAlpha();
-    m_pUnk14->m_uiUnk14 |= 0x10;
+    m_pUnk14->m_iFlags |= 0x10;
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
         TVector4 v(0.69f, 0.82f, 1.0f, 0.0f);
@@ -311,7 +311,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponAirBlaster::UpdateGlowBillboard()
 {
-    if ((m_pUnk14->m_uiUnk14 & 1) != 0)
+    if ((m_pUnk14->m_iFlags & 1) != 0)
         m_pUnk14->UpdateBillboard();
 }
 

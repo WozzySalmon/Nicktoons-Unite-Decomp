@@ -12,7 +12,7 @@ APickupPower::APickupPower()
                    TString8("powerupsmallrays"), TVector4(0.965f, 0.369f, 1.0f, 1.0f),
                    1.0f, 0.1f, 0.02f)
 {
-    m_uiUnk15C = 3;
+    m_uiCue = 3;
 }
 
 // Inline: the original emits it after the static initialiser and the inline

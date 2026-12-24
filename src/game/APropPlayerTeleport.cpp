@@ -34,12 +34,12 @@ TDEFINE_CLASS(APropPlayerTeleport, ANTWorldEntity, 0x0, 16);
 APropPlayerTeleport::APropPlayerTeleport()
     : m_vUnkD0(TVector4::VEC_ZERO), m_iUnk124(1), m_iUnk128(0), m_iUnk12C(1), m_fUnk130(1.0f)
 {
-    m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
+    m_pCollision = new ACollisionObject(static_cast<TObject *>(this), 0);
 }
 
 APropPlayerTeleport::~APropPlayerTeleport()
 {
-    delete m_pUnk20;
+    delete m_pCollision;
 }
 
 void APropPlayerTeleport::Tick(TFLOAT a_fDeltaTime)
@@ -56,7 +56,7 @@ void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *
     TClass *pTestClass = &APlayerEntity::ms_oClass;
     if (!a_rObject.GetClass()->IsA(pTestClass)) {
         TClass *pCharClass = &ANTCharEntity::ms_oClass;
-        if (!a_rObject.GetClass()->IsA(pCharClass) || static_cast<ANTCharEntity &>(a_rObject).m_iUnk2B4 == 0)
+        if (!a_rObject.GetClass()->IsA(pCharClass) || static_cast<ANTCharEntity &>(a_rObject).m_iPossessed == 0)
             return;
     }
 
@@ -81,7 +81,7 @@ void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetVector(vDimensions, "AABBDimensions");
     SetHalfSize(vDimensions);
     UpdateRadius();
-    m_pUnk20->m_vHalfSize = vDimensions;
+    m_pCollision->m_vHalfSize = vDimensions;
     pProperties->GetValue(m_vUnkD0, "RespawnPoint");
     a_pProperties->GetIntAsBool(m_iUnk128, "TriggerOnce");
     a_pProperties->GetFloat(m_fUnk130, "Delay");
@@ -106,8 +106,8 @@ TVector4 APropPlayerTeleport::GetPlayerSpot(TINT a_iIndex) const
 void APropPlayerTeleport::PostCreate()
 {
     TVector4 vDirection = GetCentre();
-    m_pUnk20->m_vCentre = vDirection;
-    m_pUnk20->m_vHalfSize = *GetHalfSize();
+    m_pCollision->m_vCentre = vDirection;
+    m_pCollision->m_vHalfSize = *GetHalfSize();
 }
 
 void APropPlayerTeleport::AddPlayers()
@@ -157,20 +157,20 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
             APlayerEntity *pPlayer = pEntry->m_pPlayer;
             pPlayer->ResetPlayerState();
 
-            TVector4 vDestination = GetPlayerSpot(pPlayer->m_pUnk318);
+            TVector4 vDestination = GetPlayerSpot(pPlayer->m_iPlayerIndex);
 
             AMotorComponentView *pMotor;
-            if (pPlayer->m_pUnk44C != TNULL) {
-                pPlayer->m_pUnk44C->SetPosition(vDestination);
-                ANTCharEntity *pChar = pPlayer->m_pUnk44C;
+            if (pPlayer->m_pPossessedCharacter != TNULL) {
+                pPlayer->m_pPossessedCharacter->SetPosition(vDestination);
+                ANTCharEntity *pChar = pPlayer->m_pPossessedCharacter;
                 pChar->SetUnk2D0(vDestination);
-                pMotor = pPlayer->m_pUnk44C->m_oComponents.m_pMotor;
+                pMotor = pPlayer->m_pPossessedCharacter->m_oComponents.m_pMotor;
             } else {
                 pPlayer->SetPosition(vDestination);
                 pPlayer->SetUnk2D0(vDestination);
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
-            pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
+            pPlayer->m_iCollisionFlags = lbl_80197CFC | 0x108;
             pMotor->SetFacing(GetFacing());
             pMotor->SetMovementLocked(0);
 

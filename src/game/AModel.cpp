@@ -86,7 +86,7 @@ inline TModelSceneObject *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
 AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName)
-    : m_iUnk00(lbl_80195878), m_pModel(TNULL), m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iNumber(lbl_80195878), m_pModel(TNULL), m_oName(a_rName, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
@@ -109,7 +109,7 @@ AModel::AModel(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rNam
 // Another constructor: the name is the path and the model comes from
 // AModel::LoadModel.
 AModel::AModel(TFile *a_pFile, const TString8 &a_rPath)
-    : m_iUnk00(lbl_80195878), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
+    : m_iNumber(lbl_80195878), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {
     m_vUnk2C = TVector3::VEC_ZERO;
     m_vUnk38 = TVector3::VEC_ZERO;
@@ -272,5 +272,5 @@ void AModel::RenderInstances()
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)
-        ((TModelSceneObject *)it.Value()->m_pUnk04)->RenderIfVisible();
+        ((TModelSceneObject *)it.Value()->m_pSceneObject)->RenderIfVisible();
 }

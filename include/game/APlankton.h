@@ -72,49 +72,49 @@ public:
     void FireBeam();
     TINT GetNumMinions();
 
-    TINT m_iUnk410;                 // 0x410: "ch_l_locator"
-    TINT m_iUnk414;                 // 0x414: "ch_r_locator"
-    TINT m_iUnk418;                 // 0x418: "ch_l_eye"
-    TINT m_iUnk41C;                 // 0x41C: "ch_r_eye"
-    TINT m_aiUnk420[2];             // 0x420, 0x424: "mouthl", "mouthr"
-    TINT m_iUnk428;                 // 0x428: the movement state
+    TINT m_iLeftHandBone;                 // 0x410: "ch_l_locator"
+    TINT m_iRightHandBone;                 // 0x414: "ch_r_locator"
+    TINT m_iLeftEyeBone;                 // 0x418: "ch_l_eye"
+    TINT m_iRightEyeBone;                 // 0x41C: "ch_r_eye"
+    TINT m_aiMouthBones[2];             // 0x420, 0x424: "mouthl", "mouthr"
+    TINT m_iMoveState;                 // 0x428: the movement state
     TINT m_iUnk42C;                 // 0x42C: 6
-    TINT m_iUnk430;                 // 0x430: remaining floor dashes
-    TINT m_iUnk434;                 // 0x434: spawned-minion counter
-    TINT m_iUnk438;                 // 0x438: spawn minions
-    TINT m_iUnk43C;                 // 0x43C: next minion spawn point
-    TINT m_iUnk440;                 // 0x440: dash-to-target
-    TINT m_iUnk444;                 // 0x444: dash-to-centre
-    TINT m_iUnk448;                 // 0x448: bomb stuck to the boss
+    TINT m_iDashesLeft;                 // 0x430: remaining floor dashes
+    TINT m_iNumMinions;                 // 0x434: spawned-minion counter
+    TINT m_iSpawnsMinions;                 // 0x438: spawn minions
+    TINT m_iNextSpawnPoint;                 // 0x43C: next minion spawn point
+    TINT m_iDashToTarget;                 // 0x440: dash-to-target
+    TINT m_iDashToCentre;                 // 0x444: dash-to-centre
+    TINT m_iBombStuck;                 // 0x448: bomb stuck to the boss
     TFLOAT m_fUnk44C;               // 0x44C
     TINT m_iUnk450;                 // 0x450: state timer
     TUINT8 m_aUnk454[0xC];          // 0x454..0x45F
-    TVector4 m_vUnk460;             // 0x460: the current destination
+    TVector4 m_vDestination;             // 0x460: the current destination
     // 16-aligned (so are the game's static matrices): GCC then forms the
     // address of an element's float as (this + index) + offset, as the
     // original's PostCreate does. A plain aligned TVector4 array doesn't.
     struct Floorway {
         TVector4 m_vPosition;
     } __attribute__((aligned(16)));
-    Floorway m_avUnk470[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
+    Floorway m_aFloorways[6];         // 0x470..0x4CF: the "floorway01".."floorway06" points
     TVector4 m_v4D0;             // 0x4D0: "centreway"
-    ANTWorldEntity *m_pUnk4E0;      // 0x4E0: "alarmlight01"
+    ANTWorldEntity *m_pAlarmLight;      // 0x4E0: "alarmlight01"
     TINT m_iUnk4E4;                 // 0x4E4
-    class AProjectilePlanktonPulseGrenade *m_apUnk4E8[4]; // 0x4E8: active pulse grenades
+    class AProjectilePlanktonPulseGrenade *m_apGrenades[4]; // 0x4E8: active pulse grenades
     TFLOAT m_fUnk4F8;               // 0x4F8
-    TFLOAT m_fUnk4FC;               // 0x4FC: time until the next grenade
-    TINT m_iUnk500;                 // 0x500: next grenade slot
+    TFLOAT m_fGrenadeTime;               // 0x4FC: time until the next grenade
+    TINT m_iNextGrenade;                 // 0x500: next grenade slot
     TUINT8 m_aUnk504[0xC];          // 0x504..0x50F
-    ABeamEffect m_aUnk510[2];  // 0x510, 0x5D0: the beams
+    ABeamEffect m_aBeams[2];  // 0x510, 0x5D0: the beams
     TVector4 m_vUnk690;             // 0x690: zero at first; turned with RotateY
     TFLOAT m_fUnk6A0;               // 0x6A0
     TUINT8 m_aUnk6A4[0xC];          // 0x6A4..0x6AF
-    APlanktonShockwave m_aUnk6B0[2];      // 0x6B0, 0x700: the shockwave rings
+    APlanktonShockwave m_aShockwaves[2];      // 0x6B0, 0x700: the shockwave rings
     class APropBomb *m_pUnk750;     // 0x750
-    AParticleSystemGeneric *m_apUnk754[2]; // 0x754: active bubble effects
-    TFLOAT m_fUnk75C;               // 0x75C: beam charge
-    TFLOAT m_fUnk760;               // 0x760: minion spawn timer
-    TINT m_iUnk764;                 // 0x764: minion spawn count
+    AParticleSystemGeneric *m_apBubbles[2]; // 0x754: active bubble effects
+    TFLOAT m_fBeamCharge;               // 0x75C: beam charge
+    TFLOAT m_fMinionTime;               // 0x760: minion spawn timer
+    TINT m_iMinionCount;                 // 0x764: minion spawn count
     TUINT8 m_aUnk768[0x8];          // 0x768..0x76F
 };
 
@@ -131,6 +131,6 @@ inline TINT APlankton::IsKnockedDown()
 
 inline void APlankton::StartKnockback1() { AEnemy::StartKnockback1(); }
 
-inline TVector4 APlankton::GetFloorway(TINT a_iIndex) const { return m_avUnk470[a_iIndex].m_vPosition; }
+inline TVector4 APlankton::GetFloorway(TINT a_iIndex) const { return m_aFloorways[a_iIndex].m_vPosition; }
 
 #endif

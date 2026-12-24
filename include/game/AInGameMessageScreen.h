@@ -32,7 +32,7 @@ public:
     void ShowBox(TINT a_bShow);
 
     TINT m_iUnk120;                // 0x120
-    T2GUIRectangle *m_pUnk124;       // 0x124: the backdrop picture
+    T2GUIRectangle *m_pBackdrop;       // 0x124: the backdrop picture
     TINT m_iUnk128;                // 0x128
     AGUIMessagePrompt *m_pUnk12C;       // 0x12C
     TFLOAT m_fUnk130;              // 0x130

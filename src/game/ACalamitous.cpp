@@ -144,9 +144,9 @@ static inline AAnimatableObject *GetAnim(ANTWorldEntityAnimated *a_pEntity) { re
 static inline void SetUnkB8Bit3(ANTWorldEntity *a_pEntity, TBOOL a_bSet)
 {
     if (a_bSet)
-        a_pEntity->m_ucUnkB8 |= 8;
+        a_pEntity->m_ucEntityBits |= 8;
     else
-        a_pEntity->m_ucUnkB8 &= ~8;
+        a_pEntity->m_ucEntityBits &= ~8;
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
@@ -228,10 +228,10 @@ ACalamitous::ACalamitous()
         pChar->ANTCharEntity::SetHalfSize(TVector4(0.7f, 0.875f, 0.7f, 1.0f));
 
         TINT iHealth = g_pUnk80195B1C->m_piHealth[6];
-        pChar->m_iUnk17C = iHealth;
-        m_iUnk180 = iHealth;
+        pChar->m_iMaxHealth = iHealth;
+        m_iHealth = iHealth;
         for (TINT i = 0; i < 4; i++) {
-            m_aiSpawnOffsets[i] = m_iUnk17C;
+            m_aiSpawnOffsets[i] = m_iMaxHealth;
             m_aiUnk47C[i] = 0;
             m_afTurretTimes[i] = 0.0f;
         }
@@ -245,7 +245,7 @@ ACalamitous::ACalamitous()
     m_aiTurretBones[2] = GetModelRef(pChar)->GetBone(TString8("c_boss03"));
     m_aiTurretBones[1] = GetModelRef(pChar)->GetBone(TString8("c_boss02"));
     m_aiTurretBones[3] = GetModelRef(pChar)->GetBone(TString8("c_boss04"));
-    pChar->m_fUnk80 = 5.0f;
+    pChar->m_fEntityRadius = 5.0f;
 
     m_apTurret[0] = new ACalamitousTurret(s_strACalamitousB2.m_oString);
     m_apTurret[2] = new ACalamitousTurret(s_strACalamitousB3.m_oString);
@@ -277,7 +277,7 @@ ACalamitous::ACalamitous()
 
     AEnemyBoss::Reset(1);
     m_pUnk404->ShowElement(0);
-    m_strUnk8 = "CalamitousBoss";
+    m_strActorName = "CalamitousBoss";
     m_apTurret[0]->SetActorName("CalamitousB1");
     m_apTurret[1]->SetActorName("CalamitousB2");
     m_apTurret[2]->SetActorName("CalamitousB3");
@@ -377,7 +377,7 @@ void *ACalamitous::CreateBehaviour()
 {
     ACalamitousBehaviour *pBehaviour = (ACalamitousBehaviour *)ACalamitousBehaviour::ms_oClass.CreateObject();
     pBehaviour->SetOwner(static_cast<ANTCharEntity *>(this));
-    pBehaviour->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pBehaviour->m_pOwner = static_cast<ANTCharEntity *>(this);
     pBehaviour->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pBehaviour);
     return pBehaviour;
@@ -387,7 +387,7 @@ void ACalamitous::CreateSchedule()
 {
     ACalamitousSchedule *pSchedule = (ACalamitousSchedule *)ACalamitousSchedule::ms_oClass.CreateObject();
     pSchedule->SetOwner(static_cast<ANTCharEntity *>(this));
-    pSchedule->m_pUnk0C = static_cast<ANTCharEntity *>(this);
+    pSchedule->m_pOwner = static_cast<ANTCharEntity *>(this);
     pSchedule->InsertAfter(&m_oComponentList.m_oRoot);
     m_oComponents.AddComponent(pSchedule);
 }
@@ -413,16 +413,16 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
         pChar->UpdatePendingLife(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);
     TVector4 vUnk = GetCentre();
-    m_pUnk20->m_vCentre = vUnk;
+    m_pCollision->m_vCentre = vUnk;
     UpdateShields(a_fDeltaTime);
     UpdateTurretFire(a_fDeltaTime);
     m_oFistAttack.Update(a_fDeltaTime);
     Update(&m_oShrinkRay, a_fDeltaTime);
     UpdateAimBlend(a_fDeltaTime);
     UpdateShrinkRayGrenades(a_fDeltaTime);
-    if (GetState() != 0xA1 && pChar->m_iUnk294 != m_aiSpawnOffsets[m_iCharacter] - m_iUnk180) {
+    if (GetState() != 0xA1 && pChar->m_iUnk294 != m_aiSpawnOffsets[m_iCharacter] - m_iHealth) {
         pChar->m_iUnk294 = 0;
-        AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iUnk180);
+        AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
     }
 }
 
@@ -474,7 +474,7 @@ void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 m_aiSpawnOffsets[m_iCharacter] = 0;
             ANTCharEntity *pChar = this;
             pChar->m_iUnk294 = 0;
-            AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iUnk180);
+            AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
             m_apTurret[m_iCharacter]->PlayHitAnimation();
             PlayCharacterSound(m_iCharacter, (const TVector3 *)a_pOut);
         }
@@ -510,7 +510,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 m_fUnk858 = 1.0f;
                 if (bUsed) {
                     pChar->m_iUnk294 = 0;
-                    AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iUnk180);
+                    AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
                 }
             }
             switch (m_iCharacter) {
@@ -539,7 +539,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 SetState(2, -1.0f);
                 ANTCharEntity *pChar = this;
                 pChar->m_iUnk294 = 0;
-                m_iUnk180 = m_aiSpawnOffsets[m_iCharacter];
+                m_iHealth = m_aiSpawnOffsets[m_iCharacter];
             }
         }
     }
@@ -1151,24 +1151,24 @@ void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous
     if (pAttack->m_iUnk3C != 0)
         pAttack->Stop();
 
-    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_01") == 0) {
+    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_01") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(1) == TTRUE)
             return;
         a_pBoss->m_afShieldTimes[1] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iCharacter = 1;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_02") ==
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_02") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(2) == TTRUE)
             return;
         a_pBoss->m_afShieldTimes[2] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iCharacter = 2;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_03") ==
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_03") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(0) == TTRUE)
             return;
         a_pBoss->m_afShieldTimes[0] = g_pUnk80195B1C->m_pUnkC->m_fUnk124;
         a_pBoss->m_iCharacter = 0;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_04") ==
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer, "generator_04") ==
                0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(3) == TTRUE)
             return;
@@ -1185,22 +1185,22 @@ void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous
 void ACalamitous::OnGeneratorToggled(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss)
 {
     TINT iCharacter = -1;
-    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+    if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer,
                                              "generator_01") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(1) == TTRUE)
             return;
         iCharacter = 1;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer,
                                                     "generator_02") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(2) == TTRUE)
             return;
         iCharacter = 2;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer,
                                                     "generator_03") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(0) == TTRUE)
             return;
         iCharacter = 0;
-    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer,
+    } else if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strEntityName))->m_pBuffer,
                                                     "generator_04") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUsedAttacks.IsSet(3) == TTRUE)
             return;
@@ -1321,34 +1321,34 @@ TBOOL ACalamitous::HasReachedMoveStart()
 TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1 != 0) {
-        if (FindComponent<AActorComponent>()->m_iUnk10 == 0) {
-            m_pUnk2C = ASSeqController::ms_pSingleton->TakeSlot();
+        if (FindComponent<AActorComponent>()->m_iEnabled == 0) {
+            m_pActorSlot = ASSeqController::ms_pSingleton->TakeSlot();
             SetUnkB8Bit3(this, IsVisible());
             SetState(5, -1.0f);
-            m_pUnk2C->m_oUnk10 = GetTransform();
+            m_pActorSlot->m_oUnk10 = GetTransform();
             SetVisible(1);
-            m_iUnk30 = 0;
+            m_iInstruction = 0;
             TINT i = 0;
             T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
             for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-                m_pUnk2C->m_oUnk50.SetBit(i, it->m_iUnk10);
+                m_pActorSlot->m_oUnk50.SetBit(i, it->m_iEnabled);
                 it->SetUnk10(0);
                 i++;
             }
             FindComponent<AActorComponent>()->SetUnk10(1);
             return TTRUE;
         }
-    } else if (FindComponent<AActorComponent>()->m_iUnk10 != 0) {
-        m_iUnk30 = 0;
+    } else if (FindComponent<AActorComponent>()->m_iEnabled != 0) {
+        m_iInstruction = 0;
         TINT i = 0;
         T2SList<ANTEntityComponent>::Iterator end = &m_oComponentList.m_oRoot;
         for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.m_oRoot.Next(); it != end; it++) {
-            it->SetUnk10(m_pUnk2C->m_oUnk50.IsBitSet(i));
+            it->SetUnk10(m_pActorSlot->m_oUnk50.IsBitSet(i));
             i++;
         }
         if (!ASSeqController::ms_pSingleton->IsActorFlagSet(a_iUnk3, 0)) {
-            SetMatrix(m_pUnk2C->m_oUnk10);
-            TVector4 vDirection = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
+            SetMatrix(m_pActorSlot->m_oUnk10);
+            TVector4 vDirection = m_pActorSlot->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
@@ -1357,7 +1357,7 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
         FindComponent<AActorComponent>()->SetUnk10(0);
-        ASSeqController::ms_pSingleton->FreeSlot(m_pUnk2C);
+        ASSeqController::ms_pSingleton->FreeSlot(m_pActorSlot);
         return TTRUE;
     }
     return TFALSE;

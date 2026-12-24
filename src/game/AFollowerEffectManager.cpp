@@ -40,7 +40,7 @@ AEntityFollowParticle *AFollowerEffectManager::AddFollower(ANTWorldEntity *a_pEn
                             iActive++;
                     }
                     if (iActive == 0) {
-                        m_pEmitter->m_pUnkC->m_pUnk0->Kill();
+                        m_pEmitter->m_pUnkC->m_pSystem->Kill();
                         m_pEmitter = TNULL;
                     }
                 }
@@ -70,7 +70,7 @@ void AFollowerEffectManager::RemoveFollower(ANTWorldEntity *a_pEntity)
             }
         }
         if (iActive == 0) {
-            m_pEmitter->m_pUnkC->m_pUnk0->Kill();
+            m_pEmitter->m_pUnkC->m_pSystem->Kill();
             m_pEmitter = TNULL;
         }
     }

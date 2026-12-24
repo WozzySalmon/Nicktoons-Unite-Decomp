@@ -38,7 +38,7 @@ public:
     // function the linker removed (name and use unknown).
     TFLOAT UnkStripped() TSTRIPPED;
 
-    AShockwave m_oUnk00;                // 0x00: the shot
+    AShockwave m_oShot;                // 0x00: the shot
     void *m_pOwnerA0;                     // 0xA0
     TINT m_iUnkA4;                        // 0xA4
     TPString8 m_strUnkA8;                 // 0xA8

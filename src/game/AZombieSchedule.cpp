@@ -54,7 +54,7 @@ AZombieSchedule::AZombieSchedule()
     AppendCustomInterruptToSchedule(0xE, lbl_801981A4, 2);
 }
 
-void *AZombieSchedule::GetZombie() { return m_pUnk0C; }
+void *AZombieSchedule::GetZombie() { return m_pOwner; }
 
 AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pBehaviour; }
 
@@ -89,9 +89,9 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     case 0x21: {
         if (GetBehaviour()->GetSelectedEnemy() != TNULL) {
             ANTWorldEntity *pTarget = (ANTWorldEntity *)GetBehaviour()->GetSelectedEnemy();
-            TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
+            TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
             v.NormaliseXZ();
-            ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(v);
+            ((ANTWorldEntity *)m_pOwner)->m_oComponents.m_pMotor->SetFacing(v);
         }
         return TTRUE;
     }
@@ -115,7 +115,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
     }
     case 4: {
         if (m_pManager->GetSchedule() == 0x80) {
-            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
+            ((ANTWorldEntity *)m_pOwner)->SetState(1, -1.0f);
             return TTRUE;
         }
         return m_pBehaviour->HandleTaskStart(m_pManager->GetSchedule(), 4);
@@ -151,7 +151,7 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x26:
         if (((AZombieBase *)GetZombie())->m_iUnk328 == 0
-            && ((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
+            && ((ANTWorldEntity *)m_pOwner)->GetState() != 3)
             FinishTask(0x26);
         return;
     default:

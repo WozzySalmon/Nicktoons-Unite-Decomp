@@ -22,7 +22,7 @@ extern TPString8 lbl_80196E54 __asm__("lbl_80196E54");
 AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
     : ATargetMarker(a_iKind)
 {
-    m_fUnk30 = a_fUnk30;
+    m_fSizeFactor = a_fUnk30;
     CreateModel(a_oName);
 }
 
@@ -46,7 +46,7 @@ void AModelMarker::CreateModel(TPString8 a_oName)
     }
     m_pUnk34->SetVisible(0);
     m_pUnk34->GetModelRef()->SetFXBlendMode2();
-    m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
+    m_pUnk34->GetModelRef()->m_iFlags |= 0x10;
     m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
     CreateAnimation();
 }
@@ -71,7 +71,7 @@ void AModelMarker::UpdateModel()
 {
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
     oModel->SetPosition(m_vPos);
-    TFLOAT fScale = GetDistanceScale() * m_fUnk30;
+    TFLOAT fScale = GetDistanceScale() * m_fSizeFactor;
     oModel->SetUnk20(TVector4(fScale, fScale, fScale, 1.0f));
     {
         TRef<AModelInstance> oModel2(m_pUnk34->GetModelRef());
