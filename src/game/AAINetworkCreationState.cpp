@@ -217,7 +217,7 @@ TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a
         (*(TGUIInputManager **)Unk7F0060D4(&pScreen->m_iInputManagerTop))->DoRolloverUpdate();
 
     if (pScreen == pScreen->m_pWidgetUnderPointer) {
-        if (m_bFreeCamera && m_pCamera->Unk7F01FFD8((TUnk7F01FFD8 *)a_pInputEvent))
+        if (m_bFreeCamera && m_pCamera->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent))
             return TTRUE;
 
         for (TINT i = 0; i < NUM_BUTTONS; i++) {

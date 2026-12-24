@@ -20,8 +20,8 @@ TDEFINE_CLASS(AGhostGeneric, AGhost, 0x10000, 16);
 AGhostGeneric::AGhostGeneric()
     : AGhost(s_strGhostGen.m_oString)
 {
-    Unk7F0D6570();
-    Unk7F0D65B0();
+    CreateComponents();
+    ResetGhost();
 
     m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
 

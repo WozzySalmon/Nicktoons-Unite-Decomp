@@ -41,7 +41,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk68 != 2) {
         if (m_iUnk68 == 1)
-            AGameLoader::Unk7F00FE58(0x12, 0);
+            AGameLoader::EndLevel(0x12, 0);
         else {
             g_oTheApp.SetUnk74(1);
             RemoveSelf();

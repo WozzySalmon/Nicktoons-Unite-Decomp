@@ -29,7 +29,7 @@ static inline void CopyPosition(TVector4 &a_rDst, const TVector4 &a_rcSrc)
     a_rDst.w = 1.0f;
 }
 
-void ACameraHelper::Unk7F01FB74(TVector4 &a_rPosition)
+void ACameraHelper::GetCameraPosition(TVector4 &a_rPosition)
 {
     CopyPosition(a_rPosition,
                  TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));

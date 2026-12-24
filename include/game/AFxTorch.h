@@ -30,9 +30,9 @@ public:
     virtual TINT IsVisible(); // slot 17
 
     // Helpers in this unit; their names are their addresses in the original.
-    void Unk7F1233C8();
-    void Unk7F123498();
-    void Unk7F1235A0(TINT a_iOn);
+    void StartEffects();
+    void StopEffects();
+    void SetFireSound(TINT a_iOn);
 
     TRef<AModelInstance> m_pModel;  // 0xD0, "GlowModel", counted pointer
     void *m_pFireEffect;            // 0xD4, "FireType"

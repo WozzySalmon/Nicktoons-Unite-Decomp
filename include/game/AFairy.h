@@ -25,7 +25,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual TBOOL Unk7F08469C(); // slot 48
 
-    TBOOL Unk7F1A3B84(TFLOAT a_fDeltaTime);
+    TBOOL HasArrived(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk170;                    // 0x170
     TUnk7F022F6C *m_pAnim174;          // 0x174: the "anim_dest" animation

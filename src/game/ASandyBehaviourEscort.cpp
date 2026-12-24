@@ -129,7 +129,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
         }
         if (((ANTCharEntity *)m_pUnk0C)->IsDead() && ((ANTCharEntity *)m_pUnk0C)->GetState() != 0x83) {
             ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(7);
-            ((ANTCharEntity *)m_pUnk0C)->Unk7F084690();
+            ((ANTCharEntity *)m_pUnk0C)->OnDeath();
         }
     }
 }

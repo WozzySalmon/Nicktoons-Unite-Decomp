@@ -123,7 +123,7 @@ void AWeaponGhostWail::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_fUnk24 += a_fDeltaTime;
         TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1);
         if (fDrain >= 1.0f) {
-            ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)fDrain);
+            ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fDrain);
             m_fUnk24 = 0.0f;
         }
     }

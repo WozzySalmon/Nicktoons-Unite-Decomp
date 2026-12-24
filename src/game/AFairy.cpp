@@ -105,7 +105,7 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk17C, oMatrix);
 
-    if (m_iUnk170 == 0 && Unk7F1A3B84(a_fDeltaTime)) {
+    if (m_iUnk170 == 0 && HasArrived(a_fDeltaTime)) {
         if (m_pUnk178)
             m_pUnk178->Unk7F05C010(0);
         SetVisible(0);
@@ -187,7 +187,7 @@ TBOOL AFairy::Unk7F08469C()
     return m_iUnk170;
 }
 
-TBOOL AFairy::Unk7F1A3B84(TFLOAT a_fDeltaTime)
+TBOOL AFairy::HasArrived(TFLOAT a_fDeltaTime)
 {
     if (m_pAnimD0->IsPlayingAnimation(s_strAnimDestAFairy.m_oString)) {
         TFLOAT fStart = m_pAnimD0->GetAnimationTime(s_strAnimDestAFairy.m_oString);

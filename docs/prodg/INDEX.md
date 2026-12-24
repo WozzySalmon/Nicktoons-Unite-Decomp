@@ -324,7 +324,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `stack_frames_temps.md:303` (L2065-L2070) — `it != Iterator(list.End())` keeps `End()` inside the loop.
 - `stack_frames_temps.md:312` (L2088-L2094) — A one-word iterator struct (`struct It { Entry *m_pNode; };`) is an
 - `stack_frames_temps.md:321` (L2095-L2098) — The destructor also changes a function that returns the struct:
-- `stack_frames_temps.md:327` (L2099-L2100) — Nicktoons Unite `ADeathZone::Unk7F15EFE4` (the death-zone list iterator).
+- `stack_frames_temps.md:327` (L2099-L2100) — Nicktoons Unite `ADeathZone::RemovePlayers` (the death-zone list iterator).
 - `stack_frames_temps.md:332` (L2166-L2174) — Unexplained zeroed stack words or a gap in the frame can be unused locals.
 - `stack_frames_temps.md:343` (L2175-L2186) — Frame gaps (`FRAMEGAP`)
 - `stack_frames_temps.md:385` (L2203-L2207) — **Locals in `{ }` blocks share stack slots; locals declared one after

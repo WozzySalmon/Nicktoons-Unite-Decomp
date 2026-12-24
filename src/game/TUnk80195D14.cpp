@@ -96,12 +96,12 @@ TBOOL TUnk80195D14::Unk7F1C5B08(TInputDevice *a_pDevice)
         if (m_apPlayers[i] == TNULL || m_apPlayers[i]->IsPlayerControlled())
             continue;
         TVector4 vPosition;
-        if (m_apPlayers[i]->Unk7F0A6A28(vPosition) == 2)
+        if (m_apPlayers[i]->FindRegroupPosition(vPosition) == 2)
             continue;
         TUINT8 uiSlot = ClaimUnk2DC(i);
-        m_apPlayers[i]->Unk7F0A7040(ms_pSingleton->Unk7F1C6A7C());
+        m_apPlayers[i]->SetCharacterId(ms_pSingleton->Unk7F1C6A7C());
         m_apPlayers[i]->SetPosition(vPosition);
-        m_apPlayers[i]->Unk7F09FC4C(1);
+        m_apPlayers[i]->SetHumanControlled(1);
         m_apPlayers[i]->FindComponent<APlayerInputComponent>()->SetUnk64(0);
         m_aDevices[i].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
         m_aDevices[i].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
@@ -116,12 +116,12 @@ TBOOL TUnk80195D14::Unk7F1C5B08(TInputDevice *a_pDevice)
 void TUnk80195D14::Unk7F1C5D64(TInputDevice *a_pDevice, TINT a_iPlayer, TINT a_iSlot, TINT a_iUnk18)
 {
     TVector4 vPosition;
-    if (m_apPlayers[a_iPlayer]->Unk7F0A6A28(vPosition) == 2)
+    if (m_apPlayers[a_iPlayer]->FindRegroupPosition(vPosition) == 2)
         return;
-    m_apPlayers[a_iPlayer]->Unk7F0A7040(a_iSlot);
+    m_apPlayers[a_iPlayer]->SetCharacterId(a_iSlot);
     m_aiUnk2A0[a_iSlot] = 1;
     m_apPlayers[a_iPlayer]->SetPosition(vPosition);
-    m_apPlayers[a_iPlayer]->Unk7F09FC4C(1);
+    m_apPlayers[a_iPlayer]->SetHumanControlled(1);
     m_aDevices[a_iPlayer].m_iUnk4 = TUnk801956A0::ms_pSingleton->Unk7F027DA0Dev(a_pDevice);
     m_aDevices[a_iPlayer].m_iUnk0 = TUnk801956A0::ms_pSingleton->Unk7F027DA8(a_pDevice);
     m_aUnk2DC[a_iUnk18] = a_iPlayer;
@@ -145,11 +145,11 @@ void TUnk80195D14::Unk7F1C5EB0(TINT a_iIndex)
 {
     TINT iCharacter = m_apPlayers[a_iIndex]->m_iUnk314;
     m_apPlayers[a_iIndex]->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-    m_apPlayers[a_iIndex]->Unk7F09FC4C(0);
+    m_apPlayers[a_iIndex]->SetHumanControlled(0);
     if (iCharacter != 4)
         TUnk80195D1C::ms_pSingleton->Unk7F1C7808(iCharacter);
     Unk7F1C6AD0(GetPlayer(a_iIndex)->m_iUnk314);
-    m_apPlayers[a_iIndex]->Unk7F0A7040(4);
+    m_apPlayers[a_iIndex]->SetCharacterId(4);
     m_aDevices[a_iIndex].m_iUnk0 = -1;
     m_aDevices[a_iIndex].m_iUnk4 = -1;
     m_aiControllers[a_iIndex] = 0;
@@ -178,7 +178,7 @@ void TUnk80195D14::Unk7F1C60F4(TINT a_iValue)
     }
 }
 
-void Unk7F0A2758(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2758");
+void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2758");
 
 // The largest float (FLT_MAX), shared by many units.
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
@@ -195,17 +195,17 @@ void TUnk80195D14::Unk7F1C6110(TINT a_iFrom, TINT a_iTo)
         m_apPlayers[a_iTo]->IsPlayerControlled() != TFALSE)
         return;
     TVector4 vPosition;
-    if (m_apPlayers[a_iTo]->Unk7F0A6A28(vPosition) == 2) {
+    if (m_apPlayers[a_iTo]->FindRegroupPosition(vPosition) == 2) {
         ASoundManager::ms_pSingleton->Unk7F03CBE8(1);
         return;
     }
     m_apPlayers[a_iTo]->SetPosition(vPosition);
-    m_apPlayers[a_iFrom]->Unk7F09FC4C(0);
+    m_apPlayers[a_iFrom]->SetHumanControlled(0);
     TINT iCharacter = GetPlayer(a_iFrom)->m_iUnk314;
-    m_apPlayers[a_iFrom]->Unk7F0A7040(GetPlayer(a_iTo)->m_iUnk314);
+    m_apPlayers[a_iFrom]->SetCharacterId(GetPlayer(a_iTo)->m_iUnk314);
     TUINT8 uiSlot = FindUnk2DC(a_iFrom);
-    m_apPlayers[a_iTo]->Unk7F0A7040(iCharacter);
-    m_apPlayers[a_iTo]->Unk7F09FC4C(1);
+    m_apPlayers[a_iTo]->SetCharacterId(iCharacter);
+    m_apPlayers[a_iTo]->SetHumanControlled(1);
     m_aiControllers[a_iTo] = m_aiControllers[a_iFrom];
     m_aiControllers[a_iFrom] = 0;
     m_aDevices[a_iTo].m_iUnk0 = m_aDevices[a_iFrom].m_iUnk0;
@@ -489,8 +489,8 @@ void TUnk80195D14::Unk7F1C6ED8(TINT a_iController, TINT a_iUnk3A0)
             Unk7F1C6ED4(3);
         break;
     }
-    GetPlayer(a_iController)->Unk7F0A2E8C();
-    GetPlayer(a_iUnk3A0)->Unk7F0A2E8C();
+    GetPlayer(a_iController)->ResetCommandButton();
+    GetPlayer(a_iUnk3A0)->ResetCommandButton();
 }
 
 TBOOL TUnk80195D14::Unk7F1C708C(TINT a_iController, TINT a_iUnk3A0)
@@ -544,7 +544,7 @@ TBOOL TUnk80195D14::Unk7F1C7358()
     TBOOL bAny = TFALSE;
     for (TINT i = 0; i < 4; i++) {
         if (m_apPlayers[i]->IsDead()) {
-            Unk7F0A2758(m_apPlayers[i], 0);
+            Respawn(m_apPlayers[i], 0);
             bAny = TTRUE;
         }
     }

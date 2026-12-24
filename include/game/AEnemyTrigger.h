@@ -69,10 +69,10 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F0C7B2C(TFLOAT a_fDeltaTime);
-    void Unk7F0C7D64(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave);
-    void Unk7F0C7E1C(AEnemy *a_pEnemy);
-    void Unk7F0C8380();
+    void UpdateSpawning(TFLOAT a_fDeltaTime);
+    void SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave);
+    void RemoveEnemy(AEnemy *a_pEnemy);
+    void ReserveEnemies();
 
     TUINT8 m_aUnkD8[8]; // 0xD8
     AEnemyTriggerWaveVector m_oWaves; // 0xE0

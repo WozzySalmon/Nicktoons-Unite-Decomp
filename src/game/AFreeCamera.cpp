@@ -81,7 +81,7 @@ AFreeCamera::~AFreeCamera()
 {
 }
 
-TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
+TBOOL AFreeCamera::HandleSticks(TUnk7F01FFD8 *a_pObj)
 {
     TVector2 vAxis;
 
@@ -95,14 +95,14 @@ TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
     vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
     vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
 
-    Unk7F020110(vAxis.y * fScale);
+    MoveForward(vAxis.y * fScale);
     MoveRight(vAxis.x * fScale);
 
     return TFALSE;
 }
 
 // A stripped move (only its 1.0f/10.0f constants survive in the original's
-// .rodata, before Unk7F020110's); the axis is a guess.
+// .rodata, before MoveForward's); the axis is a guess.
 TSTRIPPED void AFreeCamera::UnkStripped1(TFLOAT a_fDistance)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
@@ -111,7 +111,7 @@ TSTRIPPED void AFreeCamera::UnkStripped1(TFLOAT a_fDistance)
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * 10.0f * a_fDistance);
 }
 
-void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
+void AFreeCamera::MoveForward(TFLOAT a_fDistance)
 {
     TVector4 vForward = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.AsArray()[3] = 1.0f;
@@ -119,7 +119,7 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vForward * 10.0f * a_fDistance);
 }
 
-// Another stripped move: its 1.0f/10.0f pair sits between Unk7F020110's and
+// Another stripped move: its 1.0f/10.0f pair sits between MoveForward's and
 // MoveRight's in the original's .rodata (the axis is a guess).
 TSTRIPPED void AFreeCamera::UnkStripped2(TFLOAT a_fDistance)
 {

@@ -176,7 +176,7 @@ public:
     }
     // OpenToshi's Negate3: x, y and z only. w is negated twice, as in
     // TQuaternion::SetConjugate: both stores go late, after w has taken a
-    // float register (ACrocker::Unk7F10FFF0 skips f12).
+    // float register (ACrocker::UpdateShieldEffects skips f12).
     void Negate3()
     {
         Negate();

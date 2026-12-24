@@ -113,7 +113,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (Unk7F0C7660())
             OnTaskFinished(a_iUnk, TFALSE);
         else
-            ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C15AC(0);
+            ((AEnemyBehaviour *)m_pUnk20)->FaceSelectedEnemy(0);
         break;
     case 0x3B: {
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
@@ -129,7 +129,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AAISchedule::UpdateMoveTask(a_fDeltaTime);
         break;
     case 0xF: {
-        TFLOAT fDistance = ((AEnemyBehaviour *)m_pUnk20)->Unk7F0C3568();
+        TFLOAT fDistance = ((AEnemyBehaviour *)m_pUnk20)->GetSelectedEnemyDistanceSq();
         TFLOAT fRange = g_pUnk80195B7C->m_pUnkC->m_fUnk4;
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)

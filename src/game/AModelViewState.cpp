@@ -132,5 +132,5 @@ void AModelViewState::OnDeactivate()
 
 TBOOL AModelViewState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return TUnk7F01FCE8::GetSingleton()->GetUnk4()->Unk7F01FFD8((TUnk7F01FFD8 *)a_pInputEvent);
+    return TUnk7F01FCE8::GetSingleton()->GetUnk4()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
 }

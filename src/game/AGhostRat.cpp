@@ -82,7 +82,7 @@ AGhostRat::~AGhostRat()
 void AGhostRat::Tick(TFLOAT a_fDeltaTime)
 {
     if (IsDead() != 0 && GetState() != 0x83) {
-        Unk7F084690();
+        OnDeath();
         FindComponent<AGhostRatSchedule>()->StartSchedule(0x5E);
     }
 
@@ -97,9 +97,9 @@ void AGhostRat::Tick(TFLOAT a_fDeltaTime)
         TVector4 oForward = pChar->GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
         TFLOAT fAngle = TMath::AngleBetweenXZ(oForward, oDirection);
         if (fAngle > 0.05f)
-            Unk7F0BFAB4(s_strAGhostRatTurnRight.m_oString);
+            PlayLoopingAnimation(s_strAGhostRatTurnRight.m_oString);
         else if (fAngle < -0.05f)
-            Unk7F0BFAB4(s_strAGhostRatTurnLeft.m_oString);
+            PlayLoopingAnimation(s_strAGhostRatTurnLeft.m_oString);
         else {
             pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnRight.m_oString);
             pChar->m_pAnimD0->StopAnimation(s_strAGhostRatTurnLeft.m_oString);
@@ -134,9 +134,9 @@ void AGhostRat::CreateSchedule()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGhostRat::Unk7F0BCCC0(TINT a_iUnk)
+void AGhostRat::Reset(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
     static_cast<ANTCharEntity *>(this)->Unk7F07F5BC(a_iUnk);
     if (a_iUnk != 0) {
         m_fUnk420 = g_pUnk80195B40->m_fUnkC;
@@ -153,20 +153,20 @@ void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (Unk7F0776EC((TINT)a_iUnk) || Unk7F077714((TINT)a_iUnk)) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         if (pChar->m_iUnk2B4 == 0 && Unk7F0BE018(-1) == TFALSE) {
-            Unk7F084690();
+            OnDeath();
             AGhostRatSchedule *pSchedule = ((ANTWorldEntity *)pChar)->FindComponent<AGhostRatSchedule>();
             pSchedule->StartSchedule(0x5E);
         }
     }
 }
 
-void AGhostRat::Unk7F084690()
+void AGhostRat::OnDeath()
 {
     m_iUnk3D8 = 0;
     m_iUnk3DC = 0;
     Unk7F07F678(0);
     Unk7F07F5BC(0);
-    AEnemy::Unk7F084690();
+    AEnemy::OnDeath();
 }
 
 void AGhostRat::Unk7F07F5BC(TINT a_iUnk)
@@ -223,7 +223,7 @@ void AGhostRat::Unk7F0F7F00()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     Unk7F07F5BC(0);
     pChar->m_iUnk164 = Unk7F0803CC() & ~4;
-    Unk7F0C07D8();
+    NotifyRemoved();
 
     m_pUnk400->m_iUnk1AC -= (m_pUnk400->m_iUnk1AC > 0 ? 1 : 0);
 }

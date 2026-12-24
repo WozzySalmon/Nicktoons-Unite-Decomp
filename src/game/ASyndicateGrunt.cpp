@@ -163,10 +163,10 @@ void ASyndicateGrunt::CreateSchedule()
     ((TUnk7F074AC0 *)&(static_cast<ANTWorldEntity *>(this)->m_oComponents.m_pMotor))->Unk7F074AB4(pSchedule);
 }
 
-void ASyndicateGrunt::Unk7F0BCCC0(TINT a_iUnk)
+void ASyndicateGrunt::Reset(TINT a_iUnk)
 {
     m_iUnk418 = a_iUnk ^ 1;
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
 }
 
 void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
@@ -207,15 +207,15 @@ void ASyndicateGrunt::Unk7F0C9760()
         return;
     TObject &rObject = *pHit->m_pUnk34;
     ANTCharEntity &rTarget = static_cast<ANTCharEntity &>(rObject);
-    if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0) ||
+    if ((pChar->m_iUnk2B4 == 0 && FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0) ||
         (pChar->m_iUnk2B4 == 1 &&
-         reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0)) {
+         reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->IsTargetValid(&rTarget) != 0)) {
         TVector4 vHit = oMatrix.GetTranslation();
         if (pChar->m_iUnk2B4 == 1)
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x2D, &vHit);
         else
             rTarget.HandleMessage(static_cast<TObject *>(this), 0x3C, &vHit);
-        if (Unk7F0BFE78(&rTarget))
+        if (CanAttackTarget(&rTarget))
             m_iUnk408 = 0;
     }
 }
@@ -226,12 +226,12 @@ void ASyndicateGrunt::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-void ASyndicateGrunt::Unk7F084690()
+void ASyndicateGrunt::OnDeath()
 {
-    Unk7F0BE268(0);
+    SetStunEffect(0);
     m_iUnk40C = 0;
     Unk7F0C9E34();
-    AEnemy::Unk7F084690();
+    AEnemy::OnDeath();
 }
 
 void ASyndicateGrunt::Unk7F07E24C()
@@ -241,7 +241,7 @@ void ASyndicateGrunt::Unk7F07E24C()
         SetState(3, -1.0f);
         return;
     }
-    if (Unk7F0C0840() == 1)
+    if (IsKnockedDown() == 1)
         static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x17);
     else
         static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
@@ -291,19 +291,19 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
         }
         break;
     case 0x83:
-        Unk7F0BFAB4(s_strDeathSG.m_oString);
+        PlayLoopingAnimation(s_strDeathSG.m_oString);
         break;
     case 0x1F:
-        Unk7F0BFAB4(s_strStunnedSG.m_oString);
+        PlayLoopingAnimation(s_strStunnedSG.m_oString);
         break;
     case 0x20:
-        Unk7F0BFAB4(s_strAwakenSG.m_oString);
+        PlayLoopingAnimation(s_strAwakenSG.m_oString);
         break;
     case 0x1E:
-        Unk7F0BFAB4(s_strRecoilSG.m_oString);
+        PlayLoopingAnimation(s_strRecoilSG.m_oString);
         break;
     case 0x1B:
-        Unk7F0BFAB4(s_strIdleLpSG.m_oString);
+        PlayLoopingAnimation(s_strIdleLpSG.m_oString);
         break;
     default:
         AEnemy::PlayStateAnimation(a_iState);
@@ -375,7 +375,7 @@ void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint,
             iId = 0x2E;
         TUnk80195D50::ms_pSingleton->Unk7F1E0B30(pChar, iId, &vPosition, 0, 1.0f, 16.0f, -90.0f, 0.35f);
     } else if (pFrame->m_strName == s_strSoundImpactSG.m_oString) {
-        Unk7F0BDF20(0x108);
+        PlayHitSound(0x108);
     }
 }
 

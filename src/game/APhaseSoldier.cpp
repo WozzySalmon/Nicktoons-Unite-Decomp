@@ -137,9 +137,9 @@ void APhaseSoldier::CreateSchedule()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void APhaseSoldier::Unk7F0BCCC0(TINT a_iUnk)
+void APhaseSoldier::Reset(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
     m_iUnk40C = 0;
     APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
     pBehaviour->Unk7F0EDCA8();
@@ -158,7 +158,7 @@ void APhaseSoldier::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     AEnemy *pEnemy = this;
     if (pEnemy->GetState() == 0x41) {
-        pEnemy->Unk7F0C00D4(GetFacing(), g_pUnk80195B64->m_pUnk8->m_fUnk0, Unk7F311134(g_pUnk80195B64->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
+        pEnemy->MeleeAttack(GetFacing(), g_pUnk80195B64->m_pUnk8->m_fUnk0, Unk7F311134(g_pUnk80195B64->m_pUnk8->m_fUnk4), 0x4C, 1, TVector4::VEC_ZERO);
     }
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;
@@ -188,7 +188,7 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void APhaseSoldier::Unk7F084690()
+void APhaseSoldier::OnDeath()
 {
     Unk7F0EC3C0();
     Unk7F0EC950(3);
@@ -201,7 +201,7 @@ void APhaseSoldier::Unk7F084690()
         TVector4 oColour(0.607843f, 0.607843f, 1.0f, 1.0f);
         pEffects->Unk7F1FF90C(vTransform, lbl_80197150, lbl_8019714C, sEffect1, sEffect2, 0, oColour, 1, 0.6f);
     }
-    AEnemy::Unk7F084690();
+    AEnemy::OnDeath();
 }
 
 void APhaseSoldier::Unk7F0EC274()
@@ -249,13 +249,13 @@ TBOOL APhaseSoldier::Unk7F0EC400()
 void APhaseSoldier::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
-    case 0x1B: Unk7F0BFAB4(s_strIdleLP.m_oString); break;
-    case 0x41: Unk7F0BFAB4(s_strStrike.m_oString); break;
-    case 0x43: Unk7F0BFAB4(s_strSummon1.m_oString); break;
-    case 0x44: Unk7F0BFAB4(s_strSummon2.m_oString); break;
-    case 0x45: Unk7F0BFAB4(s_strSummon3.m_oString); break;
-    case 0x42: Unk7F0BFAB4(s_strWave.m_oString); break;
-    case 0x83: Unk7F0BFAB4(s_strIdle1.m_oString); break;
+    case 0x1B: PlayLoopingAnimation(s_strIdleLP.m_oString); break;
+    case 0x41: PlayLoopingAnimation(s_strStrike.m_oString); break;
+    case 0x43: PlayLoopingAnimation(s_strSummon1.m_oString); break;
+    case 0x44: PlayLoopingAnimation(s_strSummon2.m_oString); break;
+    case 0x45: PlayLoopingAnimation(s_strSummon3.m_oString); break;
+    case 0x42: PlayLoopingAnimation(s_strWave.m_oString); break;
+    case 0x83: PlayLoopingAnimation(s_strIdle1.m_oString); break;
     default: ANTCharEntity::PlayStateAnimation(a_iUnk); break;
     }
 }
@@ -309,7 +309,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         } else if (pFrame->m_strName == s_strShockwave.m_oString) {
             TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strSoundImpactPS.m_oString) {
-            Unk7F0BDF20(-1);
+            PlayHitSound(-1);
         }
     }
 }
@@ -369,11 +369,11 @@ TINT APhaseSoldier::Unk7F08470C()
     return iResult;
 }
 
-void APhaseSoldier::Unk7F0BF248()
+void APhaseSoldier::PutInPoofer()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (static_cast<AEnemy *>(this)->Unk7F0803B8() == TNULL)
-        AEnemy::Unk7F0BF248();
+        AEnemy::PutInPoofer();
 }
 
 void APhaseSoldier::UpdateAttachments()

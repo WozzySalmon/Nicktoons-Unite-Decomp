@@ -28,9 +28,9 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664(); // slot 40
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TBOOL IsPlayerControlled(); // slot 81
-    virtual TINT Unk7F0803D4(); // slot 94
+    virtual TINT IsAttacking(); // slot 94
     virtual void Unk7F07E24C(); // slot 99
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
@@ -44,10 +44,10 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
-    virtual TINT Unk7F0C0840(); // slot 158
-    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void SetFrozen(TINT a_iUnk); // slot 156
+    virtual TINT IsKnockedDown(); // slot 158
+    virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
 
     TINT m_iUnk400; // 0x400: the glove state
     TRef<AModelInstance> m_aGloves[2]; // 0x404: the left and right gloves

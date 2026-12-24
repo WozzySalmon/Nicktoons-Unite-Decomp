@@ -23,7 +23,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F1229B4();
+    void EmitDrip();
 
     void *m_pEffect;          // 0xD0
     TFLOAT m_fUnkD4;          // 0xD4

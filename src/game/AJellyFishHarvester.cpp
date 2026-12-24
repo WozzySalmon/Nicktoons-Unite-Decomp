@@ -164,7 +164,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     m_pModel550->Unk7F05C010(1);
     m_pModel554->Unk7F05C010(1);
     pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(Unk7F0E5F74, this);
-    Unk7F0C3B14(new TUnk7F01C4FC(pChar));
+    SetHudElement(new TUnk7F01C4FC(pChar));
 }
 
 AJellyFishHarvester::~AJellyFishHarvester()
@@ -322,7 +322,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
         TVector4 vSearch = GetTranslation() + GetFacing() * 2.0f;
         TUINT32 uiCount;
         AEntityHashResult *pResults =
-            AEntityHash::ms_pSingleton->Unk7F075B94(&vSearch, 1.3f, &uiCount, TNULL, 0, 0x1F4, 0);
+            AEntityHash::ms_pSingleton->FindInRadius(&vSearch, 1.3f, &uiCount, TNULL, 0, 0x1F4, 0);
         for (TUINT32 j = 0; j < uiCount; j++) {
             if (pResults[j].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);
@@ -373,7 +373,7 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
 
 void AJellyFishHarvester::Unk7F0E486C(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fPeriod = Unk7F0C0840() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
+    TFLOAT fPeriod = IsKnockedDown() != 0 ? TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk24
                                         : TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk20;
     m_pModel558->Unk7F05C010(1);
     if (m_oComponents.m_pBehaviour->GetSelectedEnemy() != 0 && m_fUnk438 >= 0.0f) {
@@ -462,7 +462,7 @@ void AJellyFishHarvester::Unk7F0E4AA8()
     }
     TVector4 vPos;
     vPos = m_vTranslation;
-    if (Unk7F0C0840() == 0) {
+    if (IsKnockedDown() == 0) {
         m_pBottom->SetPosition(vPos);
         m_pBottom->SetFacingDirection(vFacing);
     }
@@ -597,14 +597,14 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTCharEntity *a_pEntity)
     // read again after every call.
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
-        if (pPlayer->Unk7F0A6F0C()) {
-            pPlayer->Unk7F0A5660()->Unk7F1ECBF8();
-            pPlayer->Unk7F0A5668(0);
+        if (pPlayer->IsShieldUp()) {
+            pPlayer->GetShield()->Unk7F1ECBF8();
+            pPlayer->SetShielding(0);
             pPlayer->SetState(2, -1.0f);
         }
         if (pPlayer->m_iUnk340) {
             APropBomb *pBomb = pPlayer->m_pUnk320;
-            pPlayer->Unk7F0A5498(0);
+            pPlayer->ReleaseBomb(0);
             pBomb->HandleMessage(static_cast<TObject *>(this), 0x52, &m_vTranslation);
             if (pBomb->IsA(&APropBomb::ms_oClass) && !pBomb->Unk7F127424())
                 pBomb->Unk7F1274CC();
@@ -620,7 +620,7 @@ void AJellyFishHarvester::Unk7F0E5A24(ANTCharEntity *a_pEntity)
             pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
         } else if (a_pEntity->Unk7F0846AC()) {
             pController = a_pEntity;
-            static_cast<APlayerEntity *>(a_pEntity)->Unk7F0A3240();
+            static_cast<APlayerEntity *>(a_pEntity)->StopAttack();
             a_pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
         }
     } else {
@@ -738,7 +738,7 @@ void AJellyFishHarvester::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
         AEnemyBoss::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-void AJellyFishHarvester::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AJellyFishHarvester::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     if (IsResized() != 0)
         static_cast<ANTCharEntity &>(*this).ANTCharEntity::AddLife(a_iUnk);
@@ -750,7 +750,7 @@ void AJellyFishHarvester::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpo
     AAnimationBreakpoint *pBreakpoint = (AAnimationBreakpoint *)a_pUnk;
     if (pBreakpoint->GetClass() == pClass
         && ((AAnimationBreakpointFrame *)pBreakpoint)->m_strName.GetPtr() == s_strSoundImpact.m_oString.GetPtr())
-        Unk7F0BDF20(0x103);
+        PlayHitSound(0x103);
 }
 
 void AJellyFishHarvester::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
@@ -833,7 +833,7 @@ void AJellyFishHarvester::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void AJellyFishHarvester::Unk7F084690()
+void AJellyFishHarvester::OnDeath()
 {
     TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
@@ -858,9 +858,9 @@ void AJellyFishHarvester::Unk7F084690()
     Unk7F0E33C0(0);
 }
 
-void AJellyFishHarvester::Unk7F0BCCC0(TINT a_iUnk)
+void AJellyFishHarvester::Reset(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AEnemyBoss::Reset(a_iUnk);
     FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(1);
     m_pBottom->SetVisible(a_iUnk);
     m_pModel550->Unk7F05C010(a_iUnk);
@@ -904,7 +904,7 @@ TBOOL AJellyFishHarvester::Unk7F0C0800()
 }
 
 // Stand-in for a stripped function whose two constants (-1.0f, 0.0f) sit
-// between Unk7F0BCCC0's constants and the vtable.
+// between Reset's constants and the vtable.
 static TSTRIPPED void AJellyFishHarvester_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; a_pOut[1] = 0.0f; }
 
 inline void AJellyFishHarvester::UpdateScale(TFLOAT a_fDeltaTime) {}
@@ -923,7 +923,7 @@ inline bool AJellyFishHarvester::IsResizing() { return m_iUnk410 != 0; }
 
 inline TINT AJellyFishHarvester::IsResized() { return m_iUnk410 == 2; }
 
-inline TINT AJellyFishHarvester::Unk7F0C0840() { return IsResized(); }
+inline TINT AJellyFishHarvester::IsKnockedDown() { return IsResized(); }
 
 inline TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
 

@@ -43,7 +43,7 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual TINT Unk7F084664(); // slot 40
-    virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46
+    virtual void OnDeath() __asm__("fn_7F0BE2BC"); // slot 46
     virtual TBOOL Unk7F0846BC(); // slot 52
     virtual TINT Unk7F08470C(); // slot 56: the original returns 0 or 1
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
@@ -64,66 +64,66 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
 
     // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
-    TBOOL Unk7F0BFAB4(const TPString8 &a_rName);
+    TBOOL PlayLoopingAnimation(const TPString8 &a_rName);
     // Plays sound a_iSound (and the hit sound) at the enemy.
-    void Unk7F0BDF20(TINT a_iSound);
+    void PlayHitSound(TINT a_iSound);
     void Unk7F0BE428();
     // Asks the object at 0x3F4 (fn_7F0C4FDC) for a flag.
     TBOOL Unk7F0BE44C();
-    TBOOL Unk7F0BFD58(TVector4 *a_pOut);
+    TBOOL GetLurePosition(TVector4 *a_pOut);
 
     virtual TINT Unk145() = 0; // slot 145: pure (ASyndicateGrunt returns 0, its grunts 1/2/5)
-    virtual void Unk7F0C07D8(); // slot 146
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void NotifyRemoved(); // slot 146
+    virtual void Reset(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F0C0800(); // slot 148: the phase soldier tests it
     virtual void Unk7F0C0818(); // slot 149
-    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
-    virtual void Unk7F0BFDC4(); // slot 151
-    virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
-    virtual TBOOL Unk7F0BFE78(ANTCharEntity *a_pTarget); // slot 153
-    virtual TBOOL Unk7F0BDF80(TINT a_iKind); // slot 154
+    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void TurnTowardsSelectedEnemy(); // slot 151
+    virtual void UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
+    virtual TBOOL CanAttackTarget(ANTCharEntity *a_pTarget); // slot 153
+    virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154
     virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155: AGhost reads an entity in r4; APlayerEntity slot 153 passes itself and its weapon state (0x174)
-    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
+    virtual void SetFrozen(TINT a_iUnk); // slot 156
     // Slots 40, 52, 81, 104, 105, 111, 123, 128, 146, 148, 149, 155, 158,
     // 161-164, 174 and 175 are inline: src/game/AEnemy.cpp defines them in
     // the original's order.
     // Slot 157 takes four values in r4-r7 (r5, r6 and r7 are read; AShieldPopper passes the
     // arguments of its slot 33 and a 0): the original returns 0 or 1.
-    virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
-    virtual TINT Unk7F0C0840(); // slot 158: the schedules test its result
-    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
-    virtual void Unk7F0BFCB8(class TUnk7F129738 *a_pUnk); // slot 160
-    virtual TBOOL Unk7F0C0848(); // slot 161
-    virtual void Unk7F0C0860(TBOOL a_bOn); // slot 162
-    virtual TBOOL Unk7F0C088C(); // slot 163
-    virtual void Unk7F0C08A4(TBOOL a_bOn); // slot 164
-    virtual void Unk7F0BFD10(); // slot 165
-    virtual void Unk7F0BE470(); // slot 166
-    virtual void Unk7F0BF248(); // slot 167
-    virtual void Unk7F0BF42C(); // slot 168
+    virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
+    virtual TINT IsKnockedDown(); // slot 158: the schedules test its result
+    virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
+    virtual void SetLure(class TUnk7F129738 *a_pUnk); // slot 160
+    virtual TBOOL HasLureStarted(); // slot 161
+    virtual void SetLureStarted(TBOOL a_bOn); // slot 162
+    virtual TBOOL HasLureEnded(); // slot 163
+    virtual void SetLureEnded(TBOOL a_bOn); // slot 164
+    virtual void ClearLure(); // slot 165
+    virtual void Die(); // slot 166
+    virtual void PutInPoofer(); // slot 167
+    virtual void ReleaseFromPoofer(); // slot 168
     virtual TBOOL Unk7F0BE018(TINT a_iUnk); // slot 169: returns a flag; AGhostRat passes r4
     virtual void Unk7F0BECEC(); // slot 170
-    virtual void Unk7F0BEED0(); // slot 171
+    virtual void EndStun(); // slot 171
     // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
-    virtual void Unk7F0BE268(TINT a_iUnk); // slot 172
+    virtual void SetStunEffect(TINT a_iUnk); // slot 172
     // fn_7F0C00D4 reads r4-r7 and f1-f2: every caller passes the facing
     // direction (GetFacing's result) in r4 and a copy of a vector in r7.
     // The parameter order is the one that schedules all five callers'
     // argument set-up like the original (ADoomsdayTrooper, APhaseSoldier,
     // AGhost).
-    virtual TBOOL Unk7F0C00D4(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
+    virtual TBOOL MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
                              TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector)
         __asm__("fn_7F0C00D4"); // slot 173
     // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual void Unk7F0C091C(TFLOAT a_fUnk); // slot 175
-    virtual TINT Unk7F0BD6E0(); // slot 176: AGhost's override returns 0/1
+    virtual void SetOpacity(TFLOAT a_fUnk); // slot 175
+    virtual TINT CanBePossessed(); // slot 176: AGhost's override returns 0/1
     virtual void Unk7F0BD0C0(); // slot 177
     virtual void Unk7F0BD0A8(); // slot 178
 
-    void Unk7F0BDD88(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
-    void Unk7F0BE034(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition) __asm__("fn_7F0BE034");
-    void Unk7F0BE5E0();
+    void KnockBackFrom(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
+    void TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition) __asm__("fn_7F0BE034");
+    void DropPickups();
 
     TUINT8 m_aUnk2F8[8];      // 0x2F8..0x2FF
     // 0x300: bit 0 "Persistant" (slot 148), bits 1 and 2 select the stun

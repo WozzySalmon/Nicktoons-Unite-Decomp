@@ -49,7 +49,7 @@ void ACalamitousBehaviour::SelectSchedule()
         return;
 
     UpdateEnvironment();
-    TINT iUsed = Unk7F11B004();
+    TINT iUsed = CountUnusedCharacters();
     TINT iSchedule = 1;
     switch (iUsed) {
     case 1:
@@ -68,7 +68,7 @@ void ACalamitousBehaviour::SelectSchedule()
         break;
     }
     m_iUnk120++;
-    iUsed = Unk7F11B004();
+    iUsed = CountUnusedCharacters();
     if (iUsed <= 1)
         iUsed++;
     if (m_iUnk120 >= iUsed) {
@@ -137,7 +137,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         ((APropShieldGenerator *)pGenerator)->Unk7F137470();
     }
 
-    if (Unk7F11B004() == 0) {
+    if (CountUnusedCharacters() == 0) {
         TUnk80195958::ms_pSingleton->m_fUnk9C = 1.0f;
         m_iUnk128 = 1;
     }
@@ -148,7 +148,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
 
 TFLOAT ACalamitousBehaviour::UnkStripped() { return -1.0f; }
 
-TINT ACalamitousBehaviour::Unk7F11AECC()
+TINT ACalamitousBehaviour::PickNextCharacter()
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);
     TINT iTries = 0;
@@ -176,7 +176,7 @@ TINT ACalamitousBehaviour::Unk7F11AECC()
     return iCandidate;
 }
 
-TINT ACalamitousBehaviour::Unk7F11B004()
+TINT ACalamitousBehaviour::CountUnusedCharacters()
 {
     TINT iUnused;
     TINT i;

@@ -94,7 +94,7 @@ void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         // The owner is the enemy's entity part, 0x10 into AEnemy. The
         // pointer step is written out to avoid a compiler null check.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-        pEnemy->Unk7F0C07D8();
+        pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strAWalkerScheduleL1CS2.m_oString), 1);
         pSingleton->Unk7F011918(pState);
@@ -145,7 +145,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
         if (m_pUnk20->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
-            ((AAIBehaviour *)Unk7F0C59F8())->GetEnemyPosition(&oTarget);
+            ((AAIBehaviour *)GetEnemyBehaviour())->GetEnemyPosition(&oTarget);
             ((ANTWorldEntity *)m_pUnk0C)->GetPosition(oPos);
             oTarget -= oPos;
             // The distance becomes the step length: 3 beyond 4.5, 2 beyond

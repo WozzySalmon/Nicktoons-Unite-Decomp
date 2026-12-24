@@ -46,7 +46,7 @@ void ABarHudElement::SetBarScaleY(TFLOAT a_fValue) { m_fUnk80 = a_fValue; }
 void ABarHudElement::SetFrameScaleX(TFLOAT a_fValue) { m_fUnk84 = a_fValue; }
 void ABarHudElement::SetFrameScaleY(TFLOAT a_fValue) { m_fUnk88 = a_fValue; }
 
-void ABarHudElement::Unk7F0160A4(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
+void ABarHudElement::SetFrameColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     TGUIColour *pColour = &m_oColour8C;
     pColour->m_uiRed = (TUINT8)(a_f1 * 255.0f);
@@ -55,7 +55,7 @@ void ABarHudElement::Unk7F0160A4(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a
     pColour->m_uiAlpha = (TUINT8)(a_f4 * 255.0f);
 }
 
-void ABarHudElement::Unk7F016118(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
+void ABarHudElement::SetBarColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     TGUIColour *pColour = &m_oColour90;
     pColour->m_uiRed = (TUINT8)(a_f1 * 255.0f);
@@ -64,7 +64,7 @@ void ABarHudElement::Unk7F016118(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a
     pColour->m_uiAlpha = (TUINT8)(a_f4 * 255.0f);
 }
 
-void ABarHudElement::Unk7F01618C()
+void ABarHudElement::ResetFrameColour()
 {
     TGUIColour *pDst = &m_oColour8C;
     TGUIColour *pSrc = &m_oColour94;
@@ -74,7 +74,7 @@ void ABarHudElement::Unk7F01618C()
     pDst->m_uiAlpha = pSrc->m_uiAlpha;
 }
 
-void ABarHudElement::Unk7F0161B8()
+void ABarHudElement::ResetBarColour()
 {
     TGUIColour *pDst = &m_oColour90;
     TGUIColour *pSrc = &m_oColour98;
@@ -86,15 +86,15 @@ void ABarHudElement::Unk7F0161B8()
 
 void ABarHudElement::ResetColours()
 {
-    Unk7F0161B8();
-    Unk7F01618C();
+    ResetBarColour();
+    ResetFrameColour();
 }
 
 void ABarHudElement::SetFlashing(TINT a_iValue)
 {
     m_iUnk20 = a_iValue;
     if (a_iValue == 0) {
-        Unk7F0161B8();
+        ResetBarColour();
         m_oColour90.m_uiAlpha = (TUINT8)a_iValue;
     }
 }
@@ -119,7 +119,7 @@ void ABarHudElement::UpdateFlash()
     else
         f = f - 0.2f;
     TMath::Clip(f, 0.0f, fLow);
-    Unk7F016118(f1, f2, f3, f);
+    SetBarColour(f1, f2, f3, f);
 }
 
 // An unread 1.5f, from another removed function.
@@ -140,8 +140,8 @@ void ABarHudElement::UpdateFadeOut()
             f = fLow = 0.0f;
             SetShown(0);
         }
-        Unk7F016118(f1, f2, f3, f);
-        Unk7F0160A4(fLow1, fLow2, fLow3, fLow);
+        SetBarColour(f1, f2, f3, f);
+        SetFrameColour(fLow1, fLow2, fLow3, fLow);
     }
 }
 

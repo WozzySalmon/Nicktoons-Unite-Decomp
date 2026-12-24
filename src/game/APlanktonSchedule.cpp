@@ -78,9 +78,9 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
     case 0x21:
         // Aim at the behaviour's target, or at the singleton's pick when
         // the enemy behaviour refuses it.
-        if (Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
+        if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
             return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
-        Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
+        GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
     }
     return AEnemySchedule::StartTask(a_iUnk);
@@ -138,7 +138,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 0x1F:
-        Unk7F0C59F8()->Unk7F0C15AC(0);
+        GetEnemyBehaviour()->FaceSelectedEnemy(0);
         AEnemySchedule::UpdateTask(0x1F, a_fDeltaTime);
         break;
     default:

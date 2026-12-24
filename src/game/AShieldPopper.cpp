@@ -65,7 +65,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         return;
 
     AEnemy *pOwner = (AEnemy *)((char *)m_pUnk160 - 0x10);
-    if (pOwner->Unk7F0BE9C8((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
+    if (pOwner->Stun((TINT)a_pUnk, a_iUnk, (TINT)a_pOut, 0) != 0) {
         Unk7F1ECBF8();
         return;
     }

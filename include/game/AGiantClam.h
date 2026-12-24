@@ -38,7 +38,7 @@ public:
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers.
     void Unk7F0E088C(ANTCharEntity *a_pTarget);

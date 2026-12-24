@@ -24,13 +24,13 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual AGhostRatBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers, all before the static initialiser.
     TBOOL Unk7F0F7E94();

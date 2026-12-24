@@ -9,7 +9,7 @@ class TUnk7F111F98;
 // Crocker's enemy behaviour (0x140 bytes). Its slot 14 watches the boss's
 // state and starts one of the schedules 0x91/0x93..0x96; slot 35 starts
 // 0x90 or 0x97. The other functions search the table of stage waypoints
-// the behaviour allocates in Unk7F111F98, and set the target position
+// the behaviour allocates in CreateWaypoints, and set the target position
 // used by ACrocker. The code is in src/game/ACrockerBehaviour.cpp.
 class ACrockerBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
@@ -21,13 +21,13 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
-    void Unk7F111BB4(TVector4 *a_pUnk);
-    void Unk7F111CBC(TVector4 *a_pUnk);
-    void Unk7F111D2C(TVector4 &a_rOut);
-    void Unk7F111DEC(TINT a_iStage);
-    TBOOL Unk7F111EDC();
-    void Unk7F111F98();
-    TFLOAT Unk7F111FF0(TINT a_iStage);
+    void PickNextWaypoint(TVector4 *a_pUnk);
+    void GoToNearestWaypoint(TVector4 *a_pUnk);
+    void GetWaypointPosition(TVector4 &a_rOut);
+    void SetStage(TINT a_iStage);
+    TBOOL IsAtWaypoint();
+    void CreateWaypoints();
+    TFLOAT GetStageTime(TINT a_iStage);
 
     TINT m_iUnk120;          // 0x120: stage (-1, 0, 1, 2)
     TINT m_iUnk124;          // 0x124: search state

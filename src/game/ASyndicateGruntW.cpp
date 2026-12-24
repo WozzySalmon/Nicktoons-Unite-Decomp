@@ -69,7 +69,7 @@ void ASyndicateGruntW::SetVisible(TINT a_iUnk)
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
 }
 
-void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
+void ASyndicateGruntW::SetOpacity(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -78,9 +78,9 @@ void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
     m_pModel430->Unk7F05C5A0(a_fUnk);
 }
 
-void ASyndicateGruntW::Unk7F0BCCC0(TINT a_iUnk)
+void ASyndicateGruntW::Reset(TINT a_iUnk)
 {
-    ASyndicateGrunt::Unk7F0BCCC0(a_iUnk);
+    ASyndicateGrunt::Reset(a_iUnk);
     SetVisible(a_iUnk);
 }
 

@@ -151,7 +151,7 @@ void AIceCube::Unk7F1FC928()
                         ? m_pUnk210->GetHalfSize()->x
                         : m_pUnk210->GetHalfSize()->z;
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount,
                                                                          TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {

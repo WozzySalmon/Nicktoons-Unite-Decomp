@@ -56,7 +56,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
     TINT iState = m_iUnk100;
     if (iState == 1) {
         if (m_iUnk10C == 0)
-            Unk7F0C7B2C(a_fDeltaTime);
+            UpdateSpawning(a_fDeltaTime);
     } else if (iState == 2) {
         TBOOL bAllDead = 1;
         for (TINT i = 0; i < 20; i++) {
@@ -73,7 +73,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
                 if (m_aPairs[i].m_pWave->m_iUnk3C == 3) {
                     bAllDead = 0;
                 } else if (m_aPairs[i].m_pWave->m_iUnk3C == 4) {
-                    Unk7F0C7D64(&m_aPairs[i], m_aPairs[i].m_pWave);
+                    SpawnEnemy(&m_aPairs[i], m_aPairs[i].m_pWave);
                     bAllDead = 0;
                 }
             }
@@ -92,7 +92,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
+void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
 {
     TFLOAT fTime = m_fUnk114 - a_fDeltaTime;
     m_fUnk114 = fTime;
@@ -105,7 +105,7 @@ void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
         TINT iState = pWave->m_iUnk3C;
         if (iState == 0 || iState == 4 || iState == 3 ||
             (iState == 2 && (m_bUnkF8 == 0 || m_iUnk108 < m_iUnk104))) {
-            Unk7F0C7D64(&m_aPairs[m_iUnk11C], pWave);
+            SpawnEnemy(&m_aPairs[m_iUnk11C], pWave);
         }
         m_iUnk11C++;
         if (m_iUnk11C >= m_iUnk110) {
@@ -147,7 +147,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void AEnemyTrigger::Unk7F0C7D64(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave)
+void AEnemyTrigger::SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave)
 {
     AEnemy *pEnemy = (AEnemy *)TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
         a_pWave->m_iUnk00, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
@@ -165,7 +165,7 @@ void AEnemyTrigger::Unk7F0C7D64(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave
     }
 }
 
-void AEnemyTrigger::Unk7F0C7E1C(AEnemy *a_pEnemy)
+void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
 {
     for (TINT i = 0; i < 20; i++) {
         if (m_aPairs[i].m_pEnemy == a_pEnemy) {
@@ -214,7 +214,7 @@ void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
     }
 
     ANTWorldEntity::ProcessParams(a_pProperties);
-    Unk7F0C8380();
+    ReserveEnemies();
     a_pProperties->Unk7F069CC4(m_bUnkF8, "TriggerOnce");
     a_pProperties->Unk7F069F8C(m_strUnkFC, "Stopper");
     a_pProperties->Unk7F069ED8(m_szUnk1C0, "NextWaypoint");
@@ -253,7 +253,7 @@ struct AEnemyTypeCounts {
     TINT m_aCounts[27];
 };
 
-void AEnemyTrigger::Unk7F0C8380()
+void AEnemyTrigger::ReserveEnemies()
 {
     AEnemyTypeCounts oCounts;
     for (TINT i = 0; i < m_oWaves.Size(); i++)

@@ -26,7 +26,7 @@ AFxTorch::AFxTorch()
 
 AFxTorch::~AFxTorch()
 {
-    Unk7F1235A0(0);
+    SetFireSound(0);
     AModelInstance *pModel = m_pModel.Get();
     if (pModel) {
         m_pModel = TNULL;
@@ -88,17 +88,17 @@ void AFxTorch::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntity::SetPosition(oPosition);
 }
 
-void AFxTorch::Unk7F1233C8()
+void AFxTorch::StartEffects()
 {
     TVector4 oPosition = m_vTranslation;
     oPosition.y -= GetHalfSize()->y;
     m_pFireEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
     oPosition.y -= m_fSmokeOffset;
     m_pSmokeEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
-    Unk7F1235A0(1);
+    SetFireSound(1);
 }
 
-void AFxTorch::Unk7F123498()
+void AFxTorch::StopEffects()
 {
     if (m_pFireEffect) {
         ((AParticleSystemGeneric *)m_pFireEffect)->Unk7F22CF48(0, 1);
@@ -115,10 +115,10 @@ void AFxTorch::OnVisibilityChanged(TBOOL a_bOn)
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (m_iStartOn) {
         if (a_bOn) {
-            Unk7F1233C8();
+            StartEffects();
             return;
         }
-        Unk7F123498();
+        StopEffects();
     }
 }
 
@@ -137,7 +137,7 @@ TINT AFxTorch::IsVisible()
     return m_pModel->m_uiUnk14 & 1;
 }
 
-void AFxTorch::Unk7F1235A0(TINT a_iOn)
+void AFxTorch::SetFireSound(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_iSound == -1)
@@ -153,8 +153,8 @@ void AFxTorch::Tick(TFLOAT a_fDeltaTime)
     TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0)
-        Unk7F1235A0(0);
+        SetFireSound(0);
     else
-        Unk7F1235A0(1);
+        SetFireSound(1);
     ANTWorldEntity::Tick(a_fDeltaTime);
 }

@@ -92,7 +92,7 @@ TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_
 {
     TUINT32 uiCount = 0;
     TINT iHits = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, a_f1, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, a_f1, &uiCount,
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTCharEntity *pEntity = (ANTCharEntity *)AEntityHashResultAt(pResults, i).m_pEntity;

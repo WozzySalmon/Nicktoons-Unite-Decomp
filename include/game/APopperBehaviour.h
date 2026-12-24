@@ -18,7 +18,7 @@ public:
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F1B9C14(); // slot 29
-    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
 
     // Stand-in for a function the original linker removed: its -1.0f is in
     // this unit's .rodata after the slot-60 constants.

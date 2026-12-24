@@ -221,7 +221,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pGhost->IsA(&AGhost::ms_oClass)) {
                 ANTCharEntity &rGhost = *m_pGhost;
                 AGhost &rG = static_cast<AGhost &>(rGhost);
-                rG.Unk7F0D71A4((TINT)a_pUnk, 0x8B, a_pOut);
+                rG.OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
                 Unk7F1A54C0(TNULL);
             }
         } else {
@@ -232,9 +232,9 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 TNULL, m_oSpawn.m_cPickupType, (void *)m_iUnk308, (TINT)pGhost);
             if (pSpawned != TNULL) {
                 Unk7F1A5F18(pSpawned);
-                pSpawned->Unk7F0D8158(this);
-                pSpawned->Unk7F0D7B20(4);
-                pSpawned->Unk7F0D71A4((TINT)a_pUnk, 0x8B, a_pOut);
+                pSpawned->AcceptsTarget(this);
+                pSpawned->SetGhostState(4);
+                pSpawned->OnShieldHit((TINT)a_pUnk, 0x8B, a_pOut);
                 pSpawned->m_oUnk3D4.Set(7, TTRUE);
                 pSpawned->ClearUnkB8Bit6();
                 pSpawned->FindComponent<AGhostSchedule>()->StartSchedule(0x35);

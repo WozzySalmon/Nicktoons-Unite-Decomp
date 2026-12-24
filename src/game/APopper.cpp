@@ -166,7 +166,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     }
     // The shield follows the gun centre while the popper is free to act.
     if (m_pUnk41C != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
-        && IsResizing() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
+        && IsResizing() == 0 && IsKnockedDown() == 0 && m_pUnk3B8 == TNULL) {
         if (m_pUnk41C->Unk7F1ED4DC()) {
             m_pUnk41C->Tick(a_fDeltaTime);
             TMatrix44 mGun;
@@ -185,7 +185,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
         m_pUnk41C->Unk7F1ECBF8();
     }
     if (m_pUnk3B8 != TNULL)
-        Unk7F0BE268(0);
+        SetStunEffect(0);
     if (m_fUnk404 > 0.0f)
         m_fUnk404 -= a_fDeltaTime;
 }
@@ -296,7 +296,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
                 fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
             }
         } else {
-            ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetUnk2B8())->Unk7F0A0CE8(5, 0);
+            ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetUnk2B8())->FindTarget(5, 0);
             if (pTarget == TNULL) {
                 vVelocity = GetFacing();
                 fDistance = 8.0f;
@@ -338,7 +338,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             }
         }
     } else if (pFrame->m_strName == s_strSoundImpact.m_oString) {
-        Unk7F0BDF20(0x103);
+        PlayHitSound(0x103);
     }
 }
 
@@ -393,7 +393,7 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
                 m_pAnimD0->PlayAnimation(lbl_80197290);
             else if (m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
                 m_pAnimD0->PlayAnimation(lbl_8019728C);
-            Unk7F0BFDC4();
+            TurnTowardsSelectedEnemy();
         }
         break;
     }
@@ -456,7 +456,7 @@ void APopper::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void APopper::Unk7F084690()
+void APopper::OnDeath()
 {
     ANTCharEntity *pChar = this;
     m_fUnk3A4 = -1.0f;
@@ -469,13 +469,13 @@ void APopper::Unk7F084690()
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     m_pUnk20->m_iUnk38 = 0;
     pChar->m_iUnk24 = 0;
-    Unk7F0BE268(0);
-    AEnemy::Unk7F084690();
+    SetStunEffect(0);
+    AEnemy::OnDeath();
 }
 
-void APopper::Unk7F0BCCC0(TINT a_iUnk)
+void APopper::Reset(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
     APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
     pSchedule->StartSchedule(1);
     if (a_iUnk != 0) {
@@ -526,11 +526,11 @@ void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
         m_pUnk41C->PreRenderUpdate();
 }
 
-inline void APopper::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
+inline void APopper::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 
 inline TINT APopper::Unk145() { return 0x17; }
 
-inline TINT APopper::Unk7F08470C() { return Unk7F0C0840(); }
+inline TINT APopper::Unk7F08470C() { return IsKnockedDown(); }
 
 inline void APopper::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
 

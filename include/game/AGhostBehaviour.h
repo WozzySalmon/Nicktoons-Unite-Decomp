@@ -32,26 +32,26 @@ public:
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
-    virtual TINT Unk7F0C35EC();                     // slot 61
-    virtual TFLOAT Unk7F0C35F4();                  // slot 62
-    virtual TINT Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TINT GetNumPointsAroundTarget();                     // slot 61
+    virtual TFLOAT GetPersonalSpaceFactor();                  // slot 62
+    virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
-    virtual TBOOL Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
+    virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
     // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
-    virtual void Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
+    virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
 
     AEnemy *Unk7F0D9640();
     // The ghost that owns this behaviour (m_pUnk0C is its ANTCharEntity part,
     // 0x10 into the AGhost); the -0x10 folds into field offsets.
     AGhost *GetGhost() const TSTRIPPED;
-    void Unk7F0D9A58();
+    void SelectCombatSchedule();
     void Unk7F0D9CF4();
     // Returns by value (r3 is the result, r4 is this).
-    TVector4 Unk7F0DA3AC();
-    TINT Unk7F0DA5FC(TFLOAT a_fDistance);
+    TVector4 FindDashPosition();
+    TINT ChooseWeapon(TFLOAT a_fDistance);
     TINT Unk7F0DA7B8();
-    void Unk7F0DA148();
+    void ReleaseTarget();
     void Unk7F0DAAB0();
     TBOOL Unk7F0DAB34(void *a_pEntity);
     TBOOL Unk7F0DABB8(void *a_pEntity);
@@ -71,7 +71,7 @@ public:
 // initialiser (like the original's fn_7F0DAD30/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
 inline TFLOAT AGhostBehaviour::Unk7F1B9C14() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
-inline TFLOAT AGhostBehaviour::Unk7F0C35F4() { return 1.3f; }
+inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
 inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }
 

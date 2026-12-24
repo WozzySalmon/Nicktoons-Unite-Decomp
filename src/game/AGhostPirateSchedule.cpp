@@ -36,7 +36,7 @@ AGhostPirateSchedule::AGhostPirateSchedule()
     AppendCustomInterruptToSchedule(4, s_aAGhostPirateScheduleIds, 4);
     AppendCustomInterruptToSchedule(0xD, s_aAGhostPirateScheduleIds, 4);
     AppendCustomInterruptToSchedule(0x11, s_aAGhostPirateScheduleIds, 4);
-    Unk7F0C591C(s_aAGhostPirateScheduleIds);
+    SetKnockbackInterrupts(s_aAGhostPirateScheduleIds);
 }
 
 void AGhostPirateSchedule::InitialiseClass()
@@ -73,7 +73,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = TUnk80195B34::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
-        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
+        if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->FindPointAroundTarget(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
             m_fUnk44 = Unk7F0C7624();
             return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
         }
@@ -107,14 +107,14 @@ void AGhostPirateSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (m_fUnk44 <= 0.0f) {
             m_fUnk44 = Unk7F0C7624();
             TVector4 vPoint;
-            if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
+            if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->FindPointAroundTarget(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
                 static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), 0x57);
             else
                 OnTaskFailed(0x57);
             break;
         }
         AGhostPirateBehaviour *pBehaviour = static_cast<AGhostPirateBehaviour *>(m_pUnk20);
-        if (!pBehaviour->IsInAttackRange(0xF, pBehaviour->Unk7F0C3568()))
+        if (!pBehaviour->IsInAttackRange(0xF, pBehaviour->GetSelectedEnemyDistanceSq()))
             UpdateMoveTask(a_fDeltaTime);
         break;
     }

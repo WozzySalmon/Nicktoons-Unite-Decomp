@@ -19,9 +19,9 @@ public:
     virtual ~ACrystal() {}
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F1FA050(const TString8 &a_rModelName);                   // slot 72
+    virtual void LoadModel(const TString8 &a_rModelName);                   // slot 72
 
-    void Unk7F1FA0E4();
+    void StartGrowing();
 
     // Stands for an inline member the original linker stripped: its 0.0f
     // constant is the first float in this unit's .rodata.

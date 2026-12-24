@@ -107,7 +107,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         AGoddardISD *pEnemy = m_pUnk0C
             ? static_cast<AGoddardISD *>(static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C)))
             : TNULL;
-        pEnemy->Unk7F0C07D8();
+        pEnemy->NotifyRemoved();
         break;
     }
     }

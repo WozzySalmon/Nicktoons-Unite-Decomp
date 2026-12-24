@@ -97,7 +97,7 @@ void APropTramp::Tick(TFLOAT a_fDeltaTime)
             continue;
 
         if (m_aUnk174.At(i)->IsA(&APlayerEntity::ms_oClass))
-            ((APlayerEntity *)(ANTCharEntity *)m_aUnk174.At(i))->Unk7F0A3240();
+            ((APlayerEntity *)(ANTCharEntity *)m_aUnk174.At(i))->StopAttack();
 
         TVector4 vPos;
         // DEADLOCAL: 16 bytes of the original's frame that no instruction

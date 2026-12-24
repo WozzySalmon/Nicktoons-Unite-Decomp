@@ -28,13 +28,13 @@ ACrystalIce::ACrystalIce()
     m_oUnk144.Unk7F1E4F90(-0.9f / fUnk1C, 0.0f);
 }
 
-void ACrystalIce::Unk7F1FA050(const TString8 &a_rModelName)
+void ACrystalIce::LoadModel(const TString8 &a_rModelName)
 {
-    ACrystal::Unk7F1FA050(a_rModelName);
+    ACrystal::LoadModel(a_rModelName);
     SetHalfSize(TVector4(0.2f, 0.4f, 0.2f, 1.0f));
 }
 
-void ACrystalIce::Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
+void ACrystalIce::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
 {
     TMatrix44 oTransform;
 
@@ -52,5 +52,5 @@ void ACrystalIce::Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     oTransform.Unk7F293218(fNeg + (fMin - fNeg) * pRandom->GetFloat());
 
     SetMatrix(oTransform);
-    Unk7F1FA0E4();
+    StartGrowing();
 }

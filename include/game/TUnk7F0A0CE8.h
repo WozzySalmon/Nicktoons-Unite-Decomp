@@ -9,7 +9,7 @@ class ANTWorldEntity;
 // still the original's code; APopper asks it for a nearby enemy.
 class TUnk7F0A0CE8 {
 public:
-    ANTWorldEntity *Unk7F0A0CE8(TINT a_iType, TINT a_iUnk)
+    ANTWorldEntity *FindTarget(TINT a_iType, TINT a_iUnk)
         __asm__("fn_7F0A0CE8");
 };
 

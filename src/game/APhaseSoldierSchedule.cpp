@@ -46,7 +46,7 @@ TObject *APhaseSoldierSchedule::CreateTObjectInPlace(void *a_pPtr) { return new 
 APhaseSoldierSchedule::APhaseSoldierSchedule()
 {
     AppendCustomInterruptToSchedule(1, s_aiUnkTasksPS, 10);
-    Unk7F0C591C(s_aiUnkTasksPS);
+    SetKnockbackInterrupts(s_aiUnkTasksPS);
 }
 
 APhaseSoldier *APhaseSoldierSchedule::Unk7F0EDF28()
@@ -82,7 +82,7 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
         TVector4 *pVec = &vec;
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
             Unk7F0EDF28()->SetPosition(*pVec);
-            Unk7F0EDF34()->Unk7F0C15AC(0);
+            Unk7F0EDF34()->FaceSelectedEnemy(0);
             ((AAINavigator *)m_pUnk24)->Stop(1);
             return 1;
         }

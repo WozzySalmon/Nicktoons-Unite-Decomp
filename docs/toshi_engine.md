@@ -292,7 +292,7 @@ name is made up). Its destructor is emitted out of line for
 PPropertyReader's definition blocks (`fn_7F28A854`, now
 `_._t12TSortedArray2Z...`), and two Push copies are inlined:
 PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
-`-strName.Compare(...)`), AFloatHudElement::Unk7F01BE10 (by distance) and
+`-strName.Compare(...)`), AFloatHudElement::UpdateItems (by distance) and
 the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number) and
 the twelve hint inserts of AAbilityPod's constructor.
 - The search is T2SortedVector::FindInsertionPoint, but it calls

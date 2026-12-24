@@ -64,7 +64,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
                     bUnk = Unk7F013E50(pDevice) == 0;
                 if (!pDevice->IsEnabled() || (bUnk && iValid > 1)) {
                     bFound = TTRUE;
-                    Unk7F013DD0(pDevice);
+                    GetControllerPort(pDevice);
                     break;
                 }
             }
@@ -77,7 +77,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
         if (iState != 0 && Unk7F013E58(iValue) == 0)
             Unk7F013E60(iValue);
         else
-            Unk7F013E98(iValue, Unk7F013DD0(pDevice), iState);
+            Unk7F013E98(iValue, GetControllerPort(pDevice), iState);
         m_pUnk58->SetFlag(1, TTRUE);
     } else {
         if (TUnk801956A0::ms_pSingleton->Unk7F027FD4() > 0) {
@@ -138,7 +138,7 @@ void AControllerRemovedState::OnRemoval()
     ASoundManager::ms_pSingleton->PauseAllCues(m_iUnk2C4);
 }
 
-TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)
+TINT AControllerRemovedState::GetControllerPort(TInputDeviceController *a_pDevice)
 {
     if (a_pDevice->IsA(&TInputGCDeviceController::ms_oClass))
         return a_pDevice->GetPortIndex();

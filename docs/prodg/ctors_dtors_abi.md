@@ -302,7 +302,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AGhost
 
 <!-- archive: L1144-L1144 -->
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `Unk7F0D71A4` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 
 ## Findings from ASSeqController
 
@@ -622,7 +622,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L2492-L2496 -->
 - **Returning a vector by value:** a member function whose own code takes r4 as
   `this` and writes through r3 returns a struct by value
-  (`TVector4 Unk7F0DA3AC()`); the mangled name has no parameter for it.
+  (`TVector4 FindDashPosition()`); the mangled name has no parameter for it.
 
 ## Findings from the behaviour units (AGiantClam, AFleabotBoss, AWalker, ACrocker, AZombie)
 

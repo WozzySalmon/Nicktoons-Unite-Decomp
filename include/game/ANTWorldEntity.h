@@ -193,7 +193,7 @@ public:
     // AProjectileVlad tests this slot's result.
     virtual TBOOL Unk7F084680() { return TFALSE; } // slot 44
     virtual TINT IsDead() { return 1; } // slot 45: tested != 0 by ASBL1SandyEscortState
-    virtual void Unk7F084690() {} // slot 46
+    virtual void OnDeath() {} // slot 46
     virtual TBOOL Unk7F084694() { return TFALSE; } // slot 47
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther) { return TFALSE; } // slot 49: a_pOther is the entity asking (callers pass themselves or TNULL; no override reads it)
@@ -229,7 +229,7 @@ public:
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void OnStateTimedOut() {} // slot 67
-    virtual void Unk7F084798(TINT, TINT, TINT) {} // slot 68: ABob's override reads r4-r6
+    virtual void StopActions(TINT, TINT, TINT) {} // slot 68: ABob's override reads r4-r6
     // AActorCosmo returns 0.8f from its own constant in this slot.
     virtual TFLOAT GetMarkerHeight() { return 0.4f; } // slot 69
     // Slot 70: where the first marker goes (the centre lowered by 0x74 and

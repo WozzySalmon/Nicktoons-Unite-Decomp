@@ -46,7 +46,7 @@ TINT TUnk7F0899C0::Unk10(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)&a_rTarget - 0x10);
-        if (pEnemy->Unk7F0C0840() && pEnemy->CanBeControlled())
+        if (pEnemy->IsKnockedDown() && pEnemy->CanBeControlled())
             return 2;
     } else if (a_rTarget.IsA(&AFriendEntity::ms_oClass)) {
         if (((AFriendEntity &)a_rTarget).CanBeControlled() && ((AFriendEntity &)a_rTarget).m_iUnk2B4 == 0)

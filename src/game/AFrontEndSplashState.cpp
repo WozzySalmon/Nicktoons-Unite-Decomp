@@ -109,7 +109,7 @@ TBOOL AFrontEndSplashState::ProcessCommand(TINT a_iCommand, const TInputInterfac
         if (ASoundManager::IsSingletonCreated() == TTRUE)
             ASoundManager::ms_pSingleton->Unk7F03CBE8(5);
 
-        Unk7F008D84();
+        GoToMainMenu();
     }
 
     return TTRUE;
@@ -191,7 +191,7 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
     return AFrontEndState::OnUpdate(a_fDeltaTime);
 }
 
-void AFrontEndSplashState::Unk7F008D84()
+void AFrontEndSplashState::GoToMainMenu()
 {
     AGameStateController::ms_pSingleton->Shutdown();
     AGameStateController::ms_pSingleton->PushState(new AFrontEndMainMenuState(TFALSE));

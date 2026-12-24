@@ -46,7 +46,7 @@ public:
     virtual TINT Unk7F084664(); // slot 40
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
     virtual TFLOAT Unk7F07FAA4(); // slot 86
     virtual TFLOAT Unk7F07FAB0(); // slot 87
@@ -60,10 +60,10 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F0C0800(); // slot 148
-    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
-    virtual TINT Unk7F0C0840(); // slot 158
+    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT Unk7F0C3D00(); // slot 179
 
     // Non-virtual helpers; they keep their addresses' names.

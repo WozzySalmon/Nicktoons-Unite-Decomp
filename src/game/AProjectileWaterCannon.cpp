@@ -84,7 +84,7 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fUnk30,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fUnk30,
             &uiCount, TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {

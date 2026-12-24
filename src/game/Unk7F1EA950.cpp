@@ -121,7 +121,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                         m_apChains[i]->m_uiColour = Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f);
                 }
             } else {
-                m_pOwner->Unk7F0A26D0(this);
+                m_pOwner->SetChains(this);
                 for (TINT i = 0; i < 3; i++) {
                     TFLOAT fFade = m_fTimer * 2.0f;
                     if (m_apChains[i])
@@ -132,7 +132,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
         case 3:
             m_fTimer -= a_fDeltaTime;
             if (m_fTimer <= 0.0f) {
-                m_pOwner->Unk7F0A26D0(TNULL);
+                m_pOwner->SetChains(TNULL);
                 m_pOwner = TNULL;
                 m_iUnkF4 = 0;
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);

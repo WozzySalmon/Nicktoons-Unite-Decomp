@@ -25,7 +25,7 @@ public:
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
     // Passes the current task's id to slot 14.
-    void Unk7F113820();
+    void FailCurrentTask();
 };
 
 // The schedule definitions built by InitialiseClass.

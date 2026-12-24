@@ -109,7 +109,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
         ShowMessage(T2Locale::ms_pSingleton->GetString(0xBD), 15.0f, 400);
 
         if (m_fUnk68 > 10.0f) {
-            AGameLoader::Unk7F00FE58(TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
+            AGameLoader::EndLevel(TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08, 0);
             return TFALSE;
         }
         return TTRUE;

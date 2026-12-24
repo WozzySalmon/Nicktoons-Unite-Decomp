@@ -49,7 +49,7 @@ ANTWorldEntity::ANTWorldEntity()
       m_vUnk70(TVector4::VEC_ZERO), m_fUnk80(0.0f), m_iUnk88(2), m_fUnk8C(0.0f), m_fUnk90(-1.0f), m_uiUnk94(0),
       m_pHashRefs(TNULL), m_ucUnkB8(4), m_pUnkBCList(TNULL), m_fUnkC0(0.0f), m_iUnkC4(0), m_iUnkC8(0), m_iUnkCC(2)
 {
-    AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
+    AEntityHash::ms_pSingleton->InsertEntity(this, 0);
 }
 
 ANTWorldEntity::~ANTWorldEntity()
@@ -58,7 +58,7 @@ ANTWorldEntity::~ANTWorldEntity()
         delete m_pMarker;
     if (m_pMarker2)
         delete m_pMarker2;
-    AEntityHash::ms_pSingleton->Unk7F0753E4(this);
+    AEntityHash::ms_pSingleton->RemoveEntity(this);
     m_oComponentList.DeleteAll();
     NameMap::Iterator it = ms_oNameMap.Begin();
     NameMap::Iterator end = ms_oNameMap.End();
@@ -74,10 +74,10 @@ ANTWorldEntity::~ANTWorldEntity()
 void ANTWorldEntity::SetInHash(TBOOL a_bSet)
 {
     if (!a_bSet) {
-        AEntityHash::ms_pSingleton->Unk7F0753E4(this);
+        AEntityHash::ms_pSingleton->RemoveEntity(this);
     } else {
         if (!TestUnkB8(4))
-            AEntityHash::ms_pSingleton->Unk7F075594(this, 0);
+            AEntityHash::ms_pSingleton->InsertEntity(this, 0);
     }
     if (a_bSet)
         m_ucUnkB8 |= 4;

@@ -20,9 +20,9 @@ public:
     virtual ~ACalamitousTurret();
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
 
-    void Unk7F11C0A0();
-    void Unk7F11C1CC();
-    void Unk7F11C214();
+    void PlayHitAnimation();
+    void PlayDestroyedAnimation();
+    void CreateAnimations();
 
     // Stand-in for the empty string the original keeps in the four zero
     // bytes after "bad_alloc" (an inline function removed by the linker).

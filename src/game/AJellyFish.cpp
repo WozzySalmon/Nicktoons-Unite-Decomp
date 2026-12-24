@@ -166,7 +166,7 @@ void AJellyFish::Unk7F0D3F80()
     // The hit stores the entity's TObject; the entity starts 0x18 before it.
     TObject &rObject = *pResult->m_pUnk34;
     ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-    if (m_oComponents.m_pBehaviour->Unk7F1B833C(static_cast<ANTCharEntity *>(&rEntity)) != 0)
+    if (m_oComponents.m_pBehaviour->IsTargetValid(static_cast<ANTCharEntity *>(&rEntity)) != 0)
         rEntity.HandleMessage(static_cast<TObject *>(this), 0x41, &m_vTranslation);
 }
 

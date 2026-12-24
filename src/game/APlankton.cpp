@@ -138,7 +138,7 @@ APlankton::APlankton()
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 5.0f);
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01CAE0(pChar));
+    SetHudElement((TUnk7F01C4FC *)new TUnk7F01CAE0(pChar));
     m_iUnk410 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_l_locator"));
     m_iUnk414 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_r_locator"));
     m_iUnk418 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_l_eye"));
@@ -154,7 +154,7 @@ APlankton::APlankton()
     }
     for (TINT i = 0; i < 2; i++)
         m_apUnk754[i] = TNULL;
-    Unk7F0BCCC0(1);
+    Reset(1);
     m_oComponents.m_pMotor->SetUnk10(0);
     Unk7F0C37D0();
     Unk7F0C3BF4(0x260);
@@ -270,10 +270,10 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         }
         break;
     case 0x1F:
-        Unk7F0BE268(1);
+        SetStunEffect(1);
         break;
     case 0x20:
-        Unk7F0BE268(0);
+        SetStunEffect(0);
         break;
     case 0x14:
     case 0x74:
@@ -340,9 +340,9 @@ TFLOAT APlankton::Unk7F1074C4() const
 
 void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    if (Unk7F0C0840()) {
+    if (IsKnockedDown()) {
         AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
-        Unk7F0BFAB4(s_strPlanktonStunnedFlinch.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedFlinch.m_oString);
     }
 }
 
@@ -366,47 +366,47 @@ void APlankton::PlayStateAnimation(TINT a_iUnk)
     case 0x16:
         break;
     case 2:
-        Unk7F0BFAB4(ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? s_strPlanktonTurnLeft.m_oString
+        PlayLoopingAnimation(ARandom::GetSingleton()->m_oRandom.GetInt(2) == 0 ? s_strPlanktonTurnLeft.m_oString
                                                                       : s_strPlanktonTurnRight.m_oString);
         break;
     case 0x76:
-        Unk7F0BFAB4(s_strPlanktonDashIn.m_oString);
+        PlayLoopingAnimation(s_strPlanktonDashIn.m_oString);
         break;
     case 0x77:
-        Unk7F0BFAB4(s_strPlanktonDashCharge.m_oString);
+        PlayLoopingAnimation(s_strPlanktonDashCharge.m_oString);
         break;
     case 0x78:
-        Unk7F0BFAB4(s_strPlanktonDash.m_oString);
+        PlayLoopingAnimation(s_strPlanktonDash.m_oString);
         break;
     case 0x79:
-        Unk7F0BFAB4(s_strPlanktonDashOut.m_oString);
+        PlayLoopingAnimation(s_strPlanktonDashOut.m_oString);
         break;
     case 0x1D:
-        Unk7F0BFAB4(s_strPlanktonStunnedIn.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedIn.m_oString);
         break;
     case 0x1F:
-        Unk7F0BFAB4(s_strPlanktonStunnedLoop.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedLoop.m_oString);
         break;
     case 0x1E:
-        Unk7F0BFAB4(s_strPlanktonStunnedFlinch.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedFlinch.m_oString);
         break;
     case 0x20:
-        Unk7F0BFAB4(s_strPlanktonStunnedOut.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedOut.m_oString);
         break;
     case 0x74:
-        Unk7F0BFAB4(s_strPlanktonSlam.m_oString);
+        PlayLoopingAnimation(s_strPlanktonSlam.m_oString);
         break;
     case 0x67:
-        Unk7F0BFAB4(s_strPlanktonFastMissile.m_oString);
+        PlayLoopingAnimation(s_strPlanktonFastMissile.m_oString);
         break;
     case 0x68:
-        Unk7F0BFAB4(s_strPlanktonSlowMissile.m_oString);
+        PlayLoopingAnimation(s_strPlanktonSlowMissile.m_oString);
         break;
     case 0x4E:
-        Unk7F0BFAB4(s_strPlanktonSummon.m_oString);
+        PlayLoopingAnimation(s_strPlanktonSummon.m_oString);
         break;
     case 0x75:
-        Unk7F0BFAB4(s_strPlanktonFlee.m_oString);
+        PlayLoopingAnimation(s_strPlanktonFlee.m_oString);
         break;
     default:
         AEnemy::PlayStateAnimation(a_iUnk);
@@ -602,15 +602,15 @@ TINT APlankton::Unk7F108378()
     return TVector4::DistanceSq(m_vTranslation, m_vUnk460) <= 0.25f;
 }
 
-void APlankton::Unk7F0BCCC0(TINT a_iUnk)
+void APlankton::Reset(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AEnemyBoss::Reset(a_iUnk);
     FindComponent<APlanktonSchedule>()->StartSchedule(0x8D);
 }
 
 // Slot 46 (defeat): keep the model's forward axis (reversed), drop the
 // grenades and start the "L8_CS2" cutscene unless it is already running.
-void APlankton::Unk7F084690()
+void APlankton::OnDeath()
 {
     TVector4 vForward;
     TMatrix44 oMatrix;
@@ -817,7 +817,7 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
     } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
         m_iUnk3BC = -1;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        Unk7F0BFAB4(s_strPlanktonStunnedLoop.m_oString);
+        PlayLoopingAnimation(s_strPlanktonStunnedLoop.m_oString);
     }
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
@@ -841,7 +841,7 @@ void APlankton::Unk7F109378()
     vForward.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
     vSide.Add(vForward);
     vSide.y -= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
-    Unk7F0C00D4(pChar->GetFacing(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
+    MeleeAttack(pChar->GetFacing(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
 }
 
 TINT APlankton::Unk7F109538()

@@ -18,8 +18,8 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
-    TINT Unk7F11AECC();
-    TINT Unk7F11B004();
+    TINT PickNextCharacter();
+    TINT CountUnusedCharacters();
 
     // Stand-in for a function the original linker removed: only its -1.0f
     // stays in this unit's .rodata, after slot 35's float.

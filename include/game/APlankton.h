@@ -40,7 +40,7 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void Unk7F07E24C(); // slot 99: inline
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual TINT Unk7F0804B8(); // slot 119: inline
@@ -51,8 +51,8 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145: inline
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual TINT Unk7F0C0840(); // slot 158: inline
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual TINT IsKnockedDown(); // slot 158: inline
     virtual TFLOAT Unk7F0C3D00(); // slot 179
     virtual TINT Unk180(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
 
@@ -121,7 +121,7 @@ public:
 inline TINT APlankton::Unk145() { return 0x19; }
 inline TINT APlankton::Unk7F0804B8() { return 0; }
 // TTRUE in states 0x1F and 0x1E.
-inline TINT APlankton::Unk7F0C0840()
+inline TINT APlankton::IsKnockedDown()
 {
     TINT iResult = 0;
     if (GetState() == 0x1F || GetState() == 0x1E)

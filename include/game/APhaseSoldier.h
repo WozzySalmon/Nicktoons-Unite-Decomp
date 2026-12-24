@@ -19,7 +19,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual TINT Unk7F08470C(); // slot 56
     virtual void *Unk7F0803B8(); // slot 85
@@ -29,8 +29,8 @@ public:
     virtual APhaseSoldierBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BF248(); // slot 167
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void PutInPoofer(); // slot 167
 
     // Written out of line after the static initialiser.
     virtual TBOOL Unk7F080464(); // slot 104

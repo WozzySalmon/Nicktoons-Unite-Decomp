@@ -81,9 +81,9 @@ void AMiniFleabotBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
 }
 
-void AMiniFleabotBehaviour::Unk7F0C2F40()
+void AMiniFleabotBehaviour::OnLureStarted()
 {
-    AEnemyBehaviour::Unk7F0C2F40();
+    AEnemyBehaviour::OnLureStarted();
     ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk404 = 1;
 }
 

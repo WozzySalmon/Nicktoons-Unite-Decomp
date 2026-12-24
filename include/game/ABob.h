@@ -25,9 +25,9 @@ public:
     virtual void SetVisible(TINT); // slot 18
     virtual void SetState(TINT, TFLOAT); // slot 25
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(TINT, TINT, TINT); // slot 68
     // Inline: GCC writes it after the static initialiser, and its 0.4f
     // after the static initialiser's constants.
     virtual TFLOAT GetMarkerHeight() // slot 69
@@ -47,31 +47,31 @@ public:
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *, void *); // slot 138
     virtual void OnAnimationEnd(class AAnimationBreakpoint *, void *); // slot 140
     virtual void UpdateStateAnimation(TFLOAT); // slot 141
-    virtual TBOOL Unk7F0A2B08(); // slot 146
-    virtual TBOOL Unk7F09CFE4(); // slot 147
-    virtual void Unk7F09C968(TINT); // slot 149
+    virtual TBOOL CanJumpAttack(); // slot 146
+    virtual TBOOL CanUseWeapon(); // slot 147
+    virtual void UpdateAttackButton(TINT); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual TFLOAT Unk158(); // slot 158: pure in the parent
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
-    virtual void Unk7F0A76E4(TINT); // slot 162
-    virtual TBOOL Unk7F09C768(TINT); // slot 163
+    virtual void Attack(TINT); // slot 162
+    virtual TBOOL CanAttack(TINT); // slot 163
     virtual void PlayChargeAnimation(); // slot 167
-    virtual void Unk7F0A76EC(TINT); // slot 168
-    virtual void Unk7F0A76F8(); // slot 171
-    virtual TBOOL Unk7F09C7FC(); // slot 175
-    virtual void Unk7F0A3240(); // slot 176
-    virtual TBOOL Unk7F0A3260(); // slot 177
-    virtual void Unk7F0A7704(); // slot 188
-    virtual TBOOL Unk7F0A7708(); // slot 192
-    virtual void Unk7F0A7710(TINT); // slot 193
+    virtual void SetWeaponVisible(TINT); // slot 168
+    virtual void UpdateAttackState(); // slot 171
+    virtual TBOOL CanCharge(); // slot 175
+    virtual void StopAttack(); // slot 176
+    virtual TBOOL CanAirAttack(); // slot 177
+    virtual void PlaySpecialSound(); // slot 188
+    virtual TBOOL CanUseSpecial(); // slot 192
+    virtual void UseSpecial(TINT); // slot 193
     virtual const TCHAR *Unk195(); // slot 195: pure in the parent
-    virtual TINT Unk7F0A771C(); // slot 196
-    virtual TINT Unk7F0A7724(TINT); // slot 197
+    virtual TINT GetNumIdleAnimations(); // slot 196
+    virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C
 
     // Other members of this unit (address names).
-    void Unk7F08CED4();
+    void FireWeapon();
     void Unk7F08D040();
     TBOOL Unk7F08D0C4(TINT);
     void Unk7F08D1A0();

@@ -37,7 +37,7 @@ public:
     AActorTokenMiniGame(const TPString8 &a_rName);
     virtual ~AActorTokenMiniGame(); // slot 1: fn_7F1A157C
 
-    void Unk7F1A14F8();
+    void ResetTalk();
     void ShowDialog(TINT a_iString, TINT a_iUnk);
     void SetTalkingPlayer(TObject *a_pObject);
     void ClearTalkingPlayer();
@@ -59,8 +59,8 @@ public:
     virtual void OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91
     virtual void OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 92
     virtual void OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
-    virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
-    virtual void Unk7F1A1CFC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
+    virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
+    virtual void OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
     virtual TINT Unk7F1A228C(); // slot 96
 
     TUINT8 m_aUnk170[0x100]; // 0x170..0x26F

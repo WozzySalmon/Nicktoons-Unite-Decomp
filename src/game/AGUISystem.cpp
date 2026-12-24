@@ -108,7 +108,7 @@ TBOOL AGUISystem::Init()
     TGUIManager *pManager = TGUIManager::ms_pSingleton;
     pManager->SetSoundFactory(m_pSoundFactory);
     m_pDisplayContext = new AGUIDisplayContext;
-    m_pDisplayContext->Unk7F030300(m_pTextureFactory);
+    m_pDisplayContext->Create(m_pTextureFactory);
     m_pSoundFactory = new AGUISoundFactory;
     m_pAudioContext = new AGUIAudioContext;
     m_pInputContext = new AGUIInputContext;
@@ -142,8 +142,8 @@ TBOOL AGUISystem::Init()
         m_apRenderObjects[i] = (AGUIRenderObject *)TRenderInterface::ms_pSingleton->CreateResource(
             pClass, szName, TNULL);
         m_apRenderObjects[i]->Unk08(i);
-        m_apRenderObjects[i]->Unk7F0351CC(pViewport);
-        m_apRenderObjects[i]->Unk7F035288((TUnk7F035288 *)m_pScreen);
+        m_apRenderObjects[i]->SetViewport(pViewport);
+        m_apRenderObjects[i]->SetGUISystem((TUnk7F035288 *)m_pScreen);
     }
 
     m_pRootElement = new T2GUIElement;

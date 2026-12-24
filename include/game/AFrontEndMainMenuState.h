@@ -30,7 +30,7 @@ public:
     virtual void OnDeactivate();
 
     void Unk7F006DFC();
-    TBOOL Unk7F006FE0(TINT a_iLevel);
+    TBOOL LoadLevel(TINT a_iLevel);
     void SetPicture(const TCHAR *a_szName);
     void Unk7F007518();
     void SetMenu(TUnk7F00B270 *a_pMenu);

@@ -82,7 +82,7 @@ TINT AWeapon::Unk7F18B524(TBOOL a_bUnk1, TBOOL a_bUnk2)
             }
             TINT iValue = pManager->Unk7F1965B0((TINT)pModel, iFlags);
             if (a_bUnk2 == 1)
-                ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-iValue);
+                ((APlayerEntity *)m_pEntity)->AddEnergy(-iValue);
             return iValue;
         }
     }
@@ -94,7 +94,7 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk
     TUnk8008C9E8 oSearch((ANTWorldEntity *)m_pEntity);
 
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94((TUINT8 *)m_pEntity + 0x60, a_fMaxDist,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius((TUINT8 *)m_pEntity + 0x60, a_fMaxDist,
                                                                           &uiCount, &oSearch, 0, 0x1F4, 0);
     TINT iHandled = 0;
     for (TUINT32 i = 0; i < uiCount; i++) {

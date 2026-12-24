@@ -39,7 +39,7 @@ TClass AGiantClamBehaviour::ms_oClass("AGiantClamBehaviour", &AEnemyBehaviour::m
                                        AGiantClamBehaviour::DeinitialiseClass, 0x10000,
                                        sizeof(AGiantClamBehaviour), 16);
 
-TINT AGiantClamBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
+TINT AGiantClamBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 {
     TClass *pPlayerClass = &APlayerEntity::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pPlayerClass))

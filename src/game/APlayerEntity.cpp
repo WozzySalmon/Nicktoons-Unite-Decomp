@@ -156,9 +156,9 @@ static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
-void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
+void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
 
-TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
+TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
 
 // The dot product of the x and z parts.
 static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
@@ -228,7 +228,7 @@ using TMath::AABBVsAABB;
 // The game's "PowerupData" (game/Unk7F18ADD0.cpp): the energy floats.
 extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
-TINT Unk7F0A0CD4() __asm__("fn_7F0A0CD4");
+TINT ToggleInfiniteEnergy() __asm__("fn_7F0A0CD4");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
@@ -268,13 +268,13 @@ extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 // The search callbacks' Unk1 functions follow them for the same reason.
 
 // Slot 94.
-inline TINT APlayerEntity::Unk7F0803D4()
+inline TINT APlayerEntity::IsAttacking()
 {
     return m_iUnk31C != 0;
 }
 
 // Slot 97.
-inline TINT APlayerEntity::Unk7F08045C()
+inline TINT APlayerEntity::IsShielding()
 {
     return m_iUnk3A4;
 }
@@ -297,7 +297,7 @@ inline void APlayerEntity::Unk7F0A7654()
 }
 
 // Slot 82.
-inline TINT APlayerEntity::Unk7F0803B0()
+inline TINT APlayerEntity::IsInvulnerable()
 {
     TINT iResult = 0;
     if (lbl_80195A04 != 0 || m_iUnk22C != 0) {
@@ -325,7 +325,7 @@ inline TINT APlayerEntity::Unk7F0846AC()
 }
 
 // Slot 162.
-inline void APlayerEntity::Unk7F0A76E4(TINT)
+inline void APlayerEntity::Attack(TINT)
 {
 }
 
@@ -335,7 +335,7 @@ inline void APlayerEntity::PlayChargeAnimation()
 }
 
 // Slot 168.
-inline void APlayerEntity::Unk7F0A76EC(TINT)
+inline void APlayerEntity::SetWeaponVisible(TINT)
 {
 }
 
@@ -346,46 +346,46 @@ inline TINT APlayerEntity::Unk7F0A76F0()
 }
 
 // Slot 171.
-inline void APlayerEntity::Unk7F0A76F8()
+inline void APlayerEntity::UpdateAttackState()
 {
 }
 
 // Slot 172.
-inline TINT APlayerEntity::Unk7F0A76FC(ANTWorldEntity *a_pOther)
+inline TINT APlayerEntity::IgnoresTarget(ANTWorldEntity *a_pOther)
 {
     return 0;
 }
 
 // Slot 188.
-inline void APlayerEntity::Unk7F0A7704()
+inline void APlayerEntity::PlaySpecialSound()
 {
 }
 
 // Slot 192.
-inline TBOOL APlayerEntity::Unk7F0A7708()
+inline TBOOL APlayerEntity::CanUseSpecial()
 {
     return 0;
 }
 
 // Slot 193.
-inline void APlayerEntity::Unk7F0A7710(TINT)
+inline void APlayerEntity::UseSpecial(TINT)
 {
 }
 
 // Slot 194.
-inline AWeapon *APlayerEntity::Unk7F0A7714()
+inline AWeapon *APlayerEntity::GetCurrentWeapon()
 {
     return m_pUnk444;
 }
 
 // Slot 196.
-inline TINT APlayerEntity::Unk7F0A771C()
+inline TINT APlayerEntity::GetNumIdleAnimations()
 {
     return 0;
 }
 
 // Slot 197.
-inline TINT APlayerEntity::Unk7F0A7724(TINT)
+inline TINT APlayerEntity::PlayIdleAnimation(TINT)
 {
     return 0;
 }
@@ -481,7 +481,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
         m_fUnk2FC = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(7);
         m_fUnk308 = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(8);
     }
-    m_fUnk3C4 = Unk7F0A3E70();
+    m_fUnk3C4 = GetIdleDelay();
     m_iUnk164 = 1;
     m_pUnk510 = new T2DynamicVector<TUnk7F08861C *>(&lbl_80197624, 4, 1);
     TUnk7F08861C *pComponent;
@@ -588,11 +588,11 @@ void *APlayerEntity::CreateMotor()
 // nearest target (kind 9) when it is in front, else straight ahead; otherwise
 // the player uses the nearest usable thing (slot 164), or with nothing to use
 // starts a charge (slot 192) when not possessing.
-void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
+void APlayerEntity::OnActionButton(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_iUnk448 != 0) {
-            Unk7F0A7710(1);
+            UseSpecial(1);
             m_iUnk448 = 0;
         }
         return;
@@ -606,7 +606,7 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
         case 1:
         case 2: {
             TVector4 vDirection;
-            ANTWorldEntity *pTarget = Unk7F0A0CE8(9, 1);
+            ANTWorldEntity *pTarget = FindTarget(9, 1);
             if (pTarget != TNULL) {
                 vDirection = pTarget->m_vTranslation - GetTranslation();
                 vDirection.NormaliseXZ();
@@ -616,7 +616,7 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
             } else {
                 vDirection = GetFacing();
             }
-            if (Unk7F0A52D4(&vDirection) == 1) {
+            if (CanPlaceBomb(&vDirection) == 1) {
                 SetState(9, -1.0f);
             }
             break;
@@ -628,11 +628,11 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
         return;
     }
     if (TUnk80195D14::ms_pSingleton->Unk7F1C7358() == 1) {
-        Unk7F0A2940(this);
+        DropTokens(this);
         return;
     }
     TINT iUsed = 0;
-    ANTWorldEntity *pTarget = Unk7F0A0CE8(0, 0);
+    ANTWorldEntity *pTarget = FindTarget(0, 0);
     if (pTarget != TNULL) {
         switch (GetState()) {
         case 0:
@@ -641,7 +641,7 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
         case 15:
         case 16:
             if (m_iUnk380 == 0) {
-                iUsed = Unk7F09BDF0(pTarget);
+                iUsed = UseTarget(pTarget);
             }
             break;
         }
@@ -649,9 +649,9 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
     if (iUsed != 0) {
         return;
     }
-    TBOOL bCharge = Unk7F0A7708();
+    TBOOL bCharge = CanUseSpecial();
     if (bCharge == 1 && a_iUnk == 0 && (m_pUnk44C == TNULL || m_iUnk454 == 0)) {
-        Unk7F0A7710(0);
+        UseSpecial(0);
         m_iUnk448 = bCharge;
     }
 }
@@ -670,7 +670,7 @@ void APlayerEntity::SetVisible(TINT a_iUnk)
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
-TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
+TINT APlayerEntity::UseTarget(void *a_pTargetVoid)
 {
     ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
     TClass *pSwitch = &APropSwitch::ms_oClass;
@@ -687,7 +687,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
             TVector4 vPosition = *pTargetPos;
             TVector4 vOffset = vDirection * 0.655f;
             vPosition.Substract(vOffset);
-            Unk7F0A4400(&vPosition, &vDirection);
+            WalkTo(&vPosition, &vDirection);
             m_pUnk434 = a_pTarget;
             m_iUnk430 = 1;
         }
@@ -723,7 +723,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
                 m_vUnk420 = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
                 TVector4 vFace = a_pTarget->GetTranslation() - m_vUnk420;
                 vFace.NormaliseXZ();
-                Unk7F0A4400(&m_vUnk420, &vFace);
+                WalkTo(&m_vUnk420, &vFace);
                 vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
             }
             if (i == lbl_80195A1C && m_iUnk400 == 1) {
@@ -757,7 +757,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         }
         m_pUnk320->m_pUnk20->m_iUnk38 = 0;
         SetState(8, -1.0f);
-        Unk7F0A76EC(0);
+        SetWeaponVisible(0);
         m_pUnk320->HandleMessage(static_cast<TObject *>(this), 0x88, TNULL);
         return 1;
     }
@@ -779,11 +779,11 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
 // Slot 153: uses the weapon in hand on a_pOther when slot 163 allows it (an
 // enemy target is told first, through its slot 155); otherwise the aiming
 // stops (slot 176, or just the flag at 0x380).
-TBOOL APlayerEntity::Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther)
+TBOOL APlayerEntity::TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther)
 {
-    if (!Unk7F09C768((TINT)a_pOther)) {
+    if (!CanAttack((TINT)a_pOther)) {
         if (m_iUnk3B8 != 0) {
-            Unk7F0A3240();
+            StopAttack();
         } else {
             m_iUnk380 = 0;
         }
@@ -794,17 +794,17 @@ TBOOL APlayerEntity::Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther)
         AEnemy &rEnemy = static_cast<AEnemy &>(*a_pOther);
         rEnemy.Unk7F0C0834(this, m_iUnk174);
     }
-    Unk7F0A76E4(a_iUnk);
+    Attack(a_iUnk);
     return 1;
 }
 
 // Slot 174.
-void APlayerEntity::Unk7F09C758()
+void APlayerEntity::ResetCharge()
 {
     m_fUnk384 = 0.0f;
 }
 
-TBOOL APlayerEntity::Unk7F09C768(TINT)
+TBOOL APlayerEntity::CanAttack(TINT)
 {
     if (m_iUnk31C != 1 && m_iUnk3A4 != 1 && m_iUnk430 == 0 && m_iUnk40C == 0) {
         switch (GetState()) {
@@ -820,17 +820,17 @@ TBOOL APlayerEntity::Unk7F09C768(TINT)
 }
 
 // Slot 175.
-TBOOL APlayerEntity::Unk7F09C7FC()
+TBOOL APlayerEntity::CanCharge()
 {
-    if (Unk7F0A7714() != TNULL) {
-        if (Unk7F0A0C94(Unk7F0A7714()->Unk7F18B524(1, 0)) == 1) {
-            return Unk7F0A7714()->Unk7F18B4BC();
+    if (GetCurrentWeapon() != TNULL) {
+        if (HasEnergy(GetCurrentWeapon()->Unk7F18B524(1, 0)) == 1) {
+            return GetCurrentWeapon()->Unk7F18B4BC();
         }
     }
     return 0;
 }
 
-void APlayerEntity::Unk7F09C8C8()
+void APlayerEntity::StruggleAgainstChains()
 {
     static_cast<TUnk7F1EA950 *>(m_pUnk4E0)->Unk7F1EB01C();
     if (m_pUnk4E0 != TNULL) {
@@ -844,11 +844,11 @@ void APlayerEntity::Unk7F09C8C8()
 
 // Slot 149: called every frame with 1 while the player is holding the
 // action button and with 0 otherwise.
-void APlayerEntity::Unk7F09C968(TINT a_iPressed)
+void APlayerEntity::UpdateAttackButton(TINT a_iPressed)
 {
     const TFLOAT fMinCharge = 0.1f;
     if (m_pUnk44C != TNULL) {
-        Unk7F0A63B8(a_iPressed);
+        UpdatePossessedAttackButton(a_iPressed);
         return;
     }
     if (IsResized() != 0) {
@@ -866,14 +866,14 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
     if (a_iPressed != 0) {
         if (m_iUnk50C != 0) {
             if (m_iUnk380 == 1) {
-                Unk7F0A3240();
+                StopAttack();
             }
             return;
         }
         if (m_iUnk380 != 0) {
             m_iUnk380 = m_iUnk50C;
             if (IsDead() == 0 && m_iUnk390 == 1) {
-                Unk7F09D298(m_fUnk384 > 1.2f);
+                PickTarget(m_fUnk384 > 1.2f);
             }
         }
         if (m_iUnk390 == 0) {
@@ -895,11 +895,11 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
     }
     if ((m_oComponents.m_pMotor->Unk15() == 0 && m_oComponents.m_pMotor->Unk14(0.5f, TNULL) == 0)
         || GetState() == 0x8E) {
-        if (Unk7F0A3260() == 1) {
-            Unk7F0A3318();
+        if (CanAirAttack() == 1) {
+            StartJumpAttack();
             return;
         }
-        if (Unk7F09C7FC() != 0) {
+        if (CanCharge() != 0) {
             m_iUnk380 = 1;
             m_fUnk384 = 0.0f;
             return;
@@ -934,7 +934,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
             SetState(10, -1.0f);
             return;
         }
-        ANTWorldEntity *pFound = Unk7F0A0CE8(9, 1);
+        ANTWorldEntity *pFound = FindTarget(9, 1);
         TVector4 vFace;
         if (pFound != TNULL) {
             {
@@ -949,24 +949,24 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         } else {
             vFace = GetFacing();
         }
-        if (Unk7F0A52D4(&vFace) == 1) {
+        if (CanPlaceBomb(&vFace) == 1) {
             SetState(9, -1.0f);
         }
         return;
     }
     if (m_iUnk31C == 1 || GetState() == 0x84) {
-        if (Unk7F09C7FC() != 0) {
+        if (CanCharge() != 0) {
             m_fUnk384 = fZero;
             m_iUnk380 = 1;
         } else {
             m_iUnk50C = 1;
         }
     } else {
-        if (Unk7F09C7FC() != 0) {
+        if (CanCharge() != 0) {
             m_fUnk384 = fZero;
             m_iUnk380 = 1;
         } else {
-            Unk7F09D298(0);
+            PickTarget(0);
             m_iUnk50C = 1;
         }
     }
@@ -977,9 +977,9 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
 // no prop held, not in the slot 42 state unless 0x52C and the base test
 // allow it, in a standing or running state, and the invulnerability shield
 // not up.
-TBOOL APlayerEntity::Unk7F09CFE4()
+TBOOL APlayerEntity::CanUseWeapon()
 {
-    if (m_iUnk380 == 1 || Unk7F0803D4() == 1 || !m_oComponents.m_pMotor->Unk15() || IsEmpty() == TTRUE ||
+    if (m_iUnk380 == 1 || IsAttacking() == 1 || !m_oComponents.m_pMotor->Unk15() || IsEmpty() == TTRUE ||
         m_iUnk340 == 1) {
         return 0;
     }
@@ -1009,25 +1009,25 @@ TBOOL APlayerEntity::Unk7F09CFE4()
 }
 
 // Slot 150.
-TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
+TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 {
     if (a_iOn == 1) {
         if (a_pPlayer->m_iUnk3A4 == 0) {
             a_pPlayer->m_iUnk4F0 = 0;
         } else {
-            a_pPlayer->Unk7F0A5668(0);
+            a_pPlayer->SetShielding(0);
             a_pPlayer->SetState(2, -1.0f);
             a_pPlayer->m_pUnk3A8->Unk7F1ECBF8();
         }
     } else if (a_pPlayer->GetState() != 0x92 && a_pPlayer->m_iUnk3A4 == 0) {
-        if (a_pPlayer->Unk7F09CFE4() == 0) {
+        if (a_pPlayer->CanUseWeapon() == 0) {
             if (a_iRetry != 0) {
                 a_pPlayer->m_iUnk4F0 = 1;
             }
             return 0;
         }
         a_pPlayer->SetState(0x92, -1.0f);
-        a_pPlayer->Unk7F0A5668(1);
+        a_pPlayer->SetShielding(1);
         a_pPlayer->m_pUnk3A8->Unk7F1ECAC4();
     }
     return 1;
@@ -1038,10 +1038,10 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 // the behaviour's range (slot 25), within 60 degrees of the motor's facing,
 // not busy (slot 45) and a target (slot 52 or 47), else a new one (kind 5);
 // then slot 153 with it.
-void APlayerEntity::Unk7F09D298(TINT a_iUnk)
+void APlayerEntity::PickTarget(TINT a_iUnk)
 {
-    if (Unk7F0A7714() != TNULL && !Unk7F0A0C94(Unk7F0A7714()->Unk7F18B524(a_iUnk, 0))) {
-        Unk7F0A41E4();
+    if (GetCurrentWeapon() != TNULL && !HasEnergy(GetCurrentWeapon()->Unk7F18B524(a_iUnk, 0))) {
+        SayOutOfEnergy();
         return;
     }
     TFLOAT fMin;
@@ -1053,12 +1053,12 @@ void APlayerEntity::Unk7F09D298(TINT a_iUnk)
         TFLOAT fDot = DotXZ(m_oComponents.m_pMotor->Unk24(), vDirection);
         if (fDistance > fMax || fDistance < fMin || fDot < 0.5f || m_pUnk16C->IsDead() != 0 ||
             (m_pUnk16C->Unk7F0846BC() == 0 && m_pUnk16C->Unk7F084694() == 0)) {
-            m_pUnk16C = Unk7F0A0CE8(5, 0);
+            m_pUnk16C = FindTarget(5, 0);
         }
     } else {
-        m_pUnk16C = Unk7F0A0CE8(5, 0);
+        m_pUnk16C = FindTarget(5, 0);
     }
-    Unk7F09C650(a_iUnk, m_pUnk16C);
+    TryAttack(a_iUnk, m_pUnk16C);
 }
 
 // Slot 173: a_pEntity becomes the query's best target when it is closer (and,
@@ -1069,13 +1069,13 @@ void APlayerEntity::Unk7F09D298(TINT a_iUnk)
 // r25); everything else matches. decomp-permuter only matched it by wrapping
 // `bIgnored = TTRUE` in a do-while(0), which makes GCC weight that variable
 // higher; no natural form found yet.
-void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag)
+void APlayerEntity::ConsiderTarget(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag)
 {
-    if (Unk7F09D7D0(a_pEntity) == TFALSE && a_iMode != 1)
+    if (IsIgnored(a_pEntity) == TFALSE && a_iMode != 1)
         return;
     TBOOL bIgnored = TFALSE;
-    if ((((AAIBehaviour *)m_pUnk170)->Unk7F1B833C((ANTCharEntity *)a_pEntity) != 0 || a_pEntity->Unk7F084694() ||
-         Unk7F0A76FC(a_pEntity) != 0) &&
+    if ((((AAIBehaviour *)m_pUnk170)->IsTargetValid((ANTCharEntity *)a_pEntity) != 0 || a_pEntity->Unk7F084694() ||
+         IgnoresTarget(a_pEntity) != 0) &&
         !a_pEntity->Unk7F0846A4(this)) {
         bIgnored = TTRUE;
     }
@@ -1120,15 +1120,15 @@ void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_
 // Slot 169: TTRUE if the player ignores a_pEntity (its behaviour says so,
 // slots 47, 48, 49, 172 or 40, water, snap-to points, zombies, or a slot 50
 // entity that is busy).
-TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
+TBOOL APlayerEntity::IsIgnored(ANTWorldEntity *a_pEntity)
 {
     TBOOL bIgnore = TFALSE;
     TClass *pWater;
     TClass *pSnapTo;
     TClass *pZombie;
-    if (static_cast<AAIBehaviour *>(m_pUnk170)->Unk7F1B833C(static_cast<ANTCharEntity *>(a_pEntity)) != 0 ||
+    if (static_cast<AAIBehaviour *>(m_pUnk170)->IsTargetValid(static_cast<ANTCharEntity *>(a_pEntity)) != 0 ||
         a_pEntity->Unk7F084694() || a_pEntity->Unk7F08469C() || a_pEntity->Unk7F0846A4(this) ||
-        Unk7F0A76FC(a_pEntity) != 0 || a_pEntity->Unk7F084664() != 0 ||
+        IgnoresTarget(a_pEntity) != 0 || a_pEntity->Unk7F084664() != 0 ||
         (pWater = &APropWater::ms_oClass, a_pEntity->GetClass()->IsA(pWater)) ||
         (pSnapTo = &APropSnapTo::ms_oClass, a_pEntity->GetClass()->IsA(pSnapTo)) ||
         (pZombie = &AZombieBase::ms_oClass, a_pEntity->GetClass()->IsA(pZombie)) ||
@@ -1142,7 +1142,7 @@ TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
 void APlayerEntity::UpdateAttachments()
 {
     if (m_iUnk340 == 1) {
-        Unk7F09EE98();
+        MoveCarriedBomb();
     }
     MoveAttachments();
 }
@@ -1159,7 +1159,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     m_pUnk51C->Unk7F0A81DC();
     if (m_fUnk534 > 0.0f)
         m_fUnk534 -= a_fDeltaTime;
-    Unk7F0A6600(a_fDeltaTime);
+    UpdatePossession(a_fDeltaTime);
 
     if (IsDead() && GetState() != 0x83) {
         if (m_iUnk310 != 0)
@@ -1181,18 +1181,18 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             m_fUnk504 -= a_fDeltaTime;
         } else {
             m_pUnk458->Unk7F01DFF4(0);
-            Unk7F0A2758(TNULL);
+            Respawn(TNULL);
         }
     }
     if (m_iUnk344 == 1)
-        Unk7F09F0B0(0);
+        UpdateCarryBox(0);
     m_fUnk38C += a_fDeltaTime;
     if (m_iUnk294 != 0)
         UpdatePendingLife(a_fDeltaTime);
     if (m_iUnk2F4 != 0)
-        Unk7F0A01F4(a_fDeltaTime);
-    if (Unk7F0803D4())
-        Unk7F0A76F8();
+        UpdatePendingEnergy(a_fDeltaTime);
+    if (IsAttacking())
+        UpdateAttackState();
 
     if (m_iUnk380 != 0) {
         m_fUnk384 += a_fDeltaTime;
@@ -1209,12 +1209,12 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         if (m_iUnk3B8 == 1) {
             m_fUnk3E8 += a_fDeltaTime;
             if (m_fUnk384 > 1.2f)
-                Unk7F09EE1C(1);
+                SetChargeRumble(1);
             if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkB4 + 1.2f < m_fUnk3E8)
-                Unk7F09EE1C(0);
+                SetChargeRumble(0);
         }
     } else {
-        Unk7F09EE1C(0);
+        SetChargeRumble(0);
         m_fUnk3E8 = 0.0f;
     }
 
@@ -1222,13 +1222,13 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         FindComponent<AGndMotorComponent>()->Unk37(1);
         m_pUnk3A8->Tick(a_fDeltaTime);
         if (IsEmpty() == TTRUE)
-            Unk7F09D14C(1, 1);
+            OnShieldButton(1, 1);
     } else if (m_iUnk2F4 == 0) {
         if (m_iUnk2E4 < g_pfUnk80195C34[4] * 100.0f) {
             m_fUnk2EC -= a_fDeltaTime;
             if (m_iUnk500 != 0 && m_fUnk2EC < 0.0f) {
                 m_fUnk2EC = g_pfUnk80195C34[5] * 0.01f + m_fUnk2EC;
-                Unk7F0A0190(1);
+                AddEnergy(1);
             } else if (m_fUnk2EC < -g_pfUnk80195C34[3]) {
                 m_iUnk500 = 1;
                 m_fUnk2EC = 0.0f;
@@ -1261,7 +1261,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             ASoundManager *pSound = ASoundManager::ms_pSingleton;
             if (!pSound->Unk7F03E3D0(m_iUnk3C8)) {
                 m_iUnk3C8 = pSound->Unk7F03CE84(m_iUnk3D4, m_vTranslation.AsVector3(), -1.0f);
-                pSound->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+                pSound->Unk7F03CFA8(m_iUnk3C8, 1, VoiceEndedCallback, this);
             }
             m_fUnk3D8 = 0.0f;
             m_iUnk3D4 = -1;
@@ -1271,7 +1271,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         m_fUnk300 -= a_fDeltaTime;
     } else {
         m_fUnk300 = 0.0f;
-        if (Unk7F0A0334(0) == 1 && m_iUnk440 != 0) {
+        if (SetInfiniteEnergy(0) == 1 && m_iUnk440 != 0) {
             ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
             m_iUnk440 = 0;
         }
@@ -1289,12 +1289,12 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         m_fUnk2AC -= a_fDeltaTime;
     } else {
         m_fUnk2AC = 0.0f;
-        Unk7F07DB44(0);
+        SetInvulnerable(0);
     }
     m_pUnk3B0->Unk7F1E6BA4(a_fDeltaTime);
     m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
     if (m_iUnk400 == 0)
-        Unk7F0A46B0(a_fDeltaTime);
+        UpdateWalkTo(a_fDeltaTime);
 
     TVector4 vRight = GetTransform().AsBasisVector4(BASISVECTOR_RIGHT);
     ANTCharEntity::Tick(a_fDeltaTime);
@@ -1306,11 +1306,11 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
             SetState(0x86, -1.0f);
     }
 
-    if (m_iUnk4F0 != 0 && GetState() != 0x92 && Unk7F09CFE4() == TTRUE) {
+    if (m_iUnk4F0 != 0 && GetState() != 0x92 && CanUseWeapon() == TTRUE) {
         m_iUnk4F0 = 0;
         if (IsPlayerControlled() == TTRUE) {
             SetState(0x92, -1.0f);
-            Unk7F0A5668(1);
+            SetShielding(1);
             m_pUnk3A8->Unk7F1ECAC4();
         }
     }
@@ -1364,14 +1364,14 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (m_fUnk3C4 > 0.0f) {
         m_fUnk3C4 -= a_fDeltaTime;
     } else {
-        if (Unk7F0A3E30() == TTRUE && !ASSeqController::ms_pSingleton->Unk7F23AC40())
+        if (ShouldPlayIdleAnimation() == TTRUE && !ASSeqController::ms_pSingleton->Unk7F23AC40())
             Unk7F0A3F30();
-        m_fUnk3C4 = Unk7F0A3E70();
+        m_fUnk3C4 = GetIdleDelay();
     }
     if (m_fUnk168 > TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk70)
         Unk7F0804B0(1);
     if (m_iUnk40C != 0)
-        Unk7F0A4FF4();
+        UpdatePodUse();
     if (m_iUnk430 != 0) {
         if (m_iUnk430 == 1) {
             if (m_iUnk400 == 1) {
@@ -1406,10 +1406,10 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (m_oComponents.GetUnk14()->m_iUnk10 == 0 && GetState() == 2 && m_iUnk524 == 0 && m_iUnk31C == 0) {
         m_fUnk520 += a_fDeltaTime;
         if (m_fUnk520 > 10.0f) {
-            TINT iCount = Unk7F0A771C();
+            TINT iCount = GetNumIdleAnimations();
             if (iCount > 0) {
                 TINT iPick = ARandom::ms_pSingleton->m_oRandom.GetInt(iCount);
-                m_iUnk524 = Unk7F0A7724(iPick);
+                m_iUnk524 = PlayIdleAnimation(iPick);
             }
             m_fUnk520 = 0.0f;
         }
@@ -1418,7 +1418,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_fUnk530 > 0.0f) {
-        TBOOL bResult = Unk7F0A2B08();
+        TBOOL bResult = CanJumpAttack();
         if (bResult == TTRUE) {
             m_oComponents.m_pMotor->Unk7F0BB150(0);
             m_iUnk4E4 = bResult;
@@ -1439,7 +1439,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 // carrying, else the plain ones; walk and run play at the motor's speed
 // ratio, at least 0.4.
 
-void APlayerEntity::Unk7F09EE1C(TINT a_iOn)
+void APlayerEntity::SetChargeRumble(TINT a_iOn)
 {
     if (a_iOn == 1) {
         if (m_iUnk3E4 == -1) {
@@ -1453,7 +1453,7 @@ void APlayerEntity::Unk7F09EE1C(TINT a_iOn)
 
 // Moves the carried bomb to the player's right hand ("ch_r_locator"), no
 // higher than the player's own position.
-void APlayerEntity::Unk7F09EE98()
+void APlayerEntity::MoveCarriedBomb()
 {
     TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
     TMatrix44 oHand;
@@ -1469,7 +1469,7 @@ void APlayerEntity::Unk7F09EE98()
 // Recomputes the box (centre at 0x370, half sizes at 0x360, offset at 0x350)
 // that the player's collision object takes while it carries a_pUnk320. The
 // box covers the player and the carried object.
-void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
+void APlayerEntity::UpdateCarryBox(TINT a_iUnk)
 {
     TVector4 vBase = GetTranslation() - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
     TVector4 vOffset = m_pUnk320->GetCentre();
@@ -1539,7 +1539,7 @@ void APlayerEntity::SetPosition(const TVector4 &a_rcPosition)
         vOffset.y += m_vUnk360.y;
         TVector4 vNew = a_rcPosition - vOffset;
         ANTWorldEntityAnimated::SetPosition(vNew);
-        Unk7F09F0B0(0);
+        UpdateCarryBox(0);
     } else {
         ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     }
@@ -1559,7 +1559,7 @@ void APlayerEntity::Unk7F09F8C8()
 // hand effect are reset before ANTCharEntity's slot 6.
 TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    Unk7F0A3240();
+    StopAttack();
     if (a_iUnk1 == 1) {
         if (m_iUnk340 == 1) {
             m_iUnk340 = 0;
@@ -1581,11 +1581,11 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
         m_iUnk340 = 1;
         m_iUnk344 = 1;
         m_pUnk320->SetVisible(1);
-        Unk7F0A76EC(0);
+        SetWeaponVisible(0);
     }
     m_iUnk24 = lbl_80197CFC | 0x108;
     m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
-    Unk7F0A33DC();
+    ResetPlayerState();
     m_iUnk380 = 0;
     if (m_pUnk458 != TNULL) {
         m_pUnk458->Unk7F01DFF4(a_iUnk1 ^ 1);
@@ -1593,7 +1593,7 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (m_pUnk3A8->Unk7F1ED4DC()) {
         m_pUnk3A8->Unk7F1ECBF8();
     }
-    Unk7F07DB44(0);
+    SetInvulnerable(0);
     if (m_pUnk3B4->m_iUnk18 != 0) {
         m_pUnk3B4->Unk7F1E6144();
     }
@@ -1605,13 +1605,13 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 // attack stops, a possession ends, the AI walk starts, and a held prop is
 // put down in the first of lbl_80195A24 directions around the player where
 // it fits (else dropped at the player's feet).
-void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
+void APlayerEntity::SetHumanControlled(TINT a_iUnk)
 {
     if (m_pUnk3A8 != TNULL) {
         m_pUnk3A8->Unk7F1ECBF8();
     }
     if (m_iUnk3A4 == 1) {
-        Unk7F0A5668(0);
+        SetShielding(0);
     }
     if (a_iUnk == 1) {
         if (TUnk80195958::IsSingletonCreated() == TTRUE) {
@@ -1642,7 +1642,7 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
             m_iUnk24 = lbl_80197CFC | 0x180;
         }
         if (m_iUnk380 != 0) {
-            Unk7F0A3240();
+            StopAttack();
         }
         if (GetState() == 0x85) {
             m_pAnimD0->StopAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
@@ -1650,10 +1650,10 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
             m_oComponents.m_pMotor->Unk42(1.0f);
         }
         if (m_pUnk318 == 3 && m_iUnk454 == 0) {
-            Unk7F0A5E1C();
+            EndPossession();
         }
         if (m_iUnk400 == 0) {
-            Unk7F0A4940();
+            EndWalkTo();
         }
         m_iUnk40C = 0;
         m_iUnk430 = 0;
@@ -1662,7 +1662,7 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
             TBOOL bPlaced = TFALSE;
             vDirection.NormaliseXZ();
             for (TINT i = 0; i < lbl_80195A24; i++) {
-                if (Unk7F0A52D4(&vDirection)) {
+                if (CanPlaceBomb(&vDirection)) {
                     bPlaced = TTRUE;
                     m_oComponents.m_pMotor->Unk25(vDirection);
                     SetFacingDirection(vDirection);
@@ -1673,8 +1673,8 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
             }
             if (!bPlaced) {
                 APropBomb *pProp = m_pUnk320;
-                Unk7F0A5498(0);
-                Unk7F0A76EC(1);
+                ReleaseBomb(0);
+                SetWeaponVisible(1);
                 TVector4 vPosition = GetCentre();
                 vPosition.y -= GetHalfSize()->y + pProp->GetHalfSize()->y + lbl_80195A28;
                 pProp->SetPosition(vPosition);
@@ -1687,7 +1687,7 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
     ANTCharEntity::SetPlayerControlled(a_iUnk);
 }
 
-void APlayerEntity::Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+void APlayerEntity::CreateHUD(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                                 TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6)
 {
     TUnk7F01D234 *pElement = new TUnk7F01D234((TINT)this, a_oPos, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
@@ -1695,7 +1695,7 @@ void APlayerEntity::Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT 
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(pElement);
 }
 
-void APlayerEntity::Unk7F0A0190(TINT a_iUnk)
+void APlayerEntity::AddEnergy(TINT a_iUnk)
 {
     TINT bBusy = 0;
     if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
@@ -1709,7 +1709,7 @@ void APlayerEntity::Unk7F0A0190(TINT a_iUnk)
     }
 }
 
-void APlayerEntity::Unk7F0A01F4(TFLOAT a_fDeltaTime)
+void APlayerEntity::UpdatePendingEnergy(TFLOAT a_fDeltaTime)
 {
     TINT bBusy = 0;
     if (m_iUnk2F8 != 0 || m_iUnk2E8 != 0 || lbl_80195A0C != 0) {
@@ -1748,7 +1748,7 @@ void APlayerEntity::Unk7F0A01F4(TFLOAT a_fDeltaTime)
         m_iUnk2E4 = 100;
 }
 
-TBOOL APlayerEntity::Unk7F0A0334(TINT a_iOn)
+TBOOL APlayerEntity::SetInfiniteEnergy(TINT a_iOn)
 {
     if (a_iOn != 1) {
         m_fUnk300 = 0.0f;
@@ -1847,7 +1847,7 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
         break;
     case 6:
         if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString)) {
-            Unk7F0A76EC(0);
+            SetWeaponVisible(0);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityLeverPull.m_oString);
             SetStateTimeOut(m_pAnimD0->GetAnimationDuration(s_strAPlayerEntityLeverPull.m_oString));
         }
@@ -1876,10 +1876,10 @@ void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
 void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState != GetState() && a_iState == 0x83) {
-        Unk7F084690();
+        OnDeath();
     }
     if (m_iUnk3A4 != 0) {
-        Unk7F09D14C(1, 0);
+        OnShieldButton(1, 0);
     }
     if (a_iState == 0x85) {
         const TFLOAT fSpeed = 7.0f;
@@ -1916,7 +1916,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
     }
     if (a_iState == 9) {
         m_oComponents.m_pMotor->Unk26();
-        ANTWorldEntity *pTarget = Unk7F0A0CE8(9, 1);
+        ANTWorldEntity *pTarget = FindTarget(9, 1);
         // The second test shares the no-target path; the facing test's
         // temporary lives until the end of the if statement, so the call in
         // the else branch gets a new slot.
@@ -1937,7 +1937,7 @@ void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
     ANTCharEntity::SetState(a_iState, a_fTime);
 }
 
-TBOOL APlayerEntity::Unk7F0A0C94(TINT a_iCost)
+TBOOL APlayerEntity::HasEnergy(TINT a_iCost)
 {
     TBOOL bResult = 0;
     if (m_iUnk2E8 != 0 || m_iUnk2F8 != 0 || lbl_80195A0C != 0 || m_iUnk2E4 >= a_iCost) {
@@ -1946,7 +1946,7 @@ TBOOL APlayerEntity::Unk7F0A0C94(TINT a_iCost)
     return bResult;
 }
 
-TINT Unk7F0A0CD4()
+TINT ToggleInfiniteEnergy()
 {
     lbl_80195A0C ^= 1;
     return 1;
@@ -2154,7 +2154,7 @@ inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
             if (a_pEntity->GetClass()->IsA(pHarvester))
                 return !a_pEntity->IsResizing();
         } else {
-            if (pAsEnemy->Unk7F0C0840())
+            if (pAsEnemy->IsKnockedDown())
                 return 1;
             return 0;
         }
@@ -2168,7 +2168,7 @@ inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
 // grabbable one, 3 anything the player can touch, 5 and 10 a pickup (5
 // prefers the one the player faces), 1 a switch, 7 an enemy, 8 water, 9
 // a snap point. a_iMode goes on to slot 173, which scores each candidate.
-ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
+ANTWorldEntity *APlayerEntity::FindTarget(TINT a_iKind, TINT a_iMode)
 {
     TFLOAT fRadius = 2.0f;
     TINT iFlag = 0;
@@ -2185,15 +2185,15 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     AEntityHashResult *pFound = TNULL;
     if (a_iKind == 0) {
         TUnk7F0A77A4 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 6) {
         TUnk7F0A7864 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 3) {
         TUnk7F0A7938 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 5) {
         TFLOAT fUnused = 0.0f;
@@ -2201,11 +2201,11 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7A64 oFirst(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
             for (TUINT32 i = 0; i < uiCount; i++) {
-                Unk7F09D4EC(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
+                ConsiderTarget(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
             }
             if (oQuery.m_pBest != TNULL) {
                 return oQuery.m_pBest;
@@ -2215,7 +2215,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
             fRadius = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk0C;
         }
         TUnk7F0A7B3C oSecond(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 10) {
         TFLOAT fUnused = 0.0f;
@@ -2223,18 +2223,18 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7B3C oFirst(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
         if (uiCount != 0) {
             TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
             for (TUINT32 i = 0; i < uiCount; i++) {
-                Unk7F09D4EC(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
+                ConsiderTarget(pFound[i].m_pEntity, &oQuery, a_iMode, 0);
             }
             if (oQuery.m_pBest != TNULL) {
                 return oQuery.m_pBest;
             }
         }
         TUnk7F0A7A64 oSecond(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oSecond, 0, 0x1F4, 0);
     }
     if (a_iKind == 1) {
         TUnk7F0A7BC0 oCallback(this);
@@ -2242,23 +2242,23 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         TFLOAT fReach = 0.0f;
         m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 7) {
         TUnk7F0A7CCC oCallback(this);
         TUnk8019599CEntry *pTuning = TUnk8019599C::ms_pSingleton->m_pUnk08;
         iFlag = 1;
         fRadius = pTuning->m_fUnk98 + pTuning->m_fUnk9C;
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 8) {
         TUnk7F0A78AC oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (a_iKind == 9) {
         fRadius = 20.0f;
         TUnk7F0A7C68 oCallback(this);
-        pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     if (uiCount != 0) {
         TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
@@ -2266,9 +2266,9 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
             TUnk7F076240List oResults(&lbl_80197624, uiCount, 0);
             Unk7F076240((TUnk7F076240Elem *)pFound, uiCount, &oResults);
             for (TINT i = 0; i < oResults.Size(); i++)
-                Unk7F09D4EC((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
+                ConsiderTarget((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
         } else {
-            Unk7F09D4EC(pFound[0].m_pEntity, &oQuery, a_iMode, iFlag);
+            ConsiderTarget(pFound[0].m_pEntity, &oQuery, a_iMode, iFlag);
         }
         return oQuery.m_pBest;
     }
@@ -2290,20 +2290,20 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x68:
         if (m_iUnk340 == 1) {
             APropBomb *pBomb = m_pUnk320;
-            Unk7F0A5498(0);
-            Unk7F0A76EC(1);
+            ReleaseBomb(0);
+            SetWeaponVisible(1);
             pBomb->HandleMessage(a_pUnk, 0x68, a_pOut);
             PlayStateAnimation(2);
         }
         break;
     case 5:
-        Unk7F0A6F44(1);
+        Shrink(1);
         return;
     case 0x65:
-        Unk7F0A6F44(0);
+        Shrink(0);
         return;
     case 0x84:
-        Unk7F0A2758(&static_cast<ANTWorldEntity &>(rObject));
+        Respawn(&static_cast<ANTWorldEntity &>(rObject));
         break;
     case 0x79: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
@@ -2335,10 +2335,10 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     case 0x7A: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
-        Unk7F0A0190(pPickup->Unk73());
+        AddEnergy(pPickup->Unk73());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_pUnk318) {
-                TUnk80195D14::ms_pSingleton->GetPlayer(i)->Unk7F0A0190(5);
+                TUnk80195D14::ms_pSingleton->GetPlayer(i)->AddEnergy(5);
             }
         }
         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(6, this);
@@ -2346,10 +2346,10 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     case 0x78: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
-        Unk7F0A0190(pPickup->Unk73());
+        AddEnergy(pPickup->Unk73());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_pUnk318) {
-                TUnk80195D14::ms_pSingleton->GetPlayer(i)->Unk7F0A0190(0x19);
+                TUnk80195D14::ms_pSingleton->GetPlayer(i)->AddEnergy(0x19);
             }
         }
         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(0xB, this);
@@ -2391,7 +2391,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     }
     case 0x80:
-        Unk7F07DB44(1);
+        SetInvulnerable(1);
         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(8, this);
         if (m_iUnk440 != 0) {
             ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
@@ -2401,8 +2401,8 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TUnk80195D48::ms_pSingleton->Unk7F1D9898(this, 3, 0);
         break;
     case 0x7F:
-        Unk7F0A0334(1);
-        Unk7F0A0190(0x64);
+        SetInfiniteEnergy(1);
+        AddEnergy(0x64);
         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(9, this);
         if (m_iUnk440 != 0) {
             ((TUnk7F1F8870 *)m_iUnk440)->Unk7F1F9684();
@@ -2423,7 +2423,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     case 0x5D:
         if (m_iUnk340 == 0 || m_pUnk320 != TNULL) {
-            Unk7F0A6334();
+            SpawnAndPossess();
         }
         break;
     }
@@ -2438,7 +2438,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (bActive) {
                 pWalker->Unk7F1EAA00();
             }
-            Unk7F0A26D0(0);
+            SetChains(0);
         }
     }
     if (m_iUnk40C == 0 && m_iUnk430 == 0) {
@@ -2460,11 +2460,11 @@ void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         if (pFrame->m_strName == s_strAPlayerEntityTouchObject.m_oString) {
             if (m_pUnk320 != TNULL) {
                 m_iUnk340 = 1;
-                Unk7F09EE98();
+                MoveCarriedBomb();
             }
         } else if (pFrame->m_strName == s_strAPlayerEntityReleaseObject.m_oString) {
             if (m_iUnk340 == 1)
-                Unk7F0A5498(m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupThrow.m_oString));
+                ReleaseBomb(m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupThrow.m_oString));
         } else if (pFrame->m_strName == s_strAPlayerEntityAllowRotation.m_oString) {
             m_oComponents.m_pMotor->Unk43(1);
         } else if (pFrame->m_strName == s_strAPlayerEntityEndJumpAttack.m_oString) {
@@ -2583,10 +2583,10 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         if (m_pUnk320 != TNULL) {
             m_iUnk340 = 1;
             m_iUnk344 = 1;
-            Unk7F09F0B0(1);
+            UpdateCarryBox(1);
         } else {
             m_iUnk340 = 0;
-            Unk7F0A76EC(1);
+            SetWeaponVisible(1);
         }
         SetState(2, -1.0f);
         bHandled = TTRUE;
@@ -2594,9 +2594,9 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     } else if (pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString ||
                pEntry->m_strName == s_strAPlayerEntityPickupEnd.m_oString) {
         SetState(2, -1.0f);
-        Unk7F0A76EC(1);
+        SetWeaponVisible(1);
         if (m_iUnk340 == 1) {
-            Unk7F0A5498(pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
+            ReleaseBomb(pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
         }
         bHandled = TTRUE;
         m_oComponents.m_pMotor->Unk43(1);
@@ -2615,7 +2615,7 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
         bHandled = TTRUE;
     } else if (pEntry->m_strName == s_strAPlayerEntityLeverPull.m_oString) {
         m_oComponents.m_pMotor->Unk43(1);
-        Unk7F0A76EC(1);
+        SetWeaponVisible(1);
         m_pUnk434 = TNULL;
         bHandled = TTRUE;
     } else if (pEntry->m_strName == lbl_80196EC4) {
@@ -2628,14 +2628,14 @@ void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
 }
 
 // Slot 68: stops the player's motor and drops the carried prop.
-void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
+void APlayerEntity::StopActions(TINT, TINT, TINT)
 {
     m_fUnk228 = 0.0f;
     m_oComponents.m_pMotor->Unk42(1.0f);
     m_oComponents.m_pMotor->Unk37(0);
     m_oComponents.m_pMotor->Unk39(0);
     m_oComponents.m_pMotor->Unk41(0);
-    Unk7F0A3240();
+    StopAttack();
     if (m_pUnk320 != TNULL && m_iUnk340 == 0) {
         TBOOL bPickup = m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupStart.m_oString);
         if (!bPickup) {
@@ -2643,15 +2643,15 @@ void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
             m_pUnk320->Unk84(0);
             m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
             m_pUnk320 = TNULL;
-            Unk7F0A76EC(1);
+            SetWeaponVisible(1);
         }
     }
 }
 
 // Holds the walker's chains that caught this player; TNULL lets it go.
-void APlayerEntity::Unk7F0A26D0(TUnk7F1EA950 *a_pChains)
+void APlayerEntity::SetChains(TUnk7F1EA950 *a_pChains)
 {
-    Unk7F0A3240();
+    StopAttack();
     m_pUnk4E0 = a_pChains;
     if (a_pChains == TNULL) {
         m_pAnimD0->StopAnimation(lbl_80196EC0);
@@ -2662,7 +2662,7 @@ void APlayerEntity::Unk7F0A26D0(TUnk7F1EA950 *a_pChains)
 
 // The respawn: full health, the restart animation and the life pick-up
 // effect.
-void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
+void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
 {
     if (m_pUnk3B4->m_iUnk18 == 1)
         m_pUnk3B4->Unk7F1E6144();
@@ -2685,14 +2685,14 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
     if (pEffect != TNULL) {
         pEffect->Unk7F1FF110(this);
     }
-    Unk7F0A2940(a_pSender);
+    DropTokens(a_pSender);
     m_iUnk508 = 0;
     m_fUnk504 = 0.0f;
 }
 
 // The tokens a_pSender's player loses when it knocks this one out: they
 // drop around this player.
-void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
+void APlayerEntity::DropTokens(ANTWorldEntity *a_pSender)
 {
     if (a_pSender == TNULL)
         return;
@@ -2720,9 +2720,9 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
 }
 
 // Slot 177: in a jump (states 0x14 and 0x16) with the vertical speed between -5 and 3.5.
-TBOOL APlayerEntity::Unk7F0A2B08()
+TBOOL APlayerEntity::CanJumpAttack()
 {
-    if (m_iUnk3A4 == 0 && Unk7F0803D4() == 0 && m_pUnk320 == TNULL && m_iUnk40C == 0 && m_iUnk380 == 0 &&
+    if (m_iUnk3A4 == 0 && IsAttacking() == 0 && m_pUnk320 == TNULL && m_iUnk40C == 0 && m_iUnk380 == 0 &&
         m_oComponents.GetMotor()->Unk7F0BB158() != 0 &&
         (m_oComponents.GetMotor()->Unk7F0BB168().MagnitudeSq() > 0.0f ||
          (GetState() != 0x14 && GetState() != 0x16)))
@@ -2731,7 +2731,7 @@ TBOOL APlayerEntity::Unk7F0A2B08()
 }
 
 // Slot 46.
-void APlayerEntity::Unk7F084690()
+void APlayerEntity::OnDeath()
 {
     if (m_pUnk3B4->m_iUnk18 == 0)
         m_pUnk3B4->Unk7F1E5FF8();
@@ -2741,18 +2741,18 @@ void APlayerEntity::Unk7F084690()
     }
     if (m_iUnk340 == 1) {
         APropBomb *pBomb = m_pUnk320;
-        Unk7F0A5498(0);
+        ReleaseBomb(0);
         TVector4 vPosition = GetCentre();
         vPosition.y -= GetHalfSize()->y + pBomb->GetHalfSize()->y + lbl_80195A34;
         pBomb->SetPosition(vPosition);
-        Unk7F0A76EC(1);
+        SetWeaponVisible(1);
     }
     TUnk80195D0C::ms_pSingleton->Unk7F1C54CC(1);
-    Unk7F0A7704();
+    PlaySpecialSound();
 }
 
 // Slot 151.
-void APlayerEntity::Unk7F0A2D5C(TINT a_iUnk)
+void APlayerEntity::OnCommandButton(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
         m_iUnk394 = 1;
@@ -2760,7 +2760,7 @@ void APlayerEntity::Unk7F0A2D5C(TINT a_iUnk)
     } else if (m_iUnk394 != 0) {
         m_iUnk394 = 0;
         if (m_fUnk398 <= lbl_80195A38) {
-            Unk7F0A2F74();
+            CommandTeam();
         } else {
             m_iUnk39C = 0;
         }
@@ -2768,7 +2768,7 @@ void APlayerEntity::Unk7F0A2D5C(TINT a_iUnk)
 }
 
 // Slot 152.
-void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer)
+void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer)
 {
     if (a_iPlayer != a_pPlayer->m_pUnk318 && a_iPlayer != 5) {
         if (TUnk80195D14::ms_pSingleton->GetPlayer(a_iPlayer)->IsDead() != 1) {
@@ -2781,7 +2781,7 @@ void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer)
 }
 
 // Slot 166 helper.
-void APlayerEntity::Unk7F0A2E8C()
+void APlayerEntity::ResetCommandButton()
 {
     m_iUnk3A0 = 5;
     m_iUnk394 = 0;
@@ -2790,24 +2790,24 @@ void APlayerEntity::Unk7F0A2E8C()
 }
 
 // Slot 166.
-void APlayerEntity::Unk7F0A2F74()
+void APlayerEntity::CommandTeam()
 {
     TUnkGroundHit oHit;
     if (m_oComponents.GetMotor()->Unk14(0.2f, &oHit) && oHit.m_pHit != TNULL &&
         (oHit.m_pHit->m_iUnk3C == 1 || oHit.m_pHit->m_iUnk3C == 2) &&
         oHit.m_pHit->m_pUnk34->IsExactly(&APropSeesaw::ms_oClass)) {
-        Unk7F0A3124(SeesawOf(oHit.m_pHit->m_pUnk34));
+        CommandUseSeesaw(SeesawOf(oHit.m_pHit->m_pUnk34));
     } else if (m_pUnk16C != TNULL && m_pUnk16C->Unk7F0846BC()) {
-        Unk7F0A30A4();
+        CommandAttackTarget();
     } else {
-        Unk7F0A31BC();
+        CommandFollow();
     }
 }
 
 // Tells the behaviour of each target in m_pUnk51C about the entity at 0x16C.
-void APlayerEntity::Unk7F0A30A4()
+void APlayerEntity::CommandAttackTarget()
 {
-    TINT iCount = m_pUnk51C->Unk7F0A7104();
+    TINT iCount = m_pUnk51C->GetNumFollowers();
     for (TINT i = 0; i < iCount; i++) {
         TUnk7F0A8010Entry *pEntries = m_pUnk51C->m_aEntries;
         pEntries[i].m_pTarget->m_oComponents.m_pBehaviour->Unk7F0B10DC((TINT)this, m_pUnk16C);
@@ -2815,7 +2815,7 @@ void APlayerEntity::Unk7F0A30A4()
 }
 
 // Offers a_pSeesaw to the behaviour of each player not under AI until one takes it.
-void APlayerEntity::Unk7F0A3124(APropSeesaw *a_pSeesaw)
+void APlayerEntity::CommandUseSeesaw(APropSeesaw *a_pSeesaw)
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     for (TINT i = 0; i <= 3; i++) {
@@ -2825,7 +2825,7 @@ void APlayerEntity::Unk7F0A3124(APropSeesaw *a_pSeesaw)
     }
 }
 
-void APlayerEntity::Unk7F0A31BC()
+void APlayerEntity::CommandFollow()
 {
     APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     for (TINT i = 4; i != 0; i--) {
@@ -2837,7 +2837,7 @@ void APlayerEntity::Unk7F0A31BC()
 }
 
 // Slot 176.
-void APlayerEntity::Unk7F0A3240()
+void APlayerEntity::StopAttack()
 {
     m_fUnk384 = 0.0f;
     m_iUnk380 = 0;
@@ -2845,7 +2845,7 @@ void APlayerEntity::Unk7F0A3240()
     m_iUnk3B8 = 0;
 }
 
-TBOOL APlayerEntity::Unk7F0A3260()
+TBOOL APlayerEntity::CanAirAttack()
 {
     if (GetState() == 0x14 || GetState() == 0x16) {
         TVector4 vVelocity;
@@ -2857,7 +2857,7 @@ TBOOL APlayerEntity::Unk7F0A3260()
 }
 
 // Slot 178.
-void APlayerEntity::Unk7F0A3318()
+void APlayerEntity::StartJumpAttack()
 {
     if (GetState() == 0x8E) {
         SetState(0x90, -1.0f);
@@ -2874,7 +2874,7 @@ void APlayerEntity::AddLife(TINT a_iUnk)
     }
 }
 
-void APlayerEntity::Unk7F0A33DC()
+void APlayerEntity::ResetPlayerState()
 {
     ResetComponents();
     SetState(2, -1.0f);
@@ -2884,7 +2884,7 @@ void APlayerEntity::Unk7F0A33DC()
     m_iUnk3B8 = 0;
     m_iUnk4F0 = 0;
     if (m_iUnk40C != 0) {
-        Unk7F0A4940();
+        EndWalkTo();
         if (m_iUnk40C == 4) {
             m_pUnk410->Unk7F11FD24(1);
         }
@@ -2895,7 +2895,7 @@ void APlayerEntity::Unk7F0A33DC()
 
 TINT APlayerEntity::Unk7F0A34A8()
 {
-    ANTWorldEntity *pEntity = Unk7F0A0CE8(3, 1);
+    ANTWorldEntity *pEntity = FindTarget(3, 1);
     if (pEntity != TNULL) {
         ACollisionObject *pObject = pEntity->m_pUnk20;
         if (pObject != TNULL) {
@@ -2917,7 +2917,7 @@ TINT APlayerEntity::Unk7F0A34A8()
 // start and the player schedule gets task 7) or takes it back (they stop, the
 // hand effect hides and the restart animation plays). APropStamper uses it
 // while it carries a player.
-void APlayerEntity::Unk7F0A357C(TINT a_iOn)
+void APlayerEntity::SetAIControlled(TINT a_iOn)
 {
     if (a_iOn == 1) {
         FindComponent<AAISchedule>()->SetUnk10(1);
@@ -2994,7 +2994,7 @@ TBOOL APlayerEntity::Unk7F0A3BDC()
 void APlayerEntity::Unk7F0A3CFC()
 {
     m_iUnk4E4 = 0;
-    TBOOL bResult = Unk7F0A2B08();
+    TBOOL bResult = CanJumpAttack();
     if (bResult == 1) {
         m_iUnk4E4 = bResult;
         m_fUnk530 = 0.0f;
@@ -3021,13 +3021,13 @@ void APlayerEntity::Unk7F0A3D8C(TINT a_iUnk)
 }
 
 // Slot 179.
-TBOOL APlayerEntity::Unk7F0A3E30()
+TBOOL APlayerEntity::ShouldPlayIdleAnimation()
 {
     return ARandom::ms_pSingleton->m_oRandom.GetInt(TUnk8019599C::ms_pSingleton->m_pUnk38->m_iUnk00) == 1;
 }
 
 // Slot 180.
-TFLOAT APlayerEntity::Unk7F0A3E70()
+TFLOAT APlayerEntity::GetIdleDelay()
 {
     TUnk8019599CObject38 *pRange = TUnk8019599C::ms_pSingleton->m_pUnk38;
     return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(pRange->m_fUnk04, pRange->m_fUnk08);
@@ -3048,7 +3048,7 @@ void APlayerEntity::Unk7F0A3F30()
 }
 
 // Slot 182.
-TBOOL APlayerEntity::Unk7F0A3F80()
+TBOOL APlayerEntity::ShouldSayOutOfEnergy()
 {
     TFLOAT fChance = *(TFLOAT *)TUnk80195718::ms_pSingleton->m_pUnk0;
     return fChance * ARandom::ms_pSingleton->m_oRandom.GetFloat() < 1.0f;
@@ -3076,13 +3076,13 @@ TBOOL APlayerEntity::Unk7F0A4120()
 }
 
 // Slot 185.
-void APlayerEntity::Unk7F0A41E4()
+void APlayerEntity::SayOutOfEnergy()
 {
-    if (Unk7F0A3F80() == 1 && m_iUnk3CC != -1) {
+    if (ShouldSayOutOfEnergy() == 1 && m_iUnk3CC != -1) {
         ASoundManager *pSounds = ASoundManager::ms_pSingleton;
         if (pSounds->Unk7F03E3D0(m_iUnk3C8) == 0) {
             m_iUnk3C8 = ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk3CC, m_vTranslation.AsVector3(), -1.0f);
-            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, VoiceEndedCallback, this);
         }
     }
 }
@@ -3094,14 +3094,14 @@ void APlayerEntity::Unk7F0A428C()
         ASoundManager *pSounds = ASoundManager::ms_pSingleton;
         if (pSounds->Unk7F03E3D0(m_iUnk3C8) == 0) {
             m_iUnk3C8 = pSounds->Unk7F03CE84(m_iUnk3D0, m_vTranslation.AsVector3(), -1.0f);
-            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, Unk7F0A43C8, this);
+            pSounds->Unk7F03CFA8(m_iUnk3C8, 1, VoiceEndedCallback, this);
         }
         m_iUnk3DC = 0;
     }
 }
 
 // Slot 187.
-void APlayerEntity::Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk)
+void APlayerEntity::QueueVoice(TINT a_iUnk, TFLOAT a_fUnk)
 {
     if (Unk7F0A4120() == 1 && a_iUnk != -1) {
         m_iUnk3D4 = a_iUnk;
@@ -3109,28 +3109,28 @@ void APlayerEntity::Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk)
     }
 }
 
-void APlayerEntity::Unk7F0A43A4()
+void APlayerEntity::ClearQueuedVoice()
 {
     m_iUnk3D4 = -1;
     m_fUnk3D8 = 0.0f;
 }
 
-void APlayerEntity::Unk7F0A43BC()
+void APlayerEntity::ClearVoice()
 {
     m_iUnk3C8 = -1;
 }
 
-void APlayerEntity::Unk7F0A43C8(void *, TINT a_iSound, void *a_pPlayer)
+void APlayerEntity::VoiceEndedCallback(void *, TINT a_iSound, void *a_pPlayer)
 {
     if (((APlayerEntity *)a_pPlayer)->m_iUnk3C8 == a_iSound && a_pPlayer != TNULL) {
-        ((APlayerEntity *)a_pPlayer)->Unk7F0A43BC();
+        ((APlayerEntity *)a_pPlayer)->ClearVoice();
     }
 }
 
 // Slot 189: walks the player to *a_pPosition under AI control (the input
 // component off, the navigator woken), turning to *a_pDirection at the end
 // (slot 190); slot 191 at once if the path is already done.
-void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_pDirection)
+void APlayerEntity::WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirection)
 {
     if (a_pDirection != TNULL) {
         m_vUnk3F0 = *a_pDirection;
@@ -3147,7 +3147,7 @@ void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_p
         m_oComponents.GetNavigator()->Unk9(1.0f);
     }
     if (m_oComponents.GetNavigator()->BuildPath(*a_pPosition, TNULL, 0.01f, TNULL) == 1) {
-        Unk7F0A4940();
+        EndWalkTo();
         m_iUnk404 = 0;
     } else {
         SetState(1, -1.0f);
@@ -3157,7 +3157,7 @@ void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_p
 // Slot 190: once the navigator has finished (state 2), turns the player to
 // the direction at 0x3F0 through the motor (more than 0.1 off), or sets the
 // ground motor's facing and calls slot 191; a failed path calls slot 191.
-void APlayerEntity::Unk7F0A46B0(TFLOAT a_fDeltaTime)
+void APlayerEntity::UpdateWalkTo(TFLOAT a_fDeltaTime)
 {
     m_fUnk408 += a_fDeltaTime;
     if (m_oComponents.m_pNavigator->GetStateUnk18() == 2) {
@@ -3171,17 +3171,17 @@ void APlayerEntity::Unk7F0A46B0(TFLOAT a_fDeltaTime)
                 m_oComponents.m_pMotor->Unk25(m_vUnk3F0);
             } else {
                 FindComponent<AGndMotorComponent>()->Unk25(GetFacing());
-                Unk7F0A4940();
+                EndWalkTo();
             }
         } else {
-            Unk7F0A4940();
+            EndWalkTo();
         }
     }
 }
 
 // Slot 191: ends a walk started by slot 189 and gives the player back
 // control (0x404: the goal was reached).
-void APlayerEntity::Unk7F0A4940()
+void APlayerEntity::EndWalkTo()
 {
     SetState(2, -1.0f);
     m_iUnk400 = 1;
@@ -3198,14 +3198,14 @@ void APlayerEntity::Unk7F0A4940()
 void APlayerEntity::Unk7F07F678(TINT a_iUnk)
 {
     ANTCharEntity::Unk7F07F678(a_iUnk);
-    Unk7F0A5660()->Unk7F1ED4CC(a_iUnk);
+    GetShield()->Unk7F1ED4CC(a_iUnk);
 }
 
 // Slot 83.
-TBOOL APlayerEntity::Unk7F07DB44(TINT a_iUnk)
+TBOOL APlayerEntity::SetInvulnerable(TINT a_iUnk)
 {
     if (a_iUnk == 1 && m_iUnk22C == 0) {
-        Unk7F09D14C(1, 1);
+        OnShieldButton(1, 1);
         m_pUnk3AC->Unk7F1ECAC4();
     } else if (a_iUnk == 0 && m_pUnk3AC != TNULL) {
         if (m_pUnk3AC->Unk7F1ED4DC() != 0) {
@@ -3216,15 +3216,15 @@ TBOOL APlayerEntity::Unk7F07DB44(TINT a_iUnk)
             }
         }
     }
-    return ANTCharEntity::Unk7F07DB44(a_iUnk);
+    return ANTCharEntity::SetInvulnerable(a_iUnk);
 }
 
-void APlayerEntity::Unk7F0A4FAC()
+void APlayerEntity::ClearCarried()
 {
     m_iUnk340 = 0;
     m_iUnk344 = 0;
     m_pUnk320 = TNULL;
-    Unk7F0A76EC(1);
+    SetWeaponVisible(1);
 }
 
 // Called every frame by slot 11 while 0x40C is set: the steps of using the
@@ -3232,7 +3232,7 @@ void APlayerEntity::Unk7F0A4FAC()
 // tell the pod (event 0x75); 2: when the pod is ready, walk onto it facing
 // the camera; 3: when there, tell the pod again; 4: when the pod is done,
 // walk back to 0x420; 5: when there, stop. A failed walk ends it.
-void APlayerEntity::Unk7F0A4FF4()
+void APlayerEntity::UpdatePodUse()
 {
     switch (m_iUnk40C) {
     case 1:
@@ -3252,7 +3252,7 @@ void APlayerEntity::Unk7F0A4FF4()
             TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
             TVector4 vDirection = vCamera - GetTranslation();
             vDirection.NormaliseXZ();
-            Unk7F0A4400(&m_pUnk410->m_vTranslation, &vDirection);
+            WalkTo(&m_pUnk410->m_vTranslation, &vDirection);
             m_iUnk40C = 3;
         }
         break;
@@ -3269,7 +3269,7 @@ void APlayerEntity::Unk7F0A4FF4()
         break;
     case 4:
         if (m_pUnk410->Unk7F120FF0()) {
-            Unk7F0A4400(&m_vUnk420, TNULL);
+            WalkTo(&m_vUnk420, TNULL);
             m_iUnk40C = 5;
         }
         break;
@@ -3284,7 +3284,7 @@ void APlayerEntity::Unk7F0A4FF4()
 // True when the carried bomb has room in front of the player, facing
 // *a_pDirection: its box, grown by 0.15/0.3/0.15, placed 0.25 past its depth
 // ahead of the player and resting on the ground, hits nothing.
-TINT APlayerEntity::Unk7F0A52D4(TVector4 *a_pDirection)
+TINT APlayerEntity::CanPlaceBomb(TVector4 *a_pDirection)
 {
     if (Unk7F0803B8() == (void *)1 && Unk7F0A34A8() == 1) {
         return 0;
@@ -3300,7 +3300,7 @@ TINT APlayerEntity::Unk7F0A52D4(TVector4 *a_pDirection)
     return ACollisionManager2::ms_pSingleton->CollideAABB(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
 }
 
-void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
+void APlayerEntity::ReleaseBomb(TINT a_iUnk)
 {
     m_iUnk340 = 0;
     if (a_iUnk == 1) {
@@ -3327,12 +3327,12 @@ void APlayerEntity::Unk7F0A55FC()
     }
 }
 
-AShield *APlayerEntity::Unk7F0A5660()
+AShield *APlayerEntity::GetShield()
 {
     return m_pUnk3A8;
 }
 
-void APlayerEntity::Unk7F0A5668(TINT a_iUnk)
+void APlayerEntity::SetShielding(TINT a_iUnk)
 {
     m_iUnk3A4 = a_iUnk;
     m_oComponents.m_pMotor->Unk37(a_iUnk);
@@ -3384,7 +3384,7 @@ void APlayerEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 // position, the height clipped to 0.0874 of the level distance) unless that
 // is more than 45 degrees off the player's facing; otherwise the facing,
 // made level and square to the motor's up vector (slot 46).
-TVector4 APlayerEntity::Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom)
+TVector4 APlayerEntity::GetAimDirection(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom)
 {
     TVector4 vResult;
     if (a_pPlayer->m_pUnk16C != TNULL) {
@@ -3413,7 +3413,7 @@ TVector4 APlayerEntity::Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_
 // player's input drives the character's motor, the player's motor and
 // behaviour stop, every player's behaviour gets slot 8, and the shield
 // flashes scaled by the character's height over the player's.
-TINT APlayerEntity::Unk7F0A5ACC(ANTCharEntity *a_pTarget)
+TINT APlayerEntity::StartPossession(ANTCharEntity *a_pTarget)
 {
     m_iUnk454 = 0;
     m_fUnk518 = 0.0f;
@@ -3455,7 +3455,7 @@ TINT APlayerEntity::Unk7F0A5ACC(ANTCharEntity *a_pTarget)
 // input, motor and behaviour, and is thrown forward (3 times the character's
 // facing, 5 up); the shield flashes; with 0x454 set the character (an
 // AEnemy) gets its slot 146.
-void APlayerEntity::Unk7F0A5E1C()
+void APlayerEntity::EndPossession()
 {
     if (m_pUnk44C == TNULL) {
         return;
@@ -3491,7 +3491,7 @@ void APlayerEntity::Unk7F0A5E1C()
     if (m_iUnk454 != 0) {
         ANTCharEntity &rCharacter = *pCharacter;
         AEnemy &rEnemy = static_cast<AEnemy &>(rCharacter);
-        rEnemy.Unk7F0C07D8();
+        rEnemy.NotifyRemoved();
     }
 }
 
@@ -3500,36 +3500,36 @@ void APlayerEntity::StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk)
     if (Unk7F0804B8()) {
         switch (ChooseKnockbackState(a_iUnk, 1, a_pUnk)) {
         case 1:
-            Unk7F0A62F0(2, 2, 5);
+            Rumble(2, 2, 5);
             break;
         case 2:
         case 5:
         case 6:
-            Unk7F0A62F0(1, 1, 5);
+            Rumble(1, 1, 5);
             break;
         case 3:
         case 8:
         case 9:
-            Unk7F0A62F0(0, 0, 5);
+            Rumble(0, 0, 5);
             break;
         }
         ANTCharEntity::StartKnockback(a_iUnk, a_pUnk);
     }
 }
 
-void APlayerEntity::Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void APlayerEntity::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
 }
 
 // Spawns the enemy of kind 0 at the player when it has none (fn_7F0C4380
 // returns an AEnemy: its ANTCharEntity is at 0x10) and takes control of it.
-void APlayerEntity::Unk7F0A6334()
+void APlayerEntity::SpawnAndPossess()
 {
     if (m_pUnk44C == TNULL) {
         AEnemy *pEnemy = reinterpret_cast<AEnemy *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4380(
             0, m_vTranslation, g_oIdentityQuat, 0, 0, TNULL, 2, TNULL, 1));
-        Unk7F0A5ACC(pEnemy);
+        StartPossession(pEnemy);
         m_iUnk454 = 1;
     }
 }
@@ -3539,7 +3539,7 @@ void APlayerEntity::Unk7F0A6334()
 // slot 113, or its slot 114 when its slot 115 is below 0. The character must
 // stand on the ground (its ground motor's slot 15) and the player must have
 // the ability (weapon 1).
-void APlayerEntity::Unk7F0A63B8(TINT a_iPressed)
+void APlayerEntity::UpdatePossessedAttackButton(TINT a_iPressed)
 {
     if (m_pUnk44C != TNULL) {
         TBOOL bOnGround = TFALSE;
@@ -3567,9 +3567,9 @@ void APlayerEntity::Unk7F0A63B8(TINT a_iPressed)
 // the held button's charge (0x450) fires the character's slot 114 or 113
 // once past 0.2; the possession costs one energy step a second (or lasts
 // the tuning time when 0x454 is set) and copies the character's transform
-// onto the player; it ends (Unk7F0A5E1C) when the character is busy, the
+// onto the player; it ends (EndPossession) when the character is busy, the
 // time is up, or the player has nothing left to pay with.
-void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
+void APlayerEntity::UpdatePossession(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk44C == TNULL) {
         return;
@@ -3592,19 +3592,19 @@ void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
     }
     if (m_pUnk44C->IsDead() != 0 ||
         (IsA(&g_oDannyClass) && GetUnk2E4() <= Unk7F0A6908() && m_iUnk454 == 0)) {
-        Unk7F0A5E1C();
+        EndPossession();
         return;
     }
     m_fUnk518 += a_fDeltaTime;
     if (m_iUnk454 != 0) {
         if (m_fUnk518 >= g_pUnk80195B1C->m_pUnkC->m_fUnkE0) {
-            Unk7F0A5E1C();
+            EndPossession();
             return;
         }
         SetMatrix(m_pUnk44C->GetTransform());
     } else {
         if (m_fUnk518 >= 1.0f) {
-            Unk7F0A0190(-Unk7F0A6908());
+            AddEnergy(-Unk7F0A6908());
             m_fUnk518 = 0.0f;
         }
         SetMatrix(m_pUnk44C->GetTransform());
@@ -3616,7 +3616,7 @@ TINT APlayerEntity::Unk7F0A6908()
     return TUnk80195C40::ms_pSingleton->Unk7F1965B0(1, 1);
 }
 
-TBOOL APlayerEntity::Unk7F0A6934(TINT a_iState, TFLOAT a_fTime)
+TBOOL APlayerEntity::SetPossessedState(TINT a_iState, TFLOAT a_fTime)
 {
     if (m_pUnk44C != TNULL) {
         switch (a_iState) {
@@ -3632,22 +3632,22 @@ TBOOL APlayerEntity::Unk7F0A6934(TINT a_iState, TFLOAT a_fTime)
     return 0;
 }
 
-void APlayerEntity::Unk7F0A6998(ANTCharEntity *a_pTarget)
+void APlayerEntity::AddFollower(ANTCharEntity *a_pTarget)
 {
-    m_pUnk51C->Unk7F0A8094(a_pTarget);
+    m_pUnk51C->Add(a_pTarget);
 }
 
-void APlayerEntity::Unk7F0A69BC(ANTWorldEntity *a_pOwner)
+void APlayerEntity::RemoveFollower(ANTWorldEntity *a_pOwner)
 {
-    m_pUnk51C->Unk7F0A8144(a_pOwner);
+    m_pUnk51C->Remove(a_pOwner);
 }
 
-TINT APlayerEntity::Unk7F0A69E0()
+TINT APlayerEntity::GetNumFollowers()
 {
-    return m_pUnk51C->Unk7F0A7104();
+    return m_pUnk51C->GetNumFollowers();
 }
 
-void *APlayerEntity::Unk7F0A6A04(ANTCharEntity *a_pTarget)
+void *APlayerEntity::GetFollowerPosition(ANTCharEntity *a_pTarget)
 {
     return m_pUnk51C->Unk7F0A80D0(a_pTarget);
 }
@@ -3657,7 +3657,7 @@ void *APlayerEntity::Unk7F0A6A04(ANTCharEntity *a_pTarget)
 // found, 1 when no player is visible to lead, 2 when no path node is near
 // the leader or none of the lbl_80195A3C nodes around the leader is on
 // camera, reachable and free for the player's box (the cheapest path wins).
-TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
+TINT APlayerEntity::FindRegroupPosition(TVector4 &a_rPosition)
 {
     a_rPosition = m_vTranslation;
     if (!(m_ucUnkB8 & 0x10)) {
@@ -3726,12 +3726,12 @@ TBOOL APlayerEntity::SetWeapon(TINT a_iState)
     return 1;
 }
 
-TINT APlayerEntity::Unk7F0A6F0C()
+TINT APlayerEntity::IsShieldUp()
 {
-    return Unk7F0A5660()->Unk7F1ED4DC();
+    return GetShield()->Unk7F1ED4DC();
 }
 
-void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
+void APlayerEntity::Shrink(TINT a_iUnk)
 {
     if (IsResized() != 0) {
         TINT iReady = 0;
@@ -3751,14 +3751,14 @@ void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
 }
 
 // Sets the player id at 0x314 and refreshes the HUD element at 0x310.
-void APlayerEntity::Unk7F0A7040(TINT a_iId)
+void APlayerEntity::SetCharacterId(TINT a_iId)
 {
     m_iUnk314 = a_iId;
     reinterpret_cast<TUnk7F01D234 *>(m_iUnk310)->m_pElement->Unk7F20593C();
 }
 
 // Slot 161.
-void APlayerEntity::Unk7F0A706C()
+void APlayerEntity::DropBomb()
 {
     APropBomb *pBomb = m_pUnk320;
     m_iUnk340 = 0;
@@ -3771,7 +3771,7 @@ void APlayerEntity::Unk7F0A706C()
     m_fUnk534 = 5.0f;
 }
 
-TINT TUnk7F0A8010::Unk7F0A7104()
+TINT TUnk7F0A8010::GetNumFollowers()
 {
     return m_iUnk00;
 }

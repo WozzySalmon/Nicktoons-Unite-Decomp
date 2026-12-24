@@ -33,16 +33,16 @@ TDEFINE_CLASS(AActorTokenMiniGame, AWorldPropAnimated, 0x10000, 16);
 AActorTokenMiniGame::AActorTokenMiniGame()
     : AWorldPropAnimated()
 {
-    Unk7F1A14F8();
+    ResetTalk();
 }
 
 AActorTokenMiniGame::AActorTokenMiniGame(const TPString8 &a_rName)
     : AWorldPropAnimated(a_rName)
 {
-    Unk7F1A14F8();
+    ResetTalk();
 }
 
-void AActorTokenMiniGame::Unk7F1A14F8()
+void AActorTokenMiniGame::ResetTalk()
 {
     m_fUnk288 = -1.0f;
     m_iUnk284 = 0;
@@ -173,10 +173,10 @@ void AActorTokenMiniGame::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_p
         OnTalkComplete(a_pUnk, a_iUnk, a_pOut);
         break;
     case 3:
-        Unk7F1A1CAC(a_pUnk, a_iUnk, a_pOut);
+        OnTalkFinished(a_pUnk, a_iUnk, a_pOut);
         break;
     case 4:
-        Unk7F1A1CFC(a_pUnk, a_iUnk, a_pOut);
+        OnTalkAfterwards(a_pUnk, a_iUnk, a_pOut);
         break;
     }
 
@@ -199,7 +199,7 @@ void AActorTokenMiniGame::OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_
     m_iUnk284 = 3;
 }
 
-void AActorTokenMiniGame::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk27C, 1);
     m_fUnk288 = m_fUnk290;
@@ -207,7 +207,7 @@ void AActorTokenMiniGame::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         m_pUnk4A4->Unk7F156338(0);
 }
 
-void AActorTokenMiniGame::Unk7F1A1CFC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorTokenMiniGame::OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ShowDialog(m_iUnk280, 1);
 }

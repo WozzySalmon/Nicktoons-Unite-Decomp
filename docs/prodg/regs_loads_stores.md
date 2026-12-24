@@ -1229,7 +1229,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   the temporary and copies it into `fX2` for the loop. `fX2 = fX + fWidth;
   fX1 = fX2 - (TFLOAT)iRight;` puts the sum straight into `fX2` (no copy,
   every later register shifts). Seen 4 times in
-  `AGUIDisplayContext::Unk7F0330B4` (1264 -> 330 differing).
+  `AGUIDisplayContext::DrawPartialTiledSection` (1264 -> 330 differing).
 - **A parameter copied into another register in one branch only (`mr
   r22,r29` after a subtraction that still reads the parameter):** a new
   local set from the parameter after its first use (`iNumX = (a_iWidth -
@@ -1407,7 +1407,7 @@ constructor or setter that takes a null first.
   `q = p`, GCC keeps one of the two as the register it uses for both: `q` when
   it lives past the block and its last use in the text comes after `p`'s last
   use, else `p`. So the register a load goes through tells which variable is
-  used later. AGUITextureFactory's `Unk7F0379D8` reads `0(r4)` and `1(r4)` and
+  used later. AGUITextureFactory's `LoadPNM` reads `0(r4)` and `1(r4)` and
   keeps the start in r29: `const TUINT8 *p = a_pData;`, reads through `p`,
   `p += 2`, and `p` is used after the last `p - a_pData`. With a separate start
   pointer and `a_pData` moved along, 120 forms stayed 5 off. The same rule
@@ -1417,13 +1417,13 @@ constructor or setter that takes a null first.
   in a temporary. If `pChar` is used after the calls, the temporary and `pChar`
   need two registers (one `mr` more). Declared in a block that ends before the
   calls, with a second `pChar` for a later use, they share one
-  (AEnemy::Unk7F084690: 13 differing to 0, with the next rule).
+  (AEnemy::OnDeath: 13 differing to 0, with the next rule).
 - **A fresh `li rN,0` and a vtable pointer in r9 again right after a small
   `if`/`else`:** both branches held the same trailing stores. GCC merges them
   after register allocation, and the label that is left ends CSE's path, so
   nothing after it shares the earlier zero. Writing the common store once after
   the `if` keeps the path going. `if (state == 2) { a = -0xB1; b->c = 0; } else {
-  a = 0x40; b->c = 0; }` (AEnemy::Unk7F084690).
+  a = 0x40; b->c = 0; }` (AEnemy::OnDeath).
 - **The same registers for a value in every copy of an inlined block** (f8, f0,
   f11, f28, f26 for the texture coordinates of all five triangles in
   AGUIDisplayContext::DrawTexturePie): the value is a variable of the whole

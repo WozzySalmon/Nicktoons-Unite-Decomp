@@ -273,7 +273,7 @@ found:
         TClass *pPlayerClass = &APlayerEntity::ms_oClass;
         if (pEntity->GetClass()->IsA(pPlayerClass)) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
-            if (pPlayer->Unk7F0A5660()->Unk7F1ED4DC() == 0) {
+            if (pPlayer->GetShield()->Unk7F1ED4DC() == 0) {
                 ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->Unk7F0F363C(1, (TINT)pEntity);
                 m_iUnk84 = 1;
                 return;
@@ -281,7 +281,7 @@ found:
         }
         TClass *pEnemyClass = &AEnemy::ms_oClass;
         if (pEntity->GetClass()->IsA(pEnemyClass) && pEntity->m_iUnk2B4 != 0) {
-            ((APlayerEntity *)(void *)pEntity->m_pUnk2B8)->Unk7F0A5E1C();
+            ((APlayerEntity *)(void *)pEntity->m_pUnk2B8)->EndPossession();
             m_iUnk84 = 1;
         }
     }

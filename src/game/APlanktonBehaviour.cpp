@@ -63,7 +63,7 @@ void APlanktonBehaviour::SelectSchedule()
     pSchedule->StartSchedule(iSchedule);
 }
 
-TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
+TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
 {
     if (a_pTarget == TNULL)
         return TFALSE;
@@ -140,7 +140,7 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::ChooseEnemy()
     return (TUnk7F0AEBDCNode *)FindBestEnemy();
 }
 
-TBOOL APlanktonBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
@@ -150,7 +150,7 @@ TBOOL APlanktonBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf
         *a_pf3 = 1.0f;
         return 1;
     }
-    return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+    return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
 }
 
 TFLOAT APlanktonBehaviour::UnkStripped() { return -1.0f; }

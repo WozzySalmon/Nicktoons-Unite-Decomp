@@ -97,7 +97,7 @@ AGhostSchedule::AGhostSchedule()
     AppendCustomInterruptToSchedule(0xD, s_aiUnkTasksGhost, 0xB);
     AppendCustomInterruptToSchedule(0x11, s_aiUnkTasksGhost, 0xB);
     AppendCustomInterruptToSchedule(0x13, &s_iInitExorcisedTask, 1);
-    Unk7F0C591C(&s_iGhostTask);
+    SetKnockbackInterrupts(&s_iGhostTask);
 }
 
 AGhost *AGhostSchedule::Unk7F0DAF60()
@@ -133,7 +133,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x4C:
-        if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0C1960(1.0f, TNULL)) {
+        if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->IsWithinAttackRange(1.0f, TNULL)) {
             static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk26();
             return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
         }
@@ -146,17 +146,17 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
         return !m_pUnk24->FaceDirection(vDirection);
     }
     case 0x4F:
-        Unk7F0DAF60()->Unk7F0D76A4(1);
+        Unk7F0DAF60()->SetFloating(1);
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x4F);
     case 0x46: {
         if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())
-                ->Unk7F0C1960(1.0f, (ANTWorldEntity *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124)) {
+                ->IsWithinAttackRange(1.0f, (ANTWorldEntity *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124)) {
             OnTaskFinished(0x46, TFALSE);
             return TTRUE;
         }
         TVector4 vPoint;
         if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())
-                ->Unk7F0C2374(&vPoint, -1.0f, -1,
+                ->FindPointAroundTarget(&vPoint, -1.0f, -1,
                               (ANTWorldEntity *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124, TTRUE, TTRUE,
                               TTRUE))
             return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x46);
@@ -166,7 +166,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
         return AEnemySchedule::StartTask(4);
     case 0x48: {
         TUnk7F0DB188Target *pTarget = (TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124;
-        if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0C1960(1.0f, pTarget)) {
+        if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->IsWithinAttackRange(1.0f, pTarget)) {
             if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_iUnk120 == 0) {
                 if (pTarget->HasUnk2F0())
                     return TFALSE;
@@ -175,7 +175,7 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
             TFLOAT fDistance =
                 TVector4::Distance(pTarget->m_vTranslation, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation);
             static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk13(fDistance / 1.2f);
-            Unk7F0DAF60()->Unk7F0D7B20(2);
+            Unk7F0DAF60()->SetGhostState(2);
             if (!m_pUnk24->BuildPath(pTarget->m_vTranslation, TNULL, 0.01f, TNULL)) {
                 Unk7F0DAF6C()->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
                 return TTRUE;
@@ -188,20 +188,20 @@ TBOOL AGhostSchedule::StartTask(TINT a_iUnk)
     case 0x4B:
         return TTRUE;
     case 0x51:
-        Unk7F0DAF60()->Unk7F0D7B20(5);
+        Unk7F0DAF60()->SetGhostState(5);
         return TTRUE;
     case 0x52:
-        Unk7F0DAF60()->Unk7F0D7B20(6);
+        Unk7F0DAF60()->SetGhostState(6);
         if (static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_iUnk120 == 1)
             ((TUnk7F0DB188Target *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124)->Unk94(Unk7F0DAF60());
         return TTRUE;
     case 0x53:
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk7F0BB154(Unk7F0DAF60()->m_vUnk450, 0.5f, -15.0f);
         Unk7F0DAF60()->Unk7F0D9464(0);
-        Unk7F0DAF60()->Unk7F0D7B20(0);
+        Unk7F0DAF60()->SetGhostState(0);
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
     case 0x54: {
-        TVector4 vGoal = static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0DA3AC();
+        TVector4 vGoal = static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->FindDashPosition();
         TVector4 vFacing = Unk7F0DAF60()->GetFacing();
         return !m_pUnk24->BuildPath(vGoal, TNULL, 0.01f, &vFacing);
     }
@@ -232,7 +232,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFailed(0x4F);
             return;
         case 0:
-            static_cast<AGhostBehaviour *>(m_pUnk20)->Unk7F0C15AC(0);
+            static_cast<AGhostBehaviour *>(m_pUnk20)->FaceSelectedEnemy(0);
             return;
         case 1:
         case 2:
@@ -242,15 +242,15 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         return;
     case 0x54:
-        static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0C15AC(0);
+        static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->FaceSelectedEnemy(0);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x46: {
         ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->m_pUnk124;
         if (pTarget == TNULL)
             OnTaskFailed(0x46);
-        if ((Unk7F0C7660() && static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0C1960(1.0f, pTarget)) ||
-            static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->Unk7F0C1960(0.55f, pTarget))
+        if ((Unk7F0C7660() && static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->IsWithinAttackRange(1.0f, pTarget)) ||
+            static_cast<AGhostBehaviour *>(Unk7F0DAF6C())->IsWithinAttackRange(0.55f, pTarget))
             OnTaskFinished(a_iUnk, TFALSE);
         else
             UpdateMoveTask(a_fDeltaTime);
@@ -283,7 +283,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         }
         if (m_pUnk18->m_fUnkC > 0.5f)
-            Unk7F0DAF60()->Unk7F0BE57C(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->Unk7F0E8424() - 0.4f);
+            Unk7F0DAF60()->UpdateDeathFade(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->Unk7F0E8424() - 0.4f);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x47: {
@@ -302,8 +302,8 @@ void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x4F:
-        static_cast<AGhost *>(Unk7F0DAF60())->Unk7F0D76A4(0);
-        static_cast<AGhost *>(Unk7F0DAF60())->Unk7F0D7B20(3);
+        static_cast<AGhost *>(Unk7F0DAF60())->SetFloating(0);
+        static_cast<AGhost *>(Unk7F0DAF60())->SetGhostState(3);
         m_vUnk70 = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         ((AAINavigator *)m_pUnk24)->Stop(1);
@@ -324,20 +324,20 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     switch (a_iUnk) {
     case 0x49:
-        if (!Unk7F0DAF60()->Unk7F0D7F5C())
+        if (!Unk7F0DAF60()->MatchTargetPhase())
             OnTaskFailed(0x49);
         break;
     case 0x4A:
         if (Unk7F0DAF60()->m_iUnk430 != 3)
-            Unk7F0DAF60()->Unk7F0D7B20(3);
+            Unk7F0DAF60()->SetGhostState(3);
         break;
     case 0x4B:
         if (Unk7F0DAF60()->m_iUnk430 != 0)
-            Unk7F0DAF60()->Unk7F0D7B20(0);
+            Unk7F0DAF60()->SetGhostState(0);
         break;
     case 0x4F:
-        Unk7F0DAF60()->Unk7F0D76A4(0);
-        Unk7F0DAF60()->Unk7F0D7B20(3);
+        Unk7F0DAF60()->SetFloating(0);
+        Unk7F0DAF60()->SetGhostState(3);
         m_vUnk70 = TVector4::VEC_ZERO;
         m_iUnk58 = 0;
         break;

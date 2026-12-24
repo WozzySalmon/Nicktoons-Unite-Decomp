@@ -75,14 +75,14 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fRemaining = m_fUnkD4 - a_fDeltaTime;
         m_fUnkD4 = fRemaining;
         if (fRemaining <= 0.0f)
-            Unk7F1229B4();
+            EmitDrip();
     } else if (m_pEffect) {
         ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
         m_pEffect = TNULL;
     }
 }
 
-void ADripEmitter::Unk7F1229B4()
+void ADripEmitter::EmitDrip()
 {
     TFLOAT fRandom;
     TUnk7F16D7CC *pProjectile;

@@ -97,7 +97,7 @@ public:
 
 // One floating number as drawn (0x18 bytes): its colour, the text handed to
 // the renderer, the screen position and the squared distance it is sorted by
-// (AFloatHudElement::Unk7F01BC98 draws the far ones first).
+// (AFloatHudElement::Draw draws the far ones first).
 class AFloatHudItem {
 public:
     TUINT8 m_aUnk00[0x8];  // 0x0
@@ -112,7 +112,7 @@ public:
 // them, in its list of free ones (0x640) or of shown ones (0x630).
 class AFloatHudEntry : public AFloatHudItem, public TNodeList<AFloatHudEntry>::TNode {
 public:
-    // A copy of the position (AFloatHudElement::Unk7F01BE10 copies it
+    // A copy of the position (AFloatHudElement::UpdateItems copies it
     // straight into its locals).
     TVector3 GetPosition() const { return m_vPosition; }
 
@@ -150,10 +150,10 @@ public:
     virtual void Hide();
     virtual void Reset();
 
-    static TBOOL Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL Unk7F01BC98(void *a_pOwner, void *a_pData);
-    void Unk7F01BB5C();
-    void Unk7F01BE10();
+    static TBOOL DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Draw(void *a_pOwner, void *a_pData);
+    void Clear();
+    void UpdateItems();
 
     TGUIFont *m_pFont;                      // 0x18: "Speechfont_10pt"
     AFloatHudItem m_aItems[64];             // 0x1C

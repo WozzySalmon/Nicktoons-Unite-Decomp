@@ -96,7 +96,7 @@ void AGUITextureFactory::Texture::SetFlag(TextureFlag a_eFlag, TBOOL a_bValue)
         m_eFlags &= a_eFlag;
 }
 
-static TINT Unk7F0379D8(AGUITextureFactory *, const TUINT8 *, TINT, TINT &, TINT &);
+static TINT LoadPNM(AGUITextureFactory *, const TUINT8 *, TINT, TINT &, TINT &);
 
 // The next power of two (a_iValue itself when it is one).
 static inline TINT GetPowerOfTwo(TINT a_iValue)
@@ -128,7 +128,7 @@ void AGUITextureFactory::Create(void *a_pDisplayContext)
     m_oTextures.Clear();
 }
 
-void AGUITextureFactory::Unk7F037080()
+void AGUITextureFactory::InvalidateAll()
 {
     TArray<Texture *>::Iterator it = m_oTextures.Begin();
     TArray<Texture *>::Iterator end = m_oTextures.End();
@@ -139,7 +139,7 @@ void AGUITextureFactory::Unk7F037080()
     }
 }
 
-void AGUITextureFactory::Unk7F037188()
+void AGUITextureFactory::ValidateAll()
 {
     TArray<Texture *>::Iterator it = m_oTextures.Begin();
     TArray<Texture *>::Iterator end = m_oTextures.End();
@@ -271,7 +271,7 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
         TUINT8 *pData = new TUINT8[size];
         pFile->Read(pData, size);
         TFile::Destroy(pFile);
-        result = Unk7F0379D8(this, pData, size, a_rWidth, a_rHeight);
+        result = LoadPNM(this, pData, size, a_rWidth, a_rHeight);
         if (pData)
             delete[] pData;
         return result;
@@ -279,7 +279,7 @@ TINT AGUITextureFactory::LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth,
     return TUnk80196130::ms_pSingleton->m_iUnk8;
 }
 
-const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
+const TCHAR *ReadNumber(const TCHAR *a_szString, TINT *a_pOut)
 {
     TCHAR a_szNumber[10];
     TINT i = 0;
@@ -296,7 +296,7 @@ const TCHAR *Unk7F03795C(const TCHAR *a_szString, TINT *a_pOut)
     return a_szString;
 }
 
-static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, TINT a_iSize, TINT &a_rWidth, TINT &a_rHeight)
+static TINT LoadPNM(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, TINT a_iSize, TINT &a_rWidth, TINT &a_rHeight)
 {
     const TUINT8 *p = a_pData;
     if (a_iSize <= 1 || p[0] != 0x50)
@@ -323,9 +323,9 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
     } while (*p == 0x23);
 
     TINT width, height, maxValue;
-    p = (const TUINT8 *)Unk7F03795C((const TCHAR *)p, &width);
-    p = (const TUINT8 *)Unk7F03795C((const TCHAR *)p, &height);
-    p = (const TUINT8 *)Unk7F03795C((const TCHAR *)p, &maxValue);
+    p = (const TUINT8 *)ReadNumber((const TCHAR *)p, &width);
+    p = (const TUINT8 *)ReadNumber((const TCHAR *)p, &height);
+    p = (const TUINT8 *)ReadNumber((const TCHAR *)p, &maxValue);
 
     if (width <= 0 || height <= 0)
         return 0;
@@ -342,14 +342,14 @@ static TINT Unk7F0379D8(AGUITextureFactory *a_pFactory, const TUINT8 *a_pData, T
         return 0;
 
     if (bCheck == TTRUE)
-        a_pFactory->Unk7F037C1C(p, width, height, iPitch, nComponents);
+        a_pFactory->IsAlphaBinary(p, width, height, iPitch, nComponents);
 
     a_rWidth = GetPowerOfTwo(width);
     a_rHeight = GetPowerOfTwo(height);
     return 0;
 }
 
-TBOOL AGUITextureFactory::Unk7F037C1C(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride)
+TBOOL AGUITextureFactory::IsAlphaBinary(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride)
 {
     const TUINT8 *p = a_pData + (a_iStride - 1);
     TINT n = 0;

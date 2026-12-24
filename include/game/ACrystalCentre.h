@@ -15,10 +15,10 @@ public:
     ACrystalCentre();
 
     virtual void Tick(TFLOAT a_fTime); // slot 11
-    virtual void Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2); // slot 73
+    virtual void Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2); // slot 73
 
-    void Unk7F1FA494(const TString8 &a_rModelName, TFLOAT a_fTime);
-    void Unk7F1FA680();
+    void LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime);
+    void Hide();
 
     TFLOAT m_fUnk190;                     // 0x190
     TUINT8 m_aUnk194[0xC];                // 0x194

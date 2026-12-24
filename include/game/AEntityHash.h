@@ -62,26 +62,26 @@ public:
     AEntityHash();
     virtual ~AEntityHash();
 
-    void Unk7F0753E4(ANTWorldEntity *a_pEntity);
-    AEntityHashRef *Unk7F075498(ANTWorldEntity *a_pEntity, AEntityHashRef *a_pNextRef);
-    TINT Unk7F07550C(TFLOAT a_fValue);
-    TINT Unk7F075550(TFLOAT a_fValue);
-    AEntityHashRef *Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk);
-    TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
+    void RemoveEntity(ANTWorldEntity *a_pEntity);
+    AEntityHashRef *NewRef(ANTWorldEntity *a_pEntity, AEntityHashRef *a_pNextRef);
+    TINT GetCellX(TFLOAT a_fValue);
+    TINT GetCellY(TFLOAT a_fValue);
+    AEntityHashRef *InsertEntity(ANTWorldEntity *a_pEntity, TINT a_iUnk);
+    TBOOL AddIfInRange(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
                       TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
     // The radius is the second parameter (its callers set f1 up right after r4).
-    void Unk7F07583C(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
+    void SearchAll(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
                      AEntityHashCallback *a_pCallback);
     // The entities near a_pEntity (its translation and its radius at 0x80).
-    AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
+    AEntityHashResult *FindNearEntity(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);
-    // The radius is the second parameter, as Unk7F07583C's: callers set f1 up
+    // The radius is the second parameter, as SearchAll's: callers set f1 up
     // right after r4 (argument setups that tie follow the parameter order;
     // APlayerEntity's fn_7F0A0CE8, with eleven calls, shows it).
-    AEntityHashResult *Unk7F075B94(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
+    AEntityHashResult *FindInRadius(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2);
-    TUINT32 Unk7F075EB0();
-    void Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
+    TUINT32 NextTimeStamp();
+    void Init(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLOAT a_fMinY, TFLOAT a_fMaxX,
                      TFLOAT a_fMaxY, TINT a_iXDiv, TINT a_iYDiv);
 
     static TUINT32 ms_uiTimeStamp __asm__("lbl_801959A4");

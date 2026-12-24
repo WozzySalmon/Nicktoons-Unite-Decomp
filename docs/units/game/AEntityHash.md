@@ -6,7 +6,7 @@ engine's own classes: a cell and the root are a `TNodeList<AEntityHashRef>`, the
 pool at 0x40 is a `T2ObjectPool<AEntityHashRef, 1024>`. With hand-written
 stand-ins for them the constructor's row loop and both queries never matched.
 
-Left: `Unk7F07596C` matches in all 138 instructions but the frame is 16 bytes
+Left: `FindNearEntity` matches in all 138 instructions but the frame is 16 bytes
 short at the bottom (0x8). It is argument space: `vPos` has to stay the frame's
 first variable, so an unused local before it doesn't work. A compiled-out call of
 11 or 12 argument words reproduces it (any such call, anywhere in the function);

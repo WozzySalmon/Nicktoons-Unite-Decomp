@@ -148,12 +148,12 @@ void AWeaponQuarterBackGear::Unk7F198024(const TVector4 &a_rDirection, TBOOL a_b
         TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk20;
         m_fUnk48 += pData->m_fUnk48 * (TFLOAT)TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 1);
         if (m_fUnk48 >= 1.0f) {
-            ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)m_fUnk48);
+            ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)m_fUnk48);
             m_fUnk48 = 0.0f;
         }
     }
     else {
-        ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 0));
+        ((APlayerEntity *)m_pEntity)->AddEnergy(-TUnk80195C40::ms_pSingleton->Unk7F1965B0(Unk7F18BA04(), 0));
     }
     Unk7F19839C();
 }
@@ -187,7 +187,7 @@ void AWeaponQuarterBackGear::Unk7F1982EC()
 
 void AWeaponQuarterBackGear::Unk7F19839C()
 {
-    ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->Unk7F0A0CE8(1, 0);
+    ANTWorldEntity *pTarget = ((APlayerEntity *)m_pEntity)->FindTarget(1, 0);
     if (pTarget != TNULL) {
         TFLOAT fLimit = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk1C;
         TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;

@@ -31,9 +31,9 @@ public:
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
+    virtual void StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iState); // slot 93
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TBOOL IsKnockedBack(); // slot 106
@@ -49,26 +49,26 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual void Unk7F09C968(TINT a_iUnk = 0); // slot 149
+    virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
-    virtual void Unk7F0A76E4(TINT a_iUnk); // slot 162
-    virtual TBOOL Unk7F09C768(TINT a_iUnk); // slot 163
-    virtual void Unk7F09D298(TINT a_iUnk); // slot 165
+    virtual void Attack(TINT a_iUnk); // slot 162
+    virtual TBOOL CanAttack(TINT a_iUnk); // slot 163
+    virtual void PickTarget(TINT a_iUnk); // slot 165
     virtual void PlayChargeAnimation(); // slot 167
-    virtual void Unk7F0A76EC(TINT a_iUnk); // slot 168
-    virtual void Unk7F0A76F8(); // slot 171
-    virtual TINT Unk7F0A76FC(ANTWorldEntity *a_pOther); // slot 172
-    virtual TBOOL Unk7F09C7FC(); // slot 175
-    virtual void Unk7F0A3240(); // slot 176
-    virtual void Unk7F0A7704(); // slot 188
-    virtual TBOOL Unk7F0A7708(); // slot 192
-    virtual void Unk7F0A7710(TINT a_iUnk); // slot 193
+    virtual void SetWeaponVisible(TINT a_iUnk); // slot 168
+    virtual void UpdateAttackState(); // slot 171
+    virtual TINT IgnoresTarget(ANTWorldEntity *a_pOther); // slot 172
+    virtual TBOOL CanCharge(); // slot 175
+    virtual void StopAttack(); // slot 176
+    virtual void PlaySpecialSound(); // slot 188
+    virtual TBOOL CanUseSpecial(); // slot 192
+    virtual void UseSpecial(TINT a_iUnk); // slot 193
     virtual const TCHAR *Unk195(); // slot 195
-    virtual TINT Unk7F0A771C(); // slot 196
-    virtual TINT Unk7F0A7724(TINT a_iUnk); // slot 197
+    virtual TINT GetNumIdleAnimations(); // slot 196
+    virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
     // Slot 199, Jimmy's own: TUnk80195C40::Unk7F19620C for weapon 9 (slot
     // 192 tests it).
     virtual TINT Unk7F099D9C(); // slot 199

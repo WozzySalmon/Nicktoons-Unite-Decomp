@@ -42,7 +42,7 @@ TINT ANTEntityManager::ms_iUnk04 = 0;
 ANTEntityManager::ANTEntityManager() : m_oTree(&lbl_80197624)
 {
     ms_iUnk04 = 1;
-    AEntityHash::ms_pSingleton->Unk7F075F0C(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f,
+    AEntityHash::ms_pSingleton->Init(this, -1000.0f, -1000.0f, 1000.0f, 1000.0f,
                                             0xC, 0xC);
 }
 
@@ -61,7 +61,7 @@ ANTWorldEntity *ANTEntityManager::Unk7F080774(TClass *a_pClass)
 {
     ANTWorldEntity *pEntity = EntityFromObject(*a_pClass->CreateObject());
     pEntity->GetEntityNode()->InsertAfter(&m_oEntities.m_oRoot);
-    AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
+    AEntityHash::ms_pSingleton->InsertEntity(pEntity, 0);
     pEntity->m_ucUnkB8 |= 0x20;
     return pEntity;
 }
@@ -76,7 +76,7 @@ void ANTEntityManager::Unk7F080828(ANTWorldEntity *a_pEntity)
 {
     m_oEntities.T2GenericSList::PushBack(a_pEntity->GetEntityNode());
     a_pEntity->m_ucUnkB8 |= 0x20;
-    AEntityHash::ms_pSingleton->Unk7F075594(a_pEntity, 0);
+    AEntityHash::ms_pSingleton->InsertEntity(a_pEntity, 0);
 }
 
 void ANTEntityManager::Unk7F080878(ANTWorldEntity *a_pEntity)
@@ -120,7 +120,7 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
                 TFLOAT fX = rPosition.x - vOldPosition.x;
                 TFLOAT fZ = rPosition.z - vOldPosition.z;
                 if (fX * fX + fZ * fZ > fZero)
-                    pSearch->Unk7F075594(pEntity, 0);
+                    pSearch->InsertEntity(pEntity, 0);
             }
         }
     }
@@ -212,7 +212,7 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
                     }
                     if (rEntry.HasVector())
                         pEntity->SetPosition(*rEntry.m_pVector);
-                    AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
+                    AEntityHash::ms_pSingleton->InsertEntity(pEntity, 0);
                 }
             }
         }

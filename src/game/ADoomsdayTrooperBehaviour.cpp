@@ -34,7 +34,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     TINT iSchedule;
     if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
         iSchedule = 0x1C;
-        switch (Unk7F0D20E8(Unk7F0C3568())) {
+        switch (Unk7F0D20E8(GetSelectedEnemyDistanceSq())) {
         case 8:
             iSchedule = 0x19;
             break;
@@ -53,16 +53,16 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
 }
 
-TINT ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->m_oUnk42C.Restart();
-    GetEnemy()->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    void *pFound = Unk7F0C1308(a_iUnk2);
+    void *pFound = FindPlayerNode(a_iUnk2);
     if (pFound) {
         SetSelectedEnemy((TUnk7F0AEBDCNode *)pFound);
         return 1;
@@ -70,11 +70,11 @@ TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_i
     return 0;
 }
 
-TBOOL ADoomsdayTrooperBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
+TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
 
 void ADoomsdayTrooperBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
-    if (a_pTarget == TNULL || Unk7F1B833C(a_pTarget->m_pUnk08) != 0) {
+    if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pTarget) {
             if (m_pUnkC4 != TNULL)
                 g_oUnk801283F8.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
@@ -107,7 +107,7 @@ TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
     // that base, so adjust back to AEnemy before the downcast.
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
-    if (pEnemy->Unk7F0D0ADC() != 0) {
+    if (pEnemy->HasShield() != 0) {
         TUnk7F0AEBDCNode *pTarget = (TUnk7F0AEBDCNode *)FindBestEnemy();
         if (pTarget == TNULL)
             return m_pUnk24.IsEmpty() ^ 1;
@@ -208,7 +208,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(T
     return (TUnkAttackId)iResult;
 }
 
-TBOOL ADoomsdayTrooperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL ADoomsdayTrooperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     TINT iState = a_iUnk;
     if (iState == -1)
@@ -230,7 +230,7 @@ TBOOL ADoomsdayTrooperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOA
         *a_pf3 = g_pUnk80195AFC->m_pUnkC->m_afUnk0[2];
         return TTRUE;
     default:
-        return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+        return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
     }
 }
 

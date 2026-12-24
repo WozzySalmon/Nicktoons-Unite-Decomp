@@ -135,9 +135,9 @@ void APropPlayerTeleport::Unk7F132398()
             continue;
 
         if (pPlayer->GetClass() == &ADanny::ms_oClass && m_iUnk12C == 1)
-            pPlayer->Unk7F0A5E1C();
-        pPlayer->Unk7F0A33DC();
-        pPlayer->Unk7F0A706C();
+            pPlayer->EndPossession();
+        pPlayer->ResetPlayerState();
+        pPlayer->DropBomb();
 
         TFLOAT fDelay = m_fUnk130;
         pEntry->m_pPlayer = pPlayer;
@@ -155,7 +155,7 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
         pEntry->m_fDelay = fDelay;
         if (a_iArg == 1 || fDelay <= 0.0f) {
             APlayerEntity *pPlayer = pEntry->m_pPlayer;
-            pPlayer->Unk7F0A33DC();
+            pPlayer->ResetPlayerState();
 
             TVector4 vDestination = Unk7F13226C(pPlayer->m_pUnk318);
 

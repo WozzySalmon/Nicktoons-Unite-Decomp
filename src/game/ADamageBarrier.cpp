@@ -91,23 +91,23 @@ void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void ADamageBarrier::Unk7F15E184(TINT a_iUnk)
+void ADamageBarrier::SetEnabled(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         SetInHash(TTRUE);
         m_iUnkD0 = a_iUnk;
-        Unk7F15E1E4();
+        TouchEntitiesInside();
         return;
     }
     SetInHash(TFALSE);
     m_iUnkD0 = 0;
 }
 
-void ADamageBarrier::Unk7F15E1E4()
+void ADamageBarrier::TouchEntitiesInside()
 {
     TUnk7F15E538 oCallback(this);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.5f, &uiCount,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.5f, &uiCount,
                                                                          &oCallback, 1, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -129,7 +129,7 @@ static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)
             return;
-        AEntityHash::ms_pSingleton->Unk7F075594(a_pThis, 0);
+        AEntityHash::ms_pSingleton->InsertEntity(a_pThis, 0);
     }
 }
 

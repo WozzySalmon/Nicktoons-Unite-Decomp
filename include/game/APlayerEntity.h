@@ -48,11 +48,11 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33
     virtual void PostCreate(); // slot 35
     virtual TINT Unk7F0846AC(); // slot 50
-    virtual TINT Unk7F0803B0(); // slot 82
-    virtual TBOOL Unk7F07DB44(TINT a_iUnk) __asm__("fn_7F0A4EBC"); // slot 83
+    virtual TINT IsInvulnerable(); // slot 82
+    virtual TBOOL SetInvulnerable(TINT a_iUnk) __asm__("fn_7F0A4EBC"); // slot 83
     virtual TBOOL Unk7F07DB8C(); // slot 84
-    virtual TINT Unk7F0803D4(); // slot 94
-    virtual TINT Unk7F08045C(); // slot 97
+    virtual TINT IsAttacking(); // slot 94
+    virtual TINT IsShielding(); // slot 97
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
@@ -66,9 +66,9 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(TINT, TINT, TINT); // slot 68
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
@@ -76,30 +76,30 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
 
     // Other functions of this unit that subclasses call.
-    TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime);
-    void Unk7F09F0B0(TINT a_iUnk);
-    void Unk7F0A43A4();
+    TBOOL SetPossessedState(TINT a_iState, TFLOAT a_fTime);
+    void UpdateCarryBox(TINT a_iUnk);
+    void ClearQueuedVoice();
     // Takes control of a_pTarget (its slot 33 with 0x8B); 1 when it did.
-    TINT Unk7F0A5ACC(ANTCharEntity *a_pTarget);
+    TINT StartPossession(ANTCharEntity *a_pTarget);
     TINT Unk7F0A6908();
 
-    void Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+    void CreateHUD(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F0A00C4");
-    void Unk7F0A0190(TINT a_iUnk);
-    void Unk7F0A43BC();
+    void AddEnergy(TINT a_iUnk);
+    void ClearVoice();
     // The steps of using the ability pod at 0x410 (slot 11 calls it).
-    void Unk7F0A4FF4();
-    TBOOL Unk7F0A0334(TINT a_iOn);
+    void UpdatePodUse();
+    TBOOL SetInfiniteEnergy(TINT a_iOn);
     TBOOL Unk7F0A0374(TINT a_iOn);
-    void Unk7F0A4FAC();
-    void Unk7F0A62F0(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
-    static void Unk7F0A43C8(void *a_pUnk, TINT a_iSound, void *a_pPlayer);
-    void Unk7F0A31BC();
-    void Unk7F0A2E8C();
-    void Unk7F09EE1C(TINT a_iOn);
+    void ClearCarried();
+    void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
+    static void VoiceEndedCallback(void *a_pUnk, TINT a_iSound, void *a_pPlayer);
+    void CommandFollow();
+    void ResetCommandButton();
+    void SetChargeRumble(TINT a_iOn);
     void Unk7F09F8C8() __asm__("fn_7F09F8C8");
-    void Unk7F0A01F4(TFLOAT a_fDeltaTime);
-    void Unk7F09EE98();
+    void UpdatePendingEnergy(TFLOAT a_fDeltaTime);
+    void MoveCarriedBomb();
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
     TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
     void Unk7F0A55FC();
@@ -107,38 +107,38 @@ public:
     void Unk7F01D468() __asm__("Unk7F01D468__12TUnk7F01D234");
     void Unk7F01D494() __asm__("Unk7F01D494__12TUnk7F01D234");
     // Called by APlayerInputComponent when a controller event stops its repeats.
-    void Unk7F09C8C8();
-    void Unk7F0A5668(TINT a_iUnk);
+    void StruggleAgainstChains();
+    void SetShielding(TINT a_iUnk);
     // Called by AGiantClam when it grabs and releases a player.
-    void Unk7F0A5498(TINT a_iUnk);
-    TINT Unk7F0A6F0C();
+    void ReleaseBomb(TINT a_iUnk);
+    TINT IsShieldUp();
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
-    AShield *Unk7F0A5660();
-    ANTWorldEntity *Unk7F0A0CE8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
+    AShield *GetShield();
+    ANTWorldEntity *FindTarget(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
     // Helpers of this unit that its slot 33 (fn_7F0A13D8) calls.
-    void Unk7F0A2758(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
-    void Unk7F0A2940(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2940");
+    void Respawn(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
+    void DropTokens(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2940");
     // Holds the walker's chains that caught this player (TNULL: freed).
-    void Unk7F0A26D0(class TUnk7F1EA950 *a_pChains);
-    void Unk7F0A6334();
-    void Unk7F0A30A4();
-    void Unk7F0A3124(class APropSeesaw *a_pSeesaw);
-    void Unk7F0A7040(TINT a_iId);
-    void Unk7F0A6F44(TINT a_iUnk) __asm__("fn_7F0A6F44");
+    void SetChains(class TUnk7F1EA950 *a_pChains);
+    void SpawnAndPossess();
+    void CommandAttackTarget();
+    void CommandUseSeesaw(class APropSeesaw *a_pSeesaw);
+    void SetCharacterId(TINT a_iId);
+    void Shrink(TINT a_iUnk) __asm__("fn_7F0A6F44");
     // Room in front for the carried bomb.
-    TINT Unk7F0A52D4(TVector4 *a_pDirection);
+    TINT CanPlaceBomb(TVector4 *a_pDirection);
     // Slot 149's action-button handling while Danny possesses a character.
-    void Unk7F0A63B8(TINT a_iPressed);
+    void UpdatePossessedAttackButton(TINT a_iPressed);
     // Slot 11's update while Danny possesses a character.
-    void Unk7F0A6600(TFLOAT a_fDeltaTime);
+    void UpdatePossession(TFLOAT a_fDeltaTime);
     // Where an AI-controlled player regroups near the visible leader.
-    TINT Unk7F0A6A28(TVector4 &a_rPosition);
+    TINT FindRegroupPosition(TVector4 &a_rPosition);
     // Hands the player to its AI (a_iOn 1) or takes it back.
-    void Unk7F0A357C(TINT a_iOn);
+    void SetAIControlled(TINT a_iOn);
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const TSTRIPPED;
-    // The word at 0x2E4 (the energy that Unk7F0A0C94 and Unk7F0A6908 pay from).
+    // The word at 0x2E4 (the energy that HasEnergy and Unk7F0A6908 pay from).
     TINT GetUnk2E4() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const TSTRIPPED;
@@ -148,31 +148,31 @@ public:
     // Begin and End, so something before the destructor's loop calls it.
     void ClearComponents() TSTRIPPED;
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
-    TBOOL Unk7F0A0C94(TINT a_iCost);
+    TBOOL HasEnergy(TINT a_iCost);
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
     // fn_7F0A5E1C), called by APropPlayerTeleport.
-    void Unk7F0A33DC();
-    void Unk7F0A69BC(ANTWorldEntity *a_pOwner);
-    TINT Unk7F0A69E0();
-    void Unk7F0A6998(ANTCharEntity *a_pTarget);
-    void *Unk7F0A6A04(ANTCharEntity *a_pTarget);
-    void Unk7F0A5E1C();
+    void ResetPlayerState();
+    void RemoveFollower(ANTWorldEntity *a_pOwner);
+    TINT GetNumFollowers();
+    void AddFollower(ANTCharEntity *a_pTarget);
+    void *GetFollowerPosition(ANTCharEntity *a_pTarget);
+    void EndPossession();
 
     // fn_7F09B870: adds a component to the list at 0x510.
     void AddComponent(TUnk7F08861C *a_pComponent);
 
     // The aiming direction (see APlayerEntity.cpp).
-    static TVector4 Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom);
+    static TVector4 GetAimDirection(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom);
 
-    virtual void Unk7F09FC4C(TINT a_iUnk); // slot 145: ABob's constructor passes 0
-    virtual TBOOL Unk7F0A2B08(); // slot 146
-    virtual TBOOL Unk7F09CFE4(); // slot 147
-    virtual void Unk7F09B9C8(TINT a_iUnk); // slot 148
-    virtual void Unk7F09C968(TINT a_iPressed); // slot 149
-    virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
-    virtual void Unk7F0A2D5C(TINT a_iUnk) __asm__("fn_7F0A2D5C"); // slot 151
-    virtual void Unk7F0A2DE0(TINT a_iPlayer) __asm__("fn_7F0A2DE0"); // slot 152: fn_7F0A2DE0 reads the player index in r4 (5 = none)
-    virtual TBOOL Unk7F09C650(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
+    virtual void SetHumanControlled(TINT a_iUnk); // slot 145: ABob's constructor passes 0
+    virtual TBOOL CanJumpAttack(); // slot 146
+    virtual TBOOL CanUseWeapon(); // slot 147
+    virtual void OnActionButton(TINT a_iUnk); // slot 148
+    virtual void UpdateAttackButton(TINT a_iPressed); // slot 149
+    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
+    virtual void OnCommandButton(TINT a_iUnk) __asm__("fn_7F0A2D5C"); // slot 151
+    virtual void SwitchToPlayer(TINT a_iPlayer) __asm__("fn_7F0A2DE0"); // slot 152: fn_7F0A2DE0 reads the player index in r4 (5 = none)
+    virtual TBOOL TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT Unk7F0A3AE0(); // slot 154
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual void Unk7F0A3CFC(); // slot 156
@@ -180,46 +180,46 @@ public:
     virtual TFLOAT Unk158() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
-    virtual void Unk7F0A706C(); // slot 161
-    virtual void Unk7F0A76E4(TINT); // slot 162
-    virtual TBOOL Unk7F09C768(TINT); // slot 163
-    virtual TINT Unk7F09BDF0(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
-    virtual void Unk7F09D298(TINT a_iUnk); // slot 165: picks the target
-    virtual void Unk7F0A2F74(); // slot 166
+    virtual void DropBomb(); // slot 161
+    virtual void Attack(TINT); // slot 162
+    virtual TBOOL CanAttack(TINT); // slot 163
+    virtual TINT UseTarget(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
+    virtual void PickTarget(TINT a_iUnk); // slot 165: picks the target
+    virtual void CommandTeam(); // slot 166
     virtual void PlayChargeAnimation(); // slot 167
-    virtual void Unk7F0A76EC(TINT); // slot 168
-    virtual TBOOL Unk7F09D7D0(ANTWorldEntity *a_pEntity); // slot 169
+    virtual void SetWeaponVisible(TINT); // slot 168
+    virtual TBOOL IsIgnored(ANTWorldEntity *a_pEntity); // slot 169
     virtual TINT Unk7F0A76F0(); // slot 170
-    virtual void Unk7F0A76F8(); // slot 171
-    virtual TINT Unk7F0A76FC(ANTWorldEntity *a_pOther); // slot 172: AJimmy calls the entity's slots 40 and 42
+    virtual void UpdateAttackState(); // slot 171
+    virtual TINT IgnoresTarget(ANTWorldEntity *a_pOther); // slot 172: AJimmy calls the entity's slots 40 and 42
     // slot 173: scores a_pEntity against the target-finder query (the 16-byte
     // record in game/APlayerEntity.cpp); fn_7F0A0CE8 passes the entity, the
     // query, its mode and a flag. No other unit overrides or calls it.
-    virtual void Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag); // slot 173
-    virtual void Unk7F09C758(); // slot 174
-    virtual TBOOL Unk7F09C7FC(); // slot 175
-    virtual void Unk7F0A3240(); // slot 176: AFlyThroughState::OnInsertion calls it
-    virtual TBOOL Unk7F0A3260(); // slot 177
-    virtual void Unk7F0A3318(); // slot 178
-    virtual TBOOL Unk7F0A3E30(); // slot 179
-    virtual TFLOAT Unk7F0A3E70(); // slot 180
+    virtual void ConsiderTarget(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag); // slot 173
+    virtual void ResetCharge(); // slot 174
+    virtual TBOOL CanCharge(); // slot 175
+    virtual void StopAttack(); // slot 176: AFlyThroughState::OnInsertion calls it
+    virtual TBOOL CanAirAttack(); // slot 177
+    virtual void StartJumpAttack(); // slot 178
+    virtual TBOOL ShouldPlayIdleAnimation(); // slot 179
+    virtual TFLOAT GetIdleDelay(); // slot 180
     virtual void Unk7F0A3F30() __asm__("fn_7F0A3F30"); // slot 181
-    virtual TBOOL Unk7F0A3F80(); // slot 182
+    virtual TBOOL ShouldSayOutOfEnergy(); // slot 182
     virtual TBOOL Unk7F0A4044(); // slot 183
     virtual TBOOL Unk7F0A4120(); // slot 184
-    virtual void Unk7F0A41E4() __asm__("fn_7F0A41E4"); // slot 185
+    virtual void SayOutOfEnergy() __asm__("fn_7F0A41E4"); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
-    virtual void Unk7F0A433C(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
-    virtual void Unk7F0A7704(); // slot 188
-    virtual void Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_pDirection); // slot 189: walk to a position
-    virtual void Unk7F0A46B0(TFLOAT a_fDeltaTime); // slot 190
-    virtual void Unk7F0A4940(); // slot 191: ends the walk
-    virtual TBOOL Unk7F0A7708(); // slot 192
-    virtual void Unk7F0A7710(TINT); // slot 193
-    virtual AWeapon *Unk7F0A7714(); // slot 194: returns m_pUnk444
+    virtual void QueueVoice(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
+    virtual void PlaySpecialSound(); // slot 188
+    virtual void WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirection); // slot 189: walk to a position
+    virtual void UpdateWalkTo(TFLOAT a_fDeltaTime); // slot 190
+    virtual void EndWalkTo(); // slot 191: ends the walk
+    virtual TBOOL CanUseSpecial(); // slot 192
+    virtual void UseSpecial(TINT); // slot 193
+    virtual AWeapon *GetCurrentWeapon(); // slot 194: returns m_pUnk444
     virtual const TCHAR *Unk195() = 0; // slot 195: pure; returns the character's name ("Bob")
-    virtual TINT Unk7F0A771C(); // slot 196
-    virtual TINT Unk7F0A7724(TINT); // slot 197
+    virtual TINT GetNumIdleAnimations(); // slot 196
+    virtual TINT PlayIdleAnimation(TINT); // slot 197
     virtual TINT Unk7F0A772C(); // slot 198 (returns an int)
 
     TINT m_iUnk2E0;                // 0x2E0: starts at 100

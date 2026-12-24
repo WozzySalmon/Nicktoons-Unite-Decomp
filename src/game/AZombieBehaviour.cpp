@@ -141,7 +141,7 @@ TUnk7F0AEBDCNode *AZombieBehaviour::ChooseEnemy()
     return (TUnk7F0AEBDCNode *)FindBestEnemy();
 }
 
-TINT AZombieBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
+TINT AZombieBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 {
     AZombieBase *pOwner = Unk7F1A67DC();
     TBOOL bBusy = pOwner->m_oSpawn.m_iType != -1 || pOwner->m_pGhost != TNULL;

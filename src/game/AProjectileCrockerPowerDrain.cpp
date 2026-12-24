@@ -274,7 +274,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F424()
 {
     TUINT32 uiCount;
     AEntityHashResult *apFound =
-        AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, 3.0f, &uiCount, TNULL, 0, 500, 0);
+        AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, 3.0f, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;

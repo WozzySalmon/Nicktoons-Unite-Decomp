@@ -50,7 +50,7 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
     virtual TINT Unk145(); // slot 145: fn_7F11A6E0
-    virtual TINT Unk7F0C0840(); // slot 158: fn_7F11A71C
+    virtual TINT IsKnockedDown(); // slot 158: fn_7F11A71C
     virtual TFLOAT Unk7F0C3D00(); // slot 179: fn_7F11A714
 
     // Non-virtual functions, named after the address of their original code.
@@ -62,7 +62,7 @@ public:
     void UpdateTurretFire(TFLOAT a_fDeltaTime);
     void FireArcShot();
     class APlayerEntity *PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFLOAT a_fRange);
-    void Unk7F1173C8();
+    void FireStraightShot();
     void Unk7F11757C(TFLOAT a_fDeltaTime);
     void LobAirBlastGrenade();
     void Unk7F117A0C();
@@ -75,23 +75,23 @@ public:
     static void OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss);
     static void OnGeneratorToggled(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss);
     void UpdateMoveStates(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F118E68();
+    TBOOL HasReachedMoveStart();
     TVector4 GetRandomSpawnPosition();
-    void Unk7F1196E8(TFLOAT a_fDeltaTime);
-    void Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange);
+    void UpdateAimBlend(TFLOAT a_fDeltaTime);
+    void AimAtPlayer(TFLOAT a_fMinRange, TFLOAT a_fMaxRange);
 
     // The boss's schedule component (inline in ACalamitous.cpp; no null
     // check, because the base conversion is of this).
     ACalamitousSchedule *GetSchedule() TSTRIPPED;
-    void Unk7F119960(TFLOAT a_fDeltaTime);
-    void Unk7F119A98();
-    void Unk7F119DD8(TVector4 &a_rPosition);
-    static TFLOAT Unk7F11A074(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo);
-    static void Unk7F11A130(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle);
-    static TFLOAT Unk7F11A1F0(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo);
-    static void Unk7F11A28C(TVector4 &a_rDir, TFLOAT a_fAngle);
-    void Unk7F11A304(TINT a_iUnk, const TVector3 *a_pPosition);
-    ACalamitousTurret *Unk7F11A3B0(TINT a_iUnk);
+    void UpdateShrinkRayGrenades(TFLOAT a_fDeltaTime);
+    void DropAirBlastGrenade();
+    void MoveShrinkRay(TVector4 &a_rPosition);
+    static TFLOAT GetDirectionAndDistance(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo);
+    static void ClampDirection(TVector4 &a_rOut, const TVector4 &a_rDir, TFLOAT a_fAngle);
+    static TFLOAT GetDistanceAlong(const TVector4 &a_rDir, const TVector4 &a_rFrom, const TVector4 &a_rTo);
+    static void TiltDirection(TVector4 &a_rDir, TFLOAT a_fAngle);
+    void PlayCharacterSound(TINT a_iUnk, const TVector3 *a_pPosition);
+    ACalamitousTurret *GetTurret(TINT a_iUnk);
     void Unk7F11A3C0(TINT a_iUnk);
 
     TFLOAT m_fUnk410; // 0x410

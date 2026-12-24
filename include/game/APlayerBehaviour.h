@@ -27,7 +27,7 @@ public:
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
     virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
-    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
+    virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35

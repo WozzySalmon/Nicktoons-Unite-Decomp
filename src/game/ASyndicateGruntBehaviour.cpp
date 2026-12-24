@@ -66,7 +66,7 @@ void ASyndicateGruntBehaviour::SelectSchedule()
     TINT iSchedule = -1;
     UpdateEnvironment();
     if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
-        TINT iResult = Unk7F0CBE38(Unk7F0C3568());
+        TINT iResult = Unk7F0CBE38(GetSelectedEnemyDistanceSq());
         if (Unk7F0CBCB0((ANTCharEntity *)GetSelectedEnemy()) == 0) {
             switch (iResult) {
             case 7:
@@ -80,7 +80,7 @@ void ASyndicateGruntBehaviour::SelectSchedule()
         }
         if (iSchedule == -1) {
             iSchedule = 0xD;
-            if (Unk7F0C1960(1.0f, TNULL))
+            if (IsWithinAttackRange(1.0f, TNULL))
                 iSchedule = 0xE;
         }
     } else {
@@ -96,7 +96,7 @@ void ASyndicateGruntBehaviour::Unk7F0CB4E8()
 {
     static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 0;
     if (((ANTWorldEntity *)m_pUnk0C)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x23) == 0) {
-        TINT iResult = Unk7F0CBE38(Unk7F0C3568());
+        TINT iResult = Unk7F0CBE38(GetSelectedEnemyDistanceSq());
         TINT iSchedule;
         switch (iResult) {
         case 7:
@@ -157,16 +157,16 @@ TBOOL ASyndicateGruntBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return 1;
 }
 
-TINT ASyndicateGruntBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ASyndicateGruntBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     static_cast<ASyndicateGrunt *>(GetEnemy())->Unk7F0C9E34();
-    GetEnemy()->Unk7F0BE9C8(a_iUnk1, a_iUnk2, a_iUnk3, 0);
+    GetEnemy()->Stun(a_iUnk1, a_iUnk2, a_iUnk3, 0);
     return 0;
 }
 
 TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)Unk7F0C1308(a_iUnk2);
+    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindPlayerNode(a_iUnk2);
     if (pNode != TNULL) {
         if (Unk7F0CBC88((ANTCharEntity *)GetSelectedEnemy()) <= 1)
             static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
@@ -190,7 +190,7 @@ TBOOL ASyndicateGruntBehaviour::Unk67(TVector4 *a_pOut, TINT a_iUnk)
 
 void ASyndicateGruntBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode)
 {
-    if (a_pNode == TNULL || Unk7F1B833C(a_pNode->m_pUnk08) != 0) {
+    if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pNode) {
             if (m_pUnkC4 != TNULL)
                 g_oUnk80128060.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
@@ -239,7 +239,7 @@ void ASyndicateGruntBehaviour::Unk7F0CBCD8(ANTCharEntity *a_pTarget, TINT a_iSta
     }
 }
 
-TBOOL ASyndicateGruntBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
@@ -255,7 +255,7 @@ TBOOL ASyndicateGruntBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT
         *a_pf3 = g_pUnk80195B7C->m_pUnkC->m_fUnk1C;
         return 1;
     }
-    return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+    return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
 }
 
 TFLOAT ASyndicateGruntBehaviour::Unk7F1B9C14()
@@ -342,4 +342,4 @@ TClass ASyndicateGruntBehaviour::ms_oClass("ASyndicateGruntBehaviour", &AEnemyBe
                                           ASyndicateGruntBehaviour::DeinitialiseClass, 0x10000,
                                           sizeof(ASyndicateGruntBehaviour), 16);
 
-inline TFLOAT ASyndicateGruntBehaviour::Unk7F0C35F4() { return 1.4f; }
+inline TFLOAT ASyndicateGruntBehaviour::GetPersonalSpaceFactor() { return 1.4f; }

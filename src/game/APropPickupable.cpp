@@ -427,7 +427,7 @@ ANTWorldEntity *APropPickupable::Unk7F169D44()
     TUnk7F0A7C68 oFilter;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4);
+        AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);
     ANTWorldEntity *pFound = TNULL;
     TFLOAT fMaxDistSq = lbl_801984EC;
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -463,7 +463,7 @@ void APropPickupable::Unk7F169F20(TObject &a_rObject)
 void APropPickupable::Unk7F169F7C()
 {
     TUINT32 uiCount = 0;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.0f, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
                                                                           TNULL, 0, 0x1F4, 0);
     // The original tests the first result on every pass (a game bug).
     for (TUINT32 i = 0; i < uiCount; i++) {

@@ -26,9 +26,9 @@ public:
 
     AGUIDisplayContextTransformStack() : m_iTop(0) {}
 
-    TMatrix44 *Unk7F034510();
-    void Unk7F03454C(const TMatrix44 &a_rcMatrix);
-    TMatrix44 *Unk7F0345D4();
+    TMatrix44 *Top();
+    void Push(const TMatrix44 &a_rcMatrix);
+    TMatrix44 *Pop();
 };
 
 // One of the two colour stacks (16 packed colours) at 0xA40 and 0xA84.
@@ -39,7 +39,7 @@ public:
 
     AGUIDisplayContextColourStack() : m_iTop(0) {}
 
-    TGUIColour *Unk7F034524();
+    TGUIColour *Top();
 };
 
 // The game's GUI display context (0xAD0 bytes), the platform half of
@@ -55,7 +55,7 @@ public:
     AGUIDisplayContext();
     virtual ~AGUIDisplayContext();
 
-    void Unk7F030300(AGUITextureFactory *a_pTextureFactory);
+    void Create(AGUITextureFactory *a_pTextureFactory);
 
     // TGUIDisplayContext
     virtual void PushRotation(TFLOAT a_fAngle, TINT a_iCentreX, TINT a_iCentreY);
@@ -92,18 +92,18 @@ public:
     virtual TFLOAT GetDepthIncrement();
     virtual TINT Unk31();
 
-    void Unk7F03032C();
+    void CreateResources();
     // Neither function reads a_iDirection, so only the calls show where it goes:
-    // it comes after at least two floats (Unk7F032BCC's calls to Unk7F032190
-    // and Unk7F0330B4's first top-row call to Unk7F032008 set f2 up before r4).
+    // it comes after at least two floats (DrawTiledSection's calls to DrawTexturedQuad
+    // and DrawPartialTiledSection's first top-row call to DrawTexturedRectangle set f2 up before r4).
     // Any later place gives the same code; last, in both, is a guess.
-    void Unk7F032008(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth, TFLOAT a_fU1,
+    void DrawTexturedRectangle(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth, TFLOAT a_fU1,
                      TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TINT a_iDirection);
-    void Unk7F032190(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth, TFLOAT a_fU1,
+    void DrawTexturedQuad(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth, TFLOAT a_fU1,
                      TFLOAT a_fV1, TFLOAT a_fU2, TFLOAT a_fV2, TINT a_iDirection);
-    void Unk7F032BCC(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
+    void DrawTiledSection(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
                      TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX, TINT a_iOffsetY);
-    void Unk7F0330B4(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
+    void DrawPartialTiledSection(const TGUITextureSection *a_pTextureSection, const TGUIColour &a_rcColour, TINT a_iX, TINT a_iY,
                      TINT a_iWidth, TINT a_iHeight, TINT a_iOffsetX, TINT a_iOffsetY);
 
     AGUITextureFactory *m_pTextureFactory; // 0x210

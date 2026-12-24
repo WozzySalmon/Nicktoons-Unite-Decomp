@@ -49,25 +49,25 @@ void AGameLoader::Unk7F00FCF8()
 {
 }
 
-void AGameLoader::Unk7F00FCFC()
+void AGameLoader::StartFrontEnd()
 {
     AGameStateController::ms_pSingleton->Unk7F011918(new AFrontEndMovieState());
 }
 
-void AGameLoader::Unk7F00FD48(const void *a_pLevel)
+void AGameLoader::LoadLevel(const void *a_pLevel)
 {
     AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
-    Unk7F00FDDC();
+    CreateLevelPools();
     TUnk80195C40::ms_pSingleton->Unk7F1967B8(g_oTheApp.m_pUnk6C);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
-    TUnk801956D8::ms_pSingleton->m_pUnk38->Unk7F037188();
+    TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 }
 
-void AGameLoader::Unk7F00FDDC()
+void AGameLoader::CreateLevelPools()
 {
-    ADeathZone::Unk7F15E834();
+    ADeathZone::CreateVictims();
     Unk7F13F0E4();
     Unk7F1EF144();
     TUnk7F1EF680List::Unk7F1EFD44();
@@ -75,9 +75,9 @@ void AGameLoader::Unk7F00FDDC()
     Unk7F1ABE3C();
 }
 
-void AGameLoader::Unk7F00FE10()
+void AGameLoader::DestroyLevelPools()
 {
-    ADeathZone::Unk7F15E88C();
+    ADeathZone::DeleteVictims();
     TUnk80195CD4::ms_pSingleton->Unk7F062B1C();
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
@@ -88,7 +88,7 @@ void AGameLoader::Unk7F00FE10()
     Unk7F1ABF0C();
 }
 
-void AGameLoader::Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk)
+void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 {
     TUnk80195F10 *pJobs = TUnk80195F10::ms_pSingleton;
     pJobs->m_iUnk414 = 1;
@@ -115,9 +115,9 @@ void AGameLoader::Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk)
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     TRenderInterface::ms_pSingleton->FlushDyingResources();
 
-    Unk7F00FE10();
+    DestroyLevelPools();
     ARenderer::ms_pSingleton->Unk7F057484();
-    TUnk801956D8::ms_pSingleton->m_pUnk38->Unk7F037188();
+    TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
 
     if (a_bUnk) {
         g_oTheApp.m_pUnk6C->m_aUnk00[3] |= 1;
@@ -139,7 +139,7 @@ void AGameLoader::Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk)
         break;
     }
     default:
-        Unk7F00FD48(Unk7F06D3C0(a_iLevel));
+        LoadLevel(Unk7F06D3C0(a_iLevel));
         break;
     }
 }

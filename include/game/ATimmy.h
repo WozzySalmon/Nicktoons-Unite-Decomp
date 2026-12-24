@@ -36,9 +36,9 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
+    virtual void StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iState = 0); // slot 93
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
@@ -49,26 +49,26 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
-    virtual void Unk7F09FC4C(TINT a_iUnk = 0); // slot 145
-    virtual void Unk7F09C968(TINT a_iUnk = 0); // slot 149
+    virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145
+    virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149
     virtual TBOOL Unk7F0A3BDC(); // slot 155
     virtual TFLOAT Unk158(); // slot 158
     virtual void Unk7F0A7654(); // slot 159
     virtual TBOOL Unk7F0A56A8(); // slot 160
-    virtual void Unk7F0A76E4(TINT a_iUnk); // slot 162
-    virtual TBOOL Unk7F09C768(TINT); // slot 163
-    virtual TINT Unk7F09BDF0(void *a_pUnk); // slot 164
+    virtual void Attack(TINT a_iUnk); // slot 162
+    virtual TBOOL CanAttack(TINT); // slot 163
+    virtual TINT UseTarget(void *a_pUnk); // slot 164
     virtual void PlayChargeAnimation(); // slot 167
-    virtual void Unk7F0A76EC(TINT); // slot 168
-    virtual void Unk7F0A76F8(); // slot 171
-    virtual void Unk7F0A3240(); // slot 176
-    virtual void Unk7F0A7704(); // slot 188
-    virtual TBOOL Unk7F0A7708(); // slot 192
-    virtual void Unk7F0A7710(TINT a_iUnk); // slot 193
-    virtual AWeapon * Unk7F0A7714(); // slot 194
+    virtual void SetWeaponVisible(TINT); // slot 168
+    virtual void UpdateAttackState(); // slot 171
+    virtual void StopAttack(); // slot 176
+    virtual void PlaySpecialSound(); // slot 188
+    virtual TBOOL CanUseSpecial(); // slot 192
+    virtual void UseSpecial(TINT a_iUnk); // slot 193
+    virtual AWeapon * GetCurrentWeapon(); // slot 194
     virtual const TCHAR *Unk195(); // slot 195
-    virtual TINT Unk7F0A771C(); // slot 196
-    virtual TINT Unk7F0A7724(TINT a_iUnk); // slot 197
+    virtual TINT GetNumIdleAnimations(); // slot 196
+    virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
 
     // Non-virtual functions of this unit.
     void Unk7F0AB20C();

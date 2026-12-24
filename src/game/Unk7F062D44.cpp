@@ -430,7 +430,7 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
         if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rcUnk, *pfRadius, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&a_rcUnk, *pfRadius, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk & 8) {
@@ -484,7 +484,7 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
         TFLOAT *pfRadius = &vBox.x;
         if (vBox.x < *pfMax)
             pfRadius = pfMax;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, *pfRadius, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&a_rStart, *pfRadius, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
@@ -570,7 +570,7 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
     if ((a_iUnk3 & 1) == 0) {
         TFLOAT fHalf = fInitial * 0.5f;
         TVector4 vCentre = a_rStart + a_rDirection * fHalf;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, fHalf, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&vCentre, fHalf, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk3 & 8) {
@@ -693,7 +693,7 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
     if ((a_iFlags & 1) == 0) {
         TFLOAT fHalf = fBest * 0.5f;
         TVector4 vCentre = a_rStart + a_rDirection * fHalf;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, fHalf, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&vCentre, fHalf, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
@@ -767,7 +767,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
     ACollisionObject *pResult = TNULL;
     TFLOAT fBest = *a_pfDistance;
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rStart, fBest + (a_fRadius + a_fRadius),
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&a_rStart, fBest + (a_fRadius + a_fRadius),
             &uiCount, TNULL, 0, 0x1F4, 0);
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
@@ -843,7 +843,7 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
     TFLOAT fValue = *a_pfValue;
     if ((a_iUnk1 & 1) == 0) {
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(a_pQuery, a_pQuery->w, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(a_pQuery, a_pQuery->w, &uiCount,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk1 & 8) {
@@ -942,7 +942,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
         if (*pfRadius < *pfMax)
             pfRadius = pfMax;
         TUINT32 uiCount;
-        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(pCentre, *pfRadius * 1.414f, &uiCount,
+        AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(pCentre, *pfRadius * 1.414f, &uiCount,
                                                                               pQuery->m_pUnk40, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (pQuery->m_iUnk30 & 8) {

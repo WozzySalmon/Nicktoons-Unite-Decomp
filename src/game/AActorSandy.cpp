@@ -22,7 +22,7 @@ AActorSandy::AActorSandy()
 {
 }
 
-void AActorSandy::Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorSandy::OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TString8 oName("L5_CS2", 0);
     AGameStateController *pSingleton = AGameStateController::ms_pSingleton;

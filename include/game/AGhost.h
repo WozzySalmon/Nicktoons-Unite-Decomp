@@ -26,7 +26,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084610(class ACollisionObject *a_pUnk); // slot 16
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments() = 0; // slot 55: pure here
     virtual TINT Unk7F08470C(); // slot 56
     virtual TFLOAT Unk7F07FAB0(); // slot 87
@@ -45,31 +45,31 @@ public:
     virtual void CreateSchedule(); // slot 136
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
     virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
-    virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
-    virtual void Unk7F0BE470(); // slot 166
-    virtual void Unk7F0BF248(); // slot 167
-    virtual void Unk7F0BF42C(); // slot 168
-    virtual void Unk7F0BEED0(); // slot 171
+    virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
+    virtual void Die(); // slot 166
+    virtual void PutInPoofer(); // slot 167
+    virtual void ReleaseFromPoofer(); // slot 168
+    virtual void EndStun(); // slot 171
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual TINT Unk7F0BD6E0(); // slot 176: returns 0 or 1
-    virtual void Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 179
-    virtual void Unk7F0D76A4(TINT a_iUnk); // slot 180
+    virtual TINT CanBePossessed(); // slot 176: returns 0 or 1
+    virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 179
+    virtual void SetFloating(TINT a_iUnk); // slot 180
     virtual void Unk7F0D9464(TINT a_iUnk); // slot 181: sets m_iUnk434
-    virtual void Unk7F0D6570(); // slot 182
-    virtual void Unk7F0D65B0(); // slot 183
+    virtual void CreateComponents(); // slot 182
+    virtual void ResetGhost(); // slot 183
 
-    void Unk7F0D77A8(TFLOAT a_fDeltaTime);
-    TFLOAT Unk7F0D7840();
-    void Unk7F0D79B4(TINT a_iUnk);
-    void Unk7F0D7B20(TINT a_iUnk);
-    TBOOL Unk7F0D7F5C();
-    TBOOL Unk7F0D8158(void *a_pEntity);
-    void Unk7F0D8904();
-    void Unk7F0D8EE0();
-    void Unk7F0D9034();
+    void UpdateDashVelocity(TFLOAT a_fDeltaTime);
+    TFLOAT GetFreeDistanceAhead();
+    void SetPhased(TINT a_iUnk);
+    void SetGhostState(TINT a_iUnk);
+    TBOOL MatchTargetPhase();
+    TBOOL AcceptsTarget(void *a_pEntity);
+    void MeleeSwing();
+    void StartRibbon();
+    void StopRibbon();
 
     // Inline: slot 179 tests the state twice through it (two `cmpwi`s
     // instead of GCC's folded range check). Defined after the class: a

@@ -72,7 +72,7 @@ public:
     // call to the APlayerBehaviour version passes both, and fn_7F1B7740
     // tests the second one.
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual TBOOL Unk7F1B7758(); // slot 13
+    virtual TBOOL CheckLure(); // slot 13
     virtual void SelectSchedule(); // slot 14
     virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pUnkC8 (stw r4, 0xc8(r3))
     virtual TVector4 GetPathNodePosition(); // slot 16: APatrick reads a vector
@@ -106,7 +106,7 @@ public:
     virtual TBOOL GetEnemyPosition(TVector4 *a_pOut); // slot 26
     // Slot 27: the overrides read r4 as an entity (TObject at 0x18) and
     // return a value; the base returns 0.
-    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
+    virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     // AGhostPirateSchedule calls this with an id and tests the result.
     virtual TBOOL IsInAttackRange(TINT a_iUnk, TFLOAT a_fDistSq); // slot 28
     virtual TFLOAT Unk7F1B9C14(); // slot 29
@@ -150,7 +150,7 @@ public:
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
-    virtual void *Unk7F1B9C5C(); // slot 46: returns 0
+    virtual void *GetLOSCollisionFunctor(); // slot 46: returns 0
 
     // Tests bit a_iBit of m_oFlags1C the way TBitField<32>::IsSet does: the
     // enemy behaviours read the word through an index register (lwzx with a

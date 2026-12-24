@@ -136,7 +136,7 @@ void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x6C: {
         TObject &rObject = *static_cast<TObject *>(a_pUnk);
         ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rObject);
-        m_iUnk268 -= rChar.Unk7F08045C();
+        m_iUnk268 -= rChar.IsShielding();
         break;
     }
     }

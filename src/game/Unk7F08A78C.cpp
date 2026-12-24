@@ -77,7 +77,7 @@ TINT TUnk7F08A78C::Unk10(ANTWorldEntity &a_rTarget)
         AEnemy &rEnemy = (AEnemy &)a_rTarget;
         if (a_rTarget.IsA(&AJellyFishHarvester::ms_oClass) && !rEnemy.IsDead())
             return a_rTarget.IsResizing() == 0 ? 2 : 0;
-        if (rEnemy.Unk7F0C0840()) {
+        if (rEnemy.IsKnockedDown()) {
             if (!rEnemy.IsDead())
                 return !rEnemy.IsResized() && rEnemy.Unk7F084664() ? 2 : 0;
         }

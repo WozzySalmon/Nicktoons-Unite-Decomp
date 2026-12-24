@@ -20,7 +20,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void LaunchKnockback(TINT a_iType); // slot 103
@@ -35,8 +35,8 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
 
     TFLOAT m_fUnk400;         // 0x400: facing angle
     TFLOAT m_fUnk404;         // 0x404: time until the next shot

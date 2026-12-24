@@ -101,7 +101,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - Player manager (`game/Unk7F1C27E4.cpp`), five more: `Unk7F1C6ED8`
   (switch on the controller, nested tests on the chosen player, calls the
   empty `Unk7F1C6ED4` with a pair number 0 to 5, then `GetPlayer(...)->
-  Unk7F0A2E8C()` for both), `Unk7F1C7218` (marks the five nearest AI nodes
+  ResetCommandButton()` for both), `Unk7F1C7218` (marks the five nearest AI nodes
   of a player with flag 0x80; `GetClosestNodes2` is called before the two
   iterators are declared, and the player pointer is a local),
   `Unk7F1C7568` (each player's `FindComponent<APlayerInputComponent>()->

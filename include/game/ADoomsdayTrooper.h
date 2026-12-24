@@ -31,7 +31,7 @@ public:
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TFLOAT Unk7F084634(); // slot 27
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
     virtual void Unk7F084718(); // slot 59
@@ -49,12 +49,12 @@ public:
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual TINT Unk145(); // slot 145 (pure in AEnemy)
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iUnk); // slot 147
     virtual void Unk7F0C0818(); // slot 149
-    virtual TBOOL Unk7F0BDF80(TINT a_iKind); // slot 154
+    virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154
     virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
-    virtual void Unk7F0BE470(); // slot 166
-    virtual void Unk7F0BF248(); // slot 167
+    virtual void Die(); // slot 166
+    virtual void PutInPoofer(); // slot 167
     virtual void Unk7F0BECEC(); // slot 170
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
     virtual TINT Unk7F0D17D0(); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
@@ -66,22 +66,22 @@ public:
 
     // Non-virtual helpers, all emitted before the static initialiser.
     void Unk7F0D0260(TINT a_iUnk);
-    TBOOL Unk7F0D0ADC();
+    TBOOL HasShield();
     TINT Unk7F0D0C68();
     TINT Unk7F0D0C60();
     
     void Unk7F0CF304(TINT a_iUnk);
     void Unk7F0CF434();
-    void Unk7F0CF504();
+    void FireMissile();
     void Unk7F0D0548();
     void Unk7F0D054C();
-    void Unk7F0D0550();
-    void Unk7F0D0744(TFLOAT a_fDeltaTime);
-    void Unk7F0D09E0();
+    void StartMissileEffect();
+    void UpdateMissileEffect(TFLOAT a_fDeltaTime);
+    void StopMissileEffect();
     void Unk7F0D0A9C();
-    void Unk7F0D0AF4(TFLOAT a_fDeltaTime);
+    void UpdateCharge(TFLOAT a_fDeltaTime);
     TINT Unk7F0D0E44();
-    void Unk7F0D10E0(TINT a_iUnk);
+    void SetShieldUp(TINT a_iUnk);
 
     TUnk7F1E34B0 m_oUnk400;     // 0x400..0x417: the dash effect
     TINT m_iUnk418;             // 0x418

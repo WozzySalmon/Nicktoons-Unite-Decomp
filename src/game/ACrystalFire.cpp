@@ -27,13 +27,13 @@ ACrystalFire::ACrystalFire()
     m_oUnk144.Unk7F1E4F90(-3.6f, 0.0f);
 }
 
-void ACrystalFire::Unk7F1FA050(const TString8 &a_rModelName)
+void ACrystalFire::LoadModel(const TString8 &a_rModelName)
 {
-    ACrystal::Unk7F1FA050(a_rModelName);
+    ACrystal::LoadModel(a_rModelName);
     SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
 }
 
-void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
+void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
                                AParticle *a_pParticle)
 {
     TVector4 vPosition(a_rcVec);
@@ -45,7 +45,7 @@ void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDire
     oTransform.Unk7F293218(-g_fHalfPi);
 
     SetMatrix(oTransform);
-    Unk7F1FA0E4();
+    StartGrowing();
 
     m_pUnk1D0 = a_pParticle;
     a_pParticle->m_vUnk10 = vPosition;

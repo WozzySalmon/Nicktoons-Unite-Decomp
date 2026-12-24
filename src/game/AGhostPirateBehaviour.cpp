@@ -96,7 +96,7 @@ TBOOL AGhostPirateBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 // it belongs to a function the linker removed (TSTRIPPED).
 TFLOAT AGhostPirateBehaviour::UnkStripped() { return -1.0f; }
 
-TBOOL AGhostPirateBehaviour::Unk7F0C227C(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFLOAT *a_pfUnk3, TINT a_iUnk)
+TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFLOAT *a_pfUnk3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
         a_iUnk = ((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk174;
@@ -106,7 +106,7 @@ TBOOL AGhostPirateBehaviour::Unk7F0C227C(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk2, TFL
         *a_pfUnk3 = TUnk80195B34::ms_pSingleton->m_fUnk20;
         return 1;
     }
-    return AGhostBehaviour::Unk7F0C227C(a_pfUnk1, a_pfUnk2, a_pfUnk3, -1);
+    return AGhostBehaviour::GetPreferredRange(a_pfUnk1, a_pfUnk2, a_pfUnk3, -1);
 }
 
 void AGhostPirateBehaviour::Unk7F0DE7F8()

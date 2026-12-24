@@ -438,7 +438,7 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
     }
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_fUnk168 += a_fDeltaTime;
-    if (Unk7F0803D4()) {
+    if (IsAttacking()) {
         m_fUnk168 = 0.0f;
         if (Unk7F0804A0() == 1)
             Unk7F0804B0(1);
@@ -702,7 +702,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
     if (IsKnockedBack() == 1)
         return;
     if (m_fUnk178 <= 0.0f && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) && !IsDead() &&
-        GetState() != 0x85 && GetState() != 0x86 && (!Unk7F08045C() || Unk7F077728(a_iId) == 0)) {
+        GetState() != 0x85 && GetState() != 0x86 && (!IsShielding() || Unk7F077728(a_iId) == 0)) {
         StartHitFlash();
         TVector4 vDir = *a_pOut - GetTranslation();
         vDir.NormaliseXZ();
@@ -723,9 +723,9 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
                 StartKnockback(Unk7F077050(a_iId), &(GetTranslation() - SenderEntity(a_pUnk)->GetTranslation()));
             }
         }
-        Unk7F084798((TINT)a_pUnk, a_iId, (TINT)a_pOut);
+        StopActions((TINT)a_pUnk, a_iId, (TINT)a_pOut);
         TINT iDamage = 0;
-        if (!Unk7F0803B0()) {
+        if (!IsInvulnerable()) {
             if (a_iId == 0x69) {
                 if (SenderEntity(a_pUnk)->m_iUnkC8 > 0)
                     iDamage = -SenderEntity(a_pUnk)->m_iUnkC8;
@@ -739,17 +739,17 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
             break;
         case 2:
             if (IsA(&APlayerEntity::ms_oClass))
-                static_cast<APlayerEntity *>(this)->Unk7F0A0190(iDamage);
+                static_cast<APlayerEntity *>(this)->AddEnergy(iDamage);
             break;
         case 0:
             break;
         }
-    } else if (Unk7F08045C() == 1 && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) &&
+    } else if (IsShielding() == 1 && (Unk7F077700(a_iId) == 1 || Unk7F077714(a_iId) == 1) &&
                IsA(&APlayerEntity::ms_oClass)) {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(this);
         if (!pPlayer->HasUnk2F4()) {
             TINT iDamage = a_iId == 0x69 ? -SenderEntity(a_pUnk)->m_iUnkC8 : -Unk7F0768D4(a_iId);
-            pPlayer->Unk7F0A0190((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88 * (TFLOAT)iDamage));
+            pPlayer->AddEnergy((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88 * (TFLOAT)iDamage));
         }
     }
     if (GetState() == 0x85 && a_iId == 0x68) {
@@ -1215,7 +1215,7 @@ TVector4 ANTCharEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponen
     return TVector4::VEC_ZERO;
 }
 
-TBOOL ANTCharEntity::Unk7F07DB44(TINT a_iUnk)
+TBOOL ANTCharEntity::SetInvulnerable(TINT a_iUnk)
 {
     m_fUnk2AC = a_iUnk == 1 ? m_fUnk2A8 : 0.0f;
     if (m_iUnk22C == 1 && a_iUnk == 0) {
@@ -1692,7 +1692,7 @@ inline TBOOL ANTCharEntity::IsPlayerControlled() { return m_iUnk284; }
 
 inline TINT ANTCharEntity::IsDead() { return m_iUnk180 + m_iUnk294 <= 0; }
 
-inline TINT ANTCharEntity::Unk7F0803B0() { return m_iUnk22C; }
+inline TINT ANTCharEntity::IsInvulnerable() { return m_iUnk22C; }
 
 inline void *ANTCharEntity::Unk7F0803B8() { return m_pUnk224; }
 
@@ -1700,7 +1700,7 @@ inline TFLOAT ANTCharEntity::Unk7F0803C0() { return 1.5f; }
 
 inline TINT ANTCharEntity::Unk7F0803CC() { return m_iUnk164; }
 
-inline TINT ANTCharEntity::Unk7F0803D4() { return 0; }
+inline TINT ANTCharEntity::IsAttacking() { return 0; }
 
 inline TBOOL ANTCharEntity::SetWeapon(TINT a_iState) { m_iUnk174 = a_iState; return 1; }
 
@@ -1708,7 +1708,7 @@ inline bool ANTCharEntity::IsResizing() { return m_fUnk240 != m_fUnk23C; }
 
 inline TINT ANTCharEntity::IsResized() { return m_fUnk240 != 1.0f && !IsResizing(); }
 
-inline TINT ANTCharEntity::Unk7F08045C() { return 0; }
+inline TINT ANTCharEntity::IsShielding() { return 0; }
 
 inline TBOOL ANTCharEntity::Unk7F080464() { return 0; }
 
@@ -1759,7 +1759,7 @@ inline void ANTCharEntity::OnAnimationBreakpoint(AAnimationBreakpoint *, void *)
 
 inline void ANTCharEntity::Unk7F080538(AAnimationBreakpoint *, void *) {}
 
-inline void ANTCharEntity::Unk7F084798(TINT, TINT, TINT) {}
+inline void ANTCharEntity::StopActions(TINT, TINT, TINT) {}
 
 inline TBOOL ANTCharEntity::Unk7F084680() { return 1; }
 

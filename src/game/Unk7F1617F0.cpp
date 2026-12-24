@@ -645,7 +645,7 @@ void APropInteractable::Unk96()
 {
     TUnk7F168248 oCallback(this);
     TUINT32 uiCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, m_fUnk1B8, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, m_fUnk1B8, &uiCount,
                                                                           &oCallback, 1, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++)
         pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
@@ -717,7 +717,7 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
             if (m_oFlags1D0.IsBitSet(24)) {
                 TUnk7F168248 oFinder(this);
                 TUINT32 uiCount = 0;
-                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.0f, &uiCount,
+                AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
                                                                                       &oFinder, 1, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; i++)
                     pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
@@ -1558,7 +1558,7 @@ ANTWorldEntity *APropInteractable::Unk7F167B6C()
     TUnk7F0A7C68 oFilter;
     TUINT32 uiCount;
     AEntityHashResult *pResults =
-        AEntityHash::ms_pSingleton->Unk7F07596C(this, &uiCount, &oFilter, 1, 0x1F4);
+        AEntityHash::ms_pSingleton->FindNearEntity(this, &uiCount, &oFilter, 1, 0x1F4);
     ANTWorldEntity *pFound = TNULL;
     TFLOAT fMaxDistSq = lbl_801984EC;
     for (TUINT32 i = 0; i < uiCount; i++) {

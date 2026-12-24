@@ -58,7 +58,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
 
     m_pUnk64 = static_cast<ACrystalCentre *>(
         ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalCentre::ms_oClass));
-    m_pUnk64->Unk7F1FA494(TString8("fx_icecrystal03", 0), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC4);
+    m_pUnk64->LoadModelWithTime(TString8("fx_icecrystal03", 0), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC4);
 }
 
 AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
@@ -113,7 +113,7 @@ void AProjectileFreezeRayCharged::Unk07()
 {
     Unk06();
     if (m_pUnk64->m_iUnk188 != 0)
-        m_pUnk64->Unk7F1FA680();
+        m_pUnk64->Hide();
     if (m_oUnk70.GetTimeLeft() != -1.0f)
         m_oUnk70.Unk7F1E70D4();
     m_aSnowflakes[0]->Unk7F05C010(0);
@@ -188,14 +188,14 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f) {
                 TUnk8008BBF0 oCallback;
                 TUINT32 uiCount = 0;
-                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&vHit, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC0,
+                AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&vHit, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC0,
                         &uiCount, &oCallback, 0, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
                     if (pEntity->Unk7F08470C())
                         TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
                 }
-                m_pUnk64->Unk7F1FB784(vHit, vNormal);
+                m_pUnk64->Spawn(vHit, vNormal);
 
                 TQuaternion oRotation;
                 oRotation.MatToQuat(TMatrix44::IDENTITY);

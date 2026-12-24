@@ -40,7 +40,7 @@ void APopperBehaviour::SelectSchedule()
     if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
     AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-    if (pEnemy->Unk7F0C0840() == 1)
+    if (pEnemy->IsKnockedDown() == 1)
         return;
 
     UpdateEnvironment();
@@ -91,7 +91,7 @@ void APopperBehaviour::Unk9(TFLOAT a_fDeltaTime)
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }
 
-TBOOL APopperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APopperBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x1A:

@@ -263,7 +263,7 @@ void AInGameMainMenuState::Unk7F1CAAB8()
 
 void AInGameMainMenuState::Unk7F1CAAC4()
 {
-    AGameLoader::Unk7F00FE58(0x12, 0);
+    AGameLoader::EndLevel(0x12, 0);
 }
 
 void AInGameMainMenuState::SetInputEvent(void *a_pInputEvent)

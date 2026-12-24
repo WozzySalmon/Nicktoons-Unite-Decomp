@@ -218,7 +218,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
         if (fMax < fDist || fMin > fDist)
             continue;
 
-        AShield *pShield = pPlayer->Unk7F0A5660();
+        AShield *pShield = pPlayer->GetShield();
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;

@@ -10,7 +10,7 @@ class TUnk7F11BAB0 : public ANTWorldEntity {
 public:
     // This class is a placeholder for ACalamitous (game/ACalamitous.h); these
     // two are ACalamitous's functions, called by their names there.
-    TBOOL Unk7F118E68() __asm__("Unk7F118E68__11ACalamitous");
+    TBOOL HasReachedMoveStart() __asm__("HasReachedMoveStart__11ACalamitous");
     // Fires the turret: reads the attack index at 0x41C of r3.
     void Unk7F117F2C() __asm__("Unk7F117F2C__11ACalamitous");
 

@@ -98,7 +98,7 @@ void APropStamper::Tick(TFLOAT a_fDeltaTime)
         }
         else if (APropTransporter::Unk7F13A280(m_oUnk1B8.At(i).m_pUnk0, &m_oUnk1B8.At(i).m_vUnk10) == 1) {
             if (m_oUnk1B8.At(i).m_pUnk0->IsA(&APlayerEntity::ms_oClass)) {
-                static_cast<APlayerEntity *>(m_oUnk1B8.At(i).m_pUnk0)->Unk7F0A357C(0);
+                static_cast<APlayerEntity *>(m_oUnk1B8.At(i).m_pUnk0)->SetAIControlled(0);
             }
             m_oUnk1B8.Erase(m_oUnk1B8.Find(m_oUnk1B8[i]));
         }

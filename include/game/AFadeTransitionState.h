@@ -30,7 +30,7 @@ public:
 
     // Sets the colour of the screen rectangle (colour index 1) to black
     // with this alpha, from 0 to 1.
-    void Unk7F1C7D10(TFLOAT a_fAlpha) __asm__("fn_7F1C7D10");
+    void SetFadeAlpha(TFLOAT a_fAlpha) __asm__("fn_7F1C7D10");
 
     TINT m_iUnk58;   // 0x58: the state number
     TFLOAT m_fUnk5C; // 0x5C: the time in this state

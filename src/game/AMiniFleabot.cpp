@@ -155,7 +155,7 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
         if (vTarget.y > 0.0f)
             SetState(0x62, -1.0f);
     } else if (GetState() == 0x62) {
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
     } else if (GetState() == 0x63) {
         m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
     }
@@ -396,7 +396,7 @@ void AMiniFleabot::Unk7F0FC574()
     TVector4 vDirection;
     TVector4 vSearch;
     if (m_iUnk404 == 1) {
-        Unk7F0BFD58(&vTarget);
+        GetLurePosition(&vTarget);
         m_iUnk404 = 0;
     } else {
         TFLOAT fDistance = 1.0f;
@@ -438,7 +438,7 @@ void AMiniFleabot::Unk7F0FC574()
             TVector4 vUnused2;
             AAINode *pNode = it.Value().pNode;
             TUINT32 uiCount;
-            AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&pNode->m_vPosition, 0.5f, &uiCount,
+            AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&pNode->m_vPosition, 0.5f, &uiCount,
                                                                                  TNULL, 0, 500, 0);
             TBOOL bOccupied = TFALSE;
             TBOOL bGround = TFALSE;
@@ -518,7 +518,7 @@ void AMiniFleabot::Unk7F0FC574()
         Unk7F0FC574();
 }
 
-void AMiniFleabot::Unk7F084690()
+void AMiniFleabot::OnDeath()
 {
     TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
@@ -526,12 +526,12 @@ void AMiniFleabot::Unk7F084690()
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     Unk7F0FBA10();
     SetVisible(0);
-    AEnemy::Unk7F084690();
+    AEnemy::OnDeath();
 }
 
-void AMiniFleabot::Unk7F0BCCC0(TINT a_iUnk)
+void AMiniFleabot::Reset(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
     ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
 }
 
@@ -631,7 +631,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =
-        AEntityHash::ms_pSingleton->Unk7F075B94(&vSphere, fRadius, &uiCount, TNULL, 0, 500, 0);
+        AEntityHash::ms_pSingleton->FindInRadius(&vSphere, fRadius, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
@@ -684,6 +684,6 @@ inline TINT AMiniFleabot::Unk7F08470C()
     return iResult;
 }
 inline TINT AMiniFleabot::Unk145() { return 0x15; }
-inline TBOOL AMiniFleabot::Unk7F080464() { return ((AEnemy *)this)->Unk7F0C0840() ^ 1; }
-inline TBOOL AMiniFleabot::Unk7F08046C() { return ((AEnemy *)this)->Unk7F0C0840() ^ 1; }
+inline TBOOL AMiniFleabot::Unk7F080464() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
+inline TBOOL AMiniFleabot::Unk7F08046C() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
 

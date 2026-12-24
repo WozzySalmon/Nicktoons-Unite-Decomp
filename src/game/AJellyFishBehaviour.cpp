@@ -67,7 +67,7 @@ void AJellyFishBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TINT AJellyFishBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
+TINT AJellyFishBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
 {
     TClass *pPlayer = &APlayerEntity::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pPlayer))

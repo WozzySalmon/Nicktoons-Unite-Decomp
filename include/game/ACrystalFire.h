@@ -17,9 +17,9 @@ public:
     virtual ~ACrystalFire() {}
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F1FA050(const TString8 &a_rModelName);                    // slot 72
+    virtual void LoadModel(const TString8 &a_rModelName);                    // slot 72
 
-    void Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
+    void Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
                      AParticle *a_pParticle);
 
     TMatrix44 m_oUnk190;  // 0x190

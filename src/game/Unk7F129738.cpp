@@ -227,7 +227,7 @@ void TUnk7F129738::Unk7F12A46C()
     AEntityHashResult *apFound;
     {
         TVector4 oPos = Unk7F12A1E4();
-        apFound = pSingleton->Unk7F075B94(&oPos, m_pUnk60->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
+        apFound = pSingleton->FindInRadius(&oPos, m_pUnk60->m_fUnk8C, &uiCount, TNULL, 0, 0xC8, 0);
     }
 
     TArray<ANTWorldEntity *> oResults((TINT)uiCount, (TINT)uiCount);
@@ -257,7 +257,7 @@ void TUnk7F129738::Unk7F12A46C()
                 ANTWorldEntity *pEntity = pFoundEntity;
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AEnemy::ms_oClass) == TTRUE) {
                     // AEnemy's ANTWorldEntity base is at +0x10.
-                    static_cast<AEnemy *>(pEntity)->Unk7F0BFCB8(this);
+                    static_cast<AEnemy *>(pEntity)->SetLure(this);
                     m_iUnk70 = 1;
                 }
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {

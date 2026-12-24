@@ -221,7 +221,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     } else if (m_pUnk180) {
         // The prop holds a ghost (its vtable is at +0x24, as in every AEnemy)
         // and passes the event on to it, then clears its target.
-        reinterpret_cast<AGhost *>(m_pUnk180)->Unk7F0D71A4((TINT)a_pUnk, a_iUnk, a_pOut);
+        reinterpret_cast<AGhost *>(m_pUnk180)->OnShieldHit((TINT)a_pUnk, a_iUnk, a_pOut);
         Unk7F16B02C(TNULL);
     }
     m_iUnk1B8 = 1;

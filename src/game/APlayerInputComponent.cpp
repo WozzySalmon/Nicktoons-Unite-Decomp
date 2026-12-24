@@ -127,27 +127,27 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         m_iUnk28 = 0;
     }
     if (m_iUnk34 != 0) {
-        pPlayer->Unk7F0A2D5C(0);
+        pPlayer->OnCommandButton(0);
         m_iUnk34 = 0;
     }
     if (m_iUnk38 != 0) {
-        pPlayer->Unk7F0A2D5C(1);
+        pPlayer->OnCommandButton(1);
         m_iUnk38 = 0;
     }
     if (m_iUnk54 != 0) {
-        pPlayer->Unk7F09C968(0);
+        pPlayer->UpdateAttackButton(0);
         m_iUnk54 = 0;
     }
     if (m_iUnk58 != 0) {
-        pPlayer->Unk7F09C968(1);
+        pPlayer->UpdateAttackButton(1);
         m_iUnk58 = 0;
     }
     if (m_iUnk5C != 0) {
-        pPlayer->Unk7F09B9C8(0);
+        pPlayer->OnActionButton(0);
         m_iUnk5C = 0;
     }
     if (m_iUnk60 != 0) {
-        pPlayer->Unk7F09B9C8(1);
+        pPlayer->OnActionButton(1);
         m_iUnk60 = 0;
     }
     if (m_iUnk40 != 0) {
@@ -210,7 +210,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
 
     if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && a_iDoodad != 0xF && a_iDoodad != 0x19 &&
         a_iDoodad != 0x39 && a_iDoodad != 0x29 && a_iDoodad != 0x28) {
-        ((APlayerEntity *)m_pUnk0C)->Unk7F09C8C8();
+        ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
         Unk7F0BBC78();
         return 0;
     }
@@ -233,7 +233,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
         TVector2 oStick = Unk7F0BBCA8(a_pEvent, TInputDeviceController::STICK_LEFT);
         if (((APlayerEntity *)m_pUnk0C)->HasUnk4E0() && oStick.MagnitudeSq() > 0.0f) {
             m_iUnk68 = 1;
-            ((APlayerEntity *)m_pUnk0C)->Unk7F09C8C8();
+            ((APlayerEntity *)m_pUnk0C)->StruggleAgainstChains();
         }
         if (oStick.x != 0.0f) {
             oAxes.x += m_vUnk80.x * oStick.x;
@@ -310,16 +310,16 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             if (m_iUnk3C != 0) {
                 switch (a_iDoodad) {
                 case 0x10:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(1);
+                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(1);
                     break;
                 case 0x12:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(3);
+                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(3);
                     break;
                 case 0x11:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(0);
+                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(0);
                     break;
                 case 0x13:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(2);
+                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(2);
                     break;
                 }
             } else {
@@ -342,16 +342,16 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
                 return 0;
             }
         } else if (a_pEvent->m_eEventType == 1) {
-            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(5);
+            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
         }
         break;
 
     case 0x3B:
         if (a_pEvent->m_eEventType == 0) {
-            ((APlayerEntity *)m_pUnk0C)->Unk7F09D14C(0, 1);
+            ((APlayerEntity *)m_pUnk0C)->OnShieldButton(0, 1);
             m_iUnk48 = 1;
         } else if (a_pEvent->m_eEventType == 1) {
-            ((APlayerEntity *)m_pUnk0C)->Unk7F09D14C(1, 1);
+            ((APlayerEntity *)m_pUnk0C)->OnShieldButton(1, 1);
             m_iUnk48 = 0;
         }
         break;
@@ -363,7 +363,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk38 = 1;
             m_iUnk3C = 0;
-            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->Unk7F0A2DE0(5);
+            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
         }
         break;
 
@@ -418,7 +418,7 @@ void APlayerInputComponent::Unk7F0BC4B0()
         m_iUnk50 = 0;
     }
     if (m_iUnk48 == 1) {
-        ((APlayerEntity *)m_pUnk0C)->Unk7F09D14C(1, 1);
+        ((APlayerEntity *)m_pUnk0C)->OnShieldButton(1, 1);
         m_iUnk48 = 0;
     }
     if (m_iUnk3C == 1) {
@@ -426,6 +426,6 @@ void APlayerInputComponent::Unk7F0BC4B0()
         m_iUnk3C = 0;
         m_iUnk38 = 1;
         if (pPlayer != TNULL)
-            pPlayer->Unk7F0A2DE0(5);
+            pPlayer->SwitchToPlayer(5);
     }
 }

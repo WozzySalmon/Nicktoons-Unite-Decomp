@@ -53,7 +53,7 @@ ADeathZone::~ADeathZone()
 }
 
 // r3 is unused by the original helpers: they are static ADeathZone members.
-void ADeathZone::Unk7F15E834()
+void ADeathZone::CreateVictims()
 {
     for (TINT i = 0; i < 8; i++) {
         ADeathZoneEntry *pNode = new ADeathZoneEntry;
@@ -61,9 +61,9 @@ void ADeathZone::Unk7F15E834()
     }
 }
 
-void ADeathZone::Unk7F15E88C()
+void ADeathZone::DeleteVictims()
 {
-    s_aADeathZoneFreeList80197404.Unk7F15F9A8();
+    s_aADeathZoneFreeList80197404.DeleteAll();
 }
 
 void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
@@ -177,7 +177,7 @@ void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
     }
 }
 
-TVector4 ADeathZone::Unk7F15EED4() const
+TVector4 ADeathZone::GetClosestRespawnPoint() const
 {
     TVector4 oBest(0.0f, 0.0f, 0.0f, 1.0f);
     TFLOAT fBestSq = lbl_801984EC;
@@ -194,7 +194,7 @@ TVector4 ADeathZone::Unk7F15EED4() const
     return oBest;
 }
 
-void ADeathZone::Unk7F15EFE4()
+void ADeathZone::RemovePlayers()
 {
     TDeathZoneNodeRef oIt = m_oList.Begin();
     while (oIt != m_oList.End()) {
@@ -207,7 +207,7 @@ void ADeathZone::Unk7F15EFE4()
         }
     }
     while (!m_oList.IsEmpty()) {
-        ADeathZoneEntry *pOld = m_oList.Unk7F15FA10();
+        ADeathZoneEntry *pOld = m_oList.Front();
         pOld->Remove();
         s_aADeathZoneFreeList80197404.PushBack(pOld);
     }
@@ -215,10 +215,10 @@ void ADeathZone::Unk7F15EFE4()
     lbl_80195C18 = 1;
 }
 
-void ADeathZone::Unk7F15F1B4()
+void ADeathZone::RemoveAllVictims()
 {
     while (!m_oList.IsEmpty()) {
-        ADeathZoneEntry *pOld = m_oList.Unk7F15FA10();
+        ADeathZoneEntry *pOld = m_oList.Front();
         pOld->Remove();
         s_aADeathZoneFreeList80197404.PushBack(pOld);
     }
@@ -232,7 +232,7 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
     TINT iUnk = TUnk80195F00::ms_pSingleton->Unk7F23AC40();
     if (iUnk != 0) {
         if (lbl_80195C18 == 0)
-            Unk7F15F1B4();
+            RemoveAllVictims();
         return;
     }
     lbl_80195C18 = iUnk;
@@ -274,13 +274,13 @@ void ADeathZone::Tick(TFLOAT a_fDeltaTime)
                 pEntry->m_pUnk08->m_iUnk2CC = 1;
             }
         } else if (pEntry->m_iUnk14 == 1) {
-            Unk7F15F584(pEntry, a_fDeltaTime);
+            UpdateVictim(pEntry, a_fDeltaTime);
         }
     }
     Unk7F15F814();
 }
 
-void ADeathZone::Unk7F15F584(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
+void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
 {
     a_pEntry->m_fUnk10 += a_fDeltaTime + a_fDeltaTime;
     TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
@@ -292,7 +292,7 @@ void ADeathZone::Unk7F15F584(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
         a_pEntry->m_pUnk08->m_iUnk2CC = 0;
         a_pEntry->Remove();
         s_aADeathZoneFreeList80197404.PushBack(a_pEntry);
-        if (m_oList.Unk7F15FA18() == 0)
+        if (m_oList.Size() == 0)
             m_ucUnkB8 &= ~0x40;
     }
 }
@@ -333,17 +333,17 @@ void TDeathZoneList::PushBack(ADeathZoneEntry *a_pNode)
     a_pNode->InsertBefore(&m_oRoot);
 }
 
-ADeathZoneEntry *TDeathZoneList::Unk7F15F974()
+ADeathZoneEntry *TDeathZoneList::PopBack()
 {
     T2GenericDList::Node *pNode = m_oRoot.m_pNext;
     pNode->Remove();
     return static_cast<ADeathZoneEntry *>(pNode);
 }
 
-void TDeathZoneList::Unk7F15F9A8()
+void TDeathZoneList::DeleteAll()
 {
     while (!IsEmpty()) {
-        ADeathZoneEntry *pNode = Unk7F15F974();
+        ADeathZoneEntry *pNode = PopBack();
         if (pNode != TNULL)
             TFree(pNode);
     }
@@ -359,12 +359,12 @@ TDeathZoneNodeRef TDeathZoneList::End() const
     return TDeathZoneNodeRef(static_cast<ADeathZoneEntry *>(const_cast<T2GenericDList::Node *>(&m_oRoot)));
 }
 
-ADeathZoneEntry *TDeathZoneList::Unk7F15FA10()
+ADeathZoneEntry *TDeathZoneList::Front()
 {
     return static_cast<ADeathZoneEntry *>(m_oRoot.m_pNext);
 }
 
-TUINT TDeathZoneList::Unk7F15FA18()
+TUINT TDeathZoneList::Size()
 {
     return T2GenericDList::Size();
 }

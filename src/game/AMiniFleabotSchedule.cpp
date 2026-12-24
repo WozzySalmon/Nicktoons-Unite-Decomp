@@ -57,7 +57,7 @@ void AMiniFleabotSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
         TUINT8 *pBytes = (TUINT8 *)m_pUnk0C - 0x10;
-        ((AEnemy *)pBytes)->Unk7F0C07D8();
+        ((AEnemy *)pBytes)->NotifyRemoved();
         return;
     }
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);

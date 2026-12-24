@@ -61,11 +61,11 @@ public:
     virtual void Unk7F084724(TVector4 &a_rOut); // slot 61
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void OnStateTimedOut(); // slot 67
-    virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(TINT, TINT, TINT); // slot 68
 
     virtual TBOOL IsPlayerControlled(); // slot 81: AGameState tests it before adding a controller
-    virtual TINT Unk7F0803B0(); // slot 82
-    virtual TBOOL Unk7F07DB44(TINT a_iUnk); // slot 83
+    virtual TINT IsInvulnerable(); // slot 82
+    virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
     virtual TBOOL Unk7F07DB8C(); // slot 84
     virtual void *Unk7F0803B8(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
     virtual TFLOAT Unk7F07FAA4(); // slot 86: the original returns f1 (60.0f here)
@@ -78,11 +78,11 @@ public:
     virtual TFLOAT Unk7F0803C0(); // slot 91: returns 1.5f
     virtual TINT Unk7F0803CC(); // slot 92: fn_7F0803CC returns the word at 0x164
     virtual TINT Unk7F07EB70(TINT); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
-    virtual TINT Unk7F0803D4(); // slot 94: no caller sets r4
+    virtual TINT IsAttacking(); // slot 94: no caller sets r4
     // fn_7F0803DC stores r4 at 0x174; AWeaponPhaseShift's update passes 0.
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95: returns 1
     virtual void SetScale(TFLOAT a_fScale); // slot 96
-    virtual TINT Unk7F08045C(); // slot 97: APropBreakable subtracts its result
+    virtual TINT IsShielding(); // slot 97: APropBreakable subtracts its result
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
     virtual void Unk7F07E24C(); // slot 99
     virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100: AEnemy passes a direction on

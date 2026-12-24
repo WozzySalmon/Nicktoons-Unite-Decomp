@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The two task ids in .sdata2 that AEnemySchedule::Unk7F0C591C registers as
+// The two task ids in .sdata2 that AEnemySchedule::SetKnockbackInterrupts registers as
 // interrupts of every schedule.
 struct TUnk7F0C591CInterrupts {
     TINT m_aiUnk[2];

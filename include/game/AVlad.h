@@ -28,7 +28,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void PlayStateAnimation(TINT a_iState = 0); // slot 133
     virtual AVladBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -36,9 +36,9 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
-    virtual TINT Unk7F0C0840(); // slot 158
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void SetFrozen(TINT a_iUnk); // slot 156
+    virtual TINT IsKnockedDown(); // slot 158
     virtual TFLOAT Unk7F0C3D00(); // slot 179
     virtual void Unk7F0EEAF0(); // slot 180
 

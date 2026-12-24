@@ -115,11 +115,11 @@ public:
     virtual TINT LoadTTexture(const TPString8 &a_rcName, TINT &a_rWidth, TINT &a_rHeight); // slot 15
 
     void Create(void *a_pDisplayContext);
-    void Unk7F037080();
-    void Unk7F037188();
+    void InvalidateAll();
+    void ValidateAll();
     Texture *GetTexture(TINT16 a_iID) const;
     TINT16 AllocatedTextureID();
-    TBOOL Unk7F037C1C(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride);
+    TBOOL IsAlphaBinary(const TUINT8 *a_pData, TINT a_iUnk, TINT a_iRows, TINT a_iColumns, TINT a_iStride);
 
     TArray<Texture *> m_oTextures; // 0x4
     TString8 m_oUnk14;             // 0x14

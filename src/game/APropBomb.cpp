@@ -376,7 +376,7 @@ void APropBomb::Unk7F126804()
     if (m_vUnk170.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60,
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
@@ -478,7 +478,7 @@ void APropBomb::Unk7F126EE8()
     }
     TUnk7F127678 oCallback(this);
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &iCount,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, fRadius, &iCount,
                                                                           &oCallback, 0, 500, 0);
     TArray<ANTWorldEntity *> oEntities(iCount, iCount);
     oEntities.SetNumElements(iCount);
@@ -493,7 +493,7 @@ void APropBomb::Unk7F126EE8()
                     pEntity->HandleMessage(static_cast<TObject *>(this), iUnk, &m_vTranslation);
                 else if (rObject.IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
                     pEntity->HandleMessage(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
-                    ((APlayerEntity *)pEntity)->Unk7F0A4FAC();
+                    ((APlayerEntity *)pEntity)->ClearCarried();
                 } else
                     pEntity->HandleMessage(static_cast<TObject *>(this), iType, &m_vTranslation);
             }

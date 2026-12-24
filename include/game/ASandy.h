@@ -25,7 +25,7 @@ public:
     void *CreateBehaviour();
     virtual void CreateSchedule(); // slot 136: adds the escort schedule
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TFLOAT Unk7F07FAA4(); // slot 86
     virtual TFLOAT Unk7F07FAB0(); // slot 87
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126

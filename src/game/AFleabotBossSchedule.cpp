@@ -94,7 +94,7 @@ void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         // form (pointer, or reference from the dereferenced owner) adds a null
         // check the original doesn't have, so the step back is written out.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-        pEnemy->Unk7F0C07D8();
+        pEnemy->NotifyRemoved();
         if (m_iUnk58 == 0) {
             AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
             ASSeqState *pState = new ASSeqState(*static_cast<const TString8 *>(s_strL13CS2.m_oString), 1);

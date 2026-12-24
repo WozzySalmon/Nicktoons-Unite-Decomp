@@ -206,25 +206,25 @@ void TUnk7F06A114::Unk7F06A2F8()
     pBob->Unk7F09F8C8();
     TUnkHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
     TUnkHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
-    pJimmy->Unk7F0A00C4(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);
+    pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);
     ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D570(7, 7);
     ((TUnk7F01D234 *)pJimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE4);
     TUnkHudPair oPosTimmy(pHud->m_fUnk0C, pHud->m_fUnk10);
     TUnkHudPair oSizeTimmy(pHud->m_fUnk238, pHud->m_fUnk23C);
-    pTimmy->Unk7F0A00C4(oPosTimmy, oSizeTimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk14, 2, 2, 0);
+    pTimmy->CreateHUD(oPosTimmy, oSizeTimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk14, 2, 2, 0);
     ((TUnk7F01D234 *)pTimmy->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkE8);
     TUnkHudPair oPosDanny(pHud->m_fUnk18, pHud->m_fUnk1C);
     TUnkHudPair oSizeDanny(pHud->m_fUnk240, pHud->m_fUnk244);
-    pDanny->Unk7F0A00C4(oPosDanny, oSizeDanny, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk20, 7, 7, 0);
+    pDanny->CreateHUD(oPosDanny, oSizeDanny, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk20, 7, 7, 0);
     ((TUnk7F01D234 *)pDanny->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkF0);
     TUnkHudPair oPosBob(pHud->m_fUnk24, pHud->m_fUnk28);
     TUnkHudPair oSizeBob(pHud->m_fUnk248, pHud->m_fUnk24C);
-    pBob->Unk7F0A00C4(oPosBob, oSizeBob, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk2C, 5, 5, 1);
+    pBob->CreateHUD(oPosBob, oSizeBob, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk2C, 5, 5, 1);
     ((TUnk7F01D234 *)pBob->m_iUnk310)->Unk7F01D59C(pHud->m_fUnkEC);
-    pJimmy->Unk7F09FC4C(0);
-    pBob->Unk7F09FC4C(0);
-    pDanny->Unk7F09FC4C(0);
-    pTimmy->Unk7F09FC4C(0);
+    pJimmy->SetHumanControlled(0);
+    pBob->SetHumanControlled(0);
+    pDanny->SetHumanControlled(0);
+    pTimmy->SetHumanControlled(0);
     TUnk801956B4::ms_pSingleton->Unk7F02ED38();
 }
 
@@ -289,7 +289,7 @@ TUnk7F06A114::~TUnk7F06A114()
     TRenderInterface::ms_pSingleton->FlushDyingResources();
     delete ACollisionManager2::ms_pSingleton;
     AGUISystem::ms_pSingleton->Shutdown();
-    AGUISystem::ms_pSingleton->m_pTextureFactory->Unk7F037080();
+    AGUISystem::ms_pSingleton->m_pTextureFactory->InvalidateAll();
     if (m_pTRB != TNULL) {
         delete m_pTRB;
         m_pUnk58 = TNULL;

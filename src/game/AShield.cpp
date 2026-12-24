@@ -152,8 +152,8 @@ void AShield::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirect
 {
     ANTWorldEntity *pOwner = m_pUnk160;
     Unk7F1ECBF8();
-    static_cast<APlayerEntity *>(pOwner)->Unk7F0A0190(-5);
-    static_cast<APlayerEntity *>(pOwner)->Unk7F0A5668(0);
+    static_cast<APlayerEntity *>(pOwner)->AddEnergy(-5);
+    static_cast<APlayerEntity *>(pOwner)->SetShielding(0);
     pOwner->SetState(2, -1.0f);
 }
 
@@ -170,7 +170,7 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
                     if (Unk7F077700(a_iUnk) == 1) {
                         TINT iDamage = -(TINT)((TFLOAT)Unk7F0768D4(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
-                        static_cast<APlayerEntity *>(m_pUnk160)->Unk7F0A0190(iDamage);
+                        static_cast<APlayerEntity *>(m_pUnk160)->AddEnergy(iDamage);
                     }
                     if (a_iUnk == 0x4A) {
                         TVector4 vDirection = *a_pOut - v;

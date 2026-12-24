@@ -45,7 +45,7 @@ struct TUnk80195B1CObject {
     // this word.
     TINT m_iUnk7C;        // 0x7C
     TUINT8 m_aUnk80[0x54]; // 0x80..0xD3
-    TFLOAT m_fUnkD4;       // 0xD4: read by ACrockerBehaviour's Unk7F111FF0
+    TFLOAT m_fUnkD4;       // 0xD4: read by ACrockerBehaviour's GetStageTime
     TFLOAT m_fUnkD8;       // 0xD8
     TFLOAT m_fUnkDC;       // 0xDC
     TUINT8 m_aUnkE0[0x4];  // 0xE0..0xE3

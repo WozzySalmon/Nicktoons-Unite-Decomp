@@ -55,7 +55,7 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TBOOL Unk7F0348D0(TUnk7F034800Effect *a_pEffect);
+    TBOOL UpdateEffect(TUnk7F034800Effect *a_pEffect);
 
     TUnk7F0349AC m_List; // 0x24
 };

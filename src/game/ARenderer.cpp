@@ -132,12 +132,12 @@ static inline void DestroyShader(T *a_pShader)
 // itself can't be included: ProDG stops silently on it in this unit).
 class AGUIRenderObject {
 public:
-    TViewport *Unk7F0351C4() __asm__("Unk7F0351C4__16AGUIRenderObject");
+    TViewport *GetViewport() __asm__("GetViewport__16AGUIRenderObject");
 };
 
 class TUnk7F03534C {
 public:
-    void Unk7F03534C(AGUIRenderObject *a_pUnk4) __asm__("Unk7F03534C__12TUnk7F03534CP16AGUIRenderObject");
+    void SetRenderObject(AGUIRenderObject *a_pUnk4) __asm__("SetRenderObject__12TUnk7F03534CP16AGUIRenderObject");
     // Declared (empty): with it a local is an ordinary stack object and
     // each call forms its address again (addi r3,r1,8); without it the
     // 8-byte local is a DImode candidate whose address GCC keeps in a
@@ -491,14 +491,14 @@ void ARenderer::Unk7F05633C(TFLOAT a_fDeltaTime)
 void ARenderer::Unk7F0566D0(TINT a_iIndex, TFLOAT)
 {
     AGUIRenderObject *pObject = TUnk801956D8::ms_pSingleton->m_apUnkC4[a_iIndex];
-    TViewport *pViewport = pObject->Unk7F0351C4();
+    TViewport *pViewport = pObject->GetViewport();
     TRenderInterface *pRenderer = TRenderInterface::ms_pSingleton;
     TRenderContext *pOld = pRenderer->GetCurrentContext();
     pRenderer->SetCurrentContext(pViewport->m_pRenderCtx);
     pViewport->m_pRenderCtx->SetAmbientColour(1.0f, 1.0f, 1.0f);
     pViewport->Begin();
     TUnk7F03534C oUnk;
-    oUnk.Unk7F03534C(pObject);
+    oUnk.SetRenderObject(pObject);
     Unk7F03535C(&oUnk, pViewport);
     Unk7F0353A8(&oUnk, pViewport);
     Unk7F03540C(&oUnk, pViewport);

@@ -25,10 +25,10 @@ public:
     // original fn_ names for other units' calls).
 
     // Returns the AI behaviour at 0x20 (fn_7F0C59F8).
-    AEnemyBehaviour *Unk7F0C59F8();
+    AEnemyBehaviour *GetEnemyBehaviour();
     AEnemy *GetEnemy() const;
-    TBOOL Unk7F0C7190();
-    TBOOL Unk7F0C72B4(TFLOAT a_fDeltaTime);
+    TBOOL StartKnockbackTask();
+    TBOOL IsKnockbackDone(TFLOAT a_fDeltaTime);
 
     virtual void Unk8(); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
@@ -54,13 +54,13 @@ public:
     virtual TFLOAT Unk7F0C7654(); // slot 26
 
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
-    void Unk7F0C591C(const void *a_pUnk);
+    void SetKnockbackInterrupts(const void *a_pUnk);
 
     TFLOAT m_fUnk40;   // 0x40: task override / random delay
     TFLOAT m_fUnk44;   // 0x44: the current attack's remaining time
     TFLOAT m_fUnk48;   // 0x48
     TUINT8 m_aUnk4C[0x8]; // 0x4C..0x53
-    TINT m_iUnk54;     // 0x54: the task chosen by Unk7F0C7190
+    TINT m_iUnk54;     // 0x54: the task chosen by StartKnockbackTask
 };
 
 inline TFLOAT AEnemySchedule::Unk7F0C7600() { return 0.5f; }

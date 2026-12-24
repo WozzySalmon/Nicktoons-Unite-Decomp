@@ -51,7 +51,7 @@ void AGoddardISDBehaviour::SelectSchedule()
         if (m_pUnkC4 != TNULL)
             bInRange = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bInRange) {
-            switch (Unk7F0EAFEC(Unk7F0C3568())) {
+            switch (Unk7F0EAFEC(GetSelectedEnemyDistanceSq())) {
             case 0x19:
                 iSchedule = 0x4D;
                 break;
@@ -128,7 +128,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
             if (fDist <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])
                 return 1;
         }
-        TFLOAT fOld = Unk7F0C3568();
+        TFLOAT fOld = GetSelectedEnemyDistanceSq();
         if (fOld >= pFloats->m_afUnk0[11] * pFloats->m_afUnk0[11])
             return 1;
     }
@@ -157,7 +157,7 @@ TINT AGoddardISDBehaviour::Unk7F0EAFEC(TFLOAT a_fDistSq)
     return iState;
 }
 
-TBOOL AGoddardISDBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL AGoddardISDBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1) {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
@@ -181,7 +181,7 @@ TBOOL AGoddardISDBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_
         *a_pf3 = pFloats->m_afUnk0[12];
         return 1;
     default:
-        return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+        return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
     }
 }
 

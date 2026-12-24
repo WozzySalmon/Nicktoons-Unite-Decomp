@@ -35,10 +35,10 @@ public:
     void SetBarScaleY(TFLOAT a_fValue);
     void SetFrameScaleX(TFLOAT a_fValue);
     void SetFrameScaleY(TFLOAT a_fValue);
-    void Unk7F0160A4(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
-    void Unk7F016118(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
-    void Unk7F01618C();
-    void Unk7F0161B8();
+    void SetFrameColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
+    void SetBarColour(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
+    void ResetFrameColour();
+    void ResetBarColour();
     void ResetColours();
     void SetFlashing(TINT a_iValue);
     void UpdateFlash();

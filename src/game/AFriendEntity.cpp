@@ -29,7 +29,7 @@ AFriendEntity::~AFriendEntity()
     delete m_pHelper;
 }
 
-void AFriendEntity::Unk7F076560()
+void AFriendEntity::CreateHelper()
 {
     m_pHelper = new TUnk7F0873E0(this);
 }
@@ -52,14 +52,14 @@ void AFriendEntity::Tick(TFLOAT a_fDeltaTime)
         m_pHelper->Unk7F087464(a_fDeltaTime);
 }
 
-void AFriendEntity::Unk7F076680(TUnk7F01D9B8 *a_pHudElement)
+void AFriendEntity::SetHudElement(TUnk7F01D9B8 *a_pHudElement)
 {
     m_pHudElement = a_pHudElement;
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(a_pHudElement);
     m_pHudElement->Unk7F017438(0);
 }
 
-void AFriendEntity::Unk7F0766D8(TINT a_iUnk)
+void AFriendEntity::ShowHudElement(TINT a_iUnk)
 {
     if (m_pHudElement != TNULL)
         m_pHudElement->Unk7F017438(a_iUnk);
@@ -67,12 +67,12 @@ void AFriendEntity::Unk7F0766D8(TINT a_iUnk)
 
 void AFriendEntity::Unk147()
 {
-    Unk7F0766D8(0);
+    ShowHudElement(0);
 }
 
-void AFriendEntity::Unk7F084690()
+void AFriendEntity::OnDeath()
 {
-    Unk7F0766D8(0);
+    ShowHudElement(0);
 }
 
 void AFriendEntity::Unk7F076760(TINT a_iUnk, TINT a_iRange)

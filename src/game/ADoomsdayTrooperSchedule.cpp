@@ -55,7 +55,7 @@ ADoomsdayTrooperSchedule::ADoomsdayTrooperSchedule()
     AppendCustomInterruptToSchedule(1, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
     AppendCustomInterruptToSchedule(0, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
     AppendCustomInterruptToSchedule(4, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12);
-    Unk7F0C591C(&lbl_80197DE8);
+    SetKnockbackInterrupts(&lbl_80197DE8);
 }
 
 void ADoomsdayTrooperSchedule::InitialiseClass()
@@ -81,7 +81,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);
         pEnemy->Unk7F0D0260(1);
-        (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C15AC(0);
+        (static_cast<AEnemyBehaviour *>(m_pUnk20))->FaceSelectedEnemy(0);
         return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x2C);
     }
     case 0x2D:
@@ -103,8 +103,8 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
         if (pTarget != TNULL) {
             TFLOAT fTime = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_fUnk80 + (static_cast<ANTWorldEntity *>(pTarget))->m_fUnk80;
             TVector4 vPoint;
-            AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(Unk7F0C59F8());
-            if (pBehaviour->Unk7F0C2374(&vPoint, fTime, -1, 0, 1, 1, 1))
+            AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(GetEnemyBehaviour());
+            if (pBehaviour->FindPointAroundTarget(&vPoint, fTime, -1, 0, 1, 1, 1))
                 return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x34);
         }
         return TFALSE;
@@ -148,12 +148,12 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
             OnTaskFinished(0x2D, 0);
         return;
     case 0x34:
-        (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C15AC(0);
+        (static_cast<AEnemyBehaviour *>(m_pUnk20))->FaceSelectedEnemy(0);
         if (Unk7F0C7660() != 0) {
             OnTaskFinished(0x34, 0);
             return;
         }
-        if (!((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() >
+        if (!((static_cast<AEnemyBehaviour *>(m_pUnk20))->GetSelectedEnemyDistanceSq() >
               g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38))
             (static_cast<AAINavigator *>(m_pUnk24))->Stop(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() - 1) <= 1U)
@@ -179,18 +179,18 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         {
             // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
             ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);
-            pEnemy->Unk7F0BE57C(m_pUnk18->m_fUnkC, m_pUnk18->Unk7F0E8424());
+            pEnemy->UpdateDeathFade(m_pUnk18->m_fUnkC, m_pUnk18->Unk7F0E8424());
         }
         return;
     case 0x35:
-        if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0ADC() != 0)
+        if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->HasShield() != 0)
             return;
         static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk3AC();
         static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk42C();
         OnTaskFinished(0x35, 0);
         return;
     case 0x1D: {
-        if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() <=
+        if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->GetSelectedEnemyDistanceSq() <=
                 g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38 ||
             Unk7F0C7660() != 0)
             OnTaskFinished(0x1D, 0);
@@ -230,7 +230,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         break;
     }
     case 0x33:
-        pEnemy->Unk7F0C07D8();
+        pEnemy->NotifyRemoved();
         break;
     }
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);

@@ -189,7 +189,7 @@ ABob::ABob()
     CreateInputComponent();
     CreateAIComponents();
     ResetComponents();
-    APlayerEntity::Unk7F09FC4C(0);
+    APlayerEntity::SetHumanControlled(0);
     m_fUnk158 = 2.0f;
     m_fUnk15C = 3.0f;
     m_oComponents.m_pMotor->Unk13(m_fUnk160 * m_fUnk15C + m_fUnk15C);
@@ -271,7 +271,7 @@ void ABob::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk564 == 1)
         m_oComponents.m_pMotor->Unk37(1);
-    if (Unk7F0803D4() != 0)
+    if (IsAttacking() != 0)
         TurnTowardsTarget();
     APlayerEntity::Tick(a_fDeltaTime);
 
@@ -387,7 +387,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 SetState(0x84, -1.0f);
                 m_iUnk31C = 1;
             } else {
-                Unk7F08CED4();
+                FireWeapon();
             }
             bHandled = TTRUE;
         } else if (s_strWandFire01.m_oString == pFrame->m_strName || s_strWandCharged.m_oString == pFrame->m_strName) {
@@ -396,7 +396,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             bHandled = TTRUE;
             SetState(2, -1.0f);
             ReturnToIdle(1);
-            Unk7F09C758();
+            ResetCharge();
         } else if (s_strSwappose.m_oString == pFrame->m_strName) {
             SetSoaked(1);
             m_iUnk564 = 1;
@@ -411,7 +411,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 m_pAnimD0->KillAllAnimations();
                 m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
             } else {
-                Unk7F08CED4();
+                FireWeapon();
             }
             bHandled = TTRUE;
         } else if (s_strSpatulaCharged.m_oString == pFrame->m_strName) {
@@ -426,7 +426,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             bHandled = TTRUE;
             SetState(2, -1.0f);
             ReturnToIdle(1);
-            Unk7F09C758();
+            ResetCharge();
         } else if (s_strKarateFire01.m_oString == pFrame->m_strName || s_strKarateFire02.m_oString == pFrame->m_strName ||
                    s_strKarateFire03.m_oString == pFrame->m_strName || s_strKarateKick.m_oString == pFrame->m_strName) {
             if (m_iUnk5A4 == 0) {
@@ -443,7 +443,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             if (s_strKarateKick.m_oString == pFrame->m_strName)
                 ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 0;
             bHandled = TTRUE;
-            Unk7F09C758();
+            ResetCharge();
         } else if (s_strWaterbombSwappose.m_oString == pFrame->m_strName) {
             UseWater(1);
             bHandled = TTRUE;
@@ -458,7 +458,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             if (m_iUnk380 == 0)
                 ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 0;
             else
-                Unk7F08CED4();
+                FireWeapon();
             bHandled = TTRUE;
         } else if (s_strKarateCharged.m_oString == pFrame->m_strName) {
             if (m_iUnk31C == 2) {
@@ -475,7 +475,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_pAnimD0->PlayAnimation(s_strIdleKarate.m_oString);
         } else if (s_strAmusing01.m_oString == pFrame->m_strName || s_strAmusing02.m_oString == pFrame->m_strName) {
             bHandled = TTRUE;
-            Unk7F0A76EC(1);
+            SetWeaponVisible(1);
             m_iUnk524 = 0;
         }
     } else if (m_iUnk55C == 1) {
@@ -522,15 +522,15 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         APlayerEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
-TBOOL ABob::Unk7F09C7FC()
+TBOOL ABob::CanCharge()
 {
     TBOOL bResult = TFALSE;
-    if (m_iUnk55C == 0 && APlayerEntity::Unk7F09C7FC())
+    if (m_iUnk55C == 0 && APlayerEntity::CanCharge())
         bResult = TTRUE;
     return bResult;
 }
 
-void ABob::Unk7F08CED4()
+void ABob::FireWeapon()
 {
     TINT iWeapon = m_iUnk174;
     if (iWeapon == 1) {
@@ -542,9 +542,9 @@ void ABob::Unk7F08CED4()
             m_pUnk320 = ((AWeaponBubbleWand *)m_pUnk548)->m_pUnk1C;
             m_vUnk330 = *GetHalfSize();
             m_iUnk344 = iWeapon;
-            Unk7F09F0B0(1);
+            UpdateCarryBox(1);
         } else {
-            Unk7F0A3240();
+            StopAttack();
         }
     } else if (iWeapon == 0) {
         ((AWeaponFoamGloves *)m_pUnk550)->m_iUnk24 = 1;
@@ -572,17 +572,17 @@ void ABob::PlayChargeAnimation() {
 
 }
 
-TBOOL ABob::Unk7F09C768(TINT a_iUnk)
+TBOOL ABob::CanAttack(TINT a_iUnk)
 {
     if (m_pAnimD0->IsPlayingAnimation(s_strSwappose.m_oString) != 0
         || (m_iUnk55C == 1
             && (m_iUnk564 == 1 || m_iUnk568 == 1 || GetState() == 0x90 || GetState() == 0x91
                 || GetState() == 0x8E)))
         return TFALSE;
-    return APlayerEntity::Unk7F09C768(a_iUnk);
+    return APlayerEntity::CanAttack(a_iUnk);
 }
 
-TBOOL ABob::Unk7F0A2B08()
+TBOOL ABob::CanJumpAttack()
 {
     if (m_pAnimD0->IsPlayingAnimation(s_strSwappose.m_oString) != 0)
         return TFALSE;
@@ -595,10 +595,10 @@ TBOOL ABob::Unk7F0A2B08()
         }
         return TFALSE;
     }
-    return APlayerEntity::Unk7F0A2B08();
+    return APlayerEntity::CanJumpAttack();
 }
 
-void ABob::Unk7F0A76E4(TINT a_iUnk)
+void ABob::Attack(TINT a_iUnk)
 {
     m_iUnk5A8 = a_iUnk;
     if (m_iUnk55C == 0) {
@@ -664,7 +664,7 @@ void ABob::Unk7F0A76E4(TINT a_iUnk)
             }
 
             const TFLOAT fDistance = 0.15f;
-            TVector4 vDirection = Unk7F0A58D0(this, m_vTranslation);
+            TVector4 vDirection = GetAimDirection(this, m_vTranslation);
             vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40);
             TVector4 vTarget = GetCentre() + vDirection * fDistance;
             if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE) {
@@ -689,9 +689,9 @@ void ABob::Unk7F0A76E4(TINT a_iUnk)
 
 TBOOL ABob::SetWeapon(TINT a_iUnk)
 {
-    Unk7F0A43A4();
+    ClearQueuedVoice();
     if (m_pUnk44C != TNULL)
-        Unk7F0A5E1C();
+        EndPossession();
 
     switch (a_iUnk) {
     case 1:
@@ -699,7 +699,7 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
         ((AWeapon *)m_pUnk548)->Unk7F18B490(TTRUE);
         ((AWeapon *)m_pUnk554)->Unk7F18B490(TFALSE);
         m_pUnk444 = (AWeapon *)m_pUnk548;
-        Unk7F0A433C(0x88, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk1C);
+        QueueVoice(0x88, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk1C);
         break;
     case 3:
         ((AWeapon *)m_pUnk550)->Unk7F18B490(TFALSE);
@@ -729,9 +729,9 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
     return TTRUE;
 }
 
-void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+void ABob::StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    if (IsDead() != 0 || m_iUnk56C != 0 || Unk7F08045C() != 0)
+    if (IsDead() != 0 || m_iUnk56C != 0 || IsShielding() != 0)
         return;
     m_iUnk380 = 0;
     m_fUnk384 = 0.0f;
@@ -765,7 +765,7 @@ void ABob::Unk7F084798(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     }
     m_oComponents.m_pMotor->Unk37(0);
     m_oComponents.m_pMotor->Unk41(0);
-    APlayerEntity::Unk7F084798(a_iUnk1, a_iUnk2, a_iUnk3);
+    APlayerEntity::StopActions(a_iUnk1, a_iUnk2, a_iUnk3);
 }
 
 void ABob::DripWater()
@@ -817,7 +817,7 @@ void ABob::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         APlayerEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void ABob::Unk7F0A76F8()
+void ABob::UpdateAttackState()
 {
     if (m_iUnk31C == 1) {
         switch (m_iUnk174) {
@@ -982,7 +982,7 @@ TBOOL ABob::IsAtWater()
 {
     ANTWorldEntity *pEntity = TNULL;
     if (!IsBusy())
-        pEntity = Unk7F0A0CE8(8, 0);
+        pEntity = FindTarget(8, 0);
     if (pEntity == TNULL || !pEntity->IsExactly(&APropWater::ms_oClass)
         || pEntity->m_fUnk80 <= TVector4::Distance(pEntity->m_vTranslation, m_vTranslation))
         return TFALSE;
@@ -995,7 +995,7 @@ TBOOL ABob::IsAtWater()
     return TFALSE;
 }
 
-void ABob::Unk7F084690()
+void ABob::OnDeath()
 {
     if (m_iUnk55C == 1) {
         SetSoaked(0);
@@ -1014,17 +1014,17 @@ void ABob::Unk7F084690()
         m_iUnk380 = 0;
         m_fUnk384 = 0.0f;
     }
-    APlayerEntity::Unk7F084690();
+    APlayerEntity::OnDeath();
 }
 
 void ABob::SetVisible(TINT a_iUnk)
 {
     APlayerEntity::SetVisible(a_iUnk);
     if (m_oComponents.m_pUnk14->m_iUnk10 == 0)
-        Unk7F0A76EC(a_iUnk);
+        SetWeaponVisible(a_iUnk);
 }
 
-void ABob::Unk7F0A76EC(TINT a_iUnk)
+void ABob::SetWeaponVisible(TINT a_iUnk)
 {
     switch (m_iUnk174) {
     case 1:
@@ -1041,7 +1041,7 @@ void ABob::Unk7F0A76EC(TINT a_iUnk)
 
 void ABob::SetState(TINT a_iState, TFLOAT a_fTime)
 {
-    if (Unk7F0A6934(a_iState, a_fTime))
+    if (SetPossessedState(a_iState, a_fTime))
         return;
     if (m_iUnk56C != 0 && a_iState != 0x84)
         return;
@@ -1050,7 +1050,7 @@ void ABob::SetState(TINT a_iState, TFLOAT a_fTime)
         return;
     }
     if (a_iState != GetState() && a_iState == 0x83)
-        Unk7F084690();
+        OnDeath();
     if (a_iState == 0x90) {
         m_oComponents.m_pMotor->Unk26();
         m_oComponents.m_pMotor->Unk41(TTRUE);
@@ -1064,7 +1064,7 @@ void ABob::SetState(TINT a_iState, TFLOAT a_fTime)
         APlayerEntity::SetState(a_iState, a_fTime);
 }
 
-void ABob::Unk7F0A3240()
+void ABob::StopAttack()
 {
     switch (m_iUnk174) {
     case 1: {
@@ -1095,20 +1095,20 @@ void ABob::Unk7F0A3240()
     }
     if (GetState() != 0x85 && GetState() != 0x92)
         m_oComponents.m_pMotor->Unk37(0);
-    APlayerEntity::Unk7F0A3240();
+    APlayerEntity::StopAttack();
 }
 
-void ABob::Unk7F09C968(TINT a_iUnk)
+void ABob::UpdateAttackButton(TINT a_iUnk)
 {
     if (m_iUnk55C == 0 && a_iUnk != 0 && GetState() != 0x85 && GetState() != 0x92)
         m_oComponents.m_pMotor->Unk37(0);
-    APlayerEntity::Unk7F09C968(a_iUnk);
+    APlayerEntity::UpdateAttackButton(a_iUnk);
 }
 
-TBOOL ABob::Unk7F0A3260()
+TBOOL ABob::CanAirAttack()
 {
     if (m_iUnk55C == 0)
-        return APlayerEntity::Unk7F0A3260();
+        return APlayerEntity::CanAirAttack();
     TBOOL bResult = TFALSE;
     if (m_iUnk598 != 0 && HasSoakUpgrade())
         bResult = TTRUE;
@@ -1135,7 +1135,7 @@ void ABob::UseWater(TINT a_iUnk)
 {
     ANTWorldEntity *pEntity = TNULL;
     if (!IsBusy() || a_iUnk == 1)
-        pEntity = Unk7F0A0CE8(8, 0);
+        pEntity = FindTarget(8, 0);
     if (pEntity == TNULL
         || pEntity->m_fUnk80 <= TVector4::Distance(pEntity->m_vTranslation, m_vTranslation) - m_fUnk80)
         return;
@@ -1277,14 +1277,14 @@ TBOOL ABob::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 TFLOAT ABob::GetEyeHeight() { return 0.5f; }
 
-TBOOL ABob::Unk7F0A7708()
+TBOOL ABob::CanUseSpecial()
 {
     if (m_iUnk55C == 0 && CanSoak() == 1)
         return TTRUE;
     return TFALSE;
 }
 
-void ABob::Unk7F0A7710(TINT a_iUnk)
+void ABob::UseSpecial(TINT a_iUnk)
 {
     if (a_iUnk != 1 && m_iUnk55C == 0) {
         m_oComponents.m_pMotor->Unk26();
@@ -1310,7 +1310,7 @@ const TCHAR *ABob::Unk195()
     return "Bob";
 }
 
-TINT ABob::Unk7F0A771C()
+TINT ABob::GetNumIdleAnimations()
 {
     switch (m_iUnk174) {
     case 0:
@@ -1322,7 +1322,7 @@ TINT ABob::Unk7F0A771C()
     return 0;
 }
 
-TINT ABob::Unk7F0A7724(TINT a_iUnk)
+TINT ABob::PlayIdleAnimation(TINT a_iUnk)
 {
     switch (m_iUnk174) {
     case 0:
@@ -1339,7 +1339,7 @@ TINT ABob::Unk7F0A7724(TINT a_iUnk)
             return 1;
         case 1:
             m_pAnimD0->PlayAnimation(s_strAmusing02.m_oString);
-            Unk7F0A76EC(0);
+            SetWeaponVisible(0);
             return 1;
         }
         break;
@@ -1354,14 +1354,14 @@ TBOOL ABob::Unk7F0A56A8()
     return APlayerEntity::Unk7F0A56A8();
 }
 
-TBOOL ABob::Unk7F09CFE4()
+TBOOL ABob::CanUseWeapon()
 {
     if (m_iUnk55C == 1 || m_pAnimD0->IsPlayingAnimation(s_strSwappose.m_oString) != 0)
         return TFALSE;
-    return APlayerEntity::Unk7F09CFE4();
+    return APlayerEntity::CanUseWeapon();
 }
 
-void ABob::Unk7F0A7704()
+void ABob::PlaySpecialSound()
 {
     ASoundManager::ms_pSingleton->Unk7F03CE84(0xAD, *(const TVector3 *)((TUINT8 *)this + 0x60), -1.0f);
 }

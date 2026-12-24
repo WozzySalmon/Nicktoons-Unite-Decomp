@@ -70,7 +70,7 @@ TBOOL APopperSchedule::StartTask(TINT a_iUnk)
         // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-        if (pEnemy->Unk7F0C0840() != 0) {
+        if (pEnemy->IsKnockedDown() != 0) {
             static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x1e, -1.0f);
             return TTRUE;
         }
@@ -97,7 +97,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // m_pUnk0C points at the ANTCharEntity base of the owner; AEnemy is
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-        if (pEnemy->Unk7F0C0840() != 0) {
+        if (pEnemy->IsKnockedDown() != 0) {
             if (m_pUnk18->m_fUnkC > 0.67f) {
                 OnTaskFinished(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
             }

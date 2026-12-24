@@ -31,7 +31,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
@@ -40,19 +40,19 @@ public:
     virtual void OnAnimationEnd(class AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F0C07D8(); // slot 146
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void NotifyRemoved(); // slot 146
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
 
     // Non-virtual helpers.
-    void Unk7F0FF608();
-    TVector4 Unk7F0FF730();
-    TVector4 Unk7F0FF8CC();
-    void Unk7F10036C(TFLOAT a_fDeltaTime);
-    void Unk7F100590(TINT a_iState);
-    void Unk7F100744(TFLOAT a_fDeltaTime);
-    void Unk7F100E68();
-    void Unk7F101F50();
+    void FindWaypoints();
+    TVector4 GetWantedPosition();
+    TVector4 GetWantedFacing();
+    void CheckPhase(TFLOAT a_fDeltaTime);
+    void SetPhase(TINT a_iState);
+    void UpdateLaserSweep(TFLOAT a_fDeltaTime);
+    void SpawnMinions();
+    void RemoveLaser();
 
     // Inline; the linker dropped the unit's out-of-line copy.
     TINT GetUnk410() const TSTRIPPED;

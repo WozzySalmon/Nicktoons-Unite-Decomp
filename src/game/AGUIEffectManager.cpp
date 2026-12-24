@@ -47,7 +47,7 @@ TBOOL AGUIEffectManager::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk7F034800Effect *pEffect = static_cast<TUnk7F034800Effect *>(it.m_pNode);
         it = TUnk7F0349AC::Iterator(pEffect->m_pNext);
         pEffect->m_fTime -= a_fDeltaTime;
-        if (Unk7F0348D0(pEffect) == TFALSE) {
+        if (UpdateEffect(pEffect) == TFALSE) {
             pEffect->m_uiMode = 0;
             pEffect->Unk2(0);
             pEffect->Remove();
@@ -57,7 +57,7 @@ TBOOL AGUIEffectManager::OnUpdate(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL AGUIEffectManager::Unk7F0348D0(TUnk7F034800Effect *a_pEffect)
+TBOOL AGUIEffectManager::UpdateEffect(TUnk7F034800Effect *a_pEffect)
 {
     switch (a_pEffect->m_uiMode) {
     case 1: {
@@ -85,7 +85,7 @@ TBOOL AGUIEffectManager::Unk7F0348D0(TUnk7F034800Effect *a_pEffect)
     }
 }
 
-// After Unk7F0348D0's constants (0.0f, 1.0f) the original's .rodata has six
+// After UpdateEffect's constants (0.0f, 1.0f) the original's .rodata has six
 // more that no code uses: 0.0f, 1.0f, 0.0f, 1.0f, 1.0f, 0.0f. They are the
 // constants of functions that were emitted, then removed by the linker
 // (TSTRIPPED). These stand-ins give them; what the functions were is unknown.

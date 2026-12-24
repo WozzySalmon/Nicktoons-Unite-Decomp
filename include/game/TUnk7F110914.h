@@ -25,14 +25,14 @@ public:
 // 1). It has no data, so a derived object's vptr is at 0.
 class TUnk7F110B68Node {
 public:
-    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition) = 0; // slot 1
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) = 0; // slot 1
 };
 
 // The test that accepts every position (vtable lbl_80070460; its function
 // is emitted after the unit's static initialiser, so it is inline).
 class TUnk80070460 : public TUnk7F110B68Node {
 public:
-    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition) { return TTRUE; }
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) { return TTRUE; }
 };
 
 // The waypoint record: a format string, the list of positions and the chosen
@@ -66,7 +66,7 @@ public:
 class TUnk7F110C64 : public TUnk7F110B68Node {
 public:
     TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
-    virtual TBOOL Unk7F110CF4(const TVector4 &a_rcPosition);
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition);
 
     TUINT8 m_aUnk4[0xC];            // 0x4..0xF
     // 0x10..0x3F: the three comparison points (three members: the

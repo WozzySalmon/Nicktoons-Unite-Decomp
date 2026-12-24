@@ -28,7 +28,7 @@ void TUnk7F0A8010::Unk7F0A806C(TINT a_iFlags)
         TFree(this);
 }
 
-void TUnk7F0A8010::Unk7F0A8094(ANTCharEntity *a_pTarget)
+void TUnk7F0A8010::Add(ANTCharEntity *a_pTarget)
 {
     Unk7F0A8614()->m_pTarget = a_pTarget;
     Unk7F0A81DC();
@@ -36,16 +36,16 @@ void TUnk7F0A8010::Unk7F0A8094(ANTCharEntity *a_pTarget)
 
 void *TUnk7F0A8010::Unk7F0A80D0(ANTCharEntity *a_pTarget)
 {
-    for (TINT i = 0; i < Unk7F0A7104(); i++) {
+    for (TINT i = 0; i < GetNumFollowers(); i++) {
         if (m_aEntries[i].m_pTarget == a_pTarget)
             return &m_aEntries[i].m_vPosition;
     }
     return (void *)&TVector4::VEC_ZERO;
 }
 
-void TUnk7F0A8010::Unk7F0A8144(ANTWorldEntity *a_pOwner)
+void TUnk7F0A8010::Remove(ANTWorldEntity *a_pOwner)
 {
-    for (TINT i = 0; i < Unk7F0A7104(); i++) {
+    for (TINT i = 0; i < GetNumFollowers(); i++) {
         TUnk7F0A8010Entry *pEntries = m_aEntries;
         if (pEntries[i].m_pTarget == (ANTCharEntity *)a_pOwner) {
             pEntries[i].m_pTarget = TNULL;
@@ -58,13 +58,13 @@ void TUnk7F0A8010::Unk7F0A8144(ANTWorldEntity *a_pOwner)
 
 void TUnk7F0A8010::Unk7F0A81DC()
 {
-    if (Unk7F0A7104() <= 0)
+    if (GetNumFollowers() <= 0)
         return;
 
     TFLOAT fStart = lbl_801984C8 - s_fFanAngle * 0.5f;
     TFLOAT fStep;
-    if (Unk7F0A7104() > 1)
-        fStep = s_fFanAngle / (TFLOAT)(Unk7F0A7104() - 1);
+    if (GetNumFollowers() > 1)
+        fStep = s_fFanAngle / (TFLOAT)(GetNumFollowers() - 1);
     else
         fStep = 0.0f;
 
@@ -80,7 +80,7 @@ void TUnk7F0A8010::Unk7F0A81DC()
         vForward *= fReach + lbl_80195A40;
     else
         vForward *= lbl_80195A40;
-    if (Unk7F0A7104() <= 1)
+    if (GetNumFollowers() <= 1)
         vForward.RotateY(lbl_801984C8);
     else
         vForward.RotateY(fStart);
@@ -88,14 +88,14 @@ void TUnk7F0A8010::Unk7F0A81DC()
     ANTCharEntity *apTargets[4];
     TINT iCount = 0;
     TINT i;
-    for (i = 0; i < Unk7F0A7104(); i++) {
+    for (i = 0; i < GetNumFollowers(); i++) {
         apTargets[iCount] = m_aEntries[i].m_pTarget;
         iCount++;
         m_aEntries[i].m_vPosition = m_pPlayer->m_vTranslation + vForward;
         vForward.RotateY(fStep);
     }
 
-    for (i = 0; i < Unk7F0A7104(); i++) {
+    for (i = 0; i < GetNumFollowers(); i++) {
         TVector4 vWanted;
         TVector4 vDirection;
         vWanted = GetEntries()[i].m_vPosition - m_pPlayer->m_vTranslation;

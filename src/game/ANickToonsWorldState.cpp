@@ -231,7 +231,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_fUnk9C <= 0.0f) {
             if (m_pUnk58->m_uiUnk08 == 0xC) {
                 g_oTheApp.SetUnk74(0);
-                AGameLoader::Unk7F00FE58(0x12, 1);
+                AGameLoader::EndLevel(0x12, 1);
                 return TTRUE;
             }
             m_iUnk88 = 1;
@@ -255,7 +255,7 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iUnkA0 = 1;
         } else {
             g_oTheApp.SetUnk74(0);
-            AGameLoader::Unk7F00FE58(iCmd, 0);
+            AGameLoader::EndLevel(iCmd, 0);
             m_iUnkA0 = 0;
         }
         return TTRUE;
@@ -263,13 +263,13 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iUnk8C != 0) {
         TINT iLevel = m_pUnk58->m_uiUnk08;
         g_oTheApp.SetUnk74(0);
-        AGameLoader::Unk7F00FE58(iLevel, 0);
+        AGameLoader::EndLevel(iLevel, 0);
         m_iUnkA0 = 0;
         return TTRUE;
     }
     if (m_iUnk74 != 0) {
         g_oTheApp.SetUnk74(0);
-        AGameLoader::Unk7F00FE58(0x12, 0);
+        AGameLoader::EndLevel(0x12, 0);
         return TTRUE;
     }
     if (m_iUnk68 != 0)

@@ -52,7 +52,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_fUnk18 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->Unk7F1965B0(Unk7F18BA04(), 1);
         if (fAmount >= 1.0f) {
-            ((APlayerEntity *)m_pEntity)->Unk7F0A0190(-(TINT)fAmount);
+            ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fAmount);
             m_fUnk18 = 0.0f;
         }
         if (((APlayerEntity *)m_pEntity)->IsEmpty() == TTRUE) {
@@ -71,7 +71,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         m_fUnk20 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk20 * -(TFLOAT)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk0C;
         if (fAmount < -1.0f) {
-            ((APlayerEntity *)m_pEntity)->Unk7F0A0190((TINT)fAmount);
+            ((APlayerEntity *)m_pEntity)->AddEnergy((TINT)fAmount);
             m_fUnk20 = 0.0f;
         }
     }

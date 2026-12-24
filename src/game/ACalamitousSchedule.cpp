@@ -162,7 +162,7 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0xB1:
-        if (((TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F118E68() != 0)
+        if (((TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedMoveStart() != 0)
             OnTaskFinished(0xB1, 0);
         return;
     default:

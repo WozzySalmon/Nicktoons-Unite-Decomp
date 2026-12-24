@@ -76,7 +76,7 @@ inline TFLOAT AAIBehaviour::Unk7F1B9C44() { return 2.5f; }
 
 inline TFLOAT AAIBehaviour::Unk7F1B9C50() { return 1.3f; }
 
-inline void *AAIBehaviour::Unk7F1B9C5C() { return TNULL; }
+inline void *AAIBehaviour::GetLOSCollisionFunctor() { return TNULL; }
 
 inline void AAIBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
 
@@ -85,7 +85,7 @@ inline TUnk7F0AEBDCNode *AAIBehaviour::ChooseEnemy() { return (TUnk7F0AEBDCNode 
 inline TBOOL AAIBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pUnkC4 == TNULL || Unk7F1B833C(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
+    if ((m_pUnkC4 == TNULL || IsTargetValid(m_pUnkC4->m_pUnk08) == 0) && !m_pUnk24.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -143,7 +143,7 @@ void AAIBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         m_fUnk18 = 0.1f;
 }
 
-TBOOL AAIBehaviour::Unk7F1B7758() { return TFALSE; }
+TBOOL AAIBehaviour::CheckLure() { return TFALSE; }
 
 void AAIBehaviour::SelectSchedule()
 {
@@ -285,7 +285,7 @@ void AAIBehaviour::UpdateEnvironment()
     const TVector4 &rPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     TFLOAT fRange = Unk7F1B9C14();
-    AEntityHashResult *pResults = pHash->Unk7F075B94(&rPosition, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
+    AEntityHashResult *pResults = pHash->FindInRadius(&rPosition, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
     TFLOAT fRangeSq = Unk7F1B9C14();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {
@@ -301,7 +301,7 @@ void AAIBehaviour::UpdateEnvironment()
             if (Unk7F1B9C30(pResults[i].m_pEntity) != 0)
                 break;
             if (IsEnemy((ANTCharEntity *)pResults[i].m_pEntity) == 0 &&
-                Unk7F1B833C((ANTCharEntity *)pResults[i].m_pEntity) != 0 &&
+                IsTargetValid((ANTCharEntity *)pResults[i].m_pEntity) != 0 &&
                 IsInEnemyList(pResults[i].m_pEntity) == 0)
                 AddEnemy(pResults[i].m_pEntity);
         }
@@ -316,7 +316,7 @@ void AAIBehaviour::Unk7F1B8318()
     this->m_fUnkDC = 10.0f;
 }
 
-TINT AAIBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity) { return 0; }
+TINT AAIBehaviour::IsTargetValid(ANTCharEntity *a_pEntity) { return 0; }
 
 TBOOL AAIBehaviour::IsInEnemyList(ANTWorldEntity *a_pEntity)
 {
@@ -422,7 +422,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
         vDir = vTarget - vEye;
         TFLOAT fRange = vDir.Magnitude();
         vDir.Divide(fRange);
-        ACollisionObject *pHit = pWorld->CollideRaySolidFast(vEye, vDir, fRange, pIgnore, Unk7F1B9C5C(), 0, -0xB1, 0x27);
+        ACollisionObject *pHit = pWorld->CollideRaySolidFast(vEye, vDir, fRange, pIgnore, GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
         if (fRange > Unk7F1B9C14() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (pEnemy->m_fLostTime > 10.0f) {

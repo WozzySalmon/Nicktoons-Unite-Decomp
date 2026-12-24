@@ -36,7 +36,7 @@ public:
     void Unk7F076878() __asm__("Unk149__13AFriendEntity");
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084690();                     // slot 46
+    virtual void OnDeath();                     // slot 46
     virtual TBOOL IsPlayerControlled();                    // slot 81
 
     // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
@@ -48,9 +48,9 @@ public:
     virtual void Unk148();                          // slot 148
     virtual void Unk149();                          // slot 149
 
-    void Unk7F076560();
-    void Unk7F076680(TUnk7F01D9B8 *a_pHudElement);
-    void Unk7F0766D8(TINT a_iUnk);
+    void CreateHelper();
+    void SetHudElement(TUnk7F01D9B8 *a_pHudElement);
+    void ShowHudElement(TINT a_iUnk);
     void Unk7F076760(TINT a_iUnk, TINT a_iRange);
     void Unk7F07678C(TINT a_iUnk);
     void Unk7F0767A0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);

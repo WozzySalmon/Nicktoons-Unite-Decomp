@@ -97,7 +97,7 @@ public:
     void Unk7F013E98(TINT a_iValue, TINT a_iIndex, TINT a_iUnk);
     void Unk7F013F00();
     void Unk7F013AA0();
-    TINT Unk7F013DD0(TInputDeviceController *a_pDevice);
+    TINT GetControllerPort(TInputDeviceController *a_pDevice);
 
     TUnk7F21863C *m_pUnk58;       // 0x58
     T2GUIRectangle *m_pUnk5C;       // 0x5C

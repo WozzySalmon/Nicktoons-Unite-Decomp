@@ -5,7 +5,7 @@
 #include "game/AEntityHash.h"
 
 // The entity-search callback AProjectileFreezeRayCharged passes to
-// AEntityHash::Unk7F075B94. Its vtable is the table at 0x8008BBF0, with one
+// AEntityHash::FindInRadius. Its vtable is the table at 0x8008BBF0, with one
 // slot; the function is emitted inline after this unit's static initialiser.
 class TUnk8008BBF0 : public AEntityHashCallback {
 public:

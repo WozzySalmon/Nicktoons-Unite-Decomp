@@ -26,7 +26,7 @@ checked here:
 
 - All 15,646 functions of `src/` compiled with both: no match is lost with 3.9.3,
   and the only two that come out differently are both much closer: `fn_7F21EAB0`
-  (102 to 20 differing, then matched) and AGUITextureFactory `Unk7F0379D8` (58
+  (102 to 20 differing, then matched) and AGUITextureFactory `LoadPNM` (58
   to 5). The full build gives the same `main.dol` and `vmtext.bin`.
 - What differs is a float read as an integer (`*(TINT *)&fValue`): 3.9.3 gives
   each its own stack slot, the older versions share one.
@@ -86,7 +86,7 @@ A sweep of all 258 functions the objdiff report still lists as unmatched
 (fncmp `-v` with each version) gave exactly 3.7's result with 3.5, 3.5b140
 and 3.8.1 for every one of them; 3.9.3 compiled about half (its assembler
 rejects the `__asm__("fn_...")` labels of the other units' functions) and
-differed only on AGUITextureFactory `Unk7F0379D8`
+differed only on AGUITextureFactory `LoadPNM`
 (87 to 69 differing instructions, still far off). The compiler version is
 not behind the remaining near misses.
 

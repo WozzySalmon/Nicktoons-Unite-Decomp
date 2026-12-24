@@ -24,7 +24,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void Unk7F07E24C(); // slot 99
     virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100
     virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101
@@ -41,7 +41,7 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145: returns 0
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
+    virtual void Reset(TINT a_iUnk); // slot 147
     virtual TFLOAT Unk7F0CB044(); // slot 179
 
     // Clears the grunt's active projectile (fn_7F0C9E34).

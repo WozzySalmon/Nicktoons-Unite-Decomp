@@ -29,7 +29,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual TBOOL UpdateSequenceAnimation(void *a_pUnk); // slot 76
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98 (inline)
@@ -40,9 +40,9 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145 (inline)
-    virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
-    virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
-    virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
+    virtual void Reset(TINT a_iUnk); // slot 147
+    virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
+    virtual void SetFrozen(TINT a_iUnk); // slot 156
 
     // Helpers, all before the unit's static initialiser.
     void Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2);

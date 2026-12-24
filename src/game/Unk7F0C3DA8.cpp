@@ -236,7 +236,7 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
             // The cast is made once, with its null check, before the store.
             AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->Unk7F080774(pClass));
             pNode->m_pUnk08 = pEnemy;
-            pNode->m_pUnk08->Unk7F0BCCC0(0);
+            pNode->m_pUnk08->Reset(0);
             pNode->m_pUnk08->SetInHash(0);
             pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
             ANTEntityManager::ms_pSingleton->Unk7F080878(pNode->m_pUnk08);
@@ -264,7 +264,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         for (; it != itEnd; ++it) {
             TUnk7F0C4D4C *pNode = it;
             if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pUnk3F0 != TNULL) {
-                pNode->m_pUnk08->m_pUnk3F0->Unk7F0C7E1C(pNode->m_pUnk08);
+                pNode->m_pUnk08->m_pUnk3F0->RemoveEnemy(pNode->m_pUnk08);
                 pNode->Remove();
                 pEnemy = pNode->m_pUnk08;
                 ANTEntityManager::ms_pSingleton->Unk7F080828(pEnemy);
@@ -286,10 +286,10 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         pEnemy->AddTarget(static_cast<ANTWorldEntity *>(a_pUnk38));
         if (a_pUnk40 != TNULL)
             pEnemy->m_oComponents.GetBehaviour()->SetPathNode(static_cast<ANTWorldEntity *>(a_pUnk40));
-        pEnemy->Unk7F0BCCC0(1);
+        pEnemy->Reset(1);
         pEnemy->SetInHash(1);
         pEnemy->UpdateAttachments();
-        pEnemy->Unk7F0BFB04(m_iUnk1B4);
+        pEnemy->SetFrozen(m_iUnk1B4);
         pEnemy->SetUnkB8Bit6();
         if (a_iUnk == 1)
             TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(static_cast<ANTWorldEntity *>(pEnemy));
@@ -317,7 +317,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
 
     if (pFound) {
         pFound->Remove();
-        a_pEnemy->Unk7F0BCCC0(0);
+        a_pEnemy->Reset(0);
         a_pEnemy->SetInHash(0);
         a_pEnemy->ClearUnkB8Bit6();
         ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
@@ -342,7 +342,7 @@ void TUnk80195AE0::Unk7F0C47C0(TINT a_iValue)
     if (m_iUnk1B4 != a_iValue) {
         for (TINT i = 0; i <= 26; i++) {
             for (T2DList<TUnk7F0C4D4C>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
-                it->m_pUnk08->Unk7F0BFB04(a_iValue);
+                it->m_pUnk08->SetFrozen(a_iValue);
         }
         m_iUnk1B4 = a_iValue;
     }
@@ -353,7 +353,7 @@ void TUnk80195AE0::Unk7F0C4894(TINT a_iIndex)
 {
     T2DList<TUnk7F0C4D4C> *pList = &m_aoUnkDC[a_iIndex];
     while (!pList->IsEmpty())
-        pList->Back()->m_pUnk08->Unk7F0C07D8();
+        pList->Back()->m_pUnk08->NotifyRemoved();
 }
 
 void TUnk80195AE0::Unk7F0C48FC(TINT a_iUnk)

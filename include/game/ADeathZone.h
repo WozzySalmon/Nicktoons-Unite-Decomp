@@ -40,12 +40,12 @@ public:
     TBOOL IsEmpty() const;
     ADeathZoneEntry *PopFront();
     void PushBack(ADeathZoneEntry *a_pNode);
-    ADeathZoneEntry *Unk7F15F974();
-    void Unk7F15F9A8();
+    ADeathZoneEntry *PopBack();
+    void DeleteAll();
     TDeathZoneNodeRef Begin() const;
     TDeathZoneNodeRef End() const;
-    ADeathZoneEntry *Unk7F15FA10();
-    TUINT Unk7F15FA18();
+    ADeathZoneEntry *Front();
+    TUINT Size();
 };
 
 extern TDeathZoneList s_aADeathZoneFreeList80197404;
@@ -67,14 +67,14 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
 
-    static void Unk7F15E834();
-    static void Unk7F15E88C();
+    static void CreateVictims();
+    static void DeleteVictims();
 
     // r3 is the hidden return slot and r4 this zone.
-    TVector4 Unk7F15EED4() const;
-    void Unk7F15EFE4();
-    void Unk7F15F1B4();
-    void Unk7F15F584(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime);
+    TVector4 GetClosestRespawnPoint() const;
+    void RemovePlayers();
+    void RemoveAllVictims();
+    void UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime);
     void Unk7F15F814();
 
     TString8 m_astrUnkD0[15];         // 0xD0..0x183: respawn point names

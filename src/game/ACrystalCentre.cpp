@@ -32,15 +32,15 @@ ACrystalCentre::ACrystalCentre()
     ClearEffect(m_iUnk1E0, m_pUnk1E4);
 }
 
-void ACrystalCentre::Unk7F1FA494(const TString8 &a_rModelName, TFLOAT a_fTime)
+void ACrystalCentre::LoadModelWithTime(const TString8 &a_rModelName, TFLOAT a_fTime)
 {
-    ACrystalIce::Unk7F1FA050(a_rModelName);
+    ACrystalIce::LoadModel(a_rModelName);
     m_fUnk190 = a_fTime;
 }
 
-void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
+void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 {
-    ACrystalIce::Unk7F1FB784(a_rUnk1, a_rUnk2);
+    ACrystalIce::Spawn(a_rUnk1, a_rUnk2);
 
     AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
@@ -62,7 +62,7 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
     m_iUnk1E0 = 1;
 }
 
-void ACrystalCentre::Unk7F1FA680()
+void ACrystalCentre::Hide()
 {
     SetVisible(0);
     m_iUnk188 = 0;

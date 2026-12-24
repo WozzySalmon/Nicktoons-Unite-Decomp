@@ -14,17 +14,17 @@ public:
     static void Unk7F00FCF4();
     static void Unk7F00FCF8();
     // Starts the front end's opening movie.
-    static void Unk7F00FCFC();
+    static void StartFrontEnd();
     // Loads the level a_pLevel (Unk7F06D3C0's result) behind the loading
     // screen.
-    static void Unk7F00FD48(const void *a_pLevel);
+    static void LoadLevel(const void *a_pLevel);
     // Set up and clear the level's object lists.
-    static void Unk7F00FDDC();
-    static void Unk7F00FE10();
+    static void CreateLevelPools();
+    static void DestroyLevelPools();
     // Waits for the loaders, frees the level, then starts a_iLevel: 0x12 is
     // the main menu, 0x11 and 4 play a movie first. With a_bUnk set, the
     // save data marks the game finished and the movie before 0x12 plays.
-    static void Unk7F00FE58(TINT a_iLevel, TBOOL a_bUnk);
+    static void EndLevel(TINT a_iLevel, TBOOL a_bUnk);
 };
 
 #endif

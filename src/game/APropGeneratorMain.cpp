@@ -301,7 +301,7 @@ void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
         m_apTargets170[m_iIndex1F8]->Unk91(TUnk7F16810C_0);
         Unk7F12D944(0);
         if (m_apBarriers190[m_iIndex1F8])
-            m_apBarriers190[m_iIndex1F8]->Unk7F15E184(0);
+            m_apBarriers190[m_iIndex1F8]->SetEnabled(0);
     } else {
         Unk7F12D944(1);
         if (m_iState1E0 != 0) {
@@ -535,13 +535,13 @@ void APropGeneratorMain::Unk7F12E6C4()
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apBarriers190[i])
-            m_apBarriers190[i]->Unk7F15E184(0);
+            m_apBarriers190[i]->SetEnabled(0);
     }
     TINT iIndex = Unk7F12E638();
     APropInteractable *pTarget = m_apTargets170[iIndex];
     pTarget->Unk91(TUnk7F16810C_1);
     if (m_apBarriers190[iIndex])
-        m_apBarriers190[iIndex]->Unk7F15E184(1);
+        m_apBarriers190[iIndex]->SetEnabled(1);
 
     if (pTarget == TNULL) {
         if (m_pEffect1D8) {
@@ -674,7 +674,7 @@ void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
     TINT iIndex = Unk7F12E638();
     m_apTargets170[iIndex]->Unk91(TUnk7F16810C_0);
     if (m_apBarriers190[iIndex])
-        m_apBarriers190[iIndex]->Unk7F15E184(0);
+        m_apBarriers190[iIndex]->SetEnabled(0);
     if (m_pModel1C4) m_pModel1C4->Unk7F05C010(0);
     if (m_pModel1BC) m_pModel1BC->Unk7F05C010(0);
     if (m_pModel1B0) m_pModel1B0->Unk7F05C010(0);

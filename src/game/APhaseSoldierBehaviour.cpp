@@ -184,7 +184,7 @@ TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return bResult;
 }
 
-TBOOL APhaseSoldierBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
+TBOOL APhaseSoldierBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
@@ -201,11 +201,11 @@ TBOOL APhaseSoldierBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *
         *a_pf3 = 0.5f;
         return 1;
     default:
-        return AEnemyBehaviour::Unk7F0C227C(a_pf1, a_pf2, a_pf3, -1);
+        return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
     }
 }
 
-TINT APhaseSoldierBehaviour::Unk7F0C35EC()
+TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
     case 0x13:
@@ -228,8 +228,8 @@ TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBeh
 
         TVector4 vec;
         vec = TVector4::VEC_ZERO;
-        TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(a_pBehaviour->Unk7F0C35EC());
-        if (a_pBehaviour->Unk7F0C2374(&vec, -1.0f, iRandom, 0, 0, 1, 1) == 0)
+        TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(a_pBehaviour->GetNumPointsAroundTarget());
+        if (a_pBehaviour->FindPointAroundTarget(&vec, -1.0f, iRandom, 0, 0, 1, 1) == 0)
             *a_pOut = TVector4::VEC_ZERO;
         else
             *a_pOut = vec;
@@ -250,13 +250,13 @@ TBOOL APhaseSoldierBehaviour::Unk7F0EDBB4()
     return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
 }
 
-TBOOL APhaseSoldierBehaviour::Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
+TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
 {
     TFLOAT fUnk = a_fUnk;
     APhaseSoldier *pOwner = Unk7F0ED394();
     if (pOwner->m_iUnk174 == 0x13)
         return 0;
-    return AEnemyBehaviour::Unk7F0C1960(fUnk, a_pEntity);
+    return AEnemyBehaviour::IsWithinAttackRange(fUnk, a_pEntity);
 }
 
 void APhaseSoldierBehaviour::Unk7F0EDCA8()

@@ -146,7 +146,7 @@ void AAISchedule::Unk9(TFLOAT a_fDeltaTime)
             m_pUnk18->Update(a_fDeltaTime);
             UpdateTask(m_pUnk18->GetCurrentTask(), a_fDeltaTime);
         }
-    } else if (!m_pUnk20->Unk7F1B7758()) {
+    } else if (!m_pUnk20->CheckLure()) {
         if (((ANTWorldEntity *)m_pUnk0C)->IsA(&AEnemy::ms_oClass) &&
             !((ANTWorldEntity *)m_pUnk0C)->IsA(&AJellyFishHarvester::ms_oClass) &&
             ((ANTWorldEntity *)m_pUnk0C)->IsResized()) {

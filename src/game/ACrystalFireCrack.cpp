@@ -23,13 +23,13 @@ ACrystalFireCrack::ACrystalFireCrack()
     m_oUnk144.Unk7F1E4F90(-1.0f, 0.0f);
 }
 
-void ACrystalFireCrack::Unk7F1FA050(const TString8 &a_rModelName)
+void ACrystalFireCrack::LoadModel(const TString8 &a_rModelName)
 {
-    ACrystal::Unk7F1FA050(a_rModelName);
+    ACrystal::LoadModel(a_rModelName);
     SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
 }
 
-void ACrystalFireCrack::Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
+void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
     TVector4 vPosition(a_rcVec);
@@ -43,7 +43,7 @@ void ACrystalFireCrack::Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_r
     SetMatrix(oTransform);
     pMesh->m_pUnk2C->Unk7F05CFAC(0.0f, 0, 0.0f, 0);
     pMesh->m_pUnk2C->Unk7F05CFAC(0.5f, 0, 0.0f, 0);
-    Unk7F1FA0E4();
+    StartGrowing();
 }
 
 void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)

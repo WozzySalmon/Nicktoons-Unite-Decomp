@@ -132,7 +132,7 @@ static TUnk80129B00 s_aStrafeLines[3] = {
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
 // The two turn speeds of TUnk7F10F500 (radians per second), set by the
-// static initialiser. As const, Unk7F10F524 reads them in the original's
+// static initialiser. As const, Update reads them in the original's
 // order.
 extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
 const TFLOAT lbl_801973F8 = lbl_801984C8 * 0.9f;
@@ -181,29 +181,29 @@ extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
 extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
 
 
-void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
-void Unk7F110B1C(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue);
-TBOOL Unk7F110B68(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut);
+void InitPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue);
+TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut);
 
-void Unk7F110B14(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue);
+void SetPickerList(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue);
 
-void Unk7F110B24(TUnk7F110AD4 *a_pRecord);
+void ResetPicker(TUnk7F110AD4 *a_pRecord);
 
 // ---- waypoint-list helpers -----------------------------------------------
 
-static void Unk7F110958(TUnk7F110914 *a_pRecord);
+static void ResetPointList(TUnk7F110914 *a_pRecord);
 
-static void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+static void FillPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
 
-static void Unk7F111074(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast);
+static void FillIndexList(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast);
 
-static TINT Unk7F1110AC(const TUnk7F111074 *a_pList);
+static TINT GetIndexCount(const TUnk7F111074 *a_pList);
 
-static TINT Unk7F1110B4(const TUnk7F111074 *a_pList, TINT a_iIndex);
+static TINT GetIndex(const TUnk7F111074 *a_pList, TINT a_iIndex);
 
-static void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex);
+static void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex);
 
-static void Unk7F11051C(ACrocker *a_pBoss);
+static void StartNextStage(ACrocker *a_pBoss);
 
 TBOOL Unk7F0776EC(TINT a_iUnk) __asm__("fn_7F0776EC");
 
@@ -276,17 +276,17 @@ ACrocker::ACrocker()
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     m_strUnk8 = "crocker";
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
-    AEnemyBoss::Unk7F0BCCC0(1);
+    SetHudElement((TUnk7F01C4FC *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
+    AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
     m_pUnk404->Unk7F0181B0(0);
     m_iUnk584 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorrfoot"));
     m_iUnk588 = GetModelRef(this)->Unk7F05C1C0(TString8("ch_locatorlfoot"));
     m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
-    Unk7F10FFF0();
+    UpdateShieldEffects();
     m_oComponents.m_pMotor->SetUnk10(0);
-    GetModelRef(this)->Unk7F05D948(Unk7F10D084, this);
+    GetModelRef(this)->Unk7F05D948(UpdateAttachmentsCallback, this);
     m_oUnk5B0.Unk7F1E2310();
     Unk7F0C37D0();
     Unk7F0C3BF4(0x25B);
@@ -296,7 +296,7 @@ ACrocker::ACrocker()
 
 ACrocker::~ACrocker()
 {
-    Unk7F1104A4(TFALSE);
+    SetHoverSound(TFALSE);
     {
         AModelInstance *pModel = m_oWand560;
         m_oWand560 = TNULL;
@@ -328,7 +328,7 @@ ACrocker::~ACrocker()
         delete m_pUnk67C;
         m_pUnk67C = TNULL;
     }
-    Unk7F10E9D8();
+    StopWandEffect();
     if (m_pUnk674) {
         delete m_pUnk674;
         m_pUnk674 = TNULL;
@@ -341,9 +341,9 @@ ACrocker::~ACrocker()
 void ACrocker::PostCreate()
 {
     ACrockerBehaviour *pBehaviour = GetBehaviour(this);
-    pBehaviour->Unk7F111F98();
+    pBehaviour->CreateWaypoints();
     TVector4 vStart;
-    pBehaviour->Unk7F111D2C(vStart);
+    pBehaviour->GetWaypointPosition(vStart);
     SetPosition(vStart);
     m_vUnk610 = m_vTranslation;
 
@@ -378,24 +378,24 @@ void ACrocker::PostCreate()
     for (TINT i = 0; i < 3; i++) {
         TString8 oFormat((T2Allocator *)TNULL);
         oFormat.Format("Stage%dspawn_%%.2d", i + 1);
-        Unk7F110914(&m_pUnk678[i], oFormat);
+        InitPointList(&m_pUnk678[i], oFormat);
     }
     m_pUnk67C = new TUnk7F110AD4;
-    Unk7F110B14(m_pUnk67C, m_pUnk678);
+    SetPickerList(m_pUnk67C, m_pUnk678);
     ANTWorldEntityAnimated::PostCreate();
 }
 
 void ACrocker::Tick(TFLOAT a_fDeltaTime)
 {
     if (!m_iUnk634)
-        Unk7F1104A4(TTRUE);
+        SetHoverSound(TTRUE);
 
     switch (GetState()) {
     case 1:
     case 0x95: {
         TVector4 vMove;
-        Unk7F10E9D8();
-        ((ACrockerBehaviour *)m_oComponents.GetBehaviour())->Unk7F111D2C(vMove);
+        StopWandEffect();
+        ((ACrockerBehaviour *)m_oComponents.GetBehaviour())->GetWaypointPosition(vMove);
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
         if (m_fUnk550 > 10.0f)
@@ -471,8 +471,8 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         break;
     case 0x9C: {
         TVector4 vMove;
-        Unk7F10E9D8();
-        Unk7F10EC74(vMove);
+        StopWandEffect();
+        GetRechargePoint(vMove);
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
         if (m_fUnk550 > 10.0f)
@@ -487,7 +487,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 0x9E: {
-        Unk7F10E9D8();
+        StopWandEffect();
         TVector4 vMove = m_vUnk640;
         vMove -= m_vUnk610;
         m_fUnk550 += a_fDeltaTime * 15.0f;
@@ -520,13 +520,13 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
         break;
     }
 
-    Unk7F10FFF0();
-    Unk7F10FDD4(a_fDeltaTime);
+    UpdateShieldEffects();
+    UpdateRechargeEffect(a_fDeltaTime);
     if (m_oComponents.GetUnk14()->m_iUnk10 == 0)
-        Unk7F10E6CC(a_fDeltaTime);
+        UpdateHover(a_fDeltaTime);
     UpdateStateAnimation(a_fDeltaTime);
     UpdateFacing(a_fDeltaTime);
-    Unk7F10E89C();
+    UpdateWandEffect();
     ANTCharEntity *pChar = this;
     if (pChar->m_iUnk294 != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
@@ -535,7 +535,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     TVector4 vPosition = GetCentre();
     m_pUnk20->m_vUnk10 = vPosition;
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    Unk7F10E594();
+    CheckStageComplete();
     if (m_fUnk66C > 0.0f)
         m_fUnk66C -= a_fDeltaTime;
 }
@@ -570,7 +570,7 @@ void ACrocker::UpdateAttachments()
     MoveAttachments();
 }
 
-void ACrocker::Unk7F10D084(void *a_pArg)
+void ACrocker::UpdateAttachmentsCallback(void *a_pArg)
 {
     ((ACrocker *)a_pArg)->UpdateAttachments();
 }
@@ -647,7 +647,7 @@ void ACrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     m_iUnk180 -= Unk7F0768D4(a_iUnk);
     if (m_iUnk180 <= 0) {
         m_iUnk180 = 0;
-        Unk7F10EB40(0);
+        SetStageValves(0);
     }
     GetBehaviour(this)->HandleMessage((TObject *)a_pUnk, a_iUnk, *a_pOut);
 }
@@ -673,18 +673,18 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             vDirection.Multiply(10.0f);
             TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1A, vPosition, vDirection);
             if (pShot) {
-                pShot->m_iUnk54 = (TINT)Unk7F10E47C();
+                pShot->m_iUnk54 = (TINT)FindClosestFreePlayer();
                 ANTWorldEntity *pEntity = this;
                 pShot->m_iUnk50 = (TINT)pEntity;
-                Unk7F10E7A8(1);
+                StartWandEffect(1);
             }
         }
         break;
     case 0x9F:
         if (pFrame->m_strName == s_strCrockerPowerdrainfireleft.m_oString) {
-            Unk7F10F194(0);
+            FireMissile(0);
         } else if (pFrame->m_strName == s_strCrockerPowerdrainfireright.m_oString) {
-            Unk7F10F194(1);
+            FireMissile(1);
         } else if (pFrame->m_strName == s_strCrockerStrafebegincharge.m_oString) {
             m_iUnk664 = 1;
             Unk7F0C3BC8(0x25C, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk0C);
@@ -703,19 +703,19 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             switch (m_iUnk410) {
             case 0:
             case 1:
-                Unk7F110B1C(m_pUnk67C, &oAnyPoint);
+                SetPickerTest(m_pUnk67C, &oAnyPoint);
                 break;
             case 2:
-                Unk7F110B1C(m_pUnk67C, &oPastLine);
+                SetPickerTest(m_pUnk67C, &oPastLine);
                 break;
             }
             TVector4 vTarget;
-            if (Unk7F110B68(m_pUnk67C, vTarget)) {
+            if (PickRandomPoint(m_pUnk67C, vTarget)) {
                 TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
                     ((AProjectileCrockerSpawnGrunt *)pShot)->Unk7F170C28(vTarget);
                     pShot->m_pUnk40 = this;
-                    Unk7F10E7A8(3);
+                    StartWandEffect(3);
                     Unk7F0C3BC8(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
                 }
             }
@@ -733,7 +733,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
                 ((AProjectileCrockerToyBlast *)pShot)->Unk7F171D3C(
                     TUnk80195D14::ms_pSingleton->Unk7F1C6644(m_vTranslation, 0)->m_vTranslation);
                 pShot->m_pUnk44 = this;
-                Unk7F10E7A8(2);
+                StartWandEffect(2);
             }
         }
         break;
@@ -780,39 +780,39 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vUnk620.Multiply(6.0f);
         m_vUnk620.Add(m_vUnk610);
         m_vUnk620.w = 1.0f;
-        m_pUnk674->Unk7F10F660();
+        m_pUnk674->Stop();
         m_oUnk5B0.Unk7F1E2310();
         m_vUnk5A0 = m_vUnk610;
         m_vUnk600 = TVector4::VEC_ZERO;
         break;
     case 0x95:
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         m_fUnk550 = 0.0f;
         break;
     case 0x97:
         m_aiUnk440[0] = -1;
         m_aiUnk440[1] = -1;
         m_aiUnk440[2] = -1;
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         break;
     case 0x99:
-        Unk7F110B24(m_pUnk67C);
+        ResetPicker(m_pUnk67C);
     case 0x96:
     case 0x98:
     case 0x9A:
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         break;
     case 2:
         m_iUnk414 = 0;
         m_bUnk630 = TTRUE;
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         m_bUnk668 = TFALSE;
         break;
     case 1: {
         // Flies left or right, whichever side the behaviour's target is on.
         m_bUnk630 = TTRUE;
         TVector4 vTarget;
-        GetBehaviour(this)->Unk7F111D2C(vTarget);
+        GetBehaviour(this)->GetWaypointPosition(vTarget);
         const TVector4 &rcPosition = m_vTranslation;
         vTarget -= rcPosition;
         vTarget.y = 0.0f;
@@ -824,7 +824,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         else
             m_iUnk414 = 1;
         m_fUnk550 = 0.0f;
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         break;
     }
     case 0x81:
@@ -834,10 +834,10 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vUnk620.Add(m_vUnk610);
         m_vUnk620.w = 1.0f;
         m_vUnk620.y -= 1.0f;
-        m_pUnk674->Unk7F10F660();
+        m_pUnk674->Stop();
         break;
     case 0x9B: {
-        m_pUnk674->Unk7F10F660();
+        m_pUnk674->Stop();
         if (!GetAnim(this)->IsPlayingAnimation(s_strCrockerIdle.m_oString))
             GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
         TFLOAT fDrop = 5.0f;
@@ -848,15 +848,15 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     }
     case 0x9D:
-        m_pUnk674->Unk7F10F654();
+        m_pUnk674->Start();
         if (!GetAnim(this)->IsPlayingAnimation(s_strCrockerIdle.m_oString))
             GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
-        Unk7F10EA24();
-        Unk7F10EB40(1);
+        RestoreLife();
+        SetStageValves(1);
         m_bUnk668 = TFALSE;
         break;
     case 0x9E:
-        Unk7F10ED68(m_vUnk640, m_vUnk650);
+        PickStrafeLine(m_vUnk640, m_vUnk650);
         m_vUnk610 = m_vUnk640;
         m_vUnk610.y -= 10.0f;
         break;
@@ -872,7 +872,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
     case 0x9C: {
         m_bUnk668 = TFALSE;
         SetFacingDirection(TVector4(0.0f, 0.0f, 1.0f, 1.0f));
-        Unk7F10F3E4();
+        MoveBelowRechargePoint();
         break;
     }
     }
@@ -950,7 +950,7 @@ void ACrocker::PlayStateAnimation(TINT a_iState)
             if (m_oRecharge564) {
                 m_oRecharge564->Unk7F05C010(1);
                 m_fUnk568 = 0.0f;
-                Unk7F10FDD4(m_fUnk568);
+                UpdateRechargeEffect(m_fUnk568);
             }
         }
         break;
@@ -973,7 +973,7 @@ void ACrocker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-APlayerEntity *ACrocker::Unk7F10E47C()
+APlayerEntity *ACrocker::FindClosestFreePlayer()
 {
     TFLOAT fClosest = lbl_801984EC;
     TINT iClosest = -1;
@@ -1010,11 +1010,11 @@ APlayerEntity *ACrocker::Unk7F10E47C()
 
 // Once every valve of the stage is open (0x178 is 1), moves on: stages 0
 // and 1 push the cut-scene state, stage 2 plays "L11_CS2" once.
-void ACrocker::Unk7F10E594()
+void ACrocker::CheckStageComplete()
 {
     ANTWorldEntity *apValves[4];
     TINT iCount;
-    Unk7F10EA60(&iCount, apValves);
+    FindStageValves(&iCount, apValves);
     TINT iOpen = 0;
     for (TINT i = 0; i < iCount; i++) {
         if (((APropCrockerValve *)apValves[i])->m_iUnk178 == 1)
@@ -1033,17 +1033,17 @@ void ACrocker::Unk7F10E594()
             m_iUnk638 = 1;
             TString8 sName("L11_CS2");
             AGameStateController::ms_pSingleton->Unk7F011918(new ASSeqState(sName, 1));
-            Unk7F1104A4(TFALSE);
+            SetHoverSound(TFALSE);
         }
         break;
     }
 }
 
-void ACrocker::Unk7F10E6CC(TFLOAT a_fDeltaTime)
+void ACrocker::UpdateHover(TFLOAT a_fDeltaTime)
 {
     TVector4 vOffset;
-    m_pUnk674->Unk7F10F524(a_fDeltaTime);
-    m_pUnk674->Unk7F10F5DC(vOffset);
+    m_pUnk674->Update(a_fDeltaTime);
+    m_pUnk674->GetOffset(vOffset);
     TMatrix44 oMatrix = GetTransform();
     // The reference keeps vOffset's address in a register, as the original does.
     TVector4 &rOffset = vOffset;
@@ -1051,10 +1051,10 @@ void ACrocker::Unk7F10E6CC(TFLOAT a_fDeltaTime)
     SetPosition(m_vUnk610 + rOffset);
 }
 
-void ACrocker::Unk7F10E7A8(TINT a_iEffect)
+void ACrocker::StartWandEffect(TINT a_iEffect)
 {
     if (m_iUnk558 != a_iEffect || !m_pUnk554) {
-        Unk7F10E9D8();
+        StopWandEffect();
         m_iUnk558 = a_iEffect;
         switch (a_iEffect) {
         case 1:
@@ -1069,14 +1069,14 @@ void ACrocker::Unk7F10E7A8(TINT a_iEffect)
         default:
             return;
         }
-        Unk7F10E89C();
+        UpdateWandEffect();
         if (!m_pUnk554)
             return;
     }
     m_pUnk554->GetEmitter(lbl_80196EFC)->Unk7F233D80();
 }
 
-void ACrocker::Unk7F10E89C()
+void ACrocker::UpdateWandEffect()
 {
     if (!m_pUnk554)
         return;
@@ -1099,7 +1099,7 @@ void ACrocker::Unk7F10E89C()
     m_pUnk554->m_vPosition = vPosition;
 }
 
-void ACrocker::Unk7F10E9D8()
+void ACrocker::StopWandEffect()
 {
     if (m_pUnk554) {
         m_pUnk554->Unk7F22CF48(0, 1);
@@ -1108,13 +1108,13 @@ void ACrocker::Unk7F10E9D8()
     }
 }
 
-void ACrocker::Unk7F10EA24()
+void ACrocker::RestoreLife()
 {
     ANTCharEntity *pChar = this;
     AddLife(pChar->m_iUnk17C);
 }
 
-void ACrocker::Unk7F10EA60(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
+void ACrocker::FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
 {
     TString8 sName;
     TINT iStage = m_iUnk410;
@@ -1126,27 +1126,27 @@ void ACrocker::Unk7F10EA60(TINT *a_pCount, ANTWorldEntity **a_pEntities) const
     *a_pCount = 4;
 }
 
-void ACrocker::Unk7F10EB40(TINT a_iUnk)
+void ACrocker::SetStageValves(TINT a_iUnk)
 {
     ANTWorldEntity *apValves[4];
     TINT iCount;
-    Unk7F10EA60(&iCount, apValves);
+    FindStageValves(&iCount, apValves);
     for (TINT i = 0; i < iCount; i++)
         ((APropCrockerValve *)apValves[i])->Unk7F129380(a_iUnk);
 }
 
-TBOOL ACrocker::Unk7F10EBA8() const { return m_vUnk610.y <= m_fUnk63C; }
+TBOOL ACrocker::HasReachedHeight() const { return m_vUnk610.y <= m_fUnk63C; }
 
-TBOOL ACrocker::Unk7F10EBC4() const
+TBOOL ACrocker::IsAtRechargePoint() const
 {
     TVector4 vDiff;
-    Unk7F10EC74(vDiff);
+    GetRechargePoint(vDiff);
     vDiff.Substract(m_vUnk610);
     return vDiff.MagnitudeSq() < 0.3f;
 }
 
 // The position of this stage's recharge point ("Stage%drecharge").
-void ACrocker::Unk7F10EC74(TVector4 &a_rOut) const
+void ACrocker::GetRechargePoint(TVector4 &a_rOut) const
 {
     static TString8 s_strRechargeName;
     s_strRechargeName.Format("Stage%drecharge", m_iUnk410 + 1);
@@ -1162,7 +1162,7 @@ void ACrocker::Unk7F10EC74(TVector4 &a_rOut) const
 // Near miss (74 of 210 differ, register allocation): the original keeps
 // avPlayers' address relative to avPoints inside the outer loop instead of in
 // a register of its own, and only the high half of the table's address.
-void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
+void ACrocker::PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2)
 {
     TVector4 avPoints[3];
     for (TINT i = 0; i < 3; i++) {
@@ -1199,7 +1199,7 @@ void ACrocker::Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2)
     a_rOut2 = s_aStrafeLines[iBest].m_vDirection;
 }
 
-TBOOL ACrocker::Unk7F10F0B0() const { return (m_vUnk610 - m_vUnk640).MagnitudeSq() < 0.3f; }
+TBOOL ACrocker::IsAtStrafeEnd() const { return (m_vUnk610 - m_vUnk640).MagnitudeSq() < 0.3f; }
 
 TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
 
@@ -1209,7 +1209,7 @@ TBOOL ACrocker::Unk7F10F174() const { return m_fUnk66C <= 0.0f; }
 
 // Fires a missile from the wand in a_iHand (0 or 1) along the strafe
 // direction, curving it sideways.
-void ACrocker::Unk7F10F194(TINT a_iHand)
+void ACrocker::FireMissile(TINT a_iHand)
 {
     TVector4 vPosition;
     TMatrix44 oMatrix;
@@ -1246,10 +1246,10 @@ void ACrocker::Unk7F10F194(TINT a_iHand)
 }
 
 // Puts the strafe point 20 units below the stage's recharge point.
-void ACrocker::Unk7F10F3E4()
+void ACrocker::MoveBelowRechargePoint()
 {
     TVector4 vRecharge;
-    Unk7F10EC74(vRecharge);
+    GetRechargePoint(vRecharge);
     TVector4 vUp;
     switch (m_iUnk410) {
     case 0:
@@ -1270,7 +1270,7 @@ TUnk7F10F500::TUnk7F10F500()
     m_iUnkC = 0;
 }
 
-void TUnk7F10F500::Unk7F10F524(TFLOAT a_fDeltaTime)
+void TUnk7F10F500::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkC) {
     case 0:
@@ -1293,7 +1293,7 @@ void TUnk7F10F500::Unk7F10F524(TFLOAT a_fDeltaTime)
         m_fUnk4 -= fTwoPi;
 }
 
-void TUnk7F10F500::Unk7F10F5DC(TVector4 &a_rOut)
+void TUnk7F10F500::GetOffset(TVector4 &a_rOut)
 {
     Unk7F312518(m_fUnk0);
     a_rOut.x = 0.0f;
@@ -1303,9 +1303,9 @@ void TUnk7F10F500::Unk7F10F5DC(TVector4 &a_rOut)
 }
 
 // Helpers built from the object's state flags.
-void TUnk7F10F500::Unk7F10F654() { m_iUnkC = 1; }
+void TUnk7F10F500::Start() { m_iUnkC = 1; }
 
-void TUnk7F10F500::Unk7F10F660() { m_iUnkC = 0; }
+void TUnk7F10F500::Stop() { m_iUnkC = 0; }
 
 // Slot 6, as ACalamitous's: a scripted sequence takes (a_iUnk1 != 0) or
 // gives back control. Taking it saves the transform and which components
@@ -1357,17 +1357,17 @@ TBOOL ACrocker::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return TFALSE;
 }
 
-void ACrocker::Unk7F10FD78()
+void ACrocker::MoveToWaypoint()
 {
     TVector4 v;
     AAIBehaviour *pBehaviour = static_cast<ANTWorldEntity &>(*this).m_oComponents.m_pBehaviour;
-    static_cast<ACrockerBehaviour *>(pBehaviour)->Unk7F111D2C(v);
+    static_cast<ACrockerBehaviour *>(pBehaviour)->GetWaypointPosition(v);
     m_vUnk610 = v;
 }
 
 // Updates the recharge effect: it fades in over the first second, stays,
 // fades out until 3.66 seconds and then stops. It follows the pelvis.
-void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
+void ACrocker::UpdateRechargeEffect(TFLOAT a_fDeltaTime)
 {
     if (m_oRecharge564 && (m_oRecharge564->m_uiUnk14 & 1)) {
         // A direct (not virtual) call through a reference keeps the
@@ -1394,7 +1394,7 @@ void ACrocker::Unk7F10FDD4(TFLOAT a_fDeltaTime)
 
 // Keeps the two shield effects on the feet, blowing down along each foot.
 // Near miss (4 of 190 differ): the original loads the 1.0f into f11, not f12.
-void ACrocker::Unk7F10FFF0()
+void ACrocker::UpdateShieldEffects()
 {
     if (m_pUnk58C) {
         TVector4 vDown;
@@ -1450,7 +1450,7 @@ TBOOL ACrocker::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime)
     return ANTCharEntity::Unk7(a_iMode, a_pInstance, a_fDeltaTime);
 }
 
-void ACrocker::Unk7F1104A4(TBOOL a_bOn)
+void ACrocker::SetHoverSound(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         if (m_iUnk680 == -1)
@@ -1466,18 +1466,18 @@ void ACrocker::Unk7F1104A4(TBOOL a_bOn)
 // and moves the boss on to that stage.
 // Near miss (register allocation): the original works out iStage + 2 once for
 // the first spawn point and again, kept, for the other three.
-static void Unk7F11051C(ACrocker *a_pBoss)
+static void StartNextStage(ACrocker *a_pBoss)
 {
     TString8 sName;
     TINT iOldStage = a_pBoss->m_iUnk410;
     if (TUnk80195D14::ms_pSingleton->m_apPlayers[2]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F0A5E1C();
+        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->EndPossession();
     if (TUnk80195D14::ms_pSingleton->m_apPlayers[3]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F0A5E1C();
+        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->EndPossession();
     if (TUnk80195D14::ms_pSingleton->m_apPlayers[0]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F0A5E1C();
+        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->EndPossession();
     if (TUnk80195D14::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F0A5E1C();
+        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->EndPossession();
     TUnk80195AE0::ms_pSingleton->Unk7F0C4894(0);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4894(2);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4894(1);
@@ -1499,18 +1499,18 @@ static void Unk7F11051C(ACrocker *a_pBoss)
         sName.Format("Stage%dtimmyspawn", iStage + 2);
         pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
         TUnk80195D14::ms_pSingleton->m_apPlayers[1]->SetPosition(pSpawn->m_vTranslation);
-        ((ACrockerBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->Unk7F111DEC(iStage + 1);
-        a_pBoss->Unk7F10FD78();
-        a_pBoss->Unk7F10EA24();
+        ((ACrockerBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->SetStage(iStage + 1);
+        a_pBoss->MoveToWaypoint();
+        a_pBoss->RestoreLife();
         a_pBoss->m_iUnk410 = iStage + 1;
         break;
     }
     }
     if (a_pBoss->m_iUnk410 != iOldStage)
-        Unk7F110B14(a_pBoss->m_pUnk67C, &a_pBoss->m_pUnk678[a_pBoss->m_iUnk410]);
+        SetPickerList(a_pBoss->m_pUnk67C, &a_pBoss->m_pUnk678[a_pBoss->m_iUnk410]);
 }
 
-TFLOAT Unk7F110898(const ACrocker *a_pBoss)
+TFLOAT GetStageHeight(const ACrocker *a_pBoss)
 {
     switch (a_pBoss->m_iUnk410) {
     case 2: return 11.5f;
@@ -1525,34 +1525,34 @@ TUnk7F110914::TUnk7F110914()
 
 TUnk7F110914::~TUnk7F110914()
 {
-    Unk7F110958(this);
+    ResetPointList(this);
 }
 
-void Unk7F110914(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
+void InitPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
 {
     if (a_pRecord->m_iUnk0 == 0) {
         a_pRecord->m_iUnkD0 = 0;
-        Unk7F110988(a_pRecord, a_szName);
+        FillPointList(a_pRecord, a_szName);
         a_pRecord->m_iUnk0 = 1;
     }
 }
 
-void Unk7F110958(TUnk7F110914 *a_pRecord)
+void ResetPointList(TUnk7F110914 *a_pRecord)
 {
     if (a_pRecord->m_iUnk0)
         a_pRecord->m_iUnk0 = 0;
 }
 
-TINT Unk7F110970(const TUnk7F110914 *a_pRecord) { return a_pRecord->m_iUnkD0; }
+TINT GetNumPoints(const TUnk7F110914 *a_pRecord) { return a_pRecord->m_iUnkD0; }
 
-TVector4 *Unk7F110978(TUnk7F110914 *a_pList, TINT a_iIndex)
+TVector4 *GetPoint(TUnk7F110914 *a_pList, TINT a_iIndex)
 {
     return &a_pList->m_avUnk10[a_iIndex];
 }
 
 // Reads the positions of the entities a_szFormat names (with 1, 2, ...)
 // until one is missing.
-void Unk7F110988(TUnk7F110914 *a_pRecord, const TCHAR *a_szFormat)
+void FillPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szFormat)
 {
     a_pRecord->m_iUnkD0 = 0;
     TString8 sName;
@@ -1576,28 +1576,28 @@ TUnk7F110AD4::TUnk7F110AD4()
 {
 }
 
-void Unk7F110B14(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
+void SetPickerList(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
 
-void Unk7F110B1C(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
+void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
 
-void Unk7F110B24(TUnk7F110AD4 *a_pRecord)
+void ResetPicker(TUnk7F110AD4 *a_pRecord)
 {
-    Unk7F111074(&a_pRecord->m_oUnk8, 0, Unk7F110970(a_pRecord->m_pUnk0));
+    FillIndexList(&a_pRecord->m_oUnk8, 0, GetNumPoints(a_pRecord->m_pUnk0));
 }
 
 // Takes random waypoints out of the list until one passes the record's test
 // and returns its position; TFALSE once the list is empty.
-TBOOL Unk7F110B68(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
+TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut)
 {
     TUnk7F111074 *pList = &a_pRecord->m_oUnk8;
     for (;;) {
-        if (!Unk7F1110AC(pList))
+        if (!GetIndexCount(pList))
             return TFALSE;
-        TINT iPick = ARandom::GetSingleton()->m_oRandom.GetInt(Unk7F1110AC(pList));
-        TINT iIndex = Unk7F1110B4(pList, iPick);
-        Unk7F1110C0(pList, iPick);
-        if (a_pRecord->m_pUnk4 && a_pRecord->m_pUnk4->Unk7F110CF4(*Unk7F110978(a_pRecord->m_pUnk0, iIndex))) {
-            a_rOut = *Unk7F110978(a_pRecord->m_pUnk0, iIndex);
+        TINT iPick = ARandom::GetSingleton()->m_oRandom.GetInt(GetIndexCount(pList));
+        TINT iIndex = GetIndex(pList, iPick);
+        RemoveIndex(pList, iPick);
+        if (a_pRecord->m_pUnk4 && a_pRecord->m_pUnk4->IsPositionAllowed(*GetPoint(a_pRecord->m_pUnk0, iIndex))) {
+            a_rOut = *GetPoint(a_pRecord->m_pUnk0, iIndex);
             return TTRUE;
         }
     }
@@ -1612,7 +1612,7 @@ TUnk7F110C64::TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVe
 
 // Accepts a position unless the vertical plane through m_vUnk10 and it
 // separates m_vUnk10 from m_vUnk20 by more than the box m_vUnk30 allows.
-TBOOL TUnk7F110C64::Unk7F110CF4(const TVector4 &a_rcPosition)
+TBOOL TUnk7F110C64::IsPositionAllowed(const TVector4 &a_rcPosition)
 {
     TVector4 vDiff = a_rcPosition - m_vUnk10;
     TVector4 vNormal;
@@ -1650,7 +1650,7 @@ TUnk7F110EBC::~TUnk7F110EBC() {}
 
 void TUnk7F110EBC::Unk28()
 {
-    Unk7F11051C(m_pUnk64);
+    StartNextStage(m_pUnk64);
 }
 
 void TUnk7F110EBC::Unk29()
@@ -1677,18 +1677,18 @@ TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)
 
 TUnk7F111074::TUnk7F111074() { SetCount(0); }
 
-void Unk7F111074(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast)
+void FillIndexList(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast)
 {
     for (TINT i = 0; i < a_iLast - a_iFirst; ++i)
         *a_pList->At(i) = a_iFirst + i;
     a_pList->SetCount(a_iLast - a_iFirst);
 }
 
-TINT Unk7F1110AC(const TUnk7F111074 *a_pList) { return a_pList->Count(); }
+TINT GetIndexCount(const TUnk7F111074 *a_pList) { return a_pList->Count(); }
 
-TINT Unk7F1110B4(const TUnk7F111074 *a_pList, TINT a_iIndex) { return *a_pList->At(a_iIndex); }
+TINT GetIndex(const TUnk7F111074 *a_pList, TINT a_iIndex) { return *a_pList->At(a_iIndex); }
 
-void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex)
+void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex)
 {
     *a_pList->At(a_iIndex) = *a_pList->At(a_pList->Count() - 1);
     a_pList->SetCount(a_pList->Count() - 1);

@@ -139,7 +139,7 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
     vCentre.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *aResults =
-        AEntityHash::ms_pSingleton->Unk7F075B94(&vCentre, fRadius, &uiCount, TNULL, 0, 500, 0);
+        AEntityHash::ms_pSingleton->FindInRadius(&vCentre, fRadius, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         TFLOAT fHeight = m_fUnk94 - aResults[i].m_pEntity->m_vTranslation.y;
         if ((fHeight < 0.0f && fHeight > -1.0f) || (fHeight > 0.0f && fHeight < 1.0f)) {

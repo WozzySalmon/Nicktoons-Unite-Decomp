@@ -44,7 +44,7 @@ TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 {
     TFLOAT fMin = lbl_801984EC;
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&a_rPosition, a_fRadius, &uiCount,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&a_rPosition, a_fRadius, &uiCount,
                                                                          TNULL, 0, 0x1F4, 0);
 
     TUINT32 i = 0;
@@ -78,14 +78,14 @@ void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
         m_fUnk400 -= a_fDeltaTime;
 }
 
-void AEnemyBoss::Unk7F0BCCC0(TINT a_iUnk)
+void AEnemyBoss::Reset(TINT a_iUnk)
 {
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
 }
 
 void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
-    if (a_iState == 3 && Unk7F0C3AE0())
+    if (a_iState == 3 && UpdateBar())
         return;
     if ((TUINT32)(a_iState - 4) <= 1 || a_iState == 0x10 || a_iState == 0x11 || a_iState == 6 || a_iState == 7)
         return;
@@ -96,7 +96,7 @@ void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     SetFacingDirection(vDirection);
 }
 
-TBOOL AEnemyBoss::Unk7F0C3AE0()
+TBOOL AEnemyBoss::UpdateBar()
 {
     if (m_fUnk400 < 0.0f) {
         m_fUnk400 = 3.0f;
@@ -105,7 +105,7 @@ TBOOL AEnemyBoss::Unk7F0C3AE0()
     return TTRUE;
 }
 
-void AEnemyBoss::Unk7F0C3B14(TUnk7F01C4FC *a_pElement)
+void AEnemyBoss::SetHudElement(TUnk7F01C4FC *a_pElement)
 {
     m_pUnk404 = a_pElement;
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(a_pElement);
@@ -149,19 +149,19 @@ void AEnemyBoss::Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 
 inline TINT AEnemyBoss::Unk7F084664() { return 0; }
 inline TINT AEnemyBoss::Unk7F08470C() { return 0; }
-inline void AEnemyBoss::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
-inline void AEnemyBoss::Unk7F0BFCB8(TUnk7F129738 *a_pUnk) {}
-inline TINT AEnemyBoss::Unk7F0C0848() { return 0; }
-inline void AEnemyBoss::Unk7F0C0860(TBOOL a_bOn) {}
-inline TINT AEnemyBoss::Unk7F0C088C() { return 0; }
-inline void AEnemyBoss::Unk7F0C08A4(TBOOL a_bOn) {}
-inline void AEnemyBoss::Unk7F0BFD10() {}
+inline void AEnemyBoss::JumpAwayFrom(const TVector4 &a_rcFrom) {}
+inline void AEnemyBoss::SetLure(TUnk7F129738 *a_pUnk) {}
+inline TINT AEnemyBoss::HasLureStarted() { return 0; }
+inline void AEnemyBoss::SetLureStarted(TBOOL a_bOn) {}
+inline TINT AEnemyBoss::HasLureEnded() { return 0; }
+inline void AEnemyBoss::SetLureEnded(TBOOL a_bOn) {}
+inline void AEnemyBoss::ClearLure() {}
 inline TFLOAT AEnemyBoss::Unk7F0C3D00() { return 0.0f; }
 inline TINT AEnemyBoss::CanBeControlled() { return 0; }
-inline TINT AEnemyBoss::Unk7F0BE9C8(TINT, TINT, TINT, TINT) { return 0; }
+inline TINT AEnemyBoss::Stun(TINT, TINT, TINT, TINT) { return 0; }
 inline void AEnemyBoss::Unk7F084718() {}
-inline void AEnemyBoss::Unk7F0BF248() {}
-inline void AEnemyBoss::Unk7F0BF42C() {}
+inline void AEnemyBoss::PutInPoofer() {}
+inline void AEnemyBoss::ReleaseFromPoofer() {}
 inline void AEnemyBoss::Unk7F0BECEC() {}
 inline void AEnemyBoss::Unk7F07E24C()
 {

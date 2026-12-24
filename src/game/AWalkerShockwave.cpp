@@ -191,7 +191,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 
         // A raised shield of the right type turns the wave back at the point
         // in front of it; otherwise the wave hits the player.
-        AShield *pShield = pPlayer->Unk7F0A5660();
+        AShield *pShield = pPlayer->GetShield();
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == m_iUnk160) {
                 TVector4 vShield = pShield->m_vTranslation;

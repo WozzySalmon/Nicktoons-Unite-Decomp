@@ -17,7 +17,7 @@ public:
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
-    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
+    virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     // AAIBehaviour's slot 40 takes the target pointer (fn_7F0C3618 stores
     // its second argument); the original's body is empty.

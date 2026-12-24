@@ -102,7 +102,7 @@ void ASBL1BoulderChaseState::OnInsertion()
                 pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1B84(pStart->m_vTranslation, pTarget->m_vTranslation);
             } else {
                 pPlayer->SetPosition(pStart->m_vTranslation);
-                pPlayer->Unk7F0A33DC();
+                pPlayer->ResetPlayerState();
             }
         }
     }

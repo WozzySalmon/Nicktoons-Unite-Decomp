@@ -71,7 +71,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0) {
         if (lbl_80195C18 == 0)
-            Unk7F15EFE4();
+            RemovePlayers();
         return;
     }
 
@@ -102,7 +102,7 @@ void AHardDeathZone::Unk7F160038()
 
     m_pEntity1D4->m_uiFlags528 = 0;
     m_pEntity1D4->m_iUnk24 = lbl_80197CFC | 0x108;
-    TVector4 vPos = Unk7F15EED4();
+    TVector4 vPos = GetClosestRespawnPoint();
     TUnk80195D14::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
     TUnk80195D14::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
     TUnk80195D14::ms_pSingleton->m_apPlayers[2]->SetPosition(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));

@@ -118,7 +118,7 @@ AFleabotBoss::AFleabotBoss()
     m_oUnk530.Unk7F1E9388(1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
     m_pUnk510 = TNULL;
-    Unk7F100590(0);
+    SetPhase(0);
     m_iUnk414 = 0;
 
     m_oUnk5A0 = lbl_801958A0->Unk7F05F25C(TString8("fx_fleabossbodychargeup", TNULL));
@@ -134,9 +134,9 @@ AFleabotBoss::AFleabotBoss()
     m_oUnk5A4->Unk7F05C808();
     m_oUnk5A4->Unk7F05C010(0);
 
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01B398(pChar));
-    Unk7F0FF608();
-    Unk7F0BCCC0(0);
+    SetHudElement((TUnk7F01C4FC *)new TUnk7F01B398(pChar));
+    FindWaypoints();
+    Reset(0);
 }
 
 AFleabotBoss::~AFleabotBoss()
@@ -156,7 +156,7 @@ AFleabotBoss::~AFleabotBoss()
     }
 }
 
-void AFleabotBoss::Unk7F0FF608()
+void AFleabotBoss::FindWaypoints()
 {
     TString8 oName((T2Allocator *)TNULL);
     for (TINT i = 0; i <= 4; i++) {
@@ -167,7 +167,7 @@ void AFleabotBoss::Unk7F0FF608()
     TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), "recharge", (TBOOL *)TNULL);
     m_apUnk528[0] = ANTWorldEntity::FindEntity(oPooled);
 }
-TVector4 AFleabotBoss::Unk7F0FF730()
+TVector4 AFleabotBoss::GetWantedPosition()
 {
     if (GetUnk410() == 3 || GetUnk410() == 4) {
         return m_apUnk528[0]->m_vTranslation;
@@ -193,7 +193,7 @@ TVector4 AFleabotBoss::Unk7F0FF730()
     }
     return m_apWaypoints[m_iUnk430]->m_vTranslation;
 }
-TVector4 AFleabotBoss::Unk7F0FF8CC()
+TVector4 AFleabotBoss::GetWantedFacing()
 {
     // The direction the boss should face, flat on the ground: towards the
     // behaviour's target, towards the prop trigger, or straight ahead.
@@ -230,7 +230,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
         m_oUnk530.Unk7F1E907C(m_vTranslation, a_fDeltaTime);
 
     if (IsDead() && GetState() != 0x83) {
-        Unk7F084690();
+        OnDeath();
         if (m_pUnk3B4->m_iUnk18 != 0)
             m_pUnk3B4->Unk7F1E6144();
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x10);
@@ -251,7 +251,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
         // more than 45 degrees off the boss's facing.
         m_fUnk438 += a_fDeltaTime;
         if (m_fUnk438 > 2.2f)
-            Unk7F101F50();
+            RemoveLaser();
         TUnk7F074AC0 &rComponents = m_oComponents;
         if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
             TVector4 vTarget;
@@ -262,7 +262,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
             vForward = GetFacing();
             vForward.NormaliseXZ();
             if (vForward.GetAngleBetweenVector(vTarget) > g_fPi * 0.25f) {
-                Unk7F101F50();
+                RemoveLaser();
                 FindComponent<AFleabotBossSchedule>()->StartSchedule(0x66);
             }
         }
@@ -317,23 +317,23 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x68);
         return;
     }
-    Unk7F10036C(a_fDeltaTime);
-    Unk7F100744(a_fDeltaTime);
+    CheckPhase(a_fDeltaTime);
+    UpdateLaserSweep(a_fDeltaTime);
     AEnemyBoss::Tick(a_fDeltaTime);
 }
-void AFleabotBoss::Unk7F10036C(TFLOAT a_fDeltaTime)
+void AFleabotBoss::CheckPhase(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk410 == 2 && ((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C) {
         if (m_fUnk434 < 0.0f ||
             (TFLOAT)m_iUnk42C > ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk6C) {
-            Unk7F100590(3);
+            SetPhase(3);
         }
     } else if (m_iUnk410 == 4) {
         if (m_fUnk434 < 0.0f || ((ANTCharEntity *)this)->m_iUnk180 >= ((ANTCharEntity *)this)->m_iUnk17C) {
             if ((TFLOAT)((ANTCharEntity *)this)->m_iUnk180 < ((ANTCharEntity *)this)->m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68) {
-                Unk7F100590(6);
+                SetPhase(6);
             } else {
-                Unk7F100590(1);
+                SetPhase(1);
             }
         } else if (m_fUnk448 < 0.0f && m_iUnk41C != 0) {
             ((ANTCharEntity *)this)->AddLife(1);
@@ -342,10 +342,10 @@ void AFleabotBoss::Unk7F10036C(TFLOAT a_fDeltaTime)
         }
     } else if (m_iUnk410 == 6 && m_iUnk430 > 4) {
         m_iUnk430 = 0;
-        Unk7F100590(2);
+        SetPhase(2);
     }
 }
-void AFleabotBoss::Unk7F100590(TINT a_iState)
+void AFleabotBoss::SetPhase(TINT a_iState)
 {
     if (m_iUnk410 == a_iState)
         return;
@@ -370,7 +370,7 @@ void AFleabotBoss::Unk7F100590(TINT a_iState)
         break;
     }
 }
-void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
+void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
 {
     // Shakes the camera in phases (m_iUnk414, 1 to 7) while m_fUnk440 is
     // positive. Each phase waits for the tuning's start time (0x8C), then
@@ -429,7 +429,7 @@ void AFleabotBoss::Unk7F100744(TFLOAT a_fDeltaTime)
                     m_iUnk414 = 6;
                     m_fUnk44C = 0.0f;
                     if (m_iUnk410 == 4) {
-                        Unk7F100590(5);
+                        SetPhase(5);
                         m_oUnk5A0->Unk7F05C010(0);
                         m_oUnk5A4->Unk7F05C010(0);
                         m_iUnk41C = 0;
@@ -517,13 +517,13 @@ void AFleabotBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         }
     }
 }
-void AFleabotBoss::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AFleabotBoss::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iUnk428++;
     m_iUnk42C -= a_iUnk;
-    AEnemy::Unk7F0BE1E4(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
+    AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
-void AFleabotBoss::Unk7F100E68()
+void AFleabotBoss::SpawnMinions()
 {
     // Summons mini fleabots at the waypoint best placed for them until there
     // are as many as the tuning allows.
@@ -551,7 +551,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         return;
 
     if (pFrame->m_strName.GetPtr() == lbl_80197264.GetPtr()) {
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
     } else if (pFrame->m_strName.GetPtr() == lbl_80197260.GetPtr()) {
         // Grab: the held model follows the claw bone.
         TMatrix44 oTransform;
@@ -573,7 +573,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         ANTCharEntity *pChar = this;
         ANTWorldEntity *pTarget = (ANTWorldEntity *)pChar->m_oComponents.GetBehaviour()->GetSelectedEnemy();
         if (pTarget == TNULL) {
-            Unk7F101F50();
+            RemoveLaser();
             return;
         }
         TVector4 vVelocity;
@@ -625,12 +625,12 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
             }
         }
     } else if (pFrame->m_strName.GetPtr() == lbl_80196BE0.GetPtr()) {
-        Unk7F100E68();
+        SpawnMinions();
     }
 }
 void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
 {
-    Unk7F101F50();
+    RemoveLaser();
     switch (a_iUnk) {
     case 0x64: {
         // Turn towards the behaviour's target (or keep facing ahead): the
@@ -702,18 +702,18 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
     }
     case 0x62: {
         if (m_iUnk410 == 1) {
-            Unk7F100590(2);
+            SetPhase(2);
         } else if (m_iUnk410 == 3) {
-            Unk7F100590(4);
+            SetPhase(4);
         } else if (m_iUnk410 == 5) {
             if ((TFLOAT)m_iUnk180 < (TFLOAT)m_iUnk17C * g_pUnk80195B1C->m_pUnkC->m_fUnk68)
-                Unk7F100590(6);
+                SetPhase(6);
             else
-                Unk7F100590(2);
+                SetPhase(2);
         }
         ANTCharEntity *pChar = this;
         TUnk7F074AC0 &rComponents = pChar->m_oComponents;
-        TVector4 vPosition = Unk7F0FF730();
+        TVector4 vPosition = GetWantedPosition();
         rComponents.GetMotor()->Unk18(TVector4::VEC_ZERO);
         vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
         TVector4 vVelocity = TVector4::VEC_ZERO;
@@ -721,7 +721,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         vVelocity.y = 50.0f;
         SetPosition(vPosition);
         rComponents.GetMotor()->Unk7F0BB154(vVelocity, 0.0f, vVelocity.y);
-        rComponents.GetMotor()->Unk25(Unk7F0FF8CC());
+        rComponents.GetMotor()->Unk25(GetWantedFacing());
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970CC))
             m_pAnimD0->PlayAnimation(lbl_801970CC);
         break;
@@ -786,7 +786,7 @@ void AFleabotBoss::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     }
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
-void AFleabotBoss::Unk7F101F50()
+void AFleabotBoss::RemoveLaser()
 {
     if (m_pUnk510 != TNULL) {
         m_fUnk438 = 0.0f;
@@ -803,7 +803,7 @@ void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void AFleabotBoss::Unk7F084690()
+void AFleabotBoss::OnDeath()
 {
     TUnk7F1E8F14 *pEffect = &m_oUnk530;
     TBOOL bActive = 1;
@@ -813,21 +813,21 @@ void AFleabotBoss::Unk7F084690()
         pEffect->Unk7F1E8FDC();
 }
 
-void AFleabotBoss::Unk7F0C07D8()
+void AFleabotBoss::NotifyRemoved()
 {
     TUnk80195AE0::ms_pSingleton->Unk7F0C4630(this);
 }
 
 
-void AFleabotBoss::Unk7F0BCCC0(TINT a_iUnk)
+void AFleabotBoss::Reset(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AEnemyBoss::Reset(a_iUnk);
     if (a_iUnk != 0) {
         if (ANTWorldEntity::FindEntity(s_strFleaBotBoss.m_oString) == TNULL) {
             ANTWorldEntity *pEntity = this;
             ANTWorldEntity::ms_oNameMap.Insert(s_strFleaBotBoss.m_oString, pEntity);
         }
-        Unk7F100590(2);
+        SetPhase(2);
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->StartSchedule(0x13);
         if (!m_oUnk530.HasParticle()) {

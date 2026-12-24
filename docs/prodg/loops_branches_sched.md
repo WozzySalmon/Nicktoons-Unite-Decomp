@@ -219,7 +219,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   work too); a wrapper with the literals inside it does not. The order in
   which invariants leave the loop also picks their saved registers (one
   moved in pass 2 is set later, lives shorter, is allocated first and gets
-  the higher register): AFleabotBoss's `Unk7F100E68` verifies only when the
+  the higher register): AFleabotBoss's `SpawnMinions` verifies only when the
   1 is an inline parameter (moved in pass 1) and the TNULL beside it a
   literal (moved in pass 2).
 - **An implicit float-to-int conversion of an argument is one more insn
@@ -262,13 +262,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pins the position: it copies the incoming argument registers into
   pseudos in parameter order, so `mr r24,r4; fmr f28,f1; mr r26,r6` puts
   the float between the second and third pointer. AEntityHash's
-  `Unk7F075B94(key, count, radius, callback, int, int, int)` (the radius
+  `FindInRadius(key, count, radius, callback, int, int, int)` (the radius
   had been declared last) matched fn_7F1E03A8 and fixed AEnemy's call
   setup, with all 40 other calling units unchanged. A parameter the
   function never reads gets no copy, so only the calls place it: try it at
   every position and keep the ones where all callers match
-  (AGUIDisplayContext's `Unk7F032008` int, unused, had been declared first;
-  any place after the second float matched the 5 KB Unk7F0330B4).
+  (AGUIDisplayContext's `DrawTexturedRectangle` int, unused, had been declared first;
+  any place after the second float matched the 5 KB DrawPartialTiledSection).
 - **Strength reduction is a size test too (`-dL` shows it).** `loop.c`
   turns an index product (a "giv" such as `i * 8 + 8`) into its own
   register, increased each pass, only if `lifetime * threshold * (benefit
@@ -1106,7 +1106,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   the incoming r3 (post-reload CSE knows r3 still holds `this`, as no label
   lies between). The original's `if (!a || !b) return 1; Call(); ...` leaves
   a label before the call, so `this` is copied back (`mr r3, r29`)
-  (AFloatHudElement::Unk7F01BC98, 93 -> 94 insns, matched).
+  (AFloatHudElement::Draw, 93 -> 94 insns, matched).
 
 - **`return` instead of `break` in a case that ends like an earlier early
   return.** When a `switch` case (or an `else` inside one) ends with the same
@@ -1128,7 +1128,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   `r3` setup above the join's store of the result, so the result needs
   another register. TUnk7F1D2778 `fn_7F1D3274` (24 -> 0): an inline
   `UpdateLevelText()` (set the label's text, then its width) called at the
-  end of both branches. Same with one store: AGhost `Unk7F0D76A4` had
+  end of both branches. Same with one store: AGhost `SetFloating` had
   `x = a ? f | 0x108 : f | 0xA; p->m_iUnk24 = x;` where the original stores
   in each arm (the shared `stw` sits right at the join label): the store
   then isn't in the join's block, so a load there whose address may alias
@@ -1149,7 +1149,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   "Register N used R times across L insns" lines of `-dl`; a permuter result
   that adds a dead statement (a self-assignment) is a sign of this. The
   same goes for two flags swapped outside any loop: APlayerEntity
-  `Unk7F09D4EC` had an empty `else if (near) { }` branch before the four
+  `ConsiderTarget` had an empty `else if (near) { }` branch before the four
   result stores; the original stored the result in that branch too and
   returned, so the flag stored last had two more uses before the copies
   were merged and won the tie. A `switch` can do the same: in ANTCharEntity
@@ -1208,7 +1208,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   count and the original order (it and `UnloadLibrary` matched; the
   callee's own code compiles the same). The mirror case: AZombieBase
   `fn_7F1A4FF8` had `mr r3` first where the original sets `r4` first;
-  `AGhost::Unk7F0D8158` ends with a call, and returning that call's `TBOOL`
+  `AGhost::AcceptsTarget` ends with a call, and returning that call's `TBOOL`
   (`return ...->Unk7F0DAB34(a_pEntity);`, same code for the callee) matched
   it. Only a callee whose return value can't be seen in its own code (it
   returns `*this`, or the result of a call at its end) is open to this.
@@ -1255,13 +1255,13 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   with an inline `TVector4::operator==` that calls `IsEqual`, so the
   `m_vUnkA0 - a_rStart` temporary is stored component by component
   before each next `m_vUnkA0` load (26 -> 0); the same `==` brought
-  AEnemy::Unk7F0C00D4 from 202 to 18. So when the original keeps a
+  AEnemy::MeleeAttack from 202 to 18. So when the original keeps a
   member's loads after stack stores (or its stores before stack loads),
   look for an inline called on the member, and drop pointer locals to it.
   The reverse holds too: when the original moves a load through the
   member's register above stack stores and yours keeps it behind them, the
   original had the address in a flagged register first. ADoomsdayTrooper::
-  Unk7F0D0AF4 calls `GetMotor()` and `GetNavigator()` on `m_oComponents`;
+  UpdateCharge calls `GetMotor()` and `GetNavigator()` on `m_oComponents`;
   with `TUnk7F074AC0 &rComponents = m_oComponents;` used for both (and for
   `m_pMotor`) the navigator load goes before the goal's stores as in the
   original (5 -> 0).
@@ -1492,7 +1492,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   sibling blocks:** the source wrote flat tests (`if (a > 0 && b > 0)
   {...} if (a > 0 && c > 0) {...}`), not `if (a > 0) { if (b > 0) {...}
   if (c > 0) {...} }`. Jump threading doesn't remove the repeated `a > 0`
-  test after the first block (AGUIDisplayContext::Unk7F0330B4's four
+  test after the first block (AGUIDisplayContext::DrawPartialTiledSection's four
   corners: 1300 -> 1303 instructions, 330 -> 35 differing).
 - **An index multiply kept inside a loop for one statement and taken
   from before the loop for another** (`mulli r8,rK,0x24` in the loop

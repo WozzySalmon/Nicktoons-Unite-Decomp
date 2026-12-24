@@ -30,8 +30,8 @@ public:
     virtual void PostCreate();                               // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
-    void Unk7F15E184(TINT a_iUnk);
-    void Unk7F15E1E4();
+    void SetEnabled(TINT a_iUnk);
+    void TouchEntitiesInside();
 
     // Stand-in for the empty string the original's .rodata keeps just after
     // "bad_alloc": the function that used it was removed by the linker.
@@ -44,7 +44,7 @@ public:
 
 inline const TCHAR *ADamageBarrier::UnkStripped() { return ""; }
 
-// The entity-search callback used by Unk7F15E1E4. Its vtable is the table at
+// The entity-search callback used by TouchEntitiesInside. Its vtable is the table at
 // 0x80086D10; it skips the barrier itself and accepts character entities.
 class TUnk7F15E538 : public AEntityHashCallback {
 public:

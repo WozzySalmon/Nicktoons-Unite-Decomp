@@ -100,7 +100,7 @@ void AVladSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
-        pEnemy->Unk7F0C07D8();
+        pEnemy->NotifyRemoved();
         AGameStateController *pSingleton = AGameStateController::ms_pSingleton;
         pSingleton->Unk7F011918(new ASSeqState(
             *(s_strL4CS2.m_oString.GetPtr()

@@ -101,9 +101,9 @@ void AFrontEndMainMenuState::OnRemoval()
     AFrontEndState::OnRemoval();
 }
 
-TBOOL AFrontEndMainMenuState::Unk7F006FE0(TINT a_iLevel)
+TBOOL AFrontEndMainMenuState::LoadLevel(TINT a_iLevel)
 {
-    AGameLoader::Unk7F00FD48(Unk7F06D3C0(a_iLevel));
+    AGameLoader::LoadLevel(Unk7F06D3C0(a_iLevel));
     return TTRUE;
 }
 
@@ -135,7 +135,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             return TTRUE;
         }
 
-        Unk7F006FE0(m_iUnk60);
+        LoadLevel(m_iUnk60);
         return TTRUE;
     }
 

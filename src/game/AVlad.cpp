@@ -106,7 +106,7 @@ AVlad::AVlad()
     m_iUnk420 = GetModel(this)->Unk7F05C1C0(TString8("c_r_hand"));
     m_iUnk424 = GetModel(this)->Unk7F05C1C0(TString8("c_l_hand"));
     m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
     Unk7F0EEAF0();
     if (TUnk80195AE0::ms_pSingleton->Unk7F0C4794(0xF) <= 3)
         TUnk80195AE0::ms_pSingleton->Unk7F0C404C(0xF, 4);
@@ -153,19 +153,19 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     TUnk7F1E939C *pFists = &m_oUnk4B0;
     void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->GetSelectedEnemy();
     if (IsDead() != 0 && GetState() != 0x83) {
-        Unk7F084690();
+        OnDeath();
         if (m_pUnk4AC->m_iUnk18 != 0)
             m_pUnk4AC->Unk7F1E6144();
         FindComponent<AVladSchedule>()->StartSchedule(0x10);
     }
     if (pTarget && m_iUnk418 == 0)
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
 
     if (m_fUnk434 > 0.0f)
         m_fUnk434 -= a_fDeltaTime;
     if (m_fUnk438 > 0.0f)
         m_fUnk438 -= a_fDeltaTime;
-    if (!Unk7F0C0840() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
+    if (!IsKnockedDown() && m_iUnk42C > 0 && m_iUnk42C < g_pUnk80195B1C->m_pUnkC->m_iUnkCC &&
         m_fUnk438 < 0.0f) {
         m_iUnk42C--;
         m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
@@ -573,7 +573,7 @@ void AVlad::PlayStateAnimation(TINT a_iState)
     case 3:
     case 0xB:
     case 0x81:
-        if (Unk7F0C0840()) {
+        if (IsKnockedDown()) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
             if (pChar->m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strStunnedFlinch) == 0) {
                 pChar->m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strStunnedFlinch);
@@ -608,15 +608,15 @@ void AVlad::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void AVlad::Unk7F084690()
+void AVlad::OnDeath()
 {
     if (m_pShield410->Unk7F1ED4DC() != 0)
         m_pShield410->Unk7F1ECBF8();
 }
 
-void AVlad::Unk7F0BCCC0(TINT a_iUnk)
+void AVlad::Reset(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AEnemyBoss::Reset(a_iUnk);
     AVladSchedule *pSchedule = static_cast<ANTWorldEntity *>(static_cast<ANTCharEntity *>(this))->FindComponent<AVladSchedule>();
     pSchedule->StartSchedule(1);
 }
@@ -721,7 +721,7 @@ TBOOL AVlad::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-void AVlad::Unk7F0BFB04(TINT a_iUnk)
+void AVlad::SetFrozen(TINT a_iUnk)
 {
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
     if (m_pShield410->Unk7F1ED4DC() != 0)
@@ -729,12 +729,12 @@ void AVlad::Unk7F0BFB04(TINT a_iUnk)
     TUnk7F1E5D34 *pEffect = m_pUnk4AC;
     if (pEffect->m_iUnk18 != 0)
         pEffect->Unk7F1E6144();
-    AEnemy::Unk7F0BFB04(a_iUnk);
+    AEnemy::SetFrozen(a_iUnk);
 }
 
 inline TINT AVlad::Unk145() { return 0x11; }
 
-inline TINT AVlad::Unk7F0C0840() { return (m_iUnk498 ^ 8) == 0; }
+inline TINT AVlad::IsKnockedDown() { return (m_iUnk498 ^ 8) == 0; }
 
 // The original's last function constants, -1.0f and 0.0f, are read by no
 // code: constants of functions the linker removed (TSTRIPPED). These

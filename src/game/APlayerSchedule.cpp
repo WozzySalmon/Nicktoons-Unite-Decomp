@@ -154,7 +154,7 @@ void APlayerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         (static_cast<ANTCharEntity *>(m_pUnk0C))->m_fUnk160 = 0.0f;
         break;
     case 0x17:
-        (static_cast<APlayerEntity *>(m_pUnk0C))->Unk7F09D14C(1, 0);
+        (static_cast<APlayerEntity *>(m_pUnk0C))->OnShieldButton(1, 0);
         break;
     }
     AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
@@ -223,7 +223,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
             pPlayer->SetWeapon(0);
             TUnk80195C40::ms_pSingleton->Unk7F19526C(pPlayer->m_pUnk318);
         }
-        pPlayer->Unk7F09C650(0, static_cast<ANTWorldEntity *>(m_pUnk20->GetSelectedEnemy()));
+        pPlayer->TryAttack(0, static_cast<ANTWorldEntity *>(m_pUnk20->GetSelectedEnemy()));
         return TTRUE;
     }
     case 0x15:
@@ -305,7 +305,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
     case 0x17: {
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk0C);
         pPlayer->m_oComponents.m_pMotor->Unk26();
-        if (!pPlayer->Unk7F09D14C(0, 0))
+        if (!pPlayer->OnShieldButton(0, 0))
             return TFALSE;
         return TTRUE;
     }
@@ -359,7 +359,7 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x13:
         if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
             return;
-        if (static_cast<APlayerEntity *>(m_pUnk0C)->Unk7F0803D4())
+        if (static_cast<APlayerEntity *>(m_pUnk0C)->IsAttacking())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;

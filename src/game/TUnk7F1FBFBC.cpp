@@ -38,17 +38,17 @@ TUnk7F1FBFBC::TUnk7F1FBFBC()
     for (TINT i = 0; i < 0x60; i++) {
         ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
         m_apUnk04[i] = pIce;
-        pIce->Unk7F1FA050(TString8("fx_icecrystal03"));
+        pIce->LoadModel(TString8("fx_icecrystal03"));
     }
     for (TINT i = 0; i < 0x20; i++) {
         ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
         m_apUnk184[i] = pFire;
-        pFire->Unk7F1FA050(TString8("fx_cleftguyfire"));
+        pFire->LoadModel(TString8("fx_cleftguyfire"));
     }
     for (TINT i = 0; i < 0x20; i++) {
         ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
         m_apUnk204[i] = pCrack;
-        pCrack->Unk7F1FA050(TString8("fx_cleftguycrack"));
+        pCrack->LoadModel(TString8("fx_cleftguycrack"));
     }
 }
 
@@ -56,7 +56,7 @@ void TUnk7F1FBFBC::Unk7F1FBC1C(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 {
     ACrystalIce *pIce = Unk7F1FBEB4();
     if (pIce)
-        pIce->Unk7F1FB784(a_rUnk1, a_rUnk2);
+        pIce->Spawn(a_rUnk1, a_rUnk2);
 }
 
 void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, const TVector4 &a_rUnk3)
@@ -75,7 +75,7 @@ void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
     if (m_pUnk284) {
         AParticle *pParticle = m_pUnk284->Unk7F233D80();
         if (pParticle)
-            pFire->Unk7F1FAB30(a_rUnk1, a_rUnk2, a_rUnk3, pParticle);
+            pFire->Spawn(a_rUnk1, a_rUnk2, a_rUnk3, pParticle);
     }
 }
 
@@ -83,7 +83,7 @@ void TUnk7F1FBFBC::Unk7F1FBD28(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
 {
     ACrystalFireCrack *pCrack = Unk7F1FBF90();
     if (pCrack)
-        pCrack->Unk7F1FB274(a_rUnk1, a_rUnk2, a_rUnk3);
+        pCrack->Spawn(a_rUnk1, a_rUnk2, a_rUnk3);
 }
 
 void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)

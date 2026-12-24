@@ -97,7 +97,7 @@ ASandy::ASandy(const TCHAR *a_szName)
 
     m_iUnk17C = m_iUnk180 = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk18;
 
-    Unk7F076680(new TUnk7F01D9B8(this));
+    SetHudElement(new TUnk7F01D9B8(this));
     m_pHudElement->Unk7F0181B0(0);
 
     TUnk7F01D9B8 *pHud = m_pHudElement;
@@ -277,11 +277,11 @@ void ASandy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
     a_rOut = *(const TVector4 *)s_afUnk80059460;
 }
 
-void ASandy::Unk7F084690()
+void ASandy::OnDeath()
 {
     if (m_pUnk300->m_iUnk18 == 0)
         m_pUnk300->Unk7F1E5FF8();
-    AFriendEntity::Unk7F084690();
+    AFriendEntity::OnDeath();
     ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->Unk7F0279E0());
 }
 

@@ -67,66 +67,66 @@ public:
     // Slot 11 records a task id in the history (m_aTasks).
     virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual TBOOL Unk7F1B7758(); // slot 13
+    virtual TBOOL CheckLure(); // slot 13
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
-    virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
+    virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     // The node of the character list at 0x24 whose entity is the player
     // a_iId belongs to (fn_7F076FD0 gives the player's index).
-    TUnk7F0AEBDCNode *Unk7F0C1308(TINT a_iId);
+    TUnk7F0AEBDCNode *FindPlayerNode(TINT a_iId);
     // The entity of that node, or TNULL.
-    ANTCharEntity *Unk7F0C13B8(TINT a_iId);
+    ANTCharEntity *FindPlayerEntity(TINT a_iId);
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual TBOOL NeedsNewEnemy(); // slot 39
     TBOOL NeedsNewTarget() TSTRIPPED;
     virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
     virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
-    virtual void *Unk7F1B9C5C(); // slot 46: the collision callback
-    virtual void Unk7F0C16F8(); // slot 47
+    virtual void *GetLOSCollisionFunctor(); // slot 46: the collision callback
+    virtual void ResetTaskHistory(); // slot 47
     // Slot 48 counts the history entries of task a_iId (newest first) up to
     // one in state 1, and writes -1 through a_piOut when there is none.
-    virtual TINT Unk7F0C17FC(TINT a_iId, TINT *a_piOut); // slot 48: fn_7F0DA5FC tests the result
+    virtual TINT CountFinishedTasks(TINT a_iId, TINT *a_piOut); // slot 48: fn_7F0DA5FC tests the result
     // Slot 49 turns the owner towards the target (a_iUnk: through the motor
     // at once, else through the navigator).
-    virtual TBOOL Unk7F0C14B8(class ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
+    virtual TBOOL FaceTarget(class ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
     // Slot 50 calls slot 49 with the result of slot 21 and its argument.
-    virtual TBOOL Unk7F0C15AC(TINT a_iUnk); // slot 50
+    virtual TBOOL FaceSelectedEnemy(TINT a_iUnk); // slot 50
     // Slot 51 picks a point around the target (slot 21's by default) and
     // writes it through a_pOut.
-    virtual TBOOL Unk7F0C2374(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
+    virtual TBOOL FindPointAroundTarget(TVector4 *a_pOut, TFLOAT a_fUnk, TINT a_iIndex, ANTWorldEntity *a_pTarget,
                               TBOOL a_bUnk1, TBOOL a_bUnk2, TBOOL a_bUnk3); // slot 51
-    virtual TVector4 Unk7F0C229C(); // slot 52
+    virtual TVector4 GetPersonalSpace(); // slot 52
     // ASyndicateGruntSchedule's slot 17 reads the float this returns in f1.
-    virtual TFLOAT Unk7F0C3568(); // slot 53
+    virtual TFLOAT GetSelectedEnemyDistanceSq(); // slot 53
     // Slot 54: the squared distance to the entity (-1 without one).
-    virtual TFLOAT Unk7F0C18F8(ANTWorldEntity *a_pEntity); // slot 54
-    virtual TFLOAT Unk7F0C35C8(); // slot 55
-    virtual TBOOL Unk7F0C1960(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
-    virtual void Unk7F0C2F40(); // slot 57
+    virtual TFLOAT GetDistanceSqTo(ANTWorldEntity *a_pEntity); // slot 54
+    virtual TFLOAT GetWantedDistanceSq(); // slot 55
+    virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
+    virtual void OnLureStarted(); // slot 57
     virtual void Unk7F0C35D4(); // slot 58
     virtual TBOOL Unk7F0C35E4(); // slot 59
     // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
-    virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
-    virtual TINT Unk7F0C35EC(); // slot 61: the original returns an int
-    virtual TFLOAT Unk7F0C35F4(); // slot 62
+    virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
+    virtual TINT GetNumPointsAroundTarget(); // slot 61: the original returns an int
+    virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
     // Slots 63-66 take slot 35's arguments (fn_7F0C1A28 passes them on):
     // the sender, the event id and the vector's address.
-    virtual TINT Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
+    virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 64
     virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     // Slot 66 reads its third argument as a vector (the hit's origin):
     // with a TINT parameter cast to a pointer, two float loads swap registers.
-    virtual TBOOL Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
+    virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
 
-    TBOOL Unk7F0C2D58(TVector4 *a_pOut, ANTWorldEntity *a_pTarget, TFLOAT a_fDist);
-    TFLOAT Unk7F0C186C();
-    TBOOL Unk7F0C28C0(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk);
-    TBOOL Unk7F0C2AF8(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fUnk);
-    TVector4 Unk7F0C2BFC(ANTWorldEntity *a_pTarget);
+    TBOOL FindRetreatPoint(TVector4 *a_pOut, ANTWorldEntity *a_pTarget, TFLOAT a_fDist);
+    TFLOAT GetBestEnemyDistanceSq();
+    TBOOL IsPointUsable(ANTWorldEntity *a_pTarget, TVector4 *a_pPoint, const TVector4 *a_pUnk);
+    TBOOL IsAtPreferredRange(ANTWorldEntity *a_pTarget, TFLOAT *a_pfOut, TFLOAT a_fUnk);
+    TVector4 GetGroundPosition(ANTWorldEntity *a_pTarget);
     void Unk7F0C2D54(TVector4 *a_pOut, const TVector4 *a_pPoint, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F0C310C();
+    void OnLureEnded();
 
     TFLOAT m_fUnkE0;                  // 0xE0: a timer (slot 9 counts it down)
     T2Array<AEnemyBehaviourTask, 5> m_aTasks; // 0xE4: the last tasks, oldest first

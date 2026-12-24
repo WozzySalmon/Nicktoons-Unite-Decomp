@@ -51,8 +51,8 @@ AGhostPirate::AGhostPirate()
     : AGhost(s_strGhostPirateName.m_oString), m_iUnk470(0), m_fUnk474(0.0f),
       m_pUnk47C(TNULL)
 {
-    Unk7F0D6570();
-    Unk7F0D65B0();
+    CreateComponents();
+    ResetGhost();
 
     m_iUnk404 = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
 
@@ -88,7 +88,7 @@ AGhostPirate::~AGhostPirate()
     delete m_pUnk400;
 }
 
-void AGhostPirate::Unk7F0D6570()
+void AGhostPirate::CreateComponents()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
@@ -122,9 +122,9 @@ void AGhostPirate::CreateSchedule()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGhostPirate::Unk7F0BCCC0(TINT a_iUnk)
+void AGhostPirate::Reset(TINT a_iUnk)
 {
-    AGhost::Unk7F0BCCC0(a_iUnk);
+    AGhost::Reset(a_iUnk);
     Unk7F0DD9E4(0);
 }
 
@@ -188,7 +188,7 @@ void AGhostPirate::Unk7F0DD3C4()
     m_vUnk490 = TVector4::VEC_ZERO;
     m_iUnk4A0 = 0;
 
-    TBOOL bHit = Unk7F0C00D4(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
+    TBOOL bHit = MeleeAttack(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
                              TUnk80195B34::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
@@ -323,7 +323,7 @@ void AGhostPirate::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void AGhostPirate::Unk7F0BE470()
+void AGhostPirate::Die()
 {
     if (m_iUnk470 != 0) {
         ATriggerUtil *pList = static_cast<ATriggerUtil *>(static_cast<AEnemy *>(this));
@@ -341,23 +341,23 @@ void AGhostPirate::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x38:
-        Unk7F0BFAB4(s_strGhostRageStart.m_oString);
+        PlayLoopingAnimation(s_strGhostRageStart.m_oString);
         break;
     case 0x39:
-        Unk7F0BFAB4(s_strGhostRageLoop.m_oString);
+        PlayLoopingAnimation(s_strGhostRageLoop.m_oString);
         break;
     case 0x3A:
-        Unk7F0BFAB4(s_strGhostRageEnd.m_oString);
+        PlayLoopingAnimation(s_strGhostRageEnd.m_oString);
         break;
     case 0x1E:
-        Unk7F0BFAB4(s_strStunnedFlinch.m_oString);
+        PlayLoopingAnimation(s_strStunnedFlinch.m_oString);
         break;
     case 0x3B:
     case 0x1F:
-        Unk7F0BFAB4(s_strStunnedLp.m_oString);
+        PlayLoopingAnimation(s_strStunnedLp.m_oString);
         break;
     case 0x20:
-        Unk7F0BFAB4(s_strStunnedAwaken.m_oString);
+        PlayLoopingAnimation(s_strStunnedAwaken.m_oString);
         break;
     default:
         AGhost::PlayStateAnimation(a_iUnk);
@@ -373,10 +373,10 @@ void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 
     switch (iState) {
     case 0x39:
-        Unk7F0BFAB4(s_strGhostRageLoop.m_oString);
+        PlayLoopingAnimation(s_strGhostRageLoop.m_oString);
         break;
     case 0x1F:
-        Unk7F0BFAB4(s_strStunnedLp.m_oString);
+        PlayLoopingAnimation(s_strStunnedLp.m_oString);
         break;
     default:
         pChar->ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
@@ -390,23 +390,23 @@ void AGhostPirate::Unk7F0DDEF0(TINT a_iUnk)
 
     if (a_iUnk != 0) {
         m_fUnk474 = TUnk80195B34::ms_pSingleton->m_fUnk0C;
-        ((AEnemy *)this)->Unk7F0BE268(1);
+        ((AEnemy *)this)->SetStunEffect(1);
         return;
     }
     m_fUnk474 = 0.0f;
-    ((AEnemy *)this)->Unk7F0BE268(0);
+    ((AEnemy *)this)->SetStunEffect(0);
 }
 
-void AGhostPirate::Unk7F0BEED0()
+void AGhostPirate::EndStun()
 {
-    AEnemy::Unk7F0BEED0();
+    AEnemy::EndStun();
 
     TINT iState = (TINT)Unk7F0803B8();
     TINT iUnk = 3;
 
     if (iState != 0)
         iUnk = 0;
-    Unk7F0D7B20(iUnk);
+    SetGhostState(iUnk);
 }
 
 TINT AGhostPirate::Unk7F08470C()

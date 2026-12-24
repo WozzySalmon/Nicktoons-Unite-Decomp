@@ -65,7 +65,7 @@ void AFloatHudElement::OnDetach() {}
 TBOOL AFloatHudElement::Show()
 {
     m_oListener.Connect(&((TUnk801956D8 *)TUnk801956D8::ms_pSingleton)->m_pUnk4->m_oUnkC0,
-                        this, Unk7F01BC78, 0);
+                        this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -78,10 +78,10 @@ void AFloatHudElement::Hide()
 
 void AFloatHudElement::Reset()
 {
-    Unk7F01BB5C();
+    Clear();
 }
 
-void AFloatHudElement::Unk7F01BB5C()
+void AFloatHudElement::Clear()
 {
     if (m_oShown.IsEmpty())
         return;
@@ -91,18 +91,18 @@ void AFloatHudElement::Unk7F01BB5C()
     m_iUnk62C = 0;
 }
 
-TBOOL AFloatHudElement::Unk7F01BC78(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL AFloatHudElement::DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return ((AFloatHudElement *)a_pCaller)->Unk7F01BC98(a_pOwner, a_pData);
+    return ((AFloatHudElement *)a_pCaller)->Draw(a_pOwner, a_pData);
 }
 
-TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
+TBOOL AFloatHudElement::Draw(void *a_pOwner, void *a_pData)
 {
     // An early return, not the body inside an if: the original copies
     // `this` into r3 again for the update call (`mr r3, r29`).
     if (*(TINT *)a_pData != 0 || m_bForceHide == TTRUE)
         return TTRUE;
-    Unk7F01BE10();
+    UpdateItems();
     // Draws the numbers of both sorted lists, the farthest first.
     TINT i = m_iUnk62C - 1;
     TINT j = m_iUnk660 - 1;
@@ -134,7 +134,7 @@ TBOOL AFloatHudElement::Unk7F01BC98(void *a_pOwner, void *a_pData)
     return TTRUE;
 }
 
-// Four words that Unk7F01BE10 sets to 0 first and never reads (its only trace
+// Four words that UpdateItems sets to 0 first and never reads (its only trace
 // is this constructor's stores; what it is isn't known).
 struct TUnk7F01BE10 {
     TUnk7F01BE10() : m_iUnk0(0), m_iUnk4(0), m_iUnk8(0), m_iUnkC(0) {}
@@ -148,7 +148,7 @@ struct TUnk7F01BE10 {
 // Moves the shown numbers up and counts their time down (freeing the ones
 // whose time is up), then sorts the ones in front of the camera and within
 // the fog distance into m_oVector650, nearest first, keeping at most 64.
-void AFloatHudElement::Unk7F01BE10()
+void AFloatHudElement::UpdateItems()
 {
     // DEADLOCAL: nothing touches 0x8-0xF of the original's frame; the type and
     // name are guesses.
@@ -205,7 +205,7 @@ void AFloatHudElement::Unk7F01BE10()
     }
 }
 
-// The original's .rodata repeats Unk7F01BE10's five constants after it (0, 1,
+// The original's .rodata repeats UpdateItems's five constants after it (0, 1,
 // 255, -1e-6, 1e-6): a similar function the linker stripped.
 static TSTRIPPED TUINT8 AFloatHudElement_StrippedAlpha(TFLOAT a_fDistance, TFLOAT a_fMaxDistance)
 {

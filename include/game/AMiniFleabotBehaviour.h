@@ -24,7 +24,7 @@ public:
     // this slot takes the target pointer (AAIBehaviour's declaration had
     // no argument).
     virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual void Unk7F0C2F40(); // slot 57
+    virtual void OnLureStarted(); // slot 57
 
     // Stand-in for a function the original linker removed: its -1.0f is
     // in this unit's .rodata, after slot 14's float constants.

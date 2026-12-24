@@ -204,7 +204,7 @@ void Unk7F02FE88() __asm__("Unk7F02FE88__Fv");
 }
 
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
-// OnRemoval also calls AGameLoader::Unk7F00FCFC. Its vtable (0x80042AF0) and
+// OnRemoval also calls AGameLoader::StartFrontEnd. Its vtable (0x80042AF0) and
 // destructor (fn_7F006340) and OnRemoval (fn_7F006370) are in this unit.
 class AUnk80042AF0 : public SaveLoadSKU {
 public:
@@ -213,7 +213,7 @@ public:
     virtual void OnRemoval()
     {
         SaveLoadSKU::OnRemoval();
-        AGameLoader::Unk7F00FCFC();
+        AGameLoader::StartFrontEnd();
     }
 };
 

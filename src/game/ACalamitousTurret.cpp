@@ -28,7 +28,7 @@ ACalamitousTurret::ACalamitousTurret(const TPString8 &a_rName)
 {
     m_iUnk15C = 0;
     m_fUnk158 = 0.0f;
-    Unk7F11C214();
+    CreateAnimations();
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05D0AC();
 }
@@ -50,7 +50,7 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
     a_rOut = a_vValue;
 }
 
-void ACalamitousTurret::Unk7F11C0A0()
+void ACalamitousTurret::PlayHitAnimation()
 {
     if (m_iUnk15C == 0) {
         m_pAnimD0->PlayAnimation(lbl_80196C68);
@@ -59,7 +59,7 @@ void ACalamitousTurret::Unk7F11C0A0()
     }
 }
 
-void ACalamitousTurret::Unk7F11C1CC()
+void ACalamitousTurret::PlayDestroyedAnimation()
 {
     if (m_iUnk15C == 0) {
         m_pAnimD0->PlayAnimation(lbl_80196D78);
@@ -67,7 +67,7 @@ void ACalamitousTurret::Unk7F11C1CC()
     }
 }
 
-void ACalamitousTurret::Unk7F11C214()
+void ACalamitousTurret::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 

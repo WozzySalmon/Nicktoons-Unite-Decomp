@@ -139,7 +139,7 @@ AWalker::AWalker()
     }
     pChar->m_pUnk20->m_iUnk38 = 3;
     pChar->m_iUnk24 = lbl_80197CFC | 2;
-    Unk7F0C3B14((TUnk7F01C4FC *)new TUnk7F01F154(pChar));
+    SetHudElement((TUnk7F01C4FC *)new TUnk7F01F154(pChar));
 }
 
 AWalker::~AWalker()
@@ -194,11 +194,11 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDirection);
     } else if (m_iStateAC8 == 3 || m_iStateAC8 == 6) {
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
     }
 
     if (IsDead() != 0 && GetState() != 0x83) {
-        Unk7F084690();
+        OnDeath();
         if (m_oShield890.IsActive())
             m_oShield890.Unk7F1F7BE0();
         m_oUnkAD0.Unk7F1E3988();
@@ -256,7 +256,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
     }
         for (TINT i = 3; i >= 0; i--)
             m_aFlagsAB8[i] = 0;
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
         break;
     case 3: {
         TFLOAT fTime = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(g_pUnk80195B1C->m_pUnkC->m_fUnk10,
@@ -269,7 +269,7 @@ void AWalker::Unk7F0F370C(TINT a_iState)
         pChar->m_iUnk164 = 7;
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
         TVector4 vDirection = m_pUnk16C->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         SetFacingDirection(vDirection);
@@ -311,7 +311,7 @@ void AWalker::Unk7F0F3AF4()
     {
         AEntityHash *pHash = AEntityHash::ms_pSingleton;
         TVector4 vSearch = GetTranslation() + GetFacing() * 0.5f;
-        pResults = pHash->Unk7F075B94(&vSearch, 0.95f, &uiCount, &oCallback, 0, 0x1F4, 0);
+        pResults = pHash->FindInRadius(&vSearch, 0.95f, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (pResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
@@ -328,8 +328,8 @@ void AWalker::Unk7F0F3AF4()
             if (vFace.GetAngleBetweenVector(vDir) < DegreesToRadians(50.0f) && fHeight < 0.2f) {
                 TVector4 vPush = mHand.GetTranslation();
                 if (rObject.IsA(&APlayerEntity::ms_oClass)) {
-                    if (static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->Unk7F1ED4DC())
-                        static_cast<APlayerEntity *>(pFound)->Unk7F0A5660()->HandleMessage(static_cast<TObject *>(this), 0x4A, &vPush);
+                    if (static_cast<APlayerEntity *>(pFound)->GetShield()->Unk7F1ED4DC())
+                        static_cast<APlayerEntity *>(pFound)->GetShield()->HandleMessage(static_cast<TObject *>(this), 0x4A, &vPush);
                     pFound->HandleMessage(static_cast<TObject *>(this), 0x4A, &vPush);
                 }
             }
@@ -380,11 +380,11 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
 }
 
-void AWalker::Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
+void AWalker::ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition)
 {
     m_iUnkA6C++;
     m_iUnkA70 -= a_iUnk;
-    AEnemy::Unk7F0BE1E4(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
+    AEnemy::ApplyDamage(a_iUnk, a_pAttacker, a_iKind, a_pPosition);
 }
 
 // Whether a shockwave is unused. Not a member: its -1.0f would then also be
@@ -539,7 +539,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
                 m_pAnimD0->PlayAnimation(lbl_801972E8);
             m_iUnkA54 = 1;
         }
-        Unk7F0BFDC4();
+        TurnTowardsSelectedEnemy();
         break;
     case 0x54:
         if (m_pAnimD0->IsPlayingAnimation(lbl_801972E8) == 0)
@@ -652,7 +652,7 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void AWalker::Unk7F084690()
+void AWalker::OnDeath()
 {
     if (m_oUnk780.IsActive())
         m_oUnk780.Unk7F1EAA00();
@@ -661,9 +661,9 @@ void AWalker::Unk7F084690()
     m_oUnkAD0.Unk7F1E3988();
 }
 
-void AWalker::Unk7F0BCCC0(TINT a_iUnk)
+void AWalker::Reset(TINT a_iUnk)
 {
-    AEnemyBoss::Unk7F0BCCC0(a_iUnk);
+    AEnemyBoss::Reset(a_iUnk);
     FindComponent<AWalkerSchedule>()->StartSchedule(1);
     if (a_iUnk != 0)
         Unk7F0F370C(1);
@@ -788,11 +788,11 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
     return bDone;
 }
 
-void AWalker::Unk7F0BFB04(TINT a_iUnk)
+void AWalker::SetFrozen(TINT a_iUnk)
 {
     AEnemyBoss *pBoss = static_cast<AEnemyBoss *>(this);
     pBoss->SetVisible(a_iUnk ^ 1);
-    AEnemy::Unk7F0BFB04(a_iUnk);
+    AEnemy::SetFrozen(a_iUnk);
 }
 
 // The original's last constant, -1.0f, is read by no code: a constant of a

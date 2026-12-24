@@ -47,7 +47,7 @@ void AFlyThroughState::OnInsertion()
     TUnk80195AE0::ms_pSingleton->Unk7F0C47C0(1);
 
     for (TINT i = 0; i < 4; i++)
-        TUnk80195D14::ms_pSingleton->GetPlayer(i)->Unk7F0A3240();
+        TUnk80195D14::ms_pSingleton->GetPlayer(i)->StopAttack();
 
     AGameState::OnInsertion();
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);

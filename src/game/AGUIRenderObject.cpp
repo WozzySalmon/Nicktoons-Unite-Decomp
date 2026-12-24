@@ -9,7 +9,7 @@ TDEFINE_CLASS(AGUIRenderObject, TResource, 0x10000, 4);
 
 AGUIRenderObject::AGUIRenderObject()
 {
-    m_oUnk2C.Unk7F03534C(this);
+    m_oUnk2C.SetRenderObject(this);
     m_pUnk34 = TNULL;
     m_pUnk38 = TNULL;
     m_uiUnk3C = 0;
@@ -31,12 +31,12 @@ void AGUIRenderObject::OnDestroy()
 {
 }
 
-TViewport *AGUIRenderObject::Unk7F0351C4()
+TViewport *AGUIRenderObject::GetViewport()
 {
     return m_pUnk34;
 }
 
-TViewport *AGUIRenderObject::Unk7F0351CC(TViewport *a_pUnk34)
+TViewport *AGUIRenderObject::SetViewport(TViewport *a_pUnk34)
 {
     m_pUnk34 = a_pUnk34;
     if (a_pUnk34 != TNULL && m_pUnk38 != TNULL) {
@@ -48,7 +48,7 @@ TViewport *AGUIRenderObject::Unk7F0351CC(TViewport *a_pUnk34)
     return m_pUnk34;
 }
 
-TUnk7F035288 *AGUIRenderObject::Unk7F035288(TUnk7F035288 *a_pUnk38)
+TUnk7F035288 *AGUIRenderObject::SetGUISystem(TUnk7F035288 *a_pUnk38)
 {
     TUnk7F035288 *pOld = m_pUnk38;
     m_pUnk38 = a_pUnk38;
@@ -61,24 +61,24 @@ TUnk7F035288 *AGUIRenderObject::Unk7F035288(TUnk7F035288 *a_pUnk38)
     return pOld;
 }
 
-TUnk7F035288 *AGUIRenderObject::Unk7F035344()
+TUnk7F035288 *AGUIRenderObject::GetGUISystem()
 {
     return m_pUnk38;
 }
 
-void TUnk7F03534C::Unk7F03534C(AGUIRenderObject *a_pUnk4)
+void TUnk7F03534C::SetRenderObject(AGUIRenderObject *a_pUnk4)
 {
     m_pUnk4 = a_pUnk4;
 }
 
-AGUIRenderObject *TUnk7F03534C::Unk7F035354()
+AGUIRenderObject *TUnk7F03534C::GetRenderObject()
 {
     return m_pUnk4;
 }
 
 TINT TUnk7F03534C::Unk7F03535C()
 {
-    TUnk7F035288 *pUnk38 = Unk7F035354()->Unk7F035344();
+    TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
         pUnk38->m_pUnkCC->Unk13();
     return 1;
@@ -86,8 +86,8 @@ TINT TUnk7F03534C::Unk7F03535C()
 
 TINT TUnk7F03534C::Unk7F0353A8()
 {
-    AGUIRenderObject *pUnk4 = Unk7F035354();
-    TUnk7F035288 *pUnk38 = pUnk4->Unk7F035344();
+    AGUIRenderObject *pUnk4 = GetRenderObject();
+    TUnk7F035288 *pUnk38 = pUnk4->GetGUISystem();
     if (pUnk38 != TNULL) {
         if (pUnk4->m_uiUnk3C == 0)
             pUnk38->Unk7F266CE8(TNULL);
@@ -99,7 +99,7 @@ TINT TUnk7F03534C::Unk7F0353A8()
 
 TINT TUnk7F03534C::Unk7F03540C()
 {
-    TUnk7F035288 *pUnk38 = Unk7F035354()->Unk7F035344();
+    TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
         pUnk38->m_pUnkCC->Unk14();
     return 1;

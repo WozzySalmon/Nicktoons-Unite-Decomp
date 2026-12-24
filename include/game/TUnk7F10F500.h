@@ -9,10 +9,10 @@
 class TUnk7F10F500 {
 public:
     TUnk7F10F500();
-    void Unk7F10F524(TFLOAT a_fDeltaTime);
-    void Unk7F10F5DC(TVector4 &a_rOut);
-    void Unk7F10F654();
-    void Unk7F10F660();
+    void Update(TFLOAT a_fDeltaTime);
+    void GetOffset(TVector4 &a_rOut);
+    void Start();
+    void Stop();
 
     TFLOAT m_fUnk0;
     TFLOAT m_fUnk4;

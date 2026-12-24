@@ -25,14 +25,14 @@ struct TUnk7F111F98Stage {
 class TUnk7F111F98 {
 public:
     TUnk7F111F98();
-    void Unk7F112068();
-    void Unk7F1120DC(TINT a_iStage);
-    void Unk7F11231C(TINT a_iStage);
-    TINT Unk7F11232C();
-    TINT Unk7F11238C(const TVector4 &a_rcPosition);
-    void Unk7F112484(TINT a_iIndex);
-    TUnk7F111F98Waypoint *Unk7F11248C(TINT a_iIndex);
-    TINT Unk7F1124A8();
+    void LoadStages();
+    void LoadStage(TINT a_iStage);
+    void SetStage(TINT a_iStage);
+    TINT PickNeighbour();
+    TINT FindNearestWaypoint(const TVector4 &a_rcPosition);
+    void SetCurrentWaypoint(TINT a_iIndex);
+    TUnk7F111F98Waypoint *GetWaypoint(TINT a_iIndex);
+    TINT GetCurrentWaypoint();
 
     TINT m_iUnk0;              // 0x0
     TINT m_iNumWaypoints;      // 0x4

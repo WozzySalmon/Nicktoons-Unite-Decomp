@@ -23,7 +23,7 @@ static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVect
                          (a_rTrans.z - a_rOld.z) * (a_rTrans.z - a_rOld.z);
         if (fDistSq <= 0.0f)
             return;
-        AEntityHash::ms_pSingleton->Unk7F075594(a_pThis, 0);
+        AEntityHash::ms_pSingleton->InsertEntity(a_pThis, 0);
     }
 }
 

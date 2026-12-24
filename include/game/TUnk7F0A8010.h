@@ -11,7 +11,7 @@ class APlayerEntity;
 // The 0xA0-byte object a player allocates (APlayerEntity's 0x51C): a count at
 // 0x0 and 0x20-byte entries from 0x10, one per character it has been asked
 // to look at. Its constructor and functions are in game/Unk7F0A8010.cpp;
-// only Unk7F0A7104 is in the player's unit (an inline function that GCC
+// only GetNumFollowers is in the player's unit (an inline function that GCC
 // wrote there).
 // One of the four slots at 0x10: the target at 0x0 and the position it was
 // given at 0x10 (0x20 bytes; the constructor, fn_7F0A87BC, clears the target).
@@ -45,12 +45,12 @@ public:
     // object); the player calls it directly.
     void Unk7F0A806C(TINT a_iFlags);
     // Adds a_pTarget (fn_7F0A8094).
-    void Unk7F0A8094(ANTCharEntity *a_pTarget);
+    void Add(ANTCharEntity *a_pTarget);
     // Looks for a_pTarget (fn_7F0A80D0); returns its entry.
     void *Unk7F0A80D0(ANTCharEntity *a_pTarget) __asm__("fn_7F0A80D0");
-    void Unk7F0A8144(ANTWorldEntity *a_pOwner);
+    void Remove(ANTWorldEntity *a_pOwner);
     // The number of entries.
-    TINT Unk7F0A7104();
+    TINT GetNumFollowers();
 
     // The rest of the unit: the entry made for a target and the slots'
     // positions (fn_7F0A81DC puts them in a fan around the player).

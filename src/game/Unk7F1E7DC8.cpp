@@ -138,7 +138,7 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk30);
         if (fRadius < fDist || fMin > fDist)
             continue;
-        AShield *pShield = pPlayer->Unk7F0A5660();
+        AShield *pShield = pPlayer->GetShield();
         if (pShield->Unk7F1ED4DC()) {
             if (pShield->Unk7F1ED4D4() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;

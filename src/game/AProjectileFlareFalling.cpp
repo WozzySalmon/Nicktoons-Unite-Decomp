@@ -99,7 +99,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
 {
     TVector4 oBox(m_vUnk10);
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&oBox, a_fUnk, &uiCount, TNULL, 0, 500, 0);
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&oBox, a_fUnk, &uiCount, TNULL, 0, 500, 0);
 
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
@@ -112,7 +112,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             // A stunned or otherwise busy enemy is only lit when slot 85
             // returns something.
-            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.IsResized() == 0 &&
+            if ((rEnemy.IsKnockedDown() == 0 && rEnemy.IsResized() == 0 &&
                  rEnemy.IsResizing() == 0) ||
                 rEnemy.Unk7F0803B8() != TNULL) {
                 rEnemy.HandleMessage(static_cast<TObject *>(this), 7, &oBox);

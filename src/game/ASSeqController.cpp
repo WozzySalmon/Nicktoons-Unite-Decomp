@@ -402,7 +402,7 @@ void ASSeqController::Unk7F23B5A0()
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
-                ACalamitousTurret *pTurret = pBoss->Unk7F11A3B0(3);
+                ACalamitousTurret *pTurret = pBoss->GetTurret(3);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
@@ -410,7 +410,7 @@ void ASSeqController::Unk7F23B5A0()
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
-                ACalamitousTurret *pTurret = pBoss->Unk7F11A3B0(0);
+                ACalamitousTurret *pTurret = pBoss->GetTurret(0);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
@@ -418,7 +418,7 @@ void ASSeqController::Unk7F23B5A0()
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
-                ACalamitousTurret *pTurret = pBoss->Unk7F11A3B0(2);
+                ACalamitousTurret *pTurret = pBoss->GetTurret(2);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
@@ -426,7 +426,7 @@ void ASSeqController::Unk7F23B5A0()
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
-                ACalamitousTurret *pTurret = pBoss->Unk7F11A3B0(1);
+                ACalamitousTurret *pTurret = pBoss->GetTurret(1);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;

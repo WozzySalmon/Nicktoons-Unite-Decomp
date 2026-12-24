@@ -137,26 +137,26 @@ void AGoddardISD::CreateSchedule()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AGoddardISD::Unk7F0BCCC0(TINT a_iUnk)
+void AGoddardISD::Reset(TINT a_iUnk)
 {
     if (a_iUnk)
         Unk7F0EA0B8(1);
     else
         Unk7F0E91A4(0);
     m_oUnk430.Unk7F1DDA30();
-    AEnemy::Unk7F0BCCC0(a_iUnk);
+    AEnemy::Reset(a_iUnk);
 }
 
-void AGoddardISD::Unk7F084690()
+void AGoddardISD::OnDeath()
 {
     Unk7F0E91A4(0);
-    Unk7F0BE268(0);
+    SetStunEffect(0);
     TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(),
         lbl_80196F18, lbl_80196F14,
         TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
-    AEnemy::Unk7F084690();
-    Unk7F0C07D8();
+    AEnemy::OnDeath();
+    NotifyRemoved();
 }
 
 void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
@@ -334,8 +334,8 @@ void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
 void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     if (m_oUnk3D4.IsSet(3)) {
-        if (Unk7F0BDF80(a_iState) != 0) {
-            Unk7F0BE470();
+        if (TakesDamageFrom(a_iState) != 0) {
+            Die();
             return;
         }
     }
@@ -368,14 +368,14 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
-    if (Unk7F0BDF80(a_iState) == 0) {
+    if (TakesDamageFrom(a_iState) == 0) {
         ANTCharEntity::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
     TVector4 vDirection;
     TVector4 vFacing;
     if (m_iUnk404 == 0) {
-        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->Unk7F0C13B8(a_iState);
+        ANTCharEntity *pTarget = static_cast<AEnemyBehaviour *>(m_pUnk170)->FindPlayerEntity(a_iState);
         if (pTarget != TNULL)
             vDirection = pTarget->m_vTranslation - GetTranslation();
         else
@@ -423,12 +423,12 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
 void AGoddardISD::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
-    case 0x49: Unk7F0BFAB4(s_strGoddardPulse.m_oString); break;
-    case 0x4B: Unk7F0BFAB4(s_strGoddardClaw.m_oString); m_iUnk400 = 1; break;
-    case 0x4D: Unk7F0BFAB4(s_strGoddardSpawnOut.m_oString); break;
-    case 0x4C: Unk7F0BFAB4(s_strGoddardSpawn.m_oString); break;
-    case 0x83: Unk7F0BFAB4(s_strDeath.m_oString); break;
-    case 0x4A: Unk7F0BFAB4(s_strGoddardBeam.m_oString); m_iUnk418 = 0; break;
+    case 0x49: PlayLoopingAnimation(s_strGoddardPulse.m_oString); break;
+    case 0x4B: PlayLoopingAnimation(s_strGoddardClaw.m_oString); m_iUnk400 = 1; break;
+    case 0x4D: PlayLoopingAnimation(s_strGoddardSpawnOut.m_oString); break;
+    case 0x4C: PlayLoopingAnimation(s_strGoddardSpawn.m_oString); break;
+    case 0x83: PlayLoopingAnimation(s_strDeath.m_oString); break;
+    case 0x4A: PlayLoopingAnimation(s_strGoddardBeam.m_oString); m_iUnk418 = 0; break;
     case 0x1F: AEnemy::PlayStateAnimation(2); break;
     case 0x1E: AEnemy::PlayStateAnimation(3); break;
     default: AEnemy::PlayStateAnimation(a_iState); break;
@@ -455,7 +455,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
                 TINT iBone = 0x46;
                 if (pEntity->m_iUnk2B4 != 0)
                     iBone = 0x34;
-                Unk7F0C00D4(pEntity->GetFacing(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
+                MeleeAttack(pEntity->GetFacing(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
                             TVector4::VEC_ZERO);
             }
             break;
@@ -474,7 +474,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             break;
         }
         if (pFrame->m_strName.GetPtr() == s_strSoundImpactGISD.m_oString.GetPtr())
-            Unk7F0BDF20(0xF9);
+            PlayHitSound(0xF9);
     }
 }
 

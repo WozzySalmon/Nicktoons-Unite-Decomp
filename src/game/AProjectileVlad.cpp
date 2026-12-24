@@ -136,7 +136,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
         }
 
         TUINT32 uiFound;
-        AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, 0.05f, &uiFound,
+        AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, 0.05f, &uiFound,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiFound; ++i) {
             if (aResults[i].m_pEntity == m_pActor)
@@ -192,7 +192,7 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
     }
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vUnk10, g_pUnk80195B1C->m_pUnk10->m_fUnkC,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnk10->m_fUnkC,
             &uiCount, TNULL, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (!aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass))

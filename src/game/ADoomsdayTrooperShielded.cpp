@@ -15,7 +15,7 @@ ADoomsdayTrooperShielded::ADoomsdayTrooperShielded(TINT a_iUnk)
 
 ADoomsdayTrooperShielded::~ADoomsdayTrooperShielded() {}
 
-void ADoomsdayTrooperShielded::Unk7F0BCCC0(TINT a_iUnk) { ADoomsdayTrooper::Unk7F0BCCC0(a_iUnk); }
+void ADoomsdayTrooperShielded::Reset(TINT a_iUnk) { ADoomsdayTrooper::Reset(a_iUnk); }
 void ADoomsdayTrooperShielded::Tick(TFLOAT a_fDeltaTime) { ADoomsdayTrooper::Tick(a_fDeltaTime); }
 void ADoomsdayTrooperShielded::UpdateVisibility(void *a_pUnk, TINT a_iCount) { ADoomsdayTrooper::UpdateVisibility(a_pUnk, a_iCount); }
 void ADoomsdayTrooperShielded::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)

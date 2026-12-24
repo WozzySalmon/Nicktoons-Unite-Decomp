@@ -17,8 +17,8 @@ public:
 
     AFreeCamera();
 
-    TBOOL Unk7F01FFD8(TUnk7F01FFD8 *a_pObj);
-    void Unk7F020110(TFLOAT a_fDistance);
+    TBOOL HandleSticks(TUnk7F01FFD8 *a_pObj);
+    void MoveForward(TFLOAT a_fDistance);
     void MoveRight(TFLOAT a_fDistance);
     void Turn(TFLOAT a_fAngle);
     void Tilt(TFLOAT a_fAngle);

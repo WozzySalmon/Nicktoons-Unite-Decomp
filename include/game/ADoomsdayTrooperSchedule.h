@@ -18,7 +18,7 @@ public:
             m_fTime = 0.0f;
             m_iCount = 0;
         }
-        // ADoomsdayTrooperBehaviour::Unk7F0C1E2C: the constant inside the
+        // ADoomsdayTrooperBehaviour::OnHitByAttack: the constant inside the
         // inline is loaded after the count's store, as in the original.
         void Restart()
         {

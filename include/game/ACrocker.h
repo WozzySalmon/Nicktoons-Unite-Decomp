@@ -53,37 +53,37 @@ public:
     // Non-virtual helpers.
     void Unk7F10CDF8();
     void Unk7F10CEA4();
-    static void Unk7F10D084(void *a_pArg);
+    static void UpdateAttachmentsCallback(void *a_pArg);
     void Unk7F10D0BC();
     void Unk7F10D0FC(TBOOL a_bOn);
     ACrockerBehaviour *Unk7F10D1C4();
     void Unk7F10D23C();
     void Unk7F10D3A4(TINT a_iUnk1, void *a_pUnk, TINT a_iUnk2);
     void Unk7F10E3CC();
-    APlayerEntity *Unk7F10E47C(); // the closest player not yet targeted
-    void Unk7F10E594();
-    void Unk7F10E6CC(TFLOAT a_fDeltaTime);
-    void Unk7F10E7A8(TINT a_iEffect);
-    void Unk7F10E89C();
-    void Unk7F10E9D8();
-    void Unk7F10EA24();
-    void Unk7F10EA60(TINT *a_pCount, ANTWorldEntity **a_pEntities) const;
-    void Unk7F10EB40(TINT a_iUnk);
-    TBOOL Unk7F10EBA8() const;
-    TBOOL Unk7F10EBC4() const;
-    void Unk7F10EC74(TVector4 &a_rOut) const;
-    void Unk7F10ED68(TVector4 &a_rOut1, TVector4 &a_rOut2);
-    void Unk7F10F194(TINT a_iHand);
-    void Unk7F10FD78();
-    void Unk7F10F3E4();
-    TBOOL Unk7F10F0B0() const;
+    APlayerEntity *FindClosestFreePlayer(); // the closest player not yet targeted
+    void CheckStageComplete();
+    void UpdateHover(TFLOAT a_fDeltaTime);
+    void StartWandEffect(TINT a_iEffect);
+    void UpdateWandEffect();
+    void StopWandEffect();
+    void RestoreLife();
+    void FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) const;
+    void SetStageValves(TINT a_iUnk);
+    TBOOL HasReachedHeight() const;
+    TBOOL IsAtRechargePoint() const;
+    void GetRechargePoint(TVector4 &a_rOut) const;
+    void PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2);
+    void FireMissile(TINT a_iHand);
+    void MoveToWaypoint();
+    void MoveBelowRechargePoint();
+    TBOOL IsAtStrafeEnd() const;
     TBOOL Unk7F10F14C() const;
     void Unk7F10F16C(TFLOAT a_fValue);
     TBOOL Unk7F10F174() const;
-    void Unk7F10FDD4(TFLOAT a_fDeltaTime);
-    void Unk7F10FFF0();
-    void Unk7F1104A4(TBOOL a_bOn);
-    void Unk7F11051C();
+    void UpdateRechargeEffect(TFLOAT a_fDeltaTime);
+    void UpdateShieldEffects();
+    void SetHoverSound(TBOOL a_bOn);
+    void StartNextStage();
     void Unk7F111010();
 
     TINT m_iUnk410;                        // 0x410: stage
@@ -145,6 +145,6 @@ public:
 
 // The time limit of the stage-1 pattern: 11.5 at stage 2, else 8.5 (defined
 // in ACrocker's unit, used by ACrockerSchedule).
-TFLOAT Unk7F110898(const ACrocker *a_pBoss);
+TFLOAT GetStageHeight(const ACrocker *a_pBoss);
 
 #endif

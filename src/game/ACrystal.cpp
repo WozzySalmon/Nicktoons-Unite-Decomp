@@ -36,7 +36,7 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 }
 
 // Slot 72: loads the model named a_rModelName into the crystal's mesh.
-void ACrystal::Unk7F1FA050(const TString8 &a_rModelName)
+void ACrystal::LoadModel(const TString8 &a_rModelName)
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
     TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rModelName, pMesh);
@@ -47,7 +47,7 @@ void ACrystal::Unk7F1FA050(const TString8 &a_rModelName)
     SetInHash(TFALSE);
 }
 
-void ACrystal::Unk7F1FA0E4()
+void ACrystal::StartGrowing()
 {
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
     m_oUnkD0.m_vUnk10 = vColour;

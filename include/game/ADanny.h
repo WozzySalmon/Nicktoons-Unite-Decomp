@@ -34,11 +34,11 @@ public:
     virtual TINT GetState(); // slot 24
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual void Unk7F084690(); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
+    virtual void StopActions(TINT, TINT, TINT); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iUnk); // slot 93
-    virtual TINT Unk7F0803D4(); // slot 94
+    virtual TINT IsAttacking(); // slot 94
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TFLOAT Unk7F07FA60(); // slot 110
         virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131: fn_7F0918A8
@@ -48,31 +48,31 @@ public:
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F0918C8
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F091EFC
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: fn_7F093218
-    virtual void Unk7F09FC4C(TINT a_iUnk = 0); // slot 145: fn_7F095090
-    virtual void Unk7F09B9C8(TINT a_iUnk); // slot 148: fn_7F093828
-    virtual void Unk7F09C968(TINT); // slot 149: fn_7F0939C0
-    virtual TINT Unk7F09D14C(TINT a_iOn, TINT a_iRetry); // slot 150: fn_7F093988
-    virtual void Unk7F0A2D5C(TINT a_iUnk); // slot 151: fn_7F09395C
+    virtual void SetHumanControlled(TINT a_iUnk = 0); // slot 145: fn_7F095090
+    virtual void OnActionButton(TINT a_iUnk); // slot 148: fn_7F093828
+    virtual void UpdateAttackButton(TINT); // slot 149: fn_7F0939C0
+    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150: fn_7F093988
+    virtual void OnCommandButton(TINT a_iUnk); // slot 151: fn_7F09395C
     virtual TBOOL Unk7F0A3BDC(); // slot 155: fn_7F0944A0
     virtual void Unk7F0A3CFC(); // slot 156: fn_7F094514
     virtual void Unk7F0A3D8C(TINT a_iUnk); // slot 157: fn_7F094590
     virtual TFLOAT Unk158(); // slot 158: fn_7F094698
     virtual void Unk7F0A7654(); // slot 159: fn_7F0946A8
-    virtual void Unk7F0A76E4(TINT); // slot 162: fn_7F092BA4
-    virtual TBOOL Unk7F09C768(TINT); // slot 163: fn_7F092B48
+    virtual void Attack(TINT); // slot 162: fn_7F092BA4
+    virtual TBOOL CanAttack(TINT); // slot 163: fn_7F092B48
     virtual void PlayChargeAnimation(); // slot 167: fn_7F0928AC
-    virtual void Unk7F0A76F8(); // slot 171: fn_7F093588
-    virtual TBOOL Unk7F09C7FC(); // slot 175: fn_7F095700 (inline: after the static initialiser)
-    virtual void Unk7F0A3240(); // slot 176: fn_7F093724
-    virtual void Unk7F0A7704(); // slot 188: fn_7F095100
-    virtual TBOOL Unk7F0A7708(); // slot 192: fn_7F0947DC
-    virtual void Unk7F0A7710(TINT); // slot 193: fn_7F09485C
+    virtual void UpdateAttackState(); // slot 171: fn_7F093588
+    virtual TBOOL CanCharge(); // slot 175: fn_7F095700 (inline: after the static initialiser)
+    virtual void StopAttack(); // slot 176: fn_7F093724
+    virtual void PlaySpecialSound(); // slot 188: fn_7F095100
+    virtual TBOOL CanUseSpecial(); // slot 192: fn_7F0947DC
+    virtual void UseSpecial(TINT); // slot 193: fn_7F09485C
     virtual const TCHAR *Unk195(); // slot 195: fn_7F095020
-    virtual TINT Unk7F0A771C(); // slot 196: fn_7F09502C
-    virtual TINT Unk7F0A7724(TINT); // slot 197: fn_7F095034
+    virtual TINT GetNumIdleAnimations(); // slot 196: fn_7F09502C
+    virtual TINT PlayIdleAnimation(TINT); // slot 197: fn_7F095034
     virtual TINT Unk7F0A772C(); // slot 198: fn_7F095720 (inline: after the static initialiser)
-    virtual TFLOAT Unk7F093D6C(); // slot 199
-    virtual TFLOAT Unk7F093D98(); // slot 200
+    virtual TFLOAT GetRunSpeed(); // slot 199
+    virtual TFLOAT GetWalkSpeed(); // slot 200
 
     TINT m_iUnk540;
     TINT m_iUnk544;   // the right-hand locator bone
@@ -88,7 +88,7 @@ public:
     TINT m_iUnk56C;
     TINT m_iUnk570;
     TFLOAT m_fUnk574;
-    ANTWorldEntity *m_pUnk578; // 0x578: the enemy Danny goes for (Unk7F0A7710)
+    ANTWorldEntity *m_pUnk578; // 0x578: the enemy Danny goes for (UseSpecial)
     TFLOAT m_fUnk57C;
     TINT m_iUnk580;
     TUnk7F1E6BEC *m_pUnk584;
@@ -96,15 +96,15 @@ public:
     TINT m_iUnk58C; // 0x58C: the object is 0x590 bytes (CreateTObject)
 
     // Helper functions of this unit (their names are their addresses).
-    void Unk7F0927B8();
-    TINT Unk7F093B6C();
-    void Unk7F093BDC();
+    void OnFistCharged();
+    TINT CanGhostWail();
+    void StopGhostWail();
     TINT Unk7F09443C(TINT a_iUnk);
-    TINT Unk7F0946CC();
-    TINT Unk7F094FC0(void *a_pUnk);
+    TINT CanPossess();
+    TINT TryPossess(void *a_pUnk);
 };
 
-inline TBOOL ADanny::Unk7F09C7FC() { return APlayerEntity::Unk7F09C7FC(); }
+inline TBOOL ADanny::CanCharge() { return APlayerEntity::CanCharge(); }
 inline TINT ADanny::Unk7F0A772C() { return m_iUnk588; }
 
 #endif
