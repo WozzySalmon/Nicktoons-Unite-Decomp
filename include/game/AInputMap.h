@@ -68,11 +68,15 @@ public:
             while (pNode != &ms_oNil) {
                 TINT iCmp = CompareDoodads(pNode->m_Value.m_iDoodad, rDoodad);
                 if (iCmp == 0) {
-                    Node *pLast = pNode;
-                    while (pLast->m_pLeft != &ms_oNil &&
-                           CompareDoodads(static_cast<Node *>(pLast->m_pLeft)->m_Value.m_iDoodad, rDoodad) == 0)
-                        pLast = static_cast<Node *>(pLast->m_pLeft);
-                    Iterator it(pLast);
+                    // On to the leftmost node with the same doodad
+                    if (pNode->m_pLeft != &ms_oNil) {
+                        Node *pNext = static_cast<Node *>(pNode->m_pLeft);
+                        while (pNext != &ms_oNil && CompareDoodads(pNext->m_Value.m_iDoodad, rDoodad) == 0) {
+                            pNode = pNext;
+                            pNext = static_cast<Node *>(pNode->m_pLeft);
+                        }
+                    }
+                    Iterator it(pNode);
                     return it;
                 }
                 pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);
