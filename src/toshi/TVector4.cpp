@@ -24,7 +24,7 @@ const TVector4 TVector4::VEC_NEGX(-1, 0, 0, 1);
 const TVector4 TVector4::VEC_NEGY(0, -1, 0, 1);
 const TVector4 TVector4::VEC_NEGZ(0, 0, -1, 1);
 
-void TVector4::Unk7F298D20(const TVector4 &a_rcVec)
+void TVector4::Copy(const TVector4 &a_rcVec)
 {
     x = a_rcVec.x;
     y = a_rcVec.y;
@@ -288,7 +288,7 @@ void TVector4::ProjectNormalToPlane(const TVector4 &a_rcVec, const TVector4 &a_r
     Normalise();
 }
 
-TVector4 TVector4::Unk7F2995A8(const TVector4 &a_rcVec)
+TVector4 TVector4::GetPerpendicular(const TVector4 &a_rcVec)
 {
     if (__builtin_fabsf(a_rcVec.x) > __builtin_fabsf(a_rcVec.y)) {
         TFLOAT fMag = fn_7F312088(a_rcVec.x * a_rcVec.x + a_rcVec.z * a_rcVec.z);
@@ -299,7 +299,7 @@ TVector4 TVector4::Unk7F2995A8(const TVector4 &a_rcVec)
     }
 }
 
-TVector4 TVector4::Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle)
+TVector4 TVector4::RotateAround(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TVector4 oCross;
     oCross.CrossProduct(a_rcAxis, a_rcVec);

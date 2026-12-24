@@ -145,7 +145,7 @@ public:
     void SetResourceExplicit(TResource *a_pResource, TINT a_eResource);
     // Deletes a_pUnk through its virtual destructor (Destroy uses it on
     // what CreateUnknown made).
-    void Unk7F2B0E04(TUnk7F2B0E04 *a_pUnk);
+    void DestroyUnknown(TUnk7F2B0E04 *a_pUnk);
     TBOOL IsCreated();
     TBOOL IsDisplayCreated();
     // The renderer's resource tree.
@@ -164,7 +164,7 @@ public:
     void DeleteResourceAtomic(TResource *a_pResource);
     // Destroys every resource in the tree and deletes them
     // (DestroySystemResources calls it).
-    void Unk7F2B13F8();
+    void DestroyAllResources();
     TResource *GetSystemResource(TINT a_eResource);
     TRenderContext *GetCurrentContext();
     TRenderContext *SetCurrentContext(TRenderContext *a_pContext);

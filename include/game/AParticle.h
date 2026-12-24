@@ -118,6 +118,6 @@ inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pUnk6C = &a_rMatrix; }
 inline const TVector4 &AParticle::GetUnk40() const { return m_vUnk40; }
-inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Unk7F298D20(*(const TVector4 *)&m_fUnk6C); }
+inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
 
 #endif

@@ -102,10 +102,10 @@ public:
     ~TPString16Pool();
 
     void Remove(TPooledString16 *a_pString);
-    // Prints every string of the pool through TString16::Unk7F29FDE4 (a debug
+    // Prints every string of the pool through TString16::ConvertToStaticBuffer (a debug
     // dump; Remove calls it when a string isn't in the pool). The name is
     // unknown.
-    void Unk7F29DE40();
+    void Dump();
 
     T2Allocator *m_pAllocator; // 0x0
     Map m_oMap;                // 0x4

@@ -19,13 +19,13 @@ TUnk80196104::~TUnk80196104()
         delete m_pThread;
 }
 
-void TUnk80196104::Unk7F2AF7D0(TINT a_iUnk)
+void TUnk80196104::CheckReset(TINT a_iUnk)
 {
     if (m_pThread->IsReset())
         m_fnExit();
 }
 
-TBOOL TUnk80196104::Unk7F2AF814(TINT a_iUnk)
+TBOOL TUnk80196104::IsReset(TINT a_iUnk)
 {
     return m_pThread->IsReset();
 }

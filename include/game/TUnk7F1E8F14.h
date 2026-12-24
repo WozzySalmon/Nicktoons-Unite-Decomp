@@ -19,19 +19,19 @@ public:
 
     // Sets the colour, the ray's length and the spin speed (radians per
     // second).
-    void Unk7F1E8F20(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour);
+    void Init(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour);
     // Takes the particle: it follows m_oMatrix.
-    void Unk7F1E8F50(AParticle *a_pParticle);
+    void SetParticle(AParticle *a_pParticle);
     // Gives the particle back.
-    void Unk7F1E8FDC();
+    void ReleaseParticle();
     // Spins (the angle stays in [0, 2pi)).
-    void Unk7F1E9014(TFLOAT a_fDeltaTime);
-    void Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime);
+    void Spin(TFLOAT a_fDeltaTime);
+    void UpdateAt(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime);
     // Moves the particle under a_rcPosition.
-    void Unk7F1E90B8(const TVector4 &a_rcPosition);
-    void Unk7F1E9388(TFLOAT a_fAlpha);
+    void PlaceOnFloor(const TVector4 &a_rcPosition);
+    void SetAlpha(TFLOAT a_fAlpha);
     // Returns the particle's position.
-    TVector4 *Unk7F1E9390();
+    TVector4 *GetParticlePosition();
 
     // Whether a particle has been taken.
     TBOOL HasParticle() const { return m_pParticle != TNULL; }

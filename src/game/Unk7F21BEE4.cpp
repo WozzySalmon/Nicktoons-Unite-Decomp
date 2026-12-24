@@ -3,7 +3,7 @@
 #include <new>
 #include "game/TUnk7F221854Batch.h"
 
-void TUnk7F221854Batch::Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial)
+void TUnk7F221854Batch::Begin(ASysMesh *a_pMesh, TMaterial *a_pMaterial)
 {
     m_pMesh = a_pMesh;
     a_pMesh->Lock(m_oLockBuffer);
@@ -17,7 +17,7 @@ void TUnk7F221854Batch::Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial)
     m_pMesh->m_pMaterial = a_pMaterial;
 }
 
-void TUnk7F221854Batch::Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices)
+void TUnk7F221854Batch::Advance(TUINT a_uiNumVertices, TUINT a_uiNumIndices)
 {
     m_pIndices += a_uiNumIndices;
     m_pPositions += a_uiNumVertices;
@@ -42,7 +42,7 @@ void TUnk7F221854Batch::Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices)
     }
 }
 
-void TUnk7F221854Batch::Unk7F21C080()
+void TUnk7F221854Batch::End()
 {
     if (m_pMesh) {
         m_pMesh->Unlock(m_uiNumVertices, m_uiNumIndices);
@@ -58,7 +58,7 @@ void TUnk7F221854Batch::Unk7F21C080()
     }
 }
 
-TUINT16 TUnk7F221854Batch::Unk7F21C12C(TUINT a_uiQuads)
+TUINT16 TUnk7F221854Batch::WriteQuadIndices(TUINT a_uiQuads)
 {
     TINT iIndex = 0;
     TUINT uiVertex = 0;

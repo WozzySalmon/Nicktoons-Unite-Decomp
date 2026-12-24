@@ -68,22 +68,22 @@ TUnk7F1EA950::~TUnk7F1EA950()
     lbl_80195D80 = TNULL;
 }
 
-void TUnk7F1EA950::Unk7F1EA9E4(APlayerEntity *a_pOwner)
+void TUnk7F1EA950::Catch(APlayerEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     m_iUnkF4 = 1;
     m_fTimer = 1.0f;
 }
 
-void TUnk7F1EA950::Unk7F1EAA00()
+void TUnk7F1EA950::Break()
 {
     if (m_iUnkF4 == 2)
         m_iUnkF4 = 3;
     m_fTimer = -0.1f;
-    Unk7F1EAA50(0.0f);
+    Update(0.0f);
 }
 
-void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
+void TUnk7F1EA950::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkF4) {
         case 1: {
@@ -94,7 +94,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
             StartChains(0.5f, ms_afSpeeds);
             lbl_80195D84++;
             if (lbl_80195D80 == TNULL) {
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     lbl_801972D0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
                     lbl_80195D80 = pSystem->GetEmitter(lbl_801972D0);
@@ -111,7 +111,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
             break;
         }
         case 2:
-            Unk7F1EAD74(a_fDeltaTime);
+            MoveParticles(a_fDeltaTime);
             m_fTimer -= a_fDeltaTime;
             if (m_fTimer <= 0.0f) {
                 m_iUnkF4 = 3;
@@ -135,7 +135,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                 m_pOwner->SetChains(TNULL);
                 m_pOwner = TNULL;
                 m_iUnkF4 = 0;
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i]) {
                         m_apChains[i]->m_iUnk6C = 0;
@@ -150,13 +150,13 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
             } else {
                 if (m_pOwner->GetState() == 0x81 || m_pOwner->GetState() == 0xB)
                     m_fTimer = 0.0f;
-                Unk7F1EAD74(a_fDeltaTime);
+                MoveParticles(a_fDeltaTime);
             }
             break;
     }
 }
 
-void TUnk7F1EA950::Unk7F1EAD74(TFLOAT a_fDeltaTime)
+void TUnk7F1EA950::MoveParticles(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oSpin;
@@ -174,7 +174,7 @@ void TUnk7F1EA950::Unk7F1EAD74(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1EA950::Unk7F1EB01C()
+void TUnk7F1EA950::Struggle()
 {
     if (m_iUnkF4 == 3)
         m_fTimer -= 0.1f;

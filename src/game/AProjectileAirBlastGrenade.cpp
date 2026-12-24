@@ -81,7 +81,7 @@ void AProjectileAirBlastGrenade::Unk05(const TVector4 &a_rUnk10, const TVector4 
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnkC4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnkC4 = TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196E3C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -188,7 +188,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 TVector4 vBurst(vHit);
                 vBurst.y += lbl_8019599C->m_pUnk34->m_fUnk08;
                 oDirection.SetTranslation(vBurst);
-                m_oEffect.Unk7F1E6E70(oDirection);
+                m_oEffect.StartDelayed(oDirection);
                 m_pUnkC0 = (AProjectileAirBlastVortex *)TUnk80195C20::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
                 if (m_pUnkC0) {
                     oDirection.Unk7F293218(-lbl_801984CC);
@@ -235,7 +235,7 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
         m_oRef44->SetPosition(vPosition);
     }
     m_oRef40->SetMatrix(oMatrix);
-    m_oEffect.Unk7F1E7084(a_fDeltaTime);
+    m_oEffect.Update(a_fDeltaTime);
 
     TUINT32 uiCount;
     AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fUnkCC, &uiCount,
@@ -279,7 +279,7 @@ void AProjectileAirBlastGrenade::Unk06()
 
 void AProjectileAirBlastGrenade::Unk07()
 {
-    m_oEffect.Unk7F1E70D4();
+    m_oEffect.Cancel();
     Unk06();
 }
 

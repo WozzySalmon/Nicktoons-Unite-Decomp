@@ -54,7 +54,7 @@ void TPString16Pool::Remove(TPooledString16 *a_pString)
     Map::Iterator it = m_oMap.FindLast(a_pString->m_oString.GetString());
     if (it == m_oMap.End()) {
         if (a_pString->m_oString.Length() != 0)
-            Unk7F29DE40();
+            Dump();
         return;
     }
     m_oMap.Remove(it);
@@ -83,7 +83,7 @@ TPString16 TPString16::Create(TPString16Pool *a_pPool, const TString16 &a_rStrin
     return Create(a_pPool, a_rString.GetString());
 }
 
-void TPString16Pool::Unk7F29DE40()
+void TPString16Pool::Dump()
 {
     TINT i = 0;
     Map::Iterator it = m_oMap.Begin();
@@ -91,6 +91,6 @@ void TPString16Pool::Unk7F29DE40()
     for (; it != itEnd; ++it) {
         TString16 strLine;
         strLine.Format(TS16_LITERAL("\000[\000%\0004\000d\000]\000 \0000\000x\000%\000p\000 \000%\000s\000\n\000"), i++, it->m_Second->m_oString.GetString(), it->m_Second->m_oString.GetString())
-            .Unk7F29FDE4();
+            .ConvertToStaticBuffer();
     }
 }

@@ -166,9 +166,9 @@ void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_oEffect.Init(m_vUnkA0, TVector4::VEC_NEGY, 1);
             TVector4 vPosition = m_vUnkA0;
             vPosition.y += -0.02f;
-            m_pSystem74 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pSystem74 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_iUnkB0 == 1)
-                m_pSystem78 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197184, vPosition, TVector4::VEC_NEGY, TTRUE);
+                m_pSystem78 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197184, vPosition, TVector4::VEC_NEGY, TTRUE);
             else
                 m_pSystem78 = TNULL;
         }

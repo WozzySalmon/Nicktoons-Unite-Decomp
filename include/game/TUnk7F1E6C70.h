@@ -5,19 +5,19 @@
 
 // The 0x18-byte value the question-mark prop holds at +0x1F0. Its unit,
 // game/Unk7F1E6C70.cpp, is written; the functions keep
-// their addresses' names. Unk7F1E6DA4 advances it by a frame's time and
+// their addresses' names. Update advances it by a frame's time and
 // leaves the current value at +8.
 class TUnk7F1E6C70 {
 public:
     TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
     // The setter TUnk7F1E6CA0 also has (the same function, fn_7F1E6CB4).
-    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Unk7F1E6CB4__12TUnk7F1E6CA0fff");
-    void Unk7F1E6CE4();
-    void Unk7F1E6DA4(TFLOAT a_fDelta) __asm__("Unk7F1E6DA4__12TUnk7F1E6CA0f");
+    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration) __asm__("Init__12TUnk7F1E6CA0fff");
+    void StartAtMaximum();
+    void Update(TFLOAT a_fDelta) __asm__("Update__12TUnk7F1E6CA0f");
     // Sets a mode (0 or 1) and the current value read through m_fUnk8.
-    void Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue);
+    void StartAt(TINT a_iMode, TFLOAT a_fValue);
     // The current value (an inline read: the charged freeze ray keeps the
-    // object's address from the Unk7F1E6DA4 call in a register).
+    // object's address from the Update call in a register).
     TFLOAT GetValue() const { return m_fUnk8; }
 
     TFLOAT m_fUnk0;        // 0x0: the limit

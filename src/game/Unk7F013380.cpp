@@ -36,7 +36,7 @@ TUnk7F013380::TUnk7F013380()
     m_pIcon->SetDimensions(50.0f, 50.0f);
     m_pIcon->m_iUnk3C = -1;
     m_pIcon->m_uiFlags |= 1;
-    m_pIcon->Unk7F2AE64C((TINT)m_pMaterial);
+    m_pIcon->SetWholeTexture((TINT)m_pMaterial);
     m_pIcon->m_iUnk30 = m_pIcon->m_iUnk2C = 8;
     m_pIcon->SetTransform(-24.0f, -24.0f, 0.0f);
     pRoot->AddChildTail(m_pIcon);
@@ -57,8 +57,8 @@ TUnk7F013380::~TUnk7F013380()
 TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
 {
     ARenderer *pApp = g_oTheApp.m_pUnk24;
-    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TUnk80196104::ms_pSingleton->CheckReset(1);
     m_iFrame++;
     if (m_iFrame == 5) {
         pApp->Update(a_fDeltaTime);
@@ -69,8 +69,8 @@ TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
         TVector2 vecUV1;
         TVector2 vecUV2;
         TVector2 vecUV3;
-        m_pIcon->Unk7F2AE748(&vecUV0, &vecUV1, &vecUV2, &vecUV3);
-        m_pIcon->Unk7F2AE6CC(&vecUV3, &vecUV0, &vecUV1, &vecUV2);
+        m_pIcon->GetUV(&vecUV0, &vecUV1, &vecUV2, &vecUV3);
+        m_pIcon->SetUV(&vecUV3, &vecUV0, &vecUV1, &vecUV2);
         if (lbl_80196140 != TNULL)
             lbl_80196140->Update(a_fDeltaTime);
         pApp->Update(a_fDeltaTime);

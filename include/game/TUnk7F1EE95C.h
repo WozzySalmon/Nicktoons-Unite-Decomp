@@ -31,12 +31,12 @@ public:
     virtual ~TUnk7F1EE95C(); // slot 0: fn_7F1EE9F0
 
     virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
-    virtual void Unk7F1EDC80() __asm__("fn_7F1EEB48");
+    virtual void Stop() __asm__("fn_7F1EEB48");
     virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1EEC28");
-    virtual void Unk7F1ED944(const TVector4 &a_rcPosition) __asm__("fn_7F1EEFC0");
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F1EEFC0");
 
     // Gives the particle emitter back and empties the list of sparks.
-    void Unk7F1EEB88() __asm__("fn_7F1EEB88");
+    void ClearSparks() __asm__("fn_7F1EEB88");
 
     TUINT8 m_aUnk38[0x8];         // 0x38..0x3F
     TFLOAT m_fUnk40;              // 0x40: the time left

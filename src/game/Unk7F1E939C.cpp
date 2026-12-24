@@ -69,7 +69,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     m_oGlowAdd->Unk7F05CD80(1);
     m_oGlowAdd->m_uiUnk14 |= 0x10;
     m_oGlowAdd->SetBillboardUp(TVector4::VEC_NEGY);
-    Unk7F1EA8EC(0);
+    ShowModels(0);
 
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(a_pOwner)->m_pAnimD0->GetModelRef());
@@ -103,7 +103,7 @@ TUnk7F1E939C::~TUnk7F1E939C()
     }
 }
 
-void TUnk7F1E939C::Unk7F1E9C44()
+void TUnk7F1E939C::Start()
 {
     m_iUnk3C = 1;
     TVector4 vPosition;
@@ -122,30 +122,30 @@ void TUnk7F1E939C::Unk7F1E9C44()
     } else {
         m_pOwner->GetPosition(vPosition);
     }
-    Unk7F1EA888(vPosition);
-    Unk7F1EA8EC(1);
+    SetModelsPosition(vPosition);
+    ShowModels(1);
     TFLOAT fScale = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
     m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
     m_fGlowTime = 0.0f;
     m_fMissileTime = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk24;
 }
 
-void TUnk7F1E939C::Unk7F1E9EB0()
+void TUnk7F1E939C::Cancel()
 {
-    Unk7F1E9EE8();
+    Stop();
     m_fUnk48 = -1.0f;
 }
 
-void TUnk7F1E939C::Unk7F1E9EE8()
+void TUnk7F1E939C::Stop()
 {
     if (m_iUnk3C == 1) {
         m_iUnk3C = 0;
         m_fUnk48 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkA4;
-        Unk7F1EA8EC(0);
+        ShowModels(0);
     }
 }
 
-void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
+void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3C == 0 && m_fUnk48 == -1.0f)
         return;
@@ -241,7 +241,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E939C::Unk7F1EA844()
+void TUnk7F1E939C::UpdateBillboards()
 {
     if (m_oGlow->m_uiUnk14 & 1) {
         m_oGlow->UpdateBillboard();
@@ -249,7 +249,7 @@ void TUnk7F1E939C::Unk7F1EA844()
     }
 }
 
-void TUnk7F1E939C::Unk7F1EA888(const TVector4 &a_rcPosition)
+void TUnk7F1E939C::SetModelsPosition(const TVector4 &a_rcPosition)
 {
     for (TINT i = 0; i < 2; i++)
         m_aFists[i]->SetPosition(a_rcPosition);
@@ -257,7 +257,7 @@ void TUnk7F1E939C::Unk7F1EA888(const TVector4 &a_rcPosition)
     m_oGlowAdd->SetPosition(a_rcPosition);
 }
 
-void TUnk7F1E939C::Unk7F1EA8EC(TINT a_iVisible)
+void TUnk7F1E939C::ShowModels(TINT a_iVisible)
 {
     for (TINT i = 0; i < 2; i++)
         m_aFists[i]->SetVisible(a_iVisible);

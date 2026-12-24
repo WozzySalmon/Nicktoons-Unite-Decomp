@@ -154,7 +154,7 @@ void ASandy::PostCreate()
     m_pUnk2FC = ANTWorldEntity::FindEntity(m_strUnk2F8);
     m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
     m_pUnk2F0 = new TUnk7F21B410(this, GetFaceName());
-    m_pUnk2F0->Unk7F21BED8(s_iIconColour);
+    m_pUnk2F0->SetFrameColour(s_iIconColour);
     ANTCharEntity::PostCreate();
 }
 
@@ -184,7 +184,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
             m_pHudElement->m_pUnk20->StartColourAnimation(1, 0);
         UpdatePendingLife(a_fDeltaTime);
     }
-    m_pUnk300->Unk7F1E621C(a_fDeltaTime);
+    m_pUnk300->Update(a_fDeltaTime);
 
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
@@ -280,7 +280,7 @@ void ASandy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 void ASandy::OnDeath()
 {
     if (m_pUnk300->m_iUnk18 == 0)
-        m_pUnk300->Unk7F1E5FF8();
+        m_pUnk300->Start();
     AFriendEntity::OnDeath();
     ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->GetFirstDevice());
 }

@@ -26,7 +26,7 @@ TUnk7F1F4810::TUnk7F1F4810()
 
 TUnk7F1F4810::~TUnk7F1F4810()
 {
-    Unk7F1F4A20();
+    StopStars();
 }
 
 void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
@@ -37,19 +37,19 @@ void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
     m_vUnk50.Normalise();
     m_vUnk50.w = 1.0f;
     m_fUnk60 = 0.0f;
-    void *pEffect = lbl_80195DF0->Unk7F21D4E8(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
+    void *pEffect = lbl_80195DF0->StartEffect(s_strStarsShieldImpact.m_oString, TVector4::VEC_ZERO,
                                               TVector4::VEC_NEGY, TTRUE);
     if (pEffect)
         m_pUnk44 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(s_strStarsShieldImpact.m_oString);
 }
 
-void TUnk7F1F4810::Unk7F1EDC80()
+void TUnk7F1F4810::Stop()
 {
-    TUnk7F1ED53C::Unk7F1EDC80();
-    Unk7F1F4A20();
+    TUnk7F1ED53C::Stop();
+    StopStars();
 }
 
-void TUnk7F1F4810::Unk7F1F4A20()
+void TUnk7F1F4810::StopStars()
 {
     if (m_pUnk44) {
         m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
@@ -66,7 +66,7 @@ void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
     m_iUnk8 = m_fUnk40 > 0.0f;
     if (m_iUnk8 == 0) {
         m_fUnk40 = 0.0f;
-        Unk7F1F4A20();
+        StopStars();
         return;
     }
     TFLOAT fInterval = 1.0f / (m_fUnk40 * 3.3333335f);
@@ -94,9 +94,9 @@ void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
     } while (fInterval <= m_fUnk60);
 }
 
-void TUnk7F1F4810::Unk7F1ED944(const TVector4 &a_rcPosition)
+void TUnk7F1F4810::SetPosition(const TVector4 &a_rcPosition)
 {
-    TUnk7F1ED53C::Unk7F1ED944(a_rcPosition);
+    TUnk7F1ED53C::SetPosition(a_rcPosition);
     TVector4 vBase;
     GetModelPosition(m_refModel0, vBase);
 }

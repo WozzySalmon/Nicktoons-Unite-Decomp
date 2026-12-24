@@ -82,7 +82,7 @@ void AWalkerShield::SetVisible(TINT a_iUnk)
     m_oModel15C->SetVisible(a_iUnk);
     m_oModel178->SetVisible(a_iUnk);
     for (TINT i = 0; i < 3; i++)
-        m_aObjects17C[i].Unk7F1F8244(a_iUnk);
+        m_aObjects17C[i].SetVisible(a_iUnk);
 }
 
 void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
@@ -93,7 +93,7 @@ void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
-        m_aObjects17C[i].Unk7F1F8268(oMatrix);
+        m_aObjects17C[i].SetMatrix(oMatrix);
     }
 }
 
@@ -105,7 +105,7 @@ void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aiIndices1A0[i], oMatrix);
-        m_aObjects17C[i].Unk7F1F828C(oMatrix.GetTranslation());
+        m_aObjects17C[i].SetPosition(oMatrix.GetTranslation());
     }
 }
 
@@ -176,7 +176,7 @@ void AWalkerShield::Tick(TFLOAT a_fDelta)
         m_fUnk1AC = fValue;
     }
     for (TINT i = 0; i < 3; i++)
-        m_aObjects17C[i].Unk7F1F82B0(m_fUnk1AC, fStrength);
+        m_aObjects17C[i].UpdateRipple(m_fUnk1AC, fStrength);
 
     m_fUnk174 += a_fDelta;
     if (m_fUnk174 >= 1.0f) {

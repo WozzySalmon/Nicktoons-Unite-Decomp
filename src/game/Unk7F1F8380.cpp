@@ -12,7 +12,7 @@ TUnk7F1F8380::TUnk7F1F8380()
     m_pParticle = TNULL;
 }
 
-void TUnk7F1F8380::Unk7F1F8394(ANTWorldEntity *a_pEntity, AParticle *a_pParticle)
+void TUnk7F1F8380::Attach(ANTWorldEntity *a_pEntity, AParticle *a_pParticle)
 {
     m_pParticle = a_pParticle;
     m_pEntity = a_pEntity;
@@ -21,14 +21,14 @@ void TUnk7F1F8380::Unk7F1F8394(ANTWorldEntity *a_pEntity, AParticle *a_pParticle
     m_pParticle->m_vUnk10 = vPosition;
 }
 
-void TUnk7F1F8380::Unk7F1F8410()
+void TUnk7F1F8380::Detach()
 {
     m_pEntity = TNULL;
     m_pParticle->Reset();
     m_pParticle = TNULL;
 }
 
-void TUnk7F1F8380::Unk7F1F844C()
+void TUnk7F1F8380::FollowEntity()
 {
     if (IsActive()) {
         TVector4 vPosition;
@@ -37,13 +37,13 @@ void TUnk7F1F8380::Unk7F1F844C()
     }
 }
 
-void TUnk7F1F8380::Unk7F1F84D8(TFLOAT a_fAlpha)
+void TUnk7F1F8380::SetAlpha(TFLOAT a_fAlpha)
 {
     if (IsActive() && m_pParticle)
         m_pParticle->SetAlpha(a_fAlpha);
 }
 
-void TUnk7F1F8380::Unk7F1F8520(TFLOAT a_fSize)
+void TUnk7F1F8380::SetSize(TFLOAT a_fSize)
 {
     if (IsActive() && m_pParticle)
         m_pParticle->m_fUnk5C = a_fSize;

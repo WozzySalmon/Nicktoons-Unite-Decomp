@@ -107,11 +107,11 @@ public:
     ~TModelCollisionData();
 
     // Frees the vertices and indices and clears the groups.
-    void Unk7F2A4E7C();
+    void Clear();
     // The group that a_iFace is in (OpenBarnyard's?).
     TINT GetGroupForTriangleImp(TINT a_iFace);
     // The three vertices of a triangle.
-    void Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices);
+    void GetTriangleVertices(TINT a_iTriangle, void **a_ppVertices);
 
     TINT m_iBoneID;              // 0x0
     TUINT8 *m_pVertices;         // 0x4: 0xC bytes each
@@ -159,8 +159,8 @@ public:
     virtual TBOOL GetUnknownFlag() = 0;
 
     // Reads the file with LoadTRB(TFile *) (the names are unknown).
-    TBOOL Unk7F2A514C(TFile *a_pFile);
-    TBOOL Unk7F2A516C(const TCHAR *a_szFileName);
+    TBOOL LoadFile(TFile *a_pFile);
+    TBOOL LoadFile(const TCHAR *a_szFileName);
     TBOOL LoadTRB(const TCHAR *a_szFileName);
     TBOOL LoadTRB(TFile *a_pFile);
     TBOOL LoadTRB(TTRB *a_pTRB);

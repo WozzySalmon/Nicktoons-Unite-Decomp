@@ -17,7 +17,7 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 TUnk7F1E8F14::TUnk7F1E8F14(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed)
 {
     m_pParticle = TNULL;
-    Unk7F1E8F20(a_fRange, a_fSpinSpeed, a_rcColour);
+    Init(a_fRange, a_fSpinSpeed, a_rcColour);
 }
 
 TUnk7F1E8F14::TUnk7F1E8F14()
@@ -25,14 +25,14 @@ TUnk7F1E8F14::TUnk7F1E8F14()
     m_pParticle = TNULL;
 }
 
-void TUnk7F1E8F14::Unk7F1E8F20(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour)
+void TUnk7F1E8F14::Init(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour)
 {
     m_fRange = a_fRange;
     m_fSpinSpeed = a_fSpinSpeed;
     m_vColour = a_rcColour;
 }
 
-void TUnk7F1E8F14::Unk7F1E8F50(AParticle *a_pParticle)
+void TUnk7F1E8F14::SetParticle(AParticle *a_pParticle)
 {
     m_pParticle = a_pParticle;
     a_pParticle->m_pUnk6C = &m_oMatrix;
@@ -40,13 +40,13 @@ void TUnk7F1E8F14::Unk7F1E8F50(AParticle *a_pParticle)
     m_fAngle = 0.0f;
 }
 
-void TUnk7F1E8F14::Unk7F1E8FDC()
+void TUnk7F1E8F14::ReleaseParticle()
 {
     m_pParticle->Reset();
     m_pParticle = TNULL;
 }
 
-void TUnk7F1E8F14::Unk7F1E9014(TFLOAT a_fDeltaTime)
+void TUnk7F1E8F14::Spin(TFLOAT a_fDeltaTime)
 {
     m_fAngle = a_fDeltaTime * m_fSpinSpeed + m_fAngle;
     while (g_fTwoPi <= m_fAngle) {
@@ -57,13 +57,13 @@ void TUnk7F1E8F14::Unk7F1E9014(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E8F14::Unk7F1E907C(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime)
+void TUnk7F1E8F14::UpdateAt(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime)
 {
-    Unk7F1E9014(a_fDeltaTime);
-    Unk7F1E90B8(a_rcPosition);
+    Spin(a_fDeltaTime);
+    PlaceOnFloor(a_rcPosition);
 }
 
-void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
+void TUnk7F1E8F14::PlaceOnFloor(const TVector4 &a_rcPosition)
 {
     TFLOAT fAlpha = 0.0f;
     TFLOAT fDistance = m_fRange;
@@ -93,12 +93,12 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
                               ((TINT)(m_vColour.z * 255.0f) << 8) | (TINT)(m_vColour.w * fAlpha * 255.0f);
 }
 
-void TUnk7F1E8F14::Unk7F1E9388(TFLOAT a_fAlpha)
+void TUnk7F1E8F14::SetAlpha(TFLOAT a_fAlpha)
 {
     m_vColour.w = a_fAlpha;
 }
 
-TVector4 *TUnk7F1E8F14::Unk7F1E9390()
+TVector4 *TUnk7F1E8F14::GetParticlePosition()
 {
     return &m_pParticle->m_vUnk10;
 }

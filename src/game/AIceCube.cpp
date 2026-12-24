@@ -42,14 +42,14 @@ AIceCube::AIceCube()
 {
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 
-    m_oUnk100.Unk7F1E4F90(4.0f, 1.0f);
-    m_oUnk100.Unk7F1E4F90(-2.5f, 0.8f);
-    m_oUnk100.Unk7F1E4F90(2.5f, 1.0f);
-    m_oUnk144.Unk7F1E4F90(-0.01f, 0.98f);
-    m_oUnk144.Unk7F1E4F90(-0.2f, 0.0f);
-    m_oUnk188.Unk7F1E4F90(0.2f, 0.4f);
-    m_oUnk188.Unk7F1E4F90(0.05f, 1.0f);
-    m_oUnk1CC.Unk7F1E4F90(-0.2f, 0.0f);
+    m_oUnk100.AddKey(4.0f, 1.0f);
+    m_oUnk100.AddKey(-2.5f, 0.8f);
+    m_oUnk100.AddKey(2.5f, 1.0f);
+    m_oUnk144.AddKey(-0.01f, 0.98f);
+    m_oUnk144.AddKey(-0.2f, 0.0f);
+    m_oUnk188.AddKey(0.2f, 0.4f);
+    m_oUnk188.AddKey(0.05f, 1.0f);
+    m_oUnk1CC.AddKey(-0.2f, 0.0f);
 
     // The block ends the vector before the name temporary below, which
     // takes the same stack slot in the original.
@@ -114,10 +114,10 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     HitNearbyEntities();
     SetVisible(1);
     SetInHash(TTRUE);
-    m_oUnk100.Unk7F1E5038();
-    m_oUnk144.Unk7F1E5038();
-    m_oUnk188.Unk7F1E5038();
-    m_oUnk1CC.Unk7F1E5038();
+    m_oUnk100.Reset();
+    m_oUnk144.Reset();
+    m_oUnk188.Reset();
+    m_oUnk1CC.Reset();
 
     m_pUnk238->SetMatrix(m_pUnk210->GetTransform());
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
@@ -127,19 +127,19 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     else
         m_pUnk238->SetVisible(0);
 
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::Shatter()
 {
     HitNearbyEntities();
-    m_oUnk100.Unk7F1E5038();
-    m_oUnk144.Unk7F1E5038();
-    m_oUnk188.Unk7F1E5038();
-    m_oUnk1CC.Unk7F1E5038();
+    m_oUnk100.Reset();
+    m_oUnk144.Reset();
+    m_oUnk188.Reset();
+    m_oUnk1CC.Reset();
     TUnk7F21D4E8 *pParticles = TUnk7F21D4E8::ms_pSingleton;
     TVector4 oPosition = m_pUnk210->GetCentre();
-    pParticles->Unk7F21D4E8(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
+    pParticles->StartEffect(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::HitNearbyEntities()
@@ -177,7 +177,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         break;
     case 0: {
         TUnk7F1E4F50 *pUnk = &m_oUnk100;
-        pUnk->Unk7F1E504C(a_fDeltaTime);
+        pUnk->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk->m_fUnk38;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oUnkD0.m_vUnk10 = m_vUnk220 * fGrow;
@@ -193,11 +193,11 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         if (m_fUnk234 <= 0.0f) {
             TUnk7F1E4F50 *pUnk = &m_oUnk100;
             pUnk->m_fStart = 1.0f;
-            pUnk->Unk7F1E5010();
-            pUnk->Unk7F1E4F90(0.1f, 1.0f);
-            pUnk->Unk7F1E4F90(-0.05f, 0.7f);
-            pUnk->Unk7F1E4F90(-0.07f, 0.5f);
-            pUnk->Unk7F1E4F90(-0.11f, 0.1f);
+            pUnk->ClearKeys();
+            pUnk->AddKey(0.1f, 1.0f);
+            pUnk->AddKey(-0.05f, 0.7f);
+            pUnk->AddKey(-0.07f, 0.5f);
+            pUnk->AddKey(-0.11f, 0.1f);
             m_iUnk230 = 2;
         }
         break;
@@ -205,7 +205,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     case 2: {
         TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
         TUnk7F1E4F50 *pUnk188 = &m_oUnk188;
-        pUnk100->Unk7F1E504C(a_fDeltaTime);
+        pUnk100->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk100->m_fUnk38;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         // The original computes this scaled colour and never reads it.
@@ -215,18 +215,18 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
         SetHalfSize(oColour);
 
-        pUnk188->Unk7F1E504C(a_fDeltaTime);
+        pUnk188->Update(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fUnk38;
         TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->SetUnk20(m_vUnk220 * fFade);
         if (fGrow < 0.7f) {
             TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
-            pUnk144->Unk7F1E504C(a_fDeltaTime);
+            pUnk144->Update(a_fDeltaTime);
             m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
         }
         if (fGrow < 0.3f) {
             TUnk7F1E4F50 *pUnk1CC = &m_oUnk1CC;
-            pUnk1CC->Unk7F1E504C(a_fDeltaTime);
+            pUnk1CC->Update(a_fDeltaTime);
             TFLOAT fAlpha = pUnk1CC->m_fUnk38;
             m_pUnk238->SetOpacity(fAlpha);
             if (m_pUnk210)
@@ -260,10 +260,10 @@ void AIceCube::Reset()
     SetVisible(0);
     m_iUnk230 = -1;
     pUnk->m_fStart = 0.0f;
-    pUnk->Unk7F1E5010();
-    pUnk->Unk7F1E4F90(4.0f, 1.0f);
-    pUnk->Unk7F1E4F90(-2.5f, 0.8f);
-    pUnk->Unk7F1E4F90(2.5f, 1.0f);
+    pUnk->ClearKeys();
+    pUnk->AddKey(4.0f, 1.0f);
+    pUnk->AddKey(-2.5f, 0.8f);
+    pUnk->AddKey(2.5f, 1.0f);
     m_pUnk238->SetVisible(0);
 }
 

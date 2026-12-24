@@ -40,7 +40,7 @@ TUnk7F1D8D04::TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk)
     m_pParticle = TNULL;
     m_fUnk14 = a_fUnk;
     if (lbl_80195D38 == TNULL) {
-        AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         lbl_80195D38 = pSystem->GetEmitter(lbl_801971F8);
     }

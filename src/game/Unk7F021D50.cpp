@@ -56,8 +56,8 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
     TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pUnk801958A0;
     if (((const TString8 *)m_strName)->Length() <= 0)
         m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, 0);
-    if (PProperties::Unk7F2854F0(pSymbol, oProps)) {
-        PProperties *pType = oProps.Unk7F2862CC(g_strAnimatableObjectType);
+    if (PProperties::LoadFromSymbol(pSymbol, oProps)) {
+        PProperties *pType = oProps.GetPropertiesNamed(g_strAnimatableObjectType);
         TPString8 strName;
         pType->GetRequiredPropertyValue(strName, g_strName);
         {
@@ -80,7 +80,7 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
             PProperties oIncluded;
             if (oReader.Load(strPath, oIncluded, TFALSE)) {
                 it = oIncluded.m_llProperties.Begin();
-                while ((pSet = oIncluded.Unk7F285CBC(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
+                while ((pSet = oIncluded.GetNextProperties(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
                     CreateSet(pSet);
                     bFound = TTRUE;
                 }
@@ -88,7 +88,7 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
             }
         }
         it = pType->m_llProperties.Begin();
-        while ((pSet = pType->Unk7F285CBC(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
+        while ((pSet = pType->GetNextProperties(g_strNamedAnimationSet, (void **)&it)) != TNULL) {
             CreateSet(pSet);
             bFound = TTRUE;
         }

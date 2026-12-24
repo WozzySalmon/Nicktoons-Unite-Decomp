@@ -19,15 +19,15 @@ public:
 
     // Gives the particle back.
     ~TUnk7F1E1E94();
-    void Unk7F1E1F28(TFLOAT a_fUnk);
-    void Unk7F1E1F4C(TINT a_iUnk);
-    void Unk7F1E1F70(TVector4 &a_rVec);
+    void SetSize(TFLOAT a_fUnk);
+    void SetColour(TINT a_iUnk);
+    void SetPosition(TVector4 &a_rVec);
     // Starts the effect, then places the particle.
-    void Unk7F1E1FB8();
+    void Start();
     // Gives the particle back and forgets the effect.
-    void Unk7F1E201C();
+    void Stop();
     // Replaces the particle by a new one with the stored values.
-    void Unk7F1E2060();
+    void UpdateParticle();
 
     AParticleEmitter *m_pUnk00; // 0x0: the effect's emitter
     AParticle *m_pUnk04;        // 0x4: the particle it made

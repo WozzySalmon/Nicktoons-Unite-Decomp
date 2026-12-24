@@ -43,7 +43,7 @@ public:
 
     // Converts the string into a static 8-bit buffer (lbl_801759E0, 0x400
     // bytes) and returns this. The name is unknown.
-    TString16 &Unk7F29FDE4();
+    TString16 &ConvertToStaticBuffer();
 
     TINT Find(TWCHAR a_wcFind, TINT a_iPos = 0) const; // fn_7F29FE30
 

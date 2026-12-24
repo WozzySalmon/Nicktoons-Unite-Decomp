@@ -4,7 +4,7 @@
 #include "toshi/Defines.h"
 #include "toshi/TVector4.h"
 
-// The ribbon-particle effect returned by TUnk7F21D4E8::Unk7F21D3C0 for
+// The ribbon-particle effect returned by TUnk7F21D4E8::TakeEffect for
 // "interp_ribbon_particles". Its constructor fn_7F229A9C stores the vtable
 // lbl_800A6170 at +0x2C; the base of that table is lbl_800A62E0, whose slots
 // 5, 9 and 20 have the same functions. No Toshi decomp names the class, so it
@@ -53,7 +53,7 @@ public:
     virtual void Unk7F22A928(TINT a_iUnk) = 0; // slot 5: gets 0x64
     virtual void Unk7F2220D4() = 0; // slot 6
     virtual void Unk7F2220E0() = 0; // slot 7
-    virtual void Unk7F222014() = 0; // slot 8
+    virtual void IsInView() = 0; // slot 8
     virtual void Unk7F2218E0(TINT a_iUnk) = 0; // slot 9: gets a bone index
     virtual void Unk7F2220E4() = 0; // slot 10
     virtual void Unk7F229ACC() = 0; // slot 11

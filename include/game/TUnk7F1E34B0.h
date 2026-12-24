@@ -12,9 +12,9 @@ class TUnk7F1E34B0 {
 public:
     TUnk7F1E34B0();
     ~TUnk7F1E34B0();
-    void Unk7F1E350C();
-    void Unk7F1E363C();
-    void Unk7F1E36CC(void *a_pUnk, TFLOAT a_fDeltaTime);
+    void Start();
+    void Stop();
+    void Update(void *a_pUnk, TFLOAT a_fDeltaTime);
 
     AParticleSystemGeneric *m_apSystems[2]; // 0x00
     AParticle *m_apParticles[2];            // 0x08: the first particle of each effect

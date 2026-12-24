@@ -52,8 +52,8 @@ void ACrystal::StartGrowing()
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
     m_oUnkD0.m_vUnk10 = vColour;
     SetVisible(1);
-    m_oUnk100.Unk7F1E5038();
-    m_oUnk144.Unk7F1E5038();
+    m_oUnk100.Reset();
+    m_oUnk144.Reset();
     m_iUnk188 = 1;
 }
 
@@ -61,7 +61,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
-        pUnk144->Unk7F1E504C(a_fDeltaTime);
+        pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
@@ -69,7 +69,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
         } else {
             TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
             m_oUnkD0.m_fUnk28 = fValue;
-            pUnk100->Unk7F1E504C(a_fDeltaTime);
+            pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fUnk38;
             TMath::Clip(fNew, 0.001f, 1.0f);
             m_oUnkD0.m_vUnk10.Set(fNew, fNew, fNew, 1.0f);

@@ -18,11 +18,11 @@ public:
     TUnk7F1E52B8(const TPString8 *a_pName1, const TPString8 *a_pName2);
     ~TUnk7F1E52B8();
     // Starts both effects at a_rPosition (stopping any running ones first).
-    void Unk7F1E5320(const TVector4 &a_rPosition);
+    void Start(const TVector4 &a_rPosition);
     // Stops both effects.
-    void Unk7F1E53A8();
+    void Stop();
     // Moves both effects to a_rPosition.
-    void Unk7F1E5410(const TVector4 &a_rPosition);
+    void SetPosition(const TVector4 &a_rPosition);
 
     AParticleSystemGeneric *m_pEffect1; // 0x0
     AParticleSystemGeneric *m_pEffect2; // 0x4

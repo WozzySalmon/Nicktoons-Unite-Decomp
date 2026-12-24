@@ -31,7 +31,7 @@ AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
         m_apUnk150[i] = new TUnk7F1EDF54();
 
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Unk7F1EE700(i);
+        m_aUnk180[i].SetPhase(i);
 
     m_iUnk170 = 0x40;
 }
@@ -53,7 +53,7 @@ void AShieldJimmy::Raise()
     TVector4 v = m_vTranslation;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Unk7F1EE708(v);
+        m_aUnk180[i].Start(v);
 }
 
 void AShieldJimmy::Lower()
@@ -61,7 +61,7 @@ void AShieldJimmy::Lower()
     if (m_iUnk15C) {
         AShield::Lower();
         for (TINT i = 0; i < 3; i++)
-            m_aUnk180[i].Unk7F1EE794();
+            m_aUnk180[i].Stop();
     }
 }
 
@@ -70,7 +70,7 @@ void AShieldJimmy::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk15C) {
         AShield::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++)
-            m_aUnk180[i].Unk7F1EE7BC(a_fDeltaTime);
+            m_aUnk180[i].Update(a_fDeltaTime);
     }
 }
 
@@ -80,13 +80,13 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
     TVector4 v = a_rcPosition;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)
-        m_aUnk180[i].Unk7F1EE938(v);
+        m_aUnk180[i].SetPosition(v);
 }
 
 void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197204, a_rcPosition,
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197204, a_rcPosition,
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197204);

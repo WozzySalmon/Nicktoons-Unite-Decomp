@@ -42,40 +42,40 @@ void AWeaponGhostFist::Update(TFLOAT a_fDeltaTime)
 
 void AWeaponGhostFist::StartFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
-    m_unk10.Unk7F1E5320(a_rVec);
+    m_unk10.Start(a_rVec);
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Unk7F1E5320(a_rVec1);
+        m_unk20.Start(a_rVec1);
 }
 
 void AWeaponGhostFist::StopCharge()
 {
-    m_unk10.Unk7F1E53A8();
+    m_unk10.Stop();
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Unk7F1E53A8();
+        m_unk20.Stop();
 }
 
 void AWeaponGhostFist::MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1)
 {
-    m_unk10.Unk7F1E5410(a_rVec);
+    m_unk10.SetPosition(a_rVec);
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Unk7F1E5410(a_rVec1);
+        m_unk20.SetPosition(a_rVec1);
 }
 
 void AWeaponGhostFist::MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2)
 {
     m_vec40 = a_rVec;
-    m_unk10.Unk7F1E5410(a_rVec1);
+    m_unk10.SetPosition(a_rVec1);
     if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0) == 2)
-        m_unk20.Unk7F1E5410(a_rVec2);
+        m_unk20.SetPosition(a_rVec2);
 }
 
 void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
 {
     m_fUnk30 = 0.0f;
-    m_unk10.Unk7F1E53A8();
+    m_unk10.Stop();
     TINT iState = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0), 0);
     if (iState == 2)
-        m_unk20.Unk7F1E53A8();
+        m_unk20.Stop();
 
     TUnk7F193680Part *pPart = *(TUnk7F193680Part **)((char *)m_pEntity + 0x9C);
     TFLOAT fDamage = pPart->Unk5C();

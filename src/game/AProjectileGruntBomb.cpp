@@ -78,7 +78,7 @@ void AProjectileGruntBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     ResetLifeTime();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO,
+    m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO,
                                                         TVector4::VEC_NEGY, TTRUE));
     if (m_pUnk44) {
         AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
@@ -106,7 +106,7 @@ void AProjectileGruntBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
-    m_pUnk5C = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, m_vUnk10,
+    m_pUnk5C = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10,
                                                         TVector4::VEC_NEGY, TTRUE));
     SetFuseSound(TFALSE);
 }
@@ -216,7 +216,7 @@ void AProjectileGruntBomb::Unk03(TFLOAT a_fDeltaTime)
 
             TVector4 vBack = vDirection;
             vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F68, vSound, vBack, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F68, vSound, vBack, TTRUE);
 
             TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
             oIt = oHits.Begin();

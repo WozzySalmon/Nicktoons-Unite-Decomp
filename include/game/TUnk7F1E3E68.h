@@ -19,13 +19,13 @@ public:
     ~TUnk7F1E3E68();
     // Makes the four models on first use, hides them when the ground below
     // the position can't take the ring, and starts the ring there.
-    void Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner);
-    void Unk7F1E47F4(TFLOAT a_fDeltaTime);
+    void Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner);
+    void Update(TFLOAT a_fDeltaTime);
     // Gives the four models back.
-    void Unk7F1E4D84() __asm__("fn_7F1E4D84");
+    void DestroyModels() __asm__("fn_7F1E4D84");
     // TTRUE when all four models exist.
-    TBOOL Unk7F1E4E2C();
-    static void Unk7F1E4E6C(TFLOAT a_fDeltaTime) __asm__("fn_7F1E4E6C");
+    TBOOL HasModels();
+    static void UpdateScrollCurve(TFLOAT a_fDeltaTime) __asm__("fn_7F1E4E6C");
 
     TRef<AModelInstance> m_aModels[4]; // 0x00
     TFLOAT m_fUnk10;                   // 0x10: the ring's age

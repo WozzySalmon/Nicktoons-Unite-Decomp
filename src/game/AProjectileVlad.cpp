@@ -169,8 +169,8 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 {
     TVector4 vPosition(a_rPosition);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
 
     vPosition += TVector4::VEC_NEGY * 0.02f;
     m_aModel5C[0]->SetPosition(vPosition);
@@ -272,7 +272,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     vDirection.Normalise();
     m_vUnk10 = a_rUnk10;
 
-    m_pUnk74 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk74 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;

@@ -70,12 +70,12 @@ void TPString8Static::DeinitialiseStatic()
         pString->m_oString = oNull;
 }
 
-void TPString8Static::Unk7F29F33C(const TCHAR *a_szString)
+void TPString8Static::SetString(const TCHAR *a_szString)
 {
     m_szString = a_szString;
 }
 
-// The buffer TString16::Unk7F29FDE4 converts into.
+// The buffer TString16::ConvertToStaticBuffer converts into.
 extern TCHAR lbl_801759E0[0x400];
 
 // SN's C library (main.dol): wcschr, wcslen, wcsncpy.
@@ -358,7 +358,7 @@ TString16 &TString16::Concat(const TWCHAR *a_wszString, TINT a_iSize)
     return *this;
 }
 
-TString16 &TString16::Unk7F29FDE4()
+TString16 &TString16::ConvertToStaticBuffer()
 {
     TCHAR *pBuffer = lbl_801759E0;
     TStringManager::StringUnicodeToChar(pBuffer, GetString(), 0x400);

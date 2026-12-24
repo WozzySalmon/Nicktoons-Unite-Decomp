@@ -19,13 +19,13 @@ public:
 
     // Copies the matrix to +0x10 and starts the delay (or bursts at once
     // when the delay is 0).
-    void Unk7F1E6E70(const TMatrix44 &a_rMatrix);
+    void StartDelayed(const TMatrix44 &a_rMatrix);
     // Starts the burst: a particle effect at the matrix's position.
-    void Unk7F1E6F14();
-    void Unk7F1E7084(TFLOAT a_fDeltaTime);
-    void Unk7F1E70D4();
+    void Burst();
+    void Update(TFLOAT a_fDeltaTime);
+    void Cancel();
     // The time left (an inline call: the charged freeze ray keeps the
-    // object's address from it for the Unk7F1E70D4 call). TSTRIPPED: the
+    // object's address from it for the Cancel call). TSTRIPPED: the
     // unit with the vtable emits a copy of every inline member. A getter
     // with a float constant in it (`!= -1.0f`) would also leave that
     // constant in that unit's .rodata.

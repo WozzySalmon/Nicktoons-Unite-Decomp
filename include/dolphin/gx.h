@@ -70,7 +70,7 @@ void Unk8003BEBC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_
 void Unk8003AD0C(TINT a_iUnk) __asm__("fn_8003AD0C");
 void Unk8003AAEC(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_8003AAEC");
 
-void Unk7F2B4AC8(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2);
+void Bind(void *a_pTexture, TINT a_iUnk1, TINT a_iUnk2);
 void Unk80039F9C(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
     __asm__("fn_80039F9C");
 void Unk8003BCB0(TINT a_iUnk, const void *a_pValue) __asm__("fn_8003BCB0");

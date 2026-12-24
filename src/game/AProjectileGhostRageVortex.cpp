@@ -59,7 +59,7 @@ void AProjectileGhostRageVortex::Unk10(ANTWorldEntity *a_pEntity, TFLOAT a_f1, T
         m_aRefUnk40[i]->SetPosition(m_pUnk4C->m_vTranslation);
     }
 
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196E40, m_vUnk10, TVector4::VEC_POSX, 1);
     if (pEffect)
         m_pUnk48 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);

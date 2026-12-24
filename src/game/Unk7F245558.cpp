@@ -26,7 +26,7 @@ TUnk80195F28::~TUnk80195F28()
     m_oTRB.Close();
 }
 
-TINT TUnk80195F28::Unk7F245634(const char *a_pName)
+TINT TUnk80195F28::FindName(const char *a_pName)
 {
     if (a_pName == TNULL)
         return -1;

@@ -66,14 +66,14 @@ TBOOL TUnk7F060D94::Init(void *a_pDescription)
     case 0x30F: uiFormat = 9; uiType = 2; break;
     case 0x310: iFlags = 0x10; uiFormat = 9; uiType = 0; break;
     }
-    m_pTexture = pFactory->Unk7F2B57C0(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, 0, pDesc->m_pData, pDesc->m_pUnk1C, pDesc->m_pUnk20);
+    m_pTexture = pFactory->CreateTexture(uiFormat, uiType, pDesc->m_uiWidth, pDesc->m_uiHeight, iFlags | 4, 0, pDesc->m_pData, pDesc->m_pUnk1C, pDesc->m_pUnk20);
     return TTRUE;
 }
 
 void TUnk7F060D94::Destroy()
 {
     if (m_pTexture != TNULL) {
-        m_pTexture->Unk7F2B4570();
+        m_pTexture->DestroySelf();
         m_pTexture = TNULL;
     }
 }

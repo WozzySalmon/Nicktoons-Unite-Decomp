@@ -42,42 +42,42 @@ TUnk7F1EE708::~TUnk7F1EE708()
     }
 }
 
-void TUnk7F1EE708::Unk7F1EE700(TINT a_iUnk)
+void TUnk7F1EE708::SetPhase(TINT a_iUnk)
 {
     m_uiUnk4 = a_iUnk;
 }
 
-void TUnk7F1EE708::Unk7F1EE708(const TVector4 &a_rcVec)
+void TUnk7F1EE708::Start(const TVector4 &a_rcVec)
 {
     m_fUnkC = (TFLOAT)m_uiUnk4 * -0.53333336f;
     m_refModel->SetPosition(a_rcVec);
-    Unk7F1EE820();
-    m_refModel->SetOpacity(Unk7F1EE8F8());
+    TurnToNextDirection();
+    m_refModel->SetOpacity(GetOpacity());
     m_refModel->SetVisible(1);
 }
 
-void TUnk7F1EE708::Unk7F1EE794()
+void TUnk7F1EE708::Stop()
 {
     m_refModel->SetVisible(0);
 }
 
-void TUnk7F1EE708::Unk7F1EE7BC(TFLOAT a_fUnk)
+void TUnk7F1EE708::Update(TFLOAT a_fUnk)
 {
     m_fUnkC += a_fUnk;
     if (m_fUnkC >= 1.6f) {
         m_fUnkC -= 1.6f;
-        Unk7F1EE820();
+        TurnToNextDirection();
     }
-    m_refModel->SetOpacity(Unk7F1EE8F8());
+    m_refModel->SetOpacity(GetOpacity());
 }
 
-void TUnk7F1EE708::Unk7F1EE820()
+void TUnk7F1EE708::TurnToNextDirection()
 {
     TVector4 vDirection;
     TVector4 *pDirection = &vDirection;
     // The table's offset (two pairs of 16-byte vectors per axis) is added
     // to its address after the sum: the original's order of operations.
-    pDirection->Unk7F298D20(*(const TVector4 *)((const TUINT8 *)ms_aafDirections + (m_uiUnk4 * 32 + m_iUnk8 * 16)));
+    pDirection->Copy(*(const TVector4 *)((const TUINT8 *)ms_aafDirections + (m_uiUnk4 * 32 + m_iUnk8 * 16)));
     m_iUnk8 = (m_iUnk8 + 1) & 1;
     TMatrix44 oMatrix;
     m_refModel->GetMatrix(oMatrix);
@@ -89,7 +89,7 @@ void TUnk7F1EE708::Unk7F1EE820()
     m_refModel->SetMatrix(oMatrix);
 }
 
-TFLOAT TUnk7F1EE708::Unk7F1EE8F8()
+TFLOAT TUnk7F1EE708::GetOpacity()
 {
     TFLOAT fAlpha = m_fUnkC;
     if (fAlpha <= 0.0f)
@@ -99,7 +99,7 @@ TFLOAT TUnk7F1EE708::Unk7F1EE8F8()
     return fAlpha;
 }
 
-void TUnk7F1EE708::Unk7F1EE938(const TVector4 &a_rcVec)
+void TUnk7F1EE708::SetPosition(const TVector4 &a_rcVec)
 {
     m_refModel->SetPosition(a_rcVec);
 }

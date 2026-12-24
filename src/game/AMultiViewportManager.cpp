@@ -121,7 +121,7 @@ void AMultiViewportManager::Render()
         lbl_801958A0->Render();
         ATerrainInterface::GetSingleton()->UpdateSections();
         pRenderer->GetCurrentContext()->SetModelViewMatrix(pRenderer->GetCurrentContext()->m_oWorldViewMatrix);
-        lbl_80195DF0->Unk7F21F6E0();
+        lbl_80195DF0->Update();
         pRenderer->m_oMatrixStack.Pop();
         pViewport->End();
     }

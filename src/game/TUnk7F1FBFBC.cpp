@@ -66,7 +66,7 @@ void TUnk7F1FBFBC::SpawnFire(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2, c
         return;
 
     if (!m_pUnk284) {
-        void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80196ED0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
             m_pUnk284 = static_cast<AParticleSystemGeneric *>(pEffect)->GetEmitter(lbl_80196ED0);

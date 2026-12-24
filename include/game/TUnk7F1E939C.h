@@ -21,17 +21,17 @@ public:
     virtual ~TUnk7F1E939C();
 
     // Starts the attack between the owner's hands.
-    void Unk7F1E9C44();
+    void Start();
     // Stops it and clears the delay.
-    void Unk7F1E9EB0();
+    void Cancel();
     // Stops it (the delay starts).
-    void Unk7F1E9EE8();
-    void Unk7F1E9F34(TFLOAT a_fDeltaTime);
-    void Unk7F1EA844();
+    void Stop();
+    void Update(TFLOAT a_fDeltaTime);
+    void UpdateBillboards();
     // Moves all four models.
-    void Unk7F1EA888(const TVector4 &a_rcPosition);
+    void SetModelsPosition(const TVector4 &a_rcPosition);
     // Shows or hides all four models.
-    void Unk7F1EA8EC(TINT a_iVisible);
+    void ShowModels(TINT a_iVisible);
 
     TRef<AModelInstance> m_aFists[2]; // 0x00
     TRef<AModelInstance> m_oGlow;     // 0x08

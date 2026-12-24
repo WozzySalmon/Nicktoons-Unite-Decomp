@@ -48,7 +48,7 @@ TUnk7F1FD720 *TUnk7F1FE320::Spawn(void *a_pPlayer)
         if (iNumType1 <= 1)
             iType = 1;
     }
-    pFree->Unk7F1FD9D0(pPlayer, iType);
+    pFree->Start(pPlayer, iType);
     return pFree;
 }
 
@@ -57,7 +57,7 @@ void TUnk7F1FE320::Update(TFLOAT a_fUnk)
     for (TINT i = 0; i < 10; i++) {
         TUnk7F1FD720 *pRat = &m_aRat[i];
         if (pRat->m_iUnk10 != 0)
-            pRat->Unk7F1FDC24(a_fUnk);
+            pRat->Update(a_fUnk);
     }
 }
 
@@ -66,7 +66,7 @@ void TUnk7F1FE320::ReleaseAll()
     for (TINT i = 0; i < 10; i++) {
         TUnk7F1FD720 *pRat = &m_aRat[i];
         if (pRat->m_iUnk10 != 0)
-            pRat->Unk7F1FDEA4(0);
+            pRat->Stop(0);
     }
 }
 

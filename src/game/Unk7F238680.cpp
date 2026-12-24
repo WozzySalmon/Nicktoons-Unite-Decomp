@@ -5,7 +5,7 @@
 
 static const TCHAR *s_apASSeqCommands[] = { "StartMiniGame", TNULL };
 
-TINT ASSeq::Unk7F238680(const TCHAR *a_szName)
+TINT ASSeq::GetCommand(const TCHAR *a_szName)
 {
     TINT i = 0;
     const TCHAR **pName = s_apASSeqCommands;

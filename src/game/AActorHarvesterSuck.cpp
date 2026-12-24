@@ -25,7 +25,7 @@ void AActorHarvesterSuck::Tick(TFLOAT a_fDeltaTime)
         TVector4 vPos = GetTranslation();
         vPos.y += 1.0f;
         TVector4 vTarget = vPos + vDir * -2.0f;
-        pUnk->Unk7F1E5BF8(a_fDeltaTime, &m_vTranslation, &vDir, vTarget);
+        pUnk->Update(a_fDeltaTime, &m_vTranslation, &vDir, vTarget);
     }
     AActor::Tick(a_fDeltaTime);
 }
@@ -40,14 +40,14 @@ void AActorHarvesterSuck::SetVisible(TINT a_iUnk)
         TVector4 vPos = GetTranslation();
         vPos.y += 1.0f;
         TVector4 vTarget = vPos + vDir * -2.0f;
-        pUnk->Unk7F1E59D8(&m_vTranslation, &vDir, vTarget);
-        pUnk->Unk7F1E5AF8();
+        pUnk->Start(&m_vTranslation, &vDir, vTarget);
+        pUnk->Grow();
     } else {
-        m_oUnk170.Unk7F1E5AB0();
+        m_oUnk170.Hide();
     }
 }
 
 void AActorHarvesterSuck::PreRenderUpdate()
 {
-    m_oUnk170.Unk7F1E5CEC();
+    m_oUnk170.UpdateBillboards();
 }

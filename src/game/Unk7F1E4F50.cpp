@@ -10,10 +10,10 @@
 TUnk7F1E4F50::TUnk7F1E4F50(TFLOAT a_fStart)
     : m_fStart(a_fStart)
 {
-    Unk7F1E5010();
+    ClearKeys();
 }
 
-void TUnk7F1E4F50::Unk7F1E4F90(TFLOAT a_fRate, TFLOAT a_fTarget)
+void TUnk7F1E4F50::AddKey(TFLOAT a_fRate, TFLOAT a_fTarget)
 {
     GetKey(m_iNumKeys)->m_fRate = a_fRate;
     GetKey(m_iNumKeys)->m_fTarget = a_fTarget;
@@ -24,19 +24,19 @@ void TUnk7F1E4F50::Unk7F1E4F90(TFLOAT a_fRate, TFLOAT a_fTarget)
     m_iNumKeys++;
 }
 
-void TUnk7F1E4F50::Unk7F1E5010()
+void TUnk7F1E4F50::ClearKeys()
 {
     m_iNumKeys = 0;
-    Unk7F1E5038();
+    Reset();
 }
 
-void TUnk7F1E4F50::Unk7F1E5038()
+void TUnk7F1E4F50::Reset()
 {
     m_iCurrent = 0;
     m_fUnk38 = m_fStart;
 }
 
-void TUnk7F1E4F50::Unk7F1E504C(TFLOAT a_fDelta)
+void TUnk7F1E4F50::Update(TFLOAT a_fDelta)
 {
     TINT iCurrent = m_iCurrent;
     if (m_iNumKeys > iCurrent) {

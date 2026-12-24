@@ -71,7 +71,7 @@ TBOOL TUnk7F016E88::OnAttach()
     m_pUnk80->m_iUnk94 = m_uiUnk88;
     m_pUnk80->m_uiUnk44 = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    m_pUnk80->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnk80->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
     m_vUnk90 = vSpan;
     m_fUnk98 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
@@ -155,11 +155,11 @@ void TUnk7F016E88::SetBarFraction(TFLOAT a_fFraction)
 {
     T2GUIRectangle *pPicture = m_pUnk80->GetPicture();
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    pPicture->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    pPicture->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vOffset(m_vUnk90.x * a_fFraction, m_vUnk90.y * a_fFraction);
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
-    m_pUnk80->GetPicture()->Unk7F2AE6CC(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnk80->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TFLOAT fWidth = m_fUnk98 * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pUnk80->GetPicture()->GetDimensions(fPictureW, fPictureH);

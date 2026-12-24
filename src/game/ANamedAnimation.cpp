@@ -102,13 +102,13 @@ TBOOL TUnk7F022F6C::CreateFromProperties(const PProperties *a_pProperties, TSkel
 
     void *pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
     TINT iCount = 0;
-    while (a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt))
+    while (a_pProperties->GetNextProperties(g_strBreakpoint, &pIt))
         iCount++;
     ReserveBreakpoints(iCount);
 
     pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
     PProperties *pBreakpoint;
-    while ((pBreakpoint = a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt)) != TNULL)
+    while ((pBreakpoint = a_pProperties->GetNextProperties(g_strBreakpoint, &pIt)) != TNULL)
         AddBreakpoint(AAnimationBreakpoint::CreateFromProperties(pBreakpoint, TTRUE), a_pSkeleton);
     return TTRUE;
 }

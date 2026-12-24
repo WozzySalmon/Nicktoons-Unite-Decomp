@@ -127,7 +127,7 @@ extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 extern const TFLOAT g_fOneOverPi __asm__("lbl_801984D4");
 extern const TFLOAT g_fOneOverTwoPi __asm__("lbl_801984D8");
 
-void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
+void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
 {
     if (a_fAngle == 0.0f) {
         *a_puiQuarter = 0;
@@ -153,11 +153,11 @@ void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle)
 }
 
 
-void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
+void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 
 // Cuts the corners of a closed four-point polygon by a_fT, in place; a_iMode
 // picks which point the cut starts from (one pass of corner cutting).
-void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD)
+void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD)
 {
     if (a_iMode == 0 && a_fT == 0.0f)
         return;
@@ -195,7 +195,7 @@ void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVe
 
 void TUnk7F221854::Reset() { SetCount(0); }
 
-TBOOL TUnk7F221854::Unk7F222014() { return IsVisible(&m_vUnk10, 7.0f); }
+TBOOL TUnk7F221854::IsInView() { return IsVisible(&m_vUnk10, 7.0f); }
 
 TBOOL TUnk7F221854::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
@@ -212,7 +212,7 @@ TBOOL TUnk7F221854::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
     return TTRUE;
 }
 
-inline TINT TUnk7F221854::Unk7F2220B4(TINT a_iCount) { return a_iCount * 4; }
+inline TINT TUnk7F221854::GetDataSize(TINT a_iCount) { return a_iCount * 4; }
 inline TUINT16 TUnk7F221854::GetCount() { return m_uiCount; }
 inline TINT TUnk7F221854::Unk7F2220C4() { return 0; }
 inline void TUnk7F221854::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }

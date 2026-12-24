@@ -42,7 +42,7 @@ void TUnk7F203068::SetText(const TWCHAR *a_wszText)
     TFLOAT fScale = Unk7F2AD250(m_pFont, m_strText.GetString(0), 1.0f);
     m_pText->SetLayoutWidth(fScale);
     TFLOAT fWidth, fHeight;
-    Unk7F21AF44(fWidth, fHeight);
+    GetMinimumSize(fWidth, fHeight);
     TFLOAT fTextWidth, fTextHeight;
     m_pText->GetDimensions(fTextWidth, fTextHeight);
     fTextWidth += fWidth;

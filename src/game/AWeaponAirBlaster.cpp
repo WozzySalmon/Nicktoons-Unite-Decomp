@@ -72,7 +72,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     for (TINT i = 0; i < 3; i++) {
         TFLOAT fAngle = s_aAirBlasterSphereAngles[i];
         TVector4 v(0.69f, 0.82f, 1.0f, 0.0f);
-        m_aEffects[i].Unk7F1E8F20(1.0f, fAngle, v);
+        m_aEffects[i].Init(1.0f, fAngle, v);
     }
 }
 
@@ -108,7 +108,7 @@ void AWeaponAirBlaster::StartCharge()
     }
     m_pUnk10->SetVisible(1);
     m_pUnk14->SetVisible(1);
-    m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
         AParticleEmitter *pObjects = m_pEffect->GetEmitter(lbl_80196E20);
@@ -117,7 +117,7 @@ void AWeaponAirBlaster::StartCharge()
             if (pParticle) {
                 pParticle->m_fUnk5C = s_aAirBlasterSphereSizes[i];
                 m_afCharge[i] = 0.0f;
-                m_aEffects[i].Unk7F1E8F50(pParticle);
+                m_aEffects[i].SetParticle(pParticle);
             }
         }
     }
@@ -148,7 +148,7 @@ void AWeaponAirBlaster::StopCharge()
         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         TVector4 vPos = oMatrix.GetTranslation();
         vPos.Add(vForward * 0.2f);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E24, vPos, vForward, 1);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E24, vPos, vForward, 1);
     }
     m_iState = 0;
     m_pUnk10->SetVisible(0);
@@ -160,7 +160,7 @@ void AWeaponAirBlaster::StopCharge()
         if (pEffect->m_pParticle == 0)
             bActive = TFALSE;
         if (bActive)
-            pEffect->Unk7F1E8FDC();
+            pEffect->ReleaseParticle();
         ++pEffect;
     } while (--iCount != 0);
     if (m_pEffect) {
@@ -183,7 +183,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
             if (pEffect->m_pParticle == 0)
                 bActive = TFALSE;
             if (bActive)
-                pEffect->Unk7F1E8FDC();
+                pEffect->ReleaseParticle();
             ++pEffect;
         } while (--iCount != 0);
         if (m_pEffect) {
@@ -293,11 +293,11 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
                     if (m_afCharge[i] > 0.75f)
                         m_afCharge[i] = 0.75f;
                 }
-                m_aEffects[i].Unk7F1E9388(m_afCharge[i] * 1.33333337f);
+                m_aEffects[i].SetAlpha(m_afCharge[i] * 1.33333337f);
                 const TFLOAT *pfDirection = &s_aAirBlasterSphereDirections[i * 2];
                 v.Set(pfDirection[0], 0.0f, pfDirection[1], 1.0f);
                 TMatrix44::TransformVector(v, oMatrix, v);
-                m_aEffects[i].Unk7F1E907C(v, a_fDeltaTime);
+                m_aEffects[i].UpdateAt(v, a_fDeltaTime);
             }
         }
     }

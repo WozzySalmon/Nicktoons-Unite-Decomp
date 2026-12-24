@@ -18,9 +18,9 @@ TDEFINE_CLASS(ACrystalFireCrack, ACrystal, 0x10000, 16);
 ACrystalFireCrack::ACrystalFireCrack()
     : ACrystal(0.0f, 1.0f)
 {
-    m_oUnk100.Unk7F1E4F90(8.0f, 1.0f);
-    m_oUnk100.Unk7F1E4F90(-0.75f, 0.0f);
-    m_oUnk144.Unk7F1E4F90(-1.0f, 0.0f);
+    m_oUnk100.AddKey(8.0f, 1.0f);
+    m_oUnk100.AddKey(-0.75f, 0.0f);
+    m_oUnk144.AddKey(-1.0f, 0.0f);
 }
 
 void ACrystalFireCrack::LoadModel(const TString8 &a_rModelName)
@@ -52,10 +52,10 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
         TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
 
-        pUnk144->Unk7F1E504C(a_fDeltaTime);
+        pUnk144->Update(a_fDeltaTime);
         m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
 
-        pUnk100->Unk7F1E504C(a_fDeltaTime);
+        pUnk100->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk100->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;

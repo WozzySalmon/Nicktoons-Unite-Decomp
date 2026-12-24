@@ -115,7 +115,7 @@ void AWeaponBubbleWand::SetVisible(TBOOL a_bUnk)
     AWeapon::SetVisible(a_bUnk);
     if (a_bUnk) {
         if (!m_pUnk18)
-            m_pUnk18 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_pUnk18 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_80196E9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
     }
     else if (m_pUnk18) {

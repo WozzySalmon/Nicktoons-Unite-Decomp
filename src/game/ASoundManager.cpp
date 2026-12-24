@@ -1300,7 +1300,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
             pSound->m_uiFlags |= 0x40;
         }
         TINT iState = fn_7F2E0AE0(iStream);
-        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
+        TUnk7F28E5DC::ms_pInstance->RunCallback();
         if (iState == -1) {
             pSound->m_uiFlags &= ~0x40;
             pVoice->Reset();

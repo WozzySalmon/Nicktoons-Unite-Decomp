@@ -89,7 +89,7 @@ void TUnk7F1D517C::Unk12()
     m_pUnk58->SetDimensions(fX, fY);
     TFLOAT fWidth;
     TFLOAT fUnk;
-    m_pUnk58->Unk7F21AF44(fWidth, fUnk);
+    m_pUnk58->GetMinimumSize(fWidth, fUnk);
     T2GUITextBox *pText = m_pUnk5C;
     TINT iShown = 1;
     TFLOAT fNewWidth = fX - (fWidth + fWidth);

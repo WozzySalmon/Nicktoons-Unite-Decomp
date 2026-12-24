@@ -37,7 +37,7 @@ void AShieldCalamitous::Raise()
     TUnk7F1EE708 *pUnk = m_aUnk180;
     TINT i = 3;
     do {
-        pUnk->Unk7F1EE708(v);
+        pUnk->Start(v);
         pUnk++;
     } while (--i);
 }
@@ -61,7 +61,7 @@ void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
     TUnk7F1EE708 *pUnk = m_aUnk180;
     TINT i = 3;
     do {
-        pUnk->Unk7F1EE938(v);
+        pUnk->SetPosition(v);
         pUnk++;
     } while (--i);
 }

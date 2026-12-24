@@ -14,12 +14,12 @@
 class TUnk7F1EE708 {
 public:
     TUnk7F1EE708() __asm__("fn_7F1EE4F8");
-    void Unk7F1EE708(const TVector4 &a_rcVec) __asm__("fn_7F1EE708");
-    void Unk7F1EE794();
-    void Unk7F1EE938(const TVector4 &a_rcVec) __asm__("fn_7F1EE938");
+    void Start(const TVector4 &a_rcVec) __asm__("fn_7F1EE708");
+    void Stop();
+    void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F1EE938");
     ~TUnk7F1EE708(); // fn_7F1EE5F0
-    void Unk7F1EE700(TINT a_iUnk);
-    void Unk7F1EE7BC(TFLOAT a_fUnk) __asm__("fn_7F1EE7BC");
+    void SetPhase(TINT a_iUnk);
+    void Update(TFLOAT a_fUnk) __asm__("fn_7F1EE7BC");
 
     // The glow's ring model.
     TRef<AModelInstance> m_refModel; // 0x0
@@ -35,9 +35,9 @@ public:
 
 private:
     // fn_7F1EE820: turns the model to the next direction of the pair.
-    void Unk7F1EE820();
+    void TurnToNextDirection();
     // fn_7F1EE8F8: the model's transparency from the time.
-    TFLOAT Unk7F1EE8F8();
+    TFLOAT GetOpacity();
 };
 
 #endif

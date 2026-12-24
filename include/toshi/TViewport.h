@@ -12,11 +12,11 @@ public:
     ~TUnk7F2B3F60();
 
     void Update();
-    void Unk7F2B4038();
-    void Unk7F2B4158();
-    void Unk7F2B42E4();
-    void Unk7F2B43C4();
-    void Unk7F2B44B4();
+    void ComputePerspectiveMatrix();
+    void ComputePerspectiveFrustum();
+    void ComputePerspectiveProjection();
+    void ComputeOrthographicFrustum();
+    void LoadProjection();
 
     TUINT8 m_aUnk[0x8];    // 0x3C8
     // The projection matrix (transposed from the one the two projection

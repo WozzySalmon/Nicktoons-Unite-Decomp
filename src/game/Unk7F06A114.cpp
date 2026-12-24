@@ -262,7 +262,7 @@ TUnk7F06A114::~TUnk7F06A114()
         TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_iUnk20C);
         m_iUnk20C = 0;
     }
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21E78C();
+    TUnk7F21D4E8::ms_pSingleton->Clear();
     TUnk80195C50::ms_pSingleton->UnloadPieces();
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
@@ -338,7 +338,7 @@ TBOOL TUnk7F06A114::LoadLevelInfo(const TString8 &a_rcFileName)
             delete pReader;
         return TFALSE;
     }
-    PProperties *pControlPoints = oProperties.Unk7F2862CC(s_strCameraControlPoints.m_oString);
+    PProperties *pControlPoints = oProperties.GetPropertiesNamed(s_strCameraControlPoints.m_oString);
     pControlPoints->GetOptionalPropertyValue(m_uiNumCameras, s_strCameraCount.m_oString);
     m_pCameras = new TUnk7F06A114Camera[m_uiNumCameras];
     LoadCameras(pControlPoints->GetProperty(s_strCameras.m_oString)->GetProperties());
@@ -707,7 +707,7 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_LoadCameras", TNULL);
         break;
     case LOADINGSTATE_Particles:
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21DF2C(m_oParams.m_szUnk28);
+        TUnk7F21D4E8::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk28);
         PrintMemInfo("LOADINGSTATE_Particles", TNULL);
         break;
     case LOADINGSTATE_CommonSound:

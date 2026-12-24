@@ -75,7 +75,7 @@ void AProjectileFleabotBossBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 
     ResetLifeTime();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196FD4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4);
@@ -102,7 +102,7 @@ void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
-    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196FDC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_fUnk58 = 1.0f;
     if (m_pUnk44)
@@ -211,7 +211,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);
 
             TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
             oIt = oHits.Begin();
@@ -223,7 +223,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
-                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FD8, vSound, TVector4::VEC_NEGY, TTRUE);
+                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FD8, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;

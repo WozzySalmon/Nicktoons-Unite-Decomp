@@ -32,7 +32,7 @@ public:
     virtual void Unk28();
     virtual ~TUnk7F2B38EC();
 
-    void Unk7F2B3968(); // zeroes the current data buffer
+    void ClearData(); // zeroes the current data buffer
     static void Unk7F2B3964();
 };
 

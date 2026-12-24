@@ -188,7 +188,7 @@ TBOOL ABINKMoviePlayer::CreateSurfaces()
     TVector4 vUnused1;
     TVector4 vUnused2;
     ASpriteShader *pShader = ASpriteShader::ms_pSingleton;
-    m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->Unk7F2B57C0(6, 1, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
+    m_pTexture = ((TRenderGCInterface *)TRenderInterface::ms_pSingleton)->m_p6B4->CreateTexture(6, 1, 1024, 512, 8, 0, TNULL, TNULL, TNULL);
     m_pMaterial = (ASpriteMaterial *)pShader->CreateMaterial(TNULL);
     m_pMaterial->Create();
     m_pMaterial->m_pTextures[0] = (TTexture *)m_pTexture;
@@ -221,7 +221,7 @@ TBOOL ABINKMoviePlayer::CreateSurfaces()
 void ABINKMoviePlayer::DestroySurfaces()
 {
     if (m_pTexture) {
-        m_pTexture->Unk7F2B4570();
+        m_pTexture->DestroySelf();
         m_pTexture = TNULL;
         m_oRect.pTexture = TNULL;
     }
@@ -264,8 +264,8 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
         strcpy(m_szMovieName, a_szName);
         Unk1(szFileName);
         m_iFrame = 0;
-        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TUnk80196104::ms_pSingleton->CheckReset(1);
 
         TFile *pFile = TFile::Create(TString8(szFileName, TNULL), TFILEMODE_READ);
         if (pFile) {
@@ -275,7 +275,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
         }
 
         m_hBink = BinkOpen(szFileName, 0);
-        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(0);
+        TUnk80196104::ms_pSingleton->CheckReset(0);
 
         if (m_hBink) {
             Mute((a_eFlags >> 1) & 1);
@@ -343,17 +343,17 @@ TBOOL ABINKMoviePlayer::DecodeFrame()
 {
     BinkDoFrame(m_hBink);
     TUnk7F2B45F4 *pTexture = m_oRect.pTexture;
-    // What TUnk7F2B45F4::Unk7F2B5504 fills in: the data, the number of mip
+    // What TUnk7F2B45F4::LockAllMips fills in: the data, the number of mip
     // levels and the data of each level.
     struct {
         void *pData;
         TUINT32 uiLevels;
         void *apLevels[6];
     } oLock;
-    pTexture->Unk7F2B5504(&oLock);
+    pTexture->LockAllMips(&oLock);
     void *pPixels = oLock.pData;
     BinkCopyToBufferRect(m_hBink, pPixels, 0x1000, 0x1C0, 0, 0, 0, 0, 640, 448, 3);
-    pTexture->Unk7F2B55F4();
+    pTexture->Unlock();
     m_iFrame++;
     BinkNextFrame(m_hBink);
     return TTRUE;

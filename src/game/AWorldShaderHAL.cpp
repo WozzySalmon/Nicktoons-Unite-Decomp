@@ -215,7 +215,7 @@ void AWorldMaterialHAL::PreRender()
     Unk8003DC70(1);
     Unk8003D640(0, 0);
     Unk8003DAD4(0, 0, 0, 4);
-    pTexture->Unk7F2B4AC8(0, 0);
+    pTexture->Bind(0, 0);
     Unk8003A21C(1);
     Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
     if (lbl_801957F4 != 0)

@@ -598,7 +598,7 @@ void ANTCharEntity::SetState(TINT a_iState, TFLOAT a_fTime)
             LaunchKnockback(0);
             break;
         case 0x17:
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
             break;
         case 5:
         case 6:
@@ -706,7 +706,7 @@ void ANTCharEntity::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
         StartHitFlash();
         TVector4 vDir = *a_pOut - GetTranslation();
         vDir.NormaliseXZ();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, GetCentre(), vDir, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FC0, GetCentre(), vDir, TTRUE);
         TUnk80195D48::ms_pSingleton->StartStunRing(this);
         if (a_pOut != TNULL) {
             if (a_iId == 0x69) {
@@ -1586,9 +1586,9 @@ void ANTCharEntity::Unk7F07F678(TINT a_iUnk)
     }
     if (m_ucUnkB8 & 0x10) {
         if (a_iUnk != 0)
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
+            TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
         else
-            TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+            TUnk80195D88::ms_pSingleton->RemoveFollower(this);
     }
 }
 
@@ -1605,9 +1605,9 @@ void ANTCharEntity::OnVisibilityChanged(TBOOL a_bOn)
     }
     if (bFlag) {
         if (a_bOn != 0)
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
+            TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
         else
-            TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+            TUnk80195D88::ms_pSingleton->RemoveFollower(this);
     }
 }
 

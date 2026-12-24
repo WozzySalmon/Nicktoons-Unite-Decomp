@@ -450,7 +450,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   read into `(subreg:SI (reg:SF))`, so all of them share one slot at the end of
   the frame, or the value is loaded with `lwz` straight away. An original with
   separate slots means 3.9.3, not a `volatile` or a union in the source
-  (Unk7F21C73C `fn_7F21EAB0`, AGUITextureFactory `LoadPNM`).
+  (GetEffectKind `fn_7F21EAB0`, AGUITextureFactory `LoadPNM`).
 
 - **Spill slots of hoisted addresses come out in another order: count the
   insns at GCSE time.** GCSE's PRE hoists repeated addresses (`addi rX,r1,N`

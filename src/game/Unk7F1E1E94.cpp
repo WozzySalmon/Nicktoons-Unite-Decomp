@@ -19,36 +19,36 @@ TUnk7F1E1E94::TUnk7F1E1E94()
 
 TUnk7F1E1E94::~TUnk7F1E1E94()
 {
-    Unk7F1E201C();
+    Stop();
 }
 
-void TUnk7F1E1E94::Unk7F1E1F28(TFLOAT a_fUnk)
+void TUnk7F1E1E94::SetSize(TFLOAT a_fUnk)
 {
     m_fUnk24 = a_fUnk;
-    Unk7F1E2060();
+    UpdateParticle();
 }
 
-void TUnk7F1E1E94::Unk7F1E1F4C(TINT a_iUnk)
+void TUnk7F1E1E94::SetColour(TINT a_iUnk)
 {
     m_iUnk20 = a_iUnk;
-    Unk7F1E2060();
+    UpdateParticle();
 }
 
-void TUnk7F1E1E94::Unk7F1E1F70(TVector4 &a_rVec)
+void TUnk7F1E1E94::SetPosition(TVector4 &a_rVec)
 {
     m_vUnk10 = a_rVec;
-    Unk7F1E2060();
+    UpdateParticle();
 }
 
-void TUnk7F1E1E94::Unk7F1E1FB8()
+void TUnk7F1E1E94::Start()
 {
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
         m_pUnk00 = pSystem->GetEmitter(lbl_80196E1C);
-    Unk7F1E2060();
+    UpdateParticle();
 }
 
-void TUnk7F1E1E94::Unk7F1E201C()
+void TUnk7F1E1E94::Stop()
 {
     if (m_pUnk04)
         m_pUnk04->Reset();
@@ -56,7 +56,7 @@ void TUnk7F1E1E94::Unk7F1E201C()
     m_pUnk00 = TNULL;
 }
 
-void TUnk7F1E1E94::Unk7F1E2060()
+void TUnk7F1E1E94::UpdateParticle()
 {
     if (m_pUnk00) {
         if (m_pUnk04)

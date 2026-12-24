@@ -934,7 +934,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     TPlane oPlane;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = pFaces[i];
-        pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
+        pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
         oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);
         TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
         if (rGroup.uiUnk3 & a_iMask) {
@@ -1028,7 +1028,7 @@ void ACollisionModel::CollideBox(ACollisionModelInstance *a_pList, TVector4 *a_p
             if (!pTriangle)
                 break;
             void *apVertices[3];
-            pCollision->Unk7F2A4F5C(iFace, apVertices);
+            pCollision->GetTriangleVertices(iFace, apVertices);
             Unk7F291824(&vNormal, apVertices);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[0], oMatrix, *(TVector3 *)apVertices[0]);
             TMatrix44::TransformVector(*(TVector3 *)pTriangle->m_aVertices[1], oMatrix, *(TVector3 *)apVertices[1]);
@@ -1078,7 +1078,7 @@ TBOOL ACollisionModel::TestBox(ACollisionModelInstance *a_pList, TVector4 *a_pCe
         for (TINT i = 0; i < iCount; i++) {
             void *apVertices[3];
             TINT iFace = pFaces[i];
-            pCollision->Unk7F2A4F5C(iFace, apVertices);
+            pCollision->GetTriangleVertices(iFace, apVertices);
             Unk7F291824(&vNormal, apVertices);
             if (pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, vNormal);
@@ -1164,7 +1164,7 @@ TBOOL ACollisionModel::CollideSweptBox(ACollisionModelInstance *a_pList, TVector
         TUnk7F065644Hit oHit;
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
-            pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
+            pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
             Unk7F291824(&oHit.m_vNormal, oHit.m_apVertices);
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
@@ -1299,7 +1299,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
         TPlane oPlane;
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
-            pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
+            pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
             oHit.m_oPlane = oPlane;

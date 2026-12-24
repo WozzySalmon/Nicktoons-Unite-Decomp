@@ -190,7 +190,7 @@ void TUnk7F211DF8::Create(const TUnk7F1D7E78 *a_pRecord)
 
     m_pUnk6C = new T2GUIRectangle();
     m_pUnk6C->Create(fHeight, fHeight);
-    m_pUnk6C->Unk7F2AE710(a_pRecord->m_p14);
+    m_pUnk6C->SetMaterial(a_pRecord->m_p14);
     m_pUnk6C->SetAttachment(5, 5);
     m_pUnk6C->m_uiFlags |= 1;
     m_pUnk68->AddChildTail(m_pUnk84);
@@ -312,7 +312,7 @@ void TUnk7F211DF8::Unk11()
     m_pUnk7C->Unk11();
     m_pUnk80->Unk11();
     m_pUnkA0->SetColourA(0xFFFFFFFF);
-    m_pUnkA0->Unk7F21B3A4(1.0f);
+    m_pUnkA0->SetGlowAlpha(1.0f);
     m_pUnk84->SetAlpha(1.0f);
     m_pUnk6C->SetAlpha(1.0f);
     m_pUnk88->SetAlpha(1.0f);
@@ -331,7 +331,7 @@ void TUnk7F211DF8::Unk12()
     m_pUnk80->Unk12();
     TFLOAT fFrameAlpha = 0.5f;
     m_pUnkA0->SetColourA(0xFFFFFF7F);
-    m_pUnkA0->Unk7F21B3A4(fFrameAlpha);
+    m_pUnkA0->SetGlowAlpha(fFrameAlpha);
     m_pUnk84->SetAlpha(m_fAlpha);
     m_pUnk6C->SetAlpha(m_fAlpha);
     m_pUnk88->SetAlpha(m_fAlpha);
@@ -526,7 +526,7 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     if (a_pRecord->m_pSection) {
         m_pUnk5C = new T2GUIRectangle();
         m_pUnk5C->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
-        m_pUnk5C->Unk7F2AE710(a_pRecord->m_pSection);
+        m_pUnk5C->SetMaterial(a_pRecord->m_pSection);
         m_pUnk5C->SetAttachment(4, 4);
         m_pUnk5C->m_uiFlags |= 1;
         m_pUnk5C->m_oTransform.Scale(0.75f, 0.75f);

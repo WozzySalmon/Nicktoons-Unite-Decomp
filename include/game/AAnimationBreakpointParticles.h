@@ -50,57 +50,57 @@ public:
     TUnk7F21D4E8();
     ~TUnk7F21D4E8();
     // Look a list's entry up by name (TNULL: none).
-    TUnkFxNodeB *Unk7F21D160(const TCHAR *a_szName);
+    TUnkFxNodeB *FindLibraryEntry(const TCHAR *a_szName);
     // The object of the a_iIndex-th entry of the list at 0x68.
-    TUnkFxObjD *Unk7F21D120(TINT a_iIndex);
+    TUnkFxObjD *GetDefinitionAt(TINT a_iIndex);
     // The a_iIndex-th entry of the list at 0x24.
-    TUnkFxNodeB *Unk7F21D1F4(TINT a_iIndex);
+    TUnkFxNodeB *GetLibraryEntryAt(TINT a_iIndex);
     // The object of the entry with this name in the list at 0x68, as a number.
-    TINT Unk7F21D230(const TCHAR *a_szName);
+    TINT FindDefinition(const TCHAR *a_szName);
     // Makes the material of a texture "NAME.tga" and returns the texture's
     // record (fn_7F21D2C8; it doesn't use the manager).
-    class TUnk7F05A510 *Unk7F21D2C8(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
+    class TUnk7F05A510 *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
     // Adds a_fDelta to the time at 0x150 and returns 1 (fn_7F21F4C8).
-    TINT Unk7F21F4C8(TFLOAT a_fDelta);
+    TINT AddTime(TFLOAT a_fDelta);
     // Steps the running effects by that time and clears it (returns 1).
-    TINT Unk7F21F4E0();
+    TINT UpdateEffects();
     // The update: the view planes, the running effects' particle counts by
     // their distance from the camera, then their batches.
-    void Unk7F21F6E0();
+    void Update();
     // Turns the quad's half sizes to the view and sets its four corners.
-    void Unk7F21D60C();
+    void UpdateView();
     // Sizes the free mesh list and makes the effects' nodes.
-    void Unk7F21D8F0() __asm__("fn_7F21D8F0");
+    void CreateMeshes() __asm__("fn_7F21D8F0");
     // A batch with room for a_uiVertices vertices of the effects drawn with
     // a_pMaterial (the particle systems' render functions).
-    TUnk7F221854Batch *Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
+    TUnk7F221854Batch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
-    TBOOL Unk7F21EAB0() __asm__("fn_7F21EAB0");
+    TBOOL CreatePools() __asm__("fn_7F21EAB0");
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
-    void Unk7F21F6BC(TINT a_iUnk) __asm__("fn_7F21F6BC");
+    void SetLimits(TINT a_iUnk) __asm__("fn_7F21F6BC");
     // Loads an effect file and the library inside it (fn_7F21DF2C); the
     // second reads the library from the properties (fn_7F21E01C).
-    TINT Unk7F21DF2C(const TCHAR *a_szFile);
-    TINT Unk7F21E01C(class PProperties &a_rProperties, TINT a_iUnk) __asm__("fn_7F21E01C");
-    void Unk7F21DC90();
-    void Unk7F21E78C();
-    void Unk7F21FB20();
+    TINT LoadLibrary(const TCHAR *a_szFile);
+    TINT ReadLibrary(class PProperties &a_rProperties, TINT a_iUnk) __asm__("fn_7F21E01C");
+    void ClearLibrary();
+    void Clear();
+    void StopAllEffects();
     void Shutdown();
-    AParticleSystemGeneric *Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
+    AParticleSystemGeneric *StartEffect(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
     // APickupSolid looks up an effect by name and then a bone inside it.
-    TUnkFxObjC *Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPart) __asm__("fn_7F21D3C0");
+    TUnkFxObjC *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart) __asm__("fn_7F21D3C0");
     // The entry of the list at 0x68 that holds this object.
-    TUnkFxNodeD *Unk7F21EA54(TUnkFxObjD *a_pObj);
+    TUnkFxNodeD *FindDefinitionNode(TUnkFxObjD *a_pObj);
     // Puts a finished effect back in its home list.
-    void Unk7F21D598(TUnkFxNodeC *a_pNode);
+    void ReturnEffect(TUnkFxNodeC *a_pNode);
     // Takes back a particle (AParticleEmitter's destructor passes each of
     // its particles to it).
     // Hands out a free particle, or TNULL (AParticleEmitter::NewParticle).
-    AParticle *Unk7F21FC34();
-    void Unk7F21FCEC(AParticle *a_pParticle);
+    AParticle *TakeParticle();
+    void ReturnParticle(AParticle *a_pParticle);
     // Which kind of effect a type name is (0 to 4, 1 when unknown).
-    TINT Unk7F21C73C(const TPString8 &a_rName);
+    TINT GetEffectKind(const TPString8 &a_rName);
 
     TNodeList<TUnkFxNodeA> m_oListA4;      // 0x04
     TNodeList<TUnkFxNodeA> m_oListA14;     // 0x14

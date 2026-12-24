@@ -100,7 +100,7 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
         m_pUnk44 = TNULL;
     }
 
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     TVector4 vHit;
     TVector4 vNormal;
@@ -140,7 +140,7 @@ void AProjectileWaterCannon::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
     m_pUnk44 = static_cast<AParticleSystemGeneric *>(
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197080, m_vUnk10, vDirection, TTRUE));
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197080, m_vUnk10, vDirection, TTRUE));
 
     AModelInstance *pModel;
     TUnk7F05EF50 *pManager = lbl_801958A0;

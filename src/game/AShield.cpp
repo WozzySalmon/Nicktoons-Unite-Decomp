@@ -132,7 +132,7 @@ void AShield::Lower()
     TUnk7F1ED53C **pp = m_apUnk150;
     TINT i = 3;
     do {
-        (*pp++)->Unk7F1EDC80();
+        (*pp++)->Stop();
     } while (--i);
     m_pAnimD0->KillAllAnimations();
 }
@@ -198,9 +198,9 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
     UpdateHumSound();
     FollowOwner();
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    TFLOAT fLargest = m_apUnk150[0]->Unk7F1EDE8C();
+    TFLOAT fLargest = m_apUnk150[0]->GetOpacity();
     for (TINT i = 1; i < 3; i++) {
-        TFLOAT f = m_apUnk150[i]->Unk7F1EDE8C();
+        TFLOAT f = m_apUnk150[i]->GetOpacity();
         if (fLargest < f)
             fLargest = f;
     }
@@ -242,7 +242,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     TINT i = 3;
     do {
         if ((*pp)->m_iUnk8 != 0)
-            (*pp)->Unk7F1ED944(v);
+            (*pp)->SetPosition(v);
         pp++;
     } while (--i);
 }

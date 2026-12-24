@@ -293,8 +293,8 @@ void ASSeqState::ShowMessage(const TWCHAR *a_wszText, TFLOAT a_fTime, TINT a_iPr
     if (iMode == 0) {
         m_oUnkD0.ShowText(0, a_fTime, a_wszText);
     } else if (iMode == 1) {
-        m_pUnk38C->Unk7F218894(a_wszText, 1);
-        m_pUnk38C->Unk7F218BB4(0);
+        m_pUnk38C->SetMessage(a_wszText, 1);
+        m_pUnk38C->SetPromptEnabled(0);
         m_pUnk38C->Show();
         m_fMessageTime = a_fTime;
         // 500 seconds means "until hidden": HideMessage then clears the slots.
@@ -327,7 +327,7 @@ void ASSeqState::HideMessage()
             Unk7F2AEFB4();
         } else if (m_pUnk38C->IsVisible()) {
             m_iUnk394 = 1;
-            m_pUnk38C->Unk7F218BB4(1);
+            m_pUnk38C->SetPromptEnabled(1);
         }
     }
 }
@@ -374,7 +374,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         TVector2 vUV1(&pEntry->m_fUnk24);
         TVector2 vUV2(&pEntry->m_fUnk2C);
         TVector2 vUV3(&pEntry->m_fUnk34);
-        pIcon->Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+        pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk130 == TNULL) {
             pIcon->m_iUnk2C = a_iUnk;
             pIcon->m_iUnk30 = 6;
@@ -393,7 +393,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         TVector2 vUV1(&pEntry->m_fUnk1C);
         TVector2 vUV2(&pEntry->m_fUnk34);
         TVector2 vUV3(&pEntry->m_fUnk2C);
-        pIcon->Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+        pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk134 == TNULL) {
             pIcon->m_iUnk2C = 2;
             pIcon->m_iUnk30 = 8;
@@ -418,14 +418,14 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
             TVector2 vUV1(&pEntry->m_fUnk24);
             TVector2 vUV2(&pEntry->m_fUnk2C);
             TVector2 vUV3(&pEntry->m_fUnk34);
-            m_oUnk318.Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oUnk318.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         } else {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
             TVector2 vUV0(&pEntry->m_fUnk24);
             TVector2 vUV1(&pEntry->m_fUnk1C);
             TVector2 vUV2(&pEntry->m_fUnk34);
             TVector2 vUV3(&pEntry->m_fUnk2C);
-            m_oUnk318.Unk7F2AE684(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
+            m_oUnk318.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
         T2GUIRectangle *pHair = &m_oUnk318;
         pHair->m_iUnk2C = 1;

@@ -68,10 +68,10 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     for (TINT i = 0; i < 4; i++)
         m_aModels[i].Start(a_rPosition, a_fScale);
 
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197238, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197238, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem)
         m_pSplashEmitter = pSystem->GetEmitter(lbl_80197238);
-    pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pSystem) {
         m_pRingEmitter = pSystem->GetEmitter(lbl_80197234);
         m_pRingEmitter->m_pUnkC->m_pUnk0->m_vPosition = a_rPosition;

@@ -325,7 +325,7 @@ TINT AModelInstance::GetBone(const TString8 &a_rName)
 {
     TINT iBone = FindBone(a_rName);
     if (iBone == -1)
-        (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->Unk7F2A247C(0);
+        (*(TSkeleton **)(*(TUINT8 **)(*(TUINT8 **)((TUINT8 *)m_pUnk04 + 4) + 4) + 8))->DecompressKeys(0);
     return iBone;
 }
 

@@ -10,8 +10,8 @@
 class TUnk7F1E6CA0 {
 public:
     TUnk7F1E6CA0();
-    void Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
-    void Unk7F1E6DA4(TFLOAT a_fDelta);
+    void Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration);
+    void Update(TFLOAT a_fDelta);
 
     TFLOAT m_fUnk0;  // 0x0
     TFLOAT m_fUnk4;  // 0x4

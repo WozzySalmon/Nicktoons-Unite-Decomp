@@ -114,11 +114,11 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
         pEntry = Unk7F2AECAC("MenuKnob");
         m_apKnob[i] = new T2GUIRectangle();
         m_apKnob[i]->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-        Unk7F2AE710(m_apKnob[i], pEntry);
+        SetMaterial(m_apKnob[i], pEntry);
     }
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    m_apKnob[1]->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
-    m_apKnob[1]->Unk7F2AE6CC(&vUV1, &vUV0, &vUV3, &vUV2);
+    m_apKnob[1]->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_apKnob[1]->SetUV(&vUV1, &vUV0, &vUV3, &vUV2);
     TFree(m_pwszCopy);
     m_pwszCopy = TStringManager::String16Duplicate(a_wszText, -1);
     TFLOAT fWidth, fHeight;
@@ -188,9 +188,9 @@ void TUnk7F214FF0::Render()
 {
     T2GUIElement::Render();
     if (m_iUnkCC != 0)
-        m_oText.Unk7F2AEAB8((void *)ShakeTextCallback);
+        m_oText.RenderWithCallback((void *)ShakeTextCallback);
     else
-        m_oText.Unk7F2AEAB8(TNULL);
+        m_oText.RenderWithCallback(TNULL);
 }
 
 void ShakeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)

@@ -191,9 +191,9 @@ struct TUnk7F285290 {
     const TCHAR *m_szString;   // 0x4
 };
 
-// Raw property value record (8 bytes) converted by TUnk7F284E8C::Unk7F2852D8.
+// Raw property value record (8 bytes) converted by TUnk7F284E8C::CreateValue.
 // m_iType is 0..7; the payload at +4 is read according to that tag.
-// The m_oString overlay covers the whole record (case 7 passes it to Unk7F285290).
+// The m_oString overlay covers the whole record (case 7 passes it to CreateString).
 struct TUnk7F2852D8Value {
     union {
         struct {
@@ -224,11 +224,11 @@ struct TUnk7F2854F0Entry {
 
 class TUnk7F284E8C {
 public:
-    static PProperties *Unk7F284E8C(void *a_pSymbol);
-    static PPropertyName *Unk7F284EE0(const TUnk7F284EE0 &a_rcName);
-    static PPropertyValueArray *Unk7F284FCC(const TUnk7F284FCC &a_rcValues);
-    static TPString8 Unk7F285290(const TUnk7F285290 &a_rcString);
-    static PPropertyValue *Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue);
+    static PProperties *CreateProperties(void *a_pSymbol);
+    static PPropertyName *CreateName(const TUnk7F284EE0 &a_rcName);
+    static PPropertyValueArray *CreateArray(const TUnk7F284FCC &a_rcValues);
+    static TPString8 CreateString(const TUnk7F285290 &a_rcString);
+    static PPropertyValue *CreateValue(const TUnk7F2852D8Value &a_rcValue);
 
     TINT m_iUnk0;                  // 0x0
     TUnk7F2854F0Entry *m_pEntries; // 0x4
@@ -276,7 +276,7 @@ public:
 
     const PProperty *FindProperty(const TPString8 &a_rcName,
                                   TQList<PProperty>::Iterator &a_rIt) const;
-    PProperties *Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const;
+    PProperties *GetNextProperties(const TPString8 &a_rcName, void **a_ppState) const;
 
     const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName,
                                                const TClass *a_pType) const;
@@ -285,7 +285,7 @@ public:
     const PPropertyValue *GetOptionalProperty(const TPString8 &a_rcName,
                                                const TPString8 &a_rcSubName,
                                                const TClass *a_pType) const;
-    PProperties *Unk7F2862CC(const TPString8 &a_rcName);
+    PProperties *GetPropertiesNamed(const TPString8 &a_rcName);
 
     TBOOL GetOptionalPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const;
     TBOOL GetOptionalPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const;
@@ -302,16 +302,16 @@ public:
 
     void Sort();
 
-    TBOOL Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F2865C0(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F286610(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
-    TBOOL Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetBoolValueOrFalse(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
+    TBOOL GetPropertyValueOrFalse(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const;
 
     // Reads a property block out of a TTRB symbol.
-    static TBOOL Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut);
+    static TBOOL LoadFromSymbol(void *a_pSymbol, PProperties &a_rOut);
 
     TQList<PProperty> &GetProperties() TSTRIPPED;
 

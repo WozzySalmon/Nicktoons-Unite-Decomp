@@ -13,12 +13,12 @@ public:
     TUnk7F1F4810();
     virtual ~TUnk7F1F4810();
     virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2);
-    virtual void Unk7F1EDC80();
+    virtual void Stop();
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual void Unk7F1ED944(const TVector4 &a_rcPosition);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
 
     // Stops the star emitter and forgets it.
-    void Unk7F1F4A20();
+    void StopStars();
 
     TUINT8 m_aUnk38[0x8];        // 0x38..0x3F
     TFLOAT m_fUnk40;             // 0x40: time left

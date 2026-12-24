@@ -149,7 +149,7 @@ void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
         }
     }
     if (IsPossessed() == TTRUE)
-        TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
+        TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
     ANTEntityManager::ms_pSingleton->ReserveEnemyType(m_oSpawn.m_iType, 4, TTRUE);
 }
 
@@ -177,7 +177,7 @@ void AZombieBase::Tick(TFLOAT a_fDeltaTime)
     if (m_fUnk2EC > 0.0f)
         m_fUnk2EC -= a_fDeltaTime;
     if (m_iUnk328) {
-        m_pUnk334->Unk7F1E621C(a_fDeltaTime);
+        m_pUnk334->Update(a_fDeltaTime);
         if (m_fUnk32C == 0.0f) {
             m_fUnk330 -= a_fDeltaTime;
             if (m_fUnk330 <= 0.0f)
@@ -264,7 +264,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
             ref->BlendToState(0, 0.0f);
         }
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
-        TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
+        TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
         return;
     }
     m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk08;
@@ -272,7 +272,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(1, 0.0f);
     }
-    TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+    TUnk80195D88::ms_pSingleton->RemoveFollower(this);
 }
 
 TBOOL AZombieBase::StartStun(TINT a_iType)
@@ -344,7 +344,7 @@ void AZombieBase::SummonGhosts()
     vForward.y = 0.0f;
     TQuaternion qRotation;
     qRotation.MatToQuat(GetTransform());
-    TVector4 vSide = TVector4::Unk7F2995A8(vForward);
+    TVector4 vSide = TVector4::GetPerpendicular(vForward);
     vSide.Multiply(0.5f);
 
     AGhost *pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->SpawnEnemy(
@@ -369,8 +369,8 @@ TBOOL AZombieBase::IsSummonSpaceFree()
     vForward.NormaliseXZ();
     TVector4 vHit;
     TVector4 avPoints[2];
-    avPoints[0] = GetCentre() + vForward + TVector4::Unk7F2995A8(vForward) * 0.5f;
-    avPoints[1] = GetCentre() + vForward - TVector4::Unk7F2995A8(vForward) * 0.5f;
+    avPoints[0] = GetCentre() + vForward + TVector4::GetPerpendicular(vForward) * 0.5f;
+    avPoints[1] = GetCentre() + vForward - TVector4::GetPerpendicular(vForward) * 0.5f;
     for (TINT i = 0; i < 2; i++) {
         // The store through avPoints + i and the call's &avPoints[i] are
         // two loop pointers in the original (`stfs f30,0(r28)`).
@@ -411,12 +411,12 @@ void AZombieBase::SetStunned(TBOOL a_bStunned)
             m_fUnk32C = 0.0f;
         }
         if (m_pUnk334->m_iUnk18 == 0)
-            m_pUnk334->Unk7F1E5FF8();
+            m_pUnk334->Start();
     } else {
         m_fUnk32C = 0.0f;
         m_fUnk330 = 0.0f;
         if (m_pUnk334->m_iUnk18 == 1)
-            m_pUnk334->Unk7F1E6144();
+            m_pUnk334->Stop();
     }
 }
 

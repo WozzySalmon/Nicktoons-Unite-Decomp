@@ -271,7 +271,7 @@ void TUnk801959B8::UpdateCounter()
         if (m_oStyle.m_pUnk08) {
             m_pUnk20->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
                                   (TFLOAT)(m_oStyle.m_pUnk08->m_iUnk14 - m_oStyle.m_pUnk08->m_iUnk0C));
-            m_pUnk20->Unk7F2AE710(m_oStyle.m_pUnk08);
+            m_pUnk20->SetMaterial(m_oStyle.m_pUnk08);
         }
         if (m_pUnk28 && m_pUnk2C)
             m_pUnk28->m_iUnk3C = m_oStyle.m_uiColour;

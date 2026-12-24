@@ -176,10 +176,10 @@ TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
 
     while (DVDGetCommandBlockStatus(&m_oFileInfo.m_oInfo.cb) != 0) {
         if (pThread == TNULL) {
-            TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-            TUnk80196104::GetSingleton()->Unk7F2AF7D0(1);
+            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TUnk80196104::GetSingleton()->CheckReset(1);
         } else {
-            if (TUnk80196104::GetSingleton()->Unk7F2AF814(1))
+            if (TUnk80196104::GetSingleton()->IsReset(1))
                 TThread::ExitCurrent();
             TThread::Sleep(1);
         }

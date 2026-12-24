@@ -56,7 +56,7 @@ ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
     TPString8 strPathName = TPString8::Create(pPool, "path");
     TPString8 strExtension = TPString8::Create(pPool, "extension");
     PProperties oProperties;
-    if (PProperties::Unk7F2854F0(oTRB.GetSymbolAddress("Main"), oProperties)) {
+    if (PProperties::LoadFromSymbol(oTRB.GetSymbolAddress("Main"), oProperties)) {
         PProperty *pProperty = oProperties.m_llProperties.Begin();
         PProperties *pBankProperties = pProperty->m_oValue.GetProperties();
         TPString8 oName = pProperty->m_oName.m_strSubName;

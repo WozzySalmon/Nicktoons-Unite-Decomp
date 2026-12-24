@@ -82,9 +82,9 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TIndexPoolResourceInterface *pIndexPool = pMesh->GetIndexPool();
 
     TVertexPoolResource *pVertex = (TVertexPoolResource *)pVertexPool;
-    TUINT8 *pStream0 = pVertex->Unk7F2B5FD0(0);
-    TUINT8 *pStream1 = pVertex->Unk7F2B5FD0(1);
-    TUINT8 *pStream2 = pVertex->Unk7F2B5FD0(2);
+    TUINT8 *pStream0 = pVertex->GetStreamData(0);
+    TUINT8 *pStream1 = pVertex->GetStreamData(1);
+    TUINT8 *pStream2 = pVertex->GetStreamData(2);
     Unk80039F48(9, pStream0, 0xC);
     Unk80039F48(0xB, pStream1, 4);
     Unk80039F48(0xD, pStream2, 8);
@@ -209,7 +209,7 @@ void ASysMaterialHAL::PreRender()
     if (pTexture) {
         Unk8003D640(0, 0);
         Unk8003DAD4(0, 0, 0, 4);
-        pTexture->Unk7F2B4AC8(0, 0);
+        pTexture->Bind(0, 0);
         Unk8003BE80(1);
         Unk8003A21C(1);
         Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);

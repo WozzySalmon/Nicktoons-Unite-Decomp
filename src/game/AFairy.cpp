@@ -112,8 +112,8 @@ void AFairy::Tick(TFLOAT a_fDeltaTime)
         ATriggerUtil::TriggerAllTargets(this);
         SetInHash(TFALSE);
 
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         ASoundManager::ms_pSingleton->PlayCue3D(0xA8, oMatrix.GetTranslation().AsVector3(), -1.0f);
 
         if (m_pUnk188) {
@@ -168,7 +168,7 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
 
     if (a_bOn == 1) {
         if (!m_pUnk188) {
-            void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             if (pEffect) {
                 m_pUnk188 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);

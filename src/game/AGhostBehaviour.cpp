@@ -305,7 +305,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
     vFacing.NormaliseXZ();
     TVector4 vHit;
     TVector4 vDirection;
-    TVector4 vStep = TVector4::Unk7F2995A8(vFacing);
+    TVector4 vStep = TVector4::GetPerpendicular(vFacing);
     TFLOAT fDistance = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk10;
     vDirection = vStep;
     TINT iOut;

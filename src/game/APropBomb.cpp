@@ -263,11 +263,11 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     case 6: {
         if (m_iUnk278 == 1) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
                                                      TVector4::VEC_NEGY, 1);
         } else {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
         }
         TVector4 vPos;
         TVector4 vNormal;

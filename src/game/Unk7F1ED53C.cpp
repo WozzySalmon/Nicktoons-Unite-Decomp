@@ -42,7 +42,7 @@ TUnk7F1ED53C::~TUnk7F1ED53C()
     }
 }
 
-void TUnk7F1ED53C::Unk7F1ED944(const TVector4 &a_rcPosition)
+void TUnk7F1ED53C::SetPosition(const TVector4 &a_rcPosition)
 {
     m_refModel0->SetPosition(a_rcPosition);
     m_refModel10->SetPosition(a_rcPosition + m_vec20);
@@ -75,7 +75,7 @@ void TUnk7F1ED53C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
         ASoundManager::ms_pSingleton->PlayCue3D(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
 }
 
-void TUnk7F1ED53C::Unk7F1EDC80()
+void TUnk7F1ED53C::Stop()
 {
     m_iUnk8 = 0;
     m_iUnk14 = 0;
@@ -89,7 +89,7 @@ void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
     if (m_fUnk4 > 0.0f) {
         m_fUnk4 -= a_fDeltaTime;
         if (m_fUnk4 <= 0.0f) {
-            TUnk7F1ED53C::Unk7F1EDC80();
+            TUnk7F1ED53C::Stop();
             return;
         }
         TFLOAT fAlpha;
@@ -116,7 +116,7 @@ void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnk7F1ED53C::Unk7F1EDE8C()
+TFLOAT TUnk7F1ED53C::GetOpacity()
 {
     TFLOAT fResult;
     if (m_fUnk4 <= 0.0f)
@@ -128,7 +128,7 @@ TFLOAT TUnk7F1ED53C::Unk7F1EDE8C()
     return fResult;
 }
 
-void TUnk7F1ED53C::Unk7F1EDF00(TFLOAT a_fUnk)
+void TUnk7F1ED53C::SetScale(TFLOAT a_fUnk)
 {
     m_fUnk30 = a_fUnk;
     m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);

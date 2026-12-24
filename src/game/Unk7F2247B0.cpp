@@ -58,8 +58,8 @@ void TUnk7F2247B0::Unk15()
     TINT iDone = 0;
     TUINT i = 0;
     do {
-        TINT iSize = Unk7F2220B4(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
+        TINT iSize = GetDataSize(1);
+        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -104,7 +104,7 @@ void TUnk7F2247B0::Unk15()
                 iVertex += 4;
             } while (--iRemaining != 0);
         }
-        pBatch->Unk7F21BF6C(iBytes & 0xFFFC, pBatch->Unk7F21C12C(iSize));
+        pBatch->Advance(iBytes & 0xFFFC, pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }
 

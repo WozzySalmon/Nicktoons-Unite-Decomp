@@ -45,11 +45,11 @@ void AFlyingDutchman::Tick(TFLOAT a_fDeltaTime)
     TBOOL bLit = (m_ucUnkB8 & 0x10) >> 4;
     if (bLit) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, GetHalfSize()->y * 3.0f);
+            TUnk80195D88::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 3.0f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
-        TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+        TUnk80195D88::ms_pSingleton->RemoveFollower(this);
         m_iUnk4C0 = bLit;
     }
 }

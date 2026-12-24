@@ -21,7 +21,7 @@ public:
     // width is, and the height is worked out again.
     void SetFixedSize(TINT a_iFixed, TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Draws the text (a_pUnk is passed on to the font code).
-    void Unk7F2AEAB8(void *a_pUnk);
+    void RenderWithCallback(void *a_pUnk);
     // Inline setters (OpenBarnyard's AGUI2TextBox SetTextNoResize and the
     // like): each marks the height to be worked out again.
     void SetText(const TWCHAR *a_wszText) TSTRIPPED;

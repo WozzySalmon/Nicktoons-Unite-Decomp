@@ -219,7 +219,7 @@ static inline void SetPageSize(TINT a_iSize)
     PageSize::sm_iMask = (1 << PageSize::sm_iShift) - 1;
 }
 
-TINT TUnk7F21D4E8::Unk7F21C73C(const TPString8 &a_rName)
+TINT TUnk7F21D4E8::GetEffectKind(const TPString8 &a_rName)
 {
     if (a_rName == lbl_80196D10)
         return 0;
@@ -288,8 +288,8 @@ TUnkFxNodeA::~TUnkFxNodeA()
 
 TUnk7F21D4E8::~TUnk7F21D4E8()
 {
-    Unk7F21E78C();
-    Unk7F21FB20();
+    Clear();
+    StopAllEffects();
     Shutdown();
 }
 
@@ -303,7 +303,7 @@ TUnkFxNodeE *TUnkFxNodeB::FindE(const TCHAR *a_szName)
     return TNULL;
 }
 
-TUnkFxObjD *TUnk7F21D4E8::Unk7F21D120(TINT a_iIndex)
+TUnkFxObjD *TUnk7F21D4E8::GetDefinitionAt(TINT a_iIndex)
 {
     TNodeList<TUnkFxNodeD>::Iterator it = m_oListD68.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
@@ -311,7 +311,7 @@ TUnkFxObjD *TUnk7F21D4E8::Unk7F21D120(TINT a_iIndex)
     return it->m_pObj;
 }
 
-TUnkFxNodeB *TUnk7F21D4E8::Unk7F21D160(const TCHAR *a_szName)
+TUnkFxNodeB *TUnk7F21D4E8::FindLibraryEntry(const TCHAR *a_szName)
 {
     TNodeList<TUnkFxNodeB>::Iterator it;
     for (it = m_oListB24.Begin(); it != m_oListB24.End(); it++) {
@@ -321,7 +321,7 @@ TUnkFxNodeB *TUnk7F21D4E8::Unk7F21D160(const TCHAR *a_szName)
     return TNULL;
 }
 
-TUnkFxNodeB *TUnk7F21D4E8::Unk7F21D1F4(TINT a_iIndex)
+TUnkFxNodeB *TUnk7F21D4E8::GetLibraryEntryAt(TINT a_iIndex)
 {
     TNodeList<TUnkFxNodeB>::Iterator it = m_oListB24.Begin();
     for (TINT i = 0; i < a_iIndex; i++)
@@ -329,7 +329,7 @@ TUnkFxNodeB *TUnk7F21D4E8::Unk7F21D1F4(TINT a_iIndex)
     return it;
 }
 
-TINT TUnk7F21D4E8::Unk7F21D230(const TCHAR *a_szName)
+TINT TUnk7F21D4E8::FindDefinition(const TCHAR *a_szName)
 {
     TNodeList<TUnkFxNodeD>::Iterator it;
     for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
@@ -339,7 +339,7 @@ TINT TUnk7F21D4E8::Unk7F21D230(const TCHAR *a_szName)
     return 0;
 }
 
-TUnk7F05A510 *TUnk7F21D4E8::Unk7F21D2C8(ASysMaterial **a_ppMaterial, const TCHAR *a_szName)
+TUnk7F05A510 *TUnk7F21D4E8::CreateTextureMaterial(ASysMaterial **a_ppMaterial, const TCHAR *a_szName)
 {
     *a_ppMaterial = ASysShader::ms_pSingleton->CreateMaterial(TNULL);
     (*a_ppMaterial)->Create(0);
@@ -356,9 +356,9 @@ TUnk7F05A510 *TUnk7F21D4E8::Unk7F21D2C8(ASysMaterial **a_ppMaterial, const TCHAR
     return pTexture;
 }
 
-TUnkFxObjC *TUnk7F21D4E8::Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPart)
+TUnkFxObjC *TUnk7F21D4E8::TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart)
 {
-    TUnkFxNodeB *pB = Unk7F21D160(a_szName);
+    TUnkFxNodeB *pB = FindLibraryEntry(a_szName);
     if (pB && pB->m_oListC.Count() > 0) {
         TUnkFxNodeC *pC = pB->m_oListC.RemoveHead();
         if (!pC)
@@ -375,11 +375,11 @@ TUnkFxObjC *TUnk7F21D4E8::Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPa
     return TNULL;
 }
 
-AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition,
+AParticleSystemGeneric *TUnk7F21D4E8::StartEffect(const TPString8 &a_rName, const TVector4 &a_rcPosition,
                                                   const TVector4 &a_rcDirection, TBOOL a_bUnk)
 {
     const TCHAR *szType = "ParticleSystemType";
-    TUnkFxObjC *pObj = Unk7F21D3C0(szType, (const TCHAR *)*(const TString8 *)a_rName);
+    TUnkFxObjC *pObj = TakeEffect(szType, (const TCHAR *)*(const TString8 *)a_rName);
     if (!pObj)
         return TNULL;
     AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)pObj;
@@ -389,7 +389,7 @@ AParticleSystemGeneric *TUnk7F21D4E8::Unk7F21D4E8(const TPString8 &a_rName, cons
     return pSystem;
 }
 
-void TUnk7F21D4E8::Unk7F21D598(TUnkFxNodeC *a_pNode)
+void TUnk7F21D4E8::ReturnEffect(TUnkFxNodeC *a_pNode)
 {
     a_pNode->m_pObj->V12();
     if (a_pNode->m_pHome)
@@ -398,7 +398,7 @@ void TUnk7F21D4E8::Unk7F21D598(TUnkFxNodeC *a_pNode)
 
 // Turns the quad's half width and half height to face the view and sets
 // the four corner offsets of a flat particle from them.
-void TUnk7F21D4E8::Unk7F21D60C()
+void TUnk7F21D4E8::UpdateView()
 {
     TUnk7F01FCE8::ms_pSingleton->GetUnk4();
     m_vUnk130.Set(0.5f, 0.0f, 0.0f, 1.0f);
@@ -419,7 +419,7 @@ static inline TUINT16 MeshSize(TINT a_iSize) { return (TUINT16)a_iSize; }
 // Makes the free list of meshes lbl_80195E00 long (one mesh for each
 // definition, with its material), then, the first time, the nodes of the
 // effects: one for each effect of each library entry, in the entry's list.
-void TUnk7F21D4E8::Unk7F21D8F0()
+void TUnk7F21D4E8::CreateMeshes()
 {
     TINT i;
     ASysShader *pShader = ASysShader::ms_pSingleton;
@@ -441,9 +441,9 @@ void TUnk7F21D4E8::Unk7F21D8F0()
             if (pNode->m_pMesh) {
                 if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, MeshSize(iMaxVerts), MeshSize(iMaxIndices)) == TTRUE) {
                     if (i >= m_oListD68.Count())
-                        pNode->m_pMesh->m_pMaterial = (TMaterial *)Unk7F21D120(0);
+                        pNode->m_pMesh->m_pMaterial = (TMaterial *)GetDefinitionAt(0);
                     else
-                        pNode->m_pMesh->m_pMaterial = (TMaterial *)Unk7F21D120(i);
+                        pNode->m_pMesh->m_pMaterial = (TMaterial *)GetDefinitionAt(i);
                     m_oListA14.InsertHead(pNode);
                     continue;
                 }
@@ -463,10 +463,10 @@ void TUnk7F21D4E8::Unk7F21D8F0()
         TINT iTotal = 0;
         TINT iNode = 0;
         for (i = 0; i < m_oListB24.Count(); i++)
-            iTotal += Unk7F21D1F4(i)->m_iObjects;
+            iTotal += GetLibraryEntryAt(i)->m_iObjects;
         m_oUnk78.m_pValue = new TUnkFxNodeC[iTotal];
         for (i = 0; i < m_oListB24.Count(); i++) {
-            TUnkFxNodeB *pEntry = Unk7F21D1F4(i);
+            TUnkFxNodeB *pEntry = GetLibraryEntryAt(i);
             if (pEntry->m_iObjects != 0) {
                 for (TINT j = 0; j < pEntry->m_iObjects; j++) {
                     TUnkFxNodeC *pNode = &((TUnkFxNodeC *)m_oUnk78.m_pValue)[iNode++];
@@ -482,7 +482,7 @@ void TUnk7F21D4E8::Unk7F21D8F0()
 
 // Takes every running effect back, empties the lists of the library and
 // the lists of the definitions.
-void TUnk7F21D4E8::Unk7F21DC90()
+void TUnk7F21D4E8::ClearLibrary()
 {
     TNodeList<TUnkFxNodeC>::Iterator it;
     TNodeList<TUnkFxNodeC>::Iterator next;
@@ -491,18 +491,18 @@ void TUnk7F21D4E8::Unk7F21DC90()
         next++;
         TUnkFxNodeC *pNode = it;
         m_oListC34.Remove(pNode);
-        Unk7F21D598(pNode);
+        ReturnEffect(pNode);
     }
     for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
         next = it;
         next++;
         TUnkFxNodeC *pNode = it;
         m_oListC44.Remove(pNode);
-        Unk7F21D598(pNode);
+        ReturnEffect(pNode);
     }
     if (m_oUnk78.m_pValue) {
         for (TINT i = 0; i < m_oListB24.Count(); i++)
-            Unk7F21D1F4(i)->m_oListC.RemoveAll();
+            GetLibraryEntryAt(i)->m_oListC.RemoveAll();
         if (m_oUnk78.m_pValue)
             delete[] (TUnkFxNodeC *)m_oUnk78.m_pValue;
         m_oUnk78.m_pValue = TNULL;
@@ -511,7 +511,7 @@ void TUnk7F21D4E8::Unk7F21DC90()
 }
 
 // Loads an effect file: its "Main" symbol is the table of properties.
-TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
+TINT TUnk7F21D4E8::LoadLibrary(const TCHAR *a_szFile)
 {
     TTRB trb;
     trb.SetMemoryFunctions(MallocPool2, FreePool2, TNULL);
@@ -519,8 +519,8 @@ TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
         void *pSymbol = trb.GetSymbolAddress("Main");
         if (pSymbol) {
             PProperties oProperties;
-            if (PProperties::Unk7F2854F0(pSymbol, oProperties))
-                return Unk7F21E01C(oProperties, 1);
+            if (PProperties::LoadFromSymbol(pSymbol, oProperties))
+                return ReadLibrary(oProperties, 1);
         }
     }
     return 0;
@@ -531,7 +531,7 @@ TINT TUnk7F21D4E8::Unk7F21DF2C(const TCHAR *a_szFile)
 // "TextureFileName"), then the effects, whose names are particle-system
 // types: one entry per type (with its objects) and a settings node per
 // effect.
-TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
+TINT TUnk7F21D4E8::ReadLibrary(PProperties &a_rProperties, TINT a_iUnk)
 {
     TQList<PProperty>::Iterator it = a_rProperties.m_llProperties.Begin();
     PProperty *pProperty;
@@ -549,10 +549,10 @@ TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
         ASysMaterial *pMaterial = TNULL;
         TUnk7F05A510 *pTexture = TNULL;
         if (pMaterialProperties->GetOptionalPropertyValue(strTexture, lbl_80196DC4)) {
-            pTexture = Unk7F21D2C8(&pMaterial, *(const TString8 *)strTexture);
+            pTexture = CreateTextureMaterial(&pMaterial, *(const TString8 *)strTexture);
             TPString8 strBlendMode(TNULL);
             pMaterialProperties->GetRequiredPropertyValue(strBlendMode, lbl_80196BD0);
-            pMaterial->SetBlendMode(Unk7F21C73C(strBlendMode));
+            pMaterial->SetBlendMode(GetEffectKind(strBlendMode));
             TBOOL bDoubleSided = TFALSE;
             pMaterialProperties->GetRequiredPropertyBool(bDoubleSided, lbl_80196C28);
             pMaterial->SetFlags(1, bDoubleSided);
@@ -575,7 +575,7 @@ TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
         TUnk7F221854 *pType = oTypes.Find(strType.GetString8());
         if (!pType)
             continue;
-        TUnkFxNodeB *pEntry = Unk7F21D160(strType.GetString8());
+        TUnkFxNodeB *pEntry = FindLibraryEntry(strType.GetString8());
         if (!pEntry) {
             pEntry = new TUnkFxNodeB;
             pEntry->m_strName.Copy(strType.GetString8());
@@ -595,16 +595,16 @@ TINT TUnk7F21D4E8::Unk7F21E01C(PProperties &a_rProperties, TINT a_iUnk)
             pEntry->m_oListE.InsertTail(pSettings);
         }
     }
-    Unk7F21F6BC(2);
-    Unk7F21D8F0();
+    SetLimits(2);
+    CreateMeshes();
     return 1;
 }
 
 // Deletes the list of effects, the library and the list of definitions.
-void TUnk7F21D4E8::Unk7F21E78C()
+void TUnk7F21D4E8::Clear()
 {
     m_oListD68.DeleteAll();
-    Unk7F21DC90();
+    ClearLibrary();
     m_oListB24.DeleteAll();
 }
 
@@ -612,13 +612,13 @@ void TUnk7F21D4E8::Unk7F21E78C()
 // a_uiVertices more vertices: the effect's own batch while its mesh has
 // room, else a fresh mesh (the first free one with at least
 // a_uiMinVertices, or the last free one). TNULL when there is none.
-TUnk7F221854Batch *TUnk7F21D4E8::Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial)
+TUnk7F221854Batch *TUnk7F21D4E8::GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial)
 {
-    TUnk7F221854Batch *pBatch = &Unk7F21EA54(a_pMaterial)->m_oBatch;
+    TUnk7F221854Batch *pBatch = &FindDefinitionNode(a_pMaterial)->m_oBatch;
     if (pBatch->HasMesh() == TTRUE) {
         if (pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices >= a_uiVertices)
             return pBatch;
-        pBatch->Unk7F21C080();
+        pBatch->End();
     }
     if (!pBatch->HasMesh() && m_oListA14.Count() > 0) {
         TUnkFxNodeA *pNode;
@@ -627,19 +627,19 @@ TUnk7F221854Batch *TUnk7F21D4E8::Unk7F21E884(TUINT a_uiMinVertices, TUINT a_uiVe
             if (it->m_pMesh->m_uiMaxVertices >= a_uiMinVertices) {
                 pNode = m_oListA14.Remove(it);
                 m_oListA4.InsertTail(pNode);
-                pBatch->Unk7F21BEE4(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+                pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
                 return pBatch;
             }
         }
         pNode = m_oListA14.RemoveTail();
         m_oListA4.InsertTail(pNode);
-        pBatch->Unk7F21BEE4(pNode->m_pMesh, (TMaterial *)a_pMaterial);
+        pBatch->Begin(pNode->m_pMesh, (TMaterial *)a_pMaterial);
         return pBatch;
     }
     return TNULL;
 }
 
-TUnkFxNodeD *TUnk7F21D4E8::Unk7F21EA54(TUnkFxObjD *a_pObj)
+TUnkFxNodeD *TUnk7F21D4E8::FindDefinitionNode(TUnkFxObjD *a_pObj)
 {
     TNodeList<TUnkFxNodeD>::Iterator it;
     for (it = m_oListD68.Begin(); it != m_oListD68.End(); it++) {
@@ -649,7 +649,7 @@ TUnkFxNodeD *TUnk7F21D4E8::Unk7F21EA54(TUnkFxObjD *a_pObj)
     return TNULL;
 }
 
-TBOOL TUnk7F21D4E8::Unk7F21EAB0()
+TBOOL TUnk7F21D4E8::CreatePools()
 {
     s_iFloatBlocks = 300;
     TUnkBlockTable<TFLOAT>::sm_oPool.SetNumElements(300);
@@ -698,8 +698,8 @@ TBOOL TUnk7F21D4E8::Unk7F21EAB0()
 // RemoveHead here reads it again.
 void TUnk7F21D4E8::Shutdown()
 {
-    Unk7F21E78C();
-    Unk7F21DC90();
+    Clear();
+    ClearLibrary();
     if (m_oUnk54.m_pValue) {
         TNodeList<AParticle> &rList = m_oFreeParticles;
         while (!rList.IsEmpty())
@@ -729,7 +729,7 @@ void TUnk7F21D4E8::Shutdown()
     s_pPage16Blocks = TNULL;
 }
 
-TINT TUnk7F21D4E8::Unk7F21F4C8(TFLOAT a_fDelta)
+TINT TUnk7F21D4E8::AddTime(TFLOAT a_fDelta)
 {
     m_fUnk150 += a_fDelta;
     return 1;
@@ -737,7 +737,7 @@ TINT TUnk7F21D4E8::Unk7F21F4C8(TFLOAT a_fDelta)
 
 // Steps every running effect by the time gathered since the last call and
 // takes the finished ones back into their home lists.
-TINT TUnk7F21D4E8::Unk7F21F4E0()
+TINT TUnk7F21D4E8::UpdateEffects()
 {
     if (m_fUnk150 == 0.0f)
         return 1;
@@ -753,7 +753,7 @@ TINT TUnk7F21D4E8::Unk7F21F4E0()
         if (!it->m_pObj->V13(m_fUnk150)) {
             TUnkFxNodeC *pNode = it;
             m_oListC34.Remove(pNode);
-            Unk7F21D598(pNode);
+            ReturnEffect(pNode);
         }
     }
     for (it = m_oListC44.Begin(); it != m_oListC44.End(); it = next) {
@@ -762,14 +762,14 @@ TINT TUnk7F21D4E8::Unk7F21F4E0()
         if (!it->m_pObj->V13(m_fUnk150)) {
             TUnkFxNodeC *pNode = it;
             m_oListC44.Remove(pNode);
-            Unk7F21D598(pNode);
+            ReturnEffect(pNode);
         }
     }
     m_fUnk150 = 0.0f;
     return 1;
 }
 
-void TUnk7F21D4E8::Unk7F21F6BC(TINT a_iUnk)
+void TUnk7F21D4E8::SetLimits(TINT a_iUnk)
 {
     // DUMMYLOCAL: matches when lbl_80195E00 or lbl_80195DFC is also set once
     // before (to any constant: the store is dropped, but it takes r0). Nothing
@@ -783,10 +783,10 @@ void TUnk7F21D4E8::Unk7F21F6BC(TINT a_iUnk)
 // The update: steps the effects, turns the view's planes around, sets each
 // drawn effect's particle count, lets the definitions' effects add to their
 // batches and draws those, then moves the new effects to the running list.
-void TUnk7F21D4E8::Unk7F21F6E0()
+void TUnk7F21D4E8::Update()
 {
-    Unk7F21F4E0();
-    Unk7F21D60C();
+    UpdateEffects();
+    UpdateView();
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     m_iPlaneCount = 6;
     pContext->GetWorldPlanes((TPlane *)m_avUnk80, 6);
@@ -833,28 +833,28 @@ void TUnk7F21D4E8::Unk7F21F6E0()
                 itC->m_pObj->V14();
         }
         if (itD->m_oBatch.HasMesh() == TTRUE)
-            itD->m_oBatch.Unk7F21C080();
+            itD->m_oBatch.End();
     }
     m_oListA14.InsertListTail(m_oListA4);
 }
 
 // Takes every running effect back into its home list.
-void TUnk7F21D4E8::Unk7F21FB20()
+void TUnk7F21D4E8::StopAllEffects()
 {
     while (!m_oListC44.IsEmpty())
-        Unk7F21D598(m_oListC44.RemoveHead());
+        ReturnEffect(m_oListC44.RemoveHead());
     while (!m_oListC34.IsEmpty())
-        Unk7F21D598(m_oListC34.RemoveHead());
+        ReturnEffect(m_oListC34.RemoveHead());
 }
 
-AParticle *TUnk7F21D4E8::Unk7F21FC34()
+AParticle *TUnk7F21D4E8::TakeParticle()
 {
     if (m_oFreeParticles.IsEmpty())
         return TNULL;
     return m_oFreeParticles.RemoveHead();
 }
 
-void TUnk7F21D4E8::Unk7F21FCEC(AParticle *a_pParticle)
+void TUnk7F21D4E8::ReturnParticle(AParticle *a_pParticle)
 {
     m_oFreeParticles.InsertTail(a_pParticle);
 }

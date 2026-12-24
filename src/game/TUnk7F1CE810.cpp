@@ -71,7 +71,7 @@ void TUnk7F1CE810::ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharact
         TVector2 v1(&pSection->m_fUnk24);
         TVector2 v2(&pSection->m_fUnk2C);
         TVector2 v3(&pSection->m_fUnk34);
-        m_pUnk138->Unk7F2AE684(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
+        m_pUnk138->SetTextureAndUVs(pMaterial, &v0.x, &v1.x, &v2.x, &v3.x);
         m_pUnk138->m_uiFlags |= 1;
     }
 }

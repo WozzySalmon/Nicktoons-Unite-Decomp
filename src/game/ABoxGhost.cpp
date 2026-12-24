@@ -30,11 +30,11 @@ void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
 
     if ((m_ucUnkB8 >> 4) & 1) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, GetHalfSize()->y * 1.75f);
+            TUnk80195D88::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 1.75f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
-        TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+        TUnk80195D88::ms_pSingleton->RemoveFollower(this);
         m_iUnk4C0 = 0;
     }
 }

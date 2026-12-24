@@ -33,9 +33,9 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
     m_oModel->SetBlendModeAlpha();
     m_oModel->Unk7F05CD80(1);
     m_oModel->SetVisible(0);
-    m_oAlpha.Unk7F1E5128(0.0f, 1.0f);
-    m_oAlpha.Unk7F1E5128(-4.0f, 0.0f);
-    m_oScale.Unk7F1E5128(-6.48f, 2.34f);
+    m_oAlpha.AddKey(0.0f, 1.0f);
+    m_oAlpha.AddKey(-4.0f, 0.0f);
+    m_oScale.AddKey(-6.48f, 2.34f);
 }
 
 TUnk7F1E8A5C::~TUnk7F1E8A5C()
@@ -47,30 +47,30 @@ TUnk7F1E8A5C::~TUnk7F1E8A5C()
     }
 }
 
-void TUnk7F1E8A5C::Unk7F1E8D10(const TVector4 &a_rPosition)
+void TUnk7F1E8A5C::Start(const TVector4 &a_rPosition)
 {
     m_iUnk6C = 1;
     m_oModel->SetPosition(a_rPosition);
     m_oModel->SetOpacity(0.0f);
     m_oModel->m_vUnk20 = TVector4(0.6f, 0.6f, 0.6f, 1.0f);
     m_oModel->SetVisible(1);
-    m_oAlpha.Unk7F1E51A8();
-    m_oScale.Unk7F1E51A8();
+    m_oAlpha.Reset();
+    m_oScale.Reset();
 }
 
-void TUnk7F1E8A5C::Unk7F1E8DC0(TFLOAT a_fDeltaTime)
+void TUnk7F1E8A5C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 1) {
         TUnk7F1E50DC *pAlpha = &m_oAlpha;
-        pAlpha->Unk7F1E51C4(a_fDeltaTime);
+        pAlpha->Update(a_fDeltaTime);
         TFLOAT fAlpha = pAlpha->m_fUnk24;
         if (fAlpha <= 0.0f) {
-            Unk7F1E8EA8();
+            Stop();
         } else {
             TMath::Clip(fAlpha, 0.0f, 1.0f);
             m_oModel->SetOpacity(fAlpha);
             TUnk7F1E50DC *pScale = &m_oScale;
-            pScale->Unk7F1E51C4(a_fDeltaTime);
+            pScale->Update(a_fDeltaTime);
             TFLOAT fScale = pScale->m_fUnk24;
             AModelInstance *pModel = m_oModel;
             const TFLOAT &rfScale = TMath::Max(fScale, 0.001f);
@@ -79,7 +79,7 @@ void TUnk7F1E8A5C::Unk7F1E8DC0(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E8A5C::Unk7F1E8EA8()
+void TUnk7F1E8A5C::Stop()
 {
     m_iUnk6C = 0;
     m_oModel->SetVisible(0);

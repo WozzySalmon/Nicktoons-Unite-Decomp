@@ -1349,10 +1349,10 @@ void APropInteractable::StartBreakEffects()
     for (TINT i = 0; i < m_iUnk35C; i++) {
         switch (m_iUnk348) {
         case 1:
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 5:
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 8:
             {
@@ -1363,7 +1363,7 @@ void APropInteractable::StartBreakEffects()
             }
             break;
         default:
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         }
     }

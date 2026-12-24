@@ -285,7 +285,7 @@ TINT TSkeleton::GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength)
     return -1;
 }
 
-void TSkeleton::Unk7F2A247C(TBOOL a_bDecompress)
+void TSkeleton::DecompressKeys(TBOOL a_bDecompress)
 {
     for (TINT i = 0; i < m_iBoneCount; i++) {
     }

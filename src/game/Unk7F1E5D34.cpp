@@ -99,16 +99,16 @@ TUnk7F1E5D34::~TUnk7F1E5D34()
     lbl_80195D70 = TNULL;
 }
 
-void TUnk7F1E5D34::Unk7F1E5FF8()
+void TUnk7F1E5D34::Start()
 {
     m_iUnk18 = 1;
     lbl_80195D78++;
     if (lbl_80195D70 == TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80197084, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem) {
             lbl_80195D70 = pSystem->GetEmitter(lbl_80197084);
-            pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_80197088, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             if (pSystem) {
                 lbl_80195D74 = pSystem->GetEmitter(lbl_80197088);
@@ -140,7 +140,7 @@ void TUnk7F1E5D34::Unk7F1E5FF8()
     }
 }
 
-void TUnk7F1E5D34::Unk7F1E6144()
+void TUnk7F1E5D34::Stop()
 {
     m_iUnk18 = 0;
     for (TINT i = 0; i < 5; i++) {
@@ -167,7 +167,7 @@ void TUnk7F1E5D34::Unk7F1E6144()
     }
 }
 
-void TUnk7F1E5D34::Unk7F1E621C(TFLOAT a_fDeltaTime)
+void TUnk7F1E5D34::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk18 == 0)
         return;

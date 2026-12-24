@@ -53,7 +53,7 @@ public:
     TVector4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW = 1.0f) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
     // Copies a_rcVec (Set or operator=).
-    void Unk7F298D20(const TVector4 &a_rcVec) __asm__("fn_7F298D20");
+    void Copy(const TVector4 &a_rcVec) __asm__("fn_7F298D20");
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);
@@ -112,9 +112,9 @@ public:
     // larger of |x| and |y| stays). Static and by value: callers pass the
     // result's address in r3 and use that object, not the returned pointer
     // (AZombieBase::IsSummonSpaceFree).
-    static TVector4 Unk7F2995A8(const TVector4 &a_rcVec);
+    static TVector4 GetPerpendicular(const TVector4 &a_rcVec);
     // Returns a_rcVec rotated by a_fAngle around a_rcAxis (Rodrigues).
-    static TVector4 Unk7F299680(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    static TVector4 RotateAround(const TVector4 &a_rcVec, const TVector4 &a_rcAxis, TFLOAT a_fAngle);
 
     TVector4 operator+(const TVector4 &a_rcOther) const
     {

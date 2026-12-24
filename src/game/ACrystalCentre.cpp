@@ -42,7 +42,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 {
     ACrystalIce::Spawn(a_rUnk1, a_rUnk2);
 
-    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
         m_pUnk1E4 = pEffect->GetEmitter(lbl_80196FFC);
@@ -91,7 +91,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
     }
 
     TUnk7F1E4F50 *pObj144 = &m_oUnk144;
-    pObj144->Unk7F1E504C(a_fTime);
+    pObj144->Update(a_fTime);
     TFLOAT fValue = pObj144->m_fUnk38;
     if (fValue <= 0.0f) {
         SetVisible(0);
@@ -99,7 +99,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
     } else {
         m_oUnkD0.m_fUnk28 = fValue;
         TUnk7F1E4F50 *pObj100 = &m_oUnk100;
-        pObj100->Unk7F1E504C(a_fTime);
+        pObj100->Update(a_fTime);
         TFLOAT fScaled = pObj100->m_fUnk38;
         TMath::Clip(fScaled, lbl_80198460, 1.0f);
         fScaled *= m_fUnk190;

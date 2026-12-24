@@ -32,7 +32,7 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_801971DC);

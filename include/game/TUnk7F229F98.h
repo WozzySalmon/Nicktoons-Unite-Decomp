@@ -21,7 +21,7 @@ public:
     TUnk7F229F98();
     virtual ~TUnk7F229F98();
 
-    virtual TINT Unk7F2220B4(TINT a_iCount) { return a_iCount * 2; } // slot 2
+    virtual TINT GetDataSize(TINT a_iCount) { return a_iCount * 2; } // slot 2
     virtual void SetCount(TINT a_iCount);         // slot 6
     virtual void Unk12();                         // slot 12: clears the ages
     virtual void Reset();                         // slot 13

@@ -34,15 +34,15 @@ TUnk7F1E52B8::~TUnk7F1E52B8()
 {
 }
 
-void TUnk7F1E52B8::Unk7F1E5320(const TVector4 &a_rPosition)
+void TUnk7F1E52B8::Start(const TVector4 &a_rPosition)
 {
     if (m_pEffect1 || m_pEffect2)
-        Unk7F1E53A8();
-    m_pEffect1 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName1, a_rPosition, TVector4::VEC_NEGY, TTRUE);
-    m_pEffect2 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName2, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+        Stop();
+    m_pEffect1 = TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName1, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+    m_pEffect2 = TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName2, a_rPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
-void TUnk7F1E52B8::Unk7F1E53A8()
+void TUnk7F1E52B8::Stop()
 {
     if (m_pEffect1) {
         m_pEffect1->StopEmitting(0, 1);
@@ -54,7 +54,7 @@ void TUnk7F1E52B8::Unk7F1E53A8()
     }
 }
 
-void TUnk7F1E52B8::Unk7F1E5410(const TVector4 &a_rPosition)
+void TUnk7F1E52B8::SetPosition(const TVector4 &a_rPosition)
 {
     if (m_pEffect1)
         m_pEffect1->m_vPosition = a_rPosition;

@@ -33,18 +33,18 @@ public:
     // Set the picture's two colours (0xRRGGBBAA).
     void SetColourA(TUINT32 a_uiColour);
     void SetColourB(TUINT32 a_uiColour);
-    void Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    void GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     // Place icon a_iIcon: a side piece (fn_7F21A918 horizontal, fn_7F21AAD4
     // vertical) between the pieces a_iIconB and a_iIconC.
-    void Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21A918");
-    void Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
+    void PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21A918");
+    void PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
     // Place corner icon a_iIcon: flips its quad on x and y, then swaps its
     // texture coordinates left/right and top/bottom.
-    void Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV, TINT a_iShift) __asm__("fn_7F21ACAC");
-    void Unk7F21B3FC();
+    void PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV, TINT a_iShift) __asm__("fn_7F21ACAC");
+    void HideText();
     // Set the alpha of the glow's two pictures.
-    void Unk7F21B3A4(TFLOAT a_fAlpha);
-    void Unk7F21B3D0(TFLOAT a_fAlpha);
+    void SetGlowAlpha(TFLOAT a_fAlpha);
+    void SetTextAlpha(TFLOAT a_fAlpha);
     // Shows or hides every part of the picture.
     void SetShown(TINT a_iShown);
 

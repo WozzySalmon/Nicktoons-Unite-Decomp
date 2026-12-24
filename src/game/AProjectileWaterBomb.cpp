@@ -67,7 +67,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
         for (TINT i = 0; i <= 1; i++) {
@@ -86,7 +86,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
         SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oUnk54.Start();
-    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Unk06()

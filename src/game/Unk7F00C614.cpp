@@ -168,8 +168,8 @@ void TUnk7F00C614::BuildPage()
 
     TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
-    m_pMenu->m_pUnkC->Unk7F21B3A4(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
-    m_pMenu->m_pUnkC->Unk7F21B3D0(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pUnkC->SetGlowAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pUnkC->SetTextAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
     CreateArrows();
     TUnk7F00B270::Unk01();
@@ -258,8 +258,8 @@ void TUnk7F00C614::CreateArrows()
     m_apArrows[0]->m_oPicture.m_iUnk3C = uiColour;
     m_pMenu->m_pUnkC->AddChildTail(m_apArrows[0]);
 
-    m_apArrows[0]->m_oPicture.Unk7F2AE748(&oUV0, &oUV1, &oUV2, &oUV3);
-    m_apArrows[0]->m_oPicture.Unk7F2AE6CC(&oUV2, &oUV3, &oUV0, &oUV1);
+    m_apArrows[0]->m_oPicture.GetUV(&oUV0, &oUV1, &oUV2, &oUV3);
+    m_apArrows[0]->m_oPicture.SetUV(&oUV2, &oUV3, &oUV0, &oUV1);
 
     // The down arrow.
     m_apArrows[1] = new TUnk7F20E260();

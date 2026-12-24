@@ -44,9 +44,9 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     }
 
     TFLOAT fMinimum = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk5C;
-    m_oUnk48.Unk7F1E4F90(1.0f / fMinimum, 1.0f);
-    m_oUnk48.Unk7F1E4F90(-1.0f / (TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
-    m_oUnk8C.Unk7F1E5128(-0.5f, 2.0f);
+    m_oUnk48.AddKey(1.0f / fMinimum, 1.0f);
+    m_oUnk48.AddKey(-1.0f / (TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
+    m_oUnk8C.AddKey(-0.5f, 2.0f);
 }
 
 AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
@@ -71,12 +71,12 @@ void AProjectileAirBlastVortex::Unk11(const TMatrix44 &a_rcTransform)
         m_aModels[i]->SetVisible(1);
     }
 
-    m_oUnk48.Unk7F1E5038();
-    m_oUnk8C.Unk7F1E51A8();
+    m_oUnk48.Reset();
+    m_oUnk8C.Reset();
     m_iUnkC0 = 0;
-    m_oUnkD0.Unk7F1E2310();
+    m_oUnkD0.Reset();
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
     m_pUnk160 = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
 
@@ -108,7 +108,7 @@ void AProjectileAirBlastVortex::Unk07()
 void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E4F50 *pFade = &m_oUnk48;
-    pFade->Unk7F1E504C(a_fDeltaTime);
+    pFade->Update(a_fDeltaTime);
     TFLOAT fValue = pFade->m_fUnk38;
     if (fValue <= 0.0f) {
         Unk06();
@@ -119,10 +119,10 @@ void AProjectileAirBlastVortex::Unk03(TFLOAT a_fDeltaTime)
     TMath::Clip(fValue, 0.0f, 1.0f);
     TUnk7F1E50DC *pColour = &m_oUnk8C;
     if (m_iUnkC0)
-        pColour->Unk7F1E51C4(a_fDeltaTime);
+        pColour->Update(a_fDeltaTime);
 
     TVector4 oColour(pColour->m_fUnk24, pColour->m_fUnk24, 1.0f, 1.0f);
-    m_oUnkD0.Unk7F1E2370(a_fDeltaTime);
+    m_oUnkD0.Update(a_fDeltaTime);
 
     TVector4 oPosition(m_oUnkD0.m_vUnk20);
     oPosition.y = 0.0f;

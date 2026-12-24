@@ -23,7 +23,7 @@ public:
     virtual TBOOL Create(TIndexFactoryResourceInterface *a_pFactory, TUINT16 a_uiMaxIndices, TUINT16 a_uiFlags);
 
     void *Unk7F2B2CF4();
-    TIndexFactoryResourceInterface *Unk7F2B2D2C() const;
+    TIndexFactoryResourceInterface *GetFactory() const;
 
     TUnk7F2B38EC *m_pUnk38; // 0x38
 };

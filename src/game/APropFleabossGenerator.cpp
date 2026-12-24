@@ -208,7 +208,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
                 TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 vDir.Negate3();
                 vDir.w = 1.0f;
-                m_apUnk12C[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019703C, vUnk, vDir, 1);
+                m_apUnk12C[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019703C, vUnk, vDir, 1);
             }
         }
         return;

@@ -282,12 +282,12 @@ ACrocker::ACrocker()
     m_pUnk404->ShowElement(0);
     m_iUnk584 = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
     m_iUnk588 = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
-    m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
-    m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     UpdateShieldEffects();
     m_oComponents.m_pMotor->SetUnk10(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
-    m_oUnk5B0.Unk7F1E2310();
+    m_oUnk5B0.Reset();
     Unk7F0C37D0();
     Unk7F0C3BF4(0x25B);
     Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk04,
@@ -411,7 +411,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x93:
     case 0x94: {
-        m_oUnk5B0.Unk7F1E2370(a_fDeltaTime);
+        m_oUnk5B0.Update(a_fDeltaTime);
         TVector4 vMove = m_vUnk620;
         vMove -= m_vUnk5A0;
         TFLOAT fSpeed = vMove.Magnitude() + 1.0f;
@@ -587,9 +587,9 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
     ANTCharEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn) {
         if (!m_pUnk58C)
-            m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
         if (!m_pUnk590)
-            m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     } else {
         if (m_pUnk58C) {
             m_pUnk58C->Kill();
@@ -781,7 +781,7 @@ void ACrocker::SetState(TINT a_iState, TFLOAT a_fTime)
         m_vUnk620.Add(m_vUnk610);
         m_vUnk620.w = 1.0f;
         m_pUnk674->Stop();
-        m_oUnk5B0.Unk7F1E2310();
+        m_oUnk5B0.Reset();
         m_vUnk5A0 = m_vUnk610;
         m_vUnk600 = TVector4::VEC_ZERO;
         break;
@@ -1058,13 +1058,13 @@ void ACrocker::StartWandEffect(TINT a_iEffect)
         m_iUnk558 = a_iEffect;
         switch (a_iEffect) {
         case 1:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 2:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F08, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F08, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 3:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EF0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EF0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         default:
             return;
@@ -1670,7 +1670,7 @@ void TUnk7F110EBC::OnInsertion()
 TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)
 {
     TBOOL bResult = AFadeTransitionState::OnUpdate(a_fDeltaTime);
-    g_oTheApp.m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
+    g_oTheApp.m_pUnk30->AddTime(a_fDeltaTime);
     TUnk7F1FE320::ms_pSingleton->Update(a_fDeltaTime);
     return bResult;
 }

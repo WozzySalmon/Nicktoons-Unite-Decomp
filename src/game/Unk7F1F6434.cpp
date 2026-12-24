@@ -38,7 +38,7 @@ TUnk7F1F6434::~TUnk7F1F6434() {}
 
 void TUnk7F1F6434::Start(const TVector4 &a_rPosition)
 {
-    m_pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    m_pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pSystem) {
         m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->EmitOne();
         if (m_pParticle) {

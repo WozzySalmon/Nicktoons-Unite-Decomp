@@ -20,9 +20,9 @@ public:
 
     // Starts the wave at a position, finding the floor under it.
     // a_pFilter is the ray-cast filter (APlankton passes its collision object).
-    void Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity);
+    void Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity);
     // Grows the ring, fades it and hurts the players it passes over.
-    void Unk7F1E8444(TFLOAT a_fDeltaTime);
+    void Update(TFLOAT a_fDeltaTime);
     // Gives both models back to the model manager.
     void Release();
     // TTRUE while both models are there.
@@ -40,6 +40,6 @@ public:
 };
 
 // Advances the fade value all the rings share (once a frame, from APlankton).
-void Unk7F1E8978(TFLOAT a_fDeltaTime);
+void UpdateWaveScroll(TFLOAT a_fDeltaTime);
 
 #endif

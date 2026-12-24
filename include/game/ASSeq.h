@@ -159,7 +159,7 @@ public:
     ASSeq(ASSeqController *a_pController);
     virtual ~ASSeq();
 
-    static TINT Unk7F238680(const TCHAR *a_szName);
+    static TINT GetCommand(const TCHAR *a_szName);
 
     TBOOL Load(const TCHAR *a_szFileName, const void *a_pData, TUINT a_uiSize);
     TBOOL RelocateStrings();

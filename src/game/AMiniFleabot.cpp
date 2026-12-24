@@ -325,7 +325,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
     case 0x60:
         if (m_pAnimD0->IsPlayingAnimation(lbl_801970EC) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970EC);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vUnk460 = m_vTranslation;
         m_iUnk408 = 0;
         PlanJump();
@@ -348,7 +348,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
         m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         return;
     }
     case 0x61:
@@ -566,7 +566,7 @@ void AMiniFleabot::StartShockwave()
                 TVector4 vPosition = vHit;
                 vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
                 oMatrix.SetTranslation(vPosition);
-                m_oUnk4B0.Unk7F1E6E70(oMatrix);
+                m_oUnk4B0.StartDelayed(oMatrix);
 
                 vHit.y += -0.02f;
                 oMatrix.SetTranslation(vHit);
@@ -600,7 +600,7 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     if (m_oModelRefs[0].Get() == TNULL || m_oModelRefs[1].Get() == TNULL)
         return;
 
-    m_oUnk4B0.Unk7F1E7084(a_fDeltaTime);
+    m_oUnk4B0.Update(a_fDeltaTime);
     m_fUnk488 += a_fDeltaTime * -2.5f;
     m_fUnk484 += a_fDeltaTime;
     m_oUnk490.Update(a_fDeltaTime);

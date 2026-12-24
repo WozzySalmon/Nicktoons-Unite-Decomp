@@ -205,18 +205,18 @@ void ASkinMaterialHAL::PreRender()
 
     if (m_iUnk60 != 0) {
         if (pLight0 != TNULL) {
-            pLight0->Unk7F2B459C(0, 0);
+            pLight0->SetWrap(0, 0);
             bLight0 = TTRUE;
             bLit = TTRUE;
-            pLight0->Unk7F2B4AC8(1, 3);
+            pLight0->Bind(1, 3);
             iNumStages = 2;
         }
         if (pLight1 != TNULL) {
-            pLight1->Unk7F2B459C(0, 0);
+            pLight1->SetWrap(0, 0);
             if (pLight0 != TNULL)
-                pLight1->Unk7F2B4AC8(2, 3);
+                pLight1->Bind(2, 3);
             else
-                pLight1->Unk7F2B4AC8(1, 3);
+                pLight1->Bind(1, 3);
             bLit = TTRUE;
             iNumStages++;
         }
@@ -227,7 +227,7 @@ void ASkinMaterialHAL::PreRender()
         Unk8003DC70(1);
         Unk8003DAD4(0, 0, 0, 4);
         Unk8003D640(0, 0);
-        pTexture->Unk7F2B4AC8(0, 0);
+        pTexture->Bind(0, 0);
         if (bLit) {
             Unk8003A21C(2);
             Unk80039F9C(0, 1, 4, 0x3C, 0, 0x7D);
@@ -500,10 +500,10 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
             oMatrix.Multiply(rModelView, pSkeleton->m_pBones[pEntry->m_auiBones[0]].m_Transform);
         } else {
             TMatrix44 oWeighted;
-            oWeighted.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[0]].m_Transform, pEntry->m_afWeights[0]);
+            oWeighted.Multiply(pSkeleton->m_pBones[pEntry->m_auiBones[0]].m_Transform, pEntry->m_afWeights[0]);
             for (TINT j = 1; j < iCount; j++) {
                 TMatrix44 oTemp;
-                oTemp.Unk7F292D94(pSkeleton->m_pBones[pEntry->m_auiBones[j]].m_Transform, pEntry->m_afWeights[j]);
+                oTemp.Multiply(pSkeleton->m_pBones[pEntry->m_auiBones[j]].m_Transform, pEntry->m_afWeights[j]);
                 oWeighted += oTemp;
             }
             oMatrix.Multiply(rModelView, oWeighted);

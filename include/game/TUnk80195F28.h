@@ -18,7 +18,7 @@ public:
 // The table of the locale's string names ("data/locale/enumMap.trb", its
 // symbol "LocaleStrings"): the name of each string, in the order of the
 // locale files' strings. Its list of names at 0x1C4 is searched by
-// Unk7F245634, which returns the index of a matching name (-1 otherwise).
+// FindName, which returns the index of a matching name (-1 otherwise).
 // Code in game/Unk7F245558.cpp.
 class TUnk80195F28 : public TUnk80195F28Singleton {
 public:
@@ -29,7 +29,7 @@ public:
 
     TUnk80195F28(const TCHAR *a_szFile);
     ~TUnk80195F28();
-    TINT Unk7F245634(const char *a_pName);
+    TINT FindName(const char *a_pName);
 
     static TUnk80195F28 *ms_pSingleton __asm__("lbl_80195F28");
 

@@ -16,14 +16,14 @@ TUnk80195D88::TUnk80195D88()
 {
 }
 
-TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fValue)
+TUnk7F1F8380 *TUnk80195D88::AddFollower(ANTWorldEntity *a_pEntity, TFLOAT a_fValue)
 {
-    TUnk7F1F8380 *pFollower = Unk7F1F8804(a_pEntity);
+    TUnk7F1F8380 *pFollower = FindFollower(a_pEntity);
     if (pFollower == TNULL) {
-        pFollower = Unk7F1F87C4();
+        pFollower = FindFreeFollower();
         if (pFollower != TNULL) {
             if (m_pEmitter == TNULL) {
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197148, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197148, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
                     m_pEmitter = pSystem->GetEmitter(lbl_80197148);
             }
@@ -31,7 +31,7 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
                 AParticle *pParticle = m_pEmitter->EmitOne();
                 if (pParticle) {
                     pParticle->m_fUnk5C = a_fValue;
-                    pFollower->Unk7F1F8394(a_pEntity, pParticle);
+                    pFollower->Attach(a_pEntity, pParticle);
                 } else {
                     TINT iActive = 0;
                     for (TINT i = 0; i < 8; i++) {
@@ -50,13 +50,13 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
     return pFollower;
 }
 
-void TUnk80195D88::Unk7F1F86D8()
+void TUnk80195D88::UpdateFollowers()
 {
     for (TINT i = 0; i < 8; i++)
-        m_aoFollowers[i].Unk7F1F844C();
+        m_aoFollowers[i].FollowEntity();
 }
 
-void TUnk80195D88::Unk7F1F8718(ANTWorldEntity *a_pEntity)
+void TUnk80195D88::RemoveFollower(ANTWorldEntity *a_pEntity)
 {
     if (m_pEmitter != TNULL) {
         TINT iActive = 0;
@@ -64,7 +64,7 @@ void TUnk80195D88::Unk7F1F8718(ANTWorldEntity *a_pEntity)
         for (TINT i = 0; i < 8; i++) {
             if (pFollowers[i].IsActive()) {
                 if (a_pEntity == pFollowers[i].m_pEntity)
-                    m_aoFollowers[i].Unk7F1F8410();
+                    m_aoFollowers[i].Detach();
                 else
                     iActive++;
             }
@@ -76,7 +76,7 @@ void TUnk80195D88::Unk7F1F8718(ANTWorldEntity *a_pEntity)
     }
 }
 
-TUnk7F1F8380 *TUnk80195D88::Unk7F1F87C4()
+TUnk7F1F8380 *TUnk80195D88::FindFreeFollower()
 {
     TUnk7F1F8380 *pFollower = &m_aoFollowers[0];
     for (TINT i = 0; i < 8; i++) {
@@ -88,7 +88,7 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F87C4()
     return TNULL;
 }
 
-TUnk7F1F8380 *TUnk80195D88::Unk7F1F8804(ANTWorldEntity *a_pEntity)
+TUnk7F1F8380 *TUnk80195D88::FindFollower(ANTWorldEntity *a_pEntity)
 {
     for (TINT i = 0; i < 8; i++) {
         if (a_pEntity == m_aoFollowers[i].m_pEntity)

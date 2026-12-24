@@ -57,7 +57,7 @@ void T2GUITextBox::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
     a_rfHeight = m_fUnk38;
 }
 
-void T2GUITextBox::Unk7F2AEAB8(void *a_pUnk)
+void T2GUITextBox::RenderWithCallback(void *a_pUnk)
 {
     if (m_iUnk50 && m_pUnk4C) {
         TVector2 vecPos;
@@ -73,7 +73,7 @@ void T2GUITextBox::Unk7F2AEAB8(void *a_pUnk)
 
 void T2GUITextBox::Render()
 {
-    Unk7F2AEAB8(TNULL);
+    RenderWithCallback(TNULL);
     T2GUIElement::Render();
 }
 

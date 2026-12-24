@@ -81,8 +81,8 @@ void AAINetwork::Clear()
 {
     if (m_iUnk0C == 0) {
         while (!m_pLinks->IsEmpty()) {
-            TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-            TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TUnk80196104::ms_pSingleton->CheckReset(1);
             AAILink *pLink = (AAILink *)m_pLinks->PopBack();
             if (pLink)
                 delete pLink;
@@ -609,8 +609,8 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
 
 TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 {
-    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TUnk80196104::ms_pSingleton->CheckReset(1);
 
     Clear();
 
@@ -630,12 +630,12 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
         TUtil::MemClear(ppNodes, MAX_FILE_NODES * sizeof(AAINode *));
 
         LoadNodes(pHeader->pNodes, pHeader->iNodeCount, ppNodes, MAX_FILE_NODES, uiVersion);
-        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TUnk80196104::ms_pSingleton->CheckReset(1);
 
         LoadLinks(pHeader->pLinks, pHeader->iLinkCount, ppNodes, MAX_FILE_NODES, uiVersion);
-        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TUnk80196104::ms_pSingleton->CheckReset(1);
 
         if (ppNodes)
             delete[] ppNodes;
@@ -643,8 +643,8 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
         bLoaded = TFALSE;
     }
 
-    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TUnk80196104::ms_pSingleton->CheckReset(1);
 
     if (bLoaded) {
         TFLOAT fMin = -400.0f;
@@ -676,8 +676,8 @@ void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNode
 {
     for (TINT i = 0; i < a_iCount; i++) {
         if (i == 5000) {
-            TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-            TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TUnk80196104::ms_pSingleton->CheckReset(1);
         }
 
         AAINode *pNodeA = a_ppNodes[a_pLinks[i].iNodeA];
@@ -1144,7 +1144,7 @@ void AAINetwork::AutoPlaceNodes()
                 TINT iGroup = pMesh->GetGroupForTriangleImp(j);
                 TModelCollisionData::CollGroup *pGroup = &pMesh->m_vecCollGroups.Data()[iGroup];
                 if (pGroup->uiUnk3 & 9) {
-                    pMesh->Unk7F2A4F5C(j, (void **)apVertices);
+                    pMesh->GetTriangleVertices(j, (void **)apVertices);
                     PlaceNodeOnTriangle(apVertices, mTransform, TFALSE);
                 }
             }

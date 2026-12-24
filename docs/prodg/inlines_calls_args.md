@@ -144,7 +144,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   a saved register. An inline's parameter pseudo is not reused by later
   calls. So when the original forms `addi rX, r1, N` at each call, the
   *first* call taking `&local` was made through an inline (AParticleEmitterSprite
-  `Unk10`: `vAxis.Unk7F298D20(...)` direct kept `&vAxis` in `r31` for two
+  `Unk10`: `vAxis.Copy(...)` direct kept `&vAxis` in `r31` for two
   later calls; an inline getter `p->GetUnk6C(vAxis)` wrapping the same call
   matched). The same goes for a test: APropCurvePlatform `Unk90`'s
   `!vPos.IsEqual(a_vPos1)` passed the saved `&vPos` register (`mr r3,r24`)
@@ -373,7 +373,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   files. If the original copies a float before an int, the float was
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
-  (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
+  (TUnk7F1E5474 `Update(TFLOAT, TVector4 *, TVector4 *, const
   TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 
@@ -1223,7 +1223,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the result with `return TVector4(x, y, z, w);`), and GCC 2.95 mangles a
   static member like a non-const member, so the name gives nothing away.
   Callers written `v.F(x);` become `TVector4 v = TVector4::F(x);` with the
-  same code (TVector4::Unk7F2995A8, AZombieBase::IsSummonSpaceFree).
+  same code (TVector4::GetPerpendicular, AZombieBase::IsSummonSpaceFree).
 - **An inline's reference argument from another inline (`v.AsVector3()`)
   stays an address register; `&local` passed directly becomes frame
   offsets.** When the original adds or copies a local vector with y and z

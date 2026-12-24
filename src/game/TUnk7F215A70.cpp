@@ -198,7 +198,7 @@ void TUnk7F215A70::CreatePiece(TUnk7F215A70Piece *a_pPiece)
         a_pPiece->m_pElement->SetEnabled(TTRUE);
 
         TVector2 vMin, vMax, vUnk3, vUnk4;
-        a_pPiece->m_pElement->m_oPicture.Unk7F2AE748(&vMin, &vMax, &vUnk3, &vUnk4);
+        a_pPiece->m_pElement->m_oPicture.GetUV(&vMin, &vMax, &vUnk3, &vUnk4);
         a_pPiece->m_vUnk3C = TVector2(vMax.x - vMin.x, vMax.y - vMin.y);
         a_pPiece->m_fUnk44 = a_pPiece->m_pSection->GetWidth();
         AttachPiece(*a_pPiece);
@@ -442,7 +442,7 @@ void TUnk7F215A70::SetText(const TWCHAR *a_wszText, TINT a_iPriority)
 void TUnk7F215A70::SetPieceUVs(TUnk7F215A70Piece &a_rPiece)
 {
     if (a_rPiece.m_iUnk14 == 0)
-        a_rPiece.m_pElement->m_oPicture.Unk7F2AE6CC(&a_rPiece.m_vUnk18, &a_rPiece.m_vUnk20, &a_rPiece.m_vUnk30, &a_rPiece.m_vUnk28);
+        a_rPiece.m_pElement->m_oPicture.SetUV(&a_rPiece.m_vUnk18, &a_rPiece.m_vUnk20, &a_rPiece.m_vUnk30, &a_rPiece.m_vUnk28);
 }
 
 void TUnk7F215A70::UpdateTitleSize()

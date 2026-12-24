@@ -103,7 +103,7 @@ TBOOL TUnk7F017890::OnAttach()
     m_pUnkA0->m_iUnk94 = s_oColour80196B5C.m_uiValue;
     m_pUnkA0->m_uiUnk44 = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA0->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     m_vUnkA8 = vUV1 - vUV0;
     m_fUnkB0 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
     m_pUnkA0->SetEnabled(TTRUE);
@@ -124,8 +124,8 @@ TBOOL TUnk7F017890::OnAttach()
     pRoot->AddChildTail(m_pUnk98);
     m_pUnk98->SetTransform(fLeft, (TFLOAT)(iTop + (TINT)fH), 0.0f);
     TVector2 vFlip0, vFlip1, vFlip2, vFlip3;
-    m_pUnk98->GetPicture()->Unk7F2AE748(&vFlip0, &vFlip1, &vFlip2, &vFlip3);
-    m_pUnk98->GetPicture()->Unk7F2AE6CC(&vFlip3, &vFlip2, &vFlip1, &vFlip0);
+    m_pUnk98->GetPicture()->GetUV(&vFlip0, &vFlip1, &vFlip2, &vFlip3);
+    m_pUnk98->GetPicture()->SetUV(&vFlip3, &vFlip2, &vFlip1, &vFlip0);
 
     m_pUnkA4->RemoveFromParent();
     m_pUnkA4->SetAttachment(0, 0);
@@ -144,8 +144,8 @@ TBOOL TUnk7F017890::OnAttach()
     m_fUnkB4 = fX2;
     m_fUnkB8 = fY2;
     m_pUnkA0->SetTransform(fX2, fY2, 0.0f);
-    m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
-    m_pUnkA0->GetPicture()->Unk7F2AE6CC(&vUV3, &vUV2, &vUV1, &vUV0);
+    m_pUnkA0->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA0->GetPicture()->SetUV(&vUV3, &vUV2, &vUV1, &vUV0);
     return TUnk7F018898::OnAttach();
 }
 
@@ -227,11 +227,11 @@ void TUnk7F017890::Update(TFLOAT a_fDeltaTime)
 void TUnk7F017890::SetBackgroundFraction(TFLOAT a_fFraction)
 {
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA0->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vOffset(m_vUnkA8.x * a_fFraction, m_vUnkA8.y * a_fFraction);
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
-    m_pUnkA0->GetPicture()->Unk7F2AE6CC(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA0->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TFLOAT fWidth = m_fUnkB0 * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pUnkA0->GetPicture()->GetDimensions(fPictureW, fPictureH);
@@ -245,11 +245,11 @@ void TUnk7F017890::SetBackgroundFraction(TFLOAT a_fFraction)
 void TUnk7F017890::SetBarFraction(TFLOAT a_fFraction)
 {
     TVector2 vUV0, vUV1, vUV2, vUV3;
-    m_pUnkA4->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA4->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vOffset(m_vUnkA8.x * a_fFraction, m_vUnkA8.y * a_fFraction);
     vUV0 = TVector2(vUV1.x - vOffset.x, vUV1.y - vOffset.y);
     vUV3 = TVector2(vUV2.x - vOffset.x, vUV2.y - vOffset.y);
-    m_pUnkA4->GetPicture()->Unk7F2AE6CC(&vUV0, &vUV1, &vUV2, &vUV3);
+    m_pUnkA4->GetPicture()->SetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TFLOAT fWidth = m_fUnkB0 * a_fFraction;
     TFLOAT fPictureW, fPictureH;
     m_pUnkA4->GetPicture()->GetDimensions(fPictureW, fPictureH);

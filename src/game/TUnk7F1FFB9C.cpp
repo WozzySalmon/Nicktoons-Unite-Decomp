@@ -181,7 +181,7 @@ void TUnk7F1FFB9C::SpawnAt(const TVector4 &a_rPosition)
         case 5:
         case 6:
         case 7:
-            pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E44, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+            pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E44, a_rPosition, TVector4::VEC_NEGY, TTRUE);
             break;
         default:
             pEffect = TNULL;

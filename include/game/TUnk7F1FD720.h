@@ -20,14 +20,14 @@ public:
 
     // Starts the effect at a_pTarget's feet. a_iType 1 adds two particle
     // effects, 2 adds five.
-    void Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType) __asm__("fn_7F1FD9D0");
-    void Unk7F1FDC24(TFLOAT a_fDeltaTime) __asm__("fn_7F1FDC24");
+    void Start(ANTWorldEntity *a_pTarget, TINT a_iType) __asm__("fn_7F1FD9D0");
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1FDC24");
     // Stops the effect; a_bRelease also gives the models back.
-    void Unk7F1FDEA4(TINT a_bRelease) __asm__("fn_7F1FDEA4");
+    void Stop(TINT a_bRelease) __asm__("fn_7F1FDEA4");
     // Moves ring a_iRing (0 to 4) up and fades it.
-    void Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing) __asm__("fn_7F1FDF9C");
+    void RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing) __asm__("fn_7F1FDF9C");
     // Grows ring a_iRing (5 or 6) and fades it.
-    void Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing);
+    void GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing);
 
     ANTWorldEntity *m_pTarget;             // 0xC
     TINT m_iUnk10;                         // 0x10: 0 while the slot is free

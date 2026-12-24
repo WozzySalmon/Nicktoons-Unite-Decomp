@@ -211,13 +211,13 @@ void AFXMaterialHAL::PreRender()
 
     if (pTexture1 == TNULL && m_fUnk98 <= 0.0f) {
         Unk8003D640(0, 0);
-        pTexture->Unk7F2B4AC8(0, 0);
+        pTexture->Bind(0, 0);
     } else {
         TINT iFade = (TINT)(m_fUnk98 * 255.0f);
         GXColor oFade = { (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade, (TUINT8)iFade };
         Unk8003D824(1, oFade);
-        pTexture->Unk7F2B4AC8(0, 0);
-        pTexture1->Unk7F2B4AC8(1, 0);
+        pTexture->Bind(0, 0);
+        pTexture1->Bind(1, 0);
         Unk8003D640(0, 0);
         Unk8003D640(1, 0);
         Unk8003D640(2, 0);

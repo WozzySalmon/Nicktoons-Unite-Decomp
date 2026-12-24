@@ -24,18 +24,18 @@ TUnk7F1E6E18::TUnk7F1E6E18(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
     m_fUnkC = -1.0f;
 }
 
-void TUnk7F1E6E18::Unk7F1E6E70(const TMatrix44 &a_rMatrix)
+void TUnk7F1E6E18::StartDelayed(const TMatrix44 &a_rMatrix)
 {
     m_oUnk10 = a_rMatrix;
     if (m_fUnk8 == 0.0f)
-        Unk7F1E6F14();
+        Burst();
     else
         m_fUnkC = m_fUnk8;
 }
 
-void TUnk7F1E6E18::Unk7F1E6F14()
+void TUnk7F1E6E18::Burst()
 {
-    AParticleSystemGeneric *pSystem = lbl_80195DF0->Unk7F21D4E8(
+    AParticleSystemGeneric *pSystem = lbl_80195DF0->StartEffect(
         m_strUnk00, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
     if (pSystem) {
         AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strUnk00);
@@ -54,18 +54,18 @@ void TUnk7F1E6E18::Unk7F1E6F14()
     }
 }
 
-void TUnk7F1E6E18::Unk7F1E7084(TFLOAT a_fDeltaTime)
+void TUnk7F1E6E18::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnkC != -1.0f) {
         m_fUnkC -= a_fDeltaTime;
         if (m_fUnkC <= 0.0f) {
             m_fUnkC = -1.0f;
-            Unk7F1E6F14();
+            Burst();
         }
     }
 }
 
-void TUnk7F1E6E18::Unk7F1E70D4()
+void TUnk7F1E6E18::Cancel()
 {
     m_fUnkC = -1.0f;
 }

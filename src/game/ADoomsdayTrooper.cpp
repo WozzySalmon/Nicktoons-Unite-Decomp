@@ -291,7 +291,7 @@ void ADoomsdayTrooper::Tick(TFLOAT a_fDeltaTime)
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iUnk430, mBone);
     }
-    m_oUnk400.Unk7F1E36CC(&mBone.GetTranslation(), a_fDeltaTime);
+    m_oUnk400.Update(&mBone.GetTranslation(), a_fDeltaTime);
     UpdateMissileEffect(a_fDeltaTime);
     if (m_oShield.IsUp())
         m_oShield.Tick(a_fDeltaTime);
@@ -485,7 +485,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
 {
     // Slot 137: entering a state plays its animation (PlayLoopingAnimation returns
     // false when it starts it).
-    m_oUnk400.Unk7F1E363C();
+    m_oUnk400.Stop();
     switch (a_iUnk) {
     case 0x2B:
         PlayLoopingAnimation(s_strDashCharge.m_oString);
@@ -521,7 +521,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
         break;
     case 0x28:
         if (PlayLoopingAnimation(s_strMissileCharge.m_oString) == TFALSE)
-            m_oUnk400.Unk7F1E350C();
+            m_oUnk400.Start();
         break;
     case 0x29:
         if (PlayLoopingAnimation(s_strMissileFire.m_oString) == TFALSE) {
@@ -638,7 +638,7 @@ void ADoomsdayTrooper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void 
         if (pAnimated->m_pAnimD0->m_oUnk18.GetMainAnimation() == 0)
             SetState(0x28, -1.0f);
         else
-            m_oUnk400.Unk7F1E363C();
+            m_oUnk400.Stop();
     } else if (pFrame->m_strName == s_strMissileFire.m_oString && GetUnk2B4() == 1) {
         m_oComponents.m_pMotor->Unk37(0);
         SetState(2, -1.0f);
@@ -721,7 +721,7 @@ void ADoomsdayTrooper::StartMissileEffect()
     // Starts the missile effect (once) and its first particle, loads the
     // missile glow model the first time, and picks the next flicker time.
     if (m_pUnk424 == 0) {
-        m_pUnk424 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F1C,
+        m_pUnk424 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F1C,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         UpdateMissileEffect(0.0f);
     }

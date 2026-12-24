@@ -27,9 +27,9 @@ public:
     // The message for a drive status (TNULL for the others).
     const TCHAR *GetMessage(TINT a_iStatus);
     // Pauses the sound channels, the movie and the rumble.
-    void Unk7F2463FC();
+    void PauseEverything();
     // Resumes them.
-    void Unk7F2464F8();
+    void ResumeEverything();
 
     TINT m_iUnk04;          // 0x04: the message table's row
     TINT m_iUnk08;          // 0x08

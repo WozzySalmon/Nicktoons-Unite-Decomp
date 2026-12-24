@@ -37,7 +37,7 @@ void TUnk7F038DD8::Unk12()
 
 void TUnk7F038DD8::Render()
 {
-    m_oText.Unk7F2AEAB8(TNULL);
+    m_oText.RenderWithCallback(TNULL);
     T2GUIElement::Render();
 }
 

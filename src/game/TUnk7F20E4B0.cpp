@@ -77,7 +77,7 @@ void TUnk7F20E4B0::SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fSc
 
 void TUnk7F20E4B0::Render()
 {
-    m_oText.Unk7F2AEAB8(TNULL);
+    m_oText.RenderWithCallback(TNULL);
     T2GUIElement::Render();
 }
 

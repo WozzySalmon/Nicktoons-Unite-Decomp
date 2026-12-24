@@ -82,13 +82,13 @@ void TUnk7F1D9754::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
         if (pRing != TNULL) {
             if (m_apUnk04[a_iRow] == TNULL) {
                 TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
                     m_apUnk04[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
             }
             if (m_pUnk14 == TNULL) {
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
                     m_pUnk14 = pSystem->GetEmitter(lbl_80196FAC);

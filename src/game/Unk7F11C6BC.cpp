@@ -206,9 +206,9 @@ void AAbilityPod::CreateModels()
     m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
     AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
     TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
-    m_oUnk1D0.Unk7F1E1F4C((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
+    m_oUnk1D0.SetColour((TINT)(vColour.x * 255.0f) << 24 | (TINT)(vColour.y * 255.0f) << 16 |
                           (TINT)(vColour.z * 255.0f) << 8);
-    m_oUnk1D0.Unk7F1E1F28(3.0f);
+    m_oUnk1D0.SetSize(3.0f);
 }
 
 void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
@@ -249,7 +249,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
         case 1:
             if (iOld == 0) {
                 m_pAnimD0->PlayAnimation(s_strAnimOpen.m_oString);
-                m_oUnk1D0.Unk7F1E1FB8();
+                m_oUnk1D0.Start();
                 m_pModel1C8->SetVisible(0);
                 m_iUnk1B0 = iOld;
             } else {
@@ -268,7 +268,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -2.0f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
             }
             break;
@@ -329,7 +329,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 
     const char *pHint;
     a_pProperties->GetString(pHint, "HintID");
-    m_iUnk1B8 = TUnk80195F28::ms_pSingleton->Unk7F245634(pHint);
+    m_iUnk1B8 = TUnk80195F28::ms_pSingleton->FindName(pHint);
 
     CreateModels();
     AWorldPropAnimated::ProcessParams(a_pProperties);
@@ -350,7 +350,7 @@ void AAbilityPod::PostCreate()
     m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
     m_vUnk1A0 = v;
     v.y -= 0.006f;
-    m_oUnk1D0.Unk7F1E1F70(v);
+    m_oUnk1D0.SetPosition(v);
     v.y -= 0.13f;
     m_pAnim1BC->GetModelRef()->SetPosition(v);
     m_pModel1C0->SetPosition(v);
@@ -407,14 +407,14 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 m_pModel1C4->SetOpacity(1.0f - fScale);
                 TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
-                m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
             }
 
             if (m_fUnk18C > 0.15f && m_iUnk1B0 == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
                 m_iUnk1B0 = 1;
             }
 
@@ -449,21 +449,21 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 TFLOAT fScale = (vDiff.y - -0.13831878f) * -0.5401462f;
                 m_pModel1C0->SetUnk20(TVector4(1.0f, 1.0f, fScale, 1.0f));
                 TVector4 vColour = s_avAbilityPodColours[m_iUnk190];
-                m_oUnk1D0.Unk7F1E1F4C(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
+                m_oUnk1D0.SetColour(Unk7F211480Colour(vColour.x, vColour.y, vColour.z, fScale * vColour.w));
                 m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
                 if (m_iUnk188 == 0)
                     m_pModel1C4->SetOpacity(1.0f - fScale);
             } else {
                 m_pModel1C8->SetVisible(m_iUnk188 ^ 1);
                 m_pModel1C0->SetVisible(0);
-                m_oUnk1D0.Unk7F1E201C();
+                m_oUnk1D0.Stop();
             }
 
             if (m_fUnk18C > 0.85f && m_iUnk1B4 == 0) {
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                m_oUnk200.Unk7F1E6E70(oMatrix);
+                m_oUnk200.StartDelayed(oMatrix);
                 m_iUnk1B4 = 1;
             }
             break;

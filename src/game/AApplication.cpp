@@ -421,7 +421,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("19", TNULL);
     m_pUnk30 = new TUnk7F21D4E8;
-    m_pUnk30->Unk7F21EAB0();
+    m_pUnk30->CreatePools();
     PrintMemInfo("20", TNULL);
     PrintMemInfo("21", TNULL);
     m_pUnk20->Update(0.0f);
@@ -469,8 +469,8 @@ void AApplication::InitApp()
     pUnk->Unk27();
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
-    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TUnk80196104::ms_pSingleton->CheckReset(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
 
@@ -505,8 +505,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     // Limits the frame time to m_unk80 (0.25 seconds).
     if (a_fDeltaTime > m_unk80)
         a_fDeltaTime = m_unk80;
-    TUnk7F28E5DC::ms_pInstance->Unk7F28E61C();
-    TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TUnk80196104::ms_pSingleton->CheckReset(1);
     m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
 
     if (TApplication::OnUpdate(a_fDeltaTime)) {
@@ -551,7 +551,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (TUnk80195DE0::IsSingletonCreated())
                     TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk30)
-                    m_pUnk30->Unk7F21F4C8(a_fDeltaTime);
+                    m_pUnk30->AddTime(a_fDeltaTime);
                 if (m_pUnk64)
                     m_pUnk64->Update(a_fDeltaTime);
             } else {

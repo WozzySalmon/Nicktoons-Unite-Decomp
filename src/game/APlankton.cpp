@@ -277,7 +277,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x14:
     case 0x74:
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, rcPosition, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, rcPosition, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x75:
         StopBeams();
@@ -485,8 +485,8 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
         Unk7F1080C8();
     m_fUnk44C -= a_fDeltaTime;
     for (TINT i = 0; i < 2; i++)
-        m_aUnk6B0[i].Unk7F1E8444(a_fDeltaTime);
-    Unk7F1E8978(a_fDeltaTime);
+        m_aUnk6B0[i].Update(a_fDeltaTime);
+    UpdateWaveScroll(a_fDeltaTime);
     switch (GetState()) {
     case 0x16: {
         // Turn towards the behaviour's target, or the first floor point.
@@ -505,7 +505,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x78:
         if (MoveToDestination(a_fDeltaTime))
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x68:
         m_fUnk4F8 -= a_fDeltaTime;
@@ -572,7 +572,7 @@ void APlankton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             if (!m_apUnk754[i]) {
                 TMatrix44 oMatrix;
                 GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aiUnk420[i], oMatrix);
-                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019707C, oMatrix.GetTranslation(),
+                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019707C, oMatrix.GetTranslation(),
                                                                          TVector4::VEC_NEGY, TTRUE);
             }
         }
@@ -648,7 +648,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
             Unk7F0C3BC8(0x261, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk10);
     } else if (pFrame->m_strName == s_strPlanktonFleeLand.m_oString) {
         TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         if (m_iUnk428 == 2)
             OnSlamLanded();
     } else if (pFrame->m_strName == s_strPlanktonBubbleBlow.m_oString) {
@@ -664,10 +664,10 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
 void APlankton::OnSlamLanded()
 {
     ANTCharEntity *pChar = this;
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
     for (TINT i = 0; i < 2; i++) {
         if (!m_aUnk6B0[i].IsActive()) {
-            m_aUnk6B0[i].Unk7F1E7F18(m_vTranslation, pChar->m_pUnk20, pChar);
+            m_aUnk6B0[i].Start(m_vTranslation, pChar->m_pUnk20, pChar);
             break;
         }
     }

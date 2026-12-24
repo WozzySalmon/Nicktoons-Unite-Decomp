@@ -67,8 +67,8 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk50 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
-    m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
+    m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
         m_pUnk54 = m_pUnk4C->GetEmitter(lbl_80196F94)->EmitOne();
         if (m_pUnk54) {
@@ -161,7 +161,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
                 m_aRings[i]->SetVisible(1);
             }
 
-            m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_pUnk4C) {
                 AParticleEmitter *pEmitter = m_pUnk4C->GetEmitter(lbl_80196EE0);
                 m_oHitMatrix = TMatrix44::IDENTITY;
@@ -175,13 +175,13 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             }
 
             oPosition.y += -0.25f;
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EEC, oPosition, TVector4::VEC_NEGY, TTRUE);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EEC, oPosition, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
 
             TMatrix44 oBurst = TMatrix44::IDENTITY;
             oBurst.RotateX(lbl_801984C8 * 0.5f);
             oBurst.SetTranslation(oPosition);
-            m_oBurst.Unk7F1E6E70(oBurst);
+            m_oBurst.StartDelayed(oBurst);
             HitPlayersNearby();
             m_iState = 2;
         }
@@ -196,16 +196,16 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             TVector4 oPosition;
             GetModelPosition(m_aRings[0], oPosition);
             oPosition.y += -0.25f;
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
             UpdateRing(a_fDeltaTime, 1);
         }
-        m_oBurst.Unk7F1E7084(a_fDeltaTime);
+        m_oBurst.Update(a_fDeltaTime);
         break;
     case 3: {
         TUnk7F1E6E18 *pBurst = &m_oBurst;
         UpdateRing(a_fDeltaTime, 0);
         UpdateRing(a_fDeltaTime, 1);
-        pBurst->Unk7F1E7084(a_fDeltaTime);
+        pBurst->Update(a_fDeltaTime);
         if (pBurst->m_fUnkC == -1.0f && m_afRingTimes[0] == 0.0f && m_afRingTimes[1] == 0.0f)
             Unk06();
         break;
@@ -235,7 +235,7 @@ void AProjectileCrockerPowerDrain::Unk06()
 
 void AProjectileCrockerPowerDrain::Unk07()
 {
-    m_oBurst.Unk7F1E70D4();
+    m_oBurst.Cancel();
     Unk06();
 }
 

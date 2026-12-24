@@ -33,10 +33,10 @@ TUnk7F1FD720::TUnk7F1FD720() : m_pTarget(TNULL), m_iUnk10(0)
 
 TUnk7F1FD720::~TUnk7F1FD720()
 {
-    Unk7F1FDEA4(TTRUE);
+    Stop(TTRUE);
 }
 
-void TUnk7F1FD720::Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType)
+void TUnk7F1FD720::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 {
     m_pTarget = a_pTarget;
     TINT iEffects = 0;
@@ -54,7 +54,7 @@ void TUnk7F1FD720::Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType)
 
     TVector4 vPos = a_pTarget->GetTranslation() + TVector4::VEC_NEGY * 0.1f;
     for (TINT i = 0; i < iEffects; i++)
-        m_apEffects[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
+        m_apEffects[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
 
     for (TINT j = 0; j < 7; j++) {
         m_aModels[j]->SetVisible(1);
@@ -77,15 +77,15 @@ void TUnk7F1FD720::Unk7F1FD9D0(ANTWorldEntity *a_pTarget, TINT a_iType)
 
     m_iUnk10 = 1;
     m_fTime = 0.0f;
-    Unk7F1FDC24(0.0f);
+    Update(0.0f);
     ASoundManager::ms_pSingleton->PlayCue3D(0x73, a_pTarget->GetTranslation().AsVector3(), -1.0f);
 }
 
-void TUnk7F1FD720::Unk7F1FDC24(TFLOAT a_fDeltaTime)
+void TUnk7F1FD720::Update(TFLOAT a_fDeltaTime)
 {
     if (m_afLife[0] == 0.0f && m_afLife[1] == 0.0f && m_afLife[2] == 0.0f && m_afLife[3] == 0.0f &&
         m_afLife[4] == 0.0f) {
-        Unk7F1FDEA4(TFALSE);
+        Stop(TFALSE);
         return;
     }
 
@@ -112,23 +112,23 @@ void TUnk7F1FD720::Unk7F1FDC24(TFLOAT a_fDeltaTime)
     }
 
     if (m_fTime > 0.0f)
-        Unk7F1FDF9C(a_fDeltaTime, 0);
+        RaiseRing(a_fDeltaTime, 0);
     if (m_fTime > 0.25f) {
-        Unk7F1FDF9C(a_fDeltaTime, 1);
-        Unk7F1FE190(a_fDeltaTime, 5);
+        RaiseRing(a_fDeltaTime, 1);
+        GrowRing(a_fDeltaTime, 5);
     }
     if (m_fTime > 0.5f)
-        Unk7F1FDF9C(a_fDeltaTime, 2);
+        RaiseRing(a_fDeltaTime, 2);
     if (m_fTime > 0.75f) {
-        Unk7F1FDF9C(a_fDeltaTime, 3);
-        Unk7F1FE190(a_fDeltaTime, 6);
+        RaiseRing(a_fDeltaTime, 3);
+        GrowRing(a_fDeltaTime, 6);
     }
     if (m_fTime > 1.0f)
-        Unk7F1FDF9C(a_fDeltaTime, 4);
+        RaiseRing(a_fDeltaTime, 4);
     m_fTime += a_fDeltaTime;
 }
 
-void TUnk7F1FD720::Unk7F1FDEA4(TINT a_bRelease)
+void TUnk7F1FD720::Stop(TINT a_bRelease)
 {
     if (a_bRelease) {
         for (TINT i = 0; i < 8; i++) {
@@ -148,7 +148,7 @@ void TUnk7F1FD720::Unk7F1FDEA4(TINT a_bRelease)
     m_iUnk10 = 0;
 }
 
-void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
+void TUnk7F1FD720::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     TVector4 vPos;
     GetModelPosition(m_aModels[a_iRing], vPos);
@@ -175,7 +175,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
         m_aModels[a_iRing]->SetOpacity(fFade + fFade);
 }
 
-void TUnk7F1FD720::Unk7F1FE190(TFLOAT a_fDeltaTime, TINT a_iRing)
+void TUnk7F1FD720::GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     m_afScale[a_iRing - 5] += a_fDeltaTime * 1.5f;
     TFLOAT fScale = m_afScale[a_iRing - 5];

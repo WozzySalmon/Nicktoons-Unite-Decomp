@@ -114,9 +114,9 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
 
     TPString8 strMaterialName;
     if (a_pProperties->GetOptionalPropertyValue(strMaterialName, g_strMaterialName))
-        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D230(*(const TString8 *)strMaterialName);
+        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
     else
-        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("null");
+        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->FindDefinition("null");
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
@@ -370,7 +370,7 @@ AParticleEmitter::~AParticleEmitter()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
     }
 }
 
@@ -394,7 +394,7 @@ void AParticleEmitter::Unk5()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
     }
 }
 
@@ -486,7 +486,7 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 
         if (AgeParticle(pParticle, a_fDeltaTime) == TTRUE) {
             m_oParticleList.Remove(pParticle);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+            TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
             continue;
         }
 
@@ -556,8 +556,8 @@ void AParticleEmitter::Unk6(TFLOAT a_fDeltaTime)
 }
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
-void Unk7F221C08(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
-void Unk7F221E00(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
+void SplitAngle(TUINT *a_puiQuarter, TFLOAT *a_pfFraction, TFLOAT a_fAngle);
+void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVector2 *a_pC, TVector2 *a_pD);
 
 // Slot 9: culls the emitter by the sphere around its particles, then writes
 // the live particles into quad batches: colour, the UV rectangle (the type's
@@ -625,8 +625,8 @@ void AParticleEmitter::Unk9()
     TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(iCount);
     it = m_oParticleList.Begin();
     do {
-        TINT iVertices = ((TUnk7F221854 *)m_pUnkC->m_pUnk0->m_pOwner)->Unk7F2220B4(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
+        TINT iVertices = ((TUnk7F221854 *)m_pUnkC->m_pUnk0->m_pOwner)->GetDataSize(1);
+        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -675,9 +675,9 @@ void AParticleEmitter::Unk9()
             pBatch->GetUV(iVertex2).Set(oUV.m_vUV.x + oUV.m_fWidth, oUV.m_vUV.y + oUV.m_fHeight);
 
             TFLOAT fAngle = pParticle->GetUnk40().z;
-            Unk7F221C08(&uiQuarter, &fFraction, fAngle);
+            SplitAngle(&uiQuarter, &fFraction, fAngle);
             if (Unk10(pParticle, (void *)uiQuarter, vCorner0, vCorner1, vCorner2, vCorner3, fFraction) == 1)
-                Unk7F221E00(uiQuarter, fFraction, &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex1),
+                CutCorners(uiQuarter, fFraction, &pBatch->GetUV(iVertex), &pBatch->GetUV(iVertex1),
                             &pBatch->GetUV(iVertex2), &pBatch->GetUV(iVertex3));
             pBatch->m_pPositions[iVertex].Set(vCorner1.x, vCorner1.y, vCorner1.z);
             pBatch->m_pPositions[iVertex1].Set(vCorner0.x, vCorner0.y, vCorner0.z);
@@ -689,7 +689,7 @@ void AParticleEmitter::Unk9()
         }
         if (it == m_oParticleList.End())
             iDone = 1;
-        pBatch->Unk7F21BF6C(TUnk7F221854Batch::GetQuadVertices(i), pBatch->Unk7F21C12C(i));
+        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(i), pBatch->WriteQuadIndices(i));
     } while (!iDone);
 }
 
@@ -721,7 +721,7 @@ void AParticleEmitter::Restart(AParticleSystemCreateData *a_pData)
 
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21FCEC(pParticle);
+        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
     }
 
     m_pUnkC->m_iUnkC0 = 0;
@@ -769,7 +769,7 @@ static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstant1() { return 1.0f; }
 
 AParticle *AParticleEmitter::NewParticle()
 {
-    AParticle *pParticle = TUnk7F21D4E8::ms_pSingleton->Unk7F21FC34();
+    AParticle *pParticle = TUnk7F21D4E8::ms_pSingleton->TakeParticle();
     if (!pParticle)
         return TNULL;
 

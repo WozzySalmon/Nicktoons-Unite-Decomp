@@ -61,10 +61,10 @@ TModelCollisionData::TModelCollisionData()
 
 TModelCollisionData::~TModelCollisionData()
 {
-    Unk7F2A4E7C();
+    Clear();
 }
 
-void TModelCollisionData::Unk7F2A4E7C()
+void TModelCollisionData::Clear()
 {
     if (m_pVertices)
         TFree(m_pVertices);
@@ -89,7 +89,7 @@ TINT TModelCollisionData::GetGroupForTriangleImp(TINT a_iFace)
     return 0;
 }
 
-void TModelCollisionData::Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices)
+void TModelCollisionData::GetTriangleVertices(TINT a_iTriangle, void **a_ppVertices)
 {
     TUINT16 *pIndices = &m_pIndices[a_iTriangle * 3];
     a_ppVertices[0] = m_pVertices + pIndices[0] * 0xC;
@@ -121,17 +121,17 @@ TModel::~TModel()
         delete[] m_pCollisionMeshes;
 }
 
-TBOOL TModel::Unk7F2A514C(TFile *a_pFile)
+TBOOL TModel::LoadFile(TFile *a_pFile)
 {
     return LoadTRB(a_pFile);
 }
 
-TBOOL TModel::Unk7F2A516C(const TCHAR *a_szFileName)
+TBOOL TModel::LoadFile(const TCHAR *a_szFileName)
 {
     TFile *pFile = TFile::Create(TString8(a_szFileName), 1);
     if (!pFile)
         return TFALSE;
-    TBOOL bResult = Unk7F2A514C(pFile);
+    TBOOL bResult = LoadFile(pFile);
     TFile::Destroy(pFile);
     return bResult;
 }

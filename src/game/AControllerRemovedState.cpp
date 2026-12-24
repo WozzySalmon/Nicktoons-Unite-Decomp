@@ -106,7 +106,7 @@ void AControllerRemovedState::OnInsertion()
 {
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     m_pUnk58 = new TUnk7F21863C();
-    m_pUnk58->Unk7F218894((const TWCHAR *)L"", 0);
+    m_pUnk58->SetMessage((const TWCHAR *)L"", 0);
     m_pUnk58->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
@@ -153,21 +153,21 @@ void AControllerRemovedState::Unk7F013E60(TINT a_iValue)
 {
     m_uiUnk68 = 0;
     void *pRecord = &m_uiUnk68;
-    m_pUnk58->Unk7F218894((const TWCHAR *)pRecord, 0);
+    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::Unk7F013E98(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
     void *pRecord = &m_uiUnk68;
     Unk7F0124B0(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
-    m_pUnk58->Unk7F218894((const TWCHAR *)pRecord, 0);
+    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::Unk7F013F00()
 {
     void *pRecord = &m_uiUnk68;
     Unk7F012460(pRecord, 0x12C, 0x3E9);
-    m_pUnk58->Unk7F218894((const TWCHAR *)pRecord, 0);
+    m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
 void AControllerRemovedState::AddController(TInputDeviceController *a_pDevice)

@@ -107,5 +107,5 @@ void TUnk7F16DD94::Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const
 {
     TVector4 vAxis = m_vAxis;
     vAxis.w = 1.0f;
-    a_rVec = TVector4::Unk7F299680(a_rVec, vAxis, a_fAngle);
+    a_rVec = TVector4::RotateAround(a_rVec, vAxis, a_fAngle);
 }

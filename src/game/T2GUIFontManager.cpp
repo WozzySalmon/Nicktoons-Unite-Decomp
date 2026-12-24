@@ -85,7 +85,7 @@ TUnk7F26245C *T2GUIFontManager::FindFontUnk(const TCHAR *a_szFontName)
     if (pRef) {
         if (pRef->m_pUnk1 == TNULL) {
             pRef->m_pUnk1 = new TUnk7F26245C();
-            pRef->m_pUnk1->Unk7F262500(*(const TUnk7F26245C *)pRef->m_pFont);
+            pRef->m_pUnk1->CopyFrom(*(const TUnk7F26245C *)pRef->m_pFont);
         }
         return pRef->m_pUnk1;
     }

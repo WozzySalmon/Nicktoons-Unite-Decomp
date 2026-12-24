@@ -86,9 +86,9 @@ void AModelLoader::CreateSkinMaterial()
 
 void AModelLoader::DestroyTextures()
 {
-    lbl_801958A8->Unk7F2B4570();
+    lbl_801958A8->DestroySelf();
     lbl_801958A8 = TNULL;
-    lbl_801958AC->Unk7F2B4570();
+    lbl_801958AC->DestroySelf();
     lbl_801958AC = TNULL;
 }
 

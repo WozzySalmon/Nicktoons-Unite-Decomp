@@ -45,7 +45,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oUnkD0.m_pUnk2C->GetBoneMatrix(m_iUnk118, oMatrix);
-            m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {

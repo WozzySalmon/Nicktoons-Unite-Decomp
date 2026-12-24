@@ -26,8 +26,8 @@ TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 // Other units' functions, named after their addresses.
 void InitNodePool() __asm__("fn_7F13F0E4");
 void DestroyNodePool() __asm__("fn_7F13F178");
-void Unk7F1EF144();
-void Unk7F1EF1AC();
+void CreateSparkPool();
+void DestroySparkPool();
 void CreateRefPool() __asm__("fn_7F025878");
 void DestroyRefPool() __asm__("fn_7F0258CC");
 void CreateStreamPools() __asm__("CreateStreamPools__Fv");
@@ -69,7 +69,7 @@ void AGameLoader::CreateLevelPools()
 {
     ADeathZone::CreateVictims();
     InitNodePool();
-    Unk7F1EF144();
+    CreateSparkPool();
     TUnk7F1EF680List::CreatePool();
     CreateRefPool();
     CreateStreamPools();
@@ -82,7 +82,7 @@ void AGameLoader::DestroyLevelPools()
     AAIWaypoint::sm_FreeList.DeleteAll();
     DestroyNodePool();
     TUnk7F1EF680List::DestroyPool();
-    Unk7F1EF1AC();
+    DestroySparkPool();
     TUnk7F2B38EC::Unk7F2B3964();
     DestroyRefPool();
     DestroyStreamPools();

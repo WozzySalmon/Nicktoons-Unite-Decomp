@@ -64,7 +64,7 @@ void TUnk7F1C976C::Unk01()
     T2GUITextureSection *pBar = Unk7F2AECAC("HighlightBar");
     m_pUnk128 = new T2GUIRectangle();
     m_pUnk128->Create((TFLOAT)(pBar->m_iUnk10 - pBar->m_iUnk08), (TFLOAT)(pBar->m_iUnk14 - pBar->m_iUnk0C));
-    m_pUnk128->Unk7F2AE710(pBar);
+    m_pUnk128->SetMaterial(pBar);
     m_pUnk128->m_iUnk30 = m_pUnk128->m_iUnk2C = 4;
     m_pUnk128->m_iUnk3C = uiBar;
 
@@ -79,7 +79,7 @@ void TUnk7F1C976C::Unk01()
     if (TUnk80195D0C::IsSingletonCreated() == TTRUE)
         iController = TUnk80195D0C::ms_pSingleton->GetLives();
     TFLOAT fPicW, fPicH;
-    m_pUnk124->Unk7F21960C(fPicW, fPicH);
+    m_pUnk124->GetItemSize(fPicW, fPicH);
     m_pUnk130 = new TUnk7F20E668(iController, fPicW, fPicH);
     m_pUnk130->SetAttachment(7, 1);
     m_pUnk124->AddChildTail(m_pUnk130);

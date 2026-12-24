@@ -50,7 +50,7 @@ void TUnk7F1E16F0::Start()
 {
     lbl_80195D6C++;
     if (lbl_80195D68 == TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_8019706C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             lbl_80195D68 = pSystem->GetEmitter(lbl_8019706C);
@@ -62,7 +62,7 @@ void TUnk7F1E16F0::Start()
             TVector4 vPosition = m_pUnk0->m_vUnk10;
             vPosition.y += -0.02f;
             m_pUnk8->m_vUnk10 = vPosition;
-            Unk7F1E1CBC(0.0f);
+            SetShadowAlpha(0.0f);
         } else {
             lbl_80195D6C--;
             Stop();
@@ -129,10 +129,10 @@ void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
             }
         }
     }
-    Unk7F1E1CBC(fAlpha);
+    SetShadowAlpha(fAlpha);
 }
 
-void TUnk7F1E16F0::Unk7F1E1CBC(TFLOAT a_fAlpha)
+void TUnk7F1E16F0::SetShadowAlpha(TFLOAT a_fAlpha)
 {
     TFLOAT fScale = m_pUnk0->Unk09();
     TUINT32 uiColour = m_uiUnk4;

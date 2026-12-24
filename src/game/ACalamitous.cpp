@@ -113,10 +113,10 @@ TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 
-// TUnk7F1E28BC::Unk7F1E2990 on the helper at 0x560 (it starts the shrink ray).
-void Unk7F1E2990(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Unk7F1E2990__12TUnk7F1E28BCRC8TVector4");
+// TUnk7F1E28BC::Start on the helper at 0x560 (it starts the shrink ray).
+void Start(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Start__12TUnk7F1E28BCRC8TVector4");
 
-void Unk7F1E29F0(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
+void Update(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
 
 // The entity's model, through its animated object (an inline the original
 // expands with its own copy of the base pointer).
@@ -174,7 +174,7 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
     { 0x17, 0, 0, 0, 0, 0, 0, 0 },
 };
 
-void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
+void UpdateBillboards(void *a_pOut) __asm__("UpdateBillboards__12TUnk7F1E939C");
 
 // The sign of a_fValue (-1, 0 or 1).
 TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("Sign__5TMathf");
@@ -416,8 +416,8 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
     m_pUnk20->m_vUnk10 = vUnk;
     UpdateShields(a_fDeltaTime);
     UpdateTurretFire(a_fDeltaTime);
-    m_oUnk500.Unk7F1E9F34(a_fDeltaTime);
-    Unk7F1E29F0(&m_oUnk560, a_fDeltaTime);
+    m_oUnk500.Update(a_fDeltaTime);
+    Update(&m_oUnk560, a_fDeltaTime);
     UpdateAimBlend(a_fDeltaTime);
     UpdateShrinkRayGrenades(a_fDeltaTime);
     if (GetState() != 0xA1 && pChar->m_iUnk294 != m_aiUnk4F0[m_iUnk41C] - m_iUnk180) {
@@ -832,9 +832,9 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                 if (m_fUnk464 <= 0.0f) {
                     TUnk7F1E939C *pAttack = &m_oUnk500;
                     if (pAttack->m_iUnk3C != 0) {
-                        pAttack->Unk7F1E9EE8();
+                        pAttack->Stop();
                     } else if (m_fUnk858 > 0.0f) {
-                        pAttack->Unk7F1E9C44();
+                        pAttack->Start();
                         m_fUnk464 = 1.8f;
                     }
                 }
@@ -1016,7 +1016,7 @@ void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
         oModel->GetBoneMatrix(m_aiUnk430[m_iUnk41C], oMatrix);
     }
     oMatrix.GetTranslation(vPosition);
-    Unk7F1E2990(&m_oUnk560, vPosition);
+    Start(&m_oUnk560, vPosition);
     ASoundManager::ms_pSingleton->PlayCue3D(0x48, vPosition.AsVector3(), -1.0f);
 }
 
@@ -1139,7 +1139,7 @@ void ACalamitous::UpdateVisibility(void *a_pUnk, TINT a_iUnk)
         if (m_apShield[i] && m_apShield[i]->IsUp())
             m_apShield[i]->PreRenderUpdate();
     }
-    Unk7F1EA844(&m_oUnk500);
+    UpdateBillboards(&m_oUnk500);
 }
 
 // A generator was destroyed: the boss switches to the character whose
@@ -1149,7 +1149,7 @@ void ACalamitous::OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous
 {
     TUnk7F1E939C *pAttack = &a_pBoss->m_oUnk500;
     if (pAttack->m_iUnk3C != 0)
-        pAttack->Unk7F1E9EE8();
+        pAttack->Stop();
 
     if (TStringManager::String8CompareNoCase(((const TString8 *)TPString8(a_pGenerator->m_strUnkB4))->m_pBuffer, "generator_01") == 0) {
         if (((ACalamitousBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->m_oUnk124.IsSet(1) == TTRUE)

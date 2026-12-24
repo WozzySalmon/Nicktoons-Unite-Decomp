@@ -96,11 +96,11 @@ public:
         return matResult;
     }
     // this = a_rcMatrix * a_fScalar.
-    void Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
+    void Multiply(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar);
     // Inverts a matrix without scale in place (TCameraObject::Render).
     void InvertOrthogonal();
     // The game has no copy of the TSTRIPPED functions (see Defines.h): only
-    // their constants are in the file's .rodata, before Unk7F292E54's: 0.0f
+    // their constants are in the file's .rodata, before IsLeftHanded's: 0.0f
     // and 1.0f twice, 0.0f, then 0.0f and the double 1.0, then OpenToshi's
     // IsOrthonormal's and IsOrthogonal's; and 0.0f, 1.0f after it. Invert
     // and the two Is functions are OpenToshi's; the others are made up.
@@ -112,7 +112,7 @@ public:
     TBOOL IsOrthogonal() const TSTRIPPED;
     // TTRUE if the basis is left-handed (the right and up rows' cross
     // product points away from the forward row).
-    TBOOL Unk7F292E54() const;
+    TBOOL IsLeftHanded() const;
     void SetTranslationOnly(const TVector3 &a_rcTranslation) TSTRIPPED;
     void Scale(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ);
     void Scale(const TVector4 &a_rcScalars);

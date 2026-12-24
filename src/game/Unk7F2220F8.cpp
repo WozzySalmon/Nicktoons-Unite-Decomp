@@ -90,8 +90,8 @@ void TUnk7F2220F8::Unk15()
     TUINT i = 0;
     TINT iFrame = 0;
     do {
-        TINT iMin = Unk7F2220B4(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        TINT iMin = GetDataSize(1);
+        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -159,6 +159,6 @@ void TUnk7F2220F8::Unk15()
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
             pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
         }
-        pBatch->Unk7F21BF6C(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->Unk7F21C12C(iSize));
+        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }

@@ -44,22 +44,22 @@ void TUnk7F1F8024::Set(TINT a_iIndex, TFLOAT a_fValue)
     m_iIndex = a_iIndex;
 }
 
-void TUnk7F1F8024::Unk7F1F8244(TINT a_iUnk)
+void TUnk7F1F8024::SetVisible(TINT a_iUnk)
 {
     m_pModel->SetVisible(a_iUnk);
 }
 
-void TUnk7F1F8024::Unk7F1F8268(const TMatrix44 &a_rMatrix)
+void TUnk7F1F8024::SetMatrix(const TMatrix44 &a_rMatrix)
 {
     m_pModel->SetMatrix(a_rMatrix);
 }
 
-void TUnk7F1F8024::Unk7F1F828C(const TVector4 &a_rPosition)
+void TUnk7F1F8024::SetPosition(const TVector4 &a_rPosition)
 {
     m_pModel->SetPosition(a_rPosition);
 }
 
-void TUnk7F1F8024::Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond)
+void TUnk7F1F8024::UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond)
 {
     TFLOAT fTime = a_fFirst + m_fValue;
     if (fTime >= 0.5f)

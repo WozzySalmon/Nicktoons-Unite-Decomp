@@ -38,7 +38,7 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetValue(fMax, "MaxGlow");
     m_fUnk128 = (fMin + fMax) * 0.5f;
     a_pProperties->GetValue(fChangeAcc, "GlowChangeAcc");
-    pGlow->Unk7F1E6CB4((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
+    pGlow->Init((fMax - fMin) * 0.5f, fChangeAcc, 30.0f);
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
     TMath::Clip(fGlow, 0.05f, 1.0f);
@@ -48,7 +48,7 @@ void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
 void APropGlowStatic::Tick(TFLOAT a_fDelta)
 {
     TUnk7F1E6CA0 *pGlow = &m_oUnk110;
-    pGlow->Unk7F1E6DA4(a_fDelta);
+    pGlow->Update(a_fDelta);
 
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
     TMath::Clip(fGlow, 0.05f, 1.0f);

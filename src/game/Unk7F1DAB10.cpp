@@ -98,7 +98,7 @@ void TUnk7F1DAB10::SetDirection(const TVector4 &a_rDirection)
 
 void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
 {
-    m_pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pSystem != TNULL) {
         AParticleEmitter *pEmitter = m_pSystem->GetEmitter(m_oName1);
         if (a_iMode == 1) {
@@ -115,7 +115,7 @@ void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirectio
             m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
         }
     }
-    m_pSystem2 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_oName2, a_rPosition, a_rDirection, TTRUE);
+    m_pSystem2 = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_oName2, a_rPosition, a_rDirection, TTRUE);
     m_iFlip = 0;
 }
 

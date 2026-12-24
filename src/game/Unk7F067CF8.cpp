@@ -39,7 +39,7 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
 void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices) __asm__("fn_7F067CF8");
 void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices)
 {
-    ((ACollisionModelInstance *)a_pHit->m_iUnk0)->GetCollisionData(a_pHit->m_iUnk4)->Unk7F2A4F5C(a_pHit->m_iUnk8, a_ppVertices);
+    ((ACollisionModelInstance *)a_pHit->m_iUnk0)->GetCollisionData(a_pHit->m_iUnk4)->GetTriangleVertices(a_pHit->m_iUnk8, a_ppVertices);
 }
 
 // The normal of the triangle a hit names, in world space.

@@ -145,11 +145,11 @@ void TUnk7F229F98::Unk15()
     TINT iDone = 0;
     TINT iFlip = 0;
     TINT iPoint = 0;
-    TUINT uiVertsLeft = Unk7F2220B4(m_uiUnk2);
+    TUINT uiVertsLeft = GetDataSize(m_uiUnk2);
     TUnk7F221854Batch *pBatch;
     while (!iDone) {
-        TINT iMin = Unk7F2220B4(2);
-        pBatch = Unk7F21E884(g_pUnk7F221854View, uiVertsLeft, iMin, m_iUnk24);
+        TINT iMin = GetDataSize(2);
+        pBatch = GetBatch(g_pUnk7F221854View, uiVertsLeft, iMin, m_iUnk24);
         if (!pBatch)
             break;
         TUINT uiVerts = pBatch->m_pMesh->m_uiMaxVertices - pBatch->m_uiNumVertices;
@@ -242,7 +242,7 @@ void TUnk7F229F98::Unk15()
             pBatch->SetStripIndex(uiVertex + 1, uiVertex);
         }
         pBatch->SetStripIndex(uiVertex + 2, uiVertex);
-        pBatch->Unk7F21BF6C(uiVerts, uiVerts + 2);
+        pBatch->Advance(uiVerts, uiVerts + 2);
         iPoint--;
         uiVertsLeft += 2;
     }

@@ -196,8 +196,8 @@ void AWeaponFoamGloves::Update(TFLOAT a_fDeltaTime)
         m_pUnk28->m_vUnk20 = s_oFoamGloveScale * m_fUnk4C;
         m_pUnk2C->m_vUnk20 = s_oFoamGloveScale * m_fUnk50;
     }
-    m_pUnk40->Unk7F1E6BA4(a_fDeltaTime);
-    m_pUnk44->Unk7F1E6BA4(a_fDeltaTime);
+    m_pUnk40->Update(a_fDeltaTime);
+    m_pUnk44->Update(a_fDeltaTime);
     UpdateInflateEffects(a_fDeltaTime);
     if (m_pUnk48) {
         AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pUnk0;
@@ -325,7 +325,7 @@ void AWeaponFoamGloves::ReleaseGloves()
         iType = 0x26;
         fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk78;
     }
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect)
         m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
 
@@ -335,7 +335,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     m_pUnk2C->GetBoneMatrix(m_iUnk30, oMatrix);
     oMatrix.GetTranslation(vLeft);
     vLeft.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
-    m_pUnk44->Unk7F1E6AEC(vLeft, fSpeed, iType, 0);
+    m_pUnk44->StartRibbon(vLeft, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
         m_pUnk48->EmitCount(0x10);
@@ -343,7 +343,7 @@ void AWeaponFoamGloves::ReleaseGloves()
     m_pUnk28->GetBoneMatrix(m_iUnk34, oMatrix);
     oMatrix.GetTranslation(vRight);
     vRight.y = (static_cast<ANTWorldEntity *>(m_pEntity))->m_vTranslation.y;
-    m_pUnk40->Unk7F1E6AEC(vRight, fSpeed, iType, 0);
+    m_pUnk40->StartRibbon(vRight, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(vRight);
         m_pUnk48->EmitCount(0x10);

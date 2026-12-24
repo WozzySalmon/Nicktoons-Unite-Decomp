@@ -28,7 +28,7 @@ TUnk7F1DB2C4::TUnk7F1DB2C4()
 void TUnk7F1DB2C4::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E20F8 *pWander = &m_oWander;
-    pWander->Unk7F1E2180(a_fDeltaTime);
+    pWander->Update(a_fDeltaTime);
     TFLOAT fValue = pWander->m_fUnk10;
     TFLOAT fSize = (m_fMin + m_fMax) * 0.5f + fValue;
     TMath::Clip(fSize, m_fMin, m_fMax);

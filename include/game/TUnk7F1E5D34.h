@@ -19,11 +19,11 @@ public:
     ~TUnk7F1E5D34();
 
     // Takes the particles (making the shared emitters first if needed).
-    void Unk7F1E5FF8();
+    void Start();
     // Gives the particles back (and the emitters, by the last user).
-    void Unk7F1E6144();
+    void Stop();
     // Moves the stars.
-    void Unk7F1E621C(TFLOAT a_fDeltaTime);
+    void Update(TFLOAT a_fDeltaTime);
 
     // The stars' positions in their rings, before scaling.
     static const TFLOAT ms_afStarDirections[5 * 4];

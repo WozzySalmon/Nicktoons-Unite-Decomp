@@ -61,8 +61,8 @@ extern TINT g_iNoSample __asm__("lbl_80197C78");
 // Gives the other threads and the loading screen their turn while FMOD works.
 #define SOUNDBANK_WAIT() \
     do { \
-        TUnk7F28E5DC::ms_pInstance->Unk7F28E61C(); \
-        TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1); \
+        TUnk7F28E5DC::ms_pInstance->RunCallback(); \
+        TUnk80196104::ms_pSingleton->CheckReset(1); \
         TThread::Sleep(5); \
     } while (0)
 

@@ -44,9 +44,9 @@ void AProjectileCrockerSeekerMissile::Unk05(const TVector4 &a_rUnk10, const TVec
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
-    m_pUnk64 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk64 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196F04, m_vUnk10, oDirection, TTRUE);
-    m_pUnk60 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk60 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196EF4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk60) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk60)->GetEmitter(lbl_80196EF4);
@@ -116,8 +116,8 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
 
 void AProjectileCrockerSeekerMissile::Unk06()
 {
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EF8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F00, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EF8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F00, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     if (m_pUnk64) {
         ((AParticleSystemGeneric *)m_pUnk64)->StopEmitting(0, 1);

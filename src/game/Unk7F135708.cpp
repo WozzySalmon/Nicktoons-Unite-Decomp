@@ -397,26 +397,26 @@ void APropShieldGenerator::StartGeneratorEffects()
     switch (m_iUnk174) {
         case 2:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 4:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB0, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB4, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 3:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 1:

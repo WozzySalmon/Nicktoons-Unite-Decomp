@@ -93,7 +93,7 @@ void TUnk80195F48::Show()
 {
     const TCHAR *szMessage = "Unknown Disc Error.";
     ResetLanguage();
-    Unk7F2463FC();
+    PauseEverything();
 
     do {
         TINT iStatus = fn_800228E8();
@@ -101,14 +101,14 @@ void TUnk80195F48::Show()
         if (szStatus)
             szMessage = szStatus;
         if (iStatus != -1)
-            TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
+            TUnk80196104::ms_pSingleton->CheckReset(1);
         fn_7F2D77C0();
         fn_80041DFC();
         fn_80041AAC(45, (lbl_800E8564.m_uiHeight >> 1) - 36, szMessage);
         fn_80041F0C();
     } while (fn_80022D48() == 0);
 
-    Unk7F2464F8();
+    ResumeEverything();
 }
 
 void TUnk80195F48::ResetLanguage()
@@ -134,7 +134,7 @@ const TCHAR *TUnk80195F48::GetMessage(TINT a_iStatus)
     }
 }
 
-void TUnk80195F48::Unk7F2463FC()
+void TUnk80195F48::PauseEverything()
 {
     fn_80041F58();
     fn_80041A44();
@@ -163,7 +163,7 @@ void TUnk80195F48::Unk7F2463FC()
     }
 }
 
-void TUnk80195F48::Unk7F2464F8()
+void TUnk80195F48::ResumeEverything()
 {
     fn_800420C8();
 

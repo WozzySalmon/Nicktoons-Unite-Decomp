@@ -962,7 +962,7 @@ void ABob::SetSoaked(TINT a_iSoaked)
         m_pUnk560->SetVisible(1);
         m_iUnk5AC = m_iUnk174;
         SetWeapon(2);
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80196F3C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         m_pUnk594 = pSystem ? pSystem->GetEmitter(lbl_80196F3C) : TNULL;
         DripWater();

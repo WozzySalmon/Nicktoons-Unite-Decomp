@@ -5,13 +5,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## Functions named from their vtable slots (2026-12-05)
 
 <!-- archive: L15297-L15297 -->
-- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 TUnk7F1CD46C's ProcessCommand, Unk09, Unk10, TUnk7F1CDE44's Unk05, Unk09, Unk10, TUnk7F1CEA3C's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of TUnk7F1CBA30 and TUnk7F1CF054; `_._12TUnk80195DA0` (Unk7F1FD52C, now 6/6); `_._11TUnkFxNodeE` and `V2__11TUnkFxNodeE` (Unk7F21C73C).
+- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 TUnk7F1CD46C's ProcessCommand, Unk09, Unk10, TUnk7F1CDE44's Unk05, Unk09, Unk10, TUnk7F1CEA3C's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of TUnk7F1CBA30 and TUnk7F1CF054; `_._12TUnk80195DA0` (Unk7F1FD52C, now 6/6); `_._11TUnkFxNodeE` and `V2__11TUnkFxNodeE` (GetEffectKind).
 
 ## APropInteractable (game/Unk7F1617F0.cpp): statics, debris spawner, two more matches
 
 <!-- archive: L16778-L16788 -->
-- Particle manager (`game/Unk7F21C73C.cpp`): the update `Unk7F21F6E0`, the
-  effect stepper `Unk7F21F4E0` and the quad-corner setup `Unk7F21D60C` match.
+- Particle manager (`game/Unk7F21C73C.cpp`): the update `Update`, the
+  effect stepper `UpdateEffects` and the quad-corner setup `UpdateView` match.
   The update works out each effect's particle count from its distance to
   the camera and then throws it away (it passes `V2()`, the most): the
   original keeps the second `V3()` call and the `fcmpu` against 2^31 of the
@@ -43,13 +43,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   element type in the pools' order: they look like per-type statics.
 
 <!-- archive: L16812-L16820 -->
-- Particle manager `Unk7F21E884` (the batch hand-out the particle systems
+- Particle manager `GetBatch` (the batch hand-out the particle systems
   call) matches. The node at 0x4/0x14 holds an `ASysMesh` (its destructor's
   slots 4 and 7 are `Invalidate` and `OnDestroy`); `TUnkFxNodeD::m_pObj`
   is the effect's material. Shapes: one `return TNULL` at the end with the
   main path inside `if (!HasMesh() && Count() > 0)`; the found mesh is
   handled inside the loop with its own copy of the tail (`InsertTail`,
-  `Unk7F21BEE4`, `return`), the fall-back (`RemoveTail`, OpenBarnyard's,
+  `Begin`, `return`), the fall-back (`RemoveTail`, OpenBarnyard's,
   now in `TNodeList.h`) after it, and both assign one `pNode` variable so
   GCC merges the two tails (two variables leave two copies).
 
@@ -61,7 +61,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   two registers (an inline `Create` on the node gives the hoist but
   materialises its bool, so worse). Shapes that did match: both lists are
   filled with `InsertHead`; the material index is two calls,
-  `if (i >= Count()) Unk7F21D120(0); else Unk7F21D120(i);` (GCC merges the
+  `if (i >= Count()) GetDefinitionAt(0); else GetDefinitionAt(i);` (GCC merges the
   calls; `?:` gives a conditional move); success leaves the loop body with
   `continue` (a flag adds code). The effect class's slot 0 is its virtual
   destructor (node B deletes through it), so `TUnkFxObjF` is gone and the
@@ -173,14 +173,14 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 - AApplication.h's stand-in `TUnk7F21C7A0` (the object at AApplication+0x30)
   is gone: it is the particle effect manager `TUnk7F21D4E8`
   (AAnimationBreakpointParticles.h), now used by AApplication.cpp and
-  ACrocker.cpp (its update is `Unk7F21F4C8`). The destructor's symbol was
+  ACrocker.cpp (its update is `AddTime`). The destructor's symbol was
   named after the stand-in; it is now `_._12TUnk7F21D4E8` and verifies in
   game/Unk7F21C73C.cpp (208/208). AApplication and ACrocker compile the same.
 
 ## game/Unk7F21C73C: the effect library loader fn_7F21E01C (98.5%)
 
 <!-- archive: L19856-L19866 -->
-- `fn_7F21E01C` (`Unk7F21E01C(PProperties &, TINT)`, 476 instructions) is
+- `fn_7F21E01C` (`ReadLibrary(PProperties &, TINT)`, 476 instructions) is
   written. It walks the library's properties with one iterator in two
   loops: first the leading "ParticleMaterial" entries (only when the second
   argument is set): each makes an `ASysMaterial`, from "TextureFileName"

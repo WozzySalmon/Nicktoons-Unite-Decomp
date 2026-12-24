@@ -26,7 +26,7 @@ TBOOL TVertexPoolResource::Create(TVertexFactoryResourceInterface *a_pFactory, T
         return TFALSE;
 
     TBOOL bFlag = TFALSE;
-    TVertexFactoryResourceInterface *pFactory = Unk7F2B6028();
+    TVertexFactoryResourceInterface *pFactory = GetFactory();
     TUINT uiNumStreams = pFactory->m_VertexFormat.m_uiNumStreams;
     TUINT32 uiSize = 0;
     for (TUINT i = 0; i < uiNumStreams; i++) {
@@ -106,7 +106,7 @@ TBOOL TVertexPoolResource::Lock(LockBuffer *a_pLockBuffer)
         }
 
         TUINT8 *pBase = (TUINT8 *)m_pUnk5C->Unk08();
-        TUINT uiNumStreams = Unk7F2B6028()->m_VertexFormat.m_uiNumStreams;
+        TUINT uiNumStreams = GetFactory()->m_VertexFormat.m_uiNumStreams;
         a_pLockBuffer->uiNumStreams = uiNumStreams;
         for (TUINT i = 0; i < uiNumStreams; i++)
             a_pLockBuffer->apStreams[i] = pBase + m_aUnk3C[i];
@@ -125,7 +125,7 @@ void TVertexPoolResource::Unlock(TUINT16 a_uiNewNumVertices)
     m_uiNumVertices = a_uiNewNumVertices;
 
     TUINT8 *pBase = (TUINT8 *)m_pUnk5C->Unk18();
-    TVertexFactoryFormat *pFormat = &Unk7F2B6028()->m_VertexFormat;
+    TVertexFactoryFormat *pFormat = &GetFactory()->m_VertexFormat;
     TUINT uiNumStreams = pFormat->m_uiNumStreams;
     for (TUINT i = 0; i < uiNumStreams; i++) {
         TUINT32 uiSize = m_uiNumVertices * pFormat->m_aStreamFormats[i].m_uiVertexSize;
@@ -138,12 +138,12 @@ void TVertexPoolResource::Unlock(TUINT16 a_uiNewNumVertices)
     m_pUnk5C->Unk10();
 }
 
-TUINT8 *TVertexPoolResource::Unk7F2B5FD0(TUINT a_uiStream)
+TUINT8 *TVertexPoolResource::GetStreamData(TUINT a_uiStream)
 {
     return (TUINT8 *)m_pUnk5C->Unk18() + m_aUnk3C[a_uiStream];
 }
 
-TVertexFactoryResourceInterface *TVertexPoolResource::Unk7F2B6028() const
+TVertexFactoryResourceInterface *TVertexPoolResource::GetFactory() const
 {
     return m_pFactory;
 }

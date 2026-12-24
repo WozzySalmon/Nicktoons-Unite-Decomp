@@ -46,7 +46,7 @@ void TUnk7F1F1AF4::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_
     vDir.Normalise();
     vDir.w = 1.0f;
     TVector4 vPos = a_rPosition + vDir * lbl_80198388;
-    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
+    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
         m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
         m_pUnk40->EmitCount(0xF);

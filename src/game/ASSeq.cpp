@@ -330,7 +330,7 @@ void ASSeq::StartVoice(TINT a_iTrack)
         if (pVoice->m_iUnk1C != 0 && pVoice->m_szName != TNULL) {
             AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
             pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                                    TUnk80195F28::ms_pSingleton->Unk7F245634(pVoice->m_szName)),
+                                    TUnk80195F28::ms_pSingleton->FindName(pVoice->m_szName)),
                                 50.0f, -1000);
         }
     }
@@ -341,7 +341,7 @@ void ASSeq::ShowMessage(TINT a_iTrack)
     MessageInstruction *pMsg = (MessageInstruction *)m_ppTracks[a_iTrack];
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                            TUnk80195F28::ms_pSingleton->Unk7F245634(pMsg->m_szName)),
+                            TUnk80195F28::ms_pSingleton->FindName(pMsg->m_szName)),
                         pMsg->m_fTime, -1000);
 }
 
@@ -419,7 +419,7 @@ void ASSeq::ShowSubtitle(TINT a_iTrack)
     SubtitleInstruction *pSub = (SubtitleInstruction *)m_ppTracks[a_iTrack];
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     pState->ShowMessage(T2Locale::ms_pSingleton->GetString(
-                            TUnk80195F28::ms_pSingleton->Unk7F245634(pSub->m_szName)),
+                            TUnk80195F28::ms_pSingleton->FindName(pSub->m_szName)),
                         pSub->m_iUnk48 == 0 ? pSub->m_fTime : 500.0f, -1000);
     if (pSub->m_iUnk48 != 0) {
         m_iSound = ASoundManager::ms_pSingleton->PlayMusicLooped(pSub->m_iUnk4C);
@@ -517,7 +517,7 @@ TBOOL ASSeq::UpdateMiniGame(TINT a_iTrack, TFLOAT a_fDeltaTime)
     }
 
     MiniGameInstruction *pMiniGame = (MiniGameInstruction *)pInst;
-    if (pInst->m_iType == 10 && Unk7F238680(pMiniGame->m_szCommand) == 0 &&
+    if (pInst->m_iType == 10 && GetCommand(pMiniGame->m_szCommand) == 0 &&
         pMiniGame->m_szClass != TNULL) {
         const TClass *pClass = TClass::Find(pMiniGame->m_szClass, TNULL);
         if (pClass != TNULL) {

@@ -304,7 +304,7 @@ void ADanny::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    m_pUnk584->Unk7F1E6BA4(a_fDeltaTime);
+    m_pUnk584->Update(a_fDeltaTime);
 }
 
 void ADanny::UpdateJumpStates(TFLOAT a_fDeltaTime)
@@ -322,7 +322,7 @@ void ADanny::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         if (!Unk7F0803B8())
             bHandled = pFrame->m_strName == lbl_80196D54;
         if (pFrame->m_strName == lbl_80196C90) {
-            m_pUnk584->Unk7F1E6A38(m_vTranslation, 0, 1.0f);
+            m_pUnk584->StartShot(m_vTranslation, 0, 1.0f);
         } else if (pFrame->m_strName == s_strReleaseGhostRight.m_oString ||
                    pFrame->m_strName == s_strReleaseGhostLeft.m_oString ||
                    pFrame->m_strName == s_strReleaseGhostKick.m_oString ||

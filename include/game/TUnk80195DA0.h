@@ -24,7 +24,7 @@ public:
     virtual ~TUnk80195DA0(); // fn_7F1FD6E4
 
     // Freezes a_pEntity: gives it a free cube, or grows the one it has.
-    void Unk7F1FD598(ANTWorldEntity *a_pEntity);
+    void FreezeEntity(ANTWorldEntity *a_pEntity);
     void Update(TFLOAT a_fDeltaTime);
     // The first cube not in use (TNULL if all four are).
     AIceCube *FindFreeCube();

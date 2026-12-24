@@ -6,26 +6,26 @@
 
 TUnk7F1E20F8::TUnk7F1E20F8(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
 {
-    Unk7F1E2128(a_fLimit, a_fMaxSpeed, a_fStep, a_fRate);
+    Init(a_fLimit, a_fMaxSpeed, a_fStep, a_fRate);
 }
 
-void TUnk7F1E20F8::Unk7F1E2128(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
+void TUnk7F1E20F8::Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate)
 {
     m_fUnk00 = a_fLimit;
     m_fUnk04 = a_fMaxSpeed;
     m_fUnk08 = a_fStep;
     m_fUnk0C = 1.0f / a_fRate;
-    Unk7F1E2168();
+    Reset();
 }
 
-void TUnk7F1E20F8::Unk7F1E2168()
+void TUnk7F1E20F8::Reset()
 {
     m_fUnk18 = 0.0f;
     m_fUnk10 = 0.0f;
     m_fUnk14 = 0.0f;
 }
 
-void TUnk7F1E20F8::Unk7F1E2180(TFLOAT a_fDeltaTime)
+void TUnk7F1E20F8::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk18 += a_fDeltaTime;
     while (m_fUnk0C < m_fUnk18) {

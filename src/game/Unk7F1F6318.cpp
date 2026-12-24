@@ -17,7 +17,7 @@ TUnk7F1F6318::~TUnk7F1F6318() {}
 void TUnk7F1F6318::Start(const TVector4 &a_rPosition)
 {
     m_oRing.Start(a_rPosition);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F98, a_rPosition, TVector4::VEC_NEGY, 1);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F98, a_rPosition, TVector4::VEC_NEGY, 1);
 }
 
 void TUnk7F1F6318::Stop()

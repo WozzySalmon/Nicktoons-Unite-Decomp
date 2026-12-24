@@ -24,7 +24,7 @@ public:
     // looking down a_fDistance at most.
     void UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance);
     // Sets the particle's colour, its alpha scaled by a_fAlpha.
-    void Unk7F1E1CBC(TFLOAT a_fAlpha);
+    void SetShadowAlpha(TFLOAT a_fAlpha);
 
     AProjectile *m_pUnk0; // 0x0: the owner
     TUINT32 m_uiUnk4;     // 0x4: the colour (0xRRGGBBAA)

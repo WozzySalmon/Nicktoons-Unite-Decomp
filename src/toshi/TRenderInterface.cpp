@@ -75,7 +75,7 @@ TSTRIPPED void TRenderInterface_DumpStrings(const TCHAR **a_ppOut)
 
 TBOOL TRenderInterface::Destroy()
 {
-    Unk7F2B0E04(m_pUnk124);
+    DestroyUnknown(m_pUnk124);
     m_pUnk124 = TNULL;
     SetCurrentContext(TNULL);
     if (m_pCreatedContext) {
@@ -98,10 +98,10 @@ TBOOL TRenderInterface::CreateSystemResources()
 
 void TRenderInterface::DestroySystemResources()
 {
-    Unk7F2B13F8();
+    DestroyAllResources();
 }
 
-void TRenderInterface::Unk7F2B0E04(TUnk7F2B0E04 *a_pUnk)
+void TRenderInterface::DestroyUnknown(TUnk7F2B0E04 *a_pUnk)
 {
     if (a_pUnk)
         delete a_pUnk;
@@ -259,7 +259,7 @@ void TRenderInterface::DeleteResourceAtomic(TResource *a_pResource)
     }
 }
 
-void TRenderInterface::Unk7F2B13F8()
+void TRenderInterface::DestroyAllResources()
 {
     DestroyResourceRecurse(m_Resources.ChildOfRoot());
     FlushDyingResources();
@@ -288,7 +288,7 @@ void TRenderInterface::ConnectDefaultViewportHandlers(void *a_pViewport)
 
 void TRenderInterface::BeginEndSceneHAL()
 {
-    static_cast<TRenderGCInterface *>(ms_pSingleton)->Unk7F2BA554();
+    static_cast<TRenderGCInterface *>(ms_pSingleton)->FlushOrderTables();
 }
 
 void TRenderInterface::GetScreenOffset(TVector2 &a_rVec)

@@ -152,10 +152,10 @@ void TUnk7F21171C::Render()
 {
     T2GUIElement::Render();
     if (m_iUnkBC != 0 && m_iUnkEC == 0) {
-        m_oText.Unk7F2AEAB8((void *)ShakeCallback);
+        m_oText.RenderWithCallback((void *)ShakeCallback);
         return;
     }
-    m_oText.Unk7F2AEAB8(TNULL);
+    m_oText.RenderWithCallback(TNULL);
 }
 
 TFLOAT TUnk7F21171C::Unk17()

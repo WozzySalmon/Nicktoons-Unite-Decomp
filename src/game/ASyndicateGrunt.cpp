@@ -187,7 +187,7 @@ void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
             CheckShockContact();
         break;
     }
-    m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
+    m_pUnk3B4->Update(a_fDeltaTime);
 }
 
 void ASyndicateGrunt::CheckShockContact()

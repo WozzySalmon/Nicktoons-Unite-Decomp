@@ -15,7 +15,7 @@ public:
     ~TUnk7F28E5DC();
 
     // Calls the callback, if there is one.
-    void Unk7F28E61C();
+    void RunCallback();
 
     static TUnk7F28E5DC *ms_pInstance __asm__("lbl_80195FFC");
 

@@ -101,14 +101,14 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk64 = new T2GUIRectangle();
     Create(m_pUnk64, 48.0f, 48.0f);
     m_pUnk64->SetAttachment(1, 1);
-    Unk7F2AE710(m_pUnk64, pSection);
+    SetMaterial(m_pUnk64, pSection);
     m_pUnk64->SetTransform(0.0f, 15.0f, 0.0f);
 
     m_pUnk60->AddChildTail(m_pUnk68);
     m_pUnk60->AddChildTail(m_pUnk5C);
     m_pUnk60->AddChildTail(m_pUnk64);
     pRoot->AddChildTail(m_pUnk60);
-    m_pUnk68->Unk7F21B3FC();
+    m_pUnk68->HideText();
 }
 
 void AWeaponUpgradeInfoState::OnRemoval()

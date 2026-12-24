@@ -55,9 +55,9 @@ void AProjectilePocketPoofer::SetUp(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
 
     TVector4 oDirection(m_vUnk20);
     oDirection.Normalise();
-    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80197254, m_vUnk10, oDirection, TTRUE);
-    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801971B0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_801971B0);
@@ -84,9 +84,9 @@ void AProjectilePocketPoofer::Unk06()
     if (m_iUnk30 == 0)
         return;
 
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801971B4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801971AC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
         m_pUnk4C->StopEmitting(0, 1);

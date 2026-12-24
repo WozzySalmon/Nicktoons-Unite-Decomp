@@ -41,13 +41,13 @@ TUnk7F1E34B0::~TUnk7F1E34B0()
 {
 }
 
-void TUnk7F1E34B0::Unk7F1E350C()
+void TUnk7F1E34B0::Start()
 {
     m_iState = 1;
     m_fSize = 0.0f;
     for (TINT i = 0; i < 2; i++) {
         TPString8 oName = (i == 0) ? lbl_80196EC8 : lbl_80196ECC;
-        m_apSystems[i] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_apSystems[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (m_apSystems[i]) {
             m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->EmitOne();
             if (m_apParticles[i]) {
@@ -58,7 +58,7 @@ void TUnk7F1E34B0::Unk7F1E350C()
     }
 }
 
-void TUnk7F1E34B0::Unk7F1E363C()
+void TUnk7F1E34B0::Stop()
 {
     if (m_iState == 1) {
         m_iState = 0;
@@ -76,7 +76,7 @@ void TUnk7F1E34B0::Unk7F1E363C()
     }
 }
 
-void TUnk7F1E34B0::Unk7F1E36CC(void *a_pUnk, TFLOAT a_fDeltaTime)
+void TUnk7F1E34B0::Update(void *a_pUnk, TFLOAT a_fDeltaTime)
 {
     if (m_iState != 0) {
         m_fSize += a_fDeltaTime * 0.65f;

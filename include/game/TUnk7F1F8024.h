@@ -14,10 +14,10 @@ public:
     TUnk7F1F8024();
     ~TUnk7F1F8024();
     void Set(TINT a_iIndex, TFLOAT a_fValue);
-    void Unk7F1F8244(TINT a_iUnk);
-    void Unk7F1F8268(const TMatrix44 &a_rMatrix);
-    void Unk7F1F82B0(TFLOAT a_fFirst, TFLOAT a_fSecond) __asm__("fn_7F1F82B0");
-    void Unk7F1F828C(const TVector4 &a_rPosition) __asm__("fn_7F1F828C");
+    void SetVisible(TINT a_iUnk);
+    void SetMatrix(const TMatrix44 &a_rMatrix);
+    void UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond) __asm__("fn_7F1F82B0");
+    void SetPosition(const TVector4 &a_rPosition) __asm__("fn_7F1F828C");
 
     TRef<AModelInstance> m_pModel; // 0x0
     TFLOAT m_fValue;          // 0x4

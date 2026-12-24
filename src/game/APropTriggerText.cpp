@@ -21,7 +21,7 @@ void APropTriggerText::ProcessParams(AEntityParams *a_pProperties)
 
     const char *pLocale;
     a_pProperties->GetString(pLocale, "Locale");
-    m_iUnk100 = TUnk80195F28::ms_pSingleton->Unk7F245634(pLocale);
+    m_iUnk100 = TUnk80195F28::ms_pSingleton->FindName(pLocale);
     m_iUnk104 = m_iUnk100 >= 0;
 }
 

@@ -17,7 +17,7 @@ TUnk7F28E5DC::~TUnk7F28E5DC()
     ms_pInstance = TNULL;
 }
 
-void TUnk7F28E5DC::Unk7F28E61C()
+void TUnk7F28E5DC::RunCallback()
 {
     if (m_fnCallback)
         m_fnCallback();

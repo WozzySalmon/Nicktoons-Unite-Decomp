@@ -20,7 +20,7 @@ void T2GUIRectangle::Create(TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_fUnk38 = a_fHeight;
 }
 
-void T2GUIRectangle::Unk7F2AE64C(TINT a_iValue)
+void T2GUIRectangle::SetWholeTexture(TINT a_iValue)
 {
     m_pUnk4C = (void *)a_iValue;
     m_aUV[0].Set(0.0f, 0.0f);
@@ -29,7 +29,7 @@ void T2GUIRectangle::Unk7F2AE64C(TINT a_iValue)
     m_aUV[3].Set(0.0f, 1.0f);
 }
 
-void T2GUIRectangle::Unk7F2AE684(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1, const TFLOAT *a_pf2,
+void T2GUIRectangle::SetTextureAndUVs(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT *a_pf1, const TFLOAT *a_pf2,
                                const TFLOAT *a_pf3)
 {
     m_pUnk4C = a_pUnk;
@@ -39,7 +39,7 @@ void T2GUIRectangle::Unk7F2AE684(void *a_pUnk, const TFLOAT *a_pf0, const TFLOAT
     m_aUV[3] = *(const TVector2 *)a_pf3;
 }
 
-void T2GUIRectangle::Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
+void T2GUIRectangle::SetUV(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const TVector2 *a_pUV2,
                                const TVector2 *a_pUV3)
 {
     m_aUV[0] = *a_pUV0;
@@ -48,7 +48,7 @@ void T2GUIRectangle::Unk7F2AE6CC(const TVector2 *a_pUV0, const TVector2 *a_pUV1,
     m_aUV[3] = *a_pUV3;
 }
 
-void T2GUIRectangle::Unk7F2AE710(const T2GUITextureSection *a_pEntry)
+void T2GUIRectangle::SetMaterial(const T2GUITextureSection *a_pEntry)
 {
     m_pUnk4C = a_pEntry->m_pUnk18;
     const TFLOAT *pf = &a_pEntry->m_fUnk20;
@@ -60,7 +60,7 @@ void T2GUIRectangle::Unk7F2AE710(const T2GUITextureSection *a_pEntry)
     }
 }
 
-void T2GUIRectangle::Unk7F2AE748(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3)
+void T2GUIRectangle::GetUV(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3)
 {
     *a_pUV0 = m_aUV[0];
     *a_pUV1 = m_aUV[1];

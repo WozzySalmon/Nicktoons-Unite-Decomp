@@ -79,17 +79,17 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
         m_apModels[i]->SetVisible(0);
         Unk7F05D374(m_apModels[i]);
     }
-    m_oUnk08.Unk7F1E4F90(30.3f, 2.5f);
-    m_oUnk08.Unk7F1E4F90(-7.58f, 0.5f);
-    m_oUnk08.Unk7F1E4F90(-2.94f, 0.0f);
-    m_oUnk4C.Unk7F1E4F90(1.52f, 0.1f);
-    m_oUnk4C.Unk7F1E4F90(7.2f, 2.0f);
-    m_oUnk4C.Unk7F1E4F90(5.88f, 3.0f);
-    m_oUnk90.Unk7F1E4F90(2.72f, 1.5f);
-    m_oUnk90.Unk7F1E4F90(-4.0f, 0.5f);
-    m_oUnkD4.Unk7F1E4F90(5.38f, 0.99f);
-    m_oUnkD4.Unk7F1E4F90(0.125f, 1.0f);
-    m_oUnkD4.Unk7F1E4F90(-5.88f, 0.0f);
+    m_oUnk08.AddKey(30.3f, 2.5f);
+    m_oUnk08.AddKey(-7.58f, 0.5f);
+    m_oUnk08.AddKey(-2.94f, 0.0f);
+    m_oUnk4C.AddKey(1.52f, 0.1f);
+    m_oUnk4C.AddKey(7.2f, 2.0f);
+    m_oUnk4C.AddKey(5.88f, 3.0f);
+    m_oUnk90.AddKey(2.72f, 1.5f);
+    m_oUnk90.AddKey(-4.0f, 0.5f);
+    m_oUnkD4.AddKey(5.38f, 0.99f);
+    m_oUnkD4.AddKey(0.125f, 1.0f);
+    m_oUnkD4.AddKey(-5.88f, 0.0f);
 }
 
 TUnk7F1D9EBC::~TUnk7F1D9EBC()
@@ -105,11 +105,11 @@ void TUnk7F1D9EBC::Start(TINT a_iKey)
     TUnk7F1E4F50 *pFirst = &m_oUnk08;
     m_iKey = a_iKey;
     m_fTimer = 0.5f;
-    pFirst->Unk7F1E5038();
+    pFirst->Reset();
     TUnk7F1E4F50 *pSecond = &m_oUnk4C;
-    pSecond->Unk7F1E5038();
-    m_oUnk90.Unk7F1E5038();
-    m_oUnkD4.Unk7F1E5038();
+    pSecond->Reset();
+    m_oUnk90.Reset();
+    m_oUnkD4.Reset();
     TVector4 vColour;
     Unk7F07F95C(a_iKey, &vColour);
     m_apModels[0]->SetPosition(vColour);
@@ -127,10 +127,10 @@ void TUnk7F1D9EBC::Start(TINT a_iKey)
 void TUnk7F1D9EBC::Restart()
 {
     m_fTimer = 0.5f;
-    m_oUnk08.Unk7F1E5038();
-    m_oUnk4C.Unk7F1E5038();
-    m_oUnk90.Unk7F1E5038();
-    m_oUnkD4.Unk7F1E5038();
+    m_oUnk08.Reset();
+    m_oUnk4C.Reset();
+    m_oUnk90.Reset();
+    m_oUnkD4.Reset();
     m_apModels[1]->SetVisible(0);
 }
 
@@ -151,11 +151,11 @@ TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
         return TFALSE;
     }
     TUnk7F1E4F50 *pFirst = &m_oUnk08;
-    pFirst->Unk7F1E504C(a_fDeltaTime);
+    pFirst->Update(a_fDeltaTime);
     TFLOAT fFirst = pFirst->m_fUnk38;
     TMath::Clip(fFirst, 0.001f, 3.0f);
     TUnk7F1E4F50 *pSecond = &m_oUnk4C;
-    pSecond->Unk7F1E504C(a_fDeltaTime);
+    pSecond->Update(a_fDeltaTime);
     TFLOAT fSecond = pSecond->m_fUnk38;
     TMath::Clip(fSecond, 0.001f, 3.0f);
     TVector4 vScale;
@@ -172,12 +172,12 @@ TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
         }
         TUnk7F1E4F50 *pThird = &m_oUnk90;
         TUnk7F1E4F50 *pFourth = &m_oUnkD4;
-        pThird->Unk7F1E504C(a_fDeltaTime);
+        pThird->Update(a_fDeltaTime);
         TFLOAT fThird = pThird->m_fUnk38;
         TMath::Clip(fThird, 0.5f, 1.5f);
         vScale.Set(fThird, 0.9f, fThird, 1.0f);
         m_apModels[1]->m_vUnk20 = vScale;
-        pFourth->Unk7F1E504C(a_fDeltaTime);
+        pFourth->Update(a_fDeltaTime);
         TFLOAT fFourth = pFourth->m_fUnk38;
         TMath::Clip(fFourth, 0.0f, 1.0f);
         m_apModels[1]->SetOpacity(fFourth);

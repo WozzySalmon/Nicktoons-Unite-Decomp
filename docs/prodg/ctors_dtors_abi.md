@@ -266,7 +266,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - A member struct with a user-declared `operator=` copies field by field; a plain structure is copied as one block (`lwz` of words 0, 3, 1, 2). `m_oRect = other` for a 16-byte plain struct gives the original's order.
 
 <!-- archive: L1055-L1056 -->
-- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `Unk7F29F33C(table[i])` (`TPString8StaticArray<N>`).
+- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `SetString(table[i])` (`TPString8StaticArray<N>`).
 
 ## Findings from the camera controller unit (Init)
 

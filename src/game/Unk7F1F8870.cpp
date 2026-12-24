@@ -46,10 +46,10 @@ TUnk7F1F8870::TUnk7F1F8870()
 
 TUnk7F1F8870::~TUnk7F1F8870()
 {
-    Unk7F1F9684();
+    Stop();
 }
 
-void TUnk7F1F8870::Unk7F1F8A7C(TINT a_iType, void *a_pUnk)
+void TUnk7F1F8870::Start(TINT a_iType, void *a_pUnk)
 {
     m_pOwner = (ANTCharEntity *)a_pUnk;
     m_uiUnk10 = a_iType;
@@ -58,58 +58,58 @@ void TUnk7F1F8870::Unk7F1F8A7C(TINT a_iType, void *a_pUnk)
         break;
     case 1: {
         TString8 oName("fx_damageboostorbits", 0);
-        Unk7F1F97E4(&lbl_80197194, oName);
+        CreateOrbitModels(&lbl_80197194, oName);
         break;
     }
     case 2: {
         TString8 oName("fx_unlimitedpowerorbits", 0);
-        Unk7F1F97E4(&lbl_801971A8, oName);
+        CreateOrbitModels(&lbl_801971A8, oName);
         break;
     }
     case 3: {
         TString8 oName("fx_invulnerabilityorbits", 0);
-        Unk7F1F97E4(TNULL, oName);
+        CreateOrbitModels(TNULL, oName);
         break;
     }
     case 10: {
         TVector4 oColour(0.87059f, 0.97647f, 0.1490196f, 0.0f);
-        Unk7F1F9978(&lbl_801971A0, &lbl_80196F40, &oColour, &lbl_80197130, "fx_pickupvolumelighthealth");
+        CreateEffects(&lbl_801971A0, &lbl_80196F40, &oColour, &lbl_80197130, "fx_pickupvolumelighthealth");
         break;
     }
     case 9:
     case 11: {
         TVector4 oColour(0.965f, 0.369f, 1.0f, 0.0f);
-        Unk7F1F9978(&lbl_801971A4, &lbl_80196F40, &oColour, &lbl_80197134, "fx_pickupvolumelightpower");
+        CreateEffects(&lbl_801971A4, &lbl_80196F40, &oColour, &lbl_80197134, "fx_pickupvolumelightpower");
         break;
     }
     case 4: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk7F1F9978(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 5: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk7F1F9978(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&lbl_801971A0, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 6: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk7F1F9978(&lbl_801971A4, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&lbl_801971A4, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 7: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk7F1F9978(&lbl_80197198, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&lbl_80197198, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     case 8: {
         TVector4 oColour(0.0f, 0.0f, 0.0f, 0.0f);
-        Unk7F1F9978(&lbl_8019719C, TNULL, &oColour, TNULL, TNULL);
+        CreateEffects(&lbl_8019719C, TNULL, &oColour, TNULL, TNULL);
         break;
     }
     }
     m_fTime = 0.0f;
-    Unk7F1F8D28(0.0f);
+    Update(0.0f);
 }
 
 // Whether an effect has its particle (the name is a guess).
@@ -118,7 +118,7 @@ static inline TBOOL IsRunning(const TUnk7F1E8F14 &a_rcEffect)
     return a_rcEffect.m_pParticle != TNULL;
 }
 
-void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
+void TUnk7F1F8870::Update(TFLOAT a_fDeltaTime)
 {
     TINT i;
     switch ((TINT)m_uiUnk10) {
@@ -160,7 +160,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
     }
     case 4 ... 11: {
         if (m_pEmitter == TNULL) {
-            Unk7F1F9684();
+            Stop();
             return;
         }
         m_pEmitter->m_pUnkC->m_pUnk0->m_vPosition = m_pOwner->m_vTranslation;
@@ -171,7 +171,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             if (m_aoModels[0])
                 m_aoModels[0]->SetOpacity(fAlpha);
             if (!m_pEmitter->GetNumParticles())
-                Unk7F1F9684();
+                Stop();
         } else {
             if (m_fTime < 1.0f) {
                 TFLOAT fTarget = lbl_801984D0 * 3.0f * m_fTime;
@@ -209,12 +209,12 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
             }
         }
         if (IsRunning(m_aoEffects[0])) {
-            m_aoEffects[0].Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
-            m_aoEffects[0].Unk7F1E9388(fAlpha);
+            m_aoEffects[0].UpdateAt(m_pOwner->m_vTranslation, a_fDeltaTime);
+            m_aoEffects[0].SetAlpha(fAlpha);
         }
         if (IsRunning(m_aoEffects[1])) {
-            m_aoEffects[1].Unk7F1E907C(m_pOwner->m_vTranslation, a_fDeltaTime);
-            m_aoEffects[1].Unk7F1E9388(fAlpha);
+            m_aoEffects[1].UpdateAt(m_pOwner->m_vTranslation, a_fDeltaTime);
+            m_aoEffects[1].SetAlpha(fAlpha);
         }
         if (m_aoModels[0]) {
             if (fSize > 0.0f)
@@ -231,7 +231,7 @@ void TUnk7F1F8870::Unk7F1F8D28(TFLOAT a_fDeltaTime)
     }
     }
 }
-void TUnk7F1F8870::Unk7F1F9684()
+void TUnk7F1F8870::Stop()
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_aoModels[i]) {
@@ -244,7 +244,7 @@ void TUnk7F1F8870::Unk7F1F9684()
     for (TINT i = 0; i < 2; i++, pEffect++) {
         TBOOL bEffect = (pEffect->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bEffect == 1)
-            pEffect->Unk7F1E8FDC();
+            pEffect->ReleaseParticle();
     }
     switch ((TINT)m_uiUnk10) {
     case 4 ... 11:
@@ -265,10 +265,10 @@ void TUnk7F1F8870::Unk7F1F9684()
     m_uiUnk10 = 0;
 }
 
-void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rModel)
+void TUnk7F1F8870::CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel)
 {
     if (a_pName != TNULL)
-        m_apSystems[0] = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_apSystems[0] = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     else
         m_apSystems[0] = TNULL;
     if (!a_rModel.IsEmpty()) {
@@ -283,34 +283,34 @@ void TUnk7F1F8870::Unk7F1F97E4(const TPString8 *a_pName, const TString8 &a_rMode
     }
 }
 
-void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
+void TUnk7F1F8870::CreateEffects(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
                                const TPString8 *a_pName3, const TCHAR *a_szModel)
 {
     AParticle *pParticle;
     TUnk7F1E8F14 *pEffect;
     AParticleEmitter *pEmitter = TNULL;
     if (a_pName1 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             m_pEmitter = pSystem->GetEmitter(*a_pName1);
     }
     if (a_pName2 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName2, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName2, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName2);
         if (pEmitter) {
             pEffect = &m_aoEffects[0];
             pParticle = pEmitter->EmitOne();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
-            pEffect->Unk7F1E8F20(5.0f, 0.0f, *a_pColour);
+            pEffect->Init(5.0f, 0.0f, *a_pColour);
             if (pParticle)
-                pEffect->Unk7F1E8F50(pParticle);
+                pEffect->SetParticle(pParticle);
             m_pParticle = pParticle;
         }
     }
     pEmitter = TNULL;
     if (a_pName3 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*a_pName3, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName3, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName3);
         if (pEmitter) {
@@ -318,9 +318,9 @@ void TUnk7F1F8870::Unk7F1F9978(const TPString8 *a_pName1, const TPString8 *a_pNa
             pParticle = pEmitter->EmitOne();
             pEmitter->m_pUnkC->m_iUnk88 = 1;
             TVector4 oWhite(1.0f, 1.0f, 1.0f, 0.0f);
-            pEffect->Unk7F1E8F20(5.0f, 0.0f, oWhite);
+            pEffect->Init(5.0f, 0.0f, oWhite);
             if (pParticle)
-                pEffect->Unk7F1E8F50(pParticle);
+                pEffect->SetParticle(pParticle);
         }
     }
     if (a_szModel != TNULL) {

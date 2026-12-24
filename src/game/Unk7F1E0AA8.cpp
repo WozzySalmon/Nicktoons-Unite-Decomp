@@ -30,7 +30,7 @@ void TUnk80195D50::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector
 {
     if (m_apEmitters[a_iKind] == TNULL) {
         TPString8 aNames[NUM_KINDS] = { lbl_80197210, lbl_80197218, lbl_80197214 };
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             aNames[a_iKind], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             m_apEmitters[a_iKind] = pSystem->GetEmitter(aNames[a_iKind]);

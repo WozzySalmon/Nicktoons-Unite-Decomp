@@ -79,7 +79,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   blocks (`TNativeFile::ReadFile`).
 
 <!-- archive: L564-L567 -->
-- **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
+- **`add rD, rOffset, rBase`:** In `TOrderTable::TakePacketMemory`, `&p[i]`,
   `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
   gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
   (integers, offset written first) gave the original's offset-first `add`.
@@ -285,7 +285,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1012-L1012 -->
 - **`T::GetSingleton()->F(...)` vs `T::ms_pSingleton->F(...)`:** when the arguments contain calls (`*Owner()->Box()`), an inline `GetSingleton()` call in the object expression is precomputed with them, left to right, so the singleton is loaded first into a saved register (`lwz r30,lbl_801958E8` before the argument's virtual call); a plain `ms_pSingleton->` is loaded last, straight into r3 (ANTCharEntity fn_7F0777E4, AGndMotorComponent fn_7F0B7290).
-- **A global first argument loaded before a later argument's call:** `F(g_pView, n, pOwner->Size(1), m)` (or `((T *)g_pView)->F(...)`) loads `g_pView` into a saved register before the virtual call (arguments are expanded left to right, and at `-O2` a memory argument is copied into a pseudo there). The original loaded it last, straight into r3: the call's result was read into a local first (`TINT iSize = pOwner->Size(1); F(g_pView, n, iSize, m);`, AParticleEmitter slot 9; the same `lwz r3,lbl_80195E70` after `mr r5,r3` is in the other `Unk7F21E884` callers).
+- **A global first argument loaded before a later argument's call:** `F(g_pView, n, pOwner->Size(1), m)` (or `((T *)g_pView)->F(...)`) loads `g_pView` into a saved register before the virtual call (arguments are expanded left to right, and at `-O2` a memory argument is copied into a pseudo there). The original loaded it last, straight into r3: the call's result was read into a local first (`TINT iSize = pOwner->Size(1); F(g_pView, n, iSize, m);`, AParticleEmitter slot 9; the same `lwz r3,lbl_80195E70` after `mr r5,r3` is in the other `GetBatch` callers).
 
 <!-- archive: L1013-L1013 -->
 - **An array base kept in a register:** `T &operator[](int i) { T *p = m_aItems; return p[i]; }` makes ProDG keep `&array.m_aItems[0]` (from the constructor loop) in a saved register and index it with `mulli; lwzx base,off`; `return m_aItems[i];` folds the member offset into the index instead (`addi off,off,0x10; lwzx this,off`).
@@ -1065,7 +1065,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   index is the first operand of `lwzx` (`lwzx r0,r9,r5`) and takes `r9`,
   where a `TUINT8 *pSrc` gives `lwzx r9,r5,r0`. A byte load without a
   shift keeps the buffer first (`lbzx r0,r5,r9`). TUnk7F2B45F4's mipmap
-  builder (`Unk7F2B4DB8`) matched this way.
+  builder (`GenerateMips`) matched this way.
 - **A pointer to a member byte array:** when the original reads the first
   byte at the full offset (`lbz r0,0x24(r9)`), then makes the array's
   address (`addi r9,r9,0x24`) and reads the others from it (`lbz r11,1(r9)`),
@@ -1111,7 +1111,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   expression" in the `-dG` dump), and that copy lives in a saved register
   until the loop. When the original's `lis r22, K@ha` sits in a block
   before any use of `K` in this source, the original computed `K` there
-  in code that later died: in `TUnk7F1E7DC8::Unk7F1E8444`,
+  in code that later died: in `TUnk7F1E7DC8::Update`,
   `TFLOAT fAlpha = 0.0f;` before an `if`/`else` that assigns `fAlpha` on
   both paths (flow deletes the dead load later; the `lis` copy stays).
 
@@ -1264,7 +1264,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
     The permuter found the same thing with a dummy `int` holding 0.
   - A `!=` result's register (`li r29,1 ... li r29,0`) used for the
     material's `TPString8` and `TNULL` stores, and the texture pointer's
-    `li r26,0` kept separate (`TUnk7F21D4E8::Unk7F21E01C`): declare
+    `li r26,0` kept separate (`TUnk7F21D4E8::ReadLibrary`): declare
     `pTexture = TNULL` after the other `TNULL` local, so the `!=` result
     is still the first register in the class when the stores are seen.
 - **A loop's list node kept in a saved register (`mr r30,r4` in the
@@ -1396,7 +1396,7 @@ goes through TRef's pointer constructor, whose test of the pointer is folded
 away but still ends CSE's path, so nothing after it shares the old zero. In a
 class, it is `m_strName(TNULL)` in the constructor's initialiser list. Four
 functions matched with it at once, one from 377 differing instructions
-(Unk7F21C73C fn_7F21E01C, APropWaterCrater, AEnemyTrigger, APropShakable). An
+(GetEffectKind fn_7F21E01C, APropWaterCrater, AEnemyTrigger, APropShakable). An
 empty loop or a test that does nothing at the same place gives the same code:
 when `tools/emptyloop.py` points at such a place, look for an inline
 constructor or setter that takes a null first.

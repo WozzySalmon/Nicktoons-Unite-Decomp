@@ -264,7 +264,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
         ANTCharEntity::Tick(a_fDeltaTime);
     }
     if (m_pUnk3B4 != TNULL)
-        m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
+        m_pUnk3B4->Update(a_fDeltaTime);
 }
 
 TINT AEnemy::CanBePossessed()
@@ -449,9 +449,9 @@ void AEnemy::SetStunEffect(TINT a_iUnk)
     if (m_pUnk3B4 != TNULL) {
         if (a_iUnk) {
             if (m_pUnk3B4->m_iUnk18 == 0)
-                m_pUnk3B4->Unk7F1E5FF8();
+                m_pUnk3B4->Start();
         } else if (m_pUnk3B4->m_iUnk18 == 1) {
-            m_pUnk3B4->Unk7F1E6144();
+            m_pUnk3B4->Stop();
         }
     }
 }
@@ -726,7 +726,7 @@ void AEnemy::ReleaseFromPoofer()
         SetVisible(1);
         SetPosition(m_pUnk3B8->m_vTranslation);
         TUnk7F21D4E8 *pParticles = TUnk7F21D4E8::ms_pSingleton;
-        pParticles->Unk7F21D4E8(s_strEnemyPooferPuff.m_oString, GetCentre(), TVector4::VEC_NEGY, TTRUE);
+        pParticles->StartEffect(s_strEnemyPooferPuff.m_oString, GetCentre(), TVector4::VEC_NEGY, TTRUE);
         m_pUnk3B8->SetVisible(0);
         m_pUnk3B8->SetInHash(0);
         m_pUnk3B8->m_pUnk20->m_iUnk38 = 0;

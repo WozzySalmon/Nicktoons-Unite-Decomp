@@ -21,10 +21,10 @@ ACrystalFire::ACrystalFire()
 {
     m_pUnk1D0 = 0;
 
-    m_oUnk100.Unk7F1E4F90(8.0f, 1.0f);
-    m_oUnk100.Unk7F1E4F90(-2.67f, 0.0f);
-    m_oUnk144.Unk7F1E4F90(-0.4f, 0.9f);
-    m_oUnk144.Unk7F1E4F90(-3.6f, 0.0f);
+    m_oUnk100.AddKey(8.0f, 1.0f);
+    m_oUnk100.AddKey(-2.67f, 0.0f);
+    m_oUnk144.AddKey(-0.4f, 0.9f);
+    m_oUnk144.AddKey(-3.6f, 0.0f);
 }
 
 void ACrystalFire::LoadModel(const TString8 &a_rModelName)
@@ -66,7 +66,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk188) {
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
 
-        pUnk144->Unk7F1E504C(a_fDeltaTime);
+        pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
@@ -86,7 +86,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
                                     ((TINT)(fB * 255.0f) << 8) | (TINT)(fValue * 255.0f);
 
             TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
-            pUnk100->Unk7F1E504C(a_fDeltaTime);
+            pUnk100->Update(a_fDeltaTime);
             TFLOAT fColour = pUnk100->m_fUnk38 * m_fUnk1D4;
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;

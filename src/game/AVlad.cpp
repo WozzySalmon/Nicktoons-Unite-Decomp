@@ -155,7 +155,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
     if (IsDead() != 0 && GetState() != 0x83) {
         OnDeath();
         if (m_pUnk4AC->m_iUnk18 != 0)
-            m_pUnk4AC->Unk7F1E6144();
+            m_pUnk4AC->Stop();
         FindComponent<AVladSchedule>()->StartSchedule(0x10);
     }
     if (pTarget && m_iUnk418 == 0)
@@ -171,7 +171,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
         m_fUnk438 = g_pUnk80195B1C->m_pUnkC->m_fUnkD0;
     }
 
-    m_pUnk4AC->Unk7F1E621C(a_fDeltaTime);
+    m_pUnk4AC->Update(a_fDeltaTime);
     m_pShield410->Tick(a_fDeltaTime);
     UpdateHandEffect(a_fDeltaTime);
     UpdatePhase();
@@ -218,7 +218,7 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
             }
         }
     }
-    pFists->Unk7F1E9F34(a_fDeltaTime);
+    pFists->Update(a_fDeltaTime);
 }
 
 void AVlad::UpdatePhase()
@@ -284,13 +284,13 @@ void AVlad::SetPhase(TINT a_iState)
         if (m_pShield410->IsUp() != 0)
             m_pShield410->Lower();
         if (m_pUnk4AC->m_iUnk18 == 0)
-            m_pUnk4AC->Unk7F1E5FF8();
+            m_pUnk4AC->Start();
         break;
     case 1:
     case 3:
     case 5:
         if (m_pUnk4AC->m_iUnk18 != 0)
-            m_pUnk4AC->Unk7F1E6144();
+            m_pUnk4AC->Stop();
         m_iUnk414 = 1;
         break;
     }
@@ -316,9 +316,9 @@ void AVlad::UpdateHandEffect(TFLOAT a_fDeltaTime)
             oModel->GetBoneMatrix(m_iUnk420, oHand);
         }
         oHand.GetTranslation(vHand);
-        m_oUnk49C.Unk7F1E5410(vHand);
+        m_oUnk49C.SetPosition(vHand);
     } else {
-        m_oUnk49C.Unk7F1E53A8();
+        m_oUnk49C.Stop();
     }
 }
 
@@ -514,9 +514,9 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strShoot) {
         FireAtTarget();
     } else if (pFrame->m_strName == s_strVladFastMissileFire.m_oString) {
-        m_oUnk4B0.Unk7F1E9C44();
+        m_oUnk4B0.Start();
     } else if (pFrame->m_strName == s_strVladFastMissileStopFiring.m_oString) {
-        m_oUnk4B0.Unk7F1E9EE8();
+        m_oUnk4B0.Stop();
     }
 }
 
@@ -544,7 +544,7 @@ void AVlad::PlayStateAnimation(TINT a_iState)
             oModel->GetBoneMatrix(m_iUnk420, oHand);
         }
         oHand.GetTranslation(vHand);
-        m_oUnk49C.Unk7F1E5320(vHand);
+        m_oUnk49C.Start(vHand);
         break;
     }
     case 0x50: {
@@ -687,14 +687,14 @@ void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
         if (m_pShield410->IsUp() != 0)
             m_pShield410->PreRenderUpdate();
     }
-    m_oUnk4B0.Unk7F1EA844();
+    m_oUnk4B0.UpdateBillboards();
 }
 
 void AVlad::StopHelperEffect()
 {
     TUnk7F1E939C *pHelper = &m_oUnk4B0;
     if (pHelper->m_iUnk3C != 0)
-        pHelper->Unk7F1E9EB0();
+        pHelper->Cancel();
 }
 
 TFLOAT AVlad::GetAttackDelay()
@@ -728,7 +728,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
         m_pShield410->Lower();
     TUnk7F1E5D34 *pEffect = m_pUnk4AC;
     if (pEffect->m_iUnk18 != 0)
-        pEffect->Unk7F1E6144();
+        pEffect->Stop();
     AEnemy::SetFrozen(a_iUnk);
 }
 

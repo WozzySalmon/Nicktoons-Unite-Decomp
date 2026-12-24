@@ -380,7 +380,7 @@ void TGUIManager::Error(const TString8 &a_rcTitle, const TString8 &a_rcMessage)
                                  "\000T\000G\000U\000I\000M\000a\000n\000a\000g\000e\000r\000:\000\n\000\t\000%\000s"
                                  "\000\n\000"),
                     TString16(a_rcMessage.m_pBuffer).GetString())
-            .Unk7F29FDE4();
+            .ConvertToStaticBuffer();
     }
     RuntimeError oError((TString16(a_rcTitle)), TString16(a_rcMessage));
     GetSingleton()->m_oErrorEmitter.Throw(&oError);
@@ -395,7 +395,7 @@ void TGUIManager::Error(const TString8 &a_rcMessage)
                                  "\000T\000G\000U\000I\000M\000a\000n\000a\000g\000e\000r\000:\000\n\000\t\000%\000s"
                                  "\000\n\000"),
                     TString16(a_rcMessage.m_pBuffer).GetString())
-            .Unk7F29FDE4();
+            .ConvertToStaticBuffer();
     }
     RuntimeError oError(TString16(""), TString16(a_rcMessage));
     GetSingleton()->m_oErrorEmitter.Throw(&oError);

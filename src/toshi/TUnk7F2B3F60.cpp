@@ -22,17 +22,17 @@ void TUnk7F2B3F60::Update()
 {
     if (IsDirty() == 1) {
         if (m_eCameraMode == 0) {
-            Unk7F2B4038();
-            Unk7F2B4158();
+            ComputePerspectiveMatrix();
+            ComputePerspectiveFrustum();
         } else {
-            Unk7F2B42E4();
-            Unk7F2B43C4();
+            ComputePerspectiveProjection();
+            ComputeOrthographicFrustum();
         }
     }
-    Unk7F2B44B4();
+    LoadProjection();
 }
 
-void TUnk7F2B3F60::Unk7F2B4038()
+void TUnk7F2B3F60::ComputePerspectiveMatrix()
 {
     PROJECTIONPARAMS oProjParams = m_ProjParams;
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
@@ -57,7 +57,7 @@ void TUnk7F2B3F60::Unk7F2B4038()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::Unk7F2B4158()
+void TUnk7F2B3F60::ComputePerspectiveFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -83,7 +83,7 @@ void TUnk7F2B3F60::Unk7F2B4158()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::Unk7F2B42E4()
+void TUnk7F2B3F60::ComputePerspectiveProjection()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -107,7 +107,7 @@ void TUnk7F2B3F60::Unk7F2B42E4()
     m_oUnk3D0.Transpose(oMatrix);
 }
 
-void TUnk7F2B3F60::Unk7F2B43C4()
+void TUnk7F2B3F60::ComputeOrthographicFrustum()
 {
     const PROJECTIONPARAMS &rProjParams = m_ProjParams;
     const VIEWPORTPARAMS &rViewportParams = m_oParams;
@@ -125,7 +125,7 @@ void TUnk7F2B3F60::Unk7F2B43C4()
     m_aFrustumPlanes[5].AsVector4().Set(0.0f, 0.0f, 1.0f, rProjParams.m_fFarClip);
 }
 
-void TUnk7F2B3F60::Unk7F2B44B4()
+void TUnk7F2B3F60::LoadProjection()
 {
     if (m_eCameraMode == 0)
         Unk8003E340(&m_oUnk3D0, 0);

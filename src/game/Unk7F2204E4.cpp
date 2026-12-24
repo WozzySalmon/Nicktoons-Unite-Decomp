@@ -21,9 +21,9 @@ public:
     virtual TINT GetType() { return 10; }                                  // slot 17
 
     // Copies the view's four corner vectors and normalises them.
-    void Unk7F2208CC();
+    void CopyViewCorners();
     // Moves a_rBase along the curve at a_fTime (clamped to m_fUnk140).
-    TVector4 Unk7F2209B8(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase);
+    TVector4 GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase);
 
     TVector4 m_vUnk120;      // 0x120
     TVector4 m_vUnk130;      // 0x130
@@ -50,7 +50,7 @@ void TUnk7F2204E4::Unk11()
 {
     m_iUnk150 = 0;
     m_usUnkCC = m_usCount = 0;
-    Unk7F2208CC();
+    CopyViewCorners();
     TUnk7F226548::Unk11();
 }
 
@@ -59,7 +59,7 @@ void TUnk7F2204E4::Unk12()
     TUnk7F226548::Unk12();
 }
 
-void TUnk7F2204E4::Unk7F2208CC()
+void TUnk7F2204E4::CopyViewCorners()
 {
     m_vUnk160 = g_pUnk7F221854View->m_aCorners[2];
     m_vUnk170 = g_pUnk7F221854View->m_aCorners[0];
@@ -71,7 +71,7 @@ void TUnk7F2204E4::Unk7F2208CC()
     m_vUnk190.Normalise();
 }
 
-TVector4 TUnk7F2204E4::Unk7F2209B8(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
+TVector4 TUnk7F2204E4::GetCurvePosition(TFLOAT a_fTime, const TVector4 &a_rAxis, const TVector4 &a_rBase)
 {
     if (a_fTime > m_fUnk140)
         a_fTime = m_fUnk140;
@@ -122,7 +122,7 @@ void TUnk7F2204E4::Unk14()
     do {
         ASysMesh::LockBuffer oLock;
         TINT iMin = Unk1(1);
-        TUnk7F221854Batch *pBatch = Unk7F21E884(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -184,10 +184,10 @@ void TUnk7F2204E4::Unk14()
             vCorner3.Multiply(g_pUnk7F221854View->m_aCorners[3], fSize);
             if (m_iUnk14C != 0) {
                 TFLOAT fTime = m_fUnkE8 - m_oUnk1A4[i];
-                vCorner0 = Unk7F2209B8(fTime, m_vUnk170, vCorner0);
-                vCorner1 = Unk7F2209B8(fTime, m_vUnk160, vCorner1);
-                vCorner2 = Unk7F2209B8(fTime, m_vUnk190, vCorner2);
-                vCorner3 = Unk7F2209B8(fTime, m_vUnk190, vCorner3);
+                vCorner0 = GetCurvePosition(fTime, m_vUnk170, vCorner0);
+                vCorner1 = GetCurvePosition(fTime, m_vUnk160, vCorner1);
+                vCorner2 = GetCurvePosition(fTime, m_vUnk190, vCorner2);
+                vCorner3 = GetCurvePosition(fTime, m_vUnk190, vCorner3);
             }
             TVector4 &rPos = m_oPositions[i];
             i++;
@@ -196,6 +196,6 @@ void TUnk7F2204E4::Unk14()
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
             pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
         }
-        pBatch->Unk7F21BF6C(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->Unk7F21C12C(iSize));
+        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }

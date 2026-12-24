@@ -826,8 +826,8 @@ void AGhost::StartRibbon()
 {
     if (m_pUnk460 == TNULL) {
         const TCHAR *szType = "bone_ribbon_particles";
-        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0(szType, TNULL);
-        pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghost_guard_batton"));
+        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->TakeEffect(szType, TNULL);
+        pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->FindDefinition("ghost_guard_batton"));
         m_pUnk460 = pEffect;
         pEffect->Unk7F22A928(0x64);
         m_pUnk460->Unk7F22B778(1, TTRUE);

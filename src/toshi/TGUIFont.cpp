@@ -51,7 +51,7 @@ TUnk7F26245C::~TUnk7F26245C() {}
 
 TINT TUnk7F26245C::Unk7F2624F8() { return 0; }
 
-TBOOL TUnk7F26245C::Unk7F262500(const TUnk7F26245C &a_rOther)
+TBOOL TUnk7F26245C::CopyFrom(const TUnk7F26245C &a_rOther)
 {
     m_pUnk00 = a_rOther.m_pUnk00;
     m_pUnk04 = a_rOther.m_pUnk04;

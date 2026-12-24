@@ -92,9 +92,9 @@ void AFxTorch::StartEffects()
 {
     TVector4 oPosition = m_vTranslation;
     oPosition.y -= GetHalfSize()->y;
-    m_pFireEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
+    m_pFireEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
     oPosition.y -= m_fSmokeOffset;
-    m_pSmokeEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
+    m_pSmokeEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
     SetFireSound(1);
 }
 

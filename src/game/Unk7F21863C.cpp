@@ -58,7 +58,7 @@ TUnk7F21863C::~TUnk7F21863C()
     }
 }
 
-void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
+void TUnk7F21863C::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 {
     T2GUITextBox *pBoxText = &m_pUnkB8->m_oText;
     pBoxText->m_pUnk4C = (void *)a_wszText;
@@ -71,7 +71,7 @@ void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
     fTextWidth = 0.0f;
     fTextHeight = 0.0f;
     if (a_iBlink != 0) {
-        Unk7F218A1C();
+        UpdatePrompt();
         m_pText->GetDimensions(fTextWidth, fTextHeight);
         fTextHeight += 20.0f;
         TFLOAT *pPos = (TFLOAT *)((TUINT8 *)m_pText + 0xC);
@@ -84,7 +84,7 @@ void TUnk7F21863C::Unk7F218894(const TWCHAR *a_wszText, TINT a_iBlink)
 }
 
 // Puts the text of the first key bound to command 1 into the prompt.
-void TUnk7F21863C::Unk7F218A1C()
+void TUnk7F21863C::UpdatePrompt()
 {
     m_pText->RemoveFromParent();
     m_pText->m_oTransform.SetIdentity();
@@ -107,7 +107,7 @@ void TUnk7F21863C::Unk7F218A1C()
     m_pText->SetText(m_strUnkC8.GetString(0));
 }
 
-void TUnk7F21863C::Unk7F218BB4(TINT a_iEnabled)
+void TUnk7F21863C::SetPromptEnabled(TINT a_iEnabled)
 {
     m_iEnabled = a_iEnabled;
     m_pText->SetFlag(1, a_iEnabled);

@@ -84,7 +84,7 @@ TBOOL ANamedAnimationSet::Create(const PProperties *a_pProperties, TSkeleton *a_
 
     TQList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
     PProperties *pValue;
-    while ((pValue = a_pProperties->Unk7F285CBC(lbl_80196D00, (void **)&it)) != TNULL)
+    while ((pValue = a_pProperties->GetNextProperties(lbl_80196D00, (void **)&it)) != TNULL)
         CreateAnimation(pValue, a_pSkeleton);
 
     return TTRUE;

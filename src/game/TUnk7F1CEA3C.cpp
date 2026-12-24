@@ -80,7 +80,7 @@ void TUnk7F1CEA3C::Unk08(TFLOAT a_fDeltaTime)
         m_fUnk130 += a_fDeltaTime;
         if (m_fUnk130 > 1.0f) {
             m_iUnk134 = 1;
-            m_pUnk12C->Unk7F218BB4(1);
+            m_pUnk12C->SetPromptEnabled(1);
         }
     }
 }
@@ -93,9 +93,9 @@ void TUnk7F1CEA3C::ShowMessage(const TWCHAR *a_wszText)
     if (m_pUnk12C) {
         m_fUnk130 = 0.0f;
         m_iUnk134 = 0;
-        m_pUnk12C->Unk7F218894(a_wszText, TTRUE);
+        m_pUnk12C->SetMessage(a_wszText, TTRUE);
         m_pUnk12C->SetFlag(1, TTRUE);
-        m_pUnk12C->Unk7F218BB4(0);
+        m_pUnk12C->SetPromptEnabled(0);
         m_iUnk128 = TTRUE;
         TUnk8019565C30 *pColours = TUnk8019565C::ms_pSingleton->m_pUnk30;
         TUINT32 uiColour;

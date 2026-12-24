@@ -156,7 +156,7 @@ void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__12
 
 void Render(TUnk7F05EF50 *a_pThis) __asm__("Render__12TUnk7F05EF50");
 
-void Unk7F21F6E0(void *a_pThis) __asm__("Unk7F21F6E0__12TUnk7F21D4E8");
+void Update(void *a_pThis) __asm__("Update__12TUnk7F21D4E8");
 
 void UpdateMeshes(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
 
@@ -477,7 +477,7 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         if (bTerrain == TTRUE)
             ATerrainInterface::ms_pSingleton->UpdateSections();
     }
-    Unk7F21F6E0(lbl_80195DF0);
+    ::Update(lbl_80195DF0);
     pViewport->m_pRenderCtx->m_pCamera = pOldCamera;
     pStack->Pop();
     pViewport->End();

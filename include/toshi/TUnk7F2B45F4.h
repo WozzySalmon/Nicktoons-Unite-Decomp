@@ -17,23 +17,23 @@ public:
                  void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
     void Unk7F2B44F8(TINT a_iFlag);
-    void Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1); // also TTexture.h
-    void Unk7F2B4570();
-    void Unk7F2B459C(TUINT a_ui0, TUINT a_ui1); // also TTexture.h
-    void Unk7F2B45C8(TUINT a_ui0, TUINT a_ui1);
-    void Unk7F2B484C();
-    TUINT Unk7F2B499C(TINT a_uiFormat) const;
-    void Unk7F2B4A44(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
-    void Unk7F2B4B9C(TUINT a_ui0);
-    void Unk7F2B4DB8();
-    void Unk7F2B4F88();
-    void Unk7F2B5044();
-    void Unk7F2B5154();
-    void Unk7F2B5278();
-    void Unk7F2B5388();
-    void *Unk7F2B54BC();
-    void Unk7F2B5504(void *a_pOut);
-    void Unk7F2B55F4();
+    void Bind(TINT a_iUnk0, TINT a_iUnk1); // also TTexture.h
+    void DestroySelf();
+    void SetWrap(TUINT a_ui0, TUINT a_ui1); // also TTexture.h
+    void SetFilter(TUINT a_ui0, TUINT a_ui1);
+    void UpdateTexObj();
+    TUINT GetBitsPerTexel(TINT a_uiFormat) const;
+    void RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType);
+    void SetUpTwoTextureStages(TUINT a_ui0);
+    void GenerateMips();
+    void TileData();
+    void TileData4();
+    void TileData8();
+    void TileData16();
+    void TileData32();
+    void *LockData();
+    void LockAllMips(void *a_pOut);
+    void Unlock();
 
     TUINT8 *m_pData;       // 0x40
     TUINT32 m_uiFlags;     // 0x44

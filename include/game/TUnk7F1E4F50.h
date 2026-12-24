@@ -25,13 +25,13 @@ public:
     virtual ~TUnk7F1E4F50() {}
 
     // Adds a keyframe.
-    void Unk7F1E4F90(TFLOAT a_fRate, TFLOAT a_fTarget);
+    void AddKey(TFLOAT a_fRate, TFLOAT a_fTarget);
     // Removes the keyframes and restarts.
-    void Unk7F1E5010();
+    void ClearKeys();
     // Goes back to the start value and the first keyframe.
-    void Unk7F1E5038();
+    void Reset();
     // Advances the value by a_fDelta seconds.
-    void Unk7F1E504C(TFLOAT a_fDelta);
+    void Update(TFLOAT a_fDelta);
     // Always inlined; the out-of-line copy the vtable's unit emits was left
     // out by the original linker.
     TSTRIPPED Key *GetKey(TINT a_iIndex);

@@ -97,7 +97,7 @@ void AProjectileFreezeRayCharged::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileFreezeRayCharged::UpdateCrystal(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Tick(a_fDeltaTime);
-    m_oUnk70.Unk7F1E7084(a_fDeltaTime);
+    m_oUnk70.Update(a_fDeltaTime);
     if (m_pUnk64->m_iUnk188 == 0)
         Unk06();
 }
@@ -115,7 +115,7 @@ void AProjectileFreezeRayCharged::Unk07()
     if (m_pUnk64->m_iUnk188 != 0)
         m_pUnk64->Hide();
     if (m_oUnk70.GetTimeLeft() != -1.0f)
-        m_oUnk70.Unk7F1E70D4();
+        m_oUnk70.Cancel();
     m_aSnowflakes[0]->SetVisible(0);
     m_aSnowflakes[1]->SetVisible(0);
     if (m_pUnkD0) {
@@ -129,7 +129,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     if (lbl_8019806C == m_fUnk34) {
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
-        m_pUnkD0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        m_pUnkD0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
     }
 
@@ -146,7 +146,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
     TFLOAT fSpin = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
     m_aSnowflakes[0]->AddTurn(fSpin);
     m_aSnowflakes[1]->AddTurn(-fSpin);
-    m_oUnk4C.Unk7F1E6DA4(a_fDeltaTime);
+    m_oUnk4C.Update(a_fDeltaTime);
 
     TFLOAT fHalf = 0.5f;
     TFLOAT fCharge = m_oUnk4C.GetValue() + 1.0f;
@@ -174,7 +174,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 ANTWorldEntity *pEntity = GetHitEntity(pHit);
                 if (pEntity->Unk7F08470C())
-                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
+                    TUnk80195DA0::ms_pSingleton->FreezeEntity(pEntity);
                 vNormal = TVector4::VEC_POSY;
             } else {
                 while (oCur != oHits.End() && oCur->m_iUnk0 == 0)
@@ -193,7 +193,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
                     if (pEntity->Unk7F08470C())
-                        TUnk80195DA0::ms_pSingleton->Unk7F1FD598(pEntity);
+                        TUnk80195DA0::ms_pSingleton->FreezeEntity(pEntity);
                 }
                 m_pUnk64->Spawn(vHit, vNormal);
 
@@ -228,10 +228,10 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                     oMatrix.LookAtDirection(vUp, TVector4::VEC_POSZ);
                 else
                     oMatrix.LookAtDirection(vUp, TVector4::VEC_NEGY);
-                m_oUnk70.Unk7F1E6E70(oMatrix);
+                m_oUnk70.StartDelayed(oMatrix);
                 ASoundManager::ms_pSingleton->PlayCue3D(0x53, vHit.AsVector3(), -1.0f);
             } else {
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, vHit, vNormal, TTRUE);
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E2C, vHit, vNormal, TTRUE);
             }
 
             m_aSnowflakes[0]->SetVisible(0);

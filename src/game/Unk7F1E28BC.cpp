@@ -22,7 +22,7 @@ TUnk7F1E28BC::~TUnk7F1E28BC()
 {
 }
 
-void TUnk7F1E28BC::Unk7F1E2990(const TVector4 &a_rTarget)
+void TUnk7F1E28BC::Start(const TVector4 &a_rTarget)
 {
     if (m_iState != 1) {
         m_iCount = 0;
@@ -33,18 +33,18 @@ void TUnk7F1E28BC::Unk7F1E2990(const TVector4 &a_rTarget)
     }
 }
 
-void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
+void TUnk7F1E28BC::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
         break;
     case 1:
-        Unk7F1E2B10(a_fDeltaTime);
+        UpdateSpread(a_fDeltaTime);
         m_fUnk2C8 -= a_fDeltaTime;
         if (m_fUnk2C8 < 0.0f)
             m_fUnk2C8 = 0.0f;
         if (m_fUnk2C8 <= 0.0f && m_fUnk2CC <= 0.0f) {
-            Unk7F1E2F08();
+            ClearBeams();
             m_iState = 0;
         }
         break;
@@ -53,25 +53,25 @@ void TUnk7F1E28BC::Unk7F1E29F0(TFLOAT a_fDeltaTime)
         TUnk7F1DE9D0 &rBeam = m_aoBeams[i].m_oBeam;
         TBOOL bActive = rBeam.m_iUnk78 != 0;
         if (bActive == TTRUE) {
-            rBeam.m_vUnk40 = Unk7F1E3000(i);
-            rBeam.Update(Unk7F1E2F14(i), a_fDeltaTime);
+            rBeam.m_vUnk40 = GetBeamStart(i);
+            rBeam.Update(GetBeamEnd(i), a_fDeltaTime);
         }
     }
 }
 
-void TUnk7F1E28BC::Unk7F1E2B10(TFLOAT a_fDeltaTime)
+void TUnk7F1E28BC::UpdateSpread(TFLOAT a_fDeltaTime)
 {
     m_fUnk2CC -= a_fDeltaTime;
     if (m_fUnk2CC <= 0.0f) {
         m_fUnk2CC = 0.0f;
-        if (Unk7F1E2B98(m_iCount == 0 ? 1 : 2) == TTRUE) {
+        if (SpreadBeams(m_iCount == 0 ? 1 : 2) == TTRUE) {
             m_fUnk2CC = g_pUnk80195B1C->m_pUnkC->m_fUnk120;
             m_fUnk2C8 = g_pUnk80195B1C->m_pUnkC->m_fUnk11C;
         }
     }
 }
 
-TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
+TBOOL TUnk7F1E28BC::SpreadBeams(TINT a_iMax)
 {
     TUnk7F1E28BCCandidate aoCandidates[4];
     TINT iFound = 0;
@@ -92,7 +92,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
             TINT iBit = 1 << i;
             if (iFree & iBit) {
                 aoCandidates[iFound].m_iIndex = i;
-                aoCandidates[iFound].m_vPos = Unk7F1E3000(i);
+                aoCandidates[iFound].m_vPos = GetBeamStart(i);
                 iFound++;
             }
         }
@@ -127,7 +127,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
                     pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_pUnkA4 = pPlayer;
                     pBeam = &m_aoBeams[m_iCount];
-                    pBeam->m_oBeam.Fire(aoCandidates[e].m_vPos, Unk7F1E3000(m_iCount));
+                    pBeam->m_oBeam.Fire(aoCandidates[e].m_vPos, GetBeamStart(m_iCount));
                     m_iCount++;
                     pPlayer->HandleMessage(m_pUnk2E0 ? m_pUnk2E0 + 0x18 : TNULL, 0x65, TNULL);
                     iAdded++;
@@ -141,12 +141,12 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
     return bStarted;
 }
 
-void TUnk7F1E28BC::Unk7F1E2F08()
+void TUnk7F1E28BC::ClearBeams()
 {
     m_iCount = 0;
 }
 
-TVector4 TUnk7F1E28BC::Unk7F1E2F14(TINT a_iBeam)
+TVector4 TUnk7F1E28BC::GetBeamEnd(TINT a_iBeam)
 {
     TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
     if (pBeam->m_iUnkA0 == -1)
@@ -159,7 +159,7 @@ TVector4 TUnk7F1E28BC::Unk7F1E2F14(TINT a_iBeam)
     return pTo->m_pUnkA4->m_vTranslation;
 }
 
-TVector4 TUnk7F1E28BC::Unk7F1E3000(TINT a_iBeam)
+TVector4 TUnk7F1E28BC::GetBeamStart(TINT a_iBeam)
 {
     TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
     ANTWorldEntity *pEntity = pBeam->m_pUnkA4;

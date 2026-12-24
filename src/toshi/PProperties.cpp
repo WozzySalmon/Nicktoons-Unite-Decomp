@@ -4,36 +4,36 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TStringManager.h"
 
-PProperties *TUnk7F284E8C::Unk7F284E8C(void *a_pSymbol)
+PProperties *TUnk7F284E8C::CreateProperties(void *a_pSymbol)
 {
     PProperties *pProperties = new PProperties();
-    PProperties::Unk7F2854F0(a_pSymbol, *pProperties);
+    PProperties::LoadFromSymbol(a_pSymbol, *pProperties);
     return pProperties;
 }
 
-PPropertyName *TUnk7F284E8C::Unk7F284EE0(const TUnk7F284EE0 &a_rcName)
+PPropertyName *TUnk7F284E8C::CreateName(const TUnk7F284EE0 &a_rcName)
 {
     return new PPropertyName(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szName),
                              TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szSubName));
 }
 
-PPropertyValueArray *TUnk7F284E8C::Unk7F284FCC(const TUnk7F284FCC &a_rcValues)
+PPropertyValueArray *TUnk7F284E8C::CreateArray(const TUnk7F284FCC &a_rcValues)
 {
     PPropertyValueArray *pArray = new PPropertyValueArray(a_rcValues.m_iCount);
     for (TUINT32 i = 0; i < (TUINT32)a_rcValues.m_iCount; i++) {
-        PPropertyValue *pValue = Unk7F2852D8(a_rcValues.m_pValues[i]);
+        PPropertyValue *pValue = CreateValue(a_rcValues.m_pValues[i]);
         pArray->Push(*pValue);
         delete pValue;
     }
     return pArray;
 }
 
-TPString8 TUnk7F284E8C::Unk7F285290(const TUnk7F285290 &a_rcString)
+TPString8 TUnk7F284E8C::CreateString(const TUnk7F285290 &a_rcString)
 {
     return TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcString.m_szString);
 }
 
-PPropertyValue *TUnk7F284E8C::Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue)
+PPropertyValue *TUnk7F284E8C::CreateValue(const TUnk7F2852D8Value &a_rcValue)
 {
     PPropertyValue *pResult = TNULL;
     switch ((TUINT)a_rcValue.m_sRaw.m_iType) {
@@ -54,33 +54,33 @@ PPropertyValue *TUnk7F284E8C::Unk7F2852D8(const TUnk7F2852D8Value &a_rcValue)
         break;
     }
     case 4:
-        pResult = new PPropertyValue(Unk7F284E8C(a_rcValue.m_sRaw.m_uValue.m_pSymbol));
+        pResult = new PPropertyValue(CreateProperties(a_rcValue.m_sRaw.m_uValue.m_pSymbol));
         break;
     case 5: {
-        PPropertyName *pName = Unk7F284EE0(*a_rcValue.m_sRaw.m_uValue.m_pName);
+        PPropertyName *pName = CreateName(*a_rcValue.m_sRaw.m_uValue.m_pName);
         pResult = new PPropertyValue(*pName);
         if (pName != TNULL)
             delete pName;
         break;
     }
     case 7:
-        pResult = new PPropertyValue(Unk7F285290(a_rcValue.m_oString));
+        pResult = new PPropertyValue(CreateString(a_rcValue.m_oString));
         break;
     case 6:
-        pResult = new PPropertyValue(Unk7F284FCC(*a_rcValue.m_sRaw.m_uValue.m_pArray));
+        pResult = new PPropertyValue(CreateArray(*a_rcValue.m_sRaw.m_uValue.m_pArray));
         break;
     }
     return pResult;
 }
 
-TBOOL PProperties::Unk7F2854F0(void *a_pSymbol, PProperties &a_rOut)
+TBOOL PProperties::LoadFromSymbol(void *a_pSymbol, PProperties &a_rOut)
 {
     TUnk7F284E8C &rSymbol = *static_cast<TUnk7F284E8C *>(a_pSymbol);
     TQList<PProperty>::TNode &rRoot = a_rOut.m_llProperties.m_oRoot;
     TINT i = 0;
     while (i < rSymbol.m_iCount) {
-        PPropertyValue *pValue = TUnk7F284E8C::Unk7F2852D8(*rSymbol.m_pEntries[i].m_pValue);
-        PPropertyName *pName = TUnk7F284E8C::Unk7F284EE0(*rSymbol.m_pEntries[i].m_pName);
+        PPropertyValue *pValue = TUnk7F284E8C::CreateValue(*rSymbol.m_pEntries[i].m_pValue);
+        PPropertyName *pName = TUnk7F284E8C::CreateName(*rSymbol.m_pEntries[i].m_pName);
         PProperty *pProperty = new PProperty(*pName, *pValue);
         pProperty->m_pNext = static_cast<PProperty *>(&rRoot);
         pProperty->m_pPrev = rRoot.m_pPrev;
@@ -229,7 +229,7 @@ const PProperty *PProperties::FindProperty(const TPString8 &a_rcName,
     return TNULL;
 }
 
-PProperties *PProperties::Unk7F285CBC(const TPString8 &a_rcName, void **a_ppState) const
+PProperties *PProperties::GetNextProperties(const TPString8 &a_rcName, void **a_ppState) const
 {
     TQList<PProperty>::Iterator &rIt = *static_cast<TQList<PProperty>::Iterator *>(static_cast<void *>(a_ppState));
     const PProperty *pProperty = FindProperty(a_rcName, rIt);
@@ -249,7 +249,7 @@ void PProperties::Sort()
         m_llProperties.Push(it->pProperty);
 }
 
-PProperties *PProperties::Unk7F2862CC(const TPString8 &a_rcName)
+PProperties *PProperties::GetPropertiesNamed(const TPString8 &a_rcName)
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->IsType(PPropertyValue::TYPE_PROPS))
@@ -259,65 +259,65 @@ PProperties *PProperties::Unk7F2862CC(const TPString8 &a_rcName)
 
 TBOOL PProperties::GetOptionalPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F2864D0(a_rOut, a_rcName, TFALSE);
+    return GetBoolValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286520(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TUINT32 &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286570(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F2865C0(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286610(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286660(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetOptionalPropertyValue(TQuaternion &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F2866B0(a_rOut, a_rcName, TFALSE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TFALSE);
 }
 
 TBOOL PProperties::GetRequiredPropertyBool(TBOOL &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F2864D0(a_rOut, a_rcName, TTRUE);
+    return GetBoolValueOrFalse(a_rOut, a_rcName, TTRUE);
 }
 
 TBOOL PProperties::GetRequiredPropertyValue(TINT &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286520(a_rOut, a_rcName, TTRUE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TTRUE);
 }
 
 TBOOL PProperties::GetRequiredPropertyValue(TFLOAT &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F2865C0(a_rOut, a_rcName, TTRUE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TTRUE);
 }
 
 TBOOL PProperties::GetRequiredPropertyValue(TPString8 &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286610(a_rOut, a_rcName, TTRUE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TTRUE);
 }
 
 TBOOL PProperties::GetRequiredPropertyValue(TVector4 &a_rOut, const TPString8 &a_rcName) const
 {
-    return Unk7F286660(a_rOut, a_rcName, TTRUE);
+    return GetPropertyValueOrFalse(a_rOut, a_rcName, TTRUE);
 }
 
-TBOOL PProperties::Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetBoolValueOrFalse(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetBooleanValue(a_rOut))
@@ -325,7 +325,7 @@ TBOOL PProperties::Unk7F2864D0(TBOOL &a_rOut, const TPString8 &a_rcName, TBOOL a
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetValue(a_rOut))
@@ -333,7 +333,7 @@ TBOOL PProperties::Unk7F286520(TINT &a_rOut, const TPString8 &a_rcName, TBOOL a_
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetValue(a_rOut))
@@ -341,7 +341,7 @@ TBOOL PProperties::Unk7F286570(TUINT32 &a_rOut, const TPString8 &a_rcName, TBOOL
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F2865C0(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetValue(a_rOut))
@@ -349,7 +349,7 @@ TBOOL PProperties::Unk7F2865C0(TFLOAT &a_rOut, const TPString8 &a_rcName, TBOOL 
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F286610(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TPString8 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetValue(a_rOut))
@@ -357,7 +357,7 @@ TBOOL PProperties::Unk7F286610(TPString8 &a_rOut, const TPString8 &a_rcName, TBO
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TVector4 &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetTVector3(a_rOut))
@@ -365,7 +365,7 @@ TBOOL PProperties::Unk7F286660(TVector4 &a_rOut, const TPString8 &a_rcName, TBOO
     return TFALSE;
 }
 
-TBOOL PProperties::Unk7F2866B0(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
+TBOOL PProperties::GetPropertyValueOrFalse(TQuaternion &a_rOut, const TPString8 &a_rcName, TBOOL a_bRequired) const
 {
     const PPropertyValue *pValue = GetProperty(a_rcName);
     if (pValue && pValue->GetTQuaternion(a_rOut))

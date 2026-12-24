@@ -97,7 +97,7 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
 void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     AShield::OnShieldBroken(a_rPosition, a_rDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197200, a_rPosition,
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197200, a_rPosition,
                                                               a_rDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197200);

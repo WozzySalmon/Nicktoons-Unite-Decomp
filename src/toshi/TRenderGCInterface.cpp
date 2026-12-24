@@ -178,7 +178,7 @@ void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
     a_pOut->m_af[2][3] = -a_pOut->m_af[2][3];
 
 }
-void TRenderGCInterface::Unk7F2BA554()
+void TRenderGCInterface::FlushOrderTables()
 {
     TGenericDList::TNode *pNode = m_oOrderTables.Begin();
     TGenericDList::TNode *pEnd = m_oOrderTables.End();

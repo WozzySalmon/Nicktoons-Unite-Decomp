@@ -358,7 +358,7 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
             TINT iBone = refModel->GetBone(TString8("c_tail6"));
             TMatrix44 mBone;
             refModel->GetBoneMatrix(iBone, mBone);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
         }
         break;
     }

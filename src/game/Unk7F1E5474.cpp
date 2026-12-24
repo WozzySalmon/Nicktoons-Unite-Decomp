@@ -72,13 +72,13 @@ TUnk7F1E5474::~TUnk7F1E5474()
     }
 }
 
-void TUnk7F1E5474::Unk7F1E59D8(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget)
+void TUnk7F1E5474::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1)
         return;
 
     m_iUnk00 = 1;
-    Unk7F1E5AF8();
+    Grow();
     m_pModel1->SetVisible(1);
     m_pModel1->SetPosition(*a_pPosition);
     m_pModel1->SetDirection(*a_pDirection);
@@ -89,33 +89,33 @@ void TUnk7F1E5474::Unk7F1E59D8(TVector4 *a_pPosition, TVector4 *a_pDirection, co
     TMatrix44 oMatrix;
     m_pModel2->GetMatrix(oMatrix);
     TMatrix44::TransformVector(oMatrix.GetTranslation(), oMatrix, a_rTarget);
-    m_oBurst.Unk7F1E70D4();
-    m_oBurst.Unk7F1E6E70(oMatrix);
+    m_oBurst.Cancel();
+    m_oBurst.StartDelayed(oMatrix);
     m_fUnk08 = 0.0f;
 }
 
-void TUnk7F1E5474::Unk7F1E5AB0()
+void TUnk7F1E5474::Hide()
 {
     m_iUnk00 = 0;
     m_pModel1->SetVisible(0);
     m_pModel2->SetVisible(0);
 }
 
-void TUnk7F1E5474::Unk7F1E5AF8()
+void TUnk7F1E5474::Grow()
 {
     m_iUnk04 = 1;
     m_aScales[0].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
     m_aScales[1].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-void TUnk7F1E5474::Unk7F1E5B74()
+void TUnk7F1E5474::Shrink()
 {
     m_iUnk04 = 0;
     m_aScales[0].Set(0.0f, -TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
     m_aScales[1].Set(0.0f, -TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-void TUnk7F1E5474::Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
+void TUnk7F1E5474::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
                                const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1) {
@@ -129,11 +129,11 @@ void TUnk7F1E5474::Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVect
         m_pModel2->SetFXMeshValues(0.0f, 0, pScale2->m_fUnk4, 0);
         m_pModel2->SetPosition(*a_pPosition);
         m_pModel2->SetDirection(*a_pDirection);
-        m_oBurst.Unk7F1E7084(a_fDeltaTime);
+        m_oBurst.Update(a_fDeltaTime);
     }
 }
 
-void TUnk7F1E5474::Unk7F1E5CEC()
+void TUnk7F1E5474::UpdateBillboards()
 {
     if (m_pModel1)
         m_pModel1->UpdateBillboard();

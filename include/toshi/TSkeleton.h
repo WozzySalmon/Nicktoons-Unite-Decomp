@@ -159,7 +159,7 @@ public:
     TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
     // Sets the translation scale from the library and decompresses every
     // key (the results aren't kept). The name is unknown.
-    void Unk7F2A247C(TBOOL a_bDecompress) __asm__("fn_7F2A247C");
+    void DecompressKeys(TBOOL a_bDecompress) __asm__("fn_7F2A247C");
 
     TINT m_iUnk00;                                  // 0x0
     TINT16 m_iBoneCount;                            // 0x4

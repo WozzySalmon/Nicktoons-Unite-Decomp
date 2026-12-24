@@ -81,15 +81,15 @@ void APhaseSoldierSummon::Unk81()
         m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184;
         SetEffectOpacity(0.0f);
         SetVisible(1);
-        m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-        m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
             AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->EmitOne();
-            m_oUnk170.Unk7F1E8F50(pParticle);
+            m_oUnk170.SetParticle(pParticle);
         }
         SetPosition(m_pUnk158->m_vTranslation);
     }
-    m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197158, m_vTranslation,
+    m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
 }
 
@@ -113,7 +113,7 @@ void APhaseSoldierSummon::Stop()
     m_iUnk150 = 0;
     SetVisible(0);
     m_pAnimD0->KillAllAnimations();
-    m_oUnk170.Unk7F1E8FDC();
+    m_oUnk170.ReleaseParticle();
     if (m_pUnk1E0) {
         ((AParticleSystemGeneric *)m_pUnk1E0)->Kill();
         m_pUnk1E0 = TNULL;
@@ -150,7 +150,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
     }
     }
     ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    m_oUnk170.Unk7F1E9014(a_fDeltaTime);
+    m_oUnk170.Spin(a_fDeltaTime);
 }
 
 void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
@@ -161,7 +161,7 @@ void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
         ((AParticle *)m_pUnk1E4)->m_vUnk20 = a_rcPosition;
     if (m_pUnk1E8)
         ((AParticle *)m_pUnk1E8)->m_vUnk20 = a_rcPosition;
-    m_oUnk170.Unk7F1E90B8(a_rcPosition);
+    m_oUnk170.PlaceOnFloor(a_rcPosition);
 }
 
 void APhaseSoldierSummon::PreRenderUpdate()
@@ -183,6 +183,6 @@ void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
         oModel->SetOpacity(a_fUnk);
     }
     m_refUnk15C->SetOpacity(a_fUnk);
-    m_oUnk170.Unk7F1E9388(a_fUnk);
+    m_oUnk170.SetAlpha(a_fUnk);
 }
 

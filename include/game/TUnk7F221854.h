@@ -20,14 +20,14 @@ class TUnk7F221854 {
 public:
     TUnk7F221854();
     virtual ~TUnk7F221854();                      // slot 1
-    virtual TINT Unk7F2220B4(TINT a_iCount);      // slot 2: bytes of a_iCount values
+    virtual TINT GetDataSize(TINT a_iCount);      // slot 2: bytes of a_iCount values
     virtual TUINT16 GetCount();                   // slot 3
     virtual TINT Unk7F2220C4();                   // slot 4
     virtual void SetUnk2(TUINT16 a_uiValue);      // slot 5
     virtual void SetCount(TINT a_iCount);     // slot 6
     virtual TFLOAT Unk7F2220D4();                 // slot 7
     virtual void Unk7F2220E0(TFLOAT a_fA, TFLOAT a_fB); // slot 8
-    virtual TBOOL Unk7F222014();                  // slot 9
+    virtual TBOOL IsInView();                  // slot 9
     virtual void SetUnk24(TINT a_iValue);         // slot 10
     virtual TINT Unk7F2220E4();                   // slot 11
     virtual void Unk12() = 0;                    // slot 12: derived: gives every particle its start values

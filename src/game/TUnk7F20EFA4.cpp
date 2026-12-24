@@ -93,7 +93,7 @@ TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, T2GUIElement *a_pParent, TINT a_iUn
     // the fonts' widths below.
     m_pUnk38 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f),
                                 1, 0, (const TCHAR **)lbl_800A5004);
-    m_pUnk38->Unk7F21B3FC();
+    m_pUnk38->HideText();
     m_pUnk38->m_fUnkA8 = 0.2f;
     m_pUnk2C = new T2GUITextBox();
     Unk7F2AE9D0(m_pUnk2C, TUnk801956C0::ms_pUnk801956CC, 0.0f);
@@ -261,7 +261,7 @@ void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TF
             pEntry->Unk19(fWidthB);
     }
     TFLOAT fBarWidth, fBarHeight;
-    m_pUnkC->Unk7F21AF44(fBarWidth, fBarHeight);
+    m_pUnkC->GetMinimumSize(fBarWidth, fBarHeight);
     fWidthA += 120.0f;
     fTotal += fBarHeight + a_f1;
     TFLOAT fTitleWidth = 0.0f;
@@ -275,7 +275,7 @@ void TUnk7F20EFA4::LayOut(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TF
     m_pUnkC->SetDimensions(fWidthA, fTotal);
     TFLOAT fTitleHeight = Unk7F2AD1B8(TUnk801956C0::ms_pUnk801956CC) * 1.25f + lbl_80195DE8;
     TFLOAT fTitleW, fTitleH;
-    m_pUnk38->Unk7F21AF44(fTitleW, fTitleH);
+    m_pUnk38->GetMinimumSize(fTitleW, fTitleH);
     fTitleHeight += fTitleH + fTitleH;
     m_pUnk38->SetDimensions(fTitleWidth, fTitleHeight);
     fTitleHeight = fTitleHeight * 0.5f;

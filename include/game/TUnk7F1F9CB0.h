@@ -14,9 +14,9 @@ public:
     TUnk7F1F9CB0();
     virtual ~TUnk7F1F9CB0(); // fn_7F1F9E48
 
-    TUnk7F1F8870 *Unk7F1F9D14(TINT a_iType, void *a_pUnk);
-    void Unk7F1F9DA0(TFLOAT a_fDeltaTime);
-    void Unk7F1F9DFC();
+    TUnk7F1F8870 *StartEffect(TINT a_iType, void *a_pUnk);
+    void Update(TFLOAT a_fDeltaTime);
+    void StopAll();
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     TUINT8 m_aUnk04[0xC];     // 0x04

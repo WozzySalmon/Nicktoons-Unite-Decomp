@@ -80,7 +80,7 @@ void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
 {
     m_iState = 1;
     m_iUnk50 = -1;
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801972EC, TVector4::VEC_ZERO,
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972EC, TVector4::VEC_ZERO,
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
         AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
@@ -113,7 +113,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         FireDrop(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
         m_qRotation.MatToQuat(oMatrix);
@@ -158,7 +158,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         oRotation.GetTranslation() += vJitter;
         FireDrop(oRotation, vVelocity, i, vJitter * -6.67f);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
     }

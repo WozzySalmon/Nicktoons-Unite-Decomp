@@ -19,7 +19,7 @@ void TUnk7F038C88::SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void TUnk7F038C88::SetSection(T2GUITextureSection *a_pSection)
 {
-    m_oPicture.Unk7F2AE710(a_pSection);
+    m_oPicture.SetMaterial(a_pSection);
 }
 
 void TUnk7F038C88::Unk11()

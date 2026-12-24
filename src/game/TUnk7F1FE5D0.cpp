@@ -47,7 +47,7 @@ TUnk7F1FE5D0::TUnk7F1FE5D0()
     m_aModels[0] = TNULL;
     m_aModels[1] = TNULL;
     m_aModels[2] = TNULL;
-    m_oUnk30.Unk7F1E9388(1.0f);
+    m_oUnk30.SetAlpha(1.0f);
 }
 
 TUnk7F1FE5D0::~TUnk7F1FE5D0()
@@ -101,7 +101,7 @@ void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1,
 
     // The rats share one emitter for their shadows.
     if (!lbl_80195DB0) {
-        AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pEffect)
             lbl_80195DB0 = pEffect->GetEmitter(lbl_80196F40);
@@ -111,15 +111,15 @@ void TUnk7F1FE5D0::Start(const TVector4 &a_rPosition, const TPString8 &a_rName1,
         m_pUnkA4 = lbl_80195DB0->EmitOne();
         if (m_pUnkA4) {
             m_pUnkA4->m_fUnk5C = a_fUnk * 0.5f;
-            m_oUnk30.Unk7F1E8F50(m_pUnkA4);
+            m_oUnk30.SetParticle(m_pUnkA4);
         }
     }
-    m_oUnk30.Unk7F1E8F20(25.0f, 0.0f, a_rColour);
+    m_oUnk30.Init(25.0f, 0.0f, a_rColour);
     m_fUnkAC = a_fUnk;
     m_vec00 = a_rPosition;
     m_fUnkA0 = 0.0f;
     m_fUnkA8 = a_fUnk * 10.0f;
-    m_oUnk30.Unk7F1E9388(1.0f);
+    m_oUnk30.SetAlpha(1.0f);
     m_pUnkB0 = TNULL;
     ThrowDebris();
 }
@@ -142,16 +142,16 @@ void TUnk7F1FE5D0::Update(TFLOAT a_fDeltaTime)
     // The two effects start when the time passes 0.165 and 0.66 seconds.
     m_fUnkA0 += a_fDeltaTime;
     if (m_fUnkA0 - a_fDeltaTime < 0.165f && m_fUnkA0 >= 0.165f && m_pName1C)
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName1C, m_vec00, TVector4::VEC_NEGY, TTRUE);
     if (m_fUnkA0 - a_fDeltaTime < 0.66f && m_fUnkA0 >= 0.66f && m_pName20)
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName20, m_vec00, TVector4::VEC_NEGY, TTRUE);
 
     TUnk7F1E8F14 *pShadow = &m_oUnk30;
     TBOOL bActive = TTRUE;
     if (pShadow->m_pParticle == TNULL)
         bActive = TFALSE;
     if (bActive)
-        pShadow->Unk7F1E907C(m_vec00, a_fDeltaTime);
+        pShadow->UpdateAt(m_vec00, a_fDeltaTime);
 
     if (m_aModels[0])
         UpdateFlash();
@@ -189,7 +189,7 @@ void TUnk7F1FE5D0::Stop()
     if (pShadow->m_pParticle == TNULL)
         bActive = TFALSE;
     if (bActive)
-        pShadow->Unk7F1E8FDC();
+        pShadow->ReleaseParticle();
     if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
         lbl_80195DB0->m_pUnkC->m_pUnk0->Kill();
         lbl_80195DB0 = TNULL;
@@ -318,7 +318,7 @@ void TUnk7F1FE5D0::UpdateShadow(TFLOAT a_fDeltaTime)
     f = f - a_fDeltaTime;
     if (f < 0.0f)
         f = 0.0f;
-    m_oUnk30.Unk7F1E9388( f);
+    m_oUnk30.SetAlpha( f);
 }
 
 // The debris's thrower set through an inline (its parameter keeps the 0 in

@@ -30,31 +30,31 @@ TUnk7F218EAC::TUnk7F218EAC(TFLOAT a_fSpacing)
     Entry *pEntry;
 
     pEntry = &m_aEntries[0];
-    pEntry->m_pPlayer = Unk7F2195C4(0);
+    pEntry->m_pPlayer = GetPlayer(0);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = Unk7F219568(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = Unk7F219518(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
     }
     pEntry = &m_aEntries[1];
-    pEntry->m_pPlayer = Unk7F2195C4(1);
+    pEntry->m_pPlayer = GetPlayer(1);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = Unk7F219568(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = Unk7F219518(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
     }
     pEntry = &m_aEntries[2];
-    pEntry->m_pPlayer = Unk7F2195C4(2);
+    pEntry->m_pPlayer = GetPlayer(2);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = Unk7F219568(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = Unk7F219518(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
     }
     pEntry = &m_aEntries[3];
-    pEntry->m_pPlayer = Unk7F2195C4(3);
+    pEntry->m_pPlayer = GetPlayer(3);
     if (pEntry->m_pPlayer) {
-        pEntry->m_fUnk4 = Unk7F219568(pEntry->m_pPlayer->m_pUnk318);
-        pEntry->m_iUnk8 = Unk7F219518(pEntry->m_pPlayer->m_iUnk314);
+        pEntry->m_fUnk4 = GetScale(pEntry->m_pPlayer->m_pUnk318);
+        pEntry->m_iUnk8 = GetTokens(pEntry->m_pPlayer->m_iUnk314);
     }
 
-    Unk7F219108();
+    CreateItems();
 }
 
 TUnk7F218EAC::~TUnk7F218EAC()
@@ -69,7 +69,7 @@ TUnk7F218EAC::~TUnk7F218EAC()
     }
 }
 
-void TUnk7F218EAC::Unk7F219108()
+void TUnk7F218EAC::CreateItems()
 {
     // The players with the highest value first.
     for (TINT i = 0; i < 3; i++) {
@@ -131,7 +131,7 @@ void TUnk7F218EAC::Unk7F219108()
     Show();
 }
 
-TINT TUnk7F218EAC::Unk7F219518(TINT a_iCharacter)
+TINT TUnk7F218EAC::GetTokens(TINT a_iCharacter)
 {
     TINT iValue = 0;
     if (TUnk80195D1C::IsSingletonCreated() == TTRUE && a_iCharacter != 4)
@@ -139,7 +139,7 @@ TINT TUnk7F218EAC::Unk7F219518(TINT a_iCharacter)
     return iValue;
 }
 
-TFLOAT TUnk7F218EAC::Unk7F219568(TINT a_iIndex)
+TFLOAT TUnk7F218EAC::GetScale(TINT a_iIndex)
 {
     TUnk8019565C2C *pData = TUnk8019565C::ms_pSingleton->m_pUnk2C;
     TFLOAT fValue = 1.0f;
@@ -160,7 +160,7 @@ TFLOAT TUnk7F218EAC::Unk7F219568(TINT a_iIndex)
     return fValue;
 }
 
-APlayerEntity *TUnk7F218EAC::Unk7F2195C4(TINT a_iIndex)
+APlayerEntity *TUnk7F218EAC::GetPlayer(TINT a_iIndex)
 {
     APlayerEntity *pPlayer = TNULL;
     if (TUnk80195D14::IsSingletonCreated() == TTRUE)
@@ -168,7 +168,7 @@ APlayerEntity *TUnk7F218EAC::Unk7F2195C4(TINT a_iIndex)
     return pPlayer;
 }
 
-void TUnk7F218EAC::Unk7F21960C(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void TUnk7F218EAC::GetItemSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     ItemList::Iterator it = m_oItems.Begin();
     ItemList::Iterator itEnd = m_oItems.End();

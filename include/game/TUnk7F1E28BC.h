@@ -40,17 +40,17 @@ public:
     virtual ~TUnk7F1E28BC();
 
     // Starts the ray at a_rTarget (nothing happens if it is already on).
-    void Unk7F1E2990(const TVector4 &a_rTarget);
-    void Unk7F1E29F0(TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
-    void Unk7F1E2B10(TFLOAT a_fDeltaTime);
+    void Start(const TVector4 &a_rTarget);
+    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
+    void UpdateSpread(TFLOAT a_fDeltaTime);
     // Starts beams towards the characters in range, at most a_iMax from each
     // candidate. Returns TTRUE if one was started.
-    TBOOL Unk7F1E2B98(TINT a_iMax);
-    void Unk7F1E2F08();
+    TBOOL SpreadBeams(TINT a_iMax);
+    void ClearBeams();
     // Where beam a_iBeam ends.
-    TVector4 Unk7F1E2F14(TINT a_iBeam);
+    TVector4 GetBeamEnd(TINT a_iBeam);
     // Where beam a_iBeam starts (its character's position, lowered).
-    TVector4 Unk7F1E3000(TINT a_iBeam);
+    TVector4 GetBeamStart(TINT a_iBeam);
 
     T2Array<TUnk7F1E30B4, 4> m_aoBeams; // 0x000
     TINT m_iCount;             // 0x2C0: the beams in use

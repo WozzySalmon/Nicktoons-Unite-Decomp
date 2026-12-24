@@ -334,7 +334,7 @@ void ASSeqController::LoadList(const TCHAR *a_szFileName)
     if (!pReader->Load(TString8(a_szFileName), oProperties, TFALSE))
         delete pReader;
 
-    PProperties *pActors = oProperties.Unk7F2862CC(s_strASSeqControllerActorList.m_oString);
+    PProperties *pActors = oProperties.GetPropertiesNamed(s_strASSeqControllerActorList.m_oString);
     TINT iIndex = 0;
     for (TQList<PProperty>::Iterator it = pActors->m_llProperties.Begin(),
                                      itEnd = (PProperty *)pActors->m_llProperties.End();

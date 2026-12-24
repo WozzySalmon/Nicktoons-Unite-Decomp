@@ -79,7 +79,7 @@ void TUnk7F20E260::SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 
 void TUnk7F20E260::SetPicture(T2GUITextureSection *a_pMaterial)
 {
-    m_oPicture.Unk7F2AE710(a_pMaterial);
+    m_oPicture.SetMaterial(a_pMaterial);
 }
 
 void TUnk7F20E260::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)

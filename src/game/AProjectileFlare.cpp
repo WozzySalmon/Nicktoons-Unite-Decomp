@@ -51,7 +51,7 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnkA0 = a_rUnk20;
     m_fUnk80 = 0.5f;
 
-    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94)->EmitOne();
@@ -63,9 +63,9 @@ void AProjectileFlare::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196FA4, m_vUnk10, vDirection, TTRUE);
-    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196FA0, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_oUnk88.Start();
 }

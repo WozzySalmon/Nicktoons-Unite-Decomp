@@ -44,15 +44,15 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     }
 
     // Locks a_pMesh and starts writing at its first vertex and index.
-    void Unk7F21BEE4(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
+    void Begin(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
     // Moves past a_uiNumVertices vertices and a_uiNumIndices indices; when
     // the mesh is full, unlocks, validates and renders it.
-    void Unk7F21BF6C(TUINT a_uiNumVertices, TUINT a_uiNumIndices);
+    void Advance(TUINT a_uiNumVertices, TUINT a_uiNumIndices);
     // Unlocks, validates and renders the mesh, if one is locked.
-    void Unk7F21C080();
+    void End();
     // Writes the indices of a_uiQuads quads (six each: a strip with the
     // first and last vertex doubled) and returns how many it wrote.
-    TUINT16 Unk7F21C12C(TUINT a_uiQuads);
+    TUINT16 WriteQuadIndices(TUINT a_uiQuads);
 
     // Sets vertex a_iVertex's colour (the particle writers only match with
     // the writes in an inline; the name is a guess).
@@ -74,7 +74,7 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     }
     // The same with a 16-bit vertex number (TUnk7F229F98's strip): with
     // SetIndex's TUINT the number is cut to 16 bits again at every use, and
-    // Unk7F21C12C needs that one. The name is a guess.
+    // WriteQuadIndices needs that one. The name is a guess.
     void SetStripIndex(TINT a_iIndex, TUINT16 a_uiVertex)
     {
         m_pIndices[a_iIndex].SetColour(GetMeshVertex(a_uiVertex));
@@ -91,9 +91,9 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     TUINT *m_pColours;                 // 0x50
     TVector2 *m_pUVs;                  // 0x54
 };
-// The particle manager's TUnk7F21D4E8::Unk7F21E884 (the view is the
+// The particle manager's TUnk7F21D4E8::GetBatch (the view is the
 // manager): the arguments are the fewest vertices a fresh mesh must hold,
 // the vertices wanted and the effect's material.
-TUnk7F221854Batch *Unk7F21E884(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("Unk7F21E884__12TUnk7F21D4E8UiUiP10TUnkFxObjD");
+TUnk7F221854Batch *GetBatch(TUnk7F221854View *a_pView, TUINT a_uiBytes, TINT a_iSize, TINT a_iUnk) __asm__("GetBatch__12TUnk7F21D4E8UiUiP10TUnkFxObjD");
 
 #endif

@@ -24,14 +24,14 @@ public:
     TUnk7F221854() __asm__("__12TUnk7F221854");
     virtual ~TUnk7F221854();
 
-    virtual TINT Unk1(TINT a_iUnk) __asm__("Unk7F2220B4__12TUnk7F221854i");           // slot 1: a_iUnk * 4
+    virtual TINT Unk1(TINT a_iUnk) __asm__("GetDataSize__12TUnk7F221854i");           // slot 1: a_iUnk * 4
     virtual TUINT16 GetCount() __asm__("GetCount__12TUnk7F221854");               // slot 2
     virtual TINT Unk3() __asm__("Unk7F2220C4__12TUnk7F221854");                      // slot 3: 0
     virtual void SetUnk2(TUINT16 a_usUnk) __asm__("SetUnk2__12TUnk7F221854Us");    // slot 4
     virtual void SetCapacity(TINT a_iCount) __asm__("SetCount__12TUnk7F221854i");  // slot 5
     virtual TFLOAT Unk6() __asm__("Unk7F2220D4__12TUnk7F221854");                    // slot 6
     virtual void Unk7(TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("Unk7F2220E0__12TUnk7F221854ff"); // slot 7
-    virtual TBOOL IsVisible() __asm__("Unk7F222014__12TUnk7F221854");                // slot 8
+    virtual TBOOL IsVisible() __asm__("IsInView__12TUnk7F221854");                // slot 8
     virtual void Unk9(TINT a_iUnk) __asm__("SetUnk24__12TUnk7F221854i");           // slot 9
     virtual TINT Unk10() __asm__("Unk7F2220E4__12TUnk7F221854");                     // slot 10: 0
     virtual void Unk11() = 0;                                        // slot 11

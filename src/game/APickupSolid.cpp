@@ -147,11 +147,11 @@ void APickupSolid::UpdateTrail()
 
 void APickupSolid::CreateTrail()
 {
-    TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D3C0("interp_ribbon_particles", TFALSE);
+    TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
     if (pEffect == TNULL)
         return;
 
-    pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->Unk7F21D230("ghost_guard_batton"));
+    pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->FindDefinition("ghost_guard_batton"));
     pEffect->Unk7F22A928(0x64);
     pEffect->Unk7F22B778(1, TTRUE);
     TUnk8019599C *pSingleton = TUnk8019599C::ms_pSingleton;

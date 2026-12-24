@@ -561,7 +561,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **One local for two results:** When the original keeps two calls' results in
   the same saved register, declare one local at the top and assign it in both
   blocks (`TNativeFile::ReadFile`).
-- **`add rD, rOffset, rBase`:** In `TOrderTable::Unk7F2B30A4`, `&p[i]`,
+- **`add rD, rOffset, rBase`:** In `TOrderTable::TakePacketMemory`, `&p[i]`,
   `p + i`, `i + p`, `(TUINT8 *)p + i * size` and `(TUINT)p + i * size` all
   gave `add rD, rBase, rOffset`. Only `(void *)(i * sizeof(T) + (TUINT)p)`
   (integers, offset written first) gave the original's offset-first `add`.
@@ -830,7 +830,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 - **A unit's `.rodata` starts with its `"bad_alloc"`, but dtk's labels put it at the end of the previous label:** for a unit with a vtable and floats the chunk is `["bad_alloc" + pad][floats][vtable + 8 zero bytes]`. The vtable symbol (and the one before it) then ends with `0, 0, "bad_alloc\0"`. To find a unit's range, look for the string, not at the vtable's start; link ranges that start in the middle of a `lbl_` label are split by `tools/link_unit.py` (a range change after the first link is done by hand in `splits.txt` and `symbols.txt`).
 - **`new (&member) T` always tests for null** (the `<new>` placement operator is `throw()`), and an explicit `p->~T()` passes flag 2, as a member's destructor does. To get a plain constructor call at an offset, make the sub-object a real member (the GUI element's transform and child list).
 - **`!(a <= b)` and `!(a >= b)` give `cror un,eq,lt` / `cror un,eq,gt` and `bso`**; `a > b` and `a < b` give a plain `ble`/`bge`. A min/max loop whose results are unused still compiles in the original.
-- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`T2GUITextBox::Unk7F2AEAB8`).
+- **Argument order of an external function** decides the order in which the compiler loads its arguments: a call with the float scale before the ints needed that order in the declaration to reproduce the original's set-up (`T2GUITextBox::RenderWithCallback`).
 - **Inline helpers with reference parameters change the scheduling:** the same arithmetic written inline (`vec.x *= -0.5f`) loads the source vector after the stores to the local one; through `static inline void F(TVector2 &dst, const TVector2 &src)` the compiler can't tell the two apart, and the loads stay before the stores (the picture's `Render`).
 - **Stores come out in the reverse of the source order** for two stores of constants or of the same value (a font's `m_pFontDef = 0; m_pMaterial = 0;` gives the material first), and a null result of a call that is tested and then stored again is reused as the 0 (declare the variable once and assign it in the branch to stop that).
 - **A function with several `return 0` paths:** `if (!a) return 0; if (b() == OK) {...; return 1;} return 0;` leaves the early `li r3,0` before each branch; `if (!a) return 0; if (b()) return 0;` merges the zeros into one tail.
@@ -1043,7 +1043,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A non-polymorphic member array of a class with a non-virtual destructor is destroyed with flag 2; a base class gets 0.** An element type that *derives* from the effect class passes 0 to the base's destructor in the array's destructor loop; one that has it as a *member* (`TUnk7F1E30B4::m_oBeam`) passes 2, as the original does.
 - **`!(a < b)` in an early return gives the `blt`-to-the-next-test form** (`if (!(-lim < pos)) return GetFloat();`), which `a >= b` does not: the second form branches the other way with a `cror`. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` is the `fadds f0,f0,f0` doubling plus a -1.0f loaded in each branch; `GetFloat() + fMinusOne` hoists the constant into a register.
 - **A pointer variable per lookup stops GCC from folding the field offset into the base** (`pTo = &m_aoBeams[pBeam->m_iUnkA0]; pTo->m_pUnkA4` gives `add; lwz 0xA4(rX)`, where `m_aoBeams[idx].m_pUnkA4` gives `addi base,0xA4; lwzx`). Two induction pointers in a loop (`pFollower` returned, `pCheck` tested) come from keeping both variables in the source.
-- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::Unk7F1E2B98`).
+- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::SpreadBeams`).
 ## Findings from the walk-bar and TGUIElement units
 
 - A `switch` over an enum with a case that does nothing keeps its compare tree: `case ElementType_Undefined: break;` in `TGUIElement::Assign` is what makes the original's `beq`, `ble`, `cmpwi 2` (without the case GCC tests `1` and `2` directly).
@@ -1052,7 +1052,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - A converting `static_cast` from a base to a derived pointer adds a null test; `(D *)((TUINT8 *)p - 0x10)` doesn't. The original's virtual calls on an `AEnemy` held as an `ANTCharEntity *` have no test.
 - The list scheduler emits equally ready stores in a rotated order: the last two stores of a constructor come first, so write them earlier in the source. A float store whose value comes later in the chain (an `fsubs`) and one from an earlier load swap when written in the other order.
 - A member struct with a user-declared `operator=` copies field by field; a plain structure is copied as one block (`lwz` of words 0, 3, 1, 2). `m_oRect = other` for a 16-byte plain struct gives the original's order.
-- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `Unk7F29F33C(table[i])` (`TPString8StaticArray<N>`).
+- A static array of strings set from a table in the same static initialiser is: array constructor loop, then a loop of `SetString(table[i])` (`TPString8StaticArray<N>`).
 
 ## Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)
 - The in-class (inline) virtual functions of several classes, and their implicit destructors, are emitted after all the out-of-line functions, class by class in the order the classes are defined; the vtables come out in the reverse order. A string returned by an in-class function is written to `.rodata` when the class is parsed (before the strings of the out-of-line functions), even though the code comes last.
@@ -1092,7 +1092,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - `if (!(a <= b))` is what gives `fcmpu; cror un,eq,lt; bso` (skip when the compare is not strictly greater); `a > b` gives a plain `ble`.
 - A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (`lwz r9,0x100(r3)`); the original's `addi r3,r3,0xB8; lwz r9,0x48(r3)` needs a named local pointer first.
 - Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
-- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `Unk7F21D3C0` and `Unk7F21D4E8`).
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `TakeEffect` and `StartEffect`).
 - `TString8 oName;` calls the one-argument constructor with a null allocator (`__8TString8P11T2Allocator`); `TString8 oName(TNULL)` picks the `(TINT, T2Allocator *)` one.
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
@@ -1234,7 +1234,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   files. If the original copies a float before an int, the float was
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
-  (TUnk7F1E5474 `Unk7F1E5BF8(TFLOAT, TVector4 *, TVector4 *, const
+  (TUnk7F1E5474 `Update(TFLOAT, TVector4 *, TVector4 *, const
   TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 - **Indexed-access operand order:** `p[i]` through a pointer local gives
@@ -1821,7 +1821,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `blt` at the bottom; `while (!(a >= b))` gives `cror eq,gt` + `bso` at the
   top and `cror` + `bns` at the bottom. The rotated `while` lets the body
   reuse the test's load of `b` (one register across the back edge); a
-  `do { } while` after an `if` reloads it. Unk7F1E2370 has `cror` at the top,
+  `do { } while` after an `if` reloads it. Update has `cror` at the top,
   `blt` at the bottom and the reuse, which none of these forms gives.
 - **A member array destroyed in a singleton destructor:** the original has
   two shapes. ACrystal (static `ms_pSingleton`) computes the array start in
@@ -2150,7 +2150,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   same way, is `for (...) if (found) { p = A(); Tail(p); return x; } p =
   B(); Tail(p); return x;`. With `p` one variable for both paths
   (`mr r8,r10` on the found path), GCC merges the tails; two variables
-  leave two copies (particle manager's `Unk7F21E884`).
+  leave two copies (particle manager's `GetBatch`).
 - **A search loop with an early exit: inline with `return`, not `break`.**
   `for (TUINT8 i = 0; i <= 3; i++) if (a[i] == x) { a[i] = y; break; }`
   written in the function makes GCC peel the first test (`lbz off(rThis)`

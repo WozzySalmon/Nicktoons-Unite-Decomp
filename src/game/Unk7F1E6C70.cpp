@@ -9,7 +9,7 @@
 
 TUnk7F1E6C70::TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
 {
-    Unk7F1E6CB4(a_fMin, a_fChangeAcc, a_fDuration);
+    Init(a_fMin, a_fChangeAcc, a_fDuration);
 }
 
 TUnk7F1E6CA0::TUnk7F1E6CA0()
@@ -17,7 +17,7 @@ TUnk7F1E6CA0::TUnk7F1E6CA0()
     m_fUnk10 = -1.0f;
 }
 
-void TUnk7F1E6CA0::Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
+void TUnk7F1E6CA0::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
 {
     m_fUnk4 = a_fChangeAcc;
     m_fUnk0 = a_fMinMax;
@@ -27,28 +27,28 @@ void TUnk7F1E6CA0::Unk7F1E6CB4(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_f
     m_fUnk10 = 1.0f / a_fDuration;
 }
 
-void TUnk7F1E6C70::Unk7F1E6CE4()
+void TUnk7F1E6C70::StartAtMaximum()
 {
-    Unk7F1E6D0C(1, m_fUnk0);
+    StartAt(1, m_fUnk0);
 }
 
-void TUnk7F1E6C70::Unk7F1E6D0C(TINT a_iMode, TFLOAT a_fValue)
+void TUnk7F1E6C70::StartAt(TINT a_iMode, TFLOAT a_fValue)
 {
     m_fUnk8 = m_fUnk0;
     m_fUnkC = 0.0f;
     m_fUnk14 = 0.0f;
     if (a_fValue < m_fUnk0) {
         do {
-            Unk7F1E6DA4(m_fUnk10);
+            Update(m_fUnk10);
         } while (a_fValue < m_fUnk8);
     }
     if (a_iMode == 0) {
         while (a_fValue > m_fUnk8)
-            Unk7F1E6DA4(m_fUnk10);
+            Update(m_fUnk10);
     }
 }
 
-void TUnk7F1E6CA0::Unk7F1E6DA4(TFLOAT a_fDelta)
+void TUnk7F1E6CA0::Update(TFLOAT a_fDelta)
 {
     if (m_fUnk0 <= 0.0f)
         return;

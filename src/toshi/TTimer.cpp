@@ -15,7 +15,7 @@ TTimer::TTimer() : m_oEmitter(this)
     m_iCount = 0;
     m_fTargetTime = 0.0f;
     m_fTime = 0.0f;
-    Unk7F296DD0();
+    Stop();
 }
 
 TTimer::~TTimer()
@@ -90,7 +90,7 @@ TSTRIPPED void TTimer::StartEveryUpdate2()
     m_fTime = 0.0f;
 }
 
-void TTimer::Unk7F296DD0()
+void TTimer::Stop()
 {
     m_eMode = 0;
     m_fTime = 0.0f;

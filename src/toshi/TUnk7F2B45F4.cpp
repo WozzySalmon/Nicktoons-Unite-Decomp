@@ -33,24 +33,24 @@ void TUnk7F2B45F4::Unk7F2B44F8(TINT a_iFlag)
         TFree(this);
 }
 
-void TUnk7F2B45F4::Unk7F2B4570()
+void TUnk7F2B45F4::DestroySelf()
 {
     if (this)
         Unk7F2B44F8(3);
 }
 
-void TUnk7F2B45F4::Unk7F2B459C(TUINT a_ui0, TUINT a_ui1)
+void TUnk7F2B45F4::SetWrap(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk78 = a_ui0;
     m_uiUnk7C = a_ui1;
-    Unk7F2B484C();
+    UpdateTexObj();
 }
 
-void TUnk7F2B45F4::Unk7F2B45C8(TUINT a_ui0, TUINT a_ui1)
+void TUnk7F2B45F4::SetFilter(TUINT a_ui0, TUINT a_ui1)
 {
     m_uiUnk84 = a_ui0;
     m_uiUnk88 = a_ui1;
-    Unk7F2B484C();
+    UpdateTexObj();
 }
 
 TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
@@ -81,9 +81,9 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
     m_fUnk90 = (TFLOAT)(a_ui5 + 1);
     m_fUnk94 = 0.0f;
 
-    TUINT uiBytes = Unk7F2B499C(a_ui0);
+    TUINT uiBytes = GetBitsPerTexel(a_ui0);
     TUINT uiW = a_ui2, uiH = a_ui3;
-    Unk7F2B4A44(&uiW, &uiH, uiBytes);
+    RoundToBlocks(&uiW, &uiH, uiBytes);
     TUINT uiSize = (uiW * uiH * uiBytes) >> 3;
     {
         TUINT16 uiMipW = m_auiSize98[0];
@@ -93,7 +93,7 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
             uiMipH >>= 1;
             uiW = uiMipW;
             uiH = uiMipH;
-            Unk7F2B4A44(&uiW, &uiH, uiBytes);
+            RoundToBlocks(&uiW, &uiH, uiBytes);
             uiSize += (uiW * uiH * uiBytes) >> 3;
         }
     }
@@ -113,13 +113,13 @@ TUnk7F2B45F4::TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, T
             }
         }
         if (m_uiFlags & 4)
-            Unk7F2B4DB8();
+            GenerateMips();
         Unk80015714(m_pData, m_uiSize);
     }
-    Unk7F2B484C();
+    UpdateTexObj();
 }
 
-void TUnk7F2B45F4::Unk7F2B484C()
+void TUnk7F2B45F4::UpdateTexObj()
 {
     TUINT32 uiFlags = m_uiFlags;
     if (!(uiFlags & 0x20000000)) {
@@ -140,7 +140,7 @@ void TUnk7F2B45F4::Unk7F2B484C()
                 m_uiUnk80);
 }
 
-TUINT TUnk7F2B45F4::Unk7F2B499C(TINT a_uiFormat) const
+TUINT TUnk7F2B45F4::GetBitsPerTexel(TINT a_uiFormat) const
 {
     switch (a_uiFormat) {
         case 0: case 8: case 14: return 4;
@@ -151,7 +151,7 @@ TUINT TUnk7F2B45F4::Unk7F2B499C(TINT a_uiFormat) const
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B4A44(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
+void TUnk7F2B45F4::RoundToBlocks(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
 {
     switch (a_uiType) {
         case 16:
@@ -170,7 +170,7 @@ void TUnk7F2B45F4::Unk7F2B4A44(TUINT *a_pW, TUINT *a_pH, TUINT a_uiType)
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1)
+void TUnk7F2B45F4::Bind(TINT a_iUnk0, TINT a_iUnk1)
 {
     Unk8003DC70(1);
     Unk8003D93C(0, 0, 0);
@@ -187,13 +187,13 @@ void TUnk7F2B45F4::Unk7F2B4AC8(TINT a_iUnk0, TINT a_iUnk1)
     if (m_uiFlags & 0x10) {
         Unk8003C788(this, a_iUnk0);
         Unk8003C788(m_aObj20, 1);
-        Unk7F2B4B9C(a_iUnk1);
+        SetUpTwoTextureStages(a_iUnk1);
         return;
     }
     Unk8003C788(this, a_iUnk0);
 }
 
-void TUnk7F2B45F4::Unk7F2B4B9C(TUINT a_ui0)
+void TUnk7F2B45F4::SetUpTwoTextureStages(TUINT a_ui0)
 {
     GXColor aColor0 = {0xFF, 0xFF, 0, 0};
     GXColor aColor1 = {0, 0, 0xFF, 0xFF};
@@ -222,11 +222,11 @@ void TUnk7F2B45F4::Unk7F2B4B9C(TUINT a_ui0)
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B4DB8()
+void TUnk7F2B45F4::GenerateMips()
 {
     TUINT16 uiW = m_auiSize98[0];
     TUINT16 uiH = m_auiSize98[1];
-    TINT uiBytes = (TINT)Unk7F2B499C(m_iUnk70);
+    TINT uiBytes = (TINT)GetBitsPerTexel(m_iUnk70);
     // The levels are addressed with integers, not pointers.
     TUINT32 uiSrc = (TUINT32)m_pData;
     TUINT32 uiDst = uiSrc + ((((TINT)(m_auiSize98[0] * m_auiSize98[1] * uiBytes) >> 3) + 0x1F) & ~0x1F);
@@ -272,35 +272,35 @@ void TUnk7F2B45F4::Unk7F2B4DB8()
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B4F88()
+void TUnk7F2B45F4::TileData()
 {
     switch ((TINT)m_iUnk70) {
         case 0:
         case 8:
         case 14:
-            Unk7F2B5044();
+            TileData4();
             break;
         case 1:
         case 2:
         case 9:
         case 17:
-            Unk7F2B5154();
+            TileData8();
             break;
         case 3:
         case 4:
         case 5:
         case 10:
         case 19:
-            Unk7F2B5278();
+            TileData16();
             break;
         case 6:
         case 22:
-            Unk7F2B5388();
+            TileData32();
             break;
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B5044()
+void TUnk7F2B45F4::TileData4()
 {
     TUINT8 aLocal[0x800];
     TUINT8 *pDst = m_pData;
@@ -328,7 +328,7 @@ void TUnk7F2B45F4::Unk7F2B5044()
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B5154()
+void TUnk7F2B45F4::TileData8()
 {
     TUINT8 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -368,7 +368,7 @@ void TUnk7F2B45F4::Unk7F2B5154()
 // Declared C style at the top: the order of the declarations gives the
 // pseudo registers' order, and with it which saved registers the halved
 // sizes and the destination get.
-void TUnk7F2B45F4::Unk7F2B5278()
+void TUnk7F2B45F4::TileData16()
 {
     TINT iLevel;
     TUINT uiRow;
@@ -402,7 +402,7 @@ void TUnk7F2B45F4::Unk7F2B5278()
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B5388()
+void TUnk7F2B45F4::TileData32()
 {
     TUINT16 aLocal[0x2000];
     TUINT8 *pSrc = m_pData;
@@ -437,18 +437,18 @@ void TUnk7F2B45F4::Unk7F2B5388()
     }
 }
 
-void *TUnk7F2B45F4::Unk7F2B54BC()
+void *TUnk7F2B45F4::LockData()
 {
     Unk800156E8(m_pData, m_uiSize);
     m_uiFlags = (m_uiFlags | 0x40000000) & 0x7FFFFFFF;
     return m_pData;
 }
 
-void TUnk7F2B45F4::Unk7F2B5504(void *a_pOut)
+void TUnk7F2B45F4::LockAllMips(void *a_pOut)
 {
     TUINT32 *pOut = (TUINT32 *)a_pOut;
-    TINT iBytes = (TINT)Unk7F2B499C(m_iUnk70);
-    pOut[0] = (TUINT32)Unk7F2B54BC();
+    TINT iBytes = (TINT)GetBitsPerTexel(m_iUnk70);
+    pOut[0] = (TUINT32)LockData();
     pOut[1] = m_uiUnk9C;
     for (TUINT i = m_uiUnk9C; i <= 5; i++)
         pOut[i + 2] = 0;
@@ -463,23 +463,23 @@ void TUnk7F2B45F4::Unk7F2B5504(void *a_pOut)
     }
 }
 
-void TUnk7F2B45F4::Unk7F2B55F4()
+void TUnk7F2B45F4::Unlock()
 {
     m_uiFlags = (m_uiFlags & 0xBFFFFFFF) | 0x80000000;
     if (m_uiFlags & 4)
-        Unk7F2B4DB8();
+        GenerateMips();
     if (!(m_uiFlags & 8))
-        Unk7F2B4F88();
+        TileData();
     Unk80015714(m_pData, m_uiSize);
 }
 
 TUnk7F2B5658::TUnk7F2B5658()
 {
     lbl_80196130 = this;
-    m_pUnk04 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    m_pUnk08 = Unk7F2B57C0(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
-    TUINT16 *p0 = (TUINT16 *)m_pUnk04->Unk7F2B54BC();
-    TUINT16 *p1 = (TUINT16 *)m_pUnk08->Unk7F2B54BC();
+    m_pUnk04 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    m_pUnk08 = CreateTexture(4, 1, 8, 8, 0, 0, TNULL, TNULL, TNULL);
+    TUINT16 *p0 = (TUINT16 *)m_pUnk04->LockData();
+    TUINT16 *p1 = (TUINT16 *)m_pUnk08->LockData();
     TUINT16 uiColor0 = 0xFFFF;
     TUINT16 uiColor1 = 0xF81F;
     TUINT16 uiColor2 = 0x4008;
@@ -494,10 +494,10 @@ TUnk7F2B5658::TUnk7F2B5658()
             p1++;
         }
     }
-    m_pUnk04->Unk7F2B55F4();
-    m_pUnk08->Unk7F2B55F4();
-    m_pUnk08->Unk7F2B45C8(0, 0);
-    m_pUnk04->Unk7F2B45C8(0, 0);
+    m_pUnk04->Unlock();
+    m_pUnk08->Unlock();
+    m_pUnk08->SetFilter(0, 0);
+    m_pUnk04->SetFilter(0, 0);
 }
 
 void TUnk7F2B5658::Unk7F2B5790(TINT a_iFlag)
@@ -507,7 +507,7 @@ void TUnk7F2B5658::Unk7F2B5790(TINT a_iFlag)
         TFree(this);
 }
 
-TUnk7F2B45F4 *TUnk7F2B5658::Unk7F2B57C0(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+TUnk7F2B45F4 *TUnk7F2B5658::CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                                           TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8)
 {
     return new TUnk7F2B45F4(a_ui0, a_ui1, a_ui2, a_ui3, a_ui4, a_ui5, a_p6, a_p7, a_p8);

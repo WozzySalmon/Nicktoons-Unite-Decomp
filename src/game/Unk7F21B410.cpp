@@ -57,7 +57,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_fUnk58 = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.6f;
     m_pIcon = new T2GUIRectangle();
     m_pIcon->Create(m_fUnk54, m_fUnk58);
-    Unk7F2AE710(m_pIcon, pEntry);
+    SetMaterial(m_pIcon, pEntry);
     AddChildTail(m_pIcon);
 
     TVector2 vSize(30.0f, 50.0f);
@@ -65,7 +65,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     Unk7F2AC9D8(vSize.y, vSize.y);
     m_iUnk2C = iZero;
     m_iUnk30 = 4;
-    Unk7F21B710(0.0f);
+    SetArrowAngle(0.0f);
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(this);
     m_uiFlags &= ~1u;
 }
@@ -79,7 +79,7 @@ TUnk7F21B410::~TUnk7F21B410()
     RemoveFromParent();
 }
 
-void TUnk7F21B410::Unk7F21B710(TFLOAT a_fAngle)
+void TUnk7F21B410::SetArrowAngle(TFLOAT a_fAngle)
 {
     TVector2 *pCorners = (TVector2 *)m_pFrame->m_pFloats54;
     pCorners[0].Set(m_fUnk64 * -7.5f, m_fUnk64 * 10.0f);
@@ -104,15 +104,15 @@ void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
             m_uiFlags &= ~1u;
         if (!(m_pOwner->m_ucUnkB8 & 0x10)) {
             m_fUnk64 = 1.0f;
-            Unk7F21BBC0(a_fDeltaTime);
+            ShowAlways(a_fDeltaTime);
         } else {
             m_fUnk64 = 0.8f;
-            Unk7F21BC04(a_fDeltaTime);
+            ShowWhenHidden(a_fDeltaTime);
         }
     }
 }
 
-void TUnk7F21B410::Unk7F21B964()
+void TUnk7F21B410::PlaceAtScreenEdge()
 {
     TVector2 vScreen;
     TVector4 vPos = m_pOwner->GetEyePosition();
@@ -123,28 +123,28 @@ void TUnk7F21B410::Unk7F21B964()
     switch (iRegion) {
     case 0:
     case 4:
-        Unk7F21B710(0.0f);
+        SetArrowAngle(0.0f);
         break;
     case 1:
-        Unk7F21B710(-lbl_801984CC);
+        SetArrowAngle(-lbl_801984CC);
         break;
     case 2:
-        Unk7F21B710(lbl_801984CC);
+        SetArrowAngle(lbl_801984CC);
         break;
     case 3:
-        Unk7F21B710(-lbl_801984C8);
+        SetArrowAngle(-lbl_801984C8);
         break;
     case 5:
-        Unk7F21B710(-lbl_801984CC - s_fUnk);
+        SetArrowAngle(-lbl_801984CC - s_fUnk);
         break;
     case 6:
-        Unk7F21B710(lbl_801984CC + s_fUnk);
+        SetArrowAngle(lbl_801984CC + s_fUnk);
         break;
     case 7:
-        Unk7F21B710(-s_fUnk);
+        SetArrowAngle(-s_fUnk);
         break;
     case 8:
-        Unk7F21B710(s_fUnk);
+        SetArrowAngle(s_fUnk);
         break;
     default:
         m_pIcon->m_uiFlags &= ~1u;
@@ -161,18 +161,18 @@ void TUnk7F21B410::Unk7F21B964()
     SetTransform(vScreen.x, vScreen.y, 0.0f);
 }
 
-void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
+void TUnk7F21B410::ShowAlways(TFLOAT a_fDeltaTime)
 {
     m_pFrame->m_uiFlags |= 1;
     m_pIcon->m_uiFlags |= 1;
-    Unk7F21B964();
+    PlaceAtScreenEdge();
 }
 
 // The hidden-owner check: every 0.1 seconds, casts a ray from the camera to
 // the owner and shows both pictures only when a hit on the way has a normal
 // facing the camera (dot product below zero). Then places the icon if
 // either picture is showing.
-void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
+void TUnk7F21B410::ShowWhenHidden(TFLOAT a_fDeltaTime)
 {
     m_fUnk68 -= a_fDeltaTime;
     if (m_fUnk68 <= 0.0f) {
@@ -207,7 +207,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         }
     }
     if (m_pFrame->IsVisible() || m_pIcon->IsVisible())
-        Unk7F21B964();
+        PlaceAtScreenEdge();
 }
 
 void TUnk7F21B410::Render()
@@ -215,7 +215,7 @@ void TUnk7F21B410::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F21B410::Unk7F21BED8(TINT a_iUnk)
+void TUnk7F21B410::SetFrameColour(TINT a_iUnk)
 {
     m_pFrame->m_iUnk3C = a_iUnk;
 }

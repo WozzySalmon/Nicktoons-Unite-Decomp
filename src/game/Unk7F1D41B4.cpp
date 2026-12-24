@@ -36,10 +36,10 @@ inline void ShakeUpgradeTextCallback(void *a_pUnk, TFLOAT *a_pfX, TFLOAT *a_pfY)
 class TUnk7F1D4F50 : public T2GUITextBox {
 public:
     TUnk7F1D4F50() {}
-    virtual void Render() { Unk7F2AEAB8((void *)ShakeUpgradeTextCallback); }
+    virtual void Render() { RenderWithCallback((void *)ShakeUpgradeTextCallback); }
     virtual void Tick(TFLOAT a_fDeltaTime)
     {
-        g_oUnk8012CEF4.Unk7F1E2180(a_fDeltaTime);
+        g_oUnk8012CEF4.Update(a_fDeltaTime);
         g_fUnk80195D28 = a_fDeltaTime * 4.0f + g_fUnk80195D28;
         g_fUnk80195D2C = a_fDeltaTime * g_oUnk8012CEF4.m_fUnk10 + g_fUnk80195D2C;
         Unk7F28FBE8(&g_fUnk80195D28);

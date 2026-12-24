@@ -133,7 +133,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
     TTexture *pTexture = m_pMaterial->m_pTextures[0];
     Unk8003E024(1);
     if (pTexture != TNULL) {
-        pTexture->Unk7F2B4AC8(0, 3);
+        pTexture->Bind(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);
@@ -224,7 +224,7 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
 
     TTexture *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        pTexture->Unk7F2B4AC8(0, 3);
+        pTexture->Bind(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);
@@ -294,7 +294,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
 
     TTexture *pTexture = m_pMaterial->m_pTextures[0];
     if (pTexture != TNULL) {
-        pTexture->Unk7F2B4AC8(0, 3);
+        pTexture->Bind(0, 3);
         Unk8003BE80(1);
         Unk8003D640(0, 0);
         Unk8003A21C(1);

@@ -82,7 +82,7 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
     if (a_bUnk) {
         TMatrix44 oMatrix;
         m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
-        m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+        m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
             lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect20) {
         m_pEffect20->StopEmitting(0, 1);

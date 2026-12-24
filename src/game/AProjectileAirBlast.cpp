@@ -142,9 +142,9 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
         vDirection.Negate3(vDirection);
         TVector4 vStart = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         if (m_iUnk48 != 0)
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E34, vStart, vDirection, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E34, vStart, vDirection, TTRUE);
         else
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E30, vStart, vDirection, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
     }
 
     TFLOAT fDuration = m_fUnk58 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk28;

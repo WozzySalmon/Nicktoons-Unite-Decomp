@@ -87,7 +87,7 @@ void TUnk7F21A4EC::SetShown(TINT a_iShown)
             m_apIcon[i]->SetFlag(1, a_iShown);
 }
 
-void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+void TUnk7F21A4EC::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
                                TFLOAT a_fPos)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -126,7 +126,7 @@ void TUnk7F21A4EC::Unk7F21A918(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk2C, m_apEntry[a_iIcon]->m_fUnk30);
 }
 
-void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
+void TUnk7F21A4EC::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk,
                                TFLOAT a_fPos)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -171,7 +171,7 @@ void TUnk7F21A4EC::Unk7F21AAD4(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT 
     pUV[3].Set(m_apEntry[a_iIcon]->m_fUnk24, m_apEntry[a_iIcon]->m_fUnk28);
 }
 
-void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
+void TUnk7F21A4EC::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV,
                                TINT a_iShift)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
@@ -230,7 +230,7 @@ void TUnk7F21A4EC::Unk7F21ACAC(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT 
         ((TVector2 *)pUV)[i] = aUV[i];
 }
 
-void TUnk7F21A4EC::Unk7F21AF44(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void TUnk7F21A4EC::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
     a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
@@ -253,7 +253,7 @@ void TUnk7F21A4EC::Render()
     }
     TFLOAT fCornerW;
     TFLOAT fCornerH;
-    Unk7F21AF44(fCornerW, fCornerH);
+    GetMinimumSize(fCornerW, fCornerH);
     m_pUnk9C->SetDimensions(fWidth - 2.0f * fCornerW, fHeight - 2.0f * fCornerH);
     T2GUITextureSection *pEntry = m_apEntry[4];
     TFLOAT fIconW = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
@@ -299,14 +299,14 @@ void TUnk7F21A4EC::Render()
     pFloats[5] = fInnerH + fBorder - fIconH;
     pFloats[6] = fBorder - fShift + fInnerW;
     pFloats[7] = fInnerH + fBorder - fIconH;
-    Unk7F21A918(0, 4, 5, 1, 0, fWidth);
-    Unk7F21A918(1, 6, 7, 0, iShift, fWidth);
-    Unk7F21AAD4(2, 4, 6, 1, iShift, fHeight);
-    Unk7F21AAD4(3, 5, 7, 0, iShift, fHeight);
-    Unk7F21ACAC(4, 1, 1, 1, 0, 0);
-    Unk7F21ACAC(5, 0, 1, 0, 0, 0);
-    Unk7F21ACAC(7, 0, 0, 0, 1, iShift);
-    Unk7F21ACAC(6, 1, 0, 1, 1, iShift);
+    PlaceHorizontalPiece(0, 4, 5, 1, 0, fWidth);
+    PlaceHorizontalPiece(1, 6, 7, 0, iShift, fWidth);
+    PlaceVerticalPiece(2, 4, 6, 1, iShift, fHeight);
+    PlaceVerticalPiece(3, 5, 7, 0, iShift, fHeight);
+    PlaceCorner(4, 1, 1, 1, 0, 0);
+    PlaceCorner(5, 0, 1, 0, 0, 0);
+    PlaceCorner(7, 0, 0, 0, 1, iShift);
+    PlaceCorner(6, 1, 0, 1, 1, iShift);
     T2GUIElement::Render();
 }
 
@@ -323,19 +323,19 @@ void TUnk7F21A4EC::SetColourB(TUINT32 a_uiColour)
         m_pUnk90->m_iUnk3C = a_uiColour;
 }
 
-void TUnk7F21A4EC::Unk7F21B3A4(TFLOAT a_fAlpha)
+void TUnk7F21A4EC::SetGlowAlpha(TFLOAT a_fAlpha)
 {
     if (m_pUnk90)
         Unk7F209E5C(m_pUnk90, a_fAlpha);
 }
 
-void TUnk7F21A4EC::Unk7F21B3D0(TFLOAT a_fAlpha)
+void TUnk7F21A4EC::SetTextAlpha(TFLOAT a_fAlpha)
 {
     if (m_pUnk94)
         Unk7F209E5C(m_pUnk94, a_fAlpha);
 }
 
-void TUnk7F21A4EC::Unk7F21B3FC()
+void TUnk7F21A4EC::HideText()
 {
     m_pUnk94->m_uiFlags &= ~1u;
 }

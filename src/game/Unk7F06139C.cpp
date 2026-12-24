@@ -148,7 +148,7 @@ void TUnk7F0613D4::BeginSKU()
 void TUnk7F0613D4::EndSKU()
 {
     if (lbl_801958C0 != 0) {
-        m_iUnk530 = ((TINT)TOrderTable::Unk7F2B30A4(0x3C020) + 0x1F) & ~0x1F;
+        m_iUnk530 = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
         lbl_80197354 = Unk8003CBD0((void *)ResetTextureRegions);
         Unk8003A720();
         Unk8003E050(1);
@@ -168,7 +168,7 @@ void TUnk7F0613D4::EndSKU()
             DrawPiece(1, 0.0f, 0.0f, 0xFF);
             Unk8003CBD0(lbl_80197354);
             Unk8003A67C();
-            TOrderTable::Unk7F2B30F8();
+            TOrderTable::ReturnPacketMemory();
             return;
         }
         for (TINT j = 0; j < 4; j++)
@@ -208,7 +208,7 @@ void TUnk7F0613D4::EndSKU()
         Unk8003DFD0(1, 1, 1, 0xF);
         DrawQuad(0, 0, 0x280, m_iHeight, 0.0f, 0.0f, 0xFF);
         Unk8003CBD0(lbl_80197354);
-        TOrderTable::Unk7F2B30F8();
+        TOrderTable::ReturnPacketMemory();
     }
 }
 

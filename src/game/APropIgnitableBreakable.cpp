@@ -269,7 +269,7 @@ void APropIgnitableBreakable::StartFire()
         m_pUnk2C8->SetPosition(vPos);
         m_pUnk2C8->SetVisible(1);
     }
-    m_pUnk2C0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
+    m_pUnk2C0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
 }
 
 void APropIgnitableBreakable::UpdateFirePosition()
@@ -326,10 +326,10 @@ void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
         vPos.y -= GetHalfSize()->y;
     }
     if (a_bUnk != 0) {
-        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
     } else {
         vPos.y -= m_fUnk2BC;
-        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 

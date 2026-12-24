@@ -179,10 +179,10 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
 
     if (m_iUnkA50 == 1) {
         if (!m_oUnk780.IsActive() && m_iUnkA90 != 0)
-            m_oUnk780.Unk7F1EA9E4((APlayerEntity *)m_iUnkA90);
+            m_oUnk780.Catch((APlayerEntity *)m_iUnkA90);
         Unk7F0F363C(0, 0);
     }
-    m_oUnk780.Unk7F1EAA50(a_fDeltaTime);
+    m_oUnk780.Update(a_fDeltaTime);
     if (m_oShield890.IsActive())
         m_oShield890.Tick(a_fDeltaTime);
     UpdatePhase(a_fDeltaTime);
@@ -201,7 +201,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         OnDeath();
         if (m_oShield890.IsActive())
             m_oShield890.LowerShield();
-        m_oUnkAD0.Unk7F1E3988();
+        m_oUnkAD0.Stop();
         FindComponent<AWalkerSchedule>()->StartSchedule(0x10);
     }
 
@@ -209,7 +209,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
         m_fUnkA7C -= a_fDeltaTime;
     TVector4 vPosition = GetTranslation();
     vPosition.y += -0.2f;
-    m_oUnkAD0.Unk7F1E39DC(vPosition, a_fDeltaTime);
+    m_oUnkAD0.Update(vPosition, a_fDeltaTime);
     AEnemyBoss::Tick(a_fDeltaTime);
 }
 
@@ -374,7 +374,7 @@ void AWalker::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (IsPlayerAttack(a_iState) != 0 && a_iState != 4 && a_iState != 5) {
             if (GetState() != 0x56 && m_oShield890.IsActive())
                 m_oShield890.LowerShield();
-            m_oUnkAD0.Unk7F1E3988();
+            m_oUnkAD0.Stop();
             AEnemyBoss::HandleMessage(a_pUnk, a_iState, a_pOut);
         }
     }
@@ -435,7 +435,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         m_oShield890.RaiseShield();
     } else if (pFrame->m_strName == lbl_80196C04) {
         m_oShield890.LowerShield();
-        m_oUnkAD0.Unk7F1E3988();
+        m_oUnkAD0.Stop();
     } else if (pFrame->m_strName == lbl_80196BE0) {
         if (GetState() == 0x5A) {
             TUnk80195D48::ms_pSingleton->StartGlow(static_cast<ANTCharEntity *>(this));
@@ -527,7 +527,7 @@ void AWalker::PlayStateAnimation(TINT a_iState)
         ANTCharEntity *pChar = this;
         pChar->m_iUnk24 = 0x40;
         pChar->m_pUnk20->m_iUnk38 = 0x40;
-        m_oUnkAD0.Unk7F1E382C(pChar->GetFacing());
+        m_oUnkAD0.Start(pChar->GetFacing());
         break;
     }
     case 0x55:
@@ -655,10 +655,10 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 void AWalker::OnDeath()
 {
     if (m_oUnk780.IsActive())
-        m_oUnk780.Unk7F1EAA00();
+        m_oUnk780.Break();
     if (m_oShield890.IsActive())
         m_oShield890.LowerShield();
-    m_oUnkAD0.Unk7F1E3988();
+    m_oUnkAD0.Stop();
 }
 
 void AWalker::Reset(TINT a_iUnk)

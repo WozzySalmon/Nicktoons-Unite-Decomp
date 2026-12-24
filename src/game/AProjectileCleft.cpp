@@ -138,7 +138,7 @@ void AProjectileCleft::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
     m_vUnk50 = a_rUnk10;
     m_fUnk48 = 0.0f;
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
         m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);

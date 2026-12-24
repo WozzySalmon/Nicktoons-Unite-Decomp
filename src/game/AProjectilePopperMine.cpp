@@ -274,7 +274,7 @@ void AProjectilePopperMine::Unk06()
     if (bUnk)
         pEmitter->Stop();
 
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     TUnk80195DB8 *pExplosions = TUnk80195DB8::ms_pSingleton;
     pExplosions->StartExplosion(
@@ -375,7 +375,7 @@ void AProjectilePopperMine::StartFalling()
 
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
     m_vUnk20 = vVelocity;
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 

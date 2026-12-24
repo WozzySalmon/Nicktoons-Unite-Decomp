@@ -112,9 +112,9 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 
     const char *pValue;
     pProps->GetString(pValue, "BumpLineJustFound");
-    m_iUnk404 = TUnk80195F28::ms_pSingleton->Unk7F245634(pValue);
+    m_iUnk404 = TUnk80195F28::ms_pSingleton->FindName(pValue);
     pProps->GetString(pValue, "BumpLineMoveOn");
-    m_iUnk408 = TUnk80195F28::ms_pSingleton->Unk7F245634(pValue);
+    m_iUnk408 = TUnk80195F28::ms_pSingleton->FindName(pValue);
 }
 
 // fn_7F121B50

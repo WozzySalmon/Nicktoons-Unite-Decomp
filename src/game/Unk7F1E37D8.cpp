@@ -28,10 +28,10 @@ TUnk7F1E37D8::TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep)
     m_fUnk3C = -1.0f;
 }
 
-void TUnk7F1E37D8::Unk7F1E382C(const TVector4 &a_rVec)
+void TUnk7F1E37D8::Start(const TVector4 &a_rVec)
 {
     m_iUnk34 = 1;
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
+    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
     if (pSystem) {
         m_pEmitter = pSystem->GetEmitter(m_strName);
         m_pEmitter->m_pUnkC->m_vUnk90 = a_rVec;
@@ -49,7 +49,7 @@ void TUnk7F1E37D8::Unk7F1E382C(const TVector4 &a_rVec)
     }
 }
 
-void TUnk7F1E37D8::Unk7F1E3988()
+void TUnk7F1E37D8::Stop()
 {
     m_iUnk34 = 0;
     if (m_pEmitter) {
@@ -58,7 +58,7 @@ void TUnk7F1E37D8::Unk7F1E3988()
     }
 }
 
-void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
+void TUnk7F1E37D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk34 == 0)
         return;
@@ -68,7 +68,7 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         m_fUnk30 = 0.0f;
         m_vUnk10 = a_rVec;
         m_vUnk20 = TVector4::VEC_ZERO;
-        Unk7F1E3D3C(a_rVec, 0.0f);
+        EmitAt(a_rVec, 0.0f);
         return;
     }
 
@@ -86,7 +86,7 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         vPrevious = m_vUnk10 + m_vUnk20 * fTime;
         TVector4 vPosition;
         vPosition.Lerp4(vPrevious, vLerp, fFraction * 0.6f + 0.4f);
-        Unk7F1E3D3C(vPosition, m_fUnk30 - fTime);
+        EmitAt(vPosition, m_fUnk30 - fTime);
 
         if (iSteps == i) {
             m_vUnk20 = (vPosition - m_vUnk10) / fTime;
@@ -98,7 +98,7 @@ void TUnk7F1E37D8::Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 
 // Adds the frame time to the age of a particle with a lifetime (not -1)
 // that is still alive, and calls Unk7F22C33C once it runs out. An inline
-// function: written out in Unk7F1E3D3C, the loads of the lifetime and of the
+// function: written out in EmitAt, the loads of the lifetime and of the
 // -1.0f constant swap places. It can't be an AParticle member in AParticle.h:
 // AParticle.cpp would then emit its -1.0f constant.
 static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
@@ -110,7 +110,7 @@ static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E37D8::Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
+void TUnk7F1E37D8::EmitAt(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
 {
     if (m_pEmitter) {
         AParticle *pParticle = m_pEmitter->EmitOne();

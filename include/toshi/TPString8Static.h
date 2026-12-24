@@ -18,7 +18,7 @@ public:
     static void DeinitialiseStatic();
 
     // Sets the text (the game sets the strings of static arrays with it).
-    void Unk7F29F33C(const TCHAR *a_szString);
+    void SetString(const TCHAR *a_szString);
 
     static TPString8Static *ms_pHead;
     static TPString8Static *ms_pTail;
@@ -31,7 +31,7 @@ public:
 };
 
 // An array of TPString8Static objects whose text is set from a table of
-// strings, one at a time (Unk7F29F33C): GUI classes name their enumeration
+// strings, one at a time (SetString): GUI classes name their enumeration
 // values this way. Made up; the original constructs the array, then sets
 // each string in a loop in the same static initialiser.
 template <TINT N>
@@ -40,7 +40,7 @@ public:
     TPString8StaticArray(const TCHAR *const *a_pNames)
     {
         for (TINT i = 0; i < N; i++)
-            m_aStrings[i].Unk7F29F33C(a_pNames[i]);
+            m_aStrings[i].SetString(a_pNames[i]);
     }
 
     const TPString8 &operator[](TINT a_iIndex) const { return m_aStrings[a_iIndex].m_oString; }

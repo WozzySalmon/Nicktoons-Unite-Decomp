@@ -9,10 +9,10 @@
 
 TUnk7F1F9CB0::TUnk7F1F9CB0()
 {
-    Unk7F1F9DFC();
+    StopAll();
 }
 
-TUnk7F1F8870 *TUnk7F1F9CB0::Unk7F1F9D14(TINT a_iType, void *a_pUnk)
+TUnk7F1F8870 *TUnk7F1F9CB0::StartEffect(TINT a_iType, void *a_pUnk)
 {
     TUnk7F1F8870 *pSlot = TNULL;
     for (TINT i = 0; i < 16; i++) {
@@ -22,27 +22,27 @@ TUnk7F1F8870 *TUnk7F1F9CB0::Unk7F1F9D14(TINT a_iType, void *a_pUnk)
         }
     }
     if (pSlot != TNULL) {
-        pSlot->Unk7F1F8A7C(a_iType, a_pUnk);
+        pSlot->Start(a_iType, a_pUnk);
         return pSlot;
     }
     return TNULL;
 }
 
-void TUnk7F1F9CB0::Unk7F1F9DA0(TFLOAT a_fDeltaTime)
+void TUnk7F1F9CB0::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 16; i++) {
         TUnk7F1F8870 *pSlot = Slot(i);
         if (pSlot->m_uiUnk10 != 0)
-            pSlot->Unk7F1F8D28(a_fDeltaTime);
+            pSlot->Update(a_fDeltaTime);
     }
 }
 
-void TUnk7F1F9CB0::Unk7F1F9DFC()
+void TUnk7F1F9CB0::StopAll()
 {
     for (TINT i = 0; i < 16; i++) {
         TUnk7F1F8870 *pSlot = Slot(i);
         if (pSlot->m_uiUnk10 != 0)
-            pSlot->Unk7F1F9684();
+            pSlot->Stop();
     }
 }
 

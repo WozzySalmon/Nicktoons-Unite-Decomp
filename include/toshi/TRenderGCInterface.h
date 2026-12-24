@@ -27,7 +27,7 @@ class TUnk7F2B5658 {
 public:
     TUnk7F2B5658();
     void Unk7F2B5790(TINT a_iFlag);
-    class TUnk7F2B45F4 *Unk7F2B57C0(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
+    class TUnk7F2B45F4 *CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                                     TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8);
 
     TUINT8 *m_pUnk00; // 0x0
@@ -110,7 +110,7 @@ public:
     void Unk8003A67C() __asm__("fn_8003A67C");
     void Unk7F2BA138();
     // Flushes every order table (OpenBarnyard's FlushOrderTables).
-    void Unk7F2BA554();
+    void FlushOrderTables();
 
     TRenderGCMode m_oMode6A0;    // 0x6A0
     TUnk7F2B5658 *m_p6B4;        // 0x6B4

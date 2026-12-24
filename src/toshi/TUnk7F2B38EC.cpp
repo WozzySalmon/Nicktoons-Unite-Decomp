@@ -34,7 +34,7 @@ void TUnk7F2B38EC::Unk20() { return; }
 
 void TUnk7F2B38EC::Unk7F2B3964() {}
 
-void TUnk7F2B38EC::Unk7F2B3968()
+void TUnk7F2B38EC::ClearData()
 {
     TUINT8 *p = (TUINT8 *)Unk18();
     TUINT8 *pEnd = p + m_uiSize;
@@ -58,7 +58,7 @@ TUnk7F2B39D4::~TUnk7F2B39D4() { TFree(m_pData); }
 void *TUnk7F2B39D4::Unk08()
 {
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        ClearData();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_pData;
 }
@@ -100,7 +100,7 @@ void *TUnk7F2B3B28::Unk08()
     if ((TINT)m_uiCurrent >= (TINT)m_uiNumBuffers)
         m_uiCurrent = 0;
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        ClearData();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_aBuffers[m_uiCurrent].m_pData;
 }
@@ -142,7 +142,7 @@ TUnk7F2B3DA0::~TUnk7F2B3DA0() { TFree(m_pData); }
 void *TUnk7F2B3DA0::Unk08()
 {
     if (m_uiFlags & 1)
-        Unk7F2B3968();
+        ClearData();
     m_uiFlags = (m_uiFlags | 0x20000) & ~0x10000;
     return m_pData;
 }

@@ -20,16 +20,16 @@ public:
 
     // Shows the models at a_pPosition facing a_pDirection and starts the
     // burst at a_rTarget (only when not running yet).
-    void Unk7F1E59D8(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
+    void Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
     // Hides the models.
-    void Unk7F1E5AB0();
+    void Hide();
     // Grows the models (the values' speeds are positive).
-    void Unk7F1E5AF8();
+    void Grow();
     // Shrinks the models.
-    void Unk7F1E5B74();
+    void Shrink();
     // Advances the values and moves the models (while running).
-    void Unk7F1E5BF8(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
-    void Unk7F1E5CEC();
+    void Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget);
+    void UpdateBillboards();
     // TTRUE while running and growing (AJellyFishHarvester's update tests
     // it as a TBOOL). TSTRIPPED: defined after the class.
     TBOOL IsGrowing() const TSTRIPPED;
@@ -52,7 +52,7 @@ inline TBOOL TUnk7F1E5474::IsGrowing() const { return m_iUnk00 != 0 && m_iUnk04 
 inline void TUnk7F1E5474::HideIfRunning()
 {
     if (m_iUnk00 != 0)
-        Unk7F1E5AB0();
+        Hide();
 }
 
 #endif

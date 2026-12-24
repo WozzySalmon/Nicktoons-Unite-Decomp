@@ -36,7 +36,7 @@ void TUnk7F20D7D0::Unk13()
     GetDimensions(fWidth, fHeight);
     m_pUnk54->SetDimensions(fWidth, fHeight);
     TFLOAT fBorderWidth, fBorderHeight;
-    m_pUnk54->Unk7F21AF44(fBorderWidth, fBorderHeight);
+    m_pUnk54->GetMinimumSize(fBorderWidth, fBorderHeight);
     fWidth -= fBorderWidth * 2.0f;
     m_pUnk58->SetLayoutWidth(fWidth);
 }

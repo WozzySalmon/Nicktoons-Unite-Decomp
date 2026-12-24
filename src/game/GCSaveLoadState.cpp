@@ -273,7 +273,7 @@ TBOOL GCSaveLoadState::ProcessCommand(TINT a_iCommand, const TInputInterface::In
 
 TBOOL GCSaveLoadState::IsResetPressed()
 {
-    return TUnk80196104::ms_pSingleton->Unk7F2AF814(1);
+    return TUnk80196104::ms_pSingleton->IsReset(1);
 }
 
 void GCSaveLoadState::DeleteMenu()

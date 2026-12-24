@@ -22,7 +22,7 @@ TUnk80195DA0::TUnk80195DA0()
     }
 }
 
-void TUnk80195DA0::Unk7F1FD598(ANTWorldEntity *a_pEntity)
+void TUnk80195DA0::FreezeEntity(ANTWorldEntity *a_pEntity)
 {
     AIceCube *pCube = FindCube(a_pEntity);
     if (pCube == TNULL) {

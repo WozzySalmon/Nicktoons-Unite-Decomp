@@ -76,10 +76,10 @@ TUnk7F1DA5E4::TUnk7F1DA5E4()
     for (TINT i = 2; i >= 0; i--)
         m_apUnk04[i] = TNULL;
     m_fUnk10 = 0.0f;
-    m_oUnk1C.Unk7F1E4F90(8.0f, 1.0f);
-    m_oUnk1C.Unk7F1E4F90(-40.0f, 0.0f);
-    m_oUnk60.Unk7F1E4F90(10.0f, 1.0f);
-    m_oUnk60.Unk7F1E4F90(-20.0f, 0.0f);
+    m_oUnk1C.AddKey(8.0f, 1.0f);
+    m_oUnk1C.AddKey(-40.0f, 0.0f);
+    m_oUnk60.AddKey(10.0f, 1.0f);
+    m_oUnk60.AddKey(-20.0f, 0.0f);
 }
 
 void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AParticle *a_pUnk3, TFLOAT a_fUnk)
@@ -101,16 +101,16 @@ void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AP
         m_apUnk04[i]->m_vUnk10 = vColour;
         m_apUnk04[i]->m_uiColour = s_uiColour;
     }
-    m_oUnk1C.Unk7F1E5038();
-    m_oUnk60.Unk7F1E5038();
+    m_oUnk1C.Reset();
+    m_oUnk60.Reset();
 }
 
 void TUnk7F1DA5E4::Restart()
 {
     m_fTimer = 0.175f;
     m_fUnk18 = 2.3f;
-    m_oUnk1C.Unk7F1E5038();
-    m_oUnk60.Unk7F1E5038();
+    m_oUnk1C.Reset();
+    m_oUnk60.Reset();
 }
 
 TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
@@ -130,7 +130,7 @@ TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
     TUnk7F1E4F50 *pFirst = &m_oUnk1C;
     TUnk7F1E4F50 *pSecond = &m_oUnk60;
     m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
-    pFirst->Unk7F1E504C(a_fDeltaTime);
+    pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);
     TFLOAT fScale = 255.0f;
@@ -138,7 +138,7 @@ TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
     TINT iColour = (TINT)(fValue * fScale) | iMask;
     m_apUnk04[0]->m_uiColour = iColour;
     m_apUnk04[1]->m_uiColour = iColour;
-    pSecond->Unk7F1E504C(a_fDeltaTime);
+    pSecond->Update(a_fDeltaTime);
     fValue = pSecond->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);
     m_apUnk04[2]->m_uiColour = (TINT)(fValue * fScale) | iMask;

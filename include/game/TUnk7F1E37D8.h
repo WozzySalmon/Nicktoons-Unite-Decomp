@@ -8,21 +8,21 @@
 class AParticleEmitter;
 
 // A particle trail (0x44 bytes) that AWalker keeps at +0xAD0: it starts a
-// particle effect with a direction (Unk7F1E382C), then every frame emits the
+// particle effect with a direction (Start), then every frame emits the
 // effect's particles along the line from the last position to the new one
-// (Unk7F1E39DC), giving each the target size and rate it took from the
+// (Update), giving each the target size and rate it took from the
 // effect's AParticleScale. The constructor and the functions keep their
 // addresses' names; the code is in game/Unk7F1E37D8.cpp.
 class TUnk7F1E37D8 {
 public:
     TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep);
     // Starts the effect named m_strName with the direction as its velocity.
-    void Unk7F1E382C(const TVector4 &a_rVec);
+    void Start(const TVector4 &a_rVec);
     // Stops the effect.
-    void Unk7F1E3988();
-    void Unk7F1E39DC(const TVector4 &a_rVec, TFLOAT a_fDeltaTime);
+    void Stop();
+    void Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime);
     // Emits one particle at the position and ages it by the time.
-    void Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime);
+    void EmitAt(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime);
 
     AParticleEmitter *m_pEmitter; // 0x00
     TPString8 m_strName;          // 0x04

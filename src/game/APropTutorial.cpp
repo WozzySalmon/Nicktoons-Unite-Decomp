@@ -43,8 +43,8 @@ APropTutorial::APropTutorial()
 
     SetVisible(1);
 
-    m_oUnk180.Unk7F1E8F20(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
-    m_oUnk180.Unk7F1E9388(0.75f);
+    m_oUnk180.Init(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
+    m_oUnk180.SetAlpha(0.75f);
 }
 
 APropTutorial::~APropTutorial()
@@ -59,12 +59,12 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
         ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
         if (a_bOn != 0) {
-            m_pUnk228 = TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, 1.75f);
+            m_pUnk228 = TUnk80195D88::ms_pSingleton->AddFollower(this, 1.75f);
             if (m_pUnk228)
-                m_pUnk228->Unk7F1F84D8(0.15f);
+                m_pUnk228->SetAlpha(0.15f);
 
             if (!ms_pUnk80195BB8) {
-                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
                     ms_pUnk80195BB8 = pEffect->GetEmitter(lbl_80196F40);
@@ -75,19 +75,19 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
                 AParticle *pParticle = ms_pUnk80195BB8->EmitOne();
                 if (pParticle) {
                     pParticle->m_fUnk5C = 1.2f;
-                    m_oUnk180.Unk7F1E8F50(pParticle);
-                    m_oUnk180.Unk7F1E907C(m_vTranslation, 0.0f);
+                    m_oUnk180.SetParticle(pParticle);
+                    m_oUnk180.UpdateAt(m_vTranslation, 0.0f);
                 }
             }
         } else {
-            TUnk80195D88::ms_pSingleton->Unk7F1F8718(this);
+            TUnk80195D88::ms_pSingleton->RemoveFollower(this);
             m_pUnk228 = (TUnk7F1F8380 *)a_bOn;
 
             if (ms_pUnk80195BB8) {
                 TUnk7F1E8F14 *pObj = &m_oUnk180;
                 TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
                 if (bUnk)
-                    pObj->Unk7F1E8FDC();
+                    pObj->ReleaseParticle();
 
                 ms_iUnkBBC--;
                 if (ms_iUnkBBC == 0) {
@@ -107,7 +107,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
     TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
     if (bUnk) {
         TUnk7F1E6C70 *pGlow = &m_oUnk1F0;
-        pGlow->Unk7F1E6DA4(a_fDeltaTime);
+        pGlow->Update(a_fDeltaTime);
 
         TVector4 v = m_vUnk210;
         v.y += pGlow->m_fUnk8;
@@ -117,9 +117,9 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         m.GetTranslation() = v;
         SetMatrix(m);
 
-        m_oUnk180.Unk7F1E907C(m_vTranslation, a_fDeltaTime);
+        m_oUnk180.UpdateAt(m_vTranslation, a_fDeltaTime);
         if (m_pUnk228)
-            m_pUnk228->Unk7F1F8520(pGlow->m_fUnk8 + 1.75f);
+            m_pUnk228->SetSize(pGlow->m_fUnk8 + 1.75f);
     }
 
     if (m_pUnk224 && TVector4::DistanceSq(m_pUnk224->m_vTranslation, m_vTranslation) >= 25.0f) {
@@ -155,11 +155,11 @@ void APropTutorial::UpdateGlow()
     if (fMinDistSq < 25.0f) {
         TFLOAT fGlow = 1.0f - fMinDistSq * 0.04f;
         if (m_pUnk228)
-            m_pUnk228->Unk7F1F84D8(fGlow * 0.15f);
+            m_pUnk228->SetAlpha(fGlow * 0.15f);
         m_pAnimD0->GetModelRef()->SetOpacity(fGlow * 0.8f + 0.2f);
     } else {
         if (m_pUnk228)
-            m_pUnk228->Unk7F1F84D8(0.0f);
+            m_pUnk228->SetAlpha(0.0f);
         m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
     }
 }
@@ -203,7 +203,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szLocale;
     a_pProperties->GetString(szLocale, "Locale");
-    m_iUnk174 = TUnk80195F28::ms_pSingleton->Unk7F245634(szLocale);
+    m_iUnk174 = TUnk80195F28::ms_pSingleton->FindName(szLocale);
 
     m_pUnk20->m_iUnk38 = 0;
 

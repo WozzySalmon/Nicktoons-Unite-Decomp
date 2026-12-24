@@ -113,7 +113,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         pVec->z = 1.0f;
         pVec->w = 1.0f;
     }
-    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -214,7 +214,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
 
             TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
             oIt = oHits.Begin();
@@ -226,7 +226,7 @@ void AProjectilePlanktonPulseGrenade::Unk03(TFLOAT a_fDeltaTime)
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
-                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
+                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;

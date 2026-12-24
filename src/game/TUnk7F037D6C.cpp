@@ -26,7 +26,7 @@ void TUnk7F037D6C::SetPictureSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 void TUnk7F037D6C::SetFramePicture(TINT a_iIndex, T2GUITextureSection *a_pEntry)
 {
     if (a_iIndex == 0)
-        m_oPicture.Unk7F2AE710(a_pEntry);
+        m_oPicture.SetMaterial(a_pEntry);
     m_ppFrames[a_iIndex] = a_pEntry;
 }
 
@@ -56,7 +56,7 @@ void TUnk7F037D6C::Unk13(TFLOAT a_fDeltaTime)
     m_fTimeLeft -= a_fDeltaTime;
     if (m_fTimeLeft <= 0.0f) {
         m_fTimeLeft = m_fFrameTime;
-        m_oPicture.Unk7F2AE710(m_ppFrames[m_iFrame++]);
+        m_oPicture.SetMaterial(m_ppFrames[m_iFrame++]);
         if (m_iFrame >= m_iNumFrames)
             m_iFrame = 0;
     }

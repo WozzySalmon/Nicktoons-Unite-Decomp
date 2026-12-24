@@ -178,11 +178,11 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
         }
 
         if (m_oUnk10.HasParticle())
-            m_oUnk10.Unk7F1E907C(oMat.GetTranslation(), a_fDeltaTime);
+            m_oUnk10.UpdateAt(oMat.GetTranslation(), a_fDeltaTime);
 
         {
             TUnk7F1E6C70 *pGlow = &m_oUnk90;
-            pGlow->Unk7F1E6DA4(a_fDeltaTime);
+            pGlow->Update(a_fDeltaTime);
 
             TFLOAT f118 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118;
             TFLOAT f11C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C;
@@ -217,7 +217,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 for (TUINT32 i = 0; i < uCount; i++) {
                     if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
                         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
-                        TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer);
+                        TUnk7F1F9CB0::ms_pSingleton->StartEffect(5, pPlayer);
                         switch (iLevel) {
                         case 0:
                             pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
@@ -264,7 +264,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
 
             if (m_pUnk88 == TNULL) {
                 AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(
-                    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL)
                     m_pUnk88 = pEff->GetEmitter(lbl_801971E4);
             }
@@ -278,7 +278,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             if (m_fUnkCC > 0.0f) {
                 m_fUnkCC -= a_fDeltaTime;
                 if (m_fUnkCC <= 0.0f)
-                    m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(
                         lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (m_fUnkCC > 0.0f)
                     break;
@@ -309,7 +309,7 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
         TUnk7F1E8F14 *pUnk10 = &m_oUnk10;
         TBOOL bUnk = (pUnk10->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk == TTRUE) {
-            pUnk10->Unk7F1E8FDC();
+            pUnk10->ReleaseParticle();
         }
         m_pUnk80->Kill();
         m_pUnk80 = TNULL;
@@ -330,11 +330,11 @@ void AWeaponRemedy::StartHealBeam()
     m_pUnkA8->StopAnimation(lbl_80196E58);
     m_pUnkA8->PlayAnimation(lbl_80196E74);
     m_iUnkB8 = 2;
-    m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
+    m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pUnk80 != TNULL) {
         AParticle *pParticle = m_pUnk80->GetEmitter(lbl_80196F40)->EmitOne();
         if (pParticle != TNULL) {
-            m_oUnk10.Unk7F1E8F50(pParticle);
+            m_oUnk10.SetParticle(pParticle);
         }
     }
     m_pUnk8C->SetVisible(1);

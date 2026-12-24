@@ -64,7 +64,7 @@ void TMatrix44::Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight)
                         pLeft3[j] * pRight3[i * 4];
 }
 
-void TMatrix44::Unk7F292D94(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar)
+void TMatrix44::Multiply(const TMatrix44 &a_rcMatrix, TFLOAT a_fScalar)
 {
     for (TINT i = 0; i < 4; i++)
         for (TINT j = 0; j < 4; j++)
@@ -153,7 +153,7 @@ TBOOL TMatrix44::IsOrthogonal() const
     return fDot13 * fDot13 + fDot12 * fDot12 + fDot23 * fDot23 < 0.01f;
 }
 
-TBOOL TMatrix44::Unk7F292E54() const
+TBOOL TMatrix44::IsLeftHanded() const
 {
     const TVector3 &vRight = AsBasisVector3(BASISVECTOR_RIGHT);
     const TVector3 &vUp = AsBasisVector3(BASISVECTOR_UP);
@@ -379,7 +379,7 @@ void TMatrix44::TransformPlane(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, cons
     vOut.w = vOut.DotProduct3(vPoint);
 
     // A mirroring matrix flips the plane.
-    if (a_rcMatrix.Unk7F292E54()) {
+    if (a_rcMatrix.IsLeftHanded()) {
         vOut.x = -vOut.x;
         vOut.y = -vOut.y;
         vOut.z = -vOut.z;

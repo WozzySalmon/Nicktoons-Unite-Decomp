@@ -114,8 +114,8 @@ AFleabotBoss::AFleabotBoss()
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
         m_iUnk424 = oModel->GetBone(TString8("ch_main_locator", TNULL));
     }
-    m_oUnk530.Unk7F1E8F20(g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f, TVector4::VEC_ZERO);
-    m_oUnk530.Unk7F1E9388(1.0f);
+    m_oUnk530.Init(g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f, TVector4::VEC_ZERO);
+    m_oUnk530.SetAlpha(1.0f);
     m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
     m_pUnk510 = TNULL;
     SetPhase(0);
@@ -227,12 +227,12 @@ TVector4 AFleabotBoss::GetWantedFacing()
 void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_oUnk530.HasParticle())
-        m_oUnk530.Unk7F1E907C(m_vTranslation, a_fDeltaTime);
+        m_oUnk530.UpdateAt(m_vTranslation, a_fDeltaTime);
 
     if (IsDead() && GetState() != 0x83) {
         OnDeath();
         if (m_pUnk3B4->m_iUnk18 != 0)
-            m_pUnk3B4->Unk7F1E6144();
+            m_pUnk3B4->Stop();
         FindComponent<AFleabotBossSchedule>()->StartSchedule(0x10);
     }
 
@@ -243,8 +243,8 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
     }
 
     for (TINT i = 0; i < 2; i++)
-        m_aLegs[i].Unk7F1E47F4(a_fDeltaTime);
-    TUnk7F1E3E68::Unk7F1E4E6C(a_fDeltaTime);
+        m_aLegs[i].Update(a_fDeltaTime);
+    TUnk7F1E3E68::UpdateScrollCurve(a_fDeltaTime);
 
     if (m_pUnk510 != TNULL) {
         // A bomb is held: drop it after 2.2 seconds or once the target is
@@ -296,12 +296,12 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
                 ANTCharEntity *pChar = this;
                 for (TINT i = 0; i <= 1; i++) {
                     TUnk7F1E3E68 *pLeg = &m_aLegs[i];
-                    if (!pLeg->Unk7F1E4E2C()) {
-                        pLeg->Unk7F1E3FBC(m_vTranslation, pChar->m_pUnk20, 0, pChar);
+                    if (!pLeg->HasModels()) {
+                        pLeg->Start(m_vTranslation, pChar->m_pUnk20, 0, pChar);
                         break;
                     }
                 }
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
                 TUnk80195960::ms_pSingleton->AddShake(2, 0.08f, 0.5f);
             }
         }
@@ -693,7 +693,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970EC))
             m_pAnimD0->PlayAnimation(lbl_801970EC);
         if (m_iUnk410 != 5)
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = -50.0f;
@@ -810,7 +810,7 @@ void AFleabotBoss::OnDeath()
     if (pEffect->m_pParticle == 0)
         bActive = 0;
     if (bActive != 0)
-        pEffect->Unk7F1E8FDC();
+        pEffect->ReleaseParticle();
 }
 
 void AFleabotBoss::NotifyRemoved()
@@ -831,12 +831,12 @@ void AFleabotBoss::Reset(TINT a_iUnk)
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->StartSchedule(0x13);
         if (!m_oUnk530.HasParticle()) {
-            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = 5.0f;
-                m_oUnk530.Unk7F1E8F50(pParticle);
+                m_oUnk530.SetParticle(pParticle);
             }
         }
     }

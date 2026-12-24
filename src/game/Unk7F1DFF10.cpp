@@ -95,7 +95,7 @@ void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, 
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
     else
         oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
-    m_oUnk20.Unk7F1E6E70(oMatrix);
+    m_oUnk20.StartDelayed(oMatrix);
 }
 
 // Runs the shot down: the ring grows (its speed rises over the shot's life
@@ -114,7 +114,7 @@ TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
         m_pParticle = TNULL;
         return TFALSE;
     }
-    m_oUnk20.Unk7F1E7084(a_fDeltaTime);
+    m_oUnk20.Update(a_fDeltaTime);
     m_fUnk14 += (m_fUnk8C - m_fUnk0C) / m_fUnk8C * m_fUnk90 * a_fDeltaTime;
     TFLOAT fMinSpeed = 2.0f;
     m_fUnk14 = TMath::Max(m_fUnk14, fMinSpeed);

@@ -74,7 +74,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
 
 void AWeaponCleftBoyWonder::Unk64(void *a_pUnk)
 {
-    m_pShot->Unk7F1E6A30((TINT)a_pUnk);
+    m_pShot->SetEffectOwner((TINT)a_pUnk);
     m_pChin->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
     m_pEntity = a_pUnk;
 }
@@ -98,7 +98,7 @@ AWeaponCleftBoyWonder::~AWeaponCleftBoyWonder()
 void AWeaponCleftBoyWonder::Update(TFLOAT a_fDeltaTime)
 {
     if (m_bOut) {
-        m_pShot->Unk7F1E6BA4(a_fDeltaTime);
+        m_pShot->Update(a_fDeltaTime);
         UpdateTrails(a_fDeltaTime);
     }
 }
@@ -266,7 +266,7 @@ void AWeaponCleftBoyWonder::FireChinShot()
     vStart.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF4;
     TVector4 vPos;
     FindGround(vStart, vPos);
-    m_pShot->Unk7F1E6A38(vPos, 0, 1.0f);
+    m_pShot->StartShot(vPos, 0, 1.0f);
     vPos.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkFC;
     vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE8);
     TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x16, vPos, vDirection);

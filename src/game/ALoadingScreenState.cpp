@@ -128,20 +128,20 @@ void ALoadingScreenState::OnInsertion()
     const TFLOAT fOne = 1.0f;
     m_pIconB8 = new T2GUIRectangle();
     m_pIconB8->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    Unk7F2AE710(m_pIconB8, pEntry);
+    SetMaterial(m_pIconB8, pEntry);
     m_pIconB8->m_iUnk30 = m_pIconB8->m_iUnk2C = (iSeven = 7);
 
     pEntry = Unk7F2AECAC(pGroup[1]);
     m_pEntryC8 = pEntry;
     m_pIconBC = new T2GUIRectangle();
     m_pIconBC->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    Unk7F2AE710(m_pIconBC, pEntry);
+    SetMaterial(m_pIconBC, pEntry);
     m_pIconBC->m_iUnk30 = m_pIconBC->m_iUnk2C = iSeven;
 
     pEntry = Unk7F2AECAC(pGroup[2]);
     m_pIconC0 = new T2GUIRectangle();
     m_pIconC0->Create(pEntry->GetWidth(), pEntry->GetHeight());
-    Unk7F2AE710(m_pIconC0, pEntry);
+    SetMaterial(m_pIconC0, pEntry);
     m_pIconC0->m_iUnk30 = m_pIconC0->m_iUnk2C = iSeven;
 
     pParent->AddChildTail(m_pIconBC);
@@ -241,7 +241,7 @@ void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
     TFLOAT fCorrection = (aUV1.x - aUV0.x) * (1.0f - fVar);
     aUV1.x -= fCorrection;
     aUV2.x -= fCorrection;
-    m_pIconBC->Unk7F2AE6CC(&aUV0, &aUV1, &aUV2, &aUV3);
+    m_pIconBC->SetUV(&aUV0, &aUV1, &aUV2, &aUV3);
 }
 
 TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)

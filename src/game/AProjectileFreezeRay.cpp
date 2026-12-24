@@ -52,9 +52,9 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                 TObject &rObject = *pHit->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
                 if (rEntity.Unk7F08470C())
-                    TUnk80195DA0::ms_pSingleton->Unk7F1FD598(GetHitEntity(pHit));
+                    TUnk80195DA0::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
             }
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
             Unk06();
             m_iUnk478 = 0;
             return;
@@ -108,7 +108,7 @@ void AProjectileFreezeRay::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     vDirection.Normalise();
     m_vUnk50.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FF8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
         m_pUnk68 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196FF8);
     }
@@ -200,7 +200,7 @@ inline TBOOL TUnk7F182EBC::Unk5(ACollisionObject *a_pHit)
             ANTWorldEntity &rTrigger = static_cast<ANTWorldEntity &>(rTriggerObject);
             rTrigger.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
         } else if (rEntity.Unk7F08470C()) {
-            TUnk80195DA0::ms_pSingleton->Unk7F1FD598(&rEntity);
+            TUnk80195DA0::ms_pSingleton->FreezeEntity(&rEntity);
             m_pOwner->m_iUnk478 = 1;
         }
     }

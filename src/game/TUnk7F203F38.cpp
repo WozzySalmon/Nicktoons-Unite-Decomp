@@ -103,7 +103,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkC4 = new T2GUIRectangle();
     m_pUnkC4->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkC4->SetAttachment(0, 0);
-    m_pUnkC4->Unk7F2AE710(pEntry);
+    m_pUnkC4->SetMaterial(pEntry);
     m_pUnkC4->SetFlag(1, TFALSE);
     TFLOAT fW, fH;
     m_pUnkBC->GetDimensions(fW, fH);
@@ -176,9 +176,9 @@ void TUnk7F203F38::SetFraction(TINT a_iUnk, TFLOAT a_fUnk)
     TVector2 vA0, vA1, vA2, vA3;
     TVector2 vB0, vB1, vB2, vB3;
     TVector2 vC0, vC1, vC2, vC3;
-    m_pUnkB8->m_oPicture.Unk7F2AE748(&vA0, &vA1, &vA2, &vA3);
-    m_pUnkBC->m_oPicture.Unk7F2AE748(&vB0, &vB1, &vB2, &vB3);
-    m_pUnkC4->Unk7F2AE748(&vC0, &vC1, &vC2, &vC3);
+    m_pUnkB8->m_oPicture.GetUV(&vA0, &vA1, &vA2, &vA3);
+    m_pUnkBC->m_oPicture.GetUV(&vB0, &vB1, &vB2, &vB3);
+    m_pUnkC4->GetUV(&vC0, &vC1, &vC2, &vC3);
     TVector2 vStep1 = (vC2 - vC1) * a_fUnk;
     TVector2 vStep2 = (vC2 - vC1) * (1.0f - a_fUnk);
     TFLOAT fW, fH;
@@ -197,8 +197,8 @@ void TUnk7F203F38::SetFraction(TINT a_iUnk, TFLOAT a_fUnk)
         vB0 = vB3 - vStep2;
         vB1 = vB2 - vStep2;
     }
-    m_pUnkB8->m_oPicture.Unk7F2AE6CC(&vA0, &vA1, &vA2, &vA3);
-    m_pUnkBC->m_oPicture.Unk7F2AE6CC(&vB0, &vB1, &vB2, &vB3);
+    m_pUnkB8->m_oPicture.SetUV(&vA0, &vA1, &vA2, &vA3);
+    m_pUnkBC->m_oPicture.SetUV(&vB0, &vB1, &vB2, &vB3);
     TFLOAT fB = fH * a_fUnk;
     TFLOAT fA = fH * (1.0f - a_fUnk);
     if (IsSecondIndex(a_iUnk)) {

@@ -442,7 +442,7 @@ TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const T
         mBone.GetBasisVector4(BASISVECTOR_UP, vDirection);
     }
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(strName, vPosition, vDirection, TTRUE);
+    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(strName, vPosition, vDirection, TTRUE);
     if (pSystem) {
         for (TINT i = 0; i < 5; i++) {
             if (m_aParticles[i].m_pSystem == TNULL) {

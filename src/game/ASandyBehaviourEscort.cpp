@@ -123,7 +123,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
         if (pOwner->m_fUnk178 <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
             TUnk80195D48::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }

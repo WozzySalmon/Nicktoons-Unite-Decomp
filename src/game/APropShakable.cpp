@@ -211,7 +211,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_apUnk19C[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
             m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
             if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->GetTranslation(),
                     TVector4::VEC_NEGY, 1);
             }

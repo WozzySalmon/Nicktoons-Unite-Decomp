@@ -74,11 +74,11 @@ void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
     if (a_fUnk3 <= 0.5f) {
         TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
         m_oMatrix.Unk7F293218(fValue);
-        m_oUnk50.Unk7F1E6D0C(1, fValue);
+        m_oUnk50.StartAt(1, fValue);
     } else {
         TFLOAT fValue = (a_fUnk3 - 0.5f) * 4.0f - 1.0f;
         m_oMatrix.Unk7F293218(fValue);
-        m_oUnk50.Unk7F1E6D0C(0, fValue);
+        m_oUnk50.StartAt(0, fValue);
     }
 }
 
@@ -93,7 +93,7 @@ void TUnk7F149AF8::SetVisible(TINT a_iUnk)
 void TUnk7F149AF8::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
     TFLOAT fOld = m_oUnk50.GetValue();
-    m_oUnk50.Unk7F1E6DA4(a_fScale);
+    m_oUnk50.Update(a_fScale);
     m_oMatrix.Unk7F293218(m_oUnk50.GetValue() - fOld);
 
     m_aUnk0[0]->AddTurn(m_fUnk68 * a_fScale);

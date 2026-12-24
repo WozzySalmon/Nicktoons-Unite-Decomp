@@ -30,8 +30,8 @@ public:
     // The selected entry's number (-1: none).
     TINT GetSelectedIndex();
     void Unk7F21A84C(TINT a_bOn) __asm__("SetShown__12TUnk7F21A4ECi");
-    void Unk7F21B3A4(TFLOAT a_fUnk) __asm__("Unk7F21B3A4__12TUnk7F21A4ECf");
-    void Unk7F21B3D0(TFLOAT a_fUnk) __asm__("Unk7F21B3D0__12TUnk7F21A4ECf");
+    void SetGlowAlpha(TFLOAT a_fUnk) __asm__("SetGlowAlpha__12TUnk7F21A4ECf");
+    void SetTextAlpha(TFLOAT a_fUnk) __asm__("SetTextAlpha__12TUnk7F21A4ECf");
 
     TUnk7F038B90 *m_pUnkB4; // 0xB4: the first entry
     TUnk7F038B90 *m_pUnkB8; // 0xB8: the selected entry

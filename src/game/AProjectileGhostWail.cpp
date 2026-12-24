@@ -42,7 +42,7 @@ AProjectileGhostWail::~AProjectileGhostWail()
 void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E4F50 *pUnk = &m_oUnk48;
-    pUnk->Unk7F1E504C(a_fDeltaTime);
+    pUnk->Update(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);
     if (fValue <= 0.0f) {
@@ -91,7 +91,7 @@ void AProjectileGhostWail::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
 
     m_pUnk40->SetOpacity(0.0f);
     m_pUnk40->SetVisible(1);
-    m_oUnk48.Unk7F1E5038();
+    m_oUnk48.Reset();
     m_fUnk8C = 0.15f;
 }
 
@@ -104,9 +104,9 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
     m_pUnk40->SetMatrix(a_rMatrix);
     m_fUnk94 = a_f94;
     m_fUnk90 = a_f90;
-    m_oUnk48.Unk7F1E5010();
-    m_oUnk48.Unk7F1E4F90(a_fUnk1, a_fTime1);
-    m_oUnk48.Unk7F1E4F90(a_fUnk2, a_fTime2);
+    m_oUnk48.ClearKeys();
+    m_oUnk48.AddKey(a_fUnk1, a_fTime1);
+    m_oUnk48.AddKey(a_fUnk2, a_fTime2);
     m_fUnk98 = a_f98;
     m_iUnk9C = a_iUnk9C;
 }

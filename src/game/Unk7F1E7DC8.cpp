@@ -35,7 +35,7 @@ TUnk7F1E7DC8::~TUnk7F1E7DC8()
     Release();
 }
 
-void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
+void TUnk7F1E7DC8::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEntity *a_pEntity)
 {
     m_vUnk30 = a_rPosition;
     m_pUnk40 = a_pEntity;
@@ -95,7 +95,7 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
     m_oUnk14.Set(0.25f, 0.0f);
 }
 
-void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
+void TUnk7F1E7DC8::Update(TFLOAT a_fDeltaTime)
 {
     if (!IsActive())
         return;
@@ -174,7 +174,7 @@ TBOOL TUnk7F1E7DC8::IsActive()
     return bResult;
 }
 
-void Unk7F1E8978(TFLOAT a_fDeltaTime)
+void UpdateWaveScroll(TFLOAT a_fDeltaTime)
 {
     s_oUnk7F1E8978.Update(a_fDeltaTime);
 }

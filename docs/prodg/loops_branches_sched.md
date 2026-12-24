@@ -35,7 +35,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `r25`/`r26`. When the only difference is two registers swapped between a
   loop's counter and a value in its body, try both places for the counter.
   A nest of loops can need the whole C-style block: `TUnk7F2B45F4::
-  Unk7F2B5278` matched only with all four counters declared first, then
+  TileData16` matched only with all four counters declared first, then
   the source and destination pointers, the row pointer and the two sizes
   (`decomp-permuter` found it through dummy declarations; the real
   variables in that order give the same pseudo numbers).
@@ -255,7 +255,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   moving the alpha parameter after the two floats changes only that order
   (EndSKU's last 4 differing; the helpers' own code is the same). When
   several callers of one unnamed function all show the float setup before
-  a pointer's, declare the floats first: TUnk7F1E8F14::Unk7F1E8F20 as
+  a pointer's, declare the floats first: TUnk7F1E8F14::Init as
   `(range, spin, const TVector4 &colour)` matched AWeaponAirBlaster's
   constructor and Unk7F1F8870's `fn_7F1F9978` (2 differing each) and kept
   its five other callers matching. The unnamed function's own prologue
@@ -290,7 +290,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   had all failed). Try it when the givs of a member-array loop swap.
   It also merged a struct copy's destination giv into the element's
   pointer (Unk7F1E28BC `fn_7F1E29F0`: `TUnk7F1DE9D0 &rBeam =
-  m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = Unk7F1E3000(i);`), which with a
+  m_aoBeams[i].m_oBeam; rBeam.m_vUnk40 = GetBeamStart(i);`), which with a
   plain array stayed a second loop pointer whatever the spelling.
   When the T2Array member fixes one function but makes another much worse,
   rework the other under the T2Array instead of giving it up: ANTCharEntity's
@@ -348,7 +348,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   weight 0 against 1). Written per row inside the loop
   (`p = &buf[i * w + x]`), the loop pass makes the walking pointer and
   puts its setup after the insertion, where `x` dies instead, and the
-  pointer goes first (`TUnk7F2B45F4::Unk7F2B5154`).
+  pointer goes first (`TUnk7F2B45F4::TileData8`).
 
 ## Naming discipline and C library (`newlib`)
 
@@ -376,7 +376,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
 
 <!-- archive: L1046-L1046 -->
-- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::Unk7F1E2B98`).
+- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::SpreadBeams`).
 
 ## Findings from the walk-bar and TGUIElement units
 
@@ -406,7 +406,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared with the end pointer using a signed `cmpw ... ble` (Unk7F21B410's corners); a pointer loop written with `<=` gives `cmplw`.
 
 <!-- archive: L1095-L1095 -->
-- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `Unk7F21D3C0` and `Unk7F21D4E8`).
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `TakeEffect` and `StartEffect`).
 
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
@@ -537,7 +537,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `blt` at the bottom; `while (!(a >= b))` gives `cror eq,gt` + `bso` at the
   top and `cror` + `bns` at the bottom. The rotated `while` lets the body
   reuse the test's load of `b` (one register across the back edge); a
-  `do { } while` after an `if` reloads it. Unk7F1E2370 has `cror` at the top,
+  `do { } while` after an `if` reloads it. Update has `cror` at the top,
   `blt` at the bottom and the reuse, which none of these forms gives.
 
 <!-- archive: L1851-L1851 -->
@@ -683,7 +683,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   same way, is `for (...) if (found) { p = A(); Tail(p); return x; } p =
   B(); Tail(p); return x;`. With `p` one variable for both paths
   (`mr r8,r10` on the found path), GCC merges the tails; two variables
-  leave two copies (particle manager's `Unk7F21E884`).
+  leave two copies (particle manager's `GetBatch`).
 
 <!-- archive: L2154-L2160 -->
 - **A search loop with an early exit: inline with `return`, not `break`.**
@@ -963,7 +963,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   put the element's `addi` after the `m_afCharge[i]` index's; indexing the
   element at each use and testing its field through the class's inline
   accessor (`if (m_aEffects[i].HasParticle())`,
-  `m_aEffects[i].Unk7F1E9388(...)`) gave the original's order (the field
+  `m_aEffects[i].SetAlpha(...)`) gave the original's order (the field
   read as `m_aEffects[i].m_pParticle` instead gave a different loop)
   (AWeaponAirBlaster::Update).
 - **Hoisted float constants whose `lis` registers alternate r11, r9, r11

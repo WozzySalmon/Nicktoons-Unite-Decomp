@@ -169,7 +169,7 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
         if (a_bOn) {
             for (TINT i = 0; i < 2; i++) {
                 TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-                m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                     aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
             }
         } else {
@@ -205,7 +205,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
             for (TINT i = 0; i < 2; i++) {
                 if (m_apEffects[i] == TNULL) {
                     TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-                    m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+                    m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                         aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
             }
@@ -221,7 +221,7 @@ void APickupUnlimitedPower::Activate()
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 2; i++) {
             TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
         }
     }

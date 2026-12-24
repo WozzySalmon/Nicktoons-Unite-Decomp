@@ -31,10 +31,10 @@ TUnk7F1E3E68::TUnk7F1E3E68()
 
 TUnk7F1E3E68::~TUnk7F1E3E68()
 {
-    Unk7F1E4D84();
+    DestroyModels();
 }
 
-void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
+void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner)
 {
     m_iUnk30 = a_iMode;
     m_vUnk40 = a_rPosition;
@@ -148,9 +148,9 @@ void TUnk7F1E3E68::Unk7F1E3FBC(const TVector4 &a_rPosition, void *a_pFilter, TIN
     m_oUnk1C.Set(0.25f, 0.0f);
 }
 
-void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
+void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
 {
-    if (!Unk7F1E4E2C())
+    if (!HasModels())
         return;
 
     TBOOL bStart = (m_fUnk18 == 0.1f);
@@ -165,7 +165,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
     }
 
     if (m_fUnk10 > 2.0f) {
-        Unk7F1E4D84();
+        DestroyModels();
         return;
     }
 
@@ -235,7 +235,7 @@ void TUnk7F1E3E68::Unk7F1E47F4(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E3E68::Unk7F1E4D84()
+void TUnk7F1E3E68::DestroyModels()
 {
     for (TINT i = 0; i <= 3; i++) {
         AModelInstance *pModel = m_aModels[i];
@@ -246,12 +246,12 @@ void TUnk7F1E3E68::Unk7F1E4D84()
     }
 }
 
-TBOOL TUnk7F1E3E68::Unk7F1E4E2C()
+TBOOL TUnk7F1E3E68::HasModels()
 {
     return m_aModels[0] && m_aModels[1] && m_aModels[2] && m_aModels[3];
 }
 
-void TUnk7F1E3E68::Unk7F1E4E6C(TFLOAT a_fDeltaTime)
+void TUnk7F1E3E68::UpdateScrollCurve(TFLOAT a_fDeltaTime)
 {
     s_oUnk7F1E3E68.Update(a_fDeltaTime);
 }

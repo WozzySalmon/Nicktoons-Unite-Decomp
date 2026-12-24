@@ -6,27 +6,27 @@
 
 TUnk7F1E2298::TUnk7F1E2298(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_f8, TFLOAT a_fC)
 {
-    Unk7F1E22C8(a_f0, a_f4, a_f8, a_fC);
+    Init(a_f0, a_f4, a_f8, a_fC);
 }
 
-void TUnk7F1E2298::Unk7F1E22C8(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
+void TUnk7F1E2298::Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD)
 {
     m_fUnk00 = a_f0;
     m_fUnk08 = a_f4 * a_f4;
     m_fUnk0C = a_fC;
     m_fUnk04 = a_f4;
     m_fUnk10 = 1.0f / a_fD;
-    Unk7F1E2310();
+    Reset();
 }
 
-void TUnk7F1E2298::Unk7F1E2310()
+void TUnk7F1E2298::Reset()
 {
     m_fUnk40 = 0.0f;
     m_vUnk20 = TVector4::VEC_ZERO;
     m_vUnk30 = TVector4::VEC_ZERO;
 }
 
-void TUnk7F1E2298::Unk7F1E2370(TFLOAT a_fDelta)
+void TUnk7F1E2298::Update(TFLOAT a_fDelta)
 {
     m_fUnk40 += a_fDelta;
     while (m_fUnk10 < m_fUnk40) {

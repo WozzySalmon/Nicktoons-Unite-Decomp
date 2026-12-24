@@ -15,7 +15,7 @@ public:
     virtual TINT Unk7F2624F8();
     virtual TINT Unk7F26251C();
     virtual TINT Unk7F262524();
-    TBOOL Unk7F262500(const TUnk7F26245C &a_rOther);
+    TBOOL CopyFrom(const TUnk7F26245C &a_rOther);
 
     void *m_pUnk00;      // 0x0
     void *m_pUnk04;      // 0x4

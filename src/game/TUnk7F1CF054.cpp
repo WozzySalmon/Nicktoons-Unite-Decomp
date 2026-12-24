@@ -244,7 +244,7 @@ void TUnk7F1CF054::CreateFrames()
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("HighlightBar");
     m_pUnk74 = new T2GUIRectangle();
     m_pUnk74->Create(pSection->GetWidth(), pSection->GetHeight());
-    m_pUnk74->Unk7F2AE710(pSection);
+    m_pUnk74->SetMaterial(pSection);
     m_pUnk74->m_iUnk30 = m_pUnk74->m_iUnk2C = 4;
     m_pUnk74->SetColour(0x1950557F);
 }
@@ -343,7 +343,7 @@ void TUnk7F1D06E4::Unk12()
         fHeight += fStep;
     }
     TFLOAT fFrameWidth, fFrameHeight;
-    m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
+    m_pUnk50->GetMinimumSize(fFrameWidth, fFrameHeight);
     TFLOAT fMenuWidth, fOldHeight;
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));
@@ -399,7 +399,7 @@ void TUnk7F1D0704::Unk12()
         fHeight += fStep;
     }
     TFLOAT fFrameWidth, fFrameHeight;
-    m_pUnk50->Unk7F21AF44(fFrameWidth, fFrameHeight);
+    m_pUnk50->GetMinimumSize(fFrameWidth, fFrameHeight);
     TFLOAT fMenuWidth, fOldHeight;
     m_pUnk50->GetDimensions(fMenuWidth, fOldHeight);
     m_pUnk50->SetDimensions(fMenuWidth, fHeight + 2.0f + (fFrameHeight + fFrameHeight));

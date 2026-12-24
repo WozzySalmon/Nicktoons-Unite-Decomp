@@ -84,7 +84,7 @@ void TUnk7F1DF694::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
     AParticle *pParticle = pSlot->m_pParticle;
     if (pParticle == TNULL) {
         if (m_pEmitter == TNULL) {
-            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
                 lbl_801971F4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             m_pEmitter = pSystem->GetEmitter(lbl_801971F4);
         }

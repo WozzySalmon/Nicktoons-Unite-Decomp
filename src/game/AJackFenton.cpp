@@ -199,10 +199,10 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
         TurnTowardsTarget();
     }
     if (IsKnockedDown() != 0 && m_pUnk3B4->m_iUnk18 == 0)
-        m_pUnk3B4->Unk7F1E5FF8();
+        m_pUnk3B4->Start();
     else if (IsKnockedDown() == 0 && m_pUnk3B4->m_iUnk18 != 0)
-        m_pUnk3B4->Unk7F1E6144();
-    m_pUnk3B4->Unk7F1E621C(a_fDeltaTime);
+        m_pUnk3B4->Stop();
+    m_pUnk3B4->Update(a_fDeltaTime);
 }
 
 void AJackFenton::PreRenderUpdate()
@@ -391,7 +391,7 @@ void AJackFenton::SetFrozen(TINT a_iUnk)
     AEnemy::SetFrozen(a_iUnk);
     TUnk7F1E5D34 *pEffect = m_pUnk3B4;
     if (pEffect->m_iUnk18 != 0)
-        pEffect->Unk7F1E6144();
+        pEffect->Stop();
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
 }
 

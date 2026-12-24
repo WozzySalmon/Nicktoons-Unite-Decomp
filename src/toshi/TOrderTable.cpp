@@ -68,7 +68,7 @@ TBOOL TOrderTable::CreateStaticData(TUINT a_uiMaxMaterials, TUINT a_uiMaxRenderP
     return TTRUE;
 }
 
-void *TOrderTable::Unk7F2B30A4(TUINT a_uiSize)
+void *TOrderTable::TakePacketMemory(TUINT a_uiSize)
 {
     TUINT uiNumPackets = (a_uiSize + sizeof(TRenderPacket) - 1) / sizeof(TRenderPacket);
     TUINT uiMax = s_uiMaxRenderPackets - uiNumPackets;
@@ -77,7 +77,7 @@ void *TOrderTable::Unk7F2B30A4(TUINT a_uiSize)
     return &s_pRenderPackets[uiMax];
 }
 
-void TOrderTable::Unk7F2B30F8()
+void TOrderTable::ReturnPacketMemory()
 {
     s_uiMaxRenderPackets = s_uiOrigMaxRenderPackets;
 }

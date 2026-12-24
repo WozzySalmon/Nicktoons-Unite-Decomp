@@ -40,7 +40,7 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
     m_iUnk40 = 0;
     m_fUnk140 = 1.6f;
 
-    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (!m_pUnk4C)
         return;
@@ -62,7 +62,7 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
 
     m_oUnk50.Start();
 
-    m_pUnk78 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
+    m_pUnk78 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
 }
 
@@ -74,7 +74,7 @@ void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
         return;
     }
     m_iUnk44 = a_iUnk44;
-    m_oHelper80.Unk7F1E6A30(a_iUnk44);
+    m_oHelper80.SetEffectOwner(a_iUnk44);
 }
 
 void AProjectileVladFastAttackMissile::Unk03(TFLOAT a_fDeltaTime)
@@ -90,7 +90,7 @@ void AProjectileVladFastAttackMissile::Unk03(TFLOAT a_fDeltaTime)
 void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E6BEC *pHelper80 = &m_oHelper80;
-    pHelper80->Unk7F1E6BA4(a_fDeltaTime);
+    pHelper80->Update(a_fDeltaTime);
 
     TINT iFlag = 1;
     if (pHelper80->m_pEffectAC == TNULL)
@@ -147,8 +147,8 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
-        TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
-        m_oHelper80.Unk7F1E6A38(vHit, 0, 1.0f);
+        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
+        m_oHelper80.StartShot(vHit, 0, 1.0f);
         if (m_iUnk144 != -1)
             ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);
         m_iUnk40 = 1;
@@ -157,7 +157,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     }
 
     m_pUnk48->m_vUnk10 = m_vUnk10;
-    m_oUnk60.Unk7F1E6DA4(a_fDeltaTime);
+    m_oUnk60.Update(a_fDeltaTime);
     m_pUnk48->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oUnk60.GetValue();
     m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 

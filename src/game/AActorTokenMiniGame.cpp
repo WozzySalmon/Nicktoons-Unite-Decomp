@@ -73,15 +73,15 @@ void AActorTokenMiniGame::ProcessParams(AEntityParams *a_pProperties)
 
     const char *szName;
     a_pProperties->GetString(szName, "BumpLinesStart");
-    m_iUnk270 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
+    m_iUnk270 = TUnk80195F28::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesIncomplete");
-    m_iUnk274 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
+    m_iUnk274 = TUnk80195F28::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesUponCompletion");
-    m_iUnk278 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
+    m_iUnk278 = TUnk80195F28::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesJustCompleted");
-    m_iUnk27C = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
+    m_iUnk27C = TUnk80195F28::ms_pSingleton->FindName(szName);
     a_pProperties->GetString(szName, "BumpLinesMoveOn");
-    m_iUnk280 = TUnk80195F28::ms_pSingleton->Unk7F245634(szName);
+    m_iUnk280 = TUnk80195F28::ms_pSingleton->FindName(szName);
 }
 
 void AActorTokenMiniGame::PostCreate()

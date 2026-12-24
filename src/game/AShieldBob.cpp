@@ -17,7 +17,7 @@
 #include "game/AParticle.h"
 #include "game/AShieldDoomsday.h"
 
-extern TFLOAT Unk7F1EDE8C(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
+extern TFLOAT GetOpacity(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
@@ -73,7 +73,7 @@ void AShieldBob::Raise()
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fUnk190 = pRandom->GetFloatMinMax(0.45f, 0.65f);
     m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
 }
@@ -101,9 +101,9 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
     m_fUnk188 += a_fDeltaTime;
     if (m_fUnk188 >= 6.0f)
         m_fUnk188 -= 6.0f;
-    TFLOAT fMax = Unk7F1EDE8C(m_apUnk150[0]);
+    TFLOAT fMax = GetOpacity(m_apUnk150[0]);
     for (TINT i = 1; i < 3; i++) {
-        TFLOAT f = Unk7F1EDE8C(m_apUnk150[i]);
+        TFLOAT f = GetOpacity(m_apUnk150[i]);
         if (fMax < f)
             fMax = f;
     }
@@ -157,7 +157,7 @@ void AShieldBob::SetPosition(const TVector4 &a_rcPosition)
 void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
+    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
         pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);

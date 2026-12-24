@@ -79,7 +79,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
             if (!bFound) {
                 TVector4 vBack = vDir;
                 vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-                TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F78, vHit, vBack, TTRUE);
+                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F78, vHit, vBack, TTRUE);
             }
         }
 
