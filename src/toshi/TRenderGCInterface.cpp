@@ -46,7 +46,7 @@ TINT TRenderGCInterface::Destroy()
     FlushDyingResources();
     DestroySystemResources();
     if (m_p6B4 != TNULL)
-        m_p6B4->Unk7F2B5790(3);
+        m_p6B4->Destruct(3);
     m_p6B4 = TNULL;
     DestroyDisplay();
     return TRenderInterface::Destroy();

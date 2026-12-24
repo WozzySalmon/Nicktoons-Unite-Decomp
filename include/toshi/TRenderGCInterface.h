@@ -26,7 +26,7 @@ extern TUnk800E8550 lbl_800E8550 __asm__("lbl_800E8550");
 class TUnk7F2B5658 {
 public:
     TUnk7F2B5658();
-    void Unk7F2B5790(TINT a_iFlag);
+    void Destruct(TINT a_iFlag);
     class TUnk7F2B45F4 *CreateTexture(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4,
                                     TUINT a_ui5, void *a_p6, void *a_p7, void *a_p8);
 

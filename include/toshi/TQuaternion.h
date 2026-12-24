@@ -55,7 +55,7 @@ public:
     TQuaternion operator*(const TQuaternion &a_rcQuat) const;
     void RotateAroundAxis(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     // The same code as RotateAroundAxis; the axis type is a guess.
-    void Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
+    void RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle);
     void SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle);
     static void Slerp(TQuaternion &a_rOut, const TQuaternion &a_rStart, const TQuaternion &a_rEnd, TFLOAT a_fProgress);
     // Slerps this quaternion toward a_rEnd in place: AWeaponWaterSpray's

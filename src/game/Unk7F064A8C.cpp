@@ -938,7 +938,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
         oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);
         TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
         if (rGroup.uiUnk3 & a_iMask) {
-            oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
+            oPlane.SetFromPoints(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
             if (TVector3::DotProduct(vCentre.AsVector3(), oPlane.m_Normal) - oPlane.m_fDistance < -oSphere.m_fRadius)
                 continue;
@@ -959,7 +959,7 @@ TBOOL ACollisionModel::CollideSphere(ACollisionModelInstance *a_pList, TVector4 
     TFLOAT fDepth = 0.0f;
     TPlane oPlane2;
     for (TINT j = 0; j < iCount; j++) {
-        oPlane2.Unk7F2948EC(*(TVector3 *)oHits.At(j).m_apVertices[0], *(TVector3 *)oHits.At(j).m_apVertices[1],
+        oPlane2.SetFromPoints(*(TVector3 *)oHits.At(j).m_apVertices[0], *(TVector3 *)oHits.At(j).m_apVertices[1],
                             *(TVector3 *)oHits.At(j).m_apVertices[2]);
         TFLOAT fDistance = TMath::Abs(TVector3::DotProduct(vCentre.AsVector3(), oPlane2.m_Normal) - oPlane2.m_fDistance);
         if (fDistance >= oSphere.m_fRadius)
@@ -1300,7 +1300,7 @@ TBOOL ACollisionModel::CollideSweptSphere(ACollisionModelInstance *a_pList, TVec
         for (TINT i = 0; i < iCount; i++) {
             TINT iFace = pFaces[i];
             pCollision->GetTriangleVertices(iFace, oHit.m_apVertices);
-            oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
+            oPlane.SetFromPoints(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
             oHit.m_oPlane = oPlane;
             oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);

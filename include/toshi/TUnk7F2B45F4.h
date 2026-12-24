@@ -16,7 +16,7 @@ public:
     TUnk7F2B45F4(TUINT a_ui0, TUINT a_ui1, TUINT a_ui2, TUINT a_ui3, TUINT a_ui4, TUINT a_ui5,
                  void *a_pData, void *a_pUnk0, void *a_pUnk1);
 
-    void Unk7F2B44F8(TINT a_iFlag);
+    void Destruct(TINT a_iFlag);
     void Bind(TINT a_iUnk0, TINT a_iUnk1); // also TTexture.h
     void DestroySelf();
     void SetWrap(TUINT a_ui0, TUINT a_ui1); // also TTexture.h

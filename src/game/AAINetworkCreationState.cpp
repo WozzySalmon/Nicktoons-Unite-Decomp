@@ -338,7 +338,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
     }
     case 0x1C: {
         TQuaternion qRotation = lbl_8012EEC0;
-        qRotation.Unk7F294BB0(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
+        qRotation.RotateAroundAxis(TVector4::VEC_POSY, -fDeltaTime * s_fCameraTurnSpeed);
         TMatrix44 mCamera = m_pCamera->GetMatrix();
         TVector4 vTranslation;
         TMatrix44 mRotation;
@@ -355,7 +355,7 @@ TBOOL AAINetworkCreationState::ProcessCommand(TINT a_iCommand, const TInputInter
     }
     case 0x1D: {
         TQuaternion qRotation = lbl_8012EEC0;
-        qRotation.Unk7F294BB0(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
+        qRotation.RotateAroundAxis(TVector4::VEC_POSY, fDeltaTime * s_fCameraTurnSpeed);
         TMatrix44 mCamera = m_pCamera->GetMatrix();
         TMatrix44 mRotation;
         mRotation.SetFromQuaternion(qRotation);

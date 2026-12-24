@@ -203,12 +203,12 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                 TFLOAT fTwoPi = lbl_801984D0;
                 TFLOAT fStep = fTwoPi / iShards;
                 // A [0, 1) range: the folded 0.0f still takes its .rodata entry here.
-        oRotation.Unk7F294BB0(TVector4::VEC_POSY, fStep * ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 1.0f));
+        oRotation.RotateAroundAxis(TVector4::VEC_POSY, fStep * ARandom::GetSingleton()->m_oRandom.GetFloatRange(0.0f, 1.0f));
 
                 TVector4 vShardStart(vHit);
                 vShardStart.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkB8;
                 for (TINT i = 0; i < iShards; ++i) {
-                    oRotation.Unk7F294BB0(TVector4::VEC_POSY, fStep);
+                    oRotation.RotateAroundAxis(TVector4::VEC_POSY, fStep);
                     TVector4 vAxis(0.0f, 0.0f, 1.0f, 1.0f);
                     TQuaternion::RotateVector(vAxis, oRotation, vAxis);
                     TVector4 vShard(vShardStart);

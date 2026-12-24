@@ -369,6 +369,28 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `ACollisionManager2`, `ACollisionObject`, `ACollisionModel`, `ACollisionModelSet`, `ACollisionModelInstance` | `TUnk801958E8`, `TUnk7F068444`, `TUnk7F064C68`, `TUnk7F067434`, `TUnk7F067DE0` |
 | `T2GUIElement`, `T2GUIElementNode`, `T2GUIPolygon`, `T2GUIRectangle`, `T2GUITextBox`, `T2GUIRenderer`, `T2GUITextureSection`, `A2GUIRenderer` | `TUnkGUIElement`, `TUnkGUIElementNode`, `TUnk7F2AE338`, `TUnk7F2AE5C0`, `TUnk7F2AE940`, `TUnk7F2AE894`, `TUnk7F2AECAC`, `TUnk7F038FFC` |
 | `TVibrator` | `TUnk7F2ABEBCEntry` |
+| `ACollisionFunctor` | `TUnk7F1808E0Base` |
 
 Similar only in role, so they keep their address: `TUnk7F02132C` (the model
 factory there) and `TUnk7F062758` (the entity factory).
+
+## Function names
+
+The disc has no names except the ones in strings. Of the 15,646 functions of
+the game and the engine, 241 still have an address or a slot number for a name:
+empty functions, slots that return a constant nobody reads, and code whose
+purpose isn't clear. The middleware units aren't counted.
+
+- Names shared with OpenToshi, OpenBarnyard or Volcano Island (`ResetComponent`,
+  `HitNonSolidObject`, `MoveToGoal`) are the engine's own. The rest describe
+  what the code does, in our words; they are not Blue Tongue's.
+- A virtual function has one name in all classes that override it, so
+  `CanBeFrozen` on a water prop and on an enemy is the same slot.
+- A new name can change the compiled code without an error. Before renaming,
+  look for the new name in the base and derived classes:
+  - the same name and parameters there make it an override (a boss's own
+    `SetPhase(TINT)` would replace a new virtual `SetPhase(TINT)`);
+  - with other parameters it hides the base's function;
+  - a file's own helper function of that name is hidden inside the class: call
+    it as `::Name(...)`.
+  The byte check catches all three.

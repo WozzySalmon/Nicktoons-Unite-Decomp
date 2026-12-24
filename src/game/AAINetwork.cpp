@@ -1031,7 +1031,7 @@ void AAINetwork::PlaceNodeOnTriangle(TVector3 **a_ppVertices, const TMatrix44 &a
 {
     // Only floors.
     TPlane oPlane;
-    oPlane.Unk7F2948EC(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
+    oPlane.SetFromPoints(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2]);
     TVector4 vNormal;
     vNormal.AsVector3() = oPlane.m_Normal;
     TVector4 vWorldNormal;

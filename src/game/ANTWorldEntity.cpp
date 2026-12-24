@@ -120,12 +120,12 @@ TINT ANTWorldEntity::TurnToDirection(const TVector4 &a_rcDirection, TFLOAT a_fDe
         TFLOAT fTurn = g_fPi * fSpeed * a_fDeltaTime;
         if (fTurn > fAngle)
             fTurn = fAngle;
-        m_qRotation.Unk7F294BB0(TVector4::VEC_POSY, fTurn);
+        m_qRotation.RotateAroundAxis(TVector4::VEC_POSY, fTurn);
     } else if (fAngle < -a_f1) {
         TFLOAT fTurn = -g_fPi * fSpeed * a_fDeltaTime;
         if (fTurn < fAngle)
             fTurn = fAngle;
-        m_qRotation.Unk7F294BB0(TVector4::VEC_POSY, fTurn);
+        m_qRotation.RotateAroundAxis(TVector4::VEC_POSY, fTurn);
     } else {
         return 1;
     }

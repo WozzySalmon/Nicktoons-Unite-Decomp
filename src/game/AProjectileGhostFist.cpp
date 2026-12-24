@@ -154,9 +154,9 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
             oQuat = lbl_8012EEC0;
             TFLOAT fAngle = m_fUnkA0;
             if (m_iUnkD8 == 1)
-                oQuat.Unk7F294BB0(vAxis, -fAngle);
+                oQuat.RotateAroundAxis(vAxis, -fAngle);
             else
-                oQuat.Unk7F294BB0(vAxis, fAngle);
+                oQuat.RotateAroundAxis(vAxis, fAngle);
 
             m_mtx60.GetBasisVector4(BASISVECTOR_FORWARD, oRot);
             oQuat.RotateVector(oRot);

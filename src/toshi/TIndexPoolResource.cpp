@@ -117,7 +117,7 @@ void TIndexPoolResource::Unlock(TUINT16 a_uiNewNumIndices)
     m_pUnk38->Unlock();
 }
 
-void *TIndexPoolResource::Unk7F2B2CF4()
+void *TIndexPoolResource::GetIndexData()
 {
     return m_pUnk38->GetData();
 }

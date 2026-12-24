@@ -148,6 +148,9 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    declaration has a name and still an `__asm__("fn_...")` label.
    `tools/rename_class.py OLD=NEW` and `tools/rename_method.py CLASS::OLD=NEW`
    rename a class or a method everywhere (source, symbols, docs, logs).
+   `tools/rename_slot.py CLASS.Unk5=NEW` renames a numbered function in a class
+   and all classes derived from it. How names are chosen, and how a new name
+   can change the code: docs/toshi_engine.md, "Function names".
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated
      functions (`__static_initialization_and_destruction_0`, `_GLOBAL_.I/.D.*`),
@@ -160,7 +163,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    split any crossing labels, and switch to `Matching` (use
    `tools/link_unit.py LINK.json` to apply safely). Verify `ninja` prints both
    `OK`s and `tools/check_link.py` reports no missing symbols (`ngcld` can
-   silently resolve missing symbols to `0` or exit `99` with no message).
+   silently resolve missing symbols to `0` or exit `99` with no message; then
+   `tools/undefined.py` lists the names no object defines).
    - `tools/trylink.py UNIT...` switches each fully matched unit to
      `Matching` and keeps it only if the build is OK, `check_link` passes and
      `tools/report_diff.py` says nothing got worse.

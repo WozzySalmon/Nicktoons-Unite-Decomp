@@ -93,7 +93,7 @@ void TQuaternion::RotateAroundAxis(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
     *this *= qRotation;
 }
 
-void TQuaternion::Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
+void TQuaternion::RotateAroundAxis(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;

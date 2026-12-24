@@ -153,7 +153,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);
         TQuaternion oQuat;
         oQuat.MatToQuat(oMatrix2);
-        oQuat.Unk7F294BB0(TVector4::VEC_POSY, fAngle * 0.5f);
+        oQuat.RotateAroundAxis(TVector4::VEC_POSY, fAngle * 0.5f);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
 
@@ -161,7 +161,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
 
-        oQuat.Unk7F294BB0(TVector4::VEC_POSY, -fAngle);
+        oQuat.RotateAroundAxis(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
         pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);

@@ -22,7 +22,7 @@ public:
     // counter-clockwise). The file has two copies of this code; neither
     // returns this, so neither is a constructor. Which one is the Set that
     // OpenToshi has, and what the other is, can't be seen.
-    void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
+    void SetFromPoints(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
     void Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
     // The signed distance of a point from the plane. OpenToshi has a

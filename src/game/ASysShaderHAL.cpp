@@ -91,7 +91,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     Unk8003AAEC(0x98, 0, pIndexPool->m_uiNumIndices);
 
     // The index buffer is sent three halfwords at a time.
-    TUINT16 (*pIndices)[3] = (TUINT16 (*)[3])((TIndexPoolResource *)pIndexPool)->Unk7F2B2CF4();
+    TUINT16 (*pIndices)[3] = (TUINT16 (*)[3])((TIndexPoolResource *)pIndexPool)->GetIndexData();
     GXFIFO *pFIFO = (GXFIFO *)0xCC000000;
     TUINT32 i = 0;
     while (i < pIndexPool->m_uiNumIndices) {

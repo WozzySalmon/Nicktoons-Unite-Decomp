@@ -19,7 +19,7 @@
 // decompilation gives them one.
 extern TUnk7F2B5658 *lbl_80196130 __asm__("lbl_80196130");
 
-void TUnk7F2B45F4::Unk7F2B44F8(TINT a_iFlag)
+void TUnk7F2B45F4::Destruct(TINT a_iFlag)
 {
     if (!(m_uiFlags & 0x08000000)) {
         if (m_pData)
@@ -36,7 +36,7 @@ void TUnk7F2B45F4::Unk7F2B44F8(TINT a_iFlag)
 void TUnk7F2B45F4::DestroySelf()
 {
     if (this)
-        Unk7F2B44F8(3);
+        Destruct(3);
 }
 
 void TUnk7F2B45F4::SetWrap(TUINT a_ui0, TUINT a_ui1)
@@ -500,7 +500,7 @@ TUnk7F2B5658::TUnk7F2B5658()
     m_pUnk04->SetFilter(0, 0);
 }
 
-void TUnk7F2B5658::Unk7F2B5790(TINT a_iFlag)
+void TUnk7F2B5658::Destruct(TINT a_iFlag)
 {
     lbl_80196130 = TNULL;
     if (a_iFlag & 1)
