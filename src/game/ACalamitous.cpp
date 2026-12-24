@@ -786,7 +786,7 @@ void ACalamitous::Unk7F116550(TFLOAT a_fDeltaTime)
                 m_afUnk46C[i] = 0.0f;
         }
         if (m_afUnk46C[i] == 0.0f &&
-            !GetBehaviour(this)->IsAttackUsed(i)) {
+            !GetBehaviour(this)->m_oUnk124.IsBitSet(i)) {
             if (m_aiUnk47C[i] == 1) {
                 m_afUnk48C[i] -= a_fDeltaTime;
                 if (!(m_afUnk48C[i] >= 0.0f)) {

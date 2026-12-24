@@ -27,7 +27,8 @@ extern const TFLOAT g_fSqrt2 __asm__("lbl_801984E0");
 
 // The collision cache the walk tests fill (TUnk7F0628F4, made by
 // InitialiseClass).
-static TUnk7F0628F4 *s_pCollisionCache __asm__("lbl_80195CD4") = TNULL;
+// Not static: AGameLoader calls it too.
+TUnk7F0628F4 *g_pCollisionCache __asm__("lbl_80195CD4") = TNULL;
 // How far below the start the walk test looks for the ground.
 static TFLOAT s_fGroundProbe __asm__("lbl_80195CD8") = 0.2f;
 // TTRUE: a clear walk's goal is lowered by the box's half height.
@@ -238,14 +239,14 @@ static inline TBOOL IsEntityObject(const TUnk7F068444 *a_pObject)
 
 void AAIMoveProbe::InitialiseClass()
 {
-    s_pCollisionCache = new TUnk7F0628F4();
+    g_pCollisionCache = new TUnk7F0628F4();
 }
 
 void AAIMoveProbe::DeinitialiseClass()
 {
-    s_pCollisionCache->Unk7F062B1C();
-    delete s_pCollisionCache;
-    s_pCollisionCache = TNULL;
+    g_pCollisionCache->Unk7F062B1C();
+    delete g_pCollisionCache;
+    g_pCollisionCache = TNULL;
 }
 
 AAIMoveProbe::AAIMoveProbe() : m_pMotor(TNULL)
@@ -418,7 +419,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         uiStepFlags = 0x11;
 
     // Gather the collision objects around the whole walk.
-    s_pCollisionCache->Unk7F062AB0();
+    g_pCollisionCache->Unk7F062AB0();
     {
         TVector4 vCentre;
         TVector4 vExtents;
@@ -448,11 +449,11 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         oQuery.m_iFlags = iQueryFlags;
         oQuery.m_pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
         oQuery.m_iMask |= 4;
-        TUnk801958E8::ms_pSingleton->Unk7F064734(s_pCollisionCache, &oQuery, 1);
+        TUnk801958E8::ms_pSingleton->Unk7F064734(g_pCollisionCache, &oQuery, 1);
     }
 
     TFLOAT fDistance = s_fGroundProbe + g_fProbeSkin;
-    if (!ProbeGround(fDistance, vPosition, *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), s_pCollisionCache,
+    if (!ProbeGround(fDistance, vPosition, *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640(), g_pCollisionCache,
                      TFALSE))
         uiStepFlags |= 2;
     else
@@ -465,7 +466,7 @@ TINT AAIMoveProbe::SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGo
         TFLOAT fStep = TMath::Min(a_fUnk, fLength);
         vDirection.NormaliseXZ();
         vNext = vPosition + vDirection * fStep;
-        if (TestGroundStep(vPosition, vDirection, vNext, fStep, a_fStepHeight, uiStepFlags, s_pCollisionCache) != 1) {
+        if (TestGroundStep(vPosition, vDirection, vNext, fStep, a_fStepHeight, uiStepFlags, g_pCollisionCache) != 1) {
             a_rvGoal = vPosition;
             a_rvGoal.y += static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->y;
             TINT iResult = PROBERESULT_NoGround;

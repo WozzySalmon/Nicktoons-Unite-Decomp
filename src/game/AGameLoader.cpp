@@ -33,7 +33,7 @@ void Unk7F0258CC() __asm__("fn_7F0258CC");
 void Unk7F1ABE3C() __asm__("Unk7F1ABE3C__Fv");
 void Unk7F1ABF0C() __asm__("Unk7F1ABF0C__Fv");
 
-// The object in lbl_80195CD4 (its unit is still the original's code).
+// AAIMoveProbe.cpp's collision cache (g_pCollisionCache).
 class TUnk80195CD4 {
 public:
     void Unk7F062B1C() __asm__("Unk7F062B1C__12TUnk7F0628F4");

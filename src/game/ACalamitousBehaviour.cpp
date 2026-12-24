@@ -20,6 +20,9 @@ TClass *ACalamitousBehaviour::GetClass() const { return &ms_oClass; }
 TObject *ACalamitousBehaviour::CreateTObject() { return new ACalamitousBehaviour(); }
 TObject *ACalamitousBehaviour::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPtr) ACalamitousBehaviour(); }
 
+void ACalamitousBehaviour::InitialiseClass() {}
+void ACalamitousBehaviour::DeinitialiseClass() {}
+
 ACalamitousBehaviour::ACalamitousBehaviour()
     : m_iUnk120(0)
 {
@@ -27,9 +30,6 @@ ACalamitousBehaviour::ACalamitousBehaviour()
 }
 
 ACalamitousBehaviour::~ACalamitousBehaviour() {}
-
-void ACalamitousBehaviour::InitialiseClass() {}
-void ACalamitousBehaviour::DeinitialiseClass() {}
 
 void ACalamitousBehaviour::Unk7F1B7760()
 {
