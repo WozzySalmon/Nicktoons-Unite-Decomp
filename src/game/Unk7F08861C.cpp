@@ -177,7 +177,7 @@ void TUnk7F08861C::Unk7F0891AC(TUnk7F08861CEntry a_oEntry)
     for (; it != m_oTargets.End(); ++it) {
         TUnk7F08861CEntry oElement = it.Value();
         if (a_oEntry.m_fDistance < oElement.m_fDistance) {
-            m_oTargets.Insert(Vector::Iterator(it), a_oEntry);
+            m_oTargets.InsertBefore(Vector::Iterator(it), a_oEntry);
             return;
         }
     }

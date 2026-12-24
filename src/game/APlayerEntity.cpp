@@ -1,5 +1,7 @@
 // APlayerEntity: the player character base class (ADanny, ATimmy, ABob, ...
 // derive from it). Its constructor is fn_7F09B190.
+#pragma implementation "TUnk7F0A7C68.h"
+#pragma implementation "TUnk7F0A7CCCPlayer.h"
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
@@ -93,13 +95,30 @@
 #include "game/APropPlayerTeleport.h"
 #include "game/TUnk8019565C.h"
 
-// "SelectArrow" follows TTextureFactory's strings in the original's .rodata,
-// read by no code: a string of a function the linker removed (TSTRIPPED,
-// include/toshi/Defines.h), most likely an inline of a GUI header the
-// original included. This stand-in gives it.
-static TSTRIPPED const TCHAR *APlayerEntity_StrippedArrow() { return "SelectArrow"; }
-
 TDEFINE_CLASS_NORUNTIME(APlayerEntity, ANTCharEntity, 0x10000, 1);
+
+// The unit's .sdata, in address order (after GetClass, whose name the static
+// initialiser's wrappers take). No code reads the first two words,
+// 0x80195A08 and 0x80195A18.
+TINT lbl_801959FC = 0;
+const TCHAR *lbl_80195A00 = "SelectArrow";
+TINT lbl_80195A04 = 0;
+TINT lbl_80195A08 = 0;
+TINT lbl_80195A0C = 0; // the infinite ability power toggle (Unk7F009F24's menu)
+TINT lbl_80195A10 = 0;
+TINT lbl_80195A14 = 0;
+TINT lbl_80195A18 = 0;
+TINT lbl_80195A1C = 18;
+TFLOAT lbl_80195A20 = 0.15f;
+// How many directions, and how far past both boxes, slot 145 tries when it
+// puts a held prop down.
+TINT lbl_80195A24 = 16;
+TFLOAT lbl_80195A28 = 0.3f;
+TFLOAT lbl_80195A2C = 0.4f;
+TFLOAT lbl_80195A30 = 0.4f;
+TFLOAT lbl_80195A34 = 0.3f;
+TFLOAT lbl_80195A38 = 0.3f;
+TINT lbl_80195A3C = 150; // how many nodes fn_7F0A6A28 searches
 
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 {
@@ -135,75 +154,6 @@ TPString8Static s_strAPlayerEntityEndJumpAttack = "EndJumpAttack";
 // The colour of the "LocationIcon" frame (0xFFC4007F), set by the static initialiser.
 static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 
-// The entity-search callbacks that fn_7F0A0CE8 passes to the hash (the
-// target finder for each kind of target). Each holds the searching player
-// at 4, and answers whether an entity is a valid target. GCC writes their
-// inline functions after the static initialiser.
-class TUnk7F0A77A4 : public AEntityHashCallback {
-public:
-    TUnk7F0A77A4(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7864 : public AEntityHashCallback {
-public:
-    TUnk7F0A7864(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A78AC : public AEntityHashCallback {
-public:
-    TUnk7F0A78AC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7938 : public AEntityHashCallback {
-public:
-    TUnk7F0A7938(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7A64 : public AEntityHashCallback {
-public:
-    TUnk7F0A7A64(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7B3C : public AEntityHashCallback {
-public:
-    TUnk7F0A7B3C(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7BC0 : public AEntityHashCallback {
-public:
-    TUnk7F0A7BC0(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7C68 : public AEntityHashCallback {
-public:
-    TUnk7F0A7C68(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-class TUnk7F0A7CCC : public AEntityHashCallback {
-public:
-    TUnk7F0A7CCC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
-    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity) __asm__("fn_7F0A7CCC");
-    APlayerEntity *m_pPlayer; // 0x4
-};
-
-extern TINT lbl_80195A04 __asm__("lbl_80195A04");
-extern TFLOAT lbl_80195A38 __asm__("lbl_80195A38");
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
@@ -222,18 +172,10 @@ TBOOL Unk7F074A60(TINT a_iState);
 
 TBOOL Unk7F074A30(TINT a_iState);
 
-extern TINT lbl_80195A14 __asm__("lbl_80195A14");
-
 // The collision flag constants (ACalamitousCollisionEntity uses them too).
 extern const TINT lbl_80197CF8;
 
 extern const TINT lbl_80197CFC;
-
-// How many directions (and how far past both boxes) slot 145 tries when it
-// puts a held prop down.
-extern TINT lbl_80195A24 __asm__("lbl_80195A24");
-
-extern TFLOAT lbl_80195A28 __asm__("lbl_80195A28");
 
 extern const TFLOAT lbl_801984D0;
 
@@ -251,10 +193,6 @@ extern TPString8 lbl_80196EC0 __asm__("lbl_80196EC0");
 extern TPString8 lbl_80196EC4 __asm__("lbl_80196EC4");
 
 extern TPString8 lbl_80196F50 __asm__("lbl_80196F50");
-
-extern TFLOAT lbl_80195A2C __asm__("lbl_80195A2C");
-
-extern TFLOAT lbl_80195A30 __asm__("lbl_80195A30");
 
 // The player's animation a_rcName if it is playing, else TNULL.
 static inline TUnk7F02496C *FindPlayingAnimation(APlayerEntity *a_pPlayer, const TPString8 &a_rcName)
@@ -296,10 +234,6 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern TINT lbl_80195A1C __asm__("lbl_80195A1C");
-
-extern TFLOAT lbl_80195A20 __asm__("lbl_80195A20");
-
 extern const TFLOAT lbl_801984D0;
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
@@ -309,12 +243,6 @@ TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("fn_7F077700");
 TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("fn_7F077714");
 
 TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("fn_7F0777D0");
-
-
-void Unk7F076240(TUnk7F076240Elem *a_pElems, TINT a_iCount, T2DynamicVector<TUnk7F076240Elem *> *a_pVector);
-
-
-extern TFLOAT lbl_80195A34;
 
 // The seesaw whose TObject part is a_pObject (no null check in the original).
 static inline APropSeesaw *SeesawOf(TObject *a_pObject)
@@ -326,17 +254,12 @@ static inline APropSeesaw *SeesawOf(TObject *a_pObject)
 // before the unit's "" in .rodata).
 extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
-// How many nodes, and how far from the leader, fn_7F0A6A28 searches; and the
-// largest float (the first path's cost always wins).
-extern TINT lbl_80195A3C __asm__("lbl_80195A3C");
-
+// The largest float (the first path's cost always wins in fn_7F0A6A28).
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
 
 // The box test of the collision object's mesh list (as in Unk7F062D44.cpp).
 TBOOL Unk7F068318(TUnk7F067DE0 *a_pList, const TVector4 &a_rCentre, TVector4 *a_pHalf, TINT a_iType,
                   void *a_pFilter) __asm__("Unk7F068318__12TUnk7F067DE0iiii");
-
-extern TINT lbl_80195A10 __asm__("lbl_80195A10");
 
 extern TQuaternion g_oIdentityQuat __asm__("lbl_8012EEC0");
 
@@ -473,16 +396,6 @@ inline TINT APlayerEntity::Unk7F0A772C()
     return 1;
 }
 
-
-
-
-
-
-
-
-
-
-
 APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     : ANTCharEntity(a_rName)
     , m_iUnk2E0(100)
@@ -593,163 +506,6 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     Unk7F0803DC(0);
 }
 
-// The inline callback functions.
-inline TBOOL TUnk7F0A77A4::Unk1(ANTWorldEntity *a_pEntity)
-{
-    if (m_pPlayer == a_pEntity) {
-        return 0;
-    }
-    TClass *pClass = &AAbilityPod::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pClass)) {
-        TBOOL bResult = 0;
-        AAbilityPod *pPod = static_cast<AAbilityPod *>(a_pEntity);
-        if (pPod->Unk7F121038() == 1 || m_pPlayer->m_pUnk318 == pPod->m_iUnk190) {
-            bResult = 1;
-        }
-        return bResult;
-    }
-    return a_pEntity->Unk7F08469C();
-}
-
-inline TBOOL TUnk7F0A7864::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (m_pPlayer == a_pEntity) {
-        bResult = 0;
-    } else {
-        bResult = a_pEntity->Unk7F0846AC();
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A78AC::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (m_pPlayer != a_pEntity) {
-        TClass *pClass = &APropWater::ms_oClass;
-        if (a_pEntity->GetClass()->IsA(pClass)) {
-            APropWater *pWater = static_cast<APropWater *>(a_pEntity);
-            bResult = 0;
-            if (pWater->m_iUnk11C != 0) {
-                bResult = pWater->m_iUnk160 == 0;
-            }
-        } else {
-            bResult = 0;
-        }
-    } else {
-        bResult = 0;
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A7938::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (m_pPlayer != a_pEntity) {
-        bResult = 0;
-        if (a_pEntity->Unk7F08469C() != 0 || a_pEntity->IsA(&APropInteractable::ms_oClass) ||
-            a_pEntity->Unk7F0846AC() != 0 || a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F0846B4() != 0 ||
-            a_pEntity->IsA(&APropDoor::ms_oClass)) {
-            bResult = 1;
-        }
-    } else {
-        bResult = 0;
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A7A64::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    TClass *pPlayer = &APlayerEntity::ms_oClass;
-    if (m_pPlayer->GetClass()->IsA(pPlayer) && m_pPlayer->m_pUnk44C == a_pEntity) {
-        return 0;
-    }
-    if (m_pPlayer != a_pEntity) {
-        bResult = 0;
-        if (a_pEntity->Unk7F0846BC() != 0) {
-            bResult = a_pEntity->Unk7F084688() == 0;
-        }
-    } else {
-        bResult = 0;
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A7B3C::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (m_pPlayer != a_pEntity) {
-        bResult = 0;
-        if (a_pEntity->Unk7F084694() != 0) {
-            bResult = a_pEntity->Unk7F084688() == 0;
-        }
-    } else {
-        bResult = 0;
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A7BC0::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (m_pPlayer != a_pEntity) {
-        bResult = 0;
-        if (a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F084694() != 0 || a_pEntity->Unk7F08469C() != 0) {
-            bResult = 1;
-        }
-    } else {
-        bResult = 0;
-    }
-    return bResult;
-}
-
-inline TBOOL TUnk7F0A7C68::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TBOOL bResult;
-    if (a_pEntity == m_pPlayer) {
-        bResult = 0;
-    } else {
-        TClass *pClass = &APropSnapTo::ms_oClass;
-        bResult = a_pEntity->GetClass()->IsA(pClass);
-    }
-    return bResult;
-}
-
-// The enemies the player's search ability may pick (kind 7 of the target
-// finder): in range, alive and not a boss, or a jellyfish harvester that
-// is open.
-inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
-{
-    TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
-    TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
-    TFLOAT fDistance = Unk7F312088(fX * fX + fZ * fZ) - a_pEntity->m_fUnk80;
-    if (TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98 < fDistance || m_pPlayer == a_pEntity) {
-        return 0;
-    }
-    TClass *pEnemy = &AEnemy::ms_oClass;
-    if (a_pEntity->GetClass()->IsA(pEnemy)) {
-        ANTWorldEntity &rEntity = *a_pEntity;
-        AEnemy *pAsEnemy = static_cast<AEnemy *>(&rEntity);
-        if (pAsEnemy->Unk7F084688() != 0)
-            return 0;
-        TClass *pBoss = &AEnemyBoss::ms_oClass;
-        if (a_pEntity->GetClass()->IsA(pBoss)) {
-            TClass *pHarvester = &AJellyFishHarvester::ms_oClass;
-            if (a_pEntity->GetClass()->IsA(pHarvester))
-                return !a_pEntity->Unk7F08466C();
-        } else {
-            if (pAsEnemy->Unk7F0C0840())
-                return 1;
-            return 0;
-        }
-    } else {
-        return a_pEntity->Unk7F084664();
-    }
-    return 0;
-}
-
-
 // Slot 35: the player's setup once the level is loaded: an invulnerability
 // shield when the level has invulnerability pickups, the snap-to component
 // when it has snap-to points, and the "LocationIcon" picture (in the AI
@@ -769,6 +525,11 @@ void APlayerEntity::Unk7F084654()
         m_pUnk4FC->Unk7F21BED8(s_iIconColour);
     }
     ANTWorldEntityAnimated::Unk7F084654();
+}
+
+inline void APlayerEntity::ClearComponents()
+{
+    m_pUnk510->Clear();
 }
 
 APlayerEntity::~APlayerEntity()
@@ -800,7 +561,7 @@ APlayerEntity::~APlayerEntity()
             delete pComponent;
         ++oIt;
     }
-    m_pUnk510->Clear();
+    ClearComponents();
     if (m_pUnk510)
         delete m_pUnk510;
 }
@@ -1043,7 +804,6 @@ void APlayerEntity::Unk7F09C758()
     m_fUnk384 = 0.0f;
 }
 
-
 TBOOL APlayerEntity::Unk7F09C768(TINT)
 {
     if (m_iUnk31C != 1 && m_iUnk3A4 != 1 && m_iUnk430 == 0 && m_iUnk40C == 0) {
@@ -1058,7 +818,6 @@ TBOOL APlayerEntity::Unk7F09C768(TINT)
     }
     return 0;
 }
-
 
 // Slot 175.
 TBOOL APlayerEntity::Unk7F09C7FC()
@@ -1082,7 +841,6 @@ void APlayerEntity::Unk7F09C8C8()
         }
     }
 }
-
 
 // Slot 149: called every frame with 1 while the player is holding the
 // action button and with 0 otherwise.
@@ -1250,7 +1008,6 @@ TBOOL APlayerEntity::Unk7F09CFE4()
     return 0;
 }
 
-
 // Slot 150.
 TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
 {
@@ -1275,7 +1032,6 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
     }
     return 1;
 }
-
 
 // Slot 165: picks the target for the weapon in hand (when it can pay for
 // a_iUnk's shot, else slot 185): the current one at 0x16C if it is still in
@@ -1381,9 +1137,6 @@ TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
     }
     return bIgnore;
 }
-
-
-
 
 // Slot 55.
 void APlayerEntity::Unk7F084708()
@@ -1713,9 +1466,6 @@ void APlayerEntity::Unk7F09EE98()
     m_pUnk320->Unk7F083FF4(oMatrix);
 }
 
-
-
-
 // Recomputes the box (centre at 0x370, half sizes at 0x360, offset at 0x350)
 // that the player's collision object takes while it carries a_pUnk320. The
 // box covers the player and the carried object.
@@ -1771,7 +1521,6 @@ TVector4 *APlayerEntity::Unk7F084640()
     }
     return &m_vUnk70;
 }
-
 
 // Slot 29.
 TVector4 APlayerEntity::Unk7F0847A8()
@@ -2203,15 +1952,217 @@ TINT Unk7F0A0CD4()
     return 1;
 }
 
-// The sorted list of search results (a T2DynamicVector of result pointers).
-class TUnk7F0A0CE8Results : public T2DynamicVector<TUnk7F076240Elem *> {
+// The entity-search callbacks that fn_7F0A0CE8 passes to the hash (the
+// target finder for each kind of target). Each holds the searching player
+// at 4, and answers whether an entity is a valid target. GCC writes their
+// inline functions after the static initialiser.
+class TUnk7F0A77A4 : public AEntityHashCallback {
 public:
-    TUnk7F0A0CE8Results(T2Allocator *a_pAllocator, TINT a_iInitialSize)
-        : T2DynamicVector<TUnk7F076240Elem *>(a_pAllocator, a_iInitialSize, 0)
-    {
-    }
-    virtual ~TUnk7F0A0CE8Results() {}
+    TUnk7F0A77A4(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
 };
+
+class TUnk7F0A7864 : public AEntityHashCallback {
+public:
+    TUnk7F0A7864(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A78AC : public AEntityHashCallback {
+public:
+    TUnk7F0A78AC(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7938 : public AEntityHashCallback {
+public:
+    TUnk7F0A7938(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7A64 : public AEntityHashCallback {
+public:
+    TUnk7F0A7A64(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7B3C : public AEntityHashCallback {
+public:
+    TUnk7F0A7B3C(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+class TUnk7F0A7BC0 : public AEntityHashCallback {
+public:
+    TUnk7F0A7BC0(APlayerEntity *a_pPlayer) : m_pPlayer(a_pPlayer) {}
+    virtual TBOOL Unk1(ANTWorldEntity *a_pEntity);
+    APlayerEntity *m_pPlayer; // 0x4
+};
+
+#include "game/TUnk7F0A7C68.h"
+#include "game/TUnk7F0A7CCCPlayer.h"
+
+// The inline callback functions.
+inline TBOOL TUnk7F0A77A4::Unk1(ANTWorldEntity *a_pEntity)
+{
+    if (m_pPlayer == a_pEntity) {
+        return 0;
+    }
+    TClass *pClass = &AAbilityPod::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pClass)) {
+        TBOOL bResult = 0;
+        AAbilityPod *pPod = static_cast<AAbilityPod *>(a_pEntity);
+        if (pPod->Unk7F121038() == 1 || m_pPlayer->m_pUnk318 == pPod->m_iUnk190) {
+            bResult = 1;
+        }
+        return bResult;
+    }
+    return a_pEntity->Unk7F08469C();
+}
+
+inline TBOOL TUnk7F0A7864::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer == a_pEntity) {
+        bResult = 0;
+    } else {
+        bResult = a_pEntity->Unk7F0846AC();
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A78AC::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        TClass *pClass = &APropWater::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pClass)) {
+            APropWater *pWater = static_cast<APropWater *>(a_pEntity);
+            bResult = 0;
+            if (pWater->m_iUnk11C != 0) {
+                bResult = pWater->m_iUnk160 == 0;
+            }
+        } else {
+            bResult = 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7938::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F08469C() != 0 || a_pEntity->IsA(&APropInteractable::ms_oClass) ||
+            a_pEntity->Unk7F0846AC() != 0 || a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F0846B4() != 0 ||
+            a_pEntity->IsA(&APropDoor::ms_oClass)) {
+            bResult = 1;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7A64::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    TClass *pPlayer = &APlayerEntity::ms_oClass;
+    if (m_pPlayer->GetClass()->IsA(pPlayer) && m_pPlayer->m_pUnk44C == a_pEntity) {
+        return 0;
+    }
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F0846BC() != 0) {
+            bResult = a_pEntity->Unk7F084688() == 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7B3C::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F084694() != 0) {
+            bResult = a_pEntity->Unk7F084688() == 0;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7BC0::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (m_pPlayer != a_pEntity) {
+        bResult = 0;
+        if (a_pEntity->Unk7F0846BC() != 0 || a_pEntity->Unk7F084694() != 0 || a_pEntity->Unk7F08469C() != 0) {
+            bResult = 1;
+        }
+    } else {
+        bResult = 0;
+    }
+    return bResult;
+}
+
+inline TBOOL TUnk7F0A7C68::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TBOOL bResult;
+    if (a_pEntity == m_pPlayer) {
+        bResult = 0;
+    } else {
+        TClass *pClass = &APropSnapTo::ms_oClass;
+        bResult = a_pEntity->GetClass()->IsA(pClass);
+    }
+    return bResult;
+}
+
+// The enemies the player's search ability may pick (kind 7 of the target
+// finder): in range, alive and not a boss, or a jellyfish harvester that
+// is open.
+inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
+{
+    TFLOAT fZ = m_pPlayer->m_vTranslation.z - a_pEntity->m_vTranslation.z;
+    TFLOAT fX = m_pPlayer->m_vTranslation.x - a_pEntity->m_vTranslation.x;
+    TFLOAT fDistance = Unk7F312088(fX * fX + fZ * fZ) - a_pEntity->m_fUnk80;
+    if (TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98 < fDistance || m_pPlayer == a_pEntity) {
+        return 0;
+    }
+    TClass *pEnemy = &AEnemy::ms_oClass;
+    if (a_pEntity->GetClass()->IsA(pEnemy)) {
+        ANTWorldEntity &rEntity = *a_pEntity;
+        AEnemy *pAsEnemy = static_cast<AEnemy *>(&rEntity);
+        if (pAsEnemy->Unk7F084688() != 0)
+            return 0;
+        TClass *pBoss = &AEnemyBoss::ms_oClass;
+        if (a_pEntity->GetClass()->IsA(pBoss)) {
+            TClass *pHarvester = &AJellyFishHarvester::ms_oClass;
+            if (a_pEntity->GetClass()->IsA(pHarvester))
+                return !a_pEntity->Unk7F08466C();
+        } else {
+            if (pAsEnemy->Unk7F0C0840())
+                return 1;
+            return 0;
+        }
+    } else {
+        return a_pEntity->Unk7F084664();
+    }
+    return 0;
+}
 
 // The target finder: kind 0 is the nearest object to use, 6 the nearest
 // grabbable one, 3 anything the player can touch, 5 and 10 a pickup (5
@@ -2312,7 +2263,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     if (uiCount != 0) {
         TUnk7F09D4ECQuery oQuery = { 0.5f, fRadius };
         if (uiCount > 1) {
-            TUnk7F0A0CE8Results oResults(&lbl_80197624, uiCount);
+            TUnk7F076240List oResults(&lbl_80197624, uiCount, 0);
             Unk7F076240((TUnk7F076240Elem *)pFound, uiCount, &oResults);
             for (TINT i = 0; i < oResults.Size(); i++)
                 Unk7F09D4EC((ANTWorldEntity *)oResults.At(i)->m_pUnk0, &oQuery, a_iMode, iFlag);
@@ -3276,16 +3227,6 @@ void APlayerEntity::Unk7F0A4FAC()
     Unk7F0A76EC(1);
 }
 
-
-
-
-
-
-
-
-
-
-
 // Called every frame by slot 11 while 0x40C is set: the steps of using the
 // ability pod at 0x410. 1: when the walk to it ends, take the input away and
 // tell the pod (event 0x75); 2: when the pod is ready, walk onto it facing
@@ -3340,7 +3281,6 @@ void APlayerEntity::Unk7F0A4FF4()
     }
 }
 
-
 // True when the carried bomb has room in front of the player, facing
 // *a_pDirection: its box, grown by 0.15/0.3/0.15, placed 0.25 past its depth
 // ahead of the player and resting on the ground, hits nothing.
@@ -3386,7 +3326,6 @@ void APlayerEntity::Unk7F0A55FC()
         m_pUnk320->m_pUnk20->m_iUnk38 = 0;
     }
 }
-
 
 AShield *APlayerEntity::Unk7F0A5660()
 {
@@ -3437,7 +3376,6 @@ void APlayerEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
     }
 }
 
-
 // The direction a player aims in: towards the target at 0x16C (its slot 29
 // position, the vertical part clipped to 0.0874 of the horizontal distance)
 // unless that is more than 45 degrees off the player's facing; otherwise the
@@ -3468,8 +3406,6 @@ TVector4 APlayerEntity::Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_
     }
     return vResult;
 }
-
-
 
 // Starts a possession of a_pTarget (Danny's overshadow): fails (0) when one
 // is already on, the character is busy (slot 45) or refuses the 0x8B message
@@ -3598,7 +3534,6 @@ void APlayerEntity::Unk7F0A6334()
     }
 }
 
-
 // Slot 149 while Danny possesses a character: holding the button for 0.2
 // (m_fUnk450 counts up elsewhere) and letting go makes the character use its
 // slot 113, or its slot 114 when its slot 115 is below 0. The character must
@@ -3627,7 +3562,6 @@ void APlayerEntity::Unk7F0A63B8(TINT a_iPressed)
         }
     }
 }
-
 
 // Called every frame by slot 11 while Danny possesses a character (0x44C):
 // the held button's charge (0x450) fires the character's slot 114 or 113
@@ -3713,12 +3647,10 @@ TINT APlayerEntity::Unk7F0A69E0()
     return m_pUnk51C->Unk7F0A7104();
 }
 
-
 void *APlayerEntity::Unk7F0A6A04(ANTCharEntity *a_pTarget)
 {
     return m_pUnk51C->Unk7F0A80D0(a_pTarget);
 }
-
 
 // Where an AI-controlled player regroups (into a_rPosition, which starts as
 // the player's own position): 0 when the player is visible or a spot was
@@ -3799,7 +3731,6 @@ TINT APlayerEntity::Unk7F0A6F0C()
     return Unk7F0A5660()->Unk7F1ED4DC();
 }
 
-
 void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
 {
     if (Unk7F084674() != 0) {
@@ -3818,7 +3749,6 @@ void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
     m_iUnk52C = a_iUnk;
     TUnk801956B8::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 0, 2, 4, 0);
 }
-
 
 // Sets the player id at 0x314 and refreshes the HUD element at 0x310.
 void APlayerEntity::Unk7F0A7040(TINT a_iId)

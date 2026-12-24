@@ -1154,7 +1154,7 @@ config.libs = [
             Object(Matching, "game/Unk7F042AD0.cpp"),
             Object(Matching, "game/Unk7F044684.cpp"),
             Object(Matching, "game/Unk7F045B60.cpp"),
-            Object(NonMatching, "game/APlayerEntity.cpp"),
+            Object(Matching, "game/APlayerEntity.cpp"),
             Object(Matching, "game/TUnk7F1C27E4Record.cpp"),
             Object(Matching, "game/TUnk7F1C2810.cpp"),
             Object(Matching, "game/TUnk7F1C2928.cpp"),

@@ -1158,6 +1158,8 @@ game/APlayerEntity.cpp:
 	.dtors      start:0x7F315388 end:0x7F31538C
 	.rodata     start:0x800586F0 end:0x800592E0
 	.bss        start:0x801273E0 end:0x80127530
+	.sdata      start:0x801959FC end:0x80195A40
+	.sbss       start:0x80197398 end:0x8019739C
 
 game/Unk7F0A8010.cpp:
 	.vmtext     start:0x7F0A8010 end:0x7F0A87F4

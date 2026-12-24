@@ -144,6 +144,9 @@ public:
     TBOOL HasUnk2F4() const TSTRIPPED;
     // APlayerBehaviour's fn_7F0B1334 tests it as a TBOOL (built in a register).
     TBOOL HasUnk4E0() const TSTRIPPED;
+    // The name is a guess. The unit asks for the vector's Clear before its
+    // Begin and End, so something before the destructor's loop calls it.
+    void ClearComponents() TSTRIPPED;
     // True when the player has at least a_iCost of m_iUnk2E4 and isn't busy.
     TBOOL Unk7F0A0C94(TINT a_iCost);
     // Both clear the player's teleport/harvest state (fn_7F0A33DC,
