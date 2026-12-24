@@ -37,18 +37,10 @@ void AEntityHash::Unk7F0753E4(ANTWorldEntity *a_pEntity)
     AEntityHashRef *pRef = a_pEntity->m_pHashRefs;
     if (pRef != TNULL) {
         do {
-            AEntityHashCell *pCell = pRef->m_pCell;
             AEntityHashRef *pCur = pRef;
-            pRef->m_pCell = TNULL;
-            pRef->m_pPrev->m_pNext = pRef->m_pNext;
-            pRef->m_pNext->m_pPrev = pRef->m_pPrev;
-            pRef->m_pNext = pRef;
-            pRef->m_pPrev = pRef;
-            pCell->m_iCount--;
+            pRef->Remove();
             pRef = pRef->m_pNextRef;
-            pCur->~AEntityHashRef();
-            TUnk7F075044 &rFreeList = m_oFreeList;
-            rFreeList.Unk7F0760DC(pCur);
+            m_oRefPool.Delete(pCur);
         } while (pRef != TNULL);
     }
     a_pEntity->m_pHashRefs = TNULL;
@@ -56,8 +48,8 @@ void AEntityHash::Unk7F0753E4(ANTWorldEntity *a_pEntity)
 
 AEntityHashRef *AEntityHash::Unk7F075498(ANTWorldEntity *a_pEntity, AEntityHashRef *a_pNextRef)
 {
-    TUnk7F075044 *pPool = &m_oFreeList;
-    AEntityHashRef *pRef = static_cast<AEntityHashRef *>(pPool->Unk7F0760B4(0x14));
+    T2Allocator *pPool = &m_oRefPool;
+    AEntityHashRef *pRef = static_cast<AEntityHashRef *>(pPool->Malloc(sizeof(AEntityHashRef)));
     if (pRef != TNULL)
         pRef = new (pRef) AEntityHashRef(a_pNextRef, a_pEntity);
     pRef->m_pNextRef = a_pNextRef;
@@ -116,13 +108,7 @@ AEntityHashRef *AEntityHash::Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk)
             AEntityHashCell *pCell = &m_aCells[iX & 0x3F][iY & 0x3F];
             AEntityHashRef *pRef = Unk7F075498(a_pEntity, pFirst);
             if (pRef != TNULL) {
-                pRef->m_pCell = pCell;
-                pRef->m_pNext = (AEntityHashRef *)pCell;
-                AEntityHashRef *pPrev = (AEntityHashRef *)pCell->m_pPrev;
-                pRef->m_pPrev = pPrev;
-                pPrev->m_pNext = pRef;
-                pCell->m_pPrev = (AEntityHashRef *)pRef;
-                pCell->m_iCount++;
+                pCell->InsertTail(pRef);
                 pFirst = pRef;
             }
         }
@@ -193,13 +179,12 @@ void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUI
 AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                               AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax)
 {
-    // DUMMYLOCAL: every instruction matches with a compiled-out call of 11 or 12
-    // words of arguments (`while (0) F(1, ..., 12);`) at the top of both loop
-    // bodies: it reserves the original's 16 bytes at 0x8 (argument space: vPos
-    // is still the frame's first variable) and ends CSE's path there, so the
-    // body reads the iterator again (`mr r4,r0`). Unk7F075B94 needs the same
-    // in its two loops. Nothing shows what the call was (no string is left in
-    // .rodata), so it isn't written.
+    // FRAMEGAP: everything matches but the frame, which has 16 more bytes at 0x8
+    // in the original, below vPos. They are argument space, not a local: vPos is
+    // the frame's first variable (its address is kept in a register), and an
+    // unused local before it changes that. So some call with 11 or 12 words of
+    // arguments was compiled out (inside an inline function, perhaps); nothing
+    // shows which, so it isn't written.
     TUINT32 uiStamp = Unk7F075EB0();
     *a_pCount = 0;
 
@@ -208,7 +193,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
     a_pEntity->m_uiUnk94 = uiStamp;
     AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
 
-    if (pFirst == TNULL || pFirst->m_pCell == &m_oRoot) {
+    if (pFirst == TNULL || pFirst->GetList() == &m_oRoot) {
         Unk7F07583C(&vPos, fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
     } else {
         AEntityHashCell::Iterator it = m_oRoot.Begin();
@@ -222,7 +207,7 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
         }
 
         while (pFirst != TNULL) {
-            AEntityHashCell *pCell = pFirst->m_pCell;
+            AEntityHashCell *pCell = pFirst->GetList();
             for (it = pCell->Begin(); it != pCell->End(); ++it) {
                 ANTWorldEntity *pOther = it->m_pEntity;
                 if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
@@ -239,9 +224,10 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
 AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
                                             AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
 {
-    // DUMMYLOCAL: matches like Unk7F07596C, with the same compiled-out call at
-    // the top of both loop bodies, and an unused 16-byte local after the
-    // iterator (the original's frame has 16 bytes there).
+    // DEADLOCAL: 16 bytes at 0x8, before the iterator. No instruction touches
+    // them; the type and the name are guesses. (In Unk7F07596C the same 16
+    // bytes are argument space, so they may be that here too.)
+    TVector4 vUnused1;
     Unk7F075EB0();
     *a_pCount = 0;
     const TVector4 &rcPosition = *(const TVector4 *)a_pKey;
@@ -249,6 +235,9 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TFLOAT a_fRadius
         Unk7F07583C(&rcPosition, a_fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
     } else {
         AEntityHashCell::Iterator it = m_oRoot.Begin();
+        // DEADLOCAL: 16 bytes at 0x1C, after the iterator. No instruction
+        // touches them; the type and the name are guesses.
+        TVector4 vUnused2;
         while (it != m_oRoot.End()) {
             ANTWorldEntity *pOther = it->m_pEntity;
             if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
@@ -293,11 +282,8 @@ AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TFLOAT a_fRadius
 
 AEntityHashRef::AEntityHashRef(AEntityHashRef *a_pNextRef, ANTWorldEntity *a_pEntity)
 {
-    m_pCell = TNULL;
     m_pEntity = a_pEntity;
     m_pNextRef = a_pNextRef;
-    m_pNext = this;
-    m_pPrev = this;
 }
 
 AEntityHashRef::~AEntityHashRef() {}
@@ -333,34 +319,6 @@ void AEntityHash::Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLO
         m_fXOffset = -a_fMinX;
     if (a_fMinY < 0.0f)
         m_fYOffset = -a_fMinY;
-}
-
-void *TUnk7F075044::Unk7F0760B4(TINT a_iUnk) { return Unk7F29A584(); }
-
-TINT TUnk7F075044::Unk7F0760D4() { return 0; }
-
-void TUnk7F075044::Unk7F0760DC(AEntityHashRef *a_pRef) { Unk7F29A598(a_pRef); }
-
-TBOOL TUnk7F075044::Unk7F0760FC() { return m_pUnk4 != 0; }
-
-void *TUnk7F075044::Unk7F076114()
-{
-    TBOOL bUnk = m_pUnk4 != 0;
-    void *pResult = TNULL;
-    if (bUnk)
-        pResult = Unk7F29A584();
-    return pResult;
-}
-
-TINT TUnk7F075044::Unk7F07615C() { return 0; }
-
-TINT TUnk7F075044::Unk7F076164() { return (0x400 - Unk7F29A560()) * 0x14; }
-
-TINT TUnk7F075044::Unk7F07618C() { return 0x5000; }
-
-TBOOL TUnk7F075044::Unk7F076194(const void *a_pIndex)
-{
-    return a_pIndex >= (const void *)&m_aRefs[0] && a_pIndex < (const void *)&m_aRefs[sizeof(m_aRefs)];
 }
 
 TBOOL TUnk7F076068::Unk1(ANTWorldEntity *a_pEntity)

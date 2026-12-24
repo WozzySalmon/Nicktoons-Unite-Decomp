@@ -4,13 +4,11 @@
 #include "toshi/TObject.h"
 #include "toshi/TVector4.h"
 #include "toshi/TVector3.h"
+#include "toshi/TNodeList.h"
+#include "toshi/T2ObjectPool.h"
 #include "game/AEntityHashCallback.h"
 class ANTEntityManager;
 class ANTWorldEntity;
-
-
-class AEntityHashRef;
-class AEntityHashCell;
 class AEntityHash;
 
 // A spatial hash of the world entities (0x16030 bytes), the same class as
@@ -19,145 +17,21 @@ class AEntityHash;
 // that can be identified from that decomp are kept; everything else is named
 // after its address. The code is in src/game/AEntityHash.cpp.
 
-// The cell roots and the refs share the same list-link layout: a word at 0
-// (the cell pointer in a ref) and the links at +4 and +8. They are separate
-// classes so that the word at 0 keeps its own type in each; the loops walk
-// the links with the root/ref type that owns them.
-class AEntityHashCell {
-public:
-    // An empty list: the links point at the cell itself. With m_iUnk0 set
-    // first, AEntityHash's constructor gets the original's row loop (the
-    // next row in a register of its own, two copies at the loop end: 62 of
-    // 62 instructions, 18 differ); the original's stores themselves are in
-    // the order next, prev, m_iUnk0, count. Written in that order (or as a
-    // node base class with next, prev and m_iUnk0 and the cell's count, the
-    // TNodeList form), the stores match but the row loop loses one of its
-    // two copies (61 of 62, 28 differ).
-    AEntityHashCell()
-    {
-        m_iUnk0 = 0;
-        m_pPrev = (AEntityHashRef *)this;
-        m_pNext = (AEntityHashRef *)this;
-        m_iCount = 0;
-    }
-    // Unlinks and deletes every ref still in the list (defined after
-    // AEntityHashRef).
-    inline ~AEntityHashCell();
-
-    // A position in the list, in the form of de Blob's TNodeList iterator
-    // (OpenToshi): ++ checks for TNULL and != returns a TBOOL, and the empty
-    // destructor keeps the iterator in memory (the queries' loops). The
-    // engine's TNodeList iterator has no != (adding one changes the loops of
-    // eight matched engine units).
-    class Iterator {
-    public:
-        Iterator(AEntityHashRef *a_pRef) : m_pRef(a_pRef) {}
-        ~Iterator() {}
-
-        AEntityHashRef *operator->() const { return m_pRef; }
-        TBOOL operator!=(const Iterator &a_rOther) const { return m_pRef != a_rOther.m_pRef; }
-        inline void operator++();
-
-        AEntityHashRef *m_pRef;
-    };
-
-    Iterator Begin() const { return Iterator(m_pNext); }
-    Iterator End() const { return Iterator((AEntityHashRef *)this); }
-
-    TINT m_iUnk0;              // 0x0 (unused in a root)
-    AEntityHashRef *m_pNext;   // 0x4
-    AEntityHashRef *m_pPrev;   // 0x8
-    TINT m_iCount;             // 0xC
-};
-
-// A link of an entity into one cell (0x14 bytes): the cell at 0, the list
-// links at 4 and 8, the entity at 0xC and the entity's next link at 0x10.
-class AEntityHashRef {
+// A link of an entity into one cell (0x14 bytes): a node of the cell's list,
+// the entity and the entity's next link.
+class AEntityHashRef : public TNodeList<AEntityHashRef>::TNode {
 public:
     AEntityHashRef(AEntityHashRef *a_pNextRef, ANTWorldEntity *a_pEntity);
     // Empty and out of line: `delete` frees the ref with TFree.
     ~AEntityHashRef();
 
-    AEntityHashCell *m_pCell;   // 0x0
-    AEntityHashRef *m_pNext;    // 0x4
-    AEntityHashRef *m_pPrev;    // 0x8
     ANTWorldEntity *m_pEntity;  // 0xC
     AEntityHashRef *m_pNextRef; // 0x10
 };
 
-inline void AEntityHashCell::Iterator::operator++()
-{
-    if (m_pRef)
-        m_pRef = m_pRef->m_pNext;
-}
-
-inline AEntityHashCell::~AEntityHashCell()
-{
-    while (m_pNext != (AEntityHashRef *)this) {
-        AEntityHashRef *pRef = m_pNext;
-        pRef->m_pCell = TNULL;
-        pRef->m_pPrev->m_pNext = pRef->m_pNext;
-        pRef->m_pNext->m_pPrev = pRef->m_pPrev;
-        pRef->m_pNext = pRef;
-        pRef->m_pPrev = pRef;
-        m_iCount--;
-        delete pRef;
-    }
-}
-
-// The free-list allocator interface: the nine virtual functions of the
-// vtable at 0x80053CB0 (the class has no data, so the vptr is at 0 in the
-// allocator below). It declares no destructor: the allocator's virtual
-// destructor (the vtable's last slot) is the only one, and destroying the
-// allocator stores only its own vtable. AAIBehaviour's pool calls the
-// free-list functions through this class too.
-class TUnk7F0760B4 {
-public:
-    virtual void *Unk7F0760B4(TINT a_iUnk);
-    virtual TINT Unk7F0760D4();
-    virtual void Unk7F0760DC(AEntityHashRef *a_pRef);
-    virtual TBOOL Unk7F0760FC();
-    virtual void *Unk7F076114();
-    virtual TINT Unk7F07615C();
-    virtual TINT Unk7F076164();
-    virtual TINT Unk7F07618C();
-    virtual TBOOL Unk7F076194(const void *a_pIndex);
-
-    // Out of line here (fn_7F29A52C, fn_7F29A560, fn_7F29A584 and
-    // fn_7F29A598 in other units).
-    void Unk7F29A52C(void *a_pFirst, TINT a_iCount, TINT a_iStride) __asm__("Init__12TUnk7F29A52CPvii");
-    TINT Unk7F29A560() __asm__("Count__C12TUnk7F29A52C");
-    void *Unk7F29A584() __asm__("Pop__12TUnk7F29A52C");
-    void Unk7F29A598(void *a_pNode) __asm__("Push__12TUnk7F29A52CPv");
-};
-
-// The allocator, at AEntityHash+0x40 (0x5010 bytes): the free-list head at
-// +4 and the refs' storage from +0x10. Its inline constructor hands the
-// storage to the free list (AEntityHash's constructor calls Init before it
-// builds its root cell).
-class TUnk7F075044 : public TUnk7F0760B4 {
-public:
-    TUnk7F075044() { Unk7F29A52C(m_aRefs, 0x400, sizeof(AEntityHashRef)); }
-
-    void *Unk7F0760B4(TINT a_iUnk);
-    TINT Unk7F0760D4();
-    void Unk7F0760DC(AEntityHashRef *a_pRef);
-    TBOOL Unk7F0760FC();
-    void *Unk7F076114();
-    TINT Unk7F07615C();
-    TINT Unk7F076164();
-    TINT Unk7F07618C();
-    TBOOL Unk7F076194(const void *a_pIndex);
-    // Inline: AEntityHash's destructor only stores the vtable.
-    virtual ~TUnk7F075044() {}
-
-    void *m_pUnk4;                     // 0x4
-    TUINT8 m_aUnk8[8];                 // 0x8..0xF
-    // Raw storage: the refs are built with placement new when they are
-    // taken from the free list.
-    TUINT8 m_aRefs[0x400 * sizeof(AEntityHashRef)]; // 0x10
-};
-
+// A cell: the list of its refs (its destructor, inlined in AEntityHash's,
+// deletes them).
+typedef TNodeList<AEntityHashRef> AEntityHashCell;
 
 struct AEntityHashResult {
     ANTWorldEntity *m_pEntity;
@@ -223,7 +97,7 @@ public:
     TBOOL m_bQueryFull;           // 0x34
     ANTEntityManager *m_pManager;     // 0x38
     TUINT32 m_uiUnk3C;            // 0x3C
-    TUnk7F075044 m_oFreeList;     // 0x40
+    T2ObjectPool<AEntityHashRef, 1024> m_oRefPool; // 0x40
     AEntityHashCell m_oRoot;      // 0x5050: the list of the entities outside the grid
     TFLOAT m_fMaxX;               // 0x5060
     TFLOAT m_fMaxY;               // 0x5064
