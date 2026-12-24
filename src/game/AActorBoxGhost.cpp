@@ -22,7 +22,7 @@ static inline void StopAnimation(AActorBoxGhost *a_pThis)
 {
     TRef<ANamedAnimationSet> oSet;
     oSet = a_pThis->m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-    oSet->Unk7F023B6C(a_pThis->m_pUnk178);
+    oSet->RemoveAnimation(a_pThis->m_pUnk178);
 }
 
 // Declared before use and defined at the end of the file, as in

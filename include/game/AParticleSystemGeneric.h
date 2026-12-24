@@ -102,9 +102,9 @@ public:
     // Stores its first argument in the emitter data's 0x8C; when it is
     // zero, stores the second at 0x190 and, when that is 1, in the emitter
     // data's 0x88.
-    void Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2);
+    void StopEmitting(TINT a_iUnk1, TINT a_iUnk2);
     // Sets the emitter data's 0x84 to 1 (stops the effect).
-    void Unk7F22CF78();
+    void Kill();
 
     void *m_pOwner;                        // 0xC: the effect that owns it
     AParticleSystemType *m_pType;          // 0x10

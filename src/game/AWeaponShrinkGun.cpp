@@ -66,7 +66,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     }
 
     if (bWasAiming && !m_aUnk10[0].IsAiming() && m_pEntity != TNULL)
-        (static_cast<ANTCharEntity *>(m_pEntity))->Unk7F099414();
+        (static_cast<ANTCharEntity *>(m_pEntity))->EndShrinkGun();
 
     if (m_iUnk2E4 > -1) {
         TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iUnk2E4];

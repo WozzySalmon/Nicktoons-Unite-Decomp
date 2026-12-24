@@ -71,26 +71,26 @@ public:
     virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
     // Slot 199, Jimmy's own: TUnk80195C40::Unk7F19620C for weapon 9 (slot
     // 192 tests it).
-    virtual TINT Unk7F099D9C(); // slot 199
+    virtual TINT HasQuarterBackGear(); // slot 199
 
     // Ends the quarter-back gear's charge (a_iUnk 1: also resets the gear).
-    void Unk7F099AB4(TINT a_iUnk);
-    void Unk7F0967D4();
-    void Unk7F098020(TINT a_iState, TFLOAT a_fTime);
+    void EndGearCharge(TINT a_iUnk);
+    void UpdateWeaponAttachments();
+    void PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime);
     // Stops the air blaster's moves.
-    void Unk7F098320();
-    void Unk7F0983E8(TINT a_iState, TFLOAT a_fTime);
+    void StopBlasterAnimations();
+    void PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime);
     // Stops the flare gun's moves.
-    void Unk7F098690();
-    void Unk7F098768(); // the gear's Unk7F1986A4(1)
+    void StopFlareGunAnimations();
+    void StartGear(); // the gear's Unk7F1986A4(1)
     // The weapon in hand's animation for the state a_iState.
-    void Unk7F098798(TINT a_iState, TFLOAT a_fTime);
-    void Unk7F098838();
+    void PlayWeaponAnimation(TINT a_iState, TFLOAT a_fTime);
+    void StopWeaponAnimations();
     // The weapon in hand is charged.
-    void Unk7F097B4C();
+    void OnWeaponCharged();
     // The shrink gun's overload: called by AWeaponShrinkGun (through
     // ANTCharEntity's declaration).
-    void Unk7F099414();
+    void EndShrinkGun();
 
     TINT m_iUnk540;                    // 0x540: bone "ch_r_locator"
     TINT m_iUnk544;                    // 0x544: bone "c_head"

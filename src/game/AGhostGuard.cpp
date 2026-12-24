@@ -43,7 +43,7 @@ AGhostGuard::AGhostGuard()
     m_iUnk414 = 0;
     m_iUnk410 = 0;
 
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGuard::Unk7F0DC9E4, this);
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGuard::UpdateAttachmentsCallback, this);
 }
 
 AGhostGuard::~AGhostGuard()
@@ -72,7 +72,7 @@ void AGhostGuard::UpdateAttachments()
     m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
 }
 
-void AGhostGuard::Unk7F0DC9E4(void *a_pArg)
+void AGhostGuard::UpdateAttachmentsCallback(void *a_pArg)
 {
     static_cast<AGhostGuard *>(a_pArg)->UpdateAttachments();
 }

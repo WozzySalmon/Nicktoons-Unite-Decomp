@@ -82,19 +82,19 @@ void AProjectileDoodleBob::Unk7F17BCF0()
     m_pAnim44 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnim44->Unk7F02322C(&lbl_8019709C, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pAnim44);
+    m_pAnim44->Create(&lbl_8019709C, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pAnim44);
 
     m_pAnim48 = new TUnk7F022F6C(&lbl_80197624);
     oVec.m_iUnk10 = 0;
-    m_pAnim48->Unk7F02322C(&lbl_80196CC0, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pAnim48);
+    m_pAnim48->Create(&lbl_80196CC0, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pAnim48);
 
     m_pAnim4C = new TUnk7F022F6C(&lbl_80197624);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
-    m_pAnim4C->Unk7F02322C(&lbl_80197144, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pAnim4C);
+    m_pAnim4C->Create(&lbl_80197144, m_pAnim40->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pAnim4C);
 }
 
 void AProjectileDoodleBob::Unk07()

@@ -1087,7 +1087,7 @@ TBOOL ANTCharEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     m_iNumAttachments = 0;
     for (TINT j = 0; j < 5; j++) {
         if (m_aParticles[j].m_pSystem)
-            m_aParticles[j].m_pSystem->Unk7F22CF78();
+            m_aParticles[j].m_pSystem->Kill();
         m_aParticles[j].m_pSystem = TNULL;
         m_aParticles[j].m_iBone = -1;
     }

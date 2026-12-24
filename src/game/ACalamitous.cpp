@@ -282,7 +282,7 @@ ACalamitous::ACalamitous()
     m_apTurret[1]->Unk7F23A134("CalamitousB2");
     m_apTurret[2]->Unk7F23A134("CalamitousB3");
     m_apTurret[3]->Unk7F23A134("CalamitousB4");
-    m_pCollision854 = (ACalamitousCollisionEntity *)ANTEntityManager::ms_pSingleton->Unk7F080774(&ACalamitousCollisionEntity::ms_oClass);
+    m_pCollision854 = (ACalamitousCollisionEntity *)ANTEntityManager::ms_pSingleton->CreateEntity(&ACalamitousCollisionEntity::ms_oClass);
     m_pCollision854->SetPosition(m_vecUnk880);
     GetModelRef(pChar)->Unk7F05D0AC();
     pChar->ANTWorldEntity::AddMarker(new TUnk7F087768(5, s_strACalamitousInteraction.m_oString, 1.0f));

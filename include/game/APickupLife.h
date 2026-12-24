@@ -22,14 +22,14 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void PreRenderUpdate(); // slot 22
-    virtual void Unk7F1428AC(); // slot 72
+    virtual void OnCollected(); // slot 72
     virtual TINT Unk73(); // slot 73
-    virtual void Unk7F142384(); // slot 77
-    virtual void Unk7F1423E4(); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+    virtual void Activate(); // slot 77
+    virtual void Deactivate(); // slot 78
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
-    void Unk7F144D98(const TString8 &a_rName);
-    void Unk7F145064();
+    void CreateModel(const TString8 &a_rName);
+    void CreateAnimations();
 
     AAnimatableObject *m_pUnk240; // 0x240
     TUnk7F022F6C *m_pUnk244;      // 0x244: the named animation

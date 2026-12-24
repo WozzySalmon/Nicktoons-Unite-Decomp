@@ -135,7 +135,7 @@ public:
     virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent);
     virtual void OnInsertion();
     virtual void OnRemoval();
-    void Unk7F009B24(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
+    void SetProgress(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnActivate();
     virtual void OnDeactivate();

@@ -70,7 +70,7 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     m_pUnk50 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
     m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
-        m_pUnk54 = m_pUnk4C->GetEmitter(lbl_80196F94)->Unk7F233D80();
+        m_pUnk54 = m_pUnk4C->GetEmitter(lbl_80196F94)->EmitOne();
         if (m_pUnk54) {
             m_pUnk54->m_fUnk5C = 0.0f;
             m_pUnk54->m_vUnk10 = m_vUnk10;
@@ -167,7 +167,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
                 m_oHitMatrix = TMatrix44::IDENTITY;
                 m_oHitMatrix.RotateX(lbl_801984C8 * 0.5f);
                 m_oHitMatrix.SetTranslation(oPosition);
-                AParticle *pParticle = pEmitter->Unk7F233D80();
+                AParticle *pParticle = pEmitter->EmitOne();
                 if (pParticle) {
                     pParticle->m_vUnk10 = m_vUnk10;
                     pParticle->m_pUnk6C = &m_oHitMatrix;
@@ -242,7 +242,7 @@ void AProjectileCrockerPowerDrain::Unk07()
 void AProjectileCrockerPowerDrain::Unk7F16F2D0()
 {
     if (m_pUnk50) {
-        m_pUnk50->Unk7F22CF48(0, 1);
+        m_pUnk50->StopEmitting(0, 1);
         m_pUnk50 = TNULL;
     }
     if (m_pUnk54) {
@@ -251,7 +251,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F2D0()
         m_pUnk54 = TNULL;
     }
     if (m_pUnk4C) {
-        m_pUnk4C->Unk7F22CF78();
+        m_pUnk4C->Kill();
         m_pUnk4C = TNULL;
     }
 }

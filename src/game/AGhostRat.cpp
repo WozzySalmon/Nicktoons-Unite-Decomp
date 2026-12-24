@@ -206,7 +206,7 @@ void AGhostRat::PlayStateAnimation(TINT a_iUnk)
     }
 }
 
-TBOOL AGhostRat::Unk7F0F7E94()
+TBOOL AGhostRat::CanSteal()
 {
     TBOOL bResult = TFALSE;
     if (m_fUnk420 <= 0.0f) {

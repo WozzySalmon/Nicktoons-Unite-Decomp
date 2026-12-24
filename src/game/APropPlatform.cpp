@@ -247,7 +247,7 @@ void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
         }
         if (!rObject.IsA(&APropTramp::ms_oClass)) {
             if (rObject.IsA(&ANTCharEntity::ms_oClass)) {
-                Unk7F15092C(&rEntity);
+                OnSteppedOn(&rEntity);
             } else if (!rObject.IsA(&AShield::ms_oClass)) {
                 m_iUnk22C = 1;
                 return;

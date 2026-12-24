@@ -66,7 +66,7 @@ void APatrick::Tick(TFLOAT a_fDeltaTime)
         if (m_pUnk2F0 && m_oComponents.m_pBehaviour->GetPathNode() == TNULL)
             m_pUnk2F0->m_iUnk6C = 0;
 
-        if (Unk7F09AD78() && GetState() == 1) {
+        if (IsPlayingFlyThrough() && GetState() == 1) {
             if (m_fUnk314 < 0.0f) {
                 Unk7F076760(0x289, 1);
                 m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
@@ -77,7 +77,7 @@ void APatrick::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL APatrick::Unk7F09AD78()
+TBOOL APatrick::IsPlayingFlyThrough()
 {
     ANTWorldEntity *pState = m_oComponents.m_pBehaviour->GetPathNode();
     if (!pState)
@@ -139,7 +139,7 @@ inline void APatrick::Unk7F0A9800()
 {
 }
 
-inline const TCHAR *APatrick::Unk7F0A99A4()
+inline const TCHAR *APatrick::GetFaceName()
 {
     return "PatrickFace";
 }

@@ -57,7 +57,7 @@ AProjectileFreezeRayCharged::AProjectileFreezeRayCharged()
                                                       TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD4)));
 
     m_pUnk64 = static_cast<ACrystalCentre *>(
-        ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalCentre::ms_oClass));
+        ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalCentre::ms_oClass));
     m_pUnk64->LoadModelWithTime(TString8("fx_icecrystal03", 0), TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkC4);
 }
 
@@ -119,7 +119,7 @@ void AProjectileFreezeRayCharged::Unk07()
     m_aSnowflakes[0]->Unk7F05C010(0);
     m_aSnowflakes[1]->Unk7F05C010(0);
     if (m_pUnkD0) {
-        m_pUnkD0->Unk7F22CF48(0, 1);
+        m_pUnkD0->StopEmitting(0, 1);
         m_pUnkD0 = TNULL;
     }
 }
@@ -238,7 +238,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
             m_aSnowflakes[1]->Unk7F05C010(0);
             m_iUnk68 = 2;
             if (m_pUnkD0) {
-                m_pUnkD0->Unk7F22CF48(0, 1);
+                m_pUnkD0->StopEmitting(0, 1);
                 m_pUnkD0 = TNULL;
             }
         }

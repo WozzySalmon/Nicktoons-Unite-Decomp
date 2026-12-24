@@ -183,19 +183,19 @@ void TUnk7F06A114::Unk7F06A2F8()
         }
     }
     if (pJimmy == TNULL) {
-        pJimmy = (APlayerEntity *)pManager->Unk7F080774(&AJimmy::ms_oClass);
+        pJimmy = (APlayerEntity *)pManager->CreateEntity(&AJimmy::ms_oClass);
         pJimmy->SetPosition(TVector4(0.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pTimmy == TNULL) {
-        pTimmy = (APlayerEntity *)pManager->Unk7F080774(&ATimmy::ms_oClass);
+        pTimmy = (APlayerEntity *)pManager->CreateEntity(&ATimmy::ms_oClass);
         pTimmy->SetPosition(TVector4(1.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pBob == TNULL) {
-        pBob = (APlayerEntity *)pManager->Unk7F080774(&ABob::ms_oClass);
+        pBob = (APlayerEntity *)pManager->CreateEntity(&ABob::ms_oClass);
         pBob->SetPosition(TVector4(2.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pDanny == TNULL) {
-        pDanny = (APlayerEntity *)pManager->Unk7F080774(&ADanny::ms_oClass);
+        pDanny = (APlayerEntity *)pManager->CreateEntity(&ADanny::ms_oClass);
         pDanny->SetPosition(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
     }
     TUnk80195D14::ms_pSingleton->Unk7F1C5AD4(pJimmy, pTimmy, pBob, pDanny);
@@ -301,7 +301,7 @@ void TUnk7F06A114::Unk7F06ADE0(TFLOAT a_fDeltaTime)
     TUnk80195C50 *pUnk80195C50 = TUnk80195C50::ms_pSingleton;
     pUnk80195C50->Unk7F1AC0D4(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
     AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
-    ANTEntityManager::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
+    ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195D14::ms_pSingleton->Unk7F1C63F8(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195AE0::ms_pSingleton->Unk7F0C4028(a_fDeltaTime);
@@ -747,7 +747,7 @@ TBOOL TUnk7F06A114::Unk7F06BFA4(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_EnemyFactory", TNULL);
         break;
     case LOADINGSTATE_CreateEntities:
-        ANTEntityManager::ms_pSingleton->Unk7F080B88(TString8(m_oParams.m_szUnk24));
+        ANTEntityManager::ms_pSingleton->LoadEntities(TString8(m_oParams.m_szUnk24));
         PrintMemInfo("LOADINGSTATE_CreateEntities", TNULL);
         break;
     case LOADINGSTATE_Misc:

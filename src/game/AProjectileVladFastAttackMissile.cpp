@@ -45,9 +45,9 @@ void AProjectileVladFastAttackMissile::Unk05(const TVector4 &a_rUnk10, const TVe
     if (!m_pUnk4C)
         return;
 
-    m_pUnk48 = ((AParticleSystemGeneric *)m_pUnk4C)->GetEmitter(lbl_80196F94)->Unk7F233D80();
+    m_pUnk48 = ((AParticleSystemGeneric *)m_pUnk4C)->GetEmitter(lbl_80196F94)->EmitOne();
     if (!m_pUnk48) {
-        m_pUnk4C->Unk7F22CF78();
+        m_pUnk4C->Kill();
         m_pUnk4C = TNULL;
         return;
     }
@@ -108,12 +108,12 @@ void AProjectileVladFastAttackMissile::Unk7F174F58()
         m_pUnk48 = TNULL;
     }
     if (m_pUnk4C) {
-        m_pUnk4C->Unk7F22CF78();
+        m_pUnk4C->Kill();
         m_pUnk4C = TNULL;
     }
     m_oUnk50.Unk7F1E187C();
     if (m_pUnk78) {
-        m_pUnk78->Unk7F22CF48(0, 1);
+        m_pUnk78->StopEmitting(0, 1);
         m_pUnk78 = TNULL;
     }
     m_iUnk44 = 0;

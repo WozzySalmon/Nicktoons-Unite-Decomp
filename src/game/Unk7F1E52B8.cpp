@@ -45,11 +45,11 @@ void TUnk7F1E52B8::Unk7F1E5320(const TVector4 &a_rPosition)
 void TUnk7F1E52B8::Unk7F1E53A8()
 {
     if (m_pEffect1) {
-        m_pEffect1->Unk7F22CF48(0, 1);
+        m_pEffect1->StopEmitting(0, 1);
         m_pEffect1 = TNULL;
     }
     if (m_pEffect2) {
-        m_pEffect2->Unk7F22CF48(0, 1);
+        m_pEffect2->StopEmitting(0, 1);
         m_pEffect2 = TNULL;
     }
 }

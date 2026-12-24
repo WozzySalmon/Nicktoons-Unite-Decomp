@@ -29,11 +29,11 @@ public:
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
     virtual void PostCreate(); // slot 35
-    virtual void Unk7F1428AC(); // slot 72
-    virtual void Unk7F142384(); // slot 77
-    virtual void Unk7F1423E4(); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
-    virtual void Unk7F1491B8(TFLOAT a_fUnk); // slot 80
+    virtual void OnCollected(); // slot 72
+    virtual void Activate(); // slot 77
+    virtual void Deactivate(); // slot 78
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
+    virtual void SetFade(TFLOAT a_fUnk); // slot 80
     virtual void Unk7F149230(TFLOAT a_fUnk); // slot 81
     virtual void Unk7F149254(TFLOAT a_fUnk); // slot 82
 

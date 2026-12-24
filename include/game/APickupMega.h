@@ -30,13 +30,13 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
-    virtual void Unk7F1428AC(); // slot 72
-    virtual void Unk7F142384(); // slot 77
-    virtual void Unk7F1423E4(); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+    virtual void OnCollected(); // slot 72
+    virtual void Activate(); // slot 77
+    virtual void Deactivate(); // slot 78
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
 private:
-    void Unk7F145D10();
+    void CreateAnimations();
 
 public:
     // The constructor stores fn_7F02149C's result here (stw r3, 0x240), and

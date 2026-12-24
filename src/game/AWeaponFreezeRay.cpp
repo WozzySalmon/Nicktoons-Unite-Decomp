@@ -85,7 +85,7 @@ void AWeaponFreezeRay::Unk7F18B490(TBOOL a_bUnk)
         m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
             lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect20) {
-        m_pEffect20->Unk7F22CF48(0, 1);
+        m_pEffect20->StopEmitting(0, 1);
         m_pEffect20 = TNULL;
     }
 }

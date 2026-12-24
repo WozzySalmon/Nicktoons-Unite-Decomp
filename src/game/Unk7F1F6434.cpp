@@ -40,14 +40,14 @@ void TUnk7F1F6434::Start(const TVector4 &a_rPosition)
 {
     m_pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pSystem) {
-        m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->Unk7F233D80();
+        m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->EmitOne();
         if (m_pParticle) {
             m_pParticle->m_vUnk10 = a_rPosition;
             m_pParticle->m_uiColour = 0xFFFFFFFF;
             m_pParticle->m_fUnk5C = 0.125f;
             m_fTime = 0.0f;
         } else {
-            m_pSystem->Unk7F22CF78();
+            m_pSystem->Kill();
             m_pSystem = TNULL;
             m_fTime = -1.0f;
         }
@@ -64,7 +64,7 @@ void TUnk7F1F6434::Stop()
         m_pParticle = TNULL;
     }
     if (m_pSystem) {
-        m_pSystem->Unk7F22CF78();
+        m_pSystem->Kill();
         m_pSystem = TNULL;
     }
 }

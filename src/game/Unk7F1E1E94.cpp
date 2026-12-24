@@ -61,7 +61,7 @@ void TUnk7F1E1E94::Unk7F1E2060()
     if (m_pUnk00) {
         if (m_pUnk04)
             m_pUnk04->Reset();
-        m_pUnk04 = m_pUnk00->Unk7F233D80();
+        m_pUnk04 = m_pUnk00->EmitOne();
         if (m_pUnk04) {
             m_pUnk04->m_fUnk5C = m_fUnk24;
             m_pUnk04->m_vUnk10 = m_vUnk10;

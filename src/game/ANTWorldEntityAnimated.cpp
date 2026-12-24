@@ -87,9 +87,9 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated()
 ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
 {
     if (m_pAnimD0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnkF8);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnkF8);
         if (m_pUnkE8)
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnkE8);
+            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnkE8);
         m_oListenerD4.Disconnect();
         TUnk7F02132C::ms_pSingleton->Unk7F0218E8(m_pAnimD0);
     }
@@ -178,14 +178,14 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
     }
     if (a_pProperties->Unk7F069F8C(m_strUnkEC, "Animation") && ((const TString8 *)m_strUnkEC)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-        pSet->Unk7F023B6C(m_pUnkE8);
+        pSet->RemoveAnimation(m_pUnkE8);
         TUnk7F023748 oParams;
         oParams.m_iUnk10 = 1;
         a_pProperties->Unk7F069C10(oParams.m_oVec.w, "Speed");
         if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;
-        if (m_pUnkE8->Unk7F02322C(&m_strUnkEC, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams)) {
-            pSet->Unk7F023B34(m_pUnkE8);
+        if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams)) {
+            pSet->AddAnimation(m_pUnkE8);
             TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
             m_pAnimD0->PlayAnimation(m_strUnkEC);
         }
@@ -259,7 +259,7 @@ TBOOL ANTWorldEntityAnimated::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     m_iNumAttachments = 0;
     for (TINT j = 0; j < 5; j++) {
         if (m_aParticles[j].m_pSystem)
-            m_aParticles[j].m_pSystem->Unk7F22CF78();
+            m_aParticles[j].m_pSystem->Kill();
         m_aParticles[j].m_pSystem = TNULL;
         m_aParticles[j].m_iBone = -1;
     }
@@ -278,16 +278,16 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
         TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
         TBOOL bFound = TFALSE;
-        TINT iCount = pSet->Unk7F024040();
+        TINT iCount = pSet->GetNumLoaded();
         for (TINT i = 0; i < iCount; i++) {
-            if (pSet->Unk7F0240C8(i)->m_oName == strName)
+            if (pSet->GetLoaded(i)->m_oName == strName)
                 bFound = TTRUE;
         }
         if (!bFound) {
-            pSet->Unk7F023B6C(m_pUnkF8);
-            m_pUnkF8->Unk7F02322C(&strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
+            pSet->RemoveAnimation(m_pUnkF8);
+            m_pUnkF8->Create(&strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
             m_pUnkF8->m_iUnk14 = pAnim->m_iLoops == -1;
-            pSet->Unk7F023B34(m_pUnkF8);
+            pSet->AddAnimation(m_pUnkF8);
         }
         m_pAnimD0->KillAllAnimations();
         if (m_pAnimD0->PlayAnimation(strName)) {
@@ -310,7 +310,7 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
             SetVisible(1);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "attachToParentNode") == 0) {
             ANTWorldEntityAnimated *pParent = static_cast<ANTWorldEntityAnimated *>(
-                ANTEntityManager::ms_pSingleton->Unk7F081798(TString8(pCommand->m_szArg1)));
+                ANTEntityManager::ms_pSingleton->FindByName(TString8(pCommand->m_szArg1)));
             if (pParent)
                 pParent->AttachEntity(pCommand->m_szArg2, this);
         }
@@ -455,7 +455,7 @@ TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const T
         }
     }
     if (pSystem)
-        pSystem->Unk7F22CF78();
+        pSystem->Kill();
     return TFALSE;
 }
 
@@ -465,7 +465,7 @@ void ANTWorldEntityAnimated::StopParticleEffect(const TCHAR *a_szName)
         TUINT32 uiName = TStringManager::String8Hash(a_szName);
         for (TINT i = 0; i < 5; i++) {
             if (m_aParticles[i].m_uiName == uiName) {
-                m_aParticles[i].m_pSystem->Unk7F22CF78();
+                m_aParticles[i].m_pSystem->Kill();
                 m_aParticles[i].m_pSystem = TNULL;
                 m_iNumParticles--;
             }
@@ -473,7 +473,7 @@ void ANTWorldEntityAnimated::StopParticleEffect(const TCHAR *a_szName)
     }
 }
 
-void ANTWorldEntityAnimated::Unk7F084620(TFLOAT a_fUnk)
+void ANTWorldEntityAnimated::SetOpacity(TFLOAT a_fUnk)
 {
     if (m_pAnimD0)
         m_pAnimD0->GetModelRef()->Unk7F05C5A0(a_fUnk);

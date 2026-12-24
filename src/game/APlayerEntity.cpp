@@ -512,10 +512,10 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
 // colour) when the character has a name.
 void APlayerEntity::PostCreate()
 {
-    if (ANTEntityManager::ms_pSingleton->Unk7F080938(&APickupInvulnerability::ms_oClass)) {
+    if (ANTEntityManager::ms_pSingleton->HasEntityOfClass(&APickupInvulnerability::ms_oClass)) {
         m_pUnk3AC = new AShieldInvulnerability(this);
     }
-    if (ANTEntityManager::ms_pSingleton->Unk7F080938(&APropSnapTo::ms_oClass)) {
+    if (ANTEntityManager::ms_pSingleton->HasEntityOfClass(&APropSnapTo::ms_oClass)) {
         TUnk7F08AB2C *pComponent = new TUnk7F08AB2C(this);
         pComponent->Unk7F08875C();
         AddComponent(pComponent);
@@ -1165,7 +1165,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         if (m_iUnk310 != 0)
             ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
         TUnk80195958::ms_pSingleton->Unk7F06E690(5);
-        TUnk80195958::ms_pSingleton->Unk7F06E780();
+        TUnk80195958::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
@@ -1616,7 +1616,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
     if (a_iUnk == 1) {
         if (TUnk80195958::IsSingletonCreated() == TTRUE) {
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);
-            TUnk80195958::ms_pSingleton->Unk7F06E780();
+            TUnk80195958::ms_pSingleton->ShowHUD();
         }
         if ((TINT)Unk7F0803B8() == 1) {
             m_pUnk20->m_iUnk38 = 0x10;
@@ -2429,7 +2429,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     if (Unk7F0777D0Event(a_iUnk) != 0) {
         TUnk80195958::ms_pSingleton->Unk7F06E690(5);
-        TUnk80195958::ms_pSingleton->Unk7F06E780();
+        TUnk80195958::ms_pSingleton->ShowHUD();
     }
     if (Unk7F077700Event(a_iUnk) != 0) {
         if (m_pUnk4E0 != TNULL) {
@@ -2669,7 +2669,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
     TINT iHealth = m_iUnk17C * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk68;
     AddLife(iHealth - (m_iUnk180 + m_iUnk294));
     TUnk80195958::ms_pSingleton->Unk7F06E690(5);
-    TUnk80195958::ms_pSingleton->Unk7F06E780();
+    TUnk80195958::ms_pSingleton->ShowHUD();
     m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     TUnk7F1FE5D0 *pEffect;
     {
@@ -2710,11 +2710,11 @@ void APlayerEntity::DropTokens(ANTWorldEntity *a_pSender)
     TUnk80195D1C::ms_pSingleton->Unk7F1C779C(static_cast<APlayerEntity *>(a_pSender)->m_iUnk314, iTokens);
     TVector4 vOffset;
     for (TINT i = 0; i < iTokens; i++) {
-        ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
+        ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->CreateEntity(&APickupNickToken::ms_oClass);
         pToken->SetMatrix(GetTransform());
         pToken->SetPosition(GetTranslation() + TVector4::VEC_NEGY);
         vOffset = Unk7F1AAA8C(2, 7.0f, 7.0f, 4);
-        static_cast<APickupSolid *>(pToken)->Unk7F1429D8((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
+        static_cast<APickupSolid *>(pToken)->Throw((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->Unk7F147E90();
     }
 }

@@ -68,26 +68,26 @@ void AInGameMainMenuState::OnInsertion()
     Unk7F1CA1DC();
     switch (m_iKind) {
     case 0:
-        Unk7F1CAAF4(0);
+        StartBackgroundFade(0);
         m_pMenu = new TUnk7F1CBB30(this, 0);
         break;
     case 2:
-        Unk7F1CAAF4(1);
+        StartBackgroundFade(1);
         m_pMenu = new TUnk7F1CD46C(this, 1);
         break;
     case 3:
-        Unk7F1CAAF4(1);
+        StartBackgroundFade(1);
         m_pMenu = new TUnk7F1CD46C(this, 0);
         break;
     case 4:
-        Unk7F1CAAF4(1);
+        StartBackgroundFade(1);
         m_pMenu = new TUnk7F1CD46C(this, 2);
         break;
     case 5:
         m_pMenu = new TUnk7F1C9628(this, m_oCommand);
         break;
     case 6:
-        Unk7F1CAC30();
+        CreateQuitPictures();
         m_pMenu = new TUnk7F1C976C(this);
         break;
     case 7:
@@ -126,7 +126,7 @@ void AInGameMainMenuState::OnRemoval()
     AGameState::OnRemoval();
 }
 
-TBOOL AInGameMainMenuState::Unk7F1CA550()
+TBOOL AInGameMainMenuState::Close()
 {
     RemoveSelf();
     return TTRUE;
@@ -140,13 +140,13 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu == TNULL) {
         if (m_iUnk64 == 1 || m_iUnk68 == 1) {
-            Unk7F1CA550();
+            Close();
             return TTRUE;
         } else if (m_iUnk6C == 1) {
-            Unk7F1CAAC4();
+            QuitToFrontEnd();
             return TFALSE;
         } else {
-            Unk7F1CA550();
+            Close();
             return TTRUE;
         }
     }
@@ -158,7 +158,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
             if (m_fUnk94 > 0.0f)
                 m_fUnk94 -= a_fDeltaTime;
             else
-                Unk7F1CAD0C(a_fDeltaTime);
+                UpdateBackgroundFade(a_fDeltaTime);
         } else if (m_iUnk90 == 0) {
             m_pUnk58->Unk7F202FE0(1.0f);
         } else {
@@ -261,7 +261,7 @@ void AInGameMainMenuState::Unk7F1CAAB8()
     m_iUnk6C = 1;
 }
 
-void AInGameMainMenuState::Unk7F1CAAC4()
+void AInGameMainMenuState::QuitToFrontEnd()
 {
     AGameLoader::EndLevel(0x12, 0);
 }
@@ -271,7 +271,7 @@ void AInGameMainMenuState::SetInputEvent(void *a_pInputEvent)
     m_pDevice = static_cast<TInputDevice *>(a_pInputEvent);
 }
 
-void AInGameMainMenuState::Unk7F1CAAF4(TINT a_iFadeIn)
+void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)
 {
     m_iUnk88 = 1;
     m_iUnk8C = a_iFadeIn;
@@ -280,10 +280,10 @@ void AInGameMainMenuState::Unk7F1CAAF4(TINT a_iFadeIn)
         m_fUnk94 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk7C;
     else
         m_fUnk94 = 0.0f;
-    Unk7F1CAB48();
+    CreateBackground();
 }
 
-void AInGameMainMenuState::Unk7F1CAB48()
+void AInGameMainMenuState::CreateBackground()
 {
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
@@ -295,7 +295,7 @@ void AInGameMainMenuState::Unk7F1CAB48()
     m_pUnk58->Unk7F202FE0(0.0f);
 }
 
-void AInGameMainMenuState::Unk7F1CAC30()
+void AInGameMainMenuState::CreateQuitPictures()
 {
     m_pUnk98 = new T2GUIPolygon();
     m_pUnk98->Unk7F1D6DC8();
@@ -307,13 +307,13 @@ void AInGameMainMenuState::Unk7F1CAC30()
     m_pUnk9C->m_uiFlags |= 1;
 }
 
-void AInGameMainMenuState::Unk7F1CACE8()
+void AInGameMainMenuState::HideQuitPictures()
 {
     m_pUnk98->m_uiFlags &= ~1;
     m_pUnk9C->m_uiFlags &= ~1;
 }
 
-void AInGameMainMenuState::Unk7F1CAD0C(TFLOAT a_fDeltaTime)
+void AInGameMainMenuState::UpdateBackgroundFade(TFLOAT a_fDeltaTime)
 {
     TBOOL bFading = TFALSE;
     TFLOAT fAlpha = a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->Unk7F20303C(2);

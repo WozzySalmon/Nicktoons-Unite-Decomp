@@ -55,7 +55,7 @@ public:
     virtual void Unk7F14FEEC(TUnk7F15000C a_oFrom, TUnk7F15000C a_oTo,
                              TVector4 *a_pOut, TFLOAT a_fStep) __asm__("Unk7F14FEEC__13APropPlatform"); // slot 88
     // fn_7F0D43AC reads the other entity in r4.
-    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity) {} // slot 89
+    virtual void OnSteppedOn(ANTWorldEntity *a_pEntity) {} // slot 89
 
     TINT Unk7F14F178(const char *a_pName);
     void Unk7F1505C4();

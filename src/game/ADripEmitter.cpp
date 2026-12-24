@@ -77,7 +77,7 @@ void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
         if (fRemaining <= 0.0f)
             EmitDrip();
     } else if (m_pEffect) {
-        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+        ((AParticleEmitter *)m_pEffect)->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }
@@ -112,7 +112,7 @@ void ADripEmitter::EmitDrip()
             return;
     }
 
-    pObject = (TUnk7F16D7CC *)((AParticleEmitter *)m_pEffect)->Unk7F233D80();
+    pObject = (TUnk7F16D7CC *)((AParticleEmitter *)m_pEffect)->EmitOne();
     if (pObject) {
         TFLOAT fMinSize = m_fMinSize;
         TFLOAT fMaxSize = m_fMaxSize;

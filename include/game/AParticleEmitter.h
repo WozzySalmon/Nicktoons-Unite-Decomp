@@ -39,14 +39,14 @@ public:
     TVector4 m_avUnk20[3];          // 0x20
     TVector4 m_avUnk50[2];          // 0x50
     TFLOAT m_afUnk70[2];            // 0x70: size range override (-1.0f: none)
-    TFLOAT m_fUnk78;                // 0x78: the emitter's age (AParticleEmitter::Unk7F233B68)
+    TFLOAT m_fUnk78;                // 0x78: the emitter's age (AParticleEmitter::IsFinished)
     TFLOAT m_fUnk7C;                // 0x7C
     TFLOAT m_fUnk80;                // 0x80
-    TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Unk7F22CF78 sets it to 1
+    TINT m_iUnk84;                  // 0x84: AParticleSystemGeneric::Kill sets it to 1
     TINT m_iUnk88;                  // 0x88: set to 1 by the projectiles that end their trail
-    TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::Unk7F22CF48's first argument
+    TINT m_iUnk8C;                  // 0x8C: AParticleSystemGeneric::StopEmitting's first argument
     TVector4 m_vUnk90;              // 0x90: the emitter's velocity
-    TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::Unk7F233F84)
+    TINT m_iUnkA0;                  // 0xA0: the live particles (AParticleEmitter::CanEmit)
     TUINT8 m_aUnkA4[0xB0 - 0xA4];
     TVector4 m_vUnkB0;              // 0xB0: the particles' mean position (AParticleEmitter::Unk6)
     TINT m_iUnkC0;                  // 0xC0: the particles updated this frame
@@ -81,27 +81,27 @@ public:
     virtual TINT Unk10(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,
                        TVector4 &a_rCorner2, TVector4 &a_rCorner3, TFLOAT a_fUnk) = 0;
 
-    // Called by the emitters' particle functions: Unk7F233F84 checks the
-    // type's live-particle limit, Unk7F233E44 takes a particle from the
+    // Called by the emitters' particle functions: CanEmit checks the
+    // type's live-particle limit, NewParticle takes a particle from the
     // pool, resets it and adds it to the list.
-    TBOOL Unk7F233F84();
-    AParticle *Unk7F233E44();
+    TBOOL CanEmit();
+    AParticle *NewParticle();
     // Emits one particle, or a_iCount particles, through slot 7.
-    AParticle *Unk7F233D80();
-    void Unk7F233DBC(TINT a_iCount);
-    TBOOL Unk7F233E20();
+    AParticle *EmitOne();
+    void EmitCount(TINT a_iCount);
+    TBOOL GetNumParticles();
     void Unk7F233E2C(TINT a_iValue);
     TINT Unk7F233E38();
     // TTRUE once the emitter is done (stopped, or past its type's
     // lifetime, AParticleEmitterType::m_fUnk18, unless that is -1).
-    TBOOL Unk7F233B68();
+    TBOOL IsFinished();
     // Restarts the emitter from the record (AParticleSystemGeneric::Restart).
-    void Unk7F233BD8(AParticleSystemCreateData *a_pData);
+    void Restart(AParticleSystemCreateData *a_pData);
     // Turns the matrix of each particle that has one to face the camera.
-    void Unk7F233FCC();
+    void FaceCamera();
     // The emitter's bounding sphere test (stripped down: it only takes the
     // current render context and returns 1).
-    TINT Unk7F233B20(const TVector4 *a_pCentre, TFLOAT a_fRadius);
+    TINT IsInView(const TVector4 *a_pCentre, TFLOAT a_fRadius);
 
     // The CreateTObject functions of AParticleEmitterMesh, Quad and Sprite
     // all pass lbl_800E86D0[0] to TMalloc, so the block comes from here.

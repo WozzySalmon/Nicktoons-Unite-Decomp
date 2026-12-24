@@ -90,7 +90,7 @@ void AGoddardISDSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x72) {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C));
-        static_cast<AGoddardISD &>(oEntity).Unk7F0E9BCC();
+        static_cast<AGoddardISD &>(oEntity).StopBeam();
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);
 }

@@ -164,7 +164,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
             TVector4 oOut = oRot;
             if (!(m_pUnkD4->m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10))
                 oOut.Add(oPos);
-            AParticle *pParticle = m_pUnkD4->Unk7F233D80();
+            AParticle *pParticle = m_pUnkD4->EmitOne();
             if (pParticle)
                 SetParticlePosition(pParticle, oOut);
 

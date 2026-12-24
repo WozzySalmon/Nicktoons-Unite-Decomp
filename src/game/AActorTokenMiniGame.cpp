@@ -92,7 +92,7 @@ void AActorTokenMiniGame::PostCreate()
         if (*pStr && pStr->Length()) {
             ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pStr, TNULL);
-            *ppEntity = pSingleton->Unk7F081A3C(oName);
+            *ppEntity = pSingleton->FindEntity(oName);
         } else {
             *ppEntity = TNULL;
         }

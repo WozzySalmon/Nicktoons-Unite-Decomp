@@ -60,7 +60,7 @@ AWalkerShield::~AWalkerShield()
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pAnimation154);
+        oSet->RemoveAnimation(m_pAnimation154);
     }
     if (m_pAnimation154)
         delete m_pAnimation154;
@@ -72,8 +72,8 @@ void AWalkerShield::BuildAnimation()
     m_pAnimation154 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pAnimation154->Unk7F02322C(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pAnimation154);
+    m_pAnimation154->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pAnimation154);
 }
 
 void AWalkerShield::SetVisible(TINT a_iUnk)

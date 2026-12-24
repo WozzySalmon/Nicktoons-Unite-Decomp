@@ -97,9 +97,9 @@ void TUnk7F1D9754::Unk7F1D9898(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
                 AParticle *pUnk1;
                 AParticle *pUnk2;
                 AParticle *pUnk3;
-                pUnk1 = m_pUnk14->Unk7F233D80();
-                pUnk2 = m_apUnk04[a_iRow]->Unk7F233D80();
-                pUnk3 = m_apUnk04[a_iRow]->Unk7F233D80();
+                pUnk1 = m_pUnk14->EmitOne();
+                pUnk2 = m_apUnk04[a_iRow]->EmitOne();
+                pUnk3 = m_apUnk04[a_iRow]->EmitOne();
                 if (pUnk1 == TNULL || pUnk2 == TNULL || pUnk3 == TNULL) {
                     if (pUnk1 != TNULL)
                         pUnk1->Reset();
@@ -129,7 +129,7 @@ void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
                 bActive = TTRUE;
         }
         if (!bActive && m_apUnk04[i] != TNULL) {
-            m_apUnk04[i]->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            m_apUnk04[i]->m_pUnkC->m_pUnk0->Kill();
             m_apUnk04[i] = TNULL;
         }
     }
@@ -142,7 +142,7 @@ void TUnk7F1D9754::Unk7F1D9B38(TFLOAT a_fDeltaTime)
             }
         }
         if (!bInUse) {
-            m_pUnk14->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            m_pUnk14->m_pUnkC->m_pUnk0->Kill();
             m_pUnk14 = TNULL;
         }
     }

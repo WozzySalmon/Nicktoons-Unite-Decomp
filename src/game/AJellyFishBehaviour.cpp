@@ -56,7 +56,7 @@ void AJellyFishBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (((AJellyFish *)m_pUnk0C)->Unk7F0D4B14() == 1)
+    if (((AJellyFish *)m_pUnk0C)->ChooseDestination() == 1)
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
     else
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);

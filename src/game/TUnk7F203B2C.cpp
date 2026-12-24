@@ -50,12 +50,12 @@ void TUnk7F203B2C::Unk7F203D2C()
         iPushed = 1;
         pManager->PushInputMap((AInputMap *)AGameStateController::ms_pSingleton->GetCurrentState()->m_pInputMap);
     }
-    TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(m_iCommand);
+    TINT iDoodad = AInputMapManager::ms_pSingleton->GetCommandDoodad(m_iCommand);
     if (iPushed != 0)
         AInputMapManager::ms_pSingleton->PopInputMap();
     TINT iAction;
     if (m_iFixed == 0) {
-        if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
+        if (!AInputMapManager::ms_pSingleton->FindAction((AInputMapManager::Doodad)iDoodad, iAction)) {
             m_strLabel += TString16("[*not found*]");
         } else {
             m_strLabel += TS16_LITERAL("\000 \000");

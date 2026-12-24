@@ -42,7 +42,7 @@ void APickupSmall::Tick(TFLOAT a_fUnk)
         } while (m_fUnk240 >= 2.0f);
     }
 
-    m_aUnk180[0]->Unk7F05C5A0(Unk7F147968(0, m_fUnk240));
+    m_aUnk180[0]->Unk7F05C5A0(GetPulseScale(0, m_fUnk240));
 
     TFLOAT fValue = m_fUnk240 + 0.5f;
     if (fValue >= 2.0f) {
@@ -50,10 +50,10 @@ void APickupSmall::Tick(TFLOAT a_fUnk)
             fValue -= 2.0f;
         } while (fValue >= 2.0f);
     }
-    m_aUnk180[1]->Unk7F05C5A0(Unk7F147968(1, fValue));
+    m_aUnk180[1]->Unk7F05C5A0(GetPulseScale(1, fValue));
 }
 
-TFLOAT APickupSmall::Unk7F147968(TINT a_iIndex, TFLOAT a_fValue)
+TFLOAT APickupSmall::GetPulseScale(TINT a_iIndex, TFLOAT a_fValue)
 {
     TFLOAT fOne = 1.0f;
     if (fOne >= a_fValue)

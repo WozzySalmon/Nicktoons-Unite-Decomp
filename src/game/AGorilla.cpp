@@ -81,14 +81,14 @@ void AGorilla::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-void AGorilla::Unk7F1A84E4()
+void AGorilla::SmashGround()
 {
     // The value and its guard are the unit's two words at 0x80197460.
     static TFLOAT s_fSin = Unk7F312390(DegreesToRadians(45.0f));
-    Unk7F1A857C(GetFacing(), 3.5f, s_fSin, 0x36);
+    HitCharactersInFront(GetFacing(), 3.5f, s_fSin, 0x36);
 }
 
-TINT AGorilla::Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk)
+TINT AGorilla::HitCharactersInFront(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk)
 {
     TUINT32 uiCount = 0;
     TINT iHits = 0;
@@ -231,7 +231,7 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
             TUnk80195D50::ms_pSingleton->Unk7F1E0B30(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strAGorillaSmashImpact.m_oString) {
-            Unk7F1A84E4();
+            SmashGround();
         }
     }
 }

@@ -86,7 +86,7 @@ void AShieldBob::Unk7F1ECBF8()
         for (TINT i = 0; i < 2; i++)
             m_aModel[i]->Unk7F05C010(0);
         if (m_pUnk18C != TNULL) {
-            m_pUnk18C->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk18C->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk18C = TNULL;
         }
     }
@@ -120,7 +120,7 @@ void AShieldBob::Tick(TFLOAT a_fDeltaTime)
         TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
         m_fUnk190 = rRandom.GetFloatMinMax(0.45f, 0.65f);
         if (m_pUnk18C != TNULL) {
-            AParticle *pParticle = m_pUnk18C->Unk7F233D80();
+            AParticle *pParticle = m_pUnk18C->EmitOne();
             if (pParticle != TNULL) {
                 TFLOAT fX = rRandom.GetFloatMinMax(-1.0f, 1.0f);
                 TFLOAT fY = rRandom.GetFloatMinMax(-1.0f, 0.0f);
@@ -160,7 +160,7 @@ void AShieldBob::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcD
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
-        pEmitter->Unk7F233DBC(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);
+        pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);
     }
 }
 

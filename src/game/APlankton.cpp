@@ -208,7 +208,7 @@ APlankton::~APlankton()
     delete m_pUnk3B4;
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk754[i]) {
-            m_apUnk754[i]->Unk7F22CF78();
+            m_apUnk754[i]->Kill();
             m_apUnk754[i] = TNULL;
         }
     }
@@ -240,7 +240,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
     case 0x78: {
         for (TINT i = 0; i < 2; i++) {
             if (m_apUnk754[i]) {
-                m_apUnk754[i]->Unk7F22CF48(0, 1);
+                m_apUnk754[i]->StopEmitting(0, 1);
                 m_apUnk754[i] = TNULL;
             }
         }
@@ -264,7 +264,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
     case 0x1D:
         for (TINT i = 0; i < 2; i++) {
             if (m_apUnk754[i]) {
-                m_apUnk754[i]->Unk7F22CF48(0, 1);
+                m_apUnk754[i]->StopEmitting(0, 1);
                 m_apUnk754[i] = TNULL;
             }
         }

@@ -37,11 +37,11 @@ ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
     m_pUnk64 = TNULL;
     m_pUnk68 = TNULL;
     m_pUnk6C = TNULL;
-    m_pUnk64 = ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "RatRoomDoor"));
+    m_pUnk64 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "RatRoomDoor"));
     if (m_pUnk64 != TNULL)
         m_pUnk64->OnTriggered(TNULL, TNULL);
-    m_pUnk68 = ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "OvershadowBoxDoor"));
-    AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "BoxGhost")));
+    m_pUnk68 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "OvershadowBoxDoor"));
+    AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "BoxGhost")));
     if (pBoxGhost != TNULL)
         m_pUnk6C = pBoxGhost;
     TUnk80195D08::ms_pSingleton->m_iUnk14 = 0;

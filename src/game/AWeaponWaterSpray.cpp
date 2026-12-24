@@ -94,7 +94,7 @@ void AWeaponWaterSpray::Unk7F19CB40()
         AParticleEmitter *pEffect = m_pUnk10;
         m_iState = 0;
         if (pEffect) {
-            pEffect->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            pEffect->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk10 = TNULL;
         }
     }
@@ -174,7 +174,7 @@ void AWeaponWaterSpray::Unk7F19D1F0(TMatrix44 &a_rMatrix, TVector4 &a_rVector, T
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
-    AParticle *pParticle = m_pUnk10->Unk7F233D80();
+    AParticle *pParticle = m_pUnk10->EmitOne();
     if (pParticle != TNULL) {
         TINT iNext = m_iUnk50 + 1;
         m_iUnk50 = iNext % 20;

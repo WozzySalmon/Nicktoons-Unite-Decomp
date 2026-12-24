@@ -43,7 +43,7 @@ APropFleabossGenerator::~APropFleabossGenerator()
             lbl_801958A0->Unk7F05F410(pModel);
         }
         if (m_apUnk12C[i]) {
-            m_apUnk12C[i]->Unk7F22CF78();
+            m_apUnk12C[i]->Kill();
             m_apUnk12C[i] = TNULL;
         }
     }
@@ -216,7 +216,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
 
     for (TINT i = 0; i < 3; i++) {
         if (m_apUnk12C[i]) {
-            m_apUnk12C[i]->Unk7F22CF48(0, 1);
+            m_apUnk12C[i]->StopEmitting(0, 1);
             m_apUnk12C[i] = TNULL;
         }
     }

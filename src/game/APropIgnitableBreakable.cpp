@@ -298,7 +298,7 @@ void APropIgnitableBreakable::Unk7F13159C()
 void APropIgnitableBreakable::Unk7F1317B4()
 {
     if (m_pUnk2C0) {
-        m_pUnk2C0->Unk7F22CF48(0, 1);
+        m_pUnk2C0->StopEmitting(0, 1);
         m_pUnk2C0 = TNULL;
     }
     if (m_pUnk2C8)
@@ -336,7 +336,7 @@ void APropIgnitableBreakable::Unk7F131810(TBOOL a_bUnk)
 void APropIgnitableBreakable::Unk7F131AFC()
 {
     if (m_pUnk2C4) {
-        m_pUnk2C4->Unk7F22CF48(0, 1);
+        m_pUnk2C4->StopEmitting(0, 1);
         m_pUnk2C4 = TNULL;
     }
 }

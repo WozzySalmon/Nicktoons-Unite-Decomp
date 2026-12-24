@@ -116,7 +116,7 @@ public:
         __asm__("fn_7F0C00D4"); // slot 173
     // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual void SetOpacity(TFLOAT a_fUnk); // slot 175
+    virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
     virtual TINT CanBePossessed(); // slot 176: AGhost's override returns 0/1
     virtual void Unk7F0BD0C0(); // slot 177
     virtual void Unk7F0BD0A8(); // slot 178

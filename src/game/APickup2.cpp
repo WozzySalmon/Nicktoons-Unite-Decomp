@@ -62,7 +62,7 @@ APickup2::~APickup2()
 {
 }
 
-void APickup2::Unk7F142384()
+void APickup2::Activate()
 {
     m_vUnk120 = TVector4::VEC_ZERO;
     m_iUnk16C = 4;
@@ -75,7 +75,7 @@ void APickup2::Unk7F142384()
     m_fUnk168 = 0.0f;
 }
 
-void APickup2::Unk7F1423E4()
+void APickup2::Deactivate()
 {
     m_iUnk130 = 1;
 }
@@ -117,14 +117,14 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
 
     switch (m_iUnk130) {
     case 2:
-        Unk7F142A1C(a_fDeltaTime);
+        UpdateFall(a_fDeltaTime);
         return;
     case 4:
         m_fUnk150 -= a_fDeltaTime;
         if (m_fUnk150 < 0.0f) {
             SetVisible(1);
             m_iUnk130 = 0;
-            Unk7F142384();
+            Activate();
         }
         return;
     default:
@@ -149,7 +149,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             ACollisionObject *pCollision = m_pUnk164->m_pUnk20;
             if (pCollision->Unk7F068608(GetCentre(), GetHalfSize(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
-                Unk7F1427D0();
+                CollectByPlayer();
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
                 APickup2::SetPosition(vNew);
@@ -159,7 +159,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickup2::Unk7F1427D0()
+void APickup2::CollectByPlayer()
 {
     APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(m_iUnk16C);
     if (pPlayer != TNULL) {
@@ -169,7 +169,7 @@ void APickup2::Unk7F1427D0()
                 return;
         }
     }
-    Unk7F1428AC();
+    OnCollected();
 }
 
 void APickup2::SetPosition(const TVector4 &a_rcPosition)
@@ -177,7 +177,7 @@ void APickup2::SetPosition(const TVector4 &a_rcPosition)
     AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
-void APickup2::Unk7F1428AC()
+void APickup2::OnCollected()
 {
     ATriggerUtil *pBase;
     if (m_uiUnk15C == 0xFFFFFFFF)
@@ -193,18 +193,18 @@ void APickup2::Unk7F1428AC()
 
     SetVisible(0);
     if (m_fUnk154 > 0.0f) {
-        Unk7F1423E4();
+        Deactivate();
         m_iUnk130 = 4;
         m_fUnk150 = m_fUnk154;
         m_pUnk164 = TNULL;
         SetPosition(m_vUnk140);
     } else {
         SetInHash(TFALSE);
-        Unk7F1423E4();
+        Deactivate();
     }
 }
 
-void APickup2::Unk7F1429D8(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
+void APickup2::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
     m_pUnk170 = a_pUnk;
     m_iUnk130 = 2;
@@ -214,7 +214,7 @@ void APickup2::Unk7F1429D8(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset
     pVelocity->z += a_rOffset.z;
 }
 
-void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
+void APickup2::UpdateFall(TFLOAT a_fDeltaTime)
 {
     m_vUnk120.y += a_fDeltaTime * 10.0f;
 
@@ -266,7 +266,7 @@ void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, vo
     if (((ANTCharEntity *)pEntity)->IsPlayerControlled() == 1) {
         TObject *pThisObject = this;
         pEntity->HandleMessage(pThisObject, m_iUnk160, TNULL);
-        Unk7F1428AC();
+        OnCollected();
     }
 }
 
@@ -276,10 +276,10 @@ void APickup2::Unk7F142E34(TINT a_iUnk)
         m_uiUnk15C = 2;
 }
 
-void APickup2::Unk7F142E48(TINT a_iUnk)
+void APickup2::SetPickupFrozen(TINT a_iUnk)
 {
     if (m_pUnk164 != TNULL)
-        Unk7F1427D0();
+        CollectByPlayer();
 
     TINT iState = m_iUnk130;
     m_iUnk158 = a_iUnk;

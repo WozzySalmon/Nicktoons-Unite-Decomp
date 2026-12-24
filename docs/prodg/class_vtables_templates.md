@@ -323,8 +323,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A second copy of `this + 0x10` live only in one branch:** that branch
   declares its own base pointer (`ANTCharEntity *pChar = this;`), and the
   other code uses implicit calls (AJellyFishHarvester `Reset`).
-- Found on AJellyFishHarvester (`Reset` matched; `Unk7F0E5FD8`,
-  `Unk7F0E4AA8`) and AGoddardISD (`Unk7F0E9270`, `Unk7F0E966C`,
+- Found on AJellyFishHarvester (`Reset` matched; `ReleaseLast`,
+  `AimCannon`) and AGoddardISD (`UpdateAttack`, `FireAtTarget`,
   `HandleMessage`).
 - **Hand-written vector classes whose functions sit among a template's
   instances were template instances too.** Under `-frepo` the chosen

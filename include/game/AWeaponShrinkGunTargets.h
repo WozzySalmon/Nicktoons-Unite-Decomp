@@ -67,18 +67,18 @@ public:
     virtual TFLOAT Unk7F0C3D00(); // slot 179
 
     // Non-virtual helpers; they keep their addresses' names.
-    void Unk7F0E33C0(TINT a_iUnk);
-    void Unk7F0E486C(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F0E4A24();
-    void Unk7F0E5554(TINT a_iUnk);
-    void Unk7F0E5774();
-    void Unk7F0E5A24(ANTCharEntity *a_pEntity);
-    TBOOL Unk7F0E5EA0(ANTWorldEntity *a_pEntity);
-    void Unk7F0E4AA8();
-    void Unk7F0E5F94();
-    void Unk7F0E5FD8();
-    void Unk7F0E652C(TINT a_iUnk);
-    static void Unk7F0E5F74(void *a_pArg);
+    void SetSuckSound(TINT a_iUnk);
+    void UpdateBubble(TFLOAT a_fDeltaTime);
+    TBOOL ShouldReleaseHeld();
+    void SetSuckEffect(TINT a_iUnk);
+    void FireCannon();
+    void HoldCharacter(ANTCharEntity *a_pEntity);
+    TBOOL IsHolding(ANTWorldEntity *a_pEntity);
+    void AimCannon();
+    void ReleaseAll();
+    void ReleaseLast();
+    void SetHarvesterState(TINT a_iUnk);
+    static void AimCannonCallback(void *a_pArg);
 
     TINT m_iUnk410;             // 0x410: the harvester's state
     TINT m_iUnk414;             // 0x414: the base's nozzle bone

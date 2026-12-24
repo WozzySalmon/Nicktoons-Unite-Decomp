@@ -109,7 +109,7 @@ TClass *Unk7F0C8A98(TINT a_iUnk)
 TUnk7F0C8CD0::TUnk7F0C8CD0()
 {
     for (TINT i = 0; i < 10; i++) {
-        APropBreakable *pProp = static_cast<APropBreakable *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&APropBreakable::ms_oClass));
+        APropBreakable *pProp = static_cast<APropBreakable *>(ANTEntityManager::ms_pSingleton->CreateEntity(&APropBreakable::ms_oClass));
         m_apProps[i] = pProp;
 
         const TCHAR *szModel;

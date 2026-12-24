@@ -41,7 +41,7 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers.
-    void Unk7F0E088C(ANTCharEntity *a_pTarget);
+    void GrabCharacter(ANTCharEntity *a_pTarget);
     // Stripped in the original; only its -1.0f constant is left.
     TFLOAT UnkStripped() TSTRIPPED;
 

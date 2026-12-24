@@ -12,12 +12,12 @@
 // which the original's doesn't have.
 class ANTEntityManager;
 extern ANTEntityManager *g_pEntityManager __asm__("_t10TSingleton1Z16ANTEntityManager.ms_pSingleton");
-ANTWorldEntity *Unk7F080774(ANTEntityManager *a_pManager, TClass *a_pClass) __asm__("Unk7F080774__16ANTEntityManagerP6TClass");
+ANTWorldEntity *CreateEntity(ANTEntityManager *a_pManager, TClass *a_pClass) __asm__("CreateEntity__16ANTEntityManagerP6TClass");
 
 TUnk80195DA0::TUnk80195DA0()
 {
     for (TINT i = 0; i < 4; i++) {
-        m_apCubes[i] = (AIceCube *)Unk7F080774(g_pEntityManager, &AIceCube::ms_oClass);
+        m_apCubes[i] = (AIceCube *)CreateEntity(g_pEntityManager, &AIceCube::ms_oClass);
         m_apCubes[i]->SetInHash(TFALSE);
     }
 }
@@ -28,11 +28,11 @@ void TUnk80195DA0::Unk7F1FD598(ANTWorldEntity *a_pEntity)
     if (pCube == TNULL) {
         pCube = FindFreeCube();
         if (pCube != TNULL) {
-            pCube->Unk7F1FC59C(a_pEntity);
+            pCube->Freeze(a_pEntity);
             a_pEntity->Unk7F084714(1);
         }
     } else {
-        pCube->Unk7F1FC89C();
+        pCube->Shatter();
     }
     a_pEntity->m_pUnk38 = pCube;
 }

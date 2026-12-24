@@ -20,7 +20,7 @@ public:
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
-    TBOOL Unk7F1A9AEC();
+    TBOOL HasTaskTimedOut();
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata (as in AActorGary.h).

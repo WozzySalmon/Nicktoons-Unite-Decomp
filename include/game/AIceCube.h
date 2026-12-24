@@ -24,13 +24,13 @@ public:
     virtual TBOOL Unk7F084694(); // slot 47
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    void Unk7F1FC59C(ANTWorldEntity *a_pEntity);
-    void Unk7F1FC89C();
-    void Unk7F1FC928();
-    void Unk7F1FCF00();
-    void Unk7F1FCF6C();
-    void Unk7F1FD024();
-    void Unk7F1FD130();
+    void Freeze(ANTWorldEntity *a_pEntity);
+    void Shatter();
+    void HitNearbyEntities();
+    void ReleaseEntity();
+    void Reset();
+    void Explode();
+    void SpawnShards();
     TBOOL IsInUse() TSTRIPPED;
 
     TUnk7F1E4F50 m_oUnk100; // 0x100

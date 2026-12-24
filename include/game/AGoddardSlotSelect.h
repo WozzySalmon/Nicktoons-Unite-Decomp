@@ -47,9 +47,9 @@ public:
     virtual void OnDeactivate();
 
 
-    void Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
-    void Unk7F1D8740();
-    void Unk7F1D8778();
+    void Init(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
+    void ChooseSlot();
+    void UpdateEmptySlots();
 
     TINT m_iUnk58;                    // 0x58
     TINT m_iAnswer5C;                 // 0x5C

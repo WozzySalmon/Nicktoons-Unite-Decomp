@@ -82,7 +82,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                     if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
-                            m_pParticle = lbl_80195D38->Unk7F233D80();
+                            m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
                                 m_pParticle->m_fUnk5C = m_fUnk14;
                         }
@@ -108,7 +108,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
                     if (oCur != oEnd) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
-                            m_pParticle = lbl_80195D38->Unk7F233D80();
+                            m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
                                 m_pParticle->m_fUnk5C = m_fUnk14;
                         }

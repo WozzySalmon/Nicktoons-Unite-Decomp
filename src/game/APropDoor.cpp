@@ -45,14 +45,14 @@ APropDoor::~APropDoor()
         if (m_pUnk18C) {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oSet->Unk7F023B6C(m_pUnk18C);
+            oSet->RemoveAnimation(m_pUnk18C);
         }
         if (m_pUnk18C)
             delete m_pUnk18C;
         if (m_pUnk190) {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oSet->Unk7F023B6C(m_pUnk190);
+            oSet->RemoveAnimation(m_pUnk190);
         }
         if (m_pUnk190)
             delete m_pUnk190;
@@ -225,8 +225,8 @@ void APropDoor::Unk7F13FE44()
 
     TUnk7F023748 oVec;
 
-    if (m_pUnk18C->Unk7F02322C(&lbl_80196E74, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
-        pSet->Unk7F023B34(m_pUnk18C);
-    if (m_pUnk190->Unk7F02322C(&lbl_80196E50, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
-        pSet->Unk7F023B34(m_pUnk190);
+    if (m_pUnk18C->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+        pSet->AddAnimation(m_pUnk18C);
+    if (m_pUnk190->Create(&lbl_80196E50, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
+        pSet->AddAnimation(m_pUnk190);
 }

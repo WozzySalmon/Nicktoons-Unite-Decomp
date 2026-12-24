@@ -32,7 +32,7 @@ void TUnk7F1277E8::Unk7F127888()
 {
     APropBomb *pBomb = TNULL;
     for (TUINT i = 0; i <= 2; i++) {
-        pBomb = static_cast<APropBomb *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&APropBomb::ms_oClass));
+        pBomb = static_cast<APropBomb *>(ANTEntityManager::ms_pSingleton->CreateEntity(&APropBomb::ms_oClass));
         pBomb->m_iUnk250 = i;
         Unk7F127A94(&m_oArray8, &pBomb);
     }

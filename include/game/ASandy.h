@@ -35,7 +35,7 @@ public:
     virtual TBOOL Unk145(); // slot 145
     virtual TBOOL Unk7F0A946C(); // slot 150
     virtual void Unk7F0A9800(); // slot 151
-    virtual const TCHAR *Unk7F0A99A4(); // slot 152
+    virtual const TCHAR *GetFaceName(); // slot 152
 
     TBOOL Unk7F0A95A0();
 
@@ -58,6 +58,6 @@ inline TBOOL ASandy::Unk145() { return TTRUE; }
 inline TFLOAT ASandy::Unk7F07FAA4() { return (m_ucUnkB8 & 0x10) ? 8.0f : 30.0f; }
 inline TFLOAT ASandy::Unk7F07FAB0() { return (m_ucUnkB8 & 0x10) ? 16.0f : 50.0f; }
 inline const TCHAR *ASandy::UnkStrippedEmpty() { return ""; }
-inline const TCHAR *ASandy::Unk7F0A99A4() { return "Sandy"; }
+inline const TCHAR *ASandy::GetFaceName() { return "Sandy"; }
 
 #endif

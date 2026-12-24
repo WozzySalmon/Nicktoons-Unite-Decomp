@@ -27,7 +27,7 @@ AGhostRatSchedule::AGhostRatSchedule()
     AppendCustomInterruptToSchedule(0, &lbl_80197E4C, 1);
 }
 
-void *AGhostRatSchedule::Unk7F0F87D8()
+void *AGhostRatSchedule::GetRat()
 {
     return (void *)((TUINT8 *)m_pUnk0C - 0x10);
 }
@@ -71,10 +71,10 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
         return !((AAINavigator *)m_pUnk24)->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pUnk24)->BuildPath(((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_vTranslation, 0,
-                                                        ((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_fUnk80, 0);
+        return !((AAINavigator *)m_pUnk24)->BuildPath(((AGhostRat *)GetRat())->m_pUnk400->m_vTranslation, 0,
+                                                        ((AGhostRat *)GetRat())->m_pUnk400->m_fUnk80, 0);
     case 0x6E:
-        ((AGhostRat *)Unk7F0F87D8())->Unk7F0F7F00();
+        ((AGhostRat *)GetRat())->Unk7F0F7F00();
         return TTRUE;
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
@@ -84,7 +84,7 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
     }
     case 0x0F: {
         m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
-        ((ANTCharEntity *)((TUINT8 *)Unk7F0F87D8() + 0x10))->Unk7F07F5BC(0);
+        ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->Unk7F07F5BC(0);
         break;
     }
     default:
@@ -132,7 +132,7 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x0F) {
-        TUINT32 uiRat = (TUINT32)Unk7F0F87D8() + 0x10;
+        TUINT32 uiRat = (TUINT32)GetRat() + 0x10;
         ((ANTCharEntity *)uiRat)->Unk7F07F5BC(1);
     }
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);

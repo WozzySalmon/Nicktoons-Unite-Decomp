@@ -833,7 +833,7 @@ void AFleabotBoss::Reset(TINT a_iUnk)
         if (!m_oUnk530.HasParticle()) {
             AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-            AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->Unk7F233D80();
+            AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = 5.0f;
                 m_oUnk530.Unk7F1E8F50(pParticle);

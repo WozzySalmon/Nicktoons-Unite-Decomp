@@ -46,10 +46,10 @@ public:
     virtual void CreateComponents(); // slot 182: fn_7F0DCFD8
 
     // Helpers before the static initialiser.
-    void Unk7F0DD3C4();
-    static void Unk7F0DD9AC(void *a_pArg);
-    void Unk7F0DD9E4(TINT a_iUnk);
-    void Unk7F0DDEF0(TINT a_iUnk);
+    void MeleeSwing();
+    static void UpdateAttachmentsCallback(void *a_pArg);
+    void SetGhostly(TINT a_iUnk);
+    void SetStunned(TINT a_iUnk);
     void UnkStripped() TSTRIPPED;
     void UnkStripped2() TSTRIPPED;
 

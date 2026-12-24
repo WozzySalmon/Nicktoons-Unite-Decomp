@@ -44,7 +44,7 @@ void AGhostRatBehaviour::SelectSchedule()
 
     AGhostRat *pRat = (AGhostRat *)((TUINT8 *)m_pUnk0C - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
-    if (pRat->Unk7F0F7E94()) {
+    if (pRat->CanSteal()) {
         pChar->m_iUnk164 = pRat->Unk7F0803CC() | 4;
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5F);
     } else {

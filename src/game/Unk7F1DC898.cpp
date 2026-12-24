@@ -269,11 +269,11 @@ void TUnk7F1DC898Beam::Unk7F1DD8F0()
 {
     m_oEffect.Stop();
     if (m_pSystem74 != TNULL) {
-        m_pSystem74->Unk7F22CF48(0, 1);
+        m_pSystem74->StopEmitting(0, 1);
         m_pSystem74 = TNULL;
     }
     if (m_pSystem78 != TNULL) {
-        m_pSystem78->Unk7F22CF48(0, 1);
+        m_pSystem78->StopEmitting(0, 1);
         m_pSystem78 = TNULL;
     }
 }

@@ -35,7 +35,7 @@ APropLever::~APropLever()
         {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->Unk7F023B6C(m_pUnk190);
+            oRef->RemoveAnimation(m_pUnk190);
         }
         if (m_pUnk190)
             delete m_pUnk190;
@@ -78,8 +78,8 @@ void APropLever::Unk7F15686C()
     m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk190->Unk7F02322C(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
-        pSet->Unk7F023B34(m_pUnk190);
+    if (m_pUnk190->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+        pSet->AddAnimation(m_pUnk190);
     } else {
         if (m_pUnk190)
             delete m_pUnk190;

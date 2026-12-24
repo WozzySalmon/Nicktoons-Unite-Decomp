@@ -32,14 +32,14 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
-    virtual void Unk7F1428AC(); // slot 72
+    virtual void OnCollected(); // slot 72
     virtual TINT Unk73() = 0; // slot 73: pure; APickupHealth returns 10
-        virtual void Unk7F1429D8(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
+        virtual void Throw(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74: reads r4/r5
     virtual void Unk7F142F50(); // slot 75
     virtual void Unk7F142F54(TFLOAT a_fValue); // slot 76: writes f1
-    virtual void Unk7F142384(); // slot 77
-    virtual void Unk7F1423E4(); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79: every override reads r4
+    virtual void Activate(); // slot 77
+    virtual void Deactivate(); // slot 78
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79: every override reads r4
 
     TFLOAT m_fUnk110;                // 0x110: read as a float by APickupSphere
     TUINT8 m_aUnk114[0xC];           // 0x114..0x11F
@@ -63,8 +63,8 @@ public:
     // left at 0x8007C140.
     TFLOAT UnkStripped() TSTRIPPED;
 
-    void Unk7F1427D0();
-    void Unk7F142A1C(TFLOAT a_fDeltaTime);
+    void CollectByPlayer();
+    void UpdateFall(TFLOAT a_fDeltaTime);
     void Unk7F142E34(TINT a_iUnk);
 };
 

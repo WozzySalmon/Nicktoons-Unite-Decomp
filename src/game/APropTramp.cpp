@@ -56,7 +56,7 @@ APropTramp::~APropTramp()
     if (m_pAnimD0 != TNULL && m_pUnk194 != TNULL) {
         TRef<ANamedAnimationSet> oSet;
         oSet = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-        oSet->Unk7F023B6C(m_pUnk194);
+        oSet->RemoveAnimation(m_pUnk194);
     }
     if (m_pUnk194 != TNULL)
         delete m_pUnk194;
@@ -197,8 +197,8 @@ void APropTramp::Unk7F07DB8C()
 
     m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 vec;
-    if (m_pUnk194->Unk7F02322C(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), vec) == 1) {
-        pSet->Unk7F023B34(m_pUnk194);
+    if (m_pUnk194->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), vec) == 1) {
+        pSet->AddAnimation(m_pUnk194);
     } else {
         delete m_pUnk194;
         m_pUnk194 = TNULL;

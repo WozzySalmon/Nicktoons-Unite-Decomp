@@ -88,7 +88,7 @@ void TUnk7F1DF694::Unk7F1DF754(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
                 lbl_801971F4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             m_pEmitter = pSystem->GetEmitter(lbl_801971F4);
         }
-        pParticle = m_pEmitter->Unk7F233D80();
+        pParticle = m_pEmitter->EmitOne();
         pSlot->m_pParticle = pParticle;
     }
     if (pParticle != TNULL) {

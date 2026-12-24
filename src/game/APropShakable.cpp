@@ -87,7 +87,7 @@ APropShakable::APropShakable()
 APropShakable::~APropShakable()
 {
     if (m_pAnimD0 && m_pUnk170) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk170);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk170);
         delete m_pUnk170;
     }
     m_oVector.Clear();
@@ -140,7 +140,7 @@ void APropShakable::Unk7F16A690(AEntityParams *a_pProperties)
         if (iCount > 3)
             iCount = 3;
         m_iUnk1B0 = iCount;
-        ANTEntityManager::ms_pSingleton->Unk7F08186C(0x13, iCount, 1);
+        ANTEntityManager::ms_pSingleton->ReserveEnemyType(0x13, iCount, 1);
     }
 }
 
@@ -184,7 +184,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pSpawned) {
                 pSpawned->SetPosition(m_vTranslation);
                 pSpawned->SetMatrix(GetTransform());
-                pSpawned->Unk7F1429D8((ACollisionManager2 *)this, vecTo);
+                pSpawned->Throw((ACollisionManager2 *)this, vecTo);
             }
         }
         m_iUnk17C = 1;
@@ -234,8 +234,8 @@ void APropShakable::Unk7F16AE70()
     m_pUnk170 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
-    if (m_pUnk170->Unk7F02322C(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
-        pSet->Unk7F023B34(m_pUnk170);
+    if (m_pUnk170->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+        pSet->AddAnimation(m_pUnk170);
     } else {
         delete m_pUnk170;
         m_pUnk170 = TNULL;

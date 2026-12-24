@@ -81,7 +81,7 @@ void AProjectileFleabotBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_r
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FC4);
         for (TINT i = 0; i <= 1; i++) {
-            m_apUnk48[i] = pObj->Unk7F233D80();
+            m_apUnk48[i] = pObj->EmitOne();
             if (m_apUnk48[i] == TNULL)
                 continue;
 
@@ -120,11 +120,11 @@ void AProjectileFleabotBomb::Unk06()
         }
     }
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF78();
+        m_pUnk44->Kill();
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {
-        m_pUnk5C->Unk7F22CF48(0, 1);
+        m_pUnk5C->StopEmitting(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();

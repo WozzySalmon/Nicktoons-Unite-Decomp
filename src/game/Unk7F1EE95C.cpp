@@ -49,7 +49,7 @@ void TUnk7F1EE95C::Unk7F1EDC80()
 void TUnk7F1EE95C::Unk7F1EEB88()
 {
     if (m_pUnk44) {
-        m_pUnk44->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+        m_pUnk44->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pUnk44 = TNULL;
     }
     while (!m_oSparks.IsEmpty()) {
@@ -80,7 +80,7 @@ void TUnk7F1EE95C::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
     do {
         m_fUnk60 -= fInterval;
         if (g_oShieldTimmySparkPool.IsEmpty() == 0 && m_pUnk44) {
-            AParticle *pParticle = m_pUnk44->Unk7F233D80();
+            AParticle *pParticle = m_pUnk44->EmitOne();
             if (pParticle) {
                 TVector4 vBase;
                 Unk7F05BF24(m_refModel0, vBase);

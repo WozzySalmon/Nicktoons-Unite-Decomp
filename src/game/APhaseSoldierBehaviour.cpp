@@ -14,7 +14,7 @@
 #include "game/ARandom.h"
 #include "toshi/TVector4.h"
 
-// Unk7F0EDBB4's squared distance and its "set" flag. In the original they
+// IsEnemyClose's squared distance and its "set" flag. In the original they
 // are a function-local static and its guard: `static TFLOAT s_fDistanceSq =
 // m_fUnk8 * m_fUnk8;` compiles to the same code, but when the unit is linked
 // its two .sbss words move small data by 8 bytes (open; see tmp/todo.md).
@@ -34,7 +34,7 @@ APhaseSoldierBehaviour::APhaseSoldierBehaviour()
 
 APhaseSoldierBehaviour::~APhaseSoldierBehaviour() {}
 
-APhaseSoldier *APhaseSoldierBehaviour::Unk7F0ED394()
+APhaseSoldier *APhaseSoldierBehaviour::GetSoldier()
 {
     // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
     AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
@@ -47,7 +47,7 @@ void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
     TINT i = 3;
     while (i != 0) {
         if (*pp && (*pp)->Unk7F0C0800() == 0)
-            Unk7F0EDD14(*pp);
+            RemoveClone(*pp);
         pp++;
         i--;
     }
@@ -64,11 +64,11 @@ void APhaseSoldierBehaviour::SelectSchedule()
     if (m_fUnk18 > 0.0f)
         return;
 
-    if (Unk7F0ED394()->m_oComponents.m_pMotor->Unk15() == 0) {
+    if (GetSoldier()->m_oComponents.m_pMotor->Unk15() == 0) {
         m_fUnk18 = 0.2f;
         return;
     }
-    if (Unk7F0ED394()->GetState() == 0x83)
+    if (GetSoldier()->GetState() == 0x83)
         return;
 
     UpdateEnvironment();
@@ -78,14 +78,14 @@ void APhaseSoldierBehaviour::SelectSchedule()
         if (m_pUnkC4)
             bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bC4) {
-            TBOOL bBusy = Unk7F0ED394()->m_oSummon.m_iUnk150 != 0;
+            TBOOL bBusy = GetSoldier()->m_oSummon.m_iUnk150 != 0;
             if (bBusy == 0) {
                 if (m_iUnk120 <= 2) {
                     iMode = 0x45;
-                    Unk7F0ED394()->SetWeapon(0x13);
+                    GetSoldier()->SetWeapon(0x13);
                 } else {
                     iMode = 0x0E;
-                    if (Unk7F0EDBB4() == 0)
+                    if (IsEnemyClose() == 0)
                         iMode = 0x46;
                 }
             } else {
@@ -117,7 +117,7 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         } else {
             m_iUnk130 = 0;
         }
-        Unk7F0ED394()->Unk7F0EC3C0();
+        GetSoldier()->CancelSummon();
         break;
     case 0x46:
         if ((TINT)a_pUnk == 0) {
@@ -131,8 +131,8 @@ void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     case 9:
     case 10:
     case 11:
-        if (Unk7F0ED394()->IsDead() == 0)
-            Unk7F0ED394()->Unk7F0EC950(0);
+        if (GetSoldier()->IsDead() == 0)
+            GetSoldier()->SetIdleMode(0);
         m_iUnk130 = 0;
         break;
     default:
@@ -219,12 +219,12 @@ TINT APhaseSoldierBehaviour::GetNumPointsAroundTarget()
 
 // Also called by APhaseSoldierSchedule::StartTask. It takes the result's
 // address in r3 and the behaviour in r4, and returns the address.
-TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour)
+TVector4 *APhaseSoldierBehaviour::GetTeleportPosition(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour)
 {
     if (a_pBehaviour->GetSelectedEnemy() == 0) {
         *a_pOut = TVector4::VEC_ZERO;
     } else {
-        a_pBehaviour->Unk7F0ED394()->SetWeapon(0x13);
+        a_pBehaviour->GetSoldier()->SetWeapon(0x13);
 
         TVector4 vec;
         vec = TVector4::VEC_ZERO;
@@ -237,7 +237,7 @@ TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBeh
     return a_pOut;
 }
 
-TBOOL APhaseSoldierBehaviour::Unk7F0EDBB4()
+TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
     TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
@@ -246,20 +246,20 @@ TBOOL APhaseSoldierBehaviour::Unk7F0EDBB4()
         APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
     }
     TVector4 &rPlayer = pNode->m_pUnk08->m_vTranslation;
-    TVector4 &rOwner = Unk7F0ED394()->m_vTranslation;
+    TVector4 &rOwner = GetSoldier()->m_vTranslation;
     return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
 }
 
 TBOOL APhaseSoldierBehaviour::IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity)
 {
     TFLOAT fUnk = a_fUnk;
-    APhaseSoldier *pOwner = Unk7F0ED394();
+    APhaseSoldier *pOwner = GetSoldier();
     if (pOwner->m_iUnk174 == 0x13)
         return 0;
     return AEnemyBehaviour::IsWithinAttackRange(fUnk, a_pEntity);
 }
 
-void APhaseSoldierBehaviour::Unk7F0EDCA8()
+void APhaseSoldierBehaviour::ClearClones()
 {
     m_iUnk120 = 0;
     APhaseSoldier **pp = &m_apUnk124[2];
@@ -271,7 +271,7 @@ void APhaseSoldierBehaviour::Unk7F0EDCA8()
     } while (i != 0);
 }
 
-void APhaseSoldierBehaviour::Unk7F0EDCCC(APhaseSoldier *a_pTarget)
+void APhaseSoldierBehaviour::AddClone(APhaseSoldier *a_pTarget)
 {
     if (!a_pTarget)
         return;
@@ -285,7 +285,7 @@ void APhaseSoldierBehaviour::Unk7F0EDCCC(APhaseSoldier *a_pTarget)
     }
 }
 
-void APhaseSoldierBehaviour::Unk7F0EDD14(APhaseSoldier *a_pTarget)
+void APhaseSoldierBehaviour::RemoveClone(APhaseSoldier *a_pTarget)
 {
     if (!a_pTarget)
         return;

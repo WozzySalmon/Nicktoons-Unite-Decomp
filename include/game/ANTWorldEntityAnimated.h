@@ -59,7 +59,7 @@ public:
     // Doesn't match yet (src/game/ANTWorldEntityAnimated.cpp).
     virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount) __asm__("fn_7F08568C"); // slot 20
     virtual void PreRenderUpdate(); // slot 22
-    virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
+    virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
     // Reads "Model", "Animation" and "Speed" from the properties.
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35

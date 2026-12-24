@@ -130,27 +130,27 @@ public:
     virtual TBOOL Unk25(TInputDevice *a_pDevice);
 
     // Non-virtual members, named after their addresses.
-    TBOOL Unk7F06E42C(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
-    void Unk7F06E780() __asm__("Unk7F06E780__12TUnk80195958");
-    TBOOL Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent);
-    TBOOL Unk7F06E314(TINT a_iCommand);
-    void Unk7F06E2DC(TFLOAT a_fDeltaTime);
+    void ShowHUD() __asm__("ShowHUD__12TUnk80195958");
+    TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);
+    TBOOL HandleCameraCommand(TINT a_iCommand);
+    void UpdateCamera(TFLOAT a_fDeltaTime);
     TBOOL Unk7F06E48C(TInputDevice *a_pDevice);
     TBOOL Unk7F06E538(TInputDevice *a_pDevice);
     TBOOL Unk7F06E5E4(TInputDevice *a_pDevice);
-    void Unk7F06E820();
-    void Unk7F06E900(TFLOAT a_fDeltaTime);
-    void Unk7F06E96C(TFLOAT a_fDeltaTime);
+    void FadeOutHUD();
+    void UpdateFadeToBlack(TFLOAT a_fDeltaTime);
+    void UpdateFadeFromBlack(TFLOAT a_fDeltaTime);
     // Uses only the singleton; AInputMap's combo passes 0 (unused).
     static TBOOL Unk7F06E9E4(TINT a_iUnused);
-    void Unk7F06EA30();
-    void Unk7F06EABC();
-    void Unk7F06EB10();
-    void Unk7F06EE14(const TCHAR *a_szName);
-    void Unk7F06EF64();
+    void CreateTokenHUD();
+    void CreateTimerHUD();
+    void StartOpeningSequence();
+    void TriggerEntitiesNamed(const TCHAR *a_szName);
+    void TriggerRoomEntities();
     void Unk7F06EFF8();
-    static TUnk7F06F36C Unk7F06F36C(ANTWorldGameState *a_pState,
+    static TUnk7F06F36C GetStickAxes(ANTWorldGameState *a_pState,
                                         const TInputInterface::InputEvent *a_pEvent,
                                         TINT a_iDoodad);
 

@@ -263,6 +263,6 @@ void AEnemyTrigger::ReserveEnemies()
     for (TINT i = 0; i < 27; i++) {
         TINT iCount = oCounts[i];
         if (iCount > 0)
-            pManager->Unk7F08186C(i, iCount + 4, 0);
+            pManager->ReserveEnemyType(i, iCount + 4, 0);
     }
 }

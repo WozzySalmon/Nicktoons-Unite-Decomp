@@ -89,7 +89,7 @@ void AIceCube::SetHalfSize(const TVector4 &a_rcColour)
     UpdateRadius();
 }
 
-void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
+void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
 {
     m_pUnk210 = a_pEntity;
     m_iUnk230 = 0;
@@ -111,7 +111,7 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     SetHalfSize(oColour);
     m_vUnk240 = oColour;
 
-    Unk7F1FC928();
+    HitNearbyEntities();
     SetVisible(1);
     SetInHash(TTRUE);
     m_oUnk100.Unk7F1E5038();
@@ -130,9 +130,9 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
 
-void AIceCube::Unk7F1FC89C()
+void AIceCube::Shatter()
 {
-    Unk7F1FC928();
+    HitNearbyEntities();
     m_oUnk100.Unk7F1E5038();
     m_oUnk144.Unk7F1E5038();
     m_oUnk188.Unk7F1E5038();
@@ -142,7 +142,7 @@ void AIceCube::Unk7F1FC89C()
     pParticles->Unk7F21D4E8(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
-void AIceCube::Unk7F1FC928()
+void AIceCube::HitNearbyEntities()
 {
     if (m_pUnk210->Unk7F0846BC())
         return;
@@ -230,9 +230,9 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fAlpha = pUnk1CC->m_fUnk38;
             m_pUnk238->Unk7F05C5A0(fAlpha);
             if (m_pUnk210)
-                Unk7F1FCF00();
+                ReleaseEntity();
             if (fAlpha <= 0.0f) {
-                Unk7F1FCF6C();
+                Reset();
                 return;
             }
         }
@@ -243,7 +243,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void AIceCube::Unk7F1FCF00()
+void AIceCube::ReleaseEntity()
 {
     if (m_pUnk210) {
         m_pUnk210->Unk7F084714(0);
@@ -253,10 +253,10 @@ void AIceCube::Unk7F1FCF00()
     }
 }
 
-void AIceCube::Unk7F1FCF6C()
+void AIceCube::Reset()
 {
     TUnk7F1E4F50 *pUnk = &m_oUnk100;
-    Unk7F1FCF00();
+    ReleaseEntity();
     SetVisible(0);
     m_iUnk230 = -1;
     pUnk->m_fStart = 0.0f;
@@ -267,12 +267,12 @@ void AIceCube::Unk7F1FCF6C()
     m_pUnk238->Unk7F05C010(0);
 }
 
-void AIceCube::Unk7F1FD024()
+void AIceCube::Explode()
 {
-    Unk7F1FD130();
+    SpawnShards();
     m_pUnk210->Unk7F084718();
     ASoundManager::ms_pSingleton->Unk7F03CE84(0x54, m_vTranslation.AsVector3(), -1.0f);
-    Unk7F1FCF6C();
+    Reset();
 }
 
 void AIceCube::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
@@ -285,15 +285,15 @@ void AIceCube::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     TBOOL bActive = m_iUnk230 != -1;
     if (bActive) {
         if (a_iUnk == 0x11) {
-            Unk7F1FC89C();
+            Shatter();
             return;
         }
         if (Unk7F0776EC(a_iUnk) || Unk7F077714(a_iUnk))
-            Unk7F1FD024();
+            Explode();
     }
 }
 
-void AIceCube::Unk7F1FD130()
+void AIceCube::SpawnShards()
 {
     TVector4 oPosition = GetCentre();
     TVector4 oVelocity = TVector4::VEC_ZERO;

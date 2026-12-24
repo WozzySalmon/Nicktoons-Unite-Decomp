@@ -39,7 +39,7 @@ class TUnk7F23A0D8 {
 public:
     TUnk7F23A0D8();
     virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
-    // ANTEntityManager::Unk7F081798 calls this slot and passes the returned
+    // ANTEntityManager::FindByName calls this slot and passes the returned
     // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
     virtual TString8 *Unk7F23A12C(); // slot 2
     virtual void Unk7F23A134(const TCHAR *a_szName); // slot 3
@@ -150,7 +150,7 @@ public:
     // at 0x80) is inside all a_iCount planes.
     virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
     virtual void PreRenderUpdate(); // slot 22: moves the markers to the entity
-    virtual void Unk7F084620(TFLOAT a_fUnk) {} // slot 23: ANTWorldEntityStaticMesh's override stores f1
+    virtual void SetOpacity(TFLOAT a_fUnk) {} // slot 23: ANTWorldEntityStaticMesh's override stores f1
     virtual TINT GetState() { return m_iUnk88; } // slot 24: AFleabotBossSchedule compares it with 0x63
     // Slot 25 sets the state at 0x88 with its time, the time at 0x8C to 0
     // and clears bit 0 of m_ucUnkB8. Inline: AZombieBase's override calls
@@ -282,7 +282,7 @@ public:
     // 0x30: the running sequence instruction (0 none, 1 move, 2 turn).
     TINT m_iUnk30;
     TFLOAT m_fUnk34;               // 0x34: the squared distance to the camera
-    // APropCrockerValve's fn_7F129380 calls Unk7F1FD024 on this effect.
+    // APropCrockerValve's fn_7F129380 calls Explode on this effect.
     AIceCube *m_pUnk38;           // 0x38
     TUnk7F0882E4 *m_pMarker;       // 0x3C: the first marker (slot 62)
     TUnk7F0882E4 *m_pMarker2;      // 0x40: the second marker

@@ -21,7 +21,7 @@ void TUnk7F220354::V1(const PProperties *a_pProperties)
 
 void TUnk7F220354::V2(TUINT32 a_uiColour)
 {
-    m_oType.m_oEmitterType.Unk7F232300(a_uiColour);
+    m_oType.m_oEmitterType.TintColours(a_uiColour);
 }
 
 void TUnk7F220120::Unk19(void *a_pNode)

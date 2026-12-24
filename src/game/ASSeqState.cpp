@@ -142,15 +142,15 @@ void ASSeqState::OnInsertion()
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(0);
 
     TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
-    ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
-    pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
-    pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
     if (!g_oTheApp.m_unkBC)
@@ -168,15 +168,15 @@ void ASSeqState::OnRemoval()
     m_HUDParams.SetFlags(m_iUnk3A0);
 
     TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
-    ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
-    pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
-    pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
+    pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
 
@@ -265,7 +265,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
             TUnk7F0154C0::ms_pSingleton->AddMessageBox(&m_oLetterBox);
         }
     }
-    ANTEntityManager::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
+    ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
     TUnk80195F00::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);

@@ -264,7 +264,7 @@ const TCHAR *ASSeq::GetName() const
 void ASSeq::OnFinished()
 {
     DeactivateActors();
-    ANTEntityManager::ms_pSingleton->Unk7F081A64(0);
+    ANTEntityManager::ms_pSingleton->SetPickupsFrozen(0);
     {
         ASSeqController *pController = m_pController;
         pController->m_iUnk7C = 0;
@@ -391,9 +391,9 @@ void ASSeq::StartCommand(TINT a_iTrack)
         pController->m_fUnk80 = fStart;
         pController->m_fUnk84 = fEnd;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "hidePickup", -1) == 0) {
-        ANTEntityManager::ms_pSingleton->Unk7F081A64(1);
+        ANTEntityManager::ms_pSingleton->SetPickupsFrozen(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "TriggerProp", -1) == 0) {
-        ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(
+        ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), pInst->m_szArg1, TNULL));
         if (pEntity)
             pEntity->OnTriggered(TNULL, TNULL);

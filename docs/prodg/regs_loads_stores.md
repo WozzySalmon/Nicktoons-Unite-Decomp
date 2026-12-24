@@ -1101,7 +1101,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   (`AProjectileWaterCannon::Unk7F189BE0`). With `r10, r11, r0, r9` (words
   0 and 1 swapped as well), a second argument read into a local before it
   (`void *pFilter = m_pUnk20;`) adds another deleted move between the loads
-  of words 0 and 1 (`AMiniFleabot::Unk7F0FD15C`; `APropBomb` needed only
+  of words 0 and 1 (`AMiniFleabot::StartShockwave`; `APropBomb` needed only
   the filter local).
 
 - **A constant's `lis` for a later loop sits in an early block in the
@@ -1146,7 +1146,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   more saved register per local); the original's all-`r1` stores
   (`stw r8, 0x40(r1)` ... `stw r11, 0x4c(r1)`) and no copies came from the
   getter `m.GetBasisVector4(i, v)` (`a_rOut = AsBasisVector4(i)`), and the
-  writes back from `SetBasisVector4` (AParticleEmitter Unk7F233FCC, 139 to
+  writes back from `SetBasisVector4` (AParticleEmitter FaceCamera, 139 to
   40 differing instructions, the rest frame offsets).
 - **Which of two registers holding one member array's address is the
   copy (`addi r30,r27,0x64; mr r29,r30` against `addi r29,...; mr r30,r29`):**

@@ -141,7 +141,7 @@ void TUnk7F1FD720::Unk7F1FDEA4(TINT a_bRelease)
     }
     for (TINT j = 0; j < 5; j++) {
         if (m_apEffects[j]) {
-            m_apEffects[j]->Unk7F22CF48(0, 1);
+            m_apEffects[j]->StopEmitting(0, 1);
             m_apEffects[j] = TNULL;
         }
     }
@@ -164,7 +164,7 @@ void TUnk7F1FD720::Unk7F1FDF9C(TFLOAT a_fDeltaTime, TINT a_iRing)
     if (m_afLife[a_iRing] < 0.0f) {
         m_afLife[a_iRing] = 0.0f;
         if (m_apEffects[a_iRing]) {
-            m_apEffects[a_iRing]->Unk7F22CF48(0, 1);
+            m_apEffects[a_iRing]->StopEmitting(0, 1);
             m_apEffects[a_iRing] = TNULL;
         }
     }

@@ -174,7 +174,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
             TFLOAT fDistStep = (TVector4::Distance(m_mUnk60.GetTranslation(), m_vUnk10) - m_fUnkA0) / (TFLOAT)iCount;
             for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;
-                AParticle *pParticle = (AParticle *)m_pUnk4C->Unk7F233D80();
+                AParticle *pParticle = (AParticle *)m_pUnk4C->EmitOne();
                 TFLOAT fSin;
                 TFLOAT fCos;
                 TMath::SinCos(m_fUnk50 + m_fUnk54, fSin, fCos);
@@ -291,7 +291,7 @@ void AProjectileDoomsdayLaser::Unk06()
     }
     if (m_pUnk44) {
         if (m_pUnk48) {
-            m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk48);
+            m_pUnk44->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk48);
             delete m_pUnk48;
             m_pUnk48 = TNULL;
         }
@@ -311,8 +311,8 @@ void AProjectileDoomsdayLaser::Unk7F17EFEC()
     m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk48->Unk7F02322C(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
-    m_pUnk44->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_pUnk48);
+    m_pUnk48->Create(&lbl_80196E60, m_pUnk44->GetModelRef()->Unk7F05BBAC(), oVec);
+    m_pUnk44->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_pUnk48);
 }
 
 TFLOAT AProjectileDoomsdayLaser::Unk08()

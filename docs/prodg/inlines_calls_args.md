@@ -735,7 +735,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   that each `case` jumps to after loading its own name. A float parameter
   of such a helper is also loaded at the inline's entry and kept in an
   `f` register across the calls, instead of right before its use. (AJimmy's
-  move helpers `Unk7F098020` and `Unk7F0983E8`.)
+  move helpers `PlayBlasterAnimation` and `PlayFlareGunAnimation`.)
 
 <!-- archive: L1914-L1917 -->
 - **Copying a member through a const-reference accessor changes the load
@@ -867,7 +867,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L2473-L2477 -->
 - **A getter called at every use:** when the original calls a small getter
-  (`Unk7F0DAF60()`, 2-3 instructions) before each use instead of once, write the
+  (`GetGhost()`, 2-3 instructions) before each use instead of once, write the
   call at each use. When both the object and an argument come from the getter,
   the object (and its vtable entry) is read first, then the getter is called
   again for the argument.
@@ -931,12 +931,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   but your build computes `&v` first (often into a saved register that the
   rest of the function then uses), call `TMatrix44::GetTranslation(v)`. The
   assignment form makes `&v` a pseudo before the copy; the output-parameter
-  inline copies through the frame. (`Unk7F0E5774` matched, `Unk7F0E5554` 19
+  inline copies through the frame. (`FireCannon` matched, `SetSuckEffect` 19
   -> 2; a `tools/sweep.py` run over all units also improved two more.)
   The other way round, a vector copied into a matrix row
   (`m.GetTranslation() = v`) reads `v` through its address register when
   `&v` is in one; the original's reads relative to `r1` came from
-  `m.SetTranslation(v)` (`Unk7F0E4AA8`).
+  `m.SetTranslation(v)` (`AimCannon`).
 - **Two calls each given a vector of four values, the next call's `this`
   load (`lwz r3,off(rThis)`) before some of the vector's stores in the
   original but after them here:** the original passed temporaries
@@ -1161,14 +1161,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   instead (`T *p = a_p; ... PushBack(p)`) stores the argument register
   with no copy and is one instruction short; if the copy needs a cast, the
   parameter's type is probably the cast's (AJellyFishHarvester
-  `Unk7F0E5A24`: `ANTCharEntity *`, not `ANTWorldEntity *`).
+  `HoldCharacter`: `ANTCharEntity *`, not `ANTWorldEntity *`).
 - **`addi r9,rThis,off`, one use, then `mr r27,r9` for later uses** of
   the same base: an inline member reached through the base conversion
   (`GetAnimatable()->...`). The inline's `this` is its own pseudo, and the
   later conversion (`GetFacing()` on the base) is found equal by CSE and
   copied from it. A cast (`static_cast<Base *>(this)->m_p`) or a
   base-pointer local computes the base once, straight into the saved
-  register (AJellyFishHarvester `Unk7F0E5FD8`). The same holds for a
+  register (AJellyFishHarvester `ReleaseLast`). The same holds for a
   global's address: `lis; addi r27,r9,VEC_NEGY@l` once, then `mr r4,r27`
   and later `mr r5,r27`, is the address passed through an inline's
   reference parameter (`TVector4::DotProduct3(v, TVector4::VEC_NEGY)`);

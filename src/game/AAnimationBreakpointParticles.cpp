@@ -59,6 +59,6 @@ void AAnimationBreakpointParticles::Execute(AAnimatableObject *a_pObject, TFLOAT
         }
     } else if (m_iMode == 1) {
         if (m_pEffect)
-            m_pEffect->Unk7F22CF78();
+            m_pEffect->Kill();
     }
 }

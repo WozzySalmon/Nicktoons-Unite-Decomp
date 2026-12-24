@@ -25,9 +25,9 @@ public:
     virtual TFLOAT Unk7F1B9C14(); // slot 29, inline
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
-    void Unk7F0E77A4();
-    TVector4 Unk7F0E7C08();
-    TBOOL Unk7F0E7C6C();
+    void UpdateGoal();
+    TVector4 GetGoal();
+    TBOOL NeedsToTurn();
     void Unk7F0E7DB8(TINT a_iState);
 
     // Stand-in for the stripped inline member whose -1.0f is in .rodata.

@@ -29,7 +29,7 @@ APropWaterCrater::APropWaterCrater()
 APropWaterCrater::~APropWaterCrater()
 {
     if (m_pEffect != TNULL) {
-        m_pEffect->Unk7F22CF78();
+        m_pEffect->Kill();
         m_pEffect = TNULL;
     }
 }
@@ -49,7 +49,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {
-        m_pEffect->Unk7F22CF48(0, 1);
+        m_pEffect->StopEmitting(0, 1);
         m_pEffect = TNULL;
     }
 }
@@ -84,7 +84,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
                                    TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
     m_fUnk114 = 0.15f;
-    m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->Unk7F080774(&APropWater::ms_oClass);
+    m_pUnk110 = (APropWater *)ANTEntityManager::ms_pSingleton->CreateEntity(&APropWater::ms_oClass);
 
     m_pUnk110->Unk7F13B418(TVector4(a_rUnk1), TVector4(a_rUnk2), a_szWaterProp, a_iUnk6, a_fUnk1, a_iUnk7, a_fUnk2, a_fUnk3);
 

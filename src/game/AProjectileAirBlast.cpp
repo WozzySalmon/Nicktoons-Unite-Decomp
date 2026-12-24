@@ -72,7 +72,7 @@ AProjectileAirBlast::~AProjectileAirBlast()
         {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pUnk40->m_oUnk18.m_pNamedAnimationSet;
-            oSet->Unk7F023B6C(m_pUnk44);
+            oSet->RemoveAnimation(m_pUnk44);
         }
         s_pUnk->Unk7F0218E8(m_pUnk40);
     }
@@ -202,8 +202,8 @@ void AProjectileAirBlast::Unk7F1781D8()
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 0;
-    m_pUnk44->Unk7F02322C(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk44);
+    m_pUnk44->Create(&lbl_80196E60, m_pUnk40->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk44);
 }
 
 // Stand-in for a stripped function: its -1.0f sits after the last function's

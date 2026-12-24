@@ -46,26 +46,26 @@ public:
     // Does nothing (OnInsertion calls it first).
     void Unk7F1CA1DC();
     // Closes the state (OnUpdate, once the last screen is gone).
-    TBOOL Unk7F1CA550();
+    TBOOL Close();
     // Starts a_pMenu (its Unk01) and keeps it at 0x5C.
     void SetMenu(TUnk7F1CAEC0 *a_pMenu);
     // Set the flags at 0x64 and 0x6C.
     void Unk7F1CAAAC();
     void Unk7F1CAAB8();
     // Quits to the front end (OnUpdate, when 0x6C alone is set).
-    void Unk7F1CAAC4();
+    void QuitToFrontEnd();
     void SetInputEvent(void *a_pInputEvent);
     // Starts the background's fade: a_iFadeIn 1 waits for the time in the
     // menu colours (0x7C) and fades in, 0 shows it at once.
-    void Unk7F1CAAF4(TINT a_iFadeIn);
+    void StartBackgroundFade(TINT a_iFadeIn);
     // Makes the plasma background as big as the screen.
-    void Unk7F1CAB48();
+    void CreateBackground();
     // Makes the quit screen's two pictures.
-    void Unk7F1CAC30();
+    void CreateQuitPictures();
     // Hides them (called by the quit screen's destructor).
-    void Unk7F1CACE8();
+    void HideQuitPictures();
     // Fades the background in by a_fDeltaTime.
-    void Unk7F1CAD0C(TFLOAT a_fDeltaTime);
+    void UpdateBackgroundFade(TFLOAT a_fDeltaTime);
 
     TUnk7F2029D8 *m_pUnk58;       // 0x58: the plasma background
     TUnk7F1CAEC0 *m_pMenu;        // 0x5C: the screen showing

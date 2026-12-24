@@ -71,7 +71,7 @@ static TPString8Static s_strSoundImpactPS = "SoundImpact";
 
 TDEFINE_CLASS(APhaseSoldier, AEnemy, 0x10000, 16);
 
-// The characters Unk7F0EC400 tries as targets, in order (external: the
+// The characters CanSummon tries as targets, in order (external: the
 // original writes it here, before the functions' constants).
 extern const TINT g_aiPhaseSoldierTargets[4] __asm__("lbl_8006906C");
 const TINT g_aiPhaseSoldierTargets[4] = {0, 2, 1, 3};
@@ -110,8 +110,8 @@ APhaseSoldier::APhaseSoldier()
     m_oUnk300.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar, 0.85f);
     m_iUnk180 = pChar->m_iUnk17C = g_pUnk80195B64->m_pUnk0->m_iUnk0;
-    Unk7F0EC950(0);
-    oModelRef->Unk7F05D948(Unk7F0ECF1C, this);
+    SetIdleMode(0);
+    oModelRef->Unk7F05D948(UpdateAttachmentsCallback, this);
 }
 
 APhaseSoldier::~APhaseSoldier()
@@ -141,13 +141,13 @@ void APhaseSoldier::Reset(TINT a_iUnk)
 {
     AEnemy::Reset(a_iUnk);
     m_iUnk40C = 0;
-    APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
-    pBehaviour->Unk7F0EDCA8();
+    APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
+    pBehaviour->ClearClones();
     if (a_iUnk != 0)
-        Unk7F0EC950(0);
+        SetIdleMode(0);
 }
 
-APhaseSoldierBehaviour *APhaseSoldier::Unk7F0EBE84()
+APhaseSoldierBehaviour *APhaseSoldier::GetSoldierBehaviour()
 {
     return (APhaseSoldierBehaviour *)m_oComponents.m_pBehaviour;
 }
@@ -172,7 +172,7 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 6:
     case 7:
         if (m_iUnk408 != 3) {
-            Unk7F0EC950(3);
+            SetIdleMode(3);
             AAISchedule *pSchedule = this->FindComponent<AAISchedule>();
             pSchedule->StartSchedule(4);
         }
@@ -190,8 +190,8 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void APhaseSoldier::OnDeath()
 {
-    Unk7F0EC3C0();
-    Unk7F0EC950(3);
+    CancelSummon();
+    SetIdleMode(3);
     static_cast<AEnemy *>(this)->SetVisible(0);
     {
         TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
@@ -204,9 +204,9 @@ void APhaseSoldier::OnDeath()
     AEnemy::OnDeath();
 }
 
-void APhaseSoldier::Unk7F0EC274()
+void APhaseSoldier::StartSummon()
 {
-    if (!Unk7F0EC400())
+    if (!CanSummon())
         return;
     ANTCharEntity *pChar = this;
     TVector4 vDir = GetFacing();
@@ -216,13 +216,13 @@ void APhaseSoldier::Unk7F0EC274()
     TQuaternion oQuat;
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
-    APhaseSoldierBehaviour *pBehaviour = Unk7F0EBE84();
+    APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
     TUnk7F0C4380 *pSummoned = TUnk80195AE0::GetSingleton()->Unk7F0C4380(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
-    pBehaviour->Unk7F0EDCCC(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
+    pBehaviour->AddClone(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
 
-void APhaseSoldier::Unk7F0EC3C0()
+void APhaseSoldier::CancelSummon()
 {
     APhaseSoldierSummon *pSummon = &m_oSummon;
     TBOOL bActive = pSummon->m_iUnk150 != 0;
@@ -230,7 +230,7 @@ void APhaseSoldier::Unk7F0EC3C0()
         pSummon->APhaseSoldierSummon::Unk82();
 }
 
-TBOOL APhaseSoldier::Unk7F0EC400()
+TBOOL APhaseSoldier::CanSummon()
 {
     m_iTargetCount600 = 0;
     for (TUINT i = 0; i < 4; i++) {
@@ -265,7 +265,7 @@ void APhaseSoldier::SetState(TINT a_iState, TFLOAT a_fTime)
     if (a_iState != static_cast<AEnemy *>(this)->GetState()) {
         switch (a_iState) {
         case 0x44:
-            Unk7F0EC274();
+            StartSummon();
             m_oSummon.Unk81();
             break;
         case 0x45: {
@@ -314,7 +314,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
     }
 }
 
-void APhaseSoldier::Unk7F0EC950(TINT a_iState)
+void APhaseSoldier::SetIdleMode(TINT a_iState)
 {
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
@@ -392,7 +392,7 @@ void APhaseSoldier::UpdateAttachments()
                 vPos /= 2.0f;
                 m_oSummon.SetPosition(vPos);
             } else {
-                Unk7F0EC3C0();
+                CancelSummon();
                 return;
             }
         }
@@ -400,7 +400,7 @@ void APhaseSoldier::UpdateAttachments()
     }
 }
 
-void APhaseSoldier::Unk7F0ECF1C(void *a_pArg)
+void APhaseSoldier::UpdateAttachmentsCallback(void *a_pArg)
 {
     static_cast<APhaseSoldier *>(a_pArg)->UpdateAttachments();
 }

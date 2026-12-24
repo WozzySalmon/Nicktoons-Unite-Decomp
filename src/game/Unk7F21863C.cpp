@@ -93,10 +93,10 @@ void TUnk7F21863C::Unk7F218A1C()
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
     AInputMapManager::ms_pSingleton->PushInputMap(pMap);
-    TINT iDoodad = AInputMapManager::ms_pSingleton->Unk7F02D18C(1);
+    TINT iDoodad = AInputMapManager::ms_pSingleton->GetCommandDoodad(1);
     AInputMapManager::ms_pSingleton->PopInputMap();
     TINT iAction;
-    if (!AInputMapManager::ms_pSingleton->Unk7F02CD4C((AInputMapManager::Doodad)iDoodad, iAction)) {
+    if (!AInputMapManager::ms_pSingleton->FindAction((AInputMapManager::Doodad)iDoodad, iAction)) {
         m_strUnkC8 = "[*not found*]";
     } else {
         m_strUnkC8 = TS16_LITERAL("\000 \000");

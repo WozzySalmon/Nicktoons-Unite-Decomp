@@ -251,7 +251,7 @@ void AInputMapManager::BindDoodad(Doodad a_iDoodad, TPString8 a_oName, TINT a_iA
     m_oKeyMap.Insert(a_iDoodad, a_iAction);
 }
 
-TBOOL AInputMapManager::Unk7F02CD4C(Doodad a_iDoodad, TINT &a_rAction)
+TBOOL AInputMapManager::FindAction(Doodad a_iDoodad, TINT &a_rAction)
 {
     KeyMap::Iterator it;
     it = m_oKeyMap.Find(a_iDoodad);
@@ -302,12 +302,12 @@ AInputMapManager::Doodad AInputMapManager::GetDoodadFromKey(const TPString8 &a_r
     return -1;
 }
 
-TINT AInputMapManager::Unk7F02D18C(TINT a_iCommand) const
+TINT AInputMapManager::GetCommandDoodad(TINT a_iCommand) const
 {
     return m_pActiveInputMap->GetCommandDoodad(a_iCommand);
 }
 
-void AInputMapManager::Unk7F02D1B0(AInputMap *a_pInputMap)
+void AInputMapManager::SetActiveInputMap(AInputMap *a_pInputMap)
 {
     m_pActiveInputMap = a_pInputMap;
 }
@@ -341,16 +341,16 @@ void AInputMapManager::GetEventCommands(const TInputInterface::InputEvent *a_pEv
 void AInputMapManager::PushInputMap(AInputMap *a_pInputMap)
 {
     m_oPushedInputMaps.Push(a_pInputMap);
-    Unk7F02D1B0(a_pInputMap);
+    SetActiveInputMap(a_pInputMap);
 }
 
 AInputMap *AInputMapManager::PopInputMap()
 {
     AInputMap *pMap = m_oPushedInputMaps.Pop();
     if (m_oPushedInputMaps.IsEmpty() == TTRUE)
-        Unk7F02D1B0(TNULL);
+        SetActiveInputMap(TNULL);
     else
-        Unk7F02D1B0(m_oPushedInputMaps.Top());
+        SetActiveInputMap(m_oPushedInputMaps.Top());
     return pMap;
 }
 

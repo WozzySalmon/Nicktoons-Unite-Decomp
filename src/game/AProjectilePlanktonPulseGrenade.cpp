@@ -126,7 +126,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
     if (m_pUnk44) {
         {
             TRef<ANamedAnimationSet> oSet(m_pUnk44->m_oRef28);
-            oSet->Unk7F023B6C(m_pUnk4C);
+            oSet->RemoveAnimation(m_pUnk4C);
         }
         if (m_pUnk4C)
             delete m_pUnk4C;
@@ -136,7 +136,7 @@ void AProjectilePlanktonPulseGrenade::Unk06()
         m_pUnk44 = TNULL;
     }
     if (m_pUnk5C) {
-        m_pUnk5C->Unk7F22CF48(0, 1);
+        m_pUnk5C->StopEmitting(0, 1);
         m_pUnk5C = TNULL;
     }
     AProjectile::Unk06();
@@ -256,8 +256,8 @@ void AProjectilePlanktonPulseGrenade::Unk7F176EFC()
     m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Unk7F02322C(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk4C);
+    m_pUnk4C->Create(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk4C);
 }
 
 void AProjectilePlanktonPulseGrenade::Unk7F177094(TINT a_iUnk1, TINT a_iUnk2)

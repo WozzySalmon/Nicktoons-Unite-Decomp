@@ -146,7 +146,7 @@ void AEnemy::Reset(TINT a_iUnk)
         m_fUnk3A8 = 0.0f;
         pChar->m_iUnk294 = 0;
         m_oComponents.m_pMotor->Unk7F0BB174(1);
-        SetOpacity(1.0f);
+        SetEnemyOpacity(1.0f);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
         m_oComponents.m_pMotor->Unk25(pChar->GetFacing());
@@ -502,7 +502,7 @@ void AEnemy::Die()
 void AEnemy::UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     if (a_fUnk1 <= a_fUnk2 && a_fUnk2 > 0.0f)
-        SetOpacity(1.0f - a_fUnk1 / a_fUnk2);
+        SetEnemyOpacity(1.0f - a_fUnk1 / a_fUnk2);
 }
 
 void AEnemy::DropPickups()
@@ -544,7 +544,7 @@ void AEnemy::DropPickups()
                 pPickup->SetMatrix(GetTransform());
                 pPickup->SetPosition(m_vTranslation);
                 vOffset.RotateY(fAngle);
-                pPickup->Unk7F1429D8((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
+                pPickup->Throw((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
                 if (pPickup->IsA(&APickupSolid::ms_oClass)) {
                     if (!pPickup->IsA(&APickupSubquestToken::ms_oClass))
                         ((APickupSolid *)pPickup)->Unk7F147E90();
@@ -1046,7 +1046,7 @@ inline TBOOL AEnemy::Unk7F08046C() { return TFALSE; }
 inline TVector4 AEnemy::GetHitFlashColour() { return TVector4(1.0f, -1.0f, -1.0f, 1.0f); }
 inline void AEnemy::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk) {}
 inline void *AEnemy::GetLifeStep() { return *(void **)&TUnk8019599C::ms_pSingleton->m_pUnk0C->m_fUnk28; }
-inline void AEnemy::SetOpacity(TFLOAT a_fUnk)
+inline void AEnemy::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
     ref->Unk7F05C5A0(a_fUnk);

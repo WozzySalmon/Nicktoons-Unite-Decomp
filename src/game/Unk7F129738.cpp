@@ -90,18 +90,18 @@ void TUnk7F129738::Unk7F129A04()
 
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        pFirst->Unk7F02322C(&lbl_80197298, oRef.Get()->Unk7F05BBAC(), oVec);
+        pFirst->Create(&lbl_80197298, oRef.Get()->Unk7F05BBAC(), oVec);
     }
-    pNamedSet->Unk7F023B34(m_pUnk0C);
+    pNamedSet->AddAnimation(m_pUnk0C);
 
     TUnk7F022F6C *pAnim = new TUnk7F022F6C(&lbl_80197624);
     m_pUnk10 = pAnim;
     oVec.m_iUnk10 = 1;
     {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
-        pAnim->Unk7F02322C(&lbl_80197124, oRef.Get()->Unk7F05BBAC(), oVec);
+        pAnim->Create(&lbl_80197124, oRef.Get()->Unk7F05BBAC(), oVec);
     }
-    pNamedSet->Unk7F023B34(m_pUnk10);
+    pNamedSet->AddAnimation(m_pUnk10);
 }
 
 void TUnk7F129738::Unk7F129C84()
@@ -261,7 +261,7 @@ void TUnk7F129738::Unk7F12A46C()
                     m_iUnk70 = 1;
                 }
                 if (static_cast<TObject *>(pEntity)->GetClass()->IsA(&AJellyFish::ms_oClass) == TTRUE) {
-                    static_cast<AJellyFish *>(pEntity)->Unk7F0D4E44(this);
+                    static_cast<AJellyFish *>(pEntity)->SetLure(this);
                     m_iUnk70 = 1;
                 }
             }

@@ -38,11 +38,11 @@ APropAnemone::~APropAnemone()
 {
     if (m_pAnimD0) {
         if (m_pAnimation1) {
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pAnimation1);
+            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation1);
             delete m_pAnimation1;
         }
         if (m_pAnimation2) {
-            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pAnimation2);
+            m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pAnimation2);
             delete m_pAnimation2;
         }
     }
@@ -163,15 +163,15 @@ void APropAnemone::Unk7F07DB8C()
     m_pAnimation2 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
 
-    if (m_pAnimation1->Unk7F02322C(&lbl_80196E80, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
-        pSet->Unk7F023B34(m_pAnimation1);
+    if (m_pAnimation1->Create(&lbl_80196E80, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+        pSet->AddAnimation(m_pAnimation1);
     } else {
         delete m_pAnimation1;
         m_pAnimation1 = TNULL;
     }
 
-    if (m_pAnimation2->Unk7F02322C(&lbl_8019709C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
-        pSet->Unk7F023B34(m_pAnimation2);
+    if (m_pAnimation2->Create(&lbl_8019709C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec)) {
+        pSet->AddAnimation(m_pAnimation2);
     } else {
         delete m_pAnimation2;
         m_pAnimation2 = TNULL;

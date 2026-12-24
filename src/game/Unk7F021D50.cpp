@@ -132,7 +132,7 @@ TBOOL TUnk7F021D50::Unk7F022520(PProperties *a_pProperties)
         m_oSets.PushBack(oSet);
     }
     if (a_pProperties != TNULL)
-        return oSet->Unk7F023C48(a_pProperties, pSkeleton);
+        return oSet->Create(a_pProperties, pSkeleton);
     return TTRUE;
 }
 

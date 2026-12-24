@@ -726,7 +726,7 @@ void ADoomsdayTrooper::StartMissileEffect()
         UpdateMissileEffect(0.0f);
     }
     if (m_pUnk424 != 0)
-        static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->Unk7F233D80();
+        static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->EmitOne();
     if (m_pModel428 == TNULL) {
         m_pModel428 = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->Unk7F05C010(1);
@@ -780,7 +780,7 @@ static TSTRIPPED TFLOAT ADoomsdayTrooper_StrippedConstants(TINT a_iIndex)
 void ADoomsdayTrooper::StopMissileEffect()
 {
     if (m_pUnk424 != 0) {
-        static_cast<AParticleSystemGeneric *>(m_pUnk424)->Unk7F22CF48(0, 1);
+        static_cast<AParticleSystemGeneric *>(m_pUnk424)->StopEmitting(0, 1);
         m_pUnk424 = 0;
     }
     if (m_pModel428 != TNULL) {
@@ -921,7 +921,7 @@ void ADoomsdayTrooper::SetShieldUp(TINT a_iUnk)
         if (m_iUnk600 != 0 && static_cast<ANTCharEntity *>(this)->m_pUnk38 != TNULL) {
             TBOOL bValid = static_cast<ANTCharEntity *>(this)->m_pUnk38->m_iUnk230 != -1;
             if (bValid)
-                static_cast<ANTCharEntity *>(this)->m_pUnk38->Unk7F1FD024();
+                static_cast<ANTCharEntity *>(this)->m_pUnk38->Explode();
         }
     } else if (m_oShield.Unk7F1ED4DC()) {
         m_oShield.Unk7F1ECBF8();

@@ -33,7 +33,7 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers, all before the static initialiser.
-    TBOOL Unk7F0F7E94();
+    TBOOL CanSteal();
     void Unk7F0F7F00();
     void Unk7F0F7FA0();
 

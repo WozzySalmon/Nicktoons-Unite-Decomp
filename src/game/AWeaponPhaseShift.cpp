@@ -61,7 +61,7 @@ void AWeaponPhaseShift::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->Unk7F0A55FC();
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);
-            TUnk80195958::ms_pSingleton->Unk7F06E780();
+            TUnk80195958::ms_pSingleton->ShowHUD();
         }
     }
     if (m_iUnk1C == 1) {

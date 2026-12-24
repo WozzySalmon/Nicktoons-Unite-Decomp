@@ -53,13 +53,13 @@ ANamedAnimationSet::~ANamedAnimationSet()
     }
 }
 
-void ANamedAnimationSet::Unk7F023B34(TUnk7F022F6C *a_pAnimation)
+void ANamedAnimationSet::AddAnimation(TUnk7F022F6C *a_pAnimation)
 {
     TUnk7F022F6C *pAnimation = a_pAnimation;
     m_oMap.Insert(pAnimation->m_oName, pAnimation);
 }
 
-void ANamedAnimationSet::Unk7F023B6C(TUnk7F022F6C *a_pAnimation)
+void ANamedAnimationSet::RemoveAnimation(TUnk7F022F6C *a_pAnimation)
 {
     Map::Iterator it = m_oMap.Find(a_pAnimation->m_oName);
     Map::Iterator oEnd = m_oMap.End();
@@ -68,35 +68,35 @@ void ANamedAnimationSet::Unk7F023B6C(TUnk7F022F6C *a_pAnimation)
         m_oMap.Remove(it);
 }
 
-TBOOL ANamedAnimationSet::Unk7F023C48(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
+TBOOL ANamedAnimationSet::Create(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
 {
     TPString8 strName;
     TUnk7F022F6C *pNull;
     a_pProperties->GetRequiredPropertyValue(strName, g_strName);
     m_strName = strName;
 
-    if (!Unk7F023EA8()) {
+    if (!GetNullAnimation()) {
         TUnk7F022F6C oUnused(m_pAllocator);
         pNull = new TUnk7F022F6C(m_pAllocator);
-        pNull->Unk7F02312C();
+        pNull->CreateNull();
         m_oMap.Insert(lbl_80197140, pNull);
     }
 
     TQList<PProperty>::Iterator it(a_pProperties->m_llProperties.Begin());
     PProperties *pValue;
     while ((pValue = a_pProperties->Unk7F285CBC(lbl_80196D00, (void **)&it)) != TNULL)
-        Unk7F023DB4(pValue, a_pSkeleton);
+        CreateAnimation(pValue, a_pSkeleton);
 
     return TTRUE;
 }
 
-TBOOL ANamedAnimationSet::Unk7F023DB4(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
+TBOOL ANamedAnimationSet::CreateAnimation(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
 {
     TPString8 strName;
     a_pProperties->GetRequiredPropertyValue(strName, g_strName);
     TUnk7F022F6C *pAnimation = new TUnk7F022F6C(m_pAllocator);
     pAnimation->m_iUnk44 = 1;
-    TBOOL bResult = pAnimation->Unk7F02338C(a_pProperties, a_pSkeleton);
+    TBOOL bResult = pAnimation->CreateFromProperties(a_pProperties, a_pSkeleton);
     if (bResult) {
         m_oMap.Insert(strName, pAnimation);
     } else {
@@ -106,12 +106,12 @@ TBOOL ANamedAnimationSet::Unk7F023DB4(const PProperties *a_pProperties, TSkeleto
     return bResult;
 }
 
-TUnk7F022F6C *ANamedAnimationSet::Unk7F023EA8()
+TUnk7F022F6C *ANamedAnimationSet::GetNullAnimation()
 {
-    return Unk7F023ECC(lbl_80197140);
+    return GetAnimation(lbl_80197140);
 }
 
-TUnk7F022F6C *ANamedAnimationSet::Unk7F023ECC(const TPString8 &a_rName)
+TUnk7F022F6C *ANamedAnimationSet::GetAnimation(const TPString8 &a_rName)
 {
     Map::Iterator it = m_oMap.Find(a_rName);
     Map::Iterator oEnd = m_oMap.End();
@@ -121,7 +121,7 @@ TUnk7F022F6C *ANamedAnimationSet::Unk7F023ECC(const TPString8 &a_rName)
     return TNULL;
 }
 
-TUnk7F022F6C *ANamedAnimationSet::Unk7F023F90(const TCHAR *a_szName)
+TUnk7F022F6C *ANamedAnimationSet::FindByExportedName(const TCHAR *a_szName)
 {
     Map::Iterator it = m_oMap.Begin();
     Map::Iterator oEnd = m_oMap.End();
@@ -138,7 +138,7 @@ TUnk7F022F6C *ANamedAnimationSet::Unk7F023F90(const TCHAR *a_szName)
     return TNULL;
 }
 
-TINT ANamedAnimationSet::Unk7F024040()
+TINT ANamedAnimationSet::GetNumLoaded()
 {
     TINT iCount = 0;
     Map::Iterator it = m_oMap.Begin();
@@ -154,7 +154,7 @@ TINT ANamedAnimationSet::Unk7F024040()
     return iCount;
 }
 
-TUnk7F022F6C *ANamedAnimationSet::Unk7F0240C8(TINT a_iIndex)
+TUnk7F022F6C *ANamedAnimationSet::GetLoaded(TINT a_iIndex)
 {
     TINT iIndex = 0;
     Map::Iterator it = m_oMap.Begin();

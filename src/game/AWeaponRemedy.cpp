@@ -311,15 +311,15 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
         if (bUnk == TTRUE) {
             pUnk10->Unk7F1E8FDC();
         }
-        m_pUnk80->Unk7F22CF78();
+        m_pUnk80->Kill();
         m_pUnk80 = TNULL;
         m_pUnk8C->Unk7F05C010(0);
         if (m_pUnk88 != TNULL) {
-            m_pUnk88->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk88->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk88 = TNULL;
         }
         if (m_pUnk84 != TNULL) {
-            m_pUnk84->Unk7F22CF48(0, 1);
+            m_pUnk84->StopEmitting(0, 1);
             m_pUnk84 = TNULL;
         }
     }
@@ -332,7 +332,7 @@ void AWeaponRemedy::Unk7F19A128()
     m_iUnkB8 = 2;
     m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pUnk80 != TNULL) {
-        AParticle *pParticle = m_pUnk80->GetEmitter(lbl_80196F40)->Unk7F233D80();
+        AParticle *pParticle = m_pUnk80->GetEmitter(lbl_80196F40)->EmitOne();
         if (pParticle != TNULL) {
             m_oUnk10.Unk7F1E8F50(pParticle);
         }
@@ -356,18 +356,18 @@ void AWeaponRemedy::Unk7F19A214()
     m_pUnkB4 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oUnk;
     oUnk.m_iUnk10 = 0;
-    m_pUnkB4->Unk7F02322C(&lbl_80196E58, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
-    pSet->Unk7F023B34(m_pUnkB4);
+    m_pUnkB4->Create(&lbl_80196E58, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    pSet->AddAnimation(m_pUnkB4);
 
     m_pUnkB0 = new TUnk7F022F6C(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pUnkB0->Unk7F02322C(&lbl_80196E60, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
-    pSet->Unk7F023B34(m_pUnkB0);
+    m_pUnkB0->Create(&lbl_80196E60, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    pSet->AddAnimation(m_pUnkB0);
 
     m_pUnkAC = new TUnk7F022F6C(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
-    m_pUnkAC->Unk7F02322C(&lbl_80196E74, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
-    pSet->Unk7F023B34(m_pUnkAC);
+    m_pUnkAC->Create(&lbl_80196E74, m_pUnkA8->GetModelRef()->Unk7F05BBAC(), oUnk);
+    pSet->AddAnimation(m_pUnkAC);
 }
 
 TClass AWeaponRemedy::ms_oClass("AWeaponRemedy", &TObject::ms_oClass, AWeaponRemedy::CreateTObject,

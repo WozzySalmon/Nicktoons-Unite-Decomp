@@ -263,7 +263,7 @@ TUnk80195960::~TUnk80195960()
         {
             TRef<ANamedAnimationSet> oSet;
             oSet = m_pUnk51C->m_oUnk18.m_pNamedAnimationSet;
-            oSet->Unk7F023B6C(m_pUnk520);
+            oSet->RemoveAnimation(m_pUnk520);
         }
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk51C);
     }
@@ -797,7 +797,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
                 pNode->Remove();
                 m_oUnk3CC.PushBack(pNode);
             }
-            pNode->GetEntity()->Unk7F084620(pNode->GetValue());
+            pNode->GetEntity()->SetOpacity(pNode->GetValue());
         } else {
             pNode->Remove();
             m_oUnk3D4.PushBack(pNode);
@@ -812,7 +812,7 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
             pNode->Remove();
             m_oUnk3D4.PushBack(pNode);
         }
-        pNode->GetEntity()->Unk7F084620(pNode->GetValue());
+        pNode->GetEntity()->SetOpacity(pNode->GetValue());
     }
 
     itNode = m_oUnk3D4.Begin();
@@ -821,12 +821,12 @@ void TUnk80195960::Unk7F072400(TFLOAT a_fDeltaTime)
         ++itNode;
         pNode->SetValue(pNode->GetValue() + a_fDeltaTime);
         if (pNode->GetValue() >= 1.0f) {
-            pNode->GetEntity()->Unk7F084620(1.0f);
+            pNode->GetEntity()->SetOpacity(1.0f);
             pNode->GetEntity()->m_pUnkBCList = TNULL;
             pNode->Remove();
             m_oUnk3DC.PushBack(pNode);
         } else {
-            pNode->GetEntity()->Unk7F084620(pNode->GetValue());
+            pNode->GetEntity()->SetOpacity(pNode->GetValue());
         }
     }
 }
@@ -943,9 +943,9 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
 {
     ANamedAnimationSet *pSet = m_pUnk51C->m_oUnk18.GetNamedAnimationSet();
     TBOOL bHasAnimation = 0;
-    TINT iCount = pSet->Unk7F024040();
+    TINT iCount = pSet->GetNumLoaded();
     for (TINT i = 0; i < iCount; i++) {
-        if (pSet->Unk7F0240C8(i)->m_oName.GetPtr() == a_rName.GetPtr())
+        if (pSet->GetLoaded(i)->m_oName.GetPtr() == a_rName.GetPtr())
             bHasAnimation = 1;
     }
     if (bHasAnimation == 0) {
@@ -972,13 +972,13 @@ TINT TUnk80195960::Unk7F073118(const TPString8 &a_rName)
         }
         if (bFoundName == 0)
             return 0;
-        pSet->Unk7F023B6C(m_pUnk520);
+        pSet->RemoveAnimation(m_pUnk520);
         TUnk7F022F6C *pAnimation = m_pUnk520;
         {
             TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
-            pAnimation->Unk7F02322C((TPString8 *)&a_rName, oModel->Unk7F05BBAC(), *(const TUnk7F023748 *)&lbl_800E8B40);
+            pAnimation->Create((TPString8 *)&a_rName, oModel->Unk7F05BBAC(), *(const TUnk7F023748 *)&lbl_800E8B40);
         }
-        pSet->Unk7F023B34(m_pUnk520);
+        pSet->AddAnimation(m_pUnk520);
     }
     m_pUnk51C->KillAllAnimations();
     if (m_pUnk51C->PlayAnimation(a_rName) == TNULL)

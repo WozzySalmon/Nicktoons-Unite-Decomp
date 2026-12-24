@@ -28,8 +28,8 @@ public:
     virtual TBOOL Show();
     virtual void Hide();
 
-    static TBOOL Unk7F01C90C(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL Unk7F01C92C(void *a_pOwner, TINT *a_pData);
+    static TBOOL DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Draw(void *a_pOwner, TINT *a_pData);
 
     void Unk0(TGUIDisplayContext *a_pContext, const TGUIRectangle &a_roRect, const TGUIColour &a_roColour) TSTRIPPED;
 

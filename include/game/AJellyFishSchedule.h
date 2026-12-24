@@ -15,7 +15,7 @@ public:
     AJellyFishSchedule();
 
     // Returns the entity that owns this schedule (m_pUnk0C).
-    class AJellyFish *Unk7F0D5D20() const;
+    class AJellyFish *GetJellyFish() const;
 
     // Stand-in for an empty string the original's .rodata keeps after
     // "bad_alloc"; the function that used it was stripped by the linker.

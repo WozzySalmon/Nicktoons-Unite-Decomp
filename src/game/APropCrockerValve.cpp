@@ -120,7 +120,7 @@ void APropCrockerValve::Unk7F129380(TBOOL a_bUnk)
             if (m_iUnk180 == 1 && m_pUnk38 != TNULL) {
                 TBOOL bValid = (m_pUnk38->m_iUnk230 != -1);
                 if (bValid)
-                    m_pUnk38->Unk7F1FD024();
+                    m_pUnk38->Explode();
             }
             m_pUnk38 = TNULL;
         } else {

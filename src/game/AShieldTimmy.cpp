@@ -67,7 +67,7 @@ void AShieldTimmy::Unk7F1ECBF8()
         AShield::Unk7F1ECBF8();
         Unk7F1EF680();
         if (m_pUnk180 != TNULL) {
-            m_pUnk180->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk180->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk180 = TNULL;
         }
     }
@@ -84,7 +84,7 @@ void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
             TFLOAT fMax = 0.45f;
             m_fUnk184 = fMin + (fMax - fMin) * pRandom->GetFloat();
             if (g_oShieldTimmyFreeList.IsEmpty() == 0 && m_pUnk180 != TNULL) {
-                AParticle *pParticle = m_pUnk180->Unk7F233D80();
+                AParticle *pParticle = m_pUnk180->EmitOne();
                 if (pParticle != TNULL) {
                     TFLOAT fMinusX = -1.0f;
                     TFLOAT fX = 2.0f * pRandom->GetFloat() + fMinusX;
@@ -139,7 +139,7 @@ void AShieldTimmy::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rD
     void *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_80197208, a_rPosition, a_rDirection, 1);
     AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197208);
-    pObj->Unk7F233DBC(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
+    pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
 }
 
 void TUnk7F1EF680List::Unk7F1EFD44()

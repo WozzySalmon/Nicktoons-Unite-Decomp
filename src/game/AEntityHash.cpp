@@ -295,7 +295,7 @@ TUINT32 AEntityHash::NextTimeStamp()
     if (uiOld > ms_uiTimeStamp) {
         ms_uiTimeStamp = 1;
         if (m_pManager != TNULL)
-            m_pManager->Unk7F080B2C(0);
+            m_pManager->SetAllTimeStamps(0);
     }
     return ms_uiTimeStamp;
 }

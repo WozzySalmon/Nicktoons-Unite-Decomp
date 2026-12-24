@@ -79,7 +79,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
             TINT iCount = (TINT)m_fUnk68;
             if (iCount > 0) {
                 for (TINT i = 0; i < iCount; i++) {
-                    AParticle *pParticle = m_pUnk64->Unk7F233D80();
+                    AParticle *pParticle = m_pUnk64->EmitOne();
                     if (pParticle != TNULL) {
                         pParticle->SetMatrix(m_aMatrices[m_iUnk570]);
                         if (++m_iUnk570 > 0x13)
@@ -88,7 +88,7 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
                 }
                 m_fUnk68 -= (TFLOAT)iCount;
             }
-            m_pUnk64->Unk7F233FCC();
+            m_pUnk64->FaceCamera();
         }
 
         TVector4 vDirection = m_vUnk20;

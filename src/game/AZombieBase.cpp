@@ -150,7 +150,7 @@ void AZombieBase::Unk7F1A4A48(AEntityParams *a_pProperties)
     }
     if (IsPossessed() == TTRUE)
         TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F07FA60());
-    ANTEntityManager::ms_pSingleton->Unk7F08186C(m_oSpawn.m_iType, 4, TTRUE);
+    ANTEntityManager::ms_pSingleton->ReserveEnemyType(m_oSpawn.m_iType, 4, TTRUE);
 }
 
 void AZombieBase::PostCreate()

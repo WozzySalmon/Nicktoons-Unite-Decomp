@@ -51,7 +51,7 @@ void AGoddardISDBehaviour::SelectSchedule()
         if (m_pUnkC4 != TNULL)
             bInRange = m_pUnkC4->m_fUnk0C == 0.0f;
         if (bInRange) {
-            switch (Unk7F0EAFEC(GetSelectedEnemyDistanceSq())) {
+            switch (ChooseWeapon(GetSelectedEnemyDistanceSq())) {
             case 0x19:
                 iSchedule = 0x4D;
                 break;
@@ -135,7 +135,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
     return AEnemyBehaviour::NeedsNewEnemy();
 }
 
-TINT AGoddardISDBehaviour::Unk7F0EAFEC(TFLOAT a_fDistSq)
+TINT AGoddardISDBehaviour::ChooseWeapon(TFLOAT a_fDistSq)
 {
     TUnk80195B4CFloats *pFloats = g_pUnk80195B4C->m_pUnk8;
     TINT iState;

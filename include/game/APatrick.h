@@ -23,10 +23,10 @@ public:
     virtual void Unk149(); // slot 149
     virtual TBOOL Unk7F0A946C(); // slot 150
     virtual void Unk7F0A9800(); // slot 151
-    virtual const TCHAR *Unk7F0A99A4(); // slot 152
+    virtual const TCHAR *GetFaceName(); // slot 152
 
     // Called by Unk7F0A8DD8: whether the current animation is a fly-through.
-    TBOOL Unk7F09AD78();
+    TBOOL IsPlayingFlyThrough();
 
     // Stand-ins for inline members removed by the original linker: their
     // strings stay in this unit's .rodata in this order.

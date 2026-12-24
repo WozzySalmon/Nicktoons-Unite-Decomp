@@ -313,11 +313,11 @@ ACrocker::~ACrocker()
         lbl_801958A0->Unk7F05F410(pModel);
     }
     if (m_pUnk58C) {
-        m_pUnk58C->Unk7F22CF78();
+        m_pUnk58C->Kill();
         m_pUnk58C = TNULL;
     }
     if (m_pUnk590) {
-        m_pUnk590->Unk7F22CF78();
+        m_pUnk590->Kill();
         m_pUnk590 = TNULL;
     }
     if (m_pUnk678) {
@@ -443,7 +443,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x81: {
         if (m_pUnk554) {
-            m_pUnk554->Unk7F22CF48(0, 1);
+            m_pUnk554->StopEmitting(0, 1);
             m_pUnk554 = TNULL;
         }
         TVector4 vMove = m_vUnk620;
@@ -592,11 +592,11 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
             m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     } else {
         if (m_pUnk58C) {
-            m_pUnk58C->Unk7F22CF78();
+            m_pUnk58C->Kill();
             m_pUnk58C = TNULL;
         }
         if (m_pUnk590) {
-            m_pUnk590->Unk7F22CF78();
+            m_pUnk590->Kill();
             m_pUnk590 = TNULL;
         }
     }
@@ -1073,7 +1073,7 @@ void ACrocker::StartWandEffect(TINT a_iEffect)
         if (!m_pUnk554)
             return;
     }
-    m_pUnk554->GetEmitter(lbl_80196EFC)->Unk7F233D80();
+    m_pUnk554->GetEmitter(lbl_80196EFC)->EmitOne();
 }
 
 void ACrocker::UpdateWandEffect()
@@ -1102,7 +1102,7 @@ void ACrocker::UpdateWandEffect()
 void ACrocker::StopWandEffect()
 {
     if (m_pUnk554) {
-        m_pUnk554->Unk7F22CF48(0, 1);
+        m_pUnk554->StopEmitting(0, 1);
         m_pUnk554 = TNULL;
         m_iUnk558 = 0;
     }

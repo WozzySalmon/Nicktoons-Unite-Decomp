@@ -46,7 +46,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
         lbl_80196FFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != 0) {
         m_pUnk1E4 = pEffect->GetEmitter(lbl_80196FFC);
-        AParticle *pObj = m_pUnk1E4->Unk7F233D80();
+        AParticle *pObj = m_pUnk1E4->EmitOne();
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
             v.y += -0.02f;
@@ -68,7 +68,7 @@ void ACrystalCentre::Hide()
     m_iUnk188 = 0;
     m_iUnk1E0 = 0;
     if (m_pUnk1E4 != 0) {
-        m_pUnk1E4->m_pUnkC->m_pUnk0->Unk7F22CF78();
+        m_pUnk1E4->m_pUnkC->m_pUnk0->Kill();
         m_pUnk1E4 = 0;
     }
 }
@@ -79,12 +79,12 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         return;
 
     if (m_iUnk1E0 == 2) {
-        if (m_pUnk1E4 != 0 && m_pUnk1E4->Unk7F233E20() != 0)
+        if (m_pUnk1E4 != 0 && m_pUnk1E4->GetNumParticles() != 0)
             return;
         m_iUnk188 = 0;
         m_iUnk1E0 = 0;
         if (m_pUnk1E4 != 0) {
-            m_pUnk1E4->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk1E4->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk1E4 = 0;
         }
         return;

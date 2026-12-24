@@ -80,7 +80,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 if (pMotor->m_iUnk16C != 0) {
                     TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.1f, 0.5f);
                     m_bUnk14 = TFALSE;
-                    ((AJimmy *)m_pEntity)->Unk7F099AB4(1);
+                    ((AJimmy *)m_pEntity)->EndGearCharge(1);
 
                     TVector4 vDirection = ((AJimmy *)m_pEntity)->GetFacing();
                     TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vUnk170;

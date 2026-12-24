@@ -19,7 +19,7 @@ public:
 
     virtual void UpdateAttachments(); // slot 55
     virtual TINT Unk145(); // slot 145
-    static void Unk7F0DF95C(void *a_pArg);
+    static void UpdateAttachmentsCallback(void *a_pArg);
 };
 
 #endif

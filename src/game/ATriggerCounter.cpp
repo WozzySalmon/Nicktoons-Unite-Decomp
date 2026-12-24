@@ -61,12 +61,12 @@ void ATriggerCounter::PostCreate()
 {
     TINT i;
     ANTEntityManager *pSingleton;
-    m_pActivator = ANTEntityManager::ms_pSingleton->Unk7F081A3C(m_strActivator);
+    m_pActivator = ANTEntityManager::ms_pSingleton->FindEntity(m_strActivator);
     for (i = 0; i < 0x21; i++) {
         if (m_aStartTargets[i] && m_aStartTargets[i].Length()) {
             pSingleton = ANTEntityManager::ms_pSingleton;
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_aStartTargets[i]);
-            m_apTargets[i] = pSingleton->Unk7F081A3C(strName);
+            m_apTargets[i] = pSingleton->FindEntity(strName);
         } else {
             m_apTargets[i] = TNULL;
         }

@@ -46,25 +46,25 @@ public:
     ANTEntityManager();
     virtual ~ANTEntityManager();
 
-    ANTWorldEntity *Unk7F080774(TClass *a_pClass);
-    void Unk7F0807D8(ANTWorldEntity *a_pEntity);
-    void Unk7F080828(ANTWorldEntity *a_pEntity);
-    void Unk7F080878(ANTWorldEntity *a_pEntity);
-    TBOOL Unk7F080938(TClass *a_pClass);
-    void Unk7F0809E4(TFLOAT a_fDeltaTime);
-    void Unk7F080B2C(TUINT a_uiUnk);
-    void Unk7F080B88(const TString8 &a_rName);
-    void Unk7F0811DC();
-    void Unk7F081680(void *a_pUnk, TINT a_iUnk);
-    ANTWorldEntity *Unk7F081718(TINT a_iId);
-    ANTWorldEntity *Unk7F081798(const TString8 &a_rName);
-    void Unk7F08186C(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd);
-    void Unk7F081990();
-    ANTWorldEntity *Unk7F081A3C(const TPString8 &a_rName);
+    ANTWorldEntity *CreateEntity(TClass *a_pClass);
+    void HideEntity(ANTWorldEntity *a_pEntity);
+    void AddEntity(ANTWorldEntity *a_pEntity);
+    void RemoveEntity(ANTWorldEntity *a_pEntity);
+    TBOOL HasEntityOfClass(TClass *a_pClass);
+    void Update(TFLOAT a_fDeltaTime);
+    void SetAllTimeStamps(TUINT a_uiUnk);
+    void LoadEntities(const TString8 &a_rName);
+    void LinkTargets();
+    void UpdateVisibility(void *a_pUnk, TINT a_iUnk);
+    ANTWorldEntity *FindById(TINT a_iId);
+    ANTWorldEntity *FindByName(const TString8 &a_rName);
+    void ReserveEnemyType(TINT a_iKey, TINT a_iCount, TBOOL a_bAdd);
+    void CreateReservedEnemies();
+    ANTWorldEntity *FindEntity(const TPString8 &a_rName);
     // Empty in the retail build; both callers pass the matrix they are
     // about to give an entity (r3), so it is not a member call.
     static void Unk7F081A60(TMatrix44 &a_rMatrix);
-    void Unk7F081A64(TINT a_iUnk);
+    void SetPickupsFrozen(TINT a_iUnk);
 
     // Stand-ins for members removed by the original linker. Their strings
     // and the two 6.0f constants remain in ANTEntityManager.cpp's .rodata

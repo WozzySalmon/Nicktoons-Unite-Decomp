@@ -113,7 +113,7 @@ void AWeaponAirBlaster::Unk7F18C154()
     if (m_pEffect) {
         AParticleEmitter *pObjects = m_pEffect->GetEmitter(lbl_80196E20);
         for (TINT i = 0; i < 3; i++) {
-            AParticle *pParticle = pObjects->Unk7F233D80();
+            AParticle *pParticle = pObjects->EmitOne();
             if (pParticle) {
                 pParticle->m_fUnk5C = s_aAirBlasterSphereSizes[i];
                 m_afCharge[i] = 0.0f;
@@ -164,7 +164,7 @@ void AWeaponAirBlaster::Unk7F18BA1C()
         ++pEffect;
     } while (--iCount != 0);
     if (m_pEffect) {
-        m_pEffect->Unk7F22CF78();
+        m_pEffect->Kill();
         m_pEffect = TNULL;
     }
 }
@@ -187,7 +187,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
             ++pEffect;
         } while (--iCount != 0);
         if (m_pEffect) {
-            m_pEffect->Unk7F22CF78();
+            m_pEffect->Kill();
             m_pEffect = TNULL;
         }
     }

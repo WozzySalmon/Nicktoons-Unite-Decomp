@@ -36,7 +36,7 @@ APickupLife::APickupLife()
     Unk7F149254(0.0f);
     {
         TString8 strName("LifePickUp");
-        Unk7F144D98(strName);
+        CreateModel(strName);
     }
     m_uiUnk15C = 0xB;
 }
@@ -49,9 +49,9 @@ APickupLife::~APickupLife()
     }
 }
 
-void APickupLife::Unk7F142384()
+void APickupLife::Activate()
 {
-    APickupSphere::Unk7F142384();
+    APickupSphere::Activate();
     m_fUnk248 = 1.0f;
     m_pUnk240->SetVisible(1);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
@@ -59,14 +59,14 @@ void APickupLife::Unk7F142384()
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
 
-void APickupLife::Unk7F1423E4()
+void APickupLife::Deactivate()
 {
-    APickupSphere::Unk7F1423E4();
+    APickupSphere::Deactivate();
 }
 
-void APickupLife::Unk7F142E48(TINT a_iUnk)
+void APickupLife::SetPickupFrozen(TINT a_iUnk)
 {
-    APickupSphere::Unk7F142E48(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iUnk);
     TBOOL bFlag = TFALSE;
     if (m_iUnk130 != 4 && m_iUnk130 != 1)
         bFlag = TTRUE;
@@ -74,7 +74,7 @@ void APickupLife::Unk7F142E48(TINT a_iUnk)
         m_pUnk240->SetVisible(a_iUnk ^ 1);
 }
 
-void APickupLife::Unk7F144D98(const TString8 &a_rName)
+void APickupLife::CreateModel(const TString8 &a_rName)
 {
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound;
@@ -89,20 +89,20 @@ void APickupLife::Unk7F144D98(const TString8 &a_rName)
 
     m_pUnk240->GetModelRef()->Unk7F05C808();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
-    Unk7F145064();
+    CreateAnimations();
     m_pUnk240->SetVisible(0);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
 
-void APickupLife::Unk7F145064()
+void APickupLife::CreateAnimations()
 {
     ANamedAnimationSet *pAnim = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Unk7F02322C(&g_strUnk80196E60, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
-    pAnim->Unk7F023B34(m_pUnk244);
+    m_pUnk244->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
+    pAnim->AddAnimation(m_pUnk244);
 }
 
 void APickupLife::SetPosition(const TVector4 &a_rcPosition)
@@ -129,13 +129,13 @@ void APickupLife::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickupLife::Unk7F1428AC()
+void APickupLife::OnCollected()
 {
     if (m_pUnk240 != TNULL) {
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk240);
         m_pUnk240 = TNULL;
     }
-    APickupSphere::Unk7F1428AC();
+    APickupSphere::OnCollected();
 }
 
 void APickupLife::PreRenderUpdate()

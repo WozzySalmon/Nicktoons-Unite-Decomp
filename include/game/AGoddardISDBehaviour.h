@@ -28,7 +28,7 @@ public:
 
     // Chooses an animation state from a squared distance and the three
     // ranges in lbl_80195B4C; writes it to the owner's slot 95.
-    TINT Unk7F0EAFEC(TFLOAT a_fDistSq);
+    TINT ChooseWeapon(TFLOAT a_fDistSq);
 
     // Stand-ins for functions the original linker removed: their floats
     // are in this unit's .rodata after the retained functions' constants.

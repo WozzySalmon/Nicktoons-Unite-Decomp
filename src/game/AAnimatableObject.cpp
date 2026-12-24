@@ -117,7 +117,7 @@ TBOOL AAnimatableObject::CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TI
 
 TBOOL AAnimatableObject::HasAnimation(const TPString8 &a_rcName) const
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     return pAnimation != TNULL;
 }
 
@@ -128,7 +128,7 @@ TUnk7F02496C *AAnimatableObject::PlayAnimation(const TPString8 &a_rcName)
 
 TUnk7F02496C *AAnimatableObject::TryPlayAnimation(const TPString8 &a_rcName)
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     if (pAnimation == TNULL)
         return TNULL;
     return m_oUnk18.PlayAnim(a_rcName, -1.0f);
@@ -166,7 +166,7 @@ static TSTRIPPED TFLOAT AAnimatableObject_StrippedZero() { return 0.0f; }
 
 TFLOAT AAnimatableObject::GetAnimationDuration(const TPString8 &a_rcName)
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(a_rcName);
+    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     if (pAnimation)
         return pAnimation->m_fUnk28;
     return -1.0f;

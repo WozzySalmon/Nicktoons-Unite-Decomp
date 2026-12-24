@@ -13,8 +13,8 @@ public:
     APhaseSoldierSchedule();
 
     // Non-virtual helpers, before the static initialiser.
-    class APhaseSoldier *Unk7F0EDF28();
-    class APhaseSoldierBehaviour *Unk7F0EDF34();
+    class APhaseSoldier *GetSoldier();
+    class APhaseSoldierBehaviour *GetSoldierBehaviour();
 
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16

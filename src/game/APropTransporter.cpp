@@ -48,7 +48,7 @@ void APropTransporter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
     ATriggerUtil *pList = this;
 
-    pList->SetTargetEntity(pSingleton->Unk7F081A3C(TPString8::Create(pPool, pList->GetTargetName(0))), 0);
+    pList->SetTargetEntity(pSingleton->FindEntity(TPString8::Create(pPool, pList->GetTargetName(0))), 0);
     Unk7F13A280(ATriggerUtil::GetFirstTarget(), &m_vDestination);
 }
 

@@ -234,12 +234,12 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
         for (TINT i = 0; i < a_iCount; i++) {
             TUnk7F0C4D4C *pNode = new TUnk7F0C4D4C;
             // The cast is made once, with its null check, before the store.
-            AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->Unk7F080774(pClass));
+            AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->CreateEntity(pClass));
             pNode->m_pUnk08 = pEnemy;
             pNode->m_pUnk08->Reset(0);
             pNode->m_pUnk08->SetInHash(0);
             pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
-            ANTEntityManager::ms_pSingleton->Unk7F080878(pNode->m_pUnk08);
+            ANTEntityManager::ms_pSingleton->RemoveEntity(pNode->m_pUnk08);
             m_aoUnk04[a_iKey].PushBack(pNode);
         }
     }
@@ -254,7 +254,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
     AEnemy *pEnemy = TNULL;
     if (!m_aoUnk04[a_iType].IsEmpty()) {
         TUnk7F0C4D4C *pNode = m_aoUnk04[a_iType].PopBack();
-        ANTEntityManager::ms_pSingleton->Unk7F080828(pNode->m_pUnk08);
+        ANTEntityManager::ms_pSingleton->AddEntity(pNode->m_pUnk08);
         m_aoUnkDC[a_iType].PushBack(pNode);
         pEnemy = pNode->m_pUnk08;
     }
@@ -267,7 +267,7 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
                 pNode->m_pUnk08->m_pUnk3F0->RemoveEnemy(pNode->m_pUnk08);
                 pNode->Remove();
                 pEnemy = pNode->m_pUnk08;
-                ANTEntityManager::ms_pSingleton->Unk7F080828(pEnemy);
+                ANTEntityManager::ms_pSingleton->AddEntity(pEnemy);
                 m_aoUnkDC[a_iType].PushBack(pNode);
                 break;
             }
@@ -320,7 +320,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
         a_pEnemy->Reset(0);
         a_pEnemy->SetInHash(0);
         a_pEnemy->ClearUnkB8Bit6();
-        ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
+        ANTEntityManager::ms_pSingleton->RemoveEntity(a_pEnemy);
         m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);
     }
 }

@@ -28,7 +28,7 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
                     m_pEmitter = pSystem->GetEmitter(lbl_80197148);
             }
             if (m_pEmitter != TNULL) {
-                AParticle *pParticle = m_pEmitter->Unk7F233D80();
+                AParticle *pParticle = m_pEmitter->EmitOne();
                 if (pParticle) {
                     pParticle->m_fUnk5C = a_fValue;
                     pFollower->Unk7F1F8394(a_pEntity, pParticle);
@@ -40,7 +40,7 @@ TUnk7F1F8380 *TUnk80195D88::Unk7F1F85B4(ANTWorldEntity *a_pEntity, TFLOAT a_fVal
                             iActive++;
                     }
                     if (iActive == 0) {
-                        m_pEmitter->m_pUnkC->m_pUnk0->Unk7F22CF78();
+                        m_pEmitter->m_pUnkC->m_pUnk0->Kill();
                         m_pEmitter = TNULL;
                     }
                 }
@@ -70,7 +70,7 @@ void TUnk80195D88::Unk7F1F8718(ANTWorldEntity *a_pEntity)
             }
         }
         if (iActive == 0) {
-            m_pEmitter->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            m_pEmitter->m_pUnkC->m_pUnk0->Kill();
             m_pEmitter = TNULL;
         }
     }

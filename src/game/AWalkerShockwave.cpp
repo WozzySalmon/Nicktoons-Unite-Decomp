@@ -56,7 +56,7 @@ AWalkerShockwave::~AWalkerShockwave()
 
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pAnim);
+        oSet->RemoveAnimation(m_pAnim);
     }
 
     delete m_pAnim;
@@ -72,8 +72,8 @@ void AWalkerShockwave::Unk7F1EB470()
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
-    m_pAnim->Unk7F02322C(&lbl_80196E64, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pAnim);
+    m_pAnim->Create(&lbl_80196E64, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pAnim);
 }
 
 void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk)

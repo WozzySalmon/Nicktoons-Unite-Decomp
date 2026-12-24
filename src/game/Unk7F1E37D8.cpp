@@ -53,7 +53,7 @@ void TUnk7F1E37D8::Unk7F1E3988()
 {
     m_iUnk34 = 0;
     if (m_pEmitter) {
-        m_pEmitter->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+        m_pEmitter->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pEmitter = TNULL;
     }
 }
@@ -113,7 +113,7 @@ static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 void TUnk7F1E37D8::Unk7F1E3D3C(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
 {
     if (m_pEmitter) {
-        AParticle *pParticle = m_pEmitter->Unk7F233D80();
+        AParticle *pParticle = m_pEmitter->EmitOne();
         if (pParticle) {
             pParticle->m_vUnk10 = a_rPosition;
             UpdateAge(pParticle, a_fDeltaTime);

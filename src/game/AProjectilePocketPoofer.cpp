@@ -62,7 +62,7 @@ void AProjectilePocketPoofer::Unk7F186EC4(TUnk7F16D5C4 *a_pOwner, TINT a_iType)
     if (m_pUnk48) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_801971B0);
         TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xC), 0xC);
-        AParticle *pParticle = (AParticle *)pObj->Unk7F233D80();
+        AParticle *pParticle = (AParticle *)pObj->EmitOne();
         if ((m_pUnk50 = pParticle) != TNULL) {
             TFLOAT fUnk5C;
             if (a_iType != 0) {
@@ -89,7 +89,7 @@ void AProjectilePocketPoofer::Unk06()
     TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
         lbl_801971AC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
-        m_pUnk4C->Unk7F22CF48(0, 1);
+        m_pUnk4C->StopEmitting(0, 1);
         m_pUnk4C = TNULL;
     }
     if (m_pUnk50) {
@@ -97,7 +97,7 @@ void AProjectilePocketPoofer::Unk06()
         m_pUnk50 = TNULL;
     }
     if (m_pUnk48) {
-        m_pUnk48->Unk7F22CF78();
+        m_pUnk48->Kill();
         m_pUnk48 = TNULL;
     }
     m_pUnk44 = TNULL;

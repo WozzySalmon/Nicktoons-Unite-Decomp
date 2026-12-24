@@ -38,12 +38,12 @@ public:
     virtual void Unk7F0804C4(); // slot 121
 
     // Non-virtual helpers (all before the static initialiser).
-    APhaseSoldierBehaviour *Unk7F0EBE84();
-    void Unk7F0EC274();
-    void Unk7F0EC3C0();
-    TBOOL Unk7F0EC400();
-    void Unk7F0EC950(TINT a_iState);
-    static void Unk7F0ECF1C(void *a_pArg);
+    APhaseSoldierBehaviour *GetSoldierBehaviour();
+    void StartSummon();
+    void CancelSummon();
+    TBOOL CanSummon();
+    void SetIdleMode(TINT a_iState);
+    static void UpdateAttachmentsCallback(void *a_pArg);
 
     TINT m_iUnk400;                // 0x400: locator bone name
     TINT m_iUnk404;                // 0x404

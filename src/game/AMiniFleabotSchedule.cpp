@@ -47,7 +47,7 @@ void AMiniFleabotSchedule::OnTaskFailed(TINT a_iUnk)
     if (a_iUnk == 0x63) {
         // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
         // null check the original doesn't have (as in AFleabotBossSchedule).
-        ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0FBA10();
+        ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->StopJumpEffect();
         return;
     }
     AEnemySchedule::OnTaskFailed(a_iUnk);

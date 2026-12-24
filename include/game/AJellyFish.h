@@ -21,29 +21,29 @@ public:
     virtual ~AJellyFish(); // slot 1
 
     // The non-virtual helpers keep their addresses' names.
-    void Unk7F0D4058(TINT a_iUnk);
-    void Unk7F0D3F80();
-    TBOOL Unk7F0D4A00(const class TPString8 &a_rName);
-    TINT Unk7F0D4B14();
-    void Unk7F0D4D1C(TINT a_iUnk);
-    void Unk7F0D505C(TUnk7F129738 *a_pUnk);
+    void SetStage(TINT a_iUnk);
+    void CheckContact();
+    TBOOL PlayLoopingAnimation(const class TPString8 &a_rName);
+    TINT ChooseDestination();
+    void EndMove(TINT a_iUnk);
+    void ClearLure(TUnk7F129738 *a_pUnk);
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F15092C(ANTWorldEntity *a_pEntity); // slot 89
-    virtual void Unk7F0D3BCC(); // slot 90
-    virtual TObject *Unk7F0D3C04(); // slot 91
-    virtual void Unk7F0D3C78(); // slot 92
-    virtual void Unk7F0D3D58(); // slot 93
-    virtual void Unk7F0D3CE8(); // slot 94
-    virtual void Unk7F0D4E44(TUnk7F129738 *a_pUnk); // slot 95
-    virtual void Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut); // slot 96
-    virtual void Unk7F0D4604(TFLOAT a_fDeltaTime); // slot 97
-    virtual void Unk7F0D48F4(TINT a_iUnk); // slot 98
-    virtual void Unk7F0D4A50(TFLOAT a_fDeltaTime); // slot 99
+    virtual void OnSteppedOn(ANTWorldEntity *a_pEntity); // slot 89
+    virtual void SelectSchedule(); // slot 90
+    virtual TObject *CreateBehaviour(); // slot 91
+    virtual void CreateSchedule(); // slot 92
+    virtual void CreateNavigator(); // slot 93
+    virtual void CreateMotor(); // slot 94
+    virtual void SetLure(TUnk7F129738 *a_pUnk); // slot 95
+    virtual void StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut); // slot 96
+    virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 97
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 98
+    virtual void UpdateIdleAnimation(TFLOAT a_fDeltaTime); // slot 99
 
     TUnk7F129738 *m_pUnk260;   // 0x260: the DoodleBob state being used, TNULL when none
     TINT m_iUnk264;            // 0x264: the jellyfish's state (0..5)

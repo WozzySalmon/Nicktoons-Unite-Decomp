@@ -214,7 +214,7 @@ void ARenderer::Unk7F055888()
         rPlane.w = -rPlane.w;
     }
     if (ANTEntityManager::ms_iUnk04 != 0)
-        ANTEntityManager::ms_pSingleton->Unk7F081680(aPlanes, 6);
+        ANTEntityManager::ms_pSingleton->UpdateVisibility(aPlanes, 6);
     TBOOL bModels = TTRUE;
     if (TUnk80195870::ms_pSingleton == TNULL)
         bModels = TFALSE;

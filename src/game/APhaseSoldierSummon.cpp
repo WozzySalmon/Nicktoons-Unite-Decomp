@@ -38,7 +38,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05CBEC();
     oModel->Unk7F05CD80(1);
-    Unk7F1E75A8();
+    CreateAnimations();
     m_refUnk15C = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("fx_phasesoldierchargeglow", TNULL));
     m_refUnk15C->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_refUnk15C->m_uiUnk14 |= 0x10;
@@ -57,20 +57,20 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
-        oSet->Unk7F023B6C(m_pUnk160);
+        oSet->RemoveAnimation(m_pUnk160);
     }
     if (m_pUnk160)
         delete m_pUnk160;
 }
 
-void APhaseSoldierSummon::Unk7F1E75A8()
+void APhaseSoldierSummon::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk160 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk160->Unk7F02322C(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk160);
+    m_pUnk160->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk160);
 }
 
 void APhaseSoldierSummon::Unk81()
@@ -79,12 +79,12 @@ void APhaseSoldierSummon::Unk81()
     if (m_iUnk150 == 0) {
         m_iUnk150 = 1;
         m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184;
-        Unk7F1E7BB8(0.0f);
+        SetEffectOpacity(0.0f);
         SetVisible(1);
         m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
-            AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->Unk7F233D80();
+            AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->EmitOne();
             m_oUnk170.Unk7F1E8F50(pParticle);
         }
         SetPosition(m_pUnk158->m_vTranslation);
@@ -102,24 +102,24 @@ void APhaseSoldierSummon::Unk82()
         m_fUnk154 = pInner->m_fUnk188 * (1.0f - m_fUnk154 / pInner->m_fUnk184);
     }
     if (m_iUnk150 != 3 && m_pUnk1E8) {
-        ((AParticleSystemGeneric *)m_pUnk1E8)->Unk7F22CF48(0, 1);
+        ((AParticleSystemGeneric *)m_pUnk1E8)->StopEmitting(0, 1);
         m_pUnk1E8 = TNULL;
     }
     m_iUnk150 = 3;
 }
 
-void APhaseSoldierSummon::Unk7F1E7910()
+void APhaseSoldierSummon::Stop()
 {
     m_iUnk150 = 0;
     SetVisible(0);
     m_pAnimD0->KillAllAnimations();
     m_oUnk170.Unk7F1E8FDC();
     if (m_pUnk1E0) {
-        ((AParticleSystemGeneric *)m_pUnk1E0)->Unk7F22CF78();
+        ((AParticleSystemGeneric *)m_pUnk1E0)->Kill();
         m_pUnk1E0 = TNULL;
     }
     if (m_pUnk1E4) {
-        ((AParticleSystemGeneric *)m_pUnk1E4)->Unk7F22CF48(0, 1);
+        ((AParticleSystemGeneric *)m_pUnk1E4)->StopEmitting(0, 1);
         m_pUnk1E4 = TNULL;
     }
 }
@@ -132,9 +132,9 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
         m_fUnk154 = fTime;
         if (fTime <= 0.0f) {
             m_iUnk150 = 2;
-            Unk7F1E7BB8(1.0f);
+            SetEffectOpacity(1.0f);
         } else {
-            Unk7F1E7BB8(1.0f - fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184);
+            SetEffectOpacity(1.0f - fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184);
         }
         break;
     }
@@ -142,9 +142,9 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fTime = m_fUnk154 - a_fDeltaTime;
         m_fUnk154 = fTime;
         if (fTime <= 0.0f) {
-            Unk7F1E7910();
+            Stop();
         } else {
-            Unk7F1E7BB8(fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188);
+            SetEffectOpacity(fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188);
         }
         break;
     }
@@ -176,7 +176,7 @@ void APhaseSoldierSummon::SetVisible(TINT a_iUnk)
     m_refUnk15C->Unk7F05C010(a_iUnk);
 }
 
-void APhaseSoldierSummon::Unk7F1E7BB8(TFLOAT a_fUnk)
+void APhaseSoldierSummon::SetEffectOpacity(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

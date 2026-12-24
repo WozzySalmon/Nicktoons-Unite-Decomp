@@ -106,7 +106,7 @@ AParticleEmitterType::~AParticleEmitterType()
         m_pUnkE4->Delete();
 }
 
-void AParticleEmitterType::Unk7F231638(const PProperties *a_pProperties)
+void AParticleEmitterType::Create(const PProperties *a_pProperties)
 {
     TPString8 strClassName;
     a_pProperties->GetRequiredPropertyValue(strClassName, g_strClassName);
@@ -313,7 +313,7 @@ static inline TUINT32 TintColour(TUINT32 a_uiColour, TFLOAT a_fR, TFLOAT a_fG, T
     return ((TUINT32)iR << 24) | ((TUINT32)iG << 16) | ((TUINT32)iB << 8) | (a_uiColour & 0xFF);
 }
 
-void AParticleEmitterType::Unk7F232300(TUINT32 a_uiColour)
+void AParticleEmitterType::TintColours(TUINT32 a_uiColour)
 {
     if (HasFlags(0x20))
         return;
@@ -597,9 +597,9 @@ void AParticleEmitter::Unk9()
             if (m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10) {
                 TVector4 vOrigin = m_pUnkC->m_pUnk0->m_vPosition;
                 m_pUnkC->m_vUnkB0.Add(vOrigin);
-                m_pUnkC->m_iUnk10 = Unk7F233B20(&m_pUnkC->m_vUnkB0, fRadius);
+                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vUnkB0, fRadius);
             } else {
-                m_pUnkC->m_iUnk10 = Unk7F233B20(&m_pUnkC->m_vUnkB0, fRadius);
+                m_pUnkC->m_iUnk10 = IsInView(&m_pUnkC->m_vUnkB0, fRadius);
             }
         }
     } else {
@@ -695,14 +695,14 @@ void AParticleEmitter::Unk9()
 
 // Was the emitter's sphere test: the sphere is built and the current render
 // context fetched, but the test itself is gone and every emitter is drawn.
-TINT AParticleEmitter::Unk7F233B20(const TVector4 *a_pCentre, TFLOAT a_fRadius)
+TINT AParticleEmitter::IsInView(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
     TSphere oSphere(a_pCentre->AsVector3(), a_fRadius);
     TRenderInterface::ms_pSingleton->GetCurrentContext();
     return 1;
 }
 
-TBOOL AParticleEmitter::Unk7F233B68()
+TBOOL AParticleEmitter::IsFinished()
 {
     if (m_pUnkC->m_iUnk84 == 1 || (m_pUnkC->m_iUnk88 == 1 && m_pUnkC->m_iUnkC0 == 0))
         return TTRUE;
@@ -714,7 +714,7 @@ TBOOL AParticleEmitter::Unk7F233B68()
     return TFALSE;
 }
 
-void AParticleEmitter::Unk7F233BD8(AParticleSystemCreateData *a_pData)
+void AParticleEmitter::Restart(AParticleSystemCreateData *a_pData)
 {
     m_pUnkC->m_fUnk78 = 0.0f;
     m_pUnkC->m_iUnk14 = 0;
@@ -736,12 +736,12 @@ void AParticleEmitter::Unk7F233BD8(AParticleSystemCreateData *a_pData)
     m_pUnkC->m_iUnkA0 = 0;
 }
 
-AParticle *AParticleEmitter::Unk7F233D80()
+AParticle *AParticleEmitter::EmitOne()
 {
     return Unk7(0.0f);
 }
 
-void AParticleEmitter::Unk7F233DBC(TINT a_iCount)
+void AParticleEmitter::EmitCount(TINT a_iCount)
 {
     if (a_iCount) {
         for (TINT i = 0; i < a_iCount; i++)
@@ -749,7 +749,7 @@ void AParticleEmitter::Unk7F233DBC(TINT a_iCount)
     }
 }
 
-TBOOL AParticleEmitter::Unk7F233E20()
+TBOOL AParticleEmitter::GetNumParticles()
 {
     return m_pUnkC->m_iUnkC0;
 }
@@ -767,7 +767,7 @@ TINT AParticleEmitter::Unk7F233E38()
 // Unread constants of functions the linker removed (see the .rodata pool).
 static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstant1() { return 1.0f; }
 
-AParticle *AParticleEmitter::Unk7F233E44()
+AParticle *AParticleEmitter::NewParticle()
 {
     AParticle *pParticle = TUnk7F21D4E8::ms_pSingleton->Unk7F21FC34();
     if (!pParticle)
@@ -793,7 +793,7 @@ AParticle *AParticleEmitter::Unk7F233E44()
 
 static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstants(TBOOL a_bUnk) { return a_bUnk ? -1.0f : 0.0f; }
 
-TBOOL AParticleEmitter::Unk7F233F84()
+TBOOL AParticleEmitter::CanEmit()
 {
     TINT iMax = m_pUnkC->m_pUnk4->m_iUnkB0;
     if (iMax > 0 && m_pUnkC->m_iUnkA0 >= iMax) {
@@ -807,7 +807,7 @@ TBOOL AParticleEmitter::Unk7F233F84()
 
 // Turns the matrix of each particle that has one (AParticle::m_pUnk6C) to
 // face the camera.
-void AParticleEmitter::Unk7F233FCC()
+void AParticleEmitter::FaceCamera()
 {
     TNodeList<AParticle>::Iterator it = TNULL;
     TVector4 vDown = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);

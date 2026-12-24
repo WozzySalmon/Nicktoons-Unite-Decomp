@@ -59,13 +59,13 @@ AGoddardSlotSelect::~AGoddardSlotSelect()
 
 }
 
-void AGoddardSlotSelect::Unk7F1D7B78(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
+void AGoddardSlotSelect::Init(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory)
 {
     m_pState140 = a_pState;
     m_pUnk60 = a_pMemory;
 }
 
-void Unk7F1D8838(TUnk7F1D8838Data *a_pData);
+void SlotChosenCallback(TUnk7F1D8838Data *a_pData);
 
 TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
 {
@@ -75,7 +75,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         if (m_pUnk60)
             delete m_pUnk60;
         m_pUnk60 = TNULL;
-        m_pState140->Unk7F1D7474(5);
+        m_pState140->SetStep(5);
         RemoveSelf();
         return TTRUE;
     }
@@ -125,13 +125,13 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState = m_iUnk350;
             break;
         case 2:
-            m_pState140->Unk7F1D7494();
-            m_pState140->Unk7F1D7474(0);
+            m_pState140->DeleteMemory();
+            m_pState140->SetStep(0);
             RemoveSelf();
             return TTRUE;
         default:
-            m_pState140->Unk7F1D7494();
-            m_pState140->Unk7F1D7474(4);
+            m_pState140->DeleteMemory();
+            m_pState140->SetStep(4);
             RemoveSelf();
             return TTRUE;
         }
@@ -214,11 +214,11 @@ void AGoddardSlotSelect::OnInsertion()
         oRecord.m_f5C = pColours->m_fUnk44;
         oRecord.m_f60 = pColours->m_fUnk48;
         oRecord.m_f64 = pColours->m_fUnk80;
-        Unk7F20F8C4(m_pMenu148, &oRecord, &Unk7F1D8838, &m_aCallback[i]);
+        Unk7F20F8C4(m_pMenu148, &oRecord, &SlotChosenCallback, &m_aCallback[i]);
     }
 
     m_pMenu148->m_pUnkC->m_iUnkBC = 1;
-    Unk7F1D8778();
+    UpdateEmptySlots();
     m_pMenu148->m_pUnkC->Unk7F21A84C(0);
 
     m_pMenu148->Unk7F2104F4(T2Locale::ms_pSingleton->GetString(0x118),
@@ -254,7 +254,7 @@ TBOOL AGoddardSlotSelect::ProcessCommand(TINT a_iCommand, const TInputInterface:
         : m_pMenu148->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void AGoddardSlotSelect::Unk7F1D8740()
+void AGoddardSlotSelect::ChooseSlot()
 {
     if (m_pUnk60->m_pUnkC->GetSlot(m_iSlot64)->m_iState)
         m_iStep144 = 2;
@@ -262,7 +262,7 @@ void AGoddardSlotSelect::Unk7F1D8740()
         m_iStep144 = 1;
 }
 
-void AGoddardSlotSelect::Unk7F1D8778()
+void AGoddardSlotSelect::UpdateEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
@@ -274,11 +274,11 @@ void AGoddardSlotSelect::Unk7F1D8778()
     m_pMenu148->Unk7F20F970(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
-void Unk7F1D8838(TUnk7F1D8838Data *a_pData)
+void SlotChosenCallback(TUnk7F1D8838Data *a_pData)
 {
     TINT iIndex = a_pData->m_iIndex;
     AGoddardSlotSelect *pOwner = a_pData->m_pOwner;
     pOwner->m_iSlot64 = iIndex;
     if (iIndex <= 2)
-        a_pData->m_pOwner->Unk7F1D8740();
+        a_pData->m_pOwner->ChooseSlot();
 }

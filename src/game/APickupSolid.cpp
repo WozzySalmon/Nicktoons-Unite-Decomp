@@ -33,7 +33,7 @@ APickupSolid::APickupSolid(TINT a_iUnk160, const TString8 &a_rName, TFLOAT a_fUn
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.5f);
 }
 
-void APickupSolid::Unk7F142384()
+void APickupSolid::Activate()
 {
     m_pUnk180 = TNULL;
     m_iUnk184 = 0;
@@ -44,7 +44,7 @@ void APickupSolid::Unk7F142384()
     m_iUnk198 = 5;
     if (m_oUnkD0.Unk2C())
         m_oUnkD0.m_fUnk28 = 1.0f;
-    APickup2::Unk7F142384();
+    APickup2::Activate();
 }
 
 void APickupSolid::Tick(TFLOAT a_fDeltaTime)
@@ -75,15 +75,15 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
     Unk7F148004();
 }
 
-void APickupSolid::Unk7F1429D8(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
+void APickupSolid::Throw(ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset)
 {
-    APickup2::Unk7F1429D8(a_pUnk, a_rOffset);
+    APickup2::Throw(a_pUnk, a_rOffset);
     Unk7F148100();
 }
 
-void APickupSolid::Unk7F1428AC()
+void APickupSolid::OnCollected()
 {
-    APickup2::Unk7F1428AC();
+    APickup2::OnCollected();
     Unk7F148220();
 }
 
@@ -127,7 +127,7 @@ void APickupSolid::Unk7F147EC4(TFLOAT a_fDeltaTime)
     } else {
         SetVisible(0);
         SetInHash(TFALSE);
-        Unk7F1423E4();
+        Deactivate();
     }
 }
 

@@ -217,7 +217,7 @@ void ALoadingScreenState::OnRemoval()
     TUnk801956B4::ms_pSingleton->m_iUnkEC = m_iUnkDC;
 }
 
-void ALoadingScreenState::Unk7F009B24(TFLOAT a_fDeltaTime)
+void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)
 {
     TFLOAT fVar = a_fDeltaTime;
     Unk7F28FC74(fVar, 0.0f, 1.0f);
@@ -252,7 +252,7 @@ TBOOL ALoadingScreenState::OnUpdate(TFLOAT a_fDeltaTime)
         fScale = (TFLOAT)m_pUnk58->m_iUnkD4 / (TFLOAT)iDivisor;
     }
 
-    Unk7F009B24(fScale);
+    SetProgress(fScale);
 
     if (m_pUnk58->Unk7F06BFA4(a_fDeltaTime)) {
         Unk7F06C644(m_pUnk58);

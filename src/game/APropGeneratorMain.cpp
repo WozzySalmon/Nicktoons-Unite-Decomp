@@ -78,11 +78,11 @@ APropGeneratorMain::~APropGeneratorMain()
         TFree(m_apszBarriers1A0[i]);
     }
     if (m_pEffect1D8) {
-        m_pEffect1D8->Unk7F22CF78();
+        m_pEffect1D8->Kill();
         m_pEffect1D8 = TNULL;
     }
     if (m_pEffect1DC) {
-        m_pEffect1DC->Unk7F22CF78();
+        m_pEffect1DC->Kill();
         m_pEffect1DC = TNULL;
     }
     if (m_pModel1B0) {
@@ -194,7 +194,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     Unk7F12E540();
     SetVisible(0);
     SetInHash(TFALSE);
-    m_pUnk38->Unk7F1FD024();
+    m_pUnk38->Explode();
 
     TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
     TVector4 oPos = GetCentre();
@@ -250,7 +250,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
         return;
     if (m_iState1E0 == 3) {
         if (m_pUnk38 && m_pUnk38->m_iUnk230 == 2 && m_pUnk38->m_oUnk100.m_fUnk38 < 0.7f)
-            m_pUnk38->Unk7F1FD024();
+            m_pUnk38->Explode();
         return;
     }
     m_oValue224.Unk7F1F6ED4(a_fDeltaTime);
@@ -545,11 +545,11 @@ void APropGeneratorMain::Unk7F12E6C4()
 
     if (pTarget == TNULL) {
         if (m_pEffect1D8) {
-            m_pEffect1D8->Unk7F22CF48(0, 1);
+            m_pEffect1D8->StopEmitting(0, 1);
             m_pEffect1D8 = TNULL;
         }
         if (m_pEffect1DC) {
-            m_pEffect1DC->Unk7F22CF48(0, 1);
+            m_pEffect1DC->StopEmitting(0, 1);
             m_pEffect1DC = TNULL;
         }
         return;
@@ -684,11 +684,11 @@ void APropGeneratorMain::Unk7F12F3F4(TINT a_iUnk)
     if (m_pModel1C0) m_pModel1C0->Unk7F05C010(0);
     if (m_pModel1D4) m_pModel1D4->Unk7F05C010(0);
     if (m_pEffect1D8) {
-        m_pEffect1D8->Unk7F22CF48(0, 1);
+        m_pEffect1D8->StopEmitting(0, 1);
         m_pEffect1D8 = TNULL;
     }
     if (m_pEffect1DC) {
-        m_pEffect1DC->Unk7F22CF48(0, 1);
+        m_pEffect1DC->StopEmitting(0, 1);
         m_pEffect1DC = TNULL;
     }
     if (m_pModel1C8 != TNULL) {
@@ -719,7 +719,7 @@ TINT APropGeneratorMain::Unk7F12F624()
 void APropGeneratorMain::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iState1E0 == 3 && m_pUnk38) {
-        m_pUnk38->Unk7F1FD024();
+        m_pUnk38->Explode();
         m_pUnk38 = TNULL;
     }
 }

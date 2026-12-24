@@ -201,12 +201,12 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     Unk7F1914BC(a_fDeltaTime);
     if (m_pUnk48) {
         AParticleSystemGeneric *pObj = m_pUnk48->m_pUnkC->m_pUnk0;
-        if (pObj->m_pEmitter->Unk7F233E20() == 0) {
+        if (pObj->m_pEmitter->GetNumParticles() == 0) {
             TNodeList<AParticle>::Iterator it;
             TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
             for (it = rList.Begin(); it != rList.End(); it++)
                 it->m_iUnk6C = 0;
-            pObj->Unk7F22CF78();
+            pObj->Kill();
             m_pUnk48 = TNULL;
         } else {
             TNodeList<AParticle>::Iterator it;
@@ -214,7 +214,7 @@ void AWeaponFoamGloves::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
             for (it = rList.Begin(); it != rList.End(); it++, i++)
                 it->m_iUnk6C = i * 0x40 + (TUINT32)m_pUnk70;
-            m_pUnk48->Unk7F233FCC();
+            m_pUnk48->FaceCamera();
         }
     }
 }
@@ -338,7 +338,7 @@ void AWeaponFoamGloves::Unk7F191768()
     m_pUnk44->Unk7F1E6AEC(vLeft, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->m_vPosition = vLeft;
-        m_pUnk48->Unk7F233DBC(0x10);
+        m_pUnk48->EmitCount(0x10);
     }
     m_pUnk28->Unk7F05C25C(m_iUnk34, oMatrix);
     oMatrix.GetTranslation(vRight);
@@ -346,14 +346,14 @@ void AWeaponFoamGloves::Unk7F191768()
     m_pUnk40->Unk7F1E6AEC(vRight, fSpeed, iType, 0);
     if (m_pUnk48) {
         m_pUnk48->m_pUnkC->m_pUnk0->SetPosition(vRight);
-        m_pUnk48->Unk7F233DBC(0x10);
+        m_pUnk48->EmitCount(0x10);
         if (m_pUnk48) {
             TNodeList<AParticle>::Iterator it;
             TINT i = 0;
             TNodeList<AParticle> &rList = m_pUnk48->m_oParticleList;
             for (it = rList.Begin(); it != rList.End(); it++, i++)
                 it->m_iUnk6C = i * 0x40 + (TUINT32)m_pUnk70;
-            m_pUnk48->Unk7F233FCC();
+            m_pUnk48->FaceCamera();
         }
     }
     Unk7F18B524(1, 1);

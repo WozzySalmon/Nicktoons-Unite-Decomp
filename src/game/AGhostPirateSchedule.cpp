@@ -66,10 +66,10 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);
     }
     case 0x59:
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetStunned(1);
         return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x59);
     case 0x57: {
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(1);
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_fUnk15C = TUnk80195B34::ms_pSingleton->m_fUnk14;
         TVector4 vPoint;
@@ -80,7 +80,7 @@ TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
         return 0;
     }
     case 0x2A:
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(1);
         return AGhostSchedule::StartTask(0x2A);
     default:
         return AGhostSchedule::StartTask(a_iUnk);
@@ -152,13 +152,13 @@ void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         if (Unk7F0C7660() == 0)
             return;
         static_cast<AAINavigator *>(m_pUnk24)->Stop(1);
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(0);
         break;
     case 0x2A:
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetGhostly(0);
         break;
     case 0x59:
-        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(0);
+        ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->SetStunned(0);
         break;
     }
     AGhostSchedule::OnTaskFinished(a_iUnk, a_bUnk);

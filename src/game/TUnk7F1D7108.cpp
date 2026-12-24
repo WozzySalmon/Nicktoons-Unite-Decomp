@@ -22,23 +22,23 @@ void TUnk7F1D7108::OnRemoval()
     switch (m_iResult) {
     case 1: {
         AGoddardSlotSelect *pSelect = new AGoddardSlotSelect();
-        pSelect->Unk7F1D7B78(m_pUnkAC, m_pUnkB0);
+        pSelect->Init(m_pUnkAC, m_pUnkB0);
         AGameStateController::ms_pSingleton->Unk7F011918(pSelect);
         break;
     }
     case -2:
-        m_pUnkAC->Unk7F1D7474(6);
+        m_pUnkAC->SetStep(6);
         break;
     case -9:
-        m_pUnkAC->Unk7F1D7474(2);
+        m_pUnkAC->SetStep(2);
         break;
     case -7:
-        m_pUnkAC->Unk7F1D7494();
-        m_pUnkAC->Unk7F1D7474(4);
+        m_pUnkAC->DeleteMemory();
+        m_pUnkAC->SetStep(4);
         break;
     default:
-        m_pUnkAC->Unk7F1D7494();
-        m_pUnkAC->Unk7F1D7474(4);
+        m_pUnkAC->DeleteMemory();
+        m_pUnkAC->SetStep(4);
         break;
     }
 }

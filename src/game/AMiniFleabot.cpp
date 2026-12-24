@@ -108,7 +108,7 @@ AMiniFleabot::AMiniFleabot()
 
 AMiniFleabot::~AMiniFleabot()
 {
-    Unk7F0FDB98();
+    StopShockwave();
 }
 
 // The entity's model, through its animated object (an inline the original
@@ -129,7 +129,7 @@ static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
 void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk400 != 0 && m_oUnk420.m_iUnk3C != 0)
-        Unk7F0FB6CC(a_fDeltaTime);
+        UpdateJump(a_fDeltaTime);
 
     if (m_oUnk3D4.IsSet(3) && m_iUnk400 != 0) {
         SetState(0x63, -1.0f);
@@ -145,7 +145,7 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
         vForward = GetFacing();
         vForward.NormaliseXZ();
         if (vForward.GetAngleBetweenVector(vTarget) > lbl_801984C8 * 0.2f) {
-            Unk7F0FBA10();
+            StopJumpEffect();
             ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x64);
         }
     }
@@ -164,13 +164,13 @@ void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
     if (m_pUnk478 != TNULL) {
         m_fUnk470 += a_fDeltaTime;
         if (m_fUnk470 > 5.0f)
-            Unk7F0FBA10();
+            StopJumpEffect();
     }
-    Unk7F0FD650(a_fDeltaTime);
+    UpdateShockwave(a_fDeltaTime);
     AEnemy::Tick(a_fDeltaTime);
 }
 
-void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
+void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
 {
     TFLOAT fLookAhead = 0.0f;
     TVector4 vTarget;
@@ -203,7 +203,7 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
     }
 }
 
-void AMiniFleabot::Unk7F0FBA10()
+void AMiniFleabot::StopJumpEffect()
 {
     if (m_pUnk478 != TNULL) {
         m_fUnk470 = 0.0f;
@@ -298,7 +298,7 @@ void AMiniFleabot::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_p
 void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
 {
     if (m_pUnk478 != TNULL)
-        Unk7F0FBA10();
+        StopJumpEffect();
 
     switch (a_iUnk) {
     case 0x65: {
@@ -328,7 +328,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vUnk460 = m_vTranslation;
         m_iUnk408 = 0;
-        Unk7F0FC574();
+        PlanJump();
         m_iUnk400 = 1;
         return;
     case 0x62:
@@ -346,7 +346,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
             oModel->Unk7F05C25C(m_iUnk410, oMatrix);
         }
         oMatrix.GetTranslation(vFoot);
-        Unk7F0FD15C();
+        StartShockwave();
         m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         return;
@@ -390,7 +390,7 @@ static inline TBOOL IsCharacter(ANTWorldEntity *a_pEntity) { return a_pEntity->I
 // Picks where to jump next: a free path node around the target (nearer or
 // further, on one side or the other) that the bot can reach without hitting
 // anything, then plans the jump there.
-void AMiniFleabot::Unk7F0FC574()
+void AMiniFleabot::PlanJump()
 {
     TVector4 vTarget;
     TVector4 vDirection;
@@ -515,7 +515,7 @@ void AMiniFleabot::Unk7F0FC574()
         fApex = rLowest - 0.1f;
     m_oUnk420.Unk7F1ACD90(vGravity, m_vTranslation, vTarget, fApex);
     if (m_iUnk408 == 1)
-        Unk7F0FC574();
+        PlanJump();
 }
 
 void AMiniFleabot::OnDeath()
@@ -524,7 +524,7 @@ void AMiniFleabot::OnDeath()
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
-    Unk7F0FBA10();
+    StopJumpEffect();
     SetVisible(0);
     AEnemy::OnDeath();
 }
@@ -535,7 +535,7 @@ void AMiniFleabot::Reset(TINT a_iUnk)
     ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
 }
 
-void AMiniFleabot::Unk7F0FD15C()
+void AMiniFleabot::StartShockwave()
 {
     if (m_oModelRefs[0].Get() == TNULL)
         m_oModelRefs[0] = lbl_801958A0->Unk7F05F25C(TString8("fx_flearobotshockwave"));
@@ -595,7 +595,7 @@ void AMiniFleabot::Unk7F0FD15C()
     m_fUnk48C = 0.1f;
 }
 
-void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
+void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
 {
     if (m_oModelRefs[0].Get() == TNULL || m_oModelRefs[1].Get() == TNULL)
         return;
@@ -606,7 +606,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     m_oUnk490.Unk7F1F6ED4(a_fDeltaTime);
     m_oModelRefs[1]->Unk7F05CFAC(m_oUnk490.m_fUnk0, 0, m_oUnk490.GetUnk4(), 0);
     if (m_fUnk484 > 0.6f) {
-        Unk7F0FDB98();
+        StopShockwave();
         return;
     }
 
@@ -658,7 +658,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
     }
 }
 
-void AMiniFleabot::Unk7F0FDB98()
+void AMiniFleabot::StopShockwave()
 {
     AModelInstance *pShock = m_oModelRefs[0].Get();
     if (pShock) {
@@ -672,7 +672,7 @@ void AMiniFleabot::Unk7F0FDB98()
     }
 }
 
-// Stripped from the original; its constant follows Unk7F0FD650's.
+// Stripped from the original; its constant follows UpdateShockwave's.
 TFLOAT AMiniFleabot::UnkStrippedMinusOne() { return -1.0f; }
 
 // The original's remaining inline virtuals follow the static initialiser.

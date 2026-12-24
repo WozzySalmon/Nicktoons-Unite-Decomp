@@ -140,7 +140,7 @@ TUnk7F02496C *TUnk7F0247A4::PlayAnim(const TPString8 &a_rName, TFLOAT a_fWeight)
     if (pRef)
         return pRef;
 
-    TUnk7F022F6C *pAnimation = TRef<ANamedAnimationSet>(m_pNamedAnimationSet)->Unk7F023ECC(a_rName);
+    TUnk7F022F6C *pAnimation = TRef<ANamedAnimationSet>(m_pNamedAnimationSet)->GetAnimation(a_rName);
     if (pAnimation == TNULL)
         return TNULL;
 

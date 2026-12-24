@@ -30,7 +30,7 @@ TUnk7F1C976C::TUnk7F1C976C(AInGameMainMenuState *a_pState)
 TUnk7F1C976C::~TUnk7F1C976C()
 {
     if (m_pState)
-        m_pState->Unk7F1CACE8();
+        m_pState->HideQuitPictures();
     if (m_pUnk130) {
         m_pUnk130->RemoveFromParent();
         delete m_pUnk130;

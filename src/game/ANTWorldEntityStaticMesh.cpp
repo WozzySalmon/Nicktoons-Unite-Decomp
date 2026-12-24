@@ -122,7 +122,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     }
 }
 
-void ANTWorldEntityStaticMesh::Unk7F084620(TFLOAT a_fUnk)
+void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fUnk)
 {
     if (m_oUnkD0.Unk2C())
         m_oUnkD0.m_fUnk28 = a_fUnk;

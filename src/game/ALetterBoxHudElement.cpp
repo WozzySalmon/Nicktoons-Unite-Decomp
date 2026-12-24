@@ -38,7 +38,7 @@ void ALetterBoxHudElement::OnDetach()
 TBOOL ALetterBoxHudElement::Show()
 {
     TUnk801956D8_4 *pUnk = TUnk801956D8::ms_pSingleton->m_pUnk4;
-    m_oListener.Connect(&pUnk->m_oUnkC0, this, Unk7F01C90C, 0);
+    m_oListener.Connect(&pUnk->m_oUnkC0, this, DrawCallback, 0);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
 }
@@ -49,12 +49,12 @@ void ALetterBoxHudElement::Hide()
     m_bCurrentlyVisible = TFALSE;
 }
 
-TBOOL ALetterBoxHudElement::Unk7F01C90C(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL ALetterBoxHudElement::DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return ((ALetterBoxHudElement *)a_pCaller)->Unk7F01C92C(a_pOwner, (TINT *)a_pData);
+    return ((ALetterBoxHudElement *)a_pCaller)->Draw(a_pOwner, (TINT *)a_pData);
 }
 
-TBOOL ALetterBoxHudElement::Unk7F01C92C(void *a_pOwner, TINT *a_pData)
+TBOOL ALetterBoxHudElement::Draw(void *a_pOwner, TINT *a_pData)
 {
     if (*a_pData == 0)
     {

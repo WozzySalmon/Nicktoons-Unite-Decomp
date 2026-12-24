@@ -42,9 +42,9 @@ public:
     TINT m_iUnk124;              // 0x124
 
     void Unk7F06EFE8(TINT a_iUnk);
-    TBOOL Unk7F06E42C(class TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    TBOOL OpenPauseMenu(class TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
-    void Unk7F06E780();
+    void ShowHUD();
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static TUnk80195958 *ms_pSingleton __asm__("_t10TSingleton1Z20ANickToonsWorldState.ms_pSingleton");

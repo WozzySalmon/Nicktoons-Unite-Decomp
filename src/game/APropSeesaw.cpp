@@ -81,7 +81,7 @@ APropSeesaw::~APropSeesaw()
         TFree(rList1A0.PopFront());
     Unk7F084658();
     if (m_pAnimD0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk184);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk184);
         delete m_pUnk184;
     }
     m_oList1A0.List()->Clear();
@@ -275,7 +275,7 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     ResetComponents();
     SetHalfSize(s_vecSeesawUnk8012B160);
 
-    m_pUnk188 = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AAvoidanceBarrier::ms_oClass));
+    m_pUnk188 = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AAvoidanceBarrier::ms_oClass));
     m_pUnk188->SetHalfSize(s_vecSeesawUnk8012B160 * 1.2f);
 }
 
@@ -336,8 +336,8 @@ void APropSeesaw::Unk7F15BD04()
     m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oParams;
 
-    if (m_pUnk184->Unk7F02322C(&lbl_80196E68, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams) == TTRUE)
-        pSet->Unk7F023B34(m_pUnk184);
+    if (m_pUnk184->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oParams) == TTRUE)
+        pSet->AddAnimation(m_pUnk184);
 }
 
 void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)

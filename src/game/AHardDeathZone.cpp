@@ -83,7 +83,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
         else
             AGameState::SetColour(1, Unk7F211480Colour(0.0f, 0.0f, 0.0f, m_fUnk1D0));
     } else if (m_iState1C8 == 1) {
-        Unk7F160038();
+        RespawnPlayers();
         m_fUnk1D0 -= a_fDeltaTime;
         if (m_fUnk1D0 <= 0.0f) {
             pState->SetColourIndex(0);
@@ -95,7 +95,7 @@ void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
     Unk7F15F814();
 }
 
-void AHardDeathZone::Unk7F160038()
+void AHardDeathZone::RespawnPlayers()
 {
     if (!m_pEntity1D4)
         return;

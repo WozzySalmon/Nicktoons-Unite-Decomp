@@ -22,7 +22,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
 
-    TFLOAT Unk7F147968(TINT a_iIndex, TFLOAT a_fValue);
+    TFLOAT GetPulseScale(TINT a_iIndex, TFLOAT a_fValue);
 
     TFLOAT m_fUnk240;            // 0x240
     TUINT8 m_aUnk244[0x250 - 0x244]; // 0x244..0x24F

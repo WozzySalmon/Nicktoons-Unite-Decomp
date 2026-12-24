@@ -65,7 +65,7 @@ void AJellyFishSchedule::InitialiseClass()
 
 void AJellyFishSchedule::DeinitialiseClass() {}
 
-AJellyFish *AJellyFishSchedule::Unk7F0D5D20() const
+AJellyFish *AJellyFishSchedule::GetJellyFish() const
 {
     return (AJellyFish *)m_pUnk0C;
 }
@@ -76,46 +76,46 @@ TBOOL AJellyFishSchedule::StartTask(TINT a_iUnk)
 
     switch (a_iUnk) {
     case 0x3D:
-        Unk7F0D5D20()->Unk7F0D4058(0);
+        GetJellyFish()->SetStage(0);
         ((AJellyFish *)m_pUnk0C)->SetState(0x2D, -1.0f);
         return TTRUE;
     case 0x3E:
-        Unk7F0D5D20()->Unk7F0D4058(1);
+        GetJellyFish()->SetStage(1);
         ((AJellyFish *)m_pUnk0C)->SetState(0x2E, -1.0f);
         return TTRUE;
     case 0x3F:
-        Unk7F0D5D20()->Unk7F0D4058(2);
+        GetJellyFish()->SetStage(2);
         ((AJellyFish *)m_pUnk0C)->SetState(2, -1.0f);
         return TTRUE;
     case 0x40:
-        Unk7F0D5D20()->Unk7F0D4058(4);
+        GetJellyFish()->SetStage(4);
         ((AJellyFish *)m_pUnk0C)->SetState(2, -1.0f);
         return TTRUE;
     case 0x41:
-        Unk7F0D5D20()->Unk7F0D4058(3);
+        GetJellyFish()->SetStage(3);
         ((AJellyFish *)m_pUnk0C)->SetState(2, -1.0f);
         return TTRUE;
     case 0x45:
-        Unk7F0D5D20()->Unk7F0D4058(5);
+        GetJellyFish()->SetStage(5);
         ((AJellyFish *)m_pUnk0C)->SetState(0x2F, -1.0f);
         return TTRUE;
     case 0x44:
         ((AJellyFish *)m_pUnk0C)->SetState(0x30, -1.0f);
         return TTRUE;
     case 0x42:
-        return Unk7F0D5D20()->Unk7F0D4B14();
+        return GetJellyFish()->ChooseDestination();
     case 0x43: {
-        Unk7F0D5D20()->Unk7F0D4B14();
+        GetJellyFish()->ChooseDestination();
         TVector4 oOut;
         TVector4 oFrom = ((AJellyFish *)m_pUnk0C)->m_vTranslation;
-        TVector4 oTo = Unk7F0D5D20()->m_oUnk1C0;
-        Unk7F0D5D20()->Unk7F0D4780(oFrom, oTo, oOut);
+        TVector4 oTo = GetJellyFish()->m_oUnk1C0;
+        GetJellyFish()->StartMove(oFrom, oTo, oOut);
         if (m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x43) == TFALSE)
             ((AJellyFish *)m_pUnk0C)->SetState(0x31, -1.0f);
         return TTRUE;
     }
     case 0x07:
-        Unk7F0D5D20()->Unk7F0D4D1C(0);
+        GetJellyFish()->EndMove(0);
         return TTRUE;
     case 0x0F:
         ((AJellyFish *)m_pUnk0C)->SetState(2, -1.0f);
@@ -147,9 +147,9 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:
-        if (TVector4::VEC_ZERO.IsEqual(Unk7F0D5D20()->GetUnk1C0())) {
+        if (TVector4::VEC_ZERO.IsEqual(GetJellyFish()->GetUnk1C0())) {
             OnTaskFailed(0x43);
-        } else if (TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, Unk7F0D5D20()->GetUnk1C0()) <= 0.01f) {
+        } else if (TVector4::DistanceSq(((AJellyFish *)m_pUnk0C)->m_vTranslation, GetJellyFish()->GetUnk1C0()) <= 0.01f) {
             OnTaskFinished(0x43, TFALSE);
         }
         break;
@@ -183,11 +183,11 @@ void AJellyFishSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
         if (a_iUnk > 0x43) {
             if (a_iUnk == 0x44) {
             } else if (a_iUnk == 0x45) {
-                Unk7F0D5D20()->Unk7F0D4058(0);
+                GetJellyFish()->SetStage(0);
             }
         }
     } else {
-        Unk7F0D5D20()->Unk7F0D4D1C(1);
+        GetJellyFish()->EndMove(1);
     }
     AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }

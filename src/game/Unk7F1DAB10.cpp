@@ -106,7 +106,7 @@ void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirectio
             m_fMin = pType->m_afSize[0];
             m_fMax = pType->m_afSize[1];
         }
-        m_pParticle = pEmitter->Unk7F233D80();
+        m_pParticle = pEmitter->EmitOne();
         if (m_pParticle != TNULL) {
             m_pParticle->m_vUnk10 = a_rPosition;
             TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
@@ -126,11 +126,11 @@ void TUnk7F1DAB10::Stop()
             m_pParticle->Reset();
             m_pParticle = TNULL;
         }
-        m_pSystem->Unk7F22CF78();
+        m_pSystem->Kill();
         m_pSystem = TNULL;
     }
     if (m_pSystem2 != TNULL) {
-        m_pSystem2->Unk7F22CF48(0, 1);
+        m_pSystem2->StopEmitting(0, 1);
         m_pSystem2 = TNULL;
     }
 }

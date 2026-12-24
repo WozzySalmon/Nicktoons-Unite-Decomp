@@ -15,7 +15,7 @@ AJellyFishHarvesterBottom::AJellyFishHarvesterBottom()
 
 AJellyFishHarvesterBottom::~AJellyFishHarvesterBottom() {}
 
-void AJellyFishHarvesterBottom::Unk7F0E804C(TINT a_iUnk)
+void AJellyFishHarvesterBottom::Show(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         SetVisible(1);

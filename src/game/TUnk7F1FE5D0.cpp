@@ -108,7 +108,7 @@ void TUnk7F1FE5D0::Unk7F1FE8A4(const TVector4 &a_rPosition, const TPString8 &a_r
     }
     if (lbl_80195DB0) {
         lbl_80195DB4++;
-        m_pUnkA4 = lbl_80195DB0->Unk7F233D80();
+        m_pUnkA4 = lbl_80195DB0->EmitOne();
         if (m_pUnkA4) {
             m_pUnkA4->m_fUnk5C = a_fUnk * 0.5f;
             m_oUnk30.Unk7F1E8F50(m_pUnkA4);
@@ -191,7 +191,7 @@ void TUnk7F1FE5D0::Unk7F1FEFFC()
     if (bActive)
         pShadow->Unk7F1E8FDC();
     if (--lbl_80195DB4 == 0 && lbl_80195DB0) {
-        lbl_80195DB0->m_pUnkC->m_pUnk0->Unk7F22CF78();
+        lbl_80195DB0->m_pUnkC->m_pUnk0->Kill();
         lbl_80195DB0 = TNULL;
     }
     m_pUnkA4 = TNULL;

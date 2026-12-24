@@ -39,7 +39,7 @@ void TUnk80195D50::Unk7F1E0B30(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *
         return;
     TUnk7F1DFF10 *pShot = GetFreeShot();
     if (pShot) {
-        AParticle *pParticle = m_apEmitters[a_iKind]->Unk7F233D80();
+        AParticle *pParticle = m_apEmitters[a_iKind]->EmitOne();
         if (pParticle)
             pShot->Unk7F1E0024(a_pEntity, pParticle, a_iUnk, *a_pPos, (TINT)a_pEntity->Unk7F0803B8(), a_f1, a_f2, a_f3,
                                a_f4);
@@ -56,7 +56,7 @@ void TUnk80195D50::Update(TFLOAT a_fDeltaTime)
     if (!bActive) {
         for (TINT i = 0; i < NUM_KINDS; i++) {
             if (m_apEmitters[i]) {
-                m_apEmitters[i]->m_pUnkC->m_pUnk0->Unk7F22CF78();
+                m_apEmitters[i]->m_pUnkC->m_pUnk0->Kill();
                 m_apEmitters[i] = TNULL;
             }
         }

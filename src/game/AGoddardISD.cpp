@@ -110,7 +110,7 @@ AGoddardISD::AGoddardISD()
 
 AGoddardISD::~AGoddardISD()
 {
-    Unk7F0E91A4(0);
+    SetHoverSound(0);
     if (m_pModel4F0 != TNULL)
         delete m_pModel4F0;
     m_oUnk430.Unk7F1DCBC0(2);
@@ -142,14 +142,14 @@ void AGoddardISD::Reset(TINT a_iUnk)
     if (a_iUnk)
         Unk7F0EA0B8(1);
     else
-        Unk7F0E91A4(0);
+        SetHoverSound(0);
     m_oUnk430.Unk7F1DDA30();
     AEnemy::Reset(a_iUnk);
 }
 
 void AGoddardISD::OnDeath()
 {
-    Unk7F0E91A4(0);
+    SetHoverSound(0);
     SetStunEffect(0);
     TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(),
         lbl_80196F18, lbl_80196F14,
@@ -173,7 +173,7 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
     TBOOL bPulse = TFALSE;
     switch (GetState()) {
     case 0x4A:
-        Unk7F0E9270(a_fDeltaTime);
+        UpdateAttack(a_fDeltaTime);
         break;
     case 0:
     case 1:
@@ -183,14 +183,14 @@ void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
     // Far away (level of detail 2) the pulse is switched off.
     ANTCharEntity *pEntity = this;
     if (pEntity->m_iUnkCC == 2)
-        Unk7F0E91A4(TFALSE);
+        SetHoverSound(TFALSE);
     else if (bPulse == TTRUE)
-        Unk7F0E91A4(TTRUE);
+        SetHoverSound(TTRUE);
     if (m_iSound4F4 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iSound4F4, m_vTranslation, 0.0f);
 }
 
-void AGoddardISD::Unk7F0E91A4(TBOOL a_bOn)
+void AGoddardISD::SetHoverSound(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         if (m_iSound4F4 == -1)
@@ -210,7 +210,7 @@ void AGoddardISD::PreRenderUpdate()
         pUnk->Unk7F1DD880();
 }
 
-void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
+void AGoddardISD::UpdateAttack(TFLOAT a_fDeltaTime)
 {
     // Set on the first call (the compiler's guard flag, .sbss).
     static TFLOAT s_fAttackRatio = g_pUnk80195B4C->m_pUnk0->m_afUnk04[3] / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4];
@@ -243,20 +243,20 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDirection);
         TVector4 vEnd;
-        Unk7F0E9A24(vStart, m_vUnk420, vEnd);
+        TraceBeam(vStart, m_vUnk420, vEnd);
         SetUnk4D0(vEnd);
         m_oUnk430.Unk7F1DD090(vStart, a_fDeltaTime);
         break;
     }
     case 3:
-        Unk7F0E9BCC();
+        StopBeam();
         break;
     }
 }
 
 // The original converts this to its ANTCharEntity base twice (once for the
 // model, once for the later calls), in two registers.
-void AGoddardISD::Unk7F0E966C()
+void AGoddardISD::FireAtTarget()
 {
     ANTCharEntity &rChar = GetChar();
     ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->GetSelectedEnemy();
@@ -284,7 +284,7 @@ void AGoddardISD::Unk7F0E966C()
     m_oUnk430.Unk7F1DCDE4(&vStart, &vEnd);
 }
 
-void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
+void AGoddardISD::TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut)
 {
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
@@ -303,7 +303,7 @@ void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirect
     a_rOut = a_rFrom + vDirection * fDistance;
 }
 
-void AGoddardISD::Unk7F0E9BCC()
+void AGoddardISD::StopBeam()
 {
     TUnk80195D40 *pUnk = &m_oUnk430;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
@@ -313,7 +313,7 @@ void AGoddardISD::Unk7F0E9BCC()
     }
 }
 
-void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
+void AGoddardISD::FireMissile(TINT a_iUnk)
 {
     TVector4 vDirection;
     TMatrix44 oMatrix;
@@ -350,14 +350,14 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 0x68:
     case 0x8B:
     case 0x8C:
-        Unk7F0E9BCC();
+        StopBeam();
         AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     case 0x1A:
     case 0x1B:
     case 0x1C:
         if (m_iUnk404 != 0) {
-            Unk7F0E9BCC();
+            StopBeam();
             Unk7F0EA0B8(0);
             return;
         }
@@ -385,7 +385,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         vDirection.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || IsResized() != 0) {
-            Unk7F0E9BCC();
+            StopBeam();
             AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
             TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
         }
@@ -445,9 +445,9 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
         switch (GetState()) {
         case 0x49:
             if (pFrame->m_strName.GetPtr() == s_strShootLeft.m_oString.GetPtr())
-                Unk7F0E9C18(0);
+                FireMissile(0);
             else if (pFrame->m_strName.GetPtr() == s_strShootRight.m_oString.GetPtr())
-                Unk7F0E9C18(1);
+                FireMissile(1);
             break;
         case 0x4B:
             if (pFrame->m_strName.GetPtr() == s_strImpactStart.m_oString.GetPtr()) {
@@ -461,7 +461,7 @@ void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
             break;
         case 0x4A:
             if (pFrame->m_strName.GetPtr() == s_strShootBeam.m_oString.GetPtr()) {
-                Unk7F0E966C();
+                FireAtTarget();
                 m_iUnk418 = 1;
             } else if (pFrame->m_strName.GetPtr() == s_strShootMove.m_oString.GetPtr()) {
                 m_iUnk418 = 2;

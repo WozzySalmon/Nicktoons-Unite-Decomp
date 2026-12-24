@@ -57,7 +57,7 @@ APropBreakable::~APropBreakable()
 {
     m_oVec270.Clear();
     if (m_pAnimD0 != TNULL && m_pUnk288 != 0) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk288);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk288);
         delete m_pUnk288;
     }
 }
@@ -176,7 +176,7 @@ void APropBreakable::Unk96()
         ANTWorldEntity *pEntity = pList->GetFirstTarget();
         pEntity->OnTriggered(this, 0);
     }
-    ANTEntityManager::ms_pSingleton->Unk7F0807D8(this);
+    ANTEntityManager::ms_pSingleton->HideEntity(this);
 }
 
 void APropBreakable::Unk7F160F98(ANTWorldEntity *a_pEntity, TINT a_iUnk)
@@ -196,7 +196,7 @@ void APropBreakable::Unk7F161004()
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
         pAnimated->SetMatrix(GetTransform());
         pAnimated->SetPosition(m_vTranslation);
-        pAnimated->Unk7F1429D8((ACollisionManager2 *)this, vUnk);
+        pAnimated->Throw((ACollisionManager2 *)this, vUnk);
     }
 }
 
@@ -251,8 +251,8 @@ void APropBreakable::PostCreate()
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
-    if (m_pUnk288->Unk7F02322C(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
-        pSet->Unk7F023B34(m_pUnk288);
+    if (m_pUnk288->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1) {
+        pSet->AddAnimation(m_pUnk288);
     } else {
         delete m_pUnk288;
         m_pUnk288 = TNULL;

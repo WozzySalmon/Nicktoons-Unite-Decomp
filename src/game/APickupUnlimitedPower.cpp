@@ -30,12 +30,12 @@ void ClearTargets(T2GenericSList *a_pList) __asm__("ClearTargets__12ATriggerUtil
 static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex, TINT)
 {
     switch (a_iIndex) {
-    case 0: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupPower::ms_oClass);
-    case 1: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupHealth::ms_oClass);
-    case 2: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
-    case 3: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickTokenSilver::ms_oClass);
-    case 4: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickTokenGold::ms_oClass);
-    case 5: return ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupSubquestToken::ms_oClass);
+    case 0: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupPower::ms_oClass);
+    case 1: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupHealth::ms_oClass);
+    case 2: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupNickToken::ms_oClass);
+    case 3: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupNickTokenSilver::ms_oClass);
+    case 4: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupNickTokenGold::ms_oClass);
+    case 5: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupSubquestToken::ms_oClass);
     default: return TNULL;
     }
 }
@@ -61,7 +61,7 @@ void TUnk7F14A874::Unk7F14A8BC()
         for (TINT j = 0; j < lbl_8007FB74[i]; j++) {
             m_apPickups[iIndex] = Unk7F14A7A4(i, 0);
             if (m_apPickups[iIndex] != TNULL) {
-                ((APickup2 *)m_apPickups[iIndex])->Unk7F1423E4();
+                ((APickup2 *)m_apPickups[iIndex])->Deactivate();
                 m_apPickups[iIndex]->SetInHash(TFALSE);
                 m_apPickups[iIndex]->SetVisible(0);
             }
@@ -89,7 +89,7 @@ ANTWorldEntity *TUnk7F14A874::Unk7F14AA28(TINT a_iIndex)
         if (m_apPickups[i] != TNULL && ((APickup2 *)m_apPickups[i])->m_iUnk130 == 1) {
             m_apPickups[i]->SetInHash(TTRUE);
             ((APickup2 *)m_apPickups[i])->SetVisible(1);
-            ((APickup2 *)m_apPickups[i])->Unk7F142384();
+            ((APickup2 *)m_apPickups[i])->Activate();
             ClearTargets(&static_cast<AWorldPropStatic *>(m_apPickups[i])->m_oList);
             return m_apPickups[i];
         }
@@ -133,9 +133,9 @@ void APickupUnlimitedPower::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickupUnlimitedPower::Unk7F1428AC()
+void APickupUnlimitedPower::OnCollected()
 {
-    APickupMega::Unk7F1428AC();
+    APickupMega::OnCollected();
 }
 
 void APickupUnlimitedPower::SetPosition(const TVector4 &a_rcPosition)
@@ -175,7 +175,7 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
         } else {
             for (TINT i = 0; i < 2; i++) {
                 if (m_apEffects[i] != TNULL) {
-                    m_apEffects[i]->Unk7F22CF48(0, 1);
+                    m_apEffects[i]->StopEmitting(0, 1);
                     m_apEffects[i] = TNULL;
                 }
             }
@@ -183,9 +183,9 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
+void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
 {
-    APickupMega::Unk7F142E48(a_iUnk);
+    APickupMega::SetPickupFrozen(a_iUnk);
     TBOOL bActive = TFALSE;
     if (m_iUnk130 != 4 && m_iUnk130 != 1)
         bActive = TTRUE;
@@ -196,7 +196,7 @@ void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
             if (m_ucUnkB8 & 0x10) {
                 for (TINT i = 0; i < 2; i++) {
                     if (m_apEffects[i] != TNULL) {
-                        m_apEffects[i]->Unk7F22CF48(0, 1);
+                        m_apEffects[i]->StopEmitting(0, 1);
                         m_apEffects[i] = TNULL;
                     }
                 }
@@ -213,9 +213,9 @@ void APickupUnlimitedPower::Unk7F142E48(TINT a_iUnk)
     }
 }
 
-void APickupUnlimitedPower::Unk7F142384()
+void APickupUnlimitedPower::Activate()
 {
-    APickupMega::Unk7F142384();
+    APickupMega::Activate();
     for (TINT i = 0; i < 3; i++)
         m_aHelpers[i].Unk7F1498F4(1);
     if (m_ucUnkB8 & 0x10) {
@@ -227,16 +227,16 @@ void APickupUnlimitedPower::Unk7F142384()
     }
 }
 
-void APickupUnlimitedPower::Unk7F1423E4()
+void APickupUnlimitedPower::Deactivate()
 {
-    APickupMega::Unk7F1423E4();
+    APickupMega::Deactivate();
     for (TINT i = 0; i < 3; i++)
         m_aHelpers[i].Unk7F1498F4(0);
     if (m_iUnk158 == 0) {
         for (TINT i = 0; i < 2; i++) {
             AParticleSystemGeneric *pEffect = m_apEffects[i];
             if (pEffect != TNULL) {
-                pEffect->Unk7F22CF48(0, 1);
+                pEffect->StopEmitting(0, 1);
                 m_apEffects[i] = TNULL;
             }
         }

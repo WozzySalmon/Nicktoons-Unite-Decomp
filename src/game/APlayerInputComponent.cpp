@@ -255,7 +255,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
     }
 
     case 0x39:
-        TUnk80195958::ms_pSingleton->Unk7F06E42C(a_pEvent->m_pSource);
+        TUnk80195958::ms_pSingleton->OpenPauseMenu(a_pEvent->m_pSource);
         Unk7F0BC4B0();
         break;
 
@@ -281,7 +281,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->Unk7F01D494();
-            TUnk80195958::ms_pSingleton->Unk7F06E780();
+            TUnk80195958::ms_pSingleton->ShowHUD();
         }
         break;
 
@@ -298,7 +298,7 @@ TINT APlayerInputComponent::Unk7F0BBD40(TINT a_iDoodad, TInputInterface::InputEv
             TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->Unk7F01D494();
-            TUnk80195958::ms_pSingleton->Unk7F06E780();
+            TUnk80195958::ms_pSingleton->ShowHUD();
         }
         break;
 

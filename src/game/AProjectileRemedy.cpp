@@ -36,7 +36,7 @@ void AProjectileRemedy::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20
         lbl_801971DC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_801971DC);
-        m_pUnk4C = pObj->Unk7F233D80();
+        m_pUnk4C = pObj->EmitOne();
         if (m_pUnk4C) {
             m_pUnk4C->m_vUnk10 = a_rUnk10;
             m_pUnk4C->m_uiColour = 0xFFFFFFFF;
@@ -54,7 +54,7 @@ void AProjectileRemedy::Unk06()
         m_pUnk4C = TNULL;
     }
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF78();
+        m_pUnk44->Kill();
         m_pUnk44 = TNULL;
     }
     AProjectile::Unk06();

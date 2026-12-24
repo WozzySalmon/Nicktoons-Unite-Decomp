@@ -66,12 +66,12 @@ static inline void GetEulerXYZ(const TMatrix44 &a_rMatrix, TVector3 &a_rOutVec)
 
 AParticle *AParticleEmitterQuad::Unk7(TFLOAT a_fUnused)
 {
-    if (Unk7F233F84() == 0)
+    if (CanEmit() == 0)
         return TNULL;
 
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
-    AParticle *pParticle = Unk7F233E44();
+    AParticle *pParticle = NewParticle();
     if (!pParticle)
         return TNULL;
 

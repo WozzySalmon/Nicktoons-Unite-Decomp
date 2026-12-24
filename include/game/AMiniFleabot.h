@@ -43,16 +43,16 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F0FB6CC(TFLOAT a_fDeltaTime); // slot 179 (new)
+    virtual void UpdateJump(TFLOAT a_fDeltaTime); // slot 179 (new)
 
     // Non-virtual helpers, all before the static initialiser.
     // Clears the word at 0x478 when it is set (AMiniFleabotSchedule's slot 14,
     // for id 0x63).
-    void Unk7F0FBA10();
-    void Unk7F0FC574();
-    void Unk7F0FD15C();
-    void Unk7F0FD650(TFLOAT a_fDeltaTime);
-    void Unk7F0FDB98();
+    void StopJumpEffect();
+    void PlanJump();
+    void StartShockwave();
+    void UpdateShockwave(TFLOAT a_fDeltaTime);
+    void StopShockwave();
     // Not in the original's code, only its -1.0f is in the .rodata (as in
     // ADoomsdayTrooper).
     TFLOAT UnkStrippedMinusOne() TSTRIPPED;
@@ -69,7 +69,7 @@ public:
     TFLOAT m_fUnk470;       // 0x470: the attack timer
     TFLOAT m_fUnk474;       // 0x474: how long the attack has been running
     // 0x478: the bomb being fired (PlayStateAnimation creates it with type 0x18 and
-    // sets its owner and bone; Unk7F0FBA10 calls its slot 7).
+    // sets its owner and bone; StopJumpEffect calls its slot 7).
     AProjectileFleabotBomb *m_pUnk478;
     TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light
     TFLOAT m_fUnk484; // 0x484: the model's first scale

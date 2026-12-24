@@ -34,12 +34,12 @@ void AParticleEmitterMesh::Unk6(TFLOAT a_fDeltaTime) { AParticleEmitter::Unk6(a_
 
 AParticle *AParticleEmitterMesh::Unk7(TFLOAT a_fUnused)
 {
-    if (Unk7F233F84() == 0)
+    if (CanEmit() == 0)
         return TNULL;
 
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
     TRandom *pRandom = &rRandom;
-    AParticle *pParticle = Unk7F233E44();
+    AParticle *pParticle = NewParticle();
     if (!pParticle)
         return TNULL;
 

@@ -45,9 +45,9 @@ void ATimmyWeapon::Unk7F18AFF0(AAnimatableObject *a_pData, TPString8 *a_pName, T
     TUnk7F023748 oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_bFlag;
-    pObj->Unk7F02322C(a_pName, a_pData->GetModelRef()->Unk7F05BBAC(), oVec);
+    pObj->Create(a_pName, a_pData->GetModelRef()->Unk7F05BBAC(), oVec);
 
-    pSet->Unk7F023B34(pObj);
+    pSet->AddAnimation(pObj);
 }
 
 // Inline: the original emits these after the static initialiser.

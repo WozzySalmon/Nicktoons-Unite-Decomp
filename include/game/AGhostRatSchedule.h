@@ -21,7 +21,7 @@ public:
 
     // Non-virtual helper: the component's owner pointer at 0x0C points at
     // AGhostRat+0x10, so subtract 0x10 to get the rat.
-    void *Unk7F0F87D8();
+    void *GetRat();
 
     static TSTRIPPED TFLOAT StrippedConstant();
 

@@ -278,7 +278,7 @@ void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
                 m_oComponents.m_pMotor->Unk37(1);
             }
             m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
-            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(s_strShockSG.m_oString)->m_fUnk28);
+            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->GetAnimation(s_strShockSG.m_oString)->m_fUnk28);
         }
         break;
     case 0x22:

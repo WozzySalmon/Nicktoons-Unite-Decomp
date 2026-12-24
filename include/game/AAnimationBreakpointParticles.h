@@ -96,7 +96,7 @@ public:
     void Unk7F21D598(TUnkFxNodeC *a_pNode);
     // Takes back a particle (AParticleEmitter's destructor passes each of
     // its particles to it).
-    // Hands out a free particle, or TNULL (AParticleEmitter::Unk7F233E44).
+    // Hands out a free particle, or TNULL (AParticleEmitter::NewParticle).
     AParticle *Unk7F21FC34();
     void Unk7F21FCEC(AParticle *a_pParticle);
     // Which kind of effect a type name is (0 to 4, 1 when unknown).

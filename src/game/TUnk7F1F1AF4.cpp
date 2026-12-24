@@ -49,13 +49,13 @@ void TUnk7F1F1AF4::Unk7F1ED9E0(const TVector4 &a_rPosition, TVector4 *a_pUnk, vo
     AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
         m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
-        m_pUnk40->Unk7F233DBC(0xF);
+        m_pUnk40->EmitCount(0xF);
         TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
         TINT j = 0;
         TNodeList<AParticle>::Iterator it;
         for (it = pList->Begin(); it != pList->End(); it++, j++)
             it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
-        m_pUnk40->Unk7F233FCC();
+        m_pUnk40->FaceCamera();
     }
 }
 
@@ -64,12 +64,12 @@ void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
     TUnk7F1ED53C::Unk7F1EDCD8(a_fDeltaTime);
     if (m_pUnk40 != TNULL) {
         AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
-        if (m_iUnk48 == 0 && pEffect->m_pEmitter->Unk7F233E20() == 0) {
+        if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {
             TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++)
                 it->m_iUnk6C = 0;
-            pEffect->Unk7F22CF78();
+            pEffect->Kill();
             m_pUnk40 = TNULL;
         } else {
             TNodeList<AParticle> *pList = &m_pUnk40->m_oParticleList;
@@ -77,7 +77,7 @@ void TUnk7F1F1AF4::Unk7F1EDCD8(TFLOAT a_fDeltaTime)
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++, j++)
                 it->m_iUnk6C = j * sizeof(TUnk7F1F1AF4Record) + (TINT)m_pUnk44;
-            m_pUnk40->Unk7F233FCC();
+            m_pUnk40->FaceCamera();
         }
     }
     m_iUnk48 = 0;

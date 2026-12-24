@@ -52,7 +52,7 @@ TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
 void AGorillaSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 9 || a_iUnk == 0x99) {
-        if (Unk7F1A9AEC()) {
+        if (HasTaskTimedOut()) {
             OnTaskFinished(a_iUnk, 0);
             return;
         }
@@ -71,7 +71,7 @@ void AGorillaSchedule::OnTaskFailed(TINT a_iUnk)
     AAISchedule::OnTaskFailed(a_iUnk);
 }
 
-TBOOL AGorillaSchedule::Unk7F1A9AEC()
+TBOOL AGorillaSchedule::HasTaskTimedOut()
 {
     TBOOL bResult = 0;
     TFLOAT fValue = m_pUnk18->m_pUnk4 ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;

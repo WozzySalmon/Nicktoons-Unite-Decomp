@@ -56,7 +56,7 @@ APropStamper::~APropStamper()
         if (m_pUnk180) {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->Unk7F023B6C(m_pUnk180);
+            oRef->RemoveAnimation(m_pUnk180);
         }
         if (m_pUnk180) {
             delete m_pUnk180;
@@ -64,7 +64,7 @@ APropStamper::~APropStamper()
         if (m_pUnk184) {
             TRef<ANamedAnimationSet> oRef;
             oRef = m_pAnimD0->m_oUnk18.m_pNamedAnimationSet;
-            oRef->Unk7F023B6C(m_pUnk184);
+            oRef->RemoveAnimation(m_pUnk184);
         }
         if (m_pUnk184) {
             delete m_pUnk184;
@@ -149,14 +149,14 @@ void APropStamper::Unk7F138FF8()
 
     TUnk7F023748 oUnk;
 
-    TBOOL bUnk = m_pUnk180->Unk7F02322C(&lbl_80196E58, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    TBOOL bUnk = m_pUnk180->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
     if (bUnk == 1) {
-        pSet->Unk7F023B34(m_pUnk180);
+        pSet->AddAnimation(m_pUnk180);
     }
 
-    TBOOL bUnk2 = m_pUnk184->Unk7F02322C(&lbl_80196E7C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
+    TBOOL bUnk2 = m_pUnk184->Create(&lbl_80196E7C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oUnk);
     if (bUnk2 == 1) {
-        pSet->Unk7F023B34(m_pUnk184);
+        pSet->AddAnimation(m_pUnk184);
     }
 }
 

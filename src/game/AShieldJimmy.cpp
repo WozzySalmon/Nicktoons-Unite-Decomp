@@ -90,6 +90,6 @@ void AShieldJimmy::Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_r
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197204);
-        pObj->Unk7F233DBC(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
+        pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);
     }
 }

@@ -196,10 +196,10 @@ void AGiantClam::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void
         if (pBehaviour->GetSelectedEnemy() == TNULL)
             static_cast<ANTWorldEntity &>(*this).FindComponent<AGiantClamSchedule>()->StartSchedule(0x3C);
         else
-            Unk7F0E088C(static_cast<ANTCharEntity *>(
+            GrabCharacter(static_cast<ANTCharEntity *>(
                 ((AAIBehaviour *)m_oComponents.GetBehaviour())->GetSelectedEnemy()));
     } else if (GetState() == 0x3E) {
-        Unk7F0E088C(TNULL);
+        GrabCharacter(TNULL);
         m_vUnk420 = TVector4::VEC_ZERO;
     }
 }
@@ -208,7 +208,7 @@ void AGiantClam::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void
 // (a_pTarget TNULL): a grabbed player loses his input, his carried bomb and
 // his shield and is moved into the clam; a released one gets them back and
 // is thrown out along the clam's facing.
-void AGiantClam::Unk7F0E088C(ANTCharEntity *a_pTarget)
+void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
 {
     if (a_pTarget) {
         if (m_pUnk430)
@@ -311,7 +311,7 @@ void AGiantClam::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 void AGiantClam::Reset(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
-        Unk7F0E088C(TNULL);
+        GrabCharacter(TNULL);
         m_vUnk420 = TVector4::VEC_ZERO;
     }
     AEnemy::Reset(a_iUnk);
@@ -321,7 +321,7 @@ void AGiantClam::Reset(TINT a_iUnk)
 void AGiantClam::OnLODChanging(void *a_pUnk, TINT a_iUnk)
 {
     if (a_iUnk != 0) {
-        Unk7F0E088C(TNULL);
+        GrabCharacter(TNULL);
         m_vUnk420 = TVector4::VEC_ZERO;
     }
 }

@@ -200,7 +200,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   1; x = ...; }`) compiles almost the same, but its flag store is
   scheduled before the value's loads (the guard's after them) and an
   explicit `= 0` puts both variables in `.sdata`: when the original's pair
-  is in `.sbss`, write `static T x = expr;` (AGoddardISD::Unk7F0E9270).
+  is in `.sbss`, write `static T x = expr;` (AGoddardISD::UpdateAttack).
 
 ## Findings from the bomb projectile units
 

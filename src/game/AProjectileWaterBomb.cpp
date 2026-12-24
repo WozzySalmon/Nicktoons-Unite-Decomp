@@ -71,7 +71,7 @@ void AProjectileWaterBomb::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUn
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
         for (TINT i = 0; i <= 1; i++) {
-            m_pUnk48[i] = pObj->Unk7F233D80();
+            m_pUnk48[i] = pObj->EmitOne();
             if (m_pUnk48[i] == TNULL)
                 continue;
 
@@ -102,11 +102,11 @@ void AProjectileWaterBomb::Unk06()
         }
     }
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF78();
+        m_pUnk44->Kill();
         m_pUnk44 = TNULL;
     }
     if (m_pUnk50) {
-        m_pUnk50->Unk7F22CF48(0, 1);
+        m_pUnk50->StopEmitting(0, 1);
         m_pUnk50 = TNULL;
     }
     TUnk80195D60::ms_pSingleton->Unk7F1E1590(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);

@@ -25,7 +25,7 @@ public:
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual TINT Unk145(); // slot 145: returns 3
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void SetOpacity(TFLOAT a_fUnk); // slot 175
+    virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
 
     TRef<AModelInstance> m_pModel430; // 0x430: a counted model instance
     TINT m_iBone434;             // 0x434

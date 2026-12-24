@@ -19,8 +19,8 @@ public:
     AParticleEffectTrigger();
     virtual ~AParticleEffectTrigger();
 
-    void *Unk7F123DF8(); // returns the effect handle
-    void Unk7F123EA0(); // stops m_pUnkD0
+    void *StartEffect(); // returns the effect handle
+    void StopEffect(); // stops m_pUnkD0
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12

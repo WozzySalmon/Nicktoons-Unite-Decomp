@@ -45,14 +45,14 @@ AJellyFish::AJellyFish()
 {
     m_iUnk268 = -1;
     SetVisible(1);
-    Unk7F0D3C04();
-    Unk7F0D3C78();
-    Unk7F0D3CE8();
+    CreateBehaviour();
+    CreateSchedule();
+    CreateMotor();
     ResetComponents();
     APropPlatform::SetHalfSize(TVector4(0.64f, 1.0f, 0.64f, 1.0f));
     m_fUnk80 = 1.0f;
     m_fUnk190 = 0.9f;
-    Unk7F0D4058(0);
+    SetStage(0);
 
     m_pTramp = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jellyfish_giant", TNULL), 0);
     m_pTramp->m_fUnk190 = 3.5f;
@@ -76,12 +76,12 @@ void AJellyFish::ProcessParams(AEntityParams *a_pProperties)
     m_iUnk170 = 1;
 }
 
-void AJellyFish::Unk7F0D3BCC()
+void AJellyFish::SelectSchedule()
 {
     m_oComponents.m_pBehaviour->SelectSchedule();
 }
 
-TObject *AJellyFish::Unk7F0D3C04()
+TObject *AJellyFish::CreateBehaviour()
 {
     AJellyFishBehaviour *pBehaviour = (AJellyFishBehaviour *)AJellyFishBehaviour::ms_oClass.CreateObject();
     pBehaviour->Unk10(this);
@@ -91,7 +91,7 @@ TObject *AJellyFish::Unk7F0D3C04()
     return pBehaviour;
 }
 
-void AJellyFish::Unk7F0D3C78()
+void AJellyFish::CreateSchedule()
 {
     AJellyFishSchedule *pSchedule = (AJellyFishSchedule *)AJellyFishSchedule::ms_oClass.CreateObject();
     pSchedule->Unk10(this);
@@ -100,7 +100,7 @@ void AJellyFish::Unk7F0D3C78()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AJellyFish::Unk7F0D3CE8()
+void AJellyFish::CreateMotor()
 {
     AStaticMotor *pMotor = (AStaticMotor *)AStaticMotor::ms_oClass.CreateObject();
     pMotor->Unk10(this);
@@ -109,7 +109,7 @@ void AJellyFish::Unk7F0D3CE8()
     m_oComponents.Unk7F074AB4(pMotor);
 }
 
-void AJellyFish::Unk7F0D3D58()
+void AJellyFish::CreateNavigator()
 {
     AAINavigator *pNavigator = (AAINavigator *)AAINavigator::ms_oClass.CreateObject();
     pNavigator->Unk10(this);
@@ -134,12 +134,12 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
         TVector4 vGoal = m_pUnk260->Unk7F12A1E4();
         if (TVector4::VEC_ZERO.IsEqual(vGoal) != 0) {
             m_pUnk260 = TNULL;
-            Unk7F0D4D1C(1);
+            EndMove(1);
         }
     }
 
-    Unk7F0D4A50(a_fDeltaTime);
-    Unk7F0D4604(a_fDeltaTime);
+    UpdateIdleAnimation(a_fDeltaTime);
+    UpdateFacing(a_fDeltaTime);
 
     switch (GetState()) {
     case 0x31:
@@ -149,12 +149,12 @@ void AJellyFish::Tick(TFLOAT a_fDeltaTime)
         break;
     case 0x2D:
         if (m_iUnk264 == 0 || m_iUnk264 == 5)
-            Unk7F0D3F80();
+            CheckContact();
         break;
     }
 }
 
-void AJellyFish::Unk7F0D3F80()
+void AJellyFish::CheckContact()
 {
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideAABB(m_vTranslation, GetHalfSize(), m_pUnk20, TNULL, 0, -0x93, 0x27);
     if (pResult == TNULL)
@@ -170,7 +170,7 @@ void AJellyFish::Unk7F0D3F80()
         rEntity.HandleMessage(static_cast<TObject *>(this), 0x41, &m_vTranslation);
 }
 
-void AJellyFish::Unk7F0D4058(TINT a_iUnk)
+void AJellyFish::SetStage(TINT a_iUnk)
 {
     m_iUnk264 = a_iUnk;
     if (a_iUnk == 2) {
@@ -213,7 +213,7 @@ void AJellyFish::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
     }
 }
 
-void AJellyFish::Unk7F15092C(ANTWorldEntity *a_pEntity)
+void AJellyFish::OnSteppedOn(ANTWorldEntity *a_pEntity)
 {
     if (m_iUnk264 != 0 && m_iUnk264 != 5)
         return;
@@ -238,10 +238,10 @@ void AJellyFish::SetState(TINT a_iUnk1, TFLOAT a_fUnk)
         return;
 
     ANTWorldEntity::SetState(a_iUnk1, a_fUnk);
-    Unk7F0D48F4(a_iUnk1);
+    PlayStateAnimation(a_iUnk1);
 }
 
-void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
+void AJellyFish::UpdateFacing(TFLOAT a_fDeltaTime)
 {
     TVector4 vDir = m_oComponents.m_pMotor->Unk24();
     vDir.NormaliseXZ();
@@ -252,7 +252,7 @@ void AJellyFish::Unk7F0D4604(TFLOAT a_fDeltaTime)
     m_pAnimD0->GetModelRef()->Unk7F05BD54(m_vTranslation, GetFacing());
 }
 
-void AJellyFish::Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
+void AJellyFish::StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut)
 {
     APropPlatform::Unk7F14FEEC(a_rFrom, a_rTo, &a_rOut, m_fUnk190);
 
@@ -265,26 +265,26 @@ void AJellyFish::Unk7F0D4780(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVe
     m_oComponents.m_pMotor->Unk25(vDir);
 }
 
-void AJellyFish::Unk7F0D48F4(TINT a_iUnk)
+void AJellyFish::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 2:
         switch (m_iUnk264) {
-        case 2: Unk7F0D4A00(s_strAJellyFishStunnedLp.m_oString); break;
-        case 3: Unk7F0D4A00(s_strAJellyFishAwake1.m_oString); break;
-        case 4: Unk7F0D4A00(s_strAJellyFishAwake2.m_oString); break;
+        case 2: PlayLoopingAnimation(s_strAJellyFishStunnedLp.m_oString); break;
+        case 3: PlayLoopingAnimation(s_strAJellyFishAwake1.m_oString); break;
+        case 4: PlayLoopingAnimation(s_strAJellyFishAwake2.m_oString); break;
         }
         break;
-    case 0x2F: Unk7F0D4A00(s_strAJellyFishAwake2.m_oString); break;
-    case 3: Unk7F0D4A00(s_strAJellyFishRecoil.m_oString); break;
-    case 0x2E: Unk7F0D4A00(s_strAJellyFishStunned.m_oString); break;
-    case 0x2D: Unk7F0D4A00(s_strAJellyFishZap.m_oString); break;
-    case 0x31: Unk7F0D4A00(s_strAJellyFishWalk.m_oString); break;
+    case 0x2F: PlayLoopingAnimation(s_strAJellyFishAwake2.m_oString); break;
+    case 3: PlayLoopingAnimation(s_strAJellyFishRecoil.m_oString); break;
+    case 0x2E: PlayLoopingAnimation(s_strAJellyFishStunned.m_oString); break;
+    case 0x2D: PlayLoopingAnimation(s_strAJellyFishZap.m_oString); break;
+    case 0x31: PlayLoopingAnimation(s_strAJellyFishWalk.m_oString); break;
     case 0x30: m_pAnimD0->PlayAnimation(s_strAJellyFishBounce.m_oString); break;
     }
 }
 
-TBOOL AJellyFish::Unk7F0D4A00(const TPString8 &a_rName)
+TBOOL AJellyFish::PlayLoopingAnimation(const TPString8 &a_rName)
 {
     if (m_pAnimD0->IsPlayingAnimation(a_rName) == 0) {
         m_pAnimD0->PlayAnimation(a_rName);
@@ -293,19 +293,19 @@ TBOOL AJellyFish::Unk7F0D4A00(const TPString8 &a_rName)
     return TTRUE;
 }
 
-void AJellyFish::Unk7F0D4A50(TFLOAT a_fDeltaTime)
+void AJellyFish::UpdateIdleAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() != 2)
         return;
     switch (m_iUnk264) {
-    case 2: Unk7F0D4A00(s_strAJellyFishStunnedLp.m_oString); break;
-    case 0: Unk7F0D4A00(s_strAJellyFishIdle.m_oString); break;
-    case 3: Unk7F0D4A00(s_strAJellyFishAwake1.m_oString); break;
-    case 4: Unk7F0D4A00(s_strAJellyFishAwake2.m_oString); break;
+    case 2: PlayLoopingAnimation(s_strAJellyFishStunnedLp.m_oString); break;
+    case 0: PlayLoopingAnimation(s_strAJellyFishIdle.m_oString); break;
+    case 3: PlayLoopingAnimation(s_strAJellyFishAwake1.m_oString); break;
+    case 4: PlayLoopingAnimation(s_strAJellyFishAwake2.m_oString); break;
     }
 }
 
-TINT AJellyFish::Unk7F0D4B14()
+TINT AJellyFish::ChooseDestination()
 {
     if (m_pUnk260 != TNULL) {
         TVector4 vDir = GetTranslation() - m_pUnk260->Unk7F12A1E4();
@@ -331,11 +331,11 @@ TINT AJellyFish::Unk7F0D4B14()
     return 0;
 }
 
-void AJellyFish::Unk7F0D4D1C(TINT a_iUnk)
+void AJellyFish::EndMove(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         if (m_pUnk260 != TNULL)
-            Unk7F0D505C(m_pUnk260);
+            ClearLure(m_pUnk260);
         if (m_iUnk268 == 1) {
             m_iUnk194++;
             if (m_iUnk194 >= m_oEntries.Size() - 1)
@@ -351,7 +351,7 @@ void AJellyFish::Unk7F0D4D1C(TINT a_iUnk)
     SetState(2, -1.0f);
 }
 
-void AJellyFish::Unk7F0D4E44(TUnk7F129738 *a_pUnk)
+void AJellyFish::SetLure(TUnk7F129738 *a_pUnk)
 {
     if (m_pUnk260 == TNULL) {
         m_pUnk260 = a_pUnk;
@@ -376,7 +376,7 @@ void AJellyFish::Unk7F0D4E44(TUnk7F129738 *a_pUnk)
     ((AJellyFishSchedule *)pComponent)->StartSchedule(0x2E);
 }
 
-void AJellyFish::Unk7F0D505C(TUnk7F129738 *a_pUnk)
+void AJellyFish::ClearLure(TUnk7F129738 *a_pUnk)
 {
     if (m_pUnk260 == a_pUnk)
         m_pUnk260 = TNULL;

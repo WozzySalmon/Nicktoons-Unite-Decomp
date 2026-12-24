@@ -22,11 +22,11 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition);
     virtual void OnVisibilityChanged(TBOOL a_bOn);
     virtual void PreRenderUpdate();
-    virtual void Unk7F1428AC();
+    virtual void OnCollected();
     virtual TINT Unk73(); // slot 73, pure in APickup2
-    virtual void Unk7F142384();
-    virtual void Unk7F1423E4();
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+    virtual void Activate();
+    virtual void Deactivate();
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
     TUnk7F14934C m_aHelpers[3];       // 0x2E0..0x327
     TINT m_aiBones[3];                // 0x328..0x333

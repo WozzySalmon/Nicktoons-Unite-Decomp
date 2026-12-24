@@ -28,15 +28,15 @@ public:
                               TINT a_iUnk);                          // slot 60
     virtual TINT GetNumPointsAroundTarget();                                      // slot 61
 
-    APhaseSoldier *Unk7F0ED394();
-    TBOOL Unk7F0EDBB4();
-    void Unk7F0EDCA8();
-    void Unk7F0EDCCC(APhaseSoldier *a_pTarget);
-    void Unk7F0EDD14(APhaseSoldier *a_pTarget);
+    APhaseSoldier *GetSoldier();
+    TBOOL IsEnemyClose();
+    void ClearClones();
+    void AddClone(APhaseSoldier *a_pTarget);
+    void RemoveClone(APhaseSoldier *a_pTarget);
 
     // The original call passes the output vector in r3 and the behaviour in
     // r4, so this member's `this` is the vector at the ABI level.
-    static TVector4 *Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour);
+    static TVector4 *GetTeleportPosition(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour);
 
     // Stand-in for a function the original linker removed: its -1.0f is the
     // last float in this unit's .rodata.

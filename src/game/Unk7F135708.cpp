@@ -431,7 +431,7 @@ void APropShieldGenerator::Unk7F137414()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk1B8[i]) {
-            m_apUnk1B8[i]->Unk7F22CF48(0, 1);
+            m_apUnk1B8[i]->StopEmitting(0, 1);
             m_apUnk1B8[i] = TNULL;
         }
     }

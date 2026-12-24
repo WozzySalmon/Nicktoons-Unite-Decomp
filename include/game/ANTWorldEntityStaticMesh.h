@@ -31,7 +31,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
 
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
+    virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
 
     TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF
 };

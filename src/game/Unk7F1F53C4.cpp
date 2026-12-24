@@ -80,7 +80,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
     a_fScale = TMath::Min(a_fScale, 2.0f);
     for (TUINT i = 0; i < 25; i++) {
         if (m_pRingEmitter) {
-            AParticle *pParticle = m_pRingEmitter->Unk7F233D80();
+            AParticle *pParticle = m_pRingEmitter->EmitOne();
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vUnk20;
                 vVelocity.Multiply(a_fScale);
@@ -94,7 +94,7 @@ void TUnk7F1F53C4::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
         TINT iOffset = 0;
         for (it = pList->Begin(); it != pList->End(); it++, iOffset += 0x40)
             it->m_iUnk6C = iOffset + (TINT)m_pMatrices;
-        m_pRingEmitter->Unk7F233FCC();
+        m_pRingEmitter->FaceCamera();
     }
     AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pOwner->m_pUnk318, 0, 2, 2, 0);
 }
@@ -120,7 +120,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
                 m_fSpawnTime -= 0.166f;
                 m_iSplashesLeft--;
                 if (m_pSplashEmitter) {
-                    AParticle *pParticle = m_pSplashEmitter->Unk7F233D80();
+                    AParticle *pParticle = m_pSplashEmitter->EmitOne();
                     if (pParticle) {
                         TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
                         TVector4 vDirection(pRandom->GetFloatMinMax(-1.0f, 1.0f), 0.0f, pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
@@ -129,7 +129,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
                     }
                 }
                 if (m_iSplashesLeft == 0 && m_pSplashEmitter) {
-                    m_pSplashEmitter->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+                    m_pSplashEmitter->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
                     m_pSplashEmitter = TNULL;
                 }
             } while (m_fSpawnTime >= 0.166f);
@@ -150,12 +150,12 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
 
     if (m_pRingEmitter) {
         AParticleSystemGeneric *pSystem = m_pRingEmitter->m_pUnkC->m_pUnk0;
-        if (!pSystem->m_pEmitter->Unk7F233E20()) {
+        if (!pSystem->m_pEmitter->GetNumParticles()) {
             TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it;
             for (it = pList->Begin(); it != pList->End(); it++)
                 it->m_iUnk6C = 0;
-            pSystem->Unk7F22CF78();
+            pSystem->Kill();
             m_pRingEmitter = TNULL;
         } else {
             TNodeList<AParticle> *pList = &m_pRingEmitter->m_oParticleList;
@@ -163,7 +163,7 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
             TINT i = 0;
             for (it = pList->Begin(); it != pList->End(); it++, i++)
                 it->SetMatrix(m_pMatrices[i]);
-            m_pRingEmitter->Unk7F233FCC();
+            m_pRingEmitter->FaceCamera();
         }
     }
 }

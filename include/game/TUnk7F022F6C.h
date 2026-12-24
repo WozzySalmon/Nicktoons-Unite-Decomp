@@ -55,20 +55,20 @@ public:
     ~TUnk7F022F6C();
     // Fills in the animation of the sequence a_pString names (the exported
     // name) in the skeleton, with the settings a_rVec; returns 1 on success.
-    TBOOL Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec);
+    TBOOL Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec);
     // AWalkerShockwave passes its animation to this function when it is placed.
     void Unk7F0246C8(TFLOAT a_fUnk) __asm__("Unk7F0246C8__12TUnk7F02496Cf");
     // Gives the animation the name "null" and no sequence (fn_7F02312C).
-    TBOOL Unk7F02312C();
+    TBOOL CreateNull();
     // Reads the "NamedAnimation" properties (fn_7F02338C).
-    TBOOL Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton);
+    TBOOL CreateFromProperties(const PProperties *a_pProperties, TSkeleton *a_pSkeleton);
     // Makes room for a_iCount breakpoints (fn_7F0235A8) and for two more
     // (fn_7F0235CC).
-    void Unk7F0235A8(TINT a_iCount);
-    void Unk7F0235CC();
+    void ReserveBreakpoints(TINT a_iCount);
+    void GrowBreakpoints();
     // Adds the breakpoint to this named animation, in time order (the
     // second argument isn't used).
-    void Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused);
+    void AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused);
     TFLOAT Unk7F024674() __asm__("Unk7F024674__12TUnk7F02496C");
     TFLOAT Unk7F02470C() __asm__("Unk7F02470C__12TUnk7F02496C");
     // Lists the sound breakpoints (the original linker left it out; only its

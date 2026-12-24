@@ -46,7 +46,7 @@ APropGoddard::~APropGoddard()
     AAnimatableObject *pAnimD0 = m_pAnimD0;
     for (TINT i = 0; i < 6; i++) {
         if (pAnimD0 && m_apAnimation170[i]) {
-            pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_apAnimation170[i]);
+            pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_apAnimation170[i]);
             delete m_apAnimation170[i];
         }
     }
@@ -167,10 +167,10 @@ void APropGoddard::PostCreate()
         TBOOL bResult;
         {
             TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), s_aAPropGoddardAnimations[i]);
-            bResult = pAnimation->Unk7F02322C(&strName, pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+            bResult = pAnimation->Create(&strName, pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
         }
         if (bResult)
-            pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B34(m_apAnimation170[i]);
+            pAnimD0->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_apAnimation170[i]);
     }
 
     pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);

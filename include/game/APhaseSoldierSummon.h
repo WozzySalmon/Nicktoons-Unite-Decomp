@@ -35,9 +35,9 @@ public:
     virtual TINT Unk83();                                       // slot 83
     virtual TBOOL Unk84();                                      // slot 84
 
-    void Unk7F1E75A8();
-    void Unk7F1E7910();
-    void Unk7F1E7BB8(TFLOAT a_fUnk);
+    void CreateAnimations();
+    void Stop();
+    void SetEffectOpacity(TFLOAT a_fUnk);
 
     TINT m_iUnk150;                   // 0x150: summon phase
     TFLOAT m_fUnk154;                 // 0x154

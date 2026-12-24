@@ -126,7 +126,7 @@ void ABikiniBottomRebelEntity::PostCreate()
     for (TINT i = 0; i < 16; i++) {
         TString8 &rString = m_aUnk33C[i];
         if (rString != TNULL && (TUINT)rString.m_iStrLen > 0) {
-            m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->Unk7F081A3C(
+            m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->FindEntity(
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), rString, TNULL));
         } else {
             m_apUnk2FC[i] = TNULL;

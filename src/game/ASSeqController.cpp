@@ -309,7 +309,7 @@ void ASSeqController::Unk7F23B15C()
         } else if (i == 0) {
             Unk7F23AF1C(i, TNULL, 0);
         } else {
-            ANTWorldEntity *pFound = ANTEntityManager::ms_pSingleton->Unk7F081718(i);
+            ANTWorldEntity *pFound = ANTEntityManager::ms_pSingleton->FindById(i);
             ANTWorldEntity *pActor = GetActor(i);
             Unk7F23AF1C(i, pFound ? pFound : pActor, 0);
         }
@@ -373,7 +373,7 @@ void ASSeqController::Unk7F23B5A0()
             TINT iActor = it.Value()->m_pScriptHeader->m_apTrackActors[i];
             if (iActor == -1)
                 continue;
-            ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081718(iActor);
+            ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindById(iActor);
             if (pEntity != TNULL)
                 continue;
 
@@ -381,7 +381,7 @@ void ASSeqController::Unk7F23B5A0()
             for (TINT j = 0; j < iActor; j++)
                 ++itActor;
 
-            pEntity = ANTEntityManager::ms_pSingleton->Unk7F081798(itActor->GetSecond().m_strId);
+            pEntity = ANTEntityManager::ms_pSingleton->FindByName(itActor->GetSecond().m_strId);
             if (pEntity == TNULL) {
                 if (TUnk80195AE0::ms_pSingleton->Unk7F0C4A30(iActor) != TNULL)
                     continue;
@@ -393,7 +393,7 @@ void ASSeqController::Unk7F23B5A0()
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "dutchmanShip_rig", -1) == 0) {
-                ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorFlyingDutchmanShip::ms_oClass);
+                ANTWorldEntity *pShip = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorFlyingDutchmanShip::ms_oClass);
                 pShip->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pShip, 0);
                 continue;
@@ -401,7 +401,7 @@ void ASSeqController::Unk7F23B5A0()
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB1", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
-                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
+                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(3);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
@@ -409,7 +409,7 @@ void ASSeqController::Unk7F23B5A0()
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
-                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
+                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(0);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
@@ -417,7 +417,7 @@ void ASSeqController::Unk7F23B5A0()
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
-                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
+                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(2);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
@@ -425,14 +425,14 @@ void ASSeqController::Unk7F23B5A0()
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
                 ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->Unk7F0C4AF8(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
-                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->Unk7F081798(TString8("CalamitousBoss")));
+                    pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(1);
                 pTurret->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pTurret, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "portal", -1) == 0) {
-                pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&APropPortal::ms_oClass);
+                pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&APropPortal::ms_oClass);
                 pEntity->PostCreate();
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
@@ -440,14 +440,14 @@ void ASSeqController::Unk7F23B5A0()
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck", -1) == 0) {
-                pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
+                pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
-                pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
+                pEntity = ANTEntityManager::ms_pSingleton->CreateEntity(&AActorHarvesterSuck::ms_oClass);
                 pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
@@ -455,12 +455,12 @@ void ASSeqController::Unk7F23B5A0()
             }
             itActor->GetSecond();
             if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
-                AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
+                AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->CreateEntity(&AActor::ms_oClass));
                 if (pActor->ConnectToModel(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
                     Unk7F23AF1C(iActor, pActor, 0);
                     pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
                 } else {
-                    ANTEntityManager::ms_pSingleton->Unk7F0807D8(pActor);
+                    ANTEntityManager::ms_pSingleton->HideEntity(pActor);
                 }
             }
         }

@@ -1139,9 +1139,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **The order of a virtual function's float and integer parameters shows in the caller's scheduling.** Floats go to f1/f2 and integers to r4/r5/... whatever their order, so a wrong order still links, but the caller's argument set-up is scheduled in parameter order: `lfs f1` before `mr r7` means the float parameter comes before the pointer one. AEnemy's slot 173 matched in all four callers only with `(const TVector4 &, TFLOAT, TFLOAT, TINT, TINT, TVector4)`; trying the orders of the later parameters found it.
 - **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
-- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `MeleeSwing`, AGhostPirate `Unk7F0DD3C4`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `MeleeSwing`, AGhostPirate `MeleeSwing`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 - **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 - **`!(a >= b) ? a : b` in a `TFLOAT` local** gives `fmr f13, f0; fcmpu; cror un, eq, gt; bso; fmr f13, f31` (the default value first). `TMath::Min` (by reference) forces both values to memory.
 - **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.
 
@@ -1892,7 +1892,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   that each `case` jumps to after loading its own name. A float parameter
   of such a helper is also loaded at the inline's entry and kept in an
   `f` register across the calls, instead of right before its use. (AJimmy's
-  move helpers `Unk7F098020` and `Unk7F0983E8`.)
+  move helpers `PlayBlasterAnimation` and `PlayFlareGunAnimation`.)
 - **A reference local in a loop keeps a separate pointer induction
   variable:** in `for (i = 0; i < 4; i++) { Entry &rEntry = m_aEntries[i];
   if (rEntry.f <= 0) { ...; return i; } }` GCC's loop pass keeps the entry
@@ -2066,7 +2066,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   against a temporary Iterator (with a constructor and destructor) recomputes
   `addi r0, rThis, 8` on every pass; `it != list.End()` against the raw node
   pointer lets loop optimisation hoist it into a saved register
-  (ANTEntityManager `Unk7F0809E4`).
+  (ANTEntityManager `Update`).
 
 ## Findings from the platform units (APropPlatform)
 - **Constructor member order:** when the original sets every scalar member in declaration order, then calls the constructor of a later member (here a dynamic vector at 0x230) and only then sets the members after it, the scalars are member initialisers. Body assignments put the member constructor's call first.
@@ -2471,7 +2471,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ## Findings from AGhostSchedule and AGhostRatSchedule
 
 - **A getter called at every use:** when the original calls a small getter
-  (`Unk7F0DAF60()`, 2-3 instructions) before each use instead of once, write the
+  (`GetGhost()`, 2-3 instructions) before each use instead of once, write the
   call at each use. When both the object and an argument come from the getter,
   the object (and its vtable entry) is read first, then the getter is called
   again for the argument.

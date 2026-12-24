@@ -49,14 +49,14 @@ void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
         m_pUnk410->m_vPosition = m_vTranslation;
 }
 
-void APickupDamageBoost::Unk7F1428AC()
+void APickupDamageBoost::OnCollected()
 {
-    APickupSphere::Unk7F1428AC();
+    APickupSphere::OnCollected();
 }
 
-void APickupDamageBoost::Unk7F142384()
+void APickupDamageBoost::Activate()
 {
-    APickupSphere::Unk7F142384();
+    APickupSphere::Activate();
     for (TINT i = 0; i < 3; i++)
         m_aUnk250[i].Unk7F14A1F0(1);
     if (m_ucUnkB8 & 0x10) {
@@ -65,14 +65,14 @@ void APickupDamageBoost::Unk7F142384()
     }
 }
 
-void APickupDamageBoost::Unk7F1423E4()
+void APickupDamageBoost::Deactivate()
 {
-    APickupSphere::Unk7F1423E4();
+    APickupSphere::Deactivate();
     TINT i;
     for (i = 0; i < 3; i++)
         m_aUnk250[i].Unk7F14A1F0(0);
     if (m_pUnk410) {
-        m_pUnk410->Unk7F22CF48(0, 1);
+        m_pUnk410->StopEmitting(0, 1);
         m_pUnk410 = TNULL;
     }
 }
@@ -106,15 +106,15 @@ void APickupDamageBoost::OnVisibilityChanged(TBOOL a_bOn)
             m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                 lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
         } else if (m_pUnk410) {
-            m_pUnk410->Unk7F22CF48(0, 1);
+            m_pUnk410->StopEmitting(0, 1);
             m_pUnk410 = TNULL;
         }
     }
 }
 
-void APickupDamageBoost::Unk7F142E48(TINT a_iUnk)
+void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
 {
-    APickupSphere::Unk7F142E48(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iUnk);
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         for (TINT i = 0; i < 3; i++)
@@ -124,7 +124,7 @@ void APickupDamageBoost::Unk7F142E48(TINT a_iUnk)
                 for (TINT i = 0; i < 3; i++)
                     m_aUnk250[i].Unk7F14A1F0(0);
                 if (m_pUnk410) {
-                    m_pUnk410->Unk7F22CF48(0, 1);
+                    m_pUnk410->StopEmitting(0, 1);
                     m_pUnk410 = TNULL;
                 }
             }

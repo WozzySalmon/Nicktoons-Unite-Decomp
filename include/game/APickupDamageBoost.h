@@ -24,11 +24,11 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
-    virtual void Unk7F1428AC(); // slot 72
+    virtual void OnCollected(); // slot 72
     virtual TINT Unk73(); // slot 73
-    virtual void Unk7F142384(); // slot 77
-    virtual void Unk7F1423E4(); // slot 78
-    virtual void Unk7F142E48(TINT a_iUnk); // slot 79
+    virtual void Activate(); // slot 77
+    virtual void Deactivate(); // slot 78
+    virtual void SetPickupFrozen(TINT a_iUnk); // slot 79
 
     TUnk7F149AF8 m_aUnk250[3]; // 0x250..0x3CF: three 0x80-byte helpers
     TMatrix44 m_mUnk3D0;           // 0x3D0 (translation row at 0x400)

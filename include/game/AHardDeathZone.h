@@ -15,7 +15,7 @@ public:
 
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    void Unk7F160038();
+    void RespawnPlayers();
     virtual void PostCreate(); // slot 35
 
     TFLOAT m_fUnk1D0;    // 0x1D0: the timer

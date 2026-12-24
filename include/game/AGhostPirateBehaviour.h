@@ -19,7 +19,7 @@ public:
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
 
-    void Unk7F0DE7F8();
+    void SwitchEnemy();
 
     // Stand-in for a function the original linker removed: its -1.0f is
     // in this unit's .rodata, after the slot-33 switch's constant.

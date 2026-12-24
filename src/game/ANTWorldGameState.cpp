@@ -26,7 +26,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
             if (TUnk80195D14::ms_pSingleton->Unk7F1C5B08(pDevice)) {
                 TUnk801956A0::ms_pSingleton->Unk7F0278CC(pDevice);
                 Unk7F06E690(5);
-                Unk7F06E780();
+                ShowHUD();
                 goto end;
             }
             lbl_80195730->Unk7F03CBE8(1);
@@ -35,7 +35,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
 
     TBOOL bResult;
     if (m_pUnk64->m_iUnk160 == 0) {
-        bResult = Unk7F06E314(a_iCommand);
+        bResult = HandleCameraCommand(a_iCommand);
         if (bResult != 0)
             a_pEvent->StartRepeat();
     } else {
@@ -45,7 +45,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
         goto end;
 
     if (a_iCommand == 2 || a_iCommand == 6) {
-        Unk7F06E42C(a_pEvent->m_pSource);
+        OpenPauseMenu(a_pEvent->m_pSource);
         goto end;
     }
 
@@ -54,22 +54,22 @@ end:
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk7F06F2A4(const TInputInterface::InputEvent *a_pEvent)
+TBOOL ANickToonsWorldState::HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent)
 {
-    TUnk7F06F36C oAxes = Unk7F06F36C(this, a_pEvent, 0x1001A);
+    TUnk7F06F36C oAxes = GetStickAxes(this, a_pEvent, 0x1001A);
     TFLOAT fScale = lbl_800529CC[0];
 
     m_pUnk64->Unk7F071634(oAxes.m_fUnk0 * fScale);
     m_pUnk64->Unk7F071664(-(oAxes.m_fUnk4 * fScale));
 
-    oAxes = Unk7F06F36C(this, a_pEvent, 0x10019);
+    oAxes = GetStickAxes(this, a_pEvent, 0x10019);
     m_pUnk64->Unk7F07123C(oAxes.m_fUnk4 * fScale);
     m_pUnk64->Unk7F0714CC(oAxes.m_fUnk0 * fScale);
 
     return TFALSE;
 }
 
-TUnk7F06F36C ANickToonsWorldState::Unk7F06F36C(ANTWorldGameState *a_pState,
+TUnk7F06F36C ANickToonsWorldState::GetStickAxes(ANTWorldGameState *a_pState,
                                                     const TInputInterface::InputEvent *a_pEvent,
                                                     TINT a_iDoodad)
 {

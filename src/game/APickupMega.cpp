@@ -46,7 +46,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
     m_pUnk240->GetModelRef()->Unk7F05C010(1);
     m_pUnk240->GetModelRef()->Unk7F05C808();
-    Unk7F145D10();
+    CreateAnimations();
 
     for (TINT i = 0; i < 7; i++) {
         TString8 sLocator;
@@ -75,22 +75,22 @@ void APickupMega::OnVisibilityChanged(TBOOL a_bOn)
 APickupMega::~APickupMega()
 {
     if (m_pUnk240) {
-        m_pUnk240->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk244);
+        m_pUnk240->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk244);
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk240);
     }
     delete m_pUnk244;
 
 }
 
-void APickupMega::Unk7F145D10()
+void APickupMega::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
     m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk244->Unk7F02322C(&g_strIdle, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk244);
+    m_pUnk244->Create(&g_strIdle, m_pUnk240->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk244);
 }
 
 void APickupMega::SetPosition(const TVector4 &a_rcPosition)
@@ -101,23 +101,23 @@ void APickupMega::SetPosition(const TVector4 &a_rcPosition)
         m_aUnk248[i].Unk7F147674();
 }
 
-void APickupMega::Unk7F1428AC()
+void APickupMega::OnCollected()
 {
-    APickupSphere::Unk7F1428AC();
+    APickupSphere::OnCollected();
 }
 
-void APickupMega::Unk7F142384()
+void APickupMega::Activate()
 {
-    APickupSphere::Unk7F142384();
+    APickupSphere::Activate();
     m_pUnk240->PlayAnimation(g_strIdle);
     m_pUnk240->SetVisible(1);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F1476B8(1);
 }
 
-void APickupMega::Unk7F1423E4()
+void APickupMega::Deactivate()
 {
-    APickupSphere::Unk7F1423E4();
+    APickupSphere::Deactivate();
     m_pUnk240->KillAllAnimations();
     m_pUnk240->SetVisible(0);
     for (TINT i = 0; i < 7; i++)
@@ -144,9 +144,9 @@ void APickupMega::PreRenderUpdate()
     if (m_ucUnkB8 & 0x10) m_pUnk240->GetModelRef()->Unk7F05D8B4();
 }
 
-void APickupMega::Unk7F142E48(TINT a_iUnk)
+void APickupMega::SetPickupFrozen(TINT a_iUnk)
 {
-    APickupSphere::Unk7F142E48(a_iUnk);
+    APickupSphere::SetPickupFrozen(a_iUnk);
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         TINT iFlag = a_iUnk ^ 1;

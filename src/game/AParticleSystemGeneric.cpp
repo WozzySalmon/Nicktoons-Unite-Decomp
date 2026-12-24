@@ -74,7 +74,7 @@ void AParticleSystemType::AddSystem(AParticleSystemGeneric *a_pSystem)
 
 void AParticleSystemType::CreateEmitterType(const PProperties *a_pProperties)
 {
-    m_oEmitterType.Unk7F231638(a_pProperties);
+    m_oEmitterType.Create(a_pProperties);
 }
 
 AParticleSystemGeneric::AParticleSystemGeneric()
@@ -167,7 +167,7 @@ void AParticleSystemGeneric::Update(TFLOAT a_fDeltaTime)
         if (m_bFollowDirection == TTRUE)
             m_pEmitter->m_pUnkC->m_vUnk90 = m_vDirection;
         m_pEmitter->Unk6(a_fDeltaTime);
-        if (!m_pEmitter->Unk7F233B68())
+        if (!m_pEmitter->IsFinished())
             m_bFinished = TFALSE;
         if (m_bFinished == TTRUE)
             Stop();
@@ -186,7 +186,7 @@ void AParticleSystemGeneric::Restart(AParticleSystemCreateData &a_rData)
         Stop();
     m_vPosition = a_rData.m_vPosition;
     m_vDirection = a_rData.m_vDirection;
-    m_pEmitter->Unk7F233BD8(&a_rData);
+    m_pEmitter->Restart(&a_rData);
     if (a_rData.m_bStart == TTRUE)
         Start();
     m_bFinished = TFALSE;
@@ -218,7 +218,7 @@ TBOOL AParticleSystemGeneric::AttachToBone(AModelInstance *a_pModel, TINT a_iBon
     return TTRUE;
 }
 
-void AParticleSystemGeneric::Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2)
+void AParticleSystemGeneric::StopEmitting(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_pEmitter->m_pUnkC->m_iUnk8C = a_iUnk1;
     if (a_iUnk1 == 0) {
@@ -228,7 +228,7 @@ void AParticleSystemGeneric::Unk7F22CF48(TINT a_iUnk1, TINT a_iUnk2)
     }
 }
 
-void AParticleSystemGeneric::Unk7F22CF78()
+void AParticleSystemGeneric::Kill()
 {
     m_pEmitter->m_pUnkC->m_iUnk84 = 1;
 }

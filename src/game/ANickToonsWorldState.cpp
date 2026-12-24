@@ -161,21 +161,21 @@ void ANickToonsWorldState::OnInsertion()
     Unk7F0710C4(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
     Unk7F070F60(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     Unk7F06EFF8();
-    Unk7F06EA30();
-    Unk7F06EABC();
+    CreateTokenHUD();
+    CreateTimerHUD();
     TMalloc(0xF4, TNULL, TNULL, -1);
     m_pUnk60 = (AHudElement *)Unk7F01A1A0();
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(m_pUnk60);
     m_pUnk60->Hide();
-    Unk7F06E820();
-    ((TUnk80195958 *)this)->Unk7F06E780();
+    FadeOutHUD();
+    ((TUnk80195958 *)this)->ShowHUD();
     AGameState::OnInsertion();
     g_oTheApp.SetUnk74(1);
     lbl_80195F34 = 1;
     TUnk80195D14::ms_pSingleton->m_vecUnk2F0 = TUnk80195D14::ms_pSingleton->Unk7F1C7134();
-    Unk7F06EB10();
+    StartOpeningSequence();
     TUnk801956B4::ms_pSingleton->m_iUnkEC = 0;
-    Unk7F06EF64();
+    TriggerRoomEntities();
     m_oUnkB4.SetAttachment(3, 6);
     Unk7F2AF2A4((const TFLOAT *)&m_oUnkB4.GetTransform(), DegreesToRadians(90.0f));
     Unk7F218080(m_pMessageBox, &m_oUnkB4);
@@ -277,10 +277,10 @@ TBOOL ANickToonsWorldState::OnUpdate(TFLOAT a_fDeltaTime)
 
     m_pUnk58->Unk2(a_fDeltaTime);
     m_fUnk6C += a_fDeltaTime;
-    Unk7F06E2DC(a_fDeltaTime);
+    UpdateCamera(a_fDeltaTime);
     switch (m_iUnk80) {
-    case 2: Unk7F06E900(a_fDeltaTime); break;
-    case 1: Unk7F06E96C(a_fDeltaTime); break;
+    case 2: UpdateFadeToBlack(a_fDeltaTime); break;
+    case 1: UpdateFadeFromBlack(a_fDeltaTime); break;
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }
@@ -300,12 +300,12 @@ TBOOL ANickToonsWorldState::Unk8(void *a_pUnk)
     return TTRUE;
 }
 
-void ANickToonsWorldState::Unk7F06E2DC(TFLOAT a_fDeltaTime)
+void ANickToonsWorldState::UpdateCamera(TFLOAT a_fDeltaTime)
 {
     m_pUnk64->Unk7F0705A8(a_fDeltaTime);
 }
 
-TBOOL ANickToonsWorldState::Unk7F06E314(TINT a_iCommand)
+TBOOL ANickToonsWorldState::HandleCameraCommand(TINT a_iCommand)
 {
     TFLOAT fTime = g_pKernel->m_pScheduler->m_DeltaTime;
     switch (a_iCommand) {
@@ -337,13 +337,13 @@ TBOOL ANickToonsWorldState::ProcessInput(const TInputInterface::InputEvent *a_pI
 
     TINT iResult = 0;
     if (m_pUnk64->m_iUnk160 == 0)
-        iResult = Unk7F06F2A4(a_pInputEvent);
+        iResult = HandleCameraSticks(a_pInputEvent);
     if (iResult == 0)
         return AGameState::ProcessInput(a_pInputEvent);
     return TTRUE;
 }
 
-TBOOL TUnk80195958::Unk7F06E42C(TInputDevice *a_pDevice)
+TBOOL TUnk80195958::OpenPauseMenu(TInputDevice *a_pDevice)
 {
     AInGameMainMenuState *pMenu = new AInGameMainMenuState(1);
     pMenu->SetInputEvent(a_pDevice);
@@ -428,7 +428,7 @@ void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
         ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D090();
 }
 
-void TUnk80195958::Unk7F06E780()
+void TUnk80195958::ShowHUD()
 {
     TUINT i = 0;
     TUINT j = 0;
@@ -443,7 +443,7 @@ void TUnk80195958::Unk7F06E780()
         ((TUnk7F01CC28 *)m_pUnkB0)->Unk7F01D0EC(1);
 }
 
-void ANickToonsWorldState::Unk7F06E820()
+void ANickToonsWorldState::FadeOutHUD()
 {
     for (TUINT i = 0; i <= 3; ++i) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
@@ -463,7 +463,7 @@ void ANickToonsWorldState::Unk7F06E820()
 // function's).
 static TSTRIPPED TFLOAT ANickToonsWorldState_Stripped(TBOOL a_bFlag) { return a_bFlag ? 1.0f : -1.0f; }
 
-void ANickToonsWorldState::Unk7F06E900(TFLOAT a_fDeltaTime)
+void ANickToonsWorldState::UpdateFadeToBlack(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk7C + a_fDeltaTime * 5.0f;
     m_fUnk7C = fValue;
@@ -474,7 +474,7 @@ void ANickToonsWorldState::Unk7F06E900(TFLOAT a_fDeltaTime)
     AGameState::SetColour(1, (TINT)(fValue * 255.0f));
 }
 
-void ANickToonsWorldState::Unk7F06E96C(TFLOAT a_fDeltaTime)
+void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
 {
     TFLOAT fValue = m_fUnk7C - a_fDeltaTime;
     m_fUnk7C = fValue;
@@ -495,7 +495,7 @@ TBOOL ANickToonsWorldState::Unk7F06E9E4(TINT a_iUnused)
     return TTRUE;
 }
 
-void ANickToonsWorldState::Unk7F06EA30()
+void ANickToonsWorldState::CreateTokenHUD()
 {
     TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
     TVector2 vPosition(pUnk->m_fUnk180, pUnk->m_fUnk184);
@@ -503,14 +503,14 @@ void ANickToonsWorldState::Unk7F06EA30()
     TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkAC);
 }
 
-void ANickToonsWorldState::Unk7F06EABC()
+void ANickToonsWorldState::CreateTimerHUD()
 {
     TMalloc(0x48, TNULL, TNULL, -1);
     m_pUnkB0 = (AHudElement *)Unk7F01CC28();
     TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pUnkB0);
 }
 
-void ANickToonsWorldState::Unk7F06EB10()
+void ANickToonsWorldState::StartOpeningSequence()
 {
     if (g_oTheApp.m_unk9C != 0)
         return;
@@ -537,7 +537,7 @@ void ANickToonsWorldState::Unk7F06EB10()
         AGameStateController::ms_pSingleton->Unk7F011918(pState);
 }
 
-void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
+void ANickToonsWorldState::TriggerEntitiesNamed(const TCHAR *a_szName)
 {
     T2SList<ANTWorldEntity>::Iterator it;
     T2SList<ANTWorldEntity>::Iterator end;
@@ -558,12 +558,12 @@ void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
     }
 }
 
-void ANickToonsWorldState::Unk7F06EF64()
+void ANickToonsWorldState::TriggerRoomEntities()
 {
     TINT iValue = TUnk80195918::ms_pSingleton->m_iUnk08;
     switch (iValue) {
-    case 16: Unk7F06EE14("NTroom_1"); break;
-    case 17: Unk7F06EE14("NTroom_2"); break;
+    case 16: TriggerEntitiesNamed("NTroom_1"); break;
+    case 17: TriggerEntitiesNamed("NTroom_2"); break;
     }
 }
 

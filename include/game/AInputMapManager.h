@@ -67,12 +67,12 @@ public:
     void InitCommandMap();
     void BindDoodad(Doodad a_iDoodad, TPString8 a_oName, TINT a_iAction);
     // The action BindDoodad stored for a doodad (0 and false if none).
-    TBOOL Unk7F02CD4C(Doodad a_iDoodad, TINT &a_rAction);
+    TBOOL FindAction(Doodad a_iDoodad, TINT &a_rAction);
     TBOOL GetCommandLocalisedName(TINT a_iCommand, const TWCHAR *&a_rwszOutName);
     TINT GetCommandCode(const TPString8 &a_rName);
     Doodad GetDoodadFromKey(const TPString8 &a_rName);
-    TINT Unk7F02D18C(TINT a_iCommand) const;
-    void Unk7F02D1B0(AInputMap *a_pInputMap);
+    TINT GetCommandDoodad(TINT a_iCommand) const;
+    void SetActiveInputMap(AInputMap *a_pInputMap);
     void GetEventCommands(const TInputInterface::InputEvent *a_pEvent, AInputCommandArray &a_rCommands);
     void PushInputMap(AInputMap *a_pInputMap);
     AInputMap *PopInputMap();

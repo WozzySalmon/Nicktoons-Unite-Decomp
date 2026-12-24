@@ -109,7 +109,7 @@ TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk
     return AGhostBehaviour::GetPreferredRange(a_pfUnk1, a_pfUnk2, a_pfUnk3, -1);
 }
 
-void AGhostPirateBehaviour::Unk7F0DE7F8()
+void AGhostPirateBehaviour::SwitchEnemy()
 {
     // The players list at 0x24, as ADannyBehaviour's slot 22 reads it.
     T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)&m_pUnk24;

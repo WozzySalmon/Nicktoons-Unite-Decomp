@@ -76,7 +76,7 @@ void TUnk7F1FFB9C::Unk7F1FFC94(TFLOAT a_fDeltaTime)
                         m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk8C = 0;
                         m_aPair0C[i].m_fTimer = 0.0f;
                     }
-                } else if (!pEmitter->Unk7F233E20()) {
+                } else if (!pEmitter->GetNumParticles()) {
                     m_aPair0C[i].m_pTarget->m_pUnkC->m_iUnk84 = 1;
                     m_aPair0C[i].m_pTarget = TNULL;
                 }

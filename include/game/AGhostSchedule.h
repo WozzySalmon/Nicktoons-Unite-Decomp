@@ -24,8 +24,8 @@ public:
     // Non-virtual helpers used by the overrides.
     // The enemy that owns this schedule (0x10 before the component's owner,
     // its ANTCharEntity part) and the behaviour at 0x20.
-    AGhost *Unk7F0DAF60();
-    AAIBehaviour *Unk7F0DAF6C();
+    AGhost *GetGhost();
+    AAIBehaviour *GetBehaviour();
 
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14

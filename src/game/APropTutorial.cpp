@@ -72,7 +72,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
             if (ms_pUnk80195BB8) {
                 ms_iUnkBBC++;
 
-                AParticle *pParticle = ms_pUnk80195BB8->Unk7F233D80();
+                AParticle *pParticle = ms_pUnk80195BB8->EmitOne();
                 if (pParticle) {
                     pParticle->m_fUnk5C = 1.2f;
                     m_oUnk180.Unk7F1E8F50(pParticle);
@@ -91,7 +91,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 
                 ms_iUnkBBC--;
                 if (ms_iUnkBBC == 0) {
-                    ms_pUnk80195BB8->m_pUnkC->m_pUnk0->Unk7F22CF78();
+                    ms_pUnk80195BB8->m_pUnkC->m_pUnk0->Kill();
                     ms_pUnk80195BB8 = TNULL;
                 }
             }

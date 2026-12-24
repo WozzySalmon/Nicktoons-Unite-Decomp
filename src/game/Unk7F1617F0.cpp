@@ -283,7 +283,7 @@ APropInteractable::~APropInteractable()
     if (m_pAnimD0) {
         for (TINT i = 0; i < m_iUnk2BC; i++) {
             if (m_apAnimations2F0[i]) {
-                m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_apAnimations2F0[i]);
+                m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_apAnimations2F0[i]);
                 delete m_apAnimations2F0[i];
             }
         }
@@ -885,7 +885,7 @@ void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         break;
     case 0x11:
         if (m_iUnk1A0 == 10 && m_pUnk38) {
-            m_pUnk38->Unk7F1FD024();
+            m_pUnk38->Explode();
             m_pUnk38 = TNULL;
         }
         break;
@@ -1016,7 +1016,7 @@ void APropInteractable::Unk7F165860(TINT a_iUnk)
                     }
                     pPickup->SetPosition(m_vTranslation);
                     pPickup->SetMatrix(GetTransform());
-                    pPickup->Unk7F1429D8((ACollisionManager2 *)this, vTo);
+                    pPickup->Throw((ACollisionManager2 *)this, vTo);
                 }
             }
         }
@@ -1139,10 +1139,10 @@ void APropInteractable::PostCreate()
     for (TINT i = 0; i < m_iUnk2BC; i++) {
         m_apAnimations2F0[i] = new TUnk7F022F6C(&lbl_80197624);
         TUnk7F023748 oVec;
-        TBOOL bResult = m_apAnimations2F0[i]->Unk7F02322C(&m_aAnimations2DC[i],
+        TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
                                                          m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
         if (bResult) {
-            pSet->Unk7F023B34(m_apAnimations2F0[i]);
+            pSet->AddAnimation(m_apAnimations2F0[i]);
         } else {
             delete m_apAnimations2F0[i];
             m_apAnimations2F0[i] = TNULL;

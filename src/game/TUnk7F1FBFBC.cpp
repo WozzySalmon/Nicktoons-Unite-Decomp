@@ -36,17 +36,17 @@ TUnk7F1FBFBC::TUnk7F1FBFBC()
     m_pUnk284 = TNULL;
 
     for (TINT i = 0; i < 0x60; i++) {
-        ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalIce::ms_oClass));
+        ACrystalIce *pIce = static_cast<ACrystalIce *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalIce::ms_oClass));
         m_apUnk04[i] = pIce;
         pIce->LoadModel(TString8("fx_icecrystal03"));
     }
     for (TINT i = 0; i < 0x20; i++) {
-        ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFire::ms_oClass));
+        ACrystalFire *pFire = static_cast<ACrystalFire *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalFire::ms_oClass));
         m_apUnk184[i] = pFire;
         pFire->LoadModel(TString8("fx_cleftguyfire"));
     }
     for (TINT i = 0; i < 0x20; i++) {
-        ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&ACrystalFireCrack::ms_oClass));
+        ACrystalFireCrack *pCrack = static_cast<ACrystalFireCrack *>(ANTEntityManager::ms_pSingleton->CreateEntity(&ACrystalFireCrack::ms_oClass));
         m_apUnk204[i] = pCrack;
         pCrack->LoadModel(TString8("fx_cleftguycrack"));
     }
@@ -73,7 +73,7 @@ void TUnk7F1FBFBC::Unk7F1FBC74(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
     }
 
     if (m_pUnk284) {
-        AParticle *pParticle = m_pUnk284->Unk7F233D80();
+        AParticle *pParticle = m_pUnk284->EmitOne();
         if (pParticle)
             pFire->Spawn(a_rUnk1, a_rUnk2, a_rUnk3, pParticle);
     }
@@ -107,7 +107,7 @@ void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
         }
 
         if (!bActive && m_pUnk284) {
-            m_pUnk284->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            m_pUnk284->m_pUnkC->m_pUnk0->Kill();
             m_pUnk284 = TNULL;
         }
     }

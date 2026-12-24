@@ -57,8 +57,8 @@ void TUnk7F087768::Unk7F087B70()
     m_pUnk38 = new TUnk7F022F6C(&lbl_80197624);
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk38->Unk7F02322C(&lbl_80196E54, m_pUnk34->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk38);
+    m_pUnk38->Create(&lbl_80196E54, m_pUnk34->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk38);
 }
 
 void TUnk7F087768::Reset()

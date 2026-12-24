@@ -45,7 +45,7 @@ TUnk7F022F6C::~TUnk7F022F6C()
     m_oBreakpoints.Clear();
 }
 
-TBOOL TUnk7F022F6C::Unk7F02312C()
+TBOOL TUnk7F022F6C::CreateNull()
 {
     m_oName = g_strNull;
     m_oExportedName = g_strNull;
@@ -58,7 +58,7 @@ TBOOL TUnk7F022F6C::Unk7F02312C()
     return TTRUE;
 }
 
-TBOOL TUnk7F022F6C::Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec)
+TBOOL TUnk7F022F6C::Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec)
 {
     TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
     m_oName = *a_pString;
@@ -75,7 +75,7 @@ TBOOL TUnk7F022F6C::Unk7F02322C(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, cons
     return TTRUE;
 }
 
-TBOOL TUnk7F022F6C::Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
+TBOOL TUnk7F022F6C::CreateFromProperties(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
 {
     a_pProperties->GetRequiredPropertyValue(m_oName, g_strName);
     a_pProperties->GetRequiredPropertyValue(m_oExportedName, g_strExportedName);
@@ -104,29 +104,29 @@ TBOOL TUnk7F022F6C::Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_p
     TINT iCount = 0;
     while (a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt))
         iCount++;
-    Unk7F0235A8(iCount);
+    ReserveBreakpoints(iCount);
 
     pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
     PProperties *pBreakpoint;
     while ((pBreakpoint = a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt)) != TNULL)
-        Unk7F0235F4(AAnimationBreakpoint::CreateFromProperties(pBreakpoint, TTRUE), a_pSkeleton);
+        AddBreakpoint(AAnimationBreakpoint::CreateFromProperties(pBreakpoint, TTRUE), a_pSkeleton);
     return TTRUE;
 }
 
-void TUnk7F022F6C::Unk7F0235A8(TINT a_iCount)
+void TUnk7F022F6C::ReserveBreakpoints(TINT a_iCount)
 {
     m_oBreakpoints.Reserve(a_iCount);
 }
 
-void TUnk7F022F6C::Unk7F0235CC()
+void TUnk7F022F6C::GrowBreakpoints()
 {
     m_oBreakpoints.Grow(2);
 }
 
-void TUnk7F022F6C::Unk7F0235F4(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused)
+void TUnk7F022F6C::AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused)
 {
     if (m_oBreakpoints.Size() == m_oBreakpoints.Capacity())
-        Unk7F0235CC();
+        GrowBreakpoints();
     m_oBreakpoints.Push(a_pBreakpoint);
 }
 

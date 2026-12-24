@@ -220,8 +220,8 @@ void AAbilityPod::Unk7F11FAC4(TPString8 *a_pName, AAnimatableObject *a_pAnim, TI
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_iUnk;
 
-    pAnimation->Unk7F02322C(a_pName, a_pAnim->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(pAnimation);
+    pAnimation->Create(a_pName, a_pAnim->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(pAnimation);
 }
 
 AAnimatableObject *AAbilityPod::Unk7F11FC60(TPString8 *a_pName)

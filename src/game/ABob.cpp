@@ -784,7 +784,7 @@ void ABob::DripWater()
     TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
-    AParticle *pParticle = m_pUnk594->Unk7F233D80();
+    AParticle *pParticle = m_pUnk594->EmitOne();
     if (pParticle != TNULL)
         ((AProjectileDrip *)pProjectile)->Unk7F17F828((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
     else
@@ -944,7 +944,7 @@ void ABob::SetSoaked(TINT a_iSoaked)
         m_pAnimD0->SetVisible(1);
         m_pUnk560->SetVisible(0);
         if (m_pUnk594 != TNULL) {
-            m_pUnk594->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+            m_pUnk594->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
             m_pUnk594 = TNULL;
         }
         SetWeapon(m_iUnk5AC);

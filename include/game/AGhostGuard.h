@@ -26,7 +26,7 @@ public:
     virtual TINT Unk145(); // slot 145
 
     // The model's callback: its argument is the ghost.
-    static void Unk7F0DC9E4(void *a_pArg);
+    static void UpdateAttachmentsCallback(void *a_pArg);
 };
 
 #endif

@@ -136,7 +136,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
     for (TINT i = 0; i < m_pMain1C->m_iCount; i++) {
         if (pName->CompareNoCase(m_pMain1C->m_pEntries[i].m_szModel, -1) != 0)
             continue;
-        TUnk7F022F6C *pAnimation = a_pObject->m_oUnk18.GetNamedAnimationSet()->Unk7F023F90(m_pMain1C->m_pEntries[i].m_szAnimation);
+        TUnk7F022F6C *pAnimation = a_pObject->m_oUnk18.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
         if (pAnimation == TNULL)
             continue;
         TBOOL bFound = TFALSE;
@@ -152,7 +152,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
         if (bFound == TFALSE) {
             AAnimationBreakpoint *pBreakpoint = AAnimationBreakpoint::CreateBreakpoint(g_strSound, TTRUE);
             static_cast<AAnimationBreakpointSound *>(pBreakpoint)->SetSound(m_pMain1C->m_pEntries[i].m_iSound, m_pMain1C->m_pEntries[i].m_fTime);
-            pAnimation->Unk7F0235F4(pBreakpoint, a_pObject->GetModelRef()->Unk7F05BBAC());
+            pAnimation->AddBreakpoint(pBreakpoint, a_pObject->GetModelRef()->Unk7F05BBAC());
         }
     }
 }

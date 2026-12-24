@@ -95,7 +95,7 @@ void AProjectileAirBlastVortex::Unk06()
     m_aModels[0]->Unk7F05C010(0);
     m_aModels[1]->Unk7F05C010(0);
     if (m_pUnk160) {
-        m_pUnk160->m_pUnkC->m_pUnk0->Unk7F22CF48(0, 1);
+        m_pUnk160->m_pUnkC->m_pUnk0->StopEmitting(0, 1);
         m_pUnk160 = TNULL;
     }
 }

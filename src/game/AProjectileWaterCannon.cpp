@@ -96,7 +96,7 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     }
 
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF48(0, 1);
+        m_pUnk44->StopEmitting(0, 1);
         m_pUnk44 = TNULL;
     }
 
@@ -165,7 +165,7 @@ void AProjectileWaterCannon::Unk06()
         return;
 
     if (m_pUnk44) {
-        m_pUnk44->Unk7F22CF48(0, 1);
+        m_pUnk44->StopEmitting(0, 1);
         m_pUnk44 = TNULL;
     }
     if (m_pUnk48) {

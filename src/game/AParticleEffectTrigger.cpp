@@ -72,7 +72,7 @@ void AParticleEffectTrigger::Tick(TFLOAT a_fDeltaTime)
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
                 m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-                Unk7F123DF8();
+                StartEffect();
             }
         }
     } else if (m_bStartOn) {
@@ -82,13 +82,13 @@ void AParticleEffectTrigger::Tick(TFLOAT a_fDeltaTime)
                 TFLOAT fMin = m_fMinTime;
                 TFLOAT fMax = m_fMaxTime;
                 m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-                Unk7F123DF8();
+                StartEffect();
             }
         }
     }
 }
 
-void *AParticleEffectTrigger::Unk7F123DF8()
+void *AParticleEffectTrigger::StartEffect()
 {
     TVector4 vPosition = m_vTranslation;
     TPString8 *pType = &m_strType;
@@ -99,10 +99,10 @@ void *AParticleEffectTrigger::Unk7F123DF8()
     return pManager->Unk7F21D4E8(*pType, vPosition, vDirection, 1);
 }
 
-void AParticleEffectTrigger::Unk7F123EA0()
+void AParticleEffectTrigger::StopEffect()
 {
     if (m_pUnkD0) {
-        m_pUnkD0->Unk7F22CF48(0, 1);
+        m_pUnkD0->StopEmitting(0, 1);
         m_pUnkD0 = TNULL;
     }
 }
@@ -113,9 +113,9 @@ void AParticleEffectTrigger::OnVisibilityChanged(TBOOL a_bOn)
 
     if (m_bStartOn && m_fUnkD4 == -1.0f) {
         if (a_bOn) {
-            m_pUnkD0 = (AParticleSystemGeneric *)Unk7F123DF8();
+            m_pUnkD0 = (AParticleSystemGeneric *)StartEffect();
         } else {
-            Unk7F123EA0();
+            StopEffect();
         }
     }
 }
@@ -127,9 +127,9 @@ void AParticleEffectTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     m_bStartOn = bStartOn;
     if (m_fUnkD4 == -1.0f && (m_ucUnkB8 & 0x10)) {
         if (bStartOn) {
-            m_pUnkD0 = (AParticleSystemGeneric *)Unk7F123DF8();
+            m_pUnkD0 = (AParticleSystemGeneric *)StartEffect();
         } else {
-            Unk7F123EA0();
+            StopEffect();
         }
         return;
     }

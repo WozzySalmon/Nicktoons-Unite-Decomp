@@ -153,7 +153,7 @@ void ASandy::PostCreate()
 {
     m_pUnk2FC = ANTWorldEntity::FindEntity(m_strUnk2F8);
     m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2FC);
-    m_pUnk2F0 = new TUnk7F21B410(this, Unk7F0A99A4());
+    m_pUnk2F0 = new TUnk7F21B410(this, GetFaceName());
     m_pUnk2F0->Unk7F21BED8(s_iIconColour);
     ANTCharEntity::PostCreate();
 }

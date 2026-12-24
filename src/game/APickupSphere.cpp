@@ -68,13 +68,13 @@ APickupSphere::~APickupSphere()
     }
 }
 
-void APickupSphere::Unk7F142384()
+void APickupSphere::Activate()
 {
     if (m_iUnk234 != 0)
         return;
 
     m_iUnk234 = 1;
-    APickup2::Unk7F142384();
+    APickup2::Activate();
     m_aUnk180[0]->Unk7F05C010(1);
     if (Unk7F0D11F4(0, &m_aUnk180[1]))
         m_aUnk180[1]->Unk7F05C010(1);
@@ -93,7 +93,7 @@ void APickupSphere::Unk7F142384()
                 lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
+            AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = m_fUnk220;
                 m_oUnk1A0.Unk7F1E8F50(pParticle);
@@ -103,13 +103,13 @@ void APickupSphere::Unk7F142384()
     }
 }
 
-void APickupSphere::Unk7F1423E4()
+void APickupSphere::Deactivate()
 {
     if (m_iUnk234 == 0)
         return;
 
     m_iUnk234 = 0;
-    APickup2::Unk7F1423E4();
+    APickup2::Deactivate();
     m_aUnk180[0]->Unk7F05C010(0);
     m_aUnk180[0]->Unk7F05BEC0(m_vUnk140);
     if (Unk7F0D11F4(0, &m_aUnk180[1])) {
@@ -124,7 +124,7 @@ void APickupSphere::Unk7F1423E4()
     if (lbl_80195BC8 != TNULL && (m_ucUnkB8 & 0x10) != 0 && m_iUnk158 == 0) {
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
@@ -190,9 +190,9 @@ void APickupSphere::PostCreate()
     m_vUnk140.y += m_fUnk110;
 }
 
-void APickupSphere::Unk7F1428AC()
+void APickupSphere::OnCollected()
 {
-    APickup2::Unk7F1428AC();
+    APickup2::OnCollected();
 }
 
 void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
@@ -213,7 +213,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
                 lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
+            AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = m_fUnk220;
                 pObj->Unk7F1E8F50(pParticle);
@@ -230,15 +230,15 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
             pObj->Unk7F1E8FDC();
         lbl_80195BCC--;
         if (lbl_80195BCC == 0) {
-            lbl_80195BC8->m_pUnkC->m_pUnk0->Unk7F22CF78();
+            lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
             lbl_80195BC8 = TNULL;
         }
     }
 }
 
-void APickupSphere::Unk7F142E48(TINT a_iUnk)
+void APickupSphere::SetPickupFrozen(TINT a_iUnk)
 {
-    APickup2::Unk7F142E48(a_iUnk);
+    APickup2::SetPickupFrozen(a_iUnk);
     TINT iState = m_iUnk130;
     TBOOL bValid = (iState == 4 || iState == 1) ? TFALSE : TTRUE;
     if (bValid == 0)
@@ -252,7 +252,7 @@ void APickupSphere::Unk7F142E48(TINT a_iUnk)
                 pObj->Unk7F1E8FDC();
                 lbl_80195BCC--;
                 if (lbl_80195BCC == 0) {
-                    lbl_80195BC8->m_pUnkC->m_pUnk0->Unk7F22CF78();
+                    lbl_80195BC8->m_pUnkC->m_pUnk0->Kill();
                     lbl_80195BC8 = TNULL;
                 }
             }
@@ -276,7 +276,7 @@ void APickupSphere::Unk7F142E48(TINT a_iUnk)
                 lbl_80195BC8 = pEffect->GetEmitter(lbl_80196F40);
             }
             lbl_80195BCC++;
-            AParticle *pParticle = lbl_80195BC8->Unk7F233D80();
+            AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
                 pParticle->m_fUnk5C = m_fUnk220;
                 pObj->Unk7F1E8F50(pParticle);
@@ -301,7 +301,7 @@ void APickupSphere::PreRenderUpdate()
     }
 }
 
-void APickupSphere::Unk7F1491B8(TFLOAT a_fUnk)
+void APickupSphere::SetFade(TFLOAT a_fUnk)
 {
     m_oUnkD0.m_fUnk28 = a_fUnk;
     for (TINT i = 0; i < 2; i++) {

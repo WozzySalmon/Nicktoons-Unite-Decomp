@@ -78,7 +78,7 @@ AGhostPirate::AGhostPirate()
     pChar->m_iUnk180 = iTuning;
     m_iUnk17C = iTuning;
 
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::Unk7F0DD9AC, this);
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostPirate::UpdateAttachmentsCallback, this);
 
     m_oComponents.m_pMotor->Unk13(GetMotorSpeed());
 }
@@ -125,7 +125,7 @@ void AGhostPirate::CreateSchedule()
 void AGhostPirate::Reset(TINT a_iUnk)
 {
     AGhost::Reset(a_iUnk);
-    Unk7F0DD9E4(0);
+    SetGhostly(0);
 }
 
 void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
@@ -140,7 +140,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fTurn = a_fDeltaTime / 0.27f;
         vDirection.RotateY(2.0f * -lbl_801984C8 * fTurn);
         static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor->Unk25(vDirection);
-        Unk7F0DD3C4();
+        MeleeSwing();
 
         if (m_pUnk47C == TNULL) {
             if (m_bUnk478) {
@@ -182,7 +182,7 @@ void AGhostPirate::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
         a_rOut = *(const TVector4 *)&s_aColours[0];
 }
 
-void AGhostPirate::Unk7F0DD3C4()
+void AGhostPirate::MeleeSwing()
 {
     m_fUnk480 = lbl_801984EC;
     m_vUnk490 = TVector4::VEC_ZERO;
@@ -193,7 +193,7 @@ void AGhostPirate::Unk7F0DD3C4()
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
         if (m_iUnk4A0 != 0)
-            ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->Unk7F0DE7F8();
+            ((AGhostPirateBehaviour *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pBehaviour)->SwitchEnemy();
 
         if (m_vUnk490.IsEqual(TVector4::VEC_ZERO) != TTRUE) {
             ((TUnk7F0DB188Motor *)static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->m_oComponents.m_pMotor)->Unk18(TVector4::VEC_ZERO);
@@ -263,12 +263,12 @@ void AGhostPirate::UpdateAttachments()
     m_pUnk400->Unk7F18B468()->Unk7F05BBDC(mOut);
 }
 
-void AGhostPirate::Unk7F0DD9AC(void *a_pArg)
+void AGhostPirate::UpdateAttachmentsCallback(void *a_pArg)
 {
     static_cast<AGhostPirate *>(a_pArg)->UpdateAttachments();
 }
 
-void AGhostPirate::Unk7F0DD9E4(TINT a_iUnk)
+void AGhostPirate::SetGhostly(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
@@ -307,7 +307,7 @@ void AGhostPirate::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     if (GetState() != 0x39) {
         if (m_fUnk474 > 0.0f)
-            Unk7F0DDEF0(0);
+            SetStunned(0);
         AGhost::HandleMessage(a_pUnk, a_iUnk, a_pOut);
     }
 }
@@ -384,7 +384,7 @@ void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-void AGhostPirate::Unk7F0DDEF0(TINT a_iUnk)
+void AGhostPirate::SetStunned(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
@@ -432,5 +432,5 @@ inline void AGhostPirate::Unk7F0804C4()
     pChar->m_fUnk178 = TUnk80195B34::ms_pSingleton->m_fUnk4;
 }
 
-// A stripped function's constant (-1.0) after Unk7F0DDEF0's.
+// A stripped function's constant (-1.0) after SetStunned's.
 static TSTRIPPED TFLOAT AGhostPirate_StrippedMinusOne() { return -1.0f; }

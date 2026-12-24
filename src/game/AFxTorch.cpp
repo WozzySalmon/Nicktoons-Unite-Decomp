@@ -101,11 +101,11 @@ void AFxTorch::StartEffects()
 void AFxTorch::StopEffects()
 {
     if (m_pFireEffect) {
-        ((AParticleSystemGeneric *)m_pFireEffect)->Unk7F22CF48(0, 1);
+        ((AParticleSystemGeneric *)m_pFireEffect)->StopEmitting(0, 1);
         m_pFireEffect = TNULL;
     }
     if (m_pSmokeEffect) {
-        ((AParticleSystemGeneric *)m_pSmokeEffect)->Unk7F22CF48(0, 1);
+        ((AParticleSystemGeneric *)m_pSmokeEffect)->StopEmitting(0, 1);
         m_pSmokeEffect = TNULL;
     }
 }

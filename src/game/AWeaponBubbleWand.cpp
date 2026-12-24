@@ -119,7 +119,7 @@ void AWeaponBubbleWand::Unk7F18B490(TBOOL a_bUnk)
                 lbl_80196E9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
     }
     else if (m_pUnk18) {
-        m_pUnk18->Unk7F22CF48(0, 1);
+        m_pUnk18->StopEmitting(0, 1);
         m_pUnk18 = TNULL;
     }
 }

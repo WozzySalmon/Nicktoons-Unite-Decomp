@@ -16,7 +16,7 @@ class PProperties;
 
 // An entry of AParticleEmitterType's list at 0xD0 (0x18 bytes, allocated
 // with TMalloc and freed with TFree): the list node, then four floats read
-// from a four-value property array (AParticleEmitterType::Unk7F231638).
+// from a four-value property array (AParticleEmitterType::Create).
 struct TUnk7F234350 : public T2DList<TUnk7F234350>::Node {
     // Copies the rectangle, not the list links.
     TUnk7F234350 &operator=(const TUnk7F234350 &a_rOther)
@@ -46,14 +46,14 @@ public:
 
     // Reads the type's properties and makes its emit strategy, affectors and
     // UV entries (fn_7F231638).
-    void Unk7F231638(const PProperties *a_pProperties) __asm__("fn_7F231638");
+    void Create(const PProperties *a_pProperties) __asm__("fn_7F231638");
     // Tints the two initial colours (into m_uiUnk74 and m_uiUnk78) and the
     // affectors by a_uiColour's red, green and blue, unless the type has
     // "DisableAmbientEffect". Called by the "ParticleSystemType" list
     // node's second slot (game/Unk7F21FFD0.cpp).
-    void Unk7F232300(TUINT32 a_uiColour) __asm__("fn_7F232300");
+    void TintColours(TUINT32 a_uiColour) __asm__("fn_7F232300");
 
-    // Whether all of a_uiFlags are set in m_uiUnkDC. Unk7F232300 tests
+    // Whether all of a_uiFlags are set in m_uiUnkDC. TintColours tests
     // "DisableAmbientEffect" this way: the inlined compare is with the mask,
     // not with 0, so the compiler does not reuse the masked value as a zero.
     // Stripped and defined after the class: the original's emitter file has

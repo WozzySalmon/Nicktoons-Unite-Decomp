@@ -69,7 +69,7 @@ void ASyndicateGruntW::SetVisible(TINT a_iUnk)
     ANTWorldEntityAnimated::SetVisible(a_iUnk);
 }
 
-void ASyndicateGruntW::SetOpacity(TFLOAT a_fUnk)
+void ASyndicateGruntW::SetEnemyOpacity(TFLOAT a_fUnk)
 {
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());

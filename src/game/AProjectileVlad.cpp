@@ -187,7 +187,7 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
     }
 
     if (m_pUnk74) {
-        m_pUnk74->Unk7F22CF48(0, 1);
+        m_pUnk74->StopEmitting(0, 1);
         m_pUnk74 = TNULL;
     }
 
@@ -225,7 +225,7 @@ void AProjectileVlad::Unk06()
     if (m_pUnk48) {
         {
             TRef<ANamedAnimationSet> oSet(m_pUnk48->m_oUnk18.m_pNamedAnimationSet);
-            oSet->Unk7F023B6C(m_pUnk4C);
+            oSet->RemoveAnimation(m_pUnk4C);
         }
         delete m_pUnk4C;
         m_pUnk4C = TNULL;
@@ -248,7 +248,7 @@ void AProjectileVlad::Unk06()
         }
     }
     if (m_pUnk74) {
-        m_pUnk74->Unk7F22CF48(0, 1);
+        m_pUnk74->StopEmitting(0, 1);
         m_pUnk74 = TNULL;
     }
     AProjectile::Unk06();
@@ -357,8 +357,8 @@ void AProjectileVlad::Unk7F174824()
 
     TUnk7F023748 oVec;
     oVec.m_iUnk10 = 1;
-    m_pUnk4C->Unk7F02322C(&lbl_80196E60, m_pUnk48->GetModelRef()->Unk7F05BBAC(), oVec);
-    pSet->Unk7F023B34(m_pUnk4C);
+    m_pUnk4C->Create(&lbl_80196E60, m_pUnk48->GetModelRef()->Unk7F05BBAC(), oVec);
+    pSet->AddAnimation(m_pUnk4C);
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

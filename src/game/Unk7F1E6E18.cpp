@@ -41,7 +41,7 @@ void TUnk7F1E6E18::Unk7F1E6F14()
         AParticleEmitter *pEmitter = pSystem->GetEmitter(m_strUnk00);
         TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk4;
         for (TUINT i = 0; i < (TUINT)m_iUnk4; i++) {
-            AParticle *pParticle = pEmitter->Unk7F233D80();
+            AParticle *pParticle = pEmitter->EmitOne();
             m_oUnk10.Unk7F293358(fStep);
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vUnk20;
@@ -50,7 +50,7 @@ void TUnk7F1E6E18::Unk7F1E6F14()
                 pParticle->m_vUnk20 = vVelocity;
             }
         }
-        pSystem->Unk7F22CF48(0, 1);
+        pSystem->StopEmitting(0, 1);
     }
 }
 

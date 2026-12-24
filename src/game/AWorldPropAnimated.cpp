@@ -166,14 +166,14 @@ TFLOAT AWorldPropAnimated::Unk7F13DC64(const TPString8 &a_rName, TFLOAT a_fSpeed
 {
     if (((const TString8 *)a_rName)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-        pSet->Unk7F023B6C(m_pUnkE8);
+        pSet->RemoveAnimation(m_pUnkE8);
         TUnk7F023748 oVec;
         TUnk7F022F6C *pAnimation = m_pUnkE8;
         oVec.m_iUnk10 = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
-        TBOOL bResult = pAnimation->Unk7F02322C((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+        TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
         if (bResult) {
-            pSet->Unk7F023B34(m_pUnkE8);
+            pSet->AddAnimation(m_pUnkE8);
             TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
             m_pAnimD0->KillAllAnimations();
             TUnk7F02496C *pRef = m_pAnimD0->PlayAnimation(a_rName);
@@ -240,9 +240,9 @@ TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpe
     TUnk7F023748 oVec;
     oVec.m_oVec.w = a_fSpeed;
     oVec.m_iUnk10 = a_bLoop;
-    TBOOL bResult = pAnimation->Unk7F02322C(&a_strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
+    TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec);
     if (bResult == 1) {
-        pSet->Unk7F023B34(pAnimation);
+        pSet->AddAnimation(pAnimation);
         TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
     } else {
         delete pAnimation;
@@ -254,7 +254,7 @@ TUnk7F022F6C *AWorldPropAnimated::Unk7F13E2C0(TPString8 a_strName, TFLOAT a_fSpe
 TBOOL AWorldPropAnimated::Unk7F13E4D0(TUnk7F022F6C *a_pAnimation)
 {
     if (m_pAnimD0 && a_pAnimation) {
-        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(a_pAnimation);
+        m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);
         delete a_pAnimation;
         return TTRUE;
     }

@@ -27,7 +27,7 @@ AGoddardSaveState::~AGoddardSaveState()
 {
 }
 
-void AGoddardSaveState::Unk7F1D73C0()
+void AGoddardSaveState::StartSave()
 {
     m_pUnk5C->m_pUnkC->m_aSlots[0].m_iState = 1;
     TUtil::MemCopy(&m_pUnk5C->m_pUnkC->m_aSlots[0].m_oData, g_oTheApp.m_pUnk6C, 0x38);
@@ -39,7 +39,7 @@ void AGoddardSaveState::Unk7F1D73C0()
     g_oTheApp.m_unk70 = iZero;
 }
 
-void AGoddardSaveState::Unk7F1D7474(TINT a_iStep)
+void AGoddardSaveState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     if (a_iStep == 0) {
@@ -49,7 +49,7 @@ void AGoddardSaveState::Unk7F1D7474(TINT a_iStep)
     }
 }
 
-void AGoddardSaveState::Unk7F1D7494()
+void AGoddardSaveState::DeleteMemory()
 {
     if (m_pUnk5C)
         delete m_pUnk5C;
@@ -101,7 +101,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         }
         break;
     case 2: {
-        Unk7F1D73C0();
+        StartSave();
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
         TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);

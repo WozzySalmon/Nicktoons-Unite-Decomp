@@ -56,9 +56,9 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     else
         m_pUnk170 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, (TINT)this, 0);
 
-    pSet->Unk7F023B6C(m_pUnk178);
-    m_pUnk178->Unk7F02322C(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
-    pSet->Unk7F023B34(m_pUnk178);
+    pSet->RemoveAnimation(m_pUnk178);
+    m_pUnk178->Create(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
+    pSet->AddAnimation(m_pUnk178);
 
     m_pUnk16C->SetVisible(0);
     m_pUnk170->SetVisible(0);
@@ -73,7 +73,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
 AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
 {
     if (m_pUnk16C) {
-        m_pUnk16C->m_oUnk18.GetNamedAnimationSet()->Unk7F023B6C(m_pUnk178);
+        m_pUnk16C->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk178);
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk16C);
     }
     if (m_pUnk170)

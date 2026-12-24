@@ -177,7 +177,7 @@ with `-g` (15,646 function comparisons) made four functions match that had
 resisted every other try, and brought one close, while none got worse:
 
 - the three `T2RedBlackTree<...>::DeleteNodes` instances of AInputMapManager
-  (two) and ASoundManager, and `ANTEntityManager::Unk7F0811DC`: matched;
+  (two) and ASoundManager, and `ANTEntityManager::LinkTargets`: matched;
 - AAINetwork `fn_7F1B0C34`: 159 to 21 differing instructions.
 
 It is a flag for the whole game, not for single files. The debug data itself

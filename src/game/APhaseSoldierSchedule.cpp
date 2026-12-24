@@ -49,12 +49,12 @@ APhaseSoldierSchedule::APhaseSoldierSchedule()
     SetKnockbackInterrupts(s_aiUnkTasksPS);
 }
 
-APhaseSoldier *APhaseSoldierSchedule::Unk7F0EDF28()
+APhaseSoldier *APhaseSoldierSchedule::GetSoldier()
 {
     return (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
 }
 
-APhaseSoldierBehaviour *APhaseSoldierSchedule::Unk7F0EDF34()
+APhaseSoldierBehaviour *APhaseSoldierSchedule::GetSoldierBehaviour()
 {
     return static_cast<APhaseSoldierBehaviour *>(m_pUnk20);
 }
@@ -78,11 +78,11 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x68: {
         TVector4 vec;
-        APhaseSoldierBehaviour::Unk7F0EDA38(&vec, Unk7F0EDF34());
+        APhaseSoldierBehaviour::GetTeleportPosition(&vec, GetSoldierBehaviour());
         TVector4 *pVec = &vec;
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
-            Unk7F0EDF28()->SetPosition(*pVec);
-            Unk7F0EDF34()->FaceSelectedEnemy(0);
+            GetSoldier()->SetPosition(*pVec);
+            GetSoldierBehaviour()->FaceSelectedEnemy(0);
             ((AAINavigator *)m_pUnk24)->Stop(1);
             return 1;
         }
@@ -92,14 +92,14 @@ TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
     {
         APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pSoldier->m_iUnk408 != 3)
-            pSoldier->Unk7F0EC950(3);
+            pSoldier->SetIdleMode(3);
     }
         return 1;
     case 0x65:
     {
         APhaseSoldier *pSoldier = (APhaseSoldier *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pSoldier->m_iUnk408 != 0)
-            pSoldier->Unk7F0EC950(0);
+            pSoldier->SetIdleMode(0);
     }
         return 1;
     case 0x66:
@@ -129,8 +129,8 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         }
         return;
     case 0x68: {
-        APhaseSoldierBehaviour *pUnk = Unk7F0EDF34();
-        if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
+        APhaseSoldierBehaviour *pUnk = GetSoldierBehaviour();
+        if (pUnk->IsEnemyClose() == 0 && GetSoldierBehaviour()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
             OnTaskFailed(0x68);
             return;
         }

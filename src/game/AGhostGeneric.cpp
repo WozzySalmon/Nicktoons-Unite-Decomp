@@ -43,7 +43,7 @@ AGhostGeneric::AGhostGeneric()
     m_iUnk414 = 1;
     m_iUnk410 = 0;
 
-    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGeneric::Unk7F0DF95C, this);
+    pChar->m_pAnimD0->GetModelRef()->Unk7F05D948(&AGhostGeneric::UpdateAttachmentsCallback, this);
 }
 
 AGhostGeneric::~AGhostGeneric()
@@ -73,7 +73,7 @@ void AGhostGeneric::UpdateAttachments()
 }
 
 // The model's callback (registered in the constructor): a_pArg is the ghost.
-void AGhostGeneric::Unk7F0DF95C(void *a_pArg)
+void AGhostGeneric::UpdateAttachmentsCallback(void *a_pArg)
 {
     static_cast<AGhostGeneric *>(a_pArg)->UpdateAttachments();
 }

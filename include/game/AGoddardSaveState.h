@@ -83,9 +83,9 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    void Unk7F1D73C0();
-    void Unk7F1D7474(TINT a_iStep);
-    void Unk7F1D7494();
+    void StartSave();
+    void SetStep(TINT a_iStep);
+    void DeleteMemory();
     void Unk7F1D77BC(TINT a_iUnk);
 
     TINT m_iStep;                 // 0x58

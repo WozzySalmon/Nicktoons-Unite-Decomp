@@ -6,7 +6,7 @@ class AAnimationBreakpoint;
 #include "game/TUnk80195D40.h"
 
 // Goddard as a boss enemy (0x500 bytes, 16-aligned). The schedule reaches
-// its ANTCharEntity part at 0x10 and calls Unk7F0E9BCC.
+// its ANTCharEntity part at 0x10 and calls StopBeam.
 class AGoddardISD : public AEnemy {
     TDECLARE_CLASS();
 
@@ -34,14 +34,14 @@ public:
 
     // Direct calls into other units that the original makes with arguments.
 
-    void Unk7F0E91A4(TBOOL a_bOn);
-    void Unk7F0E9270(TFLOAT a_fDeltaTime);
-    void Unk7F0E966C();
-    void Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut);
-    void Unk7F0E9BCC();
-    void Unk7F0E9C18(TINT a_iUnk);
+    void SetHoverSound(TBOOL a_bOn);
+    void UpdateAttack(TFLOAT a_fDeltaTime);
+    void FireAtTarget();
+    void TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut);
+    void StopBeam();
+    void FireMissile(TINT a_iUnk);
     void Unk7F0EA0B8(TINT a_iUnk);
-    // Inline: the copy reads the vector from its frame slot (Unk7F0E9270).
+    // Inline: the copy reads the vector from its frame slot (UpdateAttack).
     void SetUnk4D0(const TVector4 &a_rVec) TSTRIPPED;
 
     TINT m_iUnk400; // 0x400

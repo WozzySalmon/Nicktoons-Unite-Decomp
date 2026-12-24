@@ -42,7 +42,7 @@ void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-void AJellyFishHarvesterBehaviour::Unk7F0E77A4()
+void AJellyFishHarvesterBehaviour::UpdateGoal()
 {
     TVector4 v = GetPathNodePosition();
     TVector4 *pV = &v;
@@ -86,34 +86,34 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
         case 1:
             Unk7F0E7DB8(2);
             iStateId = 0x42;
-            Unk7F0E77A4();
-            if (Unk7F0E7C6C())
+            UpdateGoal();
+            if (NeedsToTurn())
                 iStateId = 0x41;
             break;
         case 2:
                         if (fMagnitude < 1.4f) {
-                if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
+                if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->ShouldReleaseHeld() != 0) {
                     Unk7F0E7DB8(3);
                     iStateId = 0x43;
                 } else {
                     iStateId = 0x41;
                     AdvancePathNode();
-                    Unk7F0E77A4();
+                    UpdateGoal();
                 }
             } else {
                 iStateId = 0x42;
-                if (Unk7F0E7C6C())
+                if (NeedsToTurn())
                     iStateId = 0x41;
             }
             break;
         case 3:
-            if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0E4A24() != 0) {
+            if (((AJellyFishHarvester *)((TUINT8 *)m_pUnk0C - 0x10))->ShouldReleaseHeld() != 0) {
                 iStateId = 0x43;
             } else {
                 Unk7F0E7DB8(2);
                 iStateId = 0x41;
                 AdvancePathNode();
-                Unk7F0E77A4();
+                UpdateGoal();
             }
             break;
         default:
@@ -126,14 +126,14 @@ void AJellyFishHarvesterBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(iStateId);
 }
 
-TVector4 AJellyFishHarvesterBehaviour::Unk7F0E7C08()
+TVector4 AJellyFishHarvesterBehaviour::GetGoal()
 {
     TVector4 v = m_vec130;
     v.y = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
     return v;
 }
 
-TBOOL AJellyFishHarvesterBehaviour::Unk7F0E7C6C()
+TBOOL AJellyFishHarvesterBehaviour::NeedsToTurn()
 {
     TVector4 vFacing;
     TVector4 vDirection;

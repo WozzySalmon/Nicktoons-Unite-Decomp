@@ -57,7 +57,7 @@ void TUnk7F1E16F0::Unk7F1E1740()
     }
 
     if (lbl_80195D68) {
-        m_pUnk8 = lbl_80195D68->Unk7F233D80();
+        m_pUnk8 = lbl_80195D68->EmitOne();
         if (m_pUnk8) {
             TVector4 vPosition = m_pUnk0->m_vUnk10;
             vPosition.y += -0.02f;
@@ -81,7 +81,7 @@ void TUnk7F1E16F0::Unk7F1E187C()
         m_pUnk8 = TNULL;
     }
     if (lbl_80195D6C == 0 && lbl_80195D68) {
-        lbl_80195D68->m_pUnkC->m_pUnk0->Unk7F22CF78();
+        lbl_80195D68->m_pUnkC->m_pUnk0->Kill();
         lbl_80195D68 = TNULL;
     }
 }
