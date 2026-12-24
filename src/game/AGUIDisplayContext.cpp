@@ -412,13 +412,19 @@ TFLOAT AGUIDisplayContext::GetFrontDepth() { return -6551.5f; }
 
 TFLOAT AGUIDisplayContext::GetDepthIncrement() { return -1.0f; }
 
+// A character of a string. The name is a guess: the first DrawLabel's loop
+// steps a pointer instead of indexing the string without this small inline
+// (the loop is then 2 instructions too small for the compiler to leave the
+// index alone); the second matches with it too.
+static inline TWCHAR GetChar(const TWCHAR *a_wszString, TINT a_iIndex) { return a_wszString[a_iIndex]; }
+
 void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont *a_pFont,
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel)
 {
     if (a_wszLabel) {
         TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
         TINT iY = a_pRect->m_iY;
-        // The original fills this colour (opaque black) and never uses it.
+        // Filled (opaque black) and never used, as in the original.
         TGUIColour oShadow(0, 0, 0, 255);
         TINT i = 0;
         TGUIFontGlyph *pMissingGlyph = TNULL;
@@ -428,18 +434,15 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
         m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
 
         TINT iLength = TStringManager::String16Length(a_wszLabel);
-        // Its 1.0f comes first in the original's constants.
+        // CONSTLOCAL: the original's .rodata has this constant before the ones the loop
+        // uses first, so it was made before the loop; the name is a guess.
         const TFLOAT fOne = 1.0f;
-        // Two increments, not a for loop: with one the loop counts down. The
-        // original also indexes the string (lhzx) where this steps a pointer.
-        while (iLength > i) {
-            TUINT16 wcChar = a_wszLabel[i];
-            TGUIFontGlyph *pGlyph = TNULL;
+        for (; i < iLength; i++) {
+            TUINT16 wcChar = GetChar(a_wszLabel, i);
+            TGUIFontGlyph *pGlyph;
             if (!a_pFont->IsCharacterDefined(wcChar)) {
-                if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n') {
-                    i++;
+                if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
                     continue;
-                }
                 pGlyph = pMissingGlyph;
             } else {
                 pGlyph = a_pFont->GetGlyph(wcChar);
@@ -447,16 +450,15 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
 
             TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
             TFLOAT fTexHeight = (TFLOAT)pFactory->GetHeight(a_pFont->m_pMaterial);
-            TFLOAT fU1 = (TFLOAT)pGlyph->m_uiX / fTexWidth;
-            TFLOAT fV1 = (TFLOAT)pGlyph->m_uiY / fTexHeight;
-            TFLOAT fU2 = (TFLOAT)(pGlyph->m_uiX + pGlyph->m_uiWidth + 1) / fTexWidth;
-            TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
-            TFLOAT fX1 = (TFLOAT)(iX + pGlyph->m_iKerningLeft);
-            TFLOAT fY1 = (TFLOAT)(iY + a_pFont->GetFontHeight() - pGlyph->m_uiHeight + pGlyph->m_iBaseline);
-            Unk7F032008(fX1, fY1, fX1 + (TFLOAT)pGlyph->m_uiWidth + fOne, fY1 + (TFLOAT)pGlyph->m_uiHeight + fOne,
-                        (TFLOAT)iDepth, fU1, fV1, fU2, fV2, 0);
-            iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
-            i++;
+            TFLOAT fU1 = (TFLOAT)pGlyph->GetX() / fTexWidth;
+            TFLOAT fV1 = (TFLOAT)pGlyph->GetY() / fTexHeight;
+            TFLOAT fU2 = (TFLOAT)(pGlyph->GetX() + pGlyph->GetWidth() + 1) / fTexWidth;
+            TFLOAT fV2 = (TFLOAT)(pGlyph->GetY() + pGlyph->GetHeight() + 1) / fTexHeight;
+            TFLOAT fX1 = (TFLOAT)(iX + pGlyph->GetKerningLeft());
+            TFLOAT fY1 = (TFLOAT)(iY + a_pFont->GetFontHeight() - pGlyph->GetHeight() + pGlyph->GetBaseline());
+            Unk7F032008(fX1, fY1, fX1 + (TFLOAT)(TINT)pGlyph->GetWidth() + fOne,
+                        fY1 + (TFLOAT)(TINT)pGlyph->GetHeight() + fOne, (TFLOAT)iDepth, fU1, fV1, fU2, fV2, 0);
+            iX += pGlyph->GetWidth() + a_pFont->GetSpacing() + pGlyph->GetKerningLeft() + pGlyph->GetKerningRight();
         }
 
         m_iDepth -= 2;
@@ -468,22 +470,23 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
                                    const TGUIColour &a_rcColour, const TWCHAR *a_wszLabel,
                                    const TGUIRectangle *a_pOffset)
 {
+    TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
+    TINT iX = a_pRect->m_iX;
+    TINT iY = a_pRect->m_iY;
+    TGUIColour oShadow(0, 0, 0, 255);
     TINT i = 0;
     TGUIFontGlyph *pMissingGlyph = TNULL;
-    TUnk7F038FFC *pFactory = lbl_80196140->GetUnk00();
-    TINT iY = a_pRect->m_iY;
-    TINT iOffsetX = a_pOffset->m_iX;
-    // The original fills this colour (opaque black) and never uses it.
-    TGUIColour oShadow(0, 0, 0, 255);
     TINT iDepth = m_iDepth - 1;
-    TINT iX = a_pRect->m_iX;
+    TINT iOffsetX = a_pOffset->m_iX;
     TINT iOffsetY = a_pOffset->GetY() + a_pFont->GetFontHeight();
     m_pShader->SetColour(&a_rcColour);
     m_pShader->SetMaterial((ASpriteMaterial *)a_pFont->m_pMaterial);
-    const TFLOAT fOne = 1.0f;
 
+    // CONSTLOCAL: the original's .rodata has this constant before the ones the loop
+    // uses first, so it was made before the loop; the name is a guess.
+    const TFLOAT fOne = 1.0f;
     for (; i < TStringManager::String16Length(a_wszLabel); i++) {
-        TUINT16 wcChar = a_wszLabel[i];
+        TUINT16 wcChar = GetChar(a_wszLabel, i);
         TGUIFontGlyph *pGlyph;
         if (!a_pFont->IsCharacterDefined(wcChar)) {
             if (!pMissingGlyph || wcChar == '\r' || wcChar == '\n')
@@ -495,16 +498,16 @@ void AGUIDisplayContext::DrawLabel(const TGUIRectangle *a_pRect, const TGUIFont 
 
         TFLOAT fTexWidth = (TFLOAT)pFactory->GetWidth(a_pFont->m_pMaterial);
         TFLOAT fTexHeight = (TFLOAT)pFactory->GetHeight(a_pFont->m_pMaterial);
-        TFLOAT fU1 = (TFLOAT)pGlyph->m_uiX / fTexWidth;
-        TFLOAT fV1 = (TFLOAT)pGlyph->m_uiY / fTexHeight;
-        TFLOAT fU2 = (TFLOAT)(pGlyph->m_uiX + pGlyph->m_uiWidth + 1) / fTexWidth;
-        TFLOAT fV2 = (TFLOAT)(pGlyph->m_uiY + pGlyph->m_uiHeight + 1) / fTexHeight;
-        TFLOAT fX1 = (TFLOAT)iX + (TFLOAT)iOffsetX + (TFLOAT)pGlyph->m_iKerningLeft;
-        TFLOAT fY1 = (TFLOAT)iY + (TFLOAT)iOffsetY - (TFLOAT)pGlyph->m_uiHeight + (TFLOAT)pGlyph->m_iBaseline;
-        Unk7F032008(fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)pGlyph->m_uiWidth + fOne,
-                    fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)pGlyph->m_uiHeight + fOne, (TFLOAT)iDepth, fU1, fV1,
+        TFLOAT fU1 = (TFLOAT)pGlyph->GetX() / fTexWidth;
+        TFLOAT fV1 = (TFLOAT)pGlyph->GetY() / fTexHeight;
+        TFLOAT fU2 = (TFLOAT)(pGlyph->GetX() + pGlyph->GetWidth() + 1) / fTexWidth;
+        TFLOAT fV2 = (TFLOAT)(pGlyph->GetY() + pGlyph->GetHeight() + 1) / fTexHeight;
+        TFLOAT fX1 = (TFLOAT)iX + (TFLOAT)iOffsetX + (TFLOAT)pGlyph->GetKerningLeft();
+        TFLOAT fY1 = (TFLOAT)iY + (TFLOAT)iOffsetY - (TFLOAT)(TINT)pGlyph->GetHeight() + (TFLOAT)pGlyph->GetBaseline();
+        Unk7F032008(fX1, fY1, fX1 + (TFLOAT)a_pOffset->m_iWidth + (TFLOAT)(TINT)pGlyph->GetWidth() + fOne,
+                    fY1 + (TFLOAT)a_pOffset->m_iHeight + (TFLOAT)(TINT)pGlyph->GetHeight() + fOne, (TFLOAT)iDepth, fU1, fV1,
                     fU2, fV2, 0);
-        iX += pGlyph->m_uiWidth + a_pFont->GetSpacing() + pGlyph->m_iKerningLeft + pGlyph->m_iKerningRight;
+        iX += pGlyph->GetWidth() + a_pFont->GetSpacing() + pGlyph->GetKerningLeft() + pGlyph->GetKerningRight();
     }
 
     m_iDepth -= 2;

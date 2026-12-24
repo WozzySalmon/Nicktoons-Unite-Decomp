@@ -23,6 +23,16 @@ struct TGUIFontGlyph {
     TINT8 m_iKerningRight; // 0x9
     TINT8 m_iBaseline;     // 0xA
     TUINT8 m_uiUnk0B;      // 0xB
+
+    // OpenBarnyard's getters (DrawLabel reads the width before it asks the
+    // font for the spacing).
+    TUINT16 GetX() const { return m_uiX; }
+    TUINT16 GetY() const { return m_uiY; }
+    TUINT8 GetWidth() const { return m_uiWidth; }
+    TUINT8 GetHeight() const { return m_uiHeight; }
+    TINT8 GetKerningLeft() const { return m_iKerningLeft; }
+    TINT8 GetKerningRight() const { return m_iKerningRight; }
+    TINT8 GetBaseline() const { return m_iBaseline; }
 };
 
 // The font data reached through TGUIFont::m_poData: the characters are
