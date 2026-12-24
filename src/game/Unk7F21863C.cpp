@@ -2,6 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TMath.h"
+#include "toshi/TColor.h"
 #include "game/TUnk7F038DD8.h"
 #include "game/TUnk8019565C.h"
 #include "game/ALetterBoxHudElement.h"
@@ -27,7 +28,8 @@
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
 TUnk7F21863C::TUnk7F21863C()
-    : TUnk7F21A4EC(-1, 0xBF, 1, 0, lbl_800A5004), m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
+    : TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
+      m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
 {
     m_pFont = TUnk801956C0::ms_pSingleton;
     TFLOAT fWidth, fHeight;
