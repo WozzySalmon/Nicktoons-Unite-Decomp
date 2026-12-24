@@ -20,7 +20,7 @@ static TBOOL Unk7F29C820() __asm__("fn_7F29C820");
 extern const TFLOAT lbl_801984CC;
 void CreateStaticCache();
 void DestroyStaticCache() __asm__("DestroyStaticCache__Fv");
-static void RenderModelCallback() __asm__("fn_7F05B9B0");
+static void RenderModelCallback() __asm__("RenderModelCallback__FP14TModelInstanceP12TUnk7F054400");
 
 extern TMemory::MemBlock *g_pUnk800E86D0[3] __asm__("lbl_800E86D0");
 

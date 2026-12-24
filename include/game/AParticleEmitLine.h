@@ -22,8 +22,7 @@ public:
     virtual ~AParticleEmitLine() {}
 
     virtual void LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
-    virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
-        __asm__("fn_7F23015C");
+    virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition);
 
     TFLOAT m_fUnk4; // 0x4: "HalfAngle", first element
     TFLOAT m_fUnk8; // 0x8: "HalfAngle", second element

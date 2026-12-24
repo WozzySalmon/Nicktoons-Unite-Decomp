@@ -77,7 +77,7 @@ public:
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);
     // The radius is the second parameter, as SearchAll's: callers set f1 up
     // right after r4 (argument setups that tie follow the parameter order;
-    // APlayerEntity's fn_7F0A0CE8, with eleven calls, shows it).
+    // APlayerEntity's APlayerEntity::FindTarget, with eleven calls, shows it).
     AEntityHashResult *FindInRadius(const void *a_pKey, TFLOAT a_fRadius, TUINT32 *a_pCount,
                                    AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2);
     TUINT32 NextTimeStamp();

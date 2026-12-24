@@ -27,8 +27,8 @@ public:
     virtual ~TUnk80195D14();
     // Gives a_pDevice to the first player in the world that has none
     // (TFALSE when the device already has a player or none is free).
-    TBOOL AssignDevice(TInputDevice *a_pDevice) __asm__("fn_7F1C5B08");
-    // Returns TTRUE when a player was told (fn_7F0A2758).
+    TBOOL AssignDevice(TInputDevice *a_pDevice);
+    // Returns TTRUE when a player was told (APlayerEntity::Respawn).
     TBOOL RespawnDead();
     TBOOL AreAllDead();
     TBOOL AreAllControlledDead();

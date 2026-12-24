@@ -178,7 +178,7 @@ void TUnk80195D14::ClearController(TINT a_iValue)
     }
 }
 
-void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("fn_7F0A2758");
+void Respawn(APlayerEntity *a_pPlayer, TINT a_iUnk) __asm__("Respawn__13APlayerEntityP14ANTWorldEntity");
 
 // The largest float (FLT_MAX), shared by many units.
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");

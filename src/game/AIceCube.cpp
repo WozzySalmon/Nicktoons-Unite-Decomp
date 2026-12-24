@@ -28,8 +28,8 @@ extern TPString8 lbl_8019700C __asm__("lbl_8019700C");
 extern TPString8 lbl_80197094 __asm__("lbl_80197094");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 
-TINT IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
-TINT IsPropAttack(TINT a_iUnk) __asm__("fn_7F077714");
+TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
+TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 // Its static initialiser is named after this, the file's first global.
 template <> TUnk7F1FBFBC *TSingleton<TUnk7F1FBFBC>::ms_pSingleton = TNULL;

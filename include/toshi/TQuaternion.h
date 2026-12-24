@@ -64,7 +64,7 @@ public:
     void Slerp(const TQuaternion &a_rEnd, TFLOAT a_fProgress) { Slerp(*this, *this, a_rEnd, a_fProgress); }
     // Reads a matrix and writes a quaternion (TMatrix44::MatToQuat in
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
-    void MatToQuat(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");
+    void MatToQuat(const TMatrix44 &a_rMatrix) __asm__("MatToQuat__9TMatrix44R11TQuaternionRC9TMatrix44");
     // q * v * conjugate(q).
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec);
     static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec);

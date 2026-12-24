@@ -33,7 +33,7 @@ public:
     TBOOL IsFullyUpgraded();
     void Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0);
     TBOOL AddUpgradeTokens(TINT a_iUnk);
-    void UpdateUpgradeBars() __asm__("fn_7F1D3274");
+    void UpdateUpgradeBars();
     void SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour);
     TBOOL IsWeaponUnlocked();
 
@@ -71,19 +71,19 @@ public:
     virtual const TCHAR *GetPictureName() = 0;
     virtual const TWCHAR *GetTitle() = 0;
 
-    void CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk) __asm__("fn_7F1D0D3C");
+    void CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk);
     void SetTitle(const TWCHAR *a_wszText);
     void SetHint(const TWCHAR *a_wszText);
     void SetCaption(const TWCHAR *a_wszText);
-    TINT GetTokenCount() __asm__("fn_7F1D16D0");
+    TINT GetTokenCount();
     void StartPanelFadeOut();
-    void SetPanelAlpha(TFLOAT a_fAlpha) __asm__("fn_7F1D1C88");
-    void ScrollTo(TINT a_iSelected) __asm__("fn_7F1D1D40");
+    void SetPanelAlpha(TFLOAT a_fAlpha);
+    void ScrollTo(TINT a_iSelected);
     void SelectItem(TINT a_iIndex);
     void ClearPlayer();
-    void SetPlayer(TINT a_iController) __asm__("fn_7F1D24F0");
+    void SetPlayer(TINT a_iController);
     void SetPanelColours(TINT a_iColourA, TINT a_iColourB);
-    TINT GetCharacter() __asm__("fn_7F1D2654");
+    TINT GetCharacter();
     const TWCHAR *GetCharacterTitle();
     TBOOL CanUpgradeSelected();
     TFLOAT GetWantedAlpha();

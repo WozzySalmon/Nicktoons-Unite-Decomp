@@ -66,41 +66,41 @@ public:
     void SetOpacity(TFLOAT a_fUnk);
     // Reads a float property from the model (AProjectileAirBlastGrenade).
     TFLOAT GetOpacity();
-    // Writes the world transform from a matrix (fn_7F05BBDC).
+    // Writes the world transform from a matrix (AModelInstance::SetMatrix).
     // Writes the world transform (the name and arguments are unknown).
     void GetMatrix(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
     // Writes the model's transform into the argument; the vortex's helper
     // calls it with just the model, leaving the caller's r4 in place.
-    void GetModelPosition() __asm__("fn_7F05BF24");
-    // (fn_7F05BF24 writes the translation row into r4; the callers above leave r4 alone.)
+    void GetModelPosition() __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
+    // (GetModelPosition writes the translation row into r4; the callers above leave r4 alone.)
     // The same function with its argument: the split-screen viewfinder
     // passes a TVector4 for the model's position. (GCC 2.95 refuses two
     // overloads with one assembler name, so this one has its own name.)
-    void Unk7F05BF24Out(TVector4 &a_rOut) __asm__("fn_7F05BF24");
+    void Unk7F05BF24Out(TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
     void GetUpAxis(TVector4 &a_rOut);
     // Sets the model's transform from a matrix (AProjectileGhostRageVortex).
     // Finds a bone by name (its index, or -1).
     TINT FindBone(const TString8 &a_rName);
     // Marks its skin materials (fn_7F05D180 reads no arguments but this).
     void Unk7F05D180();
-    void SetUpOpacity() __asm__("fn_7F05D414");
+    void SetUpOpacity() __asm__("SetUpOpacity__FP14AModelInstancef");
     void Unk7F05D508(TFLOAT a_fUnk);
     void Unk7F05D870();
-    void SetBlendModeOpaque() __asm__("fn_7F05C68C");
-    void ScaleBoundingRadius(TFLOAT a_fScale) __asm__("fn_7F05D294");
+    void SetBlendModeOpaque();
+    void ScaleBoundingRadius(TFLOAT a_fScale);
     void Unk7F05D374();
-    void FaceCamera() __asm__("fn_7F05D5AC");
+    void FaceCamera();
     void Unk7F05D82C();
     void UpdateStateBlend(TFLOAT a_fDeltaTime);
-    // Checks whether the model has a skin material (fn_7F05C628).
-    TBOOL HasSkinMaterial() __asm__("fn_7F05C628");
-    void SetBlendModeAlpha() __asm__("fn_7F05C808");
+    // Checks whether the model has a skin material (AModelInstance::HasSkinMaterial).
+    TBOOL HasSkinMaterial();
+    void SetBlendModeAlpha();
     // Writes the transform from a direction vector (APickupLife's slot 14).
     void SetPositionAndDirection(const TVector4 &a_rVec, const TVector4 &a_rDir);
     // Returns 1 when the model has a hierarchy to which the scroll/alpha
-    // setters apply (fn_7F05C5C4).
-    TINT HasFXMaterial() __asm__("fn_7F05C5C4");
-    void SetBoundingSphere(const TVector4 &a_rVec) __asm__("fn_7F05D2F0");
+    // setters apply (AModelInstance::HasFXMaterial).
+    TINT HasFXMaterial();
+    void SetBoundingSphere(const TVector4 &a_rVec);
     // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
@@ -109,7 +109,7 @@ public:
     void SetUnk60(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;
-    void SetVisible(TINT a_iUnk) __asm__("fn_7F05C010");
+    void SetVisible(TINT a_iUnk);
     // Applies a vector to the model's FX state (AProjectileDebris).
     void SetDirection(const TVector4 &a_rVec);
     void Unk7F05D0AC();
@@ -120,11 +120,11 @@ public:
     // The model's name (Toshi's name for the object at model+0x20).
     TString8 *GetModelName();
     // Registers a callback and its argument on the model.
-    void SetCallback(void (*a_pCallback)(void *), void *a_pArg) __asm__("fn_7F05D948");
+    void SetCallback(void (*a_pCallback)(void *), void *a_pArg);
     // Sets the model cache's 0x48 flag.
     void MarkModelUsed();
     // fn_7F05D9BC(a_iState, a_fTime) writes four fields at 0xA8..0xB4.
-    void SetCulled(TINT a_iUnk) __asm__("fn_7F05C0D0");
+    void SetCulled(TINT a_iUnk);
     void RunCallback();
     void BlendToState(TINT a_iState, TFLOAT a_fTime);
     void Unk7F05CA5C() __asm__("fn_7F05CA5C");
@@ -136,19 +136,19 @@ public:
     TSkeletonInstance *GetSkeletonInstance();
     void SetPosition(const TVector4 &a_rVec);
     void SetBillboardUp(const TVector4 &a_rVec);
-    void SetBlendModeByClass() __asm__("fn_7F05CBEC");
+    void SetBlendModeByClass();
     void UpdateBillboard();
     void SetFXBlendMode2();
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
-    void SetMatrix(const TMatrix44 &a_rcTransform) __asm__("fn_7F05BBDC");
+    void SetMatrix(const TMatrix44 &a_rcTransform);
     // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
     TINT GetBone(const TString8 &a_rName);
     // Writes the transform of a bone into a_rMatrix (the bone index comes
     // from GetBone).
-    void GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C214");
+    void GetBoneLocalMatrix(TINT a_iBone, TMatrix44 &a_rMatrix);
     // Multiplies a_rMatrix by matrices built from the model's transform.
-    void GetBoneMatrix(TINT a_iUnk, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
+    void GetBoneMatrix(TINT a_iUnk, TMatrix44 &a_rMatrix);
     // Walks the child list and sets two float properties on the AFXMesh
     // nodes (ACrystalFireCrack).
     void SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
@@ -157,7 +157,7 @@ public:
     void Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F05CEC8");
     void Unk7F05CD80(TINT a_iUnk) __asm__("fn_7F05CD80");
     // Scales the model's size (called by the two pickup helpers).
-    void AddTurn(TFLOAT a_fUnk) __asm__("fn_7F05D520");
+    void AddTurn(TFLOAT a_fUnk);
 };
 
 // Defined after the class: in-class definitions are also emitted out of

@@ -161,9 +161,9 @@ extern TINT lbl_80195DFC __asm__("lbl_80195DFC");
 
 extern TINT lbl_80195E00 __asm__("lbl_80195E00");
 
-extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("fn_7F0067F4");
+extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
 
-extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("fn_7F006820");
+extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
 
 // A block of a paged particle array: 32 elements.
 template <class T>

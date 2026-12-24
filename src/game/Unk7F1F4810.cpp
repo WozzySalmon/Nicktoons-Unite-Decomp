@@ -9,7 +9,7 @@
 #include "game/ARandom.h"
 #include "game/TUnk7F1F4810.h"
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 

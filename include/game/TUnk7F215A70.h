@@ -163,7 +163,7 @@ public:
     void ShowBox(TBOOL a_bVisible);
     void CreatePiece(TUnk7F215A70Piece *a_pPiece);
     void CreateBack(TUnk7F215A70Back *a_pBack);
-    void LayOutFrame() __asm__("fn_7F2168E8");
+    void LayOutFrame();
     void ScalePiece(TUnk7F215A70Piece *a_pPiece, TFLOAT a_fScale);
     void AttachPiece(TUnk7F215A70Piece a_oPiece);
     void AttachBack(TUnk7F215A70Back a_oBack);

@@ -97,7 +97,7 @@ public:
     virtual TBOOL GetPositionBesideEnemy(TVector4 *a_pOut); // slot 23
     // Slot 24: a spot near the target at its size times 1.05 from it, on the
     // owner's side (or at a random angle within 60 degrees of that); TTRUE
-    // when fn_7F1B6FD8 accepts the spot.
+    // when HasLineOfSight accepts the spot.
     virtual TBOOL GetPositionNearEnemy(TVector4 *a_pOut); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
@@ -128,7 +128,7 @@ public:
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     // Slot 35: a_pSender is an object (APlayerBehaviour tests it for
     // ANTCharEntity), a_iId an event id (the overrides test it with
-    // fn_7F07768C or fn_7F077700), and AEnemyBehaviour reads a vector from
+    // IsAttack or IsEnemyAttack), and AEnemyBehaviour reads a vector from
     // the third argument.
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual void UpdateEnvironment(); // slot 36

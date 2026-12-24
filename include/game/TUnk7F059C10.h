@@ -24,7 +24,7 @@ public:
     // The two setters APropGlowStatic calls on the object at 0xD0.
     void SetUpMeshOpacity(TFLOAT a_fValue);
     void SetMeshOpacity(TFLOAT a_fValue);
-    void GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut) __asm__("fn_7F059C54");
+    void GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut);
 
     // APickupSolid checks the pointer at 0x2C three times before writing
     // m_fUnk28; the original calls this inline helper on each occasion.

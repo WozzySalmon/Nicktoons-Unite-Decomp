@@ -29,7 +29,7 @@ public:
     // Other units' functions called directly by ABikiniBottomRebelEntity.
     void CreateBaseComponents() __asm__("CreateBaseComponents__13ANTCharEntity");
     void CreateAIComponents() __asm__("CreateAIComponents__13ANTCharEntity");
-    void SetPlayerControlled(TINT a_iUnk) __asm__("fn_7F07A5C4");
+    void SetPlayerControlled(TINT a_iUnk) __asm__("SetPlayerControlled__13ANTCharEntityi");
     void UpdatePendingLife(TFLOAT a_fDeltaTime) __asm__("UpdatePendingLife__13ANTCharEntityf");
     // Unk149's out-of-line copy: the original calls it directly, which a
     // qualified call to the inline empty function would not.

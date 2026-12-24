@@ -26,7 +26,7 @@ public:
 
     void CreateGlow(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk);
     void FollowBone();
-    void SetVisible(TINT a_iShow); // passes a_iShow to the model's fn_7F05C010
+    void SetVisible(TINT a_iShow); // passes a_iShow to the model's AModelInstance::SetVisible
     void UpdateGlow(TFLOAT a_fUnk);
 
 }; // 0x14

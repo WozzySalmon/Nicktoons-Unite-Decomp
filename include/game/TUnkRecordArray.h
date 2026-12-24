@@ -7,7 +7,7 @@
 class ACollisionObject;
 
 // A collision hit (0x30 bytes): the collision object hit, the surface
-// normal and the collision group. fn_7F0777E4 (game/ANTCharEntity.cpp)
+// normal and the collision group. ANTCharEntity::MoveAndCollide (game/ANTCharEntity.cpp)
 // fills an array of them, which AGndMotorComponent's fn_7F0B8BC0 walks (the
 // hit's type at 0x3C and entity at 0x34, the normal's y). The normal is
 // 16-byte aligned: the original's copies (the array's Clear and Add) copy

@@ -16,8 +16,8 @@ public:
     void Set(TINT a_iIndex, TFLOAT a_fValue);
     void SetVisible(TINT a_iUnk);
     void SetMatrix(const TMatrix44 &a_rMatrix);
-    void UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond) __asm__("fn_7F1F82B0");
-    void SetPosition(const TVector4 &a_rPosition) __asm__("fn_7F1F828C");
+    void UpdateRipple(TFLOAT a_fFirst, TFLOAT a_fSecond);
+    void SetPosition(const TVector4 &a_rPosition);
 
     TRef<AModelInstance> m_pModel; // 0x0
     TFLOAT m_fValue;          // 0x4

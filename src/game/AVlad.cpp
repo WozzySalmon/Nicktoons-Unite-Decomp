@@ -54,7 +54,7 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
 
 // Whether a hit type is one of the attacks (1 to 0x38).
-TBOOL IsPlayerAttack(TINT a_iType) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iType) __asm__("IsPlayerAttack__Fi");
 
 TDEFINE_CLASS(AVlad, AEnemyBoss, 0x10000, 16);
 

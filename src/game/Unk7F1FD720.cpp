@@ -17,7 +17,7 @@
 extern TPString8 lbl_80196F58;
 
 // AModelInstance's translation getter (it writes the translation row into r4).
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 TPString8Static s_strUnk8012D46C("anim_up");
 

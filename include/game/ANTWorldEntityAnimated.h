@@ -57,7 +57,7 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18
     // The visibility test against the view planes (a_iCount TVector4s).
     // Doesn't match yet (src/game/ANTWorldEntityAnimated.cpp).
-    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount) __asm__("fn_7F08568C"); // slot 20
+    virtual void UpdateVisibility(void *a_pPlanes, TINT a_iCount); // slot 20
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
     // Reads "Model", "Animation" and "Speed" from the properties.
@@ -74,11 +74,11 @@ public:
     virtual TBOOL UpdateSequenceAnimation(void *a_pEvent); // slot 76
     virtual void Unk7F086BE8(TVector4 &a_rOut); // slot 77
     // Starts a particle effect at a bone (at most five); TTRUE if it did.
-    virtual TBOOL StartParticleEffect(const TCHAR *a_szName, const TCHAR *a_szBone) __asm__("fn_7F086538"); // slot 78: doesn't match yet
+    virtual TBOOL StartParticleEffect(const TCHAR *a_szName, const TCHAR *a_szBone); // slot 78: doesn't match yet
     // Stops the particle effects called a_szName.
     virtual void StopParticleEffect(const TCHAR *a_szName); // slot 79
     // Moves the attached entities and particle effects to their bones.
-    virtual void MoveAttachments() __asm__("fn_7F086264"); // slot 80
+    virtual void MoveAttachments(); // slot 80
 
     // "entity_show_anims" and "entity_render_skel"; no code reads them.
     static AConsoleVar cvShowAnims;

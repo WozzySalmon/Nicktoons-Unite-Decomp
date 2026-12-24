@@ -10,10 +10,10 @@
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
-TFLOAT GetAngleDegrees(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
-TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle) __asm__("fn_7F1B6F5C");
+TFLOAT GetAngleDegrees(TVector4 &a_rvDirection);
+TVector4 &GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fAngle);
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
-                  TFLOAT a_fRadius) __asm__("fn_7F1B6FD8");
+                  TFLOAT a_fRadius);
 
 TFLOAT GetAngleDegrees(TVector4 &a_rvDirection)
 {

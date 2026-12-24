@@ -67,14 +67,14 @@ public:
     APropInteractable(TINT a_iUnk1 = 0, TINT a_iUnk2 = 0);
     virtual ~APropInteractable(); // slot 1
 
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1631EC"); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TINT IsVisible(); // slot 17
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void PreRenderUpdate(); // slot 22
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F164BF8"); // slot 33
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate(); // slot 35
     virtual TFLOAT GetEyeHeight(); // slot 36
@@ -110,8 +110,8 @@ public:
     virtual TINT GetSplashDamage(); // slot 97, inline
 
     void RespawnProp();
-    void UpdatePhysics(TFLOAT a_fDeltaTime) __asm__("fn_7F164210");
-    void UpdateRandomAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F164960");
+    void UpdatePhysics(TFLOAT a_fDeltaTime);
+    void UpdateRandomAnimation(TFLOAT a_fDeltaTime);
     TBOOL IsHitBy(TObject *a_pObject);
     TBOOL IsInClassList(TObject *a_pObject, TClassVector *a_pList);
     // Throws m_iUnk244 pickups of kind m_iUnk246 towards the player a_pUnk
@@ -130,7 +130,7 @@ public:
     void Break();
     void FinishBreaking();
     void StartBreakEffects();
-    void ThrowDebris() __asm__("fn_7F1670AC");
+    void ThrowDebris();
     // Sets m_iUnk348 to the index of a material name ("default", "barrel",
     // "wood", ...).
     void SetMaterialByName(const TCHAR *a_szName);
@@ -138,7 +138,7 @@ public:
     // TTRUE when nothing collides at the prop's position.
     TBOOL HasRoomToGrow();
     // The snap-to prop (APropSnapTo) in reach of the entity at 0x184, if any.
-    ANTWorldEntity *FindSnapTo() __asm__("fn_7F167B6C");
+    ANTWorldEntity *FindSnapTo();
     // TTRUE when a_rcPos is inside the box a_rcCentre +- a_rcExtent.
     TBOOL IsInsideBoxAt(const TVector4 &a_rcPos, const TVector4 &a_rcCentre, const TVector4 &a_rcExtent);
     TVector4 m_vUnk170; // 0x170

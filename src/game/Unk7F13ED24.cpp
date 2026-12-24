@@ -11,13 +11,13 @@
 // The free target nodes.
 T2SList<ATriggerUtilNode> lbl_80197400;
 
-ATriggerUtilNode *NewTriggerNode() __asm__("fn_7F13F1E0");
+ATriggerUtilNode *NewTriggerNode();
 
-void InitNodePool() __asm__("fn_7F13F0E4");
+void InitNodePool();
 
-void FillNodePool() __asm__("fn_7F13F104");
+void FillNodePool();
 
-void DestroyNodePool() __asm__("fn_7F13F178");
+void DestroyNodePool();
 
 ATriggerUtil::ATriggerUtil()
 {

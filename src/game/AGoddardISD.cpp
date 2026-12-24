@@ -27,7 +27,7 @@
 #include "toshi/TPString8Static.h"
 
 // Functions of units that are still the original's code.
-TINT IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
+TINT IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");

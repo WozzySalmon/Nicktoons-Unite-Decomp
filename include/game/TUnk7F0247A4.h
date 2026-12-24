@@ -87,7 +87,7 @@ public:
     TBOOL IsAllStatic();
     // The duration of the ref's sequence, -1 if it doesn't play.
     TFLOAT GetAnimDuration(TUnk7F02496C *a_pRef);
-    TUnk7F02496C *FindQueued(const TPString8 &a_rName) __asm__("fn_7F0256D4");
+    TUnk7F02496C *FindQueued(const TPString8 &a_rName);
     void Unk7F0257F0();
 
     TRef<ANamedAnimationSet> GetNamedAnimationSet() const { return m_pNamedAnimationSet; }

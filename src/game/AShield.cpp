@@ -21,7 +21,7 @@
 #include "toshi/TVector4.h"
 
 TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
-TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
 
 extern TPString8 lbl_80196E60;
 extern T2GlobalAllocator lbl_80197624;

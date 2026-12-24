@@ -156,9 +156,9 @@ static TINT s_iIconColour = MakeColour(0xFF, 0xC4, 0x00, 0x7F);
 
 // The original's callers leave the argument of these virtuals in r4; their
 // code reads it, so they are written as functions that take it.
-void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer) __asm__("fn_7F0A2DE0");
+void SwitchToPlayerImpl(APlayerEntity *a_pPlayer, TINT a_iPlayer);
 
-TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C");
+TINT OnShieldButtonImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry);
 
 // The dot product of the x and z parts.
 static inline TFLOAT DotXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
@@ -221,14 +221,14 @@ struct TUnk7F09D4ECQuery {
 };
 
 TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
-                  TFLOAT a_fRadius) __asm__("fn_7F1B6FD8");
+                  TFLOAT a_fRadius) __asm__("HasLineOfSight__FP14ANTWorldEntityRC8TVector4T0f");
 
 using TMath::AABBVsAABB;
 
 // The game's "PowerupData" (game/Unk7F18ADD0.cpp): the energy floats.
 extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
-TINT ToggleInfiniteEnergy() __asm__("fn_7F0A0CD4");
+TINT ToggleInfiniteEnergy();
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
@@ -238,11 +238,11 @@ extern const TFLOAT lbl_801984D0;
 
 // The entity-state tests (the original's small functions in ANTCharEntity's
 // unit).
-TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("fn_7F077700");
+TBOOL Unk7F077700Event(TINT a_iEvent) __asm__("IsEnemyAttack__Fi");
 
-TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("fn_7F077714");
+TBOOL Unk7F077714Event(TINT a_iEvent) __asm__("IsPropAttack__Fi");
 
-TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("fn_7F0777D0");
+TBOOL Unk7F0777D0Event(TINT a_iEvent) __asm__("IsPickupMessage__Fi");
 
 // The seesaw whose TObject part is a_pObject (no null check in the original).
 static inline APropSeesaw *SeesawOf(TObject *a_pObject)
@@ -1952,7 +1952,7 @@ TINT ToggleInfiniteEnergy()
     return 1;
 }
 
-// The entity-search callbacks that fn_7F0A0CE8 passes to the hash (the
+// The entity-search callbacks that APlayerEntity::FindTarget passes to the hash (the
 // target finder for each kind of target). Each holds the searching player
 // at 4, and answers whether an entity is a valid target. GCC writes their
 // inline functions after the static initialiser.
@@ -3522,7 +3522,7 @@ void APlayerEntity::Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
     AVibrationManager::ms_pSingleton->PlayByStrength(m_pUnk318, a_iUnk1, a_iUnk2, a_iUnk3, 0);
 }
 
-// Spawns the enemy of kind 0 at the player when it has none (fn_7F0C4380
+// Spawns the enemy of kind 0 at the player when it has none (TUnk80195AE0::SpawnEnemy
 // returns an AEnemy: its ANTCharEntity is at 0x10) and takes control of it.
 void APlayerEntity::SpawnAndPossess()
 {

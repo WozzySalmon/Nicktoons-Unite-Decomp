@@ -107,7 +107,7 @@ TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TStr
 }
 
 // Another constructor: the name is the path and the model comes from
-// fn_7F05AFAC.
+// TUnk7F05ABDC::LoadModel.
 TUnk7F05ABDC::TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath)
     : m_iUnk00(lbl_80195878), m_pModel(TNULL), m_oName(a_rPath, TNULL), m_oRefs(&lbl_80197624, 0x20, 0x20)
 {

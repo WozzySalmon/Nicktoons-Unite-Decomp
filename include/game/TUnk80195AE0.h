@@ -44,15 +44,15 @@ public:
     void SetAllFrozen(TINT a_iValue);
     // The per-frame update (Update calls it).
     void Update(TFLOAT a_fDeltaTime);
-    void CreateEnemies(TINT a_iKey, TINT a_iCount) __asm__("fn_7F0C404C");
+    void CreateEnemies(TINT a_iKey, TINT a_iCount);
     // Called once for each controller in OnUpdate.
     void RemoveAllOfType(TINT a_iIndex);
-    // fn_7F0C4380 reads r3-r10 and two stack arguments (10 total). APropShakable,
+    // TUnk80195AE0::SpawnEnemy reads r3-r10 and two stack arguments (10 total). APropShakable,
     // AProjectileCrockerSpawnGrunt, APhaseSoldier and AEnemyTrigger all call it.
     // The three small values are words in the original (stored with stw).
     TUnk7F0C4380 *SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                              TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
-                             void *a_pUnk38, TINT a_iUnk) __asm__("fn_7F0C4380");
+                             void *a_pUnk38, TINT a_iUnk);
     // An inline form of it with the usual flags as default arguments and no
     // a_pUnk38. AVlad's, AFleabotBoss's and AWalker's summon loops call it: as
     // inline parameters the flags live long enough for the loop pass to
@@ -66,7 +66,7 @@ public:
                                               TINT a_iUnk32 = 1, TINT a_iUnk = 1);
 
     TINT GetNumWaiting(TINT a_iId);
-    void ReturnEnemy(AEnemy *a_pEnemy) __asm__("fn_7F0C4630");
+    void ReturnEnemy(AEnemy *a_pEnemy);
     TINT GetNumOut(TINT a_iId);
 
 

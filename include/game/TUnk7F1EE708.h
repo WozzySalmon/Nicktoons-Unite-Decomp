@@ -7,19 +7,19 @@
 #include "game/AModelInstance.h"
 
 // One of the three 0x10-byte objects a shield keeps at 0x180. The class is
-// named after fn_7F1EE708, a member function (it reads the object's fields
+// named after TUnk7F1EE708::Start, a member function (it reads the object's fields
 // before it writes any, so it is not a constructor); the unit that owns these
-// functions is game/Unk7F1EE4F8.cpp (no class registration). fn_7F1EE708
+// functions is game/Unk7F1EE4F8.cpp (no class registration). TUnk7F1EE708::Start
 // does not read its vector argument, but all three callers pass one.
 class TUnk7F1EE708 {
 public:
     TUnk7F1EE708() __asm__("fn_7F1EE4F8");
-    void Start(const TVector4 &a_rcVec) __asm__("fn_7F1EE708");
+    void Start(const TVector4 &a_rcVec);
     void Stop();
-    void SetPosition(const TVector4 &a_rcVec) __asm__("fn_7F1EE938");
+    void SetPosition(const TVector4 &a_rcVec);
     ~TUnk7F1EE708(); // fn_7F1EE5F0
     void SetPhase(TINT a_iUnk);
-    void Update(TFLOAT a_fUnk) __asm__("fn_7F1EE7BC");
+    void Update(TFLOAT a_fUnk);
 
     // The glow's ring model.
     TRef<AModelInstance> m_refModel; // 0x0

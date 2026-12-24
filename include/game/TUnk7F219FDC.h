@@ -36,7 +36,7 @@ public:
     void StartColourAnimation(TINT a_iActive, TINT a_iLoop);
     // The same from a given colour.
     void StartColourAnimationFrom(TINT a_iActive, TUINT32 a_uiColour, TINT a_iLoop);
-    void UpdateColourAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F20DCDC");
+    void UpdateColourAnimation(TFLOAT a_fDeltaTime);
     void StartFade();
     void UpdatePulse(TFLOAT a_fDeltaTime);
     void StopPulse();

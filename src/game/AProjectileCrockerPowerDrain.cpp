@@ -35,10 +35,10 @@ extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984C8;
 extern const TFLOAT lbl_801984D0;
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
-// AModelInstance's fn_7F05BF24 with its output: the translation of the
+// AModelInstance's GetModelPosition with its output: the translation of the
 // model's world transform (AModelInstance.h declares it with no argument for
 // AProjectileAirBlastVortex, and both can't share the label in the class).
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 

@@ -86,7 +86,7 @@ class TUnk7F060D94 {
 public:
     TUnk7F060D94();
     ~TUnk7F060D94();
-    void Init(const void *a_pEntry) __asm__("fn_7F060DD0");
+    void Init(const void *a_pEntry) __asm__("Init__12TUnk7F060D94Pv");
     void Destroy() __asm__("Destroy__12TUnk7F060D94");
 
     TINT m_iUnk0;

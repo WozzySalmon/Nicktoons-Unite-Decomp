@@ -16,8 +16,7 @@ class AParticleEmitCone : public AParticleEmitStrategy {
 
 public:
     virtual void LoadProperties(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
-    virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition)
-        __asm__("fn_7F22FB44");
+    virtual void PickDirectionAndPosition(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection, TVector4 *a_pPosition);
 
     TFLOAT m_fUnk4; // 0x4: "ConeHalfAngle"[0], in radians
     TFLOAT m_fUnk8; // 0x8: "ConeHalfAngle"[1], in radians

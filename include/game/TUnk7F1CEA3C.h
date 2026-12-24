@@ -61,7 +61,7 @@ public:
     virtual ~TUnk7F1CE810();
 
     // Shows a message and a character's picture (none for 0).
-    void ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharacter) __asm__("fn_7F1CE928");
+    void ShowCharacterMessage(const TWCHAR *a_wszText, TINT a_iCharacter);
 
     T2GUIRectangle *m_pUnk138; // 0x138
 };

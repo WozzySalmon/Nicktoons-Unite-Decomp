@@ -67,8 +67,8 @@ class TUnk7F06A114Region {
 public:
     TUnk7F06A114Region() : m_iCamera(-1) {}
 
-    // TTRUE if the two boxes overlap (fn_7F06B7FC).
-    TBOOL Overlaps(const TUnk7F06A114Region &a_rOther) const __asm__("fn_7F06B7FC");
+    // TTRUE if the two boxes overlap (TUnk7F06A114Region::Overlaps).
+    TBOOL Overlaps(const TUnk7F06A114Region &a_rOther) const;
     // TTRUE if the point is inside the box.
     TBOOL ContainsPoint(const TVector4 &a_rPoint) const;
 

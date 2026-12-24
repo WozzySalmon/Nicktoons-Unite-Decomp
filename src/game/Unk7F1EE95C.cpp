@@ -8,7 +8,7 @@
 #include "game/AShieldTimmy.h"
 
 extern TPString8 lbl_8019725C __asm__("lbl_8019725C");
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 

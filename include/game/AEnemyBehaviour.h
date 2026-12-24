@@ -72,7 +72,7 @@ public:
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     // The node of the character list at 0x24 whose entity is the player
-    // a_iId belongs to (fn_7F076FD0 gives the player's index).
+    // a_iId belongs to (GetAttackPlayer gives the player's index).
     TUnk7F0AEBDCNode *FindPlayerNode(TINT a_iId);
     // The entity of that node, or TNULL.
     ANTCharEntity *FindPlayerEntity(TINT a_iId);

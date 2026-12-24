@@ -33,11 +33,11 @@ public:
     // that is phasing is near.
     // (Not matched yet: the original puts the glow colour's multiply setup
     // in the near branch and the zero colour after it.)
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F13DE64"); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     // Slots 12 and 14 move the prop, then update the AABB's centre, the
     // model and the entity hash.
-    virtual void SetMatrix(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     // Reads "AABBDimensions", "Phaseable" and "Solid".
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
 

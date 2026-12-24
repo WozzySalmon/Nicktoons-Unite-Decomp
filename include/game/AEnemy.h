@@ -43,7 +43,7 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual TINT Unk7F084664(); // slot 40
-    virtual void OnDeath() __asm__("fn_7F0BE2BC"); // slot 46
+    virtual void OnDeath(); // slot 46
     virtual TBOOL Unk7F0846BC(); // slot 52
     virtual TINT Unk7F08470C(); // slot 56: the original returns 0 or 1
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
@@ -106,14 +106,13 @@ public:
     virtual void EndStun(); // slot 171
     // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
     virtual void SetStunEffect(TINT a_iUnk); // slot 172
-    // fn_7F0C00D4 reads r4-r7 and f1-f2: every caller passes the facing
+    // AEnemy::MeleeAttack reads r4-r7 and f1-f2: every caller passes the facing
     // direction (GetFacing's result) in r4 and a copy of a vector in r7.
     // The parameter order is the one that schedules all five callers'
     // argument set-up like the original (ADoomsdayTrooper, APhaseSoldier,
     // AGhost).
     virtual TBOOL MeleeAttack(const TVector4 &a_rDirection, TFLOAT a_fUnk1, TFLOAT a_fUnk2,
-                             TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector)
-        __asm__("fn_7F0C00D4"); // slot 173
+                             TINT a_iUnk1, TINT a_iUnk2, TVector4 a_vVector); // slot 173
     // fn_7F0D8B6C reads r4 and r5; ADoomsdayTrooper compares r5 with 0x40.
     virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
     virtual void SetEnemyOpacity(TFLOAT a_fUnk); // slot 175
@@ -122,7 +121,7 @@ public:
     virtual void Unk7F0BD0A8(); // slot 178
 
     void KnockBackFrom(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
-    void TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition) __asm__("fn_7F0BE034");
+    void TakeDamage(void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition);
     void DropPickups();
 
     TUINT8 m_aUnk2F8[8];      // 0x2F8..0x2FF

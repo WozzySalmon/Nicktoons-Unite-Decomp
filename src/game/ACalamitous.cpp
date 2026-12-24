@@ -105,9 +105,9 @@ TFLOAT Unk7F3115AC(TFLOAT a_fY, TFLOAT a_fX) __asm__("fn_7F3115AC");
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
 
-void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
 TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 
@@ -116,7 +116,7 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 // TUnk7F1E28BC::Start on the helper at 0x560 (it starts the shrink ray).
 void Start(void *a_pHelper, const TVector4 &a_rTarget) __asm__("Start__12TUnk7F1E28BCRC8TVector4");
 
-void Update(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("fn_7F1E29F0");
+void Update(void *a_pHelper, TFLOAT a_fDeltaTime) __asm__("Update__12TUnk7F1E28BCf");
 
 // The entity's model, through its animated object (an inline the original
 // expands with its own copy of the base pointer).

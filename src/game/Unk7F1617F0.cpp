@@ -85,13 +85,13 @@ TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TI
 
 TINT GetRandomInt(TINT a_iMin, TINT a_iMax);
 
-TINT GetAttackPlayer(TINT a_iUnk) __asm__("fn_7F076FD0");
+TINT GetAttackPlayer(TINT a_iUnk) __asm__("GetAttackPlayer__Fi");
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
-TBOOL IsAttack(TINT a_iUnk) __asm__("fn_7F07768C");
+TBOOL IsAttack(TINT a_iUnk) __asm__("IsAttack__Fi");
 
-TBOOL IsPropAttack(TINT a_iUnk) __asm__("fn_7F077714");
+TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4"); // an attack's damage
 

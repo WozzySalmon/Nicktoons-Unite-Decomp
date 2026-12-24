@@ -14,7 +14,7 @@ public:
     void Init(TFLOAT a_fLimit, TFLOAT a_fMaxSpeed, TFLOAT a_fStep, TFLOAT a_fRate);
     // Clears the value, the speed and the time.
     void Reset();
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E2180");
+    void Update(TFLOAT a_fDeltaTime);
 
     TFLOAT m_fUnk00; // 0x00: the limit of the value
     TFLOAT m_fUnk04; // 0x04: the fastest speed

@@ -11,9 +11,9 @@ const TCHAR *g_pszUnk80195BDC __asm__("lbl_80195BDC") = "data\\common\\%s";
 
 extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
-void LoadPowerupData(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
+void LoadPowerupData(const TCHAR *a_szFile) __asm__("LoadPowerupData__FPCc");
 
-void UnloadPowerupData() __asm__("fn_7F18AE60");
+void UnloadPowerupData() __asm__("UnloadPowerupData__Fv");
 
 // ---------------------------------------------------------------------------
 // TUnk7F14BA28: the "Powerup.trb" table.

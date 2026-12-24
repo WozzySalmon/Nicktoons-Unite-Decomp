@@ -18,9 +18,9 @@
 // The memory functions the terrain's files are loaded with (their unit is
 // still the original's code).
 void *MallocDefault(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk,
-                  void *a_pUserData) __asm__("fn_7F0067A8");
+                  void *a_pUserData) __asm__("MallocDefault__FUcUlsUlPv");
 void FreeDefault(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk,
-                 void *a_pUserData) __asm__("fn_7F0067D0");
+                 void *a_pUserData) __asm__("FreeDefault__FUcPvsUlT1");
 
 // The renderer's function (TRenderGCInterface's) that the singleton is used with.
 void Unk7F2BA138(TRenderInterface *a_pRenderer) __asm__("Unk7F2BA138__18TRenderGCInterface");

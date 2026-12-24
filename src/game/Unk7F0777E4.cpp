@@ -114,7 +114,7 @@ public:
     TINT GetCount();
     TINT GetCapacity();
     void Add(const TVector4 &a_rcVector);
-    // The slide reads the vectors through this pointer (fn_7F078188 matches
+    // The slide reads the vectors through this pointer (ANTCharEntity::SlideAlongWalls matches
     // only that way); the name is a guess.
     TVector4 *GetVectors() { return m_aVectors; }
 
@@ -122,8 +122,8 @@ public:
     TVector4 m_aVectors[10] __attribute__((aligned(16))); // 0x10
 };
 
-// The three collision callbacks of the move (fn_7F0777E4) and the slide
-// (fn_7F078188). Each adds the hits it is told about to a hit array
+// The three collision callbacks of the move (ANTCharEntity::MoveAndCollide) and the slide
+// (ANTCharEntity::SlideAlongWalls). Each adds the hits it is told about to a hit array
 // (slot 5, with no normal and no group). They have no constructor of their
 // own: the users set m_pHits after the declaration (a constructor with an
 // argument, though inlined, is also emitted out of line, which the
@@ -246,7 +246,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
 }
 
 // The position for a centre: a_rcCentre raised by the box's half height.
-// An inline function defined after its caller, so fn_7F0777E4 calls it. The
+// An inline function defined after its caller, so ANTCharEntity::MoveAndCollide calls it. The
 // compiler writes inline functions last, in the order it read them: this one
 // comes between the callbacks above and the one below, as in the original. It
 // can't be a member: ANTCharEntity's inline members are only written in the

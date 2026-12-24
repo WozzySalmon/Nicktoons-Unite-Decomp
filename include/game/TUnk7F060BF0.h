@@ -19,7 +19,7 @@ public:
     void Destroy();
     // Makes the texture from one 0x34-byte description of the file's
     // "Textures" symbol.
-    TBOOL Init(void *a_pDescription) __asm__("fn_7F060DD0");
+    TBOOL Init(void *a_pDescription);
 
     TINT m_iUnk00;              // 0x0
     TUnk7F2B45F4 *m_pTexture;   // 0x4
@@ -55,11 +55,11 @@ public:
     TUnk7F060FA4() __asm__("fn_7F060FA4");
     ~TUnk7F060FA4();
 
-    void Clear() __asm__("fn_7F061054");
+    void Clear();
     TBOOL Load(TTRB *a_pTRB);
-    TBOOL CreateTextures(void *a_pTextures) __asm__("fn_7F061178");
+    TBOOL CreateTextures(void *a_pTextures);
     TUnk7F060FA4Texture *GetTextureAt(TINT a_iIndex);
-    TINT FindTextureIndex(const TCHAR *a_szName) __asm__("fn_7F061310");
+    TINT FindTextureIndex(const TCHAR *a_szName);
 
     TString8 m_oName;               // 0x8
     TUnk7F060FA4Texture *m_pBlock;  // 0x14: the array with its count in front
@@ -72,7 +72,7 @@ public:
 class TUnk7F060BF0 {
 public:
     TUnk7F060FA4 *LoadTextures(TTRB *a_pTRB, const TCHAR *a_szName);
-    TUnk7F060FA4Texture *FindTexture(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex) __asm__("fn_7F060C84");
+    TUnk7F060FA4Texture *FindTexture(const TCHAR *a_szName, TUnk7F060FA4 **a_ppFile, TINT *a_piIndex);
 
     static TUnk7F060BF0 *ms_pSingleton __asm__("lbl_801958B8");
     // 0 or 1: the textures a file shares with an earlier one are skipped.

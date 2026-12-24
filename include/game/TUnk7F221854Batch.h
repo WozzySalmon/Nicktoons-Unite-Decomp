@@ -44,7 +44,7 @@ struct TUnk7F221854Batch : public TNodeList<TUnk7F221854Batch>::TNode {
     }
 
     // Locks a_pMesh and starts writing at its first vertex and index.
-    void Begin(ASysMesh *a_pMesh, TMaterial *a_pMaterial) __asm__("fn_7F21BEE4");
+    void Begin(ASysMesh *a_pMesh, TMaterial *a_pMaterial);
     // Moves past a_uiNumVertices vertices and a_uiNumIndices indices; when
     // the mesh is full, unlocks, validates and renders it.
     void Advance(TUINT a_uiNumVertices, TUINT a_uiNumIndices);

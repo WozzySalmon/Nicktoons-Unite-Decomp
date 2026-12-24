@@ -30,9 +30,9 @@ T2DList<TUnk7F02496C> lbl_80196B68;
 // is the one it points to.
 TUnk7F0247A4 *lbl_80195690 = TNULL;
 
-void CreateRefPool() __asm__("fn_7F025878");
+void CreateRefPool();
 
-void DestroyRefPool() __asm__("fn_7F0258CC");
+void DestroyRefPool();
 
 TUnk7F02496C::TUnk7F02496C()
 {

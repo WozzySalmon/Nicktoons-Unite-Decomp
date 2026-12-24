@@ -12,10 +12,10 @@
 extern const TCHAR *lbl_800B81FC[10];
 extern const TCHAR *lbl_800B8224[3];
 
-TINT PickRandomPickup(TINT a_iUnk) __asm__("fn_7F16C240");
-TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT GetMaterialKind(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
-TINT GetPieceCount(TINT a_iUnk) __asm__("fn_7F16C440");
+TINT PickRandomPickup(TINT a_iUnk);
+TINT GetPickupKind(const TCHAR *a_szName);
+TINT GetMaterialKind(const TCHAR *a_szName);
+TINT GetPieceCount(TINT a_iUnk);
 
 TINT PickRandomPickup(TINT a_iUnk)
 {

@@ -19,8 +19,8 @@ public:
     // Inline: emitted after the static initialiser (fn_7F18FB78).
     TINT GetWeaponType() { return 0xA; }
     void Update(TFLOAT a_fDeltaTime);
-    void SetVisible(TBOOL a_bUnk) __asm__("fn_7F18FAA0");
-    virtual void FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset) __asm__("fn_7F18F8D0");
+    void SetVisible(TBOOL a_bUnk);
+    virtual void FireFlare(const TVector4 &a_rDirection, const TVector4 *a_pOffset);
 
     TINT m_iUnk10;              // 0x10
     TINT m_iUnk14;              // 0x14: the joint found by the "nozzle" name

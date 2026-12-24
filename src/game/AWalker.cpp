@@ -65,7 +65,7 @@ extern const TINT lbl_80197CF8 __asm__("lbl_80197CF8");
 
 static void Unk7F5A44(void *a_pArg);
 
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
 
 TDEFINE_CLASS(AWalker, AEnemyBoss, 0x10000, 16);
 

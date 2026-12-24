@@ -32,7 +32,7 @@ public:
 
     class AAnimatableObject *CreateModel(TPString8 *a_pString);
     void DestroyModel(void *a_pObj);
-    void AddNamedAnimation(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag) __asm__("fn_7F18AFF0");
+    void AddNamedAnimation(class AAnimatableObject *a_pData, TPString8 *a_pName, TBOOL a_bFlag);
 
     // AWeapon::SetVisible overridden with an empty body.
     virtual void SetVisible(TBOOL a_bUnk);
@@ -45,7 +45,7 @@ public:
     virtual TVector4 GetMuzzlePosition();
 };
 
-void LoadPowerupData(const TCHAR *a_szFile) __asm__("fn_7F18ADD0");
-void UnloadPowerupData() __asm__("fn_7F18AE60");
+void LoadPowerupData(const TCHAR *a_szFile);
+void UnloadPowerupData();
 
 #endif

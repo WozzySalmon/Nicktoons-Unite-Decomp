@@ -9,7 +9,7 @@
 #include "game/TUnk80195D48.h"
 
 // A free helper in game/ANTCharEntity.cpp: true for ids in [0x3b, 0x64].
-TBOOL IsEnemyAttack(TINT a_iType) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
 
 TDEFINE_CLASS(AGorillaBehaviour, AAIBehaviour, 0x10000, 16);
 

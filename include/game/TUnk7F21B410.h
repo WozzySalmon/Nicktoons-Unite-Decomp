@@ -24,10 +24,10 @@ public:
     // Sets the colour of the frame (fn_7F21BED8).
     void SetFrameColour(TINT a_iUnk);
     void SetArrowAngle(TFLOAT a_fAngle);
-    // Shows both pictures and places the icon at the screen's edge (fn_7F21B964).
+    // Shows both pictures and places the icon at the screen's edge (TUnk7F21B410::PlaceAtScreenEdge).
     void ShowAlways(TFLOAT a_fDeltaTime);
-    void PlaceAtScreenEdge() __asm__("fn_7F21B964");
-    void ShowWhenHidden(TFLOAT a_fDeltaTime) __asm__("fn_7F21BC04");
+    void PlaceAtScreenEdge();
+    void ShowWhenHidden(TFLOAT a_fDeltaTime);
 
     T2GUIPolygon *m_pFrame;   // 0x4C
     T2GUIRectangle *m_pIcon;    // 0x50

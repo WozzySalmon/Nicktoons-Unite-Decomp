@@ -27,14 +27,14 @@ public:
 
     // Starts the effect a_iType on the entity a_pUnk (the manager picks a free slot).
     void Start(TINT a_iType, void *a_pUnk);
-    void Update(TFLOAT a_fValue) __asm__("fn_7F1F8D28");
-    void Stop() __asm__("fn_7F1F9684");
+    void Update(TFLOAT a_fValue);
+    void Stop();
     // The orbit effects: a particle effect (if a name is given) and three models.
-    void CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel) __asm__("fn_7F1F97E4");
+    void CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel);
     // The other effects: up to three particle effects, one of them with a
     // colour, and a model.
     void CreateEffects(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
-                     const TPString8 *a_pName3, const TCHAR *a_szModel) __asm__("fn_7F1F9978");
+                     const TPString8 *a_pName3, const TCHAR *a_szModel);
 
     // 0x00..0x0B: a list node (nothing links the slots)
     ANTCharEntity *m_pOwner; // 0x0C

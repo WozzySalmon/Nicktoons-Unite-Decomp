@@ -22,8 +22,8 @@ public:
     void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     // Plays sound a_iUnk at the entity's position, unless one of its
-    // sounds is still playing (fn_7F08750C).
-    void Say(TINT a_iUnk) __asm__("fn_7F08750C");
+    // sounds is still playing (TUnk7F0873E0::Say).
+    void Say(TINT a_iUnk);
     // The timer ran out: maybe play the sound, then pick the next wait
     // (fn_7F0875C8).
     void OnTimer();

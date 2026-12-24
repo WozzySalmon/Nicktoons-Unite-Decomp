@@ -81,7 +81,7 @@ TDEFINE_CLASS_NORUNTIME(AGhost, AEnemy, 0x10000, 1);
 // Functions of still-undecompiled units; their names are their addresses.
 extern const TFLOAT lbl_801981D4 __asm__("lbl_801981D4");
 
-TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
+TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 #define GHOST_CHAR (static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this)))

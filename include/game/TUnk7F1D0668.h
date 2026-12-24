@@ -13,7 +13,7 @@ public:
     void Push(T2GUIElement *const *a_ppElement);
     // Push by reference (the name is made up): through it the slot's
     // address is the offset plus the base (`add r4, rIndex, rBase`), as in
-    // the upgrade lists' loops (fn_7F1D0050, fn_7F1D035C).
+    // the upgrade lists' loops (TUnk7F1D06E4::Layout, TUnk7F1D0704::Layout).
     void PushRef(T2GUIElement *const &a_rpElement) { Push(&a_rpElement); }
     TINT GetCount();
     T2GUIElement **At(TINT a_iIndex);

@@ -26,14 +26,14 @@ public:
     virtual TBOOL IsUnlocked();
     virtual void StopCharge(); // does nothing
     virtual void SetVisible(TBOOL a_bUnk);
-    virtual TINT GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2) __asm__("fn_7F18B524");
+    virtual TINT GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2);
 
     AModelInstance *GetModel();
-    TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit) __asm__("fn_7F18B644");
+    TINT HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk, TFLOAT a_fDotLimit);
     void Rumble(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3);
 
     TRef<AModelInstance> m_pUnk04; // 0x4: a counted model
-    void *m_pEntity; // 0x8: the entity holding the weapon (fn_7F18B524 checks for an APlayerEntity)
+    void *m_pEntity; // 0x8: the entity holding the weapon (AWeapon::GetShotCost checks for an APlayerEntity)
     TINT m_iUnk0C;  // 0xC
 };
 

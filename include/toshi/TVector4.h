@@ -53,7 +53,7 @@ public:
     TVector4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ, TFLOAT a_fW = 1.0f) { Set(a_fX, a_fY, a_fZ, a_fW); }
 
     // Copies a_rcVec (Set or operator=).
-    void Copy(const TVector4 &a_rcVec) __asm__("fn_7F298D20");
+    void Copy(const TVector4 &a_rcVec);
     void Abs4(const TVector4 &a_rcVec);
     void Multiply(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     void Multiply(const TVector4 &a_rcVec, TFLOAT a_fScalar);

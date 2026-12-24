@@ -70,7 +70,7 @@ extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
 extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
 
 // Interpolates two matrices row by row.
-void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT) __asm__("fn_7F0578F4");
+void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT);
 
 extern TTRB *lbl_80195860 __asm__("lbl_80195860");
 

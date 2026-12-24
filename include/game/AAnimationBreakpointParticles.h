@@ -70,26 +70,26 @@ public:
     // Turns the quad's half sizes to the view and sets its four corners.
     void UpdateView();
     // Sizes the free mesh list and makes the effects' nodes.
-    void CreateMeshes() __asm__("fn_7F21D8F0");
+    void CreateMeshes();
     // A batch with room for a_uiVertices vertices of the effects drawn with
     // a_pMaterial (the particle systems' render functions).
     TUnk7F221854Batch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
-    TBOOL CreatePools() __asm__("fn_7F21EAB0");
+    TBOOL CreatePools();
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
     void SetLimits(TINT a_iUnk) __asm__("fn_7F21F6BC");
     // Loads an effect file and the library inside it (fn_7F21DF2C); the
-    // second reads the library from the properties (fn_7F21E01C).
+    // second reads the library from the properties (TUnk7F21D4E8::ReadLibrary).
     TINT LoadLibrary(const TCHAR *a_szFile);
-    TINT ReadLibrary(class PProperties &a_rProperties, TINT a_iUnk) __asm__("fn_7F21E01C");
+    TINT ReadLibrary(class PProperties &a_rProperties, TINT a_iUnk);
     void ClearLibrary();
     void Clear();
     void StopAllEffects();
     void Shutdown();
-    AParticleSystemGeneric *StartEffect(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
+    AParticleSystemGeneric *StartEffect(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk);
     // APickupSolid looks up an effect by name and then a bone inside it.
-    TUnkFxObjC *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart) __asm__("fn_7F21D3C0");
+    TUnkFxObjC *TakeEffect(const TCHAR *a_szName, const TCHAR *a_szPart);
     // The entry of the list at 0x68 that holds this object.
     TUnkFxNodeD *FindDefinitionNode(TUnkFxObjD *a_pObj);
     // Puts a finished effect back in its home list.

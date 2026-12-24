@@ -36,7 +36,7 @@ extern TFLOAT g_fUnk80195AC0 __asm__("lbl_80195AC0");
 // The share of the jump's time after which landing ends it (.sdata).
 extern TFLOAT g_fUnk80195ABC __asm__("lbl_80195ABC");
 
-// Tuning values of fn_7F0B7290 (.sdata): the speeds below which it stops
+// Tuning values of AGndMotorComponent::UpdatePlayerVelocity (.sdata): the speeds below which it stops
 // on the ground and on a platform, the time before a player's turn starts
 // a skid, and the margin of the slide test.
 extern TFLOAT g_fUnk80195AA4 __asm__("lbl_80195AA4");
@@ -47,7 +47,7 @@ extern TFLOAT g_fUnk80195AAC __asm__("lbl_80195AAC");
 
 extern TFLOAT g_fUnk80195AB0 __asm__("lbl_80195AB0");
 
-// The speed below which fn_7F0B856C stops on a moving platform (.sdata).
+// The speed below which AGndMotorComponent::UpdateAIVelocity stops on a moving platform (.sdata).
 extern TFLOAT g_fUnk80195AB4 __asm__("lbl_80195AB4");
 
 // The shortest step the walk tries (.sdata).
@@ -57,7 +57,7 @@ extern TFLOAT g_fUnk80195AB8 __asm__("lbl_80195AB8");
 // g_fUnk801981D0 by the static initialiser; defined at the end).
 extern TFLOAT g_fUnk801973AC __asm__("lbl_801973AC");
 
-// fn_7F0B7290's collision callback (vtable lbl_8005BEA0, a function-local
+// AGndMotorComponent::UpdatePlayerVelocity's collision callback (vtable lbl_8005BEA0, a function-local
 // static): slot 7 ignores everything but the entities whose slot 54
 // returns 0.
 class AGndMotorEntityFilter : public TUnk7F1808E0Base {

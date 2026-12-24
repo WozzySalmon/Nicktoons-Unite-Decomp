@@ -42,7 +42,7 @@ public:
     virtual ~TUnk80195D60();
 
     // Starts a splash of kind a_iKind (0 water, 1 toxic) when one is free.
-    void StartSplash(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind, TFLOAT a_fScale) __asm__("fn_7F1E1590");
+    void StartSplash(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TINT a_iKind, TFLOAT a_fScale);
     void Update(TFLOAT a_fDeltaTime);
     TUnk7F1E0E88 *GetFreeSplash(TINT a_iKind);
     // Stand-in for a stripped inline whose 0.0f sits before Update's in

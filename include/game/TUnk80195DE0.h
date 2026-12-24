@@ -34,9 +34,9 @@ public:
     void Update(TFLOAT a_fDeltaTime);
     virtual ~TUnk80195DE0();
     // Fill the icon tables (not written yet).
-    void InitWeaponIcons() __asm__("fn_7F205DE8");
+    void InitWeaponIcons();
     // Written, not matching (see docs/unit_notes.md).
-    void InitCharacterIcons() __asm__("fn_7F208C7C");
+    void InitCharacterIcons();
     // TTRUE while a fly-through state is on.
     TBOOL IsFlyThroughPlaying();
     // Scales the HUD's root (0x24), and moves it.
@@ -44,9 +44,9 @@ public:
     void MoveRoot(TFLOAT a_fX, TFLOAT a_fY);
     // Texture sections of the HUD's icon tables (sorted by key): the name
     // in 0x4's table, and the first and second names in 0x14's.
-    T2GUITextureSection *GetWeaponIcon(TINT a_iKey) __asm__("fn_7F20992C");
-    T2GUITextureSection *GetCharacterIcon(TINT a_iKey) __asm__("fn_7F209A9C");
-    T2GUITextureSection *GetCharacterBadIcon(TINT a_iKey) __asm__("fn_7F209C0C");
+    T2GUITextureSection *GetWeaponIcon(TINT a_iKey);
+    T2GUITextureSection *GetCharacterIcon(TINT a_iKey);
+    T2GUITextureSection *GetCharacterBadIcon(TINT a_iKey);
 
     // 0x0: the singleton base
     TUnk80195DE0Icons m_oUnk04;  // 0x4

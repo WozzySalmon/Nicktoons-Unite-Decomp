@@ -88,7 +88,7 @@ void Update(void *, TFLOAT) __asm__("Update__12TUnk7F1F9CB0f");
 void UpdateRats(void *, TFLOAT) __asm__("Update__12TUnk7F1FE320f");
 void UpdateExplosions(void *, TFLOAT) __asm__("Update__12TUnk80195DB8f");
 void UpdateWeather(void *, TFLOAT) __asm__("Update__12TUnk7F1FFB9Cf");
-void UpdateFollowers(void *) __asm__("fn_7F1F86D8");
+void UpdateFollowers(void *) __asm__("UpdateFollowers__12TUnk80195D88");
 void UpdateGlowBillboards(void *) __asm__("UpdateBillboards__12TUnk7F1D9754");
 void UpdateExplosionBillboards(void *) __asm__("UpdateBillboards__12TUnk80195DB8");
 

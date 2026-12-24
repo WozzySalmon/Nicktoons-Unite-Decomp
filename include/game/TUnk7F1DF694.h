@@ -24,7 +24,7 @@ public:
     virtual ~TUnk7F1DF694() {}
     void SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacter);
     void SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_iCharacter);
-    void Update() __asm__("fn_7F1DF8B0");
+    void Update();
     void ClearSlot(TINT a_iSlot);
     // Shows (a_iOn 1) or hides every particle when the mode changes.
     void ShowAll(TINT a_iOn);

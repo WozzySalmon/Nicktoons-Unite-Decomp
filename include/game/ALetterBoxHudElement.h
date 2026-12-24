@@ -147,7 +147,7 @@ public:
 
     // Ignores its object: tests whether the current sequence state is an
     // ASSeqState (the object pointer is in r3 at the call).
-    TBOOL IsNotInSequence() __asm__("fn_7F019B70");
+    TBOOL IsNotInSequence();
 };
 
 #endif

@@ -34,11 +34,11 @@ public:
     // all eight are taken.
     // Gives the entity a follower particle (its own if it has one) and
     // returns the follower.
-    TUnk7F1F8380 *AddFollower(ANTWorldEntity *a_pEntity, TFLOAT a_fValue) __asm__("fn_7F1F85B4");
+    TUnk7F1F8380 *AddFollower(ANTWorldEntity *a_pEntity, TFLOAT a_fValue);
     // Moves every follower's particle to its entity.
-    void UpdateFollowers() __asm__("fn_7F1F86D8");
+    void UpdateFollowers();
     // Takes a_pEntity's follower away and stops the effect when none is left.
-    void RemoveFollower(ANTWorldEntity *a_pEntity) __asm__("fn_7F1F8718");
+    void RemoveFollower(ANTWorldEntity *a_pEntity);
     // The first follower with no entity, or 0.
     TUnk7F1F8380 *FindFreeFollower();
     // The follower of a_pEntity, or 0.

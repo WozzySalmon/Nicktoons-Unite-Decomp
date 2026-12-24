@@ -40,7 +40,7 @@ public:
     virtual TFLOAT GetCurrentSpeed();
     virtual TFLOAT GetMaxSpeed();
     virtual void SetMaxSpeed(TFLOAT a_fUnk);
-    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk) __asm__("fn_7F0BA594");
+    virtual TINT FindGroundContact(TFLOAT a_fUnk, void *a_pUnk);
     virtual TBOOL IsOnGround();
     // m_iUnk80 is 1.
     virtual TBOOL IsOnTerrain();
@@ -88,7 +88,7 @@ public:
     // Slot 53: the walk of MoveToGoal (MoveToGoal passes its goal and delta time on):
     // turns and speeds up towards the goal, then asks the move probe
     // (CheckGroundMove) whether the step is free.
-    virtual TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B957C");
+    virtual TINT WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
 
     // Pushes the owner out of an entity it overlaps, along the axis of the
     // smallest overlap, then tries the spots around it (fn_7F0B6D54).
@@ -96,11 +96,11 @@ public:
     // Tries the next spot around the owner (a_riTry counts the tries: 16
     // directions on 6 rings); -1 once the owner has been moved there.
     void TrySpotAround(TINT &a_riTry);
-    void UpdatePlayerVelocity(TFLOAT a_fDeltaTime) __asm__("fn_7F0B7290");
-    void UpdateAIVelocity(TFLOAT a_fDeltaTime) __asm__("fn_7F0B856C");
+    void UpdatePlayerVelocity(TFLOAT a_fDeltaTime);
+    void UpdateAIVelocity(TFLOAT a_fDeltaTime);
     // Moves the owner to a_rcPosition; a move in X/Z turns m_vUnk50 that way.
     void MoveOwnerTo(const TVector4 &a_rcPosition);
-    // The owner's AI behaviour picks fn_7F0B856C or fn_7F0B7290 (fn_7F0B8FF8
+    // The owner's AI behaviour picks AGndMotorComponent::UpdateAIVelocity or AGndMotorComponent::UpdatePlayerVelocity (fn_7F0B8FF8
     // passes its delta time on).
     void UpdateWalk(TFLOAT a_fDeltaTime);
     // Follows the jump curve m_oJump while it runs.
@@ -117,8 +117,8 @@ public:
     // 85).
     TBOOL IsTrampoline(ANTWorldEntity *a_pEntity);
     // The jump and the flight of MoveToGoal.
-    TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0B9AEC");
-    TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime) __asm__("fn_7F0BA764");
+    TINT JumpToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
+    TINT FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDeltaTime);
 
     // The owner (ANTEntityComponent's m_pUnk0C).
     TSTRIPPED ANTCharEntity *GetOwner();

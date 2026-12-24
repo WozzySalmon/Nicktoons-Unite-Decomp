@@ -35,8 +35,8 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
 }
 
 // The three vertices of the triangle a hit record names: the list's mesh
-// at word 1 and the triangle at word 2 (fn_7F067CF8).
-void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices) __asm__("fn_7F067CF8");
+// at word 1 and the triangle at word 2 (GetHitVertices).
+void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices);
 void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices)
 {
     ((ACollisionModelInstance *)a_pHit->m_iUnk0)->GetCollisionData(a_pHit->m_iUnk4)->GetTriangleVertices(a_pHit->m_iUnk8, a_ppVertices);

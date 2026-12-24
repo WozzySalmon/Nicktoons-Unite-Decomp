@@ -119,7 +119,7 @@ extern "C" signed char fn_7F2D9D7C(TINT a_iChannel, signed char a_bReserved);
 
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
 // The TRB file whose "Main" symbol TUnk80195718::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single

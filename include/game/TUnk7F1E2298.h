@@ -14,7 +14,7 @@ public:
     // Sets the four values at 0 to 0x10 (the last as 1 / a_fD), then resets.
     void Init(TFLOAT a_f0, TFLOAT a_f4, TFLOAT a_fC, TFLOAT a_fD);
     void Reset();
-    void Update(TFLOAT a_fDelta) __asm__("fn_7F1E2370");
+    void Update(TFLOAT a_fDelta);
 
     TFLOAT m_fUnk00;              // 0x00
     TFLOAT m_fUnk04;              // 0x04

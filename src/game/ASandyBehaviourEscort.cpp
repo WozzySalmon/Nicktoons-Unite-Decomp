@@ -23,7 +23,7 @@ inline const TCHAR *ASandyBehaviourEscort::UnkStripped5() { return "TTextureReso
 inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
 // Free helpers in other units.
-TBOOL IsEnemyAttack(TINT a_iType) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
 void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT lbl_801984C8;

@@ -134,8 +134,8 @@ public:
 
 class TUnk80195960 : public ANTWorldEntityAnimated, public TUnk80195960Singleton {
 public:
-    TINT PlayFlyThrough(const TPString8 &a_rName) __asm__("fn_7F073118");
-    TFLOAT GetFlyThroughLength(const TPString8 &a_rName) __asm__("fn_7F0736D4");
+    TINT PlayFlyThrough(const TPString8 &a_rName);
+    TFLOAT GetFlyThroughLength(const TPString8 &a_rName);
     TBOOL IsFlyThroughPlaying(const TPString8 &a_rName);
     void SetMode(TINT a_iUnk);
     void AddShake(TINT a_iValue, TFLOAT a_f1, TFLOAT a_f2);
@@ -154,7 +154,7 @@ public:
 
     // The first virtual functions of this class (slots 81..84 of lbl_80052D98;
     // the three events call 82..84, and the original defines them empty).
-    virtual TVector4 GetForward() __asm__("fn_7F072AA4"); // slot 81: the camera's position with w 1
+    virtual TVector4 GetForward(); // slot 81: the camera's position with w 1
     virtual void Unk7F071974(void *a_pOwner, void *a_pData); // slot 82
     virtual void Unk7F07196C(void *a_pOwner, void *a_pData); // slot 83
     virtual void Unk7F071970(void *a_pOwner, void *a_pData); // slot 84
@@ -166,31 +166,31 @@ public:
     // Not called outside the unit.
     TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
-    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
-    void UpdateAnimationMode(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
-    void UpdateFlyThroughMode(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
+    virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: starts and ends the fly-through mode
+    void UpdateAnimationMode(TFLOAT a_fDeltaTime);
+    void UpdateFlyThroughMode(TFLOAT a_fDeltaTime);
     // Eases a_pPosition towards a_pTarget with a_pVelocity (a damped spring).
     void Spring(TVector4 *a_pPosition, const TVector4 *a_pTarget, TVector4 *a_pVelocity, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
-    void SetCurrentCamera(TINT a_iA, TINT a_iB) __asm__("fn_7F072B04");
+    void SetCurrentCamera(TINT a_iA, TINT a_iB);
     void UpdateCarriedEntity(TFLOAT a_fDeltaTime);
     void UpdateAverageMode(TFLOAT a_fDeltaTime);
-    void UpdateFollowMode(TFLOAT a_fDeltaTime) __asm__("fn_7F070BCC");
+    void UpdateFollowMode(TFLOAT a_fDeltaTime);
     // The camera-follow helpers of UpdateFollowMode (names of their results are guesses).
     TINT GetPlayersCentre(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut) __asm__("fn_7F073A44");
-    void UpdateAreaBlend(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut) __asm__("fn_7F073F6C");
-    TINT FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut) __asm__("fn_7F071978");
-    void UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend) __asm__("fn_7F074348");
-    void UpdateOnPath(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut) __asm__("fn_7F0740C4");
+    void UpdateAreaBlend(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut);
+    TINT FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut);
+    void UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend);
+    void UpdateOnPath(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iNode, TINT a_iOther, TFLOAT *a_pfOut);
     void MoveTowardsWanted(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfOut);
     void ApplyShakes();
-    void UpdateSeeThroughEntities(TFLOAT a_fDeltaTime) __asm__("fn_7F072400");
+    void UpdateSeeThroughEntities(TFLOAT a_fDeltaTime);
     void SetCamera(ACamera *a_pCamera);
     void SetFreeMode(TINT a_iUnk);
-    void MoveBack(TFLOAT a_fValue) __asm__("fn_7F0710F4");
-    void MoveForward(TFLOAT a_fValue) __asm__("fn_7F07123C");
-    void MoveLeft(TFLOAT a_fValue) __asm__("fn_7F071384");
-    void MoveRight(TFLOAT a_fValue) __asm__("fn_7F0714CC");
+    void MoveBack(TFLOAT a_fValue);
+    void MoveForward(TFLOAT a_fValue);
+    void MoveLeft(TFLOAT a_fValue);
+    void MoveRight(TFLOAT a_fValue);
     void TurnCamera(TFLOAT a_fValue);
     void TiltCamera(TFLOAT a_fValue);
     TFLOAT GetFarViewRadius();

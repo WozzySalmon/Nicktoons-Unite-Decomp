@@ -46,23 +46,23 @@ public:
     void Unk7F0A806C(TINT a_iFlags);
     // Adds a_pTarget (fn_7F0A8094).
     void Add(ANTCharEntity *a_pTarget);
-    // Looks for a_pTarget (fn_7F0A80D0); returns its entry.
-    void *GetPosition(ANTCharEntity *a_pTarget) __asm__("fn_7F0A80D0");
+    // Looks for a_pTarget (TUnk7F0A8010::GetPosition); returns its entry.
+    void *GetPosition(ANTCharEntity *a_pTarget);
     void Remove(ANTWorldEntity *a_pOwner);
     // The number of entries.
     TINT GetNumFollowers();
 
     // The rest of the unit: the entry made for a target and the slots'
-    // positions (fn_7F0A81DC puts them in a fan around the player).
-    void UpdatePositions() __asm__("fn_7F0A81DC");
+    // positions (TUnk7F0A8010::UpdatePositions puts them in a fan around the player).
+    void UpdatePositions();
     TUnk7F0A8010Entry *PushBack();
     // An iterator at a_iIndex. Not a constructor: the call returns nothing
     // in r3, so the caller sets r3 before r4 (fn_7F0A8144).
     TUnk7F0A8010Iterator GetIterator(TINT a_iIndex);
-    // Takes an entry out and moves the later ones down (fn_7F0A8644);
+    // Takes an entry out and moves the later ones down (TUnk7F0A8010::EraseEntry);
     // returns an iterator to the same index.
-    TUnk7F0A8010Iterator EraseEntry(const TUnk7F0A8010Iterator &a_rcIterator) __asm__("fn_7F0A8644");
-    // The entries' address as a value: fn_7F0A81DC's second loop adds the
+    TUnk7F0A8010Iterator EraseEntry(const TUnk7F0A8010Iterator &a_rcIterator);
+    // The entries' address as a value: TUnk7F0A8010::UpdatePositions's second loop adds the
     // index to it (kept in a register) and reads the position at +0x10.
     TUnk7F0A8010Entry *GetEntries() { return m_aEntries; }
 

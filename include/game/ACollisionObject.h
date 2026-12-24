@@ -8,7 +8,7 @@
 
 class ACollisionModelInstance;
 
-// The collision object built by fn_7F068444: every world entity owns one at
+// The collision object built by __16ACollisionObjectP7TObjecti: every world entity owns one at
 // its 0x20 (ANTWorldEntity::m_pUnk20), and the ray casts in ACollisionManager2
 // return the one they hit. 0x40 bytes of data, then its vtable pointer at 0x40 (lbl_8004FE78, one slot: the destructor fn_7F0685D4).
 // The original allocates 0x50 bytes for it, more than the 0x44 this
@@ -17,7 +17,7 @@ class ACollisionModelInstance;
 class ACollisionObject {
 public:
     static void *operator new(unsigned int) TSTRIPPED;
-    ACollisionObject(TObject *a_pOwner, TINT a_iUnk) __asm__("fn_7F068444");
+    ACollisionObject(TObject *a_pOwner, TINT a_iUnk);
     virtual ~ACollisionObject();
 
     T2DList<ACollisionObject>::Node m_oNode; // 0x0
@@ -49,28 +49,28 @@ public:
     TINT CollideSweptBox(const TVector4 &a_rEnd, void *a_pUnk,
                      const TVector4 &a_rDirection, const TFLOAT *a_pDistance,
                      const TVector4 &a_rVelocity, TFLOAT a_fUnk,
-                     TINT *a_piOut, TINT a_iUnk, TINT a_iStack) __asm__("fn_7F068608");
+                     TINT *a_piOut, TINT a_iUnk, TINT a_iStack);
     // The ray against the box (or the list's meshes): the first three are
     // the ray and its distance; r7 and r8 of the list's search pass through.
     TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
-                      TINT a_iUnk) __asm__("fn_7F068684");
+                      TINT a_iUnk);
     TBOOL CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_rDirection, TFLOAT &a_rDistance,
-                      void *a_pHits, TINT a_iUnk) __asm__("fn_7F0686D8");
+                      void *a_pHits, TINT a_iUnk);
     // The box swept against the world (a_rUnk1/a_rUnk2 are the box, the
     // distance and the normal come back through the pointers).
     TBOOL CollideSweptSphere(const TVector4 &a_rCenter, const TVector4 &a_rHalf, TFLOAT *a_pDistance, TVector4 *a_pOut,
-                      TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F069444");
+                      TINT a_iUnk5, TINT a_iUnk6, TINT a_iUnk7, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     // The sphere of a_rSphere (radius in w) against this box: TTRUE if they touch.
     static TBOOL SphereIntersectsAABB(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf);
     // The last four arguments are only passed on to the list's search.
-    TBOOL CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F069604");
-    void CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk) __asm__("fn_7F069648");
+    TBOOL CollideSphere(const TVector4 &a_rSphere, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
+    void CollideBox(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk);
 }; // 0x44
 
 // The sphere at a_rCenter (radius a_fRadius) moving along a_rDirection
 // against the box a_rBoxCenter +- a_rBoxHalf (CollideSweptSphere's box test).
 TBOOL SweptSphereVsBox(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a_rDirection, TFLOAT *a_pDistance,
-                  TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf) __asm__("fn_7F06878C");
+                  TVector4 *a_pOut, const TVector4 &a_rBoxCenter, const TVector4 &a_rBoxHalf);
 
 inline void *ACollisionObject::operator new(unsigned int) { return TMalloc(0x50, TNULL, TNULL, -1); }
 inline void ACollisionObject::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }

@@ -28,7 +28,7 @@ public:
     virtual TINT GetAnswer();
 
     void SetAnswer(TINT a_iUnk);
-    void OpenSaveState() __asm__("fn_7F1D0874");
+    void OpenSaveState();
 
     TINT m_iUnk50;           // 0x50: 13
     TINT m_iUnk54;           // 0x54

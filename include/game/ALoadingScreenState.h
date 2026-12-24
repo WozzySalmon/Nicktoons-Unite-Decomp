@@ -49,14 +49,14 @@ public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();
     void Init();
-    void DeleteFreeRecords() __asm__("fn_7F05A8E0");
+    void DeleteFreeRecords();
     TINT LoadLibrary(const TCHAR *a_szName);
     // Unloads a library loaded by LoadLibrary (the handle is its record).
     void UnloadLibrary(TINT a_iLibrary);
-    // Looks a name up in its tables (fn_7F05A510), used by AGUITextureFactory.
-    TUnk7F05A510 *FindTexture(const TCHAR *a_szName) __asm__("fn_7F05A510");
+    // Looks a name up in its tables (TUnk7F05A498::FindTexture), used by AGUITextureFactory.
+    TUnk7F05A510 *FindTexture(const TCHAR *a_szName);
     TUnk7F05A510 *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
-    void *RegisterLibrary(TTRB *a_pTRB) __asm__("fn_7F05A644");
+    void *RegisterLibrary(TTRB *a_pTRB);
 
     T2DList<TUnk7F05A510Node> m_oActive;  // 0x4: the texture records in use
     T2DList<TUnk7F05A510Node> m_oFree;    // 0xC: unused records (0x400 are made by Init)
@@ -135,7 +135,7 @@ public:
     virtual TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);
     virtual void OnInsertion();
     virtual void OnRemoval();
-    void SetProgress(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
+    void SetProgress(TFLOAT a_fDeltaTime);
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnActivate();
     virtual void OnDeactivate();

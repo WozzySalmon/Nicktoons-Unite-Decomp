@@ -23,7 +23,7 @@ public:
     // Reads the affector's properties, and makes its test from the
     // optional "Test" block (an AParticleTest named by its "ClassName").
     // The emitter type that reads the affector (game/Unk7F231408.cpp's
-    // fn_7F231638) passes itself: kept at 0x10 and passed on to the test.
+    // AParticleEmitterType::Create) passes itself: kept at 0x10 and passed on to the test.
     virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     // Changes a particle (the subclasses check the test first).
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) = 0;

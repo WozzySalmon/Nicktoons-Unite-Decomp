@@ -203,14 +203,14 @@ public:
     // Adds an entry (a text box, TUnk7F214FF0) showing a_wszText; choosing
     // it calls a_pCallback(a_pData). a_pFont TNULL: the menu's own.
     TUnk7F038B90 *AddTextEntry(const TWCHAR *a_wszText, void (*a_pCallback)(void *), void *a_pData,
-                              TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2) __asm__("fn_7F20F5DC");
+                              TUnk801956C0 *a_pFont, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     // The question dialog calls it (0, -1, 1) after adding its text.
     void SetEntryColour(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2);
     TINT Update(TFLOAT a_fDeltaTime);
     void Show(TINT a_bOn);
     TUnk7F038B90 *GetEntry(TINT a_iIndex);
     void SetHint(const TWCHAR *a_wszText);
-    void SetScrollText(const TUnk7F2103A4 *a_pData) __asm__("fn_7F2103A4");
+    void SetScrollText(const TUnk7F2103A4 *a_pData);
     // Shows a subtitle (a text on a picture) below the title.
     void SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a_fScale);
     void SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour);

@@ -59,7 +59,7 @@ class ASoundBank;
 // OpenBarnyard's ASound::Sample).
 struct ASoundSample {
     // The pitch range is left as it is; the volume range is set in the
-    // body (the sound parser, fn_7F03BD28, stores the maximum last but one).
+    // body (the sound parser, ASoundManager::LoadSoundBank, stores the maximum last but one).
     ASoundSample()
         : m_pBank(TNULL), m_iIndex(-1), m_fVolume(1.0f), m_fPitch(1.0f), m_iFrequency(44100), m_fStart(0.0f),
           m_fVarDelay(0.0f), m_iWeight(50)
@@ -456,7 +456,7 @@ public:
     // Reads the sound definitions from the TRB file a_szFile, then adds the
     // "Voice" group; TFALSE when the file does not load.
     TBOOL Load(const TCHAR *a_szFile);
-    void LoadSoundBank(class TTRB *a_pTRB) __asm__("fn_7F03BD28");
+    void LoadSoundBank(class TTRB *a_pTRB);
     // Sets the frequency of every sample from a_pBank: the bank's frequency
     // times the sample's scale at 0x14.
     void UpdateSampleFrequencies(class ASoundBank *a_pBank);
@@ -482,17 +482,17 @@ public:
     // each plays (flag 0x10: streamed, 0x80: picked by weight). a_fDelay
     // (-1: none) delays them.
     void CreatePlaySoundEvent(ASoundVoice *a_pVoice, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags, TFLOAT a_fDelay,
-                     TINT a_iUnk) __asm__("fn_7F0404D4");
+                     TINT a_iUnk);
     // The next sample of a track that plays its samples in turn (modes 1-3)
     // or at random (4-6), remembered in the track's history.
     TINT PickNextSample(ASoundDef *a_pSound, TINT a_iTrack, TUINT32 a_uiFlags, ASoundTrack *a_pTrack,
-                     TINT a_iStart, TINT a_iEnd) __asm__("fn_7F040A14");
+                     TINT a_iStart, TINT a_iEnd);
     // Queues sample a_iSample of a_pVoice's sound.
     void QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iTrack, TINT a_iStart, TINT a_iEnd, TUINT32 a_uiFlags,
-                     TFLOAT a_fDelay, TINT a_iUnk) __asm__("fn_7F040BB8");
+                     TFLOAT a_fDelay, TINT a_iUnk);
     // The index of a_pSound's sample with the same name as sample a_iIndex
     // of its first sample's bank, or -1.
-    TINT FindSample(ASoundDef *a_pSound, TINT a_iIndex) __asm__("fn_7F0410BC");
+    TINT FindSample(ASoundDef *a_pSound, TINT a_iIndex);
     // Sets the music mode (fn_7F03FD24).
     void SetSpeakerMode(TINT a_iMode);
     void ShutdownFMOD();

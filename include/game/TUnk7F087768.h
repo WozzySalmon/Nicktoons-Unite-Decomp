@@ -20,10 +20,10 @@ public:
     virtual void UpdateModel();
     virtual void SetUnk18(TINT a_iUnk);
 
-    // fn_7F087884: creates the animated model.
-    void CreateModel(TPString8 a_oName) __asm__("fn_7F087884");
-    // fn_7F087B70: adds a named animation to the model's set.
-    void CreateAnimation() __asm__("fn_7F087B70");
+    // TUnk7F087768::CreateModel: creates the animated model.
+    void CreateModel(TPString8 a_oName);
+    // TUnk7F087768::CreateAnimation: adds a named animation to the model's set.
+    void CreateAnimation();
 
     TFLOAT m_fUnk30;              // 0x30: the model's size factor
     AAnimatableObject *m_pUnk34;  // 0x34

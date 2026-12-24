@@ -49,7 +49,7 @@ public:
 
     AModelInstance *CreateInstance(const TString8 &a_rName);
     AModelInstance *CreateInstanceOf(TUnk7F05ABDC *a_pEntry);
-    void UnloadAll() __asm__("fn_7F05F45C");
+    void UnloadAll();
     TUnk7F05ABDC *NewModel(const TString8 &a_rFirst, const TString8 &a_rSecond);
     TUnk7F05ABDC *NewModel(TFile *a_pFile, const TString8 &a_rName);
     void DeleteModel(TUnk7F05ABDC *a_pEntry);
@@ -62,7 +62,7 @@ public:
     void ForEachModel(void (*a_pFunc)(TUnk7F05ABDC *));
     void DestroyInstance(AModelInstance *a_pModel);
     // TTRUE while it still has work; AGameLoader calls it until it is done.
-    TBOOL UpdateLoading() __asm__("fn_7F05F9DC");
+    TBOOL UpdateLoading();
     TBOOL LoadModel(TFile *a_pFile, const TString8 &a_rName);
     static void DestroyMaterials();
 

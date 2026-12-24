@@ -125,7 +125,7 @@ const TCHAR *s_apszSubQuestTokenNames[10] = {
     "PRISM", "GENERATOR", "GHOST_PIRATE", "GODDARD", "LEVER",
 };
 
-TINT GetItemByName(const TCHAR *a_szName) __asm__("fn_7F1C53B8");
+TINT GetItemByName(const TCHAR *a_szName);
 
 // The number of the item named a_szName, or 11 for none.
 TINT GetItemByName(const TCHAR *a_szName)

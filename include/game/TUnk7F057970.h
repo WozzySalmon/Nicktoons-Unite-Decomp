@@ -38,11 +38,11 @@ public:
     TBOOL Update(TFLOAT a_fDeltaTime);
     // a_fUnk is never read (the draw passes 1.0f).
     void FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
-                     const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial) __asm__("fn_7F058B70");
-    void SetSkyMaterial(TINT a_iMaterial) __asm__("fn_7F05954C");
-    void Render() __asm__("fn_7F0587AC");
-    void CreateSecondMesh() __asm__("fn_7F059A40");
-    void CreateDomeMesh() __asm__("fn_7F05949C");
+                     const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial);
+    void SetSkyMaterial(TINT a_iMaterial);
+    void Render();
+    void CreateSecondMesh();
+    void CreateDomeMesh();
     void StartBlend(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState);
     void Init(const TCHAR *a_szPath);
 

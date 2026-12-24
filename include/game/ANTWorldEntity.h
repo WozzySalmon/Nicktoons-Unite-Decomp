@@ -182,7 +182,7 @@ public:
     virtual void Unk7F08465C(TFLOAT a_fDeltaTime) {} // slot 38
     virtual void Unk7F084660() {} // slot 39
     virtual TINT Unk7F084664() { return 0; } // slot 40
-    // Slot 41 returns a real bool: the player's target filter (fn_7F0A7CCC)
+    // Slot 41 returns a real bool: the player's target filter (TUnk7F0A7CCC::Accept)
     // negates it with xori. AProjectileFlareFalling tests the result.
     virtual bool IsResizing() { return 0; } // slot 41
     virtual TINT IsResized() { return 0; } // slot 42: AProjectileFlare tests the result

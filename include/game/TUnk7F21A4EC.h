@@ -34,13 +34,13 @@ public:
     void SetColourA(TUINT32 a_uiColour);
     void SetColourB(TUINT32 a_uiColour);
     void GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
-    // Place icon a_iIcon: a side piece (fn_7F21A918 horizontal, fn_7F21AAD4
+    // Place icon a_iIcon: a side piece (TUnk7F21A4EC::PlaceHorizontalPiece horizontal, TUnk7F21A4EC::PlaceVerticalPiece
     // vertical) between the pieces a_iIconB and a_iIconC.
-    void PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21A918");
-    void PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos) __asm__("fn_7F21AAD4");
+    void PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos);
+    void PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, TINT a_iFlip, TINT a_iUnk, TFLOAT a_fPos);
     // Place corner icon a_iIcon: flips its quad on x and y, then swaps its
     // texture coordinates left/right and top/bottom.
-    void PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV, TINT a_iShift) __asm__("fn_7F21ACAC");
+    void PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_iSwapU, TINT a_iSwapV, TINT a_iShift);
     void HideText();
     // Set the alpha of the glow's two pictures.
     void SetGlowAlpha(TFLOAT a_fAlpha);

@@ -57,7 +57,7 @@ public:
     // The first argument is the music id AMusicTrigger stores at +0xC.
     void Play(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     void Update(TFLOAT a_fDeltaTime);
-    void SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk) __asm__("fn_7F03A324");
+    void SetPausedOverTime(TINT a_iUnk, TFLOAT a_fUnk);
     TINT IsPaused();
     void HoldCommands(TINT a_iUnk);
     // TTRUE when the track a_iTrack is the one playing (the front-end

@@ -21,7 +21,7 @@ struct TUnk80195D08Entry {
     TUnk80195D08Entry(TINT a_iNumber, const TUnk80195D08Info &a_rcInfo) : m_iUnk0(a_iNumber), m_oUnk4(a_rcInfo) {}
     ~TUnk80195D08Entry() {}
     // Member by member: the info's two words are then copied after the
-    // number is stored (fn_7F1C305C's inserts).
+    // number is stored (TUnk80195D08::InitItems's inserts).
     TUnk80195D08Entry &operator=(const TUnk80195D08Entry &a_rcOther)
     {
         m_iUnk0 = a_rcOther.m_iUnk0;
@@ -54,7 +54,7 @@ class T2GUITextureSection;
 T2GUITextureSection *Unk7F2AECAC(const TCHAR *a_szName) __asm__("GetTextureSection__26T2GUITextureSectionManagerPCc");
 
 // The object in lbl_80195D08 (0x1C bytes): the table of the ten items
-// (the names "GhostRat", "zombie", ... that fn_7F1C305C adds) and the
+// (the names "GhostRat", "zombie", ... that TUnk80195D08::InitItems adds) and the
 // current one.
 class TUnk80195D08 : public TSingleton<TUnk80195D08> {
 public:
@@ -62,7 +62,7 @@ public:
     virtual ~TUnk80195D08();
 
     // Fills the table.
-    void InitItems() __asm__("fn_7F1C305C");
+    void InitItems();
     // The sub-quest tokens the four players hold.
     TINT GetTokenTotal();
     void ClearTokens();

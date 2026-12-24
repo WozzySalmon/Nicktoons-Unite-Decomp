@@ -25,7 +25,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);                  // slot 5
     // Hits what is in front during the slam or the first two combo hits.
     // (Not matched yet: the last call's f1 and r5 moves are swapped.)
-    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk) __asm__("fn_7F18DD4C"); // slot 6
+    virtual void Fire(const TVector4 &a_rVec, TBOOL a_bUnk); // slot 6
     virtual void AttachTo(void *a_pUnk);                               // slot 14
     // Takes the weapon out (1) or puts it away (0, hides the trails).
     virtual void SetFiring(TINT a_iUnk);                                // slot 15
@@ -40,7 +40,7 @@ public:
     // Moves a_rcFrom onto the ground below or above it (two collision
     // searches straight up), into a_rOut.
     // (Not matched yet: the original's frame has one more vector slot.)
-    void FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOut) __asm__("fn_7F18E808");
+    void FindGround(const TVector4 &a_rcFrom, TVector4 &a_rOut);
 
     TINT m_bOut;                         // 0x10: SetFiring's argument
     AAnimatableObject *m_pChin;          // 0x14: "timmychin"

@@ -166,11 +166,11 @@ public:
     // that a probe entity can move to, then calls BuildSegments.
     void AutoBuildLinks();
     // Gives every node a segment: nodes that can reach each other share one.
-    void BuildSegments() __asm__("fn_7F1B002C");
+    void BuildSegments();
     // The editor's Auto Place Nodes button: deletes the nodes it placed
     // before (flag 2), then places nodes on the floors of the terrain's
     // collision meshes (only section network_build_segment, unless -1).
-    void AutoPlaceNodes() __asm__("fn_7F1B0C34");
+    void AutoPlaceNodes();
     // Places a node at the middle of a floor triangle (one that faces up
     // enough, with no edge of 0.5 units or less) if no node is within 1.25
     // units; a triangle bigger than 4 square units is split in three at its

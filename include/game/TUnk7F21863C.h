@@ -22,7 +22,7 @@ public:
     void SetMessage(const TWCHAR *a_wszText, TINT a_iUnk2);
     // Switches the prompt on (1) or off.
     void SetPromptEnabled(TINT a_iEnabled);
-    void UpdatePrompt() __asm__("fn_7F218A1C");
+    void UpdatePrompt();
 
     void *m_pFont;               // 0xB4
     TUnk7F038DD8 *m_pUnkB8;      // 0xB8: the text box

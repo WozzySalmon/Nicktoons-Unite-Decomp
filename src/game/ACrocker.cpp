@@ -205,7 +205,7 @@ static void RemoveIndex(TUnk7F111074 *a_pList, TINT a_iIndex);
 
 static void StartNextStage(ACrocker *a_pBoss);
 
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
 TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 

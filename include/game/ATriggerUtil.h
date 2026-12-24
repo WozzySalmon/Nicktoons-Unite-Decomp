@@ -32,7 +32,7 @@ public:
     // Slot 2 has the name of ANTWorldEntity's slot 34: AEnemy and the props
     // put one function in both slots, so one override covers both. Reads
     // the targets' names.
-    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F13EDB8"); // slot 2
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2
 
     // Returns the name of the target at a_iIndex (empty when there is none).
     TString8 GetTargetName(TINT a_iIndex);

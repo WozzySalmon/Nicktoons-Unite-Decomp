@@ -82,17 +82,17 @@ public:
     // pointers (lbl_801960D4, lbl_801960D8), so they are static members.
     static void AModelLoaderLoadTRBCallback2(void *a_pFile, void *a_pModel, void *a_pUser);
     static TBOOL AModelLoaderLoadTRBCallback(void *a_pTRB, void *a_pModel);
-    TBOOL LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser) __asm__("fn_7F060420");
+    TBOOL LoadFromFile(TFile *a_pFile, TModel *a_pModel, void *a_pUser);
     static void Unk7F060958(TFile *a_pFile, TModel *a_pModel, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo, void *a_pUser);
     static void CreateMaterials();
     static void CreateSkinMaterial();
     static void DestroyTextures();
-    TBOOL LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel) __asm__("fn_7F0605D0");
+    TBOOL LoadFromTRB(TTRB *a_pTRB, TModel *a_pModel);
     // The meshes of one level of detail: a skin, a world and an effect
     // version (their model type is 0, 2 and 7).
-    static void LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F06095C");
-    static void LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F060AB4");
-    static void LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo) __asm__("fn_7F060754");
+    static void LoadSkinMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
+    static void LoadWorldMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
+    static void LoadFXMeshes(TTRB *a_pTRB, TModel *a_pModel, TINT a_iLOD, TModelLOD *a_pLOD, TUnk7F0605D0Lod *a_pInfo);
 
     // GetMaterial is OpenToshi's name; the outer function also asks for the
     // two named texture variants, so it keeps its address name.

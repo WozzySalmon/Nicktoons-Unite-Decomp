@@ -59,9 +59,9 @@ extern const TINT lbl_801984F8 __asm__("lbl_801984F8");
 
 
 TINT GetAttackDamage(TINT a_iId) __asm__("fn_7F0768D4");
-TBOOL IsEnemyAttack(TINT a_iId) __asm__("fn_7F077700");
-TINT GetAttackKnockback(TINT a_iId) __asm__("fn_7F077050");
-TINT GetHitEffectKind(TINT a_iId) __asm__("fn_7F077784");
+TBOOL IsEnemyAttack(TINT a_iId) __asm__("IsEnemyAttack__Fi");
+TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
+TINT GetHitEffectKind(TINT a_iId) __asm__("GetHitEffectKind__Fi");
 
 
 

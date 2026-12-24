@@ -67,34 +67,34 @@ public:
     TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
     // The searches of one mesh (OPCODE unit): the list is the one being
     // searched, then the caller's arguments.
-    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F0650D0");
-    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065414");
-    TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("fn_7F065644");
-    TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("fn_7F066200");
-    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("fn_7F066A50");
-    TBOOL TestBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065F5C");
-    void CollideBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("fn_7F065CCC");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP16TUnk7F063540Hitsi");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pfi");
+    TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4PfT2iP18TUnk7F065644Filter");
+    TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("CollideSweptBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4N22PfT2fT5iP18TUnk7F065644Filter");
+    TBOOL CollideSweptSphere(ACollisionModelInstance *a_pList, TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7) __asm__("CollideSweptSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4fT2PfT2fT5iP18TUnk7F065644Filter");
+    TBOOL TestBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("TestBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2iPv");
+    void CollideBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("CollideBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pvi");
 };
 
-// The 0x94-byte collision set built by fn_7F067434; its only virtual
+// The 0x94-byte collision set built by __18ACollisionModelSet; its only virtual
 // function (vtable pointer at +0x90) is the destructor, fn_7F06745C.
 class ACollisionModelSet {
 public:
-    ACollisionModelSet() __asm__("fn_7F067434");
+    ACollisionModelSet();
     void Create(TModel *a_pModel) __asm__("Create__18ACollisionModelSetP6TModel");
-    TINT Size() __asm__("fn_7F00FCC8");
+    TINT Size();
     virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
     // the mesh to it).
     TUnk7F06741C **GetMeshes() { return m_apMeshes04; }
-    TINT m_iCount;                     // 0x0: fn_7F00FCC8 returns it
+    TINT m_iCount;                     // 0x0: ACollisionModelSet::Size returns it
     TUnk7F06741C *m_apMeshes04[0x21]; // 0x4
     TINT m_iNumMeshes88;               // 0x88
     TINT m_iFirstMesh8C;               // 0x8C
 };
 
 // The 0x10-byte list built by fn_7F067DE0. Its set's meshes are searched by
-// the functions below, which add up their meshes' answers (fn_7F0650D0 and
+// the functions below, which add up their meshes' answers (ACollisionModel::CollideRay and
 // the others are the meshes' own searches, in the OPCODE unit).
 class ACollisionModelInstance : public T2GenericDList::Node {
 public:
@@ -102,7 +102,7 @@ public:
     void Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
     void Unk7F067DFC(TINT a_iMode);
     // The set's collision mesh a_iIndex.
-    TModelCollisionData *GetCollisionData(TINT a_iIndex) __asm__("fn_7F067E30");
+    TModelCollisionData *GetCollisionData(TINT a_iIndex);
     // The world matrix of bone a_iBone of the entity (-1: the entity's own).
     void GetTransformForBone(TINT a_iBone, TMatrix44 *a_pOut);
     // The searches over the set's meshes.

@@ -8,7 +8,7 @@
 #include "game/AWeaponBubbleWand.h"
 #include "toshi/TString8.h"
 
-// The pooled-name global whose address fn_7F21D4E8 receives.
+// The pooled-name global whose address TUnk7F21D4E8::StartEffect receives.
 extern TPString8 lbl_80196E9C __asm__("lbl_80196E9C");
 
 TDEFINE_CLASS(AWeaponBubbleWand, TObject, 0x10000, 4);

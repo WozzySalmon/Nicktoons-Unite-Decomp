@@ -20,8 +20,8 @@ public:
     virtual void UpdateModel();
     virtual void SetUnk18(TINT a_iUnk);
 
-    // fn_7F089DC8: creates the three models.
-    void CreateModels() __asm__("fn_7F089DC8");
+    // TUnk7F089CDC::CreateModels: creates the three models.
+    void CreateModels();
 
     AModelInstance *m_pUnk30; // 0x30
     AModelInstance *m_pUnk34; // 0x34

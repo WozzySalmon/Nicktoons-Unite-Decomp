@@ -45,11 +45,11 @@ public:
     virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
     virtual TVector4 *GetHalfSize(); // slot 28
     virtual TVector4 GetCentre(); // slot 29
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
     virtual TINT Unk7F0846AC(); // slot 50
     virtual TINT IsInvulnerable(); // slot 82
-    virtual TBOOL SetInvulnerable(TINT a_iUnk) __asm__("fn_7F0A4EBC"); // slot 83
+    virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
     virtual TBOOL Unk7F07DB8C(); // slot 84
     virtual TINT IsAttacking(); // slot 94
     virtual TINT IsShielding(); // slot 97
@@ -57,7 +57,7 @@ public:
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
-    virtual void AddLife(TINT a_iUnk) __asm__("fn_7F0A33AC"); // slot 122
+    virtual void AddLife(TINT a_iUnk); // slot 122
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
     virtual void *CreateMotor(); // slot 135
@@ -65,7 +65,7 @@ public:
     virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetVisible(TINT a_iUnk); // slot 18
-    virtual void SetState(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual void StopActions(TINT, TINT, TINT); // slot 68
@@ -73,7 +73,7 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: the movement animation
 
     // Other functions of this unit that subclasses call.
     TBOOL SetPossessedState(TINT a_iState, TFLOAT a_fTime);
@@ -84,7 +84,7 @@ public:
     TINT Unk7F0A6908();
 
     void CreateHUD(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
-                     TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F0A00C4");
+                     TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
     void AddEnergy(TINT a_iUnk);
     void ClearVoice();
     // The steps of using the ability pod at 0x410 (slot 11 calls it).
@@ -114,17 +114,17 @@ public:
     TINT IsShieldUp();
     // The shield in this player's 0x3A8 slot (fn_7F0A5660).
     AShield *GetShield();
-    ANTWorldEntity *FindTarget(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F0A0CE8");
-    // Helpers of this unit that its slot 33 (fn_7F0A13D8) calls.
-    void Respawn(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2758");
-    void DropTokens(ANTWorldEntity *a_pSender) __asm__("fn_7F0A2940");
+    ANTWorldEntity *FindTarget(TINT a_iUnk1, TINT a_iUnk2);
+    // Helpers of this unit that its slot 33 (APlayerEntity::HandleMessage) calls.
+    void Respawn(ANTWorldEntity *a_pSender);
+    void DropTokens(ANTWorldEntity *a_pSender);
     // Holds the walker's chains that caught this player (TNULL: freed).
     void SetChains(class TUnk7F1EA950 *a_pChains);
     void SpawnAndPossess();
     void CommandAttackTarget();
     void CommandUseSeesaw(class APropSeesaw *a_pSeesaw);
     void SetCharacterId(TINT a_iId);
-    void Shrink(TINT a_iUnk) __asm__("fn_7F0A6F44");
+    void Shrink(TINT a_iUnk);
     // Room in front for the carried bomb.
     TINT CanPlaceBomb(TVector4 *a_pDirection);
     // Slot 149's action-button handling while Danny possesses a character.
@@ -169,9 +169,9 @@ public:
     virtual TBOOL CanUseWeapon(); // slot 147
     virtual void OnActionButton(TINT a_iUnk); // slot 148
     virtual void UpdateAttackButton(TINT a_iPressed); // slot 149
-    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry) __asm__("fn_7F09D14C"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
-    virtual void OnCommandButton(TINT a_iUnk) __asm__("fn_7F0A2D5C"); // slot 151
-    virtual void SwitchToPlayer(TINT a_iPlayer) __asm__("fn_7F0A2DE0"); // slot 152: fn_7F0A2DE0 reads the player index in r4 (5 = none)
+    virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry) __asm__("OnShieldButtonImpl__FP13APlayerEntityii"); // slot 150: a_iOn 1 = on, else off (a_iRetry: remember the request when the player can't do it yet)
+    virtual void OnCommandButton(TINT a_iUnk); // slot 151
+    virtual void SwitchToPlayer(TINT a_iPlayer) __asm__("SwitchToPlayerImpl__FP13APlayerEntityi"); // slot 152: SwitchToPlayerImpl reads the player index in r4 (5 = none)
     virtual TBOOL TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
     virtual TINT Unk7F0A3AE0(); // slot 154
     virtual TBOOL Unk7F0A3BDC(); // slot 155
@@ -183,7 +183,7 @@ public:
     virtual void DropBomb(); // slot 161
     virtual void Attack(TINT); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
-    virtual TINT UseTarget(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
+    virtual TINT UseTarget(void *a_pTarget); // slot 164: the player tries to use a_pTarget (1 when it did)
     virtual void PickTarget(TINT a_iUnk); // slot 165: picks the target
     virtual void CommandTeam(); // slot 166
     virtual void PlayChargeAnimation(); // slot 167
@@ -193,7 +193,7 @@ public:
     virtual void UpdateAttackState(); // slot 171
     virtual TINT IgnoresTarget(ANTWorldEntity *a_pOther); // slot 172: AJimmy calls the entity's slots 40 and 42
     // slot 173: scores a_pEntity against the target-finder query (the 16-byte
-    // record in game/APlayerEntity.cpp); fn_7F0A0CE8 passes the entity, the
+    // record in game/APlayerEntity.cpp); APlayerEntity::FindTarget passes the entity, the
     // query, its mode and a flag. No other unit overrides or calls it.
     virtual void ConsiderTarget(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_pQuery, TINT a_iMode, TINT a_iFlag); // slot 173
     virtual void ResetCharge(); // slot 174
@@ -207,7 +207,7 @@ public:
     virtual TBOOL ShouldSayOutOfEnergy(); // slot 182
     virtual TBOOL Unk7F0A4044(); // slot 183
     virtual TBOOL Unk7F0A4120(); // slot 184
-    virtual void SayOutOfEnergy() __asm__("fn_7F0A41E4"); // slot 185
+    virtual void SayOutOfEnergy(); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
     virtual void QueueVoice(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
     virtual void PlaySpecialSound(); // slot 188

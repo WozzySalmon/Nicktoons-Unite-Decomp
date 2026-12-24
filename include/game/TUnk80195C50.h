@@ -73,11 +73,11 @@ public:
     void UnloadPieces();
     void UnloadPieceLibraries();
     // TTRUE while it still has work; AGameLoader calls it until it is done.
-    TBOOL UpdateLoading() __asm__("fn_7F1ABFCC");
-    void Update(void *a_pUnk) __asm__("fn_7F1AC0D4");
+    TBOOL UpdateLoading();
+    void Update(void *a_pUnk);
     void FindVisibleAreas(TUnk7F1ABBCCVisible *a_pVisible, const void *a_pUnk);
     void Unk7F1AC5B8();
-    void LoadPieceNow(const TCHAR *a_szName) __asm__("fn_7F1AC5BC");
+    void LoadPieceNow(const TCHAR *a_szName);
 
     TUnk7F1ABBCCVisible m_oVisible;           // 0x4
     T2SList<TUnk7F1ABBCCLoaded> m_oLoaded;    // 0x1C: the pieces that are in

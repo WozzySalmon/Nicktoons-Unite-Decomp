@@ -20,7 +20,7 @@
 
 // The cheat that opens every level (game/Unk7F00C614.cpp).
 void OpenAllLevels();
-void ToggleInfiniteEnergy(TINT a_iValue) __asm__("fn_7F0A0CD4");
+void ToggleInfiniteEnergy(TINT a_iValue) __asm__("ToggleInfiniteEnergy__Fv");
 
 void GiveTokens();
 void Unk7F0271FC();

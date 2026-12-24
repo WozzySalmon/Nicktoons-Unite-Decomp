@@ -71,10 +71,10 @@ extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 extern const TINT lbl_80197CFC __asm__("lbl_80197CFC");
 
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 // Builds a_pOut looking along a_pUp with a_pDir as its up (Unk7F055728.cpp).
-void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
+void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("LookAlongWithUp__FP9TMatrix44PC8TVector4T1");
 
 static const TFLOAT s_fUnk80067B08 = 60.0f;
 

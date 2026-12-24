@@ -13,7 +13,7 @@ public:
     TINT m_iUnk20;
 };
 
-// The record the world's box query (fn_7F064734) reads: the box, the query
+// The record the world's box query (ACollisionManager2::CollectInBox) reads: the box, the query
 // flags and mask and the collision object to ignore (AAIMoveProbe and
 // APropStamper fill it in the same order after the constructor).
 struct TUnk801958E8BoxQuery {
@@ -89,7 +89,7 @@ public:
     void AddObject(ACollisionObject *a_pFilter);
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
-    void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
+    void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk);
     TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
@@ -108,7 +108,7 @@ public:
     // The search APropTransporter::MoveEntityTo uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
     ACollisionObject *CollideAABB(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
-                     void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
+                     void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3);
     // The projectile trace: the entity hit, or TNULL. Its callers (AirBlast,
     // DoomsdayLaser, GhostWail) read its type at 0x3C and the TObject it
     // belongs to at 0x34, with no adjust on the returned pointer.
@@ -127,7 +127,7 @@ public:
     // AProjectileCleft's wider enemy search. It reads r4..r8 only; the
     // callers' r9/r10 hold leftovers of their own code, not arguments.
     TBOOL CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilter,
-                      TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled) __asm__("fn_7F063950");
+                      TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled);
 
     static ACollisionManager2 *ms_pSingleton __asm__("lbl_801958E8");
     // Inline everywhere; the original writes no copy of it (defined after
@@ -213,8 +213,8 @@ struct TUnk7F063540Hits {
     TUnk7F063540HitsIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
-    TINT Size() __asm__("fn_7F00FCA4");
-    TUnk7F0649Hit *PushBack() __asm__("fn_7F00FCAC");
+    TINT Size();
+    TUnk7F0649Hit *PushBack();
     TUnk7F063540HitsIterator Erase(const TUnk7F063540HitsIterator &a_rIterator);
     // The record added last (fn_7F069710).
     TUnk7F0649Hit *Back();
@@ -230,7 +230,7 @@ inline TUnk7F0649Hit *TUnk7F063540HitsIterator::operator->() const
 void Unk7F0649E0(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
 void Unk7F0649F4(TUnk7F0649Iterator *a_pOut, void *a_pList) __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
 // fn_7F18A578 passes the search's list here, AProjectileDrip passes a hit.
-TVector4 GetHitNormal(void *a_pUnk) __asm__("fn_7F067D3C");
+TVector4 GetHitNormal(void *a_pUnk);
 
 // The object whose +0x20 is the entity a projectile tells the search to
 // ignore (read at 0x7F18A76C).
@@ -239,8 +239,8 @@ struct TUnk7F063540Source {
     TObject *m_pUnk20;
 };
 
-// Turns a collision result into the world entity it hit (fn_7F069704).
+// Turns a collision result into the world entity it hit (GetHitEntity).
 class ANTWorldEntity;
-ANTWorldEntity *GetHitEntity(void *a_pResult) __asm__("fn_7F069704");
+ANTWorldEntity *GetHitEntity(void *a_pResult);
 
 #endif

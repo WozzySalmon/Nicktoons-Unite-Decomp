@@ -35,7 +35,7 @@ public:
     TUnk7F1CF054(AWeaponUpgradeState *a_pState) __asm__("fn_7F1CF054");
     virtual ~TUnk7F1CF054();
     virtual void Tick(TFLOAT a_fDeltaTime);
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1CF6AC");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual void Layout();
     // In the class: written out after the static initialiser, as the
     // original has it.
@@ -75,14 +75,14 @@ public:
 class TUnk7F1D06E4 : public TUnk7F1CF054 {
 public:
     TUnk7F1D06E4(AWeaponUpgradeState *a_pState) TSTRIPPED;
-    virtual void Layout() __asm__("fn_7F1D0050");
+    virtual void Layout();
     virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
 class TUnk7F1D0704 : public TUnk7F1CF054 {
 public:
     TUnk7F1D0704(AWeaponUpgradeState *a_pState) TSTRIPPED;
-    virtual void Layout() __asm__("fn_7F1D035C");
+    virtual void Layout();
     virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 

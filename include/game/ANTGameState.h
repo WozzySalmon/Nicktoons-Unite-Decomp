@@ -16,9 +16,9 @@ public:
     ANTGameState();
     virtual ~ANTGameState();
 
-    virtual TBOOL OnDeviceRemoved(void *a_pUnk) __asm__("fn_7F012C8C");
+    virtual TBOOL OnDeviceRemoved(void *a_pUnk);
     // Opens the in-game menu on command 6.
-    virtual TBOOL OnDeviceInserted(void *a_pInputEvent) __asm__("fn_7F012CAC");
+    virtual TBOOL OnDeviceInserted(void *a_pInputEvent);
     // Called with a controller (fn_7F013040 in game/Unk7F012F1C.cpp).
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
     // TTRUE unless a_pObject is a game state.

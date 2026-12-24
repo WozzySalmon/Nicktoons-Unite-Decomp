@@ -45,7 +45,7 @@ public:
     virtual TBOOL StartInstruction(TINT a_iType, void *a_pInstruction); // slot 5
     virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual TBOOL UpdateInstruction(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F079B10"); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
@@ -83,7 +83,7 @@ public:
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95: returns 1
     virtual void SetScale(TFLOAT a_fScale); // slot 96
     virtual TINT IsShielding(); // slot 97: APropBreakable subtracts its result
-    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk) __asm__("fn_7F07DD00"); // slot 98
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void Unk7F07E24C(); // slot 99
     virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100: AEnemy passes a direction on
     virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101: AEnemy passes a direction on
@@ -126,28 +126,28 @@ public:
     // Slot 11 passes the delta time; nothing reads it.
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
-    virtual void PlayStateAnimation(TINT a_iUnk = 0) __asm__("fn_7F07C2F0"); // slot 133 (fn_7F07C2F0 reads r4)
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133 (ANTCharEntity::PlayStateAnimation reads r4)
     virtual void *CreateBehaviour(); // slot 134: fn_7F0F7988 returns the new behaviour
     virtual void *CreateMotor(); // slot 135
     virtual void CreateSchedule(); // slot 136
     virtual void *CreateActorComponent(); // slot 137
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
     virtual void Unk7F080538(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 139
-    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry) __asm__("fn_7F07BB8C"); // slot 140
-    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F07C86C"); // slot 141
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
     virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
     virtual TINT Unk7F080548(); // slot 143
-    virtual void UpdateFacing(TFLOAT a_fDeltaTime) __asm__("fn_7F07BFF8"); // slot 144: reads f1
+    virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144: reads f1
     void StartHitFlash();
     // Moves by a_rcMove against the world: returns the move made, writes the
     // new position to a_rvPosition and the hits to a_pHits when it is not
-    // TNULL (AGndMotorComponent's fn_7F0B7290 passes TNULL once).
-    TVector4 MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits) __asm__("fn_7F0777E4");
+    // TNULL (AGndMotorComponent's AGndMotorComponent::UpdatePlayerVelocity passes TNULL once).
+    TVector4 MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits);
     // The slide along the walls hit by a_rvMove from a_rcStart (up to 10
     // normals); returns whether a move is left.
-    TBOOL SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits) __asm__("fn_7F078188");
+    TBOOL SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits);
     TINT CanGrow();
     // Returns the state it settles on.
     TINT ChooseKnockbackState(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget);
@@ -157,7 +157,7 @@ public:
     TVector4 GetCameraOffset();
     void Unk7F07F95C(TVector4 &a_rOut);
     void UpdatePendingLife(TFLOAT a_fDeltaTime);
-    void EnableTrail(TINT a_iIndex, TINT a_iOn) __asm__("fn_7F07F010");
+    void EnableTrail(TINT a_iIndex, TINT a_iOn);
     // Samples the trail a_iIndex (the slot-11 update calls it).
     void UpdateTrail(TINT a_iIndex, TFLOAT a_fDeltaTime);
     void ReturnToIdle(TINT a_iForce);
@@ -169,7 +169,7 @@ public:
     void CreateBaseComponents();
     void CreateInputComponent();
     void CreateAIComponents();
-    void SetPlayerControlled(TINT a_iUnk) __asm__("fn_7F07A5C4");
+    void SetPlayerControlled(TINT a_iUnk);
     void TurnTowardsTarget();
     TPString8 GetJumpAnimation(TINT a_iMove);
     void ConnectAnimationEvents();
@@ -239,7 +239,7 @@ public:
     TINT m_iUnk28C;          // 0x28C
     TFLOAT m_fUnk290;        // 0x290
     TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iUnk180; ACrockerBehaviour's slot 14 reads it
-    // The two weapon-swing trails (made by fn_7F07F010, sampled by
+    // The two weapon-swing trails (made by ANTCharEntity::EnableTrail, sampled by
     // UpdateTrail): their state blocks and their lists of samples. Both are
     // T2Arrays: the destructor's loop index and UpdateTrail's list reloads
     // match only through operator[].

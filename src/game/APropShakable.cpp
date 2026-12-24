@@ -54,10 +54,10 @@ extern TPString8 lbl_80196F54;
 extern T2GlobalAllocator lbl_80197624;
 
 // Helpers in other units (names from their addresses).
-TINT PickRandomPickup(TINT a_iType) __asm__("fn_7F16C240");
-TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT GetAttackPlayer(TINT a_iValue) __asm__("fn_7F076FD0");
-TBOOL IsPlayerAttack(TINT a_iValue) __asm__("fn_7F0776EC");
+TINT PickRandomPickup(TINT a_iType) __asm__("PickRandomPickup__Fi");
+TINT GetPickupKind(const TCHAR *a_szName) __asm__("GetPickupKind__FPCc");
+TINT GetAttackPlayer(TINT a_iValue) __asm__("GetAttackPlayer__Fi");
+TBOOL IsPlayerAttack(TINT a_iValue) __asm__("IsPlayerAttack__Fi");
 TINT GetEnemyType(const TClass *a_pClass);
 
 TDEFINE_CLASS(APropShakable, AWorldPropAnimated, 0x10000, 16);

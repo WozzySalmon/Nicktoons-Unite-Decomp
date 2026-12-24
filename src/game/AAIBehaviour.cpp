@@ -33,17 +33,17 @@ extern const TFLOAT lbl_80195CCC;
 
 extern const TINT lbl_801984F8;
 
-TBOOL IsAttack(TINT a_iId) __asm__("fn_7F07768C");
+TBOOL IsAttack(TINT a_iId) __asm__("IsAttack__Fi");
 
 APlayerEntity *GetLeastFollowedPlayer(TUnk80195D14 *a_pPlayers, TINT a_iUnk, TINT *a_piIndex, TINT a_iCandidate) __asm__("GetLeastFollowedPlayer__12TUnk80195D14iPii");
 
 TINT GetClosestSlot(TUnk80195D14 *a_pPlayers, TINT a_iIndex, TFLOAT *a_pPosition) __asm__("GetClosestSlot__12TUnk80195D14iRC8TVector4");
 
-TFLOAT GetAngleDegrees(TVector4 &a_rvDirection) __asm__("fn_7F1B6EEC");
+TFLOAT GetAngleDegrees(TVector4 &a_rvDirection) __asm__("GetAngleDegrees__FR8TVector4");
 
-void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("fn_7F1B6F5C");
+void GetDirectionFromAngle(TVector4 &a_rvOut, TFLOAT a_fUnk) __asm__("GetDirectionFromAngle__FR8TVector4f");
 
-TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("fn_7F1B6FD8");
+TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvOut, ANTWorldEntity *a_pTarget, TFLOAT a_fUnk) __asm__("HasLineOfSight__FP14ANTWorldEntityRC8TVector4T0f");
 
 ANTWorldEntity *GetClosestPlayer(TUnk80195D14 *a_pPlayers, const TVector4 &a_rvPosition, TINT a_iUnk) __asm__("GetClosestPlayer__12TUnk80195D14RC8TVector4i");
 

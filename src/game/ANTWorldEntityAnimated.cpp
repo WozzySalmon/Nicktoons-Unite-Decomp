@@ -24,9 +24,9 @@
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
 
-// The model instance's world position (fn_7F05BF24; AModelInstance.h
+// The model instance's world position (GetModelPosition; AModelInstance.h
 // declares it without the output vector).
-extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
 // The default parameters of a named animation (game/TUnk7F022F6C.h).
 extern TUnk7F023748 lbl_800E8B40;

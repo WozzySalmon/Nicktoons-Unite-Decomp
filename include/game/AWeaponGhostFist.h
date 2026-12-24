@@ -52,7 +52,7 @@ public:
     virtual void StopCharge();
 
     // The extra vtable slot; creates the hit and updates the weapon.
-    virtual void FireFist(const TVector4 &a_rVec) __asm__("fn_7F193680");
+    virtual void FireFist(const TVector4 &a_rVec);
 
     void StartFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);
     void MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);

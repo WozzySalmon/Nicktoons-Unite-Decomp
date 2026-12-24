@@ -89,7 +89,7 @@ static TPString8Static s_strSoundImpactSG = "SoundImpact";
 TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 
 // Other units' functions called here. Every callee keeps its address name.
-void GetBoneMatrix(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
+void GetBoneMatrix(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("GetBoneMatrix__14AModelInstanceiR9TMatrix44");
 void ReturnToIdle(ANTWorldEntity *, TINT) __asm__("ReturnToIdle__13ANTCharEntityi");
 TObject *CollideSweptAABB(ACollisionManager2 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
     void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21PfP8TVector4fPiPvT8iii");

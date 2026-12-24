@@ -40,7 +40,7 @@ public:
     // Creates the object from a model name (its animation set is a new,
     // empty one called "default"). Returns whether it was created.
     // (Not matched yet: two loads in another order.)
-    TBOOL CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk) __asm__("fn_7F0207F8");
+    TBOOL CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk);
     // Creates the object from a type (the model and its animation sets).
     TBOOL CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk);
     // Whether the animation set has the named animation.

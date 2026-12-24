@@ -38,11 +38,11 @@ public:
     virtual ~TUnk7F218EAC();
 
     // Makes the elements and stacks them.
-    void CreateItems() __asm__("fn_7F219108");
+    void CreateItems();
     // The value for the character a_iCharacter (0 when there is none).
-    TINT GetTokens(TINT a_iCharacter) __asm__("fn_7F219518");
+    TINT GetTokens(TINT a_iCharacter);
     TFLOAT GetScale(TINT a_iIndex);
-    APlayerEntity *GetPlayer(TINT a_iIndex) __asm__("fn_7F2195C4");
+    APlayerEntity *GetPlayer(TINT a_iIndex);
     // The first element's size.
     void GetItemSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
 

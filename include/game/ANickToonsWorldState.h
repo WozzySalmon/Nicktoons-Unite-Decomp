@@ -41,10 +41,10 @@ class TUnk7F071634 : public TWorldStateUnk64VTable {
 public:
     void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__12TUnk80195960f");
     void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__12TUnk80195960f");
-    void MoveForward(TFLOAT a_fValue) __asm__("fn_7F07123C");
-    void MoveRight(TFLOAT a_fValue) __asm__("fn_7F0714CC");
-    void MoveBack(TFLOAT a_fValue) __asm__("fn_7F0710F4");
-    void MoveLeft(TFLOAT a_fValue) __asm__("fn_7F071384");
+    void MoveForward(TFLOAT a_fValue) __asm__("MoveForward__12TUnk80195960f");
+    void MoveRight(TFLOAT a_fValue) __asm__("MoveRight__12TUnk80195960f");
+    void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__12TUnk80195960f");
+    void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__12TUnk80195960f");
 
     TUINT8 m_aUnk18[0x148]; // 0x18
     TINT m_iUnk160;        // 0x160
@@ -130,7 +130,7 @@ public:
     virtual TBOOL OnPlayerDeviceRemoved(TInputDevice *a_pDevice);
 
     // Non-virtual members, named after their addresses.
-    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("fn_7F06E42C");
+    TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__12TUnk80195958P12TInputDevice");
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void ShowHUD() __asm__("ShowHUD__12TUnk80195958");
     TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);

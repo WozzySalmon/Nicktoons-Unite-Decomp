@@ -16,14 +16,14 @@ public:
     virtual ~TUnk7F1ED53C(); // slot 0: fn_7F1ED74C
 
     // AShieldDoomsday's slot-33 call passes the effect's position, a second
-    // vector and a word stored at 0x14 (read by fn_7F1ED9E0).
-    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2) __asm__("fn_7F1ED9E0"); // slot 1
+    // vector and a word stored at 0x14 (read by TUnk7F1ED53C::Start).
+    virtual void Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2); // slot 1
     virtual void Stop(); // slot 2
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1EDCD8"); // slot 3: AShield's slot 11 passes the frame time (f1)
-    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F1ED944"); // slot 4: AShield's slot 14 passes the position (r4)
+    virtual void Update(TFLOAT a_fDeltaTime); // slot 3: AShield's slot 11 passes the frame time (f1)
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 4: AShield's slot 14 passes the position (r4)
 
     void SetScale(TFLOAT a_fUnk);
-    TFLOAT GetOpacity() __asm__("fn_7F1EDE8C");
+    TFLOAT GetOpacity();
 
     TRef<AModelInstance> m_refModel0;  // 0x0
     TFLOAT m_fUnk4;                    // 0x4

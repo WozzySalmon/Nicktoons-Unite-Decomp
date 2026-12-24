@@ -20,7 +20,7 @@ public:
 
 // The list of particle-system types: one object of each of the seven
 // particle-system classes. The code is in game/Unk7F21C30C.cpp; the effect
-// loader (fn_7F21E01C) builds one on its stack.
+// loader (TUnk7F21D4E8::ReadLibrary) builds one on its stack.
 class TUnk7F21C30C : public TNodeList<TUnk7F21C30CNode> {
 public:
     TUnk7F21C30C();

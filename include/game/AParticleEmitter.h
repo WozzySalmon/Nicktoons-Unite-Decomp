@@ -74,7 +74,7 @@ public:
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual AParticle *EmitParticle(TFLOAT a_fUnused) = 0;
     virtual TINT GetEmitterType() = 0;
-    virtual void Render() __asm__("fn_7F2333C4");
+    virtual void Render();
     // The quad and sprite emitters' fn_7F236450/fn_7F2375E8 read the
     // particle (r4), four corner vectors (r6-r9) and a float (f1); both load
     // r5 before reading it, so the second argument is unused.

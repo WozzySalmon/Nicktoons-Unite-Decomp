@@ -17,7 +17,7 @@
 #include "game/AParticle.h"
 #include "game/AShieldDoomsday.h"
 
-extern TFLOAT GetOpacity(TUnk7F1ED53C *a_pUnk) __asm__("fn_7F1EDE8C");
+extern TFLOAT GetOpacity(TUnk7F1ED53C *a_pUnk) __asm__("GetOpacity__12TUnk7F1ED53C");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");

@@ -44,7 +44,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime);                                // slot 11
     virtual void SetState(TINT a_iState, TFLOAT a_fTime);                      // slot 25
-    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties);                   // slot 34
     virtual void PostCreate();                                                   // slot 35
     virtual TINT IsDead();                                                   // slot 45
@@ -71,9 +71,9 @@ public:
     // TTRUE if one more ghost (two with an enemy to spawn) fits.
     TBOOL HasRoomForGhosts();
     // Summons one or two ghosts beside it.
-    void SummonGhosts() __asm__("fn_7F1A5914");
+    void SummonGhosts();
     // TTRUE if nothing blocks the two points beside it.
-    TBOOL IsSummonSpaceFree() __asm__("fn_7F1A5BB0");
+    TBOOL IsSummonSpaceFree();
     // Adds a summoned ghost to the first free place.
     void AddGhost(AGhost *a_pGhost);
     // Starts or ends the stun.

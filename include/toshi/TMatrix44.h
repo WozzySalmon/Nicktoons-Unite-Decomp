@@ -130,7 +130,7 @@ public:
     void Unk7F293358(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
-    void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
+    void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp);
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
@@ -149,7 +149,7 @@ public:
     // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
     static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);
     // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
-    static void MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix) __asm__("fn_7F293890");
+    static void MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix);
     // Sets the rotation part from a quaternion and clears the rest.
     TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat);
     // this = a_rcParent with the rotation a_rcQuat and the translation

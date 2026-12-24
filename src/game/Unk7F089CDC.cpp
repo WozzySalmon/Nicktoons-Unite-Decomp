@@ -100,11 +100,11 @@ void TUnk7F089CDC::Update(TFLOAT a_fDeltaTime)
     TMath::Clip(m_fUnk44, 0.0f, 1.0f);
 }
 
-// The sweep of a ray against the world (fn_7F069444), as game/Unk7F062D44.cpp
+// The sweep of a ray against the world (ACollisionObject::CollideSweptSphere), as game/Unk7F062D44.cpp
 // declares it.
 TBOOL CollideSweptSphere(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT a_fRadius, void *a_pUnk,
                   TFLOAT *a_pfDistance, void *a_pUnk2, TFLOAT a_fExtra, void *a_pUnk3,
-                  void *a_pFilter, TINT a_iType) __asm__("fn_7F069444");
+                  void *a_pFilter, TINT a_iType) __asm__("CollideSweptSphere__16ACollisionObjectRC8TVector4T1PfP8TVector4iiiff");
 
 inline void GetRotation(TQuaternion &a_rResult, const TMatrix44 &a_rMatrix)
 {

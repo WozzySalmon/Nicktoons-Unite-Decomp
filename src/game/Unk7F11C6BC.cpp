@@ -35,7 +35,7 @@
 #include "toshi/TVector4.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TINT GetSprayType(const char *a_szName) __asm__("fn_7F19C85C");
+extern TINT GetSprayType(const char *a_szName) __asm__("GetSprayType__FPCc");
 extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 

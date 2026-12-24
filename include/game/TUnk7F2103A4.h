@@ -12,7 +12,7 @@ struct TUnk7F2103A4Line {
 };
 
 // The 0x40-byte text record (up to five lines) that GetMenuText fills for
-// fn_7F2103A4 and TUnk7F2034D0 (callers copy it whole).
+// TUnk7F20EFA4::SetScrollText and TUnk7F2034D0 (callers copy it whole).
 struct TUnk7F2103A4 : public T2Vector<TUnk7F2103A4Line, 5> {
 };
 

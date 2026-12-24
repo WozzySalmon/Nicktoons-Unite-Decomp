@@ -63,8 +63,8 @@ void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2G
 TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
 void SetCamera(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__12TUnk80195960P7ACamera");
 void SetFreeMode(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__12TUnk80195960i");
-void MoveBack(TFLOAT a_fValue) __asm__("fn_7F0710F4");
-void MoveLeft(TFLOAT a_fValue) __asm__("fn_7F071384");
+void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__12TUnk80195960f");
+void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__12TUnk80195960f");
 
 TDEFINE_CLASS(ANickToonsWorldState, ANTWorldGameState, 0x10000, 4);
 

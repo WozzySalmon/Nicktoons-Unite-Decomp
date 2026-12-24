@@ -20,12 +20,12 @@ public:
 
     // Starts the effect at a_pTarget's feet. a_iType 1 adds two particle
     // effects, 2 adds five.
-    void Start(ANTWorldEntity *a_pTarget, TINT a_iType) __asm__("fn_7F1FD9D0");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1FDC24");
+    void Start(ANTWorldEntity *a_pTarget, TINT a_iType);
+    void Update(TFLOAT a_fDeltaTime);
     // Stops the effect; a_bRelease also gives the models back.
-    void Stop(TINT a_bRelease) __asm__("fn_7F1FDEA4");
+    void Stop(TINT a_bRelease);
     // Moves ring a_iRing (0 to 4) up and fades it.
-    void RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing) __asm__("fn_7F1FDF9C");
+    void RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing);
     // Grows ring a_iRing (5 or 6) and fades it.
     void GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing);
 

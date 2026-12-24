@@ -85,7 +85,7 @@ TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+void RenderModelCallback(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject);
 
 // The custom render callback the model instance sets on its TModelInstance:
 // which of the two render functions takes it depends on a flag of the model.
@@ -108,12 +108,12 @@ extern TMatrix44 lbl_8010DAF0 __asm__("lbl_8010DAF0");
 
 extern TMatrix44 lbl_8010DB30 __asm__("lbl_8010DB30");
 
-// Builds a matrix that looks along a direction (fn_7F05C334).
-void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir) __asm__("fn_7F05C334");
+// Builds a matrix that looks along a direction (LookAlong).
+void LookAlong(TMatrix44 *a_pOut, const TVector4 *a_pDir);
 
 // The model's translation (the member in the header has no argument: three
 // callers leave r4 alone, so this is the same function with its argument).
-void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut) __asm__("fn_7F05BF24");
+void GetModelPosition(AModelInstance *a_pThis, TVector4 &a_rOut);
 
 // The unit's static vectors and matrices: their constructors are the
 // unit's static initialiser (fn_7F05DA2C, called by fn_7F05DB90).
@@ -138,17 +138,17 @@ public:
 
 // The same plus the texture stages and alphas, and an opacity (the header's
 // member has no argument: its callers leave f1 alone).
-void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity) __asm__("fn_7F05D414");
+void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity);
 
 // Hands the model's transform to the next function (fn_7F05D254 is empty).
 void Unk7F05D254(AModelInstance *a_pThis, TMatrix44 &a_rMatrix) __asm__("fn_7F05D254");
 
-void UpdateBillboardMatrix(AModelInstance *a_pThis) __asm__("fn_7F05D258");
+void UpdateBillboardMatrix(AModelInstance *a_pThis);
 
 // Builds the matrix with the given up vector that looks along a direction
 // (the direction is made square to the up vector first). OpenToshi's
 // LookAtDirection does the same (TMatrix44::LookAtDirection).
-void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
+void LookAlongWithUp(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir);
 
 // Stand-in for the constants of a function stripped from the retail build
 // (the original has them just before the constructor's).
@@ -639,7 +639,7 @@ void AModelInstance::SetBoundingSphere(const TVector4 &a_rVec)
 
 // Sets flag 8 on every material.
 // Sets material flag 8 on every mesh of every LOD (inlined by both
-// Unk7F05D374 and fn_7F05D414).
+// Unk7F05D374 and SetUpOpacity).
 static inline void SetMeshMaterialFlag8(TModel *a_pModel)
 {
     for (TINT iLOD = 0; iLOD < a_pModel->m_iNumLODs; iLOD++) {

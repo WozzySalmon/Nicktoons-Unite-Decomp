@@ -3,27 +3,27 @@
 #include "game/TUnk8019599C.h"
 
 // The character-state tests (other units call them by their addresses).
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iState);
 
-TBOOL IsEnemyAttack(TINT a_iState) __asm__("fn_7F077700");
+TBOOL IsEnemyAttack(TINT a_iState);
 
-TBOOL IsPropAttack(TINT a_iState) __asm__("fn_7F077714");
+TBOOL IsPropAttack(TINT a_iState);
 
-TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
+TBOOL IsPickupMessage(TINT a_iState);
 
-TBOOL IsAttack(TINT a_iState) __asm__("fn_7F07768C");
+TBOOL IsAttack(TINT a_iState);
 
-TBOOL ShowsHitEffect(TINT a_iState) __asm__("fn_7F077728");
+TBOOL ShowsHitEffect(TINT a_iState);
 
-TINT GetHitEffectKind(TINT a_iState) __asm__("fn_7F077784");
+TINT GetHitEffectKind(TINT a_iState);
 
 // The tuning-table lookup: a character state's id selects a word of the
 // table at +4 of the tuning-data singleton (the table's layout is unknown).
 TINT GetAttackDamage(TINT a_iState) __asm__("fn_7F0768D4");
 
-TINT GetAttackPlayer(TINT a_iState) __asm__("fn_7F076FD0");
+TINT GetAttackPlayer(TINT a_iState);
 
-TINT GetAttackKnockback(TINT a_iState) __asm__("fn_7F077050");
+TINT GetAttackKnockback(TINT a_iState);
 
 TINT GetAttackDamage(TINT a_iState)
 {

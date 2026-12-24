@@ -20,13 +20,13 @@ public:
 
     // Inline: emitted after the static initialiser in the original.
     virtual TINT GetWeaponType();
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F19CBA0");
+    virtual void Update(TFLOAT a_fDeltaTime);
     virtual TBOOL IsUnlocked();
     // Starts firing. Its argument is unused, but the sprinkler passes 0.
     virtual void StartFiring(TBOOL a_bUnk);
 
     // Takes the model by reference: the original moves it into m_oModel.
-    void SetModel(TRef<AModelInstance> a_refModel, TINT a_iJoint) __asm__("fn_7F19C988");
+    void SetModel(TRef<AModelInstance> a_refModel, TINT a_iJoint);
     void StopFiring();
     void FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT a_iValue,
                      const TVector4 &a_rDirection);
@@ -44,7 +44,7 @@ public:
 };
 
 // Free helpers in this unit.
-TINT GetSprayColour(TINT a_iValue) __asm__("fn_7F19C7C0");
-TINT GetSprayType(const TCHAR *a_szName) __asm__("fn_7F19C85C");
+TINT GetSprayColour(TINT a_iValue);
+TINT GetSprayType(const TCHAR *a_szName);
 
 #endif

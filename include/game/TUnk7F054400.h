@@ -6,7 +6,7 @@
 
 class TModelInstance;
 
-// The user data of a model instance's custom render callback (fn_7F05B9B0):
+// The user data of a model instance's custom render callback (RenderModelCallback):
 // AModelInstance's 0x90 and 0x94, its scale vector (m_vUnk20) and itself.
 class TUnk7F054400 {
 public:
@@ -14,7 +14,7 @@ public:
     AModelInstance *m_pModel; // 0x4
 };
 
-// The two custom render callbacks fn_7F05B9B0 chooses between by the
+// The two custom render callbacks RenderModelCallback chooses between by the
 // model's flag 8 (a TModelInstance's m_fnCustomRenderCb gets the instance
 // and the user data). Their symbols still name them as TUnk7F053798
 // members, an earlier guess.

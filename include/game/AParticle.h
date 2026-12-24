@@ -52,7 +52,7 @@ public:
     // The same for the angular speed (the sprite emitter's Unk7).
     void SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) TSTRIPPED;
     // Copies the four floats at 0x6C out through TVector4's out-of-line copy
-    // (fn_7F298D20). An inline: the sprite emitter's Unk10 forms the local's
+    // (TVector4::Copy). An inline: the sprite emitter's Unk10 forms the local's
     // address again at each later call, which a direct call doesn't give.
     // Stripped and defined after the class, like SetPosition.
     void GetUnk6C(TVector4 &a_rOut) const TSTRIPPED;

@@ -52,16 +52,16 @@
 #include "game/TUnk8004FF50Deleter.h"
 
 // The AI state tests and maps (game/Unk7F0768D4.cpp).
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
-TBOOL IsEnemyAttack(TINT a_iState) __asm__("fn_7F077700");
-TBOOL IsPropAttack(TINT a_iState) __asm__("fn_7F077714");
-TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
-TBOOL IsAttack(TINT a_iState) __asm__("fn_7F07768C");
-TBOOL ShowsHitEffect(TINT a_iState) __asm__("fn_7F077728");
-TINT GetHitEffectKind(TINT a_iState) __asm__("fn_7F077784");
+TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
+TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
+TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");
+TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
+TBOOL IsAttack(TINT a_iState) __asm__("IsAttack__Fi");
+TBOOL ShowsHitEffect(TINT a_iState) __asm__("ShowsHitEffect__Fi");
+TINT GetHitEffectKind(TINT a_iState) __asm__("GetHitEffectKind__Fi");
 TINT GetAttackDamage(TINT a_iState) __asm__("fn_7F0768D4");
-TINT GetAttackPlayer(TINT a_iState) __asm__("fn_7F076FD0");
-TINT GetAttackKnockback(TINT a_iState) __asm__("fn_7F077050");
+TINT GetAttackPlayer(TINT a_iState) __asm__("GetAttackPlayer__Fi");
+TINT GetAttackKnockback(TINT a_iState) __asm__("GetAttackKnockback__Fi");
 
 // The shared 0.0f in .sdata2, reached through r13.
 extern const TFLOAT lbl_80197CDC;
@@ -103,7 +103,7 @@ extern TPString8 lbl_80197104 __asm__("lbl_80197104");
 extern TPString8 lbl_801971D8 __asm__("lbl_801971D8");
 
 // Two global pooled strings with their text (another unit builds them).
-// The animation names the knock-down handling plays (slot 140, fn_7F07C2F0).
+// The animation names the knock-down handling plays (slot 140, ANTCharEntity::PlayStateAnimation).
 TPString8Static s_strANTCharEntityRestart("restart");
 
 TPString8Static s_strANTCharEntityKnockDown("knockDown");

@@ -17,7 +17,7 @@ public:
     virtual ~AParticleEmitterMesh();
 
     virtual void Update(TFLOAT a_fDeltaTime);
-    virtual AParticle *EmitParticle(TFLOAT a_fUnused) __asm__("fn_7F234604");
+    virtual AParticle *EmitParticle(TFLOAT a_fUnused);
     virtual TINT GetEmitterType();
     virtual void Render();
     virtual TINT GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rCorner0, TVector4 &a_rCorner1,

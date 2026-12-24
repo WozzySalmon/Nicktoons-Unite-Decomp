@@ -46,9 +46,9 @@ TDEFINE_CLASS(AGhostRat, AEnemy, 0x10000, 16);
 // behaviour, move probe and navigator in that order.
 
 // The character-state tests in game/ANTCharEntity.cpp.
-TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("fn_7F0776EC");
+TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
-TBOOL IsPropAttack(TINT a_iUnk) __asm__("fn_7F077714");
+TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 // Collision group masks (the world state holds the other one).
 extern const TINT lbl_80197CFC;

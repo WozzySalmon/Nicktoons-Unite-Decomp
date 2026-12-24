@@ -14,7 +14,7 @@ public:
     virtual ~TUnk7F203B2C();
     virtual void Tick(TFLOAT a_fDeltaTime);
 
-    void UpdateIcon() __asm__("fn_7F203D2C");
+    void UpdateIcon();
 
     TFLOAT m_fScale;           // 0x4C
     TString16 m_strLabel;      // 0x50

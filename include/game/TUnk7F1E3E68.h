@@ -22,10 +22,10 @@ public:
     void Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iMode, void *a_pOwner);
     void Update(TFLOAT a_fDeltaTime);
     // Gives the four models back.
-    void DestroyModels() __asm__("fn_7F1E4D84");
+    void DestroyModels();
     // TTRUE when all four models exist.
     TBOOL HasModels();
-    static void UpdateScrollCurve(TFLOAT a_fDeltaTime) __asm__("fn_7F1E4E6C");
+    static void UpdateScrollCurve(TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_aModels[4]; // 0x00
     TFLOAT m_fUnk10;                   // 0x10: the ring's age

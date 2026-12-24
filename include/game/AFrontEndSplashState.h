@@ -26,7 +26,7 @@ public:
     virtual void OnRemoval();
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     // Replaces every state with the main menu.
-    void GoToMainMenu() __asm__("fn_7F008D84");
+    void GoToMainMenu();
     virtual void OnActivate();
     virtual void OnDeactivate();
 

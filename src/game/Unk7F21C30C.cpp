@@ -1,7 +1,7 @@
 // Unit 0x7F21C30C-0x7F21C73C: the list of particle-system types. It owns one
 // object of each of the seven particle-system classes (TUnk7F226548.h's
 // family) and finds the one whose IsType accepts a name. The effect loader
-// (fn_7F21E01C in game/Unk7F21C73C.cpp) builds one on its stack.
+// (TUnk7F21D4E8::ReadLibrary in game/Unk7F21C73C.cpp) builds one on its stack.
 #include <new>
 #include "toshi/TNodeList.h"
 #include "game/TUnk7F226548.h"

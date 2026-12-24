@@ -25,7 +25,7 @@ public:
     TUnk7F211DF8();
     virtual ~TUnk7F211DF8();
     // Sets the entry up from a save slot's record.
-    void Create(const struct TUnk7F1D7E78 *a_pRecord) __asm__("fn_7F2121AC");
+    void Create(const struct TUnk7F1D7E78 *a_pRecord);
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void Highlight();
@@ -199,7 +199,7 @@ public:
     virtual void Render();
     virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
     virtual void Highlight();
-    virtual void Unhighlight() __asm__("fn_7F215554");
+    virtual void Unhighlight();
     virtual void UpdateEntry(TFLOAT a_fUnk);
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual TINT HasText();

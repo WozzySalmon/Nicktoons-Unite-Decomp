@@ -140,8 +140,8 @@ public:
 };
 class TUnk801958A0 {
 public:
-    void UnloadAll() __asm__("fn_7F05F45C"); // fn_7F05F45C
-    void Update() __asm__("fn_7F05F9DC");      // fn_7F05F9DC
+    void UnloadAll() __asm__("UnloadAll__12TUnk7F05EF50"); // fn_7F05F45C
+    void Update() __asm__("UpdateLoading__12TUnk7F05EF50");      // fn_7F05F9DC
     UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
 class TUnk80195710 {
@@ -171,7 +171,7 @@ void Unk7F02FEF4() __asm__("Unk7F02FEF4__Fv");
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
-void fn_7F006BC0(TINT *, TINT *);
+void UnloadTRB(TINT *, TINT *) __asm__("UnloadTRB__FPP4TTRBPPv");
 void fn_7F0152AC(void);
 }
 void DestroyHitBlocks();
@@ -687,7 +687,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pUnk6C;
         m_pUnk6C = TNULL;
         UnloadEntityData();
-        fn_7F006BC0(&lbl_80195B18, &lbl_80195B1C);
+        UnloadTRB(&lbl_80195B18, &lbl_80195B1C);
         fn_7F0152AC();
         DestroyHitBlocks();
         CallbackAF8();

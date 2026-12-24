@@ -24,12 +24,12 @@
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
 // Other units' functions, named after their addresses.
-void InitNodePool() __asm__("fn_7F13F0E4");
-void DestroyNodePool() __asm__("fn_7F13F178");
+void InitNodePool() __asm__("InitNodePool__Fv");
+void DestroyNodePool() __asm__("DestroyNodePool__Fv");
 void CreateSparkPool();
 void DestroySparkPool();
-void CreateRefPool() __asm__("fn_7F025878");
-void DestroyRefPool() __asm__("fn_7F0258CC");
+void CreateRefPool() __asm__("CreateRefPool__Fv");
+void DestroyRefPool() __asm__("DestroyRefPool__Fv");
 void CreateStreamPools() __asm__("CreateStreamPools__Fv");
 void DestroyStreamPools() __asm__("DestroyStreamPools__Fv");
 

@@ -102,7 +102,7 @@ extern const TCHAR *lbl_80195B74 __asm__("lbl_80195B74");
 // The TRB file helpers (game/Unk7F006B28.cpp).
 void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
 
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
 TUnk80195AE0::TUnk80195AE0()
 {

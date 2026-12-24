@@ -24,10 +24,10 @@ extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E78 __asm__("lbl_80196E78");
 extern TPString8 lbl_80196F5C __asm__("lbl_80196F5C");
 
-TINT PickRandomPickup(TINT iType) __asm__("fn_7F16C240");
-TINT GetPickupKind(const TCHAR *a_szName) __asm__("fn_7F16C368");
-TINT GetMaterialKind(const TCHAR *a_szName) __asm__("fn_7F16C3D8");
-TINT GetPieceCount(TINT a_iUnk) __asm__("fn_7F16C440");
+TINT PickRandomPickup(TINT iType) __asm__("PickRandomPickup__Fi");
+TINT GetPickupKind(const TCHAR *a_szName) __asm__("GetPickupKind__FPCc");
+TINT GetMaterialKind(const TCHAR *a_szName) __asm__("GetMaterialKind__FPCc");
+TINT GetPieceCount(TINT a_iUnk) __asm__("GetPieceCount__Fi");
 TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
 // The random-vector helper (game/Unk7F1AA84C.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.

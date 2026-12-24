@@ -289,25 +289,24 @@ public:
     void Shutdown();                  // fn_7F055FC8
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
-    TBOOL ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");
+    TBOOL ProjectToScreen(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir);
     static void SetAmbientColour();
-    static void SetSunLight() __asm__("fn_7F057650");
+    static void SetSunLight();
     void CreateMainViewport();
     void RenderMainScene(TFLOAT a_fDeltaTime);
-    void RenderGUIObject(TINT a_iUnk, TFLOAT a_fDeltaTime) __asm__("fn_7F0566D0");
+    void RenderGUIObject(TINT a_iUnk, TFLOAT a_fDeltaTime);
     static void LoadLighting(const TCHAR *a_szPath);
     static void UnloadLighting();
     void UpdateFrustumPlanes();
     void CreateLoadingScreen(const TCHAR *a_szUnk);
     void DestroyLoadingScreen();
     void ThrowFrameEvent();
-    void RenderMovie(TFLOAT a_fDeltaTime) __asm__("fn_7F0567A8");
+    void RenderMovie(TFLOAT a_fDeltaTime);
     void SetCameraObject(const TMatrix44 *a_pMatrix, ACamera *a_pCamera);
     void ProjectToScreen(TVector3 *a_pPoint);
-    void GetScreenRay(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir)
-        __asm__("fn_7F05708C");
+    void GetScreenRay(ACamera *a_pCamera, const TVector2 *a_pScreen, TVector3 *a_pOrigin, TVector3 *a_pDir);
     void GetScreenRay(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
-                     TVector3 *a_pOrigin, TVector3 *a_pDir) __asm__("fn_7F0570F4");
+                     TVector3 *a_pOrigin, TVector3 *a_pDir);
     void Unk7F056808(TFLOAT a_fDeltaTime);
     void Unk7F056888(TFLOAT *a_pOut);
     TBOOL IsOnScreen(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
@@ -315,7 +314,7 @@ public:
     // off, 9 at the camera); a_pScreen gets the position, kept inside the
     // margins when it is off screen.
     TINT ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fLeft, TFLOAT a_fRight, TFLOAT a_fTop,
-                     TFLOAT a_fBottom) __asm__("fn_7F056B20");
+                     TFLOAT a_fBottom);
     static ARenderer *ms_pSingleton __asm__("lbl_80195858");
     TINT m_iUnk04;
     TViewport *m_pUnk8;     // 0x08

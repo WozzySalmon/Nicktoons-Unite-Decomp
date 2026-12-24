@@ -17,9 +17,9 @@ public:
     AProjectileRemedy();
     virtual ~AProjectileRemedy();
 
-    virtual void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1894AC");
-    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20) __asm__("fn_7F1892DC");
-    virtual void Finish() __asm__("fn_7F18940C");
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20);
+    virtual void Finish();
     virtual void OnLifeTimeEnd();
 
     TFLOAT m_fUnk40;            // 0x40: 1 at FireFrom, counts down in Update

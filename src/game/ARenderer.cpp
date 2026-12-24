@@ -65,7 +65,7 @@
 #include "toshi/TVector4.h"
 #include "game/TUnk7F1ACA78.h"
 
-TBOOL CreateRenderer(ARenderer *) __asm__("fn_7F062284");
+TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__12TUnk7F062284");
 
 // The movie player's slots up to the one this unit calls.
 class AMoviePlayerSlots {
@@ -158,9 +158,9 @@ void Render(TUnk7F05EF50 *a_pThis) __asm__("Render__12TUnk7F05EF50");
 
 void Update(void *a_pThis) __asm__("Update__12TUnk7F21D4E8");
 
-void UpdateMeshes(TUnk80195870 *a_pThis) __asm__("fn_7F05A07C");
+void UpdateMeshes(TUnk80195870 *a_pThis) __asm__("UpdateMeshes__12TUnk80195870");
 
-void Render(TUnk7F057970 *a_pThis) __asm__("fn_7F0587AC");
+void Render(TUnk7F057970 *a_pThis) __asm__("Render__12TUnk7F057970");
 
 extern void *lbl_80195D30 __asm__("lbl_80195D30");
 

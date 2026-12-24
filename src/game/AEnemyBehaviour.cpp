@@ -21,10 +21,10 @@
 #include "game/TUnk80195D14.h"
 #include "game/TUnk80195D48.h"
 
-// The player index an event id belongs to (fn_7F076FD0), and the hit kind
-// the entity's slot 98 takes (fn_7F077050).
-TINT GetAttackPlayer(TINT a_iId) __asm__("fn_7F076FD0");
-TINT GetAttackKnockback(TINT a_iId) __asm__("fn_7F077050");
+// The player index an event id belongs to (GetAttackPlayer), and the hit kind
+// the entity's slot 98 takes (GetAttackKnockback).
+TINT GetAttackPlayer(TINT a_iId) __asm__("GetAttackPlayer__Fi");
+TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
 // Functions of the players object (lbl_80195D14) not in TUnk80195D14.h.
 TBOOL IsAnyInChains(TUnk80195D14 *a_pPlayers) __asm__("IsAnyInChains__12TUnk80195D14");
 TBOOL AreAllControlledDead(TUnk80195D14 *a_pPlayers) __asm__("AreAllControlledDead__12TUnk80195D14");

@@ -123,8 +123,8 @@ extern const TCHAR *lbl_80195A58 __asm__("lbl_80195A58");
 
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 
-// Clears the global TRB and its symbol (fn_7F006BC0, game/Unk7F006B28.cpp).
-void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("fn_7F006BC0");
+// Clears the global TRB and its symbol (UnloadTRB, game/Unk7F006B28.cpp).
+void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
 
 // The skin textures of the two phase materials: the names of three textures

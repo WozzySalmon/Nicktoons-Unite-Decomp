@@ -39,13 +39,13 @@
 #include "toshi/TPString8Static.h"
 
 // The attack-kind tests (game/ANTCharEntity.cpp and its neighbours).
-TINT GetAttackPlayer(TINT a_iKind) __asm__("fn_7F076FD0");
-TINT GetAttackKnockback(TINT a_iKind) __asm__("fn_7F077050");
+TINT GetAttackPlayer(TINT a_iKind) __asm__("GetAttackPlayer__Fi");
+TINT GetAttackKnockback(TINT a_iKind) __asm__("GetAttackKnockback__Fi");
 TINT GetAttackDamage(TINT a_iKind) __asm__("fn_7F0768D4");
-TBOOL IsPlayerAttack(TINT a_iState) __asm__("fn_7F0776EC");
-TBOOL IsEnemyAttack(TINT a_iState) __asm__("fn_7F077700");
-TBOOL IsPropAttack(TINT a_iState) __asm__("fn_7F077714");
-TBOOL IsPickupMessage(TINT a_iState) __asm__("fn_7F0777D0");
+TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
+TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
+TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");
+TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 
 // 1 when every hit counts (the cheat).
 extern TINT lbl_80195ACC __asm__("lbl_80195ACC");
