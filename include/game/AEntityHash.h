@@ -55,11 +55,14 @@ public:
         ~Iterator() {}
 
         AEntityHashRef *operator->() const { return m_pRef; }
-        TBOOL operator!=(const AEntityHashCell *a_pEnd) const { return m_pRef != (const AEntityHashRef *)a_pEnd; }
+        TBOOL operator!=(const Iterator &a_rOther) const { return m_pRef != a_rOther.m_pRef; }
         inline void operator++();
 
         AEntityHashRef *m_pRef;
     };
+
+    Iterator Begin() const { return Iterator(m_pNext); }
+    Iterator End() const { return Iterator((AEntityHashRef *)this); }
 
     TINT m_iUnk0;              // 0x0 (unused in a root)
     AEntityHashRef *m_pNext;   // 0x4
@@ -192,8 +195,9 @@ public:
     AEntityHashRef *Unk7F075594(ANTWorldEntity *a_pEntity, TINT a_iUnk);
     TBOOL Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPosition, TFLOAT a_fRadius,
                       TINT a_iUnk, TUINT32 *a_pCount, TINT a_iMax);
-    void Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
-                     AEntityHashCallback *a_pCallback, TFLOAT a_fRadius);
+    // The radius is the second parameter (its callers set f1 up right after r4).
+    void Unk7F07583C(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
+                     AEntityHashCallback *a_pCallback);
     // The entities near a_pEntity (its translation and its radius at 0x80).
     AEntityHashResult *Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                     AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax);

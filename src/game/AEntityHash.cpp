@@ -165,8 +165,8 @@ TBOOL AEntityHash::Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPo
     return bResult;
 }
 
-void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TINT a_iUnk, TINT a_iMax,
-                               AEntityHashCallback *a_pCallback, TFLOAT a_fRadius)
+void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TFLOAT a_fRadius, TUINT32 *a_pCount, TINT a_iUnk,
+                              TINT a_iMax, AEntityHashCallback *a_pCallback)
 {
     m_iQueryUse3D = a_iUnk;
     m_pQueryCount = a_pCount;
@@ -193,42 +193,45 @@ void AEntityHash::Unk7F07583C(const TVector4 *a_pPosition, TUINT32 *a_pCount, TI
 AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *a_pCount,
                                               AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax)
 {
-    // FRAMEGAP: the original's frame has 16 bytes nobody touches at 0x8,
-    // before vPos (0x18; the iterator is at 0x28). Unk7F075B94 has the same
-    // 16 bytes at 0x8.
+    // DUMMYLOCAL: every instruction matches with a compiled-out call of 11 or 12
+    // words of arguments (`while (0) F(1, ..., 12);`) at the top of both loop
+    // bodies: it reserves the original's 16 bytes at 0x8 (argument space: vPos
+    // is still the frame's first variable) and ends CSE's path there, so the
+    // body reads the iterator again (`mr r4,r0`). Unk7F075B94 needs the same
+    // in its two loops. Nothing shows what the call was (no string is left in
+    // .rodata), so it isn't written.
     TUINT32 uiStamp = Unk7F075EB0();
     *a_pCount = 0;
 
     TVector4 vPos = a_pEntity->m_vTranslation;
-    AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
     TFLOAT fRadius = a_pEntity->m_fUnk80;
     a_pEntity->m_uiUnk94 = uiStamp;
+    AEntityHashRef *pFirst = a_pEntity->m_pHashRefs;
 
     if (pFirst == TNULL || pFirst->m_pCell == &m_oRoot) {
-        Unk7F07583C(&vPos, a_pCount, a_iUnk, a_iMax, a_pCallback, fRadius);
-        return m_apResults;
-    }
-
-    AEntityHashCell::Iterator it = m_oRoot.m_pNext;
-    while (it != &m_oRoot) {
-        ANTWorldEntity *pOther = it->m_pEntity;
-        if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-            if (Unk7F075704(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
-                return m_apResults;
-        }
-        ++it;
-    }
-
-    while (pFirst != TNULL) {
-        AEntityHashCell *pCell = pFirst->m_pCell;
-        for (it = pCell->m_pNext; it != pCell; ++it) {
+        Unk7F07583C(&vPos, fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
+    } else {
+        AEntityHashCell::Iterator it = m_oRoot.Begin();
+        while (it != m_oRoot.End()) {
             ANTWorldEntity *pOther = it->m_pEntity;
             if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
                 if (Unk7F075704(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
                     return m_apResults;
             }
+            ++it;
         }
-        pFirst = pFirst->m_pNextRef;
+
+        while (pFirst != TNULL) {
+            AEntityHashCell *pCell = pFirst->m_pCell;
+            for (it = pCell->Begin(); it != pCell->End(); ++it) {
+                ANTWorldEntity *pOther = it->m_pEntity;
+                if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
+                    if (Unk7F075704(pOther, vPos.AsVector3(), fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                        return m_apResults;
+                }
+            }
+            pFirst = pFirst->m_pNextRef;
+        }
     }
     return m_apResults;
 }
@@ -236,49 +239,51 @@ AEntityHashResult *AEntityHash::Unk7F07596C(ANTWorldEntity *a_pEntity, TUINT32 *
 AEntityHashResult *AEntityHash::Unk7F075B94(const void *a_pKey, TUINT32 *a_pCount, TFLOAT a_fRadius,
                                             AEntityHashCallback *a_pCallback, TINT a_iUnk, TINT a_iMax, TINT a_iUnk2)
 {
-    // FRAMEGAP: the original's frame has 16 bytes nobody touches at 0x8,
-    // before the iterator (0x18), and 16 more after it (Unk7F07596C has the
-    // first 16 too).
+    // DUMMYLOCAL: matches like Unk7F07596C, with the same compiled-out call at
+    // the top of both loop bodies, and an unused 16-byte local after the
+    // iterator (the original's frame has 16 bytes there).
     Unk7F075EB0();
     *a_pCount = 0;
     const TVector4 &rcPosition = *(const TVector4 *)a_pKey;
     if (a_iUnk2 != 0) {
-        Unk7F07583C(&rcPosition, a_pCount, a_iUnk, a_iMax, a_pCallback, a_fRadius);
-        return m_apResults;
-    }
-
-    AEntityHashCell *pRoot = &m_oRoot;
-    AEntityHashCell::Iterator it = pRoot->m_pNext;
-    while (it != pRoot) {
-        ANTWorldEntity *pOther = it->m_pEntity;
-        if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-            if (Unk7F075704(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
-                return m_apResults;
+        Unk7F07583C(&rcPosition, a_fRadius, a_pCount, a_iUnk, a_iMax, a_pCallback);
+    } else {
+        AEntityHashCell::Iterator it = m_oRoot.Begin();
+        while (it != m_oRoot.End()) {
+            ANTWorldEntity *pOther = it->m_pEntity;
+            if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
+                if (Unk7F075704(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                    return m_apResults;
+            }
+            ++it;
         }
-        ++it;
-    }
 
-    TFLOAT fX0 = rcPosition.x - a_fRadius + m_fXOffset;
-    TFLOAT fX1 = rcPosition.x + a_fRadius + m_fXOffset;
-    TFLOAT fY0 = rcPosition.z - a_fRadius + m_fYOffset;
-    TFLOAT fY1 = rcPosition.z + a_fRadius + m_fYOffset;
-    if (fX0 < -a_fRadius || fX1 < -a_fRadius || fY0 < -a_fRadius || fY1 < -a_fRadius) {
-        *a_pCount = 0;
-        return m_apResults;
-    }
+        TFLOAT fX0 = rcPosition.x - a_fRadius;
+        TFLOAT fX1 = rcPosition.x + a_fRadius;
+        TFLOAT fY0 = rcPosition.z - a_fRadius;
+        TFLOAT fY1 = rcPosition.z + a_fRadius;
+        fX0 += m_fXOffset;
+        fX1 += m_fXOffset;
+        fY0 += m_fYOffset;
+        fY1 += m_fYOffset;
+        if (fX0 < -a_fRadius || fX1 < -a_fRadius || fY0 < -a_fRadius || fY1 < -a_fRadius) {
+            *a_pCount = 0;
+            return m_apResults;
+        }
 
-    TINT iX0 = Unk7F07550C(fX0);
-    TINT iX1 = Unk7F07550C(fX1) + 1;
-    TINT iY0 = Unk7F075550(fY0);
-    TINT iY1 = Unk7F075550(fY1) + 1;
-    for (TINT iY = iY0; iY < iY1; iY++) {
-        for (TINT iX = iX0; iX < iX1; iX++) {
-            AEntityHashCell *pCell = &m_aCells[iX & 0x3F][iY & 0x3F];
-            for (it = pCell->m_pNext; it != pCell; ++it) {
-                ANTWorldEntity *pOther = it->m_pEntity;
-                if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
-                    if (Unk7F075704(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
-                        return m_apResults;
+        TINT iX0 = Unk7F07550C(fX0);
+        TINT iX1 = Unk7F07550C(fX1) + 1;
+        TINT iY0 = Unk7F075550(fY0);
+        TINT iY1 = Unk7F075550(fY1) + 1;
+        for (TINT iY = iY0; iY < iY1; iY++) {
+            for (TINT iX = iX0; iX < iX1; iX++) {
+                AEntityHashCell *pCell = &m_aCells[iX & 0x3F][iY & 0x3F];
+                for (it = pCell->Begin(); it != pCell->End(); ++it) {
+                    ANTWorldEntity *pOther = it->m_pEntity;
+                    if (a_pCallback == TNULL || a_pCallback->Unk1(pOther) != TFALSE) {
+                        if (Unk7F075704(pOther, rcPosition.AsVector3(), a_fRadius, a_iUnk, a_pCount, a_iMax) == TFALSE)
+                            return m_apResults;
+                    }
                 }
             }
         }
