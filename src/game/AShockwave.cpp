@@ -12,7 +12,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AParticleEmitter.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "game/AEntityHash.h"

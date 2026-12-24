@@ -5,7 +5,7 @@
 #include "game/AEnemySchedule.h"
 #include "game/AAIBehaviour.h"
 #include "game/AGoddardISD.h"
-#include "game/TUnk80195B4C.h"
+#include "game/AGoddardISDData.h"
 
 // Goddard's enemy schedule (0x58 bytes, no data of its own). Its
 // InitialiseClass registers four schedules in the table at 0x80128E84; the

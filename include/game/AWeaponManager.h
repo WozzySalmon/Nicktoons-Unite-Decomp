@@ -1,7 +1,7 @@
 #ifndef GAME_AWEAPONMANAGER_H
 #define GAME_AWEAPONMANAGER_H
 
-#include "game/TUnk7F194E2C.h"
+#include "game/AWeaponSlot.h"
 #include "toshi/Defines.h"
 #include "toshi/TSingleton.h"
 

@@ -7,7 +7,7 @@
 #include "game/ALoadingScreenState.h"
 #include "game/ACreditsLine.h"
 #include "game/APlasmaBackground.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AGUIFadingPicture.h"
 #include "game/AGUIFadingText.h"
 #include "game/AHudIcon.h"

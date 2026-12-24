@@ -12,7 +12,8 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/AStaticMesh.h"
 
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
@@ -99,7 +100,7 @@ void APropPrismMain::PostCreate()
 
 void APropPrismMain::Tick(TFLOAT a_fDelta)
 {
-    if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
+    if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         SetHumSound(TFALSE);
     else
         SetHumSound(TTRUE);

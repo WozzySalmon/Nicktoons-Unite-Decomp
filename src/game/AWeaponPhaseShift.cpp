@@ -5,7 +5,7 @@
 #include "toshi/TString8.h"
 #include "toshi/T2RedBlackTree.h"
 #include "game/AWeaponPhaseShift.h"
-#include "game/TUnk7F194E2C.h"
+#include "game/AWeaponSlot.h"
 #include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"

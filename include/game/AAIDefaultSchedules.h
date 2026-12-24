@@ -2,7 +2,7 @@
 #define GAME_AAIDEFULTSCHEDULES_H
 
 #include "toshi/TObject.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 
 extern AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");
 

@@ -2,7 +2,7 @@
 #define GAME_AGODDARDISDBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
-#include "game/TUnk80195B4C.h"
+#include "game/AGoddardISDData.h"
 
 // Goddard's 0x120-byte enemy behaviour (src/game/AGoddardISDBehaviour.cpp).
 // Its vtable differs from AEnemyBehaviour's in slots 3, 12, 14, 29, 33, 39

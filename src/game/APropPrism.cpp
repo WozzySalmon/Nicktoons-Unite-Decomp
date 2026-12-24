@@ -9,7 +9,8 @@
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/AEntityParams.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -141,7 +142,7 @@ void APropPrism::PostCreate()
 
 void APropPrism::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
+    if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         SetHumSound(0);
     else if (m_iUnk170 == 1)
         SetHumSound(1);

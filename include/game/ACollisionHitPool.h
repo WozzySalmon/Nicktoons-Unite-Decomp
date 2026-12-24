@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F062634_H
-#define GAME_TUNK7F062634_H
+#ifndef GAME_ACOLLISIONHITPOOL_H
+#define GAME_ACOLLISIONHITPOOL_H
 
 #include "toshi/TStack.h"
 

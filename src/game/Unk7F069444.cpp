@@ -2,8 +2,8 @@
 #include <new>
 #include "game/ACameraCollisionEdge.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F062634.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitPool.h"
+#include "game/ACollisionHitView.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"

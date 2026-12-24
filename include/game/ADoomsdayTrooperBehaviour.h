@@ -8,7 +8,7 @@
 #include "game/ARandom.h"
 #include "game/AAIEnemyNode.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 #include "game/AAITargetRegistry.h"
 #include "toshi/T2DList.h"
 

@@ -908,7 +908,7 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 #include "toshi/T2Vector.h"
 #include "toshi/T2RedBlackTree.h"
 #include "game/AToshiAnimationInterface.h"
-#include "game/TUnk7F02F0BCArray.h"
+#include "game/AVibrationEntry.h"
 #include "game/AModel.h"
 #include "game/ALevelArea.h"
 

@@ -12,7 +12,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
 #include "game/AGUIMessagePrompt.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AInputMapManager.h"
 #include "game/AMenuFont.h"
 #include "toshi/TStringManager.h"

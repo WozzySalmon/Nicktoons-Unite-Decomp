@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropAnimated.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/TUnk7F16B0DC.h"
 #include "toshi/T2DynamicVector.h"
 

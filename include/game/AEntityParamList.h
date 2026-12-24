@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F069A64_H
-#define GAME_TUNK7F069A64_H
+#ifndef GAME_AENTITYPARAMLIST_H
+#define GAME_AENTITYPARAMLIST_H
 
 #include "game/AEntityParams.h"
 #include "toshi/Defines.h"

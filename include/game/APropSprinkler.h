@@ -5,7 +5,7 @@
 #include "game/AWeaponWaterSpray.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "toshi/TEvent.h"
-#include "game/TUnk7F19D954.h"
+#include "game/AAnimationEventsView.h"
 
 extern TPString8 g_strSplashShieldImpact __asm__("lbl_80197250");
 extern TPString8 g_strAnimMove __asm__("lbl_80196E68");

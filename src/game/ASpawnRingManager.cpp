@@ -3,7 +3,8 @@
 #include "game/AAnimationBreakpointSound.h"
 #include "game/ASpawnRingManager.h"
 #include "game/AExplosionEffect.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 
 ASpawnRingManager::ASpawnRingManager()
 {

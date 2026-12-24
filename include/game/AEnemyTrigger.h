@@ -4,7 +4,7 @@
 #include "toshi/T2Array.h"
 #include "game/AEnemy.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
 #include "game/ANTEntityManager.h"

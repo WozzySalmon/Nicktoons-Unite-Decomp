@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F062634.h"
+#include "game/ACollisionHitPool.h"
 
 // --- The pool of 0x50-byte blocks and its owners.
 

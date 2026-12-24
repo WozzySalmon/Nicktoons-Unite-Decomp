@@ -1,7 +1,8 @@
 #ifndef GAME_AMULTIVIEWPORTMANAGER_H
 #define GAME_AMULTIVIEWPORTMANAGER_H
 
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TObject.h"
 #include "toshi/TCameraObject.h"

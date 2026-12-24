@@ -17,7 +17,7 @@
 #include "game/AModelManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk80195B70.h"
 #include "game/AExplosionManager.h"

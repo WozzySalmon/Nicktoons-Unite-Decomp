@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F063540_H
-#define GAME_TUNK7F063540_H
+#ifndef GAME_ACOLLISIONHITVIEW_H
+#define GAME_ACOLLISIONHITVIEW_H
 
 #include "toshi/TObject.h"
 

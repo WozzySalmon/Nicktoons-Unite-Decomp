@@ -11,7 +11,8 @@
 #include "game/AEntityParams.h"
 #include "game/AModelInstance.h"
 #include "game/TModelSceneObjectView.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/AStaticMeshManager.h"
 
 TDEFINE_CLASS(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
@@ -99,7 +100,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
         SetUnkCC(0);
-    else if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) < 2500.0f)
+    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), vCentre) < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);

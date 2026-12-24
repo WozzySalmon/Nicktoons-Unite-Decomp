@@ -12,7 +12,7 @@
 #include "game/AWorldStateView.h"
 #include "game/APlayerManager.h"
 #include "game/AShadowManagerView.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"
@@ -54,7 +54,7 @@ APropGoddard::~APropGoddard()
 
 void APropGoddard::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() == TTRUE) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE) {
         ANTWorldEntityAnimated::Tick(a_fDeltaTime);
         return;
     }

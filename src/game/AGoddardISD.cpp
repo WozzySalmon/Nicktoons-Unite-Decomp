@@ -11,7 +11,7 @@
 #include "game/AAIPathFinder.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk80195B4C.h"
+#include "game/AGoddardISDData.h"
 #include "game/AProjectileManager.h"
 #include "game/AExplosionManager.h"
 #include "game/AGlowManagerView.h"

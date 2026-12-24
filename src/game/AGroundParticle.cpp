@@ -10,7 +10,7 @@
 #include "game/AGroundParticle.h"
 #include "game/AParticle.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 

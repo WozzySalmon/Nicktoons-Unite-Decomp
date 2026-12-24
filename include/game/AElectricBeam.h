@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F14152C_H
-#define GAME_TUNK7F14152C_H
+#ifndef GAME_AELECTRICBEAM_H
+#define GAME_AELECTRICBEAM_H
 
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"

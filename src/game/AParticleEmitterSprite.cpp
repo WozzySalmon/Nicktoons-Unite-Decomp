@@ -8,7 +8,8 @@
 #include "game/AParticleEmitterSprite.h"
 #include "game/AParticleEmitStrategy.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
@@ -168,7 +169,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
         TVector4 vAxis;
         a_pParticle->GetUnk6C(vAxis);
         TVector4 vCameraDir =
-            TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
+            ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vCameraDir.x = -vCameraDir.x;
         vCameraDir.y = -vCameraDir.y;
         vCameraDir.z = -vCameraDir.z;
@@ -176,7 +177,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
 
         TMatrix44 oMatrix;
         if (TMath::Abs(TVector4::DotProduct3(vAxis, vCameraDir)) > 0.99f) {
-            oMatrix = TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix;
+            oMatrix = ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix;
         } else {
             oMatrix.LookAtDirection(vAxis, vCameraDir);
         }

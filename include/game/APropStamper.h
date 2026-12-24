@@ -2,7 +2,7 @@
 #define GAME_APROPSTAMPER_H
 
 #include "game/AWorldPropAnimated.h"
-#include "game/TUnk7F062634.h"
+#include "game/ACollisionHitPool.h"
 #include "toshi/T2DynamicVector.h"
 
 class ANamedAnimation;

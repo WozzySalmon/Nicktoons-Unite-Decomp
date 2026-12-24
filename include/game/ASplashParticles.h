@@ -110,7 +110,7 @@ public:
     virtual void SetUnkC0(TFLOAT a_fUnk);                 // slot 27
 
     void Spawn(TUINT a_uiFrom, TUINT a_uiTo);
-    // Inline in TUnk7F226548Inline.h; TSTRIPPED: the original has no copy.
+    // Inline in ASplashParticlesInline.h; TSTRIPPED: the original has no copy.
     TBOOL IsFlagSet(TUINT16 a_usFlag) TSTRIPPED;
 
     TUnkVec4Pages m_oVelocities;  // 0x70

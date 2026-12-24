@@ -2,7 +2,8 @@
 #include <new>
 #include "game/AAnimationBreakpointSound.h"
 #include "game/AExplosionManager.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/ACounterHudElement.h"
 #include "game/ASoundManager.h"
 

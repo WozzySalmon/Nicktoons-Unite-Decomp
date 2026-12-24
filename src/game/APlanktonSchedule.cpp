@@ -13,7 +13,7 @@
 #include "game/APlankton.h"
 #include "game/ABossData.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 
 extern const TINT lbl_80197E5C __asm__("lbl_80197E5C");
 
@@ -88,7 +88,7 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
 
 void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() == 1)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return;
     // m_pUnk0C is the boss's ANTCharEntity part, 0x10 into the APlankton.
     switch (a_iUnk) {

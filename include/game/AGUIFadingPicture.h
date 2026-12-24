@@ -1,7 +1,7 @@
 #ifndef GAME_AGUIFADINGPICTURE_H
 #define GAME_AGUIFADINGPICTURE_H
 
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/ALoadingScreenState.h"
 
 // A picture element (0x124 bytes, constructor fn_7F20E260, code in

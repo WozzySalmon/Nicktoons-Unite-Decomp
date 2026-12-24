@@ -5,7 +5,7 @@
 #include "game/AEnemyTrigger.h"
 #include "game/TUnk7F16C240.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/AEnemyManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
@@ -50,7 +50,7 @@ AEnemyTrigger::~AEnemyTrigger()
 
 void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 0)
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 0)
         return;
 
     TINT iState = m_iUnk100;

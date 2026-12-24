@@ -3,7 +3,7 @@
 
 #include "game/AAISchedule.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 
 class AEnemy;
 class AEnemyBehaviour;

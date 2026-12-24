@@ -13,7 +13,7 @@
 #include "game/APropPlatform.h"
 #include "game/ASoundManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/AProjectileFleabotBomb.h"
 

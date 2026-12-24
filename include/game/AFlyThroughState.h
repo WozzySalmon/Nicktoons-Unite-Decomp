@@ -10,7 +10,7 @@
 #include "game/AVibrationManager.h"
 #include "game/ACameraController.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk80195670.h"
+#include "game/AFreeCamera.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEnemyManager.h"
 #include "game/ALevelPieceManager.h"

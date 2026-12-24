@@ -9,7 +9,7 @@
 #include "game/ACalamitous.h"
 #include "game/ANTCharEntity.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "game/ACollisionManager2.h"
 #include "game/AWaterSplashManager.h"
 

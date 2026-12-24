@@ -8,7 +8,7 @@
 #include "game/APhaseSoldierSchedule.h"
 #include "game/APhaseSoldier.h"
 #include "game/AAINavigator.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 #include "game/TUnk7F0EDF34.h"
 #include "game/APhaseSoldierBehaviour.h"
 #include "game/TUnk80195B64.h"

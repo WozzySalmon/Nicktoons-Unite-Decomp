@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F194E2C_H
-#define GAME_TUNK7F194E2C_H
+#ifndef GAME_AWEAPONSLOT_H
+#define GAME_AWEAPONSLOT_H
 
 #include "toshi/Defines.h"
 #include "toshi/TMemory.h"

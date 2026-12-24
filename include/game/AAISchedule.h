@@ -2,7 +2,7 @@
 #define GAME_AAISCHEDULE_H
 
 #include "game/ANTEntityComponent.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 #include "toshi/T2Map.h"
 
 inline TFLOAT AAIScheduleManager::GetTaskTimeLimit() const

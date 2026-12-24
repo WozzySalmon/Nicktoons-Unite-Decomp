@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F1C27E4_H
-#define GAME_TUNK7F1C27E4_H
+#ifndef GAME_AAISCHEDULEMANAGER_H
+#define GAME_AAISCHEDULEMANAGER_H
 
 #include "toshi/Defines.h"
 

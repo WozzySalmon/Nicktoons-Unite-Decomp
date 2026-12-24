@@ -5,7 +5,7 @@
 #include "game/APropFlyThroughTrigger.h"
 #include "game/AFlyThroughState.h"
 #include "game/AApplication.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
 #include "toshi/TMemory.h"
@@ -22,7 +22,7 @@ void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 
 void APropFlyThroughTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
         if (AcceptsObject(a_rObject) != 0) {
             ATriggerUtil::TriggerAllTargets(this);
             StartFlyThrough();
@@ -44,7 +44,7 @@ void APropFlyThroughTrigger::StartFlyThrough()
 
 void APropFlyThroughTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 1 && m_iUnkE0 == 0) {
         ATriggerUtil::TriggerAllTargets(this);
         StartFlyThrough();
         m_iUnkE0 = 1;

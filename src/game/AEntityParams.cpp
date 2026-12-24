@@ -1,6 +1,6 @@
 // Unit 0x7F0699C0-0x7F06A114: the property-list readers (AEntityParams).
 #include <new>
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/AEntityParams.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8Static.h"

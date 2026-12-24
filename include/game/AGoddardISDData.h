@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK80195B4C_H
-#define GAME_TUNK80195B4C_H
+#ifndef GAME_AGODDARDISDDATA_H
+#define GAME_AGODDARDISDDATA_H
 
 #include "toshi/Defines.h"
 

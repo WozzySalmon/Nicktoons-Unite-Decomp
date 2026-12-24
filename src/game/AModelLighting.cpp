@@ -15,7 +15,7 @@
 #include "game/TUnk7F055258.h"
 #include "game/AApplication.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk80195670.h"
+#include "game/AFreeCamera.h"
 #include "toshi/TMath.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TTransformObject.h"

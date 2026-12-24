@@ -1,5 +1,5 @@
 // Unit 0x7F14152C-0x7F141A64: the electric door's beams (AElectricBeam,
-// include/game/TUnk7F14152C.h). A file of its own: its .rodata starts with
+// include/game/AElectricBeam.h). A file of its own: its .rodata starts with
 // its own "bad_alloc" at 0x8007BCF8, before APropDoorElectric's.
 
 #include <new>
@@ -7,7 +7,7 @@
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/AModelManager.h"
-#include "game/TUnk7F14152C.h"
+#include "game/AElectricBeam.h"
 
 extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 

@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F19D954_H
-#define GAME_TUNK7F19D954_H
+#ifndef GAME_AANIMATIONEVENTSVIEW_H
+#define GAME_AANIMATIONEVENTSVIEW_H
 
 #include "toshi/Defines.h"
 

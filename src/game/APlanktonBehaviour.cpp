@@ -11,7 +11,7 @@
 #include "game/AAINavigator.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/AAIEnemyNode.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMath.h"
@@ -45,7 +45,7 @@ void APlanktonBehaviour::SelectSchedule()
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
     if (m_fUnk18 > 0.0f)
         return;
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() != 0)
+    if (ASSeqController::ms_pSingleton->IsPlaying() != 0)
         return;
 
     UpdateEnvironment();

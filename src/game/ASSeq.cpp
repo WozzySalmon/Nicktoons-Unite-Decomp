@@ -18,7 +18,6 @@
 #include "game/AWorldStateView.h"
 #include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195F00.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 

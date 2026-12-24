@@ -26,7 +26,7 @@
 #include "game/ABossData.h"
 #include "game/AShadowManagerView.h"
 #include "game/AGlowManagerView.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/AEnemyManager.h"
 #include "game/AWalkerBossBar.h"
 #include "game/ASpawnedEnemyView.h"

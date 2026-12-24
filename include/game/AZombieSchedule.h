@@ -2,7 +2,7 @@
 #define GAME_AZOMBIESCHEDULE_H
 
 #include "game/AAISchedule.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 
 class AAIBehaviour;
 

@@ -22,7 +22,7 @@
 #include "game/AFXShaderHAL.h"
 #include "game/AGUITextureFactory.h"
 #include "game/AMaterialLibraryManagerList.h"
-#include "game/TUnk7F062634.h"
+#include "game/ACollisionHitPool.h"
 #include "game/ALoadingScreenViewport.h"
 #include "toshi/TVertexFactoryResourceInterface.h"
 #include "toshi/TIndexFactoryResourceInterface.h"

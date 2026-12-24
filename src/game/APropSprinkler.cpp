@@ -5,7 +5,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ATimmyWeapon.h"
 #include "game/TModelSceneObjectView.h"
-#include "game/TUnk7F19D954.h"
+#include "game/AAnimationEventsView.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AEntityParams.h"

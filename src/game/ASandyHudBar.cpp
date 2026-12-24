@@ -8,7 +8,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
 
 ASandyHudBar::ASandyHudBar(void *a_pUnk)

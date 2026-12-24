@@ -4,7 +4,7 @@
 #include "toshi/TVector4.h"
 #include "game/APropTrigger.h"
 #include "game/APropWater.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "game/TUnk7F1808E0.h"
 #include "game/AProjectile.h"
 

@@ -13,7 +13,7 @@
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/ASSeqFade.h"
-#include "game/TUnk80195670.h"
+#include "game/AFreeCamera.h"
 #include "game/AVibrationManager.h"
 #include "game/AWorldStateView.h"
 #include "game/ACameraController.h"
@@ -23,7 +23,7 @@
 #include "game/ALevelPieceManager.h"
 #include "game/APlayerManager.h"
 #include "game/AEffectManagers.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/AMusicManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
@@ -122,7 +122,7 @@ void ASSeqState::OnInsertion()
     m_oUnkD0.CreateText(fWidth * 0.9f);
     pRoot->AddChildTail(&m_oUnkD0);
 
-    TUnk80195F00 *pController = TUnk80195F00::ms_pSingleton;
+    ASSeqController *pController = ASSeqController::ms_pSingleton;
     m_pUnkC4 = pController->StartScript(m_oUnk5C.m_pBuffer);
     if (m_pUnkC4 && m_iUnk388)
         m_pUnkC4->m_bUnk48 = m_iUnk388;
@@ -248,7 +248,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         pMusic->SetPausedOverTime(1, 1.0f);
     }
     if (m_iUnkC0 == 1) {
-        ASSeqFade *pFade = TUnk80195F00::ms_pSingleton->m_pFade;
+        ASSeqFade *pFade = ASSeqController::ms_pSingleton->m_pFade;
         TBOOL bFadingIn = !pFade->IsOver() && pFade->m_bFadingIn == TTRUE;
         if (bFadingIn == TTRUE || g_oTheApp.m_unkBC) {
             const TCHAR *szName = m_oUnk5C.m_pBuffer;
@@ -268,15 +268,15 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
     AProjectileManager::ms_pSingleton->Update(a_fDeltaTime);
     AEffectManagers::ms_pSingleton->UpdateManagers(a_fDeltaTime);
-    TUnk80195F00::ms_pSingleton->Update(a_fDeltaTime);
+    ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
     ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
-    ALevelPieceManager::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
+    ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetUnk4());
 
     if (m_pUnkC4->m_bPlaying == 0) {
         RemoveSelf();
         return TTRUE;
     }
-    if (TUnk80195F00::ms_pSingleton->m_pFade->IsFadedOut() && !IsMessageShown())
+    if (ASSeqController::ms_pSingleton->m_pFade->IsFadedOut() && !IsMessageShown())
         m_fUnk3A8 += a_fDeltaTime;
     else
         m_fUnk3A8 = 0.0f;

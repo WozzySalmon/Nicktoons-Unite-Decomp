@@ -3,7 +3,7 @@
 
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/ACameraShake.h"
-#include "game/TUnk7F19D954.h"
+#include "game/AAnimationEventsView.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector2.h"
 #include "toshi/T2DList.h"

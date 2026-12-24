@@ -18,7 +18,8 @@
 #include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/ADoodleBobPool.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
@@ -376,7 +377,7 @@ void AProjectileDoodleBob::StartUnfold()
     oMatrix.Identity();
     oMatrix.SetTranslation(m_vUnk90);
 
-    AFreeCamera *pCamera = TUnk80195670::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
     const TVector4 &rcPos = m_vUnk10;
     TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
     vDirection.Normalise();

@@ -6,7 +6,8 @@
 #include "game/APropInteractable.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/ACollisionManager2.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
@@ -525,9 +526,9 @@ void APropPlatform::StartMoveSound()
 
 TBOOL APropPlatform::IsCameraClose()
 {
-    TBOOL bHasSingleton = (TUnk80195670::ms_pSingleton != TNULL);
+    TBOOL bHasSingleton = (ACameraManager::ms_pSingleton != TNULL);
     if (bHasSingleton == 1) {
-        AFreeCamera *pObject = TUnk80195670::ms_pSingleton->GetUnk4();
+        AFreeCamera *pObject = ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vDistance = pObject->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) - GetTranslation();
         TFLOAT fDistance = fabs(vDistance.Magnitude());
         if (fDistance > m_fUnk254) {

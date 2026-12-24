@@ -1,4 +1,4 @@
-// Unit 0x7F219740-0x7F21A4EC: AEndLevelScoreRow (include/game/TUnk7F219FDC.h), a
+// Unit 0x7F219740-0x7F21A4EC: AEndLevelScoreRow (include/game/AGUIFader.h), a
 // player's row in the end-of-level column.
 #include <new>
 #include "game/AGUIMenu.h"
@@ -13,7 +13,7 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
 #include "game/AGUIMessagePrompt.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AGUIFadingText.h"
 #include "game/AGUIFadingPicture.h"
 #include "game/T2GUIRectangle.h"

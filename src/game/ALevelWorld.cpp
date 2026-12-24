@@ -41,7 +41,7 @@
 #include "game/ASubquestItemManager.h"
 #include "game/AMultiViewportManager.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionFunctor.h"
 #include "game/ACollisionManager2.h"

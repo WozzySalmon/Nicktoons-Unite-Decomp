@@ -18,7 +18,7 @@
 #include "game/AGameplayData.h"
 #include "game/ANTEntityManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk7F2913C4.h"
@@ -229,7 +229,7 @@ void ADeathZone::RemoveAllVictims()
 void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 {
     ANTWorldEntity::Tick(a_fDeltaTime);
-    TINT iUnk = TUnk80195F00::ms_pSingleton->IsPlaying();
+    TINT iUnk = ASSeqController::ms_pSingleton->IsPlaying();
     if (iUnk != 0) {
         if (lbl_80195C18 == 0)
             RemoveAllVictims();

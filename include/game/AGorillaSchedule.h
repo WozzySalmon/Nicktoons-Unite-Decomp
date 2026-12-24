@@ -2,7 +2,7 @@
 #define GAME_AGORILLASCHEDULE_H
 
 #include "game/AAISchedule.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 
 // A gorilla's enemy-independent schedule (0x40 bytes, no data of its own).
 // InitialiseClass registers one schedule "GorillaSchedule_Recoil" (id 0x88)

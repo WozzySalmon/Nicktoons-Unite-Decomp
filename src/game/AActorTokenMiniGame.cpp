@@ -18,7 +18,7 @@
 #include "game/AWorldStateView.h"
 #include "game/ANTEntityManager.h"
 #include "game/AShadowManagerView.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "game/AApplication.h"
@@ -106,7 +106,7 @@ void AActorTokenMiniGame::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() == 1) {
+    if (ASSeqController::ms_pSingleton->IsPlaying() == 1) {
         if (m_iUnk30 != 3)
             PlayIdleAnimation();
     } else {

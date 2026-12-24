@@ -21,7 +21,7 @@
 #include "game/ARewardPickups.h"
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/TUnk7F16B0DC.h"
 #include "game/AEnemyManager.h"
 #include "game/APlayerManager.h"

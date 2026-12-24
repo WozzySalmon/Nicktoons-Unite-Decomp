@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F02F0BCARRAY_H
-#define GAME_TUNK7F02F0BCARRAY_H
+#ifndef GAME_AVIBRATIONENTRY_H
+#define GAME_AVIBRATIONENTRY_H
 
 #include "toshi/Defines.h"
 #include "toshi/T2Vector.h"

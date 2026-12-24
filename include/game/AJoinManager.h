@@ -1,7 +1,7 @@
 #ifndef GAME_AJOINMANAGER_H
 #define GAME_AJOINMANAGER_H
 
-#include "game/TUnk7F02F0BCArray.h"
+#include "game/AVibrationEntry.h"
 #include "toshi/TSingleton.h"
 
 // A TSingleton manager (pointer at lbl_801956B4; vtable at 0xF0).

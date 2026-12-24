@@ -13,7 +13,7 @@
 #include "game/ATriggerCounter.h"
 #include "game/APickup2.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "game/AModelLighting.h"
 #include "game/ATriggerUtil.h"
 #include "game/AEntityHash.h"

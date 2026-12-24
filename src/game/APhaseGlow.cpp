@@ -25,7 +25,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 
 extern T2GlobalAllocator lbl_80197624;
 extern TPString8 lbl_80196FAC __asm__("lbl_80196FAC");

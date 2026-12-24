@@ -2,7 +2,7 @@
 #define GAME_AJELLYFISHSCHEDULE_H
 
 #include "game/AAISchedule.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 #include "toshi/TVector4.h"
 
 // A jellyfish's schedule (0x40 bytes), an AAISchedule rather than an enemy

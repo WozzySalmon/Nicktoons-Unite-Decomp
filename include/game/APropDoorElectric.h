@@ -2,7 +2,7 @@
 #define GAME_APROPDOORELECTRIC_H
 
 #include "game/AWorldPropStatic.h"
-#include "game/TUnk7F14152C.h"
+#include "game/AElectricBeam.h"
 
 // A static prop with three electric beams (0x1B0 bytes). The beams are at
 // +0x110, 0x34 bytes apart; m_iUnk1AC says whether the beams have been

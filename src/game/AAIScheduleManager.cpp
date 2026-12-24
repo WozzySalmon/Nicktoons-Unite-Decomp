@@ -1,6 +1,6 @@
 // Unit 0x7F1C2810-0x7F1C2928: AAIScheduleManager.
 #include <new>
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 
 AAIScheduleManager::AAIScheduleManager()
 {

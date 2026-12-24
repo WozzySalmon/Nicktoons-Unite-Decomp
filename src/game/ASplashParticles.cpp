@@ -2,7 +2,7 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F226548Inline.h"
+#include "game/ASplashParticlesInline.h"
 #include "game/ARandom.h"
 
 ASplashParticles::ASplashParticles() : m_oVelocities(4, 10)

@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F16B0DC_H
 #define GAME_TUNK7F16B0DC_H
 
-#include "game/TUnk7F069A64.h"
+#include "game/AEntityParamList.h"
 #include "toshi/TPString8.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"

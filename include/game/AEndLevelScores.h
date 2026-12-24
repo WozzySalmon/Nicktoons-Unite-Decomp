@@ -2,7 +2,7 @@
 #define GAME_AENDLEVELSCORES_H
 
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2Array.h"
 

@@ -1,5 +1,5 @@
-#ifndef GAME_TUNK7F219FDC_H
-#define GAME_TUNK7F219FDC_H
+#ifndef GAME_AGUIFADER_H
+#define GAME_AGUIFADER_H
 
 #include "game/T2GUIElement.h"
 

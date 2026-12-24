@@ -2,7 +2,7 @@
 // system that also fades its quads along a curve between two corner sets.
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F226548Inline.h"
+#include "game/ASplashParticlesInline.h"
 #include "toshi/TMath.h"
 
 // The effect (constructor fn_7F2204E4, vtable lbl_800A57A8, 0x1C0 bytes).

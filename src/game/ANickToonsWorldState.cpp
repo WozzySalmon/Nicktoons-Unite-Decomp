@@ -21,7 +21,7 @@
 #include "game/AGoddardSaveState.h"
 #include "game/ASoundManager.h"
 #include "game/AHudData.h"
-#include "game/TUnk80195670.h"
+#include "game/AFreeCamera.h"
 #include "game/AJoinManager.h"
 #include "game/AVibrationManager.h"
 #include "game/ALetterBoxHudElement.h"
@@ -39,7 +39,7 @@
 #include "game/AWeaponManager.h"
 #include "game/ALevelPieceManager.h"
 #include "game/APlayerManager.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/ALevelWorldView.h"
 #include "toshi/T2Locale.h"
 #include "game/TLevelEntry.h"
@@ -157,7 +157,7 @@ void ANickToonsWorldState::OnInsertion()
 {
     g_oTheApp.SetUnk74(1);
     m_pUnk64 = Unk7F06FB78(TMalloc(0x560, TNULL, TNULL, -1), m_pUnk58);
-    TUnk80195F00::ms_pSingleton->FindActors();
+    ASSeqController::ms_pSingleton->FindActors();
     SetFreeMode(m_pUnk64, APlayerManager::ms_pSingleton->GetPlayer(0));
     SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
     AssignFirstDevice();

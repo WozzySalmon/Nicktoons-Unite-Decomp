@@ -8,7 +8,7 @@
 #include "game/APropTrigger.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195F00.h"
+#include "game/ASSeqController.h"
 #include "game/ANTCharEntity.h"
 
 extern T2GlobalAllocator lbl_80197624;
@@ -93,7 +93,7 @@ void APropTrigger::Tick(TFLOAT a_fDeltaTime)
 
 void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    if (TUnk80195F00::ms_pSingleton->IsPlaying() == TTRUE)
+    if (ASSeqController::ms_pSingleton->IsPlaying() == TTRUE)
         return;
     if (m_bTriggerOnce == TFALSE || (m_bTriggerOnce == TTRUE && m_iUnkE0 == 0)) {
         if (AcceptsObject(a_rObject)) {

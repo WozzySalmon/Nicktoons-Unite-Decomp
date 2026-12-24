@@ -11,7 +11,7 @@
 #include "game/AMotorComponent.h"
 #include "game/ANTCharEntity.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F062634.h"
+#include "game/ACollisionHitPool.h"
 #include "game/AAIJumpTrajectory.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"

@@ -18,7 +18,7 @@
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/APropPlatform.h"
 #include "game/AShield.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 #include "game/AProjectilePlanktonPulseGrenade.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");

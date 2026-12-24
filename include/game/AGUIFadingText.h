@@ -1,7 +1,7 @@
 #ifndef GAME_AGUIFADINGTEXT_H
 #define GAME_AGUIFADINGTEXT_H
 
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/T2GUITextBox.h"
 
 // A text element (0x11C bytes, constructor fn_7F20E4B0, code in

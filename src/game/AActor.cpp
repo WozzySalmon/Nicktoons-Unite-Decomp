@@ -10,7 +10,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/ABossData.h"
 #include "game/AProjectileManager.h"
-#include "game/TUnk7F19D954.h"
+#include "game/AAnimationEventsView.h"
 #include "toshi/TStringManager.h"
 
 // The string table and the singleton objects are owned by other units.

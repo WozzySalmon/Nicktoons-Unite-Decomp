@@ -15,7 +15,7 @@
 #include "game/ABossData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F063540.h"
+#include "game/ACollisionHitView.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_80196FD4;

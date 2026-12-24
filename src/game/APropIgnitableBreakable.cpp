@@ -7,7 +7,8 @@
 // "bad_alloc", so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
 #include "game/APropIgnitableBreakable.h"
-#include "game/TUnk80195670.h"
+#include "game/AApplication.h"
+#include "game/AFreeCamera.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk7F021524.h"
 #include "game/AModelManager.h"
@@ -49,7 +50,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
 
 void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
 {
-    TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
+    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
     if (iNear == 0) {
         SetFireSound(0);

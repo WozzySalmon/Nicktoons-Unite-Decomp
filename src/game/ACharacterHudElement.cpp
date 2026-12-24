@@ -7,7 +7,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AGUIPictureEntry.h"
 
 ACharacterHudElement::ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair a_oSize,

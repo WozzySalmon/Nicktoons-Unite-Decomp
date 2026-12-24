@@ -5,7 +5,7 @@
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
 #include "game/AGameplayData.h"
-#include "game/TUnk7F19D954.h"
+#include "game/AAnimationEventsView.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACollisionFunctor.h"

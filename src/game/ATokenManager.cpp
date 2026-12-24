@@ -5,7 +5,7 @@
 #include "game/ALevelWorldView.h"
 #include "game/ACameraController.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F1C27E4.h"
+#include "game/AAIScheduleManager.h"
 #include "game/AAITargetRegistry.h"
 #include "game/ASubquestItemManager.h"
 #include "game/APlayerEntity.h"

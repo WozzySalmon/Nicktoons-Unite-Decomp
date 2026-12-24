@@ -1,7 +1,7 @@
 #ifndef GAME_AHUDCOUNTICON_H
 #define GAME_AHUDCOUNTICON_H
 
-#include "game/TUnk7F219FDC.h"
+#include "game/AGUIFader.h"
 #include "game/AGUIFadingPicture.h"
 #include "game/AGUIFadingText.h"
 

@@ -93,7 +93,7 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     AProjectileManager::ms_pSingleton->Update(a_fDeltaTime);
     AEffectManagers::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
-    ALevelPieceManager::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
+    ALevelPieceManager::ms_pSingleton->Update(ACameraManager::ms_pSingleton->GetUnk4());
 
     if (m_Unk58.m_fUnk5C > 0.0f) {
         m_Unk58.m_fUnk5C -= a_fDeltaTime;
