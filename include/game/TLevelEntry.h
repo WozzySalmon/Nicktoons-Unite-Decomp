@@ -29,7 +29,7 @@ struct TLevelEntry {
     TINT m_iUnk4C;              // 0x4C
 };
 
-// The level-table functions (game/Unk7F06D3C0.cpp, the file before
+// The level-table functions (game/ALevelTable.cpp, the file before
 // ANickToonsWorldState's). Their names are their addresses.
 
 // The table entry of a level (the table is the 18 entries at 0x80051A48).

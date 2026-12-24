@@ -38,7 +38,7 @@ extern T2GlobalAllocator lbl_80197624;
 
 // The vector template's functions (game/Unk7F138780.cpp).
 
-// A proximity test on an entity (game/Unk7F1B6EEC.cpp).
+// A proximity test on an entity (game/ADirectionHelpers.cpp).
 
 TDEFINE_CLASS(AProjectileDoodleBob, TObject, 0x10000, 16);
 

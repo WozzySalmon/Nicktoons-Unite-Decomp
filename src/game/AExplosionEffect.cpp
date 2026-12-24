@@ -9,7 +9,7 @@
 #include "game/TUnk800B82B4.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AProjectileDebris.h"
-#include "game/Unk7F1AA84C.h"
+#include "game/ARandomHelpers.h"
 
 // Functions and data defined in other files (some still the original's
 // code, so named by address).

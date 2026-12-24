@@ -895,12 +895,12 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     destructor is renamed `_._10AHUDParams`, since a non-virtual
     destructor can't take an `__asm__` name.
 - `game/ANTGameState.cpp` is linked: the end of the old
-  `game/Unk7F0123BC.cpp` (0x7F012BB0-0x7F012F1C). The five functions
+  `game/ATextFormat.cpp` (0x7F012BB0-0x7F012F1C). The five functions
   before its `GetClass` are another source file with no static
   initialiser (so no `.ctors` entry, and dtk had merged it): text
   helpers with their own `"bad_alloc"` at 0x80045960 and strings
   (`"command"`, 16-bit `"%d"`, `"*ERROR*"`); two of them are called from
-  11 units. They keep the name `game/Unk7F0123BC.cpp` (linked since: see the
+  11 units. They keep the name `game/ATextFormat.cpp` (linked since: see the
   section "Unk7F0123BC (text formatting)"). `TClass::IsA` now returns `bool`: `!IsA(...)` compiled to an
   `xori`, which GCC emits only for a value known to be 0 or 1 (IsA
   itself and its other callers compile the same).
@@ -1651,7 +1651,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   original's. Several source forms (inline angle, pointer/reference
   parameters, local matrix/pointer variables, `operator+` versus explicit
   component adds, a local min/max helper) were tried without closing the gap.
-- `game/ATimmyWeapon.cpp` (was `game/Unk7F18ADD0.cpp`) has its real source but stays NonMatching: `fn_7F18AFF0` still differs (97 vs 103 instructions). ATimmyWeapon is a 0x10-byte `AWeapon` with no data of its own; it overrides `SetVisible` with an empty body and adds six virtuals (two entity get/set, three empty/false, one returning `TVector4::VEC_ZERO`). It is the parent of AWeaponFreezeRay. The file also loads the "PowerupData" symbol out of a TTRB (`LoadPowerupData`/`UnloadPowerupData`, the same shape as `game/AHudDataFile.cpp`), looks up pooled strings (`ATimmyWeapon::CreateModel`/`DestroyModel`) and builds a powerup (`AddNamedAnimation`). The first three are members: their callers pass the weapon's `this` in r3, which none of them reads.
+- `game/ATimmyWeapon.cpp` (was `game/APowerupDataFile.cpp`) has its real source but stays NonMatching: `fn_7F18AFF0` still differs (97 vs 103 instructions). ATimmyWeapon is a 0x10-byte `AWeapon` with no data of its own; it overrides `SetVisible` with an empty body and adds six virtuals (two entity get/set, three empty/false, one returning `TVector4::VEC_ZERO`). It is the parent of AWeaponFreezeRay. The file also loads the "PowerupData" symbol out of a TTRB (`LoadPowerupData`/`UnloadPowerupData`, the same shape as `game/AHudDataFile.cpp`), looks up pooled strings (`ATimmyWeapon::CreateModel`/`DestroyModel`) and builds a powerup (`AddNamedAnimation`). The first three are members: their callers pass the weapon's `this` in r3, which none of them reads.
 - The create functions call `fn_7F18B370`, which is AWeapon's constructor
   (`__7AWeapon` in `symbols.txt`; `include/game/AWeapon.h` declares it plainly
   as `AWeapon();`). ATimmyWeapon itself has no constructor; GCC emits the
@@ -5758,7 +5758,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     the class name) and `.bss` is 0x8012AE70-0x8012AEA0 (just `ms_oClass`).
     All ordinary functions verify; the two `_GLOBAL_` wrappers stay UNVERIFIED
     in fncmp because they call the `scope:local` static initialiser.
-- `game/AEntityAnimUnitTest.cpp` (was `game/Unk7F07496C.cpp`) has its real source
+- `game/AEntityAnimUnitTest.cpp` (was `game/AEntityData.cpp`) has its real source
   but stays NonMatching only in slot 11
   (`Tick__19AEntityAnimUnitTestf`, 107 vs 106 instructions, 46 differ:
   after a float copy and subtraction it orders the word stores before the
@@ -6406,7 +6406,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 - The owner adjust `(AEnemy *)((TUINT8 *)m_pUnk0C - 0x10)` is the only byte
   cast left and every use is commented; other pointers use `static_cast` to
   main's classes. Task tables and interrupt lists have class-prefixed names.
-- `game/Unk7F1AA84C.cpp` has its real source but stays NonMatching. It is a single source file for the whole unit (a split into `game/ATeleportBlocker.cpp` was tried and reverted).
+- `game/ARandomHelpers.cpp` has its real source but stays NonMatching. It is a single source file for the whole unit (a split into `game/ATeleportBlocker.cpp` was tried and reverted).
 - The two free random-position helpers still differ (142/144 instructions, 93 differ; 224/225, 184 differ); `GetRandomInt` and all eleven class functions match (create functions are UNVERIFIED only because their callee has an `fn_` name in `symbols.txt`).
   - `ATeleportBlocker` is a 0xE0-byte `ANTWorldEntity`, alignment 16, version 0. `vtdiff.py lbl_80095A90 lbl_80054DD8` gives only the implicit destructor and slots 34/35 as overrides. Slot 34 reads "AABBDimensions", calls slot 66 with half the box and builds a 0x50-byte `ACollisionObject` at 0x20, then reads "PreventTeleportIntoArea" at 0xD0 (default 1) and "PreventTeleportOutOfArea" at 0xD4 (default 0). Slot 35 copies slot 29's vector and slot 28's pointer into that filter's vectors at 0x10/0x20.
   - The helpers draw a random point from a box with three inlined `TRandom::GetFloat()` calls. ProDG does not cache `&m_pRandrsl[0]` across the draws the way the original does; writing the ISAAC draw explicitly was tried again and was worse (143/144, 133 differ), so the closest honest source using `TRandom::GetFloat()` is kept.
@@ -9078,7 +9078,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
     TINT/TFLOAT as main declares.
   - The remaining differences are register allocation and the original's
     word-store copy in slot 126.
-- `game/AFriendEntity.cpp` (was `game/Unk7F076214.cpp`) has its real source but stays NonMatching: the honest template-based `PushRefs` (93 vs 86 instructions, 91 differences) and `T2DynamicVector::Insert` (31 vs 31 instructions, 8 register-allocation differences) still differ. `Size` and the `Iterator` constructor (argument order `(T2DynamicVector *, TINT)` as the asm shows; `Begin()`/`End()` were updated so APropShakable and the other users still compile) are compiler-emitted template copies and VERIFIED; All other functions, the constructor, destructor and static initialiser are VERIFIED; `_GLOBAL_.I`/`.D` are UNVERIFIED only for their local static-init call. `.rodata` (`0x80053D60-0x800542A0`) and `.bss` (`0x80126B14-0x80126B44`) are split.
+- `game/AFriendEntity.cpp` (was `game/ASortedRefs.cpp`) has its real source but stays NonMatching: the honest template-based `PushRefs` (93 vs 86 instructions, 91 differences) and `T2DynamicVector::Insert` (31 vs 31 instructions, 8 register-allocation differences) still differ. `Size` and the `Iterator` constructor (argument order `(T2DynamicVector *, TINT)` as the asm shows; `Begin()`/`End()` were updated so APropShakable and the other users still compile) are compiler-emitted template copies and VERIFIED; All other functions, the constructor, destructor and static initialiser are VERIFIED; `_GLOBAL_.I`/`.D` are UNVERIFIED only for their local static-init call. `.rodata` (`0x80053D60-0x800542A0`) and `.bss` (`0x80126B14-0x80126B44`) are split.
   - `PushRefs` now uses only `T2DynamicVector<ASortedRef *>`'s own members: `Size()`, `Iterator`, `operator[]` and the new out-of-line `Insert(const Iterator &, const T &)`; the comparison is a template member `Unk7F076214(T, T) const` (compiler-emitted copy, VERIFIED). The free helper functions, proxy structs (`TUnk7F076240Locals`, `TUnk7F076240Local`, `TUnk7F0763A0`) and the one-byte comparator object were deleted. The original names of the three helper addresses were renamed to the template copies' mangled names so `-frepo` emits them.
   - `AFriendEntity` (0x2F0, parent `ANTCharEntity`, NORUNTIME) owns a `ASandyHudBar` HUD message box at 0x2E0 (not main's `ACamera`) and main's `ACharacterVoice` helper at 0x2E8. Main's header was extended, keeping its other declarations; slots 145/146 keep the signatures proven by asm (`TBOOL Unk145()`, `TBOOL Unk146(const TPString8 &)`), with `ASandy.h` consistent. `SayMaybe(TINT)` takes one argument, as does `SayMaybe` (symbol `SayMaybe__13AFriendEntityi`).
   - Main's `ANTCharEntity.h` and `ANTWorldEntityAnimated.h` are used as they are, including `m_iUnk2B4`, `m_pUnk2B8`, `m_iUnk2CC`, `m_vUnk2D0`, `TGenericListener` at 0xD4 and slot 31's `AMotorComponent *`. No other unit's source was edited.
@@ -10329,7 +10329,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
   UNVERIFIED, and 12 still differ (the constructor/destructor, OnDeactivate,
   OnInsertion, OnRemoval, OnResume, OnUpdate, Unk7F06E690, FadeOutHUD,
   CreateTokenHUD, StartOpeningSequence and TriggerEntitiesNamed). The preceding file
-  `game/Unk7F06D3C0.cpp` (NonMatching) holds the five
+  `game/ALevelTable.cpp` (NonMatching) holds the five
   level-table functions, declared in `include/game/TLevelEntry.h`; all five
   VERIFY and keep their address names (`GetLevelEntry__Fi` ...). The callers
   (ANickToonsWorldState, SaveLoad, AGameLoader, the front-end screens, the
@@ -11981,7 +11981,7 @@ Chronological unit-by-unit findings for Nicktoons Unite! (`GNOE78`).
 
 - Retry round (swarm b4), no unit changed: `AWeaponFlareGun` slot `fn_7F18F8D0` still 36/116 differing. Also tried a copy-constructed `vDirection`, normalising before the matrix fetch, and moving `vDirection` or `oDirectionMatrix` in the local declaration order (all 39-110 differing, the stack layout must stay vPosition 8, oMatrix 0x18, vDirection 0x58, oDirectionMatrix 0x68). `AParticleAlpha::Create` still 1 differing (`lbz 3(r4)` vs `lbz 0xb(r1)`); also tried storing through a `TUINT8 *` to the member and a separate `iInit` local (the latter changes the instruction count). `APropSwitchTarget` slot 35: in the original the first (scoped) `TRef` is reached directly from r1 and only the second gets a late `addi r26,r1,8`; ours shares one hoisted address (r25) for both, so the colours of r25/r26 swap.
 
-- `game/Unk7F06D3C0.cpp` (the level table) is linked (5 of 5 functions, all data
+- `game/ALevelTable.cpp` (the level table) is linked (5 of 5 functions, all data
   owned): `.rodata` 0x800505F0-0x80052740, `.data` 0x800B7FF8-0x800B80B0,
   `.sdata` 0x80195928-0x80195958.
   - Written in emission order: the 14 name lists (non-`const` globals, written
@@ -12745,7 +12745,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   - `ACollisionModel.cpp` 0x7F064A8C-0x7F067CF8 (`ACollisionQuery`, the mesh sets `ACollisionModel`/`ACollisionModelSet`, the triangle queries, the `collision_*` name statics; ctors/dtors `0x7F314A40`/`0x7F315328`; rodata 0x8004FB98-0x8004FD60). Not written: `fn_7F065644`, `fn_7F066200`, `fn_7F066A50` (swept sphere, 418/532/547 insns, m2c output is a page of stack arrays).
   - `ACollisionModelInstance.cpp` 0x7F067CF8-0x7F068444 (`ACollisionModelInstance`, the mesh list; rodata 0x8004FD60-0x8004FDF0). `fn_7F068230` differs in the struct copy (`oLocal = *a_pOut`: the original copies with the stack address in `r11` and the source in `r9`, ours the other way round, and ours keeps the stack address in `r4` for the call).
   - `ACollisionObject.cpp` 0x7F068444-0x7F069444 (`ACollisionObject` constructor and ray tests; `fn_7F06878C`, 814 insns, not written; rodata 0x8004FDF0-0x8004FE90).
-  - `Unk7F069444.cpp` 0x7F069444-0x7F069724 (box/sphere tests of `ACollisionObject`, no data but `"bad_alloc"`; rodata 0x8004FE90-0x8004FEA0). `fn_7F069444` differs: the original copies `a_pOut` (`r7`) to `r31` first and reuses `r7` for the fourth word of the half-extent copy; ours puts that word in `r30`.
+  - `ACollisionHelpers.cpp` 0x7F069444-0x7F069724 (box/sphere tests of `ACollisionObject`, no data but `"bad_alloc"`; rodata 0x8004FE90-0x8004FEA0). `fn_7F069444` differs: the original copies `a_pOut` (`r7`) to `r31` first and reuses `r7` for the fourth word of the half-extent copy; ours puts that word in `r30`.
   - `ATeamFunctor.cpp` (**linked**), `ACollisionFunctor.cpp` (**linked**), `AEntityParams.cpp` (**linked**), see below.
   - `ALevelWorld.cpp` 0x7F06A114-0x7F06D3C0 (the level-loading world; ctors/dtors `0x7F314A44`/`0x7F31532C`): not changed. `fn_7F06CAD4`: the original's loop pointer is `&m_aPhases[0].m_pMaterialB` (`this+0x1E8`), ours `this+0x1E4`.
 - **`ACollisionManager2` constructor now verifies**: the singleton store comes before the vtable store, so it is an empty first base class with an inline constructor (`TUnk801958E8Singleton`), as `ACameraControllerSingleton` does. The base takes the 4 bytes at 0 that `m_iUnk0` used (nobody read it).
@@ -12924,7 +12924,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
   APropSwitchPressure, APropLever, APropSwitchSlam,
   APropSwitchSlamRepeating, APropTrampPlatform, ATimmyWeapon.
 - **ATimmyWeapon's unit starts at GetClass (0x7F18AE9C).** The "PowerupData"
-  TRB loader (`fn_7F18ADD0`, `fn_7F18AE60`) is game/Unk7F18ADD0.cpp with
+  TRB loader (`fn_7F18ADD0`, `fn_7F18AE60`) is game/APowerupDataFile.cpp with
   `.rodata` 0x8008C848 and `.sdata` 0x80195C30..0x80195C38; the next
   `"bad_alloc"` (0x8008C860) and 8 zero bytes of `.sdata` (0x80195C38) are a
   code-less unit, game/Unk8008C860.cpp.
@@ -13042,7 +13042,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 
 ## Hidden source files split out and linked
 
-- `game/Unk7F076214.cpp` (0x7F076214-0x7F07642C, Matching): the sorted
+- `game/ASortedRefs.cpp` (0x7F076214-0x7F07642C, Matching): the sorted
   insert of APlayerEntity's target-finder results (`fn_7F076240`), written
   as OpenToshi's `T2SortedVector::Push`/`FindInsertionPoint` on the plain
   `T2DynamicVector` (static inline helpers; the loop index is `TUINT`, the
@@ -13159,7 +13159,7 @@ The shot `AShockwave` (include/game/AShockwave.h, 0xA0 bytes; the missile helper
 
 ## Unk7F0123BC (text formatting, linked)
 
-- `game/Unk7F0123BC.cpp` is linked (`.rodata` 0x80045960-0x800459A0): OpenBarnyard's `ALocale::FormatTags` and `FormatValue` as free functions that keep their `fn_` labels (callers in many units declare them with those). The order is the one-argument wrapper (`fn_7F0123BC`), the two locale-id wrappers, the main `FormatTags` (`fn_7F012500`) and `FormatValue` (`fn_7F012A2C`). Unlike Barnyard, `%{command:NAME}` is handled here (`AInputMapManager::GetCommandCode` of the pooled name, then `GetCommandLocalisedName`), and `FormatValue` has no money or `#` formats: both specs give `"*ERROR*"`, written as two branches (the strings are in that order).
+- `game/ATextFormat.cpp` is linked (`.rodata` 0x80045960-0x800459A0): OpenBarnyard's `ALocale::FormatTags` and `FormatValue` as free functions that keep their `fn_` labels (callers in many units declare them with those). The order is the one-argument wrapper (`fn_7F0123BC`), the two locale-id wrappers, the main `FormatTags` (`fn_7F012500`) and `FormatValue` (`fn_7F012A2C`). Unlike Barnyard, `%{command:NAME}` is handled here (`AInputMapManager::GetCommandCode` of the pooled name, then `GetCommandLocalisedName`), and `FormatValue` has no money or `#` formats: both specs give `"*ERROR*"`, written as two branches (the strings are in that order).
 - Matching details of `fn_7F012500`: `aiSeparators` is declared at function level (otherwise the `TString8()` temporary of the `%N` branch shares its stack slot and the frame is 0x10 bytes smaller); the next character is read through `const TWCHAR *pNext = m_pBuffer + iOpen` (gives `lhzx buf, idx`); `iOpen = iTagPos + 1` is a local and the plain `%` branch sets `iPos = iOpen`; the pool is fetched into a local before the `GetCommandCode` call (the singleton is loaded after the call); the flag is `(bFound != 0) & (bHasName != 0)`; the `%N` digit test is `*(table + (unsigned)c)`; and the `'}'` search goes through a `TString16 &` to the string (the original passes the string's address from a saved register only there).
 - The input-map manager's singleton is reached through `extern AInputMapManager *g_pInputMapManager __asm__("lbl_801956AC")`: `TSingleton<AInputMapManager>::ms_pSingleton` gets that label only in `AInputMapManager.cpp`'s definition, and a specialised declaration with the label is ignored.
 
@@ -17962,7 +17962,7 @@ record's TRef the original keeps `&item + 4` as `4(r31)` (no `lwzu`).
   the null test).
 - The seven are renamed to their compiled names; the stand-ins in
   `ACollisionHitPool.h`, `AGameLoader.cpp`, `ACollisionManager2.cpp`,
-  `ACollisionModel.cpp` and `Unk7F069444.cpp` use the new labels.
+  `ACollisionModel.cpp` and `ACollisionHelpers.cpp` use the new labels.
 
 ### Small fixes from the one-instruction-longer list
 
@@ -19927,7 +19927,7 @@ copies differ and are not merged (75-85 instructions).
   - a `TSTRIPPED` `UnkStripped()` returning `-1.0f` after the grab fills
     the word before the vtables (the next word is alignment).
 
-## game/ACollisionObject.cpp and game/Unk7F069444.cpp (the collision box)
+## game/ACollisionObject.cpp and game/ACollisionHelpers.cpp (the collision box)
 
 - `fn_7F06878C` (`SweptSphereVsBox`, 814 instructions) is written: a sphere
   (radius in f1) moving along a direction against a box, as the twelve
@@ -19951,7 +19951,7 @@ copies differ and are not merged (75-85 instructions).
   (`bgt`, no `cror`); the normal is read through `oPlane.AsVector4()` (y and
   z through the plane's register).
 - With the radius second, the caller `fn_7F069444` matches too (the old
-  difference in `a_pOut`'s register is gone), so `game/Unk7F069444.cpp` is
+  difference in `a_pOut`'s register is gone), so `game/ACollisionHelpers.cpp` is
   linked (`Matching`, `.rodata` 0x8004FE90-0x8004FEA0: only `"bad_alloc"`).
   Its includes were cut to the five headers it needs: the old list pulled in
   the `"[ERROR] %s is too long..."` and `TTexture...HAL` strings.
@@ -20202,7 +20202,7 @@ copies differ and are not merged (75-85 instructions).
   2 left are the matrix slot address `&m_aoUnk70[m_iUnk470]` (`add` before
   `addi 0x70` in the original).
 
-## game/Unk7F07496C, IsJumpState, Unk7F074A90, AEntityAnimUnitTest (split of 0x7F07496C-0x7F075134)
+## game/AEntityData, IsJumpState, Unk7F074A90, AEntityAnimUnitTest (split of 0x7F07496C-0x7F075134)
 
 - The old unit was four original files: `.rodata` has a `"bad_alloc"` at
   0x80053058 (loader: "data/EntityData.trb", "Main"), 0x80053080 (146
@@ -20616,7 +20616,7 @@ Tried with `fncmp --variants`; none of these forms matched:
   speed-copy loop; the original indexes both arrays index-first, as
   through pointers): pointer locals, statement orders and a value local
   don't change it.
-- `game/Unk7F1AA84C.cpp` `GetRandomThrowVelocity` (8 off): only the prologue's
+- `game/ARandomHelpers.cpp` `GetRandomThrowVelocity` (8 off): only the prologue's
   argument moves are scheduled differently.
 - The GUI components' `Paint` (1 off, five files): see the 2026-12-10
   note above; skipped.

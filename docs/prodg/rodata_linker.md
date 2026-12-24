@@ -84,7 +84,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the smaller tables it points to, even though they are declared above it.
   Literals are shared within a unit: a string already written is not written
   again. Internal-linkage objects of 8 bytes or less go to `.sdata2`
-  (`game/Unk7F06D3C0.cpp`, the level table).
+  (`game/ALevelTable.cpp`, the level table).
 
 <!-- archive: L301-L304 -->
 - **`stdarg.h`:** `include/stdarg.h` implements `va_start` as a struct copy,
@@ -279,7 +279,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Every unit's `.rodata` starts with `"bad_alloc"`.** A `"bad_alloc"` in a
   gap between two units' `.rodata` marks a unit of its own. ATimmyWeapon's
   first two functions (the "PowerupData" loader) were such a unit
-  (game/Unk7F18ADD0.cpp), and a second `"bad_alloc"` right after it is a
+  (game/APowerupDataFile.cpp), and a second `"bad_alloc"` right after it is a
   unit with no code at all (game/Unk8008C860.cpp, which also owns 8 zero
   bytes of `.sdata`).
 

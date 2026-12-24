@@ -44,7 +44,7 @@ public:
 };
 
 // Free helpers in this unit.
-TINT GetSprayColour(TINT a_iValue);
-TINT GetSprayType(const TCHAR *a_szName);
+TINT GetWeaponSlotOf(TINT a_iValue);
+TINT GetWeaponByName(const TCHAR *a_szName);
 
 #endif

@@ -23,7 +23,8 @@ No game files are included. You need your own copy of the game.
   from source; the game code (`src/game/`) had 99.7%, with 792 of 800 files
   linked. In all, 15,636 of 17,953 functions match (78.8% of all code, 79.1%
   fuzzy; 898 of 1,078 files linked). Most of the rest is middleware that stays
-  the original's bytes; 9 functions of the game and the engine are left.
+  the original's bytes. 9 functions of the game and the engine still differ; a
+  tenth has the right instructions but its file's constants in another order.
 - Units marked `Matching` in `configure.py` are linked from source, with their
   data; every other unit is still linked from the original bytes. Functions
   count as matching only in objdiff's strict mode (every call and data target

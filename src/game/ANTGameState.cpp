@@ -1,4 +1,4 @@
-// Unit 0x7F012BB0-0x7F012F1C (was the end of game/Unk7F0123BC.cpp):
+// Unit 0x7F012BB0-0x7F012F1C (was the end of game/ATextFormat.cpp):
 // ANTGameState (include/game/ANTGameState.h).
 
 #include <new>

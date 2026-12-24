@@ -1,6 +1,6 @@
 // Unit 0x7F18AE9C-0x7F18B300: ATimmyWeapon (include/game/ATimmyWeapon.h)
 // and the powerup helpers. The "PowerupData" loader before it is its own
-// unit, game/Unk7F18ADD0.cpp.
+// unit, game/APowerupDataFile.cpp.
 
 #include <new>
 #include "toshi/TRenderName.h"

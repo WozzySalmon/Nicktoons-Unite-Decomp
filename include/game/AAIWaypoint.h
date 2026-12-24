@@ -46,7 +46,7 @@ public:
 
 // The zeroing sequence used by every waypoint maker in AAIPathFinder and
 // AAIPath: the flags byte at 0x28 and the three bytes after it. A free
-// function: an inline member would be written out in game/Unk7F1B6EEC.cpp,
+// function: an inline member would be written out in game/ADirectionHelpers.cpp,
 // the unit that holds the class's vtable (the original has no copy).
 inline void AAIWaypointClearFlags(AAIWaypoint *a_pWaypoint)
 {

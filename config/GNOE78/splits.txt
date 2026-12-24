@@ -197,7 +197,7 @@ game/AGameStateController.cpp:
 	.rodata     start:0x80045890 end:0x80045960
 	.sdata      start:0x80195650 end:0x80195654 align:4
 
-game/Unk7F0123BC.cpp:
+game/ATextFormat.cpp:
 	.vmtext     start:0x7F0123BC end:0x7F012BB0
 	.rodata     start:0x80045960 end:0x800459A0
 
@@ -916,7 +916,7 @@ game/ACollisionObject.cpp:
 	.vmtext     start:0x7F068444 end:0x7F069444
 	.rodata     start:0x8004FDF0 end:0x8004FE90
 
-game/Unk7F069444.cpp:
+game/ACollisionHelpers.cpp:
 	.vmtext     start:0x7F069444 end:0x7F069724
 	.rodata     start:0x8004FE90 end:0x8004FEA0
 
@@ -939,7 +939,7 @@ game/ALevelWorld.cpp:
 	.rodata     start:0x8004FFB8 end:0x800505F0
 	.bss        start:0x80126888 end:0x80126978
 
-game/Unk7F06D3C0.cpp:
+game/ALevelTable.cpp:
 	.vmtext     start:0x7F06D3C0 end:0x7F06D6E0
 	.rodata     start:0x800505F0 end:0x80052740
 	.data       start:0x800B7FF8 end:0x800B80B0
@@ -975,12 +975,12 @@ game/ACameraController.cpp:
 	.bss        start:0x80126A50 end:0x80126A8C
 	.sbss       start:0x80197358 end:0x80197388
 
-game/Unk7F07496C.cpp:
+game/AEntityData.cpp:
 	.vmtext     start:0x7F07496C end:0x7F074A30
 	.rodata     start:0x80053058 end:0x80053080
 	.sdata      start:0x80195998 end:0x8019599C
 
-game/Unk7F074A30.cpp:
+game/ACharStates.cpp:
 	.vmtext     start:0x7F074A30 end:0x7F074A90
 	.rodata     start:0x80053080 end:0x80053928
 
@@ -1002,7 +1002,7 @@ game/AEntityHash.cpp:
 	.rodata     start:0x80053C50 end:0x80053D50
 	.bss        start:0x80126AE4 end:0x80126B14
 
-game/Unk7F076214.cpp:
+game/ASortedRefs.cpp:
 	.vmtext     start:0x7F076214 end:0x7F07642C
 	.rodata     start:0x80053D50 end:0x80053D60
 
@@ -2858,7 +2858,7 @@ game/AProjectileWaterSpray.cpp:
 	.rodata     start:0x8008C6F0 end:0x8008C848
 	.bss        start:0x8012BAE0 end:0x8012BB10
 
-game/Unk7F18ADD0.cpp:
+game/APowerupDataFile.cpp:
 	.vmtext     start:0x7F18ADD0 end:0x7F18AE9C
 	.rodata     start:0x8008C848 end:0x8008C860
 	.sdata      start:0x80195C30 end:0x80195C38
@@ -3249,7 +3249,7 @@ game/AMusicTrigger.cpp:
 	.rodata     start:0x800956D0 end:0x80095A08
 	.bss        start:0x8012C8FC end:0x8012C938
 
-game/Unk7F1AA84C.cpp:
+game/ARandomHelpers.cpp:
 	.vmtext     start:0x7F1AA84C end:0x7F1AAE5C
 	.rodata     start:0x80095A08 end:0x80095A38
 
@@ -3331,7 +3331,7 @@ game/AAISteer.cpp:
 	.bss        start:0x8012CB40 end:0x8012CB70
 	.sbss       start:0x8019747C end:0x80197484
 
-game/Unk7F1B6EEC.cpp:
+game/ADirectionHelpers.cpp:
 	.vmtext     start:0x7F1B6EEC end:0x7F1B721C
 	.rodata     start:0x800975B0 end:0x80097650
 

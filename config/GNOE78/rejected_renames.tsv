@@ -21,3 +21,5 @@
 0x7F053378	Erase__t14T2RedBlackTree2Zt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorZt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorRPt18T2RedBlackTreeNode1Zt6T2Pair3Z8TString8ZP16TKeyframeLibraryZ21Unk7F0534E4ComparatorT1	it is DeleteNodes(Iterator *, Iterator *): it matches with that body and Clear passes two iterator addresses
 0x7F1E1EE8	Unk7F1E1EE8__12TUnk7F1E1E94i	it is the destructor _._12TUnk7F1E1E94 (verifies as ~TUnk7F1E1E94())
 0x7F1948BC	__12TUnk7F1948BCiPCciii	it assigns the name (TString8::operator=) and returns nothing: a method, not a constructor
+0x7F19C7C0	GetSprayColour__Fi	it is a weapon's slot (number modulo 4); it only sits in the water spray's file
+0x7F19C85C	GetSprayType__FPCc	it finds one of the 16 weapons by name

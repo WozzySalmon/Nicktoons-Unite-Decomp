@@ -35,7 +35,7 @@
 #include "toshi/TVector4.h"
 
 extern T2GlobalAllocator lbl_80197624;
-extern TINT GetSprayType(const char *a_szName) __asm__("GetSprayType__FPCc");
+extern TINT GetWeaponByName(const char *a_szName) __asm__("GetWeaponByName__FPCc");
 extern void Unk7F1CAAEC(TINT a_iUnk) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
 extern TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
@@ -324,7 +324,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 {
     const char *pAbility;
     a_pProperties->GetValue(pAbility, "Ability");
-    m_iUnk174 = GetSprayType(pAbility);
+    m_iUnk174 = GetWeaponByName(pAbility);
     m_iUnk190 = AWeaponManager::GetWeaponOwner(m_iUnk174);
 
     const char *pHint;

@@ -119,7 +119,7 @@ void AWeaponManager::RestoreState()
 void AWeaponManager::SetUnlocked(TINT a_iWeapon, TINT a_iGroup, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iGroup);
-    p[GetSprayColour(a_iWeapon)].m_iUnk0 = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk0 = a_iValue;
     StoreToSave();
 }
 
@@ -128,7 +128,7 @@ TINT AWeaponManager::GetCurrentSlot(TINT a_iPlayer)
     AWeaponSlot *p = GetWeapons(a_iPlayer);
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *pWeapon = &pWeapons[a_iPlayer];
-    return p[GetSprayColour(*pWeapon)].m_iUnk14;
+    return p[GetWeaponSlotOf(*pWeapon)].m_iUnk14;
 }
 
 AWeaponSlot *AWeaponManager::GetWeapons(TINT a_iPlayer)
@@ -184,7 +184,7 @@ void AWeaponManager::SelectNext(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = GetWeaponAt(a_iPlayer, GetNextSlot(a_iPlayer, GetSprayColour(*p)));
+    *p = GetWeaponAt(a_iPlayer, GetNextSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
 }
 
@@ -192,7 +192,7 @@ void AWeaponManager::SelectPrevious(TINT a_iPlayer)
 {
     TINT *pWeapons = m_oUnk4.m_aiUnk278;
     TINT *p = &pWeapons[a_iPlayer];
-    *p = GetWeaponAt(a_iPlayer, GetPreviousSlot(a_iPlayer, GetSprayColour(*p)));
+    *p = GetWeaponAt(a_iPlayer, GetPreviousSlot(a_iPlayer, GetWeaponSlotOf(*p)));
     StoreToSave();
 }
 
@@ -260,19 +260,19 @@ TINT AWeaponManager::SetAllLevels(TINT a_iValue)
 TINT AWeaponManager::GetSlot(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetSprayColour(a_iWeapon)].m_iUnk14;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk14;
 }
 
 TINT AWeaponManager::IsUnlocked(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetSprayColour(a_iWeapon)].m_iUnk0;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk0;
 }
 
 TINT AWeaponManager::GetUses(TINT a_iPlayer, TINT a_iWeapon)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetSprayColour(a_iWeapon)].m_iUnk18;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18;
 }
 
 TINT AWeaponManager::GetLevel(TINT a_iPlayer, TINT a_iWeapon)
@@ -280,7 +280,7 @@ TINT AWeaponManager::GetLevel(TINT a_iPlayer, TINT a_iWeapon)
     if (a_iPlayer == 5 || a_iWeapon == 0x11)
         return 0;
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    return p[GetSprayColour(a_iWeapon)].m_iUnk1C;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C;
 }
 
 TINT AWeaponManager::GetWeaponAt(TINT a_iPlayer, TINT a_iGroup)
@@ -314,22 +314,22 @@ TINT AWeaponManager::GetWeaponInSlot(TINT a_iPlayer, TINT a_iWeapon)
 void AWeaponManager::SetUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetSprayColour(a_iWeapon)].m_iUnk18 = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18 = a_iValue;
     StoreToSave();
 }
 
 TINT AWeaponManager::AddUses(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetSprayColour(a_iWeapon)].m_iUnk18 += a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18 += a_iValue;
     StoreToSave();
-    return p[GetSprayColour(a_iWeapon)].m_iUnk18;
+    return p[GetWeaponSlotOf(a_iWeapon)].m_iUnk18;
 }
 
 void AWeaponManager::SetLevel(TINT a_iPlayer, TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(a_iPlayer);
-    p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C = a_iValue;
     StoreToSave();
 }
 
@@ -414,10 +414,10 @@ void AWeaponManager::LoadFromSave(const AGameProgress *a_pSave)
         AWeaponSlot *p = GetWeapons(GetWeaponOwner(i));
         TUINT8 value;
         if (a_pSave->m_aUnk8[i] == 3) {
-            p[GetSprayColour(i)].m_iUnk0 = 0;
+            p[GetWeaponSlotOf(i)].m_iUnk0 = 0;
             value = 0;
         } else {
-            p[GetSprayColour(i)].m_iUnk0 = 1;
+            p[GetWeaponSlotOf(i)].m_iUnk0 = 1;
             value = a_pSave->m_aUnk8[i];
         }
         UpgradeWeapon(i, value);
@@ -429,7 +429,7 @@ void AWeaponManager::LoadFromSave(const AGameProgress *a_pSave)
 void AWeaponManager::UpgradeWeapon(TINT a_iWeapon, TINT a_iValue)
 {
     AWeaponSlot *p = GetWeapons(GetWeaponOwner(a_iWeapon));
-    p[GetSprayColour(a_iWeapon)].m_iUnk1C = a_iValue;
+    p[GetWeaponSlotOf(a_iWeapon)].m_iUnk1C = a_iValue;
     StoreToSave();
 }
 

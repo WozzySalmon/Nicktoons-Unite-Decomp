@@ -26,7 +26,7 @@ extern TPString8 lbl_8019713C __asm__("lbl_8019713C");
 extern TPString8 lbl_801972EC __asm__("lbl_801972EC");
 extern const TFLOAT lbl_80198124 __asm__("lbl_80198124");
 
-TINT GetSprayColour(TINT a_iValue)
+TINT GetWeaponSlotOf(TINT a_iValue)
 {
     switch (a_iValue) {
     case 0: return 0;
@@ -50,7 +50,7 @@ TINT GetSprayColour(TINT a_iValue)
     }
 }
 
-TINT GetSprayType(const TCHAR *a_szName)
+TINT GetWeaponByName(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 0x10; i++) {
         if (TStringManager::String8CompareNoCase(lbl_800B8230[i], a_szName, -1) == 0)

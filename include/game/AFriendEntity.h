@@ -8,7 +8,7 @@
 class TPString8;
 
 // A friend character (0x2F0 bytes), the parent of the playable companions
-// (ASandy...). Its unit, game/Unk7F076214.cpp, is decompiled in
+// (ASandy...). Its unit, game/ASortedRefs.cpp, is decompiled in
 // game/AFriendEntity.cpp. The main vtable is _vt.13AFriendEntity (slots
 // 145-149: Unk145, Unk146, Unk147, Unk148, Unk149); the TObject subobject's
 // is _vt.13AFriendEntity.7TObject.

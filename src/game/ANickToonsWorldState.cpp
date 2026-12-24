@@ -1,6 +1,6 @@
 // game/ANickToonsWorldState.cpp (0x7F06D6E0-0x7F06F144, was
 // game/Unk7F06D6E0.cpp): ANickToonsWorldState (include/game/ANickToonsWorldState.h).
-// The level-table functions before it are src/game/Unk7F06D3C0.cpp.
+// The level-table functions before it are src/game/ALevelTable.cpp.
 
 #define ANICKTOONSWORLDSTATE_SOURCE 1
 

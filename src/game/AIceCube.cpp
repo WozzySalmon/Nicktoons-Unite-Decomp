@@ -18,7 +18,7 @@
 #include "game/AProjectileManager.h"
 #include "game/ACrystalPool.h"
 #include "game/AProjectileDebris.h"
-#include "game/Unk7F1AA84C.h"
+#include "game/ARandomHelpers.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"

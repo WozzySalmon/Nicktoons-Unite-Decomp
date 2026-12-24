@@ -1,9 +1,9 @@
 // Unit 0x7F1AA84C-0x7F1AAE5C: the three random helpers
-// (include/game/Unk7F1AA84C.h). ATeleportBlocker, after them, is its own
+// (include/game/ARandomHelpers.h). ATeleportBlocker, after them, is its own
 // file (game/ATeleportBlocker.cpp).
 
 #include <new>
-#include "game/Unk7F1AA84C.h"
+#include "game/ARandomHelpers.h"
 #include "game/ARandom.h"
 
 TVector4 &GetRandomInBox(TVector4 &a_rOut, const TVector4 *a_pcBox, TINT a_iUnk1, TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2)

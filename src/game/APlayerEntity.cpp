@@ -58,7 +58,7 @@
 #include "game/ASortedRef.h"
 #include "game/ADefaultCollisionFlags.h"
 #include "game/ACharCollisionHits.h"
-#include "game/Unk7F1AA84C.h"
+#include "game/ARandomHelpers.h"
 #include "game/ANTEntityManager.h"
 #include "game/APickupNickToken.h"
 #include "game/APickupSolid.h"
@@ -225,7 +225,7 @@ TBOOL HasLineOfSight(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANT
 
 using TMath::AABBVsAABB;
 
-// The game's "PowerupData" (game/Unk7F18ADD0.cpp): the energy floats.
+// The game's "PowerupData" (game/APowerupDataFile.cpp): the energy floats.
 extern TFLOAT *g_pfUnk80195C34 __asm__("lbl_80195C34");
 
 TINT ToggleInfiniteEnergy();

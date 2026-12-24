@@ -72,7 +72,7 @@ extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
 
 // Helpers in other units (names from their addresses).
 
-// The random-position helpers (defined in game/Unk7F1AA84C.cpp, whose header
+// The random-position helpers (defined in game/ARandomHelpers.cpp, whose header
 // declares their results). GetRandomInBox is declared void here, as this TU's
 // caller saw it in the original (the definition returns the vector): only
 // the void declaration sets up the arguments in the original's order (see

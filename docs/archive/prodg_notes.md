@@ -297,7 +297,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   the smaller tables it points to, even though they are declared above it.
   Literals are shared within a unit: a string already written is not written
   again. Internal-linkage objects of 8 bytes or less go to `.sdata2`
-  (`game/Unk7F06D3C0.cpp`, the level table).
+  (`game/ALevelTable.cpp`, the level table).
 - **`stdarg.h`:** `include/stdarg.h` implements `va_start` as a struct copy,
   which ProDG inlines; GCC's bundled header uses `__builtin_memcpy`, which
   ProDG turns into a `memcpy` call.
@@ -1482,7 +1482,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Every unit's `.rodata` starts with `"bad_alloc"`.** A `"bad_alloc"` in a
   gap between two units' `.rodata` marks a unit of its own. ATimmyWeapon's
   first two functions (the "PowerupData" loader) were such a unit
-  (game/Unk7F18ADD0.cpp), and a second `"bad_alloc"` right after it is a
+  (game/APowerupDataFile.cpp), and a second `"bad_alloc"` right after it is a
   unit with no code at all (game/Unk8008C860.cpp, which also owns 8 zero
   bytes of `.sdata`).
 - **`.sdata` holds objects of up to 8 bytes.** A 12-byte object goes to
