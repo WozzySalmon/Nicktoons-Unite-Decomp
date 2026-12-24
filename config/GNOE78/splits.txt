@@ -3345,6 +3345,7 @@ game/AAINavigator.cpp:
 	.dtors      start:0x7F315814 end:0x7F315818
 	.rodata     start:0x80097C50 end:0x80097DC8
 	.bss        start:0x8012CC20 end:0x8012CC80
+	.sdata2     start:0x801981C8 end:0x801981CC
 
 game/AAIPath.cpp:
 	.vmtext     start:0x7F1BDB3C end:0x7F1BE4D0

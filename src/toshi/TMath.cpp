@@ -870,6 +870,14 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     return SweptSphereVsTriangle(a_rcCenter, a_fRadius, a_rcDirection, apVertices, a_rfDistance, a_rcPlane, a_rNormal);
 }
 
+// The plane through three points. Through the references GCC forms each
+// local's address again at the call instead of keeping it in a register; with
+// AsVector3() in place of the casts it keeps them.
+static inline void SetPlane(TPlane &a_rPlane, const TVector4 &a_rcPoint1, const TVector4 &a_rcPoint2, const TVector4 &a_rcPoint3)
+{
+    a_rPlane.Unk7F294944((const TVector3 &)a_rcPoint1, (const TVector3 &)a_rcPoint2, (const TVector3 &)a_rcPoint3);
+}
+
 TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                                   const TVector4 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
                                   TVector4 &a_rNormal)
@@ -894,16 +902,16 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
     // The face.
     if (fDirDot < 0.0f && fPlaneDist > a_fRadius - s_fEpsilon) {
-        TFLOAT fGap = fPlaneDist - a_fRadius;
-        if (fGap < 0.0f)
-            fGap = 0.0f;
+        fPlaneDist -= a_fRadius;
+        if (fPlaneDist < 0.0f)
+            fPlaneDist = 0.0f;
 
-        TFLOAT fT = -fGap / fDirDot;
+        TFLOAT fT = -fPlaneDist / fDirDot;
         TVector4 vecPoint = a_rcCenter + vecDirection * fT;
 
         if (fT < a_rfDistance && IsPointInTriangle(*a_ppVertices[0], *a_ppVertices[1], *a_ppVertices[2], vecPoint)) {
             a_rfDistance = fT;
-            a_rNormal.Set(rcPlaneNormal.x, rcPlaneNormal.y, rcPlaneNormal.z, 1.0f);
+            a_rNormal = rcPlaneNormal;
             iResult = 1;
         }
     }
@@ -923,7 +931,7 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 
             if (!(fHit2 < -s_fEpsilon || fHit2 >= a_rfDistance)) {
                 if (!(fHit1 < -s_fEpsilon || fHit1 >= a_rfDistance))
-                    fT = (fHit1 > fHit2) ? fHit2 : fHit1;
+                    fT = fHit1 > fHit2 ? fHit2 : fHit1;
                 else
                     fT = fHit2;
             } else {
@@ -948,14 +956,13 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
     for (i = 0; i < 3; i++) {
         TVector4 vecStart = *a_ppVertices[i];
         TINT iNext = i + 1;
-        if (i == 2)
+        if (iNext == 3)
             iNext = 0;
         TVector4 vecEnd = *a_ppVertices[iNext];
 
         // The plane through the edge, along the movement.
         TPlane oEdgePlane;
-        oEdgePlane.Unk7F294944(vecStart.AsVector3(), vecEnd.AsVector3(), (vecEnd - vecDirection).AsVector3());
-        const TVector3 &rcEdgeNormal = oEdgePlane.m_Normal;
+        SetPlane(oEdgePlane, vecStart, vecEnd, vecEnd - vecDirection);
 
         TFLOAT fEdgeDist = oEdgePlane.GetDistance(a_rcCenter);
 
@@ -974,9 +981,9 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
         TVector4 vecTouch = vecToEdge * fCircleRadius + vecCircleCenter;
 
         // Drops the normal's largest axis and crosses the lines in 2D.
-        TFLOAT fAbsX = Abs(rcEdgeNormal.x);
-        TFLOAT fAbsY = Abs(rcEdgeNormal.y);
-        TFLOAT fAbsZ = Abs(rcEdgeNormal.z);
+        TFLOAT fAbsX = Abs(oEdgePlane.GetNormal().x);
+        TFLOAT fAbsY = Abs(oEdgePlane.GetNormal().y);
+        TFLOAT fAbsZ = Abs(oEdgePlane.GetNormal().z);
         TINT iAxis1 = 0;
         TINT iAxis2 = 1;
 

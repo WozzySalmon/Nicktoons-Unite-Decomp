@@ -20,6 +20,13 @@ public:
 
 class AAIWaypoint : public T2DList<AAIWaypoint>::Node {
 public:
+    // m_uiFlags (names from Volcano Island's)
+    enum {
+        FLAG_Unk1 = 0x1, // the path's optimisation doesn't cut it
+        FLAG_Jump = 0x2,
+        FLAG_Fly = 0x4,
+    };
+
     TUINT8 m_aUnk08[8];             // 0x08
     TVector4 m_vPosition;           // 0x10
     TFLOAT m_fRadius;               // 0x20: 0.01f
@@ -81,6 +88,20 @@ inline TBOOL AAIWaypointIsFlagSet(const TUINT8 (&a_rauiFlags)[1], TUINT8 a_uiBit
     if ((a_rauiFlags[a_uiBit / 8] & (1 << (a_uiBit % 8))) == 0)
         return TFALSE;
     return TTRUE;
+}
+
+// The same by mask, and one without the branches (AAINavigator::SetGoalWaypoint
+// has both kinds, here and in Volcano Island: they give other registers).
+inline TBOOL AAIWaypointIsFlagSet(const AAIWaypoint *a_pWaypoint, TUINT8 a_uiFlag)
+{
+    if ((a_pWaypoint->m_uiFlags & a_uiFlag) == 0)
+        return TFALSE;
+    return TTRUE;
+}
+
+inline TBOOL AAIWaypointIsFlagged(const AAIWaypoint *a_pWaypoint, TUINT8 a_uiFlag)
+{
+    return (a_pWaypoint->m_uiFlags & a_uiFlag) != 0;
 }
 
 #endif

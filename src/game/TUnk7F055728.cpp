@@ -295,6 +295,12 @@ TBOOL TUnk7F055728::Init()
     return Unk7F062284(this) == 1;
 }
 
+// The fog colour from 0 to 255. The name is made up.
+static inline void SetFogColour(TRenderContext *a_pContext, TINT a_iR, TINT a_iG, TINT a_iB)
+{
+    a_pContext->m_FogColor.Set(a_iR / 255.0f, a_iG / 255.0f, a_iB / 255.0f, 0.0f);
+}
+
 // Creates the shaders, the model loader and the keyframe library manager,
 // then sets the fog and the ambient colour from the lighting object.
 TBOOL TUnk7F055728::Unk55CD0()
@@ -313,11 +319,7 @@ TBOOL TUnk7F055728::Unk55CD0()
     TINT iG = pLight->m_aucUnk18[1];
     TINT iB = pLight->m_aucUnk18[2];
     TRenderContext *pContext = m_pUnk8->m_pRenderCtx;
-    TVector4 &rFog = pContext->m_FogColor;
-    rFog.x = (TFLOAT)iR * (1.0f / 255.0f);
-    rFog.w = 0.0f;
-    rFog.y = (TFLOAT)iG * (1.0f / 255.0f);
-    rFog.z = (TFLOAT)iB * (1.0f / 255.0f);
+    SetFogColour(pContext, iR, iG, iB);
     pContext->SetFogDistance(m_fUnk14 * pLight->m_fUnk10, m_fUnk14 * pLight->m_fUnk14);
     TBOOL bFog = TTRUE;
     if (pLight->m_ucUnk30 == 0)

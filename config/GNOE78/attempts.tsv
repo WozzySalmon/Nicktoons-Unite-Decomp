@@ -3771,3 +3771,7 @@ fn_7F21EAB0	game/Unk7F21C73C	7F21EAB0	claude	2026-12-23	matched	102 -> 20 with P
 Unk7F0379D8__FP18AGUITextureFactoryPCUciRiT3	game/AGUITextureFactory	7F0379D8	claude	2026-12-23	closer	58 -> 5 with ProDG 3.9.3; left: a_pData read from r4 while the start pointer is in r29; 120 pointer forms tried
 Unk7F1B83D4__12AAIBehaviourP14ANTWorldEntity	game/AAIBehaviour	7F1B83D4	claude	2026-12-23	matched	11 -> 0: the engine's own T2SortedList<..>::Push instead of a loop written out in a helper (Volcano Island's AddToEnemyList)
 Unk7F1B8A80__12AAIBehaviourf	game/AAIBehaviour	7F1B8A80	claude	2026-12-23	matched	22 -> 0: same
+SetGoalWaypoint__12AAINavigatorP11AAIWaypointPC8TVector4	game/AAINavigator	7F1BCD08	claude	2026-12-24	matched	Volcano Island's form: jump flag through a helper with == 0 and two returns, fly flag through one with != 0, both by mask
+fn_7F291F40	toshi/TMath	7F291F40	claude	2026-12-24	matched	Volcano Island's SweptSphereVsTriangle: iNext == 3 test, SetPlane inline with TVector3 casts, a_rNormal = rcPlaneNormal, natural compares
+fn_7F21D8F0	game/Unk7F21C73C	7F21D8F0	claude	2026-12-24	closer	register-blind 7 -> 3 (not kept: needs constants in locals): iTotal and iNode both set to 0 first, and Volcano Island's iMaxVerts/iMaxIndices declared at the top of the else. Left: the sizes passed with mr (ours clrlwi), and pNode copied to a second register for every m_pMesh access
+fn_7F055CD0	game/TUnk7F055728	7F055CD0	claude	2026-12-24	matched	2 -> 0: an inline SetFogColour(context, r, g, b) that calls Set(r / 255.0f, ..., 0.0f)
