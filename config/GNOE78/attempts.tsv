@@ -3780,3 +3780,4 @@ GetCommandCode__16AInputMapManagerRC9TPString8	game/AInputMapManager	7F02CF58	cl
 GetDoodadFromKey__16AInputMapManagerRC9TPString8	game/AInputMapManager	7F02D07C	claude	2026-12-24	matched	T2RedBlackTree::Iterator has an empty destructor: End()'s temporary is destroyed in the loop's test, which sets the zero the copied string then uses
 fn_7F1B6FD8	game/Unk7F1B6EEC	7F1B6FD8	claude	2026-12-24	matched	One-line difference (vDir = GetPos() - pos), vDir /= fLength, and a separate in/out distance the trace writes back
 Unk7F1B713C__14ANTWorldEntityPC8TVector4	game/Unk7F1B6EEC	7F1B713C	claude	2026-12-24	matched	same code as fn_7F1B6FD8; the reference trick is gone
+Unk7F0828CC__22AParticleEffectTriggerP12TUnk7F069E78	game/AParticleEffectTrigger	7F12391C	claude	2026-12-24	matched	our logic was wrong: the original stores -1.0f when both times are -1 (its beq lands on the store itself, after the random code); if (min == -1 && max == -1) x = -1; else x = GetFloatMinMax()

@@ -33,11 +33,10 @@ void AParticleEffectTrigger::Unk7F0828CC(TUnk7F069E78 *a_pProperties)
     a_pProperties->Unk7F069CC4(m_bTriggerOnce, "TriggerOnce");
     a_pProperties->Unk7F069E78(m_fMinTime, "MinTime");
     a_pProperties->Unk7F069E78(m_fMaxTime, "MaxTime");
-    if (m_fMinTime != -1.0f || m_fMaxTime != -1.0f) {
-        TFLOAT fMin = m_fMinTime;
-        TFLOAT fMax = m_fMaxTime;
-        m_fUnkD4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-    }
+    if (m_fMinTime == -1.0f && m_fMaxTime == -1.0f)
+        m_fUnkD4 = -1.0f;
+    else
+        m_fUnkD4 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(m_fMinTime, m_fMaxTime);
     a_pProperties->Unk7F06A0D4(m_strType, "Type");
     TVector4 vAABB(6.0f, 6.0f, 6.0f);
     a_pProperties->Unk7F069D88(vAABB, "AABBDimensions");

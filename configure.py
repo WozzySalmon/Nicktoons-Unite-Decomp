@@ -711,7 +711,7 @@ config.libs = [
             Object(Matching, "game/ADripEmitter.cpp"),
             Object(Matching, "game/AProjectilePocketPoofer.cpp"),
             Object(Matching, "game/AWaypointEntity.cpp"),
-            Object(NonMatching, "game/AParticleEffectTrigger.cpp"),
+            Object(Matching, "game/AParticleEffectTrigger.cpp"),
             Object(Matching, "game/APropSwitch.cpp"),
             Object(Matching, "game/ASpriteShaderHAL.cpp"),
             Object(Matching, "game/AShieldCalamitousVlad.cpp"),
