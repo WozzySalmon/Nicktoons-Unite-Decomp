@@ -68,6 +68,8 @@ public:
     // Copies a_rOther's items; the items past them are reset to T().
     void Copy(const T2Vector &a_rOther);
     T2Vector &operator=(const T2Vector &a_rOther);
+    // The items, as T2DynamicVector's Data().
+    T *Data() { return m_aItems; }
     // Through a pointer to the items: GetClosestNodes' binary search keeps
     // that pointer in a register.
     T &At(TINT a_iIndex)

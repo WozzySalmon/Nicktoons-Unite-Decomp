@@ -1141,7 +1141,7 @@ TBOOL TUnk7F064C68::Unk7F066200(TUnk7F067DE0 *a_pList, TVector4 *a_pCentre, TVec
         TFLOAT afAxis[3];
         TVector4 vPoint;
         for (TINT j = 0; j < iCount; j++) {
-            TUnk7F065644Hit &rHit = oHits.m_aItems[j];
+            TUnk7F065644Hit &rHit = oHits.Data()[j];
             vPoint = rcCentre;
             TFLOAT fOldTime = *a_pfTime;
             if (!TMath::SweptAABBVsTriangle(rcCentre, rcExtents, rcDirection, (const TVector3 *const *)rHit.m_apVertices,
@@ -1280,7 +1280,7 @@ TBOOL TUnk7F064C68::Unk7F066A50(TUnk7F067DE0 *a_pList, TVector4 *a_pStart, TFLOA
         TFLOAT fClosest = fNearest;
         iCount = oHits.Size();
         for (TINT i = 0; i < iCount; i++) {
-            TUnk7F066A50Hit &rHit = oHits.m_aItems[i];
+            TUnk7F066A50Hit &rHit = oHits.Data()[i];
             TVector4 vFrom;
             TVector4 vHitNormal;
             TVector4 vAlong;
