@@ -149,7 +149,8 @@ retail `main.dol` and `files/vmtext.bin` byte for byte.
    `tools/rename_class.py OLD=NEW` and `tools/rename_method.py CLASS::OLD=NEW`
    rename a class or a method everywhere (source, symbols, docs, logs).
    `tools/rename_slot.py CLASS.Unk5=NEW` renames a numbered function in a class
-   and all classes derived from it. How names are chosen, and how a new name
+   and all classes derived from it, `tools/rename_member.py CLASS::m_iUnk18=NEW`
+   a class variable. How names are chosen, and how a new name
    can change the code: docs/toshi_engine.md, "Function names".
    - Never mark a renamed symbol `scope:local` (dtk appends `_ADDRESS` and
      objdiff stops pairing it), **except** per-unit compiler-generated

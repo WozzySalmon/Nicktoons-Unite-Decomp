@@ -14,3 +14,4 @@ One line per entry: `- YYYY-MM-DD: text`.
 - 2026-12-22: The game turns out to be compiled with debug info (`-g`): four long-stuck functions match, none break.
 - 2026-12-24: AGUIDisplayContext, TSkeleton, TString and AAnimatableObject link: 9 functions of the game and the engine are left.
 - 2026-12-24: Nearly every function has a name: 15,405 of the game's and engine's 15,646 (9,486 before).
+- 2026-12-24: Two thirds of the class variables have a name: 6,238 of 9,377, plus 520 classes and 200 source files. The game's tuning tables each have their own class.

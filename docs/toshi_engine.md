@@ -385,7 +385,7 @@ factory there) and `TUnk7F062758` (the entity factory).
 ## Function names
 
 The disc has no names except the ones in strings. Of the 15,646 functions of
-the game and the engine, 241 still have an address or a slot number for a name:
+the game and the engine, 235 still have an address or a slot number for a name:
 empty functions, slots that return a constant nobody reads, and code whose
 purpose isn't clear. The middleware units aren't counted.
 
@@ -402,3 +402,20 @@ purpose isn't clear. The middleware units aren't counted.
   - a file's own helper function of that name is hidden inside the class: call
     it as `::Name(...)`.
   The byte check catches all three.
+
+## Variable names
+
+6,238 of 9,377 class variables have a name; of the rest, about 780 are padding.
+
+- **The best proof is a string:** `GetFloat(m_fShrinkTime, "ShrinkTime")` reads
+  a level property, so the variable has the property's name.
+  `tools/propnames.py` lists the ones that differ.
+- **Then the code, not the comment.** Header comments were often written while
+  only one user was known. About 40 names taken from comments were wrong (the
+  "volume" that `GetCuePitch` fills, "TriggerOnce" and "ForceUnshadow" the
+  wrong way round). Look at two or three uses before naming.
+- `tools/rename_member.py` renames them: `m_iUnk18` is in 23 classes, so the
+  compiler says which one a use belongs to.
+- **Data tables:** the pointers in `AGameplayData` and `ABossData` each point to
+  their own table (`AEffectTuning`, `AWaterTuning`, `ABossTuning`, ...). When one
+  class serves several pointers, its names are wrong for all but one: split it.
