@@ -30,9 +30,9 @@ AProjectileCrockerSpawnGrunt::~AProjectileCrockerSpawnGrunt()
 
 void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     {
@@ -77,13 +77,13 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
                                                  TNULL, 1);
         Finish();
     } else {
-        TVector4 vDirection = vPredict - m_vUnk10;
+        TVector4 vDirection = vPredict - m_vPosition;
         vDirection.Normalise();
-        TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
+        TFLOAT fDistance = TVector4::Distance(m_vPosition, vPredict);
 
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
+            m_vPosition, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);
             if (!pHit->m_pOwner->IsA(&ANTWorldEntity::ms_oClass))
@@ -91,14 +91,14 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
                                                          1, TNULL, 1);
             // The hit point and the surface normal: the original computes
             // both and uses neither.
-            TVector4 vHitPoint = m_vUnk10 + vDirection * fDistance;
+            TVector4 vHitPoint = m_vPosition + vDirection * fDistance;
             TVector4 vNormal = vDirection;
             vNormal.Negate3();
             Finish();
         } else {
-            m_pModel1->SetPosition(m_vUnk10);
-            m_pModel2->SetPosition(m_vUnk10);
-            m_vUnk10 = vPredict;
+            m_pModel1->SetPosition(m_vPosition);
+            m_pModel2->SetPosition(m_vPosition);
+            m_vPosition = vPredict;
         }
     }
 }
@@ -132,7 +132,7 @@ void AProjectileCrockerSpawnGrunt::OnLifeTimeEnd()
 void AProjectileCrockerSpawnGrunt::LaunchAt(const TVector4 &a_rUnk)
 {
     TVector4 vParams(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Create(vParams, m_vUnk10, a_rUnk, m_vUnk10.y - 1.0f);
+    m_oUnk50.Create(vParams, m_vPosition, a_rUnk, m_vPosition.y - 1.0f);
 }
 
 // A stand-in for a function the original linker removed: the -1.0f just

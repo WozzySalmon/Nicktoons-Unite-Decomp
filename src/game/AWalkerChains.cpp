@@ -170,7 +170,7 @@ void AWalkerChains::MoveParticles(TFLOAT a_fDeltaTime)
         m_aRings[i].GetTranslation().y -= m_pOwner->GetEffectHeight() + ms_afHeights[i];
         m_aRings[i].RotateX2(g_fHalfPi);
         if (m_apChains[i])
-            m_apChains[i]->m_vUnk10 = m_aRings[i].GetTranslation();
+            m_apChains[i]->m_vPosition = m_aRings[i].GetTranslation();
     }
 }
 

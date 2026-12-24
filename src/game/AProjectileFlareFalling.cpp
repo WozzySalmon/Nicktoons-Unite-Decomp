@@ -31,9 +31,9 @@ AProjectileFlareFalling::~AProjectileFlareFalling() {}
 
 void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_fTimeLeft = 4.0f;
@@ -43,8 +43,8 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pFlameEffect)->GetEmitter(lbl_80196F94);
         m_pFlame = (AParticle *)pObj->EmitOne();
         if (m_pFlame) {
-            m_pFlame->m_vUnk10 = a_rUnk10;
-            m_pFlame->m_fUnk5C = 1.5625f;
+            m_pFlame->m_vPosition = a_rUnk10;
+            m_pFlame->m_fSize = 1.5625f;
         }
     }
     m_oUnk5C.Start();
@@ -52,7 +52,7 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
 
 void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_fTimeLeft -= a_fDeltaTime;
@@ -67,29 +67,29 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
 
     if (m_iToggle != 0 && m_pFlame) {
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.75f, 1.25f) * 0.25f;
-        m_pFlame->m_fUnk5C = fScale * m_fTimeLeft / 0.64f;
+        m_pFlame->m_fSize = fScale * m_fTimeLeft / 0.64f;
     }
 
     m_iToggle ^= 1;
-    m_vUnk20.y += a_fDeltaTime * 4.0f;
-    m_vUnk20.Add(m_vUnk20 * -4.0f * a_fDeltaTime);
+    m_vVelocity.y += a_fDeltaTime * 4.0f;
+    m_vVelocity.Add(m_vVelocity * -4.0f * a_fDeltaTime);
 
-    TVector4 vOld(m_vUnk10);
+    TVector4 vOld(m_vPosition);
     AProjectile::Update(a_fDeltaTime);
 
-    TVector4 vDelta = m_vUnk10 - vOld;
+    TVector4 vDelta = m_vPosition - vOld;
     TFLOAT fMagnitude = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMagnitude);
 
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
-        m_vUnk20 = TVector4::VEC_ZERO;
-        m_vUnk10 = vOld;
+        m_vVelocity = TVector4::VEC_ZERO;
+        m_vPosition = vOld;
         Finish();
         return;
     }
 
     if (m_pFlame) {
-        m_pFlame->m_vUnk10 = m_vUnk10;
+        m_pFlame->m_vPosition = m_vPosition;
     }
     m_oUnk5C.UpdateBelowOwner();
     IgniteNearby(5.0f);
@@ -97,7 +97,7 @@ void AProjectileFlareFalling::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileFlareFalling::IgniteNearby(TFLOAT a_fUnk)
 {
-    TVector4 oBox(m_vUnk10);
+    TVector4 oBox(m_vPosition);
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&oBox, a_fUnk, &uiCount, TNULL, 0, 500, 0);
 
@@ -145,7 +145,7 @@ void AProjectileFlareFalling::OnLifeTimeEnd()
 TFLOAT AProjectileFlareFalling::GetShadowHeight()
 {
     if (m_pFlame != TNULL)
-        return m_pFlame->m_fUnk5C;
+        return m_pFlame->m_fSize;
     return 0.0f;
 }
 

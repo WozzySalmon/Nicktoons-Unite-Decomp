@@ -272,7 +272,7 @@ void ACharacterHud::UpdateName()
             m_pName->GetText()->SetText(wszName);
             m_pName->GetText()->SetLayoutWidth(m_pFont->GetWidth(wszName, 1.0f));
             if (iPlayer != 4)
-                m_pName->GetText()->m_iUnk3C = APlayerManager::ms_pSingleton->GetColour(iPlayer);
+                m_pName->GetText()->m_iColour = APlayerManager::ms_pSingleton->GetColour(iPlayer);
             m_pName->GetText()->SetAlpha(1.0f);
             m_pName->SetAlphaAnimation(TTRUE, 0, TTRUE);
         }

@@ -84,7 +84,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
 {
     m_pHolder = a_pEntity;
     m_iFollowsTarget = a_iUnk2;
-    m_vUnk10 = a_rcTransform.GetTranslation();
+    m_vPosition = a_rcTransform.GetTranslation();
 
     m_pAnimatable->GetModelRef()->SetMatrix(a_rcTransform);
     m_pAnimatable->GetModelRef()->SetOpacity(1.0f);
@@ -96,7 +96,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
         m_fConeScale = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk34;
         TVector4 vDirection = a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD) *
                               -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk38;
-        m_vUnk20 = vDirection;
+        m_vVelocity = vDirection;
     } else {
         m_fConeScale = 1.0f;
     }
@@ -108,7 +108,7 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     // Computed and dropped, as in the original (the offset of the cone's
     // bone from the launch point, y and z swapped).
     TVector4 vOffset = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-    const TVector4 &rcPosition = m_vUnk10;
+    const TVector4 &rcPosition = m_vPosition;
     vOffset -= rcPosition;
     TFLOAT fY = vOffset.y;
     vOffset.y = vOffset.z;
@@ -121,7 +121,7 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
 
     if (m_iFollowsTarget != 0) {
         TRef<AModelInstance> oModel(m_pAnimatable->GetModelRef());
-        oModel->SetPosition(m_vUnk10);
+        oModel->SetPosition(m_vPosition);
     }
     m_pAnimatable->Update(a_fDeltaTime);
 

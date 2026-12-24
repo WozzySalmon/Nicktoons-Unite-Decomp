@@ -24,8 +24,8 @@ TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeig
     T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     AHudLivesCounter *pElement = new AHudLivesCounter();
     m_pElement = pElement;
-    pElement->m_iUnk2C = 0;
-    pElement->m_iUnk30 = 0;
+    pElement->m_iAnchor = 0;
+    pElement->m_iPivot = 0;
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
     m_pElement->SetDimensions(a_fWidth, a_fHeight);

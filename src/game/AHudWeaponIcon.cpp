@@ -83,7 +83,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
 
     m_pPicture1 = new AGUIFadingPicture();
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk318);
-    m_pPicture1->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture1->SetAttachment(4, 4);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
@@ -99,7 +99,7 @@ AHudWeaponIcon::AHudWeaponIcon(void *a_pOwner, TFLOAT a_fUnk)
     m_pPicture2 = new AGUIFadingPicture();
     TINT iKey = AWeaponManager::ms_pSingleton->GetWeaponBySlot(((AHudWeaponIconOwner *)m_pIconOwner)->m_iUnk174);
     T2GUITextureSection *pKeyEntry = AInGameHud::ms_pSingleton->GetWeaponIcon(iKey);
-    m_pPicture2->SetSize((TFLOAT)(pKeyEntry->m_iUnk10 - pKeyEntry->m_iUnk08), (TFLOAT)(pKeyEntry->m_iUnk14 - pKeyEntry->m_iUnk0C));
+    m_pPicture2->SetSize((TFLOAT)(pKeyEntry->m_iRight - pKeyEntry->m_iLeft), (TFLOAT)(pKeyEntry->m_iBottom - pKeyEntry->m_iTop));
     m_pPicture2->SetAttachment(4, 4);
     m_pPicture2->SetPicture(pKeyEntry);
     m_pPicture2->m_uiFlags &= ~1;
@@ -152,11 +152,11 @@ void AHudWeaponIcon::SetWarningColour(TINT a_iMode)
 {
     AHudBarData *pBlock = AHudData::ms_pSingleton->m_pBars;
     if (a_iMode == 1)
-        m_pPicture1->m_oPicture.m_iUnk3C = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
+        m_pPicture1->m_oPicture.m_iColour = (TINT)(pBlock->m_fUnkFC * 255.0f) << 24 | (TINT)(pBlock->m_fUnk100 * 255.0f) << 16 |
                                         (TINT)(pBlock->m_fUnk104 * 255.0f) << 8 | (TINT)(m_pPicture2->GetAnimatedAlpha() * 255.0f);
     else {
         TINT iWhite = 0xFF;
-        m_pPicture1->m_oPicture.m_iUnk3C = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pPicture1->GetAnimatedAlpha() * 255.0f);
+        m_pPicture1->m_oPicture.m_iColour = iWhite << 24 | iWhite << 16 | iWhite << 8 | (TINT)(m_pPicture1->GetAnimatedAlpha() * 255.0f);
     }
 }
 
@@ -244,8 +244,8 @@ void AHudWeaponIcon::ScaleWeaponPicture(TFLOAT a_fScale)
 void AHudWeaponIcon::SetCharacterAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
     AGUIFadingPicture *pPicture = m_pPicture1;
-    pPicture->m_iUnk2C = a_iAnchor;
-    pPicture->m_iUnk30 = a_iPivot;
+    pPicture->m_iAnchor = a_iAnchor;
+    pPicture->m_iPivot = a_iPivot;
 }
 
 void AHudWeaponIcon::SetCharacterMode(TINT a_iMode)

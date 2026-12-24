@@ -30,14 +30,14 @@ AProjectileWaterSpray::~AProjectileWaterSpray() {}
 
 void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
 {
-    m_vUnk20.y += a_fDeltaTime * 3.92f;
-    TVector4 vStart = m_vUnk10;
-    TVector4 vDir = m_vUnk20;
+    m_vVelocity.y += a_fDeltaTime * 3.92f;
+    TVector4 vStart = m_vPosition;
+    TVector4 vDir = m_vVelocity;
     vDir.Normalise();
     AProjectile::Update(a_fDeltaTime);
 
-    m_pParticle->m_vUnk10 = m_vUnk10;
-    TVector4 vNormal = m_vUnk20;
+    m_pParticle->m_vPosition = m_vPosition;
+    TVector4 vNormal = m_vVelocity;
     vNormal.Normalise();
     vNormal.w = 1.0f;
     TVector4 vDirection = vNormal;
@@ -47,7 +47,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
     for (TINT i = 0; i < 4; i++)
         (&pParticle->m_fUnk6C)[i] = vDirection.AsArray()[i];
 
-    TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+    TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
     TUnk8008C780Obj oCallback;
     oCallback.m_pProjectile = this;
     ACollisionHitList oHits;
@@ -97,15 +97,15 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileWaterSpray::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 }
 
 void AProjectileWaterSpray::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     AProjectile::Finish();
@@ -127,7 +127,7 @@ void AProjectileWaterSpray::SetUp(AParticle *a_pParticle, void *a_pEntity,
     m_pParticle = a_pParticle;
     m_vUnk50 = a_rVec;
     m_iUnk64 = a_iUnk64;
-    a_pParticle->m_vUnk10 = m_vUnk10;
+    a_pParticle->m_vPosition = m_vPosition;
 }
 
 

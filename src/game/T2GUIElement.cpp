@@ -52,13 +52,13 @@ TBOOL (*T2GUIElement::ms_pfnIsVisible)(T2GUIElement *a_pElement) = TNULL;
 
 T2GUIElement::T2GUIElement() : m_pParent(TNULL)
 {
-    m_iUnk2C = 4;
-    m_iUnk30 = 4;
-    m_fUnk34 = 0.0f;
-    m_fUnk38 = 0.0f;
-    m_iUnk3C = -1;
+    m_iAnchor = 4;
+    m_iPivot = 4;
+    m_fWidth = 0.0f;
+    m_fHeight = 0.0f;
+    m_iColour = -1;
     m_uiFlags = 3;
-    m_uiUnk44 = -1;
+    m_uiVisibilityMask = -1;
 }
 
 T2GUIElement::~T2GUIElement()
@@ -120,7 +120,7 @@ void T2GUIElement::PreRender()
     TFLOAT fWidth, fHeight;
     if (m_pParent) {
         m_pParent->GetDimensions(fWidth, fHeight);
-        switch (m_iUnk2C) {
+        switch (m_iAnchor) {
         case 0:
             vecAnchorPos.x -= fWidth * 0.5f;
             vecAnchorPos.y -= fHeight * 0.5f;
@@ -154,7 +154,7 @@ void T2GUIElement::PreRender()
         }
     }
     GetDimensions(fWidth, fHeight);
-    switch (m_iUnk30) {
+    switch (m_iPivot) {
     case 0:
         vecPivotPos.x += fWidth * 0.5f;
         vecPivotPos.y += fHeight * 0.5f;
@@ -218,14 +218,14 @@ void T2GUIElement::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 
 void T2GUIElement::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    a_rfWidth = m_fUnk34;
-    a_rfHeight = m_fUnk38;
+    a_rfWidth = m_fWidth;
+    a_rfHeight = m_fHeight;
 }
 
 void T2GUIElement::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_fUnk34 = a_fWidth;
-    m_fUnk38 = a_fHeight;
+    m_fWidth = a_fWidth;
+    m_fHeight = a_fHeight;
 }
 
 void T2GUIElement::GetMins(TFLOAT &a_rfX, TFLOAT &a_rfY)
@@ -253,7 +253,7 @@ void T2GUIElement::GetScreenTransform(T2GUITransform &a_rOutTransform)
     TFLOAT fWidth, fHeight;
     if (m_pParent) {
         m_pParent->GetDimensions(fWidth, fHeight);
-        switch (m_iUnk2C) {
+        switch (m_iAnchor) {
         case 0:
             vecAnchorPos.x -= fWidth * 0.5f;
             vecAnchorPos.y -= fHeight * 0.5f;
@@ -287,7 +287,7 @@ void T2GUIElement::GetScreenTransform(T2GUITransform &a_rOutTransform)
         }
     }
     GetDimensions(fWidth, fHeight);
-    switch (m_iUnk30) {
+    switch (m_iPivot) {
     case 0:
         vecPivotPos.x += fWidth * 0.5f;
         vecPivotPos.y += fHeight * 0.5f;

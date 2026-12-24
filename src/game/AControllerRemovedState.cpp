@@ -111,7 +111,7 @@ void AControllerRemovedState::OnInsertion()
     TFLOAT f0, f1;
     pRoot->GetDimensions(f0, f1);
     m_pBackground = new T2GUIRectangle();
-    m_pBackground->m_iUnk3C = 0xFF;
+    m_pBackground->m_iColour = 0xFF;
     m_pBackground->SetDimensions(f0, f1);
     pRoot->AddChildTail((T2GUIElement *)m_pBackground);
     pRoot->AddChildTail(m_pPrompt);

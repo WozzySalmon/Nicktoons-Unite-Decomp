@@ -47,7 +47,7 @@ TBOOL APlayerMarkerHudElement::OnAttach()
     m_pElement28 = new AGUIFadingText();
     m_pElement28->SetUpText((TINT)m_pUnk58, (const TWCHAR *)L"", 0.0f);
     m_pElement28->SetAttachment(0, 4);
-    m_pElement28->m_uiUnk44 = 1;
+    m_pElement28->m_uiVisibilityMask = 1;
     m_pElement28->SetFlag(1, TFALSE);
     m_pElement28->m_oText.m_uiColour = Unk7F211480Colour(AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk30,
                                                          AGameplayData::ms_pSingleton->GetUnk0C()->m_fUnk34,

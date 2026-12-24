@@ -223,7 +223,7 @@ void APowerupEffect::Update(TFLOAT a_fDeltaTime)
                 fAlpha = 0.0f;
             m_aoModels[0]->SetOpacity(fAlpha);
             if (m_pParticle)
-                m_aoModels[0]->SetPosition(m_pParticle->m_vUnk10);
+                m_aoModels[0]->SetPosition(m_pParticle->m_vPosition);
             else
                 m_aoModels[0]->SetPosition(m_pOwner->m_vTranslation);
         }

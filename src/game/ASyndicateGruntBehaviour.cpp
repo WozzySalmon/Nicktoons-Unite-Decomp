@@ -190,12 +190,12 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
 
 void ASyndicateGruntBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pNode)
 {
-    if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pUnk08) != 0) {
+    if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pEnemy) != 0) {
         if (m_pSelectedEnemy != a_pNode) {
             if (m_pSelectedEnemy != TNULL)
-                g_oUnk80128060.RemoveRef(m_pSelectedEnemy->m_pUnk08);
+                g_oUnk80128060.RemoveRef(m_pSelectedEnemy->m_pEnemy);
             if (a_pNode != TNULL)
-                g_oUnk80128060.AddRef(a_pNode->m_pUnk08);
+                g_oUnk80128060.AddRef(a_pNode->m_pEnemy);
         }
         m_pSelectedEnemy = a_pNode;
     }
@@ -204,10 +204,10 @@ void ASyndicateGruntBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pNode)
 AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
 {
     for (T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
-        if (g_oUnk80128060.IsTaken(it->m_pUnk08) == 1) {
+        if (g_oUnk80128060.IsTaken(it->m_pEnemy) == 1) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
-                                                    it->m_pUnk08->m_vTranslation);
-            if (g_oUnk80128060.GetCount(it->m_pUnk08) <= 3) {
+                                                    it->m_pEnemy->m_vTranslation);
+            if (g_oUnk80128060.GetCount(it->m_pEnemy) <= 3) {
                 TFLOAT fRadius = g_pUnk80195B7C->m_pUnk4->m_fUnk0;
                 if (fDistance < fRadius * fRadius)
                     return it;

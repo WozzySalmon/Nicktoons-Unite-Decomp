@@ -63,13 +63,13 @@ void AInGameQuitScreen::Open()
                     (TINT)(pColours->m_afHighlightColour[2] * 255.0f) << 8 | (TINT)(pColours->m_afHighlightColour[3] * 255.0f);
     T2GUITextureSection *pBar = Unk7F2AECAC("HighlightBar");
     m_pBar = new T2GUIRectangle();
-    m_pBar->Create((TFLOAT)(pBar->m_iUnk10 - pBar->m_iUnk08), (TFLOAT)(pBar->m_iUnk14 - pBar->m_iUnk0C));
+    m_pBar->Create((TFLOAT)(pBar->m_iRight - pBar->m_iLeft), (TFLOAT)(pBar->m_iBottom - pBar->m_iTop));
     m_pBar->SetMaterial(pBar);
-    m_pBar->m_iUnk30 = m_pBar->m_iUnk2C = 4;
-    m_pBar->m_iUnk3C = uiBar;
+    m_pBar->m_iPivot = m_pBar->m_iAnchor = 4;
+    m_pBar->m_iColour = uiBar;
 
     m_pPictures = new AEndLevelScores(AHudData::ms_pSingleton->m_pMenu->m_fUnk120);
-    m_pPictures->m_iUnk30 = m_pPictures->m_iUnk2C = 1;
+    m_pPictures->m_iPivot = m_pPictures->m_iAnchor = 1;
     TFLOAT fRowW, fRowH;
     m_pPictures->GetDimensions(fRowW, fRowH);
     TFLOAT fEntryW, fEntryH;

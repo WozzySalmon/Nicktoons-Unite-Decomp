@@ -74,12 +74,12 @@ TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, c
 
 void ADoomsdayTrooperBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
-    if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pUnk08) != 0) {
+    if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pEnemy) != 0) {
         if (m_pSelectedEnemy != a_pTarget) {
             if (m_pSelectedEnemy != TNULL)
-                g_oUnk801283F8.RemoveRef(m_pSelectedEnemy->m_pUnk08);
+                g_oUnk801283F8.RemoveRef(m_pSelectedEnemy->m_pEnemy);
             if (a_pTarget != TNULL)
-                g_oUnk801283F8.AddRef(a_pTarget->m_pUnk08);
+                g_oUnk801283F8.AddRef(a_pTarget->m_pEnemy);
         }
         m_pSelectedEnemy = a_pTarget;
     }
@@ -90,8 +90,8 @@ AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
     TFLOAT fBest = lbl_801984EC;
     AAIEnemyNode *pBest = TNULL;
     for (AAIEnemyList::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
-        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pUnk08->m_vTranslation);
-        if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
+        TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pEnemy->m_vTranslation);
+        if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pEnemy)) {
             pBest = it;
             fBest = fDist;
         }
@@ -112,7 +112,7 @@ TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
         if (pTarget == TNULL)
             return m_oEnemies.IsEmpty() ^ 1;
         void *pId = GetSelectedEnemy();
-        return pTarget->m_pUnk08 != pId;
+        return pTarget->m_pEnemy != pId;
     } else {
         return AEnemyBehaviour::NeedsNewEnemy();
     }

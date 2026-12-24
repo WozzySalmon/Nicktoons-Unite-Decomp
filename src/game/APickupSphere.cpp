@@ -95,7 +95,7 @@ void APickupSphere::Activate()
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fParticleScale;
+                pParticle->m_fSize = m_fParticleScale;
                 m_oGroundParticle.SetParticle(pParticle);
             }
         }
@@ -215,7 +215,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fParticleScale;
+                pParticle->m_fSize = m_fParticleScale;
                 pObj->SetParticle(pParticle);
             }
         }
@@ -278,7 +278,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
             lbl_80195BCC++;
             AParticle *pParticle = lbl_80195BC8->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = m_fParticleScale;
+                pParticle->m_fSize = m_fParticleScale;
                 pObj->SetParticle(pParticle);
             }
         }
@@ -303,7 +303,7 @@ void APickupSphere::PreRenderUpdate()
 
 void APickupSphere::SetFade(TFLOAT a_fUnk)
 {
-    m_oStaticMesh.m_fUnk28 = a_fUnk;
+    m_oStaticMesh.m_fOpacity = a_fUnk;
     for (TINT i = 0; i < 2; i++) {
         if (RefDiffers(0, &m_aModels[i]))
             m_aModels[i]->SetOpacity(a_fUnk);
@@ -318,5 +318,5 @@ void APickupSphere::SetRippleFade(TFLOAT a_fUnk)
 
 void APickupSphere::SetMeshFade(TFLOAT a_fUnk)
 {
-    m_oStaticMesh.m_fUnk28 = a_fUnk;
+    m_oStaticMesh.m_fOpacity = a_fUnk;
 }

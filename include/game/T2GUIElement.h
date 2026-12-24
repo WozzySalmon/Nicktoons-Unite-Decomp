@@ -88,16 +88,16 @@ public:
     T2GUIElement *m_pParent; // 0x8
     T2GUITransform m_oTransform;     // 0x0C
     T2GUIElementNode m_oChildren;  // 0x24: the root of the children
-    TINT m_iUnk2C;             // 0x2C
-    TINT m_iUnk30;             // 0x30
-    TFLOAT m_fUnk34;           // 0x34
+    TINT m_iAnchor;             // 0x2C
+    TINT m_iPivot;             // 0x30
+    TFLOAT m_fWidth;           // 0x34
     union {
-        TFLOAT m_fUnk38; // 0x38
+        TFLOAT m_fHeight; // 0x38
         TINT m_iUnk38;
     };
-    TINT m_iUnk3C;             // 0x3C: colour index of the loading screen's text
+    TINT m_iColour;             // 0x3C: colour index of the loading screen's text
     TUINT32 m_uiFlags;         // 0x40: 1 shown (Render tests it)
-    TUINT32 m_uiUnk44;         // 0x44
+    TUINT32 m_uiVisibilityMask;         // 0x44
 
     virtual ~T2GUIElement();
     // Ticks the children (Tick__12T2GUIElementf, formerly fn_7F2AC424).
@@ -154,13 +154,13 @@ inline void T2GUIElement::SetFlag(TUINT32 a_uiFlag, TBOOL a_bSet)
 
 inline void T2GUIElement::SetColour(TUINT32 a_uiColour)
 {
-    m_iUnk3C = a_uiColour;
+    m_iColour = a_uiColour;
 }
 
 inline void T2GUIElement::SetAttachment(TINT a_iAnchor, TINT a_iPivot)
 {
-    m_iUnk2C = a_iAnchor;
-    m_iUnk30 = a_iPivot;
+    m_iAnchor = a_iAnchor;
+    m_iPivot = a_iPivot;
 }
 
 inline void T2GUIElement::Show()

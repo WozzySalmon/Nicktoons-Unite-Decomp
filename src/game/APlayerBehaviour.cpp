@@ -400,9 +400,9 @@ void APlayerBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
     AAIEnemyNode *pOld = m_pSelectedEnemy;
     if (pOld != a_pTarget) {
         if (pOld != TNULL)
-            s_aAPlayerBehaviourList.RemoveRef(pOld->m_pUnk08);
+            s_aAPlayerBehaviourList.RemoveRef(pOld->m_pEnemy);
         if (a_pTarget != TNULL)
-            s_aAPlayerBehaviourList.AddRef(a_pTarget->m_pUnk08);
+            s_aAPlayerBehaviourList.AddRef(a_pTarget->m_pEnemy);
     }
     m_pSelectedEnemy = a_pTarget;
 }
@@ -416,8 +416,8 @@ AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
             ++it;
             if (pItem == TNULL)
                 break;
-            if (s_aAPlayerBehaviourList.IsTaken(pItem->m_pUnk08) == 0 ||
-                pItem->m_pUnk08 == (ANTCharEntity *)m_pCommandedTarget)
+            if (s_aAPlayerBehaviourList.IsTaken(pItem->m_pEnemy) == 0 ||
+                pItem->m_pEnemy == (ANTCharEntity *)m_pCommandedTarget)
                 return pItem;
         }
     }

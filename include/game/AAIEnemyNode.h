@@ -10,7 +10,7 @@ class ANTCharEntity;
 // is at 0x8, which fn_7F0AEBDC reads.
 class AAIEnemyNode : public T2DList<AAIEnemyNode>::Node {
 public:
-    ANTCharEntity *m_pUnk08; // 0x8
+    ANTCharEntity *m_pEnemy; // 0x8
     TFLOAT m_fUnk0C;         // 0xC: ADoomsdayTrooperBehaviour's slot 14 reads this
 };
 

@@ -103,7 +103,7 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     pText->SetScale(m_fUnkE0);
     m_pFrame = new AGUIAnimatedPicture(3, 0.05f);
     T2GUITextureSection *pEntry = Unk7F2AECAC("zap1");
-    m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pFrame->SetPictureSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pFrame->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pMenu->m_fTextFrameScale);
     m_pFrame->SetFramePicture(0, pEntry);
     T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
@@ -113,7 +113,7 @@ void AGUIFramedText::SetText(AMenuFont *a_pFont, TFLOAT a_fWidth, const TWCHAR *
     for (TINT i = 0; i < 2; i++) {
         pEntry = Unk7F2AECAC("MenuKnob");
         m_apKnob[i] = new T2GUIRectangle();
-        m_apKnob[i]->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+        m_apKnob[i]->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
         SetMaterial(m_apKnob[i], pEntry);
     }
     TVector2 vUV0, vUV1, vUV2, vUV3;
@@ -132,22 +132,22 @@ void AGUIFramedText::Highlight()
     pText->m_fTextScale = m_fSelectedScale;
     pText->m_iHeightDirty = 1;
     if (m_iFixedColour == 0)
-        pText->m_iUnk3C = -1;
-    pText->m_fUnk34 = m_fUnkDC * m_fSelectedScale;
+        pText->m_iColour = -1;
+    pText->m_fWidth = m_fUnkDC * m_fSelectedScale;
     pText->m_iHeightDirty = 1;
     m_pFrame->RemoveFromParent();
     AGUIAnimatedPicture *pFrame = m_pFrame;
-    pFrame->m_iUnk30 = pFrame->m_iUnk2C = 4;
+    pFrame->m_iPivot = pFrame->m_iAnchor = 4;
     AddChildTail(m_pFrame);
     m_apKnob[0]->RemoveFromParent();
     T2GUIRectangle *pKnob0 = m_apKnob[0];
-    pKnob0->m_iUnk2C = 3;
-    pKnob0->m_iUnk30 = 4;
+    pKnob0->m_iAnchor = 3;
+    pKnob0->m_iPivot = 4;
     AddChildTail(m_apKnob[0]);
     m_apKnob[1]->RemoveFromParent();
     T2GUIRectangle *pKnob1 = m_apKnob[1];
-    pKnob1->m_iUnk2C = 5;
-    pKnob1->m_iUnk30 = 4;
+    pKnob1->m_iAnchor = 5;
+    pKnob1->m_iPivot = 4;
     AddChildTail(m_apKnob[1]);
     m_iSelected = 1;
 }
@@ -160,12 +160,12 @@ void AGUIFramedText::Unhighlight()
     T2GUITextBox *pText = &m_oText;
     pText->m_fTextScale = m_fUnkE0;
     pText->m_iHeightDirty = 1;
-    pText->m_fUnk34 = m_fUnkDC;
+    pText->m_fWidth = m_fUnkDC;
     if (m_iFixedColour == 0) {
         if (m_bEnabled != 0)
-            pText->m_iUnk3C = 0xFF00FF;
+            pText->m_iColour = 0xFF00FF;
         else
-            pText->m_iUnk3C = 0x7F00FF;
+            pText->m_iColour = 0x7F00FF;
     }
     m_iSelected = 0;
 }
@@ -174,12 +174,12 @@ void AGUIFramedText::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
     if (m_iFixedColour == 0)
-        m_oText.m_iUnk3C = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
+        m_oText.m_iColour = (a_bEnabled != 0 ? 0xFF0000 : 0x7F0000) | 0xFF;
 }
 
 void AGUIFramedText::SetTextColour(TUINT32 a_uiColour, TINT a_iFixed)
 {
-    m_oText.m_iUnk3C = a_uiColour;
+    m_oText.m_iColour = a_uiColour;
     m_iFixedColour = a_iFixed;
     m_bEnabled = a_iFixed ^ 1;
 }

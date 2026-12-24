@@ -158,9 +158,9 @@ void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
     ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     m_pModel->SetPosition(a_rcPosition);
     if (m_pEffect2)
-        ((AParticle *)m_pEffect2)->m_vUnk20 = a_rcPosition;
+        ((AParticle *)m_pEffect2)->m_vVelocity = a_rcPosition;
     if (m_pEffect3)
-        ((AParticle *)m_pEffect3)->m_vUnk20 = a_rcPosition;
+        ((AParticle *)m_pEffect3)->m_vVelocity = a_rcPosition;
     m_oGroundParticle.PlaceOnFloor(a_rcPosition);
 }
 

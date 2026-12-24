@@ -49,11 +49,11 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_pVictim = a_pEntity;
     m_iUnk48 = a_iUnk1;
-    m_iUnk30 = 1;
+    m_iActive = 1;
     m_fTime = 0.0f;
     m_iKind = a_iUnk2;
     m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fGhostFistSpeed : 1.0f;
-    m_vUnk20.Multiply(m_fUnk50 * 0.2f);
+    m_vVelocity.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pVictim)->GetPosition(m_vVictimPosition);
 
     m_pRibbonEffect = CreateEffect("ribbon_particles");
@@ -70,15 +70,15 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
         m_pRibbonEffect->m_uUnk74 = 5;
         m_pRibbonEffect->m_uUnk76 = 5;
         m_pRibbonEffect->m_uUnk7C = 0xFFFFFFFF;
-        m_pRibbonEffect->m_vUnk10 = m_vUnk10;
+        m_pRibbonEffect->m_vUnk10 = m_vPosition;
 
         // The ribbon's direction is the flight direction flattened onto the
         // ground plane.
-        TVector4 oDir = m_vUnk20;
+        TVector4 oDir = m_vVelocity;
         oDir.y = 0.0f;
         oDir.Normalise();
         m_vSpiralOffset = oDir * fHalf;
-        m_vSpiralOffset.y = m_vUnk10.y + 0.1f - m_vVictimPosition.y;
+        m_vSpiralOffset.y = m_vPosition.y + 0.1f - m_vVictimPosition.y;
         oDir.Negate3();
 
         m_mtx60 = TMatrix44::IDENTITY;
@@ -100,19 +100,19 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
 // A particle's position through a setter (the name is a guess).
 static inline void SetParticlePosition(AParticle *a_pParticle, const TVector4 &a_rcPosition)
 {
-    a_pParticle->m_vUnk10 = a_rcPosition;
+    a_pParticle->m_vPosition = a_rcPosition;
 }
 
 void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     AProjectile::Update(a_fDeltaTime);
 
     TVector4 oPos;
     ((ANTWorldEntity *)m_pVictim)->GetPosition(oPos);
-    m_vUnk10.Add(oPos - m_vVictimPosition);
+    m_vPosition.Add(oPos - m_vVictimPosition);
     m_vVictimPosition = oPos;
     m_fTime += a_fDeltaTime;
     if (m_fTime >= 0.4f) {
@@ -131,7 +131,7 @@ void AProjectileGhostFist::Update(TFLOAT a_fDeltaTime)
 
     oPos.Add(m_vSpiralOffset);
     m_pRibbonEffect->m_vUnk10 = oPos;
-    ((AParticle *)m_pEffect->m_pData->m_pSystem)->m_vUnk20 = oPos;
+    ((AParticle *)m_pEffect->m_pData->m_pSystem)->m_vVelocity = oPos;
 
     TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fTime * 2.5f + m_fUnkDC;

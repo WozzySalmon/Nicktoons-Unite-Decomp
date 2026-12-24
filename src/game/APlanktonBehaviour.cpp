@@ -114,17 +114,17 @@ AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
     TFLOAT fAlternate = fBest;
 
     for (T2DList<AAIEnemyNode>::Iterator it = m_oEnemies.Begin(); it != m_oEnemies.End(); it++) {
-        ANTCharEntity *pEntity = it->m_pUnk08;
+        ANTCharEntity *pEntity = it->m_pEnemy;
         if (pEntity->IsDead())
             continue;
         if (pEntity->IsPlayerControlled()) {
-            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
+            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pEnemy->m_vTranslation);
             if (fBest == -1.0f || fDistance < fBest) {
                 fBest = fDistance;
                 pBest = it;
             }
         } else {
-            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
+            TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pEnemy->m_vTranslation);
             if (fAlternate == -1.0f || fDistance < fAlternate) {
                 pAlternate = it;
                 fAlternate = fDistance;

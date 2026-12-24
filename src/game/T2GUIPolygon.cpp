@@ -60,8 +60,8 @@ void T2GUIPolygon::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
         }
         m_iSizeValid = 1;
     }
-    a_rfWidth = m_fUnk34;
-    a_rfHeight = m_fUnk38;
+    a_rfWidth = m_fWidth;
+    a_rfHeight = m_fHeight;
 }
 
 void T2GUIPolygon::SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight)
@@ -72,7 +72,7 @@ void T2GUIPolygon::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     pRenderer->SetMaterial(m_pMaterial);
-    pRenderer->SetColour(m_iUnk3C);
+    pRenderer->SetColour(m_iColour);
     pRenderer->RenderTriStrip((TVector2 *)m_pFloats54, (TVector2 *)m_pFloats58, m_iMaxPoints);
     T2GUIElement::Render();
 }

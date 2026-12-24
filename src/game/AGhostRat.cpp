@@ -63,7 +63,7 @@ AGhostRat::AGhostRat()
     pChar->ANTWorldEntityAnimated::SetVisible(1);
     pChar->SetPlayerControlled(0);
     pChar->ANTCharEntity::SetHalfSize(TVector4(0.35f, 0.25f, 0.35f, 1.0f));
-    pChar->m_iUnk164 |= 2;
+    pChar->m_iMoveProbeFlags |= 2;
 
     FindComponent<AAIPathFinder>()->m_iMoveMask = 4;
 
@@ -222,7 +222,7 @@ void AGhostRat::Disappear()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     SetPhasedOut(0);
-    pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
+    pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
     NotifyRemoved();
 
     m_pChased->m_iUnk1AC -= (m_pChased->m_iUnk1AC > 0 ? 1 : 0);
@@ -233,7 +233,7 @@ void AGhostRat::Unk7F0F7FA0()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
     m_fChaseTime = g_pUnk80195B40->m_fUnkC;
-    pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
+    pChar->m_iMoveProbeFlags = GetMoveProbeFlags() & ~4;
 }
 
 // Inline virtual functions are written after the static initialiser.

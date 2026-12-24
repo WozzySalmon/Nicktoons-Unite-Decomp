@@ -32,8 +32,8 @@ AQuestionDialogState::AQuestionDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
 
         T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
-        pElement->m_iUnk2C = 4;
-        pElement->m_iUnk30 = 4;
+        pElement->m_iAnchor = 4;
+        pElement->m_iPivot = 4;
         m_pElement->SetDimensions(fWidth, fHeight);
         pRoot->AddChildHead(m_pElement);
 

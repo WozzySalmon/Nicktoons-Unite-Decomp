@@ -82,7 +82,7 @@ void ASoakSlamShockwave::Start(const TVector4 &a_rPosition, TFLOAT a_fScale)
         if (m_pRingEmitter) {
             AParticle *pParticle = m_pRingEmitter->EmitOne();
             if (pParticle) {
-                TVector4 vVelocity = pParticle->m_vUnk20;
+                TVector4 vVelocity = pParticle->m_vVelocity;
                 vVelocity.Multiply(a_fScale);
                 pParticle->SetUnk20(vVelocity);
             }

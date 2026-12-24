@@ -34,8 +34,8 @@ void AInGameMessageScreen::CreateBackground()
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
     m_pBackdrop = new T2GUIRectangle();
     m_pBackdrop->Create(fWidth, fHeight);
-    m_pBackdrop->m_iUnk30 = m_pBackdrop->m_iUnk2C = 4;
-    m_pBackdrop->m_iUnk3C = 0x3F;
+    m_pBackdrop->m_iPivot = m_pBackdrop->m_iAnchor = 4;
+    m_pBackdrop->m_iColour = 0x3F;
     m_pBackdrop->m_uiFlags |= 1;
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pBackdrop);
 }
@@ -43,7 +43,7 @@ void AInGameMessageScreen::CreateBackground()
 void AInGameMessageScreen::CreateTextBox()
 {
     m_pPrompt = new AGUIMessagePrompt();
-    m_pPrompt->m_iUnk30 = m_pPrompt->m_iUnk2C = 4;
+    m_pPrompt->m_iPivot = m_pPrompt->m_iAnchor = 4;
     m_pPrompt->m_uiFlags |= 1;
     m_pBackdrop->AddChildTail(m_pPrompt);
 }

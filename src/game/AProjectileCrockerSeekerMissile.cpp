@@ -37,23 +37,23 @@ void AProjectileCrockerSeekerMissile::FireFrom(const TVector4 &a_rUnk10, const T
 {
     m_fUnk58 = 0.0f;
     m_fUnk5C = 0.0f;
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
-    TVector4 oDirection(m_vUnk20);
+    TVector4 oDirection(m_vVelocity);
     oDirection.Normalise();
     m_pEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196F04, m_vUnk10, oDirection, TTRUE);
+        lbl_80196F04, m_vPosition, oDirection, TTRUE);
     m_pEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196EF4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffect1) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect1)->GetEmitter(lbl_80196EF4);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
-            m_pParticle->m_fUnk5C = 1.0f;
-            m_pParticle->m_vUnk10 = m_vUnk10;
+            m_pParticle->m_fSize = 1.0f;
+            m_pParticle->m_vPosition = m_vPosition;
         }
     } else {
         m_pParticle = TNULL;
@@ -76,19 +76,19 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
     TFLOAT fAngle = 450.0f;
     UpdateHoming(a_fDeltaTime, fAngle * 0.0174532942f, 10.0f, oVector, 8.0f);
 
-    TVector4 oPrevious(m_vUnk10);
+    TVector4 oPrevious(m_vPosition);
     AProjectile::Update(a_fDeltaTime);
 
     if (m_pEffect2) {
-        m_pEffect2->m_vPosition = m_vUnk10;
+        m_pEffect2->m_vPosition = m_vPosition;
     }
     if (m_pParticle) {
-        m_pParticle->m_vUnk10 = m_vUnk10;
+        m_pParticle->m_vPosition = m_vPosition;
     }
 
-    TVector4 oDirection = m_vUnk10 - oPrevious;
+    TVector4 oDirection = m_vPosition - oPrevious;
     oDirection.Normalise();
-    TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
+    TFLOAT fDistance = TVector4::Distance(oPrevious, m_vPosition);
     // CONSTLOCAL: the function matches only with this constant in a local; the
     // name is a guess.
     TINT iMask = ~0x293;
@@ -116,8 +116,8 @@ void AProjectileCrockerSeekerMissile::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileCrockerSeekerMissile::Finish()
 {
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80196F00, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF8, m_vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80196F00, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     if (m_pEffect2) {
         ((AParticleSystemGeneric *)m_pEffect2)->StopEmitting(0, 1);
@@ -152,8 +152,8 @@ AProjectileCrockerSeekerMissile *AHomingMissile::GetMissile()
 void AHomingMissile::StartHoming(const TVector4 &a_rVector)
 {
     if (m_iHoming == 0) {
-        GetPitchAndYaw(&m_fUnk00, &m_fUnk04, GetMissile()->m_vUnk20, a_rVector,
-                    GetMissile()->m_vUnk10);
+        GetPitchAndYaw(&m_fUnk00, &m_fUnk04, GetMissile()->m_vVelocity, a_rVector,
+                    GetMissile()->m_vPosition);
         m_iHoming = 1;
     }
 }
@@ -161,10 +161,10 @@ void AHomingMissile::StartHoming(const TVector4 &a_rVector)
 void AHomingMissile::UpdateHoming(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, const TVector4 &a_rVector, TFLOAT a_f4)
 {
     if (m_iHoming != 0) {
-        TVector4 oVector(GetMissile()->m_vUnk20);
+        TVector4 oVector(GetMissile()->m_vVelocity);
         SteerTo(&m_fUnk00, &m_fUnk04, oVector, a_f1, a_f2, a_rVector,
-                    GetMissile()->m_vUnk10, a_f3, a_f4);
-        GetMissile()->m_vUnk20 = oVector;
+                    GetMissile()->m_vPosition, a_f3, a_f4);
+        GetMissile()->m_vVelocity = oVector;
     }
 }
 

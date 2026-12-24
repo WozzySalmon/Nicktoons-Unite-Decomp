@@ -482,7 +482,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
         m_fUnk308 = APowerupData::ms_pSingleton->GetValue(8);
     }
     m_fUnk3C4 = GetIdleDelay();
-    m_iUnk164 = 1;
+    m_iMoveProbeFlags = 1;
     m_pTargetMarkers = new T2DynamicVector<ATargetMarkers *>(&lbl_80197624, 4, 1);
     ATargetMarkers *pComponent;
     pComponent = new AInteractionMarkers(this);

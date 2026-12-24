@@ -58,7 +58,7 @@ AInGameMenuScreen::AInGameMenuScreen(AInGameMainMenuState *a_pState, TINT a_iNum
 
         T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
-        pElement->m_iUnk30 = pElement->m_iUnk2C = 4;
+        pElement->m_iPivot = pElement->m_iAnchor = 4;
         const TFLOAT fScale = 0.75f;
         m_pElement->SetDimensions(fWidth * fScale, fHeight);
         pRoot->AddChildTail(m_pElement);
@@ -93,7 +93,7 @@ void AInGameMenuScreen::Open()
     T2GUIElement *pBar = m_pMenu->m_pTitleText;
     if (pBar != TNULL) {
         AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
-        pBar->m_iUnk3C = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
+        pBar->m_iColour = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
                          (TINT)(pColours->m_afBarColour[1] * 255.0f) << 16 |
                          (TINT)(pColours->m_afBarColour[2] * 255.0f) << 8 | 0xFF;
     }
@@ -204,7 +204,7 @@ void AInGameMenuScreen::RebuildMenu(TINT a_iNumItems)
         delete m_pElement;
     T2GUIElement *pElement = new T2GUIElement();
     m_pElement = pElement;
-    pElement->m_iUnk30 = pElement->m_iUnk2C = 4;
+    pElement->m_iPivot = pElement->m_iAnchor = 4;
     m_pElement->SetDimensions(fWidth * 0.75f, fHeight);
     pRoot->AddChildTail(m_pElement);
     const TFLOAT fScale = 1.0f;

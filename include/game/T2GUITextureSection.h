@@ -25,17 +25,17 @@ public:
 class T2GUITextureSection {
 public:
     // OpenBarnyard's (without its Abs).
-    T2GUIMaterial *GetMaterial() const { return m_pUnk18; }
-    TFLOAT GetWidth() const { return m_iUnk10 - m_iUnk08; }
-    TFLOAT GetHeight() const { return m_iUnk14 - m_iUnk0C; }
+    T2GUIMaterial *GetMaterial() const { return m_pMaterial; }
+    TFLOAT GetWidth() const { return m_iRight - m_iLeft; }
+    TFLOAT GetHeight() const { return m_iBottom - m_iTop; }
 
     const TCHAR *m_szName;        // 0x0
     const TCHAR *m_szTextureFile; // 0x4
-    TINT m_iUnk08;
-    TINT m_iUnk0C;
-    TINT m_iUnk10;
-    TINT m_iUnk14;
-    T2GUIMaterial *m_pUnk18;  // 0x18
+    TINT m_iLeft;
+    TINT m_iTop;
+    TINT m_iRight;
+    TINT m_iBottom;
+    T2GUIMaterial *m_pMaterial;  // 0x18
     TFLOAT m_fUnk1C;
     TFLOAT m_fUnk20;
     TFLOAT m_fUnk24;

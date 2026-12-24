@@ -115,10 +115,10 @@ void AParticleTrail::EmitAt(const TVector4 &a_rPosition, TFLOAT a_fDeltaTime)
     if (m_pEmitter) {
         AParticle *pParticle = m_pEmitter->EmitOne();
         if (pParticle) {
-            pParticle->m_vUnk10 = a_rPosition;
+            pParticle->m_vPosition = a_rPosition;
             UpdateAge(pParticle, a_fDeltaTime);
             if (m_fTargetScale != -1.0f)
-                pParticle->m_fUnk5C = TMath::Lerp(pParticle->m_fUnk5C, m_fTargetScale, TMath::Min(a_fDeltaTime * m_fScaleRate, 1.0f));
+                pParticle->m_fSize = TMath::Lerp(pParticle->m_fSize, m_fTargetScale, TMath::Min(a_fDeltaTime * m_fScaleRate, 1.0f));
         }
     }
 }

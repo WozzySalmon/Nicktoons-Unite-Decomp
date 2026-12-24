@@ -95,5 +95,5 @@ void APulsingTwinEffect::Update(TFLOAT a_fDeltaTime)
         fScale = (m_fMax - m_fMin) * (m_fPhase / m_fPeriod) + m_fMin;
     else
         fScale = (m_fMax - m_fMin) * (1.0f - (m_fPhase / m_fPeriod - 1.0f)) + m_fMin;
-    m_pParticle->m_fUnk5C = fScale;
+    m_pParticle->m_fSize = fScale;
 }

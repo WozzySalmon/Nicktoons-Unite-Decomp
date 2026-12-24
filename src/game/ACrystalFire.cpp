@@ -48,7 +48,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     StartGrowing();
 
     m_pParticle = a_pParticle;
-    a_pParticle->m_vUnk10 = vPosition;
+    a_pParticle->m_vPosition = vPosition;
     m_oUnk190.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
     m_oUnk190.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
@@ -75,7 +75,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             pParticle->Reset();
             m_pParticle = 0;
         } else {
-            m_oStaticMesh.m_fUnk28 = fValue;
+            m_oStaticMesh.m_fOpacity = fValue;
             AParticle *pParticle = m_pParticle;
 
             TUINT32 uiColour = pParticle->m_uiColour;
@@ -91,7 +91,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             if (g_fUnk0 > fColour)
                 fColour = g_fUnk0;
             m_oStaticMesh.m_vScale.Set(fColour, fColour, fColour, 1.0f);
-            m_pParticle->m_fUnk5C = fColour;
+            m_pParticle->m_fSize = fColour;
         }
         ANTWorldEntity::Tick(a_fDeltaTime);
     }

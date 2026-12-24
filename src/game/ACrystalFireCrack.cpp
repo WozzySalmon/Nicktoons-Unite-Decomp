@@ -53,7 +53,7 @@ void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
         AKeyframedValue *pUnk100 = &m_oUnk100;
 
         pUnk144->Update(a_fDeltaTime);
-        m_oStaticMesh.m_fUnk28 = pUnk144->m_fValue;
+        m_oStaticMesh.m_fOpacity = pUnk144->m_fValue;
 
         pUnk100->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk100->m_fValue;

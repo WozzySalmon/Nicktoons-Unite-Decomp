@@ -28,9 +28,9 @@ AProjectileCrockerToyBlast::~AProjectileCrockerToyBlast()
 
 void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     {
@@ -99,13 +99,13 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         m_oUnk50.Update(a_fDeltaTime);
         TVector4 oTarget;
         m_oUnk50.GetPosition(oTarget, 0.0f);
-        TVector4 oDirection = oTarget - m_vUnk10;
+        TVector4 oDirection = oTarget - m_vPosition;
         oDirection.Normalise();
-        TFLOAT fDistance = TVector4::Distance(oTarget, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(oTarget, m_vPosition);
 
         ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
-            m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
+            m_vPosition, oDirection, fDistance, &oHits.m_iCount, (void *)m_pShooter->m_iInstruction, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
             m_pFlightModel1->SetVisible(0);
@@ -115,13 +115,13 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             // back shortened to the hit).
             TFLOAT fGroundDistance = 3.0f;
             ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
-                m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
+                m_vPosition, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
                 (void *)m_pShooter->m_iInstruction, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (pGroundHit != TNULL)
-                oPosition = m_vUnk10 + TVector4::VEC_POSY * fGroundDistance;
+                oPosition = m_vPosition + TVector4::VEC_POSY * fGroundDistance;
             else
-                oPosition = m_vUnk10 + oDirection * fDistance;
+                oPosition = m_vPosition + oDirection * fDistance;
             oPosition.y += -0.02f;
 
             m_pImpactModel1->SetPosition(oPosition);
@@ -135,9 +135,9 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
             m_iStage = 2;
             return;
         }
-        m_pFlightModel1->SetPosition(m_vUnk10);
-        m_pFlightModel2->SetPosition(m_vUnk10);
-        m_vUnk10 = oTarget;
+        m_pFlightModel1->SetPosition(m_vPosition);
+        m_pFlightModel2->SetPosition(m_vPosition);
+        m_vPosition = oTarget;
         return;
     }
     case 2:
@@ -200,8 +200,8 @@ void AProjectileCrockerToyBlast::OnLifeTimeEnd()
 void AProjectileCrockerToyBlast::LaunchAt(const TVector4 &a_rTarget)
 {
     TVector4 oDirection(0.0f, 9.8f, 0.0f, 1.0f);
-    m_oUnk50.Create(oDirection, m_vUnk10, a_rTarget,
-                                            m_vUnk10.y - 2.0f);
+    m_oUnk50.Create(oDirection, m_vPosition, a_rTarget,
+                                            m_vPosition.y - 2.0f);
 }
 
 void AProjectileCrockerToyBlast::UpdateBlast(TFLOAT a_fDeltaTime)
@@ -223,7 +223,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
     TUINT32 uiCount;
     TUINT32 i = 0;
     TUINT32 iNext;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fRadius * 0.5f, &uiCount,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, m_fRadius * 0.5f, &uiCount,
                                                                           TNULL, 0, 0x1F4, 0);
     for (; i < uiCount; i = iNext) {
         iNext = i + 1;
@@ -248,7 +248,7 @@ void AProjectileCrockerToyBlast::HitCharactersInBlast()
                     if (!bFound) {
                         m_apHit[iSlot] = pEntity;
                         m_apHit[iSlot + 1] = TNULL;
-                        pEntity->HandleMessage((TObject *)this, 0x5D, &m_vUnk10);
+                        pEntity->HandleMessage((TObject *)this, 0x5D, &m_vPosition);
                     }
                 }
             }

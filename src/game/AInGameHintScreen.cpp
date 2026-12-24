@@ -17,13 +17,13 @@ AInGameHintScreen::AInGameHintScreen(AInGameMainMenuState *a_pState)
     m_iUnk120 = 0;
     AGUIFramedText *pBack = new AGUIFramedText();
     m_pHintText = pBack;
-    pBack->m_iUnk30 = pBack->m_iUnk2C = 4;
+    pBack->m_iPivot = pBack->m_iAnchor = 4;
     m_pPrompt->AddChildTail(m_pHintText);
     m_pFrame = new AGUIFrame(-1, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     m_pFrame->m_fBorderScale = 0.1f;
     m_pHolder = new T2GUIRectangle();
     m_pHolder->m_uiFlags |= 1;
-    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->m_iColour = 0;
     m_pHolder->SetAttachment(1, 7);
     m_pHolder->AddChildTail(m_pHintText);
     m_pPrompt->AddChildTail(m_pHolder);

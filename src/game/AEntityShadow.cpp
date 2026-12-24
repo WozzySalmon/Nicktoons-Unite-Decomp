@@ -84,7 +84,7 @@ void AEntityShadow::Update()
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
-                                m_pParticle->m_fUnk5C = m_fSize;
+                                m_pParticle->m_fSize = m_fSize;
                         }
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
@@ -110,7 +110,7 @@ void AEntityShadow::Update()
                         if (m_pParticle == TNULL) {
                             m_pParticle = lbl_80195D38->EmitOne();
                             if (m_pParticle != TNULL)
-                                m_pParticle->m_fUnk5C = m_fSize;
+                                m_pParticle->m_fSize = m_fSize;
                         }
                         if (m_pParticle != TNULL) {
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;

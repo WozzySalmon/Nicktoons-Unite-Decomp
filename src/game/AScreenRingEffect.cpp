@@ -42,9 +42,9 @@ void AScreenRingEffect::Start(const TVector4 &a_rPosition)
     if (m_pSystem) {
         m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->EmitOne();
         if (m_pParticle) {
-            m_pParticle->m_vUnk10 = a_rPosition;
+            m_pParticle->m_vPosition = a_rPosition;
             m_pParticle->m_uiColour = 0xFFFFFFFF;
-            m_pParticle->m_fUnk5C = 0.125f;
+            m_pParticle->m_fSize = 0.125f;
             m_fTime = 0.0f;
         } else {
             m_pSystem->Kill();
@@ -89,12 +89,12 @@ void AScreenRingEffect::Update(TFLOAT a_fDeltaTime)
         fScale = m_fTime * 3.5f + 0.125f;
     else
         fScale = (1.0f - (m_fTime - 0.25f) * 0.9259259f) * 0.75f + 0.25f;
-    m_pParticle->m_fUnk5C = fScale * GetScreenWidth();
+    m_pParticle->m_fSize = fScale * GetScreenWidth();
 }
 
 TFLOAT AScreenRingEffect::GetSize()
 {
-    return m_pParticle->m_fUnk5C * 0.75f;
+    return m_pParticle->m_fSize * 0.75f;
 }
 
 TFLOAT AScreenRingEffect::GetScreenWidth()
@@ -105,7 +105,7 @@ TFLOAT AScreenRingEffect::GetScreenWidth()
     pRender->GetScreenSize((TFLOAT *)&vScreenSize);
     AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
     TVector2 vScreen;
-    pRender->IsOnScreen(&m_pParticle->m_vUnk10, (TVector4 *)&vScreen);
+    pRender->IsOnScreen(&m_pParticle->m_vPosition, (TVector4 *)&vScreen);
     TFLOAT fHalf = vScreenSize.x * 0.25f;
     TVector2 vLeft(vScreen.x - fHalf, vScreen.y);
     TVector2 vRight(vScreen.x + fHalf, vScreen.y);
@@ -115,7 +115,7 @@ TFLOAT AScreenRingEffect::GetScreenWidth()
     TVector4 vNormal = ((ACamera *)pCamera)->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vNormal.Negate3();
     vNormal.w = 1.0f;
-    TPlane oPlane(vNormal.AsVector3(), m_pParticle->m_vUnk10.AsVector3());
+    TPlane oPlane(vNormal.AsVector3(), m_pParticle->m_vPosition.AsVector3());
     TFLOAT fFar = pRender->m_fFogEnd;
     TVector3 vEnd1;
     TVector3 vHit1 = vDir1 * fFar;

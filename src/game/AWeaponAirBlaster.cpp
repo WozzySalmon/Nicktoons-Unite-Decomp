@@ -115,7 +115,7 @@ void AWeaponAirBlaster::StartCharge()
         for (TINT i = 0; i < 3; i++) {
             AParticle *pParticle = pObjects->EmitOne();
             if (pParticle) {
-                pParticle->m_fUnk5C = s_aAirBlasterSphereSizes[i];
+                pParticle->m_fSize = s_aAirBlasterSphereSizes[i];
                 m_afCharge[i] = 0.0f;
                 m_aEffects[i].SetParticle(pParticle);
             }

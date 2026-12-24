@@ -43,7 +43,7 @@ void APickupSolid::Activate()
     m_fUnk194 = 0.0f;
     m_iBouncesLeft = 5;
     if (m_oStaticMesh.Unk2C())
-        m_oStaticMesh.m_fUnk28 = 1.0f;
+        m_oStaticMesh.m_fOpacity = 1.0f;
     APickup2::Activate();
 }
 
@@ -110,14 +110,14 @@ void APickupSolid::UpdateBlink(TFLOAT a_fDeltaTime)
         m_fUnk194 -= a_fDeltaTime;
         if (m_iUnk188 != 0) {
             if (m_oStaticMesh.Unk2C())
-                m_oStaticMesh.m_fUnk28 = 1.0f;
+                m_oStaticMesh.m_fOpacity = 1.0f;
             if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 0;
                 m_fUnk194 = 0.1f;
             }
         } else {
             if (m_oStaticMesh.Unk2C())
-                m_oStaticMesh.m_fUnk28 = 0.1f;
+                m_oStaticMesh.m_fOpacity = 0.1f;
             if (m_fUnk194 <= 0.0f) {
                 m_iUnk188 = 1;
                 m_fUnk194 = 0.1f;

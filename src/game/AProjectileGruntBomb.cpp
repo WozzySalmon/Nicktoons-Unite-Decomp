@@ -50,11 +50,11 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk40.x = a_fX;
-        a_pParticle->m_vUnk40.y = a_fY;
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.x = a_fX;
+        a_pParticle->m_vAngles.y = a_fY;
+        a_pParticle->m_vAngles.z = a_fZ;
     }
 }
 
@@ -62,19 +62,19 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk30.x = a_fX;
-        a_pParticle->m_vUnk30.y = a_fY;
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.x = a_fX;
+        a_pParticle->m_vAngularSpeed.y = a_fY;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     }
 }
 
 void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_fPhase = 0.0f;
@@ -87,8 +87,8 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
             if (m_apParticles[i] == TNULL)
                 continue;
 
-            m_apParticles[i]->m_vUnk10 = a_rUnk10;
-            m_apParticles[i]->m_fUnk5C = m_fPhase;
+            m_apParticles[i]->m_vPosition = a_rUnk10;
+            m_apParticles[i]->m_fSize = m_fPhase;
             SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
@@ -104,9 +104,9 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
 
 void AProjectileGruntBomb::Launch(const TVector4 &a_rUnk20)
 {
-    m_vUnk20 = a_rUnk20;
+    m_vVelocity = a_rUnk20;
     m_iUnk50 = 0;
-    m_pImpactEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10,
+    m_pImpactEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vPosition,
                                                         TVector4::VEC_NEGY, TTRUE));
     SetFuseSound(TFALSE);
 }
@@ -119,7 +119,7 @@ void AProjectileGruntBomb::OnLifeTimeEnd()
 void AProjectileGruntBomb::Finish()
 {
     SetFuseSound(TFALSE);
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_oShadow.Stop();
@@ -151,7 +151,7 @@ static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 
 void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_iUnk50 != 0) {
@@ -161,30 +161,30 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
 
         TMatrix44 oMatrix;
         m_pShooter->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
-        m_vUnk10 = oMatrix.GetTranslation();
+        m_vPosition = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apParticles[i]) {
-                m_apParticles[i]->m_vUnk10 = m_vUnk10;
-                m_apParticles[i]->m_fUnk5C = m_fPhase;
+                m_apParticles[i]->m_vPosition = m_vPosition;
+                m_apParticles[i]->m_fSize = m_fPhase;
             }
         }
         UpdateFusePitch(a_fDeltaTime);
         ResetLifeTime();
     } else {
-        m_vUnk20.y += a_fDeltaTime * 13.0f;
-        TVector4 vStart = m_vUnk10;
-        TVector4 vDirection = m_vUnk20;
+        m_vVelocity.y += a_fDeltaTime * 13.0f;
+        TVector4 vStart = m_vPosition;
+        TVector4 vDirection = m_vVelocity;
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
         if (m_apParticles[0])
-            m_apParticles[0]->m_vUnk10 = m_vUnk10;
+            m_apParticles[0]->m_vPosition = m_vPosition;
         if (m_apParticles[1])
-            m_apParticles[1]->m_vUnk10 = m_vUnk10;
+            m_apParticles[1]->m_vPosition = m_vPosition;
         if (m_pImpactEffect)
-            m_pImpactEffect->m_vPosition = m_vUnk10;
+            m_pImpactEffect->m_vPosition = m_vPosition;
 
-        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         TINT iMask;
         TINT iCode;
         if (m_pShooter->m_iPossessed != 0) {
@@ -244,7 +244,7 @@ void AProjectileGruntBomb::SetFuseSound(TBOOL a_bStart)
     if (a_bStart == 1) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         if (m_iSound == -1) {
-            TINT iSound = pSound->PlayCue3D(0x10B, m_vUnk10.AsVector3(), -1.0f);
+            TINT iSound = pSound->PlayCue3D(0x10B, m_vPosition.AsVector3(), -1.0f);
             m_iSoundPlaying = a_bStart;
             m_iSound = iSound;
             pSound->SetCuePitch(iSound, 1.0f);

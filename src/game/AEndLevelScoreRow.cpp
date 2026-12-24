@@ -62,7 +62,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pName->SetUpText((TINT)pFont, wszName, pData->m_fScoreNameScale);
     m_pName->SetAttachment(3, 3);
     m_pName->m_oText.SetAttachment(3, 3);
-    m_pName->m_oText.m_iUnk3C = uiColour;
+    m_pName->m_oText.m_iColour = uiColour;
     m_pName->m_oText.SetUnk58(0);
     m_pName->Show();
     TFLOAT fNameWidth, fNameHeight;
@@ -72,13 +72,13 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrame->Create(pData->m_fScoreNameScale, pFont->GetLineHeight());
     m_pFrame->SetAttachment(3, 3);
     m_pFrame->Show();
-    m_pFrame->m_iUnk3C = 0;
+    m_pFrame->m_iColour = 0;
 
     // The character's picture.
     T2GUITextureSection *pSection = AInGameHud::ms_pSingleton->GetCharacterIcon(m_pPlayer->m_iPlayerIndex);
     m_pCharacter = new AGUIFadingPicture();
-    m_pCharacter->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                          (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pCharacter->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                          (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pCharacter->SetAttachment(4, 4);
     m_pCharacter->SetPicture(pSection);
     m_pCharacter->Show();
@@ -90,7 +90,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrameAfterCharacter->Create(pData->m_fScoreCountGap, fPictureHeight);
     m_pFrameAfterCharacter->SetAttachment(5, 3);
     m_pFrameAfterCharacter->Show();
-    m_pFrameAfterCharacter->m_iUnk3C = 0;
+    m_pFrameAfterCharacter->m_iColour = 0;
 
     // The counter.
     Unk7F0124B0(m_oCounter.m_awszText, 0x20, 0x171, PPropertyValue(0));
@@ -100,13 +100,13 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pCounter->SetUpText((TINT)m_oCounter.m_pFont, m_oCounter.m_awszText, m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, fTextScale));
     m_pCounter->SetAttachment(3, 5);
     m_pCounter->Show();
-    m_pCounter->m_oText.m_iUnk3C = uiCounterColour;
+    m_pCounter->m_oText.m_iColour = uiCounterColour;
     m_pCounter->m_oText.SetUnk58(0);
 
     pSection = T2GUITextureSectionManager::GetTextureSection("NickTokenBit");
     m_pToken = new AGUIFadingPicture();
-    m_pToken->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                          (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pToken->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                          (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pToken->SetAttachment(5, 5);
     m_pToken->SetPicture(pSection);
     m_pToken->Show();
@@ -120,12 +120,12 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrameAfterCounter->Create(pData->m_fScoreTokenGap, TMath::Max(fCounterHeight, fTokenHeight));
     m_pFrameAfterCounter->SetAttachment(5, 3);
     m_pFrameAfterCounter->Show();
-    m_pFrameAfterCounter->m_iUnk3C = 0;
+    m_pFrameAfterCounter->m_iColour = 0;
 
     pSection = T2GUITextureSectionManager::GetTextureSection("StarBit");
     m_pStar = new AGUIFadingPicture();
-    m_pStar->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                          (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pStar->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                          (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pStar->SetAttachment(4, 4);
     m_pStar->SetPicture(pSection);
     m_pStar->Show();
@@ -137,7 +137,7 @@ AEndLevelScoreRow::AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, 
     m_pFrameAfterStar->Create(pData->m_fScoreStarGap, fStarHeight);
     m_pFrameAfterStar->SetAttachment(5, 3);
     m_pFrameAfterStar->Show();
-    m_pFrameAfterStar->m_iUnk3C = 0;
+    m_pFrameAfterStar->m_iColour = 0;
 
     m_pFrameAfterCharacter->AddChildTail(m_pCharacter);
     m_pFrame->AddChildTail(m_pName);
@@ -224,7 +224,7 @@ void AEndLevelScoreRow::Tick(TFLOAT a_fDeltaTime)
             pBoxText->GetDimensions(fUnused, fHeight);
             m_pCounter->SetDimensions(m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f), fHeight);
             T2GUITextBox *pText2 = (T2GUITextBox *)((TUINT8 *)m_pCounter + 0xB8);
-            pText2->m_fUnk34 = m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f);
+            pText2->m_fWidth = m_oCounter.m_pFont->GetTextWidth(m_oCounter.m_awszText, 1.0f);
             pText2->m_iHeightDirty = 1;
         }
     } else {

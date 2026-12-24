@@ -176,7 +176,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
         }
 
         if (m_pRectangle)
-            m_pRectangle->m_oPicture.m_iUnk3C = s_aColours[m_iColourIndex].m_uiValue;
+            m_pRectangle->m_oPicture.m_iColour = s_aColours[m_iColourIndex].m_uiValue;
     }
 
     return TTRUE;
@@ -236,8 +236,8 @@ void AGameState::OnInsertion()
     m_pRectangle = new AGUIPicture();
     m_pRectangle->SetSize(fWidth, fHeight);
     // One expression: the original loads the pointer once for both.
-    m_pRectangle->m_iUnk30 = m_pRectangle->m_iUnk2C = 4;
-    m_pRectangle->m_oPicture.m_iUnk3C = 0;
+    m_pRectangle->m_iPivot = m_pRectangle->m_iAnchor = 4;
+    m_pRectangle->m_oPicture.m_iColour = 0;
     m_pRectangle->SetEnabled(TFALSE);
     m_pRectangle->m_uiFlags &= ~1;
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);

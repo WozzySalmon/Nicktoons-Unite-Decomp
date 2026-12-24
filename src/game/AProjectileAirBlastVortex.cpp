@@ -62,7 +62,7 @@ AProjectileAirBlastVortex::~AProjectileAirBlastVortex()
 
 void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
 {
-    m_vUnk10 = a_rcTransform.GetTranslation();
+    m_vPosition = a_rcTransform.GetTranslation();
     m_matUnk120 = a_rcTransform;
 
     for (TINT i = 0; i < 2; i++) {
@@ -77,12 +77,12 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
     m_oUnkD0.Reset();
 
     AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
+        lbl_80196E40, m_vPosition, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
     m_pEffect = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
 
     if (m_iSound == -1)
         m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(
-            0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
+            0x7A, *(const TVector3 *)&m_vPosition, -1.0f);
 }
 
 void AProjectileAirBlastVortex::Finish()
@@ -128,7 +128,7 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
     oPosition.y = 0.0f;
     TMatrix44 oMatrix;
     m_matUnk120.RotateVector(oPosition);
-    oPosition.Add(m_vUnk10);
+    oPosition.Add(m_vPosition);
 
     for (TINT i = 0; i < 2; i++) {
         m_aModels[i]->SetOpacity(fValue);

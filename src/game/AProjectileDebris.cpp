@@ -107,19 +107,19 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
         return;
 
     m_pModel->SetVisible(1);
-    m_vUnk20.y += lbl_80195C28 * a_fDeltaTime;
-    TVector4 oDirection = m_vUnk20;
-    TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
+    m_vVelocity.y += lbl_80195C28 * a_fDeltaTime;
+    TVector4 oDirection = m_vVelocity;
+    TFLOAT fDistance = m_vVelocity.Magnitude() * a_fDeltaTime;
     ACollisionObject *pHit;
     if (m_pThrower == TNULL)
-        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vPosition, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else
-        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pThrower->m_pCollision, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vPosition, oDirection, fDistance, m_pThrower->m_pCollision, TNULL, 1, -0xB1, 0x27);
 
     if (pHit != TNULL) {
         if (m_iBounces <= 1) {
             m_iBounces++;
-            m_vUnk20.y *= -0.25f;
+            m_vVelocity.y *= -0.25f;
         } else {
             Finish();
             return;
@@ -133,16 +133,16 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
 
     TVector4 oNormal;
     if (m_pThrower == TNULL) {
-        oNormal = m_vUnk20;
+        oNormal = m_vVelocity;
     } else {
-        TVector4 oTemp = m_vUnk10 - m_pThrower->m_vTranslation;
+        TVector4 oTemp = m_vPosition - m_pThrower->m_vTranslation;
         oNormal = oTemp;
     }
     oNormal.Normalise();
 
     TMatrix44 oMatrix;
     m_pModel->GetMatrix(oMatrix);
-    oMatrix.SetTranslation(m_vUnk10);
+    oMatrix.SetTranslation(m_vPosition);
 
     TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(3);
     if (iRandom == 0)
@@ -165,9 +165,9 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileDebris::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
     m_fSpin = 0.0f;
     m_fUnk64 = 0.0f;
@@ -183,7 +183,7 @@ void AProjectileDebris::Finish()
         m_pModel = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    if (m_iUnk30 != 0)
+    if (m_iActive != 0)
         AProjectile::Finish();
 }
 

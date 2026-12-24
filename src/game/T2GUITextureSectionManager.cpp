@@ -56,21 +56,21 @@ void T2GUITextureSectionManager::CreateMaterials()
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
-        if (pSection->m_pUnk18 == TNULL) {
+        if (pSection->m_pMaterial == TNULL) {
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);
             if (pTexture) {
                 void *pMaterial = pRenderer->CreateMaterial(pTexture);
-                pSection->m_pUnk18 = (T2GUIMaterial *)pMaterial;
+                pSection->m_pMaterial = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
-                TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pUnk18);
-                pSection->m_fUnk1C = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
-                pSection->m_fUnk20 = (TFLOAT)pSection->m_iUnk0C * fInvHeight;
-                pSection->m_fUnk24 = (TFLOAT)pSection->m_iUnk10 * fInvWidth;
-                pSection->m_fUnk28 = (TFLOAT)pSection->m_iUnk0C * fInvHeight;
-                pSection->m_fUnk2C = (TFLOAT)pSection->m_iUnk10 * fInvWidth;
-                pSection->m_fUnk30 = (TFLOAT)pSection->m_iUnk14 * fInvHeight;
-                pSection->m_fUnk34 = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
-                pSection->m_fUnk38 = (TFLOAT)pSection->m_iUnk14 * fInvHeight;
+                TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pMaterial);
+                pSection->m_fUnk1C = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fUnk20 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fUnk24 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fUnk28 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fUnk2C = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fUnk30 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fUnk34 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fUnk38 = (TFLOAT)pSection->m_iBottom * fInvHeight;
             }
         }
         pSection++;
@@ -82,9 +82,9 @@ void T2GUITextureSectionManager::DestroyMaterials()
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     T2GUITextureSection *pSection = g_sections;
     for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
-        if (pSection->m_pUnk18) {
-            pRenderer->DestroyMaterial(pSection->m_pUnk18);
-            pSection->m_pUnk18 = TNULL;
+        if (pSection->m_pMaterial) {
+            pRenderer->DestroyMaterial(pSection->m_pMaterial);
+            pSection->m_pMaterial = TNULL;
         }
         pSection++;
     }
@@ -97,24 +97,24 @@ void T2GUITextureSectionManager::UpdateMaterials()
         T2GUITextureSection *pSection = g_sections;
         for (TINT i = 0; i < g_defblock->m_iNumSections; i++) {
             void *pTexture = pRenderer->GetTexture(pSection->m_szTextureFile);
-            if (pSection->m_pUnk18 != TNULL) {
+            if (pSection->m_pMaterial != TNULL) {
                 if (pTexture == TNULL) {
-                    pRenderer->DestroyMaterial(pSection->m_pUnk18);
-                    pSection->m_pUnk18 = TNULL;
+                    pRenderer->DestroyMaterial(pSection->m_pMaterial);
+                    pSection->m_pMaterial = TNULL;
                 }
             } else if (pTexture) {
                 void *pMaterial = pRenderer->CreateMaterial(pTexture);
-                pSection->m_pUnk18 = (T2GUIMaterial *)pMaterial;
+                pSection->m_pMaterial = (T2GUIMaterial *)pMaterial;
                 TFLOAT fInvWidth = 1.0f / (TFLOAT)pRenderer->GetWidth(pMaterial);
-                TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pUnk18);
-                pSection->m_fUnk1C = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
-                pSection->m_fUnk20 = (TFLOAT)pSection->m_iUnk0C * fInvHeight;
-                pSection->m_fUnk24 = (TFLOAT)pSection->m_iUnk10 * fInvWidth;
-                pSection->m_fUnk28 = (TFLOAT)pSection->m_iUnk0C * fInvHeight;
-                pSection->m_fUnk2C = (TFLOAT)pSection->m_iUnk10 * fInvWidth;
-                pSection->m_fUnk30 = (TFLOAT)pSection->m_iUnk14 * fInvHeight;
-                pSection->m_fUnk34 = (TFLOAT)pSection->m_iUnk08 * fInvWidth;
-                pSection->m_fUnk38 = (TFLOAT)pSection->m_iUnk14 * fInvHeight;
+                TFLOAT fInvHeight = 1.0f / (TFLOAT)pRenderer->GetHeight(pSection->m_pMaterial);
+                pSection->m_fUnk1C = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fUnk20 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fUnk24 = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fUnk28 = (TFLOAT)pSection->m_iTop * fInvHeight;
+                pSection->m_fUnk2C = (TFLOAT)pSection->m_iRight * fInvWidth;
+                pSection->m_fUnk30 = (TFLOAT)pSection->m_iBottom * fInvHeight;
+                pSection->m_fUnk34 = (TFLOAT)pSection->m_iLeft * fInvWidth;
+                pSection->m_fUnk38 = (TFLOAT)pSection->m_iBottom * fInvHeight;
             }
             pSection++;
         }

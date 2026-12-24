@@ -39,11 +39,11 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk40.x = a_fX;
-        a_pParticle->m_vUnk40.y = a_fY;
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.x = a_fX;
+        a_pParticle->m_vAngles.y = a_fY;
+        a_pParticle->m_vAngles.z = a_fZ;
     }
 }
 
@@ -51,20 +51,20 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk30.x = a_fX;
-        a_pParticle->m_vUnk30.y = a_fY;
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.x = a_fX;
+        a_pParticle->m_vAngularSpeed.y = a_fY;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     }
 }
 
 void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
     m_fTime = 0.0f;
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_pSplashEffect1 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
@@ -75,7 +75,7 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
             if (m_apSprayParticles[i] == TNULL)
                 continue;
 
-            m_apSprayParticles[i]->m_vUnk10 = a_rUnk10;
+            m_apSprayParticles[i]->m_vPosition = a_rUnk10;
             SetRotation(m_apSprayParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
@@ -86,12 +86,12 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
         SetUnk30(m_apSprayParticles[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oShadow.Start();
-    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_pSplashEffect2 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_oShadow.Stop();
@@ -109,7 +109,7 @@ void AProjectileWaterBomb::Finish()
         m_pSplashEffect2->StopEmitting(0, 1);
         m_pSplashEffect2 = TNULL;
     }
-    AWaterSplashManager::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
+    AWaterSplashManager::ms_pSingleton->StartSplash(m_vPosition, TVector4::VEC_NEGY, 0, 2.0f);
     AProjectile::Finish();
 }
 
@@ -126,7 +126,7 @@ static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 
 void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_fTime += a_fDeltaTime;
@@ -135,20 +135,20 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_vUnk20.y += a_fDeltaTime * 13.0f;
-    TVector4 vStart = m_vUnk10;
-    TVector4 vDirection = m_vUnk20;
+    m_vVelocity.y += a_fDeltaTime * 13.0f;
+    TVector4 vStart = m_vPosition;
+    TVector4 vDirection = m_vVelocity;
     vDirection.Normalise();
     AProjectile::Update(a_fDeltaTime);
 
     if (m_apSprayParticles[0])
-        m_apSprayParticles[0]->m_vUnk10 = m_vUnk10;
+        m_apSprayParticles[0]->m_vPosition = m_vPosition;
     if (m_apSprayParticles[1])
-        m_apSprayParticles[1]->m_vUnk10 = m_vUnk10;
+        m_apSprayParticles[1]->m_vPosition = m_vPosition;
     if (m_pSplashEffect2)
-        m_pSplashEffect2->m_vPosition = m_vUnk10;
+        m_pSplashEffect2->m_vPosition = m_vPosition;
 
-    TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+    TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
     ACollisionHitList oHits;
 
     ACollisionHitView *pResult = (ACollisionHitView *)ACollisionManager2::ms_pSingleton->CollideRay(

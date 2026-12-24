@@ -26,29 +26,29 @@ void AGUIHighlightBar::AddEntry(AGUIMenuEntry *a_pEntry)
 void AGUIHighlightBar::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 {
     TFLOAT fY = a_fTop;
-    m_fUnk34 = 0.0f;
+    m_fWidth = 0.0f;
     AGUIMenuEntry *pEntry = m_pFirst;
-    m_fUnk38 = 0.0f;
+    m_fHeight = 0.0f;
     if (pEntry != TNULL) {
         do {
             TFLOAT fWidth, fHeight;
             pEntry->GetDimensions(fWidth, fHeight);
             fY += fHeight * 0.5f + pEntry->Unk17();
             pEntry->m_oTransform.SetTranslation(0.0f, fY);
-            pEntry->m_iUnk2C = 1;
-            pEntry->m_iUnk30 = 1;
-            TFLOAT fMax = m_fUnk34;
+            pEntry->m_iAnchor = 1;
+            pEntry->m_iPivot = 1;
+            TFLOAT fMax = m_fWidth;
             if (fMax < fWidth)
                 fMax = fWidth;
-            m_fUnk34 = fMax;
+            m_fWidth = fMax;
             fY += fHeight * 0.5f + pEntry->Unk18();
             pEntry = pEntry->m_pPrevEntry;
         } while (pEntry != m_pFirst);
         SelectEntry(pEntry);
     }
     if (a_fWidth != -1.0f)
-        m_fUnk34 = a_fWidth;
-    m_fUnk38 = fY + a_fUnk + a_fTop;
+        m_fWidth = a_fWidth;
+    m_fHeight = fY + a_fUnk + a_fTop;
 }
 
 TINT AGUIHighlightBar::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)

@@ -1013,8 +1013,8 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
         if (pVoice->m_fUnk1C >= 0.0f)
             return;
         pVoice->m_fUnk1C = GetDelta();
-        if (pVoice->m_oUnk54.IsLinked() == TTRUE)
-            pVoice->m_oUnk54.Remove();
+        if (pVoice->m_oBuffer.IsLinked() == TTRUE)
+            pVoice->m_oBuffer.Remove();
         for (T2DList<ASoundVoicePart>::Iterator it = pVoice->m_oParts.Begin(); it != pVoice->m_oParts.End(); ++it) {
             ASoundVoicePart *pPart = it;
             pPart->m_iUnk10 |= 1;
@@ -1027,7 +1027,7 @@ void ASoundManager::PauseCue(TINT a_iVoice, TINT a_bPause)
     } else {
         if (pVoice->m_fUnk1C <= 0.0f)
             return;
-        ASoundVoiceBuffer *pBuffer = &pVoice->m_oUnk54;
+        ASoundVoiceBuffer *pBuffer = &pVoice->m_oBuffer;
         TFLOAT fPaused = GetDelta() - pVoice->m_fUnk1C;
         pVoice->m_fUnk1C = -1.0f;
         pVoice->m_fStartTime += fPaused;
@@ -1133,7 +1133,7 @@ TBOOL ASoundManager::IsCuePlaying(TINT a_iVoice)
     if (a_iVoice == -1)
         return TFALSE;
     ASoundVoice *pVoice = GetVoice(a_iVoice);
-    if (pVoice->m_fUnk1C > 0.0f || !pVoice->m_oUnk54.m_pCommands->IsEmpty()) {
+    if (pVoice->m_fUnk1C > 0.0f || !pVoice->m_oBuffer.m_pCommands->IsEmpty()) {
         bResult = TTRUE;
     } else if (pVoice->m_fStartTime > 0.0f && pVoice->m_pSound != TNULL) {
         if (pVoice->m_pSound->m_uiFlags & 0x10) {
@@ -1217,13 +1217,13 @@ ASoundCommand *ASoundManager::CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASo
 void ASoundManager::AddEventToCue(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand)
 {
     ASoundCommand *pFirst = TNULL;
-    if (!a_pVoice->m_oUnk54.m_pCommands->IsEmpty())
-        pFirst = a_pVoice->m_oUnk54.m_pCommands->Front();
-    a_pVoice->m_oUnk54.m_pCommands->Push(a_pCommand);
-    if (pFirst != a_pVoice->m_oUnk54.m_pCommands->Front()) {
-        if (a_pVoice->m_oUnk54.IsLinked() == TTRUE)
-            a_pVoice->m_oUnk54.Remove();
-        m_oCommandVoices.Push(&a_pVoice->m_oUnk54);
+    if (!a_pVoice->m_oBuffer.m_pCommands->IsEmpty())
+        pFirst = a_pVoice->m_oBuffer.m_pCommands->Front();
+    a_pVoice->m_oBuffer.m_pCommands->Push(a_pCommand);
+    if (pFirst != a_pVoice->m_oBuffer.m_pCommands->Front()) {
+        if (a_pVoice->m_oBuffer.IsLinked() == TTRUE)
+            a_pVoice->m_oBuffer.Remove();
+        m_oCommandVoices.Push(&a_pVoice->m_oBuffer);
     }
 }
 
@@ -1352,8 +1352,8 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
                     fn_7F2D7DC0(pPart->m_iChannel, &vPosition.x, TNULL);
                 }
                 if (pPart->m_iUnk10 & 1) {
-                    if (pVoice->m_oUnk54.IsLinked() == TTRUE)
-                        pVoice->m_oUnk54.Remove();
+                    if (pVoice->m_oBuffer.IsLinked() == TTRUE)
+                        pVoice->m_oBuffer.Remove();
                 } else {
                     TINT iPaused = fn_7F2D9A88(pPart->m_iChannel, 0);
                     if (pPart->m_iChannel == pVoice->m_iUnk350 && iPaused == 0)
@@ -1500,8 +1500,8 @@ void ASoundManager::EventHandler_PlayAudio(ASoundCommand *a_pCommand)
                 fn_7F2D7DC0(pPart->m_iChannel, &vPosition.x, TNULL);
             }
             if (pPart->m_iUnk10 & 1) {
-                if (pVoice->m_oUnk54.IsLinked() == TTRUE)
-                    pVoice->m_oUnk54.Remove();
+                if (pVoice->m_oBuffer.IsLinked() == TTRUE)
+                    pVoice->m_oBuffer.Remove();
             } else {
                 fn_7F2D9A88(pPart->m_iChannel, TFALSE);
             }
@@ -1693,9 +1693,9 @@ void ASoundVoice::Reset()
     m_iUnk10 = 0;
     for (T2DList<ASoundVoicePart>::Iterator it2 = m_oParts.Begin(); it2 != m_oParts.End(); ++it2)
         it2->m_pSample->m_pBank->Release(it2->m_pSample->m_iIndex);
-    m_oUnk54.m_pCommands->DeleteAll(&ASoundManager::ms_pSingleton->m_oCommandPool);
-    if (m_oUnk54.IsLinked() == TTRUE)
-        m_oUnk54.Remove();
+    m_oBuffer.m_pCommands->DeleteAll(&ASoundManager::ms_pSingleton->m_oCommandPool);
+    if (m_oBuffer.IsLinked() == TTRUE)
+        m_oBuffer.Remove();
     T2DList<ASoundCallback> *pCallbacks = m_aCallbacks;
     for (TINT i = 0; i < 2; i++)
         pCallbacks[i].DeleteAll(&ASoundManager::ms_pSingleton->m_oCallbackPool);
@@ -1708,13 +1708,13 @@ void ASoundVoice::Reset()
 void ASoundManager::CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType)
 {
     T2DList<ASoundCommand>::Iterator it, itEnd;
-    it = a_pVoice->m_oUnk54.m_pCommands->Begin();
-    itEnd = a_pVoice->m_oUnk54.m_pCommands->End();
+    it = a_pVoice->m_oBuffer.m_pCommands->Begin();
+    itEnd = a_pVoice->m_oBuffer.m_pCommands->End();
     for (T2DList<ASoundCommand>::Iterator itCur = it; itCur != itEnd;) {
         ASoundCommand *pCommand = itCur;
         if (pCommand->m_iType == a_iType) {
             T2DList<ASoundCommand>::Iterator itErase(pCommand);
-            itCur = a_pVoice->m_oUnk54.m_pCommands->Erase(itErase);
+            itCur = a_pVoice->m_oBuffer.m_pCommands->Erase(itErase);
             m_oCommandPool.Delete(pCommand);
         } else {
             ++itCur;
@@ -1725,8 +1725,8 @@ void ASoundManager::CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType)
 void ASoundManager::SetCommandValues(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue)
 {
     T2DList<ASoundCommand>::Iterator it, itEnd;
-    it = a_pVoice->m_oUnk54.m_pCommands->Begin();
-    itEnd = a_pVoice->m_oUnk54.m_pCommands->End();
+    it = a_pVoice->m_oBuffer.m_pCommands->Begin();
+    itEnd = a_pVoice->m_oBuffer.m_pCommands->End();
     for (T2DList<ASoundCommand>::Iterator itCur = it; itCur != itEnd; ++itCur) {
         if (itCur->m_iType == a_iType)
             itCur->m_vValue.x = a_fValue;

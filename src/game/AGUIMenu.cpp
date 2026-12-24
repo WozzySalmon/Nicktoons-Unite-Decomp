@@ -451,9 +451,9 @@ void AGUIMenu::SetHint(const TWCHAR *a_wszText)
     pText->m_iHeightDirty = 1;
     TFLOAT fWidth = AMenuFont::ms_pUnk801956CC->GetWidth(m_oSubtitle.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pTitleText;
-    pText2->m_fUnk34 = fWidth;
+    pText2->m_fWidth = fWidth;
     pText2->m_iHeightDirty = 1;
-    m_pTitleText->m_iUnk30 = m_pTitleText->m_iUnk2C = 4;
+    m_pTitleText->m_iPivot = m_pTitleText->m_iAnchor = 4;
     m_pTitle->m_pContent->AddChildTail(m_pTitleText);
 }
 
@@ -486,18 +486,18 @@ void AGUIMenu::SetTitle(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     pText->m_iHeightDirty = 1;
     TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk5C.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pUnk54;
-    pText2->m_fUnk34 = fTextWidth;
+    pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;
-    m_pUnk54->m_iUnk30 = m_pUnk54->m_iUnk2C = 4;
-    m_pUnk54->m_iUnk3C = a_uiColour;
+    m_pUnk54->m_iPivot = m_pUnk54->m_iAnchor = 4;
+    m_pUnk54->m_iColour = a_uiColour;
     TFLOAT fWidth, fHeight;
     m_pUnk54->GetDimensions(fWidth, fHeight);
     m_pUnk58->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fUnk44);
     m_pUnk58->AddChildTail(m_pUnk54);
-    m_pUnk58->m_iUnk3C = 0;
+    m_pUnk58->m_iColour = 0;
     T2GUIRectangle *pPicture = m_pUnk58;
-    pPicture->m_iUnk2C = 7;
-    pPicture->m_iUnk30 = 1;
+    pPicture->m_iAnchor = 7;
+    pPicture->m_iPivot = 1;
     m_pUnk58->m_uiFlags |= 1;
     m_pTitle->AddChildTail(m_pUnk58);
     TFLOAT *pfPos = &m_pHighlightBar->m_oTransform.m_aVectors[0].x;
@@ -520,10 +520,10 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     pText->m_iHeightDirty = 1;
     TFLOAT fTextWidth = AMenuFont::ms_pSingleton->GetWidth(m_oUnk48.GetString(0), 1.0f);
     T2GUITextBox *pText2 = m_pSubtitleText;
-    pText2->m_fUnk34 = fTextWidth;
+    pText2->m_fWidth = fTextWidth;
     pText2->m_iHeightDirty = 1;
-    m_pSubtitleText->m_iUnk30 = m_pSubtitleText->m_iUnk2C = 4;
-    m_pSubtitleText->m_iUnk3C = a_uiColour;
+    m_pSubtitleText->m_iPivot = m_pSubtitleText->m_iAnchor = 4;
+    m_pSubtitleText->m_iColour = a_uiColour;
     TFLOAT *pfTransform = &m_pSubtitleText->m_oTransform.m_aVectors[0].x;
     T2GUITransform oScale;
     oScale.m_aVectors[0].x = a_fScale;
@@ -537,8 +537,8 @@ void AGUIMenu::SetSubtitle(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLOAT a
     m_pSubtitleText->GetDimensions(fWidth, fHeight);
     m_pSubtitleHolder->Create(fWidth, fHeight * AHudData::ms_pSingleton->m_pMenu->m_fSubtitleHeight);
     m_pSubtitleHolder->AddChildTail(m_pSubtitleText);
-    m_pSubtitleHolder->m_iUnk3C = 0;
-    m_pSubtitleHolder->m_iUnk30 = m_pSubtitleHolder->m_iUnk2C = 7;
+    m_pSubtitleHolder->m_iColour = 0;
+    m_pSubtitleHolder->m_iPivot = m_pSubtitleHolder->m_iAnchor = 7;
     m_pSubtitleHolder->m_uiFlags |= 1;
     m_pTitle->AddChildTail(m_pSubtitleHolder);
 }

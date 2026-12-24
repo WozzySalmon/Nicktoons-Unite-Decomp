@@ -101,7 +101,7 @@ AWalker::AWalker()
         pChar->m_fMoveSpeed = 6.0f;
         pChar->m_iMaxHealth = g_pUnk80195B1C->m_piHealth[1];
         m_iHealth = pChar->m_iMaxHealth;
-        pChar->m_iUnk164 = 5;
+        pChar->m_iMoveProbeFlags = 5;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     ANTCharEntity *pChar = this;
@@ -266,7 +266,7 @@ void AWalker::SetPhase(TINT a_iState)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         SetPhasedOut(1);
         ShowPhased(1);
-        pChar->m_iUnk164 = 7;
+        pChar->m_iMoveProbeFlags = 7;
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
         TurnTowardsSelectedEnemy();
@@ -280,7 +280,7 @@ void AWalker::SetPhase(TINT a_iState)
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
         SetPhasedOut(0);
         ShowPhased(0);
-        pChar->m_iUnk164 = a_iState;
+        pChar->m_iMoveProbeFlags = a_iState;
         pChar->m_pCollision->m_iFlags = 3;
         pChar->m_iCollisionFlags = lbl_80197CFC | 2;
         PickFarthestPoint();

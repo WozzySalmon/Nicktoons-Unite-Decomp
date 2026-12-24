@@ -104,7 +104,7 @@ void AWeatherManager::UpdateFrames()
             TNodeList<AParticle> *pList = &pEmitter->m_oParticleList;
             TNodeList<AParticle>::Iterator it = TNULL;
             for (it = pList->Begin(); it != pList->End(); it++) {
-                TINT iFrame = it->m_iUnk60;
+                TINT iFrame = it->m_iFrame;
                 if (it->m_fLifeTime - it->m_fAge <= 0.198f) {
                     if (iFrame <= 5)
                         iFrame = 6;
@@ -115,7 +115,7 @@ void AWeatherManager::UpdateFrames()
                 } else {
                     iFrame++;
                 }
-                it->m_iUnk60 = iFrame;
+                it->m_iFrame = iFrame;
             }
         }
     }

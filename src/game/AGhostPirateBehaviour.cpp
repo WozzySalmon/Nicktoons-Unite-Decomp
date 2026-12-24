@@ -118,8 +118,8 @@ void AGhostPirateBehaviour::SwitchEnemy()
     TFLOAT fBest = lbl_801984EC;
     T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
-        if ((void *)it->m_pUnk08 != GetSelectedEnemy()) {
-            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pUnk08->m_vTranslation);
+        if ((void *)it->m_pEnemy != GetSelectedEnemy()) {
+            TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pOwner)->m_vTranslation, it->m_pEnemy->m_vTranslation);
             if (fDistance < fBest) {
                 pBest = it;
                 fBest = fDistance;

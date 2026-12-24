@@ -38,12 +38,12 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_iUnk6C = iZero;
     m_fIconScale = 1.0f;
     m_fUnk68 = 0.1f;
-    m_uiUnk44 = 1;
+    m_uiVisibilityMask = 1;
 
     m_pFrame = new T2GUIPolygon();
     m_pFrame->CreateBuffers(4);
     T2GUITextureSection *pEntry = Unk7F2AECAC("LocationIcon");
-    m_pFrame->m_pMaterial = pEntry->m_pUnk18;
+    m_pFrame->m_pMaterial = pEntry->m_pMaterial;
     m_pFrame->m_uiFlags &= ~1u;
     AddChildTail(m_pFrame);
     TVector2 *pUV = (TVector2 *)m_pFrame->m_pFloats58;
@@ -53,8 +53,8 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     pUV[3].Set(pEntry->m_fUnk2C, pEntry->m_fUnk30);
 
     pEntry = Unk7F2AECAC(a_szName);
-    m_fUnk54 = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.6f;
-    m_fUnk58 = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.6f;
+    m_fUnk54 = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft) * 0.6f;
+    m_fUnk58 = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop) * 0.6f;
     m_pIcon = new T2GUIRectangle();
     m_pIcon->Create(m_fUnk54, m_fUnk58);
     SetMaterial(m_pIcon, pEntry);
@@ -63,8 +63,8 @@ ALocationIcon::ALocationIcon(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     TVector2 vSize(30.0f, 50.0f);
     m_fIconSize = vSize.y;
     Unk7F2AC9D8(vSize.y, vSize.y);
-    m_iUnk2C = iZero;
-    m_iUnk30 = 4;
+    m_iAnchor = iZero;
+    m_iPivot = 4;
     SetArrowAngle(0.0f);
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(this);
     m_uiFlags &= ~1u;
@@ -217,7 +217,7 @@ void ALocationIcon::Render()
 
 void ALocationIcon::SetFrameColour(TINT a_iUnk)
 {
-    m_pFrame->m_iUnk3C = a_iUnk;
+    m_pFrame->m_iColour = a_iUnk;
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

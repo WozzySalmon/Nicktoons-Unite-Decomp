@@ -67,45 +67,45 @@ TBOOL AWalkBarHudElement::OnAttach()
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
     m_pUnk94 = new AGUIPicture();
-    m_pUnk94->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pUnk94->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                      (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pUnk94->SetSection(pSection);
     TINT iColour = s_oColour80196B60.m_uiValue;
     m_pUnk94->m_iUnk94 = iColour;
     m_pUnk94->SetEnabled(TTRUE);
-    m_pUnk94->m_uiUnk44 = 1;
+    m_pUnk94->m_uiVisibilityMask = 1;
     m_pUnk94->m_uiFlags &= ~1;
 
     m_pUnk98 = new AGUIPicture();
-    m_pUnk98->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pUnk98->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                      (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pUnk98->SetSection(pSection);
     m_pUnk98->m_iUnk94 = iColour;
     m_pUnk98->SetEnabled(TTRUE);
-    m_pUnk98->m_uiUnk44 = 1;
+    m_pUnk98->m_uiVisibilityMask = 1;
     m_pUnk98->m_uiFlags &= ~1;
 
     T2GUITextureSection *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnkA4 = new AGUIPicture();
-    m_pUnkA4->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
-                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pUnkA4->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
+                      (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pUnkA4->SetSection(pBarSection);
     m_pUnkA4->m_iUnk94 = s_oColour80196B58.m_uiValue;
     m_pUnkA4->SetEnabled(TTRUE);
-    m_pUnkA4->m_uiUnk44 = 1;
+    m_pUnkA4->m_uiVisibilityMask = 1;
     m_pUnkA4->m_uiFlags &= ~1;
 
     pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pUnkA0 = new AGUIPicture();
-    m_pUnkA0->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
-                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pUnkA0->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
+                      (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pUnkA0->SetSection(pBarSection);
     m_pUnkA0->m_iUnk94 = s_oColour80196B5C.m_uiValue;
-    m_pUnkA0->m_uiUnk44 = 1;
+    m_pUnkA0->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pUnkA0->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     m_vUnkA8 = vUV1 - vUV0;
-    m_fBarWidth = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
+    m_fBarWidth = (TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft);
     m_pUnkA0->SetEnabled(TTRUE);
     m_pUnkA0->m_uiFlags &= ~1;
 

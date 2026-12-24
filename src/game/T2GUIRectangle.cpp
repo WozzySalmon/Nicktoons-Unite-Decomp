@@ -16,8 +16,8 @@ T2GUIRectangle::~T2GUIRectangle()
 
 void T2GUIRectangle::Create(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_fUnk34 = a_fWidth;
-    m_fUnk38 = a_fHeight;
+    m_fWidth = a_fWidth;
+    m_fHeight = a_fHeight;
 }
 
 void T2GUIRectangle::SetWholeTexture(TINT a_iValue)
@@ -50,7 +50,7 @@ void T2GUIRectangle::SetUV(const TVector2 *a_pUV0, const TVector2 *a_pUV1, const
 
 void T2GUIRectangle::SetMaterial(const T2GUITextureSection *a_pEntry)
 {
-    m_pTexture = a_pEntry->m_pUnk18;
+    m_pTexture = a_pEntry->m_pMaterial;
     const TFLOAT *pf = &a_pEntry->m_fUnk20;
     TVector2 *pDst = m_aUV;
     for (TINT i = 0; i < 4; i++) {
@@ -86,8 +86,8 @@ void T2GUIRectangle::Render()
 {
     T2GUIRenderer *pRenderer = (T2GUIRenderer *)lbl_80196140->GetUnk00();
     pRenderer->SetMaterial(m_pTexture);
-    pRenderer->SetColour(m_iUnk3C);
-    TVector2 *pSize = (TVector2 *)&m_fUnk34;
+    pRenderer->SetColour(m_iColour);
+    TVector2 *pSize = (TVector2 *)&m_fWidth;
     TVector2 vecMin;
     vecMin = *pSize;
     MultiplyVector(vecMin, -0.5f);

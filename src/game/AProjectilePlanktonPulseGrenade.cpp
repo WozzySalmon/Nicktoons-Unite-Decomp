@@ -53,9 +53,9 @@ AProjectilePlanktonPulseGrenade::~AProjectilePlanktonPulseGrenade() {}
 
 void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
     AAnimatableObjectManagerView *pTable = lbl_80195678;
     void *pFound = pTable->FindType(&lbl_80197018);
@@ -102,7 +102,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
 
 void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
 {
-    m_vUnk20 = a_rUnk20;
+    m_vVelocity = a_rUnk20;
     m_iTracksTarget = 0;
     if (m_pPulse) {
         TRef<AModelInstance> oRef(((AAnimatableObject *)m_pPulse)->GetModelRef());
@@ -114,12 +114,12 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         pVec->w = 1.0f;
     }
     m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+        lbl_8019717C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectilePlanktonPulseGrenade::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_oShadow.Stop();
@@ -163,7 +163,7 @@ static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 
 void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_iTracksTarget != 0) {
@@ -175,7 +175,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
 
         TMatrix44 oMatrix;
         m_pFollowedAnimatable->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
-        m_vUnk10 = oMatrix.GetTranslation();
+        m_vPosition = oMatrix.GetTranslation();
         ResetLifeTime();
     } else {
         m_fUnk70 += a_fDeltaTime;
@@ -184,16 +184,16 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
             SetScale(((AAnimatableObject *)m_pPulse)->GetModelRef()->m_vScale, fScale * 0.25f + 1.0f);
         }
 
-        m_vUnk20.y += a_fDeltaTime * 13.0f;
-        TVector4 vStart = m_vUnk10;
-        TVector4 vDirection = m_vUnk20;
+        m_vVelocity.y += a_fDeltaTime * 13.0f;
+        TVector4 vStart = m_vPosition;
+        TVector4 vDirection = m_vVelocity;
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
         if (m_pEffect)
-            m_pEffect->m_vPosition = m_vUnk10;
+            m_pEffect->m_vPosition = m_vPosition;
 
-        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         TINT iMask = -0x294;
         ACollisionHitList oHits;
 
@@ -237,7 +237,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
     }
 
     if (m_pPulse)
-        ((AAnimatableObject *)m_pPulse)->GetModelRef()->SetPosition(m_vUnk10);
+        ((AAnimatableObject *)m_pPulse)->GetModelRef()->SetPosition(m_vPosition);
     if (HasParticle(m_oShadow) == TTRUE)
         m_oShadow.UpdateBelowOwner();
 }

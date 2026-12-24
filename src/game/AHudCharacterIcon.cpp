@@ -87,7 +87,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pPortraitHolder = new T2GUIRectangle();
     m_pPortraitHolder->Create(fW * pBlock->m_fArrowWidth, fH);
     m_pPortraitHolder->SetAttachment(3, 3);
-    m_pPortraitHolder->m_iUnk3C = 0;
+    m_pPortraitHolder->m_iColour = 0;
     m_pPortraitHolder->Show();
     m_pPortraitHolder->AddChildTail(m_pPortrait);
 
@@ -99,7 +99,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pBack->SetPicture(pBack);
     m_pBack->Show();
     m_uiBackColour = Unk7F211480Colour(pBlock->m_fUnk124, pBlock->m_fUnk128, pBlock->m_fUnk12C, 1.0f);
-    m_pBack->m_oPicture.m_iUnk3C = m_uiBackColour;
+    m_pBack->m_oPicture.m_iColour = m_uiBackColour;
     m_pBack->m_uiUnk60 = m_uiBackColour;
     m_pBack->m_fColourSpeed = pBlock->m_fUnk130;
     m_pBack->m_fUnk68 = pBlock->m_fUnk134;
@@ -122,7 +122,7 @@ AHudCharacterIcon::AHudCharacterIcon(APlayerEntity *a_pOwner, const TCHAR *a_szN
     m_pArrowBarHolder = new T2GUIRectangle();
     m_pArrowBarHolder->Create(fW * pBlock->m_fArrowBarWidth, fH);
     m_pArrowBarHolder->SetAttachment(5, 5);
-    m_pArrowBarHolder->m_iUnk3C = 0;
+    m_pArrowBarHolder->m_iColour = 0;
     m_pArrowBarHolder->Show();
     m_pArrowBarHolder->AddChildTail(m_pArrowBar);
 
@@ -190,7 +190,7 @@ AHudCharacterIcon::~AHudCharacterIcon()
 void AHudCharacterIcon::SetPictureColour(TUINT32 a_uiColour)
 {
     if (m_pPortrait)
-        m_pPortrait->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pPortrait->m_oPicture.m_iColour = a_uiColour;
 }
 
 void AHudCharacterIcon::Tick(TFLOAT a_fDeltaTime)
@@ -263,7 +263,7 @@ void AHudCharacterIcon::SetBackFadeSpeed(TFLOAT a_fUnk)
 void AHudCharacterIcon::OnColourAnimationEnd()
 {
     if (m_pBack) {
-        m_pBack->m_oPicture.m_iUnk3C = m_uiBackColour;
+        m_pBack->m_oPicture.m_iColour = m_uiBackColour;
         m_pBack->SetAnimatedAlpha(m_pPortrait->GetAnimatedAlpha());
     }
 }

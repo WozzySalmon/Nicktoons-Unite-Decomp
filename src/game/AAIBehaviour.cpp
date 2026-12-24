@@ -85,7 +85,7 @@ inline AAIEnemyNode *AAIBehaviour::ChooseEnemy() { return (AAIEnemyNode *)FindBe
 inline TBOOL AAIBehaviour::NeedsNewEnemy()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
+    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pEnemy) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -502,7 +502,7 @@ T2GenericDList::Node *AAIBehaviour::FindBestEnemy()
 void *AAIBehaviour::GetSelectedEnemy()
 {
     if (m_pSelectedEnemy != TNULL)
-        return m_pSelectedEnemy->m_pUnk08;
+        return m_pSelectedEnemy->m_pEnemy;
     return TNULL;
 }
 

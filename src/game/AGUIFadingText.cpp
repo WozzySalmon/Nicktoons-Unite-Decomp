@@ -88,13 +88,13 @@ void AGUIFadingText::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 
 void AGUIFadingText::SetBaseColour(TUINT32 a_uiColour)
 {
-    m_oText.m_iUnk3C = a_uiColour;
+    m_oText.m_iColour = a_uiColour;
     AGUIFader::SetBaseColour(a_uiColour);
 }
 
 TUINT32 AGUIFadingText::GetBaseColour()
 {
-    return m_oText.m_iUnk3C;
+    return m_oText.m_iColour;
 }
 
 void AGUIFadingText::SetAnimatedAlpha(TFLOAT a_fAlpha)

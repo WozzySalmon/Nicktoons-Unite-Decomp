@@ -38,8 +38,8 @@ AGoddardSlotSelect::AGoddardSlotSelect()
 
     T2GUIElement *pElement = new T2GUIElement();
     m_pElement14C = pElement;
-    pElement->m_iUnk2C = 4;
-    pElement->m_iUnk30 = 4;
+    pElement->m_iAnchor = 4;
+    pElement->m_iPivot = 4;
     m_pElement14C->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pElement14C);
 

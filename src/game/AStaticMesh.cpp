@@ -85,11 +85,11 @@ static inline TFLOAT PlaneDistance(const TVector4 &a_rPlane, const TVector4 &a_r
 static TSTRIPPED TFLOAT AStaticMesh_StrippedZero() { return 0.0f; }
 
 AStaticMesh::AStaticMesh(void *a_pUnk4, void *a_pUnk8)
-    : m_pUnk4(a_pUnk4), m_pUnk8((TUnk7F086FF4 *)a_pUnk8)
+    : m_pRotation(a_pUnk4), m_pTranslation((TUnk7F086FF4 *)a_pUnk8)
 {
     m_pUnk0 = this;
     m_vScale.Set(1.0f, 1.0f, 1.0f, 1.0f);
-    m_fUnk28 = 1.0f;
+    m_fOpacity = 1.0f;
     m_iUnk20 = 0;
     m_iVisibility = 0;
     m_pModelInstance = TNULL;
@@ -103,21 +103,21 @@ void AStaticMesh::GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut)
     TMatrix44 mBone;
     ((TModelSceneObject *)m_pModelInstance->m_pSceneObject)->m_pModelInstance->m_pSkeletonInstance->GetBoneTransformCurrent(a_iBone, mBone);
     mBone.GetTranslation().Multiply(m_vScale);
-    a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pUnk4);
-    a_rOut.GetTranslation() = m_pUnk8->m_vUnk00;
+    a_rOut.SetFromQuaternion(*(const TQuaternion *)m_pRotation);
+    a_rOut.GetTranslation() = m_pTranslation->m_vUnk00;
     a_rOut.Multiply(mBone);
 }
 
 void AStaticMesh::SetUpMeshOpacity(TFLOAT a_fValue)
 {
     m_pModelInstance->SetUpOpacity();
-    m_fUnk28 = a_fValue;
+    m_fOpacity = a_fValue;
 }
 
 void AStaticMesh::SetMeshOpacity(TFLOAT a_fValue)
 {
     m_pModelInstance->SetObjectOpacity(a_fValue);
-    m_fUnk28 = a_fValue;
+    m_fOpacity = a_fValue;
 }
 
 AStaticMeshManager::AStaticMeshManager() {}
@@ -185,12 +185,12 @@ void AStaticMeshManager::UpdateMeshes()
             AStaticMesh *pMesh = (AStaticMesh *)it.m_pNode;
             if (pMesh->m_iUnk20 != 0 && pMesh->m_iVisibility != 0) {
                 TMatrix44 mTransform;
-                mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pUnk4);
-                mTransform.GetTranslation() = pMesh->m_pUnk8->m_vUnk00;
+                mTransform.SetFromQuaternion(*(TQuaternion *)pMesh->m_pRotation);
+                mTransform.GetTranslation() = pMesh->m_pTranslation->m_vUnk00;
                 pMesh->m_pModelInstance->SetMatrix(mTransform);
                 pMesh->m_pModelInstance->SetVisible(1);
                 pMesh->m_pModelInstance->SetUnk20(pMesh->m_vScale);
-                pMesh->m_pModelInstance->SetOpacity(pMesh->m_fUnk28);
+                pMesh->m_pModelInstance->SetOpacity(pMesh->m_fOpacity);
                 pMesh->m_pModelInstance->UpdateBillboard();
                 ((TModelSceneObject *)pMesh->m_pModelInstance->m_pSceneObject)->RenderIfVisible();
                 pMesh->m_pModelInstance->SetVisible(0);

@@ -68,7 +68,7 @@ void ACrystal::Tick(TFLOAT a_fDeltaTime)
             SetVisible(0);
         } else {
             AKeyframedValue *pUnk100 = &m_oUnk100;
-            m_oStaticMesh.m_fUnk28 = fValue;
+            m_oStaticMesh.m_fOpacity = fValue;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fValue;
             TMath::Clip(fNew, 0.001f, 1.0f);

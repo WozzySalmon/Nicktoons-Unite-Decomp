@@ -63,8 +63,8 @@ void APlacedParticle::UpdateParticle()
             m_pParticle->Reset();
         m_pParticle = m_pEmitter->EmitOne();
         if (m_pParticle) {
-            m_pParticle->m_fUnk5C = m_fSize;
-            m_pParticle->m_vUnk10 = m_vPosition;
+            m_pParticle->m_fSize = m_fSize;
+            m_pParticle->m_vPosition = m_vPosition;
             m_pParticle->m_uiColour = m_iColour;
         }
     }

@@ -169,7 +169,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_fSpeed(2.0f)
     , m_fMoveSpeed(3.0f)
     , m_fSpeedBoost(0.0f)
-    , m_iUnk164(1)
+    , m_iMoveProbeFlags(1)
     , m_fTimeSinceAttack(lbl_801984EC)
     , m_pAttackTarget(TNULL)
     , m_pUnk170(TNULL)
@@ -1698,7 +1698,7 @@ inline void *ANTCharEntity::GetPhasedOut() { return m_pUnk224; }
 
 inline TFLOAT ANTCharEntity::GetSteerTime() { return 1.5f; }
 
-inline TINT ANTCharEntity::GetMoveProbeFlags() { return m_iUnk164; }
+inline TINT ANTCharEntity::GetMoveProbeFlags() { return m_iMoveProbeFlags; }
 
 inline TINT ANTCharEntity::IsAttacking() { return 0; }
 

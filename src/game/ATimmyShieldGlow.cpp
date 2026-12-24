@@ -115,7 +115,7 @@ void ATimmyShieldGlow::SetPosition(const TVector4 &a_rcPosition)
         AParticle *pParticle = it->m_pUnk8;
         TINT iExpired = pParticle->m_fLifeTime != -1.0f
             ? (TINT)(pParticle->m_fAge >= pParticle->m_fLifeTime) : 0;
-        if (iExpired != 0 || pParticle->m_pUnk50 != m_pSparkEmitter) {
+        if (iExpired != 0 || pParticle->m_pEmitter != m_pSparkEmitter) {
             T2GenericDList::Node *pNode = it.m_pNode;
             T2DList<ATimmyShieldSpark>::Iterator itCopy(pNode);
             it = m_oSparks.Erase(itCopy);

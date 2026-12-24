@@ -204,7 +204,7 @@ public:
     // on the entity when no effect is active.
     void EndShrinkGun() __asm__("EndShrinkGun__6AJimmy"); // AJimmy's (game/AJimmy.cpp)
 
-    TINT m_iUnk164;                // 0x164
+    TINT m_iMoveProbeFlags;                // 0x164
     TFLOAT m_fTimeSinceAttack;              // 0x168
     ANTWorldEntity *m_pAttackTarget;     // 0x16C
     void *m_pUnk170;               // 0x170: the Doomsday trooper's behaviour

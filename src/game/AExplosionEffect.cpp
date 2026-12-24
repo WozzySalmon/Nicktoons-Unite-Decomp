@@ -111,7 +111,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         lbl_80195DB4++;
         m_pShadowParticle = lbl_80195DB0->EmitOne();
         if (m_pShadowParticle) {
-            m_pShadowParticle->m_fUnk5C = a_fUnk * 0.5f;
+            m_pShadowParticle->m_fSize = a_fUnk * 0.5f;
             m_oShadow.SetParticle(m_pShadowParticle);
         }
     }
@@ -308,11 +308,11 @@ void AExplosionEffect::UpdateShadow(TFLOAT a_fDeltaTime)
     if (f == 0.0f)
         return;
     if (m_pShadowParticle != TNULL) {
-        TFLOAT f2 = m_pShadowParticle->m_fUnk5C;
+        TFLOAT f2 = m_pShadowParticle->m_fSize;
         f2 += a_fDeltaTime * m_fUnkA8;
         if (f2 < 0.0f)
             f2 = 0.0f;
-        m_pShadowParticle->m_fUnk5C = f2;
+        m_pShadowParticle->m_fSize = f2;
         TFLOAT fSpeed = m_fScale * -10.0f;
     m_fUnkA8 += a_fDeltaTime * fSpeed;
     }

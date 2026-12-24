@@ -101,13 +101,13 @@ void AGUIFadingPicture::Render()
 
 void AGUIFadingPicture::SetBaseColour(TUINT32 a_uiColour)
 {
-    m_oPicture.m_iUnk3C = a_uiColour;
+    m_oPicture.m_iColour = a_uiColour;
     AGUIFader::SetBaseColour(a_uiColour);
 }
 
 TUINT32 AGUIFadingPicture::GetBaseColour()
 {
-    return m_oPicture.m_iUnk3C;
+    return m_oPicture.m_iColour;
 }
 
 void AGUIFadingPicture::SetAnimatedAlpha(TFLOAT a_fAlpha)

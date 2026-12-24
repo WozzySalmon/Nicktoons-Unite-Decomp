@@ -279,7 +279,7 @@ void AGUISystem::ApplyHUDParams()
 
 TBOOL AGUISystem::IsElementVisible(T2GUIElement *a_pElement)
 {
-    return (a_pElement->m_uiUnk44 & ms_pSingleton->m_uiVisibleMask) != 0;
+    return (a_pElement->m_uiVisibilityMask & ms_pSingleton->m_uiVisibleMask) != 0;
 }
 
 // Copies of the margins.

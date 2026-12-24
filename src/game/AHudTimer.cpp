@@ -36,8 +36,8 @@ void AHudTimer::CreateText(TFLOAT a_fScale)
     GetDimensions(fWidth, fHeight);
     m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, m_pFont, a_fScale);
-    m_pText->m_iUnk3C = -1;
-    m_pText->m_iUnk30 = m_pText->m_iUnk2C = 4;
+    m_pText->m_iColour = -1;
+    m_pText->m_iPivot = m_pText->m_iAnchor = 4;
     AddChildTail(m_pText);
 }
 

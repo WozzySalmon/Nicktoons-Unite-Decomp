@@ -38,8 +38,8 @@ AButtonHint::~AButtonHint()
 void AButtonHint::Tick(TFLOAT a_fDeltaTime)
 {
     T2GUIElement::Tick(a_fDeltaTime);
-    TINT iValue = m_iUnk3C;
-    m_pText->m_iUnk3C = iValue;
+    TINT iValue = m_iColour;
+    m_pText->m_iColour = iValue;
 }
 
 void AButtonHint::UpdateIcon()
@@ -69,7 +69,7 @@ void AButtonHint::UpdateIcon()
     m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, AMenuFont::ms_pUnk801956C4, fWidth);
     T2GUITextBox *pText = m_pText;
-    pText->m_iUnk30 = pText->m_iUnk2C = 0;
+    pText->m_iPivot = pText->m_iAnchor = 0;
     m_pText->SetText(m_strLabel.GetString(0));
     m_pText->SetScale(m_fScale);
     m_pText->SetUnk58(0);

@@ -71,17 +71,17 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
 
     m_pNumber = new AGUIFadingText();
     m_pNumber->SetUpText((TINT)m_pFont, m_awszNumber, m_pFont->GetWidth(m_awszNumber, 1.0f));
-    m_pNumber->m_iUnk30 = m_pNumber->m_iUnk2C = 8;
+    m_pNumber->m_iPivot = m_pNumber->m_iAnchor = 8;
     m_pNumber->m_uiFlags |= 1;
     m_pNumber->m_oTransform.Scale(pBlock->m_fNameScale, pBlock->m_fNameScale);
-    m_pNumber->m_oText.m_iUnk3C = uiColour;
+    m_pNumber->m_oText.m_iColour = uiColour;
     m_pNumber->m_oText.SetFixedSize(1, pBlock->m_fNameWidth, m_pFont->GetLineHeight());
     m_pNumber->SetDimensions(pBlock->m_fNameWidth, m_pFont->GetLineHeight());
     m_pNumber->m_oText.SetUnk58(0);
 
     T2GUITextureSection *pEntry = AInGameHud::ms_pSingleton->GetCharacterIcon(a_pPlayer->m_iPlayerIndex);
     m_pPortrait = new AGUIFadingPicture();
-    m_pPortrait->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPortrait->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPortrait->SetAttachment(4, 7);
     m_pPortrait->SetPicture(pEntry);
     m_pPortrait->m_uiFlags |= 1;
@@ -89,18 +89,18 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pPortrait->m_oTransform.Scale(a_fScale, a_fScale);
 
     m_pPortrait2 = new AGUIFadingPicture();
-    m_pPortrait2->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPortrait2->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPortrait2->SetAttachment(4, 7);
     m_pPortrait2->SetPicture(pEntry);
     m_pPortrait2->m_uiFlags |= 1;
     m_pPortrait2->SetTransform(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
     m_pPortrait2->m_oTransform.Scale(a_fScale, a_fScale);
-    m_pPortrait2->m_oPicture.m_iUnk3C = 0xFF;
+    m_pPortrait2->m_oPicture.m_iColour = 0xFF;
 
     T2GUITextureSection *pArrow = Unk7F2AECAC("SelectArrow");
     m_pArrow = new AGUIFadingPicture();
-    m_pArrow->SetSize((TFLOAT)(pArrow->m_iUnk10 - pArrow->m_iUnk08), (TFLOAT)(pArrow->m_iUnk14 - pArrow->m_iUnk0C));
-    m_pArrow->m_iUnk30 = m_pArrow->m_iUnk2C = 7;
+    m_pArrow->SetSize((TFLOAT)(pArrow->m_iRight - pArrow->m_iLeft), (TFLOAT)(pArrow->m_iBottom - pArrow->m_iTop));
+    m_pArrow->m_iPivot = m_pArrow->m_iAnchor = 7;
     m_pArrow->SetPicture(pArrow);
     m_pArrow->m_uiFlags |= 1;
     m_pArrow->m_oTransform.Scale(pBlock->m_fArrowScale, pBlock->m_fArrowScale);
@@ -109,9 +109,9 @@ AHudPlayerIcon::AHudPlayerIcon(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
 
     m_pHolder = new T2GUIRectangle();
     m_pHolder->Create(fWidth, fHeight);
-    m_pHolder->m_iUnk30 = m_pHolder->m_iUnk2C = 6;
+    m_pHolder->m_iPivot = m_pHolder->m_iAnchor = 6;
     m_pHolder->m_uiFlags |= 1;
-    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->m_iColour = 0;
     SetDimensions(pBlock->m_fWidth, pBlock->m_fHeight);
     m_pHolder->AddChildTail(m_pArrow);
     m_pHolder->AddChildTail(m_pPortrait2);
@@ -184,5 +184,5 @@ void AHudPlayerIcon::UpdateCount(APlayerEntity *a_pPlayer)
 void AHudPlayerIcon::SetPictureColour(TUINT32 a_uiColour)
 {
     if (m_pArrow)
-        m_pArrow->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pArrow->m_oPicture.m_iColour = a_uiColour;
 }

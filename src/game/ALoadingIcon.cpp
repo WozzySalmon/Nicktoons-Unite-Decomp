@@ -28,16 +28,16 @@ ALoadingIcon::ALoadingIcon()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
     m_pBackground->SetDimensions(fWidth, fHeight);
-    m_pBackground->m_iUnk3C = 0xFF;
+    m_pBackground->m_iColour = 0xFF;
     m_pBackground->m_uiFlags |= 1;
     pRoot->AddChildHead(m_pBackground);
 
     m_pIcon = new T2GUIRectangle();
     m_pIcon->SetDimensions(50.0f, 50.0f);
-    m_pIcon->m_iUnk3C = -1;
+    m_pIcon->m_iColour = -1;
     m_pIcon->m_uiFlags |= 1;
     m_pIcon->SetWholeTexture((TINT)m_pMaterial);
-    m_pIcon->m_iUnk30 = m_pIcon->m_iUnk2C = 8;
+    m_pIcon->m_iPivot = m_pIcon->m_iAnchor = 8;
     m_pIcon->SetTransform(-24.0f, -24.0f, 0.0f);
     pRoot->AddChildTail(m_pIcon);
 }

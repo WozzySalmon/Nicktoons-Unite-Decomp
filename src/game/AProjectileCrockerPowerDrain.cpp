@@ -59,21 +59,21 @@ AProjectileCrockerPowerDrain::~AProjectileCrockerPowerDrain() {}
 
 void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
-    m_vSteerDirection = m_vUnk20;
+    m_vSteerDirection = m_vVelocity;
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
+    m_pTrail = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vPosition, oDirection, TFALSE);
     m_pHitEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pHitEffect) {
         m_pGlow = m_pHitEffect->GetEmitter(lbl_80196F94)->EmitOne();
         if (m_pGlow) {
-            m_pGlow->m_fUnk5C = 0.0f;
-            m_pGlow->m_vUnk10 = m_vUnk10;
+            m_pGlow->m_fSize = 0.0f;
+            m_pGlow->m_vPosition = m_vPosition;
         }
     } else {
         m_pGlow = TNULL;
@@ -119,17 +119,17 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         if (m_pTrail)
             m_pTrail->m_vPosition = oStar.GetTranslation();
         if (m_pGlow) {
-            m_pGlow->m_vUnk10 = oStar.GetTranslation();
-            m_pGlow->m_fUnk5C = Unk7F312390(m_fTime * lbl_801984D0 * 5.0f) * 0.15f + 0.85f;
+            m_pGlow->m_vPosition = oStar.GetTranslation();
+            m_pGlow->m_fSize = Unk7F312390(m_fTime * lbl_801984D0 * 5.0f) * 0.15f + 0.85f;
         }
 
-        TVector4 oPrevious(m_vUnk10);
-        TVector4 oDirection(m_vUnk20);
+        TVector4 oPrevious(m_vPosition);
+        TVector4 oDirection(m_vVelocity);
         oDirection.Normalise();
         SteerVelocity(a_fDeltaTime);
         AProjectile::Update(a_fDeltaTime);
 
-        TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(oPrevious, m_vPosition);
         ACollisionHitList oHits;
 
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
@@ -146,13 +146,13 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (m_pHitPlayer) {
                 TFLOAT fHeight = 3.0f;
-                if (ACollisionManager2::ms_pSingleton->CollideRay(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
+                if (ACollisionManager2::ms_pSingleton->CollideRay(m_vPosition, TVector4::VEC_POSY, fHeight, &oHits,
                                                              m_pOwner->m_pCollision, TNULL, 1, -0xB1, 0x27))
-                    oPosition = m_vUnk10 + TVector4::VEC_POSY * fHeight;
+                    oPosition = m_vPosition + TVector4::VEC_POSY * fHeight;
                 else
-                    oPosition = m_vUnk10 + oDirection * fDistance;
+                    oPosition = m_vPosition + oDirection * fDistance;
             } else {
-                oPosition = m_vUnk10 + oDirection * fDistance;
+                oPosition = m_vPosition + oDirection * fDistance;
             }
             oPosition.y += -0.02f;
 
@@ -169,7 +169,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
                 m_oHitMatrix.SetTranslation(oPosition);
                 AParticle *pParticle = pEmitter->EmitOne();
                 if (pParticle) {
-                    pParticle->m_vUnk10 = m_vUnk10;
+                    pParticle->m_vPosition = m_vPosition;
                     pParticle->m_pMatrix = &m_oHitMatrix;
                 }
             }
@@ -186,7 +186,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             m_iState = 2;
         }
         if (m_oModel)
-            m_oModel->SetPosition(m_vUnk10);
+            m_oModel->SetPosition(m_vPosition);
         break;
     }
     case 2:
@@ -274,13 +274,13 @@ void AProjectileCrockerPowerDrain::HitPlayersNearby()
 {
     TUINT32 uiCount;
     AEntityHashResult *apFound =
-        AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, 3.0f, &uiCount, TNULL, 0, 500, 0);
+        AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, 3.0f, &uiCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             AMotorComponent *pMotor = (AMotorComponent *)pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
-                pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x5B, &m_vUnk10);
+                pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x5B, &m_vPosition);
         }
     }
 }
@@ -315,12 +315,12 @@ void AProjectileCrockerPowerDrain::SteerVelocity(TFLOAT a_fDeltaTime)
     if (fForward > 3.0f && m_pTrail)
         m_pTrail->Start();
 
-    m_vUnk20 = rForward * fForward + rRight * fRight + rUp * fUp;
+    m_vVelocity = rForward * fForward + rRight * fRight + rUp * fUp;
 }
 
 void AProjectileCrockerPowerDrain::SetVelocity(const TVector4 &a_rVelocity)
 {
-    m_vUnk20 = a_rVelocity;
+    m_vVelocity = a_rVelocity;
     m_vSteerDirection = a_rVelocity;
 }
 

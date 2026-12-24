@@ -56,7 +56,7 @@ inline void T2GUITextBox::SetScale(TFLOAT a_fScale)
 
 inline void T2GUITextBox::SetLayoutWidth(TFLOAT a_fWidth)
 {
-    m_fUnk34 = a_fWidth;
+    m_fWidth = a_fWidth;
     m_iHeightDirty = 1;
 }
 

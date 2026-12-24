@@ -86,7 +86,7 @@ void AFairy::ProcessParams(AEntityParams *a_pProperties)
 // slot, and the copy into the particle then needs no reloads.
 static inline void SetPosition(AParticle *a_pParticle, TVector4 a_vPosition)
 {
-    a_pParticle->m_vUnk10 = a_vPosition;
+    a_pParticle->m_vPosition = a_vPosition;
 }
 
 void AFairy::Tick(TFLOAT a_fDeltaTime)

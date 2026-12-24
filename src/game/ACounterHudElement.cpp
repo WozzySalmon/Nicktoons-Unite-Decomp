@@ -55,7 +55,7 @@ TBOOL ACounterHudElement::OnAttach()
     m_pCountShadow = new T2GUITextBox();
     m_pCountShadow->SetFont(m_oStyle.m_pFont, m_oStyle.m_pFont->GetTextWidth(m_wszText, 1.0f));
     m_pCountShadow->SetText(m_wszText);
-    m_pCountShadow->m_iUnk3C = 0xFF;
+    m_pCountShadow->m_iColour = 0xFF;
     TFLOAT fZero = 0.0f;
     m_pCountShadow->SetFlag(1, TFALSE);
 
@@ -65,8 +65,8 @@ TBOOL ACounterHudElement::OnAttach()
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
     m_pIcon = new AGUIFadingPicture();
-    m_pIcon->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                          (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pIcon->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                          (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pIcon->SetAttachment(3, 5);
     m_pIcon->SetPicture(pSection);
     TFLOAT fScale = 1.75f;
@@ -97,7 +97,7 @@ TBOOL ACounterHudElement::OnAttach()
     m_pFrame->Create(fWidth, fHeight);
     m_pFrame->Show();
     m_pFrame->SetAttachment(2, 2);
-    m_pFrame->m_iUnk3C = 0;
+    m_pFrame->m_iColour = 0;
     m_pFrame->AddChildTail(m_pBackground);
     m_pFrame->AddChildTail(m_pCountShadow);
     m_pFrame->AddChildTail(m_pCount);
@@ -203,9 +203,9 @@ void ACounterHudElement::StartFadeOut(TINT a_iValue)
 
 void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
 {
-    TUINT32 uiCountColour = m_pCount->m_iUnk3C;
-    TUINT32 uiShadowColour = m_pCountShadow->m_iUnk3C;
-    TUINT32 uiBackColour = m_pBackground->m_iUnk3C;
+    TUINT32 uiCountColour = m_pCount->m_iColour;
+    TUINT32 uiShadowColour = m_pCountShadow->m_iColour;
+    TUINT32 uiBackColour = m_pBackground->m_iColour;
     TINT iMax = 0xFF;
     TFLOAT fAlpha = (TFLOAT)(TINT)(uiCountColour & 0xFF) / (TFLOAT)iMax;
     TFLOAT fCountRed = (TFLOAT)(TINT)(uiCountColour >> 24) / (TFLOAT)iMax;
@@ -226,9 +226,9 @@ void ACounterHudElement::UpdateFadeOut(TFLOAT a_fDeltaTime)
     uiCountColour = (iCountRed << 24) | (iCountRed << 16) | (iCountRed << 8) | iAlpha;
     uiShadowColour = (iShadowRed << 24) | (iShadowRed << 16) | (iShadowRed << 8) | iAlpha;
     uiBackColour = (iBackRed << 24) | (iBackRed << 16) | (iBackRed << 8) | iAlpha;
-    m_pBackground->m_iUnk3C = uiBackColour;
-    m_pCount->m_iUnk3C = uiCountColour;
-    m_pCountShadow->m_iUnk3C = uiShadowColour;
+    m_pBackground->m_iColour = uiBackColour;
+    m_pCount->m_iColour = uiCountColour;
+    m_pCountShadow->m_iColour = uiShadowColour;
 }
 
 void ACounterHudElement::SetCounterText(const TWCHAR *a_wszText)
@@ -269,12 +269,12 @@ void ACounterHudElement::UpdateCounter()
         m_oStyle.m_pUnk08 = ASubquestItemManager::ms_pSingleton->GetIcon();
         m_oStyle.m_uiColour = ASubquestItemManager::ms_pSingleton->GetIconColour();
         if (m_oStyle.m_pUnk08) {
-            m_pBackground->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
-                                  (TFLOAT)(m_oStyle.m_pUnk08->m_iUnk14 - m_oStyle.m_pUnk08->m_iUnk0C));
+            m_pBackground->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iRight - m_oStyle.m_pUnk08->m_iLeft),
+                                  (TFLOAT)(m_oStyle.m_pUnk08->m_iBottom - m_oStyle.m_pUnk08->m_iTop));
             m_pBackground->SetMaterial(m_oStyle.m_pUnk08);
         }
         if (m_pCount && m_pCountShadow)
-            m_pCount->m_iUnk3C = m_oStyle.m_uiColour;
+            m_pCount->m_iColour = m_oStyle.m_uiColour;
         UpdateSize();
         m_pBackground->SetAlpha(1.0f);
         m_pCount->SetAlpha(1.0f);

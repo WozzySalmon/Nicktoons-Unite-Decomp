@@ -56,7 +56,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
         TFLOAT fValue = (Unk7F312390(m_fUpgradeMeter) + 1.0f) * 0.5f;
         TFLOAT fFloor = 0.2f;
         fValue = TMath::Max(fFloor, fValue);
-        m_pUnk5C->m_iUnk3C = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
+        m_pUnk5C->m_iColour = Unk7F211480Colour(fValue, 1.0f, fValue, 1.0f);
     }
 
     return AGameState::OnUpdate(a_fDeltaTime);
@@ -159,7 +159,7 @@ void AWeaponUpgradeState::ShowUpgradePage()
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
-    m_pMetalBackground->m_iUnk3C = -1;
+    m_pMetalBackground->m_iColour = -1;
     m_iLastPage = 2;
 }
 
@@ -211,7 +211,7 @@ void AWeaponUpgradeState::ShowSavingPage()
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
-    m_pMetalBackground->m_iUnk3C = -1;
+    m_pMetalBackground->m_iColour = -1;
     m_iLastPage = 2;
 }
 
@@ -228,7 +228,7 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
     AGUISystemView::ms_pSingleton->GetRootElement()->AddChildTail(m_pPanel);
     m_pPanel->SetDimensions(fWidth, fHeight);
     m_pPanel->Layout();
-    m_pMetalBackground->m_iUnk3C = -1;
+    m_pMetalBackground->m_iColour = -1;
     m_iLastPage = 2;
 }
 
@@ -268,14 +268,14 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         ShowGoddardPage(a_iUnk == 4);
         break;
     case 5:
-        m_pMetalBackground->m_iUnk3C = -1;
+        m_pMetalBackground->m_iColour = -1;
         g_oTheApp.SetUnk78(0);
         m_iLastPage = iPage;
         g_oTheApp.SetUnk74(1);
         RemoveSelf();
         break;
     case 6:
-        m_pMetalBackground->m_iUnk3C = 0xFF;
+        m_pMetalBackground->m_iColour = 0xFF;
         m_iPage = 1;
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
@@ -300,10 +300,10 @@ void T2GUIPolygon::CreateMetalBackground()
     pRoot->GetDimensions(fWidth, fHeight);
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("MetalChunk");
-    pEntry->m_pUnk18->Unk7(6);
+    pEntry->m_pMaterial->Unk7(6);
     this->CreateBuffers(4);
-    this->m_pMaterial = pEntry->m_pUnk18;
-    this->m_iUnk3C = -1;
+    this->m_pMaterial = pEntry->m_pMaterial;
+    this->m_iColour = -1;
     TVector2 *pPositions = (TVector2 *)this->m_pFloats54;
     pPositions[0].Set(0.0f, 0.0f);
     pPositions[1].Set(fWidth, 0.0f);
@@ -315,8 +315,8 @@ void T2GUIPolygon::CreateMetalBackground()
     pUVs[2].Set(0.0f, 4.0f);
     pUVs[3].Set(4.0f, 4.0f);
 
-    this->m_iUnk2C = 0;
-    this->m_iUnk30 = 0;
+    this->m_iAnchor = 0;
+    this->m_iPivot = 0;
 }
 
 void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
@@ -328,11 +328,11 @@ void T2GUIPolygon::CreateMetalOverlay(TFLOAT *a_pfValue)
 
     pEntry = Unk7F2AECAC("MetalOverlay");
     this->CreateBuffers(4);
-    this->m_pMaterial = pEntry->m_pUnk18;
+    this->m_pMaterial = pEntry->m_pMaterial;
     *a_pfValue = 0.0f;
     // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.
     TFLOAT fShade = Unk7F312390(0.0f);
-    this->m_iUnk3C = Unk7F211480Colour(fShade, fShade, fShade, 1.0f);
+    this->m_iColour = Unk7F211480Colour(fShade, fShade, fShade, 1.0f);
 
     TFLOAT fX = fWidth * 0.5f;
     TFLOAT fY = fHeight * 0.5f;

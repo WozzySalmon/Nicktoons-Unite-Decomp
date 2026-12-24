@@ -98,7 +98,7 @@ AHudLivesCounter::AHudLivesCounter()
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("LivesBit");
     m_pPicture = new AGUIFadingPicture();
-    m_pPicture->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture->SetAttachment(4, 4);
     m_pPicture->SetPicture(pEntry);
     m_pPicture->SetFlag(1, TTRUE);
@@ -111,7 +111,7 @@ AHudLivesCounter::AHudLivesCounter()
     m_pNumberHolder = new T2GUIRectangle();
     m_pNumberHolder->Create(fW * pBlock->m_fUnk194, fH);
     m_pNumberHolder->SetAttachment(3, 3);
-    m_pNumberHolder->m_iUnk3C = 0;
+    m_pNumberHolder->m_iColour = 0;
     m_pNumberHolder->SetFlag(1, TTRUE);
     m_pNumberHolder->AddChildTail(m_pNumber);
     AddChildTail(m_pPicture);
@@ -180,7 +180,7 @@ void AHudLivesCounter::SetFadeSpeed(TFLOAT a_fUnk)
 void AHudLivesCounter::SetTextColour(TUINT32 a_uiColour)
 {
     m_uiNumberColour = a_uiColour;
-    m_pNumber->m_oText.m_iUnk3C = a_uiColour;
+    m_pNumber->m_oText.m_iColour = a_uiColour;
     m_pNumber->m_uiUnk60 = a_uiColour;
 }
 
@@ -210,7 +210,7 @@ void AHudLivesCounter::OnColourAnimationEnd()
 {
     if (m_pNumber) {
         m_pNumber->SetAnimatedAlpha(m_pPicture->GetAnimatedAlpha());
-        m_pNumber->m_oText.m_iUnk3C = m_uiNumberColour;
+        m_pNumber->m_oText.m_iColour = m_uiNumberColour;
     }
 }
 

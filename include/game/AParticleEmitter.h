@@ -40,8 +40,8 @@ public:
     TVector4 m_avUnk50[2];          // 0x50
     TFLOAT m_afSizeOverride[2];            // 0x70: size range override (-1.0f: none)
     TFLOAT m_fAge;                // 0x78: the emitter's age (AParticleEmitter::IsFinished)
-    TFLOAT m_fUnk7C;                // 0x7C
-    TFLOAT m_fUnk80;                // 0x80
+    TFLOAT m_fEmitTime;                // 0x7C
+    TFLOAT m_fEmitInterval;                // 0x80
     TINT m_iKilled;                  // 0x84: AParticleSystemGeneric::Kill sets it to 1
     TINT m_iEndTrail;                  // 0x88: set to 1 by the projectiles that end their trail
     TINT m_iStopEmitting;                  // 0x8C: AParticleSystemGeneric::StopEmitting's first argument

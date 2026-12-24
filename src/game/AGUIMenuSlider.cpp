@@ -162,7 +162,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     TFLOAT fKnobStart = 0.0f;
     m_pTrackHolder->SetAttachment(3, 3);
     m_pTrackHolder->m_uiFlags |= 1;
-    m_pTrackHolder->m_iUnk3C = 0;
+    m_pTrackHolder->m_iColour = 0;
     m_pTrackHolder->AddChildTail(m_pTrack);
     m_pTrack->AddChildTail(m_pKnob);
     m_fKnobMin = fKnobStart;
@@ -171,7 +171,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * AHudData::ms_pSingleton->m_pMenu->m_fUnk08;
     m_pLabelHolder = new T2GUIRectangle();
     m_pLabelHolder->Create(fLabelWidth, fHeight);
-    m_pLabelHolder->m_iUnk3C = 0;
+    m_pLabelHolder->m_iColour = 0;
     m_pLabelHolder->SetAttachment(3, 3);
     m_pLabelHolder->m_uiFlags |= 1;
 
@@ -196,7 +196,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
 
     m_pValueHolder = new T2GUIRectangle();
     m_pValueHolder->Create(a_pRecord->m_fUnk30 * (1.0f - AHudData::ms_pSingleton->m_pMenu->m_fUnk08), fHeight);
-    m_pValueHolder->m_iUnk3C = 0;
+    m_pValueHolder->m_iColour = 0;
     m_pValueHolder->SetAttachment(5, 5);
     m_pValueHolder->m_uiFlags |= 1;
     Unk7F0124B0(m_wszValue, 0x40, 0x117, PPropertyValue((TINT)(m_fValue * 100.0f)));
@@ -224,7 +224,7 @@ void AGUIMenuSlider::Init(const AGUIMenuSliderRecord *a_pRecord)
     m_pHolder->Create(a_pRecord->m_fUnk30, fHeight);
     m_pHolder->SetAttachment(4, 4);
     m_pHolder->m_uiFlags |= 1;
-    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->m_iColour = 0;
     m_pHolder->AddChildTail(m_pLabelHolder);
     m_pHolder->AddChildTail(m_pValueHolder);
     AddChildTail(m_pHolder);
@@ -241,7 +241,7 @@ void AGUIMenuSlider::Highlight()
     AddChildTail(m_pHolder);
     m_pLabel->Highlight();
     m_pValueText->Highlight();
-    m_pKnob->m_oPicture.m_iUnk3C = m_iKnobSelectedColour;
+    m_pKnob->m_oPicture.m_iColour = m_iKnobSelectedColour;
     m_pValueText->SetChosen(1);
 }
 
@@ -249,7 +249,7 @@ void AGUIMenuSlider::Highlight()
 void AGUIMenuSlider::Unhighlight()
 {
     m_iSelected = 0;
-    m_pKnob->m_oPicture.m_iUnk3C = m_iKnobColour;
+    m_pKnob->m_oPicture.m_iColour = m_iKnobColour;
     m_pValueText->SetChosen(0);
     m_pLabel->Unhighlight();
     m_pValueText->Unhighlight();

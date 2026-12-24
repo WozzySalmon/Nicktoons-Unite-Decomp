@@ -33,12 +33,12 @@ void AParticleDrag::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (m_pTest && m_pTest->Test(a_pParticle) != TTRUE)
         return;
 
-    TVector4 vVelocity = a_pParticle->m_vUnk20;
+    TVector4 vVelocity = a_pParticle->m_vVelocity;
     TVector4 vTarget = vVelocity;
     vTarget.Normalise();
     vTarget.Multiply(m_fMaxSpeed);
 
     TFLOAT fT = a_fDeltaTime * m_fRate;
     vVelocity.Lerp4(vVelocity, vTarget, TMath::Min(fT, 1.0f));
-    a_pParticle->m_vUnk20 = vVelocity;
+    a_pParticle->m_vVelocity = vVelocity;
 }

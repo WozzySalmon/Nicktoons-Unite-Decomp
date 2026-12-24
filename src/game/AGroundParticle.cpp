@@ -100,7 +100,7 @@ void AGroundParticle::SetAlpha(TFLOAT a_fAlpha)
 
 TVector4 *AGroundParticle::GetParticlePosition()
 {
-    return &m_pParticle->m_vUnk10;
+    return &m_pParticle->m_vPosition;
 }
 
 // Left out by the original linker: only its constant is left.

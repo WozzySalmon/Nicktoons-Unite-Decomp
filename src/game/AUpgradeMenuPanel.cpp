@@ -193,7 +193,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     T2GUIElement *pRoot = AGUISystemView::ms_pSingleton->GetRootElement();
     m_pTitleBox = new AGUIFrame(0x646464FF, 0x053C41FF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pTitleBox);
-    m_pTitleBox->m_iUnk30 = m_pTitleBox->m_iUnk2C = 4;
+    m_pTitleBox->m_iPivot = m_pTitleBox->m_iAnchor = 4;
 
     TFLOAT fMaxWidth = 0.0f;
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x14B);
@@ -206,7 +206,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     TFLOAT fTextWidth, fTextHeight;
     m_pTitleText1->GetDimensions(fTextWidth, fTextHeight);
     m_pTitleText1->SetColour(0x0BD87BFF);
-    m_pTitleText1->m_iUnk30 = m_pTitleText1->m_iUnk2C = 1;
+    m_pTitleText1->m_iPivot = m_pTitleText1->m_iAnchor = 1;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText1);
     TFLOAT fHeight = AMenuFont::ms_pUnk801956CC->GetLineHeight() * 1.3f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText1);
@@ -220,7 +220,7 @@ void AUpgradeMenuPanel::CreateNameBar()
     m_pTitleText2->SetScale(0.75f);
     m_pTitleText2->GetDimensions(fTextWidth, fTextHeight);
     m_pTitleText2->SetColour(0x0BD87BFF);
-    m_pTitleText2->m_iUnk30 = m_pTitleText2->m_iUnk2C = 7;
+    m_pTitleText2->m_iPivot = m_pTitleText2->m_iAnchor = 7;
     m_pTitleBox->m_pContent->AddChildTail(m_pTitleText2);
     fHeight += AMenuFont::ms_pUnk801956C4->GetLineHeight() * 0.75f;
     m_oStack.Push((T2GUIElement *const *)&m_pTitleText2);
@@ -234,7 +234,7 @@ void AUpgradeMenuPanel::CreateFrames()
     TFLOAT fX = 0.0f;
     m_pFrame = new AGUIFrame(0x646464FF, 0xFF, 1, 0, (const TCHAR **)lbl_800A5004);
     pRoot->AddChildTail(m_pFrame);
-    m_pFrame->m_iUnk30 = m_pFrame->m_iUnk2C = 4;
+    m_pFrame->m_iPivot = m_pFrame->m_iAnchor = 4;
     TFLOAT fWidth, fHeight;
     m_pTitleBox->GetDimensions(fWidth, fHeight);
     m_pFrame->SetTransform(fX, fHeight + 25.0f, fX);
@@ -245,7 +245,7 @@ void AUpgradeMenuPanel::CreateFrames()
     m_pHighlight = new T2GUIRectangle();
     m_pHighlight->Create(pSection->GetWidth(), pSection->GetHeight());
     m_pHighlight->SetMaterial(pSection);
-    m_pHighlight->m_iUnk30 = m_pHighlight->m_iUnk2C = 4;
+    m_pHighlight->m_iPivot = m_pHighlight->m_iAnchor = 4;
     m_pHighlight->SetColour(0x1950557F);
 }
 
@@ -265,7 +265,7 @@ void AUpgradeMenuPanel::Layout()
     AButtonHint *pPrompt = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pUnk8C = pPrompt;
     pPrompt->UpdateIcon();
-    m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 7;
+    m_pUnk8C->m_iPivot = m_pUnk8C->m_iAnchor = 7;
     m_pUnk8C->SetTransform(0.0f, 25.0f, 0.0f);
     m_pFrame->AddChildTail(m_pUnk8C);
     m_oStack.Push(&m_pUnk8C);
@@ -289,12 +289,12 @@ void AUpgradeMenuPanel::PlaceSelection()
 void AUpgradeMenuPanel::SetStackAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < m_oStack.GetCount(); i++) {
-        TUINT32 uiColour = (*m_oStack.At(i))->m_iUnk3C;
+        TUINT32 uiColour = (*m_oStack.At(i))->m_iColour;
         TUINT32 uiR = uiColour >> 24;
         TUINT32 uiG = (uiColour >> 16) & 0xFF;
         TUINT32 uiB = (uiColour >> 8) & 0xFF;
         TINT iAlpha = TMath::Round(a_fAlpha * 255.0f);
-        (*m_oStack.At(i))->m_iUnk3C = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
+        (*m_oStack.At(i))->m_iColour = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
     }
 }
 

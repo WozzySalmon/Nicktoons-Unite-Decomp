@@ -27,7 +27,7 @@ public:
     void GetBoneMatrix(TINT a_iBone, TMatrix44 &a_rOut);
 
     // APickupSolid checks the pointer at 0x2C three times before writing
-    // m_fUnk28; the original calls this inline helper on each occasion.
+    // m_fOpacity; the original calls this inline helper on each occasion.
     TBOOL Unk2C() const
     {
         TBOOL bFlag = TTRUE;
@@ -39,13 +39,13 @@ public:
     AModelInstance *GetModel() const { return m_pModelInstance; }
 
     void *m_pUnk0;         // 0x00: the object itself (set by fn_7F059C10)
-    void *m_pUnk4;         // 0x04: the entity's rotation
-    TUnk7F086FF4 *m_pUnk8; // 0x08: the entity's translation as a vector record
+    void *m_pRotation;         // 0x04: the entity's rotation
+    TUnk7F086FF4 *m_pTranslation; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C
     TVector4 m_vScale; // 0x10 (0xE0 in the entity): the scale
     TINT m_iUnk20;         // 0x20 (0xF0 in the entity)
     TINT m_iVisibility;         // 0x24 (0xF4 in the entity): the static mesh's visibility state
-    TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)
+    TFLOAT m_fOpacity;       // 0x28 (0xF8 in the entity)
     AModelInstance *m_pModelInstance; // 0x2C: the model instance
 };
 

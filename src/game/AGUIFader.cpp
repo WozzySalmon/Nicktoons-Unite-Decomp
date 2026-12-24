@@ -170,7 +170,7 @@ void AGUIFader::UpdateColourAnimation(TFLOAT a_fDeltaTime)
 
 void AGUIFader::SetBaseColour(TUINT32 a_uiColour)
 {
-    m_iUnk3C = a_uiColour;
+    m_iColour = a_uiColour;
 }
 
 void AGUIFader::OnColourAnimationEnd()

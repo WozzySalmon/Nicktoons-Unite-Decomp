@@ -35,10 +35,10 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TVector4 vOldPosition(m_vUnk10);
+    TVector4 vOldPosition(m_vPosition);
     AProjectile::Update(a_fDeltaTime);
     if (!m_iHit) {
-        TVector4 vDirection(m_vUnk10);
+        TVector4 vDirection(m_vPosition);
         vDirection -= vOldPosition;
         TFLOAT fDistance = vDirection.Magnitude();
         vDirection.Multiply(1.0f / fDistance);
@@ -54,7 +54,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
                 if (rEntity.CanBeFrozen())
                     AIceCubeManager::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
             }
-            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E2C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
             Finish();
             m_iHitFreezable = 0;
             return;
@@ -94,9 +94,9 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileFreezeRay::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     APlayerData *pCfg = AGameplayData::ms_pSingleton->m_pUnk34;
@@ -129,7 +129,7 @@ void AProjectileFreezeRay::SetUp(TUnk7F1820F8Obj *a_pUnk40, TBOOL a_bUnk474)
 
 void AProjectileFreezeRay::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     AProjectile::Finish();

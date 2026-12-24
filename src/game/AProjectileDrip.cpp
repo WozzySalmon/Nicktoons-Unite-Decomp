@@ -30,24 +30,24 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_vUnk20.y = m_fUnk48 * a_fDeltaTime + m_vUnk20.y;
+    m_vVelocity.y = m_fUnk48 * a_fDeltaTime + m_vVelocity.y;
     {
-        TVector4 vStep = m_vUnk20 * -m_fUnk4C * a_fDeltaTime;
-        m_vUnk20.Add(vStep);
+        TVector4 vStep = m_vVelocity * -m_fUnk4C * a_fDeltaTime;
+        m_vVelocity.Add(vStep);
     }
 
-    TVector4 vStart = m_vUnk10;
-    TVector4 vDirection = m_vUnk20;
+    TVector4 vStart = m_vPosition;
+    TVector4 vDirection = m_vVelocity;
     AProjectile::Update(a_fDeltaTime);
 
-    m_pParticle->m_vUnk10 = m_vUnk10;
+    m_pParticle->m_vPosition = m_vPosition;
     vDirection.Normalise();
-    TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+    TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
 
     ACollisionHitList oHits;
 
     if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
-        ASoundManager::ms_pSingleton->PlayCue3D(100, m_vUnk10.AsVector3(), -1.0f);
+        ASoundManager::ms_pSingleton->PlayCue3D(100, m_vPosition.AsVector3(), -1.0f);
 
         ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
         oIt = oHits.Begin();
@@ -57,7 +57,7 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
                 TVector4 vNormal = GetHitNormal(&rHit);
                 if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
-                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pParticle->m_fUnk5C * 2.0f);
+                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pParticle->m_fSize * 2.0f);
                     break;
                 }
             }
@@ -69,9 +69,9 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileDrip::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 }
 
@@ -82,12 +82,12 @@ void AProjectileDrip::SetUp(TINT a_iUnk, AParticle *a_pUnk, TFLOAT a_fUnk1, TFLO
     m_fUnk4C = a_fUnk2;
     m_iUnk50 = a_iUnk2;
     m_pParticle = a_pUnk;
-    a_pUnk->m_vUnk10 = m_vUnk10;
+    a_pUnk->m_vPosition = m_vPosition;
 }
 
 void AProjectileDrip::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_pParticle) {

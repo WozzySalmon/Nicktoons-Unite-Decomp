@@ -668,7 +668,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
     m_fRecoil = 0.0f;
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        pChar->m_iUnk164 = 0xF;
+        pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_oEntityFlags.Set(0, TFALSE);
         pChar->m_pCollision->m_iFlags = 2;
         pChar->m_iCollisionFlags = 0x240;
@@ -676,7 +676,7 @@ void ADoomsdayTrooper::Unk7F0D0260(TINT a_iUnk)
         m_iUnk450 = 0;
     } else {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        pChar->m_iUnk164 = 1;
+        pChar->m_iMoveProbeFlags = 1;
         pChar->m_oEntityFlags.Set(0, TTRUE);
         pChar->m_pCollision->m_iFlags = lbl_80197CF8;
         pChar->m_iCollisionFlags = lbl_80197CFC | 8;

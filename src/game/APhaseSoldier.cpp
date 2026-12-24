@@ -330,7 +330,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
         // fallthrough
     case 0: {
         ANTCharEntity *pChar = this;
-        pChar->m_iUnk164 = 3;
+        pChar->m_iMoveProbeFlags = 3;
         ShowPhased(1);
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
@@ -339,7 +339,7 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
     }
     case 3: {
         ANTCharEntity *pChar = this;
-        pChar->m_iUnk164 = 1;
+        pChar->m_iMoveProbeFlags = 1;
         ShowPhased(0);
         pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
         pChar->m_iCollisionFlags = ADefaultCollisionFlags::ms_iFlags | 8;

@@ -181,7 +181,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fGrow = pUnk->m_fValue;
         TMath::Clip(fGrow, 0.001f, 1.0f);
         m_oStaticMesh.m_vScale = m_vCubeSize * fGrow;
-        m_oStaticMesh.m_fUnk28 = 1.0f;
+        m_oStaticMesh.m_fOpacity = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iPhase = 1;
             m_fUnk234 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk14;
@@ -222,7 +222,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         if (fGrow < 0.7f) {
             AKeyframedValue *pUnk144 = &m_oCubeFade;
             pUnk144->Update(a_fDeltaTime);
-            m_oStaticMesh.m_fUnk28 = pUnk144->m_fValue;
+            m_oStaticMesh.m_fOpacity = pUnk144->m_fValue;
         }
         if (fGrow < 0.3f) {
             AKeyframedValue *pUnk1CC = &m_oPoolFade;

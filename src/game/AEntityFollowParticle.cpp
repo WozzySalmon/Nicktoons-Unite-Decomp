@@ -18,7 +18,7 @@ void AEntityFollowParticle::Attach(ANTWorldEntity *a_pEntity, AParticle *a_pPart
     m_pEntity = a_pEntity;
     TVector4 vPosition;
     a_pEntity->GetTargetPosition(vPosition);
-    m_pParticle->m_vUnk10 = vPosition;
+    m_pParticle->m_vPosition = vPosition;
 }
 
 void AEntityFollowParticle::Detach()
@@ -33,7 +33,7 @@ void AEntityFollowParticle::FollowEntity()
     if (IsActive()) {
         TVector4 vPosition;
         m_pEntity->GetTargetPosition(vPosition);
-        m_pParticle->m_vUnk10 = vPosition;
+        m_pParticle->m_vPosition = vPosition;
     }
 }
 
@@ -46,5 +46,5 @@ void AEntityFollowParticle::SetAlpha(TFLOAT a_fAlpha)
 void AEntityFollowParticle::SetSize(TFLOAT a_fSize)
 {
     if (IsActive() && m_pParticle)
-        m_pParticle->m_fUnk5C = a_fSize;
+        m_pParticle->m_fSize = a_fSize;
 }

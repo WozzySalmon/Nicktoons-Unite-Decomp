@@ -127,7 +127,7 @@ void AGUIMenuButton::Unhighlight()
     T2GUITextBox *pText = &m_oText;
     pText->SetScale(m_oStyle.m_fScale);
     pText->SetLayoutWidth(m_oStyle.m_fWidth);
-    pText->m_iUnk3C = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
+    pText->m_iColour = m_bEnabled == 1 ? m_oStyle.m_uiUnk18 : m_oStyle.m_uiUnk1C;
     m_iUnkBC = 0;
     m_iUnkC0 = 0;
 }
@@ -136,16 +136,16 @@ void AGUIMenuButton::SetEnabled(TBOOL a_bEnabled)
 {
     m_bEnabled = a_bEnabled;
     if (a_bEnabled == 1) {
-        m_oText.m_iUnk3C = m_oStyle.m_uiUnk18;
+        m_oText.m_iColour = m_oStyle.m_uiUnk18;
         return;
     }
-    m_oText.m_iUnk3C = m_oStyle.m_uiUnk1C;
+    m_oText.m_iColour = m_oStyle.m_uiUnk1C;
 }
 
 void AGUIMenuButton::SetChosen(TINT a_iUnk)
 {
     m_iUnkC0 = a_iUnk;
-    m_oText.m_iUnk3C = m_oStyle.m_uiUnk20;
+    m_oText.m_iColour = m_oStyle.m_uiUnk20;
 }
 
 void AGUIMenuButton::Render()

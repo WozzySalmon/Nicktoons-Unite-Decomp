@@ -28,11 +28,11 @@ public:
     void ResetLifeTime();
 
     TUINT8 m_aUnk0C[4]; // 0x0C
-    TVector4 m_vUnk10;  // 0x10
-    TVector4 m_vUnk20;  // 0x20
-    TINT m_iUnk30;      // 0x30
+    TVector4 m_vPosition;  // 0x10
+    TVector4 m_vVelocity;  // 0x20
+    TINT m_iActive;      // 0x30
     TFLOAT m_fLifeTime;    // 0x34: 6.0f from ResetLifeTime
-    TINT m_iUnk38;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
+    TINT m_iPool;      // 0x38: set by the constructor (AProjectileRemedy passes 1, AProjectileDrip 3)
     TUINT8 m_aUnk3C[4]; // 0x3C
 };
 
@@ -43,9 +43,9 @@ inline TFLOAT AProjectile::GetShadowHeight() { return 0.0f; }
 inline TFLOAT AProjectile::GetShadowScale() { return 1.0f; }
 inline void AProjectile::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 }
 

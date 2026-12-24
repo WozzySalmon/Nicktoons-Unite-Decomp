@@ -139,8 +139,8 @@ void AMessageBoxHudElement::Create(const TWCHAR *a_wszTitle, const TWCHAR *a_wsz
 
     pRoot->AddChildTail(m_pTitle);
     pRoot->AddChildTail(m_pText);
-    m_pTitle->m_uiUnk44 = 9;
-    m_pText->m_uiUnk44 = 9;
+    m_pTitle->m_uiVisibilityMask = 9;
+    m_pText->m_uiVisibilityMask = 9;
     ShowBox(TFALSE);
 }
 
@@ -348,7 +348,7 @@ void AMessageBoxHudElement::AttachPiece(AMessageBoxPiece a_oPiece)
     a_oPiece.m_pElement->RemoveFromParent();
     a_oPiece.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oPiece.m_pElement);
-    a_oPiece.m_pElement->m_uiUnk44 = 9;
+    a_oPiece.m_pElement->m_uiVisibilityMask = 9;
 }
 
 void AMessageBoxHudElement::AttachBack(AMessageBoxBack a_oBack)
@@ -357,7 +357,7 @@ void AMessageBoxHudElement::AttachBack(AMessageBoxBack a_oBack)
     a_oBack.m_pElement->RemoveFromParent();
     a_oBack.m_pElement->SetAttachment(0, 4);
     pRoot->AddChildTail(a_oBack.m_pElement);
-    a_oBack.m_pElement->m_uiUnk44 = 9;
+    a_oBack.m_pElement->m_uiVisibilityMask = 9;
 }
 
 void AMessageBoxHudElement::PlacePiece(AMessageBoxPiece a_oPiece)
@@ -523,7 +523,7 @@ TBOOL AMessageBoxHudElement::OnEvent(void *a_pOwner, void *a_pData)
 void AMessageBoxHudElement::AttachToCorner(T2GUIElement *a_pElement)
 {
     m_oFrame.m_oCorner0.m_pElement->AddChildTail(a_pElement);
-    a_pElement->m_uiUnk44 = 9;
+    a_pElement->m_uiVisibilityMask = 9;
 }
 
 // Defined after its users, so they call it and it is written out of line

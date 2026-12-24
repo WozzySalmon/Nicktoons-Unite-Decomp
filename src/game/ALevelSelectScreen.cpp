@@ -251,11 +251,11 @@ void ALevelSelectScreen::CreateArrows()
 
     // The up arrow: the picture upside down.
     m_apArrows[0] = new AGUIFadingPicture();
-    m_apArrows[0]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
-                               (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
+    m_apArrows[0]->SetSize((TFLOAT)(pMaterial->m_iRight - pMaterial->m_iLeft),
+                               (TFLOAT)(pMaterial->m_iBottom - pMaterial->m_iTop));
     m_apArrows[0]->SetPicture(pMaterial);
     m_apArrows[0]->SetAttachment(4, 4);
-    m_apArrows[0]->m_oPicture.m_iUnk3C = uiColour;
+    m_apArrows[0]->m_oPicture.m_iColour = uiColour;
     m_pMenu->m_pHighlightBar->AddChildTail(m_apArrows[0]);
 
     m_apArrows[0]->m_oPicture.GetUV(&oUV0, &oUV1, &oUV2, &oUV3);
@@ -263,11 +263,11 @@ void ALevelSelectScreen::CreateArrows()
 
     // The down arrow.
     m_apArrows[1] = new AGUIFadingPicture();
-    m_apArrows[1]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
-                               (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
+    m_apArrows[1]->SetSize((TFLOAT)(pMaterial->m_iRight - pMaterial->m_iLeft),
+                               (TFLOAT)(pMaterial->m_iBottom - pMaterial->m_iTop));
     m_apArrows[1]->SetPicture(pMaterial);
     m_apArrows[1]->SetAttachment(4, 4);
-    m_apArrows[1]->m_oPicture.m_iUnk3C = uiColour;
+    m_apArrows[1]->m_oPicture.m_iColour = uiColour;
     m_pMenu->m_pHighlightBar->AddChildTail(m_apArrows[1]);
 
     m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);

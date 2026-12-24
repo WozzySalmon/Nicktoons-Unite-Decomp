@@ -129,20 +129,20 @@ void ALoadingScreenState::OnInsertion()
     m_pIconB8 = new T2GUIRectangle();
     m_pIconB8->Create(pEntry->GetWidth(), pEntry->GetHeight());
     SetMaterial(m_pIconB8, pEntry);
-    m_pIconB8->m_iUnk30 = m_pIconB8->m_iUnk2C = (iSeven = 7);
+    m_pIconB8->m_iPivot = m_pIconB8->m_iAnchor = (iSeven = 7);
 
     pEntry = Unk7F2AECAC(pGroup[1]);
     m_pEntryC8 = pEntry;
     m_pIconBC = new T2GUIRectangle();
     m_pIconBC->Create(pEntry->GetWidth(), pEntry->GetHeight());
     SetMaterial(m_pIconBC, pEntry);
-    m_pIconBC->m_iUnk30 = m_pIconBC->m_iUnk2C = iSeven;
+    m_pIconBC->m_iPivot = m_pIconBC->m_iAnchor = iSeven;
 
     pEntry = Unk7F2AECAC(pGroup[2]);
     m_pIconC0 = new T2GUIRectangle();
     m_pIconC0->Create(pEntry->GetWidth(), pEntry->GetHeight());
     SetMaterial(m_pIconC0, pEntry);
-    m_pIconC0->m_iUnk30 = m_pIconC0->m_iUnk2C = iSeven;
+    m_pIconC0->m_iPivot = m_pIconC0->m_iAnchor = iSeven;
 
     pParent->AddChildTail(m_pIconBC);
     pParent->AddChildTail(m_pIconC0);
@@ -157,7 +157,7 @@ void ALoadingScreenState::OnInsertion()
     m_pTextD0->SetUnk58(1);
     pParent->AddChildTail(m_pTextD0);
     m_pTextD0->GetDimensions(fWidth, fHeight);
-    m_pTextD0->m_iUnk3C = iColour;
+    m_pTextD0->m_iColour = iColour;
 
     TFLOAT fScale = Unk7F2AD1B8(pFontCC);
     void *pString = T2Locale::ms_pSingleton->GetString(0xF2);
@@ -169,7 +169,7 @@ void ALoadingScreenState::OnInsertion()
     m_pTextD4->SetTransform(0.0f, fScale * 0.75f, 0.0f);
     m_pTextD4->SetUnk58(1);
     pParent->AddChildTail(m_pTextD4);
-    m_pTextD4->m_iUnk3C = iColour;
+    m_pTextD4->m_iColour = iColour;
 
     m_iUnkDC = AJoinManager::ms_pSingleton->m_iUnkEC;
     AJoinManager::ms_pSingleton->m_iUnkEC = 1;

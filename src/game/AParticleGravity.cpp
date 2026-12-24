@@ -36,6 +36,6 @@ void AParticleGravity::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (m_pTest && m_pTest->Test(a_pParticle) != TTRUE)
         return;
 
-    TVector4 *pV = &a_pParticle->m_vUnk20;
+    TVector4 *pV = &a_pParticle->m_vVelocity;
     *pV = *pV + m_vUnk20 * a_fDeltaTime;
 }

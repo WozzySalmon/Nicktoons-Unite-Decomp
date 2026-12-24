@@ -24,7 +24,7 @@ ADebugButton::ADebugButton(const void *a_pStyle, void *a_pFont)
     m_bUnkD4 = 1;
     m_pText = new T2GUITextBox();
     Unk7F2AE9D0(m_pText, m_pFont, 0.0f);
-    m_pText->m_iUnk30 = m_pText->m_iUnk2C = 1;
+    m_pText->m_iPivot = m_pText->m_iAnchor = 1;
     AddChildTail(m_pText);
 }
 
@@ -54,10 +54,10 @@ void ADebugButton::SetVisible(TBOOL a_bVisible)
 {
     m_bUnkD4 = a_bVisible;
     if (a_bVisible != 0) {
-        m_pText->m_iUnk3C = -1;
+        m_pText->m_iColour = -1;
         return;
     }
-    m_pText->m_iUnk3C = 0x7F7F7FFF;
+    m_pText->m_iColour = 0x7F7F7FFF;
 }
 
 // Follows the pointer: notes whether it is over the button, and while the

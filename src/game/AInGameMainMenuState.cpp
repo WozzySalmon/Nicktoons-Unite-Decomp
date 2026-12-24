@@ -171,7 +171,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         TFLOAT fAlpha = (Unk7F312390(m_fPulseAngle) + 1.0f) * 0.5f;
         fAlpha = TMath::Max(0.2f, fAlpha);
         TINT iAlpha = (TINT)(fAlpha * 255.0f);
-        m_pPulse->m_iUnk3C = MakeColour(iAlpha, 0xFF, iAlpha, 0xFF);
+        m_pPulse->m_iColour = MakeColour(iAlpha, 0xFF, iAlpha, 0xFF);
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }

@@ -134,7 +134,7 @@ void ADizzyStars::Start()
         m_apOrbits[j] = lbl_80195D74->EmitOne();
         if (m_apOrbits[j]) {
             // The constant is one bit above 0.96f (0x3F75C290).
-            m_apOrbits[j]->m_fUnk5C = 0.96000004f;
+            m_apOrbits[j]->m_fSize = 0.96000004f;
             m_apOrbits[j]->m_pMatrix = &m_aRings[j];
         }
     }
@@ -216,7 +216,7 @@ void ADizzyStars::Update(TFLOAT a_fDeltaTime)
         m_aRings[i] = Multiply(oHead, oSpin);
         m_aRings[i].RotateX2(g_fHalfPi);
         if (m_apOrbits[i])
-            m_apOrbits[i]->m_vUnk10 = m_aRings[i].GetTranslation();
+            m_apOrbits[i]->m_vPosition = m_aRings[i].GetTranslation();
 
         TMatrix44 oRing;
         oRing = Multiply(oHead, oTilt);

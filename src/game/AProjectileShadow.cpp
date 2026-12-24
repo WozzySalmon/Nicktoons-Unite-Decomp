@@ -59,9 +59,9 @@ void AProjectileShadow::Start()
     if (lbl_80195D68) {
         m_pParticle = lbl_80195D68->EmitOne();
         if (m_pParticle) {
-            TVector4 vPosition = m_pProjectile->m_vUnk10;
+            TVector4 vPosition = m_pProjectile->m_vPosition;
             vPosition.y += -0.02f;
-            m_pParticle->m_vUnk10 = vPosition;
+            m_pParticle->m_vPosition = vPosition;
             SetShadowAlpha(0.0f);
         } else {
             lbl_80195D6C--;
@@ -100,7 +100,7 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
     TFLOAT fHeight = m_pProjectile->GetShadowHeight();
     TFLOAT fAlpha = 0.0f;
     if (fHeight > fAlpha) {
-        TVector4 vPosition = m_pProjectile->m_vUnk10;
+        TVector4 vPosition = m_pProjectile->m_vPosition;
         vPosition += a_rOffset;
 
         // Declared before oHits: its stack store comes before the hits
@@ -124,7 +124,7 @@ void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
                 TFLOAT fAngleZ = Unk7F311380(-vNormal.x);
                 TMath::Clip(fAngleZ, -s_fShadowMaxTilt, s_fShadowMaxTilt);
                 m_pParticle->SetAngles(-fAngleX - lbl_801984CC, 0.0f, -fAngleZ - lbl_801984C8);
-                m_pParticle->m_fUnk5C = fHeight;
+                m_pParticle->m_fSize = fHeight;
                 fAlpha = 1.0f - fDistance / a_fDistance;
             }
         }

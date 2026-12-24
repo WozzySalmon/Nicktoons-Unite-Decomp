@@ -94,7 +94,7 @@ void AColourMarkers::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a
     if (pParticle != TNULL) {
         TVector4 vPosition = a_pEntity->m_vTranslation;
         vPosition.y += -0.02f;
-        pParticle->m_vUnk10 = vPosition;
+        pParticle->m_vPosition = vPosition;
         SetParticleCharacter(pParticle, a_iCharacter + 1);
     }
     m_aSlots[a_iSlot].m_pEntity = a_pEntity;
@@ -165,7 +165,7 @@ void AColourMarkers::Update()
         }
         if (!bPlaced) {
             vPosition.y += -0.02f;
-            pParticle->m_vUnk10 = vPosition;
+            pParticle->m_vPosition = vPosition;
         }
     }
 }

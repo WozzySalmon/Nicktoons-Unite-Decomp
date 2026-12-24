@@ -52,7 +52,7 @@ void ADashEffect::Start()
             m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->EmitOne();
             if (m_apParticles[i]) {
                 m_apParticles[i]->m_uiColour = g_uiUnk801974E8;
-                m_apParticles[i]->m_fUnk5C = m_fSize * s_afScale[i];
+                m_apParticles[i]->m_fSize = m_fSize * s_afScale[i];
             }
         }
     }
@@ -84,8 +84,8 @@ void ADashEffect::Update(void *a_pUnk, TFLOAT a_fDeltaTime)
             m_fSize = 1.0f;
         for (TINT i = 0; i < 2; i++) {
             if (m_apParticles[i]) {
-                m_apParticles[i]->m_fUnk5C = m_fSize * s_afScale[i];
-                m_apParticles[i]->m_vUnk10 = *(TVector4 *)a_pUnk;
+                m_apParticles[i]->m_fSize = m_fSize * s_afScale[i];
+                m_apParticles[i]->m_vPosition = *(TVector4 *)a_pUnk;
             }
         }
     }

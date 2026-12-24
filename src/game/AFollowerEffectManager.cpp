@@ -30,7 +30,7 @@ AEntityFollowParticle *AFollowerEffectManager::AddFollower(ANTWorldEntity *a_pEn
             if (m_pEmitter != TNULL) {
                 AParticle *pParticle = m_pEmitter->EmitOne();
                 if (pParticle) {
-                    pParticle->m_fUnk5C = a_fValue;
+                    pParticle->m_fSize = a_fValue;
                     pFollower->Attach(a_pEntity, pParticle);
                 } else {
                     TINT iActive = 0;

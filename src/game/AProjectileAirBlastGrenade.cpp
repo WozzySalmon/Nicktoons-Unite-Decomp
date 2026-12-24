@@ -76,13 +76,13 @@ AProjectileAirBlastGrenade::~AProjectileAirBlastGrenade()
 
 void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E3C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+        lbl_80196E3C, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileAirBlastGrenade::Start(ANTWorldEntity *a_pUnk48, TINT a_iUnkC8, TFLOAT a_fUnk50)
@@ -123,27 +123,27 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
         m_oRef40->SetVisible(1);
         m_oRef44->SetVisible(1);
     }
-    m_vUnk20.y += lbl_8019599C->m_pUnk34->m_fUnk40 * a_fDeltaTime;
-    TVector4 vPrev(m_vUnk10);
+    m_vVelocity.y += lbl_8019599C->m_pUnk34->m_fUnk40 * a_fDeltaTime;
+    TVector4 vPrev(m_vPosition);
     TMatrix44 oDirection;
     AProjectile::Update(a_fDeltaTime);
 
-    TVector4 vDelta(m_vUnk10);
+    TVector4 vDelta(m_vPosition);
     vDelta -= vPrev;
     TFLOAT fDistance = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fDistance);
 
     oDirection.LookAtDirection(vDelta, TVector4::VEC_NEGY);
-    oDirection.SetTranslation(m_vUnk10);
+    oDirection.SetTranslation(m_vPosition);
     m_fModelScale += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
     if (lbl_801984D0 <= m_fModelScale)
         m_fModelScale -= lbl_801984D0;
     oDirection.RotateZ2(m_fModelScale);
     m_oRef40->SetMatrix(oDirection);
-    m_oRef44->SetPosition(m_vUnk10);
+    m_oRef44->SetPosition(m_vPosition);
 
     if (m_pEffect)
-        ((AParticleSystemGeneric *)m_pEffect)->m_vPosition = m_vUnk10;
+        ((AParticleSystemGeneric *)m_pEffect)->m_vPosition = m_vPosition;
 
     TFLOAT fScale = m_oRef40->GetOpacity();
     if (fScale > 0.0f) {
@@ -238,7 +238,7 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
     m_oEffect.Update(a_fDeltaTime);
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, m_fBlastRadius, &uiCount,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, m_fBlastRadius, &uiCount,
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (TMath::Abs(aResults[i].m_pEntity->m_vTranslation.y - m_pThrower->m_vTranslation.y) >= m_fBlastRadius * 0.5f)
@@ -246,18 +246,18 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
         if (m_iAttackType == 100 && aResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(aResults[i].m_pEntity);
             if (!pPlayer->GetPhasedOut())
-                pPlayer->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vUnk10);
+                pPlayer->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vPosition);
         } else if (aResults[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rEntity = *aResults[i].m_pEntity;
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             if (!rEnemy.GetPhasedOut())
-                rEnemy.HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vUnk10);
+                rEnemy.HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vPosition);
         } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vPosition);
         } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vPosition);
         } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pThrower), m_iAttackType, &m_vPosition);
         }
     }
 }

@@ -74,7 +74,7 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 
                 AParticle *pParticle = ms_pUnk80195BB8->EmitOne();
                 if (pParticle) {
-                    pParticle->m_fUnk5C = 1.2f;
+                    pParticle->m_fSize = 1.2f;
                     m_oGroundParticle.SetParticle(pParticle);
                     m_oGroundParticle.UpdateAt(m_vTranslation, 0.0f);
                 }

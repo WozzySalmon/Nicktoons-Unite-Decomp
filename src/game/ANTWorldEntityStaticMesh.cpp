@@ -78,7 +78,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
         return;
     }
     TVector4 vCentre;
-    vCentre = m_oStaticMesh.m_pUnk8->m_vUnk00;
+    vCentre = m_oStaticMesh.m_pTranslation->m_vUnk00;
     TVector4 &rCentre = vCentre;
     TBOOL bVisible = TTRUE;
     // The model's bounding sphere, turned from the file's z-up axes.
@@ -126,7 +126,7 @@ void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fUnk)
 {
     if (m_oStaticMesh.Unk2C())
-        m_oStaticMesh.m_fUnk28 = a_fUnk;
+        m_oStaticMesh.m_fOpacity = a_fUnk;
 }
 
 void ANTWorldEntityStaticMesh::PreRenderUpdate()

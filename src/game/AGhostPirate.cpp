@@ -155,7 +155,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_pRageProjectile != TNULL) {
-        if (m_pRageProjectile->m_iUnk30 == 0)
+        if (m_pRageProjectile->m_iActive == 0)
             m_pRageProjectile = TNULL;
     }
 
@@ -273,7 +273,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     if (a_iUnk != 0) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
-        pChar->m_iUnk164 = 0xF;
+        pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
         return;
@@ -282,7 +282,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
     if (GetPhasedOut() != TNULL) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
-        pChar->m_iUnk164 = 7;
+        pChar->m_iMoveProbeFlags = 7;
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
         return;
@@ -290,7 +290,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
 
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
-    pChar->m_iUnk164 = 1;
+    pChar->m_iMoveProbeFlags = 1;
     pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
     pChar->m_iCollisionFlags = lbl_80197CFC | 8;
 }

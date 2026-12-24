@@ -376,7 +376,7 @@ void AGhost::SetFloating(TINT a_iUnk)
     } else {
         m_iUnk428 = -1;
         ANTCharEntity *pChar = GHOST_CHAR;
-        pChar->m_iUnk164 = 1;
+        pChar->m_iMoveProbeFlags = 1;
         GHOST_CHAR->m_oEntityFlags.Set(0, TTRUE);
         pChar->m_pCollision->m_iFlags = lbl_80197CF8;
         // The flags are stored in each branch: the two stores are merged
@@ -471,7 +471,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
     switch (a_iUnk) {
     case 0: {
         ANTCharEntity *pChar = GHOST_CHAR;
-        pChar->m_iUnk164 = 7;
+        pChar->m_iMoveProbeFlags = 7;
         GHOST_CHAR->ShowPhased(1);
         SetPhased(1);
         break;
@@ -479,14 +479,14 @@ void AGhost::SetGhostState(TINT a_iUnk)
     case 1: {
         ANTCharEntity *pChar = GHOST_CHAR;
         GHOST_CHAR->ShowPhased(0);
-        pChar->m_iUnk164 = 1;
+        pChar->m_iMoveProbeFlags = 1;
         SetPhased(0);
         break;
     }
     case 3: {
         ANTCharEntity *pChar = GHOST_CHAR;
         GHOST_CHAR->ShowPhased(0);
-        pChar->m_iUnk164 = 1;
+        pChar->m_iMoveProbeFlags = 1;
         SetPhased(0);
         break;
     }
@@ -494,7 +494,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         SetPhased(0);
         ANTCharEntity *pChar = GHOST_CHAR;
         pChar->m_oEntityFlags.Set(0, TFALSE);
-        pChar->m_iUnk164 = 0xF;
+        pChar->m_iMoveProbeFlags = 0xF;
         pChar->m_pCollision->m_iFlags = 0x10;
         pChar->m_iCollisionFlags = 0x50;
         break;
@@ -523,7 +523,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         GHOST_CHAR->ShowPhased(0);
         pChar->m_oEntityFlags.Set(0, TTRUE);
         SetPhased(1);
-        pChar->m_iUnk164 = 0xF;
+        pChar->m_iMoveProbeFlags = 0xF;
         static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
         pChar->m_pAnimD0->KillAllAnimations();
         GHOST_CHAR->SetVisible(0);
@@ -594,7 +594,7 @@ TBOOL AGhost::SetWeapon(TINT a_iState)
 {
     if (a_iState == 0xE) {
         ANTCharEntity *pChar = GHOST_CHAR;
-        pChar->m_iUnk164 = GetMoveProbeFlags() | 4;
+        pChar->m_iMoveProbeFlags = GetMoveProbeFlags() | 4;
     }
     m_iWeapon = a_iState;
     return TTRUE;

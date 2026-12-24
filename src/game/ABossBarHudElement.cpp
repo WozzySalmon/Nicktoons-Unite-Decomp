@@ -55,26 +55,26 @@ TBOOL ABossBarHudElement::OnAttach()
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("WalkerBackground");
     m_pBackground = new AGUIPicture();
-    m_pBackground->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                      (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    m_pBackground->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                      (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     m_pBackground->SetSection(pSection);
     m_pBackground->m_iUnk94 = m_iBackgroundColour;
     m_pBackground->SetEnabled(TTRUE);
-    m_pBackground->m_uiUnk44 = 1;
+    m_pBackground->m_uiVisibilityMask = 1;
     m_pBackground->m_uiFlags &= ~1;
 
     T2GUITextureSection *pBarSection = T2GUITextureSectionManager::GetTextureSection("WalkerBar");
     m_pBar = new AGUIPicture();
-    m_pBar->SetSize((TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08),
-                      (TFLOAT)(pBarSection->m_iUnk14 - pBarSection->m_iUnk0C));
+    m_pBar->SetSize((TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft),
+                      (TFLOAT)(pBarSection->m_iBottom - pBarSection->m_iTop));
     m_pBar->SetSection(pBarSection);
     m_pBar->m_iUnk94 = m_uiBarColour;
-    m_pBar->m_uiUnk44 = 1;
+    m_pBar->m_uiVisibilityMask = 1;
     TVector2 vUV0, vUV1, vUV2, vUV3;
     m_pBar->GetPicture()->GetUV(&vUV0, &vUV1, &vUV2, &vUV3);
     TVector2 vSpan(vUV1.x - vUV0.x, vUV1.y - vUV0.y);
     m_vUnk90 = vSpan;
-    m_fUnk98 = (TFLOAT)(pBarSection->m_iUnk10 - pBarSection->m_iUnk08);
+    m_fUnk98 = (TFLOAT)(pBarSection->m_iRight - pBarSection->m_iLeft);
     m_pBar->SetEnabled(TTRUE);
     m_pBar->m_uiFlags &= ~1;
 

@@ -68,7 +68,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     m_pText = new T2GUITextBox();
     m_pText->SetFont(m_pFont, m_fTextScale);
     m_pText->m_uiFlags &= ~1;
-    m_pText->m_iUnk30 = m_pText->m_iUnk2C = 4;
+    m_pText->m_iPivot = m_pText->m_iAnchor = 4;
     pRoot->AddChildHead(m_pText);
 
     if (a_bBackground) {
@@ -77,7 +77,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
         TFLOAT fScreenWidth, fScreenHeight;
         pScreen->GetDimensions(fScreenWidth, fScreenHeight);
         m_pBackground->SetDimensions(fScreenWidth, fScreenHeight);
-        m_pBackground->m_iUnk3C = 0xFF;
+        m_pBackground->m_iColour = 0xFF;
         m_pBackground->m_uiFlags &= ~1;
         pScreen->InsertChildBefore(m_pBackground, pRoot);
     }
@@ -87,7 +87,7 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     m_pInputMap = pMap;
     g_pInputMapManager->PushInputMap(pMap);
     m_pButtonHint = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
-    m_pButtonHint->m_iUnk30 = m_pButtonHint->m_iUnk2C = 7;
+    m_pButtonHint->m_iPivot = m_pButtonHint->m_iAnchor = 7;
     m_pButtonHint->UpdateIcon();
     m_pButtonHint->m_uiFlags &= ~1;
     AGUISystem::GetSingleton()->m_pRootElement->AddChildTail(m_pButtonHint);

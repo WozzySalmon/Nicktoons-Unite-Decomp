@@ -167,7 +167,7 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk68 = new T2GUIRectangle();
     m_pUnk68->Create(fWidth * AHudData::ms_pSingleton->m_pSaveSlots->m_fUnk68, fHeight);
     m_pUnk68->SetAttachment(3, 3);
-    m_pUnk68->m_iUnk3C = 0;
+    m_pUnk68->m_iColour = 0;
     m_pUnk68->m_uiFlags |= 1;
 
     m_pUnk84 = new AGUIMenuButton();
@@ -200,17 +200,17 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk70 = new T2GUIRectangle();
     m_pUnk70->Create(fRight, fHeight);
     m_pUnk70->SetAttachment(5, 5);
-    m_pUnk70->m_iUnk3C = 0;
+    m_pUnk70->m_iColour = 0;
     m_pUnk70->m_uiFlags |= 1;
     m_pUnk74 = new T2GUIRectangle();
     m_pUnk74->Create(fRight, fHalf);
     m_pUnk74->SetAttachment(1, 1);
-    m_pUnk74->m_iUnk3C = 0;
+    m_pUnk74->m_iColour = 0;
     m_pUnk74->m_uiFlags |= 1;
     m_pUnk78 = new T2GUIRectangle();
     m_pUnk78->Create(fRight, fHalf);
     m_pUnk78->SetAttachment(7, 7);
-    m_pUnk78->m_iUnk3C = 0;
+    m_pUnk78->m_iColour = 0;
     m_pUnk78->m_uiFlags |= 1;
 
     m_pUnk88 = new AGUIMenuButton();
@@ -272,12 +272,12 @@ void AGUISaveSlot::Create(const AGUISaveSlotRecord *a_pRecord)
     m_pUnk64 = new T2GUIRectangle();
     m_pUnk64->Create(fWidth, fHeight);
     m_pUnk64->SetAttachment(4, 4);
-    m_pUnk64->m_iUnk3C = 0;
+    m_pUnk64->m_iColour = 0;
     m_pUnk64->m_uiFlags |= 1;
     m_pUnk9C = new T2GUIRectangle();
     m_pUnk9C->Create(fWidth * 1.2f, fHeight * 1.5f);
     m_pUnk9C->SetAttachment(4, 4);
-    m_pUnk9C->m_iUnk3C = 0;
+    m_pUnk9C->m_iColour = 0;
     m_pUnk9C->m_uiFlags |= 1;
 
     m_pFrame = new AGUIFrame(0xFFFFFF7F, 0xFF, 1, 1, (const TCHAR **)lbl_800A5004);
@@ -533,7 +533,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
         m_pPictureBox = new T2GUIRectangle();
         m_pPictureBox->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
         m_pPictureBox->SetAttachment(8, 6);
-        m_pPictureBox->m_iUnk3C = 0;
+        m_pPictureBox->m_iColour = 0;
         m_pPictureBox->m_uiFlags |= 1;
         m_pPictureBox->m_oTransform.Scale(0.75f, 0.75f);
     }
@@ -541,7 +541,7 @@ void AGUISpinEntry::Init(const AGUISpinEntryRecord *a_pRecord)
     m_pHolder = new T2GUIRectangle();
     m_pHolder->Create(fWidth, fHeight);
     m_pHolder->SetAttachment(4, 4);
-    m_pHolder->m_iUnk3C = 0;
+    m_pHolder->m_iColour = 0;
     m_pHolder->m_uiFlags |= 1;
     if (m_pPictureBox) {
         m_pPictureBox->AddChildTail(m_pPicture);
@@ -561,7 +561,7 @@ void AGUISpinEntry::Highlight()
     m_pText1->SetAlpha(1.0f);
     m_pText2->SetAlpha(1.0f);
     if (m_pPicture) {
-        m_pPicture->m_iUnk3C = -1;
+        m_pPicture->m_iColour = -1;
         m_pPicture->SetAlpha(1.0f);
         m_iTurning = 1;
     }
@@ -576,7 +576,7 @@ void AGUISpinEntry::Unhighlight()
     m_pText1->SetAlpha(m_fAlpha);
     m_pText2->SetAlpha(m_fAlpha);
     if (m_pPicture) {
-        m_pPicture->m_iUnk3C = m_uiColour;
+        m_pPicture->m_iColour = m_uiColour;
         m_pPicture->SetAlpha(m_fAlpha);
         StopSpin();
     }

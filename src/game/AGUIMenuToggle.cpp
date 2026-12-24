@@ -105,7 +105,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     m_pValueFrame = new T2GUIRectangle();
     m_pValueFrame->Create(a_rEntry.m_fWidth, a_rEntry.m_pFont->GetLineHeight());
     m_pValueFrame->SetAttachment(5, 5);
-    m_pValueFrame->m_iUnk3C = 0;
+    m_pValueFrame->m_iColour = 0;
     m_pValueFrame->AddChildTail(m_pValue0);
     m_pValueFrame->AddChildTail(m_pValue1);
 
@@ -129,7 +129,7 @@ void AGUIMenuToggle::Create(const AGUIMenuToggleRecord &a_rEntry)
     m_pFrame = new T2GUIRectangle();
     m_pFrame->Create(a_rEntry.m_fUnk20, a_rEntry.m_pFont->GetLineHeight());
     m_pFrame->SetAttachment(4, 4);
-    m_pFrame->m_iUnk3C = 0;
+    m_pFrame->m_iColour = 0;
     m_pFrame->AddChildTail(m_pTitle);
     m_pFrame->AddChildTail(m_pValueFrame);
     AddChildTail(m_pFrame);

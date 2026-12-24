@@ -70,7 +70,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
         vDirection *= fMin;
     else
         vDirection *= pRandom->GetFloatBetween(fMin, fMax);
-    pParticle->m_vUnk20 = vDirection;
+    pParticle->m_vVelocity = vDirection;
 
     vPosition += vDirection * a_fUnused;
 
@@ -88,7 +88,7 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
 
     fMin = m_pData->m_pType->m_afSize[0];
     fMax = m_pData->m_pType->m_afSize[1];
-    pParticle->m_fUnk5C = pRandom->GetFloatBetween(fMin, fMax);
+    pParticle->m_fSize = pRandom->GetFloatBetween(fMin, fMax);
 
     fMin = m_pData->m_pType->m_afLifeTime[0];
     fMax = m_pData->m_pType->m_afLifeTime[1];
@@ -103,11 +103,11 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
     TFLOAT fScale2 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
     TFLOAT fScale3 = pRandom->GetFloatBetween(fMinScale, fMaxScale);
     if (pParticle->m_uiFlags & 1) {
-        pParticle->m_vUnk40.z = fScale3;
+        pParticle->m_vAngles.z = fScale3;
     } else if (!(pParticle->m_uiFlags & 4)) {
-        pParticle->m_vUnk40.x = fScale1;
-        pParticle->m_vUnk40.y = fScale2;
-        pParticle->m_vUnk40.z = fScale3;
+        pParticle->m_vAngles.x = fScale1;
+        pParticle->m_vAngles.y = fScale2;
+        pParticle->m_vAngles.z = fScale3;
     }
 
     fMin = m_pData->m_pType->m_afInitAngularSpeed[0];
@@ -120,11 +120,11 @@ AParticle *AParticleEmitterMesh::EmitParticle(TFLOAT a_fUnused)
     TFLOAT fRot2 = pRandom->GetFloatBetween(fRotMin2, fRotMax2);
     TFLOAT fRot3 = pRandom->GetFloatBetween(fRotMin3, fRotMax3);
     if (pParticle->m_uiFlags & 1) {
-        pParticle->m_vUnk30.z = fRot3;
+        pParticle->m_vAngularSpeed.z = fRot3;
     } else if (!(pParticle->m_uiFlags & 4)) {
-        pParticle->m_vUnk30.x = fRot1;
-        pParticle->m_vUnk30.y = fRot2;
-        pParticle->m_vUnk30.z = fRot3;
+        pParticle->m_vAngularSpeed.x = fRot1;
+        pParticle->m_vAngularSpeed.y = fRot2;
+        pParticle->m_vAngularSpeed.z = fRot3;
     }
 
     TUINT32 uiFrom = m_pData->m_pType->m_uiStartColour;
@@ -173,10 +173,10 @@ void AParticleEmitterMesh::Render()
             continue;
 
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        oMatrix.RotateX(it->m_vUnk40.x);
-        oMatrix.RotateY(it->m_vUnk40.y);
-        oMatrix.RotateZ(it->m_vUnk40.z);
-        oMatrix.SetTranslation(it->m_vUnk10);
+        oMatrix.RotateX(it->m_vAngles.x);
+        oMatrix.RotateY(it->m_vAngles.y);
+        oMatrix.RotateZ(it->m_vAngles.z);
+        oMatrix.SetTranslation(it->m_vPosition);
         TMatrix44 oModelView;
         oModelView.Multiply(rWorldView, oMatrix);
         pContext->SetModelViewMatrix(oModelView);

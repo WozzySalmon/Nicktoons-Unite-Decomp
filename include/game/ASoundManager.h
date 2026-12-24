@@ -309,7 +309,7 @@ struct ASoundVoice : public T2DList<ASoundVoice>::Node {
     TFLOAT m_fPitch;              // 0x44
     TINT m_iUnk48;                // 0x48
     T2DList<ASoundVoicePart> m_oParts; // 0x4C, the samples it plays
-    ASoundVoiceBuffer m_oUnk54;   // 0x54
+    ASoundVoiceBuffer m_oBuffer;   // 0x54
     T2DList<ASoundCallback> m_aCallbacks[2]; // 0x60
     TSoundIntArray m_oUnk70;      // 0x70: the sound's 0x314
     TSoundTrackArray m_oTracks;   // 0xA4: the sound's tracks

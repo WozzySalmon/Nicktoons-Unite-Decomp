@@ -61,7 +61,7 @@ TBOOL APictureHudElement::OnAttach()
         m_iPicture = 0;
     }
     if (m_pShown)
-        m_iUnk70 = m_pShown->m_oPicture.m_iUnk3C;
+        m_iUnk70 = m_pShown->m_oPicture.m_iColour;
     return TTRUE;
 }
 
@@ -149,10 +149,10 @@ void APictureHudElement::AddPicture(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
 {
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection(a_szName);
     AGUIFadingPicture *pPicture = new AGUIFadingPicture();
-    pPicture->SetSize((TFLOAT)(pSection->m_iUnk10 - pSection->m_iUnk08),
-                          (TFLOAT)(pSection->m_iUnk14 - pSection->m_iUnk0C));
+    pPicture->SetSize((TFLOAT)(pSection->m_iRight - pSection->m_iLeft),
+                          (TFLOAT)(pSection->m_iBottom - pSection->m_iTop));
     pPicture->SetPicture(pSection);
-    pPicture->m_uiUnk44 = 1;
+    pPicture->m_uiVisibilityMask = 1;
     pPicture->SetFlag(1, TFALSE);
     pPicture->RemoveFromParent();
     pPicture->SetAttachment(0, 0);
@@ -187,15 +187,15 @@ void APictureHudElement::AddText(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TI
     TFLOAT fWidth = a_pFont->GetTextWidth(a_wszText, 1.0f);
     oPair.m_pText->SetUpText(a_pFont, a_wszText, fWidth);
     oPair.m_pText->SetEnabled(TTRUE);
-    oPair.m_pText->m_uiUnk44 = 1;
+    oPair.m_pText->m_uiVisibilityMask = 1;
     oPair.m_pText->SetFlag(1, TFALSE);
 
     oPair.m_pShadow = new AGUIText();
     oPair.m_pShadow->SetUpText(a_pFont, a_wszText, fWidth);
-    oPair.m_pShadow->m_oText.m_iUnk3C = 0xFF;
+    oPair.m_pShadow->m_oText.m_iColour = 0xFF;
     TFLOAT fZ = 0.0f;
     oPair.m_pShadow->SetEnabled(TTRUE);
-    oPair.m_pShadow->m_uiUnk44 = 1;
+    oPair.m_pShadow->m_uiVisibilityMask = 1;
     oPair.m_pShadow->SetFlag(1, TFALSE);
 
     oPair.m_pShadow->RemoveFromParent();

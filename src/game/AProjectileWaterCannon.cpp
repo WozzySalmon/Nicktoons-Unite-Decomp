@@ -39,7 +39,7 @@ AProjectileWaterCannon::~AProjectileWaterCannon()
 
 void AProjectileWaterCannon::OnLifeTimeEnd()
 {
-    HitPlayersNearby(m_vUnk10);
+    HitPlayersNearby(m_vPosition);
     m_pModel->SetVisible(0);
     Finish();
 }
@@ -50,8 +50,8 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
     case 0:
         break;
     case 1: {
-        TVector4 vStart(m_vUnk10);
-        TVector4 vDirection(m_vUnk20);
+        TVector4 vStart(m_vPosition);
+        TVector4 vDirection(m_vVelocity);
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
@@ -60,7 +60,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
             m_pEffect->SetDirection(vDirection);
         }
 
-        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         ACollisionHitList oHits;
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
@@ -68,7 +68,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
             if (!pResult->m_pOwner->IsA(&AJellyFishHarvester::ms_oClass)) {
                 if (!pResult->m_pOwner->IsA(&ACalamitous::ms_oClass)) {
                     TVector4 vHit = vStart + vDirection * fDistance;
-                    m_vUnk20.Set(0.0f, 0.0f, 0.0f, 1.0f);
+                    m_vVelocity.Set(0.0f, 0.0f, 0.0f, 1.0f);
                     HitPlayersNearby(vHit);
                 }
             }
@@ -84,7 +84,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
 void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
 {
     TUINT32 uiCount;
-    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnkC->m_fWaterCannonRadius,
+    AEntityHashResult *apFound = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pUnk80195B1C->m_pUnkC->m_fWaterCannonRadius,
             &uiCount, TNULL, 0, 0x1F4, 0);
 
     for (TUINT32 i = 0; i < uiCount; ++i) {
@@ -100,13 +100,13 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
         m_pEffect = TNULL;
     }
 
-    AParticleManager::ms_pSingleton->StartEffect(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80197078, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 
     TVector4 vHit;
     TVector4 vNormal;
     TFLOAT fDistance = 3.0f;
     ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-    TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
+    TVector4 vPosition = m_vPosition + TVector4::VEC_NEGY;
     if (pCollision->CollideRayUp(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
         if (__builtin_fabsf(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
             vNormal.Negate3(vNormal);
@@ -140,7 +140,7 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
     m_pEffect = static_cast<AParticleSystemGeneric *>(
-        AParticleManager::ms_pSingleton->StartEffect(lbl_80197080, m_vUnk10, vDirection, TTRUE));
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80197080, m_vPosition, vDirection, TTRUE));
 
     AModelInstance *pModel;
     AModelManager *pManager = lbl_801958A0;
@@ -153,15 +153,15 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     m_pModel->SetVisible(0);
     m_pModel->SetBlendModeAlpha();
     m_iStage = 1;
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 }
 
 void AProjectileWaterCannon::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_pEffect) {

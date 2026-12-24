@@ -43,7 +43,7 @@ void AParticleScale::Create(const PProperties *a_pProperties, AParticleEmitterTy
 // a > b or a < b give ble or bge instead.
 void AParticleScale::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
 {
-    TFLOAT fScale = a_pParticle->m_fUnk5C;
+    TFLOAT fScale = a_pParticle->m_fSize;
 
     if (m_pTest && (m_pTest->Test(a_pParticle) != TTRUE || fScale == m_fTargetSize))
         return;
@@ -67,5 +67,5 @@ void AParticleScale::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (fScale < 0.0f)
         fScale = 0.0f;
 
-    a_pParticle->m_fUnk5C = fScale;
+    a_pParticle->m_fSize = fScale;
 }

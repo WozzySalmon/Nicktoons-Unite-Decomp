@@ -143,8 +143,8 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
     T2DList<AAIEnemyNode>::Iterator end = m_oEnemies.End();
     while (it != end) {
         TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pOwner)->m_vTranslation,
-                                                it->m_pUnk08->m_vTranslation);
-        vDirection = it->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
+                                                it->m_pEnemy->m_vTranslation);
+        vDirection = it->m_pEnemy->m_vTranslation - ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         vDirection.NormaliseXZ();
         vFacing = ((ANTWorldEntity *)m_pOwner)->GetFacing();
         vFacing.NormaliseXZ();

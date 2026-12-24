@@ -61,7 +61,7 @@ AProjectileManager::~AProjectileManager()
     while (!m_oFinished.IsEmpty()) {
         pProjectile = m_oFinished.Back();
         pProjectile->Remove();
-        m_aFree[pProjectile->m_iUnk38].PushBack(pProjectile);
+        m_aFree[pProjectile->m_iPool].PushBack(pProjectile);
         m_oFinished.PopBack();
     }
     for (TINT i = 0; i < NUM_TYPES; i++)
@@ -208,13 +208,13 @@ void AProjectileManager::Update(TFLOAT a_fDeltaTime)
     while (!m_oFinished.IsEmpty()) {
         AProjectile *pProjectile = m_oFinished.Back();
         pProjectile->Remove();
-        m_aFree[pProjectile->m_iUnk38].PushBack(pProjectile);
+        m_aFree[pProjectile->m_iPool].PushBack(pProjectile);
         m_oFinished.PopBack();
     }
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
     for (; it != itEnd; ++it) {
-        if (it->m_iUnk30) {
+        if (it->m_iActive) {
             it->Update(a_fDeltaTime);
             it->UpdateLifeTime(a_fDeltaTime);
         }
@@ -226,7 +226,7 @@ void AProjectileManager::UpdateBillboards()
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
     for (; it != itEnd; ++it) {
-        if (it->m_iUnk30)
+        if (it->m_iActive)
             it->UpdateBillboards();
     }
 }

@@ -75,7 +75,7 @@ void AInGamePauseScreen::Open()
     m_pMenu->LayOut(-1, pLayout->m_fUnk2C, pLayout->m_fUnk30, pLayout->m_fUnk34, 50.0f);
 
     m_pPlayerIcons = new AHudPlayerIconRow(AHudData::ms_pSingleton->m_pPlayerIcons->m_fSpacing);
-    m_pPlayerIcons->m_iUnk30 = m_pPlayerIcons->m_iUnk2C = 4;
+    m_pPlayerIcons->m_iPivot = m_pPlayerIcons->m_iAnchor = 4;
     m_pMenu->m_pHighlightBar->AddChildTail(m_pPlayerIcons);
     TFLOAT fWidth, fHeight;
     m_pMenu->m_pHighlightBar->GetDimensions(fWidth, fHeight);

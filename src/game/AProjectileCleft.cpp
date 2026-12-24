@@ -46,9 +46,9 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TVector4 vStart = m_vUnk10;
+    TVector4 vStart = m_vPosition;
     AProjectile::Update(a_fDeltaTime);
-    TVector4 vDelta = m_vUnk10;
+    TVector4 vDelta = m_vPosition;
     vDelta -= vStart;
     TFLOAT fMag = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMag);
@@ -91,7 +91,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
             m_pEffect->FaceCamera();
         }
 
-        TVector4 vDirection = m_vUnk20;
+        TVector4 vDirection = m_vVelocity;
         vDirection.Normalise();
         vDirection.Negate3();
         vDirection.Multiply(0.2f);
@@ -130,9 +130,9 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
     m_iUnk60 = 0;
     m_vLastFireCrack = a_rUnk10;
@@ -157,7 +157,7 @@ void AProjectileCleft::SetUp(TFLOAT a_fUnk44, void *a_pUnk40)
 
 void AProjectileCleft::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     AProjectile::Finish();

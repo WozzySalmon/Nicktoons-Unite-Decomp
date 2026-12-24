@@ -43,7 +43,7 @@ void AWeaponSlot::SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT
 
 AWeaponSet::AWeaponSet()
     : m_oGroups(0xA, 0)
-    , m_oUnk260(&lbl_80197624)
+    , m_oWeaponNames(&lbl_80197624)
 {
     m_aGroup0[0].SetUp(1, "VortexBlower", 8, 0, 1);
     m_aGroup0[1].SetUp(0, "ShrinkAScope", 9, 1, 0);
@@ -102,7 +102,7 @@ AWeaponManager::AWeaponManager()
 
 AWeaponManager::~AWeaponManager()
 {
-    m_oWeapons.m_oUnk260.Clear();
+    m_oWeapons.m_oWeaponNames.Clear();
 }
 
 void AWeaponManager::SaveState()
@@ -215,22 +215,22 @@ void AWeaponManager::InitWeapons()
 
 void AWeaponManager::InitNames()
 {
-    m_oWeapons.m_oUnk260.Insert("GhostPunch", 0);
-    m_oWeapons.m_oUnk260.Insert("OverShadow", 1);
-    m_oWeapons.m_oUnk260.Insert("PhaseShift", 2);
-    m_oWeapons.m_oUnk260.Insert("SplitKick", 3);
-    m_oWeapons.m_oUnk260.Insert("BubbleBlower", 4);
-    m_oWeapons.m_oUnk260.Insert("SoakSponge", 5);
-    m_oWeapons.m_oUnk260.Insert("KrabbyPattyThrower", 6);
-    m_oWeapons.m_oUnk260.Insert("FoamGlovesOfDoom", 7);
-    m_oWeapons.m_oUnk260.Insert("VortexBlower", 8);
-    m_oWeapons.m_oUnk260.Insert("ShrinkAScope", 9);
-    m_oWeapons.m_oUnk260.Insert("NeutronFlare", 10);
-    m_oWeapons.m_oUnk260.Insert("QuarterBackGear", 11);
-    m_oWeapons.m_oUnk260.Insert("PocketPoofer", 12);
-    m_oWeapons.m_oUnk260.Insert("ToyZapper", 13);
-    m_oWeapons.m_oUnk260.Insert("SuperSizer", 14);
-    m_oWeapons.m_oUnk260.Insert("SlowTime", 15);
+    m_oWeapons.m_oWeaponNames.Insert("GhostPunch", 0);
+    m_oWeapons.m_oWeaponNames.Insert("OverShadow", 1);
+    m_oWeapons.m_oWeaponNames.Insert("PhaseShift", 2);
+    m_oWeapons.m_oWeaponNames.Insert("SplitKick", 3);
+    m_oWeapons.m_oWeaponNames.Insert("BubbleBlower", 4);
+    m_oWeapons.m_oWeaponNames.Insert("SoakSponge", 5);
+    m_oWeapons.m_oWeaponNames.Insert("KrabbyPattyThrower", 6);
+    m_oWeapons.m_oWeaponNames.Insert("FoamGlovesOfDoom", 7);
+    m_oWeapons.m_oWeaponNames.Insert("VortexBlower", 8);
+    m_oWeapons.m_oWeaponNames.Insert("ShrinkAScope", 9);
+    m_oWeapons.m_oWeaponNames.Insert("NeutronFlare", 10);
+    m_oWeapons.m_oWeaponNames.Insert("QuarterBackGear", 11);
+    m_oWeapons.m_oWeaponNames.Insert("PocketPoofer", 12);
+    m_oWeapons.m_oWeaponNames.Insert("ToyZapper", 13);
+    m_oWeapons.m_oWeaponNames.Insert("SuperSizer", 14);
+    m_oWeapons.m_oWeaponNames.Insert("SlowTime", 15);
     StoreToSave();
 }
 

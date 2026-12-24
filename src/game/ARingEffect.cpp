@@ -60,11 +60,11 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk40.x = a_fX;
-        a_pParticle->m_vUnk40.y = a_fY;
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.x = a_fX;
+        a_pParticle->m_vAngles.y = a_fY;
+        a_pParticle->m_vAngles.z = a_fZ;
     }
 }
 
@@ -91,14 +91,14 @@ void ARingEffect::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, APa
     m_iKey = a_iKey;
     m_apParticles[0] = a_pUnk1;
     m_fStartScale = a_fUnk;
-    a_pUnk1->m_fUnk5C = a_fUnk * 2.3f;
-    m_apParticles[1]->m_fUnk5C = m_fScale * a_fUnk;
-    m_apParticles[2]->m_fUnk5C = a_fUnk * 1.6f;
+    a_pUnk1->m_fSize = a_fUnk * 2.3f;
+    m_apParticles[1]->m_fSize = m_fScale * a_fUnk;
+    m_apParticles[2]->m_fSize = a_fUnk * 1.6f;
     TVector4 vColour;
     GetTargetBonePosition(a_iKey, &vColour);
     static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
     for (TINT i = 0; i < 3; i++) {
-        m_apParticles[i]->m_vUnk10 = vColour;
+        m_apParticles[i]->m_vPosition = vColour;
         m_apParticles[i]->m_uiColour = s_uiColour;
     }
     m_oUnk1C.Reset();
@@ -126,10 +126,10 @@ TINT ARingEffect::Update(TFLOAT a_fDeltaTime)
         return 0;
     }
     m_fScale = a_fDeltaTime * -4.2f + m_fScale;
-    m_apParticles[0]->m_fUnk5C = m_fScale * m_fStartScale;
+    m_apParticles[0]->m_fSize = m_fScale * m_fStartScale;
     AKeyframedValue *pFirst = &m_oUnk1C;
     AKeyframedValue *pSecond = &m_oUnk60;
-    m_apParticles[1]->m_fUnk5C = m_fScale * m_fStartScale;
+    m_apParticles[1]->m_fSize = m_fScale * m_fStartScale;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fValue;
     TMath::Clip(fValue, 0.0f, 1.0f);
@@ -165,7 +165,7 @@ void ARingEffect::FollowEntity()
         TVector4 vColour;
         GetTargetBonePosition(m_iKey, &vColour);
         for (TINT i = 0; i < 3; i++)
-            m_apParticles[i]->m_vUnk10 = vColour;
+            m_apParticles[i]->m_vPosition = vColour;
     }
 }
 

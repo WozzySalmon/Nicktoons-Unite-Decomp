@@ -102,7 +102,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         vDirection *= fMin;
     else
         vDirection *= fMin + (fMax - fMin) * pRandom->GetFloat();
-    pParticle->m_vUnk20 = vDirection;
+    pParticle->m_vVelocity = vDirection;
 
     vPosition += vDirection * a_fUnused;
 
@@ -120,7 +120,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 
     TFLOAT fMinSize = m_pData->m_pType->m_afSize[0];
     TFLOAT fMaxSize = m_pData->m_pType->m_afSize[1];
-    pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
+    pParticle->m_fSize = pRandom->GetFloatMinMax(fMinSize, fMaxSize);
 
     TFLOAT fMinLife = m_pData->m_pType->m_afLifeTime[0];
     TFLOAT fMaxLife = m_pData->m_pType->m_afLifeTime[1];
@@ -134,7 +134,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
         iIndex = 0;
     else
         iIndex = pRandom->GetInt(m_pData->m_pType->m_oFrames.Size());
-    pParticle->m_iUnk60 = iIndex;
+    pParticle->m_iFrame = iIndex;
 
     AParticleEmitterData *pData = m_pData;
     TVector2 vAngleRangeX(&pData->m_pType->m_afInitAngularSpeed[0]);
@@ -143,7 +143,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     TVector4 vAngle(pRandom->GetFloatMinMax(vAngleRangeX.x, vAngleRangeX.y), pRandom->GetFloatMinMax(vAngleRangeY.x, vAngleRangeY.y),
                     pRandom->GetFloatMinMax(vAngleRangeZ.x, vAngleRangeZ.y), 1.0f);
     if (pParticle->m_uiFlags & 1)
-        pParticle->m_vUnk40.z = vAngle.z;
+        pParticle->m_vAngles.z = vAngle.z;
     else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk40(vAngle);
 
@@ -154,7 +154,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     TVector4 vSpeed(pRandom->GetFloatMinMax(vSpeedRangeX.x, vSpeedRangeX.y), pRandom->GetFloatMinMax(vSpeedRangeY.x, vSpeedRangeY.y),
                     pRandom->GetFloatMinMax(vSpeedRangeZ.x, vSpeedRangeZ.y), 1.0f);
     if ((pParticle->m_uiFlags & 1) || (pParticle->m_uiFlags & 4))
-        pParticle->m_vUnk30.z = vSpeed.z;
+        pParticle->m_vAngularSpeed.z = vSpeed.z;
     else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk30(vSpeed);
 
@@ -202,7 +202,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
     GetEulerXYZ(oBasis, vEuler);
     TVector4 vAngles(vEuler.x, vEuler.y, vEuler.z, 1.0f);
     if (pParticle->m_uiFlags & 1)
-        pParticle->m_vUnk40.z = vAngles.z;
+        pParticle->m_vAngles.z = vAngles.z;
     else if (!(pParticle->m_uiFlags & 4))
         pParticle->SetUnk40(vAngles);
     return pParticle;
@@ -211,7 +211,7 @@ AParticle *AParticleEmitterQuad::EmitParticle(TFLOAT a_fUnused)
 TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pUnused, TVector4 &a_rA, TVector4 &a_rB,
                                  TVector4 &a_rC, TVector4 &a_rD, TFLOAT a_fAngle)
 {
-    TVector4 vPosition = a_pParticle->m_vUnk10;
+    TVector4 vPosition = a_pParticle->m_vPosition;
     if (m_pData->m_pType->m_uiFlags & 0x10) {
         TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
         vPosition += vOrigin;
@@ -219,7 +219,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
 
     if (a_pParticle->m_uiFlags & 1) {
         TFLOAT fScale = TMath::Lerp(0.70710677f, 1.0f, 2.0f * TMath::Abs(a_fAngle - 0.5f)) *
-                        a_pParticle->m_fUnk5C;
+                        a_pParticle->m_fSize;
         AParticleManager *pManager = AParticleManager::ms_pSingleton;
         TVector4 v0, v1, v2, v3;
         v0.Multiply(pManager->m_vCornerBottomLeft, fScale);
@@ -233,7 +233,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
         return 1;
     }
 
-    TFLOAT fHalf = a_pParticle->m_fUnk5C * 0.5f;
+    TFLOAT fHalf = a_pParticle->m_fSize * 0.5f;
     a_rA.AsVector3().Set(-fHalf, fHalf, 0.0f);
     a_rC.AsVector3().Set(fHalf, fHalf, 0.0f);
     a_rB.AsVector3().Set(-fHalf, -fHalf, 0.0f);

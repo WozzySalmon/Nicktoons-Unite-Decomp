@@ -111,7 +111,7 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
     void *pOwnerUnk = GetOwner()->GetPhasedOut();
     AAIEnemyList::Iterator it = m_oEnemies.Begin();
     for (; it != m_oEnemies.End(); it++) {
-        ANTCharEntity *pChar = it->m_pUnk08;
+        ANTCharEntity *pChar = it->m_pEnemy;
         TObject &rObject = *pChar;
         void *pUnk = pChar->GetPhasedOut();
         if (pChar->IsDead() != 0)
@@ -121,13 +121,13 @@ AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
         if (it->m_fUnk0C != 0.0f)
             continue;
         if (pChar->IsPlayerControlled() || rObject.IsA(&AFriendEntity::ms_oClass)) {
-            TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pUnk08->m_vTranslation);
+            TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pEnemy->m_vTranslation);
             if (fFriendDist == -1.0f || fDist < fFriendDist) {
                 fFriendDist = fDist;
                 pFriend = it;
             }
         } else {
-            TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pUnk08->m_vTranslation);
+            TFLOAT fDist = TVector4::DistanceSq(vPos, it->m_pEnemy->m_vTranslation);
             if (fPlayerDist == -1.0f || fDist < fPlayerDist) {
                 pPlayer = it;
                 fPlayerDist = fDist;
@@ -169,7 +169,7 @@ AAIEnemyNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
     AAIEnemyList::Iterator it = m_oEnemies.Begin();
     AAIEnemyList::Iterator end = m_oEnemies.End();
     for (; it != end; ++it) {
-        if (it->m_pUnk08 == (ANTCharEntity *)pPlayer)
+        if (it->m_pEnemy == (ANTCharEntity *)pPlayer)
             return it;
     }
     return TNULL;
@@ -179,7 +179,7 @@ ANTCharEntity *AEnemyBehaviour::FindPlayerEntity(TINT a_iId)
 {
     AAIEnemyNode *pNode = FindPlayerNode(a_iId);
     if (pNode != TNULL)
-        return pNode->m_pUnk08;
+        return pNode->m_pEnemy;
     return TNULL;
 }
 
@@ -189,7 +189,7 @@ ANTCharEntity *AEnemyBehaviour::FindPlayerEntity(TINT a_iId)
 inline TBOOL AEnemyBehaviour::NeedsNewTarget()
 {
     TBOOL bResult = TFALSE;
-    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pUnk08) == 0) && !m_oEnemies.IsEmpty())
+    if ((m_pSelectedEnemy == TNULL || IsTargetValid(m_pSelectedEnemy->m_pEnemy) == 0) && !m_oEnemies.IsEmpty())
         bResult = TTRUE;
     return bResult;
 }
@@ -275,7 +275,7 @@ TINT AEnemyBehaviour::CountFinishedTasks(TINT a_iId, TINT *a_piOut)
 TFLOAT AEnemyBehaviour::GetBestEnemyDistanceSq()
 {
     if (FindBestEnemy() != TNULL)
-        return GetDistanceSqTo(((AAIEnemyNode *)FindBestEnemy())->m_pUnk08);
+        return GetDistanceSqTo(((AAIEnemyNode *)FindBestEnemy())->m_pEnemy);
     return -1.0f;
 }
 

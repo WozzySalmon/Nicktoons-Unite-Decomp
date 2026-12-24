@@ -11,7 +11,7 @@ ACreditsLine::ACreditsLine(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fTopLimit = a_fHeight * 0.5f;
     Unk7F2AE9D0(this, TNULL, a_fWidth);
-    m_iUnk30 = m_iUnk2C = 7;
+    m_iPivot = m_iAnchor = 7;
     m_uiFlags &= ~1;
 }
 

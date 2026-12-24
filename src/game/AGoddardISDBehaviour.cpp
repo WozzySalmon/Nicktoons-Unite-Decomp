@@ -124,7 +124,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
         pFloats = g_pUnk80195B4C->m_pUnk8;
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pOwner;
-            TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pUnk08->m_vTranslation);
+            TFLOAT fDist = TVector4::DistanceSq(pOwner->m_vTranslation, pNode->m_pEnemy->m_vTranslation);
             if (fDist <= pFloats->m_afUnk0[4] * pFloats->m_afUnk0[4])
                 return 1;
         }

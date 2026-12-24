@@ -19,22 +19,22 @@ static TUINT32 s_uiStartColour __asm__("lbl_80197518") = TColor(0xFFFFFFFF).m_ui
 
 AParticle::AParticle()
 {
-    m_vUnk10 = TVector4::VEC_ZERO;
-    m_vUnk20 = TVector4::VEC_ZERO;
-    m_vUnk30 = TVector4::VEC_ZERO;
-    m_vUnk40 = TVector4::VEC_ZERO;
+    m_vPosition = TVector4::VEC_ZERO;
+    m_vVelocity = TVector4::VEC_ZERO;
+    m_vAngularSpeed = TVector4::VEC_ZERO;
+    m_vAngles = TVector4::VEC_ZERO;
     m_fAge = 0.0f;
     m_iUnk6C = 0;
-    m_fUnk5C = 2.0f;
+    m_fSize = 2.0f;
     m_uiColour = s_uiStartColour;
     m_fLifeTime = 0.0f;
-    m_iUnk60 = 0;
+    m_iFrame = 0;
     m_uiFlags = 0;
     m_fUnk78 = 0.0f;
     m_fUnk74 = 0.0f;
     m_fUnk70 = 0.0f;
     m_fUnk6C = 0.0f;
-    m_pUnk50 = TNULL;
+    m_pEmitter = TNULL;
 }
 
 AParticle::~AParticle()
@@ -47,8 +47,8 @@ void AParticle::Reset()
     m_fLifeTime = 0.0f;
     m_fAge = 0.0f;
     m_iUnk6C = 0;
-    if (m_pUnk50)
-        m_pUnk50 = TNULL;
+    if (m_pEmitter)
+        m_pEmitter = TNULL;
     OnExpired();
 }
 

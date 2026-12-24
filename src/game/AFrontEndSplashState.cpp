@@ -204,7 +204,7 @@ void AFrontEndSplashState::OnActivate()
     m_pText->RemoveFromParent();
     // The parent is read before the stores: a local.
     T2GUIElement *pParent = AGUISystemView::ms_pSingleton->m_pUnkCC;
-    m_pText->m_iUnk30 = m_pText->m_iUnk2C = 7;
+    m_pText->m_iPivot = m_pText->m_iAnchor = 7;
     pParent->AddChildTail(m_pText);
 }
 

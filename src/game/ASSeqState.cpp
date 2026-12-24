@@ -363,8 +363,8 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         Unk7F2AEFB4();
     }
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
-    pIcon->Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
-                (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    pIcon->Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
+                (TFLOAT)(TINT)(pEntry->m_iBottom - pEntry->m_iTop));
     // As in AInGameCharacterScreen::ShowCharacterMessage: the material is read first and each
     // UV pair is copied with TVector2's array constructor (a load and a
     // store per float).
@@ -376,13 +376,13 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         TVector2 vUV3(&pEntry->m_fUnk34);
         pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk130 == TNULL) {
-            pIcon->m_iUnk2C = a_iUnk;
-            pIcon->m_iUnk30 = 6;
+            pIcon->m_iAnchor = a_iUnk;
+            pIcon->m_iPivot = 6;
             m_pPrompt->m_pContent->AddChildTail(pIcon);
-            pIcon->m_uiUnk44 = 9;
+            pIcon->m_uiVisibilityMask = 9;
         } else {
-            pIcon->m_iUnk2C = 5;
-            pIcon->m_iUnk30 = 3;
+            pIcon->m_iAnchor = 5;
+            pIcon->m_iPivot = 3;
             pIcon->GetTransform().SetTranslation(-25.0f, 0.0f);
             m_pUnk130->AddChildTail(pIcon);
         }
@@ -395,13 +395,13 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
         TVector2 vUV3(&pEntry->m_fUnk2C);
         pIcon->SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         if (m_pUnk134 == TNULL) {
-            pIcon->m_iUnk2C = 2;
-            pIcon->m_iUnk30 = 8;
+            pIcon->m_iAnchor = 2;
+            pIcon->m_iPivot = 8;
             m_pPrompt->m_pContent->AddChildTail(pIcon);
-            pIcon->m_uiUnk44 = 9;
+            pIcon->m_uiVisibilityMask = 9;
         } else {
-            pIcon->m_iUnk2C = 3;
-            pIcon->m_iUnk30 = 5;
+            pIcon->m_iAnchor = 3;
+            pIcon->m_iPivot = 5;
             pIcon->GetTransform().SetTranslation(fIconOffset, 0.0f);
             m_pUnk134->AddChildTail(pIcon);
         }
@@ -410,8 +410,8 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
         pEntry = Unk7F2AECAC("JimmyHair");
-        m_oCrossHair.Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
-                    (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+        m_oCrossHair.Create((TFLOAT)(TINT)(pEntry->m_iRight - pEntry->m_iLeft),
+                    (TFLOAT)(TINT)(pEntry->m_iBottom - pEntry->m_iTop));
         if (a_iUnk == 0) {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();
             TVector2 vUV0(&pEntry->m_fUnk1C);
@@ -428,8 +428,8 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
             m_oCrossHair.SetTextureAndUVs(pMaterial, &vUV0.x, &vUV1.x, &vUV2.x, &vUV3.x);
         }
         T2GUIRectangle *pHair = &m_oCrossHair;
-        pHair->m_iUnk2C = 1;
-        pHair->m_iUnk30 = 7;
+        pHair->m_iAnchor = 1;
+        pHair->m_iPivot = 7;
         pHair->m_uiFlags |= 1u;
         if (a_iUnk == 0)
             pHair->GetTransform().SetTranslation(9.0f, 1.0f);

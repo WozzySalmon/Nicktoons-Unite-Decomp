@@ -42,7 +42,7 @@ public:
 // The emitter the particle came from.
 static inline TUnkAttractorEmitter *GetEmitter(AParticle *a_pParticle)
 {
-    return ((TUnkAttractorParticleData *)a_pParticle->m_pUnk50)->m_pEmitter;
+    return ((TUnkAttractorParticleData *)a_pParticle->m_pEmitter)->m_pEmitter;
 }
 
 TDEFINE_CLASS(AParticleAttractor, AParticleAffector, 0x10000, 16);
@@ -77,7 +77,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     TVector4 vTarget = m_vPosition;
     oMatrix.TransformVector(vTarget);
 
-    TVector4 vPosition = a_pParticle->m_vUnk10;
+    TVector4 vPosition = a_pParticle->m_vPosition;
     if (m_pEmitterType->m_uiFlags & 0x10)
         vPosition += GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
 
@@ -99,7 +99,7 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     }
 
     vDelta.Multiply(fScale * a_fDeltaTime / fDistance);
-    TVector4 vVelocity = a_pParticle->m_vUnk20 + vDelta;
+    TVector4 vVelocity = a_pParticle->m_vVelocity + vDelta;
     TVector4 vStep = vVelocity;
     vStep.Multiply(a_fDeltaTime);
 

@@ -101,7 +101,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         ANTCharEntity *pChar = GetOwner();
         AGhost *pGhost = GetGhost();
         pChar->m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fMoveSpeed * pChar->m_fSpeedBoost + pChar->m_fMoveSpeed);
-        pChar->m_iUnk164 = pGhost->GetMoveProbeFlags() & ~4;
+        pChar->m_iMoveProbeFlags = pGhost->GetMoveProbeFlags() & ~4;
         break;
     }
     default:
@@ -213,7 +213,7 @@ TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     AAIEnemyNode *p = FindPlayerNode(a_iUnk2);
-    if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pUnk08)) {
+    if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pEnemy)) {
         SetSelectedEnemy(p);
         return TTRUE;
     }
@@ -233,9 +233,9 @@ void AGhostBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     AAIEnemyNode *pOld = m_pSelectedEnemy;
     if (pOld != TNULL)
-        g_oAGhostBehaviourTasks.RemoveRef(pOld->m_pUnk08);
+        g_oAGhostBehaviourTasks.RemoveRef(pOld->m_pEnemy);
     if (a_pTarget != TNULL)
-        g_oAGhostBehaviourTasks.AddRef(a_pTarget->m_pUnk08);
+        g_oAGhostBehaviourTasks.AddRef(a_pTarget->m_pEnemy);
     m_pSelectedEnemy = a_pTarget;
 }
 

@@ -60,7 +60,7 @@ void AProjectileGhostRageVortex::StartRage(ANTWorldEntity *a_pEntity, TFLOAT a_f
     }
 
     void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196E40, m_vUnk10, TVector4::VEC_POSX, 1);
+        lbl_80196E40, m_vPosition, TVector4::VEC_POSX, 1);
     if (pEffect)
         m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);
 }
@@ -87,7 +87,7 @@ void AProjectileGhostRageVortex::SetStage(TINT a_iState)
     switch (a_iState) {
     case 0:
     if (m_iSound == -1)
-        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0x7A, *(const TVector3 *)&m_vUnk10, -1.0f);
+        m_iSound = ASoundManager::ms_pSingleton->PlayCue3D(0x7A, *(const TVector3 *)&m_vPosition, -1.0f);
     m_fStageTime = m_afStageDurations[m_iStage];
         return;
     case 1:

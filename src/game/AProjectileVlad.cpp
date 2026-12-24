@@ -73,7 +73,7 @@ static inline ANTCharEntity &AsCharEntity(TObject &a_rObject)
 
 void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_fChargeTime += a_fDeltaTime;
@@ -88,13 +88,13 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         else
             fScale = 1.0f;
 
-        TVector4 vStart(m_vUnk10);
-        TVector4 vDirection(m_vUnk20);
+        TVector4 vStart(m_vPosition);
+        TVector4 vDirection(m_vVelocity);
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
         if (m_pChargeAnimatable) {
-            m_pChargeAnimatable->GetModelRef()->SetPosition(m_vUnk10);
+            m_pChargeAnimatable->GetModelRef()->SetPosition(m_vPosition);
             SetModelUnk20(m_pChargeAnimatable->GetModelRef(), fScale);
         }
 
@@ -103,13 +103,13 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         TMath::SinCos(m_fChargeTime * fTwoPi * 0.333f, fSin, fCos);
         TFLOAT fSpread = m_fChargeTime * 0.2f * fTwoPi;
         if (m_aModel50[0]) {
-            m_aModel50[0]->SetPosition(m_vUnk10);
+            m_aModel50[0]->SetPosition(m_vPosition);
             m_aModel50[0]->SetOpacity(fSin * 0.5f + 0.5f);
             m_aModel50[0]->m_fTurn = fSpread;
             SetModelUnk20(m_aModel50[0], fScale);
         }
         if (m_aModel50[1]) {
-            m_aModel50[1]->SetPosition(m_vUnk10);
+            m_aModel50[1]->SetPosition(m_vPosition);
             m_aModel50[1]->SetOpacity(fCos * 0.5f + 0.5f);
             m_aModel50[1]->m_fTurn = -fSpread;
             SetModelUnk20(m_aModel50[1], fScale);
@@ -120,7 +120,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         }
         m_oUnk78.UpdateBelowOwner();
 
-        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
@@ -136,7 +136,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         }
 
         TUINT32 uiFound;
-        AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, 0.05f, &uiFound,
+        AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, 0.05f, &uiFound,
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiFound; ++i) {
             if (aResults[i].m_pEntity == m_pActor)
@@ -192,7 +192,7 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
     }
 
     TUINT32 uiCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, g_pUnk80195B1C->m_pUnk10->m_fUnkC,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vPosition, g_pUnk80195B1C->m_pUnk10->m_fUnkC,
             &uiCount, TNULL, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (!aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass))
@@ -200,10 +200,10 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(aResults[i].m_pEntity);
         if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iPossessed != 0 && pChar->GetPhasedOut() == TNULL)
-            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
+            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vPosition);
         else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->GetPhasedOut() == TNULL &&
                  static_cast<APlayerEntity *>(pChar)->m_pPossessedCharacter == TNULL)
-            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
+            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vPosition);
     }
 }
 
@@ -263,17 +263,17 @@ void AProjectileVlad::OnLifeTimeEnd()
 
 void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_vUnk10 = a_rUnk10;
+    m_vPosition = a_rUnk10;
 
     m_pSpawnEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801972BC, m_vUnk10, vDirection, TTRUE);
+        lbl_801972BC, m_vPosition, vDirection, TTRUE);
 
     AAnimatableObjectManagerView *pManager = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pManager->FindType(&lbl_8019702C);

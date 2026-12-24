@@ -26,7 +26,7 @@ public:
     TFLOAT GetAlpha();
 
     // Takes the vector by value: the original copies a computed position to
-    // the parameter's stack slot and to m_vUnk10 from the same registers
+    // the parameter's stack slot and to m_vPosition from the same registers
     // (Timmy's shield effects, the shield popper's stars, the soak-slam
     // splashes). Written as a plain assignment, the copy reads the sum back
     // through a saved frame address instead. Stripped: defined inline after
@@ -60,15 +60,15 @@ public:
     // of it load and store in the original's order (AParticleEmitterQuad and
     // AParticleEmitterSprite Unk10). Stripped and defined after the class.
     const TVector4 &GetUnk40() const TSTRIPPED;
-    TVector4 m_vUnk10;    // 0x10
-    TVector4 m_vUnk20;    // 0x20
-    TVector4 m_vUnk30;    // 0x30
-    TVector4 m_vUnk40;    // 0x40
-    void *m_pUnk50;       // 0x50
+    TVector4 m_vPosition;    // 0x10
+    TVector4 m_vVelocity;    // 0x20
+    TVector4 m_vAngularSpeed;    // 0x30
+    TVector4 m_vAngles;    // 0x40
+    void *m_pEmitter;       // 0x50
     TFLOAT m_fAge;        // 0x54
     TFLOAT m_fLifeTime;   // 0x58
-    TFLOAT m_fUnk5C;      // 0x5C: 2 at first
-    TINT m_iUnk60;        // 0x60
+    TFLOAT m_fSize;      // 0x5C: 2 at first
+    TINT m_iFrame;        // 0x60
     TUINT32 m_uiColour;   // 0x64: a TColor's word, the alpha in its low byte
     TUINT32 m_uiFlags;    // 0x68: flags (the emitter sets 0x2)
     // Has the particle follow a matrix (the projectiles' rings of effect
@@ -91,33 +91,33 @@ public:
     TINT m_iUnk7C;        // 0x7C: the constructor doesn't set it
 };
 
-inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vUnk10 = a_vPosition; }
-inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vUnk10 = a_rVec; }
-inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vUnk20 = a_rVec; }
-inline void AParticle::SetUnk30(const TVector4 &a_rVec) { m_vUnk30 = a_rVec; }
-inline void AParticle::SetUnk40(const TVector4 &a_rVec) { m_vUnk40 = a_rVec; }
+inline void AParticle::SetPosition(TVector4 a_vPosition) { m_vPosition = a_vPosition; }
+inline void AParticle::SetUnk10(const TVector4 &a_rVec) { m_vPosition = a_rVec; }
+inline void AParticle::SetUnk20(const TVector4 &a_rVec) { m_vVelocity = a_rVec; }
+inline void AParticle::SetUnk30(const TVector4 &a_rVec) { m_vAngularSpeed = a_rVec; }
+inline void AParticle::SetUnk40(const TVector4 &a_rVec) { m_vAngles = a_rVec; }
 inline void AParticle::SetAngles(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     if (m_uiFlags & 1) {
-        m_vUnk40.z = a_fZ;
+        m_vAngles.z = a_fZ;
     } else if (!(m_uiFlags & 4)) {
-        m_vUnk40.x = a_fX;
-        m_vUnk40.y = a_fY;
-        m_vUnk40.z = a_fZ;
+        m_vAngles.x = a_fX;
+        m_vAngles.y = a_fY;
+        m_vAngles.z = a_fZ;
     }
 }
 inline void AParticle::SetAngularSpeed(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     if (m_uiFlags & 1) {
-        m_vUnk30.z = a_fZ;
+        m_vAngularSpeed.z = a_fZ;
     } else if (!(m_uiFlags & 4)) {
-        m_vUnk30.x = a_fX;
-        m_vUnk30.y = a_fY;
-        m_vUnk30.z = a_fZ;
+        m_vAngularSpeed.x = a_fX;
+        m_vAngularSpeed.y = a_fY;
+        m_vAngularSpeed.z = a_fZ;
     }
 }
 inline void AParticle::SetMatrix(TMatrix44 &a_rMatrix) { m_pMatrix = &a_rMatrix; }
-inline const TVector4 &AParticle::GetUnk40() const { return m_vUnk40; }
+inline const TVector4 &AParticle::GetUnk40() const { return m_vAngles; }
 inline void AParticle::GetUnk6C(TVector4 &a_rOut) const { a_rOut.Copy(*(const TVector4 *)&m_fUnk6C); }
 
 #endif

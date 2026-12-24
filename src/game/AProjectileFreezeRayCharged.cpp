@@ -74,9 +74,9 @@ AProjectileFreezeRayCharged::~AProjectileFreezeRayCharged()
 
 void AProjectileFreezeRayCharged::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 }
 
@@ -130,18 +130,18 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
         m_aSnowflakes[0]->SetVisible(1);
         m_aSnowflakes[1]->SetVisible(1);
         m_pChargeEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-            lbl_80197068, m_vUnk10, TVector4::VEC_POSY, TTRUE);
+            lbl_80197068, m_vPosition, TVector4::VEC_POSY, TTRUE);
     }
 
-    m_vUnk20.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime;
-    TVector4 vStart(m_vUnk10);
+    m_vVelocity.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkB0 * a_fDeltaTime;
+    TVector4 vStart(m_vPosition);
     AProjectile::Update(a_fDeltaTime);
 
     if (m_pChargeEffect)
-        m_pChargeEffect->m_vPosition = m_vUnk10;
+        m_pChargeEffect->m_vPosition = m_vPosition;
 
-    m_aSnowflakes[0]->SetPosition(m_vUnk10);
-    m_aSnowflakes[1]->SetPosition(m_vUnk10);
+    m_aSnowflakes[0]->SetPosition(m_vPosition);
+    m_aSnowflakes[1]->SetPosition(m_vPosition);
 
     TFLOAT fSpin = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkAC * a_fDeltaTime;
     m_aSnowflakes[0]->AddTurn(fSpin);
@@ -157,7 +157,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                      AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkCC;
     m_aSnowflakes[1]->m_vScale.Set(fSecond, fSecond, fSecond, 1.0f);
 
-    TVector4 vDirection(m_vUnk10);
+    TVector4 vDirection(m_vPosition);
     vDirection -= vStart;
     TFLOAT fDistance = vDirection.Magnitude();
     vDirection.Multiply(1.0f / fDistance);

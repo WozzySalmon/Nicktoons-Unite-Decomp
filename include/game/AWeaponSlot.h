@@ -123,7 +123,7 @@ public:
     AWeaponSlot *m_apUnk240[4]; // 0x240..0x250
     // 0x250: each group's first slot by its number (grows by 10).
     TKeyedArray<TINT, AWeaponSlot *> m_oGroups;
-    TUnk7F1969A8 m_oUnk260;      // 0x260..0x278
+    TUnk7F1969A8 m_oWeaponNames;      // 0x260..0x278
     TINT m_aiUnk278[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };
 

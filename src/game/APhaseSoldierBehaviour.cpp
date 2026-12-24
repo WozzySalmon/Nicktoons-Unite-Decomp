@@ -245,7 +245,7 @@ TBOOL APhaseSoldierBehaviour::IsEnemyClose()
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;
         APhaseSoldierBehaviour_ms_fDistanceSq = f * f;
     }
-    TVector4 &rPlayer = pNode->m_pUnk08->m_vTranslation;
+    TVector4 &rPlayer = pNode->m_pEnemy->m_vTranslation;
     TVector4 &rOwner = GetSoldier()->m_vTranslation;
     return TVector4::DistanceSq(rPlayer, rOwner) >= APhaseSoldierBehaviour_ms_fDistanceSq;
 }

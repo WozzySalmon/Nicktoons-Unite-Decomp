@@ -98,13 +98,13 @@ AInGameHud::AInGameHud()
     m_pRoot = new T2GUIElement();
     m_pRoot->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk13C, AHudData::ms_pSingleton->m_pBars->m_fUnk140);
     m_pRoot->SetAttachment(6, 6);
-    m_pRoot->m_uiUnk44 = 1;
+    m_pRoot->m_uiVisibilityMask = 1;
     pRoot->AddChildTail(m_pRoot);
 
     m_pUnk28 = new T2GUIElement();
     m_pUnk28->SetDimensions(AHudData::ms_pSingleton->m_pBars->m_fUnk21C, AHudData::ms_pSingleton->m_pBars->m_fUnk220);
     m_pUnk28->SetAttachment(2, 2);
-    m_pUnk28->m_uiUnk44 = 1;
+    m_pUnk28->m_uiVisibilityMask = 1;
     pRoot->AddChildTail(m_pUnk28);
 
     InitWeaponIcons();
@@ -198,7 +198,7 @@ T2GUITextureSection *AInGameHud::GetCharacterBadIcon(TINT a_iKey)
 // time).
 void T2GUIElement::GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA)
 {
-    TUINT32 uiColour = m_iUnk3C;
+    TUINT32 uiColour = m_iColour;
     TINT iMax = 0xFF;
     *a_pfR = (TFLOAT)(TINT)(uiColour >> 24) / (TFLOAT)iMax;
     *a_pfG = (TFLOAT)(TINT)((uiColour >> 16) & 0xFF) / (TFLOAT)iMax;
@@ -210,7 +210,7 @@ void T2GUIElement::SetAlpha(TFLOAT a_fAlpha)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
-    m_iUnk3C = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
+    m_iColour = Unk7F211480Colour(fR, fG, fB, a_fAlpha);
 }
 
 TFLOAT T2GUIElement::GetAlpha()
@@ -224,7 +224,7 @@ void T2GUIElement::SetRGB(TFLOAT a_fR, TFLOAT a_fG, TFLOAT a_fB)
 {
     TFLOAT fR, fG, fB, fA;
     GetColour(&fR, &fG, &fB, &fA);
-    m_iUnk3C = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
+    m_iColour = Unk7F211480Colour(a_fR, a_fG, a_fB, fA);
 }
 
 void AInGameHud::ScaleRoot(TFLOAT a_fScale)

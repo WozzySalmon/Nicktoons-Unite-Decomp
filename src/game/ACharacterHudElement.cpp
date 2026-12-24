@@ -17,8 +17,8 @@ ACharacterHudElement::ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair 
     T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pRoot;
     ACharacterHud *pElement = new ACharacterHud(a_i0, a_oSize, a_f0, a_f1, a_f2, a_i4, a_i5, a_i6);
     m_pElement = pElement;
-    pElement->m_iUnk2C = 0;
-    pElement->m_iUnk30 = 0;
+    pElement->m_iAnchor = 0;
+    pElement->m_iPivot = 0;
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
     m_pElement->m_oTransform.SetTranslation(a_oPos.x, a_oPos.y);

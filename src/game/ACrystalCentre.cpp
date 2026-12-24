@@ -50,7 +50,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
         if (pObj != 0) {
             TVector4 v = a_rUnk1;
             v.y += -0.02f;
-            pObj->m_vUnk10 = v;
+            pObj->m_vPosition = v;
 
             m_mtx1A0.LookAtDirection(a_rUnk2, TVector4::VEC_POSX);
             TFLOAT fScale = lbl_801984D0;
@@ -97,7 +97,7 @@ void ACrystalCentre::Tick(TFLOAT a_fTime)
         SetVisible(0);
         m_iEffectState = 2;
     } else {
-        m_oStaticMesh.m_fUnk28 = fValue;
+        m_oStaticMesh.m_fOpacity = fValue;
         AKeyframedValue *pObj100 = &m_oUnk100;
         pObj100->Update(a_fTime);
         TFLOAT fScaled = pObj100->m_fValue;

@@ -32,8 +32,8 @@ AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a
 
         T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
-        pElement->m_iUnk2C = 4;
-        pElement->m_iUnk30 = 4;
+        pElement->m_iAnchor = 4;
+        pElement->m_iPivot = 4;
         m_pElement->SetDimensions(fWidth, fHeight);
         pRoot->AddChildHead(m_pElement);
 
@@ -78,7 +78,7 @@ void AMainMenuDialogState::OnInsertion()
     m_pPanel = new T2GUIRectangle();
     m_pPanel->Create(fWidth, fHeight);
     m_pPanel->SetAttachment(4, 4);
-    m_pPanel->m_iUnk3C = 0xFF;
+    m_pPanel->m_iColour = 0xFF;
     m_pPanel->Show();
 
     m_pSelf = this;

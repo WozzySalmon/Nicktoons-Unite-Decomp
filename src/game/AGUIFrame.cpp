@@ -28,10 +28,10 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
 
     m_pUnk94 = new T2GUIPolygon();
     m_pUnk94->CreateBuffers(4);
-    m_pUnk94->m_iUnk30 = m_pUnk94->m_iUnk2C = 0;
-    m_pUnk94->m_iUnk3C = -0x81;
+    m_pUnk94->m_iPivot = m_pUnk94->m_iAnchor = 0;
+    m_pUnk94->m_iColour = -0x81;
     T2GUITextureSection *pEntry = Unk7F2AECAC("GreenGlow");
-    m_pUnk94->m_pMaterial = pEntry->m_pUnk18;
+    m_pUnk94->m_pMaterial = pEntry->m_pMaterial;
     TVector2 *pUV = reinterpret_cast<TVector2 *>(m_pUnk94->m_pFloats58);
     pUV[0].Set(0.0f, 0.0f);
     pUV[1].Set(1.0f, 0.0f);
@@ -41,17 +41,17 @@ AGUIFrame::AGUIFrame(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT
 
     m_pGlow = new T2GUIPolygon();
     m_pGlow->CreateBuffers(8);
-    m_pGlow->m_iUnk3C = a_iGlowColour;
-    m_pGlow->m_iUnk30 = m_pGlow->m_iUnk2C = 0;
+    m_pGlow->m_iColour = a_iGlowColour;
+    m_pGlow->m_iPivot = m_pGlow->m_iAnchor = 0;
     AddChildHead(m_pGlow);
 
     for (TINT i = 0; i < 8; i++) {
         m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
         m_apIcon[i] = new T2GUIPolygon();
         m_apIcon[i]->CreateBuffers(4);
-        m_apIcon[i]->m_pMaterial = m_apEntry[i]->m_pUnk18;
+        m_apIcon[i]->m_pMaterial = m_apEntry[i]->m_pMaterial;
         m_apIcon[i]->SetAttachment(GetStyle()->m_aiCells[i], 4);
-        m_apIcon[i]->m_iUnk3C = a_iIconColour;
+        m_apIcon[i]->m_iColour = a_iIconColour;
         AddChildTail(m_apIcon[i]);
     }
 
@@ -93,9 +93,9 @@ void AGUIFrame::PlaceHorizontalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC,
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
     T2GUITextureSection *pEntryB = m_apEntry[a_iIconB];
     T2GUITextureSection *pEntryC = m_apEntry[a_iIconC];
-    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
-    TFLOAT fWidthB = (TFLOAT)(pEntryB->m_iUnk10 - pEntryB->m_iUnk08);
-    TFLOAT fWidthC = (TFLOAT)(pEntryC->m_iUnk10 - pEntryC->m_iUnk08);
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop);
+    TFLOAT fWidthB = (TFLOAT)(pEntryB->m_iRight - pEntryB->m_iLeft);
+    TFLOAT fWidthC = (TFLOAT)(pEntryC->m_iRight - pEntryC->m_iLeft);
     TFLOAT fY0 = 0.0f;
     TFLOAT fY1 = 0.0f;
     TFLOAT fPos = a_fPos * 0.5f;
@@ -132,9 +132,9 @@ void AGUIFrame::PlaceVerticalPiece(TINT a_iIcon, TINT a_iIconB, TINT a_iIconC, T
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
     T2GUITextureSection *pEntryB = m_apEntry[a_iIconB];
     T2GUITextureSection *pEntryC = m_apEntry[a_iIconC];
-    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
-    TFLOAT fHeightB = (TFLOAT)(pEntryB->m_iUnk14 - pEntryB->m_iUnk0C);
-    TFLOAT fHeightC = (TFLOAT)(pEntryC->m_iUnk14 - pEntryC->m_iUnk0C);
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop);
+    TFLOAT fHeightB = (TFLOAT)(pEntryB->m_iBottom - pEntryB->m_iTop);
+    TFLOAT fHeightC = (TFLOAT)(pEntryC->m_iBottom - pEntryC->m_iTop);
     TFLOAT fX0 = 0.0f;
     TFLOAT fX1 = 0.0f;
     TFLOAT fPos = a_fPos * 0.5f;
@@ -175,8 +175,8 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
                                TINT a_iShift)
 {
     T2GUITextureSection *pEntry = m_apEntry[a_iIcon];
-    TFLOAT fWidth = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
-    TFLOAT fHeight = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fWidth = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft);
+    TFLOAT fHeight = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop);
     TFLOAT fX0 = 0.0f;
     TFLOAT fY0 = 0.0f;
     TFLOAT fX1 = 0.0f;
@@ -232,8 +232,8 @@ void AGUIFrame::PlaceCorner(TINT a_iIcon, TINT a_iFlipX, TINT a_iFlipY, TINT a_i
 
 void AGUIFrame::GetMinimumSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
-    a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
-    a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iUnk14 - m_apEntry[0]->m_iUnk0C);
+    a_rfHeight = 2.0f * (TFLOAT)(m_apEntry[0]->m_iBottom - m_apEntry[0]->m_iTop);
+    a_rfWidth = 2.0f * (TFLOAT)(m_apEntry[0]->m_iBottom - m_apEntry[0]->m_iTop);
     if (m_iUnk98 != 0)
         a_rfWidth = m_fBorderScale * 10.0f + a_rfWidth;
 }
@@ -256,8 +256,8 @@ void AGUIFrame::Render()
     GetMinimumSize(fCornerW, fCornerH);
     m_pContent->SetDimensions(fWidth - 2.0f * fCornerW, fHeight - 2.0f * fCornerH);
     T2GUITextureSection *pEntry = m_apEntry[4];
-    TFLOAT fIconW = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08);
-    TFLOAT fIconH = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C);
+    TFLOAT fIconW = (TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft);
+    TFLOAT fIconH = (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop);
     TINT iShift = m_iUnk98;
     TFLOAT fShift;
     if (iShift != 0)
@@ -314,13 +314,13 @@ void AGUIFrame::SetColourA(TUINT32 a_uiColour)
 {
     for (TINT i = 0; i < 8; i++)
         if (m_apIcon[i])
-            m_apIcon[i]->m_iUnk3C = a_uiColour;
+            m_apIcon[i]->m_iColour = a_uiColour;
 }
 
 void AGUIFrame::SetColourB(TUINT32 a_uiColour)
 {
     if (m_pGlow)
-        m_pGlow->m_iUnk3C = a_uiColour;
+        m_pGlow->m_iColour = a_uiColour;
 }
 
 void AGUIFrame::SetGlowAlpha(TFLOAT a_fAlpha)

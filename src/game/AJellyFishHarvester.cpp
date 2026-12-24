@@ -127,7 +127,7 @@ AJellyFishHarvester::AJellyFishHarvester()
     // it that GCC hoists ahead of the lookup's loop).
     {
         ANTCharEntity *pThis = this;
-        pThis->m_iUnk164 = 7;
+        pThis->m_iMoveProbeFlags = 7;
     }
     FindComponent<AMotorComponent>()->SetMaxSpeed(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnk4C);
     ANTCharEntity *pChar = this;
@@ -423,7 +423,7 @@ void AJellyFishHarvester::AimCannon()
     if (pTarget == TNULL) {
         T2GenericDList::Node *pNode = ((AAIBehaviour *)m_oComponents.GetBehaviour())->FindBestEnemy();
         if (pNode != TNULL)
-            pTarget = (ANTWorldEntity *)static_cast<AAIEnemyNode *>(pNode)->m_pUnk08;
+            pTarget = (ANTWorldEntity *)static_cast<AAIEnemyNode *>(pNode)->m_pEnemy;
     }
     TVector4 vDelta;
     TVector4 vTarget;

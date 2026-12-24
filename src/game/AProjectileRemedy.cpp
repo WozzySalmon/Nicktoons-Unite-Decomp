@@ -23,9 +23,9 @@ AProjectileRemedy::~AProjectileRemedy() {}
 
 void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_fTimeLeft = 1.0f;
@@ -38,7 +38,7 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pEffect)->GetEmitter(lbl_801971DC);
         m_pParticle = pObj->EmitOne();
         if (m_pParticle) {
-            m_pParticle->m_vUnk10 = a_rUnk10;
+            m_pParticle->m_vPosition = a_rUnk10;
             m_pParticle->m_uiColour = 0xFFFFFFFF;
         }
     }
@@ -46,7 +46,7 @@ void AProjectileRemedy::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUn
 
 void AProjectileRemedy::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_pParticle) {
@@ -67,7 +67,7 @@ void AProjectileRemedy::OnLifeTimeEnd()
 
 void AProjectileRemedy::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_fTimeLeft -= a_fDeltaTime;
@@ -78,11 +78,11 @@ void AProjectileRemedy::Update(TFLOAT a_fDeltaTime)
     return;
 
 update:
-    m_vUnk20.y += a_fDeltaTime * 4.0f;
+    m_vVelocity.y += a_fDeltaTime * 4.0f;
     AProjectile::Update(a_fDeltaTime);
 
     if (m_pParticle) {
-        m_pParticle->m_vUnk10 = m_vUnk10;
+        m_pParticle->m_vPosition = m_vPosition;
         if (m_fTimeLeft < 0.5f) {
             TINT iMask = 0xFFFFFF00;
             m_pParticle->m_uiColour = (TINT)((m_fTimeLeft + m_fTimeLeft) * 255.0f) | iMask;

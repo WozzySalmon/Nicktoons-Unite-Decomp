@@ -85,7 +85,7 @@ void ATwinEffect::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLO
 void ATwinEffect::SetPosition(const TVector4 &a_rPosition)
 {
     if (m_pParticle != TNULL)
-        m_pParticle->m_vUnk10 = a_rPosition;
+        m_pParticle->m_vPosition = a_rPosition;
     if (m_pSystem2 != TNULL)
         m_pSystem2->m_vPosition = a_rPosition;
 }
@@ -108,11 +108,11 @@ void ATwinEffect::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection
         }
         m_pParticle = pEmitter->EmitOne();
         if (m_pParticle != TNULL) {
-            m_pParticle->m_vUnk10 = a_rPosition;
+            m_pParticle->m_vPosition = a_rPosition;
             TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
             TFLOAT fMin = m_fMin;
             TFLOAT fMax = m_fMax;
-            m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
+            m_pParticle->m_fSize = pRandom->GetFloatMinMax(fMin, fMax);
         }
     }
     m_pSystem2 = AParticleManager::ms_pSingleton->StartEffect(m_oName2, a_rPosition, a_rDirection, TTRUE);
@@ -141,7 +141,7 @@ void ATwinEffect::Update(TFLOAT a_fDeltaTime)
         TFLOAT fMin = m_fMin;
         TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
         TFLOAT fMax = m_fMax;
-        m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
+        m_pParticle->m_fSize = pRandom->GetFloatMinMax(fMin, fMax);
     }
     m_iFlip ^= 1;
 }

@@ -44,10 +44,10 @@ void AParticleBurst::Burst()
             AParticle *pParticle = pEmitter->EmitOne();
             m_oUnk10.RotateZ2(fStep);
             if (pParticle) {
-                TVector4 vVelocity = pParticle->m_vUnk20;
+                TVector4 vVelocity = pParticle->m_vVelocity;
                 TFLOAT fSpeed = vVelocity.Magnitude();
                 vVelocity = *(const TVector4 *)&m_oUnk10.m_f11 * fSpeed;
-                pParticle->m_vUnk20 = vVelocity;
+                pParticle->m_vVelocity = vVelocity;
             }
         }
         pSystem->StopEmitting(0, 1);

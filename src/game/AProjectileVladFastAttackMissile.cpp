@@ -53,17 +53,17 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     }
 
     const TVector4 *pZero = &TVector4::VEC_ZERO;
-    m_pParticle->m_vUnk10 = a_rUnk10;
-    m_pParticle->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
+    m_pParticle->m_vPosition = a_rUnk10;
+    m_pParticle->m_fSize = g_pUnk80195B1C->m_pUnk10->m_fUnk44 + m_oPulse.m_fValue;
     if (m_pParticle->m_uiFlags & 5)
-        m_pParticle->m_vUnk30.z = pZero->z;
+        m_pParticle->m_vAngularSpeed.z = pZero->z;
     else if (!(m_pParticle->m_uiFlags & 4))
-        m_pParticle->m_vUnk30 = *pZero;
+        m_pParticle->m_vAngularSpeed = *pZero;
 
     m_oUnk50.Start();
 
     m_pTrail = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
+        lbl_801972A4, m_vPosition, TVector4::VEC_POSY, TTRUE);
 }
 
 void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
@@ -79,7 +79,7 @@ void AProjectileVladFastAttackMissile::SetUp(TINT a_iUnk44, TINT a_iUnk144)
 
 void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
     if (m_iHasHit)
         UpdateExplosion(a_fDeltaTime);
@@ -135,11 +135,11 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
     }
 
     TFLOAT fOffset = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 0.1f;
-    TVector4 vOld = m_vUnk10;
+    TVector4 vOld = m_vPosition;
     vOld.y -= fOffset;
     AProjectile::Update(a_fDeltaTime);
 
-    TVector4 vCurrent = m_vUnk10;
+    TVector4 vCurrent = m_vPosition;
     vCurrent.y += fOffset;
     TVector4 vDelta = vCurrent - vOld;
     TFLOAT fLength = vDelta.Magnitude();
@@ -156,18 +156,18 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
         return;
     }
 
-    m_pParticle->m_vUnk10 = m_vUnk10;
+    m_pParticle->m_vPosition = m_vPosition;
     m_oPulse.Update(a_fDeltaTime);
-    m_pParticle->m_fUnk5C = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
+    m_pParticle->m_fSize = g_pUnk80195B1C->m_pUnk10->m_fUnk44 * 1.5f + m_oPulse.GetValue();
     m_oUnk50.UpdateAt(TVector4::VEC_ZERO, -g_pUnk80195B1C->m_pUnk10->m_fUnk38);
 
     if (m_pTrail)
-        m_pTrail->m_vPosition = m_vUnk10;
+        m_pTrail->m_vPosition = m_vPosition;
 }
 
 TFLOAT AProjectileVladFastAttackMissile::GetShadowHeight()
 {
-    return m_pParticle->m_fUnk5C;
+    return m_pParticle->m_fSize;
 }
 
 // A stand-in for a function the original linker removed: the second -1.0f

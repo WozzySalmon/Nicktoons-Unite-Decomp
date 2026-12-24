@@ -65,7 +65,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
         vDirection *= fMin;
     else
         vDirection *= pRandom->GetFloatBetween(fMin, fMax);
-    pParticle->m_vUnk20 = vDirection;
+    pParticle->m_vVelocity = vDirection;
 
     vPosition += vDirection * a_fUnused;
 
@@ -83,7 +83,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
 
     fMin = m_pData->m_pType->m_afSize[0];
     fMax = m_pData->m_pType->m_afSize[1];
-    pParticle->m_fUnk5C = pRandom->GetFloatBetween(fMin, fMax);
+    pParticle->m_fSize = pRandom->GetFloatBetween(fMin, fMax);
 
     fMin = m_pData->m_pType->m_afLifeTime[0];
     fMax = m_pData->m_pType->m_afLifeTime[1];
@@ -97,7 +97,7 @@ AParticle *AParticleEmitterSprite::EmitParticle(TFLOAT a_fUnused)
         iIndex = 0;
     else
         iIndex = pRandom->GetInt(m_pData->m_pType->m_oFrames.Size());
-    pParticle->m_iUnk60 = iIndex;
+    pParticle->m_iFrame = iIndex;
 
     fMin = m_pData->m_pType->m_afInitAngle[4];
     fMax = m_pData->m_pType->m_afInitAngle[5];
@@ -146,14 +146,14 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
                                    TVector4 &a_rCorner1, TVector4 &a_rCorner2, TVector4 &a_rCorner3,
                                    TFLOAT a_fUnk)
 {
-    TVector4 vPosition = a_pParticle->m_vUnk10;
+    TVector4 vPosition = a_pParticle->m_vPosition;
     if (m_pData->m_pType->m_uiFlags & 0x10) {
         TVector4 vOrigin = m_pData->m_pSystem->m_vPosition;
         vPosition += vOrigin;
     }
 
     if (a_pParticle->m_uiFlags & 4) {
-        TFLOAT fHalf = a_pParticle->m_fUnk5C * 0.5f;
+        TFLOAT fHalf = a_pParticle->m_fSize * 0.5f;
         a_rCorner0.AsVector3().Set(-fHalf, fHalf, 0.0f);
         a_rCorner2.AsVector3().Set(fHalf, fHalf, 0.0f);
         a_rCorner1.AsVector3().Set(-fHalf, -fHalf, 0.0f);
@@ -196,7 +196,7 @@ TINT AParticleEmitterSprite::GetParticleCorners(AParticle *a_pParticle, void *a_
         return 0;
     }
 
-    TFLOAT fSize = TMath::Lerp(0.70710678f, 1.0f, 2.0f * TMath::Abs(a_fUnk - 0.5f)) * a_pParticle->m_fUnk5C;
+    TFLOAT fSize = TMath::Lerp(0.70710678f, 1.0f, 2.0f * TMath::Abs(a_fUnk - 0.5f)) * a_pParticle->m_fSize;
     AParticleManager *pManager = AParticleManager::ms_pSingleton;
     TVector4 v0, v1, v2, v3;
     v0.Multiply(pManager->m_vCornerBottomLeft, fSize);

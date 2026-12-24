@@ -28,8 +28,8 @@ AMainMenuScreen::AMainMenuScreen(AFrontEndMainMenuState *a_pState, TINT a_iNumIt
 
         T2GUIElement *pElement = new T2GUIElement();
         m_pElement = pElement;
-        pElement->m_iUnk2C = 4;
-        pElement->m_iUnk30 = 4;
+        pElement->m_iAnchor = 4;
+        pElement->m_iPivot = 4;
         m_pElement->SetDimensions(fWidth, fHeight);
         pRoot->AddChildHead(m_pElement);
 
@@ -87,7 +87,7 @@ void AMainMenuScreen::Open()
     T2GUIElement *pBar = m_pMenu->m_pTitleText;
     if (pBar != TNULL) {
         AHudMenuData *pColours = AHudData::ms_pSingleton->m_pMenu;
-        pBar->m_iUnk3C = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
+        pBar->m_iColour = (TINT)(pColours->m_afBarColour[0] * 255.0f) << 24 |
                          (TINT)(pColours->m_afBarColour[1] * 255.0f) << 16 |
                          (TINT)(pColours->m_afBarColour[2] * 255.0f) << 8 | 0xFF;
     }

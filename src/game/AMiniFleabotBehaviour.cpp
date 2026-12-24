@@ -29,9 +29,9 @@ void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.DestroyPool(); 
 void AMiniFleabotBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     if (m_pSelectedEnemy != TNULL)
-        g_oUnk801294E0.RemoveRef(m_pSelectedEnemy->m_pUnk08);
+        g_oUnk801294E0.RemoveRef(m_pSelectedEnemy->m_pEnemy);
     if (a_pTarget != TNULL)
-        g_oUnk801294E0.AddRef(a_pTarget->m_pUnk08);
+        g_oUnk801294E0.AddRef(a_pTarget->m_pEnemy);
     m_pSelectedEnemy = a_pTarget;
 }
 

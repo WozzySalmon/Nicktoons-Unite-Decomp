@@ -17,23 +17,23 @@ ACameraManager::ACameraManager()
 {
     for (TINT i = 0; i < 4; i++) {
         m_apCameras[i] = new AFreeCamera();
-        m_apUnk1C[i] = TNULL;
+        m_apHelpers[i] = TNULL;
     }
 
-    m_pUnk18 = TNULL;
-    m_pUnk4 = m_apCameras[0];
+    m_pCurrentHelper = TNULL;
+    m_pCurrentCamera = m_apCameras[0];
 }
 
 ACameraManager::~ACameraManager()
 {
     for (TINT i = 0; i < 4; i++) {
-        if (m_pUnk4 == m_apCameras[i])
-            m_pUnk4 = TNULL;
+        if (m_pCurrentCamera == m_apCameras[i])
+            m_pCurrentCamera = TNULL;
         delete m_apCameras[i];
     }
 
-    if (m_pUnk4)
-        delete m_pUnk4;
+    if (m_pCurrentCamera)
+        delete m_pCurrentCamera;
 }
 
 TBOOL ACameraManager::Init()
@@ -50,19 +50,19 @@ void ACameraManager::Update(TFLOAT a_fDeltaTime)
     TINT iCount = 0;
 
     for (TINT i = 0; i < 4; i++) {
-        if (m_apUnk1C[i]) {
+        if (m_apHelpers[i]) {
             iCount++;
-            m_apUnk1C[i]->Unk80012EBC_1(a_fDeltaTime);
+            m_apHelpers[i]->Unk80012EBC_1(a_fDeltaTime);
         }
     }
 
-    if (iCount == 0 && m_pUnk18)
-        m_pUnk18->Unk80012EBC_1(a_fDeltaTime);
+    if (iCount == 0 && m_pCurrentHelper)
+        m_pCurrentHelper->Unk80012EBC_1(a_fDeltaTime);
 }
 
 AFreeCamera *ACameraManager::GetUnk4()
 {
-    return m_pUnk4;
+    return m_pCurrentCamera;
 }
 
 AFreeCamera *ACameraManager::GetCamera(TINT a_iIndex)

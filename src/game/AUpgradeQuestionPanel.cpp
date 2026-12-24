@@ -94,7 +94,7 @@ void AUpgradeQuestionPanel::Layout()
     TINT iShown = 1;
     TFLOAT fNewWidth = fX - (fWidth + fWidth);
     fX = fNewWidth;
-    pText->m_fUnk34 = fNewWidth;
+    pText->m_fWidth = fNewWidth;
     pText->m_iHeightDirty = iShown;
 }
 

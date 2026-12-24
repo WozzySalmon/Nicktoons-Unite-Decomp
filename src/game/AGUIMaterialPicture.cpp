@@ -61,9 +61,9 @@
 AGUIMaterialPicture::AGUIMaterialPicture(const TCHAR *a_szName)
 {
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
-    SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    m_iUnk2C = 0;
-    m_iUnk30 = 4;
+    SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
+    m_iAnchor = 0;
+    m_iPivot = 4;
     SetPicture(pEntry);
     m_uiFlags &= ~1;
 }

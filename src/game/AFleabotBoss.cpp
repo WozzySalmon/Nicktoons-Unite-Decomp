@@ -835,7 +835,7 @@ void AFleabotBoss::Reset(TINT a_iUnk)
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
             if (pParticle != TNULL) {
-                pParticle->m_fUnk5C = 5.0f;
+                pParticle->m_fSize = 5.0f;
                 m_oGroundParticle.SetParticle(pParticle);
             }
         }

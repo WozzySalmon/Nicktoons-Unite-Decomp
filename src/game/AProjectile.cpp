@@ -106,8 +106,8 @@ TDEFINE_CLASS_NORUNTIME(AProjectile, TObject, 0x10000, 1);
 
 AProjectile::AProjectile(TINT a_iUnk38)
 {
-    m_iUnk30 = 0;
-    m_iUnk38 = a_iUnk38;
+    m_iActive = 0;
+    m_iPool = a_iUnk38;
 }
 
 AProjectile::~AProjectile() {}
@@ -119,8 +119,8 @@ void AProjectile::ResetLifeTime()
 
 void AProjectile::Update(TFLOAT a_fDeltaTime)
 {
-    TVector4 vOffset = m_vUnk20 * a_fDeltaTime;
-    m_vUnk10.Add(vOffset);
+    TVector4 vOffset = m_vVelocity * a_fDeltaTime;
+    m_vPosition.Add(vOffset);
 }
 
 void AProjectile::UpdateLifeTime(TFLOAT a_fDeltaTime)
@@ -135,9 +135,9 @@ void AProjectile::UpdateLifeTime(TFLOAT a_fDeltaTime)
 
 void AProjectile::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     AProjectileManager::ms_pSingleton->Finish(this);
-    m_iUnk30 = 0;
+    m_iActive = 0;
 }

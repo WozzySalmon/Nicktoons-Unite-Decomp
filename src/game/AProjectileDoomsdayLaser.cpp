@@ -56,9 +56,9 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
 {
     m_iUnkA8 = 1;
     m_fTime = 0.0f;
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_vUnkB0 = a_rUnk10;
@@ -99,7 +99,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     }
 
     {
-        TVector4 vDir = m_vUnk20;
+        TVector4 vDir = m_vVelocity;
         vDir.Normalise();
         m_mStart = TMatrix44::IDENTITY;
         const TVector4 &rUp = TVector4::VEC_NEGY;
@@ -110,7 +110,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
             m_mStart.LookAtDirection(vDir, TVector4::VEC_POSX);
         }
 
-        m_mStart.GetTranslation() = m_vUnk10;
+        m_mStart.GetTranslation() = m_vPosition;
     }
 
     m_fSpiralDistance = 0.0f;
@@ -159,11 +159,11 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         AProjectile::Update(a_fDeltaTime);
 
         if (m_pModel) {
-            m_pModel->SetPosition(m_vUnk10);
+            m_pModel->SetPosition(m_vPosition);
         }
 
         if (m_pMissile) {
-            m_pMissile->GetModelRef()->SetPosition(m_vUnk10);
+            m_pMissile->GetModelRef()->SetPosition(m_vPosition);
         }
 
         m_oUnkCC.UpdateBelowOwner();
@@ -171,7 +171,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         {
             TFLOAT fStep = lbl_801984D0 * 0.1f;
             TINT iCount = (TINT)((lbl_801984D0 * 4.0f * m_fTime - m_fSpiralAngle) / fStep);
-            TFLOAT fDistStep = (TVector4::Distance(m_mStart.GetTranslation(), m_vUnk10) - m_fSpiralDistance) / (TFLOAT)iCount;
+            TFLOAT fDistStep = (TVector4::Distance(m_mStart.GetTranslation(), m_vPosition) - m_fSpiralDistance) / (TFLOAT)iCount;
             for (TINT i = 0; i < iCount; i++) {
                 TFLOAT fScale = 0.25f;
                 AParticle *pParticle = (AParticle *)m_pTrail->EmitOne();
@@ -190,10 +190,10 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         }
 
         {
-            TVector4 vDir = m_vUnk20;
+            TVector4 vDir = m_vVelocity;
             TFLOAT fMag = vDir.NormaliseMag() * a_fDeltaTime;
             {
-                TVector4 vPos = m_vUnk10 + vDir * 1.0f;
+                TVector4 vPos = m_vPosition + vDir * 1.0f;
                 m_vUnkB0 = vPos;
             }
 
@@ -212,7 +212,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             }
             if (pHit) {
                 if ((TUINT)(pHit->m_iOwnerKind - 1) <= 1U) {
-                    TVector4 vPos = m_vUnk10 + vDir * fMag;
+                    TVector4 vPos = m_vPosition + vDir * fMag;
                     TObject &rObject = *pHit->m_pOwner;
                     ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
                     rTarget.HandleMessage(static_cast<TObject *>(this), iUnk, &vPos);
@@ -237,13 +237,13 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
         }
 
         if (m_pModel) {
-            m_pModel->SetPosition(m_vUnk10);
+            m_pModel->SetPosition(m_vPosition);
             m_pModel->SetOpacity(fAlpha);
             m_pModel->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
 
         if (m_pMissile) {
-            m_pMissile->GetModelRef()->SetPosition(m_vUnk10);
+            m_pMissile->GetModelRef()->SetPosition(m_vPosition);
             m_pMissile->GetModelRef()->SetOpacity(fAlpha);
             m_pMissile->GetModelRef()->m_vScale.Set(fScale, fScale, fScale, 1.0f);
         }
@@ -256,7 +256,7 @@ ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
     // before 0.5f in the original's pool.
     const TFLOAT fRadius = 0.2f;
     TFLOAT fUnk30 = 0.5f;
-    TVector4 vPos = m_vUnk10;
+    TVector4 vPos = m_vPosition;
     TUINT8 aUnk20[0x10];
     vPos.w = fRadius;
 

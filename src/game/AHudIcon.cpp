@@ -73,7 +73,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     T2GUITextureSection *pEntry = Unk7F2AECAC(a_szName);
 
     m_pPicture1 = new AGUIFadingPicture();
-    m_pPicture1->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture1->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture1->SetAttachment(0, 0);
     m_pPicture1->SetPicture(pEntry);
     m_pPicture1->Show();
@@ -88,7 +88,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture1->m_pOwner = this;
 
     m_pPicture2 = new AGUIFadingPicture();
-    m_pPicture2->SetSize((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pPicture2->SetSize((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pPicture2->SetAttachment(0, 0);
     m_pPicture2->SetPicture(pEntry);
     m_pPicture2->Show();
@@ -101,7 +101,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
     m_pPicture2->m_fUnk68 = pBlock->m_fUnkCC;
 
     m_pHolder2 = new T2GUIRectangle();
-    m_pHolder2->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pHolder2->Create((TFLOAT)(pEntry->m_iRight - pEntry->m_iLeft), (TFLOAT)(pEntry->m_iBottom - pEntry->m_iTop));
     m_pHolder2->SetAttachment(0, 0);
     m_pHolder2->SetMaterial(pEntry);
     m_pHolder2->SetFlag(1, TFALSE);
@@ -110,7 +110,7 @@ AHudIcon::AHudIcon(TINT a_iUnk, const TCHAR *a_szName)
 
     m_pHolder1 = new T2GUIRectangle();
     m_pHolder1->Create(fW, fH);
-    m_pHolder1->m_iUnk3C = 0;
+    m_pHolder1->m_iColour = 0;
     m_pHolder1->SetAttachment(4, 4);
     m_pHolder1->Show();
     m_pHolder1->AddChildTail(m_pHolder2);
@@ -153,7 +153,7 @@ void AHudIcon::SetFrontColour(TUINT32 a_uiColour)
 {
     if (m_pPicture1) {
         m_uiUnkC0 = a_uiColour;
-        m_pPicture1->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pPicture1->m_oPicture.m_iColour = a_uiColour;
         m_pPicture1->m_uiUnk60 = a_uiColour;
     }
 }
@@ -161,7 +161,7 @@ void AHudIcon::SetFrontColour(TUINT32 a_uiColour)
 void AHudIcon::SetBackColour(TUINT32 a_uiColour)
 {
     if (m_pPicture2) {
-        m_pPicture2->m_oPicture.m_iUnk3C = a_uiColour;
+        m_pPicture2->m_oPicture.m_iColour = a_uiColour;
         m_pPicture2->m_uiUnk60 = a_uiColour;
     }
 }
@@ -262,7 +262,7 @@ void AHudIcon::Tick(TFLOAT a_fDeltaTime)
 void AHudIcon::OnColourAnimationEnd()
 {
     if (m_pPicture1) {
-        m_pPicture1->m_oPicture.m_iUnk3C = m_uiUnkC0;
+        m_pPicture1->m_oPicture.m_iColour = m_uiUnkC0;
         m_pPicture1->SetAnimatedAlpha(m_pPicture2->GetAnimatedAlpha());
     }
 }

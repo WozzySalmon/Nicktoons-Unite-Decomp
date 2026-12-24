@@ -52,14 +52,14 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 
     m_pModel->SetOpacity(fValue);
     AProjectile::Update(a_fDeltaTime);
-    m_pModel->SetPosition(m_vUnk10);
+    m_pModel->SetPosition(m_vPosition);
 
     m_fScale += m_fScaleSpeed * a_fDeltaTime;
     TMath::Clip(m_fScale, 0.15f, 2.0f);
     m_pModel->m_vScale.Set(m_fScale, m_fScale, m_fScale, 1.0f);
     m_fScaleSpeed += m_fScaleSpeed * -m_fUnk94 * a_fDeltaTime;
 
-    TVector4 oQuery(m_vUnk10);
+    TVector4 oQuery(m_vPosition);
     oQuery.w = m_fScale * 0.5f;
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
@@ -70,13 +70,13 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
         switch (m_iUnk9C) {
         case 0:
-            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1A, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1A, &m_vPosition);
             break;
         case 1:
-            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1B, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1B, &m_vPosition);
             break;
         case 2:
-            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1C, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1C, &m_vPosition);
             break;
         }
     }
@@ -84,9 +84,9 @@ void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileGhostWail::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_pModel->SetOpacity(0.0f);
@@ -113,7 +113,7 @@ void AProjectileGhostWail::SetUp(TFLOAT a_fUnused, ANTWorldEntity *a_pUnk44, TFL
 
 void AProjectileGhostWail::Finish()
 {
-    if (m_iUnk30 != 0) {
+    if (m_iActive != 0) {
         AProjectile::Finish();
         m_pModel->SetVisible(0);
         m_pShooter = TNULL;

@@ -48,11 +48,11 @@ static inline void SetRotation(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY,
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk40.x = a_fX;
-        a_pParticle->m_vUnk40.y = a_fY;
-        a_pParticle->m_vUnk40.z = a_fZ;
+        a_pParticle->m_vAngles.x = a_fX;
+        a_pParticle->m_vAngles.y = a_fY;
+        a_pParticle->m_vAngles.z = a_fZ;
     }
 }
 
@@ -60,19 +60,19 @@ static inline void SetUnk30(AParticle *a_pParticle, TFLOAT a_fX, TFLOAT a_fY, TF
 {
     TUINT32 uiFlags = a_pParticle->m_uiFlags;
     if (uiFlags & 0x1) {
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     } else if (!(uiFlags & 0x4)) {
-        a_pParticle->m_vUnk30.x = a_fX;
-        a_pParticle->m_vUnk30.y = a_fY;
-        a_pParticle->m_vUnk30.z = a_fZ;
+        a_pParticle->m_vAngularSpeed.x = a_fX;
+        a_pParticle->m_vAngularSpeed.y = a_fY;
+        a_pParticle->m_vAngularSpeed.z = a_fZ;
     }
 }
 
 void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
 {
-    m_vUnk10 = a_rUnk10;
-    m_vUnk20 = a_rUnk20;
-    m_iUnk30 = 1;
+    m_vPosition = a_rUnk10;
+    m_vVelocity = a_rUnk20;
+    m_iActive = 1;
     ResetLifeTime();
 
     m_fSize = 0.0f;
@@ -85,8 +85,8 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
             if (m_apParticles[i] == TNULL)
                 continue;
 
-            m_apParticles[i]->m_vUnk10 = a_rUnk10;
-            m_apParticles[i]->m_fUnk5C = m_fSize;
+            m_apParticles[i]->m_vPosition = a_rUnk10;
+            m_apParticles[i]->m_fSize = m_fSize;
             SetRotation(m_apParticles[i], 0.0f, 0.0f, (TFLOAT)i * lbl_801984C8);
         }
     }
@@ -101,15 +101,15 @@ void AProjectileFleabotBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
 
 void AProjectileFleabotBomb::Launch(const TVector4 &a_rUnk20)
 {
-    m_vUnk20 = a_rUnk20;
+    m_vVelocity = a_rUnk20;
     m_iHeld = 0;
     m_pImpactEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
-        lbl_80196FC8, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+        lbl_80196FC8, m_vPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileFleabotBomb::Finish()
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     m_oShadow.Stop();
@@ -146,7 +146,7 @@ static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 
 void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
 {
-    if (m_iUnk30 == 0)
+    if (m_iActive == 0)
         return;
 
     if (m_iHeld != 0) {
@@ -156,29 +156,29 @@ void AProjectileFleabotBomb::Update(TFLOAT a_fDeltaTime)
 
         TMatrix44 oMatrix;
         m_pOwner40->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iBone, oMatrix);
-        m_vUnk10 = oMatrix.GetTranslation();
+        m_vPosition = oMatrix.GetTranslation();
         for (TINT i = 0; i <= 1; i++) {
             if (m_apParticles[i]) {
-                m_apParticles[i]->m_vUnk10 = m_vUnk10;
-                m_apParticles[i]->m_fUnk5C = m_fSize;
+                m_apParticles[i]->m_vPosition = m_vPosition;
+                m_apParticles[i]->m_fSize = m_fSize;
             }
         }
         ResetLifeTime();
     } else {
-        m_vUnk20.y += a_fDeltaTime * 13.0f;
-        TVector4 vStart = m_vUnk10;
-        TVector4 vDirection = m_vUnk20;
+        m_vVelocity.y += a_fDeltaTime * 13.0f;
+        TVector4 vStart = m_vPosition;
+        TVector4 vDirection = m_vVelocity;
         vDirection.Normalise();
         AProjectile::Update(a_fDeltaTime);
 
         if (m_apParticles[0])
-            m_apParticles[0]->m_vUnk10 = m_vUnk10;
+            m_apParticles[0]->m_vPosition = m_vPosition;
         if (m_apParticles[1])
-            m_apParticles[1]->m_vUnk10 = m_vUnk10;
+            m_apParticles[1]->m_vPosition = m_vPosition;
         if (m_pImpactEffect)
-            m_pImpactEffect->m_vPosition = m_vUnk10;
+            m_pImpactEffect->m_vPosition = m_vPosition;
 
-        TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
+        TFLOAT fDistance = TVector4::Distance(vStart, m_vPosition);
         // A variable in the original, as in AProjectileGruntBomb (where the
         // mask depends on the owner): a literal loads in a different order.
         TINT iMask = -0x93;
