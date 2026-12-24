@@ -1,4 +1,4 @@
-// Unit 0x7F05EF50-0x7F060420: the model library (TUnk7F05EF50).
+// Unit 0x7F05EF50-0x7F0603E0: the model library (TUnk7F05EF50).
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
@@ -14,94 +14,6 @@ extern T2GlobalAllocator lbl_80197624;
 extern TUnk7F053798 *lbl_80195844 __asm__("_t10TSingleton1Z12TUnk7F053798.ms_pSingleton");
 
 typedef TUnk7F05EF50::ModelMap ModelMap;
-
-typedef ModelMap::Tree TreeUnk;
-
-typedef ModelMap::Pair PairUnk;
-
-// GCC writes the map's members out of line in this unit, as in the original.
-template<> TreeUnk::T2RedBlackTree(T2Allocator *a_pAllocator)
-    : T2GenericRedBlackTree(a_pAllocator)
-{
-}
-
-template<> TreeUnk::~T2RedBlackTree()
-{
-}
-
-template<> ModelMap::T2Map(T2Allocator *a_pAllocator)
-    : TreeUnk(a_pAllocator)
-{
-}
-
-template<> ModelMap::~T2Map()
-{
-}
-
-template<> ModelMap::Iterator ModelMap::End()
-{
-    return TreeUnk::End();
-}
-
-template<> ModelMap::Iterator ModelMap::Begin()
-{
-    return TreeUnk::Begin();
-}
-
-template<>
-void TreeUnk::DeleteNodes(Iterator *a_pIt, Iterator *a_pEnd)
-{
-    Iterator it = *a_pIt;
-    while (it != *a_pEnd) {
-        Node *pNode = it.GetNode();
-        ++it;
-        Delete(pNode);
-    }
-}
-
-template<>
-void ModelMap::Clear()
-{
-    Iterator it = Begin();
-    Iterator end = End();
-    this->DeleteNodes(&it, &end);
-}
-
-template<> TreeUnk::Iterator TreeUnk::Insert(const PairUnk &a_rValue)
-{
-    Node *pNode = m_pAllocator->New<Node>(a_rValue);
-    pNode->m_pRight = &ms_oNil;
-    pNode->m_pLeft = &ms_oNil;
-
-    Node *pCurrent = static_cast<Node *>(m_oRoot.m_pLeft);
-    Node *pInsertTo = static_cast<Node *>(&m_oRoot);
-    while (pCurrent != &ms_oNil) {
-        pInsertTo = pCurrent;
-        pCurrent = static_cast<Node *>(PairUnk::Compare(pCurrent->m_Value, a_rValue) > 0 ? pCurrent->m_pLeft : pCurrent->m_pRight);
-    }
-    pNode->m_pParent = pInsertTo;
-    if (pInsertTo == &m_oRoot || PairUnk::Compare(pInsertTo->m_Value, a_rValue) > 0)
-        pInsertTo->m_pLeft = pNode;
-    else
-        pInsertTo->m_pRight = pNode;
-    T2GenericRedBlackTree::Insert(pNode);
-    return pNode;
-}
-
-template<>
-ModelMap::Iterator ModelMap::Insert(const TString8 &a_rKey, TUnk7F05ABDC *const &a_rValue)
-{
-    Pair oPair(a_rKey);
-    Pair *pPair = &oPair;
-    pPair->m_Second = a_rValue;
-    return Tree::Insert(oPair);
-}
-
-template<> void ModelMap::Remove(Iterator a_oIterator)
-{
-    Node *pDeleted = static_cast<Node *>(DeleteNode(a_oIterator.m_pNode));
-    m_pAllocator->Delete(pDeleted);
-}
 
 TUnk7F05EF50::TUnk7F05EF50()
     : m_oModels(&lbl_80197624)
@@ -350,14 +262,4 @@ void TUnk7F05EF50::Unk7F05FF4C(void (*a_pFunc)(TUnk7F05ABDC *))
         a_pFunc(it->m_Second);
         ++it;
     }
-}
-
-void AModelLoader::Unk7F0603E0()
-{
-    Unk7F0608AC();
-}
-
-void TUnk7F05EF50::Unk7F060400()
-{
-    AModelLoader::Unk7F060908();
 }

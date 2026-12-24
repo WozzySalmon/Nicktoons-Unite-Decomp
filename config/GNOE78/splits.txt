@@ -852,11 +852,11 @@ game/AModelLoader.cpp:
 	.sbss       start:0x80197338 end:0x80197354
 
 game/Unk7F05EF50.cpp:
-	.vmtext     start:0x7F05EF50 end:0x7F060420
+	.vmtext     start:0x7F05EF50 end:0x7F0603E0
 	.rodata     start:0x8004F588 end:0x8004F5D4
 
 game/Unk7F060420.cpp:
-	.vmtext     start:0x7F060420 end:0x7F060754
+	.vmtext     start:0x7F0603E0 end:0x7F060754
 	.rodata     start:0x8004F5D4 end:0x8004F65C
 
 game/Unk7F060754.cpp:

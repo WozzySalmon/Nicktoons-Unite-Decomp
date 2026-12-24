@@ -1,4 +1,4 @@
-// Unit 0x7F060420-0x7F060754: AModelLoader's model file reading.
+// Unit 0x7F0603E0-0x7F060754: AModelLoader's model file reading.
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
@@ -37,6 +37,16 @@
 extern TUINT8 lbl_8010DBA0[] __asm__("lbl_8010DBA0");
 
 extern TUnk7F0605D0Materials lbl_8017FE10 __asm__("lbl_8017FE10");
+
+void AModelLoader::Unk7F0603E0()
+{
+    Unk7F0608AC();
+}
+
+void TUnk7F05EF50::Unk7F060400()
+{
+    AModelLoader::Unk7F060908();
+}
 
 // --- The model loader's file reader and its default material.
 
