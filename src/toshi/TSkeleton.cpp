@@ -153,18 +153,22 @@ TKeyframeLibraryManager::~TKeyframeLibraryManager()
     m_List.Clear();
 }
 
+// The part of a library's file that describes it (the name is a guess). Not a
+// struct inside the function: the compiler would emit its constructor.
+struct TKeyframeLibraryInfo {
+    TCHAR m_szName[16];
+    TVector3 m_SomeVector;
+    TINT m_iNumTranslations;
+    TINT m_iNumQuaternions;
+    TINT m_iNumScales;
+};
+
 TKeyframeLibrary *TKeyframeLibraryManager::LoadLibrary(TFile *a_pFile)
 {
     struct {
         TUINT32 m_aUnk[3];
     } oHeader;
-    struct {
-        TCHAR m_szName[16];
-        TVector3 m_SomeVector;
-        TINT m_iNumTranslations;
-        TINT m_iNumQuaternions;
-        TINT m_iNumScales;
-    } oInfo;
+    TKeyframeLibraryInfo oInfo;
     struct {
         TINT m_aUnk[3];
         TINT m_iDataSize;
@@ -507,9 +511,9 @@ void TSkeletonInstance::UpdateTime(TFLOAT a_fDeltaTime)
 
 // Set while the state of the skeleton being looked at is updated
 // (lbl_801960B8 is that skeleton; lbl_801960BC turns it on for all).
-extern TINT lbl_801960B4 __asm__("lbl_801960B4");
-extern TSkeletonInstance *lbl_801960B8 __asm__("lbl_801960B8");
-extern TINT lbl_801960BC __asm__("lbl_801960BC");
+TINT lbl_801960B4 = 0;
+TSkeletonInstance *lbl_801960B8 = TNULL;
+TINT lbl_801960BC = 0;
 
 // Blends the animations into each bone's rotation and position and builds
 // the bone matrices (OpenBarnyard's UpdateState, without the force flag).

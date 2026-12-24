@@ -22,16 +22,18 @@
 // The global allocator object, in toshi/TMemory.cpp.
 extern T2GlobalAllocator lbl_80197624;
 
-// The empty string every TString8 points at when it has no buffer.
-extern TCHAR lbl_801960AC[4];
-// TString8's default allocator callback; starts as GetDefaultAllocatorCB.
-// AApplication::OnCreate replaces it.
-extern T2Allocator *(*lbl_801960B0)();
-
 
 TPString8Static *TPString8Static::ms_pHead = TNULL;
 TPString8Static *TPString8Static::ms_pTail = TNULL;
 TBOOL TPString8Static::ms_bInitialised = TFALSE;
+
+// The empty string every TString16 points at when it has no buffer, and
+// TString16's default allocator callback, then the same two for TString8.
+// AApplication::OnCreate replaces the callbacks.
+TWCHAR lbl_801960A4[2] = { 0 };
+T2Allocator *(*lbl_801960A8)() = TString16::GetDefaultAllocatorCB;
+TCHAR lbl_801960AC[4] = { 0 };
+T2Allocator *(*lbl_801960B0)() = TString8::GetDefaultAllocatorCB;
 
 TPString8Static::TPString8Static(const TCHAR *a_szString)
     : m_oString((TPooledString8 *)TNULL)
@@ -75,10 +77,6 @@ void TPString8Static::Unk7F29F33C(const TCHAR *a_szString)
     m_szString = a_szString;
 }
 
-// TString16's empty string and its allocator callback (starts as
-// GetDefaultAllocatorCB).
-extern TWCHAR lbl_801960A4[2];
-extern T2Allocator *(*lbl_801960A8)();
 // The buffer TString16::Unk7F29FDE4 converts into.
 extern TCHAR lbl_801759E0[0x400];
 
