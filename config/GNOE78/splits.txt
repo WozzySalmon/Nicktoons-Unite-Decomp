@@ -1827,6 +1827,7 @@ game/ACrocker.cpp:
 	.dtors      start:0x7F3154F0 end:0x7F3154F4
 	.rodata     start:0x80070008 end:0x80070C08
 	.bss        start:0x80129990 end:0x80129B60
+	.sbss       start:0x801973F4 end:0x80197400
 
 game/ACrockerBehaviour.cpp:
 	.vmtext     start:0x7F111658 end:0x7F1125A0

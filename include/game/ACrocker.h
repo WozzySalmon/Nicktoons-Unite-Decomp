@@ -48,7 +48,7 @@ public:
     virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
     virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime); // slot 144
-    virtual TINT Unk145(); // slot 145
+    virtual TINT Unk145() { return 0x18; } // slot 145
 
     // Non-virtual helpers.
     void Unk7F10CDF8();
@@ -141,10 +141,6 @@ public:
     TINT m_iUnk680;                        // 0x680: sound
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F
 
-    // Stand-ins for inline functions the linker removed (defined in
-    // ACrocker.cpp): their 0.9f and 0.5f end the original's .rodata.
-    TFLOAT UnkStrippedConstant1() TSTRIPPED;
-    TFLOAT UnkStrippedConstant2() TSTRIPPED;
 };
 
 // The time limit of the stage-1 pattern: 11.5 at stage 2, else 8.5 (defined

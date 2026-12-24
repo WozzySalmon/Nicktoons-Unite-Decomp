@@ -118,22 +118,14 @@ extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 // The strafe lines: the number of each line's first point (its
 // "Stage%dstrafe_%.2d" entity) and its direction.
 struct TUnk80129B00 {
-    TUnk80129B00(TINT a_iPoint, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
-    {
-        memset(this, 0, sizeof(*this));
-        m_iPoint = a_iPoint;
-        m_vDirection.Set(a_fX, a_fY, a_fZ, 1.0f);
-    }
-
-    TINT m_iPoint;             // 0x0
-    TUINT8 m_aUnk4[0xC];       // 0x4..0xF
-    TVector4 m_vDirection;     // 0x10
+    TINT m_iPoint;                                      // 0x0
+    TVector4 m_vDirection __attribute__((aligned(16))); // 0x10
 };
 
-TUnk80129B00 s_aStrafeLines[3] __asm__("lbl_80129B00") = {
-    TUnk80129B00(3, 0.0f, 0.0f, 1.0f),
-    TUnk80129B00(4, 0.0f, 0.0f, 1.0f),
-    TUnk80129B00(5, 0.0f, 0.0f, 1.0f),
+static TUnk80129B00 s_aStrafeLines[3] = {
+    { 3, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
+    { 4, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
+    { 5, TVector4(0.0f, 0.0f, 1.0f, 1.0f) },
 };
 
 // TMath::PI, read from memory.
@@ -141,8 +133,7 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
 // The two turn speeds of TUnk7F10F500 (radians per second), set by the
 // static initialiser. As const, Unk7F10F524 reads them in the original's
-// order, but our pool then ends with an unreferenced copy of 0.9f and 0.5f
-// the original lacks (only matters once the unit links).
+// order.
 extern const TFLOAT lbl_801973F8 __asm__("lbl_801973F8");
 const TFLOAT lbl_801973F8 = lbl_801984C8 * 0.9f;
 
@@ -1703,17 +1694,9 @@ void Unk7F1110C0(TUnk7F111074 *a_pList, TINT a_iIndex)
     a_pList->SetCount(a_pList->Count() - 1);
 }
 
-inline TINT ACrocker::Unk145() { return 0x18; }
-
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.
 static TSTRIPPED TFLOAT ACrocker_StrippedConstant()
 {
     return -1.0f;
 }
-
-// 0.9f and 0.5f end the original's .rodata, after the static initialiser's
-// strings: constants of inline functions the linker removed (written out
-// with the class's vtable; TSTRIPPED drops the code).
-inline TFLOAT ACrocker::UnkStrippedConstant1() { return 0.9f; }
-inline TFLOAT ACrocker::UnkStrippedConstant2() { return 0.5f; }

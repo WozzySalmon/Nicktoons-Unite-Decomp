@@ -1070,7 +1070,7 @@ config.libs = [
             Object(Matching, "game/ADanny.cpp"),
             Object(Matching, "game/ATimmy.cpp"),
             Object(Matching, "game/ACalamitous.cpp"),
-            Object(NonMatching, "game/ACrocker.cpp"),
+            Object(Matching, "game/ACrocker.cpp"),
             Object(Matching, "game/Unk7F1FD52C.cpp"),
             Object(Matching, "game/Unk7F1FD720.cpp"),
             Object(Matching, "game/TUnk7F1FE320.cpp"),
