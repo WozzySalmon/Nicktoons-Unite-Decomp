@@ -87,7 +87,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
     ANTCharEntity *pChar = (ANTCharEntity *)m_pOwner;
     if (m_iUnk128 != 0)
         return;
-    if (pChar->m_iHealth + pChar->m_iUnk294 > 0)
+    if (pChar->m_iHealth + pChar->m_iPendingLife > 0)
         return;
 
     if (m_oUsedAttacks.IsBitSet(pEntity->m_iCharacter))

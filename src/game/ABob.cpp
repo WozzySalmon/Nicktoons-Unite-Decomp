@@ -164,7 +164,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
 
 ABob::ABob()
     : APlayerEntity(2, lbl_80195920 != 0 ? lbl_80196E8C : lbl_80196E84)
-    , m_iHeadBone(-1)
+    , m_iHandBone(-1)
     , m_iEmitterBone(-1)
     , m_iSoaked(0)
     , m_pSoakedModel(TNULL)
@@ -200,15 +200,15 @@ ABob::ABob()
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_iHeadBone = oModel->GetBone("ch_r_locator");
+        m_iHandBone = oModel->GetBone("ch_r_locator");
     }
     m_pBubbleWand = new AWeaponBubbleWand;
     ((AWeapon *)m_pBubbleWand)->SetOwner(this);
     m_pWaterSpray = new AWeaponWaterSpray;
     ((AWeapon *)m_pWaterSpray)->SetOwner(this);
     ((AWeaponWaterSpray *)m_pWaterSpray)->SetModel(m_pSoakedModel->GetModelRef(), -1);
-    m_pFlareGun = new AWeaponDoodleBob;
-    ((AWeapon *)m_pFlareGun)->SetOwner(this);
+    m_pDoodleBob = new AWeaponDoodleBob;
+    ((AWeapon *)m_pDoodleBob)->SetOwner(this);
     m_pFoamGloves = new AWeaponFoamGloves;
     ((AWeapon *)m_pFoamGloves)->SetOwner(this);
     m_pSlamShockwave = new ASoakSlamShockwave(this);
@@ -239,7 +239,7 @@ ABob::~ABob()
         delete m_pSlamShockwave;
     delete (AWeapon *)m_pWaterSpray;
     delete (AWeapon *)m_pBubbleWand;
-    delete (AWeapon *)m_pFlareGun;
+    delete (AWeapon *)m_pDoodleBob;
     delete (AWeapon *)m_pFoamGloves;
     if (m_pSoakedModel != TNULL) {
         if (m_iSoaked == 1)
@@ -292,7 +292,7 @@ void ABob::Tick(TFLOAT a_fDeltaTime)
     ((AWeapon *)m_pWaterSpray)->Update(a_fDeltaTime);
     ((AWeapon *)m_pFoamGloves)->Update(a_fDeltaTime);
     m_pSlamShockwave->Update(a_fDeltaTime);
-    ((AWeapon *)m_pFlareGun)->Update(a_fDeltaTime);
+    ((AWeapon *)m_pDoodleBob)->Update(a_fDeltaTime);
 
     TMatrix44 oTransform;
     {
@@ -360,7 +360,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             m_iUnk5A4 = bHandled;
         } else if (pFrame->m_strName == s_strDoodlebobfire.m_oString) {
             TVector4 vDirection = GetFacing();
-            ((AWeapon *)m_pFlareGun)->Fire(vDirection, m_iUnk5A8);
+            ((AWeapon *)m_pDoodleBob)->Fire(vDirection, m_iUnk5A8);
             m_iUnk5A8 = bHandled;
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strAllowbomb.m_oString) {
@@ -697,20 +697,20 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
     case 1:
         ((AWeapon *)m_pFoamGloves)->SetVisible(TFALSE);
         ((AWeapon *)m_pBubbleWand)->SetVisible(TTRUE);
-        ((AWeapon *)m_pFlareGun)->SetVisible(TFALSE);
+        ((AWeapon *)m_pDoodleBob)->SetVisible(TFALSE);
         m_pWeaponInUse = (AWeapon *)m_pBubbleWand;
         QueueVoice(0x88, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk1C);
         break;
     case 3:
         ((AWeapon *)m_pFoamGloves)->SetVisible(TFALSE);
         ((AWeapon *)m_pBubbleWand)->SetVisible(TFALSE);
-        ((AWeapon *)m_pFlareGun)->SetVisible(TTRUE);
-        m_pWeaponInUse = (AWeapon *)m_pFlareGun;
+        ((AWeapon *)m_pDoodleBob)->SetVisible(TTRUE);
+        m_pWeaponInUse = (AWeapon *)m_pDoodleBob;
         break;
     case 2:
         ((AWeapon *)m_pFoamGloves)->SetVisible(TFALSE);
         ((AWeapon *)m_pBubbleWand)->SetVisible(TFALSE);
-        ((AWeapon *)m_pFlareGun)->SetVisible(TFALSE);
+        ((AWeapon *)m_pDoodleBob)->SetVisible(TFALSE);
         m_pWeaponInUse = (AWeapon *)m_pWaterSpray;
         break;
     case 0:
@@ -718,7 +718,7 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
             SetSoaked(0);
         ((AWeapon *)m_pFoamGloves)->SetVisible(TTRUE);
         ((AWeapon *)m_pBubbleWand)->SetVisible(TFALSE);
-        ((AWeapon *)m_pFlareGun)->SetVisible(TFALSE);
+        ((AWeapon *)m_pDoodleBob)->SetVisible(TFALSE);
         m_pWeaponInUse = (AWeapon *)m_pFoamGloves;
         break;
     }
@@ -1031,7 +1031,7 @@ void ABob::SetWeaponVisible(TINT a_iUnk)
         ((AWeapon *)m_pBubbleWand)->SetVisible(a_iUnk);
         break;
     case 3:
-        ((AWeapon *)m_pFlareGun)->SetVisible(a_iUnk);
+        ((AWeapon *)m_pDoodleBob)->SetVisible(a_iUnk);
         break;
     case 0:
         ((AWeapon *)m_pFoamGloves)->SetVisible(IsVisible());
@@ -1184,7 +1184,7 @@ void ABob::UpdateScale(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateScale(a_fDeltaTime);
     ((AWeapon *)m_pBubbleWand)->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
     TFLOAT fScale = m_fCurrentScale; ((AWeaponFoamGloves *)m_pFoamGloves)->SetGloveScale(fScale);
-    ((AWeapon *)m_pFlareGun)->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
+    ((AWeapon *)m_pDoodleBob)->GetModel()->m_vScale.Set(m_fCurrentScale, m_fCurrentScale, m_fCurrentScale, 1.0f);
 }
 
 void ABob::OnKilledEnemy()
@@ -1201,7 +1201,7 @@ void ABob::UpdateAttachments()
     case 1:
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneLocalMatrix(m_iHeadBone, oHead);
+            oModel->GetBoneLocalMatrix(m_iHandBone, oHead);
         }
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -1213,14 +1213,14 @@ void ABob::UpdateAttachments()
     case 3: {
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->GetBoneMatrix(m_iHeadBone, oHead);
+            oModel->GetBoneMatrix(m_iHandBone, oHead);
         }
-        TINT iLocator = ((AWeapon *)m_pFlareGun)->GetModel()->GetBone(TString8("c_locator01"));
-        ((AWeapon *)m_pFlareGun)->GetModel()->GetBoneLocalMatrix(iLocator, oMatrix2);
+        TINT iLocator = ((AWeapon *)m_pDoodleBob)->GetModel()->GetBone(TString8("c_locator01"));
+        ((AWeapon *)m_pDoodleBob)->GetModel()->GetBoneLocalMatrix(iLocator, oMatrix2);
         oHead.RotateX2(g_fHalfPi);
         oHead.RotateZ2(g_fPi);
         oMatrix1 = Multiply(oHead, oMatrix2);
-        ((AWeapon *)m_pFlareGun)->GetModel()->SetMatrix(oMatrix1);
+        ((AWeapon *)m_pDoodleBob)->GetModel()->SetMatrix(oMatrix1);
         break;
     }
     case 0:
@@ -1254,7 +1254,7 @@ TBOOL ABob::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 ((AWeapon *)m_pBubbleWand)->SetVisible(TFALSE);
                 break;
             case 3:
-                ((AWeapon *)m_pFlareGun)->SetVisible(TFALSE);
+                ((AWeapon *)m_pDoodleBob)->SetVisible(TFALSE);
                 break;
             }
         } else {
@@ -1266,7 +1266,7 @@ TBOOL ABob::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 ((AWeapon *)m_pBubbleWand)->SetVisible(TTRUE);
                 break;
             case 3:
-                ((AWeapon *)m_pFlareGun)->SetVisible(TTRUE);
+                ((AWeapon *)m_pDoodleBob)->SetVisible(TTRUE);
                 break;
             }
         }

@@ -47,7 +47,7 @@ public:
     AProjectileShadow m_oUnk60;         // 0x60
     TINT m_iSound;                 // 0x70: the looping sound
     TINT m_iSoundPlaying;                 // 0x74: whether it is playing
-    TFLOAT m_fSoundPitch;               // 0x78: its volume
+    TFLOAT m_fSoundPitch; // 0x78: its pitch
     TUINT8 m_aUnk7C[4];            // 0x7C..0x7F
 };
 

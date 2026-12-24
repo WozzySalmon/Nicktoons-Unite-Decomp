@@ -46,7 +46,7 @@ ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, con
     m_iFadePhase = 0;
     m_fBrightness = 1.0f;
     m_fScale = 1.0f;
-    m_iReactions = 0;
+    m_iBig = 0;
 
     AAnimatableObjectManager *pSingleton = AAnimatableObjectManagerView::ms_pSingleton;
     void *pFound = pSingleton->FindType(a_pName);
@@ -118,7 +118,7 @@ void ADoodleLure::Start()
         m_iState = 2;
         m_fBrightness = 1.0f;
         m_iUnk6C = 0;
-        m_iReactions = 0;
+        m_iBig = 0;
         m_iFadePhase = 0;
         {
             TRef<AModelInstance> oRef = m_pModel->GetModelRef();
@@ -249,7 +249,7 @@ void ADoodleLure::LureNearby()
         }
 
         TINT iReactions = 1;
-        if (m_iReactions == 1)
+        if (m_iBig == 1)
             iReactions = 3;
         for (TINT i = 0; i < iReactions; i++) {
             ANTWorldEntity *pFoundEntity = GetClosestTo(&oCandidates);
@@ -295,7 +295,7 @@ ANTWorldEntity *ADoodleLure::GetClosestTo(ADoodleTargetList *a_pList)
 
 void ADoodleLure::SetBig(TINT a_iFlag)
 {
-    m_iReactions = a_iFlag;
+    m_iBig = a_iFlag;
     if (a_iFlag == 1)
         m_fScale = AGameplayData::ms_pSingleton->m_pWeapons->m_fUnk44;
     else

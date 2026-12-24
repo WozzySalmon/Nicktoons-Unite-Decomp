@@ -237,12 +237,12 @@ TINT AParticleManager::GetEffectKind(const TPString8 &a_rName)
 AParticleManager::AParticleManager() : AParticleManagerSingleton(this)
 {
     m_fUnk150 = 0.0f;
-    m_avDirections[0] = TVector4::VEC_POSX;
-    m_avDirections[1] = TVector4::VEC_NEGX;
-    m_avDirections[2] = TVector4::VEC_POSY;
-    m_avDirections[3] = TVector4::VEC_NEGY;
-    m_avDirections[4] = TVector4::VEC_POSZ;
-    m_avDirections[5] = TVector4::VEC_NEGZ;
+    m_avWorldPlanes[0] = TVector4::VEC_POSX;
+    m_avWorldPlanes[1] = TVector4::VEC_NEGX;
+    m_avWorldPlanes[2] = TVector4::VEC_POSY;
+    m_avWorldPlanes[3] = TVector4::VEC_NEGY;
+    m_avWorldPlanes[4] = TVector4::VEC_POSZ;
+    m_avWorldPlanes[5] = TVector4::VEC_NEGZ;
     lbl_80195E70 = this;
 }
 
@@ -401,15 +401,15 @@ void AParticleManager::ReturnEffect(AParticleDefinitionNode *a_pNode)
 void AParticleManager::UpdateView()
 {
     ACameraManager::ms_pSingleton->GetUnk4();
-    m_vHalfSize.Set(0.5f, 0.0f, 0.0f, 1.0f);
-    m_vViewDirection.Set(0.0f, 0.5f, 0.0f, 1.0f);
+    m_vHalfRight.Set(0.5f, 0.0f, 0.0f, 1.0f);
+    m_vHalfUp.Set(0.0f, 0.5f, 0.0f, 1.0f);
     const TMatrix44 &rMatrix = TRenderInterface::ms_pSingleton->GetCurrentContext()->GetViewWorldMatrix();
-    TMatrix44::RotateVector(m_vHalfSize, rMatrix, m_vHalfSize);
-    TMatrix44::RotateVector(m_vViewDirection, rMatrix, m_vViewDirection);
-    m_vUnk110 = m_vViewDirection - m_vHalfSize;
-    m_vUnk120 = m_vViewDirection + m_vHalfSize;
-    m_vCorners = TVector4::VEC_ZERO - m_vViewDirection - m_vHalfSize;
-    m_vUnk100 = m_vHalfSize - m_vViewDirection;
+    TMatrix44::RotateVector(m_vHalfRight, rMatrix, m_vHalfRight);
+    TMatrix44::RotateVector(m_vHalfUp, rMatrix, m_vHalfUp);
+    m_vCornerTopLeft = m_vHalfUp - m_vHalfRight;
+    m_vCornerTopRight = m_vHalfUp + m_vHalfRight;
+    m_vCornerBottomLeft = TVector4::VEC_ZERO - m_vHalfUp - m_vHalfRight;
+    m_vCornerBottomRight = m_vHalfRight - m_vHalfUp;
 }
 
 // Narrows a count for CreatePools. TGUIFont::BreakStringEuropean needs the same
@@ -789,9 +789,9 @@ void AParticleManager::Update()
     UpdateView();
     TRenderContext *pContext = TRenderInterface::ms_pSingleton->GetCurrentContext();
     m_iPlaneCount = 6;
-    pContext->GetWorldPlanes((TPlane *)m_avDirections, 6);
+    pContext->GetWorldPlanes((TPlane *)m_avWorldPlanes, 6);
     for (TINT i = 0; i < m_iPlaneCount; i++) {
-        TVector4 &rPlane = m_avDirections[i];
+        TVector4 &rPlane = m_avWorldPlanes[i];
         rPlane.x = -rPlane.x;
         rPlane.y = -rPlane.y;
         rPlane.z = -rPlane.z;

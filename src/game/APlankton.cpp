@@ -100,10 +100,10 @@ static inline TINT GetBone(AModelInstance *a_pModel, const TCHAR *a_szName)
 APlankton::APlankton()
     : AEnemyBoss(s_strPlankton.m_oString)
     , m_iMoveState(0)
-    , m_iUnk42C(6)
-    , m_iDashesLeft(0)
-    , m_iNumMinions(0)
-    , m_iSpawnsMinions(0)
+    , m_iMaxMinions(6)
+    , m_iMinionsToSpawn(0)
+    , m_iMinionsStarted(0)
+    , m_iSpawningMinions(0)
     , m_iNextSpawnPoint(0)
     , m_iDashToTarget(1)
     , m_iDashToCentre(1)
@@ -177,8 +177,8 @@ void APlankton::PostCreate()
 {
     TString8 oName((T2Allocator *)TNULL);
     ANTWorldEntity *pPoint;
-    AEnemyManager::ms_pSingleton->CreateEnemies(4, m_iUnk42C / 2);
-    AEnemyManager::ms_pSingleton->CreateEnemies(5, m_iUnk42C / 2);
+    AEnemyManager::ms_pSingleton->CreateEnemies(4, m_iMaxMinions / 2);
+    AEnemyManager::ms_pSingleton->CreateEnemies(5, m_iMaxMinions / 2);
     for (TINT i = 0; i < 6; i++) {
         oName.Format("floorway0%d", i + 1);
         pPoint = ANTWorldEntity::FindEntity(
@@ -453,7 +453,7 @@ TINT APlankton::UpdateMoveState()
             TFLOAT fHealth = (TFLOAT)m_iHealth;
             TFLOAT fHalf = (TFLOAT)m_iMaxHealth * 0.5f;
             m_iMoveState = (fHealth < fHalf) ? 1 : 2;
-            m_iNumMinions = 0;
+            m_iMinionsStarted = 0;
         }
         break;
     case 1:
@@ -544,7 +544,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
         TMath::Clip(m_fBeamCharge, 0.0f, 1.0f);
         break;
     }
-    if (m_iSpawnsMinions)
+    if (m_iSpawningMinions)
         UpdateMinionSpawning(a_fDeltaTime);
     if (m_iMoveState == 0 && !ASSeqController::ms_pSingleton->IsPlaying())
         SayMaybe(0x262, AVoiceData::ms_pSingleton->m_pPlankton->m_iUnk0C);
@@ -764,13 +764,13 @@ void APlankton::ResetGrenadeThrow()
 
 void APlankton::StartMinions()
 {
-    m_iDashesLeft = m_iUnk42C - GetNumMinions();
+    m_iMinionsToSpawn = m_iMaxMinions - GetNumMinions();
     if (!m_iUnk4E4) {
         m_pAlarmLight->OnTriggered(this, TNULL);
         m_iUnk4E4 = 1;
     }
-    m_iNumMinions = 1;
-    m_iSpawnsMinions = 1;
+    m_iMinionsStarted = 1;
+    m_iSpawningMinions = 1;
 }
 
 // Spawns the minions at the waypoints in turn (enemy type 4 at the even
@@ -788,9 +788,9 @@ void APlankton::UpdateMinionSpawning(TFLOAT a_fDeltaTime)
             AEnemyManager::ms_pSingleton->SpawnEnemy(5, m_aFloorways[m_iNextSpawnPoint].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         m_iNextSpawnPoint++;
-        if (--m_iDashesLeft <= 0) {
+        if (--m_iMinionsToSpawn <= 0) {
             m_iNextSpawnPoint = 0;
-            m_iSpawnsMinions = 0;
+            m_iSpawningMinions = 0;
         }
     }
 }

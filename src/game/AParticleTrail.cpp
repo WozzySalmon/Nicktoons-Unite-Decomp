@@ -65,18 +65,18 @@ void AParticleTrail::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 
     if (m_iState == 1) {
         m_iState = 2;
-        m_fTimeLeft = 0.0f;
+        m_fUnusedTime = 0.0f;
         m_vLastPosition = a_rVec;
         m_vLastVelocity = TVector4::VEC_ZERO;
         EmitAt(a_rVec, 0.0f);
         return;
     }
 
-    m_fTimeLeft += a_fDeltaTime;
-    TINT iSteps = TMath::FloorToInt(m_fTimeLeft / m_fTimeStep);
+    m_fUnusedTime += a_fDeltaTime;
+    TINT iSteps = TMath::FloorToInt(m_fUnusedTime / m_fTimeStep);
     for (TINT i = 1; i <= iSteps; i++) {
         TFLOAT fTime = (TFLOAT)i * m_fTimeStep;
-        TFLOAT fFraction = fTime / m_fTimeLeft;
+        TFLOAT fFraction = fTime / m_fUnusedTime;
         if (fFraction > 1.0f)
             fFraction = 1.0f;
 
@@ -86,14 +86,14 @@ void AParticleTrail::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
         vPrevious = m_vLastPosition + m_vLastVelocity * fTime;
         TVector4 vPosition;
         vPosition.Lerp4(vPrevious, vLerp, fFraction * 0.6f + 0.4f);
-        EmitAt(vPosition, m_fTimeLeft - fTime);
+        EmitAt(vPosition, m_fUnusedTime - fTime);
 
         if (iSteps == i) {
             m_vLastVelocity = (vPosition - m_vLastPosition) / fTime;
             m_vLastPosition = vPosition;
         }
     }
-    m_fTimeLeft -= (TFLOAT)iSteps * m_fTimeStep;
+    m_fUnusedTime -= (TFLOAT)iSteps * m_fTimeStep;
 }
 
 // Adds the frame time to the age of a particle with a lifetime (not -1)

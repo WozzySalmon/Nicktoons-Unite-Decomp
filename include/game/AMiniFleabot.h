@@ -72,9 +72,9 @@ public:
     // sets its owner and bone; StopJumpEffect calls its slot 7).
     AProjectileFleabotBomb *m_pBomb;
     TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light
-    TFLOAT m_fScale1; // 0x484: the model's first scale
-    TFLOAT m_fScale2; // 0x488: the model's second scale
-    TFLOAT m_fScale3; // 0x48C: the model's third scale
+    TFLOAT m_fPulseTime; // 0x484: time since the pulse started
+    TFLOAT m_fPulseGrowth; // 0x488: how fast it grows
+    TFLOAT m_fPulseScale; // 0x48C: its scale
     ALinearPair m_oPulse; // 0x490..0x4A3: two animated values
     TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
     AParticleBurst m_oShockwave; // 0x4B0..0x507: the shockwave effect

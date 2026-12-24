@@ -42,7 +42,7 @@ public:
     void *m_pUnk4;         // 0x04: the entity's rotation
     TUnk7F086FF4 *m_pUnk8; // 0x08: the entity's translation as a vector record
     TUINT8 m_aUnk0C[0x4];  // 0x0C
-    TVector4 m_vScale;     // 0x10 (0xE0 in the entity): the shrink colour
+    TVector4 m_vScale; // 0x10 (0xE0 in the entity): the scale
     TINT m_iUnk20;         // 0x20 (0xF0 in the entity)
     TINT m_iVisibility;         // 0x24 (0xF4 in the entity): the static mesh's visibility state
     TFLOAT m_fUnk28;       // 0x28 (0xF8 in the entity)

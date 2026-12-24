@@ -51,7 +51,7 @@ ADamageBoostEffect::~ADamageBoostEffect()
 
 void ADamageBoostEffect::Create(const TString8 &a_rName1, const TString8 &a_rName2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3)
 {
-    m_fScales = a_fUnk1;
+    m_fTurnSpeed = a_fUnk1;
     m_fUnk6C = a_fUnk2;
     m_aUnk0[0] = lbl_801958A0->CreateInstance(a_rName1);
     if (a_rName2.Length() == 0)
@@ -96,7 +96,7 @@ void ADamageBoostEffect::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
     m_oUnk50.Update(a_fScale);
     m_oMatrix.RotateX2(m_oUnk50.GetValue() - fOld);
 
-    m_aUnk0[0]->AddTurn(m_fScales * a_fScale);
+    m_aUnk0[0]->AddTurn(m_fTurnSpeed * a_fScale);
     if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->AddTurn(m_fUnk6C * a_fScale);
 

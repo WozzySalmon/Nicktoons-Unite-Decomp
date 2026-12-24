@@ -222,10 +222,10 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
                         a_pParticle->m_fUnk5C;
         AParticleManager *pManager = AParticleManager::ms_pSingleton;
         TVector4 v0, v1, v2, v3;
-        v0.Multiply(pManager->m_vCorners, fScale);
-        v2.Multiply(pManager->m_vUnk110, fScale);
-        v1.Multiply(pManager->m_vUnk100, fScale);
-        v3.Multiply(pManager->m_vUnk120, fScale);
+        v0.Multiply(pManager->m_vCornerBottomLeft, fScale);
+        v2.Multiply(pManager->m_vCornerTopLeft, fScale);
+        v1.Multiply(pManager->m_vCornerBottomRight, fScale);
+        v3.Multiply(pManager->m_vCornerTopRight, fScale);
         a_rB.AsVector3() = (v0 + vPosition).AsVector3();
         a_rA.AsVector3() = (v2 + vPosition).AsVector3();
         a_rD.AsVector3() = (v1 + vPosition).AsVector3();

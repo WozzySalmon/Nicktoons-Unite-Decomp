@@ -34,7 +34,7 @@ public:
     // unit's float constants.
     static TFLOAT UnkStripped() TSTRIPPED;
 
-    TFLOAT m_fSpinTime;            // 0x170: accumulated animation time
+    TFLOAT m_fSpinTime; // 0x170: time it has been spinning
     TINT m_iGhostPortal;              // 0x174: the ghost variant (1)
     ALinearPair m_oScroll;      // 0x178..0x18B: the portal's effect state
     TRef<AModelInstance> m_pPortalModel; // 0x18C: counted "fx_portal_02" model

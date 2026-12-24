@@ -56,22 +56,22 @@ public:
     // Its strings are the ones GetLevelByName's table points to.
     static const TCHAR *UnkStripped(TINT a_iLevel) TSTRIPPED;
 
-    TFLOAT m_fChangeDelayLeft;                  // 0x110
-    TFLOAT m_fHeight;                  // 0x114: current water height
-    TFLOAT m_fTargetHeight;                  // 0x118: level of the current state
-    TINT m_iHasWater;                    // 0x11C: enabled
-    TINT m_iLevel;                    // 0x120: water level
+    TFLOAT m_fChangeDelayLeft; // 0x110: time before the level starts to move
+    TFLOAT m_fHeight; // 0x114: current height (0 empty, 1 full)
+    TFLOAT m_fTargetHeight; // 0x118: height of the current level
+    TINT m_iHasWater; // 0x11C: 0 once the height is 0
+    TINT m_iLevel; // 0x120: water level (0 to 3)
     TINT m_iWaterState;                    // 0x124: 0 falling, 1 rising, 2 stopped
-    TFLOAT m_fWaterDepth;                  // 0x128: UV scroll speed
+    TFLOAT m_fWaterDepth; // 0x128: "WaterDepth"
     TUINT8 m_aUnk12C[4];               // 0x12C
     TVector4 m_vFullPosition;                // 0x130: the full position
-    TINT m_iHits;                    // 0x140: hit counter
-    TFLOAT m_fRiseCooldown;                  // 0x144: hit counter's limit
-    TINT m_iInfiniteWater;                    // 0x148: InfiniteWater
-    TFLOAT m_fChangeDelay;                  // 0x14C: water height
-    TFLOAT m_fRiseDelay;                  // 0x150: full height
-    TINT m_iHitsToRise;                    // 0x154: hit counter's period
-    TFLOAT m_fLevelSpeed;                  // 0x158: rise/fall speed per level
+    TINT m_iHits; // 0x140: hits by the water spray
+    TFLOAT m_fRiseCooldown; // 0x144: time before hits can raise it again
+    TINT m_iInfiniteWater; // 0x148: "InfiniteWater"
+    TFLOAT m_fChangeDelay; // 0x14C: what m_fChangeDelayLeft starts at
+    TFLOAT m_fRiseDelay; // 0x150: what m_fRiseCooldown starts at
+    TINT m_iHitsToRise; // 0x154: the hits that raise it one level
+    TFLOAT m_fLevelSpeed; // 0x158: height gained or lost per second
     TINT m_iToggle;                    // 0x15C: toggle
     TINT m_iFrozen;                    // 0x160: frozen
     ALinearPair m_oUnk164;             // 0x164

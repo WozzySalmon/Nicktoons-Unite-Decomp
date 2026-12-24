@@ -132,7 +132,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     case 0xB5: {
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pOwner;
-        if (static_cast<APlankton &>(rOwner).m_iNumMinions != 1)
+        if (static_cast<APlankton &>(rOwner).m_iMinionsStarted != 1)
             return;
         OnTaskFinished(0xB5, 0);
         break;

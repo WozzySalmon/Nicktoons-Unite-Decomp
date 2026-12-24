@@ -238,7 +238,7 @@ public:
     TINT m_iUnk288;          // 0x288
     TINT m_iUnk28C;          // 0x28C
     TFLOAT m_fUnk290;        // 0x290
-    TINT m_iUnk294;          // 0x294: ACalamitousBehaviour tests it with m_iHealth; ACrockerBehaviour's slot 14 reads it
+    TINT m_iPendingLife; // 0x294: life still to be added (or taken, below 0) a step at a time
     // The two weapon-swing trails (made by ANTCharEntity::EnableTrail, sampled by
     // UpdateTrail): their state blocks and their lists of samples. Both are
     // T2Arrays: the destructor's loop index and UpdateTrail's list reloads

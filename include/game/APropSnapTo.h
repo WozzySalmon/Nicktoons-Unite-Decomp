@@ -25,8 +25,8 @@ public:
     // out-of-line copy out of the link.)
     TBOOL CanSnap() const TSTRIPPED;
 
-    TINT m_iActive;           // 0xD0: the "ActiveOnce" property
-    TINT m_iActiveOnce;           // 0xD4: the "Active" property
+    TINT m_iActive; // 0xD0: the "Active" property
+    TINT m_iActiveOnce; // 0xD4: the "ActiveOnce" property
     TUINT8 m_aUnkD8[0x8];    // 0xD8
 };
 

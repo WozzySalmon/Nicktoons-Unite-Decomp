@@ -212,8 +212,8 @@ public:
     TFLOAT m_fUnk334; // 0x334
     TPString8 m_strAnimationOnFrozen; // 0x338
     ANamedAnimation *m_pAnimation33C; // 0x33C
-    TINT m_iCallback; // 0x340, "AnimationOnTouch"
-    TINT m_iCallbackArg; // 0x344, "AnimationOnTrigger"
+    TINT m_iCallback; // 0x340: a function, or 0
+    TINT m_iCallbackArg; // 0x344: what it is called with
     TINT m_iPropMaterial; // 0x348: the material (SetMaterialByName); picks the explosion effect
     TINT m_aiBones34C[4]; // 0x34C..0x35B: the explosion bone indices (-1: the prop's position)
     TINT m_iNumExplosions; // 0x35C: the number of explosions

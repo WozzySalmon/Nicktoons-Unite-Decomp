@@ -33,7 +33,7 @@ public:
     TINT m_bFadingIn;       // 0x4
     TFLOAT m_fDuration;     // 0x8
     TFLOAT m_fTime;         // 0xC
-    TFLOAT m_fAmount;        // 0x10: alpha at the end of the fade
+    TFLOAT m_fAmount; // 0x10: how much of the way the fade goes (1: all)
     TFLOAT m_fAlpha;        // 0x14
     TFLOAT m_fStartAlpha;        // 0x18: alpha when the fade started
 };

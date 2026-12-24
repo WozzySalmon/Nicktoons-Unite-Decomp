@@ -97,7 +97,7 @@ void AExplosionEffect::Start(const TVector4 &a_rPosition, const TPString8 &a_rNa
         m_aModels[2]->SetPosition(a_rPosition);
         m_aModels[2]->SetOpacity(0.0f);
         m_aModels[2]->SetVisible(1);
-        m_aModels[2]->m_fUnk30 = lbl_801984D0;
+        m_aModels[2]->m_fTurn = lbl_801984D0;
     }
 
     // The rats share one emitter for their shadows.

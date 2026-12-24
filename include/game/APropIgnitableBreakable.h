@@ -55,7 +55,7 @@ public:
     TPString8 m_strFireType;      // 0x2B0: "FireType"
     TPString8 m_strSmokeType;      // 0x2B4: "SmokeType"
     TPString8 m_strSmokeOffType;      // 0x2B8: "SmokeOffType"
-    TFLOAT m_fSmokeOffset;          // 0x2BC: "GlowSize", default 0.3
+    TFLOAT m_fSmokeOffset; // 0x2BC: "SmokeOffset", default 0.3
     AParticleSystemGeneric *m_pFireEffect; // 0x2C0: the ignite flame effect
     AParticleSystemGeneric *m_pSmokeEffect; // 0x2C4: the smoke effect
     TRef<AModelInstance> m_pGlowModel; // 0x2C8: "GlowModel", counted

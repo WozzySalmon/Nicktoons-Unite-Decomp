@@ -462,7 +462,7 @@ void ADoomsdayTrooper::OnDeath()
     // Death: clears the flags, plays the trooper explosion at slot 29's
     // centre, drops the shield and runs AEnemy's death handling.
     ANTCharEntity *pChar = this;
-    pChar->m_iUnk294 = 0;
+    pChar->m_iPendingLife = 0;
     m_iHealth = 0;
     SetStunEffect(0);
     AExplosionManager::GetSingleton()->StartExplosion(GetCentre(), lbl_80196F18, lbl_80196F14,
@@ -476,7 +476,7 @@ void ADoomsdayTrooper::OnDeath()
 
 void ADoomsdayTrooper::Die()
 {
-    m_iUnk294 = 0;
+    m_iPendingLife = 0;
     m_iHealth = 0;
     FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(0x10);
 }
@@ -753,7 +753,7 @@ void ADoomsdayTrooper::UpdateMissileEffect(TFLOAT a_fDeltaTime)
             if (m_fUnk42C < 0.0f) {
                 m_fUnk42C = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.05f, 0.1f);
                 TFLOAT fTwoPi = lbl_801984D0;
-                m_pModel428->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
+                m_pModel428->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
             }
         }
         m_pModel428->SetPosition(vTip);

@@ -144,7 +144,7 @@ void AEnemy::Reset(TINT a_iUnk)
         m_fCurrentScale = 0.99f;
         m_iUnk3A0 = 0;
         m_fStunTime = 0.0f;
-        pChar->m_iUnk294 = 0;
+        pChar->m_iPendingLife = 0;
         m_oComponents.m_pMotor->SetSteeringEnabled(1);
         SetEnemyOpacity(1.0f);
         pChar->m_pCollision->m_iFlags = lbl_80197CF8 & ~0x10;
@@ -213,7 +213,7 @@ void AEnemy::Tick(TFLOAT a_fDeltaTime)
             m_iUnk3A0 = 0;
     }
     ANTCharEntity *pChar = this;
-    if (pChar->m_iUnk294 != 0)
+    if (pChar->m_iPendingLife != 0)
         UpdatePendingLife(a_fDeltaTime);
     if (m_pDoodleLure != TNULL) {
         m_fUnk3E8 -= a_fDeltaTime;

@@ -149,7 +149,7 @@ void AProjectileDoomsdayLaser::Update(TFLOAT a_fDeltaTime)
             TFLOAT fMax = 0.1f;
             m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
             TFLOAT fTwoPi = lbl_801984D0;
-            m_pUnk40->m_fUnk30 = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
+            m_pUnk40->m_fTurn = fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat();
         }
     }
 

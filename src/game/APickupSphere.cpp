@@ -27,13 +27,13 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
                              TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4,
                              TFLOAT a_fUnk5, TFLOAT a_fUnk6, TFLOAT a_fUnk7, TFLOAT a_fUnk8)
     : APickup2(a_iUnk160, a_rName, 1, a_fUnk4)
-    , m_oGlow(a_fUnk2, a_fUnk3, 30.0f)
+    , m_oHover(a_fUnk2, a_fUnk3, 30.0f)
     , m_oGroundParticle()
     , m_fParticleScale(a_fUnk1)
     , m_fSpin1(a_fUnk5)
     , m_fSpin2(a_fUnk6)
-    , m_fScaleSpeed1(a_fUnk7)
-    , m_fScaleSpeed2(a_fUnk8)
+    , m_fTurnSpeed1(a_fUnk7)
+    , m_fTurnSpeed2(a_fUnk8)
     , m_iEffectRunning(1)
 {
     m_aModels[0] = lbl_801958A0->CreateInstance(a_rName2);
@@ -78,7 +78,7 @@ void APickupSphere::Activate()
     m_aModels[0]->SetVisible(1);
     if (RefDiffers(0, &m_aModels[1]))
         m_aModels[1]->SetVisible(1);
-    m_oGlow.StartAtMaximum();
+    m_oHover.StartAtMaximum();
 
     if ((m_ucEntityBits & 0x10) != 0) {
         TBOOL bUnk = (m_oGroundParticle.m_pParticle != TNULL) ? TTRUE : TFALSE;
@@ -144,11 +144,11 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
         return;
 
     TVector4 vNow = GetTranslation();
-    m_vFollowed += vNow - vOld;
-    m_oGlow.Update(a_fDeltaTime);
+    m_vBasePosition += vNow - vOld;
+    m_oHover.Update(a_fDeltaTime);
 
-    TVector4 vPos = m_vFollowed;
-    vPos.y += m_oGlow.GetValue();
+    TVector4 vPos = m_vBasePosition;
+    vPos.y += m_oHover.GetValue();
     APickup2::SetPosition(vPos);
     UpdateSpherePosition(a_fDeltaTime);
 
@@ -157,9 +157,9 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
     pTransform->RotateX2(m_fSpin1 * a_fDeltaTime);
     pTransform->RotateY2(m_fSpin2 * a_fDeltaTime);
     SetMatrix(*pTransform);
-    m_aModels[0]->AddTurn(m_fScaleSpeed1 * a_fDeltaTime);
+    m_aModels[0]->AddTurn(m_fTurnSpeed1 * a_fDeltaTime);
     if (RefDiffers(0, &m_aModels[1]))
-        m_aModels[1]->AddTurn(m_fScaleSpeed2 * a_fDeltaTime);
+        m_aModels[1]->AddTurn(m_fTurnSpeed2 * a_fDeltaTime);
 }
 
 void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
@@ -176,17 +176,17 @@ void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
 
 void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
 {
-    m_vFollowed = a_rcPosition;
-    m_vFollowed.y -= m_fUnk110;
-    TVector4 vPos = m_vFollowed;
-    vPos.y += m_oGlow.m_fValue;
+    m_vBasePosition = a_rcPosition;
+    m_vBasePosition.y -= m_fUnk110;
+    TVector4 vPos = m_vBasePosition;
+    vPos.y += m_oHover.m_fValue;
     APickup2::SetPosition(vPos);
     UpdateSpherePosition(0.0f);
 }
 
 void APickupSphere::PostCreate()
 {
-    m_vUnk140 = m_vFollowed;
+    m_vUnk140 = m_vBasePosition;
     m_vUnk140.y += m_fUnk110;
 }
 

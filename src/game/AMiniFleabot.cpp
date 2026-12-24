@@ -70,8 +70,8 @@ TDEFINE_CLASS(AMiniFleabot, AEnemy, 0x10000, 16);
 AMiniFleabot::AMiniFleabot()
     : AEnemy(lbl_80197138), m_iUnk400(0), m_iUnk404(0), m_iUnk408(0),
       m_iLineOfSight(1), m_iFootBone(-1), m_iGunBone(-1), m_pBomb(TNULL),
-      m_fAttackTime(0.0f), m_fAttackRunning(0.0f), m_fScale1(0.0f), m_fScale2(0.0f),
-      m_fScale3(0.0f),
+      m_fAttackTime(0.0f), m_fAttackRunning(0.0f), m_fPulseTime(0.0f), m_fPulseGrowth(0.0f),
+      m_fPulseScale(0.0f),
       // The effect's second argument is loaded as an integer, as in
       // AProjectileAirBlastGrenade and AProjectileFreezeRayCharged.
       m_oPulse(0.5f, 0.0f), m_oShockwave(lbl_80196F48, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
@@ -590,9 +590,9 @@ void AMiniFleabot::StartShockwave()
         }
     }
 
-    m_fScale1 = 0.0f;
-    m_fScale2 = 2.5f;
-    m_fScale3 = 0.1f;
+    m_fPulseTime = 0.0f;
+    m_fPulseGrowth = 2.5f;
+    m_fPulseScale = 0.1f;
 }
 
 void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
@@ -601,33 +601,33 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
         return;
 
     m_oShockwave.Update(a_fDeltaTime);
-    m_fScale2 += a_fDeltaTime * -2.5f;
-    m_fScale1 += a_fDeltaTime;
+    m_fPulseGrowth += a_fDeltaTime * -2.5f;
+    m_fPulseTime += a_fDeltaTime;
     m_oPulse.Update(a_fDeltaTime);
     m_oModelRefs[1]->SetFXMeshValues(m_oPulse.m_fUnk0, 0, m_oPulse.GetUnk4(), 0);
-    if (m_fScale1 > 0.6f) {
+    if (m_fPulseTime > 0.6f) {
         StopShockwave();
         return;
     }
 
     TFLOAT fAlpha = 0.0f;
-    if (m_fScale1 < 0.05f)
-        fAlpha = m_fScale1 * 20.0f;
+    if (m_fPulseTime < 0.05f)
+        fAlpha = m_fPulseTime * 20.0f;
     else
-        fAlpha = 1.0f - (m_fScale1 - 0.05f) * 1.8181818f;
+        fAlpha = 1.0f - (m_fPulseTime - 0.05f) * 1.8181818f;
     m_oModelRefs[0]->SetOpacity(fAlpha);
     m_oModelRefs[1]->SetOpacity(fAlpha);
 
-    m_fScale3 += m_fScale2 * a_fDeltaTime;
+    m_fPulseScale += m_fPulseGrowth * a_fDeltaTime;
     TVector4 vScale = TVector4::VEC_ZERO;
-    vScale.x = m_fScale3;
-    vScale.z = m_fScale3;
+    vScale.x = m_fPulseScale;
+    vScale.z = m_fPulseScale;
     vScale.y = 0.8f;
-    m_oModelRefs[0]->m_vScale.Set(m_fScale3, m_fScale3, m_fScale3, 1.0f);
+    m_oModelRefs[0]->m_vScale.Set(m_fPulseScale, m_fPulseScale, m_fPulseScale, 1.0f);
     m_oModelRefs[1]->m_vScale = vScale;
 
     TVector4 vSphere = m_vTranslation;
-    TFLOAT fRadius = m_fScale3 * 0.44f;
+    TFLOAT fRadius = m_fPulseScale * 0.44f;
     vSphere.w = fRadius;
     TUINT32 uiCount;
     AEntityHashResult *apFound =

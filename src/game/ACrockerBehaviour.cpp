@@ -65,7 +65,7 @@ void ACrockerBehaviour::SelectSchedule()
         break;
     case 0:
         if (pBoss->IsStageTimeUp()) {
-            if (((ANTCharEntity *)pEntity)->m_iHealth + ((ANTCharEntity *)pEntity)->m_iUnk294 <
+            if (((ANTCharEntity *)pEntity)->m_iHealth + ((ANTCharEntity *)pEntity)->m_iPendingLife <
                 ((ANTCharEntity *)pEntity)->m_iMaxHealth)
                 bLowHealth = TTRUE;
             else

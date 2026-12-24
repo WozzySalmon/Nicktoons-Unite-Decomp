@@ -32,7 +32,7 @@ public:
     TFLOAT UnkStripped1() TSTRIPPED;
     TFLOAT UnkStripped2() TSTRIPPED;
 
-    TINT m_iDoorState;                         // 0x170: the trigger's state in APropDoorTrigger
+    TINT m_iDoorState; // 0x170: the state (APropDoorTrigger sets it too)
     TINT m_iUnk174;                         // 0x174
     TINT m_iUnk178;                         // 0x178
     TUINT8 m_aUnk17C[4];                    // 0x17C..0x17F

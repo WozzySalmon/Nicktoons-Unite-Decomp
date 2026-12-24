@@ -38,7 +38,7 @@ public:
     void ShowBumpMessage();
 
     TINT m_iUnk2F0;                  // 0x2F0
-    TPString8 m_strPathName;           // 0x2F4: name of the target path entity
+    TPString8 m_strTargetPath;           // 0x2F4: name of the target path entity
     ANTWorldEntity *m_pPathStart;       // 0x2F8: the entity found by its name
     ANTWorldEntity *m_apTargets[16];   // 0x2FC: the entities found by name
     T2Array<TString8, 16> m_aAnimationNames; // 0x33C: 16 animation names

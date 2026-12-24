@@ -39,7 +39,7 @@ public:
     TINT m_iFadePhase;            // 0x78: the fading-to-black phase
     TFLOAT m_fBrightness;          // 0x7C: the brightness to fade
     TFLOAT m_fScale;          // 0x80: the model's scale
-    TINT m_iReactions;            // 0x84: how many reactions to run
+    TINT m_iBig; // 0x84: 1: bigger, and lures three enemies instead of one
 
     ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec);
     virtual ~ADoodleLure(); // the deleting destructor (fn_7F12999C)

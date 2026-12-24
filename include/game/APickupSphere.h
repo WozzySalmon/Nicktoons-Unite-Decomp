@@ -40,14 +40,14 @@ public:
     void UpdateSpherePosition(TFLOAT a_fUnk);
 
     TRef<AModelInstance> m_aModels[2]; // 0x180..0x187: the models by name
-    AOscillatingValue m_oGlow;            // 0x188..0x19F: the glow controller
+    AOscillatingValue m_oHover; // 0x188..0x19F: how far it floats up and down
     AGroundParticle m_oGroundParticle;            // 0x1A0..0x20F: the scale controller
-    TVector4 m_vFollowed;                // 0x210..0x21F: the followed translation
+    TVector4 m_vBasePosition; // 0x210..0x21F: its position without the floating
     TFLOAT m_fParticleScale;                  // 0x220: the effect's particle scale
     TFLOAT m_fSpin1;                  // 0x224: rotation speed
     TFLOAT m_fSpin2;                  // 0x228: rotation speed
-    TFLOAT m_fScaleSpeed1;                  // 0x22C: model scale speed
-    TFLOAT m_fScaleSpeed2;                  // 0x230: second model scale speed
+    TFLOAT m_fTurnSpeed1; // 0x22C: the model's turning speed
+    TFLOAT m_fTurnSpeed2; // 0x230: the second model's turning speed
     TINT m_iEffectRunning;                    // 0x234: the effect is running
     TUINT8 m_aUnk238[8];               // 0x238..0x23F
 };

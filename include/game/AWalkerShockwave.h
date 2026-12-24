@@ -33,9 +33,9 @@ public:
 
     ANamedAnimation *m_pAnim;       // 0x150: the named animation
     ANTWorldEntity *m_pOwner154; // 0x154: the entity the wave is aimed at
-    TFLOAT m_fTime;            // 0x158: -1 while inactive
+    TFLOAT m_fTime; // 0x158: time since it started, -1 while inactive
     TRef<AModelInstance> m_pModel; // 0x15C: "fx_walkershockwaveadd"
-    TINT m_iPhase;              // 0x160: the shield type to hit
+    TINT m_iPhase; // 0x160: the phase it hits (players and shields)
     TUINT8 m_aUnk164[0xC];       // 0x164..0x16F
 
     // Stand-in for the empty string the original keeps after "bad_alloc".

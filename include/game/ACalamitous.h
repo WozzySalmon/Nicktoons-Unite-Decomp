@@ -114,11 +114,11 @@ public:
     TFLOAT m_fMoveBackDelay; // 0x4A4: the delay before the move back
     TINT m_iSpawnRow;   // 0x4A8: the row of the spawn table
     TINT m_iSpawnEntry;   // 0x4AC: the next entry of that row
-    TVector4 m_vOldPosition; // 0x4B0..0x4BF: the boss's old position
-    TVector4 m_vPlayerPosition; // 0x4C0..0x4CF: the player's position
+    TVector4 m_vLowPosition; // 0x4B0..0x4BF: where it was when it went up
+    TVector4 m_vHighPosition; // 0x4C0..0x4CF: 10 above that
     ACalamitousTurret *m_apTurret[4]; // 0x4D0..0x4DF
     AShield *m_apShield[4]; // 0x4E0..0x4EF: one shield per character
-    TINT m_aiSpawnOffsets[4]; // 0x4F0..0x4FF: spawn offsets
+    TINT m_aiCharacterHealth[4]; // 0x4F0..0x4FF: each character's health
     AVladFistAttack m_oFistAttack; // 0x500..0x557: the Vlad fists attack
     TUINT8 m_aUnk558[0x8]; // 0x558..0x55F
     AShrinkRayEffect m_oShrinkRay; // 0x560..0x847: the shrink ray
@@ -134,7 +134,7 @@ public:
     TFLOAT m_fUnk870; // 0x870
     TINT m_iUnk874; // 0x874
     TUINT8 m_aUnk878[0x8]; // 0x878..0x87F
-    TVector4 m_vecUnk880; // 0x880..0x88F
+    TVector4 m_vBasePosition; // 0x880..0x88F: its own position
 };
 
 #endif

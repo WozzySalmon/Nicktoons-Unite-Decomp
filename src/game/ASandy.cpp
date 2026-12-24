@@ -179,7 +179,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
         m_fMoveSpeed = 12.0f;
     m_oComponents.m_pMotor->SetMaxSpeed(m_fMoveSpeed * m_fSpeedBoost + m_fMoveSpeed);
 
-    if (m_iUnk294 != 0) {
+    if (m_iPendingLife != 0) {
         if (m_pHudElement != TNULL)
             m_pHudElement->m_pShown->StartColourAnimation(1, 0);
         UpdatePendingLife(a_fDeltaTime);

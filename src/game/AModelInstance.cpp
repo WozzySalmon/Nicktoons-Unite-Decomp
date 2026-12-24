@@ -162,7 +162,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 // the hook it leaves in the transform object.
 AModelInstance::AModelInstance(AModel *a_pModel, TModelSceneObjectView *a_pTransform, TINT a_iUnk)
     : m_pSceneObject(a_pTransform), m_oEmitter8(this), m_iFlags(0), m_pModel(a_pModel),
-      m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
+      m_vScale(1.0f, 1.0f, 1.0f, 1.0f), m_fTurn(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vAmbientColour(0.0f, 0.0f, 0.0f, 1.0f),
       m_vUnk70(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk80(0.0f, 0.0f, 0.0f, 1.0f)
 {
@@ -676,17 +676,17 @@ void AModelInstance::SetObjectOpacity(TFLOAT a_fUnk)
 // Keeps the angle at 0x30 in [0, 2 pi] after adding a turn.
 void AModelInstance::AddTurn(TFLOAT a_fUnk)
 {
-    m_fUnk30 += a_fUnk;
-    if (lbl_801984D0 < m_fUnk30) {
+    m_fTurn += a_fUnk;
+    if (lbl_801984D0 < m_fTurn) {
         do {
-            m_fUnk30 -= lbl_801984D0;
-        } while (lbl_801984D0 < m_fUnk30);
+            m_fTurn -= lbl_801984D0;
+        } while (lbl_801984D0 < m_fTurn);
     }
-    TFLOAT fAngle = m_fUnk30;
+    TFLOAT fAngle = m_fTurn;
     if (fAngle < 0.0f) {
         do {
             fAngle += lbl_801984D0;
-            m_fUnk30 = fAngle;
+            m_fTurn = fAngle;
         } while (fAngle < 0.0f);
     }
 }
@@ -737,8 +737,8 @@ void AModelInstance::FaceCamera()
         rUp.y = -rUp.y;
         rUp.z = -rUp.z;
     }
-    if (m_fUnk30 != 0.0f)
-        mTurn.RotateZ2(m_fUnk30);
+    if (m_fTurn != 0.0f)
+        mTurn.RotateZ2(m_fTurn);
     ::GetModelPosition(this, mTurn.GetTranslation());
     SetMatrix(mTurn);
 }

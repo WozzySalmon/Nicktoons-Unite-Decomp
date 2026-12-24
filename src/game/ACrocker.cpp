@@ -528,7 +528,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     UpdateFacing(a_fDeltaTime);
     UpdateWandEffect();
     ANTCharEntity *pChar = this;
-    if (pChar->m_iUnk294 != 0)
+    if (pChar->m_iPendingLife != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
     ((AAttackSlots *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);

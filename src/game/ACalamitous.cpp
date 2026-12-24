@@ -215,7 +215,7 @@ ACalamitous::ACalamitous()
     , m_vecUnk440(TVector4::VEC_ZERO)
     , m_oFistAttack(this)
     , m_pCollision854(TNULL)
-    , m_vecUnk880(m_vTranslation)
+    , m_vBasePosition(m_vTranslation)
 {
     {
         ANTCharEntity *pChar = this;
@@ -231,7 +231,7 @@ ACalamitous::ACalamitous()
         pChar->m_iMaxHealth = iHealth;
         m_iHealth = iHealth;
         for (TINT i = 0; i < 4; i++) {
-            m_aiSpawnOffsets[i] = m_iMaxHealth;
+            m_aiCharacterHealth[i] = m_iMaxHealth;
             m_aiUnk47C[i] = 0;
             m_afTurretTimes[i] = 0.0f;
         }
@@ -283,7 +283,7 @@ ACalamitous::ACalamitous()
     m_apTurret[2]->SetActorName("CalamitousB3");
     m_apTurret[3]->SetActorName("CalamitousB4");
     m_pCollision854 = (ACalamitousCollisionEntity *)ANTEntityManager::ms_pSingleton->CreateEntity(&ACalamitousCollisionEntity::ms_oClass);
-    m_pCollision854->SetPosition(m_vecUnk880);
+    m_pCollision854->SetPosition(m_vBasePosition);
     GetModelRef(pChar)->Unk7F05D0AC();
     pChar->ANTWorldEntity::AddMarker(new AModelMarker(5, s_strACalamitousInteraction.m_oString, 1.0f));
     CreateVoice();
@@ -307,7 +307,7 @@ ACalamitous::~ACalamitous()
 // generators and the iris door, resets the cages and sets the spawn counts.
 void ACalamitous::PostCreate()
 {
-    m_vecUnk880 = m_vTranslation;
+    m_vBasePosition = m_vTranslation;
     ANTWorldEntityAnimated::PostCreate();
     m_iUnk86C = 0;
 
@@ -346,9 +346,9 @@ void ACalamitous::PostCreate()
     pGenerator->m_iUnk1CC = (TINT)OnGeneratorToggled;
     pGenerator->m_iUnk1D0 = (TINT)this;
 
-    m_vOldPosition = m_vecUnk880;
-    m_vPlayerPosition = m_vOldPosition;
-    m_vPlayerPosition.y += 10.0f;
+    m_vLowPosition = m_vBasePosition;
+    m_vHighPosition = m_vLowPosition;
+    m_vHighPosition.y += 10.0f;
 
     oName.Format("irisdoor");
     m_pArenaDoor = (APropDoorManual *)ANTWorldEntity::FindEntity(
@@ -409,7 +409,7 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
     MoveToCurrentCharacter();
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::Tick(a_fDeltaTime);
-    if (pChar->m_iUnk294 != 0)
+    if (pChar->m_iPendingLife != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);
     TVector4 vUnk = GetCentre();
@@ -420,9 +420,9 @@ void ACalamitous::Tick(TFLOAT a_fDeltaTime)
     Update(&m_oShrinkRay, a_fDeltaTime);
     UpdateAimBlend(a_fDeltaTime);
     UpdateShrinkRayGrenades(a_fDeltaTime);
-    if (GetState() != 0xA1 && pChar->m_iUnk294 != m_aiSpawnOffsets[m_iCharacter] - m_iHealth) {
-        pChar->m_iUnk294 = 0;
-        AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
+    if (GetState() != 0xA1 && pChar->m_iPendingLife != m_aiCharacterHealth[m_iCharacter] - m_iHealth) {
+        pChar->m_iPendingLife = 0;
+        AddLife(m_aiCharacterHealth[m_iCharacter] - m_iHealth);
     }
 }
 
@@ -469,12 +469,12 @@ void ACalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         } else {
             TINT iCharacter = m_iCharacter;
             m_fUnk418 = 0.5f;
-            m_aiSpawnOffsets[iCharacter] -= GetAttackDamage(a_iUnk);
-            if (m_aiSpawnOffsets[m_iCharacter] < 0)
-                m_aiSpawnOffsets[m_iCharacter] = 0;
+            m_aiCharacterHealth[iCharacter] -= GetAttackDamage(a_iUnk);
+            if (m_aiCharacterHealth[m_iCharacter] < 0)
+                m_aiCharacterHealth[m_iCharacter] = 0;
             ANTCharEntity *pChar = this;
-            pChar->m_iUnk294 = 0;
-            AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
+            pChar->m_iPendingLife = 0;
+            AddLife(m_aiCharacterHealth[m_iCharacter] - m_iHealth);
             m_apTurret[m_iCharacter]->PlayHitAnimation();
             PlayCharacterSound(m_iCharacter, (const TVector3 *)a_pOut);
         }
@@ -509,8 +509,8 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
                 m_iCharacter = GetBehaviour(this)->PickNextCharacter();
                 m_fUnk858 = 1.0f;
                 if (bUsed) {
-                    pChar->m_iUnk294 = 0;
-                    AddLife(m_aiSpawnOffsets[m_iCharacter] - m_iHealth);
+                    pChar->m_iPendingLife = 0;
+                    AddLife(m_aiCharacterHealth[m_iCharacter] - m_iHealth);
                 }
             }
             switch (m_iCharacter) {
@@ -538,8 +538,8 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
             } else {
                 SetState(2, -1.0f);
                 ANTCharEntity *pChar = this;
-                pChar->m_iUnk294 = 0;
-                m_iHealth = m_aiSpawnOffsets[m_iCharacter];
+                pChar->m_iPendingLife = 0;
+                m_iHealth = m_aiCharacterHealth[m_iCharacter];
             }
         }
     }
@@ -628,12 +628,12 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         m_iSpawnRow = ARandom::GetSingleton()->m_oRandom.GetInt(3);
         break;
     case 0xA9: {
-        TVector4 vPath = m_vOldPosition - m_vPlayerPosition;
+        TVector4 vPath = m_vLowPosition - m_vHighPosition;
         TVector4 vDirection = vPath;
         vDirection.Normalise();
         TFLOAT fLength = vPath.Magnitude();
-        const TVector4 &rPosition = m_vecUnk880;
-        TVector4 vOffset = rPosition - m_vPlayerPosition;
+        const TVector4 &rPosition = m_vBasePosition;
+        TVector4 vOffset = rPosition - m_vHighPosition;
         m_fMoveTime = vOffset.DotProduct3(vDirection) * 3.0f / fLength;
         m_fMoveBackDelay = g_pUnk80195B1C->m_pUnkC->m_fCalamitousMoveBackDelay;
         m_pArenaDoor->CloseManually();
@@ -690,7 +690,7 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
             vDirection.w = 1.0f;
             TMath::SinCos(m_fUnk870, vDirection.z, vDirection.x);
         } else {
-            const TVector4 &rPosition = m_vecUnk880;
+            const TVector4 &rPosition = m_vBasePosition;
             vDirection = ACameraController::ms_pSingleton->GetUnk1A0() - rPosition;
             vDirection.y = 0.0f;
             vDirection.NormaliseXZ();
@@ -705,7 +705,7 @@ void ACalamitous::UpdateFacing(TFLOAT a_fDeltaTime)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(GetModelRef(this));
-    oModel->SetPositionAndDirection(m_vecUnk880, GetFacing());
+    oModel->SetPositionAndDirection(m_vBasePosition, GetFacing());
 }
 
 APlayerEntity *ACalamitous::FindClosestFreePlayer()
@@ -1246,7 +1246,7 @@ void ACalamitous::UpdateMoveStates(TFLOAT a_fDeltaTime)
     case 0xA6: {
         m_fMoveTime += a_fDeltaTime;
         TVector4 vPosition;
-        vPosition.Lerp3(m_vOldPosition, m_vPlayerPosition, m_fMoveTime * (1.0f / 3.0f));
+        vPosition.Lerp3(m_vLowPosition, m_vHighPosition, m_fMoveTime * (1.0f / 3.0f));
         MoveShrinkRay(vPosition);
         if (m_fMoveTime >= 3.0f)
             SetState(0xA7, -1.0f);
@@ -1285,7 +1285,7 @@ void ACalamitous::UpdateMoveStates(TFLOAT a_fDeltaTime)
         if (m_fMoveTime > 3.0f)
             m_fMoveTime = 3.0f;
         TVector4 vPosition;
-        vPosition.Lerp3(m_vPlayerPosition, m_vOldPosition, m_fMoveTime * (1.0f / 3.0f));
+        vPosition.Lerp3(m_vHighPosition, m_vLowPosition, m_fMoveTime * (1.0f / 3.0f));
         MoveShrinkRay(vPosition);
         break;
     }
@@ -1309,8 +1309,8 @@ TVector4 ACalamitous::GetRandomSpawnPosition()
 
 TBOOL ACalamitous::HasReachedMoveStart()
 {
-    const TVector4 &rPosition = m_vecUnk880;
-    TVector4 vDiff = rPosition - m_vOldPosition;
+    const TVector4 &rPosition = m_vBasePosition;
+    TVector4 vDiff = rPosition - m_vLowPosition;
     return vDiff.MagnitudeSq() < 0.1f * 0.1f;
 }
 
@@ -1352,7 +1352,7 @@ TBOOL ACalamitous::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             vDirection.w = 1.0f;
             SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->SetFacing(vDirection);
-            GetModelRef(this)->SetPositionAndDirection(m_vecUnk880, GetFacing());
+            GetModelRef(this)->SetPositionAndDirection(m_vBasePosition, GetFacing());
         }
         GetAnim(this)->KillAllAnimations();
         SetState(2, -1.0f);
@@ -1368,7 +1368,7 @@ void ACalamitous::SetPosition(const TVector4 &a_rPosition)
     ANTCharEntity *pChar = this;
     pChar->ANTWorldEntityAnimated::SetPosition(a_rPosition);
     TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-    oModel->SetPosition(m_vecUnk880);
+    oModel->SetPosition(m_vBasePosition);
 }
 
 void ACalamitous::UpdateAimBlend(TFLOAT a_fDeltaTime)
@@ -1436,7 +1436,7 @@ void ACalamitous::DropAirBlastGrenade()
     }
     vDirection *= ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(6.0f, 7.0f);
     TVector4 vPosition;
-    vPosition = m_vecUnk880;
+    vPosition = m_vBasePosition;
     vPosition.y -= 3.0f;
     AProjectileAirBlastGrenade *pGrenade =
         (AProjectileAirBlastGrenade *)AProjectileManager::ms_pSingleton->Fire(9, vPosition, vDirection);
@@ -1464,8 +1464,8 @@ static TSTRIPPED TFLOAT ACalamitous_StrippedConstant2()
 // boss so that its current character's hand bone is there.
 void ACalamitous::MoveShrinkRay(TVector4 &a_rPosition)
 {
-    m_vecUnk880 = a_rPosition;
-    m_pCollision854->SetPosition(m_vecUnk880);
+    m_vBasePosition = a_rPosition;
+    m_pCollision854->SetPosition(m_vBasePosition);
     TVector4 vOffset;
     TMatrix44 oMatrix;
     {
@@ -1479,7 +1479,7 @@ void ACalamitous::MoveShrinkRay(TVector4 &a_rPosition)
         GetModelPosition(oModel, vModelPosition);
     }
     vOffset.Substract(vModelPosition);
-    SetPosition(m_vecUnk880 + vOffset);
+    SetPosition(m_vBasePosition + vOffset);
 }
 
 TFLOAT ACalamitous::GetDirectionAndDistance(TVector4 &a_rOut, const TVector4 &a_rFrom, const TVector4 &a_rTo)

@@ -27,7 +27,7 @@ public:
     TINT m_iUnkC;                    // 0xC
     TMatrix44 m_oMatrix;             // 0x10
     AOscillatingValue m_oUnk50;          // 0x50..0x67
-    TFLOAT m_fScales;                 // 0x68: the two models' scales
+    TFLOAT m_fTurnSpeed; // 0x68: the two models' turning speed
     TFLOAT m_fUnk6C;                 // 0x6C
 
     // The vtable pointer sits at 0x70, after the data of this class. GCC

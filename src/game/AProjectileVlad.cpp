@@ -105,13 +105,13 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         if (m_aModel50[0]) {
             m_aModel50[0]->SetPosition(m_vUnk10);
             m_aModel50[0]->SetOpacity(fSin * 0.5f + 0.5f);
-            m_aModel50[0]->m_fUnk30 = fSpread;
+            m_aModel50[0]->m_fTurn = fSpread;
             SetModelUnk20(m_aModel50[0], fScale);
         }
         if (m_aModel50[1]) {
             m_aModel50[1]->SetPosition(m_vUnk10);
             m_aModel50[1]->SetOpacity(fCos * 0.5f + 0.5f);
-            m_aModel50[1]->m_fUnk30 = -fSpread;
+            m_aModel50[1]->m_fTurn = -fSpread;
             SetModelUnk20(m_aModel50[1], fScale);
         }
         if (m_pSpawnEffect) {

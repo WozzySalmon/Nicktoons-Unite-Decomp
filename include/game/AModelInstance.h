@@ -46,7 +46,7 @@ public:
     // The original's TVector4 members are 16-aligned: the class is 0xC0
     // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
     TVector4 m_vScale __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
-    TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
+    TFLOAT m_fTurn; // 0x30: the angle AddTurn adds to
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
     // APropDoorElectric's electric beams reflect this position.
     TVector4 m_vUnk40;     // 0x40..0x4F

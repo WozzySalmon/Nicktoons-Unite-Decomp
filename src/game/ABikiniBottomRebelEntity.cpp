@@ -99,7 +99,7 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
     AEntityParams *pProps = a_pUnk;
     ANTWorldEntity::ProcessParams(a_pUnk);
 
-    pProps->GetString(m_strPathName, "TargetPath");
+    pProps->GetString(m_strTargetPath, "TargetPath");
 
     AEntityParam *pFound = pProps->FindParam("Targets");
     if (pFound != TNULL && pFound->m_iUnk08 == 7) {
@@ -120,7 +120,7 @@ void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 // fn_7F121B50
 void ABikiniBottomRebelEntity::PostCreate()
 {
-    m_pPathStart = ANTWorldEntity::FindEntity(m_strPathName);
+    m_pPathStart = ANTWorldEntity::FindEntity(m_strTargetPath);
     m_oComponents.m_pBehaviour->SetPathNode(m_pPathStart);
 
     for (TINT i = 0; i < 16; i++) {

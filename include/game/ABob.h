@@ -86,12 +86,12 @@ public:
 
     // ABob's own data starts at 0x540; the fields below 0x540 are in
     // ANTCharEntity.h and APlayerEntity.h.
-    TINT m_iHeadBone;    // 0x540: the head joint
+    TINT m_iHandBone; // 0x540: the right hand ("ch_r_locator")
     TINT m_iEmitterBone;    // 0x544: the emitter joint
     void *m_pBubbleWand;   // 0x548: the wand
     void *m_pWaterSpray;   // 0x54C: the water spray
     void *m_pFoamGloves;   // 0x550: the foam gloves
-    void *m_pFlareGun;   // 0x554: the spatula
+    void *m_pDoodleBob; // 0x554: the Doodlebob
     class ASoakSlamShockwave *m_pSlamShockwave; // 0x558: the soak-slam shockwave (its bomb hit)
     TINT m_iSoaked;    // 0x55C: 0 or 1 (soaked)
     AAnimatableObject *m_pSoakedModel; // 0x560: the soaked model

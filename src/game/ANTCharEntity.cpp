@@ -193,7 +193,7 @@ ANTCharEntity::ANTCharEntity(const TPString8 &a_rName)
     , m_iUnk288(0)
     , m_iUnk28C(3)
     , m_fUnk290(0.01f)
-    , m_iUnk294(0)
+    , m_iPendingLife(0)
     , m_fUnk2A8(10.0f)
     , m_fUnk2AC(0.0f)
     , m_iUnk2B0(0)
@@ -1174,21 +1174,21 @@ void ANTCharEntity::UpdatePendingLife(TFLOAT a_fDeltaTime)
     TFLOAT fTimer = m_fUnk290;
     if (fTimer < 0.0f || (m_fUnk290 = fTimer - a_fDeltaTime, (m_fUnk290 < 0.0f))) {
         m_fUnk290 = m_fUnk290 + 0.01f;
-        if (m_iUnk294 > 0) {
-            if (m_iUnk294 >= (TINT)GetLifeStep()) {
+        if (m_iPendingLife > 0) {
+            if (m_iPendingLife >= (TINT)GetLifeStep()) {
                 m_iHealth += (TINT)GetLifeStep();
-                m_iUnk294 -= (TINT)GetLifeStep();
+                m_iPendingLife -= (TINT)GetLifeStep();
             } else {
-                m_iHealth += m_iUnk294;
-                m_iUnk294 = 0;
+                m_iHealth += m_iPendingLife;
+                m_iPendingLife = 0;
             }
-        } else if (m_iUnk294 < 0) {
-            if (m_iUnk294 > -(TINT)GetLifeStep()) {
-                m_iHealth += m_iUnk294;
-                m_iUnk294 = 0;
+        } else if (m_iPendingLife < 0) {
+            if (m_iPendingLife > -(TINT)GetLifeStep()) {
+                m_iHealth += m_iPendingLife;
+                m_iPendingLife = 0;
             } else {
                 m_iHealth -= (TINT)GetLifeStep();
-                m_iUnk294 += (TINT)GetLifeStep();
+                m_iPendingLife += (TINT)GetLifeStep();
             }
         }
     }
@@ -1200,7 +1200,7 @@ void ANTCharEntity::UpdatePendingLife(TFLOAT a_fDeltaTime)
 
 void ANTCharEntity::AddLife(TINT a_iUnk)
 {
-    m_iUnk294 += a_iUnk;
+    m_iPendingLife += a_iUnk;
     m_fHitCooldown = 0.75f;
 }
 
@@ -1690,7 +1690,7 @@ void ANTCharEntity::ReturnToSafePosition()
 
 inline TBOOL ANTCharEntity::IsPlayerControlled() { return m_iUnk284; }
 
-inline TINT ANTCharEntity::IsDead() { return m_iHealth + m_iUnk294 <= 0; }
+inline TINT ANTCharEntity::IsDead() { return m_iHealth + m_iPendingLife <= 0; }
 
 inline TINT ANTCharEntity::IsInvulnerable() { return m_iInDeathZone; }
 

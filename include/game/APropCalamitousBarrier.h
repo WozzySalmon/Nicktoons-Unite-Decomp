@@ -26,7 +26,7 @@ public:
     TINT m_iBarrierState;             // 0x170: 0 idle, 1 fading, 2 opened
     TFLOAT m_fFadeTime;           // 0x174: time in the fade
     TFLOAT m_fFadeCycleTime;           // 0x178: "FadeCycleTime"
-    TFLOAT m_fCycleTime;           // 0x17C: accumulated UV scroll time
+    TFLOAT m_fCycleTime; // 0x17C: time in the alpha cycle
     TFLOAT m_fAlphaRangeMin;           // 0x180: "AlphaRangeMin"
     TFLOAT m_fAlphaRangeMax;           // 0x184: "AlphaRangeMax"
     ALinearPair m_oScroll;     // 0x188: the first model's UV scroll

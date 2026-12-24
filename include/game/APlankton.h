@@ -78,10 +78,10 @@ public:
     TINT m_iRightEyeBone;                 // 0x41C: "ch_r_eye"
     TINT m_aiMouthBones[2];             // 0x420, 0x424: "mouthl", "mouthr"
     TINT m_iMoveState;                 // 0x428: the movement state
-    TINT m_iUnk42C;                 // 0x42C: 6
-    TINT m_iDashesLeft;                 // 0x430: remaining floor dashes
-    TINT m_iNumMinions;                 // 0x434: spawned-minion counter
-    TINT m_iSpawnsMinions;                 // 0x438: spawn minions
+    TINT m_iMaxMinions; // 0x42C: 6: how many can be out
+    TINT m_iMinionsToSpawn; // 0x430: minions still to be spawned
+    TINT m_iMinionsStarted; // 0x434: 1 after StartMinions, until the next move
+    TINT m_iSpawningMinions; // 0x438: 1 while they are being spawned
     TINT m_iNextSpawnPoint;                 // 0x43C: next minion spawn point
     TINT m_iDashToTarget;                 // 0x440: dash-to-target
     TINT m_iDashToCentre;                 // 0x444: dash-to-centre

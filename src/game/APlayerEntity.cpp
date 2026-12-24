@@ -1187,7 +1187,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk344 == 1)
         UpdateCarryBox(0);
     m_fUnk38C += a_fDeltaTime;
-    if (m_iUnk294 != 0)
+    if (m_iPendingLife != 0)
         UpdatePendingLife(a_fDeltaTime);
     if (m_iUnk2F4 != 0)
         UpdatePendingEnergy(a_fDeltaTime);
@@ -1238,7 +1238,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         }
     }
 
-    TBOOL bUnk294 = m_iUnk294 != 0;
+    TBOOL bUnk294 = m_iPendingLife != 0;
     if (!bUnk294 && !IsDead()) {
         if (m_iHealth < m_iMaxHealth * AHudData::ms_pSingleton->m_pBars->m_fLowEnergy) {
             if (m_fUnk3E0 < AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkB0) {
@@ -2667,7 +2667,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
     if (m_pPlayerDizzyStars->m_iShown == 1)
         m_pPlayerDizzyStars->Stop();
     TINT iHealth = m_iMaxHealth * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk68;
-    AddLife(iHealth - (m_iHealth + m_iUnk294));
+    AddLife(iHealth - (m_iHealth + m_iPendingLife));
     AWorldStateView::ms_pSingleton->StartPlayerHudFades(5);
     AWorldStateView::ms_pSingleton->ShowHUD();
     m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
