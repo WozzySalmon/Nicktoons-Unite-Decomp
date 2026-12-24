@@ -750,7 +750,7 @@ config.libs = [
             Object(Matching, "game/Unk7F074A30.cpp"),
             Object(Matching, "game/Unk7F074A90.cpp"),
             Object(Matching, "game/AEntityAnimUnitTest.cpp"),
-            Object(NonMatching, "game/AGhostRat.cpp"),
+            Object(Matching, "game/AGhostRat.cpp"),
             Object(Matching, "game/AFreeCamera.cpp"),
             Object(NonMatching, "game/AAnimatableObject.cpp"),
             Object(Matching, "game/AGhostPirateSchedule.cpp"),

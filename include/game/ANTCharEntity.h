@@ -178,10 +178,10 @@ public:
     // in ADanny's breakpoint handler (written on the member, GCC folds it
     // into one unsigned compare).
     // The character itself, from a derived class whose character part isn't at
-    // its start (the name is a guess). Two functions hold the result in a
-    // reference: the compiler then can't tell the character from the stack,
-    // as in the original; `ANTCharEntity *p = this` lets it do that
-    // (AGoddardISD::Unk7F0E966C, AMiniFleabot::Unk7F080534).
+    // its start (the name is a guess). Through it the compiler can't tell the
+    // character from the stack, as in the original; `ANTCharEntity *p = this`
+    // lets it do that (AGoddardISD::Unk7F0E966C, AMiniFleabot::Unk7F080534,
+    // AGhostRat's constructor).
     ANTCharEntity &GetChar() TSTRIPPED;
     // Read through a getter by AGhost (the call keeps `this` in a register).
     TINT GetUnk2B4() const TSTRIPPED;

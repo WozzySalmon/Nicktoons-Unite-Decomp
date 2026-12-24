@@ -67,12 +67,9 @@ AGhostRat::AGhostRat()
 
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
-    {
-        ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
-        pThis->m_fUnk158 = g_pUnk80195B40->m_fUnk4;
-        pThis->m_fUnk15C = g_pUnk80195B40->m_fUnk8;
-        pThis->m_pAnimD0->GetModelRef()->Unk7F05D870();
-    }
+    GetChar().m_fUnk158 = g_pUnk80195B40->m_fUnk4;
+    GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
+    GetChar().GetAnimatable()->GetModelRef()->Unk7F05D870();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(pChar2, 0.85f);
     m_iUnk180 = pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
