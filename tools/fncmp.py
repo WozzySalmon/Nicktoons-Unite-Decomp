@@ -74,8 +74,8 @@ Default flags are the game's (configure.py cflags_game): -O2 -g -fno-weak -frepo
 (an extra flag -fno-repo removes -frepo, as configure.py's cflags_game_norepo;
 units configure.py builds with cflags_game_norepo get it automatically, and
 units built with cflags_game_fastmath or cflags_game_norepo_fastmath get
--ffast-math)
-and the include paths. The compile goes through tools/prodg_cc.py like the
+-ffast-math; the environment's FNCMP_FLAGS adds more, also for the tools that
+run this script, such as mutate.py) and the include paths. The compile goes through tools/prodg_cc.py like the
 build's, and SYMBOL is always emitted if the file offers it as a template
 instance, so a template function can be compared before it is renamed.
 """
@@ -548,6 +548,8 @@ def compile_src(src, version, flags, out, symbol=None, unit_override=None, allow
         flags = [*flags, "-fno-repo"]
     if unit in fastmath_units() and "-ffast-math" not in flags:
         flags = [*flags, "-ffast-math"]
+    # For mutate.py and evolve.py, which run this script: FNCMP_FLAGS=-ffast-math
+    flags = [*flags, *os.environ.get("FNCMP_FLAGS", "").split()]
     if isinstance(symbol, (list, tuple, set)):
         also = tuple(symbol)
     elif symbol:

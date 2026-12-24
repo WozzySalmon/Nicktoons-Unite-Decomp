@@ -593,13 +593,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   right before it (`can_reverse_comparison_p`; EQ and NE are always
   reversible). With a signed compare sched2 puts the decrement between
   `cmpwi` and the branch, so the copy stays: 28 instructions with the test
-  at the top, against the original's 26 with `bgt` at the bottom. The
-  original's copy must have had the other jump form (arms swapped, so no
-  reversal is needed), which jump.c makes only when it cannot reverse the
-  condition while copying it; no source form found yet gives that.
-  `TUINT` gives the shape but `bne`. PPropertyWriter `Put` is still 1 off;
-  for, while, `0 < i--`, `!(i-- <= 0)`, `--i >= 0` and the parameter as
-  the counter all keep the copy.
+  at the top, against the original's 26 with `bgt` at the bottom. **`-ffast-math`
+  removes that limit for integers too**: `can_reverse_comparison_p` returns 1
+  at once when `flag_fast_math` is set. So a signed `while (n-- > 0)` whose
+  loop is entered by a plain `b` to the bottom test, with the decrement
+  between `cmpwi` and `bgt`, proves the file was built with `-ffast-math`
+  (PPropertyWriter `Put`, 2026-12-23). Without the flag no source gives it:
+  for, while, `0 < i--`, `!(i-- <= 0)`, `--i >= 0` and the parameter as the
+  counter all keep the copy, and `TUINT` gives the shape but `bne`.
 
 - **The copied test also stays when anything sits between it and the
   body:** the cross-jump needs the bottom test's branch to go to the

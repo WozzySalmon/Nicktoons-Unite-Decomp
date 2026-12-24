@@ -798,7 +798,7 @@ config.libs = [
             Object(Matching, "game/AZombieBehaviour.cpp"),
             Object(Matching, "game/AWeaponFreezeRay.cpp"),
             Object(Matching, "game/AJellyFishBehaviour.cpp"),
-            Object(NonMatching, "game/PPropertyWriter.cpp"),
+            Object(Matching, "game/PPropertyWriter.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AProjectileGhostWail.cpp"),
             Object(Matching, "game/AProjectileFlare.cpp"),
             Object(Matching, "game/APropAnemone.cpp"),

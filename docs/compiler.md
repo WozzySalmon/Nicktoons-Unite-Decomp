@@ -117,6 +117,11 @@ The evidence:
   pair whose first `blt` jumps straight into the second body: jump
   threading reverses the float compare only under `-ffast-math` (see
   docs/prodg/floats_math.md).
+- An integer loop can show it as well: `while (n-- > 0)` with a signed `n`,
+  entered by a plain `b` to one bottom test (`cmpwi`, `addi`, `bgt`). Without
+  the flag the test is copied to the top and stays there (see
+  docs/prodg/loops_branches_sched.md). `PPropertyWriter` has it and no float
+  code at all, so a file without floats can still need the flag.
 - Compiling every unit with `-ffast-math` (fncmp `--all -- -ffast-math`) breaks
   59 functions that match today. The flag also reorders float arithmetic
   (`(b - a) * k * r + a`), so most files did not use it. It made these units

@@ -256,8 +256,7 @@ TBOOL PPropertyWriter::Put(const TWCHAR *a_wszString)
 
 TBOOL PPropertyWriter::Put(TCHAR a_cChar, TINT a_iCount)
 {
-    TUINT i = a_iCount;
-    while (i-- > 0) {
+    while (a_iCount-- > 0) {
         if (BufferCChar(a_cChar) < 0)
             return TFALSE;
     }
