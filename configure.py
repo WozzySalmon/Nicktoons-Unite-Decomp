@@ -937,7 +937,7 @@ config.libs = [
             Object(NonMatching, "game/TGUIWindow.cpp"),
             Object(Matching, "game/APropSprinkler.cpp"),
             Object(NonMatching, "game/AWeaponGhostWail.cpp"),
-            Object(NonMatching, "game/TUnk80195C40.cpp"),
+            Object(Matching, "game/TUnk80195C40.cpp"),
             Object(Matching, "game/AWeaponPhaseShift.cpp"),
             Object(Matching, "game/ADoomsdayTrooperBehaviour.cpp"),
             Object(Matching, "game/APropShakable.cpp"),

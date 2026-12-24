@@ -103,32 +103,6 @@ public:
     TINT m_iUnk4;
 };
 
-// One entry of the block's sorted array: a group number and the group's
-// first slot. Its declared destructor gives the array's new[] its count.
-struct TUnk7F194918Group {
-    TUnk7F194918Group() {}
-    TUnk7F194918Group(TINT a_iKey, TUnk7F1948BC *a_pSlots) : m_iKey(a_iKey), m_pSlots(a_pSlots) {}
-    TUnk7F194918Group(const TUnk7F194918Group &a_rcOther) : m_iKey(a_rcOther.m_iKey), m_pSlots(a_rcOther.m_pSlots) {}
-    TUnk7F194918Group &operator=(const TUnk7F194918Group &a_rcOther)
-    {
-        m_iKey = a_rcOther.m_iKey;
-        m_pSlots = a_rcOther.m_pSlots;
-        return *this;
-    }
-    ~TUnk7F194918Group() {}
-
-    TINT m_iKey;             // 0x0
-    TUnk7F1948BC *m_pSlots;  // 0x4
-};
-
-// Orders the groups by number.
-struct TUnk7F194918GroupSort {
-    TINT operator()(const TUnk7F194918Group &a_rcA, const TUnk7F194918Group &a_rcB) const
-    {
-        return a_rcA.m_iKey - a_rcB.m_iKey;
-    }
-};
-
 // The 0x288-byte block built by fn_7F194918, twice inside the manager.
 class TUnk7F194918 {
 public:
@@ -147,7 +121,8 @@ public:
     T2Array<TUnk7F1948BC, 4> m_aGroup2;   // 0x120
     T2Array<TUnk7F1948BC, 4> m_aGroup3;   // 0x1B0
     TUnk7F1948BC *m_apUnk240[4]; // 0x240..0x250
-    TSortedArray<TUnk7F194918Group, TUnk7F194918GroupSort> m_oGroups; // 0x250: grows by 10
+    // 0x250: each group's first slot by its number (grows by 10).
+    TKeyedArray<TINT, TUnk7F1948BC *> m_oGroups;
     TUnk7F1969A8 m_oUnk260;      // 0x260..0x278
     TINT m_aiUnk278[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };

@@ -206,10 +206,10 @@ void TUnk80195C40::Unk7F19526C(TINT a_iPlayer)
 
 void TUnk80195C40::Unk7F1952B4()
 {
-    m_oUnk4.m_oGroups.Push(TUnk7F194918Group(0, &m_oUnk4.m_aGroup0[0]));
-    m_oUnk4.m_oGroups.Push(TUnk7F194918Group(1, &m_oUnk4.m_aGroup1[0]));
-    m_oUnk4.m_oGroups.Push(TUnk7F194918Group(2, &m_oUnk4.m_aGroup2[0]));
-    m_oUnk4.m_oGroups.Push(TUnk7F194918Group(3, &m_oUnk4.m_aGroup3[0]));
+    m_oUnk4.m_oGroups.Add(0, &m_oUnk4.m_aGroup0[0]);
+    m_oUnk4.m_oGroups.Add(1, &m_oUnk4.m_aGroup1[0]);
+    m_oUnk4.m_oGroups.Add(2, &m_oUnk4.m_aGroup2[0]);
+    m_oUnk4.m_oGroups.Add(3, &m_oUnk4.m_aGroup3[0]);
     Unk7F1966F4();
 }
 

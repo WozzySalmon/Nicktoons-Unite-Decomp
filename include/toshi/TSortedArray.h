@@ -162,7 +162,7 @@ struct TKeyedItemSort {
 };
 
 // A TSortedArray of key/value items: the HUD's icon tables, the ability pod's
-// hints and the power-up table.
+// hints, the power-up table and the upgrade groups (TUnk80195C40).
 template <class K, class V>
 class TKeyedArray : public TSortedArray<TKeyedItem<K, V>, TKeyedItemSort<K, V> > {
 public:
