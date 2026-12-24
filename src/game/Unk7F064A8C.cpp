@@ -510,6 +510,36 @@ TUnk7F065644HitVector::Iterator::Iterator(TUnk7F065644HitVector *a_pVector, TINT
 {
 }
 
+// Both the binary search and the scan of equal normals use the same
+// items pointer. At() in the scan folds the z offset into the pointer.
+template <>
+inline TUnk7F065644Hits::Iterator TUnk7F065644Hits::FindInsertionPoint(const TUnk7F065644Hit &a_rcValue, TBOOL &a_rbNotUnique)
+{
+    TINT iSearchStart = 0;
+    TINT iSearchEnd = TUnk7F065644HitVector::Size() - 1;
+    a_rbNotUnique = TFALSE;
+
+    while (iSearchStart <= iSearchEnd) {
+        TINT iMiddle = (iSearchStart + iSearchEnd) / 2;
+        TUnk7F065644Hit *pItems = m_aItems;
+        TINT iSortResult = TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]);
+
+        if (iSortResult < 0) {
+            iSearchEnd = iMiddle - 1;
+        } else if (iSortResult > 0) {
+            iSearchStart = iMiddle + 1;
+        } else {
+            // Skips the equal items, so the new one goes after them.
+            for (++iMiddle; iMiddle <= iSearchEnd && TUnk7F065644HitSort()(a_rcValue, pItems[iMiddle]) == 0; ++iMiddle)
+                ;
+            a_rbNotUnique = TTRUE;
+            return Iterator(this, iMiddle);
+        }
+    }
+
+    return Iterator(this, iSearchStart);
+}
+
 // The iterators over the hit list the ray casts return (see
 // TUnk7F0649Iterator in TUnk801958E8.h).
 struct TUnk7F0649E0Iterator {
@@ -928,10 +958,8 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
     if (iCount > 100)
         iCount = 100;
 
-    // FRAMEGAP: the original's frame has a 16-byte slot here (the box test
-    // declares a vNormal at this point) that no instruction touches. An
-    // unused local here matches but is not written (no padding locals); see
-    // docs/prodg_notes.md "Frame gaps".
+    // DEADLOCAL: 16 untouched bytes. Type and name guessed from the box test below.
+    TVector4 vNormal;
     TVector4 vWorld;
     TUnk7F065644Hits oHits;
     TUnk7F065644Hit oHit;
@@ -946,7 +974,7 @@ TBOOL TUnk7F064C68::Unk7F065644(TUnk7F067DE0 *a_pList, TVector4 *a_pSphere, TFLO
                                *(TVector3 *)oHit.m_apVertices[2]);
             if (TVector3::DotProduct(vCentre.AsVector3(), oPlane.m_Normal) - oPlane.m_fDistance < -oSphere.m_fRadius)
                 continue;
-            oHit.m_vNormal.Set(oPlane.GetNormal());
+            oHit.m_vNormal = oPlane.GetNormal();
             if (a_pFilter) {
                 TMatrix44::RotateVector(vWorld, oMatrix, oHit.m_vNormal);
                 if (a_pFilter->Unk2(&vWorld))

@@ -1074,7 +1074,7 @@ config.libs = [
             Object(Matching, "game/ABob.cpp"),
             Object(Matching, "game/ADanny.cpp"),
             Object(Matching, "game/ATimmy.cpp"),
-            Object(NonMatching, "game/ACalamitous.cpp"),
+            Object(Matching, "game/ACalamitous.cpp"),
             Object(NonMatching, "game/ACrocker.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/Unk7F1FD52C.cpp"),
             Object(Matching, "game/Unk7F1FD720.cpp"),

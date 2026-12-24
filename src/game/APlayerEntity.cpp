@@ -910,12 +910,6 @@ void APlayerEntity::Unk7F08461C(TINT a_iUnk)
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
-// NonMatching: the instructions are the same, but jump2's cross-jumping keeps
-// the pod block's `li r3,1` as the one every `return 1` jumps to; the
-// original keeps the fairy block's (after its call), so one instruction sits
-// elsewhere and the branches between differ. Here the pod's join label is
-// gone (the merged m_iUnk40C stores leave `stw; li r3,1`) before its jump is
-// tried, and the fairy's `return 1` is merged into it later.
 TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
 {
     ANTWorldEntity *a_pTarget = static_cast<ANTWorldEntity *>(a_pTargetVoid);
@@ -960,25 +954,25 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         AAbilityPod *pAbilityPod = static_cast<AAbilityPod *>(a_pTarget);
         if (pAbilityPod->Unk7F121038() == 1) {
             a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
-            return 1;
-        }
-        TINT i = 0;
-        TVector4 vStep = GetTranslation() - a_pTarget->GetTranslation();
-        vStep.NormaliseXZ();
-        while (m_iUnk400 == 1 && i < lbl_80195A1C) {
-            i++;
-            m_vUnk420 = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
-            TVector4 vFace = a_pTarget->GetTranslation() - m_vUnk420;
-            vFace.NormaliseXZ();
-            Unk7F0A4400(&m_vUnk420, &vFace);
-            vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
-        }
-        if (i == lbl_80195A1C && m_iUnk400 == 1) {
-            m_iUnk40C = 0;
-            m_pUnk410 = TNULL;
         } else {
-            m_iUnk40C = 1;
-            m_pUnk410 = static_cast<AAbilityPod *>(a_pTarget);
+            TINT i = 0;
+            TVector4 vStep = GetTranslation() - a_pTarget->GetTranslation();
+            vStep.NormaliseXZ();
+            while (m_iUnk400 == 1 && i < lbl_80195A1C) {
+                i++;
+                m_vUnk420 = a_pTarget->GetTranslation() + vStep * (a_pTarget->m_fUnk80 + lbl_80195A20);
+                TVector4 vFace = a_pTarget->GetTranslation() - m_vUnk420;
+                vFace.NormaliseXZ();
+                Unk7F0A4400(&m_vUnk420, &vFace);
+                vStep.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A1C);
+            }
+            if (i == lbl_80195A1C && m_iUnk400 == 1) {
+                m_iUnk40C = 0;
+                m_pUnk410 = TNULL;
+            } else {
+                m_iUnk40C = 1;
+                m_pUnk410 = static_cast<AAbilityPod *>(a_pTarget);
+            }
         }
         return 1;
     }

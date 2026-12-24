@@ -484,6 +484,12 @@ void ACalamitous::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void ACalamitous::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk) {}
 
+// An inline: it sets the order of the stores around the test. Name made up.
+static inline bool IsChangingCharacter(const ACalamitous *a_pEntity)
+{
+    return a_pEntity->m_fUnk858 != 0.0f;
+}
+
 // Animation events: when a character's "_Out" animation ends, the next
 // character (chosen by the behaviour) comes in; when its "_In" animation
 // ends, the boss takes that character's health.
@@ -497,9 +503,9 @@ void ACalamitous::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
             s_strACalamitousPlanktonOut.m_oString == pFrame->m_strName ||
             s_strACalamitousCalamitousOut.m_oString == pFrame->m_strName) {
             m_iUnk86C = 0;
-            if (m_fUnk858 != 0.0f || GetBehaviour(this)->IsAttackUsed(m_iUnk41C)) {
+            if (IsChangingCharacter(this) || GetBehaviour(this)->m_oUnk124.IsBitSet(m_iUnk41C)) {
                 ANTCharEntity *pChar = this;
-                TBOOL bUsed = GetBehaviour(this)->IsAttackUsed(m_iUnk41C);
+                TBOOL bUsed = GetBehaviour(this)->m_oUnk124.IsBitSet(m_iUnk41C);
                 m_iUnk41C = GetBehaviour(this)->Unk7F11AECC();
                 m_fUnk858 = 1.0f;
                 if (bUsed) {

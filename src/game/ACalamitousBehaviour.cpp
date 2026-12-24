@@ -148,9 +148,6 @@ void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVe
 
 TFLOAT ACalamitousBehaviour::UnkStripped() { return -1.0f; }
 
-// NonMatching: same control flow as the original, but the original reloads
-// the used-attack word at each test (in the scan loop through `lwzx` with a
-// zero index kept in a register) where ProDG keeps it in a register here.
 TINT ACalamitousBehaviour::Unk7F11AECC()
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);

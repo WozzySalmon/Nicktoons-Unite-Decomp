@@ -619,8 +619,8 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     TBOOL bNoGround = TFALSE;
     TUnk801958E8 *pWorld = TUnk801958E8::ms_pSingleton;
     const TVector4 *pBBox = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
-    TINT iMask = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24;
     TUnk7F068444 *pIgnored = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20;
+    TINT iMask = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_iUnk24;
     if (a_uiFlags & 2) {
         bNoGround = TTRUE;
         iFlags = 8;
@@ -631,6 +631,7 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
     vPosition.y -= pBBox->y;
     TVector4 vNext;
     TVector4 vStep;
+    TVector4 vNormal;
     TFLOAT fLength;
     TFLOAT fDistance;
     for (;;) {
@@ -638,23 +639,28 @@ TINT AAIMoveProbe::CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, 
         oTrajectory.Unk7F1ACF3C(vNext, 0.0f);
         vNext.y -= pBBox->y;
         vStep = vNext - vPosition;
-        fDistance = fLength = vStep.Magnitude();
+        fLength = fDistance = vStep.Magnitude();
         if (!(fLength > g_fEpsilon))
             break;
 
         vStep.Divide(fLength);
-        TVector4 vNormal;
         TINT iOut;
         TUnk7F068444 *pHit = (TUnk7F068444 *)pWorld->Unk7F063110(vPosition, *pBBox, vStep, &fDistance, &vNormal, 0.0f, &iOut,
                                                   pIgnored, TNULL, iFlags, iMask, 1);
         if (pHit != TNULL) {
             if (IsEntityObject(pHit)) {
-                m_oObstruction.Set(pHit, vNormal, TVector4::DistanceXZ(a_rvStart, vPosition), 0.0f);
+                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
+                m_oObstruction.m_fUnk24 = 0.0f;
+                m_oObstruction.m_pObject = pHit;
+                m_oObstruction.m_vNormal = vNormal;
                 return PROBERESULT_PushableObject;
             }
             if (oTrajectory.GetTime() < oTrajectory.GetTotalTime() * s_fJumpLandTime ||
                 vNormal.y > -g_fProbeGroundCos || !(fDistance > fLength * 0.5f)) {
-                m_oObstruction.Set(pHit, vNormal, TVector4::DistanceXZ(a_rvStart, vPosition), -1.0f);
+                m_oObstruction.m_fUnk20 = TVector4::DistanceXZ(a_rvStart, vPosition);
+                m_oObstruction.m_fUnk24 = -1.0f;
+                m_oObstruction.m_pObject = pHit;
+                m_oObstruction.m_vNormal = vNormal;
                 return PROBERESULT_Wall;
             }
         }

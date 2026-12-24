@@ -462,7 +462,6 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 
 void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 {
-    TBitField<32> &rFlags = m_oFlags;
     *a_pbInclude = TFALSE;
 
     while (TTRUE) {
@@ -479,7 +478,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
             }
         }
 
-        if (!rFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
+        if (!m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
             // Inside a disabled block: everything up to the next '#' at the
             // start of a line.
             iChar = peek();
@@ -560,7 +559,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         else
                             m_oPreprocessorStack.Push(TTRUE);
                     }
-                    rFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 }
                 case DIRECTIVE_ELSE:
@@ -569,7 +568,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         continue;
                     }
                     *m_oPreprocessorStack.Top() = *m_oPreprocessorStack.Top() ^ 1;
-                    rFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 case DIRECTIVE_ENDIF:
                     if (m_oPreprocessorStack.IsEmpty()) {
@@ -577,14 +576,14 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
                         continue;
                     }
                     m_oPreprocessorStack.Pop();
-                    rFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
+                    m_oFlags.SetBit(FLAG_ALLOWPREPROCESSOR, ComputePreprocessorAllow());
                     break;
                 case DIRECTIVE_STOP:
-                    if (rFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
+                    if (m_oFlags.IsSet(FLAG_ALLOWPREPROCESSOR)) {
                         for (TINT i = 0; i < m_iTokenLookaheadSize; i++)
                             m_pLookaheadTokens[i] = Token(TFileLexer::TOKEN_EOF, m_iLine);
                         m_piCharLookahead[m_iCharLookaheadBack] = -1;
-                        rFlags.Set(FLAG_EOF, TTRUE);
+                        m_oFlags.Set(FLAG_EOF, TTRUE);
                         return;
                     }
                     break;
@@ -603,7 +602,7 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
             continue;
         }
 
-        if (rFlags.IsSet(FLAG_COMMENTS))
+        if (m_oFlags.IsSet(FLAG_COMMENTS))
             return;
 
         // A line comment.

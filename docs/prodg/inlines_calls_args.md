@@ -1428,3 +1428,18 @@ Check them before treating a swap as an allocation tie.
   (ABINKMoviePlayer::SetVolume).
 - `tools/mutate.py` tries the three before those as `early`/`wrap` and
   `spread`/`gather`.
+
+- **An index that is always 0, computed by an inline, stays in the RTL:**
+  `m_Values[WordIndex(iBit)] & BitMask(iBit)`, where `WordIndex` returns
+  `N <= 32 ? 0 : iBit / 32`, gives `li rZ,0` hoisted out of the loop with
+  `lwzx`, a zero kept in a saved register across a call, and the word loaded
+  again at each test. A local `TINT iIndex = 0;` or a literal 0 folds away.
+  Both the word and the mask must come from inlines (one of them alone
+  doesn't do it). TBitField's one-word `SetBit`/`IsBitSet` are written so: it
+  matched ACalamitousBehaviour (2 functions), ACalamitous `Unk7F07BB8C` and
+  LexerT `skipWhiteSpace` (607 to 4 differing) at once (2026-12-23, found by
+  Astra).
+- **Calls through a second inline can lose it:** wrapping such an accessor in
+  another inline member defined before it is used (`IsAttackUsed() { return
+  m_oBits.IsBitSet(i); }`) changed a matching function of the same file. Call
+  the field's accessor directly.

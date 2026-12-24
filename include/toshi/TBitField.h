@@ -43,6 +43,11 @@ public:
         return (m_Values[a_iBitNum / MIN_NUM_BITS] & (1 << (a_iBitNum % NUM_BITS))) != 0;
     }
 
+    // The word a bit is in, and its mask in that word. A one-word field needs
+    // no division. Names made up.
+    static TINT WordIndex(TINT a_iBitNum) { return NUM_BITS <= MIN_NUM_BITS ? 0 : a_iBitNum / MIN_NUM_BITS; }
+    static TUINT BitMask(TINT a_iBitNum) { return 1U << (NUM_BITS <= MIN_NUM_BITS ? a_iBitNum : a_iBitNum % MIN_NUM_BITS); }
+
     // A second form of Set and IsSet, for one-word fields: the word index
     // is a local 0 and the bit number is not reduced. With a variable bit
     // the index then folds away, except on Set's clear path, where GCC
@@ -51,8 +56,8 @@ public:
     // component flags with it (TBitField's own forms divide the bit number).
     void SetBit(TINT a_iBitNum, TBOOL a_bSet)
     {
-        TINT iIndex = 0;
-        TUINT uiBit = 1 << a_iBitNum;
+        TINT iIndex = WordIndex(a_iBitNum);
+        TUINT uiBit = BitMask(a_iBitNum);
 
         if (a_bSet)
             m_Values[iIndex] |= uiBit;
@@ -72,8 +77,7 @@ public:
 
     TBOOL IsBitSet(TINT a_iBitNum) const
     {
-        TINT iIndex = 0;
-        return (m_Values[iIndex] & (1 << a_iBitNum)) != 0;
+        return (m_Values[WordIndex(a_iBitNum)] & BitMask(a_iBitNum)) != 0;
     }
 
     TUINT32 m_Values[(NUM_BITS + MIN_NUM_BITS - 1) / MIN_NUM_BITS];
