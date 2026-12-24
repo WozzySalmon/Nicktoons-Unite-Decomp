@@ -21,7 +21,7 @@
 
 TFLOAT sinf(TFLOAT a_fValue) __asm__("fn_7F312518");
 
-TBOOL Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("Unk7F084F6C__22ANTWorldEntityAnimatedPvN21");
+TBOOL ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData) __asm__("ModelEventCallback__22ANTWorldEntityAnimatedPvN21");
 TDEFINE_CLASS(APropShieldGenerator, AWorldPropAnimated, 0x10000, 16);
 
 APropShieldGenerator::APropShieldGenerator()
@@ -79,7 +79,7 @@ APropShieldGenerator::~APropShieldGenerator()
     delete m_pUnk1C8;
 }
 
-void APropShieldGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 oType;
     a_pProperties->Unk7F06A0D4(oType, "Type");
@@ -108,15 +108,15 @@ void APropShieldGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
         m_pAnimD0 = pTable->Unk7F021524(strTerminal.m_pBuffer, (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
         m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
 
-    Unk7F08461C(1);
+    SetVisible(1);
 
     if (!m_pUnk178) {
         m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->Unk7F05F25C(strFx);
@@ -197,22 +197,22 @@ void APropShieldGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
         break;
     }
 
-    Unk7F08461C(1);
+    SetVisible(1);
     if (m_pUnk1C8)
         m_pUnk1C8->Unk7F1ECAC4();
 
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    Unk7F082B04(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
-    Unk7F0827A0();
+    SetHalfSize(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
+    UpdateRadius();
     m_pUnk20->SetUnk20(TVector4(1.7f, 1.7f, 1.7f, 1.0f));
 
     m_pAnimD0->GetModelRef()->Unk7F05D0AC();
 }
 
-void APropShieldGenerator::Unk7F084118(const TVector4 &a_rcPosition)
+void APropShieldGenerator::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
 
     if (m_pUnk178)
         m_pUnk178->Unk7F05BEC0(a_rcPosition);
@@ -231,12 +231,12 @@ void APropShieldGenerator::Unk7F084118(const TVector4 &a_rcPosition)
     }
 }
 
-void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_pUnk1C8)
-        m_pUnk1C8->Unk7F082B5C(a_fDeltaTime);
+        m_pUnk1C8->Tick(a_fDeltaTime);
 
     m_fUnk1C0 += a_fDeltaTime;
     switch (m_iUnk170) {
@@ -273,9 +273,9 @@ void APropShieldGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropShieldGenerator::Unk7F083C50()
+void APropShieldGenerator::PreRenderUpdate()
 {
-    AWorldPropAnimated::Unk7F083C50();
+    AWorldPropAnimated::PreRenderUpdate();
 
     if (m_pUnk180)
         m_pUnk180->Unk7F05D8B4();
@@ -286,14 +286,14 @@ void APropShieldGenerator::Unk7F083C50()
             m_pUnk17C->Unk7F05D8B4();
     }
     if (m_pUnk1C8)
-        m_pUnk1C8->Unk7F083C50();
+        m_pUnk1C8->PreRenderUpdate();
 }
 
-void APropShieldGenerator::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShieldGenerator::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
 }
 
-void APropShieldGenerator::Unk7F082814(TBOOL a_bOn)
+void APropShieldGenerator::OnVisibilityChanged(TBOOL a_bOn)
 {
     if ((TUINT32)(m_iUnk170 - 2) > 1) {
         if (a_bOn == TTRUE)
@@ -303,7 +303,7 @@ void APropShieldGenerator::Unk7F082814(TBOOL a_bOn)
     }
 }
 
-void APropShieldGenerator::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropShieldGenerator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
         m_pAnimD0->KillAllAnimations();
@@ -355,7 +355,7 @@ void APropShieldGenerator::Unk7F136FC8()
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {
         if (it->m_pUnk4)
-            it->m_pUnk4->Unk7F08461C(1);
+            it->m_pUnk4->SetVisible(1);
         it++;
     }
 }
@@ -383,7 +383,7 @@ void APropShieldGenerator::Unk7F137120()
     Iterator end = &m_oList.m_oRoot;
     while (it != end) {
         if (it->m_pUnk4)
-            it->m_pUnk4->Unk7F08461C(0);
+            it->m_pUnk4->SetVisible(0);
         it++;
     }
 }

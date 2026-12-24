@@ -89,14 +89,14 @@ TBOOL AFreeCamera::Unk7F01FFD8(TUnk7F01FFD8 *a_pObj)
     vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_RIGHT, 1);
     TFLOAT fScale = 1.0f / 60.0f;
 
-    Unk7F020380(vAxis.x * fScale);
-    Unk7F0203A4(-(vAxis.y * fScale));
+    Turn(vAxis.x * fScale);
+    Tilt(-(vAxis.y * fScale));
 
     vAxis.x = a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 0);
     vAxis.y = -a_pObj->m_pDevice->GetAxisFloat(TInputDeviceController::STICK_LEFT, 1);
 
     Unk7F020110(vAxis.y * fScale);
-    Unk7F020248(vAxis.x * fScale);
+    MoveRight(vAxis.x * fScale);
 
     return TFALSE;
 }
@@ -120,7 +120,7 @@ void AFreeCamera::Unk7F020110(TFLOAT a_fDistance)
 }
 
 // Another stripped move: its 1.0f/10.0f pair sits between Unk7F020110's and
-// Unk7F020248's in the original's .rodata (the axis is a guess).
+// MoveRight's in the original's .rodata (the axis is a guess).
 TSTRIPPED void AFreeCamera::UnkStripped2(TFLOAT a_fDistance)
 {
     TVector4 vAxis = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
@@ -129,7 +129,7 @@ TSTRIPPED void AFreeCamera::UnkStripped2(TFLOAT a_fDistance)
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vAxis * 10.0f * a_fDistance);
 }
 
-void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
+void AFreeCamera::MoveRight(TFLOAT a_fDistance)
 {
     TVector4 vRight = m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     vRight.AsArray()[3] = 1.0f;
@@ -137,12 +137,12 @@ void AFreeCamera::Unk7F020248(TFLOAT a_fDistance)
     m_oMatrix.m_mMatrix.SetTranslation(m_oMatrix.m_mMatrix.GetTranslation() + vRight * 10.0f * a_fDistance);
 }
 
-void AFreeCamera::Unk7F020380(TFLOAT a_fAngle)
+void AFreeCamera::Turn(TFLOAT a_fAngle)
 {
     RotateAroundWorldUp(-a_fAngle);
 }
 
-void AFreeCamera::Unk7F0203A4(TFLOAT a_fAngle)
+void AFreeCamera::Tilt(TFLOAT a_fAngle)
 {
     RotateAroundRight(-a_fAngle, 0.01f);
 }

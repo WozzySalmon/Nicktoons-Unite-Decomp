@@ -74,7 +74,7 @@ public:
 
     TBOOL IsFlagged(TUINT16 a_uiFlag) const { return (m_uiFlags & a_uiFlag) != 0; }
     void SetFlag(TUINT16 a_uiFlag) { m_uiFlags |= a_uiFlag; }
-    // Inline, so 0xFE is stored as li -2 (AAINetwork::Unk7F1B002C).
+    // Inline, so 0xFE is stored as li -2 (AAINetwork::BuildSegments).
     void SetSegmentID(TUINT8 a_uiSegmentID) { m_uiSegmentID = a_uiSegmentID; }
     void ClearFlag(TUINT16 a_uiFlag) { m_uiFlags &= ~a_uiFlag; }
 

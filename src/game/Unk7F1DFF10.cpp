@@ -71,7 +71,7 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     TVector4 vNormal = TVector4::VEC_NEGY;
     TFLOAT fDistance = 3.0f;
     TUnk7F063540Hits oHits;
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();
@@ -92,9 +92,9 @@ void TUnk7F1DFF10::Unk7F1E0024(void *a_pEntity, AParticle *a_pParticle, TINT a_i
     TMatrix44 oMatrix;
     oMatrix.SetTranslation(vPosition);
     if (TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) > 0.9f)
-        oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+        oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(vNormal, TVector4::VEC_NEGY);
     m_oUnk20.Unk7F1E6E70(oMatrix);
 }
 
@@ -148,7 +148,7 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
                 if ((TINT)pChar->Unk7F0803B8() == m_iUnk18) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
-                        pChar->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                        pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                            &m_pParticle->m_vUnk10);
                 }
             } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
@@ -160,16 +160,16 @@ TBOOL TUnk7F1DFF10::Unk7F1E03A8(TFLOAT a_fDeltaTime)
                     vDir.Normalise();
                     const TVector4 &rCentre = m_pParticle->m_vUnk10;
                     TVector4 vHit = rCentre + vDir * fRadius;
-                    pShield->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04, &vHit);
+                    pShield->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04, &vHit);
                 }
             } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&APropBreakable::ms_oClass)) {
-                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-                aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
+                aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
                                                    &m_pParticle->m_vUnk10);
             }
         }

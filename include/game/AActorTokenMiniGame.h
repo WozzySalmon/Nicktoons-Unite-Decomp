@@ -38,27 +38,27 @@ public:
     virtual ~AActorTokenMiniGame(); // slot 1: fn_7F1A157C
 
     void Unk7F1A14F8();
-    void Unk7F1A2044(TINT a_iString, TINT a_iUnk);
-    void Unk7F1A20F8(TObject *a_pObject);
-    void Unk7F1A217C();
+    void ShowDialog(TINT a_iString, TINT a_iUnk);
+    void SetTalkingPlayer(TObject *a_pObject);
+    void ClearTalkingPlayer();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TBOOL Unk7F08469C(); // slot 48
-    virtual void Unk7F1A19F8(); // slot 84
-    virtual TBOOL Unk7F1A1A24(TFLOAT a_fUnk); // slot 85
-    virtual void Unk7F1A1AAC(); // slot 86
+    virtual void PlayTalkAnimation(); // slot 84
+    virtual TBOOL HasTalkFinished(TFLOAT a_fUnk); // slot 85
+    virtual void PlayIdleAnimation(); // slot 86
     virtual void Unk7F1A2284(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 87
     virtual void Unk7F1A2288(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 88
-    virtual void Unk7F1A1E54(); // slot 89
-    virtual void Unk7F1A1F24(); // slot 90
-    virtual void Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91
-    virtual void Unk7F1A1C48(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 92
-    virtual void Unk7F1A1C70(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
+    virtual void TriggerStartTargets(); // slot 89
+    virtual void TriggerCompleteTargets(); // slot 90
+    virtual void OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 91
+    virtual void OnTalkInProgress(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 92
+    virtual void OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
     virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
     virtual void Unk7F1A1CFC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
     virtual TINT Unk7F1A228C(); // slot 96

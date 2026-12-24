@@ -24,24 +24,24 @@ void AActorComponent::Unk9(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk18) {
         m_fUnk1C += a_fDeltaTime;
-        TMatrix44 oTransform = ((ANTWorldEntity *)m_pUnk0C)->Unk7F083F24();
+        TMatrix44 oTransform = ((ANTWorldEntity *)m_pUnk0C)->GetTransform();
         oTransform.Unk7F2932B8((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F083FF4(oTransform);
+        ((ANTWorldEntity *)m_pUnk0C)->SetMatrix(oTransform);
         ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
         if (m_fUnk1C >= m_fUnk24)
             m_iUnk18 = 0;
     }
     if (m_iUnk44) {
         if (m_iUnk40)
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0, -1.0f);
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0, -1.0f);
         else
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
 
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
         TVector2 oDelta = TVector2(m_vUnk30.x, m_vUnk30.z) -
                           TVector2(pOwner->m_vTranslation.x, pOwner->m_vTranslation.z);
         if (oDelta.MagnitudeSq() < 0.040000003f) {
-            pOwner->Unk7F084810(2, -1.0f);
+            pOwner->SetState(2, -1.0f);
             ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk26();
             m_iUnk44 = 0;
             return;

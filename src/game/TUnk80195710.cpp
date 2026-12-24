@@ -46,7 +46,7 @@ public:
             m_pManager->Unk7F03A444();
             return TTRUE;
         }
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return TTRUE;
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft > 0.0f) {
@@ -89,7 +89,7 @@ public:
         TBOOL bDone = TTRUE;
         if (m_fDuration <= 0.0f)
             return bDone;
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
@@ -120,20 +120,20 @@ public:
     virtual void Start() {}
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
-        if (m_pManager->Unk7F03A5E8() == 0 || m_pManager->Unk7F03A3F4() == 1)
+        if (m_pManager->IsPlaying() == 0 || m_pManager->Unk7F03A3F4() == 1)
             return TTRUE;
         if (m_fDuration <= 0.0f) {
-            m_pManager->Unk7F03A600(1);
+            m_pManager->SetPaused(1);
             return TTRUE;
         }
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return TTRUE;
         m_fTimeLeft -= a_fDeltaTime;
         if (m_fTimeLeft > 0.0f) {
             m_pManager->Unk7F03A568(m_fTimeLeft / m_fDuration);
             return TFALSE;
         }
-        m_pManager->Unk7F03A600(1);
+        m_pManager->SetPaused(1);
         return TTRUE;
     }
 
@@ -154,8 +154,8 @@ public:
     virtual TINT GetType() { return 3; }
     virtual void Start()
     {
-        if (m_pManager->Unk7F03A5E8() != 0) {
-            m_pManager->Unk7F03A600(0);
+        if (m_pManager->IsPlaying() != 0) {
+            m_pManager->SetPaused(0);
             if (m_fDuration <= 0.0f) {
                 m_pManager->Unk7F03A568(1.0f);
                 return;
@@ -166,11 +166,11 @@ public:
     virtual TBOOL Update(TFLOAT a_fDeltaTime)
     {
         TBOOL bDone = TTRUE;
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return bDone;
         if (m_fDuration <= 0.0f)
             return bDone;
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
@@ -205,7 +205,7 @@ public:
     virtual void Start()
     {
         m_pManager->Unk7F03A444();
-        m_pManager->Unk7F03A65C(m_iTrack, m_iUnk1C, m_iUnk10);
+        m_pManager->PlayStreamed(m_iTrack, m_iUnk1C, m_iUnk10);
         if (m_fDuration <= 0.0f) {
             m_pManager->Unk7F03A568(1.0f);
             return;
@@ -217,7 +217,7 @@ public:
         TBOOL bDone = TTRUE;
         if (m_fDuration <= 0.0f)
             return bDone;
-        if (m_pManager->Unk7F03A5E8() == 0)
+        if (m_pManager->IsPlaying() == 0)
             return bDone;
         m_fElapsed += a_fDeltaTime;
         if (m_fElapsed < m_fDuration) {
@@ -304,7 +304,7 @@ void TUnk80195710::Unk7F03A078(TINT a_iHold)
     }
 }
 
-void TUnk80195710::Unk7F03A0F8(TUnk80195710Command *a_pCommand)
+void TUnk80195710::QueueCommand(TUnk80195710Command *a_pCommand)
 {
     if (m_iUnk20 != 0)
         m_oUnk28.PushBack(a_pCommand);
@@ -332,25 +332,25 @@ void TUnk80195710::Unk7F03A21C(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_fUnk14 = a_fUnk2;
     m_iUnk8 = a_iUnk;
-    Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Play(this, a_iUnk, a_fUnk1));
+    QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Play(this, a_iUnk, a_fUnk1));
 }
 
 void TUnk80195710::UnkStripped0(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C, TFLOAT a_fDuration)
 {
-    Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Stream(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fDuration));
+    QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Stream(this, a_iTrack, a_iUnk10, a_iUnk1C, a_fDuration));
 }
 
 void TUnk80195710::Unk7F03A2AC(TFLOAT a_fUnk)
 {
-    Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710FadeOut(this, a_fUnk));
+    QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710FadeOut(this, a_fUnk));
 }
 
 void TUnk80195710::Unk7F03A324(TINT a_iUnk, TFLOAT a_fUnk)
 {
     if (a_iUnk != 0)
-        Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Pause(this, a_fUnk));
+        QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Pause(this, a_fUnk));
     else
-        Unk7F03A0F8(new (g_pUnk800E86D0[0]) TUnk80195710Resume(this, a_fUnk));
+        QueueCommand(new (g_pUnk800E86D0[0]) TUnk80195710Resume(this, a_fUnk));
 }
 
 TINT TUnk80195710::Unk7F03A3F4()
@@ -387,7 +387,7 @@ TFLOAT TUnk80195710::Unk7F03A4D8()
 
 void TUnk80195710::Unk7F03A568(TFLOAT a_fVolume)
 {
-    if (Unk7F03A5E8() != 0) {
+    if (IsPlaying() != 0) {
         ASoundManager *pSound = ASoundManager::ms_pSingleton;
         pSound->Unk7F03D2F4(m_iUnk4, a_fVolume * Unk7F03A4D8());
     }
@@ -395,24 +395,24 @@ void TUnk80195710::Unk7F03A568(TFLOAT a_fVolume)
 
 void TUnk80195710::Unk7F03A5C8()
 {
-    Unk7F03A5E8();
+    IsPlaying();
 }
 
-TBOOL TUnk80195710::Unk7F03A5E8()
+TBOOL TUnk80195710::IsPlaying()
 {
     return m_iUnk4 != -1;
 }
 
 // Pauses (a_iPause 1) or unpauses the track.
-void TUnk80195710::Unk7F03A600(TINT a_iPause)
+void TUnk80195710::SetPaused(TINT a_iPause)
 {
-    if (Unk7F03A5E8()) {
+    if (IsPlaying()) {
         ASoundManager::ms_pSingleton->Unk7F03DD14(m_iUnk4, a_iPause);
         m_iUnk18 = a_iPause ? 3 : 1;
     }
 }
 
-void TUnk80195710::Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
+void TUnk80195710::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk8 = a_iTrack;
     m_iUnk4 = ASoundManager::ms_pSingleton->Unk7F041038(a_iTrack, a_iUnk1, a_iUnk2);

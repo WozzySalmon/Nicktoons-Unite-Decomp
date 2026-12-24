@@ -42,12 +42,12 @@ APropLever::~APropLever()
     }
 }
 
-void APropLever::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropLever::Tick(TFLOAT a_fDeltaTime)
 {
-    APropSwitch::Unk7F082B5C(a_fDeltaTime);
+    APropSwitch::Tick(a_fDeltaTime);
 }
 
-void APropLever::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropLever::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (a_iKey == 0x71) {
         if (m_pUnk190) {
@@ -55,15 +55,15 @@ void APropLever::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
             m_fUnk180 = 1.0f;
         }
         if (!m_iUnk170 || !m_iUnk174) {
-            APropSwitch::Unk7F084650(a_pUnk, 0x71, a_pOut);
+            APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
             m_iUnk170 = 1;
         }
     }
 }
 
-void APropLever::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropLever::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropSwitch::Unk7F0828CC(a_pProperties);
+    APropSwitch::ProcessParams(a_pProperties);
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
         oRef->Unk7F05CB24();

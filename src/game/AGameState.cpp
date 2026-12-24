@@ -153,7 +153,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
 
         for (TINT i = 0; i < 4; i++) {
-            if (pPlayers->m_apPlayers[i]->Unk7F080388())
+            if (pPlayers->m_apPlayers[i]->IsPlayerControlled())
                 pState->AddController((TInputDeviceController *)pPlayers->m_aiControllers[i]);
         }
 
@@ -317,7 +317,7 @@ void AGameState::SetColour(TINT a_iIndex, TUINT32 a_uiColour)
     s_aColours[a_iIndex].m_uiValue = a_uiColour;
 }
 
-void AGameState::Unk7F0111E8()
+void AGameState::RemoveSelf()
 {
     AGameStateController::ms_pSingleton->Unk7F011B74();
 }

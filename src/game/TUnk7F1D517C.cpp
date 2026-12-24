@@ -53,9 +53,9 @@ void TUnk7F1D517C::Create(TINT a_iUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TI
     case 1:
         m_pUnk5C->SetAttachment(4, 4);
         m_pUnk64->SetAttachment(7, 8);
-        m_pUnk64->Unk7F2AC944(-5.0f, 0.0f, 0.0f);
+        m_pUnk64->SetTransform(-5.0f, 0.0f, 0.0f);
         m_pUnk60->SetAttachment(7, 6);
-        m_pUnk60->Unk7F2AC944(5.0f, 0.0f, 0.0f);
+        m_pUnk60->SetTransform(5.0f, 0.0f, 0.0f);
         break;
     case 0:
         m_pUnk5C->SetAttachment(4, 4);

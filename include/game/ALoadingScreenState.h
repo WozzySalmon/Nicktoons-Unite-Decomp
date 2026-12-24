@@ -112,7 +112,7 @@ public:
 
 void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
-void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE640__14T2GUIRectangleff");
+void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__14T2GUIRectanglePC19T2GUITextureSection");
 void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("Unk7F2AE6CC__14T2GUIRectanglePC8TVector2N31");
 void Unk7F2AE9D0(void *a_pElement, void *a_pFont, TFLOAT a_fScale) __asm__("SetFont__12T2GUITextBoxPvf");

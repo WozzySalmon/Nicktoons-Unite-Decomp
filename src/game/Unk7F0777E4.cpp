@@ -173,10 +173,10 @@ extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
 
 void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 
-TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
+TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
 {
     TVector4 vMove = a_vMove;
-    TVector4 vStart = Unk7F0847A8();
+    TVector4 vStart = GetCentre();
     TVector4 vEnd;
     TVector4 vDir;
     TVector4 vNormal;
@@ -193,8 +193,8 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
     TFLOAT fRadius = Unk7F084634();
     TUnk80054388 oHitFilter;
     oHitFilter.m_pHits = a_pHits;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
-        vStart, *Unk7F084640(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+        vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
         Unk7F078B88(this, vEnd, a_rvPosition);
         return a_vMove;
@@ -214,14 +214,14 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
         vStart.y -= fRadius;
         vEnd.y -= fRadius;
         fDist = fLength;
-        pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
-            vStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
+        pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+            vStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, TNULL, 0, m_iUnk24, 4);
         if (pHit == TNULL) {
             TUnk800543D8 oGroundFilter;
             oGroundFilter.m_pHits = a_pHits;
             fRadius += g_fUnk801959A8;
-            pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
-                vEnd, *Unk7F084640(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
+            pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+                vEnd, *GetHalfSize(), TVector4::VEC_POSY, &fRadius, &vNormal, 0.0f, &iUnk, m_pUnk20, &oGroundFilter, 0,
                 m_iUnk24, 4);
             if (pHit != TNULL) {
                 vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
@@ -234,12 +234,12 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
         }
         vStart = vSavedStart;
         vEnd = vSavedEnd;
-        if (Unk7F078188(vStart, vMove, a_pHits)) {
+        if (SlideAlongWalls(vStart, vMove, a_pHits)) {
             Unk7F078B88(this, vStart + vMove, a_rvPosition);
             return vMove;
         }
     }
-    Unk7F078B88(this, Unk7F0847A8(), a_rvPosition);
+    Unk7F078B88(this, GetCentre(), a_rvPosition);
     if (a_pHits)
         a_pHits->Clear();
     return TVector4::VEC_ZERO;
@@ -254,7 +254,7 @@ TVector4 ANTCharEntity::Unk7F0777E4(TVector4 a_vMove, TVector4 &a_rvPosition, TU
 inline void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut)
 {
     a_rOut = a_rcCentre;
-    a_rOut.y += a_pEntity->Unk7F084640()->y;
+    a_rOut.y += a_pEntity->GetHalfSize()->y;
 }
 
 // Vtable lbl_80054338: slot 1 keeps the normal of every polygon hit (up to
@@ -313,7 +313,7 @@ void Unk7F07802C(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
     a_rvMove.Add(a_vNormal * fPush * a_fScale);
 }
 
-TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits)
+TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits)
 {
     TVector4 vOriginal = a_rvMove;
     TUnk80054338 oFilter;
@@ -330,8 +330,8 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
         vDir = a_rvMove;
         vDir /= fLength;
         oFilter.m_oNormals.Clear();
-        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->Unk7F063110(
-            a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
+        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
+            a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk, m_pUnk20, &oFilter, 0, m_iUnk24, 4);
         if (pHit == TNULL)
             return TTRUE;
         if (oFilter.m_oNormals.GetCount() > 0) {
@@ -370,7 +370,7 @@ TBOOL ANTCharEntity::Unk7F078188(const TVector4 &a_rcStart, TVector4 &a_rvMove, 
     vDir = a_rvMove;
     fDist = fLength;
     vDir /= fLength;
-    return ACollisionManager2::GetSingleton()->Unk7F063110(a_rcStart, *Unk7F084640(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
+    return ACollisionManager2::GetSingleton()->CollideSweptAABB(a_rcStart, *GetHalfSize(), vDir, &fDist, &vNormal, 0.0f, &iUnk,
                                                      m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
 }
 

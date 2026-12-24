@@ -138,7 +138,7 @@ inline TBOOL APropInteractable::Unk86()
     return 0;
 }
 
-inline TINT APropInteractable::Unk7F084688() { return m_iUnk1B6 <= 0; }
+inline TINT APropInteractable::IsDead() { return m_iUnk1B6 <= 0; }
 
 inline TBOOL APropInteractable::Unk90()
 {
@@ -164,7 +164,7 @@ inline void APropInteractable::Unk95(TUnk7F16810C a_eOn) { m_oFlags1D0.Set(6, a_
 
 inline TINT APropInteractable::Unk97() { return m_iUnk1BC; }
 
-inline TINT APropInteractable::Unk7F084614()
+inline TINT APropInteractable::IsVisible()
 {
     TINT iResult = 0;
     if (m_pAnimD0->GetModelInstance()->m_uiUnk14 & 1) {
@@ -179,7 +179,7 @@ inline TINT APropInteractable::Unk7F084614()
     return iResult;
 }
 
-inline TFLOAT APropInteractable::Unk7F082CE0() { return Unk7F084640()->y * 0.5f; }
+inline TFLOAT APropInteractable::GetEyeHeight() { return GetHalfSize()->y * 0.5f; }
 
 // Accepts the other interactable and breakable props.
 inline TBOOL TUnk7F168248::Unk1(ANTWorldEntity *a_pEntity)
@@ -295,9 +295,9 @@ APropInteractable::~APropInteractable()
 // Reads the prop's properties. Not matched (155 differ, same 983
 // instructions): the original keeps &m_oFlags1D0 in r29 (here r31), and its
 // first flag store also goes through it.
-void APropInteractable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
     if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
         m_oFlags1D0.Set(7, TTRUE);
     TUnk7F161D0 &rFlags = m_oFlags1D0;
@@ -497,8 +497,8 @@ void APropInteractable::Unk7F0828CC(AEntityParams *a_pProperties)
 
 void APropInteractable::Unk7F163144()
 {
-    Unk7F08461C(1);
-    Unk7F084118(m_vUnk190);
+    SetVisible(1);
+    SetPosition(m_vUnk190);
     TUnk7F1FE320::ms_pSingleton->Unk7F1FE384(this);
     m_iUnk1A0 = 0;
     m_oFlags1D0.Set(29, TFALSE);
@@ -508,16 +508,16 @@ void APropInteractable::Unk7F163144()
 
 // Slot 11, the update: the glow when a player is near, the state timers,
 // the shrink/grow animation, then the random animations.
-void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropInteractable::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
     if (m_fUnk1F0 > 0.0f)
         m_fUnk1F0 -= a_fDeltaTime;
     if (Unk7F08470C() != 0 && m_iUnk1A0 != 10) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
+            if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
                 if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
                     TVector4::DistanceSqXZ(GetTranslation(), pPlayer->m_vTranslation)) {
                     bNear = TTRUE;
@@ -551,7 +551,7 @@ void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 10:
         if (m_pAnimation33C == TNULL)
             m_pAnimD0->KillAllAnimations();
-        else if (!m_pAnimD0->Unk7F020E64(m_strUnk338))
+        else if (!m_pAnimD0->IsPlayingAnimation(m_strUnk338))
             m_pAnimD0->PlayAnimation(m_strUnk338);
         break;
     case 1:
@@ -591,13 +591,13 @@ void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pAnimD0->GetModelRef()->m_vUnk20 = vScale;
             if (*m_pAnimD0->GetModelRef()->Unk7F05BBD0() == *(const TString8 *)s_strCarShrink.m_oString) {
                 if (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString)
-                    ANTWorldEntity::Unk7F082B04(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
+                    ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else if (TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString)
-                    ANTWorldEntity::Unk7F082B04(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
+                    ANTWorldEntity::SetHalfSize(TVector4(vScale.z, vScale.x, vScale.y, 1.0f));
                 else
-                    ANTWorldEntity::Unk7F082B04(m_vUnk210 * vScale);
+                    ANTWorldEntity::SetHalfSize(m_vUnk210 * vScale);
             } else {
-                ANTWorldEntity::Unk7F082B04(m_vUnk210 * vScale);
+                ANTWorldEntity::SetHalfSize(m_vUnk210 * vScale);
             }
         } else {
             m_iUnk200 = 3;
@@ -629,7 +629,7 @@ void APropInteractable::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_iUnk200 = iStateGrowBack;
                     m_pFilter1F4->Unk7F05C010(0);
                     m_pAnimD0->GetModelRef()->Unk7F05C010(1);
-                    ANTWorldEntity::Unk7F082B04(m_vUnk210);
+                    ANTWorldEntity::SetHalfSize(m_vUnk210);
                     ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
                     m_fUnk220 = 0.5f;
@@ -648,18 +648,18 @@ void APropInteractable::Unk96()
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, m_fUnk1B8, &uiCount,
                                                                           &oCallback, 1, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++)
-        pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
+        pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6A, &m_vTranslation);
 }
 
-void APropInteractable::Unk7F083C50()
+void APropInteractable::PreRenderUpdate()
 {
-    ANTWorldEntityAnimated::Unk7F083C50();
+    ANTWorldEntityAnimated::PreRenderUpdate();
 }
 
 // Moves the prop by its velocity (0x170): turns it upright over time, adds
 // gravity, sweeps its box along the move, and bounces it off what it hits.
 // Not matched (16 differ): the original keeps &vNormal in r30 from before
-// the reflection's dot product, and sets up the Unk7F0836B8 call's last
+// the reflection's dot product, and sets up the OnTouched call's last
 // argument and vtable load in another order.
 void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
 {
@@ -676,7 +676,7 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
         TQuaternion::Slerp(oQuat, m_qUnk320, m_qUnk310, fT);
         oMatrix.SetFromQuaternion(oQuat);
         oMatrix.SetTranslation(GetTranslation());
-        Unk7F083FF4(oMatrix);
+        SetMatrix(oMatrix);
     }
     m_vUnk170.y += a_fDeltaTime * 18.0f;
     if (m_vUnk170.y > 18.0f)
@@ -693,19 +693,19 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
         oCallback.m_pUnk8 = m_pUnk184;
     TINT iOut;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(
-        Unk7F0847A8(), *Unk7F084640(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pUnk20, &oCallback, 0,
+    ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
+        GetCentre(), *GetHalfSize(), vDir, &fDistance, &vNormal, 0.0f, &iOut, m_pUnk20, &oCallback, 0,
         m_iUnk24, 0x27);
     if (m_oFlags1D0.IsBitSet(27) == TTRUE && oCallback.m_iUnkC == 0)
         m_oFlags1D0.Set(27, TFALSE);
 
     if (pHit == TNULL) {
-        Unk7F084118(GetTranslation() + vDir * (fDistance * 0.95f));
+        SetPosition(GetTranslation() + vDir * (fDistance * 0.95f));
         if (m_oFlags1D0.IsBitSet(31) == TTRUE) {
             ANTWorldEntity *pTarget = m_pUnk30C;
             if (TVector4::DistanceSqXZ(GetTranslation(), pTarget->m_vTranslation) < 0.01f) {
                 m_vUnk170.x = m_vUnk170.z = 0.0f;
-                pTarget->Unk7F08467C(this, 0);
+                pTarget->OnTriggered(this, 0);
                 m_pUnk30C = TNULL;
                 m_oFlags1D0.Set(31, TFALSE);
             }
@@ -713,14 +713,14 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
     } else {
         if (m_oFlags1D0.IsBitSet(28) == TTRUE) {
             if (m_oFlags1D0.IsBitSet(25))
-                Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
+                HandleMessage(static_cast<TObject *>(this), 0x6E, TNULL);
             if (m_oFlags1D0.IsBitSet(24)) {
                 TUnk7F168248 oFinder(this);
                 TUINT32 uiCount = 0;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, 1.0f, &uiCount,
                                                                                       &oFinder, 1, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; i++)
-                    pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
+                    pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
             }
             m_oFlags1D0.Set(28, TFALSE);
         }
@@ -728,7 +728,7 @@ void APropInteractable::Unk7F164210(TFLOAT a_fDeltaTime)
             TObject &rObject = *pHit->m_pUnk34;
             TPString8 strName;
             ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-            rEntity.Unk7F0836B8(*static_cast<TObject *>(this), &pHit->m_vUnk10, &vNormal, &strName);
+            rEntity.OnTouched(*static_cast<TObject *>(this), &pHit->m_vUnk10, &vNormal, &strName);
         }
         if (m_vUnk170.Magnitude() < a_fDeltaTime * 18.0f) {
             m_vUnk170 = TVector4::VEC_ZERO;
@@ -764,20 +764,20 @@ void APropInteractable::Unk7F164960(TFLOAT a_fDeltaTime)
         return;
     if (m_strUnk2C0.Length() == 0) {
         TINT iIndex = Unk7F1AAE10(0, m_iUnk2BC);
-        if (m_pAnimD0->Unk7F020C54(
+        if (m_pAnimD0->HasAnimation(
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
             if (m_pAnimD0->PlayAnimation(
                     TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
                 m_strUnk2C0 = *(const TString8 *)m_aAnimations2DC[iIndex];
         }
     } else {
-        if (!m_pAnimD0->Unk7F020ECC(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_strUnk2C0)))
+        if (!m_pAnimD0->IsAnimationDone(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_strUnk2C0)))
             return;
         m_strUnk2C0 = "";
         TFLOAT fDelay = m_fUnk2D0;
         ARandom::GetSingleton()->m_oRandom.RandRaw();
         m_fUnk2B8 = fDelay;
-        if (m_pAnimD0->Unk7F020C54(m_strUnkEC))
+        if (m_pAnimD0->HasAnimation(m_strUnkEC))
             m_pAnimD0->PlayAnimation(m_strUnkEC);
     }
 }
@@ -785,7 +785,7 @@ void APropInteractable::Unk7F164960(TFLOAT a_fDeltaTime)
 // Slot 33: an event from a_pUnk (a TObject). 0x88 picks the prop up, 0x89
 // and 0x8A throw it (at the snap-to prop in reach, if any), 0x8E puts it
 // down, 4 and 5 shrink it; attacks animate, trigger and damage it.
-void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropInteractable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     m_iUnk360 = a_iUnk;
     if ((TUINT)(a_iUnk - 1) <= 1) {
@@ -808,7 +808,7 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             vDir = pTarget->GetTranslation() - GetTranslation();
             vDir.NormaliseXZ();
             TBOOL bReach = TFALSE;
-            TVector4 vFacing = m_pUnk184->Unk7F084050();
+            TVector4 vFacing = m_pUnk184->GetFacing();
             if (vDir.x * vFacing.x + vDir.z * vFacing.z > 0.0f ||
                 TVector4::DistanceXZ(pTarget->GetTranslation(), GetTranslation()) < 0.25f)
                 bReach = TTRUE;
@@ -827,14 +827,14 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 m_oFlags1D0.Set(31, TTRUE);
                 m_pUnk30C = pTarget;
                 if (fTime > 0.3f) {
-                    m_qUnk320.Unk7F293890(Unk7F083F24());
-                    m_qUnk310.Unk7F293890(pTarget->Unk7F083F24());
+                    m_qUnk320.MatToQuat(GetTransform());
+                    m_qUnk310.MatToQuat(pTarget->GetTransform());
                     m_fUnk334 = 0.0f;
                     m_fUnk330 = 1.0f / fTime;
                 } else {
-                    TMatrix44 oTransform = pTarget->Unk7F083F24();
+                    TMatrix44 oTransform = pTarget->GetTransform();
                     oTransform.GetTranslation() = m_vTranslation;
-                    Unk7F083FF4(oTransform);
+                    SetMatrix(oTransform);
                 }
                 goto thrown;
             }
@@ -846,7 +846,7 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             TVector4 vUnused;
             m_oFlags1D0.Set(31, TFALSE);
             m_pUnk30C = TNULL;
-            m_vUnk170 = m_pUnk184->Unk7F084050();
+            m_vUnk170 = m_pUnk184->GetFacing();
             m_vUnk170.w = 1.0f;
             m_vUnk170.NormaliseXZ();
             if (a_iUnk == 0x89) {
@@ -917,7 +917,7 @@ void APropInteractable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
                 m_oFlags1D0.Set(12, TTRUE);
             }
         } else if (!(m_oFlags1D0.IsBitSet(10) && m_oFlags1D0.IsBitSet(14))) {
-            if (m_pAnimation304 && !m_pAnimD0->Unk7F020E64(lbl_80196E78))
+            if (m_pAnimation304 && !m_pAnimD0->IsPlayingAnimation(lbl_80196E78))
                 m_pAnimD0->PlayAnimation(lbl_80196E78);
             m_oFlags1D0.Set(10, TTRUE);
         }
@@ -1011,11 +1011,11 @@ void APropInteractable::Unk7F165860(TINT a_iUnk)
                 APickup2 *pPickup = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
                 if (pPickup) {
                     if (((const TString8 *)m_strPickupTarget24C)->Length() > 0) {
-                        m_pUnk250 = ANTWorldEntity::Unk7F0835F0(m_strPickupTarget24C);
-                        pPickup->Unk7F13EFD0(m_pUnk250);
+                        m_pUnk250 = ANTWorldEntity::FindEntity(m_strPickupTarget24C);
+                        pPickup->AddTarget(m_pUnk250);
                     }
-                    pPickup->Unk7F084118(m_vTranslation);
-                    pPickup->Unk7F083FF4(Unk7F083F24());
+                    pPickup->SetPosition(m_vTranslation);
+                    pPickup->SetMatrix(GetTransform());
                     pPickup->Unk7F1429D8((ACollisionManager2 *)this, vTo);
                 }
             }
@@ -1051,31 +1051,31 @@ void APropInteractable::Unk7F165B70()
         Unk7F165CB4();
 }
 
-void APropInteractable::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropInteractable::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_oFlags1D0.IsSet(0x80))
-        ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     if (m_iUnk1A0 == 0)
         Unk7F165A68(m_strUnk1E0);
     if (m_oFlags1D0.IsSet(0x40000) && Unk7F167960(&a_rObject, &m_oClasses254))
         Unk7F165CB4();
     if (m_iUnk2B4 == 1)
-        Unk7F084650(&a_rObject, 0x38, a_pUnk);
+        HandleMessage(&a_rObject, 0x38, a_pUnk);
 }
 
 void APropInteractable::Unk7F165CB4()
 {
     if (m_oFlags1D0.IsSet(0x200) && m_oFlags1D0.IsSet(0x2000))
         return;
-    if (!Unk7F13F218()) {
-        TString8 strName = Unk7F13EF18(0);
+    if (!GetFirstTarget()) {
+        TString8 strName = GetTargetName(0);
         if (strName.Length() != 0) {
-            ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName));
+            ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName));
             if (pEntity)
-                Unk7F13F020(pEntity, 0);
+                SetTargetEntity(pEntity, 0);
         }
     }
-    Unk7F13F230(this);
+    TriggerAllTargets(this);
     m_oFlags1D0.Set(9, TTRUE);
 }
 
@@ -1111,7 +1111,7 @@ void APropInteractable::Unk84(TINT a_iUnk)
 
 // Finds the explosion bones ("explosion01".."explosion04"), sets up the
 // model, builds the random animations, and reads the starting rotation.
-void APropInteractable::Unk7F084654()
+void APropInteractable::PostCreate()
 {
     TString8 strName;
     for (TINT i = 0; i < 4; i++) {
@@ -1152,8 +1152,8 @@ void APropInteractable::Unk7F084654()
     if (m_strUnk338.GetString8().Length() > 0)
         m_pAnimation33C = Unk7F13E2C0(m_strUnk338, 1.0f, 0);
     TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
-    m_qUnk320.Unk7F293890(Unk7F083F24());
-    m_qUnk310.Unk7F293890(Unk7F083F24());
+    m_qUnk320.MatToQuat(GetTransform());
+    m_qUnk310.MatToQuat(GetTransform());
 }
 
 TINT APropInteractable::Unk7F1666A0()
@@ -1246,12 +1246,12 @@ TINT APropInteractable::Unk7F084664()
     return 1;
 }
 
-bool APropInteractable::Unk7F08466C()
+bool APropInteractable::IsResizing()
 {
     return (m_iUnk1A0 ^ 2) == 0;
 }
 
-TINT APropInteractable::Unk7F084674()
+TINT APropInteractable::IsResized()
 {
     return (m_iUnk1A0 ^ 3) == 0;
 }
@@ -1304,18 +1304,18 @@ void APropInteractable::Unk7F166C10()
     if (m_fUnk1B8 > 0.0f)
         Unk96();
     m_pAnimD0->KillAllAnimations();
-    Unk7F08461C(0);
+    SetVisible(0);
     if (m_pFilter1F4)
         m_pFilter1F4->Unk7F05C010(0);
     m_pUnk20->m_iUnk38 = 0;
     if (m_oFlags1D0.IsBitSet(3)) {
         m_iUnk1A0 = 1;
         m_fUnk1A8 = m_fUnk1A4;
-        Unk7F08461C(0);
+        SetVisible(0);
         m_ucUnkB8 |= 0x40;
     } else {
         m_iUnk1A0 = 7;
-        ANTWorldEntity::Unk7F0823C4(TFALSE);
+        ANTWorldEntity::SetInHash(TFALSE);
     }
 }
 
@@ -1357,7 +1357,7 @@ void APropInteractable::Unk7F166D54()
         case 8:
             {
                 TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
-                pEffects->Unk7F1FF90C(Unk7F0847A8(), lbl_80196F18, lbl_80196F14,
+                pEffects->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
                     TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
                     TVector4(0.992157f, 0.55686f, 0.298039f, 1.0f), 1, 0.75f);
             }
@@ -1414,9 +1414,9 @@ void APropInteractable::Unk7F1670AC()
             AProjectileDebris *pDebris =
                 (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(7, pPositions[iPosition], vDir);
             if (pDebris) {
-                fScaleX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->x, Unk7F084640()->x * 1.5f);
-                fScaleY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->y, Unk7F084640()->y * 1.5f);
-                fScaleZ = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(Unk7F084640()->z, Unk7F084640()->z * 1.5f);
+                fScaleX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetHalfSize()->x, GetHalfSize()->x * 1.5f);
+                fScaleY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetHalfSize()->y, GetHalfSize()->y * 1.5f);
+                fScaleZ = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetHalfSize()->z, GetHalfSize()->z * 1.5f);
                 TMath::Clip(fScaleX, 1.0f, 3.0f);
                 TMath::Clip(fScaleY, 1.0f, 3.0f);
                 TMath::Clip(fScaleZ, 1.0f, 3.0f);
@@ -1449,33 +1449,33 @@ TBOOL APropInteractable::Unk7F16770C()
         return TFALSE;
     TVector4 vPos = m_vTranslation;
     vPos.y -= m_vUnk210.y;
-    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vPos, &m_vUnk210, m_pUnk20, TNULL, 2, 1, 0x27) == TNULL;
 }
 
-void APropInteractable::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropInteractable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     Unk7F165A68(m_strUnk1E4);
     if (m_oFlags1D0.IsSet(0x400000))
         Unk7F166B04();
 }
 
-void APropInteractable::Unk7F082B04(const TVector4 &a_rcColour)
+void APropInteractable::SetHalfSize(const TVector4 &a_rcColour)
 {
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_vUnk210 = a_rcColour;
 }
 
-void APropInteractable::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropInteractable::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
     if (m_pFilter1F4)
         m_pFilter1F4->Unk7F05BBDC(a_rcTransform);
     m_pFilter1F8->m_vUnk10 = m_vTranslation;
 }
 
-void APropInteractable::Unk7F084118(const TVector4 &a_rcPosition)
+void APropInteractable::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
     if (m_pFilter1F4)
         m_pFilter1F4->Unk7F05BEC0(m_vTranslation);
     m_pFilter1F8->m_vUnk10 = m_vTranslation;
@@ -1566,9 +1566,9 @@ ANTWorldEntity *APropInteractable::Unk7F167B6C()
             continue;
         if (TVector4::DistanceSq(m_pUnk184->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
             continue;
-        TVector4 vA = m_pUnk184->Unk7F0847A8();
-        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
-        if (Unk7F167CCC(vA, vB, *pResults[i].m_pEntity->Unk7F084640()))
+        TVector4 vA = m_pUnk184->GetCentre();
+        TVector4 vB = pResults[i].m_pEntity->GetCentre();
+        if (Unk7F167CCC(vA, vB, *pResults[i].m_pEntity->GetHalfSize()))
             pFound = pResults[i].m_pEntity;
     }
     return pFound;
@@ -1584,9 +1584,9 @@ TBOOL APropInteractable::Unk7F167CCC(const TVector4 &a_rcPos, const TVector4 &a_
     return bIn;
 }
 
-void APropInteractable::Unk7F08461C(TINT a_iUnk)
+void APropInteractable::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_oFlags1D0.IsSet(1) && m_pFilter1F4 && m_iUnk200 == 3)
         m_pFilter1F4->Unk7F05C010(a_iUnk);
 }
@@ -1597,12 +1597,12 @@ void APropInteractable::Unk87()
     m_pUnk184 = TNULL;
 }
 
-TFLOAT APropInteractable::Unk7F08479C()
+TFLOAT APropInteractable::GetMarkerHeight()
 {
     TBOOL bExtra = (TPString8(m_strUnkB4) == s_strEntityInstance15.m_oString || TPString8(m_strUnkB4) == s_strEntityInstance111.m_oString) && m_iUnk200 == 3;
     if (bExtra)
-        return ANTWorldEntity::Unk7F08479C() + 0.5f;
-    return ANTWorldEntity::Unk7F08479C();
+        return ANTWorldEntity::GetMarkerHeight() + 0.5f;
+    return ANTWorldEntity::GetMarkerHeight();
 }
 
 // The collision callback's slot 7: a_pEntity is the collision object hit.
@@ -1625,7 +1625,7 @@ inline TBOOL TUnk7F168320::Unk5(ACollisionObject *a_pHit)
         TPString8 strName;
         TObject &rObject = *a_pHit->m_pUnk34;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.Unk7F0836B8(*(TObject *)m_pOwner, &a_pHit->m_vUnk10, &vZero, &strName);
+        rEntity.OnTouched(*(TObject *)m_pOwner, &a_pHit->m_vUnk10, &vZero, &strName);
     }
     return TFALSE;
 }

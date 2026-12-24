@@ -29,27 +29,27 @@ public:
     virtual void Hide();
     virtual void Update(TFLOAT a_fDeltaTime);
 
-    void Unk7F016034(TFLOAT a_fValue);
-    void Unk7F01607C(TFLOAT a_fValue);
-    void Unk7F016084(TFLOAT a_fValue);
-    void Unk7F01608C(TFLOAT a_fValue);
-    void Unk7F016094(TFLOAT a_fValue);
-    void Unk7F01609C(TFLOAT a_fValue);
+    void SetCentreX(TFLOAT a_fValue);
+    void SetY(TFLOAT a_fValue);
+    void SetBarScaleX(TFLOAT a_fValue);
+    void SetBarScaleY(TFLOAT a_fValue);
+    void SetFrameScaleX(TFLOAT a_fValue);
+    void SetFrameScaleY(TFLOAT a_fValue);
     void Unk7F0160A4(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     void Unk7F016118(TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4);
     void Unk7F01618C();
     void Unk7F0161B8();
-    void Unk7F0161E4();
-    void Unk7F016218(TINT a_iValue);
-    void Unk7F016258();
-    void Unk7F0163E8();
-    void Unk7F016610(TINT a_iValue);
-    static TBOOL Unk7F0166FC(void *a_pCaller, void *a_pOwner, void *a_pData);
-    TBOOL Unk7F01671C(void *a_pOwner, TINT *a_pData);
-    TFLOAT Unk7F0169D4();
-    TFLOAT Unk7F016B0C();
-    void Unk7F016C44();
-    void Unk7F016D54();
+    void ResetColours();
+    void SetFlashing(TINT a_iValue);
+    void UpdateFlash();
+    void UpdateFadeOut();
+    void SetShown(TINT a_iValue);
+    static TBOOL DrawCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
+    TBOOL Draw(void *a_pOwner, TINT *a_pData);
+    TFLOAT GetScreenX();
+    TFLOAT GetScreenY();
+    void UpdateScale();
+    void CheckLowLife();
 
     TFLOAT m_fUnk18;             // 0x18
     TFLOAT m_fUnk1C;             // 0x1C

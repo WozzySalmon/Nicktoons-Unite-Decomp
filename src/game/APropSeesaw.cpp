@@ -100,31 +100,31 @@ void APropSeesaw::Unk7F084658()
     }
 }
 
-void APropSeesaw::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropSeesaw::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     TVector4 oPos = GetTranslation() + TVector4::VEC_NEGY * 0.67f;
     m_pUnk20->m_vUnk10 = oPos;
-    m_pUnk188->Unk7F084118(m_vTranslation);
+    m_pUnk188->SetPosition(m_vTranslation);
 }
 
-void APropSeesaw::Unk7F084118(const TVector4 &a_rcPosition)
+void APropSeesaw::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
 
     TVector4 oPos = a_rcPosition + TVector4::VEC_NEGY * 0.67f;
     m_pUnk20->m_vUnk10 = oPos;
-    m_pUnk188->Unk7F084118(m_vTranslation);
+    m_pUnk188->SetPosition(m_vTranslation);
 }
 
-void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05BBDC(Unk7F083F24());
+        oModel->Unk7F05BBDC(GetTransform());
     }
 
     if (m_iUnk194 >= 0) {
@@ -189,9 +189,9 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     oPos.y = g_fUnk80195C08;
                 pMotor->Unk18(oPos);
             }
-            pNode->m_pEntity->Unk7F0840F0(oVec);
+            pNode->m_pEntity->GetPosition(oVec);
             oVec.y -= fScale * a_fDeltaTime * g_fUnk80195C00;
-            pNode->m_pEntity->Unk7F084118(oVec);
+            pNode->m_pEntity->SetPosition(oVec);
         }
         m_oList19C.List()->PushBack(pNode);
     }
@@ -201,19 +201,19 @@ void APropSeesaw::Unk7F082B5C(TFLOAT a_fDeltaTime)
         pAnim->Unk7F024680(m_fUnk174 * m_fUnk178);
 }
 
-void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSeesaw::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
         return;
     TPString8 *pMaterial = (TPString8 *)a_pUnk3;
     if (lbl_80197174 != *pMaterial)
         return;
-    TFLOAT fDot = ((TVector4 *)a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY);
+    TFLOAT fDot = ((TVector4 *)a_pUnk2)->DotProduct3(TVector4::VEC_NEGY);
     if (TMath::Abs(fDot) < 0.1f)
         return;
     if (fDot <= 0.0f) {
         TMatrix44 oInverse;
-        oInverse.InvertOrthogonal(Unk7F083F24());
+        oInverse.InvertOrthogonal(GetTransform());
         TVector4 oVec = *a_pUnk;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         // Same side (or still): the seesaw is set moving; the other
@@ -240,7 +240,7 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
         }
         pNode->m_pEntity = &static_cast<ANTWorldEntity &>(a_rObject);
         TMatrix44 oInverse;
-        oInverse.InvertOrthogonal(Unk7F083F24());
+        oInverse.InvertOrthogonal(GetTransform());
         TVector4 oVec = *a_pUnk;
         TMatrix44::TransformVector(oVec, oInverse, oVec);
         pNode->m_fUnk8 = oVec.x;
@@ -252,17 +252,17 @@ void APropSeesaw::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk
     }
 }
 
-void APropSeesaw::Unk7F082B04(const TVector4 &a_rcColour)
+void APropSeesaw::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
         m_pUnk20->m_vUnk20 = a_rcColour;
-    AWorldPropAnimated::Unk7F082B04(a_rcColour);
+    AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropSeesaw::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
     Unk7F15BD04();
 
     TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
@@ -271,15 +271,15 @@ void APropSeesaw::Unk7F0828CC(AEntityParams *a_pProperties)
     pAnim->Unk7F024680(0.0f);
     pAnim->Unk7F024750(1.0f);
 
-    Unk7F08461C(1);
-    Unk7F082720();
-    Unk7F082B04(s_vecSeesawUnk8012B160);
+    SetVisible(1);
+    ResetComponents();
+    SetHalfSize(s_vecSeesawUnk8012B160);
 
     m_pUnk188 = static_cast<AAvoidanceBarrier *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AAvoidanceBarrier::ms_oClass));
-    m_pUnk188->Unk7F082B04(s_vecSeesawUnk8012B160 * 1.2f);
+    m_pUnk188->SetHalfSize(s_vecSeesawUnk8012B160 * 1.2f);
 }
 
-void APropSeesaw::Unk7F084654()
+void APropSeesaw::PostCreate()
 {
     AAINetwork *pNetwork = AAINetwork::GetSingleton();
     m_pUnk18C = pNetwork->CreateNode();
@@ -327,7 +327,7 @@ void APropSeesaw::Unk7F084654()
         m_pUnk190->ClearFlag(0x8);
         m_pUnk18C->ClearFlag(0x8);
     }
-    AWorldPropAnimated::Unk7F084654();
+    AWorldPropAnimated::PostCreate();
 }
 
 void APropSeesaw::Unk7F15BD04()
@@ -346,14 +346,14 @@ void APropSeesaw::Unk7F15BEA0(AAINode **a_ppA, AAINode **a_ppB)
     *a_ppB = m_pUnk190;
 }
 
-TVector4 APropSeesaw::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+TVector4 APropSeesaw::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y <= 0.0f)
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pMotor->m_pUnk0C;
     const TVector4 &rTranslation = pEntity->m_vTranslation;
     TMatrix44 oInverse;
-    oInverse.InvertOrthogonal(Unk7F083F24());
+    oInverse.InvertOrthogonal(GetTransform());
     TVector4 oVec = rTranslation;
     TMatrix44::TransformVector(oVec, oInverse, oVec);
 

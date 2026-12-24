@@ -58,9 +58,9 @@ TBOOL TUnk7F069724Filter::Unk7(ANTWorldEntity *a_pEntity)
     TObject &rObject = *((ACollisionObject *)a_pEntity)->m_pUnk34;
     if (rObject.IsA(&ANTWorldEntity::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        if (!rEntity.Unk7F084614() || rObject.IsA(&APropPlatform::ms_oClass))
+        if (!rEntity.IsVisible() || rObject.IsA(&APropPlatform::ms_oClass))
             return TTRUE;
-        if (rObject.IsA(&ANTCharEntity::ms_oClass) && rEntity.Unk7F084688())
+        if (rObject.IsA(&ANTCharEntity::ms_oClass) && rEntity.IsDead())
             return TTRUE;
     }
     return TFALSE;

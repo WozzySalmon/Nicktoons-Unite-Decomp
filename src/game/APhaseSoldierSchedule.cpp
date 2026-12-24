@@ -45,7 +45,7 @@ TObject *APhaseSoldierSchedule::CreateTObjectInPlace(void *a_pPtr) { return new 
 
 APhaseSoldierSchedule::APhaseSoldierSchedule()
 {
-    Unk7F1C17FC(1, s_aiUnkTasksPS, 10);
+    AppendCustomInterruptToSchedule(1, s_aiUnkTasksPS, 10);
     Unk7F0C591C(s_aiUnkTasksPS);
 }
 
@@ -72,7 +72,7 @@ void APhaseSoldierSchedule::InitialiseClass()
 
 void APhaseSoldierSchedule::DeinitialiseClass() {}
 
-TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL APhaseSoldierSchedule::StartTask(TINT a_iUnk)
 {
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
@@ -81,9 +81,9 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
         APhaseSoldierBehaviour::Unk7F0EDA38(&vec, Unk7F0EDF34());
         TVector4 *pVec = &vec;
         if (TVector4::VEC_ZERO.IsEqual(*pVec) != 1) {
-            Unk7F0EDF28()->Unk7F084118(*pVec);
+            Unk7F0EDF28()->SetPosition(*pVec);
             Unk7F0EDF34()->Unk7F0C15AC(0);
-            ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
+            ((AAINavigator *)m_pUnk24)->Stop(1);
             return 1;
         }
         return 0;
@@ -108,13 +108,13 @@ TBOOL APhaseSoldierSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x6A:
     case 0x6B:
     case 0x10:
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x66:
@@ -124,37 +124,37 @@ void APhaseSoldierSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x6B:
     case 0x10:
         if (Unk7F0C7660() != 0) {
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
             return;
         }
         return;
     case 0x68: {
         APhaseSoldierBehaviour *pUnk = Unk7F0EDF34();
         if (pUnk->Unk7F0EDBB4() == 0 && Unk7F0EDF34()->m_iUnk130 <= g_pUnk80195B64->m_pUnk4->m_iUnk0) {
-            Unk7F1C0B78(0x68);
+            OnTaskFailed(0x68);
             return;
         }
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         return;
     }
     case 0x64:
     case 0x65:
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         return;
     }
 }
 
-void *APhaseSoldierSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *APhaseSoldierSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80129028.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80129028.m_iUnk0 + 4);
     if (bInRange)
         return g_oUnk80129028.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT APhaseSoldierSchedule::StrippedConstant()

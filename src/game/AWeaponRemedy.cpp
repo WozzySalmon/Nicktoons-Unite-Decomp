@@ -201,9 +201,9 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         case 0:
             break;
         case 2:
-            if (m_pUnkA8->Unk7F020ECC(lbl_80196E74) == 1 || m_pUnkA8->Unk7F020E64(lbl_80196E74) == TNULL) {
+            if (m_pUnkA8->IsAnimationDone(lbl_80196E74) == 1 || m_pUnkA8->IsPlayingAnimation(lbl_80196E74) == TNULL) {
                 Unk7F1992F4();
-                m_pUnkA8->Unk7F020DF4(lbl_80196E74);
+                m_pUnkA8->StopAnimation(lbl_80196E74);
                 m_pUnkA8->PlayAnimation(lbl_80196E60);
             }
             break;
@@ -220,13 +220,13 @@ void AWeaponRemedy::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                         TUnk7F1F9CB0::ms_pSingleton->Unk7F1F9D14(5, pPlayer);
                         switch (iLevel) {
                         case 0:
-                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
                             break;
                         case 1:
-                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
                             break;
                         case 2:
-                            pPlayer->Unk7F07DA44((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
                             break;
                         }
                     }
@@ -327,7 +327,7 @@ void AWeaponRemedy::Unk7F19A038(TINT a_iUnk)
 
 void AWeaponRemedy::Unk7F19A128()
 {
-    m_pUnkA8->Unk7F020DF4(lbl_80196E58);
+    m_pUnkA8->StopAnimation(lbl_80196E58);
     m_pUnkA8->PlayAnimation(lbl_80196E74);
     m_iUnkB8 = 2;
     m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
@@ -343,10 +343,10 @@ void AWeaponRemedy::Unk7F19A128()
 void AWeaponRemedy::Unk7F19A1C8(TINT a_iUnk)
 {
     if (a_iUnk == 1 && m_iUnkC0 == 1) {
-        m_pUnkA8->Unk7F021188(1);
+        m_pUnkA8->SetVisible(1);
         return;
     }
-    m_pUnkA8->Unk7F021188(0);
+    m_pUnkA8->SetVisible(0);
 }
 
 void AWeaponRemedy::Unk7F19A214()

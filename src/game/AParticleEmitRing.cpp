@@ -37,9 +37,9 @@ void AParticleEmitRing::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
     TVector4 vDirection = a_pEmitter->m_pUnkC->m_vUnk90;
     TMatrix44 oMatrix;
     if (TMath::Abs(TVector4::DotProduct3(vDirection, TVector4::VEC_NEGY)) > 0.9f)
-        oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_POSZ);
+        oMatrix.LookAtDirection(vDirection, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
 
     TVector4 vY = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     vY.Multiply(fCos);

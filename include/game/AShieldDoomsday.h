@@ -13,9 +13,9 @@ public:
     AShieldDoomsday(void *a_pUnk);
     virtual ~AShieldDoomsday(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F1F30B0
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14: fn_7F1F30DC
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2); // slot 33: fn_7F1F2FB8
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F1F30B0
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F1F30DC
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2); // slot 33: fn_7F1F2FB8
     virtual void Unk7F1ECAC4(); // slot 81: fn_7F1F2E4C
     virtual void Unk7F1ECBF8(); // slot 82: fn_7F1F2F8C
 

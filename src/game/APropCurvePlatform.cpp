@@ -26,18 +26,18 @@ APropCurvePlatform::~APropCurvePlatform()
 {
 }
 
-void APropCurvePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropCurvePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(&a_rObject);
-    pEntity->Unk7F084650(static_cast<TObject *>(this), 0x58, a_pUnk);
+    pEntity->HandleMessage(static_cast<TObject *>(this), 0x58, a_pUnk);
 }
 
-void APropCurvePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropCurvePlatform::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk170 == 1 && m_oEntries.Size() > 1 && m_iUnk194 < m_oEntries.Size()) {
         if (m_iUnk198 == 0) {
             if (m_iUnk174 == 1 && m_iUnk194 >= m_oEntries.Size() - 1) {
-                Unk7F084118(m_vUnk1A0);
+                SetPosition(m_vUnk1A0);
                 m_iUnk194 = 0;
             }
 
@@ -77,7 +77,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
             vStart.y = m_vUnk260.y - fStep * m_vUnk1E0.y;
             vStart.z = m_vUnk260.z - fStep * m_vUnk1E0.z;
             TBOOL bDone = Unk7F15000C(vClosest, vStart, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
-            Unk7F084118(vPos);
+            SetPosition(vPos);
             if (bDone) {
                 m_iUnk1F0 = 0;
                 m_iUnk270 = 1;
@@ -85,7 +85,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         } else {
             Unk7F14FEEC(vClosest, m_oUnk1C0, &m_vUnk1E0, m_fUnk190);
             TBOOL bDone = Unk7F15000C(vClosest, m_oUnk1C0, m_vUnk1E0 * a_fDeltaTime, vPos, m_vUnk180);
-            Unk7F084118(vPos);
+            SetPosition(vPos);
             if (bDone)
                 m_iUnk198 = 0;
         }
@@ -118,7 +118,7 @@ void APropCurvePlatform::Unk90(TVector4 a_vPos1, TVector4 a_vPos2, TVector4 a_vP
         vEnd.y = m_vUnk260.y + fStep * m_vUnk1E0.y;
         vEnd.z = m_vUnk260.z + fStep * m_vUnk1E0.z;
         TBOOL bDone = Unk91(vStart, m_vUnk260, vEnd, vPos, fT);
-        Unk7F084118(vPos);
+        SetPosition(vPos);
         if (bDone) {
             m_iUnk198 = 0;
             m_iUnk270 = 0;

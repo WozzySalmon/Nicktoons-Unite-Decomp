@@ -50,9 +50,9 @@ APropShrinkable::~APropShrinkable()
     delete m_pFilter;
 }
 
-void APropShrinkable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
 
     TPString8 strModel;
     a_pProperties->Unk7F06A0D4(strModel, "ShrukenModel");
@@ -87,13 +87,13 @@ void APropShrinkable::Unk7F0828CC(AEntityParams *a_pProperties)
         m_iUnk180 = 1;
 }
 
-void APropShrinkable::Unk7F082B04(const TVector4 &a_rcColour)
+void APropShrinkable::SetHalfSize(const TVector4 &a_rcColour)
 {
-    AWorldPropStatic::Unk7F082B04(a_rcColour);
+    AWorldPropStatic::SetHalfSize(a_rcColour);
     m_vUnk150 = a_rcColour;
 }
 
-void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropShrinkable::Tick(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk160) {
     case 1:
@@ -103,7 +103,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TFLOAT fScale = TMath::Min(fTime, 1.0f);
             TVector4 vPos = ms_vUnk - (ms_vUnk - m_vUnk170) * fScale;
             m_oUnkD0.m_vUnk10 = vPos;
-            AWorldPropStatic::Unk7F082B04(m_vUnk150 * vPos);
+            AWorldPropStatic::SetHalfSize(m_vUnk150 * vPos);
         } else {
             m_iUnk160 = 3;
             m_oUnk110.m_iUnk20 = 1;
@@ -130,7 +130,7 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_pUnk20 = m_pUnk144;
                     m_oUnk110.m_iUnk20 = 0;
                     m_oUnkD0.m_iUnk20 = 1;
-                    AWorldPropStatic::Unk7F082B04(m_vUnk150);
+                    AWorldPropStatic::SetHalfSize(m_vUnk150);
                     ASoundManager::ms_pSingleton->Unk7F03CE84(0x49, m_vTranslation.AsVector3(), -1.0f);
                 } else {
                     m_fUnk164 = 0.5f;
@@ -139,10 +139,10 @@ void APropShrinkable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropStatic::Tick(a_fDeltaTime);
 }
 
-void APropShrinkable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShrinkable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     switch (a_iUnk) {
     case 4:
@@ -159,15 +159,15 @@ void APropShrinkable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void APropShrinkable::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropShrinkable::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropStatic::Unk7F083FF4(a_rcTransform);
+    AWorldPropStatic::SetMatrix(a_rcTransform);
     m_pFilter->m_vUnk10 = m_vTranslation;
 }
 
-void APropShrinkable::Unk7F084118(const TVector4 &a_rcPosition)
+void APropShrinkable::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropStatic::Unk7F084118(a_rcPosition);
+    AWorldPropStatic::SetPosition(a_rcPosition);
     m_pFilter->m_vUnk10 = m_vTranslation;
 }
 
@@ -175,7 +175,7 @@ TBOOL APropShrinkable::Unk7F16BDA4()
 {
     TVector4 vStart = m_vTranslation;
     vStart.y -= m_vUnk150.y;
-    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vStart, &m_vUnk150, m_pUnk20, TNULL, 2, 1, 0x27) == 0;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vStart, &m_vUnk150, m_pUnk20, TNULL, 2, 1, 0x27) == 0;
 }
 
 TVector4 APropShrinkable::ms_vUnk(1.0f, 1.0f, 1.0f, 1.0f);

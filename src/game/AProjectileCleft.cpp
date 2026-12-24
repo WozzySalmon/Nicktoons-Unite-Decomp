@@ -53,12 +53,12 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fMag = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMag);
 
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(
         vStart, vDelta, fMag, m_pUnk40->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         if (pHit->m_iUnk3C - 1 <= 1U) {
             TVector4 vHit = vStart + vDelta * fMag;
-            Unk7F069704(pHit)->Unk7F084650(
+            Unk7F069704(pHit)->HandleMessage(
                 m_pUnk40 != TNULL ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x15, &vHit);
         }
         Unk06();
@@ -69,8 +69,8 @@ void AProjectileCleft::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vNormal;
     TFLOAT fRange = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD8;
     TBOOL bHit = TFALSE;
-    if (ACollisionManager2::ms_pSingleton->Unk7F063950(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
-        bHit = lbl_80198468 <= vNormal.Unk7F299154(TVector4::VEC_NEGY);
+    if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
+        bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
 
     if (bHit == TTRUE) {
         if (m_pUnk64 != TNULL) {

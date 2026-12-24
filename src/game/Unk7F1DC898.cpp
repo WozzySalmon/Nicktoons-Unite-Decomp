@@ -120,7 +120,7 @@ void TUnk7F1DC898Beam::Unk7F1DCDE4(const TVector4 &a_rStart, const TVector4 &a_r
         m_iCount = 3;
     vDirection.Multiply(1.0f / fLength);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    mTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     *(TVector4 *)&mTransform.m_f41 = a_rStart;
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
@@ -149,12 +149,12 @@ void TUnk7F1DC898Beam::Unk7F1DD090(const TVector4 &a_rStart, TFLOAT a_fDeltaTime
         pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
-    TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
         vHitPosition = a_rStart + vDirection * fLength;
         ANTCharEntity *pEntity = (ANTCharEntity *)((TUINT8 *)pHit->m_pUnk34 - 0x18);
-        pEntity->Unk7F084650(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
+        pEntity->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pOwner), 0x60, &vHitPosition);
     }
 
     m_fUnk70 -= a_fDeltaTime;

@@ -46,8 +46,8 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
         pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
         m_pUnk20->m_pList = pList;
     }
-    Unk7F08461C(1);
-    Unk7F082720();
+    SetVisible(1);
+    ResetComponents();
     Unk7F07DB8C();
 }
 
@@ -62,25 +62,25 @@ APropTramp::~APropTramp()
         delete m_pUnk194;
 }
 
-void APropTramp::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropTramp::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
-    TVector4 v = Unk7F0847A8();
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
+    TVector4 v = GetCentre();
     m_pUnk20->m_vUnk10 = v;
 }
 
-void APropTramp::Unk7F084118(const TVector4 &a_rcPosition)
+void APropTramp::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
-    TVector4 v = Unk7F0847A8();
+    AWorldPropAnimated::SetPosition(a_rcPosition);
+    TVector4 v = GetCentre();
     m_pUnk20->m_vUnk10 = v;
 }
 
-void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTramp::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
 
     // Bounces every character that landed on the trampoline this frame.
     for (TINT i = 0; i < m_aUnk174.Size(); i++) {
@@ -88,7 +88,7 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         AMotorComponent *pMotor = pEntity->m_oComponents.m_pMotor;
         TBOOL bBounce = TTRUE;
         if (pEntity->IsA(&APlayerEntity::ms_oClass)) {
-            if (m_aUnk174.At(i)->Unk7F084624() == 0x85 || m_aUnk174.At(i)->Unk7F084624() == 0x86)
+            if (m_aUnk174.At(i)->GetState() == 0x85 || m_aUnk174.At(i)->GetState() == 0x86)
                 bBounce = TFALSE;
         } else {
             bBounce = pMotor->Unk7F0BB158();
@@ -103,13 +103,13 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         // DEADLOCAL: 16 bytes of the original's frame that no instruction
         // touches; the function matches only with an unused local here. Its
         // type and name are guesses.
-        // AGiantClam::Unk7F082B5C has the same gap before the same
+        // AGiantClam::Tick has the same gap before the same
         // bounce calls, so an inline both use may be the real source.
         TVector3 vUnused;
         pMotor->Unk17(vPos);
         TFLOAT fUp = -13.0f - vPos.y;
 
-        if (m_aUnk174.At(i)->Unk7F080388()) {
+        if (m_aUnk174.At(i)->IsPlayerControlled()) {
             APlayerInputComponent *pInput = m_aUnk174.At(i)->FindComponent<APlayerInputComponent>();
             if (pInput && pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f) {
                 // Steering: straight up.
@@ -120,14 +120,14 @@ void APropTramp::Unk7F082B5C(TFLOAT a_fDeltaTime)
         } else {
             pMotor->Unk7F0BB154(TVector4(-vPos.x, fUp, -vPos.z, 1.0f), 0.0f, -15.0f);
         }
-        m_aUnk174.At(i)->Unk7F084810(0x14, -1.0f);
+        m_aUnk174.At(i)->SetState(0x14, -1.0f);
     }
     m_aUnk174.Clear();
-    if (m_pAnimD0->Unk7F020ECC(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
+    if (m_pAnimD0->IsAnimationDone(lbl_80196E4C) != TFALSE && m_iUnk170 != 0)
         m_iUnk170 = 0;
 }
 
-void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
+void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
                              void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
@@ -145,7 +145,7 @@ void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(&a_rObject);
     const TVector4 &rPosition = m_vTranslation;
     if (!(static_cast<ANTCharEntity &>(a_rObject).m_vTranslation.y > rPosition.y)
-        && !(static_cast<TVector4 *>(a_pUnk2)->Unk7F299154(TVector4::VEC_NEGY) <= 0.0f)) {
+        && !(static_cast<TVector4 *>(a_pUnk2)->DotProduct3(TVector4::VEC_NEGY) <= 0.0f)) {
         m_aUnk174.PushBack(pEntity);
         if (m_pUnk198 != TNULL) {
             if (m_pUnk198->IsA(&APropPlatform::ms_oClass))
@@ -162,9 +162,9 @@ void APropTramp::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk,
     }
 }
 
-void APropTramp::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTramp::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TINT iSound = -1;
     a_pProperties->Unk7F069AA8(iSound, "BounceSound");
@@ -176,7 +176,7 @@ void APropTramp::Unk7F0828CC(AEntityParams *a_pProperties)
     const TCHAR *szDims = "AABBDimensions";
     AEntityParams *pProps = a_pProperties;
     pProps->Unk7F069EB8(v, szDims);
-    Unk7F082B04(v);
+    SetHalfSize(v);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
 }
 
@@ -205,11 +205,11 @@ void APropTramp::Unk7F07DB8C()
     }
 }
 
-void APropTramp::Unk7F082B04(const TVector4 &a_rcColour)
+void APropTramp::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20 != TNULL)
         m_pUnk20->m_vUnk20 = a_rcColour;
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 

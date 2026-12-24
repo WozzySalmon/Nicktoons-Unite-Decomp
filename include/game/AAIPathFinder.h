@@ -41,7 +41,7 @@ public:
     TBOOL DestinationValid(const TVector4 &a_rvGoal, TVector4 *a_pOutNodePosition);
     AAINode *GetClosestReachableNode(const TVector4 &a_rvPosition, TUnk7F1BF6C0 &a_rCache,
                                          TINT &a_rMoveKind, TBOOL a_bFromNode, TUINT a_uiProbeFlags);
-    TBOOL Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
+    TBOOL Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind);
     TBOOL IsBlocked(TINT a_eProbeResult);
 
     AAIMoveProbe *m_pProbe;               // 0x18: found by Unk8

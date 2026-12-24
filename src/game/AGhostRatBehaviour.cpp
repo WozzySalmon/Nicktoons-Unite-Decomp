@@ -28,31 +28,31 @@ AGhostRatBehaviour::~AGhostRatBehaviour() {}
 void AGhostRatBehaviour::InitialiseClass() {}
 void AGhostRatBehaviour::DeinitialiseClass() {}
 
-void AGhostRatBehaviour::Unk7F1B7760()
+void AGhostRatBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
 
     AMotorComponent *pMotor = ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor;
     if (pMotor->Unk15() == 0) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5D);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5D);
         return;
     }
 
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
 
     AGhostRat *pRat = (AGhostRat *)((TUINT8 *)m_pUnk0C - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
     if (pRat->Unk7F0F7E94()) {
         pChar->m_iUnk164 = pRat->Unk7F0803CC() | 4;
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5F);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5F);
     } else {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->Unk7F1C1548(0x5C);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostRatSchedule>()->StartSchedule(0x5C);
     }
 }
 
-void AGhostRatBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AGhostRatBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x5F && a_pUnk != TNULL)
         ((AGhostRat *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F7FA0();

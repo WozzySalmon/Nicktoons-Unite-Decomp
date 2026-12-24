@@ -11,7 +11,7 @@ TDEFINE_CLASS(AActorGary, ANTWorldEntityAnimated, 0x10000, 16);
 AActorGary::AActorGary()
     : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SS_gary"))
 {
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 AActorGary::~AActorGary() {}

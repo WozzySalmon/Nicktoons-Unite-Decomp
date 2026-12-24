@@ -26,9 +26,9 @@ APropDoorHold::APropDoorHold()
 
 APropDoorHold::~APropDoorHold() {}
 
-void APropDoorHold::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropDoor::Unk7F0828CC(a_pProperties);
+    APropDoor::ProcessParams(a_pProperties);
 
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("ChildTriggers");
     if (!pProperty)
@@ -59,7 +59,7 @@ void APropDoorHold::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void APropDoorHold::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorHold::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     TINT i;
     if (a_pUnk) {
@@ -93,9 +93,9 @@ void APropDoorHold::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         break;
     }
 }
-void APropDoorHold::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropDoorHold::Tick(TFLOAT a_fDeltaTime)
 {
-    APropDoor::Unk7F082B5C(a_fDeltaTime);
+    APropDoor::Tick(a_fDeltaTime);
 
     TBOOL bHeld = TFALSE;
     for (TINT i = 0; i < m_iUnk1B0 && m_apUnk1A8.GetArray()[i]; i++) {

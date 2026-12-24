@@ -34,7 +34,7 @@ TClass AFleabotBossBehaviour::ms_oClass("AFleabotBossBehaviour", &AEnemyBehaviou
                                         AFleabotBossBehaviour::DeinitialiseClass, 0x10000,
                                         sizeof(AFleabotBossBehaviour), 16);
 
-void AFleabotBossBehaviour::Unk7F1B7760()
+void AFleabotBossBehaviour::SelectSchedule()
 {
     TINT iSchedule;
 
@@ -44,16 +44,16 @@ void AFleabotBossBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
 
     iSchedule = -1;
-    Unk7F1B8028();
+    UpdateEnvironment();
     AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pBoss->m_iUnk410 == 1 || pBoss->m_iUnk410 == 3) {
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>();
         iSchedule = 1;
-        if (pSchedule->Unk7F1C168C(0x68))
+        if (pSchedule->CanScheduleInterrupt(0x68))
             iSchedule = 0x68;
     } else if (pBoss->m_iUnk410 == 4) {
         iSchedule = 0x69;
@@ -65,11 +65,11 @@ void AFleabotBossBehaviour::Unk7F1B7760()
         TVector4 oTarget;
         TVector4 oDirection;
         TVector4 oFacing;
-        Unk7F1B7F84(&oTarget);
+        GetEnemyPosition(&oTarget);
         TFLOAT fDistSq = TVector4::DistanceSqXZ(oTarget, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
         oDirection = oTarget - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         oDirection.NormaliseXZ();
-        oFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        oFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
         oFacing.NormaliseXZ();
         TFLOAT fAngle = oFacing.GetAngleBetweenVector(oDirection);
         if (pBoss->m_iUnk410 == 2) {
@@ -86,7 +86,7 @@ void AFleabotBossBehaviour::Unk7F1B7760()
         iSchedule = 1;
     }
 
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AFleabotBossSchedule>()->StartSchedule(iSchedule);
 }
 
 TINT AFleabotBossBehaviour::Unk67()

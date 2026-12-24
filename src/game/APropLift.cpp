@@ -18,9 +18,9 @@ APropLift::~APropLift()
 {
 }
 
-void APropLift::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropLift::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk1D0 == 0)
         m_iUnk170 = 1;

@@ -43,7 +43,7 @@ AWalkerShield::AWalkerShield()
         m_aiIndices1A0[i] = m_pAnimD0->GetModelRef()->Unk7F05C1C0(oName.m_pBuffer);
         m_aObjects17C[i].Set(i, lbl_80198450 * (TFLOAT)i * (1.0f / 3.0f));
     }
-    Unk7F08461C(0);
+    SetVisible(0);
 }
 
 AWalkerShield::~AWalkerShield()
@@ -76,18 +76,18 @@ void AWalkerShield::BuildAnimation()
     pSet->Unk7F023B34(m_pAnimation154);
 }
 
-void AWalkerShield::Unk7F08461C(TINT a_iUnk)
+void AWalkerShield::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     m_oModel15C->Unk7F05C010(a_iUnk);
     m_oModel178->Unk7F05C010(a_iUnk);
     for (TINT i = 0; i < 3; i++)
         m_aObjects17C[i].Unk7F1F8244(a_iUnk);
 }
 
-void AWalkerShield::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AWalkerShield::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     m_oModel15C->Unk7F05BBDC(a_rcTransform);
     m_oModel178->Unk7F05BBDC(a_rcTransform);
     for (TINT i = 0; i < 3; i++) {
@@ -97,9 +97,9 @@ void AWalkerShield::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     }
 }
 
-void AWalkerShield::Unk7F084118(const TVector4 &a_rcPosition)
+void AWalkerShield::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     m_oModel15C->Unk7F05BEC0(a_rcPosition);
     m_oModel178->Unk7F05BEC0(a_rcPosition);
     for (TINT i = 0; i < 3; i++) {
@@ -136,16 +136,16 @@ void AWalkerShield::Unk7F1F7BE0()
     }
 }
 
-void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
+void AWalkerShield::Tick(TFLOAT a_fDelta)
 {
     if (m_iUnk150 == 0)
         return;
 
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDelta);
+    ANTWorldEntityAnimated::Tick(a_fDelta);
     TFLOAT fStrength = 1.0f;
     if (m_iUnk150 == 1) {
         if (m_fUnk158 == 1.0f)
-            Unk7F08461C(1);
+            SetVisible(1);
         TFLOAT fTime = m_fUnk158 - a_fDelta;
         m_fUnk158 = fTime;
         if (fTime <= 0.0f) {
@@ -158,7 +158,7 @@ void AWalkerShield::Unk7F082B5C(TFLOAT a_fDelta)
         m_fUnk158 = fTime;
         if (fTime <= 0.0f) {
             m_iUnk150 = 0;
-            Unk7F08461C(0);
+            SetVisible(0);
             return;
         }
         fStrength = fTime * 3.030303f;

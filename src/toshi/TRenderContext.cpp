@@ -167,7 +167,7 @@ TINT TRenderContext::CullSphereToFrustum(const TSphere &a_rSphere, const TPlane 
 
     while (iLeftPlanes != 0) {
         if (iLeftPlanes & iPlaneFlag) {
-            TFLOAT fDist = ((const TVector4 &)a_rSphere).Unk7F299154((const TVector4 &)*a_pPlanes) - a_pPlanes->m_fDistance;
+            TFLOAT fDist = ((const TVector4 &)a_rSphere).DotProduct3((const TVector4 &)*a_pPlanes) - a_pPlanes->m_fDistance;
             if (fDist > a_rSphere.m_fRadius)
                 return -1;
             if (fDist < -a_rSphere.m_fRadius)

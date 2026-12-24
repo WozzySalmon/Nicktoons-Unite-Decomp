@@ -133,7 +133,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fDistance);
 
-    oDirection.Unk7F2933F8(vDelta, TVector4::VEC_NEGY);
+    oDirection.LookAtDirection(vDelta, TVector4::VEC_NEGY);
     oDirection.SetTranslation(m_vUnk10);
     m_fUnk50 += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
     if (lbl_801984D0 <= m_fUnk50)
@@ -155,7 +155,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
     TINT iFlags = m_iUnkC8 == 100 ? 0x42 : 0xC1;
     TUnk7F063540Hits oHits;
 
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();
@@ -165,7 +165,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(Unk7F069704(pHit));
                 if ((pChar->Unk7F0846BC() && pChar->Unk7F0803B8()) || !pChar->Unk7F0846BC()) {
-                    pChar->Unk7F084650(static_cast<TObject *>(this), m_iUnkC8, &vHit);
+                    pChar->HandleMessage(static_cast<TObject *>(this), m_iUnkC8, &vHit);
                     vNormal = TVector4::VEC_POSY;
                 }
             } else {
@@ -178,7 +178,7 @@ void AProjectileAirBlastGrenade::Unk7F178AD0(TFLOAT a_fDeltaTime)
             }
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f || m_iUnkC8 == 100) {
-                oDirection.Unk7F2933F8(vNormal, TVector4::VEC_POSX);
+                oDirection.LookAtDirection(vNormal, TVector4::VEC_POSX);
                 oDirection.Unk7F293358(m_fUnk50);
                 oDirection.SetTranslation(vHit);
                 m_oRef40->Unk7F05BBDC(oDirection);
@@ -246,18 +246,18 @@ void AProjectileAirBlastGrenade::Unk7F179210(TFLOAT a_fDeltaTime)
         if (m_iUnkC8 == 100 && aResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(aResults[i].m_pEntity);
             if (!pPlayer->Unk7F0803B8())
-                pPlayer->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+                pPlayer->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rEntity = *aResults[i].m_pEntity;
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             if (!rEnemy.Unk7F0803B8())
-                rEnemy.Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+                rEnemy.HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
-            aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-            aResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
+            aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         }
     }
 }

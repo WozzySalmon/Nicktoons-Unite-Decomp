@@ -59,7 +59,7 @@ void APhaseSoldierBehaviour::Unk9(TFLOAT a_fDeltaTime)
     AEnemyBehaviour::Unk9(a_fDeltaTime);
 }
 
-void APhaseSoldierBehaviour::Unk7F1B7760()
+void APhaseSoldierBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -68,12 +68,12 @@ void APhaseSoldierBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (Unk7F0ED394()->Unk7F084624() == 0x83)
+    if (Unk7F0ED394()->GetState() == 0x83)
         return;
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iMode;
-    if (Unk7F1B9338() != 0) {
+    if (GetSelectedEnemy() != 0) {
         TINT bC4 = 0;
         if (m_pUnkC4)
             bC4 = m_pUnkC4->m_fUnk0C == 0.0f;
@@ -82,7 +82,7 @@ void APhaseSoldierBehaviour::Unk7F1B7760()
             if (bBusy == 0) {
                 if (m_iUnk120 <= 2) {
                     iMode = 0x45;
-                    Unk7F0ED394()->Unk7F0803DC(0x13);
+                    Unk7F0ED394()->SetWeapon(0x13);
                 } else {
                     iMode = 0x0E;
                     if (Unk7F0EDBB4() == 0)
@@ -103,10 +103,10 @@ void APhaseSoldierBehaviour::Unk7F1B7760()
         if (ARandom::GetSingleton()->m_oRandom.GetInt(10) <= 6)
             iMode = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APhaseSoldierSchedule>()->Unk7F1C1548(iMode);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APhaseSoldierSchedule>()->StartSchedule(iMode);
 }
 
-void APhaseSoldierBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void APhaseSoldierBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     switch (a_iUnk) {
     case 0x45:
@@ -131,7 +131,7 @@ void APhaseSoldierBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
     case 9:
     case 10:
     case 11:
-        if (Unk7F0ED394()->Unk7F084688() == 0)
+        if (Unk7F0ED394()->IsDead() == 0)
             Unk7F0ED394()->Unk7F0EC950(0);
         m_iUnk130 = 0;
         break;
@@ -139,10 +139,10 @@ void APhaseSoldierBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         m_iUnk130 = 0;
         break;
     }
-    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TBOOL APhaseSoldierBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL APhaseSoldierBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     TBOOL bResult = 1;
     switch (a_iArg2) {
@@ -154,32 +154,32 @@ TBOOL APhaseSoldierBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
         // ANTEntityComponent's owner pointer is the AEnemy subobject, 0x10 before it.
         AEnemy *pOwner = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         if (static_cast<APhaseSoldier *>(pOwner)->m_iUnk408 == 3) {
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
             break;
         }
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0, -1.0f);
         break;
     }
     case 0x66:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x41, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x41, -1.0f);
         break;
     case 0x67:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x42, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x42, -1.0f);
         break;
     case 0x69:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x43, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x43, -1.0f);
         break;
     case 0x6A:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x44, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x44, -1.0f);
         break;
     case 0x6B:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x45, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x45, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         break;
     default:
-        return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+        return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return bResult;
 }
@@ -217,14 +217,14 @@ TINT APhaseSoldierBehaviour::Unk7F0C35EC()
     }
 }
 
-// Also called by APhaseSoldierSchedule::Unk7F1C0EC0. It takes the result's
+// Also called by APhaseSoldierSchedule::StartTask. It takes the result's
 // address in r3 and the behaviour in r4, and returns the address.
 TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBehaviour *a_pBehaviour)
 {
-    if (a_pBehaviour->Unk7F1B9338() == 0) {
+    if (a_pBehaviour->GetSelectedEnemy() == 0) {
         *a_pOut = TVector4::VEC_ZERO;
     } else {
-        a_pBehaviour->Unk7F0ED394()->Unk7F0803DC(0x13);
+        a_pBehaviour->Unk7F0ED394()->SetWeapon(0x13);
 
         TVector4 vec;
         vec = TVector4::VEC_ZERO;
@@ -239,7 +239,7 @@ TVector4 *APhaseSoldierBehaviour::Unk7F0EDA38(TVector4 *a_pOut, APhaseSoldierBeh
 
 TBOOL APhaseSoldierBehaviour::Unk7F0EDBB4()
 {
-    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
         TFLOAT f = g_pUnk80195B64->m_pUnk4->m_fUnk8;
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;

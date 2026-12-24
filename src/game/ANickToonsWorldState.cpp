@@ -552,8 +552,8 @@ void ANickToonsWorldState::Unk7F06EE14(const TCHAR *a_szName)
             iResult = TStringManager::String8CompareNoCase(a_szName, strName.GetString(), iLength);
         }
         if (iResult == 0) {
-            pEntity->Unk7F08461C(0);
-            pEntity->Unk7F0823C4(0);
+            pEntity->SetVisible(0);
+            pEntity->SetInHash(0);
         }
     }
 }

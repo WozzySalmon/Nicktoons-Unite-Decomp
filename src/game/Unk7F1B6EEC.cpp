@@ -47,19 +47,19 @@ static TFLOAT UnkStrippedAngle(TFLOAT a_fAngle)
 TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWorldEntity *a_pTarget,
                   TFLOAT a_fRadius)
 {
-    TVector4 vDir = a_pTarget->Unk7F082C48() - a_rvPosition;
+    TVector4 vDir = a_pTarget->GetEyePosition() - a_rvPosition;
     TFLOAT fLength = vDir.Magnitude();
     // In and out: the traces write the hit's distance back.
     TFLOAT fDistance = fLength;
     vDir /= fLength;
     ACollisionObject *pHit = TNULL;
     if (a_fRadius <= 0.0f) {
-        pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rvPosition, vDir, fDistance, a_pOwner->m_pUnk20, TNULL, 0,
                                                         -0xB1, 0x27);
     } else {
         TVector4 vHit;
         TFLOAT fUnused;
-        pHit = ACollisionManager2::ms_pSingleton->Unk7F0640D8(a_rvPosition, a_fRadius, 0.0f, &vDir, &fDistance, &vHit,
+        pHit = ACollisionManager2::ms_pSingleton->CollideSweptSphere(a_rvPosition, a_fRadius, 0.0f, &vDir, &fDistance, &vHit,
                                                         &fUnused, TNULL, a_pOwner->m_pUnk20, -0xB1, 0, 0x27);
     }
     if (pHit == TNULL || pHit == a_pTarget->m_pUnk20)
@@ -67,13 +67,13 @@ TBOOL Unk7F1B6FD8(ANTWorldEntity *a_pOwner, const TVector4 &a_rvPosition, ANTWor
     return TFALSE;
 }
 
-TBOOL ANTWorldEntity::Unk7F1B713C(const TVector4 *a_pPosition)
+TBOOL ANTWorldEntity::CanBeSeenFrom(const TVector4 *a_pPosition)
 {
-    TVector4 vDir = Unk7F082C48() - *a_pPosition;
+    TVector4 vDir = GetEyePosition() - *a_pPosition;
     TFLOAT fLength = vDir.Magnitude();
     TFLOAT fDistance = fLength;
     vDir /= fLength;
-    return ACollisionManager2::ms_pSingleton->Unk7F063D0C(*a_pPosition, vDir, fDistance, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
+    return ACollisionManager2::ms_pSingleton->CollideRaySolidFast(*a_pPosition, vDir, fDistance, m_pUnk20, TNULL, 0, -0xB1, 0x27) ==
            TNULL;
 }
 

@@ -40,25 +40,25 @@ public:
     AJellyFishHarvester();
     virtual ~AJellyFishHarvester(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664(); // slot 40
-    virtual bool Unk7F08466C(); // slot 41
-    virtual TINT Unk7F084674(); // slot 42
+    virtual bool IsResizing(); // slot 41
+    virtual TINT IsResized(); // slot 42
     virtual void Unk7F084690(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
     virtual TFLOAT Unk7F07FAA4(); // slot 86
     virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F0C0800(); // slot 148

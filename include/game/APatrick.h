@@ -18,8 +18,8 @@ public:
     virtual ~APatrick() {}
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk149(); // slot 149
     virtual TBOOL Unk7F0A946C(); // slot 150
     virtual void Unk7F0A9800(); // slot 151

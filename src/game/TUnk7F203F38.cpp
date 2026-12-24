@@ -101,7 +101,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkBC->m_fUnk68 = pBlock->m_fUnkCC;
 
     m_pUnkC4 = new T2GUIRectangle();
-    m_pUnkC4->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+    m_pUnkC4->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     m_pUnkC4->SetAttachment(0, 0);
     m_pUnkC4->Unk7F2AE710(pEntry);
     m_pUnkC4->SetFlag(1, TFALSE);
@@ -109,7 +109,7 @@ TUnk7F203F38::TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName)
     m_pUnkBC->GetDimensions(fW, fH);
 
     m_pUnkC8 = new T2GUIRectangle();
-    m_pUnkC8->Unk7F2AE640(fW, fH);
+    m_pUnkC8->Create(fW, fH);
     m_pUnkC8->m_iUnk3C = 0;
     m_pUnkC8->SetAttachment(4, 4);
     m_pUnkC8->Show();

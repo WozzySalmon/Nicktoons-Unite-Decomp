@@ -67,87 +67,87 @@ public:
     virtual void Unk8(); // slot 8
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
 
-    virtual void Unk7F1B9C00(TINT a_iUnk); // slot 11
+    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
     // The arguments are shown by ATimmyBehaviour's slot-12 override: its
     // call to the APlayerBehaviour version passes both, and fn_7F1B7740
     // tests the second one.
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual TBOOL Unk7F1B7758(); // slot 13
-    virtual void Unk7F1B7760(); // slot 14
-    virtual void Unk7F1B9C04(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pUnkC8 (stw r4, 0xc8(r3))
-    virtual TVector4 Unk7F1B93D4(); // slot 16: APatrick reads a vector
-    virtual ANTWorldEntity *Unk7F1B9C0C(); // slot 17: APatrick reads an entity
-    virtual void Unk7F1B9434(); // slot 18
+    virtual void SelectSchedule(); // slot 14
+    virtual void SetPathNode(ANTWorldEntity *a_pEntity); // slot 15: stores a_pEntity in m_pUnkC8 (stw r4, 0xc8(r3))
+    virtual TVector4 GetPathNodePosition(); // slot 16: APatrick reads a vector
+    virtual ANTWorldEntity *GetPathNode(); // slot 17: APatrick reads an entity
+    virtual void AdvancePathNode(); // slot 18
     // Its own code writes a TVector4 through r3 and reads r4 and f1; the
     // ghost-rat schedule calls it with (return vector, delta) in f1.
-    virtual TVector4 Unk7F1B7858(TFLOAT a_fDeltaTime); // slot 19
+    virtual TVector4 GetWanderPosition(TFLOAT a_fDeltaTime); // slot 19
 
     // Returns a point near a player in the hidden result (r3). Writes the
     // player index and the distance through the two pointers when they
     // are set (APlayerSchedule passes 0 or a float preset to 1.0f).
-    virtual TVector4 Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
+    virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     // fn_7F1B9338 returns the pointer at 0xC4->0x8; APlanktonSchedule's
     // fn_7F10A914 passes it to the behaviour's slot 49.
-    virtual void *Unk7F1B9338(); // slot 21
+    virtual void *GetSelectedEnemy(); // slot 21
     // fn_7F1B9280 returns the list node it found in r3, and its override
     // fn_7F0AEBDC returns the same node (ADannyBehaviour).
-    virtual T2GenericDList::Node *Unk7F1B9280(); // slot 22
+    virtual T2GenericDList::Node *FindBestEnemy(); // slot 22
     // Slot 23: a point beside the target, a random turn off its facing;
     // false without a target.
-    virtual TBOOL Unk7F1B7DA0(TVector4 *a_pOut); // slot 23
+    virtual TBOOL GetPositionBesideEnemy(TVector4 *a_pOut); // slot 23
     // Slot 24: a spot near the target at its size times 1.05 from it, on the
     // owner's side (or at a random angle within 60 degrees of that); TTRUE
     // when fn_7F1B6FD8 accepts the spot.
-    virtual TBOOL Unk7F1B97F0(TVector4 *a_pOut); // slot 24
+    virtual TBOOL GetPositionNearEnemy(TVector4 *a_pOut); // slot 24
     // ATimmyBehaviour's slot-25 override gives this slot's arguments and
     // return value; fn_7F1B7F64 itself stores through r4 and r5 and returns 1.
-    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
+    virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     // fn_7F1B7F84 returns the owner's position in the vector argument.
-    virtual TBOOL Unk7F1B7F84(TVector4 *a_pOut); // slot 26
+    virtual TBOOL GetEnemyPosition(TVector4 *a_pOut); // slot 26
     // Slot 27: the overrides read r4 as an entity (TObject at 0x18) and
     // return a value; the base returns 0.
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
     // AGhostPirateSchedule calls this with an id and tests the result.
-    virtual TBOOL Unk7F1B9350(TINT a_iUnk, TFLOAT a_fDistSq); // slot 28
+    virtual TBOOL IsInAttackRange(TINT a_iUnk, TFLOAT a_fDistSq); // slot 28
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     // Slot 30: AAINavigator's tick asks it about a blocked move (it passes
     // the motor's move result); TRUE ends the move as failed. Returns
     // TFALSE here, and no class overrides it.
-    virtual TBOOL Unk7F1B88A4(TINT a_iMoveResult); // slot 30
+    virtual TBOOL OnMoveBlocked(TINT a_iMoveResult); // slot 30
     // fn_7F1B854C reads the vector in r4 and the float in f1 and returns a
     // 0/1 result (AAIPathFinder's obstruction check calls this slot).
     virtual TBOOL Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius); // slot 31
     virtual TBOOL Unk7F1B889C(); // slot 32
     // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
     // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     // Its own code, fn_7F1B9C28, is `li r3,0; blr`; AJimmyBehaviour's
     // override returns 0 too, so this slot has a TBOOL return value.
     // AAISchedule passes the schedule, the task and TTRUE when the task
     // failed (TFALSE when it finished).
-    virtual TBOOL Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
+    virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     // Slot 35: a_pSender is an object (APlayerBehaviour tests it for
     // ANTCharEntity), a_iId an event id (the overrides test it with
     // fn_7F07768C or fn_7F077700), and AEnemyBehaviour reads a vector from
     // the third argument.
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
-    virtual void Unk7F1B8028(); // slot 36
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void UpdateEnvironment(); // slot 36
     // Slot 37: slot 36 asks it about each entity it finds near the owner
     // (r4) and stops looking when it returns non-zero.
     virtual TINT Unk7F1B9C30(ANTWorldEntity *a_pEntity); // slot 37
     // Slot 38: refreshes the enemy list (m_pUnk24) with the time since the
     // last refresh (Unk9 passes its m_fUnkC0 timer in f1).
-    virtual void Unk7F1B8A80(TFLOAT a_fDeltaTime); // slot 38
-    virtual TBOOL Unk7F1B9CA0(); // slot 39
+    virtual void UpdateMemory(TFLOAT a_fDeltaTime); // slot 38
+    virtual TBOOL NeedsNewEnemy(); // slot 39
     // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
     // returns that node pointer (AGiantClamBehaviour passes it on).
-    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
-    virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
+    virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     // Slot 43: a threat weight for an enemy (r4: APlayerBehaviour's override
     // tests its class); slot 38 scales each enemy's threat rating by it.
-    virtual TFLOAT Unk7F1B9C38(ANTWorldEntity *a_pEnemy); // slot 43
+    virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     virtual void *Unk7F1B9C5C(); // slot 46: returns 0
@@ -162,11 +162,11 @@ public:
     // without it (AAIBehaviour, AEnemyBehaviour) have no 0.0f for it.
     TBOOL IsUnkC4AtZero() const TSTRIPPED;
 
-    void Unk7F1B75E4(TFLOAT a_fTime);
+    void MarkAttacked(TFLOAT a_fTime);
     void Unk7F1B8318();
-    TBOOL Unk7F1B8344(ANTWorldEntity *a_pEntity);
-    void Unk7F1B83D4(ANTWorldEntity *a_pEntity);
-    void Unk7F1B9520(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    TBOOL IsInEnemyList(ANTWorldEntity *a_pEntity);
+    void AddEnemy(ANTWorldEntity *a_pEntity);
+    void GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk18; // 0x18: set by ATimmyBehaviour's slot-12 override
     TBitField<32> m_oFlags1C;         // 0x1C

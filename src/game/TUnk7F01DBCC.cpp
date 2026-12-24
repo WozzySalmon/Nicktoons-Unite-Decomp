@@ -175,14 +175,14 @@ void TUnk7F01DBCC::Update(TFLOAT a_fDeltaTime)
             Unk7F01E054(a_fDeltaTime);
     }
     if (Unk7F01E2CC() == 1) {
-        TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E9D4();
+        TVector4 vDir = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraOffset();
         TVector4 vFlat(vDir.x, 0.0f, vDir.z, 1.0f);
         TFLOAT fAngle = vDir.GetAngleBetweenVector(vFlat);
         TFLOAT fScale = TMath::Abs(fAngle * (180.0f / lbl_801984C8)) * 0.011111111f + 1.0f;
         TFLOAT fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk10 * fScale;
         if (m_iUnk34 == 1)
             fX = TUnk8019599C::ms_pSingleton->GetUnk0C()->m_fUnk14 * fScale;
-        TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->Unk7F07E8F8();
+        TFLOAT fPlayer = reinterpret_cast<ANTCharEntity *>(m_iUnk24)->GetCameraDistance();
         TMath::Clip(fPlayer, ((TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C())->m_fUnk08,
                     ((TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C())->m_fUnk0C);
         TUnk8019599CInner *pInner = (TUnk8019599CInner *)TUnk8019599C::ms_pSingleton->GetUnk0C();
@@ -200,7 +200,7 @@ TUnkHudPair TUnk7F01DBCC::Unk7F01E560()
 {
     ANTCharEntity *pChar = reinterpret_cast<ANTCharEntity *>(m_iUnk24);
     TVector4 vPos = pChar->m_vTranslation;
-    TVector4 vOffset = TVector4::VEC_NEGY * (pChar->Unk7F084640()->y * m_fUnk20);
+    TVector4 vOffset = TVector4::VEC_NEGY * (pChar->GetHalfSize()->y * m_fUnk20);
     TUnkHudPair vScreen(0.0f, 0.0f);
     TVector4 vTop = vPos + vOffset;
     if (ARenderer::ms_pSingleton->Unk7F056B20(&vTop, (TVector4 *)&vScreen, 0.0f, 0.0f, 0.0f, 0.0f) == 0)
@@ -272,18 +272,18 @@ void TUnk7F01DBCC::Unk7F01E8F4(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fDeltaTime)
     if (m_pElement44 != TNULL && m_pUnk3C != TNULL) {
         iY -= m_piUnk4C[0];
         if (Unk7F01EE08(&iX, m_pUnk3C->GetWidth()) == TTRUE)
-            m_pElement44->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         if (Unk7F01EF0C(&iY, m_pUnk3C->GetHeight()) == TTRUE)
-            m_pElement44->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pElement44->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
     if (m_pElement48 != TNULL && m_pUnk40 != TNULL) {
         iX = (TINT)a_fX;
         if (Unk7F01EE08(&iX, m_pUnk40->GetWidth()) == TTRUE)
-            m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
         iY += m_piUnk4C[1];
         Unk7F01ECC8(iY, a_fDeltaTime);
         if (Unk7F01EF0C(&iY, m_pUnk40->GetHeight()) == TTRUE)
-            m_pElement48->Unk7F2AC944((TFLOAT)iX, (TFLOAT)iY, 0.0f);
+            m_pElement48->SetTransform((TFLOAT)iX, (TFLOAT)iY, 0.0f);
     }
 }
 

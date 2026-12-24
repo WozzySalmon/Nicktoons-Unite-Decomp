@@ -19,7 +19,7 @@ extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector4 &a_rcUnk)
     : AShield(lbl_80197020, TString8("fx_planktonshieldglow", TNULL), a_pUnk, 1.0f)
 {
-    Unk7F0827A0();
+    UpdateRadius();
     for (TINT i = 0; i < 3; i++)
         m_apUnk150[i] = new TUnk7F1F4734();
     m_vUnk180 = a_rcUnk;
@@ -48,21 +48,21 @@ void AShieldCalamitousPlankton::Unk7F1ECBF8()
     AShield::Unk7F1ECBF8();
 }
 
-void AShieldCalamitousPlankton::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldCalamitousPlankton::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C == 1)
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
 }
 
-void AShieldCalamitousPlankton::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldCalamitousPlankton::SetPosition(const TVector4 &a_rcPosition)
 {
     // The shield sits at the position plus its offset at 0x180.
     TVector4 vPosition = a_rcPosition;
     vPosition.Add(m_vUnk180);
-    AShield::Unk7F084118(vPosition);
+    AShield::SetPosition(vPosition);
 }
 
-void AShieldCalamitousPlankton::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C == 0)
         return;

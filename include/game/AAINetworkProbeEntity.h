@@ -21,7 +21,7 @@
 class AAINetworkProbeEntity : public ANTWorldEntity {
 public:
 #ifndef AAINETWORKPROBEENTITY_SECOND_COPY
-    AAINetworkProbeEntity() { Unk7F082B04(TVector4(0.15f, 0.6f, 0.15f, 1.0f)); }
+    AAINetworkProbeEntity() { SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f)); }
 #endif
     virtual ~AAINetworkProbeEntity() AAINETWORKPROBEENTITY_COPY;
 };

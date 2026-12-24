@@ -71,7 +71,7 @@ ANTWorldEntity::~ANTWorldEntity()
     }
 }
 
-void ANTWorldEntity::Unk7F0823C4(TBOOL a_bSet)
+void ANTWorldEntity::SetInHash(TBOOL a_bSet)
 {
     if (!a_bSet) {
         AEntityHash::ms_pSingleton->Unk7F0753E4(this);
@@ -85,7 +85,7 @@ void ANTWorldEntity::Unk7F0823C4(TBOOL a_bSet)
         m_ucUnkB8 &= ~4;
 }
 
-void ANTWorldEntity::Unk7F082450(TFLOAT a_fDeltaTime)
+void ANTWorldEntity::UpdateComponentTimers(TFLOAT a_fDeltaTime)
 {
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++) {
@@ -100,12 +100,12 @@ void ANTWorldEntity::Unk7F082450(TFLOAT a_fDeltaTime)
     }
 }
 
-TINT ANTWorldEntity::Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
+TINT ANTWorldEntity::TurnToDirection(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
                                  TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5)
 {
-    TVector4 vForward = Unk7F083F24().AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vForward = GetTransform().AsBasisVector4(BASISVECTOR_FORWARD);
     TFLOAT fAngle = Unk7F28FEA4(vForward, a_rcDirection);
-    if (Unk7F084624() == 0x10 && fAngle < -a_f1)
+    if (GetState() == 0x10 && fAngle < -a_f1)
         fAngle = g_fPi - fAngle;
     if (TMath::Abs(fAngle) > 0.08f && a_rfOut < a_f2)
         a_rfOut = a_f4 * a_fDeltaTime + a_rfOut;
@@ -132,20 +132,20 @@ TINT ANTWorldEntity::Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaT
     return 0;
 }
 
-void ANTWorldEntity::Unk7F082720()
+void ANTWorldEntity::ResetComponents()
 {
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++)
         it->Unk8();
 }
 
-void ANTWorldEntity::Unk7F0827A0()
+void ANTWorldEntity::UpdateRadius()
 {
-    TVector4 vSize = *Unk7F084640();
+    TVector4 vSize = *GetHalfSize();
     m_fUnk80 = vSize.Magnitude();
 }
 
-void ANTWorldEntity::Unk7F082814(TBOOL a_bOn)
+void ANTWorldEntity::OnVisibilityChanged(TBOOL a_bOn)
 {
     T2SList<ANTEntityComponent>::Iterator end = m_oComponentList.End();
     for (T2SList<ANTEntityComponent>::Iterator it = m_oComponentList.Begin(); it != end; it++)
@@ -156,7 +156,7 @@ void ANTWorldEntity::Unk7F082814(TBOOL a_bOn)
         m_ucUnkB8 &= ~0x10;
 }
 
-void ANTWorldEntity::Unk7F0828CC(AEntityParams *a_pProperties)
+void ANTWorldEntity::ProcessParams(AEntityParams *a_pProperties)
 {
     if (a_pProperties->Unk7F069F8C(m_strUnkB4, "Name")) {
         if (m_strUnkB4.GetString8().Length() != 0)
@@ -175,7 +175,7 @@ void ANTWorldEntity::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069AA8(m_iUnkC8, "Damage");
     TPString8 strKnockback;
     a_pProperties->Unk7F069F8C(strKnockback, "Knockback");
-    m_iUnkC4 = Unk7F082A9C(strKnockback.GetString());
+    m_iUnkC4 = GetKnockbackType(strKnockback.GetString());
 }
 
 // The knockback names, in the order of their indices.
@@ -184,7 +184,7 @@ static const TCHAR *s_apKnockbackNames[10] = {
     "kb_smashshort", "kb_smashlong",   "kb_runsmashnormal", "kb_runsmashshort", "kb_runsmashlong",
 };
 
-TINT ANTWorldEntity::Unk7F082A9C(const TCHAR *a_szName)
+TINT ANTWorldEntity::GetKnockbackType(const TCHAR *a_szName)
 {
     for (TINT i = 0; i < 10; i++) {
         if (TStringManager::String8CompareNoCase(s_apKnockbackNames[i], a_szName, -1) == 0)
@@ -193,21 +193,21 @@ TINT ANTWorldEntity::Unk7F082A9C(const TCHAR *a_szName)
     return 0;
 }
 
-void ANTWorldEntity::Unk7F082B04(const TVector4 &a_rcColour)
+void ANTWorldEntity::SetHalfSize(const TVector4 &a_rcColour)
 {
     m_vUnk70 = a_rcColour;
     if (m_fUnk80 <= 0.0f)
-        Unk7F0827A0();
+        UpdateRadius();
 }
 
-void ANTWorldEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ANTWorldEntity::Tick(TFLOAT a_fDeltaTime)
 {
-    Unk7F083ED0();
-    Unk7F082450(a_fDeltaTime);
+    NormaliseRotation();
+    UpdateComponentTimers(a_fDeltaTime);
     m_fUnk8C += a_fDeltaTime;
     if (m_fUnk90 >= 0.0f && m_fUnk8C >= m_fUnk90) {
         m_fUnk90 = -1.0f;
-        Unk7F084794();
+        OnStateTimedOut();
         m_ucUnkB8 |= 1;
     }
     if (m_pMarker)
@@ -216,14 +216,14 @@ void ANTWorldEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_pMarker2->Unk7(a_fDeltaTime);
 }
 
-TVector4 ANTWorldEntity::Unk7F082C48()
+TVector4 ANTWorldEntity::GetEyePosition()
 {
     TVector4 vPos = m_vTranslation;
-    vPos.y -= Unk7F082CE0();
+    vPos.y -= GetEyeHeight();
     return vPos;
 }
 
-TFLOAT ANTWorldEntity::Unk7F082CE0() { return m_vUnk70.y * 1.9f; }
+TFLOAT ANTWorldEntity::GetEyeHeight() { return m_vUnk70.y * 1.9f; }
 
 TBOOL ANTWorldEntity::Unk5(TINT a_iType, void *a_pInstruction)
 {
@@ -235,20 +235,20 @@ TBOOL ANTWorldEntity::Unk5(TINT a_iType, void *a_pInstruction)
             TVector4 vPos(pPlace->m_fX, pPlace->m_fY, pPlace->m_fZ, 1.0f);
             vPos.Multiply(-1.0f);
             vPos.x = -vPos.x;
-            Unk7F083FF4(TMatrix44::IDENTITY);
-            Unk7F084118(vPos);
-            TMatrix44 mTransform = Unk7F083F24();
+            SetMatrix(TMatrix44::IDENTITY);
+            SetPosition(vPos);
+            TMatrix44 mTransform = GetTransform();
             mTransform.Unk7F2932B8(pPlace->m_fYaw * 0.017453294f);
-            Unk7F083FF4(mTransform);
+            SetMatrix(mTransform);
             m_iUnk30 = a_iType;
             break;
         }
         case 10: {
             ASSeq::CommandInstruction *pCommand = (ASSeq::CommandInstruction *)a_pInstruction;
             if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "Hide", -1) == 0)
-                Unk7F08461C(0);
+                SetVisible(0);
             else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "show", -1) == 0)
-                Unk7F08461C(1);
+                SetVisible(1);
             m_iUnk30 = 0;
             break;
         }
@@ -275,27 +275,27 @@ TBOOL ANTWorldEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
     if (a_iUnk1) {
         m_pUnk2C = ASSeqController::ms_pSingleton->Unk7F23BF28();
-        if (Unk7F084614())
+        if (IsVisible())
             m_ucUnkB8 |= 8;
         else
             m_ucUnkB8 &= ~8;
-        m_pUnk2C->m_oUnk10 = Unk7F083F24();
-        Unk7F084810(5, -1.0f);
+        m_pUnk2C->m_oUnk10 = GetTransform();
+        SetState(5, -1.0f);
         m_iUnk30 = 0;
-        Unk7F08461C(1);
+        SetVisible(1);
         m_pUnk2C->m_iUnk54 = m_iUnk24;
         m_iUnk24 = 0x240;
         return TTRUE;
     }
     m_iUnk30 = a_iUnk1;
     if (!ASSeqController::ms_pSingleton->Unk7F23B050(a_iUnk3, 0)) {
-        Unk7F083FF4(m_pUnk2C->m_oUnk10);
+        SetMatrix(m_pUnk2C->m_oUnk10);
         TVector4 vForward = m_pUnk2C->m_oUnk10.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        Unk7F0840B4(vForward, TVector4::VEC_NEGY);
+        SetFacing(vForward, TVector4::VEC_NEGY);
     }
-    Unk7F08461C(TestUnkB8(8));
-    Unk7F084810(2, -1.0f);
+    SetVisible(TestUnkB8(8));
+    SetState(2, -1.0f);
     m_iUnk24 = m_pUnk2C->m_iUnk54;
     ASSeqController::ms_pSingleton->Unk7F23BF64(m_pUnk2C);
     return TTRUE;
@@ -306,9 +306,9 @@ TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTi
     if (a_iMode == 1) {
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
         m_fUnkC0 += a_fDeltaTime;
-        TMatrix44 mTransform = Unk7F083F24();
+        TMatrix44 mTransform = GetTransform();
         mTransform.Unk7F2932B8(pTurn->m_fAngle * 0.017453294f / pTurn->m_fTime * a_fDeltaTime);
-        Unk7F083FF4(mTransform);
+        SetMatrix(mTransform);
         return m_fUnkC0 >= pTurn->m_fTime;
     }
     if (a_iMode == 2) {
@@ -323,7 +323,7 @@ TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTi
         }
         vMove.ClampLength(a_fDeltaTime * 3.0f);
         vMove.Add(GetTranslation());
-        Unk7F084118(vMove);
+        SetPosition(vMove);
         return TFALSE;
     }
     return TTRUE;
@@ -331,9 +331,9 @@ TBOOL ANTWorldEntity::Unk7(TINT a_iMode, void *a_pInstruction, TFLOAT a_fDeltaTi
 
 TBOOL ANTWorldEntity::Unk8() { return m_iUnk30 == 0; }
 
-TBOOL ANTWorldEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
+TBOOL ANTWorldEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {
-    TVector4 vCentre = Unk7F0847A8();
+    TVector4 vCentre = GetCentre();
     for (TINT i = 0; i < a_iCount; i++) {
         if (TVector3::DotProduct(a_pPlanes[i].AsVector3(), vCentre.AsVector3()) - a_pPlanes[i].w < -m_fUnk80)
             return TFALSE;
@@ -341,10 +341,10 @@ TBOOL ANTWorldEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
     return TTRUE;
 }
 
-void ANTWorldEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void ANTWorldEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
-    TVector4 vCentre = Unk7F0847A8();
-    TBOOL bVisible = Unk7F083358((const TVector4 *)a_pUnk, a_iCount);
+    TVector4 vCentre = GetCentre();
+    TBOOL bVisible = IsInFrustum((const TVector4 *)a_pUnk, a_iCount);
     TFLOAT fDistSq = TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre);
     m_fUnk34 = fDistSq;
     if (bVisible)
@@ -355,22 +355,22 @@ void ANTWorldEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
         SetUnkCC(2);
     if (m_ucUnkB8 & 0x10) {
         if (!bVisible) {
-            Unk7F082814(TFALSE);
+            OnVisibilityChanged(TFALSE);
             m_ucUnkB8 &= ~0x10;
         }
     } else if (bVisible) {
-        Unk7F082814(TTRUE);
+        OnVisibilityChanged(TTRUE);
         m_ucUnkB8 |= 0x10;
     }
-    if (Unk7F084614()) {
+    if (IsVisible()) {
         if (bVisible)
-            Unk7F083C50();
+            PreRenderUpdate();
         else
-            Unk7F084708();
+            UpdateAttachments();
     }
 }
 
-ANTWorldEntity *ANTWorldEntity::Unk7F0835F0(const TPString8 &a_rName)
+ANTWorldEntity *ANTWorldEntity::FindEntity(const TPString8 &a_rName)
 {
     NameMap::Iterator it = ms_oNameMap.Find(a_rName);
     if (it != ms_oNameMap.End())
@@ -378,24 +378,24 @@ ANTWorldEntity *ANTWorldEntity::Unk7F0835F0(const TPString8 &a_rName)
     return TNULL;
 }
 
-void ANTWorldEntity::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pClass = &ANTCharEntity::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass)) {
         ANTWorldEntity &rOther = static_cast<ANTWorldEntity &>(a_rObject);
         if (m_iUnkC4 != 0 || m_iUnkC8 > 0)
-            rOther.Unk7F084650(static_cast<TObject *>(this), 0x69, a_pUnk);
+            rOther.HandleMessage(static_cast<TObject *>(this), 0x69, a_pUnk);
     }
 }
 
 void ANTWorldEntity::Unk7F083758(TVector4 &a_rOut)
 {
-    TVector4 v = *Unk7F084640() * 2.0f;
+    TVector4 v = *GetHalfSize() * 2.0f;
     TFLOAT fScale = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10;
     a_rOut.Set(fScale * v.x, fScale * v.z, v.y, 1.0f);
 }
 
-TINT ANTWorldEntity::Unk7F083804(TUnk7F0882E4 *a_pMarker)
+TINT ANTWorldEntity::AddMarker(TUnk7F0882E4 *a_pMarker)
 {
     if (m_pMarker == TNULL) {
         m_pMarker = a_pMarker;
@@ -414,7 +414,7 @@ TINT ANTWorldEntity::Unk7F083804(TUnk7F0882E4 *a_pMarker)
     return 0;
 }
 
-TBOOL ANTWorldEntity::Unk7F08390C(TINT a_iKind)
+TBOOL ANTWorldEntity::HasMarker(TINT a_iKind)
 {
     TBOOL bHas = TFALSE;
     if ((m_pMarker && m_pMarker->m_iUnk20 == a_iKind) || (m_pMarker2 && m_pMarker2->m_iUnk20 == a_iKind))
@@ -422,7 +422,7 @@ TBOOL ANTWorldEntity::Unk7F08390C(TINT a_iKind)
     return bHas;
 }
 
-TUnk7F0882E4 *ANTWorldEntity::Unk7F08394C(TINT a_iKind)
+TUnk7F0882E4 *ANTWorldEntity::RemoveMarker(TINT a_iKind)
 {
     TUnk7F0882E4 *pMarker = m_pMarker;
     if (pMarker && pMarker->m_iUnk20 == a_iKind) {
@@ -444,19 +444,19 @@ TUnk7F0882E4 *ANTWorldEntity::Unk7F08394C(TINT a_iKind)
     return TNULL;
 }
 
-TVector4 ANTWorldEntity::Unk7F083A18()
+TVector4 ANTWorldEntity::GetMarkerPosition()
 {
-    TVector4 vCentre = Unk7F0847A8();
-    TVector4 vOffset(0.0f, m_vUnk70.y + Unk7F08479C(), 0.0f, 1.0f);
+    TVector4 vCentre = GetCentre();
+    TVector4 vOffset(0.0f, m_vUnk70.y + GetMarkerHeight(), 0.0f, 1.0f);
     return vCentre - vOffset;
 }
 
-TVector4 ANTWorldEntity::Unk7F083B04()
+TVector4 ANTWorldEntity::GetMarkerOffset()
 {
     TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
     TVector4 vToCamera = vCamera - GetTranslation();
     vToCamera.Normalise();
-    TFLOAT fDot = TMath::Abs(vToCamera.Unk7F299154(TVector4::VEC_POSX));
+    TFLOAT fDot = TMath::Abs(vToCamera.DotProduct3(TVector4::VEC_POSX));
     TVector4 vOffset(0.0f, 0.0f, 0.0f, 1.0f);
     if (fDot > 0.707f)
         vOffset.z = m_vUnk70.z;
@@ -469,36 +469,36 @@ TVector4 ANTWorldEntity::Unk7F083B04()
 // unit's .rodata (0x80054DD0) but no retained code uses it.
 static TSTRIPPED TFLOAT ANTWorldEntityStrippedNegOne() { return -1.0f; }
 
-void ANTWorldEntity::Unk7F083C50()
+void ANTWorldEntity::PreRenderUpdate()
 {
     if (m_pMarker) {
         if (m_pMarker2 == TNULL)
-            m_pMarker->SetPosition(Unk7F083A18());
+            m_pMarker->SetPosition(GetMarkerPosition());
         else
-            m_pMarker->SetPosition(Unk7F083A18() - Unk7F083B04());
+            m_pMarker->SetPosition(GetMarkerPosition() - GetMarkerOffset());
         m_pMarker->Unk8();
     }
     if (m_pMarker2) {
-        m_pMarker2->SetPosition(Unk7F083A18() + Unk7F083B04());
+        m_pMarker2->SetPosition(GetMarkerPosition() + GetMarkerOffset());
         m_pMarker2->Unk8();
     }
 }
 
-TBOOL ANTWorldEntity::Unk7F083E80()
+TBOOL ANTWorldEntity::IsCollidable()
 {
     return m_pUnk20->m_iUnk38 ? TTRUE : TFALSE;
 }
 
-void ANTWorldEntity::Unk7F083E9C(void *a_pArg) { static_cast<ANTWorldEntity *>(a_pArg)->Unk7F084708(); }
+void ANTWorldEntity::UpdateAttachmentsCallback(void *a_pArg) { static_cast<ANTWorldEntity *>(a_pArg)->UpdateAttachments(); }
 
-void ANTWorldEntity::Unk7F083ED0()
+void ANTWorldEntity::NormaliseRotation()
 {
     TQuaternion &rRotation = m_qRotation;
     rRotation /= Unk7F312088(rRotation.x * rRotation.x + rRotation.y * rRotation.y + rRotation.z * rRotation.z +
                              rRotation.w * rRotation.w);
 }
 
-TMatrix44 ANTWorldEntity::Unk7F083F24()
+TMatrix44 ANTWorldEntity::GetTransform()
 {
     TMatrix44 mTransform;
     mTransform.SetFromQuaternion(m_qRotation);
@@ -506,13 +506,13 @@ TMatrix44 ANTWorldEntity::Unk7F083F24()
     return mTransform;
 }
 
-void ANTWorldEntity::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ANTWorldEntity::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    TMatrix44::Unk7F293890(m_qRotation, a_rcTransform);
+    TMatrix44::MatToQuat(m_qRotation, a_rcTransform);
     m_vTranslation = a_rcTransform.GetTranslation();
 }
 
-TVector4 ANTWorldEntity::Unk7F084050() const
+TVector4 ANTWorldEntity::GetFacing() const
 {
     TVector4 vOut;
     TVector4 &rOut = vOut;
@@ -520,16 +520,16 @@ TVector4 ANTWorldEntity::Unk7F084050() const
     return rOut;
 }
 
-void ANTWorldEntity::Unk7F0840B4(const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
+void ANTWorldEntity::SetFacing(const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
     TMatrix44 mRotation;
-    mRotation.Unk7F2933F8(a_rcDirection, a_rcUp);
-    TMatrix44::Unk7F293890(m_qRotation, mRotation);
+    mRotation.LookAtDirection(a_rcDirection, a_rcUp);
+    TMatrix44::MatToQuat(m_qRotation, mRotation);
 }
 
-void ANTWorldEntity::Unk7F0840F0(TVector4 &a_rOut) { a_rOut = m_vTranslation; }
+void ANTWorldEntity::GetPosition(TVector4 &a_rOut) { a_rOut = m_vTranslation; }
 
-void ANTWorldEntity::Unk7F084118(const TVector4 &a_rcPosition) { m_vTranslation = a_rcPosition; }
+void ANTWorldEntity::SetPosition(const TVector4 &a_rcPosition) { m_vTranslation = a_rcPosition; }
 
 TClass ANTWorldEntity::ms_oClass("ANTWorldEntity", &TObject::ms_oClass, ANTWorldEntity::CreateTObject,
                                  ANTWorldEntity::CreateTObjectInPlace, ANTWorldEntity::InitialiseClass,

@@ -61,7 +61,7 @@ AGhostPirate::AGhostPirate()
     m_pUnk400->Unk7F18BA14(pChar);
 
     m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
-    Unk7F084708();
+    UpdateAttachments();
 
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     {
@@ -92,12 +92,12 @@ void AGhostPirate::Unk7F0D6570()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
-    pChar->Unk7F079494();
-    pChar->Unk7F079564();
-    pChar->Unk7F082720();
+    pChar->CreateBaseComponents();
+    pChar->CreateAIComponents();
+    pChar->ResetComponents();
 }
 
-AGhostPirateBehaviour *AGhostPirate::Unk7F079730()
+AGhostPirateBehaviour *AGhostPirate::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AGhostPirateBehaviour *pBehaviour =
@@ -110,7 +110,7 @@ AGhostPirateBehaviour *AGhostPirate::Unk7F079730()
     return pBehaviour;
 }
 
-void AGhostPirate::Unk7F0797A4()
+void AGhostPirate::CreateSchedule()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AGhostPirateSchedule *pSchedule =
@@ -128,14 +128,14 @@ void AGhostPirate::Unk7F0BCCC0(TINT a_iUnk)
     Unk7F0DD9E4(0);
 }
 
-void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk474 > 0.0f)
         m_fUnk474 -= a_fDeltaTime;
 
-    if (Unk7F084624() == 0x39) {
+    if (GetState() == 0x39) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
-        TVector4 vDirection = pChar->Unk7F084050();
+        TVector4 vDirection = pChar->GetFacing();
 
         TFLOAT fTurn = a_fDeltaTime / 0.27f;
         vDirection.RotateY(2.0f * -lbl_801984C8 * fTurn);
@@ -159,7 +159,7 @@ void AGhostPirate::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pUnk47C = TNULL;
     }
 
-    AGhost::Unk7F082B5C(a_fDeltaTime);
+    AGhost::Tick(a_fDeltaTime);
 }
 
 // The colour table is a function-local static with a dynamic initialiser
@@ -169,7 +169,7 @@ struct TColour4 {
     TFLOAT x, y, z, w;
 };
 
-void AGhostPirate::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
+void AGhostPirate::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
     static TColour4 s_aColours[2] = {
         { lbl_801984C8, 0.1f, 9.0f, 18.0f },
@@ -188,7 +188,7 @@ void AGhostPirate::Unk7F0DD3C4()
     m_vUnk490 = TVector4::VEC_ZERO;
     m_iUnk4A0 = 0;
 
-    TBOOL bHit = Unk7F0C00D4(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->Unk7F084050(),
+    TBOOL bHit = Unk7F0C00D4(static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->GetFacing(),
                              TUnk80195B34::ms_pSingleton->m_fUnk08, Unk7F312390(DegreesToRadians(180.0f)),
                              0x45, 1, TVector4::VEC_ZERO);
     if (bHit) {
@@ -229,13 +229,13 @@ void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     if (m_iUnk4A0 == 0) {
         TUnk7F074AC0 *pComponents = &pChar->m_oComponents;
 
-        if (a_pEntity == ((AAIBehaviour *)pComponents->m_pBehaviour)->Unk7F1B9338()) {
+        if (a_pEntity == ((AAIBehaviour *)pComponents->m_pBehaviour)->GetSelectedEnemy()) {
             m_iUnk4A0 = 1;
         } else {
             const TClass *pClass = &AShield::ms_oClass;
             if (a_pEntity->GetClass()->IsA(pClass)) {
                 void *pOwner = ((TUnk7F0DDBACEntity *)a_pEntity)->m_pUnk160;
-                if (pOwner == ((AAIBehaviour *)pComponents->m_pBehaviour)->Unk7F1B9338())
+                if (pOwner == ((AAIBehaviour *)pComponents->m_pBehaviour)->GetSelectedEnemy())
                     m_iUnk4A0 = 1;
             }
         }
@@ -251,7 +251,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     return mResult;
 }
 
-void AGhostPirate::Unk7F084708()
+void AGhostPirate::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
@@ -265,7 +265,7 @@ void AGhostPirate::Unk7F084708()
 
 void AGhostPirate::Unk7F0DD9AC(void *a_pArg)
 {
-    static_cast<AGhostPirate *>(a_pArg)->Unk7F084708();
+    static_cast<AGhostPirate *>(a_pArg)->UpdateAttachments();
 }
 
 void AGhostPirate::Unk7F0DD9E4(TINT a_iUnk)
@@ -295,24 +295,24 @@ void AGhostPirate::Unk7F0DD9E4(TINT a_iUnk)
     pChar->m_iUnk24 = lbl_80197CFC | 8;
 }
 
-void AGhostPirate::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AGhostPirate::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     (void)a_iUnk;
     (void)a_pOut;
 
     if (a_iUnk == 0x68) {
-        AGhost::Unk7F084650(a_pUnk, 0x68, a_pOut);
+        AGhost::HandleMessage(a_pUnk, 0x68, a_pOut);
         return;
     }
 
-    if (Unk7F084624() != 0x39) {
+    if (GetState() != 0x39) {
         if (m_fUnk474 > 0.0f)
             Unk7F0DDEF0(0);
-        AGhost::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        AGhost::HandleMessage(a_pUnk, a_iUnk, a_pOut);
     }
 }
 
-void AGhostPirate::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AGhostPirate::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     (void)a_pUnk2;
 
@@ -327,17 +327,17 @@ void AGhostPirate::Unk7F0BE470()
 {
     if (m_iUnk470 != 0) {
         ATriggerUtil *pList = static_cast<ATriggerUtil *>(static_cast<AEnemy *>(this));
-        if (pList->Unk7F13F218() != TNULL) {
-            pList->Unk7F13F218()->Unk7F08467C(TNULL, TNULL);
-            FindComponent<AGhostSchedule>()->Unk7F1C1548(0x37);
+        if (pList->GetFirstTarget() != TNULL) {
+            pList->GetFirstTarget()->OnTriggered(TNULL, TNULL);
+            FindComponent<AGhostSchedule>()->StartSchedule(0x37);
             return;
         }
     }
 
-    FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
+    FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
-void AGhostPirate::Unk7F07C2F0(TINT a_iUnk)
+void AGhostPirate::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x38:
@@ -360,16 +360,16 @@ void AGhostPirate::Unk7F07C2F0(TINT a_iUnk)
         Unk7F0BFAB4(s_strStunnedAwaken.m_oString);
         break;
     default:
-        AGhost::Unk7F07C2F0(a_iUnk);
+        AGhost::PlayStateAnimation(a_iUnk);
         break;
     }
 }
 
-void AGhostPirate::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void AGhostPirate::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
-    TINT iState = Unk7F084624();
+    TINT iState = GetState();
 
     switch (iState) {
     case 0x39:
@@ -379,7 +379,7 @@ void AGhostPirate::Unk7F07C86C(TFLOAT a_fDeltaTime)
         Unk7F0BFAB4(s_strStunnedLp.m_oString);
         break;
     default:
-        pChar->ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+        pChar->ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
         break;
     }
 }
@@ -413,7 +413,7 @@ TINT AGhostPirate::Unk7F08470C()
 {
     TINT iResult = 0;
 
-    if (Unk7F084624() != 0x39) {
+    if (GetState() != 0x39) {
         TBOOL bUnk = TFALSE;
         if (Unk7F0803B8() == 0 && AEnemy::Unk7F08470C() != 0)
             bUnk = TTRUE;
@@ -425,7 +425,7 @@ TINT AGhostPirate::Unk7F08470C()
 
 // Inline in the original: emitted after the static initialiser.
 inline TINT AGhostPirate::Unk145() { return 0xA; }
-inline TINT AGhostPirate::Unk7F080484() { return 0; }
+inline TINT AGhostPirate::CanBeControlled() { return 0; }
 inline void AGhostPirate::Unk7F0804C4()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));

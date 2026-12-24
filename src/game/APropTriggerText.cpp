@@ -15,9 +15,9 @@
 
 TDEFINE_CLASS(APropTriggerText, APropTrigger, 0x10000, 16);
 
-void APropTriggerText::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTriggerText::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
 
     const char *pLocale;
     a_pProperties->Unk7F069ED8(pLocale, "Locale");
@@ -25,7 +25,7 @@ void APropTriggerText::Unk7F0828CC(AEntityParams *a_pProperties)
     m_iUnk104 = m_iUnk100 >= 0;
 }
 
-void APropTriggerText::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerText::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (Unk7F153FCC(a_rObject) && m_iUnk104 != 0 && m_iUnk108 == 0) {
         m_iUnk108 = 1;
@@ -33,14 +33,14 @@ void APropTriggerText::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a
     }
 }
 
-void APropTriggerText::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTriggerText::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     Unk7F1552E4();
 }
 
 void APropTriggerText::Unk7F1552E4()
 {
-    Unk7F13F230(this);
+    TriggerAllTargets(this);
 
     TUnk80195958::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iUnk100),

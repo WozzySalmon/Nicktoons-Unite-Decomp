@@ -29,7 +29,7 @@ AEntityAnimUnitTest::AEntityAnimUnitTest()
     m_fUnk80 = 0.4f;
     TFLOAT fOne = 1.0f;
     TFLOAT fHalf = 0.5f;
-    Unk7F082B04(TVector4(fOne, fHalf, fOne, fOne));
+    SetHalfSize(TVector4(fOne, fHalf, fOne, fOne));
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), -1);
     m_pUnk20->m_vUnk20 = TVector4(fOne, fHalf, fOne, fOne);
 }
@@ -39,15 +39,15 @@ AEntityAnimUnitTest::~AEntityAnimUnitTest()
     delete m_pUnk20;
 }
 
-void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AEntityAnimUnitTest::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fDelta = a_fDeltaTime;
-    ANTWorldEntity::Unk7F082B5C(fDelta);
+    ANTWorldEntity::Tick(fDelta);
 
     TVector4 oOut18;
     TINT iOut4C;
     TFLOAT fDistance = fDelta;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         m_pUnk20->m_vUnk10, m_pUnk20->m_vUnk20, TVector4::VEC_NEGY,
         &fDistance, &oOut18, 0.0f, &iOut4C, m_pUnk20, 0, 0, -0xB1, 0x27);
 
@@ -58,19 +58,19 @@ void AEntityAnimUnitTest::Unk7F082B5C(TFLOAT a_fDeltaTime)
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(&rObject);
         TVector4 oHit = pEntity->m_vTranslation;
         oHit.y -= fDelta;
-        pEntity->Unk7F084118(oHit);
+        pEntity->SetPosition(oHit);
     }
 
     TVector4 oVector = GetTranslation();
     oVector.y -= fDelta;
     if (oVector.y < m_fUnkD0 - 4.0f)
         oVector.y = m_fUnkD0;
-    Unk7F084118(oVector);
-    TVector4 oResult = Unk7F0847A8();
+    SetPosition(oVector);
+    TVector4 oResult = GetCentre();
     m_pUnk20->SetUnk10(oResult);
 }
 
-TVector4 AEntityAnimUnitTest::Unk7F084834(const TVector4 &a_rVec, AMotorComponent *a_pMotor)
+TVector4 AEntityAnimUnitTest::GetReactionForce(const TVector4 &a_rVec, AMotorComponent *a_pMotor)
 {
     TFLOAT fOne = 1.0f;
     TFLOAT fZero = 0.0f;

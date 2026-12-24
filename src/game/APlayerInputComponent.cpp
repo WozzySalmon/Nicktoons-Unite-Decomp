@@ -81,7 +81,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         return;
 
     APlayerEntity *pPlayer = (APlayerEntity *)m_pUnk0C;
-    if (pPlayer->Unk7F084688() != 0 || pPlayer->Unk7F07EA70()) {
+    if (pPlayer->IsDead() != 0 || pPlayer->IsKnockedBack()) {
         Unk7F0BBC78();
         return;
     }
@@ -91,7 +91,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         if (m_iUnk30 != 0)
             m_vUnk1C.Multiply(1.0f / (TFLOAT)m_iUnk30);
 
-        TINT iState = pPlayer->Unk7F084624();
+        TINT iState = pPlayer->GetState();
         if (iState == 0x10)
             fScale = 10.0f;
         if (iState != 0xB && iState != 0x81) {
@@ -99,20 +99,20 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
         }
 
         if (iState == 2 || iState == 0 || iState == 1 || iState == 0xF ||
-            (iState == 0x17 && ((APlayerEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(lbl_801970D8) == 0)) {
+            (iState == 0x17 && ((APlayerEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)) {
             TFLOAT fLimit = (pPlayer->m_fUnk158 * pPlayer->m_fUnk160 + pPlayer->m_fUnk158) /
                             (pPlayer->m_fUnk15C * pPlayer->m_fUnk160 + pPlayer->m_fUnk15C);
             if (((AMotorComponent *)m_pUnk18)->Unk36() == 0) {
                 if (m_vUnk1C.Magnitude() > fLimit)
-                    pPlayer->Unk7F084810(1, -1.0f);
+                    pPlayer->SetState(1, -1.0f);
                 else
-                    pPlayer->Unk7F084810(0, -1.0f);
+                    pPlayer->SetState(0, -1.0f);
             }
         }
     } else {
-        TINT iState = pPlayer->Unk7F084624();
+        TINT iState = pPlayer->GetState();
         if (iState == 0 || iState == 1)
-            pPlayer->Unk7F084810(2, -1.0f);
+            pPlayer->SetState(2, -1.0f);
     }
 
     if (m_iUnk24 != 0) {
@@ -158,7 +158,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             if (pPlayer->Unk7F0A3BDC()) {
                 TUnk80195C40::ms_pSingleton->Unk7F19519C(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
+                    ->SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
             }
         }
     }
@@ -170,7 +170,7 @@ void APlayerInputComponent::Unk9(TFLOAT a_fDeltaTime)
             if (pPlayer->Unk7F0A3BDC()) {
                 TUnk80195C40::ms_pSingleton->Unk7F195204(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
+                    ->SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(pPlayer->m_pUnk318));
             }
         }
     }

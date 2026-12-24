@@ -67,8 +67,8 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
     m_vToGoal = a_rcGoal.GetGoal() - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
 
     TUnk7F074AB4 *pMotor = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor;
-    TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->x,
-                                  static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640()->z) *
+    TFLOAT fDistance = TMath::Max(static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize()->x,
+                                  static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize()->z) *
                        lbl_80195CAC;
     AAIObstruction &rObstruction = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMoveProbe->m_oObstruction;
 
@@ -85,7 +85,7 @@ AAIWaypoint *AAISteer::AttemptSteer(TFLOAT a_fDeltaTime, const AIMoveGoal_t &a_r
             return TNULL;
         }
 
-        fDistance += TMath::Max(pBlocker->Unk7F084640()->x, pBlocker->Unk7F084640()->z) * lbl_80195CB0;
+        fDistance += TMath::Max(pBlocker->GetHalfSize()->x, pBlocker->GetHalfSize()->z) * lbl_80195CB0;
 
         TVector4 vToBlocker = pBlocker->m_vTranslation - static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
         {
@@ -141,8 +141,8 @@ TBOOL AAISteer::IsSolveable(ANTWorldEntity *a_pBlocker, const AIMoveGoal_t &a_rc
     TFLOAT fDistSq = fX * fX + fZ * fZ;
 
     // Solveable when the goal isn't inside both of us.
-    const TVector4 &rcBlocker = *a_pBlocker->Unk7F084640();
-    const TVector4 &rcBBox = *static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084640();
+    const TVector4 &rcBlocker = *a_pBlocker->GetHalfSize();
+    const TVector4 &rcBBox = *static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize();
     TFLOAT fMinDist = TMath::Max(rcBlocker.x, rcBlocker.z) * 1.414f;
     fMinDist += TMath::Max(rcBBox.x, rcBBox.z) * 1.414f;
 

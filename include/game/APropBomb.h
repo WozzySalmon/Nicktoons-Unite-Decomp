@@ -24,13 +24,13 @@ public:
     APropBomb();
     virtual ~APropBomb(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F083C50(); // slot 22
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void PreRenderUpdate(); // slot 22
+    virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
     virtual void Unk84(TINT a_iUnk); // slot 84
     virtual TBOOL Unk90(); // slot 90

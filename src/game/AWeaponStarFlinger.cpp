@@ -84,11 +84,11 @@ void AWeaponStarFlinger::Unk7F19B98C()
 void AWeaponStarFlinger::Unk7F18BA0C(TFLOAT a_fDeltaTime)
 {
     if (m_iState == 3) {
-        if (m_pUnk18->Unk7F020ECC(s_strWandaCharging.m_oString) != 0)
+        if (m_pUnk18->IsAnimationDone(s_strWandaCharging.m_oString) != 0)
             Unk7F19C320(4);
     }
     else if (m_iState == 2) {
-        if (m_pUnk1C->Unk7F020ECC(s_strCosmoFire.m_oString) != 0)
+        if (m_pUnk1C->IsAnimationDone(s_strCosmoFire.m_oString) != 0)
             m_pUnk1C->PlayAnimation(s_strCosmoIdle.m_oString);
     }
 }
@@ -149,10 +149,10 @@ void AWeaponStarFlinger::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     if ((a_bUnk != 0 && iType == 1) || (iType == 2 && a_bUnk == 0)) {
         TFLOAT fAngle = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk70;
         fAngle *= 0.017453294f;
-        TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->Unk7F083F24();
-        oMatrix2.Unk7F2933F8(a_rVec, TVector4::VEC_NEGY);
+        TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
+        oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);
         TQuaternion oQuat;
-        oQuat.Unk7F293890(oMatrix2);
+        oQuat.MatToQuat(oMatrix2);
         oQuat.Unk7F294BB0(TVector4::VEC_POSY, fAngle * 0.5f);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
@@ -202,8 +202,8 @@ void AWeaponStarFlinger::Unk7F19C320(TINT a_iState)
             m_pUnk18->PlayAnimation(s_strWandaCharged.m_oString);
             break;
         case 2:
-            m_pUnk1C->Unk7F021188(1);
-            m_pUnk18->Unk7F021188(1);
+            m_pUnk1C->SetVisible(1);
+            m_pUnk18->SetVisible(1);
             m_pUnk1C->PlayAnimation(s_strCosmoIdle.m_oString);
             m_pUnk18->PlayAnimation(s_strWandaIdle.m_oString);
             m_iUnk20 = m_iUnk24;
@@ -214,8 +214,8 @@ void AWeaponStarFlinger::Unk7F19C320(TINT a_iState)
             m_iUnk20 = m_iUnk28;
             break;
         case 0:
-            m_pUnk1C->Unk7F021188(0);
-            m_pUnk18->Unk7F021188(0);
+            m_pUnk1C->SetVisible(0);
+            m_pUnk18->SetVisible(0);
             break;
         }
         m_iState = a_iState;
@@ -228,9 +228,9 @@ void AWeaponStarFlinger::Unk7F18B490(TBOOL a_bUnk)
         Unk7F19C320(2);
         return;
     }
-    m_pUnk1C->Unk7F021188(
+    m_pUnk1C->SetVisible(
         m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
-    m_pUnk18->Unk7F021188(
+    m_pUnk18->SetVisible(
         m_pUnk14->GetModelInstance()->m_uiUnk14 & 1);
     Unk7F19C320(1);
 }

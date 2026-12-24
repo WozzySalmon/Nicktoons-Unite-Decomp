@@ -112,9 +112,9 @@ void AProjectileDebris::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = m_vUnk20.Magnitude() * a_fDeltaTime;
     ACollisionObject *pHit;
     if (m_pUnk40 == TNULL)
-        pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27);
     else
-        pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pUnk20, TNULL, 1, -0xB1, 0x27);
+        pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(m_vUnk10, oDirection, fDistance, m_pUnk40->m_pUnk20, TNULL, 1, -0xB1, 0x27);
 
     if (pHit != TNULL) {
         if (m_iUnk4C <= 1) {

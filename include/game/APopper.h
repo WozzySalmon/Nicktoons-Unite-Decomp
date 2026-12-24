@@ -17,23 +17,23 @@ public:
     APopper();
     virtual ~APopper(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void Unk7F07F1A4(TINT a_iType); // slot 103
-    virtual TINT Unk7F080484(); // slot 111
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void LaunchKnockback(TINT a_iType); // slot 103
+    virtual TINT CanBeControlled(); // slot 111
     virtual void Unk7F08048C(); // slot 113
     virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual TFLOAT Unk7F080494(); // slot 115
-    virtual void Unk7F07C2F0(TINT a_iUnk);
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void PlayStateAnimation(TINT a_iUnk);
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom); // slot 159

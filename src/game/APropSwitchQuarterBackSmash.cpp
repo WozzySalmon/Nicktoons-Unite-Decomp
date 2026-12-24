@@ -41,7 +41,7 @@ APropSwitchQuarterBackSmash::~APropSwitchQuarterBackSmash()
     }
 }
 
-void APropSwitchQuarterBackSmash::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSwitchQuarterBackSmash::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TBOOL bSkip = 1;
     if (lbl_8019727C == *(TINT *)a_pUnk3)
@@ -50,11 +50,11 @@ void APropSwitchQuarterBackSmash::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pU
         m_iUnk194 = 1;
         if (m_pUnk190)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
-        APropSwitch::Unk7F084650(&a_rObject, 0x71, TNULL);
+        APropSwitch::HandleMessage(&a_rObject, 0x71, TNULL);
     }
 }
 
-void APropSwitchQuarterBackSmash::Unk7F084654()
+void APropSwitchQuarterBackSmash::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -68,7 +68,7 @@ void APropSwitchQuarterBackSmash::Unk7F084654()
             delete m_pUnk190;
         m_pUnk190 = TNULL;
     }
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }
 
 TBOOL APropSwitchQuarterBackSmash::Unk7F1580A4(TObject &a_rObject)
@@ -76,7 +76,7 @@ TBOOL APropSwitchQuarterBackSmash::Unk7F1580A4(TObject &a_rObject)
     TClass *pClass = &AJimmy::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass) == 1) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-        if (rEntity.Unk7F084624() == 0x87 || rEntity.Unk7F084624() == 0x88)
+        if (rEntity.GetState() == 0x87 || rEntity.GetState() == 0x88)
             return 1;
     }
     return 0;
@@ -87,7 +87,7 @@ TBOOL APropSwitchQuarterBackSmash::Unk7F15814C(TObject &a_rObject)
     TClass *pClass = &AEnemy::ms_oClass;
     if (a_rObject.GetClass()->IsA(pClass) == 1) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-        if (rEntity.Unk7F084624() == 0xC)
+        if (rEntity.GetState() == 0xC)
             return 1;
     }
     return 0;

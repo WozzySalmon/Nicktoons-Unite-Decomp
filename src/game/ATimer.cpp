@@ -17,24 +17,24 @@ ATimer::~ATimer()
 {
 }
 
-void ATimer::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ATimer::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 
     if (m_iUnkE8 == 1) {
         TFLOAT fRemaining = m_fUnkE4 - a_fDeltaTime;
         m_fUnkE4 = fRemaining;
 
         if (fRemaining <= 0.0f) {
-            if (Unk7F13F218()) {
-                Unk7F13F218()->Unk7F08467C(this, TNULL);
+            if (GetFirstTarget()) {
+                GetFirstTarget()->OnTriggered(this, TNULL);
                 m_iUnkE8 = 0;
             }
         }
     }
 }
 
-void ATimer::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ATimer::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnkE8 == 0) {
         m_iUnkE8 = 1;
@@ -42,9 +42,9 @@ void ATimer::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void ATimer::Unk7F0828CC(AEntityParams *a_pProperties)
+void ATimer::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069E78(m_fUnkE0, "Delay");
 }

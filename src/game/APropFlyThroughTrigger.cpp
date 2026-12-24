@@ -12,19 +12,19 @@
 
 TDEFINE_CLASS(APropFlyThroughTrigger, APropTrigger, 0x10000, 16);
 
-void APropFlyThroughTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropFlyThroughTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strCameraAnim, "CameraAnim");
     a_pProperties->Unk7F069C10(m_oUnk100.m_fDuration, "Duration");
     a_pProperties->Unk7F069F8C(m_strOnEndTarget, "OnEndTarget");
 }
 
-void APropFlyThroughTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropFlyThroughTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
         if (Unk7F153FCC(a_rObject) != 0) {
-            ATriggerUtil::Unk7F13F230(this);
+            ATriggerUtil::TriggerAllTargets(this);
             Unk7F151A98();
             m_iUnkE0 = 1;
         }
@@ -42,10 +42,10 @@ void APropFlyThroughTrigger::Unk7F151A98()
     }
 }
 
-void APropFlyThroughTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropFlyThroughTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnkE0 == 0) {
-        ATriggerUtil::Unk7F13F230(this);
+        ATriggerUtil::TriggerAllTargets(this);
         Unk7F151A98();
         m_iUnkE0 = 1;
     }
@@ -56,9 +56,9 @@ void APropFlyThroughTrigger::Unk7F151B80()
     TPooledString8 *pString = m_strOnEndTarget.GetPtr();
     TBOOL bEmpty = (pString != TNULL) ? pString->m_oString.Length() == 0 : 1;
     if (!bEmpty) {
-        ANTWorldEntity *pEntity = ANTWorldEntity::Unk7F0835F0(m_strOnEndTarget);
+        ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(m_strOnEndTarget);
         if (pEntity)
-            pEntity->Unk7F08467C(this, 0);
+            pEntity->OnTriggered(this, 0);
     }
 }
 
@@ -69,7 +69,7 @@ TBOOL APropFlyThroughTrigger::Unk7F153FCC(TObject &a_rObject)
         TClass *pPlayerClass = &APlayerEntity::ms_oClass;
         if (a_rObject.GetClass()->IsA(pPlayerClass)) {
             APlayerEntity &rPlayer = static_cast<APlayerEntity &>(a_rObject);
-            bResult = rPlayer.Unk7F080388();
+            bResult = rPlayer.IsPlayerControlled();
         }
     }
     return bResult;

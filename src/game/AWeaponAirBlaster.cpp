@@ -198,7 +198,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
     if (a_pVec) {
         TVector4 vNeg = *a_pVec;
         vNeg.Negate3(vNeg);
-        oMatrix.Unk7F2933F8(vNeg, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(vNeg, TVector4::VEC_NEGY);
     }
     TVector4 vPosition = oMatrix.GetTranslation();
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
@@ -212,7 +212,7 @@ void AWeaponAirBlaster::Unk7F18C500(const TVector4 *a_pVec)
         vDir.Negate3();
         vDir.w = 1.0f;
         TMatrix44 oDirection;
-        oDirection.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
+        oDirection.LookAtDirection(vDir, TVector4::VEC_NEGY);
         oDirection.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
         oDirection.GetBasisVector4(BASISVECTOR_FORWARD, vDir);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.

@@ -36,7 +36,7 @@ public:
     TBOOL Unk7F1C6E40();
     // The per-frame update (Unk7F06ADE0 calls it).
     void Unk7F1C63F8(TFLOAT a_fDeltaTime);
-    // True when any player's Unk7F080388 is true (no null check).
+    // True when any player's IsPlayerControlled is true (no null check).
     TBOOL Unk7F1C64D0();
     TBOOL Unk7F1C653C(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     void Unk7F1C7568();
@@ -77,7 +77,7 @@ public:
     TUINT Unk7F1C6A0C();
     APlayerEntity *Unk7F1C67D4(const TVector4 &a_rPosition, TBOOL a_bCheck81,
                                TBOOL a_bCheck45, TFLOAT a_fMaxDistance);
-    // The player with the fewest claimed slots (AAIBehaviour::Unk7F1B79E8).
+    // The player with the fewest claimed slots (AAIBehaviour::GetFollowPosition).
     APlayerEntity *Unk7F1C68D4(TBOOL a_bActive, TINT *a_piIndex, TINT a_iFewest);
     APlayerEntity *Unk7F1C6AEC(TINT a_iId);
     // True when the player of controller a_iController has a_iUnk3A0 at 0x3A0 (5 means none).
@@ -122,7 +122,7 @@ public:
     T2Array<TINT, 4> m_aiUnk44;    // 0x44: cleared by the constructor
     TUINT8 m_aUnk54[0x60 - 0x54];
     // 0x60: per player, the slots around that player that enemies claim
-    // (AAIBehaviour::Unk7F1B79E8).
+    // (AAIBehaviour::GetFollowPosition).
     T2Array<TUnk7F0958F0, 4> m_aUnk60;
     T2Array<TINT, 4> m_aiUnk2A0;   // 0x2A0: which of the four slots Unk7F1C6A7C has given out
     TUnk7F1DF694 m_Unk2B0;        // 0x2B0

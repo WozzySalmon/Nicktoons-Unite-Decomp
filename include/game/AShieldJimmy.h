@@ -15,8 +15,8 @@ public:
     AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk); // fn_7F1EE01C
     virtual ~AShieldJimmy(); // slot 1: fn_7F1EE124
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F1ECAC4(); // slot 81
     virtual void Unk7F1ECBF8(); // slot 82
     virtual void Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83

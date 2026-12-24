@@ -54,7 +54,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
     m_iUnk4C = a_iUnk2;
     m_fUnk50 = a_iUnk2 ? TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154 : 1.0f;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
-    ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(m_vUnkC0);
+    ((ANTWorldEntity *)m_pUnk44)->GetPosition(m_vUnkC0);
 
     m_pUnkD0 = CreateEffect("ribbon_particles");
     if (m_pUnkD0) {
@@ -82,7 +82,7 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         oDir.Negate3();
 
         m_mtx60 = TMatrix44::IDENTITY;
-        m_mtx60.Unk7F2933F8(oDir, TVector4::VEC_POSY);
+        m_mtx60.LookAtDirection(oDir, TVector4::VEC_POSY);
 
         m_fUnkA0 = m_fUnkDC = lbl_801984C8 * 0.25f;
         m_fUnkE0 = lbl_801984C8 * 1.75f;
@@ -111,7 +111,7 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
     AProjectile::Unk03(a_fDeltaTime);
 
     TVector4 oPos;
-    ((ANTWorldEntity *)m_pUnk44)->Unk7F0840F0(oPos);
+    ((ANTWorldEntity *)m_pUnk44)->GetPosition(oPos);
     m_vUnk10.Add(oPos - m_vUnkC0);
     m_vUnkC0 = oPos;
     m_fUnk40 += a_fDeltaTime;

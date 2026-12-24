@@ -32,24 +32,24 @@ public:
     TFLOAT Unk7F1074C4() const;
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084654(); // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void PostCreate(); // slot 35
     virtual void Unk7F084690(); // slot 46
     virtual void Unk7F07E24C(); // slot 99: inline
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual TINT Unk7F0804B8(); // slot 119: inline
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145: inline
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TINT Unk7F0C0840(); // slot 158: inline
@@ -92,7 +92,7 @@ public:
     TVector4 m_vUnk460;             // 0x460: the current destination
     // 16-aligned (so are the game's static matrices): GCC then forms the
     // address of an element's float as (this + index) + offset, as the
-    // original's Unk7F084654 does. A plain aligned TVector4 array doesn't.
+    // original's PostCreate does. A plain aligned TVector4 array doesn't.
     struct Floorway {
         TVector4 m_vPosition;
     } __attribute__((aligned(16)));
@@ -124,7 +124,7 @@ inline TINT APlankton::Unk7F0804B8() { return 0; }
 inline TINT APlankton::Unk7F0C0840()
 {
     TINT iResult = 0;
-    if (Unk7F084624() == 0x1F || Unk7F084624() == 0x1E)
+    if (GetState() == 0x1F || GetState() == 0x1E)
         iResult = 1;
     return iResult;
 }

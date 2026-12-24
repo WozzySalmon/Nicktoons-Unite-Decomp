@@ -22,9 +22,9 @@ APropGlowStatic::~APropGlowStatic()
 {
 }
 
-void APropGlowStatic::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropGlowStatic::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
 
     if (m_pUnk20->m_iUnk38 != 0)
         m_pUnk20->m_iUnk38 |= 0x10;
@@ -45,7 +45,7 @@ void APropGlowStatic::Unk7F0828CC(AEntityParams *a_pProperties)
     m_oUnkD0.Unk7F059D54(fGlow);
 }
 
-void APropGlowStatic::Unk7F082B5C(TFLOAT a_fDelta)
+void APropGlowStatic::Tick(TFLOAT a_fDelta)
 {
     TUnk7F1E6CA0 *pGlow = &m_oUnk110;
     pGlow->Unk7F1E6DA4(a_fDelta);
@@ -53,7 +53,7 @@ void APropGlowStatic::Unk7F082B5C(TFLOAT a_fDelta)
     TFLOAT fGlow = m_fUnk128 + pGlow->m_fUnk8;
     TMath::Clip(fGlow, 0.05f, 1.0f);
     m_oUnkD0.Unk7F059D94(fGlow);
-    AWorldPropStatic::Unk7F082B5C(a_fDelta);
+    AWorldPropStatic::Tick(a_fDelta);
 }
 
 TSTRIPPED TFLOAT APropGlowStatic::UnkStripped() { return -1.0f; }

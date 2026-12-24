@@ -33,15 +33,15 @@ public:
     void Unk7F14FE8C();
     void Unk7F150388();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
+    virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TINT Unk7F0846CC() { return m_iUnk198 == 1; } // slot 54
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1505B0(); // slot 84
     virtual void Unk7F150928() {} // slot 85

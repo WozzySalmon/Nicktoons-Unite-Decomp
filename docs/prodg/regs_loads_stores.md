@@ -10,7 +10,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;
   aItems[i]`) lists the scaled index first. Declare the pointer where it is
   used (inside the loop or branch) so it doesn't take a register for the
-  whole function (ASoundManager `Unk7F03EB58`).
+  whole function (ASoundManager `UpdateStreamCue`).
   A field of an element of a pointer member read inside an expression
   (`f(m_pModel->m_pMeshes[m_iIndex].m_iBoneID)`) also lists the index
   first; through a pointer to the element (`T *pMesh =
@@ -159,7 +159,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constant-pool loads across calls). Unk7F1D08E0 fn_7F1D0D3C: one text's
   yellow written as `Unk7F211480Colour(1.0f, 1.0f, 0.0f, 1.0f)` (folds to
   `0xFFFF00FF`) puts `0.0f` into `f31` after the previous position call,
-  and the next text's `Unk7F2AC944(0.0f, -10.0f, 0.0f)` reads it from
+  and the next text's `SetTransform(0.0f, -10.0f, 0.0f)` reads it from
   there. That new register changed the whole function's allocation (an
   inline's `0.6f` argument moved from `f31` to a GPR, one FPR fewer
   saved): 183 -> 4 differing with the store order and variable fixes.
@@ -170,7 +170,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f,
   0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
   `f31` from between `TMalloc` and the constructor call to the last
-  `Unk7F2AC944(5.0f, 0.0f, 0.0f)`).
+  `SetTransform(5.0f, 0.0f, 0.0f)`).
   A plain black member store (`m_uiUnk10C = 0xFF;`) in the HUD
   constructors is `Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)`: the pool
   starts `0.0f, 1.0f, 255.0f`, `255.0f` stays in a saved FPR for the
@@ -308,7 +308,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A local reference keeps `&local` in a saved register and adds a frame slot:** when the original holds a local object's address in a saved register (`addi r20,r1,8`, set long before its last use) and passes it from there to the destructor, while ours uses `addi r3,r1,8` at each call, look for one read written through a reference: `TString8 &rString = oString; p->SetTexture(rString.m_pBuffer);`. The reference gets a pseudo that later address uses (the destructor's) share, and it also adds the original's unused 8-byte frame slot (and the extra saved register) that looked like a `FRAMEGAP` (ALoadingScreenState::OnInsertion; TUnk7F05ABDC `fn_7F05B4E8` with `TString8 &rShort = oShort;` before a `Format` read).
 
 <!-- archive: L1034-L1034 -->
-- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::Unk7F084654).
+- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::PostCreate).
 
 <!-- archive: L1045-L1045 -->
 - **A pointer variable per lookup stops GCC from folding the field offset into the base** (`pTo = &m_aoBeams[pBeam->m_iUnkA0]; pTo->m_pUnkA4` gives `add; lwz 0xA4(rX)`, where `m_aoBeams[idx].m_pUnkA4` gives `addi base,0xA4; lwzx`). Two induction pointers in a loop (`pFollower` returned, `pCheck` tested) come from keeping both variables in the source.
@@ -495,7 +495,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1581-L1593 -->
 - **A struct copied from a by-value parameter uses direct stack loads.**
   Copying a call's or an inline operator's returned `TVector4` straight into
-  a reference or member (`a_rOut = Unk7F0847A8();`,
+  a reference or member (`a_rOut = GetCentre();`,
   `p->m_vUnk10 = a + b;`) reads the temporary through a base register
   (`addi r9,r1,8; lwz r8,8(r1); lwz r0,12(r9)...`), so GCC tail-merges the
   copy with a matching one or reloads the words. When the original reads all
@@ -592,7 +592,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`TUnk7F1E6C70::GetValue`, `TUnk7F1E50DC::IsFinished`/`GetValue`, `TUnk7F1E8F14::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
 
 <!-- archive: L1855-L1855 -->
-- **A base class's inline virtual called by name** (`ANTWorldEntity::Unk7F084810(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
+- **A base class's inline virtual called by name** (`ANTWorldEntity::SetState(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
 
 <!-- archive: L1866-L1874 -->
 - **A member struct's fields stored through their own pointer register:**
@@ -635,7 +635,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   0 differing). The same holds for sibling blocks and loops: one
   `TINT i` for a vertex index and two later material loops
   (TUnk7F057970::Init, 17 to 0), one property pointer for five `if`
-  blocks (APropInteractable::Unk7F0828CC, 155 to 2). `tools/varmerge.py`
+  blocks (APropInteractable::ProcessParams, 155 to 2). `tools/varmerge.py`
   tries this for every name declared in several sibling blocks.
 
 - **A float chain whose results are not tied to the dying first operand:
@@ -708,7 +708,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Read before the increment:** with the list pointer read through such an inline, `list[++i]` reads the list pointer before storing `i` (as the original does); `i++; list[i]` reads it after the store (the compiler can't move a load through a register past the store).
 
 <!-- archive: L2077-L2077 -->
-- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`Unk7F08461C(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
+- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`SetVisible(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
 
 <!-- archive: L2079-L2079 -->
 - **Early `return false` for a failed test:** `if (!f()) return false; ... return expr;` gives `beq` to a shared `li r3,0` at the end. `if (f()) { ... return expr; } return false;` loads `li r3,0` before the `beq` instead.
@@ -794,8 +794,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   four times, and a fresh `static_cast<ANTCharEntity *>(this)` for the last
   call's argument (reusing the earlier `pChar` there kept it alive and
   dropped the copy). A local used once also starts it: in AFleabotBoss
-  `Unk7F07C2F0`, `ANTCharEntity *pChar = this; TUnk7F074AC0 &rComponents
-  = pChar->m_oComponents;` at the top of a case, then plain `Unk7F084050()`
+  `PlayStateAnimation`, `ANTCharEntity *pChar = this; TUnk7F074AC0 &rComponents
+  = pChar->m_oComponents;` at the top of a case, then plain `GetFacing()`
   calls on `this`, gives `addi r0,r31,0x10; ...; mr r28,r0` (all uses
   through `pChar` give one `addi r28`). When the later use is in the same
   block, the copy is tied away and only an early `addi r29,r31,0x10` shows,
@@ -803,7 +803,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   rather than `0x14(r29)`): the call was on `this`, the early add came from
   the local.
 - **Virtual calls on `this` in a constructor are direct calls; the same
-  calls through a base pointer local (`pEntity->Unk7F08461C(1)`) stay
+  calls through a base pointer local (`pEntity->SetVisible(1)`) stay
   virtual.** A `bl Base::Method` sequence right after the base constructor
   means the source called the methods on `this` (AGoddardISD).
 - **`subi r0, rA, 0xc; mr r3, r0` in an `else` branch and `subi r3, rA,
@@ -1340,7 +1340,7 @@ element's alignment equals the float's (32 bits). With 16-aligned elements it
 forms `(this + i * size) + offset` and folds the offset into the store. A
 plain `aligned(16)` `TVector4` array isn't enough (the vector copy before it
 still goes through `this + offset`): the element has to be a struct that
-holds the vector (APlankton::Unk7F084654, `Floorway`).
+holds the vector (APlankton::PostCreate, `Floorway`).
 
 ## A constructor's or destructor's `this` in a saved register: a wrapped object
 

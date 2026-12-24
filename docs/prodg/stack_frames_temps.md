@@ -27,7 +27,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AGhost
 
 <!-- archive: L1142-L1142 -->
-- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`, APickup2 `Unk7F142A1C`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`, APickup2 `Unk7F142A1C`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 
 ## Findings from AEnemyBehaviour
 
@@ -138,7 +138,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   function in turn (busy until that `if` statement ends) and sweeps them.
   Many parked FRAMEGAP functions match or nearly match with it at one
   `if`, which shows where the original's 16 untouched bytes were busy:
-  APropTramp `Unk7F082B5C`, AAIPathFinder `GetClosestReachableNode` and
+  APropTramp `Tick`, AAIPathFinder `GetClosestReachableNode` and
   APlayerBehaviour `Unk7F0B1CB0` (0 differ), AAISteer
   `AddMoveConstraints` (0, either loop `if`), AFleabotBoss `Unk7F0FF8CC`
   and Unk7F064A8C `fn_7F065F5C` (1), TUnk7F057970 `fn_7F0587AC` (4: the

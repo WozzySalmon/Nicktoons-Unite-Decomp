@@ -330,7 +330,7 @@ inline void APlayerEntity::Unk7F0A76E4(TINT)
 }
 
 // Slot 167.
-inline void APlayerEntity::Unk7F0A76E8()
+inline void APlayerEntity::PlayChargeAnimation()
 {
 }
 
@@ -475,7 +475,7 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     , m_fUnk534(0.0f)
 {
     m_ucUnkB8 |= 0x40;
-    Unk7F07F010(0, 1);
+    EnableTrail(0, 1);
     TBOOL bTuning = TUnk7F14BA28::ms_pSingleton != TNULL;
     if (bTuning == 1) {
         m_fUnk2FC = TUnk7F14BA28::ms_pSingleton->Unk7F14BEE8(7);
@@ -503,14 +503,14 @@ APlayerEntity::APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName)
     m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
     m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
     m_pUnk51C = new TUnk7F0A8010(this);
-    Unk7F0803DC(0);
+    SetWeapon(0);
 }
 
 // Slot 35: the player's setup once the level is loaded: an invulnerability
 // shield when the level has invulnerability pickups, the snap-to component
 // when it has snap-to points, and the "LocationIcon" picture (in the AI
 // colour) when the character has a name.
-void APlayerEntity::Unk7F084654()
+void APlayerEntity::PostCreate()
 {
     if (ANTEntityManager::ms_pSingleton->Unk7F080938(&APickupInvulnerability::ms_oClass)) {
         m_pUnk3AC = new AShieldInvulnerability(this);
@@ -524,7 +524,7 @@ void APlayerEntity::Unk7F084654()
         m_pUnk4FC = new TUnk7F21B410(this, Unk195());
         m_pUnk4FC->Unk7F21BED8(s_iIconColour);
     }
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }
 
 inline void APlayerEntity::ClearComponents()
@@ -572,7 +572,7 @@ void APlayerEntity::AddComponent(TUnk7F08861C *a_pComponent)
 }
 
 // Slot 135.
-void *APlayerEntity::Unk7F079814()
+void *APlayerEntity::CreateMotor()
 {
     AGndMotorComponent *pMotor = (AGndMotorComponent *)AGndMotorComponent::ms_oClass.CreateObject();
     pMotor->Unk10(this);
@@ -597,11 +597,11 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
         }
         return;
     }
-    if (Unk7F084688() != 0 || m_iUnk3A4 == 1 || m_iUnk380 == 1 || m_fUnk534 > 0.0f) {
+    if (IsDead() != 0 || m_iUnk3A4 == 1 || m_iUnk380 == 1 || m_fUnk534 > 0.0f) {
         return;
     }
     if (m_iUnk340 == 1) {
-        switch (Unk7F084624()) {
+        switch (GetState()) {
         case 0:
         case 1:
         case 2: {
@@ -610,21 +610,21 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
             if (pTarget != TNULL) {
                 vDirection = pTarget->m_vTranslation - GetTranslation();
                 vDirection.NormaliseXZ();
-                if (DotXZ(vDirection, Unk7F084050()) < 0.0f) {
-                    vDirection = Unk7F084050();
+                if (DotXZ(vDirection, GetFacing()) < 0.0f) {
+                    vDirection = GetFacing();
                 }
             } else {
-                vDirection = Unk7F084050();
+                vDirection = GetFacing();
             }
             if (Unk7F0A52D4(&vDirection) == 1) {
-                Unk7F084810(9, -1.0f);
+                SetState(9, -1.0f);
             }
             break;
         }
         }
         return;
     }
-    if (Unk7F07B170()) {
+    if (IsBusy()) {
         return;
     }
     if (TUnk80195D14::ms_pSingleton->Unk7F1C7358() == 1) {
@@ -634,7 +634,7 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
     TINT iUsed = 0;
     ANTWorldEntity *pTarget = Unk7F0A0CE8(0, 0);
     if (pTarget != TNULL) {
-        switch (Unk7F084624()) {
+        switch (GetState()) {
         case 0:
         case 1:
         case 2:
@@ -657,16 +657,16 @@ void APlayerEntity::Unk7F09B9C8(TINT a_iUnk)
 }
 
 // Slot 18.
-void APlayerEntity::Unk7F08461C(TINT a_iUnk)
+void APlayerEntity::SetVisible(TINT a_iUnk)
 {
-    if (Unk7F084688() != 0) {
+    if (IsDead() != 0) {
         if (a_iUnk == 1 && m_pUnk3B4->m_iUnk18 == 0) {
             m_pUnk3B4->Unk7F1E5FF8();
         } else if (a_iUnk == 0 && m_pUnk3B4->m_iUnk18 == 1) {
             m_pUnk3B4->Unk7F1E6144();
         }
     }
-    ANTCharEntity::Unk7F08461C(a_iUnk);
+    ANTCharEntity::SetVisible(a_iUnk);
 }
 
 // Slot 164: the player tries to use a_pTarget (a lever, a door, a pod ...).
@@ -682,7 +682,7 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         }
         TClass *pLever2 = &APropLever::ms_oClass;
         if (a_pTarget->GetClass()->IsA(pLever2)) {
-            TVector4 vDirection = a_pTarget->Unk7F084050();
+            TVector4 vDirection = a_pTarget->GetFacing();
             vDirection.Normalise();
             TVector4 vPosition = *pTargetPos;
             TVector4 vOffset = vDirection * 0.655f;
@@ -695,25 +695,25 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
     }
     TClass *pGoddard = &APropGoddard::ms_oClass;
     if (a_pTarget->GetClass()->IsA(pGoddard)) {
-        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x72, TNULL);
+        a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x72, TNULL);
         return 1;
     }
     TClass *pTutorial = &APropTutorial::ms_oClass;
     if (a_pTarget->GetClass()->IsA(pTutorial)) {
-        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x73, TNULL);
+        a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x73, TNULL);
         return 1;
     }
     TClass *pRebel = &ABikiniBottomRebelEntity::ms_oClass;
     TClass *pToken;
     if (a_pTarget->GetClass()->IsA(pRebel) || (pToken = &AActorTokenMiniGame::ms_oClass, a_pTarget->GetClass()->IsA(pToken))) {
-        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8D, TNULL);
+        a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x8D, TNULL);
         return 1;
     }
     TClass *pPod = &AAbilityPod::ms_oClass;
     if (a_pTarget->GetClass()->IsA(pPod)) {
         AAbilityPod *pAbilityPod = static_cast<AAbilityPod *>(a_pTarget);
         if (pAbilityPod->Unk7F121038() == 1) {
-            a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+            a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x75, TNULL);
         } else {
             TINT i = 0;
             TVector4 vStep = GetTranslation() - a_pTarget->GetTranslation();
@@ -736,8 +736,8 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         }
         return 1;
     }
-    if (a_pTarget->Unk7F0846AC() != 0 && a_pTarget->Unk7F084688() != 0) {
-        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x84, TNULL);
+    if (a_pTarget->Unk7F0846AC() != 0 && a_pTarget->IsDead() != 0) {
+        a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x84, TNULL);
         return 1;
     }
     if (a_pTarget->Unk7F0846A4(this) != 0 && m_pUnk320 == TNULL && m_pUnk44C == TNULL) {
@@ -750,15 +750,15 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         TVector4 vDirection = vTargetPos - m_vTranslation;
         vDirection.NormaliseXZ();
         m_oComponents.m_pMotor->Unk25(vDirection);
-        m_vUnk330 = *Unk7F084640();
+        m_vUnk330 = *GetHalfSize();
         m_pUnk320 = static_cast<APropBomb *>(a_pTarget);
         if (Unk7F0803B8() == (void *)1) {
             m_pUnk320->Unk84(1);
         }
         m_pUnk320->m_pUnk20->m_iUnk38 = 0;
-        Unk7F084810(8, -1.0f);
+        SetState(8, -1.0f);
         Unk7F0A76EC(0);
-        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x88, TNULL);
+        m_pUnk320->HandleMessage(static_cast<TObject *>(this), 0x88, TNULL);
         return 1;
     }
     TClass *pFairy = &AFairy::ms_oClass;
@@ -768,10 +768,10 @@ TINT APlayerEntity::Unk7F09BDF0(void *a_pTargetVoid)
         if (fDx * fDx + fDz * fDz >= 0.5625f) {
             return 0;
         }
-        a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8E, TNULL);
+        a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x8E, TNULL);
         return 1;
     }
-    a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8E, TNULL);
+    a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x8E, TNULL);
     return 0;
 }
 
@@ -807,7 +807,7 @@ void APlayerEntity::Unk7F09C758()
 TBOOL APlayerEntity::Unk7F09C768(TINT)
 {
     if (m_iUnk31C != 1 && m_iUnk3A4 != 1 && m_iUnk430 == 0 && m_iUnk40C == 0) {
-        switch (Unk7F084624()) {
+        switch (GetState()) {
         case 0:
         case 1:
         case 2:
@@ -834,9 +834,9 @@ void APlayerEntity::Unk7F09C8C8()
 {
     static_cast<TUnk7F1EA950 *>(m_pUnk4E0)->Unk7F1EB01C();
     if (m_pUnk4E0 != TNULL) {
-        if (Unk7F084624() != 0x11) {
-            if (Unk7F084624() != 3) {
-                Unk7F084810(0x11, -1.0f);
+        if (GetState() != 0x11) {
+            if (GetState() != 3) {
+                SetState(0x11, -1.0f);
             }
         }
     }
@@ -851,16 +851,16 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         Unk7F0A63B8(a_iPressed);
         return;
     }
-    if (Unk7F084674() != 0) {
+    if (IsResized() != 0) {
         if (a_iPressed == 0) {
             TINT iReady = 0;
-            if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+            if (m_iUnk52C != 0 && CanGrow() != 0) {
                 iReady = 1;
             }
             if (iReady == 0) {
                 return;
             }
-            Unk7F07CB10(1.0f);
+            SetScale(1.0f);
         }
     }
     if (a_iPressed != 0) {
@@ -872,7 +872,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         }
         if (m_iUnk380 != 0) {
             m_iUnk380 = m_iUnk50C;
-            if (Unk7F084688() == 0 && m_iUnk390 == 1) {
+            if (IsDead() == 0 && m_iUnk390 == 1) {
                 Unk7F09D298(m_fUnk384 > 1.2f);
             }
         }
@@ -888,13 +888,13 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         m_iUnk50C = 1;
         return;
     }
-    TINT iBusy = Unk7F084688();
+    TINT iBusy = IsDead();
     if (iBusy != 0) {
         m_iUnk50C = 1;
         return;
     }
     if ((m_oComponents.m_pMotor->Unk15() == 0 && m_oComponents.m_pMotor->Unk14(0.5f, TNULL) == 0)
-        || Unk7F084624() == 0x8E) {
+        || GetState() == 0x8E) {
         if (Unk7F0A3260() == 1) {
             Unk7F0A3318();
             return;
@@ -913,17 +913,17 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
         TFLOAT fReach = TMath::Max(m_vUnk330.x, m_vUnk330.z);
         TINT iOut;
         TVector4 vHit;
-        TVector4 vForward = Unk7F084050();
+        TVector4 vForward = GetFacing();
         vForward.NormaliseXZ();
-        TVector4 vBomb = m_pUnk320->Unk7F0847A8();
-        vBomb.y = m_pUnk320->Unk7F084640()->y;
+        TVector4 vBomb = m_pUnk320->GetCentre();
+        vBomb.y = m_pUnk320->GetHalfSize()->y;
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-        if (pWorld->Unk7F063110(
-                m_pUnk320->Unk7F0847A8(), *m_pUnk320->Unk7F084640(), vForward, &fReach, &vHit, fZero, &iOut,
+        if (pWorld->CollideSweptAABB(
+                m_pUnk320->GetCentre(), *m_pUnk320->GetHalfSize(), vForward, &fReach, &vHit, fZero, &iOut,
                 m_pUnk20, TNULL, 0, m_pUnk320->GetUnk24(), 0x27) != TNULL) {
             return;
         }
-        if (Unk7F084624() == 8) {
+        if (GetState() == 8) {
             return;
         }
         TClass *pAnimated = &AWorldPropAnimated::ms_oClass;
@@ -931,7 +931,7 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
             return;
         }
         if (m_pUnk320->Unk85() == 1) {
-            Unk7F084810(10, -1.0f);
+            SetState(10, -1.0f);
             return;
         }
         ANTWorldEntity *pFound = Unk7F0A0CE8(9, 1);
@@ -942,19 +942,19 @@ void APlayerEntity::Unk7F09C968(TINT a_iPressed)
                 vFace = vToFound;
             }
             vFace.NormaliseXZ();
-            TVector4 vAhead = Unk7F084050();
+            TVector4 vAhead = GetFacing();
             if (vFace.x * vAhead.x + vFace.z * vAhead.z < fZero) {
-                vFace = Unk7F084050();
+                vFace = GetFacing();
             }
         } else {
-            vFace = Unk7F084050();
+            vFace = GetFacing();
         }
         if (Unk7F0A52D4(&vFace) == 1) {
-            Unk7F084810(9, -1.0f);
+            SetState(9, -1.0f);
         }
         return;
     }
-    if (m_iUnk31C == 1 || Unk7F084624() == 0x84) {
+    if (m_iUnk31C == 1 || GetState() == 0x84) {
         if (Unk7F09C7FC() != 0) {
             m_fUnk384 = fZero;
             m_iUnk380 = 1;
@@ -983,16 +983,16 @@ TBOOL APlayerEntity::Unk7F09CFE4()
         m_iUnk340 == 1) {
         return 0;
     }
-    if (Unk7F084674()) {
+    if (IsResized()) {
         TBOOL bAllowed = TFALSE;
-        if (m_iUnk52C != 0 && ANTCharEntity::Unk7F07CC04()) {
+        if (m_iUnk52C != 0 && ANTCharEntity::CanGrow()) {
             bAllowed = TTRUE;
         }
         if (!bAllowed) {
             return 0;
         }
     }
-    switch (Unk7F084624()) {
+    switch (GetState()) {
     case 0:
     case 1:
     case 2:
@@ -1016,17 +1016,17 @@ TINT Unk7F09D14CImpl(APlayerEntity *a_pPlayer, TINT a_iOn, TINT a_iRetry)
             a_pPlayer->m_iUnk4F0 = 0;
         } else {
             a_pPlayer->Unk7F0A5668(0);
-            a_pPlayer->Unk7F084810(2, -1.0f);
+            a_pPlayer->SetState(2, -1.0f);
             a_pPlayer->m_pUnk3A8->Unk7F1ECBF8();
         }
-    } else if (a_pPlayer->Unk7F084624() != 0x92 && a_pPlayer->m_iUnk3A4 == 0) {
+    } else if (a_pPlayer->GetState() != 0x92 && a_pPlayer->m_iUnk3A4 == 0) {
         if (a_pPlayer->Unk7F09CFE4() == 0) {
             if (a_iRetry != 0) {
                 a_pPlayer->m_iUnk4F0 = 1;
             }
             return 0;
         }
-        a_pPlayer->Unk7F084810(0x92, -1.0f);
+        a_pPlayer->SetState(0x92, -1.0f);
         a_pPlayer->Unk7F0A5668(1);
         a_pPlayer->m_pUnk3A8->Unk7F1ECAC4();
     }
@@ -1046,12 +1046,12 @@ void APlayerEntity::Unk7F09D298(TINT a_iUnk)
     }
     TFLOAT fMin;
     TFLOAT fMax;
-    m_oComponents.m_pBehaviour->Unk7F1B7F64(&fMin, &fMax);
+    m_oComponents.m_pBehaviour->GetAttackRange(&fMin, &fMax);
     if (m_pUnk16C != TNULL) {
         TVector4 vDirection = m_pUnk16C->m_vTranslation - GetTranslation();
         TFLOAT fDistance = vDirection.NormaliseXZ();
         TFLOAT fDot = DotXZ(m_oComponents.m_pMotor->Unk24(), vDirection);
-        if (fDistance > fMax || fDistance < fMin || fDot < 0.5f || m_pUnk16C->Unk7F084688() != 0 ||
+        if (fDistance > fMax || fDistance < fMin || fDot < 0.5f || m_pUnk16C->IsDead() != 0 ||
             (m_pUnk16C->Unk7F0846BC() == 0 && m_pUnk16C->Unk7F084694() == 0)) {
             m_pUnk16C = Unk7F0A0CE8(5, 0);
         }
@@ -1082,13 +1082,13 @@ void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_
     if (!bIgnored && a_pQuery->m_iUnkC != 0 && a_iMode == 0)
         return;
     if (a_iFlag == 1) {
-        TVector4 vPosition = Unk7F082C48();
+        TVector4 vPosition = GetEyePosition();
         if (!Unk7F1B6FD8(this, vPosition, a_pEntity, -1.0f))
             return;
     }
     TVector4 vDirection = a_pEntity->GetTranslation() - GetTranslation();
     TFLOAT fDistance = vDirection.NormaliseMag();
-    TFLOAT fDot = m_oComponents.m_pMotor->Unk24().Unk7F299154(vDirection);
+    TFLOAT fDot = m_oComponents.m_pMotor->Unk24().DotProduct3(vDirection);
     TBOOL bAnyFacing = TFALSE;
     if (a_pEntity->Unk7F0846B4() == 1 || a_iMode == 1) {
         bAnyFacing = TTRUE;
@@ -1096,7 +1096,7 @@ void APlayerEntity::Unk7F09D4EC(ANTWorldEntity *a_pEntity, TUnk7F09D4ECQuery *a_
     if (a_iMode == 1) {
         if (fDistance >= a_pQuery->m_fRadius)
             return;
-        if (!AABBVsAABB(m_vTranslation, *Unk7F084640(), a_pEntity->m_vTranslation, *a_pEntity->Unk7F084640(), TNULL))
+        if (!AABBVsAABB(m_vTranslation, *GetHalfSize(), a_pEntity->m_vTranslation, *a_pEntity->GetHalfSize(), TNULL))
             return;
     } else if (fDistance < m_fUnk80 + a_pEntity->m_fUnk80 && fDistance < a_pQuery->m_fRadius) {
         // Touching and in range: taken whatever the facing.
@@ -1132,23 +1132,23 @@ TBOOL APlayerEntity::Unk7F09D7D0(ANTWorldEntity *a_pEntity)
         (pWater = &APropWater::ms_oClass, a_pEntity->GetClass()->IsA(pWater)) ||
         (pSnapTo = &APropSnapTo::ms_oClass, a_pEntity->GetClass()->IsA(pSnapTo)) ||
         (pZombie = &AZombieBase::ms_oClass, a_pEntity->GetClass()->IsA(pZombie)) ||
-        (a_pEntity->Unk7F0846AC() != 0 && a_pEntity->Unk7F084688() != 0)) {
+        (a_pEntity->Unk7F0846AC() != 0 && a_pEntity->IsDead() != 0)) {
         bIgnore = TTRUE;
     }
     return bIgnore;
 }
 
 // Slot 55.
-void APlayerEntity::Unk7F084708()
+void APlayerEntity::UpdateAttachments()
 {
     if (m_iUnk340 == 1) {
         Unk7F09EE98();
     }
-    Unk7F086264();
+    MoveAttachments();
 }
 
 // Slot 11: the player's update.
-void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk4FC != TNULL) {
         TINT iVisible = 0;
@@ -1161,7 +1161,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk534 -= a_fDeltaTime;
     Unk7F0A6600(a_fDeltaTime);
 
-    if (Unk7F084688() && Unk7F084624() != 0x83) {
+    if (IsDead() && GetState() != 0x83) {
         if (m_iUnk310 != 0)
             ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D4C0();
         TUnk80195958::ms_pSingleton->Unk7F06E690(5);
@@ -1169,11 +1169,11 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
-        Unk7F082720();
-        FindComponent<APlayerSchedule>()->Unk7F1C1548(0x75);
+        ResetComponents();
+        FindComponent<APlayerSchedule>()->StartSchedule(0x75);
     }
 
-    if (Unk7F084688()) {
+    if (IsDead()) {
         if (m_iUnk508 == 0) {
             m_fUnk504 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk5C;
             m_iUnk508 = 1;
@@ -1188,7 +1188,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F09F0B0(0);
     m_fUnk38C += a_fDeltaTime;
     if (m_iUnk294 != 0)
-        Unk7F07D8B4(a_fDeltaTime);
+        UpdatePendingLife(a_fDeltaTime);
     if (m_iUnk2F4 != 0)
         Unk7F0A01F4(a_fDeltaTime);
     if (Unk7F0803D4())
@@ -1198,9 +1198,9 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk384 += a_fDeltaTime;
         if (m_iUnk3B8 == 0 && m_fUnk384 > 0.2f) {
             TINT iResult;
-            if (m_iUnk31C == 0 && Unk7F084624() != 0x84 &&
-                (iResult = m_oComponents.m_pMotor->Unk14(0.5f, TNULL)) == 1 && !Unk7F074A30(Unk7F084624())) {
-                Unk7F0A76E8();
+            if (m_iUnk31C == 0 && GetState() != 0x84 &&
+                (iResult = m_oComponents.m_pMotor->Unk14(0.5f, TNULL)) == 1 && !Unk7F074A30(GetState())) {
+                PlayChargeAnimation();
                 m_iUnk3B8 = iResult;
             } else {
                 m_fUnk384 = 0.0f;
@@ -1220,7 +1220,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (m_iUnk3A4 != 0) {
         FindComponent<AGndMotorComponent>()->Unk37(1);
-        m_pUnk3A8->Unk7F082B5C(a_fDeltaTime);
+        m_pUnk3A8->Tick(a_fDeltaTime);
         if (IsEmpty() == TTRUE)
             Unk7F09D14C(1, 1);
     } else if (m_iUnk2F4 == 0) {
@@ -1239,7 +1239,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     TBOOL bUnk294 = m_iUnk294 != 0;
-    if (!bUnk294 && !Unk7F084688()) {
+    if (!bUnk294 && !IsDead()) {
         if (m_iUnk180 < m_iUnk17C * TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk218) {
             if (m_fUnk3E0 < TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkB0) {
                 m_fUnk3E0 += a_fDeltaTime;
@@ -1296,42 +1296,42 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk400 == 0)
         Unk7F0A46B0(a_fDeltaTime);
 
-    TVector4 vRight = Unk7F083F24().AsBasisVector4(BASISVECTOR_RIGHT);
-    ANTCharEntity::Unk7F082B5C(a_fDeltaTime);
+    TVector4 vRight = GetTransform().AsBasisVector4(BASISVECTOR_RIGHT);
+    ANTCharEntity::Tick(a_fDeltaTime);
 
-    if (Unk7F084624() == 0x85) {
+    if (GetState() == 0x85) {
         TVector4 vVelocity;
         FindComponent<AGndMotorComponent>()->Unk17(vVelocity);
         if (m_oComponents.m_pMotor->Unk15() || (m_oComponents.m_pMotor->Unk38() && vVelocity.y <= 0.2f))
-            Unk7F084810(0x86, -1.0f);
+            SetState(0x86, -1.0f);
     }
 
-    if (m_iUnk4F0 != 0 && Unk7F084624() != 0x92 && Unk7F09CFE4() == TTRUE) {
+    if (m_iUnk4F0 != 0 && GetState() != 0x92 && Unk7F09CFE4() == TTRUE) {
         m_iUnk4F0 = 0;
-        if (Unk7F080388() == TTRUE) {
-            Unk7F084810(0x92, -1.0f);
+        if (IsPlayerControlled() == TTRUE) {
+            SetState(0x92, -1.0f);
             Unk7F0A5668(1);
             m_pUnk3A8->Unk7F1ECAC4();
         }
     }
 
     if (m_iUnk3A4 != 0) {
-        TVector4 vForward = Unk7F084050();
+        TVector4 vForward = GetFacing();
         TFLOAT fSide = vForward.x * vRight.x + vForward.z * vRight.z;
         if (fSide < -0.01f) {
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendRight.m_oString);
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLp.m_oString);
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLeft.m_oString))
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLeft.m_oString))
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLeft.m_oString);
         } else if (fSide > 0.01f) {
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLeft.m_oString);
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLp.m_oString);
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendRight.m_oString))
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLp.m_oString);
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendRight.m_oString))
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendRight.m_oString);
         } else {
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendRight.m_oString);
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityDefendLeft.m_oString);
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLp.m_oString))
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendRight.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityDefendLeft.m_oString);
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
         }
     }
@@ -1376,7 +1376,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_iUnk430 == 1) {
             if (m_iUnk400 == 1) {
                 if (m_iUnk404 != 0) {
-                    Unk7F084810(6, -1.0f);
+                    SetState(6, -1.0f);
                     m_iUnk430 = 0;
                 } else {
                     m_iUnk430 = 0;
@@ -1391,7 +1391,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_fUnk4F4 > 0.0f)
         m_fUnk4F4 -= a_fDeltaTime;
     if (Unk7F07DB8C())
-        m_pUnk3AC->Unk7F082B5C(a_fDeltaTime);
+        m_pUnk3AC->Tick(a_fDeltaTime);
 
     for (T2DynamicVector<TUnk7F08861C *>::Iterator oIt = m_pUnk510->Begin(); oIt != m_pUnk510->End(); ++oIt)
         oIt.Value()->Unk7F0887D8();
@@ -1403,7 +1403,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_oComponents.m_pMotor->Unk7F0BB160(0);
     }
 
-    if (m_oComponents.GetUnk14()->m_iUnk10 == 0 && Unk7F084624() == 2 && m_iUnk524 == 0 && m_iUnk31C == 0) {
+    if (m_oComponents.GetUnk14()->m_iUnk10 == 0 && GetState() == 2 && m_iUnk524 == 0 && m_iUnk31C == 0) {
         m_fUnk520 += a_fDeltaTime;
         if (m_fUnk520 > 10.0f) {
             TINT iCount = Unk7F0A771C();
@@ -1429,7 +1429,7 @@ void APlayerEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 
     if (TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318) != m_iUnk174 && Unk7F0A3BDC() == TTRUE)
-        Unk7F0803DC(TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318));
+        SetWeapon(TUnk80195C40::ms_pSingleton->Unk7F194FCC(m_pUnk318));
     if (ASSeqController::ms_pSingleton->Unk7F23AC40() == TTRUE)
         m_pUnk458->Unk7F01DFF4(0);
 }
@@ -1458,12 +1458,12 @@ void APlayerEntity::Unk7F09EE98()
     TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("ch_r_locator"));
     TMatrix44 oHand;
     m_pAnimD0->GetModelRef()->Unk7F05C25C(iBone, oHand);
-    TMatrix44 oMatrix = Unk7F083F24();
+    TMatrix44 oMatrix = GetTransform();
     TVector3 vHand = oHand.GetTranslation3();
     oMatrix.GetTranslation3() = vHand;
     if (oMatrix.m_f42 > m_vTranslation.y)
         oMatrix.m_f42 = m_vTranslation.y;
-    m_pUnk320->Unk7F083FF4(oMatrix);
+    m_pUnk320->SetMatrix(oMatrix);
 }
 
 // Recomputes the box (centre at 0x370, half sizes at 0x360, offset at 0x350)
@@ -1472,15 +1472,15 @@ void APlayerEntity::Unk7F09EE98()
 void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
 {
     TVector4 vBase = GetTranslation() - TVector4(0.0f, m_vUnk330.y, 0.0f, 1.0f);
-    TVector4 vOffset = m_pUnk320->Unk7F0847A8();
-    TVector4 vBox = *m_pUnk320->Unk7F084640();
-    if (m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupEnd.m_oString)) {
+    TVector4 vOffset = m_pUnk320->GetCentre();
+    TVector4 vBox = *m_pUnk320->GetHalfSize();
+    if (m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupEnd.m_oString)) {
         vBox.Add(TVector4(0.1f, 0.1f, 0.1f, 1.0f));
         vOffset = TVector4(0.0f, 0.0f, 0.35f, 1.0f);
         vOffset.z += vBox.z;
-        TVector4 vForward = Unk7F084050();
+        TVector4 vForward = GetFacing();
         TMatrix44 oMatrix;
-        oMatrix.Unk7F2933F8(vForward, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(vForward, TVector4::VEC_NEGY);
         oMatrix.GetTranslation() = m_vTranslation;
         TMatrix44::TransformVector(vOffset, oMatrix, vOffset);
         vOffset.y -= vBox.y;
@@ -1499,7 +1499,7 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
     vCenter.w = 1.0f;
     vHalf.w = 1.0f;
     if (a_iUnk != 1
-        && ACollisionManager2::ms_pSingleton->Unk7F062DA0(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
+        && ACollisionManager2::ms_pSingleton->CollideAABB(vCenter, &vHalf, m_pUnk20, TNULL, 0, m_iUnk24, 0x27) != TNULL) {
         TVector4 vSum = vBase + m_vUnk350;
         m_vUnk370 = vSum;
     } else {
@@ -1508,13 +1508,13 @@ void APlayerEntity::Unk7F09F0B0(TINT a_iUnk)
         TVector4 vDelta = m_vUnk370 - vBase;
         m_vUnk350 = vDelta;
     }
-    Unk7F0827A0();
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = m_vUnk360;
     m_pUnk20->m_vUnk10 = m_vUnk370;
 }
 
 // Slot 28.
-TVector4 *APlayerEntity::Unk7F084640()
+TVector4 *APlayerEntity::GetHalfSize()
 {
     if (m_iUnk344 == 1) {
         return &m_vUnk360;
@@ -1523,25 +1523,25 @@ TVector4 *APlayerEntity::Unk7F084640()
 }
 
 // Slot 29.
-TVector4 APlayerEntity::Unk7F0847A8()
+TVector4 APlayerEntity::GetCentre()
 {
     if (m_iUnk344 == 1) {
         return m_vUnk370;
     }
-    return ANTWorldEntity::Unk7F0847A8();
+    return ANTWorldEntity::GetCentre();
 }
 
 // Slot 14.
-void APlayerEntity::Unk7F084118(const TVector4 &a_rcPosition)
+void APlayerEntity::SetPosition(const TVector4 &a_rcPosition)
 {
     if (m_iUnk344 == 1) {
         TVector4 vOffset = m_vUnk370 - GetTranslation();
         vOffset.y += m_vUnk360.y;
         TVector4 vNew = a_rcPosition - vOffset;
-        ANTWorldEntityAnimated::Unk7F084118(vNew);
+        ANTWorldEntityAnimated::SetPosition(vNew);
         Unk7F09F0B0(0);
     } else {
-        ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+        ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     }
 }
 
@@ -1571,7 +1571,7 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
                 TUnk7F1277E8::ms_pSingleton->Unk7F127998(m_pUnk320);
                 m_pUnk320 = TNULL;
             } else {
-                m_pUnk320->Unk7F08461C(0);
+                m_pUnk320->SetVisible(0);
             }
         } else if (m_pUnk320 != TNULL) {
             m_pUnk320 = TNULL;
@@ -1580,7 +1580,7 @@ TBOOL APlayerEntity::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     } else if (m_pUnk320 != TNULL) {
         m_iUnk340 = 1;
         m_iUnk344 = 1;
-        m_pUnk320->Unk7F08461C(1);
+        m_pUnk320->SetVisible(1);
         Unk7F0A76EC(0);
     }
     m_iUnk24 = lbl_80197CFC | 0x108;
@@ -1644,9 +1644,9 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
         if (m_iUnk380 != 0) {
             Unk7F0A3240();
         }
-        if (Unk7F084624() == 0x85) {
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
+        if (GetState() == 0x85) {
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
             m_oComponents.m_pMotor->Unk42(1.0f);
         }
         if (m_pUnk318 == 3 && m_iUnk454 == 0) {
@@ -1658,15 +1658,15 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
         m_iUnk40C = 0;
         m_iUnk430 = 0;
         if (m_pUnk320 != TNULL) {
-            TVector4 vDirection = Unk7F084050();
+            TVector4 vDirection = GetFacing();
             TBOOL bPlaced = TFALSE;
             vDirection.NormaliseXZ();
             for (TINT i = 0; i < lbl_80195A24; i++) {
                 if (Unk7F0A52D4(&vDirection)) {
                     bPlaced = TTRUE;
                     m_oComponents.m_pMotor->Unk25(vDirection);
-                    Unk7F085164(vDirection);
-                    Unk7F084810(9, -1.0f);
+                    SetFacingDirection(vDirection);
+                    SetState(9, -1.0f);
                     break;
                 }
                 vDirection.RotateY(lbl_801984D0 / (TFLOAT)lbl_80195A24);
@@ -1675,16 +1675,16 @@ void APlayerEntity::Unk7F09FC4C(TINT a_iUnk)
                 APropBomb *pProp = m_pUnk320;
                 Unk7F0A5498(0);
                 Unk7F0A76EC(1);
-                TVector4 vPosition = Unk7F0847A8();
-                vPosition.y -= Unk7F084640()->y + pProp->Unk7F084640()->y + lbl_80195A28;
-                pProp->Unk7F084118(vPosition);
+                TVector4 vPosition = GetCentre();
+                vPosition.y -= GetHalfSize()->y + pProp->GetHalfSize()->y + lbl_80195A28;
+                pProp->SetPosition(vPosition);
             }
         }
         m_iUnk4F0 = 0;
         m_fUnk530 = 0.0f;
     }
     m_oComponents.m_pMotor->Unk43(1);
-    ANTCharEntity::Unk7F07A5C4(a_iUnk);
+    ANTCharEntity::SetPlayerControlled(a_iUnk);
 }
 
 void APlayerEntity::Unk7F0A00C4(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
@@ -1776,92 +1776,92 @@ TBOOL APlayerEntity::Unk7F0A0374(TINT a_iOn)
 
 // Slot 133: the animation for the state a_iUnk (the pickup ones while a prop
 // is held at 0x340); others go to ANTCharEntity's.
-void APlayerEntity::Unk7F07C2F0(TINT a_iUnk)
+void APlayerEntity::PlayStateAnimation(TINT a_iUnk)
 {
     if (m_iUnk340 == 1) {
         switch (a_iUnk) {
         case 2:
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupIdle.m_oString))
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString))
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             break;
         case 0:
         case 1:
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupRun.m_oString))
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupRun.m_oString))
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupRun.m_oString);
             break;
         case 9:
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupEnd.m_oString);
             break;
         case 10:
-            m_pAnimD0->Unk7F020DF4(s_strAPlayerEntityPickupRun.m_oString);
+            m_pAnimD0->StopAnimation(s_strAPlayerEntityPickupRun.m_oString);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupThrow.m_oString);
             break;
         default:
-            ANTCharEntity::Unk7F07C2F0(a_iUnk);
+            ANTCharEntity::PlayStateAnimation(a_iUnk);
             break;
         }
         return;
     }
     switch (a_iUnk) {
     case 0x84:
-        m_pAnimD0->Unk7F020DF4(lbl_801972C4);
-        m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        m_pAnimD0->StopAnimation(lbl_801972C4);
+        m_pAnimD0->StopAnimation(lbl_801971EC);
         break;
     case 0x83:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDeathIdle.m_oString) &&
-            !m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDeathStart.m_oString))
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDeathIdle.m_oString) &&
+            !m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDeathStart.m_oString))
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityDeathStart.m_oString);
         break;
     case 8:
-        m_pAnimD0->Unk7F020DF4(lbl_801972C4);
-        m_pAnimD0->Unk7F020DF4(lbl_801971EC);
+        m_pAnimD0->StopAnimation(lbl_801972C4);
+        m_pAnimD0->StopAnimation(lbl_801971EC);
         m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupStart.m_oString);
         break;
     case 0x92:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityDefendLp.m_oString))
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityDefendLp.m_oString))
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityDefendLp.m_oString);
         break;
     case 0x85:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPlayerJumpAttackApex.m_oString))
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString))
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackApex.m_oString);
         break;
     case 0x86:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString)) {
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString)) {
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
             FindAnimation(m_pAnimD0, s_strAPlayerEntityPlayerJumpAttackEnd.m_oString);
         }
         break;
     case 0xF:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntitySkid.m_oString)) {
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkid.m_oString)) {
             m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkid.m_oString);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, Unk7F084050(), TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 0x10:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntitySkidTurn.m_oString)) {
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntitySkidTurn.m_oString)) {
             m_oComponents.m_pMotor->Unk43(0);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntitySkidTurn.m_oString);
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, Unk7F084050(), TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F50, m_vTranslation, GetFacing(), TTRUE);
         }
         break;
     case 6:
-        if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityLeverPull.m_oString)) {
+        if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString)) {
             Unk7F0A76EC(0);
             m_pAnimD0->PlayAnimation(s_strAPlayerEntityLeverPull.m_oString);
-            Unk7F08462C(m_pAnimD0->Unk7F020F98(s_strAPlayerEntityLeverPull.m_oString));
+            SetStateTimeOut(m_pAnimD0->GetAnimationDuration(s_strAPlayerEntityLeverPull.m_oString));
         }
         break;
     case 0x11:
-        if (!m_pAnimD0->Unk7F020E64(lbl_80196EC4))
+        if (!m_pAnimD0->IsPlayingAnimation(lbl_80196EC4))
             m_pAnimD0->PlayAnimation(lbl_80196EC4);
         break;
     case 0x12:
-        if (!m_pAnimD0->Unk7F020E64(lbl_801970A8))
+        if (!m_pAnimD0->IsPlayingAnimation(lbl_801970A8))
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         break;
     default:
-        ANTCharEntity::Unk7F07C2F0(a_iUnk);
+        ANTCharEntity::PlayStateAnimation(a_iUnk);
         break;
     }
 }
@@ -1873,9 +1873,9 @@ void APlayerEntity::Unk7F07C2F0(TINT a_iUnk)
 // NonMatching: 59 words off, all in the state 9 block: the original keeps
 // the facing fallback's temporary at 0x28 in r28 (and the state in r27);
 // here the two swap. decomp-permuter found nothing that keeps the meaning.
-void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+void APlayerEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 {
-    if (a_iState != Unk7F084624() && a_iState == 0x83) {
+    if (a_iState != GetState() && a_iState == 0x83) {
         Unk7F084690();
     }
     if (m_iUnk3A4 != 0) {
@@ -1896,13 +1896,13 @@ void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     if ((a_iState == 15 || a_iState == 16) && m_iUnk340 == 1) {
         return;
     }
-    if (!Unk7F074A60(a_iState) && !Unk7F074A30(a_iState) && a_iState != 2 && Unk7F084674()) {
+    if (!Unk7F074A60(a_iState) && !Unk7F074A30(a_iState) && a_iState != 2 && IsResized()) {
         TBOOL bAllowed = TFALSE;
-        if (m_iUnk52C != 0 && ANTCharEntity::Unk7F07CC04()) {
+        if (m_iUnk52C != 0 && ANTCharEntity::CanGrow()) {
             bAllowed = TTRUE;
         }
         if (bAllowed) {
-            Unk7F07CB10(1.0f);
+            SetScale(1.0f);
         }
     }
     if (a_iState == 0x86) {
@@ -1925,16 +1925,16 @@ void APlayerEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
             vDirection = pTarget->m_vTranslation - GetTranslation();
             vDirection.NormaliseXZ();
         }
-        if (pTarget != TNULL && DotXZ(vDirection, Unk7F084050()) > 0.0f) {
-            Unk7F085164(vDirection);
+        if (pTarget != TNULL && DotXZ(vDirection, GetFacing()) > 0.0f) {
+            SetFacingDirection(vDirection);
             m_oComponents.m_pMotor->Unk25(vDirection);
         } else {
-            m_oComponents.m_pMotor->Unk25(Unk7F084050());
+            m_oComponents.m_pMotor->Unk25(GetFacing());
         }
         m_oComponents.m_pMotor->Unk43(0);
         m_oComponents.m_pMotor->Unk41(1);
     }
-    ANTCharEntity::Unk7F084810(a_iState, a_fTime);
+    ANTCharEntity::SetState(a_iState, a_fTime);
 }
 
 TBOOL APlayerEntity::Unk7F0A0C94(TINT a_iCost)
@@ -2083,7 +2083,7 @@ inline TBOOL TUnk7F0A7A64::Unk1(ANTWorldEntity *a_pEntity)
     if (m_pPlayer != a_pEntity) {
         bResult = 0;
         if (a_pEntity->Unk7F0846BC() != 0) {
-            bResult = a_pEntity->Unk7F084688() == 0;
+            bResult = a_pEntity->IsDead() == 0;
         }
     } else {
         bResult = 0;
@@ -2097,7 +2097,7 @@ inline TBOOL TUnk7F0A7B3C::Unk1(ANTWorldEntity *a_pEntity)
     if (m_pPlayer != a_pEntity) {
         bResult = 0;
         if (a_pEntity->Unk7F084694() != 0) {
-            bResult = a_pEntity->Unk7F084688() == 0;
+            bResult = a_pEntity->IsDead() == 0;
         }
     } else {
         bResult = 0;
@@ -2146,13 +2146,13 @@ inline TBOOL TUnk7F0A7CCC::Unk1(ANTWorldEntity *a_pEntity)
     if (a_pEntity->GetClass()->IsA(pEnemy)) {
         ANTWorldEntity &rEntity = *a_pEntity;
         AEnemy *pAsEnemy = static_cast<AEnemy *>(&rEntity);
-        if (pAsEnemy->Unk7F084688() != 0)
+        if (pAsEnemy->IsDead() != 0)
             return 0;
         TClass *pBoss = &AEnemyBoss::ms_oClass;
         if (a_pEntity->GetClass()->IsA(pBoss)) {
             TClass *pHarvester = &AJellyFishHarvester::ms_oClass;
             if (a_pEntity->GetClass()->IsA(pHarvester))
-                return !a_pEntity->Unk7F08466C();
+                return !a_pEntity->IsResizing();
         } else {
             if (pAsEnemy->Unk7F0C0840())
                 return 1;
@@ -2172,13 +2172,13 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
 {
     TFLOAT fRadius = 2.0f;
     TINT iFlag = 0;
-    if (Unk7F084674() != 0) {
+    if (IsResized() != 0) {
         TINT iReady = 0;
-        if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+        if (m_iUnk52C != 0 && CanGrow() != 0) {
             iReady = 1;
         }
         if (iReady != 0) {
-            Unk7F07CB10(1.0f);
+            SetScale(1.0f);
         }
     }
     TUINT32 uiCount = 0;
@@ -2198,7 +2198,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     if (a_iKind == 5) {
         TFLOAT fUnused = 0.0f;
         TFLOAT fReach = 0.0f;
-        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7A64 oFirst(this);
         pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
@@ -2220,7 +2220,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
     if (a_iKind == 10) {
         TFLOAT fUnused = 0.0f;
         TFLOAT fReach = 0.0f;
-        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
         TUnk7F0A7B3C oFirst(this);
         pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oFirst, 0, 0x1F4, 0);
@@ -2240,7 +2240,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
         TUnk7F0A7BC0 oCallback(this);
         TFLOAT fUnused = 0.0f;
         TFLOAT fReach = 0.0f;
-        m_oComponents.m_pBehaviour->Unk7F1B7F64(&fUnused, &fReach);
+        m_oComponents.m_pBehaviour->GetAttackRange(&fUnused, &fReach);
         fRadius = fReach;
         pFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     }
@@ -2277,7 +2277,7 @@ ANTWorldEntity *APlayerEntity::Unk7F0A0CE8(TINT a_iKind, TINT a_iMode)
 
 // Slot 33: an entity (a pickup, an enemy...) tells the player what it did
 // to it. a_pUnk is the other entity's TObject part.
-void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_oComponents.m_pUnk14->m_iUnk10 == 1) {
         return;
@@ -2292,8 +2292,8 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             APropBomb *pBomb = m_pUnk320;
             Unk7F0A5498(0);
             Unk7F0A76EC(1);
-            pBomb->Unk7F084650(a_pUnk, 0x68, a_pOut);
-            Unk7F07C2F0(2);
+            pBomb->HandleMessage(a_pUnk, 0x68, a_pOut);
+            PlayStateAnimation(2);
         }
         break;
     case 5:
@@ -2307,12 +2307,12 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     case 0x79: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
-        Unk7F07DA44(pPickup->Unk73());
+        AddLife(pPickup->Unk73());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_pUnk318) {
                 APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-                if (pPlayer->Unk7F084688() == 0) {
-                    pPlayer->Unk7F07DA44(5);
+                if (pPlayer->IsDead() == 0) {
+                    pPlayer->AddLife(5);
                 }
             }
         }
@@ -2321,12 +2321,12 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     case 0x77: {
         APickup2 *pPickup = static_cast<APickup2 *>(&static_cast<ANTWorldEntity &>(rObject));
-        Unk7F07DA44(pPickup->Unk73());
+        AddLife(pPickup->Unk73());
         for (TINT i = 0; i <= 3; i++) {
             if (i != m_pUnk318) {
                 APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-                if (pPlayer->Unk7F084688() == 0) {
-                    pPlayer->Unk7F07DA44(0x19);
+                if (pPlayer->IsDead() == 0) {
+                    pPlayer->AddLife(0x19);
                 }
             }
         }
@@ -2378,7 +2378,7 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         TUnk7F1FE5D0 *pEffect;
         {
             TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
-            TVector4 vPosition = Unk7F0847A8();
+            TVector4 vPosition = GetCentre();
             TString8 strEmpty("");
             TString8 strEffect("fx_lifepickupeffect");
             TVector4 vColour(0.52f, 0.96f, 0.0f, 1.0f);
@@ -2442,16 +2442,16 @@ void APlayerEntity::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         }
     }
     if (m_iUnk40C == 0 && m_iUnk430 == 0) {
-        if (Unk7F084624() != 6
+        if (GetState() != 6
             && (m_iUnk22C == 0 || Unk7F07DB8C() == 0
                 || (Unk7F077700Event(a_iUnk) == 0 && Unk7F077714Event(a_iUnk) == 0))) {
-            ANTCharEntity::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+            ANTCharEntity::HandleMessage(a_pUnk, a_iUnk, a_pOut);
         }
     }
 }
 
 // Slot 138: the player's animation breakpoints.
-void APlayerEntity::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APlayerEntity::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
@@ -2464,16 +2464,16 @@ void APlayerEntity::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
             }
         } else if (pFrame->m_strName == s_strAPlayerEntityReleaseObject.m_oString) {
             if (m_iUnk340 == 1)
-                Unk7F0A5498(m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupThrow.m_oString));
+                Unk7F0A5498(m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupThrow.m_oString));
         } else if (pFrame->m_strName == s_strAPlayerEntityAllowRotation.m_oString) {
             m_oComponents.m_pMotor->Unk43(1);
         } else if (pFrame->m_strName == s_strAPlayerEntityEndJumpAttack.m_oString) {
             m_oComponents.m_pMotor->Unk37(0);
             m_fUnk228 = 0.0f;
             m_oComponents.m_pMotor->Unk39(0);
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
         } else if (pFrame->m_strName == s_strAPlayerEntityActivateLever.m_oString) {
-            m_pUnk434->Unk7F084650(static_cast<TObject *>(this), 0x71, TNULL);
+            m_pUnk434->HandleMessage(static_cast<TObject *>(this), 0x71, TNULL);
             m_pUnk434 = TNULL;
         } else if (pFrame->m_strName == s_strAPlayerEntityJumpButtonTest.m_oString) {
         } else if (pFrame->m_strName == s_strAPlayerEntityShakeCamera.m_oString) {
@@ -2482,10 +2482,10 @@ void APlayerEntity::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUn
     }
 }
 
-void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void APlayerEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     TUnk7F074AB4 *pMotor = m_oComponents.m_pMotor;
-    switch (Unk7F084624()) {
+    switch (GetState()) {
     case 1: {
         TUnk7F02496C *pAnim;
         if (m_pUnk4E0 != TNULL) {
@@ -2530,11 +2530,11 @@ void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
     }
     case 2:
         if (m_pUnk4E0 != TNULL) {
-            if (!m_pAnimD0->Unk7F020E64(lbl_80196EC0)) {
+            if (!m_pAnimD0->IsPlayingAnimation(lbl_80196EC0)) {
                 m_pAnimD0->PlayAnimation(lbl_80196EC0);
             }
         } else if (m_iUnk340 == 1) {
-            if (!m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupIdle.m_oString)) {
+            if (!m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupIdle.m_oString)) {
                 m_pAnimD0->PlayAnimation(s_strAPlayerEntityPickupIdle.m_oString);
             }
         } else if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL) {
@@ -2549,7 +2549,7 @@ void APlayerEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
 // idles and ends the game or the life, the jump attack and pickups finish,
 // skids stop, and a lever pull lets the lever go; other names go to
 // ANTCharEntity's.
-void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void APlayerEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pEntry = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     AAnimatableObject *pAnim = (AAnimatableObject *)a_pBreakpoint;
@@ -2575,8 +2575,8 @@ void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
         m_oComponents.m_pMotor->Unk37(0);
         m_fUnk228 = 0.0f;
         m_oComponents.m_pMotor->Unk39(0);
-        if (Unk7F084624() == 0x86) {
-            Unk7F084810(2, -1.0f);
+        if (GetState() == 0x86) {
+            SetState(2, -1.0f);
         }
         bHandled = TTRUE;
     } else if (pEntry->m_strName == s_strAPlayerEntityPickupStart.m_oString) {
@@ -2588,12 +2588,12 @@ void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
             m_iUnk340 = 0;
             Unk7F0A76EC(1);
         }
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
         bHandled = TTRUE;
         m_oComponents.m_pMotor->Unk37(0);
     } else if (pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString ||
                pEntry->m_strName == s_strAPlayerEntityPickupEnd.m_oString) {
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
         Unk7F0A76EC(1);
         if (m_iUnk340 == 1) {
             Unk7F0A5498(pEntry->m_strName == s_strAPlayerEntityPickupThrow.m_oString);
@@ -2602,15 +2602,15 @@ void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
         m_oComponents.m_pMotor->Unk43(1);
         m_oComponents.m_pMotor->Unk41(0);
     } else if (pEntry->m_strName == s_strAPlayerEntitySkid.m_oString) {
-        if (Unk7F084624() == 0xF) {
+        if (GetState() == 0xF) {
             m_oComponents.m_pMotor->Unk26();
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
         }
         bHandled = TTRUE;
     } else if (pEntry->m_strName == s_strAPlayerEntitySkidTurn.m_oString) {
         m_oComponents.m_pMotor->Unk43(1);
-        if (Unk7F084624() == 0x10) {
-            Unk7F084810(1, -1.0f);
+        if (GetState() == 0x10) {
+            SetState(1, -1.0f);
         }
         bHandled = TTRUE;
     } else if (pEntry->m_strName == s_strAPlayerEntityLeverPull.m_oString) {
@@ -2619,11 +2619,11 @@ void APlayerEntity::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEn
         m_pUnk434 = TNULL;
         bHandled = TTRUE;
     } else if (pEntry->m_strName == lbl_80196EC4) {
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
     }
 
     if (!bHandled) {
-        ANTCharEntity::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+        ANTCharEntity::OnAnimationEnd(a_pBreakpoint, a_pEntry);
     }
 }
 
@@ -2637,7 +2637,7 @@ void APlayerEntity::Unk7F084798(TINT, TINT, TINT)
     m_oComponents.m_pMotor->Unk41(0);
     Unk7F0A3240();
     if (m_pUnk320 != TNULL && m_iUnk340 == 0) {
-        TBOOL bPickup = m_pAnimD0->Unk7F020E64(s_strAPlayerEntityPickupStart.m_oString);
+        TBOOL bPickup = m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityPickupStart.m_oString);
         if (!bPickup) {
             m_pUnk320->Unk87();
             m_pUnk320->Unk84(0);
@@ -2654,8 +2654,8 @@ void APlayerEntity::Unk7F0A26D0(TUnk7F1EA950 *a_pChains)
     Unk7F0A3240();
     m_pUnk4E0 = a_pChains;
     if (a_pChains == TNULL) {
-        m_pAnimD0->Unk7F020DF4(lbl_80196EC0);
-        m_pAnimD0->Unk7F020DF4(lbl_80196EC4);
+        m_pAnimD0->StopAnimation(lbl_80196EC0);
+        m_pAnimD0->StopAnimation(lbl_80196EC4);
         m_oComponents.GetMotor()->Unk37(0);
     }
 }
@@ -2667,14 +2667,14 @@ void APlayerEntity::Unk7F0A2758(ANTWorldEntity *a_pSender)
     if (m_pUnk3B4->m_iUnk18 == 1)
         m_pUnk3B4->Unk7F1E6144();
     TINT iHealth = m_iUnk17C * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk68;
-    Unk7F07DA44(iHealth - (m_iUnk180 + m_iUnk294));
+    AddLife(iHealth - (m_iUnk180 + m_iUnk294));
     TUnk80195958::ms_pSingleton->Unk7F06E690(5);
     TUnk80195958::ms_pSingleton->Unk7F06E780();
     m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     TUnk7F1FE5D0 *pEffect;
     {
         TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
-        TVector4 vPosition = Unk7F0847A8();
+        TVector4 vPosition = GetCentre();
         TString8 strEmpty("");
         TString8 strEffect("fx_lifepickupeffect");
         TVector4 vColour(0.52f, 0.96f, 0.0f, 1.0f);
@@ -2711,8 +2711,8 @@ void APlayerEntity::Unk7F0A2940(ANTWorldEntity *a_pSender)
     TVector4 vOffset;
     for (TINT i = 0; i < iTokens; i++) {
         ANTWorldEntity *pToken = ANTEntityManager::ms_pSingleton->Unk7F080774(&APickupNickToken::ms_oClass);
-        pToken->Unk7F083FF4(Unk7F083F24());
-        pToken->Unk7F084118(GetTranslation() + TVector4::VEC_NEGY);
+        pToken->SetMatrix(GetTransform());
+        pToken->SetPosition(GetTranslation() + TVector4::VEC_NEGY);
         vOffset = Unk7F1AAA8C(2, 7.0f, 7.0f, 4);
         static_cast<APickupSolid *>(pToken)->Unk7F1429D8((ACollisionManager2 *)static_cast<ANTWorldEntity *>(this), vOffset);
         static_cast<APickupSolid *>(pToken)->Unk7F147E90();
@@ -2725,7 +2725,7 @@ TBOOL APlayerEntity::Unk7F0A2B08()
     if (m_iUnk3A4 == 0 && Unk7F0803D4() == 0 && m_pUnk320 == TNULL && m_iUnk40C == 0 && m_iUnk380 == 0 &&
         m_oComponents.GetMotor()->Unk7F0BB158() != 0 &&
         (m_oComponents.GetMotor()->Unk7F0BB168().MagnitudeSq() > 0.0f ||
-         (Unk7F084624() != 0x14 && Unk7F084624() != 0x16)))
+         (GetState() != 0x14 && GetState() != 0x16)))
         return TTRUE;
     return TFALSE;
 }
@@ -2742,9 +2742,9 @@ void APlayerEntity::Unk7F084690()
     if (m_iUnk340 == 1) {
         APropBomb *pBomb = m_pUnk320;
         Unk7F0A5498(0);
-        TVector4 vPosition = Unk7F0847A8();
-        vPosition.y -= Unk7F084640()->y + pBomb->Unk7F084640()->y + lbl_80195A34;
-        pBomb->Unk7F084118(vPosition);
+        TVector4 vPosition = GetCentre();
+        vPosition.y -= GetHalfSize()->y + pBomb->GetHalfSize()->y + lbl_80195A34;
+        pBomb->SetPosition(vPosition);
         Unk7F0A76EC(1);
     }
     TUnk80195D0C::ms_pSingleton->Unk7F1C54CC(1);
@@ -2771,7 +2771,7 @@ void APlayerEntity::Unk7F0A2D5C(TINT a_iUnk)
 void Unk7F0A2DE0Impl(APlayerEntity *a_pPlayer, TINT a_iPlayer)
 {
     if (a_iPlayer != a_pPlayer->m_pUnk318 && a_iPlayer != 5) {
-        if (TUnk80195D14::ms_pSingleton->GetPlayer(a_iPlayer)->Unk7F084688() != 1) {
+        if (TUnk80195D14::ms_pSingleton->GetPlayer(a_iPlayer)->IsDead() != 1) {
             a_pPlayer->m_iUnk3A0 = a_iPlayer;
             if (TUnk80195D14::ms_pSingleton->Unk7F1C708C(a_iPlayer, a_pPlayer->m_pUnk318) != 0) {
                 TUnk80195D14::ms_pSingleton->Unk7F1C6ED8(a_iPlayer, a_pPlayer->m_pUnk318);
@@ -2820,7 +2820,7 @@ void APlayerEntity::Unk7F0A3124(APropSeesaw *a_pSeesaw)
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     for (TINT i = 0; i <= 3; i++) {
         APlayerEntity *pPlayer = pPlayers->GetPlayer(i);
-        if (!pPlayer->Unk7F080388() && pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0F9C(this, a_pSeesaw))
+        if (!pPlayer->IsPlayerControlled() && pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0F9C(this, a_pSeesaw))
             return;
     }
 }
@@ -2830,7 +2830,7 @@ void APlayerEntity::Unk7F0A31BC()
     APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
     for (TINT i = 4; i != 0; i--) {
         APlayerEntity *pPlayer = *ppPlayer++;
-        if (pPlayer->Unk7F080388() == 0) {
+        if (pPlayer->IsPlayerControlled() == 0) {
             pPlayer->m_oComponents.m_pBehaviour->Unk7F0B0E4C(this);
         }
     }
@@ -2847,7 +2847,7 @@ void APlayerEntity::Unk7F0A3240()
 
 TBOOL APlayerEntity::Unk7F0A3260()
 {
-    if (Unk7F084624() == 0x14 || Unk7F084624() == 0x16) {
+    if (GetState() == 0x14 || GetState() == 0x16) {
         TVector4 vVelocity;
         m_oComponents.m_pMotor->Unk17(vVelocity);
         if (vVelocity.y >= -5.0f && vVelocity.y <= 3.5f)
@@ -2859,25 +2859,25 @@ TBOOL APlayerEntity::Unk7F0A3260()
 // Slot 178.
 void APlayerEntity::Unk7F0A3318()
 {
-    if (Unk7F084624() == 0x8E) {
-        Unk7F084810(0x90, -1.0f);
+    if (GetState() == 0x8E) {
+        SetState(0x90, -1.0f);
     } else {
-        Unk7F084810(0x85, -1.0f);
+        SetState(0x85, -1.0f);
     }
 }
 
 // Slot 122.
-void APlayerEntity::Unk7F07DA44(TINT a_iUnk)
+void APlayerEntity::AddLife(TINT a_iUnk)
 {
     if (!g_cvGodMode.GetBool()) {
-        ANTCharEntity::Unk7F07DA44(a_iUnk);
+        ANTCharEntity::AddLife(a_iUnk);
     }
 }
 
 void APlayerEntity::Unk7F0A33DC()
 {
-    Unk7F082720();
-    Unk7F084810(2, -1.0f);
+    ResetComponents();
+    SetState(2, -1.0f);
     m_oComponents.m_pMotor->Unk26();
     m_iUnk380 = 0;
     m_fUnk384 = 0.0f;
@@ -2900,7 +2900,7 @@ TINT APlayerEntity::Unk7F0A34A8()
         ACollisionObject *pObject = pEntity->m_pUnk20;
         if (pObject != TNULL) {
             const TVector4 &rPosition = m_vTranslation;
-            TVector4 *pHalf = Unk7F084640();
+            TVector4 *pHalf = GetHalfSize();
             TBOOL bHit;
             if (pObject->m_pList != TNULL)
                 bHit = Unk7F068318(pObject->m_pList, rPosition, pHalf, 0xFF, TNULL);
@@ -2923,8 +2923,8 @@ void APlayerEntity::Unk7F0A357C(TINT a_iOn)
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
         FindComponent<AAINavigator>()->SetUnk10(1);
-        Unk7F082720();
-        FindComponent<APlayerSchedule>()->Unk7F1C1548(7);
+        ResetComponents();
+        FindComponent<APlayerSchedule>()->StartSchedule(7);
     } else {
         FindComponent<AAISchedule>()->SetUnk10(0);
         FindComponent<AAIBehaviour>()->SetUnk10(0);
@@ -2978,14 +2978,14 @@ TFLOAT APlayerEntity::Unk7F0804EC()
 TBOOL APlayerEntity::Unk7F0A3BDC()
 {
     TBOOL bAttacking = TFALSE;
-    TBOOL bPulling = m_pAnimD0->Unk7F020E64(s_strAPlayerEntityLeverPull.m_oString);
-    if (m_iUnk31C == 1 || m_iUnk31C == 2 || Unk7F084624() == 0x84)
+    TBOOL bPulling = m_pAnimD0->IsPlayingAnimation(s_strAPlayerEntityLeverPull.m_oString);
+    if (m_iUnk31C == 1 || m_iUnk31C == 2 || GetState() == 0x84)
         bAttacking = TTRUE;
     TBOOL bUnk44C = TFALSE;
     if (m_pUnk44C != TNULL && m_iUnk454 != 0)
         bUnk44C = TTRUE;
-    TBOOL bState83 = Unk7F084624() == 0x83;
-    TBOOL bState12 = Unk7F084624() == 0x12;
+    TBOOL bState83 = GetState() == 0x83;
+    TBOOL bState12 = GetState() == 0x12;
     TBOOL bCarrying = m_pUnk320 != TNULL;
     return !bAttacking && !bPulling && !bCarrying && !bState83 && !bUnk44C && !bState12;
 }
@@ -3139,18 +3139,18 @@ void APlayerEntity::Unk7F0A4400(const TVector4 *a_pPosition, const TVector4 *a_p
     }
     m_iUnk400 = 0;
     m_iUnk404 = 0;
-    Unk7F082720();
+    ResetComponents();
     FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(1);
     FindComponent<APlayerInputComponent>()->SetUnk10(0);
     if (m_oComponents.GetNavigator()->m_iUnk10 == 0) {
         m_oComponents.GetNavigator()->SetUnk10(1);
         m_oComponents.GetNavigator()->Unk9(1.0f);
     }
-    if (m_oComponents.GetNavigator()->Unk7F1BD1FC(*a_pPosition, TNULL, 0.01f, TNULL) == 1) {
+    if (m_oComponents.GetNavigator()->BuildPath(*a_pPosition, TNULL, 0.01f, TNULL) == 1) {
         Unk7F0A4940();
         m_iUnk404 = 0;
     } else {
-        Unk7F084810(1, -1.0f);
+        SetState(1, -1.0f);
     }
 }
 
@@ -3162,15 +3162,15 @@ void APlayerEntity::Unk7F0A46B0(TFLOAT a_fDeltaTime)
     m_fUnk408 += a_fDeltaTime;
     if (m_oComponents.m_pNavigator->GetStateUnk18() == 2) {
         if (FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached) {
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
             TFLOAT fAngle = 0.0f;
             if (m_vUnk3F0.w != -1.0f) {
-                fAngle = Unk7F28FEA4(Unk7F084050(), m_vUnk3F0);
+                fAngle = Unk7F28FEA4(GetFacing(), m_vUnk3F0);
             }
             if (fAngle > 0.1f || fAngle < -0.1f) {
                 m_oComponents.m_pMotor->Unk25(m_vUnk3F0);
             } else {
-                FindComponent<AGndMotorComponent>()->Unk25(Unk7F084050());
+                FindComponent<AGndMotorComponent>()->Unk25(GetFacing());
                 Unk7F0A4940();
             }
         } else {
@@ -3183,13 +3183,13 @@ void APlayerEntity::Unk7F0A46B0(TFLOAT a_fDeltaTime)
 // control (0x404: the goal was reached).
 void APlayerEntity::Unk7F0A4940()
 {
-    Unk7F084810(2, -1.0f);
+    SetState(2, -1.0f);
     m_iUnk400 = 1;
     m_iUnk404 = FindComponent<AAINavigator>()->GetResult() == AAINavigator::RESULT_Reached;
     FindComponent<APlayerInputComponent>()->Unk7F0BBC78();
     FindComponent<APlayerInputComponent>()->Unk7F0BBC9C();
     FindComponent<APlayerInputComponent>()->SetUnk10(1);
-    FindComponent<AGndMotorComponent>()->Unk25(Unk7F084050());
+    FindComponent<AGndMotorComponent>()->Unk25(GetFacing());
     FindComponent<AGndMotorComponent>()->Unk7F0BAC6C(0);
     FindComponent<AAINavigator>()->SetUnk10(0);
 }
@@ -3243,7 +3243,7 @@ void APlayerEntity::Unk7F0A4FF4()
             } else {
                 m_iUnk40C = 2;
                 FindComponent<APlayerInputComponent>()->SetUnk10(0);
-                m_pUnk410->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+                m_pUnk410->HandleMessage(static_cast<TObject *>(this), 0x75, TNULL);
             }
         }
         break;
@@ -3262,7 +3262,7 @@ void APlayerEntity::Unk7F0A4FF4()
                 m_iUnk40C = 0;
                 m_pUnk410 = TNULL;
             } else {
-                m_pUnk410->Unk7F084650(static_cast<TObject *>(this), 0x75, TNULL);
+                m_pUnk410->HandleMessage(static_cast<TObject *>(this), 0x75, TNULL);
                 m_iUnk40C = 4;
             }
         }
@@ -3289,15 +3289,15 @@ TINT APlayerEntity::Unk7F0A52D4(TVector4 *a_pDirection)
     if (Unk7F0803B8() == (void *)1 && Unk7F0A34A8() == 1) {
         return 0;
     }
-    TVector4 vBox = *m_pUnk320->Unk7F084640() + TVector4(0.15f, 0.3f, 0.15f, 1.0f);
+    TVector4 vBox = *m_pUnk320->GetHalfSize() + TVector4(0.15f, 0.3f, 0.15f, 1.0f);
     TVector4 vOffset(0.0f, 0.0f, 0.25f, 1.0f);
     vOffset.z += vBox.z;
     TMatrix44 oMatrix;
-    oMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);
+    oMatrix.LookAtDirection(*a_pDirection, TVector4::VEC_NEGY);
     oMatrix.GetTranslation() = m_vTranslation;
     TMatrix44::TransformVector(vOffset, oMatrix, vOffset);
     vOffset.y -= vBox.y;
-    return ACollisionManager2::ms_pSingleton->Unk7F062DA0(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
+    return ACollisionManager2::ms_pSingleton->CollideAABB(vOffset, &vBox, m_pUnk20, TNULL, 0, -0xB1, 0x27) == TNULL;
 }
 
 void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
@@ -3305,14 +3305,14 @@ void APlayerEntity::Unk7F0A5498(TINT a_iUnk)
     m_iUnk340 = 0;
     if (a_iUnk == 1) {
         m_pUnk320->Unk84(0);
-        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x8A, TNULL);
+        m_pUnk320->HandleMessage(static_cast<TObject *>(this), 0x8A, TNULL);
     } else {
         m_pUnk320->Unk84(0);
-        m_pUnk320->Unk7F084650(static_cast<TObject *>(this), 0x89, TNULL);
+        m_pUnk320->HandleMessage(static_cast<TObject *>(this), 0x89, TNULL);
     }
     m_pUnk320->m_pUnk20->m_iUnk38 = TUnk80197CFC::ms_iFlags;
-    Unk7F082B04(m_vUnk330);
-    Unk7F0827A0();
+    SetHalfSize(m_vUnk330);
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = m_vUnk330;
     m_pUnk20->m_vUnk10 = m_vTranslation;
     m_iUnk344 = 0;
@@ -3341,7 +3341,7 @@ void APlayerEntity::Unk7F0A5668(TINT a_iUnk)
 // Slot 160.
 TBOOL APlayerEntity::Unk7F0A56A8()
 {
-    if (m_iUnk40C != 0 || m_iUnk430 != 0 || Unk7F084624() == 6 || Unk7F084624() == 0x92 || m_pUnk320 != TNULL) {
+    if (m_iUnk40C != 0 || m_iUnk430 != 0 || GetState() == 6 || GetState() == 0x92 || m_pUnk320 != TNULL) {
         return 0;
     }
     return 1;
@@ -3351,9 +3351,9 @@ TBOOL APlayerEntity::Unk7F0A56A8()
 // reads r4 and r5, which its callers don't set).
 // Slot 21: TFALSE when the player's box (its slot 29 position and slot 28
 // extents) is wholly behind one of the a_iCount planes.
-TBOOL APlayerEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
+TBOOL APlayerEntity::IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount)
 {
-    TUnk7F28DF4C oBox(Unk7F0847A8().AsVector3(), Unk7F084640()->AsVector3());
+    TUnk7F28DF4C oBox(GetCentre().AsVector3(), GetHalfSize()->AsVector3());
     for (TINT i = 0; i < a_iCount; i++) {
         if (oBox.ClassifyPlane(*(const TPlane *)&a_pPlanes[i]) == -1) {
             return 0;
@@ -3363,16 +3363,16 @@ TBOOL APlayerEntity::Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount)
 }
 
 // Slot 20.
-void APlayerEntity::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void APlayerEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
-    ANTWorldEntity::Unk7F083414(a_pUnk, a_iCount);
+    ANTWorldEntity::UpdateVisibility(a_pUnk, a_iCount);
     if (m_pUnk3A8 != TNULL) {
         if (m_pUnk3A8->Unk7F1ED4DC() != 0) {
-            m_pUnk3A8->Unk7F083C50();
+            m_pUnk3A8->PreRenderUpdate();
         }
     }
     if (Unk7F07DB8C() != 0) {
-        m_pUnk3AC->Unk7F083C50();
+        m_pUnk3AC->PreRenderUpdate();
     }
 }
 
@@ -3388,14 +3388,14 @@ TVector4 APlayerEntity::Unk7F0A58D0(APlayerEntity *a_pPlayer, const TVector4 &a_
 {
     TVector4 vResult;
     if (a_pPlayer->m_pUnk16C != TNULL) {
-        TVector4 vDiff = a_pPlayer->m_pUnk16C->Unk7F0847A8() - a_rcFrom;
+        TVector4 vDiff = a_pPlayer->m_pUnk16C->GetCentre() - a_rcFrom;
         TFLOAT fLimit = vDiff.MagnitudeXZ() * 0.0874f;
         vResult = vDiff;
         TMath::Clip(vResult.y, -fLimit, fLimit);
         vResult.Normalise();
     }
-    if (a_pPlayer->m_pUnk16C == TNULL || DotXZ(a_pPlayer->Unk7F084050(), vResult) < 0.707f) {
-        vResult = a_pPlayer->Unk7F084050();
+    if (a_pPlayer->m_pUnk16C == TNULL || DotXZ(a_pPlayer->GetFacing(), vResult) < 0.707f) {
+        vResult = a_pPlayer->GetFacing();
         vResult.NormaliseXZ();
         vResult.w = 1.0f;
         TVector4 vUp = a_pPlayer->m_oComponents.m_pMotor->Unk46();
@@ -3417,14 +3417,14 @@ TINT APlayerEntity::Unk7F0A5ACC(ANTCharEntity *a_pTarget)
 {
     m_iUnk454 = 0;
     m_fUnk518 = 0.0f;
-    if (m_pUnk44C != TNULL || a_pTarget->Unk7F084688() == 1) {
+    if (m_pUnk44C != TNULL || a_pTarget->IsDead() == 1) {
         return 0;
     }
-    a_pTarget->Unk7F084650(static_cast<TObject *>(this), 0x8B, &m_vTranslation);
+    a_pTarget->HandleMessage(static_cast<TObject *>(this), 0x8B, &m_vTranslation);
     if (a_pTarget->m_iUnk2B4 == 0) {
         return 0;
     }
-    Unk7F084810(2, -1.0f);
+    SetState(2, -1.0f);
     m_pUnk20->m_iUnk38 = 0;
     m_pUnk44C = a_pTarget;
     m_iUnk24 = 0;
@@ -3433,20 +3433,20 @@ TINT APlayerEntity::Unk7F0A5ACC(ANTCharEntity *a_pTarget)
     m_pUnk44C->m_oComponents.m_pMotor->Unk8();
     m_oComponents.GetBehaviour()->SetUnk10(0);
     m_pAnimD0->KillAllAnimations();
-    Unk7F08461C(0);
+    SetVisible(0);
     m_pUnk44C->m_pUnk20->m_iUnk38 = (lbl_80197CF8 | 0x100) & ~0x10;
     m_pUnk44C->Unk7F0804C0();
-    Unk7F082720();
+    ResetComponents();
     for (TUINT i = 0; i < 4; i++) {
         TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
     }
     m_pUnk44C->Unk7F07E24C();
     Unk7F07F678(0);
     if (m_pUnk3AC != TNULL) {
-        static_cast<AShieldInvulnerability *>(m_pUnk3AC)->Unk7F1F2A90(m_pUnk44C->Unk7F084640()->y /
-                                                                       Unk7F084640()->y);
+        static_cast<AShieldInvulnerability *>(m_pUnk3AC)->Unk7F1F2A90(m_pUnk44C->GetHalfSize()->y /
+                                                                       GetHalfSize()->y);
     }
-    Unk7F084810(2, -1.0f);
+    SetState(2, -1.0f);
     return 1;
 }
 
@@ -3463,28 +3463,28 @@ void APlayerEntity::Unk7F0A5E1C()
     m_pUnk20->m_iUnk38 = (lbl_80197CF8 & ~0x10) | 0x100;
     m_iUnk24 = lbl_80197CFC | 0x108;
     TVector4 vPosition = m_pUnk44C->m_vTranslation;
-    TVector4 *pExtent = m_pUnk44C->Unk7F084640();
+    TVector4 *pExtent = m_pUnk44C->GetHalfSize();
     vPosition.y -= pExtent->y + pExtent->y - g_cvCollisionVerticalPushback.m_fValue;
-    Unk7F084118(vPosition);
-    m_pUnk44C->Unk7F084650(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
+    SetPosition(vPosition);
+    m_pUnk44C->HandleMessage(static_cast<TObject *>(this), 0x8C, &m_vTranslation);
     m_pUnk44C->m_iUnk24 = lbl_80197CFC | 0xA;
     FindComponent<APlayerInputComponent>()->m_pUnk18 = m_oComponents.m_pMotor;
     m_oComponents.m_pMotor->SetUnk10(1);
     m_oComponents.m_pMotor->Unk37(0);
     m_oComponents.m_pMotor->Unk39(0);
     m_oComponents.GetBehaviour()->SetUnk10(1);
-    Unk7F082720();
-    Unk7F08461C(1);
-    TVector4 vVelocity = m_pUnk44C->Unk7F084050() * TVector4(3.0f, 0.0f, 3.0f, 1.0f);
+    ResetComponents();
+    SetVisible(1);
+    TVector4 vVelocity = m_pUnk44C->GetFacing() * TVector4(3.0f, 0.0f, 3.0f, 1.0f);
     vVelocity.y = 5.0f;
     ANTCharEntity *pCharacter = m_pUnk44C;
     m_pUnk44C = TNULL;
-    Unk7F084810(2, -1.0f);
+    SetState(2, -1.0f);
     m_oComponents.m_pMotor->Unk7F0BB150(1);
     m_oComponents.m_pMotor->Unk7F0BB154(vVelocity, 0.35f, -15.0f);
     vVelocity.NormaliseXZ();
     m_oComponents.m_pMotor->Unk25(vVelocity);
-    Unk7F0803DC(m_iUnk174);
+    SetWeapon(m_iUnk174);
     if (m_pUnk3AC != TNULL) {
         static_cast<AShieldInvulnerability *>(m_pUnk3AC)->Unk7F1F2A90(1.0f);
     }
@@ -3495,10 +3495,10 @@ void APlayerEntity::Unk7F0A5E1C()
     }
 }
 
-void APlayerEntity::Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk)
+void APlayerEntity::StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk)
 {
     if (Unk7F0804B8()) {
-        switch (Unk7F07DBD4(a_iUnk, 1, a_pUnk)) {
+        switch (ChooseKnockbackState(a_iUnk, 1, a_pUnk)) {
         case 1:
             Unk7F0A62F0(2, 2, 5);
             break;
@@ -3513,7 +3513,7 @@ void APlayerEntity::Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk)
             Unk7F0A62F0(0, 0, 5);
             break;
         }
-        ANTCharEntity::Unk7F07DD00(a_iUnk, a_pUnk);
+        ANTCharEntity::StartKnockback(a_iUnk, a_pUnk);
     }
 }
 
@@ -3590,7 +3590,7 @@ void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
             m_iUnk514 = 1;
         }
     }
-    if (m_pUnk44C->Unk7F084688() != 0 ||
+    if (m_pUnk44C->IsDead() != 0 ||
         (IsA(&g_oDannyClass) && GetUnk2E4() <= Unk7F0A6908() && m_iUnk454 == 0)) {
         Unk7F0A5E1C();
         return;
@@ -3601,13 +3601,13 @@ void APlayerEntity::Unk7F0A6600(TFLOAT a_fDeltaTime)
             Unk7F0A5E1C();
             return;
         }
-        Unk7F083FF4(m_pUnk44C->Unk7F083F24());
+        SetMatrix(m_pUnk44C->GetTransform());
     } else {
         if (m_fUnk518 >= 1.0f) {
             Unk7F0A0190(-Unk7F0A6908());
             m_fUnk518 = 0.0f;
         }
-        Unk7F083FF4(m_pUnk44C->Unk7F083F24());
+        SetMatrix(m_pUnk44C->GetTransform());
     }
 }
 
@@ -3625,7 +3625,7 @@ TBOOL APlayerEntity::Unk7F0A6934(TINT a_iState, TFLOAT a_fTime)
         case 20:
             break;
         default:
-            m_pUnk44C->Unk7F084810(a_iState, a_fTime);
+            m_pUnk44C->SetState(a_iState, a_fTime);
         }
         return 1;
     }
@@ -3700,8 +3700,8 @@ TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
                 continue;
             }
             TVector4 vPosition = pNode->m_vPosition;
-            vPosition.y -= Unk7F084640()->y;
-            if (ACollisionManager2::ms_pSingleton->Unk7F062DA0(vPosition, Unk7F084640(), m_pUnk20, TNULL, 2, m_iUnk24,
+            vPosition.y -= GetHalfSize()->y;
+            if (ACollisionManager2::ms_pSingleton->CollideAABB(vPosition, GetHalfSize(), m_pUnk20, TNULL, 2, m_iUnk24,
                                                          0x27) == TNULL) {
                 fBestCost = fCost;
                 pBest = pNode;
@@ -3717,7 +3717,7 @@ TINT APlayerEntity::Unk7F0A6A28(TVector4 &a_rPosition)
 }
 
 // Slot 140.
-TBOOL APlayerEntity::Unk7F0803DC(TINT a_iState)
+TBOOL APlayerEntity::SetWeapon(TINT a_iState)
 {
     if (m_iUnk310 != 0) {
         ((TUnk7F01D234 *)m_iUnk310)->Unk7F01D43C();
@@ -3733,9 +3733,9 @@ TINT APlayerEntity::Unk7F0A6F0C()
 
 void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
 {
-    if (Unk7F084674() != 0) {
+    if (IsResized() != 0) {
         TINT iReady = 0;
-        if (m_iUnk52C != 0 && Unk7F07CC04() != 0) {
+        if (m_iUnk52C != 0 && CanGrow() != 0) {
             iReady = 1;
         }
         if (iReady == 0 && a_iUnk != 0) {
@@ -3745,7 +3745,7 @@ void APlayerEntity::Unk7F0A6F44(TINT a_iUnk)
     if (m_pUnk3A8 != TNULL && m_pUnk3A8->Unk7F1ED4DC() == 1)
         return;
     m_fUnk230 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk80;
-    Unk7F07CB10(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk88);
+    SetScale(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk88);
     m_iUnk52C = a_iUnk;
     AVibrationManager::ms_pSingleton->Unk7F02F6F4(m_pUnk318, 0, 2, 4, 0);
 }
@@ -3764,8 +3764,8 @@ void APlayerEntity::Unk7F0A706C()
     m_iUnk340 = 0;
     m_iUnk344 = 0;
     if (pBomb != TNULL) {
-        pBomb->Unk7F084650(static_cast<TObject *>(this), 0x89, TNULL);
-        Unk7F084810(2, -1.0f);
+        pBomb->HandleMessage(static_cast<TObject *>(this), 0x89, TNULL);
+        SetState(2, -1.0f);
     }
     m_pUnk320 = TNULL;
     m_fUnk534 = 5.0f;

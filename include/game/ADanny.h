@@ -30,24 +30,24 @@ public:
     virtual ~ADanny();
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual TINT Unk7F084624(); // slot 24
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual TINT GetState(); // slot 24
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual TFLOAT GetEyeHeight(); // slot 36
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708(); // slot 55
+    virtual void UpdateAttachments(); // slot 55
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
     virtual TINT Unk7F07EB70(TINT a_iUnk); // slot 93
     virtual TINT Unk7F0803D4(); // slot 94
-    virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
+    virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TFLOAT Unk7F07FA60(); // slot 110
-        virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131: fn_7F0918A8
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133: fn_7F094388
-    virtual void *Unk7F079730(); // slot 134: fn_7F090E64
-    virtual void Unk7F0797A4(); // slot 136: fn_7F090ED8
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F0918C8
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F091EFC
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141: fn_7F093218
+        virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131: fn_7F0918A8
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133: fn_7F094388
+    virtual void *CreateBehaviour(); // slot 134: fn_7F090E64
+    virtual void CreateSchedule(); // slot 136: fn_7F090ED8
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F0918C8
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F091EFC
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: fn_7F093218
     virtual void Unk7F09FC4C(TINT a_iUnk = 0); // slot 145: fn_7F095090
     virtual void Unk7F09B9C8(TINT a_iUnk); // slot 148: fn_7F093828
     virtual void Unk7F09C968(TINT); // slot 149: fn_7F0939C0
@@ -60,7 +60,7 @@ public:
     virtual void Unk7F0A7654(); // slot 159: fn_7F0946A8
     virtual void Unk7F0A76E4(TINT); // slot 162: fn_7F092BA4
     virtual TBOOL Unk7F09C768(TINT); // slot 163: fn_7F092B48
-    virtual void Unk7F0A76E8(); // slot 167: fn_7F0928AC
+    virtual void PlayChargeAnimation(); // slot 167: fn_7F0928AC
     virtual void Unk7F0A76F8(); // slot 171: fn_7F093588
     virtual TBOOL Unk7F09C7FC(); // slot 175: fn_7F095700 (inline: after the static initialiser)
     virtual void Unk7F0A3240(); // slot 176: fn_7F093724

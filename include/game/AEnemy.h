@@ -34,34 +34,34 @@ public:
     AEnemy(const TPString8 &a_rName);
     virtual ~AEnemy(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual TBOOL Unk7F084608(); // slot 15
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     // Slot 33: a hit. a_pUnk is the attacker (its position at 0x48 is the
     // knock-back origin), a_iUnk the kind of attack and a_pOut its position.
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual TINT Unk7F084664(); // slot 40
     virtual void Unk7F084690() __asm__("fn_7F0BE2BC"); // slot 46
     virtual TBOOL Unk7F0846BC(); // slot 52
     virtual TINT Unk7F08470C(); // slot 56: the original returns 0 or 1
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
     virtual void Unk7F084718(); // slot 59
-    virtual TBOOL Unk7F080388(); // slot 81
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual TBOOL IsPlayerControlled(); // slot 81
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void Unk7F07E24C(); // slot 99
     virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100
     virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101
     virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget); // slot 102
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
-    virtual TINT Unk7F080484(); // slot 111
-    virtual void Unk7F07FC00(TINT a_iUnk, TObject *a_pOther); // slot 112: AGhost reads r4 and passes both on
-    virtual void *Unk7F0804D0(); // slot 123
-    virtual TVector4 Unk7F080504(); // slot 128
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual TINT CanBeControlled(); // slot 111
+    virtual void SetControlled(TINT a_iUnk, TObject *a_pOther); // slot 112: AGhost reads r4 and passes both on
+    virtual void *GetLifeStep(); // slot 123
+    virtual TVector4 GetHitFlashColour(); // slot 128
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
 
     // Plays a reachable animation on the object at 0xE0 (fn_7F0BFAB4).
     TBOOL Unk7F0BFAB4(const TPString8 &a_rName);
@@ -107,7 +107,7 @@ public:
     // fn_7F0BE268 tests r4; AGhostPirate's fn_7F0DDEF0 passes a flag.
     virtual void Unk7F0BE268(TINT a_iUnk); // slot 172
     // fn_7F0C00D4 reads r4-r7 and f1-f2: every caller passes the facing
-    // direction (Unk7F084050's result) in r4 and a copy of a vector in r7.
+    // direction (GetFacing's result) in r4 and a copy of a vector in r7.
     // The parameter order is the one that schedules all five callers'
     // argument set-up like the original (ADoomsdayTrooper, APhaseSoldier,
     // AGhost).

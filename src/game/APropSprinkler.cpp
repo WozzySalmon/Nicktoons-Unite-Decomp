@@ -28,8 +28,8 @@ APropSprinkler::APropSprinkler()
         m_pUnk20->m_pList = pList;
     }
 
-    Unk7F08461C(1);
-    Unk7F082720();
+    SetVisible(1);
+    ResetComponents();
     m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F13839C, 0);
     m_pWeapon = new AWeaponWaterSpray();
     m_pWeapon->Unk7F19C988(m_pAnimD0->GetModelRef(), -1);
@@ -41,48 +41,48 @@ APropSprinkler::~APropSprinkler()
     m_oListener.Disconnect();
 }
 
-void APropSprinkler::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropSprinkler::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 *pPos = &m_vTranslation;
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
 
-    TVector4 vPos = *pPos + TVector4::VEC_NEGY * Unk7F084640()->y;
+    TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
     m_pUnk20->m_vUnk10 = vPos;
 }
 
-void APropSprinkler::Unk7F084118(const TVector4 &a_rcPosition)
+void APropSprinkler::SetPosition(const TVector4 &a_rcPosition)
 {
     const TVector4 *pPos = &a_rcPosition;
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
 
-    TVector4 vPos = *pPos + TVector4::VEC_NEGY * Unk7F084640()->y;
+    TVector4 vPos = *pPos + TVector4::VEC_NEGY * GetHalfSize()->y;
     m_pUnk20->m_vUnk10 = vPos;
 }
 
-void APropSprinkler::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSprinkler::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
     m_pWeapon->Unk7F18BA0C(a_fDeltaTime);
 }
 
-void APropSprinkler::Unk7F082B04(const TVector4 &a_rcColour)
+void APropSprinkler::SetHalfSize(const TVector4 &a_rcColour)
 {
     m_pUnk20->m_vUnk20 = a_rcColour;
-    AWorldPropAnimated::Unk7F082B04(a_rcColour);
+    AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropSprinkler::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropSprinkler::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
     TVector4 *pVec = &oVec;
     pVec->Multiply(0.5f);
-    Unk7F082B04(*pVec);
+    SetHalfSize(*pVec);
 }
 
 TBOOL Unk7F13839C(void *a_pCaller, void *a_pOwner, void *a_pData)
@@ -111,7 +111,7 @@ void APropSprinkler::Unk7F138434(void *a_pUnk, AAnimationBreakpointFrame *a_pFra
     }
 }
 
-void APropSprinkler::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk188)
         Unk7F138650();
@@ -144,9 +144,9 @@ void APropSprinkler::Unk7F084714(TINT a_iUnk)
     }
 }
 
-void APropSprinkler::Unk7F082814(TBOOL a_bOn)
+void APropSprinkler::OnVisibilityChanged(TBOOL a_bOn)
 {
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
     if (m_iUnk188) {
         if (a_bOn)

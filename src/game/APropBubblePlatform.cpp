@@ -53,36 +53,36 @@ APropBubblePlatform::~APropBubblePlatform()
     delete m_pUnk260;
 }
 
-void APropBubblePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
     if (g_strUnk80197128 != *pName)
         return;
     if (m_iUnk170 != 1)
         return;
-    m_pUnk260->Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    m_pUnk260->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     Unk7F150928();
 }
 
 void APropBubblePlatform::Unk7F150928()
 {
-    if (m_pAnimD0->Unk7F020E64(g_strAnimIdle) || m_pAnimD0->Unk7F020ECC(g_strAnimMove)) {
+    if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle) || m_pAnimD0->IsAnimationDone(g_strAnimMove)) {
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strUnk80196E4C);
     }
 }
 
-void APropBubblePlatform::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropPlatform::Unk7F0828CC(a_pProperties);
+    APropPlatform::ProcessParams(a_pProperties);
 
     m_pUnk260 = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->Unk7F05BBD0(), TNULL), this);
     m_pUnk260->m_fUnk190 = 1.0f;
-    m_pUnk260->Unk7F08461C(0);
-    Unk7F082B04(s_vAPropBubblePlatformUnk);
+    m_pUnk260->SetVisible(0);
+    SetHalfSize(s_vAPropBubblePlatformUnk);
 }
 
-void APropBubblePlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
         m_iUnk170 = 1;
@@ -90,10 +90,10 @@ void APropBubblePlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    APropPlatform::Unk7F082B5C(a_fDeltaTime);
-    m_pUnk260->Unk7F082B5C(a_fDeltaTime);
+    APropPlatform::Tick(a_fDeltaTime);
+    m_pUnk260->Tick(a_fDeltaTime);
     TBOOL bPlaying = (m_pAnimD0->m_oUnk18.Unk7F024BC8() != 0);
     if (bPlaying == 0) {
         m_pAnimD0->KillAllAnimations();
@@ -101,14 +101,14 @@ void APropBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropBubblePlatform::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropBubblePlatform::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    APropPlatform::Unk7F083FF4(a_rcTransform);
-    m_pUnk260->Unk7F083FF4(a_rcTransform);
+    APropPlatform::SetMatrix(a_rcTransform);
+    m_pUnk260->SetMatrix(a_rcTransform);
 }
 
-void APropBubblePlatform::Unk7F084118(const TVector4 &a_rcPosition)
+void APropBubblePlatform::SetPosition(const TVector4 &a_rcPosition)
 {
-    APropPlatform::Unk7F084118(a_rcPosition);
-    m_pUnk260->Unk7F084118(a_rcPosition);
+    APropPlatform::SetPosition(a_rcPosition);
+    m_pUnk260->SetPosition(a_rcPosition);
 }

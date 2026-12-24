@@ -77,11 +77,11 @@ TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
     TVector2 vPointer((TFLOAT)pScreen->m_iPointerX, (TFLOAT)pScreen->m_iPointerY);
     TFLOAT fDistance = 100.0f;
     // CONSTLOCAL: the function matches only with this constant in a local; the
-    // name is a guess (the search's flags, as Unk7F063110's in ACollisionManager2.h).
+    // name is a guess (the search's flags, as CollideSweptAABB's in ACollisionManager2.h).
     TINT iFlags = 1;
     TUnk7F063540Hits oHits;
 
-    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, iFlags, -0xB1, 0x27);
     if (pResult && pResult->m_iUnk3C == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;
@@ -106,10 +106,10 @@ void ANetworkEditState::OnInsertion()
         m_pList = new ACollisionModelInstance();
         m_pCollision = new ACollisionObject(this, -1);
         TUnk7F0674F8 *pEntity = (TUnk7F0674F8 *)m_pModel->m_pUnk04;
-        m_pSet->Unk7F0674F8(*pEntity->m_ppModel);
+        m_pSet->Create(*pEntity->m_ppModel);
         m_pList->Unk7F067E24(m_pSet, (TUnk7F0674F8 *)m_pModel->m_pUnk04);
         m_pCollision->m_pList = m_pList;
-        ACollisionManager2::ms_pSingleton->Unk7F064710(m_pCollision);
+        ACollisionManager2::ms_pSingleton->AddObject(m_pCollision);
     }
 
     g_oTheApp.SetUnk74(1);
@@ -164,7 +164,7 @@ TBOOL ANetworkEditState::ProcessInput(const TInputInterface::InputEvent *a_pInpu
 static TSTRIPPED ANTWorldEntity *ANetworkEditState_StrippedProbe()
 {
     AAINetworkProbeEntity *pEntity = new AAINetworkProbeEntity;
-    pEntity->Unk7F082B04(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
+    pEntity->SetHalfSize(TVector4(0.15f, 0.6f, 0.15f, 1.0f));
     return pEntity;
 }
 

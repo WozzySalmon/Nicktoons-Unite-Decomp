@@ -99,8 +99,8 @@ TUnk7F16DD94::TUnk7F16DD94(const TVector4 &a_rAxis)
 
 TFLOAT TUnk7F16DD94::GetAngle(const TVector4 &a_rVec) const
 {
-    TFLOAT fX = m_vSide.Unk7F299154(a_rVec);
-    return Unk7F3115AC(m_vUp.Unk7F299154(a_rVec), fX);
+    TFLOAT fX = m_vSide.DotProduct3(a_rVec);
+    return Unk7F3115AC(m_vUp.DotProduct3(a_rVec), fX);
 }
 
 void TUnk7F16DD94::Rotate(TFLOAT a_fAngle, TVector4 &a_rVec) const

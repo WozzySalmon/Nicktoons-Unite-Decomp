@@ -26,7 +26,7 @@ ACrystalFireCrack::ACrystalFireCrack()
 void ACrystalFireCrack::Unk7F1FA050(const TString8 &a_rModelName)
 {
     ACrystal::Unk7F1FA050(a_rModelName);
-    Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
+    SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
 }
 
 void ACrystalFireCrack::Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
@@ -37,16 +37,16 @@ void ACrystalFireCrack::Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_r
 
     vPosition.y += -0.03f;
     oTransform.GetTranslation() = vPosition;
-    oTransform.Unk7F2933F8(a_rcDirection, a_rcUp);
+    oTransform.LookAtDirection(a_rcDirection, a_rcUp);
     oTransform.Unk7F293218(-g_fHalfPi);
 
-    Unk7F083FF4(oTransform);
+    SetMatrix(oTransform);
     pMesh->m_pUnk2C->Unk7F05CFAC(0.0f, 0, 0.0f, 0);
     pMesh->m_pUnk2C->Unk7F05CFAC(0.5f, 0, 0.0f, 0);
     Unk7F1FA0E4();
 }
 
-void ACrystalFireCrack::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
@@ -59,10 +59,10 @@ void ACrystalFireCrack::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fValue = pUnk100->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
-            Unk7F08461C(0);
+            SetVisible(0);
         } else {
             m_oUnkD0.m_vUnk10.Set(fValue, 1.0f, 1.0f, 1.0f);
         }
-        ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+        ANTWorldEntity::Tick(a_fDeltaTime);
     }
 }

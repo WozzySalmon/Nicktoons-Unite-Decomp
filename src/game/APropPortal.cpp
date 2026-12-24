@@ -50,13 +50,13 @@ APropPortal::~APropPortal()
     }
 }
 
-void APropPortal::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPortal::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TVector4 vScale(0.1f, 0.1f, 0.1f, 1.0f);
-    Unk7F082B04(vScale);
-    Unk7F0827A0();
+    SetHalfSize(vScale);
+    UpdateRadius();
 
     TFLOAT fScale = 1.0f;
     a_pProperties->Unk7F069C10(fScale, "Scale");
@@ -87,13 +87,13 @@ void APropPortal::Unk7F0828CC(AEntityParams *a_pProperties)
     m_pUnk20->m_vUnk20 = vScale;
 }
 
-void APropPortal::Unk7F084654()
+void APropPortal::PostCreate()
 {
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05BBDC(Unk7F083F24());
+        ref->Unk7F05BBDC(GetTransform());
     }
     if (m_iUnk174 == 1) {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -111,13 +111,13 @@ void APropPortal::Unk7F084654()
         ref->Unk7F05CD80(1);
     }
     if (m_refUnk18C.Get())
-        m_refUnk18C->Unk7F05BBDC(Unk7F083F24());
-    Unk7F08461C(1);
+        m_refUnk18C->Unk7F05BBDC(GetTransform());
+    SetVisible(1);
 }
 
-void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPortal::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     m_fUnk170 += a_fDeltaTime;
     if (m_ucUnkB8 & 0x10) {
@@ -130,7 +130,7 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
             ref->Unk7F05CFAC(m_oUnk178.GetUnk0(), 0, m_oUnk178.GetUnk4(), 0);
         }
         if (m_refUnk18C.Get()) {
-            TMatrix44 m = Unk7F083F24();
+            TMatrix44 m = GetTransform();
             m.Unk7F293358(-m_fUnk170 * lbl_801984D0 * 0.25f);
             m_refUnk18C->Unk7F05BBDC(m);
         }
@@ -156,7 +156,7 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         m_fUnk190 += a_fDeltaTime;
         if (m_fUnk190 >= 0.25f) {
             m_iUnk194 = 3;
-            Unk7F08461C(0);
+            SetVisible(0);
             return;
         }
         Unk7F1336C4(1.3f - m_fUnk190 * 5.2f);
@@ -176,9 +176,9 @@ void APropPortal::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropPortal::Unk7F08461C(TINT a_iUnk)
+void APropPortal::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_iUnk174 != 1 && m_refUnk18C.Get())
         m_refUnk18C->Unk7F05C010(a_iUnk);
 }
@@ -213,7 +213,7 @@ void APropPortal::Unk7F133878()
 {
     m_iUnk194 = 0;
     m_fUnk190 = 0.0f;
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 void APropPortal::Unk7F1338C4()

@@ -101,7 +101,7 @@ TBOOL TUnk7F018898::Show()
     }
     const TClass *pClass = &AFriendEntity::ms_oClass;
     if (m_pUnk1C->GetClass()->IsA(pClass) == TTRUE &&
-        m_pUnk1C->Unk7F084614() == 1 && m_pUnk1C->Unk7F084688() == 0)
+        m_pUnk1C->IsVisible() == 1 && m_pUnk1C->IsDead() == 0)
         Unk7F0181B0(1);
     m_bCurrentlyVisible = TTRUE;
     return TTRUE;
@@ -160,7 +160,7 @@ void TUnk7F018898::Unk7F0192B0(const TCHAR *a_szName, TINT a_iX, TINT a_iY)
     pRoot->AddChildTail(pPicture);
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
-    pPicture->Unk7F2AC944((TFLOAT)((TINT)fRootW - a_iX), (TFLOAT)a_iY, 0.0f);
+    pPicture->SetTransform((TFLOAT)((TINT)fRootW - a_iX), (TFLOAT)a_iY, 0.0f);
     m_oVector24.Push(pPicture);
 }
 
@@ -210,8 +210,8 @@ void TUnk7F018898::Unk7F019610(const TWCHAR *a_wszText, T2GUIFont *a_pFont, TINT
     TFLOAT fRootW, fRootH;
     pRoot->GetDimensions(fRootW, fRootH);
     TINT iX = (TINT)fRootW - a_iX;
-    oPair.m_pText->Unk7F2AC944((TFLOAT)iX - fWidth, (TFLOAT)a_iY, fZ);
-    oPair.m_pShadow->Unk7F2AC944((TFLOAT)(iX + a_iShadowX) - fWidth, (TFLOAT)(a_iY + a_iShadowY), fZ);
+    oPair.m_pText->SetTransform((TFLOAT)iX - fWidth, (TFLOAT)a_iY, fZ);
+    oPair.m_pShadow->SetTransform((TFLOAT)(iX + a_iShadowX) - fWidth, (TFLOAT)(a_iY + a_iShadowY), fZ);
     m_oVector38.Push(oPair);
 }
 

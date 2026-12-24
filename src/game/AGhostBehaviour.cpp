@@ -57,19 +57,19 @@ AEnemy *AGhostBehaviour::Unk7F0D9640()
     return (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
 }
 
-void AGhostBehaviour::Unk7F1B9C00(TINT a_iUnk)
+void AGhostBehaviour::OnScheduleStarted(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x30:
     case 0x31:
     case 0x33:
     case 0x34:
-        AEnemyBehaviour::Unk7F1B9C00(a_iUnk);
+        AEnemyBehaviour::OnScheduleStarted(a_iUnk);
         break;
     }
 }
 
-void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x34 && a_pUnk != TNULL)
         static_cast<AGhost *>(Unk7F0D9640())->Unk7F0D7B20(3);
@@ -90,11 +90,11 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         Unk7F0C16F8();
         break;
     case 0x30:
-        AEnemyBehaviour::Unk7F1B7740(0x30, a_pUnk);
+        AEnemyBehaviour::OnScheduleFinished(0x30, a_pUnk);
         break;
     case 0x31:
         ((AGndMotorComponent *)GetOwner()->m_oComponents.m_pMotor)->m_iUnk180 = 0;
-        AEnemyBehaviour::Unk7F1B7740(0x31, a_pUnk);
+        AEnemyBehaviour::OnScheduleFinished(0x31, a_pUnk);
         break;
     case 0x33:
     case 0x34: {
@@ -105,17 +105,17 @@ void AGhostBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
         break;
     }
     default:
-        AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+        AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
         break;
     }
 }
 
-void AGhostBehaviour::Unk7F1B7760()
+void AGhostBehaviour::SelectSchedule()
 {
-    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (m_fUnk18 > 0.0f || ((ANTCharEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
     if (GetGhost()->m_iUnk430 == 1) {
-        GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x17);
+        GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
     } else {
         switch (GetGhost()->m_iUnk430) {
         case 0:
@@ -133,25 +133,25 @@ void AGhostBehaviour::Unk7F1B7760()
 void AGhostBehaviour::Unk7F0D9A58()
 {
     TINT iSchedule = 1;
-    Unk7F1B8028();
+    UpdateEnvironment();
     TFLOAT fDistance = Unk7F0C3568();
     ANTCharEntity &rOwner = *GetOwner();
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (IsUnk1CSet(4) && (Unk7F1B9338() == TNULL || fDistance > 25.0f) && Unk7F1B9C0C() != TNULL) {
+    if (IsUnk1CSet(4) && (GetSelectedEnemy() == TNULL || fDistance > 25.0f) && GetPathNode() != TNULL) {
         iSchedule = 0xF;
     } else {
-        if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
+        if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
             switch (Unk7F0DA5FC(fDistance)) {
             case 0xD: {
                 iSchedule = 0x30;
                 ANTCharEntity &rChar = *Unk7F0D9640();
-                rChar.Unk7F0803DC(0xD);
+                rChar.SetWeapon(0xD);
                 break;
             }
             case 0xC: {
                 iSchedule = 0x31;
                 ANTCharEntity &rChar = *Unk7F0D9640();
-                rChar.Unk7F0803DC(0xC);
+                rChar.SetWeapon(0xC);
                 break;
             }
             case 5:
@@ -165,7 +165,7 @@ void AGhostBehaviour::Unk7F0D9A58()
             iSchedule = 0xF;
         }
     }
-    GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
+    GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
 }
 
 void AGhostBehaviour::Unk7F0D9CF4()
@@ -175,33 +175,33 @@ void AGhostBehaviour::Unk7F0D9CF4()
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
     if (rGhost.m_iUnk414 == 1 && Unk7F0DA7B8() == 0) {
         iSchedule = 0x33;
-        rGhost.Unk7F0803DC(0xE);
+        rGhost.SetWeapon(0xE);
     }
     if (iSchedule != 1)
-        GetOwner()->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
+        GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
     else
         Unk7F0D9A58();
 }
 
-TBOOL AGhostBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL AGhostBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
-    case 0x26: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1F, -1.0f); break;
-    case 0x28: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1E, -1.0f); break;
-    case 0x29: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x20, -1.0f); break;
-    case 0x4C: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x32, -1.0f); break;
-    case 0x4F: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x33, -1.0f); break;
-    case 0x48: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x34, -1.0f); break;
-    case 0x53: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x35, -1.0f); break;
-    case 0x46: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f); break;
-    case 0x55: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x37, -1.0f); break;
+    case 0x26: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1F, -1.0f); break;
+    case 0x28: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f); break;
+    case 0x29: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f); break;
+    case 0x4C: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x32, -1.0f); break;
+    case 0x4F: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x33, -1.0f); break;
+    case 0x48: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x34, -1.0f); break;
+    case 0x53: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x35, -1.0f); break;
+    case 0x46: ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f); break;
+    case 0x55: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x37, -1.0f); break;
     default:
-        return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+        return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return TTRUE;
 }
 
-TBOOL AGhostBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
+TBOOL AGhostBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed) { return TFALSE; }
 
 TINT AGhostBehaviour::Unk7F0C1E2C(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 {
@@ -214,7 +214,7 @@ TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk7F0AEBDCNode *p = Unk7F0C1308(a_iUnk2);
     if (p != TNULL && !g_oAGhostBehaviourTasks.Unk7F1C2A14(p->m_pUnk08)) {
-        Unk7F1B9C64(p);
+        SetSelectedEnemy(p);
         return TTRUE;
     }
     return TFALSE;
@@ -229,7 +229,7 @@ TBOOL AGhostBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a
 
 void AGhostBehaviour::Unk7F0DA0C4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { Unk7F0DAAB0(); }
 
-void AGhostBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
+void AGhostBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
     TUnk7F0AEBDCNode *pOld = m_pUnkC4;
     if (pOld != TNULL)
@@ -241,9 +241,9 @@ void AGhostBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
 
 void AGhostBehaviour::Unk7F0DA148()
 {
-    if (Unk7F1B9338() != TNULL) {
-        if (g_oAGhostBehaviourTasks.Unk7F1C2A14((ANTCharEntity *)Unk7F1B9338()))
-            g_oAGhostBehaviourTasks.Unk7F1C2D34((ANTCharEntity *)Unk7F1B9338());
+    if (GetSelectedEnemy() != TNULL) {
+        if (g_oAGhostBehaviourTasks.Unk7F1C2A14((ANTCharEntity *)GetSelectedEnemy()))
+            g_oAGhostBehaviourTasks.Unk7F1C2D34((ANTCharEntity *)GetSelectedEnemy());
     }
 }
 
@@ -269,7 +269,7 @@ TBOOL AGhostBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, 
         // The target's larger x or z extent (slot 28's vector) is added.
         TFLOAT fOffset = 0.0f;
         if (m_pUnk124 != TNULL) {
-            TVector4 v = *((ANTWorldEntity *)m_pUnk124)->Unk7F084640();
+            TVector4 v = *((ANTWorldEntity *)m_pUnk124)->GetHalfSize();
             fOffset = v.z;
             if (v.z < v.x)
                 fOffset = v.x;
@@ -301,7 +301,7 @@ TINT AGhostBehaviour::Unk7F0C35EC()
 
 TVector4 AGhostBehaviour::Unk7F0DA3AC()
 {
-    TVector4 vFacing = Unk7F0D9640()->Unk7F084050();
+    TVector4 vFacing = Unk7F0D9640()->GetFacing();
     vFacing.NormaliseXZ();
     TVector4 vHit;
     TVector4 vDirection;
@@ -313,7 +313,7 @@ TVector4 AGhostBehaviour::Unk7F0DA3AC()
     vStep.Multiply(fDistance);
     for (TINT i = 0; i <= 1; i++) {
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-        void *pHit = pCollision->Unk7F063110(Unk7F0D9640()->m_vTranslation + vStep, *Unk7F0D9640()->Unk7F084640(),
+        void *pHit = pCollision->CollideSweptAABB(Unk7F0D9640()->m_vTranslation + vStep, *Unk7F0D9640()->GetHalfSize(),
                                              vDirection, &fDistance, &vHit, 0.0f, &iOut,
                                              ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, TNULL, 0, -0x93, 0x27);
         if (pHit == TNULL)
@@ -325,13 +325,13 @@ TVector4 AGhostBehaviour::Unk7F0DA3AC()
 
 TINT AGhostBehaviour::Unk7F0DA5FC(TFLOAT a_fDistance)
 {
-    if (a_fDistance < 0.0f || Unk7F1B9338() == TNULL)
+    if (a_fDistance < 0.0f || GetSelectedEnemy() == TNULL)
         return -1;
     ANTCharEntity &rOwner = *GetOwner();
     if (static_cast<AGhost &>(rOwner).m_iUnk430 == 0 &&
-        ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() == TNULL)
+        ((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() == TNULL)
         return 0xC;
-    if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != TNULL)
+    if (((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != TNULL)
         return 0xD;
     // 0xC beyond the first range, 0xD inside the second (and 75% of the
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
@@ -367,18 +367,18 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
     TVector4 vTarget;
     TVector4 vOrigin = vPosition;
     TFLOAT fBest = -1.0f;
-    vOrigin.y -= ((ANTWorldEntity *)m_pUnk0C)->Unk7F084640()->y;
+    vOrigin.y -= ((ANTWorldEntity *)m_pUnk0C)->GetHalfSize()->y;
     void *pFilter = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (Unk7F0DABB8(pResults[i].m_pEntity) == TTRUE) {
             TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
             vTarget = pResults[i].m_pEntity->m_vTranslation;
-            vTarget.y -= pResults[i].m_pEntity->Unk7F084640()->y;
+            vTarget.y -= pResults[i].m_pEntity->GetHalfSize()->y;
             vDir = vTarget - vOrigin;
             TFLOAT fLength = vDir.Magnitude();
             vDir.Divide(fLength);
             ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-            if (pCollision->Unk7F063D0C(vOrigin, vDir, fLength, pFilter, Unk7F1B9C5C(), 0, -0xB1, 0x27) ==
+            if (pCollision->CollideRaySolidFast(vOrigin, vDir, fLength, pFilter, Unk7F1B9C5C(), 0, -0xB1, 0x27) ==
                 TNULL) {
                 if (fDistSq <= fBest || fBest == -1.0f) {
                     fBest = fDistSq;

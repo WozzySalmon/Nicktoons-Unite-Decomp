@@ -142,7 +142,7 @@ public:
     void Unk7F071614(const class TVector2 &a_rAxes);
     // The address of m_vUnk1A0.
     const TVector4 *Unk7F0729A4();
-    // A copy of m_vUnk1A0 (ACalamitous::Unk7F07BFF8 inlines it). TSTRIPPED:
+    // A copy of m_vUnk1A0 (ACalamitous::UpdateFacing inlines it). TSTRIPPED:
     // game/Unk7F06FAC0.cpp writes every inline member, and the original has
     // no copy.
     TVector4 GetUnk1A0() const TSTRIPPED;
@@ -166,7 +166,7 @@ public:
     // Not called outside the unit.
     TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F0705A8"); // slot 11: the per-frame update
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3) __asm__("fn_7F07169C"); // slot 6: starts and ends the fly-through mode
     void Unk7F073538(TFLOAT a_fDeltaTime) __asm__("fn_7F073538");
     void Unk7F070DB4(TFLOAT a_fDeltaTime) __asm__("fn_7F070DB4");

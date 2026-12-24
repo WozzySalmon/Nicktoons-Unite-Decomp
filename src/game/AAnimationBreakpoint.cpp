@@ -16,7 +16,7 @@ AAnimationBreakpoint::AAnimationBreakpoint()
     m_fTime = 0.0f;
 }
 
-AAnimationBreakpoint *AAnimationBreakpoint::Unk7F022B1C(const PProperties *a_pProperties, TBOOL a_bTimed)
+AAnimationBreakpoint *AAnimationBreakpoint::CreateFromProperties(const PProperties *a_pProperties, TBOOL a_bTimed)
 {
     TPString8 oType;
     a_pProperties->GetRequiredPropertyValue(oType, g_strType);

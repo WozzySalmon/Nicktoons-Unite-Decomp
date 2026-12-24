@@ -130,7 +130,7 @@ void APickupSphere::Unk7F1423E4()
     }
 }
 
-void APickupSphere::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APickupSphere::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 != 0)
         return;
@@ -139,7 +139,7 @@ void APickupSphere::Unk7F082B5C(TFLOAT a_fDeltaTime)
         return;
 
     TVector4 vOld = GetTranslation();
-    APickup2::Unk7F082B5C(a_fDeltaTime);
+    APickup2::Tick(a_fDeltaTime);
     if (m_iUnk130 == 4)
         return;
 
@@ -149,14 +149,14 @@ void APickupSphere::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     TVector4 vPos = m_vUnk210;
     vPos.y += m_oUnk188.GetValue();
-    APickup2::Unk7F084118(vPos);
+    APickup2::SetPosition(vPos);
     Unk7F148C64(a_fDeltaTime);
 
-    TMatrix44 mTransform = Unk7F083F24();
+    TMatrix44 mTransform = GetTransform();
     TMatrix44 *pTransform = &mTransform;
     pTransform->Unk7F293218(m_fUnk224 * a_fDeltaTime);
     pTransform->Unk7F2932B8(m_fUnk228 * a_fDeltaTime);
-    Unk7F083FF4(*pTransform);
+    SetMatrix(*pTransform);
     m_aUnk180[0]->Unk7F05D520(m_fUnk22C * a_fDeltaTime);
     if (Unk7F0D11F4(0, &m_aUnk180[1]))
         m_aUnk180[1]->Unk7F05D520(m_fUnk230 * a_fDeltaTime);
@@ -174,17 +174,17 @@ void APickupSphere::Unk7F148C64(TFLOAT a_fUnk)
         m_aUnk180[1]->Unk7F05BEC0(vPos);
 }
 
-void APickupSphere::Unk7F084118(const TVector4 &a_rcPosition)
+void APickupSphere::SetPosition(const TVector4 &a_rcPosition)
 {
     m_vUnk210 = a_rcPosition;
     m_vUnk210.y -= m_fUnk110;
     TVector4 vPos = m_vUnk210;
     vPos.y += m_oUnk188.m_fUnk8;
-    APickup2::Unk7F084118(vPos);
+    APickup2::SetPosition(vPos);
     Unk7F148C64(0.0f);
 }
 
-void APickupSphere::Unk7F084654()
+void APickupSphere::PostCreate()
 {
     m_vUnk140 = m_vUnk210;
     m_vUnk140.y += m_fUnk110;
@@ -195,12 +195,12 @@ void APickupSphere::Unk7F1428AC()
     APickup2::Unk7F1428AC();
 }
 
-void APickupSphere::Unk7F082814(TBOOL a_bOn)
+void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
 {
-    if (Unk7F084614() == 0 || m_iUnk234 == 0)
+    if (IsVisible() == 0 || m_iUnk234 == 0)
         return;
 
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn != 0) {
         TUnk7F1E8F14 *pObj = &m_oUnk1A0;
         TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
@@ -290,9 +290,9 @@ void APickupSphere::Unk7F142E48(TINT a_iUnk)
     }
 }
 
-void APickupSphere::Unk7F083C50()
+void APickupSphere::PreRenderUpdate()
 {
-    ANTWorldEntityStaticMesh::Unk7F083C50();
+    ANTWorldEntityStaticMesh::PreRenderUpdate();
     if ((m_ucUnkB8 & 0x10) != 0) {
         for (TINT i = 0; i < 2; i++) {
             if (Unk7F0D11F4(0, &m_aUnk180[i]))

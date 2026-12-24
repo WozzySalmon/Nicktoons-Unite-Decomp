@@ -31,11 +31,11 @@ static TUnk7F1C27E4Table<1> s_oAGhostPirateScheduleTable;
 
 AGhostPirateSchedule::AGhostPirateSchedule()
 {
-    Unk7F1C17FC(0, s_aAGhostPirateScheduleIds, 4);
-    Unk7F1C17FC(1, s_aAGhostPirateScheduleIds, 4);
-    Unk7F1C17FC(4, s_aAGhostPirateScheduleIds, 4);
-    Unk7F1C17FC(0xD, s_aAGhostPirateScheduleIds, 4);
-    Unk7F1C17FC(0x11, s_aAGhostPirateScheduleIds, 4);
+    AppendCustomInterruptToSchedule(0, s_aAGhostPirateScheduleIds, 4);
+    AppendCustomInterruptToSchedule(1, s_aAGhostPirateScheduleIds, 4);
+    AppendCustomInterruptToSchedule(4, s_aAGhostPirateScheduleIds, 4);
+    AppendCustomInterruptToSchedule(0xD, s_aAGhostPirateScheduleIds, 4);
+    AppendCustomInterruptToSchedule(0x11, s_aAGhostPirateScheduleIds, 4);
     Unk7F0C591C(s_aAGhostPirateScheduleIds);
 }
 
@@ -50,7 +50,7 @@ void AGhostPirateSchedule::DeinitialiseClass() {}
 
 
 
-TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TINT AGhostPirateSchedule::StartTask(TINT a_iUnk)
 {
     (m_pUnk18)->m_fUnkC = 0.0f;
 
@@ -58,16 +58,16 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x56:
     case 0x5A:
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), a_iUnk);
+        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), a_iUnk);
     case 0x58: {
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
         TUnk7F0DB188Motor *pMotor = static_cast<TUnk7F0DB188Motor *>(static_cast<AMotorComponent *>(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor));
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);
+        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x58);
     }
     case 0x59:
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(1);
-        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x59);
+        return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart((m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1), 0x59);
     case 0x57: {
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
         (static_cast<TUnk7F0DAF60Entity *>(m_pUnk0C))->m_iUnk468 = 1;
@@ -75,19 +75,19 @@ TINT AGhostPirateSchedule::Unk7F1C0EC0(TINT a_iUnk)
         TVector4 vPoint;
         if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0) {
             m_fUnk44 = Unk7F0C7624();
-            return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk);
+            return static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
         }
         return 0;
     }
     case 0x2A:
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(1);
-        return AGhostSchedule::Unk7F1C0EC0(0x2A);
+        return AGhostSchedule::StartTask(0x2A);
     default:
-        return AGhostSchedule::Unk7F1C0EC0(a_iUnk);
+        return AGhostSchedule::StartTask(a_iUnk);
     }
 }
 
-void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGhostPirateSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     TINT iUnk = a_iUnk;
     switch (iUnk) {
@@ -96,11 +96,11 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x59:
     case 0x5A:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(iUnk, 0);
+            OnTaskFinished(iUnk, 0);
         break;
     case 0x57: {
         if (Unk7F0C7660() != 0) {
-            Unk7F1C0C58(0x57, 0);
+            OnTaskFinished(0x57, 0);
             break;
         }
         m_fUnk44 -= a_fDeltaTime;
@@ -108,18 +108,18 @@ void AGhostPirateSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             m_fUnk44 = Unk7F0C7624();
             TVector4 vPoint;
             if (static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F0C2374(&vPoint, TUnk80195B34::ms_pSingleton->m_fUnk1C, -1, 0, 1, 0, 0) != 0)
-                static_cast<AGhostPirateBehaviour *>(m_pUnk20)->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x57);
+                static_cast<AGhostPirateBehaviour *>(m_pUnk20)->HandleTaskStart(m_pUnk18->GetSchedule(), 0x57);
             else
-                Unk7F1C0B78(0x57);
+                OnTaskFailed(0x57);
             break;
         }
         AGhostPirateBehaviour *pBehaviour = static_cast<AGhostPirateBehaviour *>(m_pUnk20);
-        if (!pBehaviour->Unk7F1B9350(0xF, pBehaviour->Unk7F0C3568()))
-            Unk7F1C1A70(a_fDeltaTime);
+        if (!pBehaviour->IsInAttackRange(0xF, pBehaviour->Unk7F0C3568()))
+            UpdateMoveTask(a_fDeltaTime);
         break;
     }
     default:
-        AGhostSchedule::Unk7F1C0358(iUnk, a_fDeltaTime);
+        AGhostSchedule::UpdateTask(iUnk, a_fDeltaTime);
         break;
     }
 }
@@ -129,29 +129,29 @@ TFLOAT AGhostPirateSchedule::StrippedNegOne()
     return -1.0f;
 }
 
-void AGhostPirateSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AGhostPirateSchedule::OnTaskFailed(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x57:
-        Unk7F1C0C58(0x57, TFALSE);
+        OnTaskFinished(0x57, TFALSE);
         break;
     case 0x2A:
-        Unk7F1C0C58(0x2A, TFALSE);
+        OnTaskFinished(0x2A, TFALSE);
         break;
     case 0x59:
     default:
-        AGhostSchedule::Unk7F1C0B78(a_iUnk);
+        AGhostSchedule::OnTaskFailed(a_iUnk);
         break;
     }
 }
 
-void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostPirateSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     switch (a_iUnk) {
     case 0x57:
         if (Unk7F0C7660() == 0)
             return;
-        static_cast<AAINavigator *>(m_pUnk24)->Unk7F1BCC7C(1);
+        static_cast<AAINavigator *>(m_pUnk24)->Stop(1);
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DD9E4(0);
         break;
     case 0x2A:
@@ -161,7 +161,7 @@ void AGhostPirateSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         ((AGhostPirate *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0DDEF0(0);
         break;
     }
-    AGhostSchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AGhostSchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
 TFLOAT AGhostPirateSchedule::Unk7F0C7600()
@@ -172,12 +172,12 @@ TFLOAT AGhostPirateSchedule::Unk7F0C7600()
     return AGhostSchedule::Unk7F0C7600();
 }
 
-void *AGhostPirateSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AGhostPirateSchedule::GetScheduleData(TINT a_iUnk)
 {
     TINT iBase = s_oAGhostPirateScheduleTable.m_iUnk0;
     TBOOL bFound = a_iUnk >= iBase && a_iUnk < iBase + 1;
     if (bFound)
         return &s_oAGhostPirateScheduleTable.m_aRecords[a_iUnk - iBase];
-    return AGhostSchedule::Unk7F1C1D6C(a_iUnk);
+    return AGhostSchedule::GetScheduleData(a_iUnk);
 }
 

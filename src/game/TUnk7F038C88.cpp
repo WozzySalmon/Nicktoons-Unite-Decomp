@@ -14,7 +14,7 @@ TUnk7F038C88::~TUnk7F038C88()
 
 void TUnk7F038C88::SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+    m_oPicture.Create(a_fWidth, a_fHeight);
 }
 
 void TUnk7F038C88::SetSection(T2GUITextureSection *a_pSection)

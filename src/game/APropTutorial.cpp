@@ -41,7 +41,7 @@ APropTutorial::APropTutorial()
 
     m_pAnimD0->GetModelRef()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.25f, 0.75f));
 
-    Unk7F08461C(1);
+    SetVisible(1);
 
     m_oUnk180.Unk7F1E8F20(1.0f, 0.0f, TVector4(0.3137f, 0.53725f, 0.996078f, 0.75f));
     m_oUnk180.Unk7F1E9388(0.75f);
@@ -53,10 +53,10 @@ APropTutorial::~APropTutorial()
     ms_iUnkBBC = 0;
 }
 
-void APropTutorial::Unk7F082814(TBOOL a_bOn)
+void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
 {
-    if (Unk7F084614()) {
-        ANTWorldEntity::Unk7F082814(a_bOn);
+    if (IsVisible()) {
+        ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
         if (a_bOn != 0) {
             m_pUnk228 = TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, 1.75f);
@@ -99,9 +99,9 @@ void APropTutorial::Unk7F082814(TBOOL a_bOn)
     }
 }
 
-void APropTutorial::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTutorial::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     TUnk7F1E8F14 *pObj = &m_oUnk180;
     TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
@@ -112,10 +112,10 @@ void APropTutorial::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 v = m_vUnk210;
         v.y += pGlow->m_fUnk8;
 
-        TMatrix44 m = Unk7F083F24();
+        TMatrix44 m = GetTransform();
         m.Unk7F2932B8(a_fDeltaTime);
         m.GetTranslation() = v;
-        Unk7F083FF4(m);
+        SetMatrix(m);
 
         m_oUnk180.Unk7F1E907C(m_vTranslation, a_fDeltaTime);
         if (m_pUnk228)
@@ -145,7 +145,7 @@ void APropTutorial::Unk7F13AA34()
 
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-        if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
+        if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
             TFLOAT fDistSq = DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation);
             if (fMinDistSq >= fDistSq)
                 fMinDistSq = fDistSq;
@@ -164,17 +164,17 @@ void APropTutorial::Unk7F13AA34()
     }
 }
 
-void APropTutorial::Unk7F084118(const TVector4 &a_rcPosition)
+void APropTutorial::SetPosition(const TVector4 &a_rcPosition)
 {
     m_vUnk210 = a_rcPosition;
     m_vUnk210.y += -0.35f;
 
     TVector4 v = m_vUnk210;
     v.y += m_oUnk1F0.m_fUnk8;
-    AWorldPropAnimated::Unk7F084118(v);
+    AWorldPropAnimated::SetPosition(v);
 }
 
-void APropTutorial::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropTutorial::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x73) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
@@ -197,9 +197,9 @@ void APropTutorial::Unk7F13AD58()
     m_fUnk220 = TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64;
 }
 
-void APropTutorial::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     const char *szLocale;
     a_pProperties->Unk7F069ED8(szLocale, "Locale");

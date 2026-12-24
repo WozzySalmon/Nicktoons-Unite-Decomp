@@ -14,11 +14,11 @@ TUnk7F243808::TUnk7F243808(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_
     m_iUnk80 = a_iUnk3;
     m_pSKU->ShowText(TNULL, 5.0f);
     if (a_bCanQuit)
-        Unk7F244BE8(a_iText, 1, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF, 0x3C1);
+        Ask3(a_iText, 1, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF, 0x3C1);
     else if (a_iUnk3)
-        Unk7F244BE8(a_iText, 1, 1, 1, 1, -1, 1, 0x3BE, 0x3BF);
+        Ask3(a_iText, 1, 1, 1, 1, -1, 1, 0x3BE, 0x3BF);
     else
-        Unk7F244814(a_iText, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF);
+        Ask2(a_iText, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF);
 }
 
 TUnk7F243808::~TUnk7F243808()
@@ -45,14 +45,14 @@ GCSaveLoadState *TUnk7F243808::Unk27(TFLOAT a_fDeltaTime)
             delete this;
             return TNULL;
         }
-        m_pSKU->Unk7F24168C();
+        m_pSKU->UnmountIfNeeded();
         delete this;
         return new TUnk7F24187C();
     case 3:
         if (m_bCanQuit) {
             g_oTheApp.Shutdown(TTRUE);
         } else if (m_iUnk80) {
-            m_pSKU->Unk7F24168C();
+            m_pSKU->UnmountIfNeeded();
             delete this;
             return new TUnk7F24187C();
         }

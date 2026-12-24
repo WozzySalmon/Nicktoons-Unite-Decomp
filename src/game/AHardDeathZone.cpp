@@ -30,14 +30,14 @@ AHardDeathZone::AHardDeathZone()
 
 AHardDeathZone::~AHardDeathZone() {}
 
-void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AHardDeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (!m_oList.IsEmpty())
         return;
     if (!a_rObject.IsA(&APlayerEntity::ms_oClass))
         return;
     APlayerEntity *pPlayer = &static_cast<APlayerEntity &>(a_rObject);
-    if (!pPlayer->Unk7F080388())
+    if (!pPlayer->IsPlayerControlled())
         return;
 
     TDeathZoneNodeRef it = m_oList.Begin();
@@ -66,9 +66,9 @@ void AHardDeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_p
     }
 }
 
-void AHardDeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AHardDeathZone::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0) {
         if (lbl_80195C18 == 0)
             Unk7F15EFE4();
@@ -103,18 +103,18 @@ void AHardDeathZone::Unk7F160038()
     m_pEntity1D4->m_uiFlags528 = 0;
     m_pEntity1D4->m_iUnk24 = lbl_80197CFC | 0x108;
     TVector4 vPos = Unk7F15EED4();
-    TUnk80195D14::ms_pSingleton->m_apPlayers[0]->Unk7F084118(vPos);
-    TUnk80195D14::ms_pSingleton->m_apPlayers[1]->Unk7F084118(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
-    TUnk80195D14::ms_pSingleton->m_apPlayers[2]->Unk7F084118(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));
-    TUnk80195D14::ms_pSingleton->m_apPlayers[3]->Unk7F084118(vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f));
+    TUnk80195D14::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
+    TUnk80195D14::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
+    TUnk80195D14::ms_pSingleton->m_apPlayers[2]->SetPosition(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));
+    TUnk80195D14::ms_pSingleton->m_apPlayers[3]->SetPosition(vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f));
     while (!m_oList.IsEmpty())
         s_aADeathZoneFreeList80197404.PushBack(m_oList.PopFront());
     m_pEntity1D4 = TNULL;
 }
 
-void AHardDeathZone::Unk7F084654()
+void AHardDeathZone::PostCreate()
 {
-    ADeathZone::Unk7F084654();
+    ADeathZone::PostCreate();
     for (TINT i = 0; i < 15; i++)
         ;
 }

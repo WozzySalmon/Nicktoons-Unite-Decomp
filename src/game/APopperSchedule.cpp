@@ -43,23 +43,23 @@ void APopperSchedule::DeinitialiseClass() {}
 
 APopperSchedule::APopperSchedule() {}
 
-TBOOL APopperSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL APopperSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x8e:
-        if (m_pUnk20->Unk7F1B9C20(
+        if (m_pUnk20->HandleTaskStart(
                 m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8e) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x67, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x67, -1.0f);
         return TTRUE;
     case 0x8f:
-        if (m_pUnk20->Unk7F1B9C20(
+        if (m_pUnk20->HandleTaskStart(
                 m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8f) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x68, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x68, -1.0f);
         return TTRUE;
     case 0x8d:
-        if (m_pUnk20->Unk7F1B9C20(
+        if (m_pUnk20->HandleTaskStart(
                 m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x8d) == 0)
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x69, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x69, -1.0f);
         return TTRUE;
     case 9:
     case 0xA:
@@ -71,17 +71,17 @@ TBOOL APopperSchedule::Unk7F1C0EC0(TINT a_iUnk)
         // 0x10 bytes before it, as in the other enemy schedules.
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pEnemy->Unk7F0C0840() != 0) {
-            static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084810(0x1e, -1.0f);
+            static_cast<ANTWorldEntity *>(m_pUnk0C)->SetState(0x1e, -1.0f);
             return TTRUE;
         }
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void APopperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x10:
@@ -89,7 +89,7 @@ void APopperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x8e:
     case 0x8f:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 9:
     case 0xA:
@@ -99,23 +99,23 @@ void APopperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
         if (pEnemy->Unk7F0C0840() != 0) {
             if (m_pUnk18->m_fUnkC > 0.67f) {
-                Unk7F1C0C58(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
+                OnTaskFinished(m_pUnk18->m_pUnk4 != TNULL ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_iUnk0 : -1, 0);
             }
         } else {
-            AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+            AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         }
         return;
     }
     case 0x29:
-        Unk7F1C0C58(0x29, 0);
+        OnTaskFinished(0x29, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         return;
     }
 }
 
-void *APopperSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *APopperSchedule::GetScheduleData(TINT a_iUnk)
 {
     TINT iBase = g_oUnk801296F8.m_iUnk0;
     TBOOL bInRange = 0;
@@ -124,7 +124,7 @@ void *APopperSchedule::Unk7F1C1D6C(TINT a_iUnk)
         bInRange = (a_iUnk < iBase + 3);
     if (bInRange)
         return g_oUnk801296F8.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT APopperSchedule::StrippedConstant()

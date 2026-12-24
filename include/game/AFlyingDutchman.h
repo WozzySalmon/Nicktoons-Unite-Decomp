@@ -17,8 +17,8 @@ public:
     AFlyingDutchman();
     virtual ~AFlyingDutchman();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084654();                    // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PostCreate();                    // slot 35
     virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);                    // slot 94
     virtual TINT Unk7F1A228C();                    // slot 96
     virtual void Unk7F084724(TVector4 &a_rOut); // slot 61: writes through r4

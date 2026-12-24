@@ -67,22 +67,22 @@ public:
     APropInteractable(TINT a_iUnk1 = 0, TINT a_iUnk2 = 0);
     virtual ~APropInteractable(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F1631EC"); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual TINT Unk7F084614(); // slot 17
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F164BF8"); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
-    virtual void Unk7F084654(); // slot 35
-    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F1631EC"); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual TINT IsVisible(); // slot 17
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F164BF8"); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void PostCreate(); // slot 35
+    virtual TFLOAT GetEyeHeight(); // slot 36
     virtual TINT Unk7F084664(); // slot 40
-    virtual bool Unk7F08466C(); // slot 41
-    virtual TINT Unk7F084674(); // slot 42
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT Unk7F084688(); // slot 45
+    virtual bool IsResizing(); // slot 41
+    virtual TINT IsResized(); // slot 42
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TINT IsDead(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TBOOL Unk7F08469C(); // slot 48
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
@@ -90,8 +90,8 @@ public:
     virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
     virtual void Unk7F084714(TINT a_iUnk); // slot 58
     virtual void Unk7F084718(); // slot 59
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
-    virtual TFLOAT Unk7F08479C(); // slot 69
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
+    virtual TFLOAT GetMarkerHeight(); // slot 69
 
     virtual void Unk84(TINT a_iUnk); // slot 84
     virtual TBOOL Unk85(); // slot 85, inline
@@ -206,7 +206,7 @@ public:
     TUnk7F022F6C *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
     ANTWorldEntity *m_pUnk30C; // 0x30C: an entity the prop is moving to (cleared on arrival)
-    TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (Unk7F084654)
+    TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (PostCreate)
     TQuaternion m_qUnk320; // 0x320: the same, read first
     TFLOAT m_fUnk330; // 0x330
     TFLOAT m_fUnk334; // 0x334

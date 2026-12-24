@@ -192,7 +192,7 @@ public:
     ACollisionModel **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
     void Unk7F067A7C() __asm__("Unk7F067A7C__18ACollisionModelSet");
     void Unk7F067AB8(ACollisionModel **a_ppItem) __asm__("Unk7F067AB8__18ACollisionModelSetPP15ACollisionModel");
-    TBOOL Unk7F0674F8(TModel *a_pSource) __asm__("Unk7F0674F8__18ACollisionModelSetP6TModel");
+    TBOOL Create(TModel *a_pSource) __asm__("Create__18ACollisionModelSetP6TModel");
 
     TINT m_iCount;                  // 0x0
     ACollisionModel *m_apUnk04[0x20];  // 0x4
@@ -388,7 +388,7 @@ ACollisionManager2::~ACollisionManager2()
     ms_pSingleton = TNULL;
 }
 
-ACollisionObject *ACollisionManager2::Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                                         void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3)
 {
     TVector4 *pBox = (TVector4 *)a_pUnk;
@@ -464,7 +464,7 @@ ACollisionObject *ACollisionManager2::Unk7F062DA0(const TVector4 &a_rcUnk, void 
     return TNULL;
 }
 
-void *ACollisionManager2::Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
+void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
                                 const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
                                 TVector4 *a_pvOut, TFLOAT a_fDistance, TINT *a_piOut,
                                 void *a_pIgnored, void *a_pOwner, TINT a_iFlags,
@@ -556,7 +556,7 @@ void *ACollisionManager2::Unk7F063110(const TVector4 &a_rStart, const TVector4 &
     return pResult;
 }
 
-ACollisionObject *ACollisionManager2::Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                                         const TFLOAT &a_rDistance, void *a_pHits, void *a_pFilter,
                                         void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5)
 {
@@ -637,7 +637,7 @@ ACollisionObject *ACollisionManager2::Unk7F063540(const TVector4 &a_rStart, cons
     return pResult;
 }
 
-TBOOL ACollisionManager2::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter, TVector4 *a_pStart,
+TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilter, TVector4 *a_pStart,
                                 TVector4 *a_pHit, TVector4 *a_pScaled)
 {
     TFLOAT *pfDistance = (TFLOAT *)&a_rDistance;
@@ -646,7 +646,7 @@ TBOOL ACollisionManager2::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter
         return TFALSE;
     {
         TUnk7F063950Hits oHits;
-        ACollisionObject *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
+        ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          10, -0xB1, 0x27);
         if (pHit && (TUINT32)(pHit->m_iUnk3C - 1) <= 1U && *pfDistance >= 0.0f) {
             ANTWorldEntity *pEntity = Unk7F069704(pHit);
@@ -661,7 +661,7 @@ TBOOL ACollisionManager2::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter
     *pfDistance = fInitial;
     {
         TUnk7F063950Hits oHits;
-        ACollisionObject *pHit = ms_pSingleton->Unk7F063540(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
+        ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          1, -0xB1, 0x27);
         if (pHit) {
             TUnk7F063540Hits *pHits = (TUnk7F063540Hits *)&oHits;
@@ -679,7 +679,7 @@ TBOOL ACollisionManager2::Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter
     return TFALSE;
 }
 
-ACollisionObject *ACollisionManager2::Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                                         TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                                         TINT a_iFlags, TINT a_iMask, TINT a_iUnk)
 {
@@ -758,7 +758,7 @@ ACollisionObject *ACollisionManager2::Unk7F063D0C(const TVector4 &a_rStart, cons
     return pResult;
 }
 
-ACollisionObject *ACollisionManager2::Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
+ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
                                         TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
                                         void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType)
 {
@@ -834,7 +834,7 @@ ACollisionObject *ACollisionManager2::Unk7F0640D8(const TVector4 &a_rStart, TFLO
     return pResult;
 }
 
-ACollisionObject *ACollisionManager2::Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                         void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                         TINT a_iUnk3)
 {
@@ -901,12 +901,12 @@ ACollisionObject *ACollisionManager2::Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_
     return TNULL;
 }
 
-void ACollisionManager2::Unk7F064710(ACollisionObject *a_pFilter)
+void ACollisionManager2::AddObject(ACollisionObject *a_pFilter)
 {
     m_oList.PushBack(a_pFilter);
 }
 
-void ACollisionManager2::Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk)
+void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk)
 {
     TUnk7F064734Cache *pCache = (TUnk7F064734Cache *)a_pCache;
     TUnk7F064734Query *pQuery = (TUnk7F064734Query *)a_pQuery;

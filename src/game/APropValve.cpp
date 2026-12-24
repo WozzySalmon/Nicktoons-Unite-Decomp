@@ -45,12 +45,12 @@ APropValve::~APropValve()
     }
 }
 
-void APropValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropValve::Tick(TFLOAT a_fDeltaTime)
 {
-    APropSwitch::Unk7F082B5C(a_fDeltaTime);
+    APropSwitch::Tick(a_fDeltaTime);
 }
 
-void APropValve::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropValve::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (a_iKey == 0x71 && (m_iUnk170 == 0 || m_iUnk174 == 0)) {
         TObject &rObject = *(TObject *)a_pUnk;
@@ -61,15 +61,15 @@ void APropValve::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
                 m_pAnimD0->PlayAnimation(s_strAPropValveValveOpen.m_oString);
                 m_fUnk180 = 1.0f;
             }
-            APropSwitch::Unk7F084650(a_pUnk, a_iKey, a_pOut);
+            APropSwitch::HandleMessage(a_pUnk, a_iKey, a_pOut);
             m_iUnk170 = 1;
         }
     }
 }
 
-void APropValve::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropValve::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropSwitch::Unk7F0828CC(a_pProperties);
+    APropSwitch::ProcessParams(a_pProperties);
     Unk7F159944();
 }
 

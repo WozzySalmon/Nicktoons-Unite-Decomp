@@ -386,7 +386,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   first. Indexing a pointer variable (`TINT *aItems = p->m_aItems;
   aItems[i]`) lists the scaled index first. Declare the pointer where it is
   used (inside the loop or branch) so it doesn't take a register for the
-  whole function (ASoundManager `Unk7F03EB58`).
+  whole function (ASoundManager `UpdateStreamCue`).
 - **`p[n + 1]` directly vs through an inline accessor:** `p->m_pValues[n +
   1]` written out is distributed by the front end (`p + n*8 + 8`), so the
   loop keeps one `n*8` induction register and reaches the second element
@@ -451,7 +451,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   case that jumps into the middle of that block, write labels (`goto check;`
   / `goto change;`). Three copies of the same `if (f()) g(a, 0); return;` tail
   are not cross-jumped into one (85 instructions against 69); the labels
-  match exactly (AWalkerSchedule `Unk7F1C0358`).
+  match exactly (AWalkerSchedule `UpdateTask`).
 - **Booleans and bit tests:** `cmpwi; li rX, 1; bne; li rX, 0` comes from
   `!= 0` (for both `bool` and `TBOOL`). `clrlwi rX, rX, 31` keeps bit 0
   (`& 1`, e.g. `bool b = true; b &= f(); b &= g();`).
@@ -608,7 +608,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   folds into `addi; cmplwi`, and `a < lo` becomes `cmpwi lo-1; bgt`. When
   one case body sits right after its own range test, with more of the
   compare tree after it, that case is the first in the source
-  (APropBreakable `Unk7F084650`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
+  (APropBreakable `HandleMessage`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
 - **`return x > 2` through `cr7`:** `cmpwi cr7, r0, 2; mfcr r3; extrwi r3, r3,
   1, 29` is a plain `x > 2` (bit 29 is cr7's GT); `x == 2` is `xori; subfic;
   adde`.
@@ -646,7 +646,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   r = 0 else r = 1`), not from `return x == y;` (that gives `xor; subfic; adde`).
 - **Parameter order with floats:** ProDG copies each incoming register to its saved
   register in parameter order, so where a `TFLOAT` sits among the integer
-  parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `Unk7F068144`).
+  parameters changes the order of the `mr`/`fmr` copies (`Unk7F068068`, `CollideSweptSphere`).
 
 - **Zero index in a register (`li rN,0; lwzx; ori|rlwinm; stwx`):** a word
   chosen by `a_iBit / 32` in an inline function keeps the index in a register
@@ -706,7 +706,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
 
 - **A float constant passed to an inline function takes a pool slot even when it folds away.** Integration copies the constant argument into a register (forcing it into `.rodata`), then folds the uses: `GetFloatRange(0.0f, 1.0f)` (`(1.0 - 0.0) * x`) compiles like `GetFloat()` but puts a `0.0f` into the pool at that point (AProjectileFreezeRayCharged).
 - **A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.** `5.0f * k` written out is folded to one constant; `DegToRad(5.0f)` with `static inline TFLOAT DegToRad(TFLOAT d) { return d * k; }` keeps both constants and the `fmuls`, once per call (AProjectilePopperMine `Unk05`).
-- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
+- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.DotProduct3(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
 - **An in-class inline calls a later in-class inline out of line.** `operator+=` written above `Add` in TVector4 compiled to `bl Add`; define the wrapper after the function it calls.
 
 - **A class destructor written after the unit's template instances:** when
@@ -813,7 +813,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   `fAngle`). Flow removes the store after the first jump pass, and the
   later jump pass drops the now-empty branch but leaves the compare. An
   empty `if`, `x = x;` or a store that is read later all give different code
-  (AWalker::Unk7F07C86C, 61 to 3 instructions off).
+  (AWalker::UpdateStateAnimation, 61 to 3 instructions off).
 - **A loop on a member keeps an invariant inside it (`load_mems`):** when the
   original copies a value into a fresh register before a loop (`fmr f13,f0`),
   stores it back after the loop, and recomputes an expression of other
@@ -986,7 +986,7 @@ See [`compiler.md`](compiler.md) for toolchain versions and flags,
   tails as `m_a = 0; m_b = 0;` (APlayerEntity slot 11's lever reset).
 - **Iterators passed by value:** the original's `T2DynamicVector<T>` `Erase`/`Insert` take the iterator by value (the caller passes a stack copy). Write `Iterator itCopy(it); vec.Erase(itCopy);`. A discarded `Erase` result shares the stack temporary with the loop condition's `End()`.
 - **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
-- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
+- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::MatToQuat(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
 - **Temporaries of nested vector operators:** `vPos = a + b * f;` (one expression, `operator+` and `operator*` inline) gives a return-slot temporary for the assignment (lowest address), one for the `operator*` result, and the inlined bodies' own locals above them, each copied once. A named `TVector4 vDelta = b * f;` followed by `vPos = a + vDelta;` adds a copy.
 - **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`TUnk7F0882E4::m_vPos`); a padding member would move the vtable.
 - **`""` and the error string in `.rodata`:** `TRenderName.h` alone gives `"bad_alloc"`, `""`, `"[ERROR]..."`; `TSkeleton.h` alone gives `"bad_alloc"`, `"[ERROR]..."`; `TSkeleton.h` then `TRenderName.h` gives `"bad_alloc"`, `"[ERROR]..."`, `""`. Match the order of the original's `.rodata`.
@@ -1031,9 +1031,9 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
 - **An inline constructor keeps `&local` in a register:** a `TNativeFileInfo` (TString8 and two ints) with an inline constructor that zeroes the two ints (`ASoundFileInfo`) makes ProDG keep its address in a saved register for the constructor, the call and the destructor; the plain struct is addressed from `r1` each time. The constructor can be empty and belong to a member: a local `TRenderContext::PROJECTIONPARAMS` whose centre and scale were `TVector2`s (empty `TVector2() {}`) kept `addi r29, r1, 8` from its declaration to the call; with plain float pairs it is `addi r4, r1, 8` at the call (AGUIDisplayContext::BeginScene, ABINKMoviePlayer::BeginRender).
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
-- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::Unk7F084654).
-- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.Unk7F299154(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
-- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::Unk7F054054 outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `Unk7F299154(v)` directly, try the operator or `DotProduct3` form.
+- **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::PostCreate).
+- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
+- **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::Unk7F054054 outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
 - **An explicit empty virtual destructor stores the vtable:** a derived class without a written destructor gets an implicit one that doesn't set the vtable pointer before calling the base destructor; `virtual ~X() {}` does (the original's `fn_7F0446C4` and its siblings).
 - **`#include <new>` in a unit that only has data:** without it the object has no "bad_alloc" at the start of `.rodata`, and the linked rodata is 8 bytes short (the unit's `.rodata` range starts at the string).
 - **Several "bad_alloc" strings in one unit's `.rodata` mean several source files; none before the first function means the first file has no `<new>`.** A unit whose floats come before "bad_alloc" (0x7F1E37D8's first five functions) is a file without `<new>` followed by one with it: split `splits.txt` at the first function of the second file and move `.ctors`/`.dtors` with it.
@@ -1139,7 +1139,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **The order of a virtual function's float and integer parameters shows in the caller's scheduling.** Floats go to f1/f2 and integers to r4/r5/... whatever their order, so a wrong order still links, but the caller's argument set-up is scheduled in parameter order: `lfs f1` before `mr r7` means the float parameter comes before the pointer one. AEnemy's slot 173 matched in all four callers only with `(const TVector4 &, TFLOAT, TFLOAT, TINT, TINT, TVector4)`; trying the orders of the later parameters found it.
 - **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
-- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->Unk7F063D0C(GHOST_CHAR->Unk7F0847A8(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
+- **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `Unk7F0D8904`, AGhostPirate `Unk7F0DD3C4`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 - **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
 - **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Unk7F06FAC0, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `Unk7F0D71A4` and AGhostPirate `Unk7F0DD3C4` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 - **`!(a >= b) ? a : b` in a `TFLOAT` local** gives `fmr f13, f0; fcmpu; cror un, eq, gt; bso; fmr f13, f31` (the default value first). `TMath::Min` (by reference) forces both values to memory.
@@ -1265,7 +1265,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `cmpwi 0x15; bgt` (the value is propagated at RTL level, after folding).
   When the original's `bge`/`blt` constant is not the one a literal would
   give and no inline is in sight, try a local declared at the top of the
-  function (ANTCharEntity `fn_7F079990`, ACalamitous `Unk7F07C2F0`; the
+  function (ANTCharEntity `fn_7F079990`, ACalamitous `PlayStateAnimation`; the
   permuter found both as a dummy temporary).
 - **`T2Array::operator[]`** (a member array behind an inline accessor)
   computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
@@ -1377,8 +1377,8 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   only in the register holding a pointer stays, and jumps into the later block
   after its first differing store.
 - **Switch case order sets the block layout:** the order the cases are
-  written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
-  Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
+  written in is the order of their blocks (UpdateTurretFire: 0, 2, 1, 3;
+  SetState: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
 - **`TObject::IsA` inline vs `GetClass()->IsA(...)`:** the inline loads the
   class address before the virtual `GetClass` call; the explicit form after.
 - **`0.010000001f` in `.rodata`** is `0.1f * 0.1f` folded.
@@ -1420,7 +1420,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A reference to a member vector** (`const TVector4 &rcPosition =
   m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
   stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
-  Unk7F082B5C). It also fixed APropSwitchSlamRepeating's distance test.
+  Tick). It also fixed APropSwitchSlamRepeating's distance test.
 - **Assignment vs initialisation:** `TVector4 v; v = c ? A : B;` goes
   through an address register; `TVector4 v = ...` does not.
 - **An if/else with two `operator-` expansions** (cross-jumped) matches where
@@ -1580,7 +1580,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 
 - **A struct copied from a by-value parameter uses direct stack loads.**
   Copying a call's or an inline operator's returned `TVector4` straight into
-  a reference or member (`a_rOut = Unk7F0847A8();`,
+  a reference or member (`a_rOut = GetCentre();`,
   `p->m_vUnk10 = a + b;`) reads the temporary through a base register
   (`addi r9,r1,8; lwz r8,8(r1); lwz r0,12(r9)...`), so GCC tail-merges the
   copy with a matching one or reloads the words. When the original reads all
@@ -1751,7 +1751,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   A function-local `static const TFLOAT a[4]` is also written in place,
   among the constants of the function that declares it; an array the
   original has between two functions' constants is usually one
-  (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
+  (AGiantClam `GetTurnSettings`, `s_afUnk800667A8`).
   A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
   still writes an unused copy of its initialiser into `.rodata` among the
   function's constants. If the original reads the table through `r13` and
@@ -1852,7 +1852,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A case with its own copy of another case's body is its own tree node:** `case 1: case 2: case 3: X; break;` is one range node (1-3), but `case 1: X; break;` written apart from `case 2: case 3: X; break;` is two nodes, though cross-jumping later leaves one copy of `X`. The node count moves the root of the balanced compare tree, so a root or a `cmpwi 1; beq` the original has and the build lacks can mean a split case (ANTCharEntity slot 25, `fn_7F07AF30`).
 - **A reference-returning helper passed straight as an argument** (`p->F(name, TMath::Max(a, b))`) loads `p` before the compare; a float local (`TFLOAT f = TMath::Max(a, b); p->F(name, f);`) loads it after the compare and dereferences the chosen pointer at the call (ANTCharEntity `fn_7F07C86C`).
 - **A frame smaller than the build's, with two objects at one offset:** the original ended the first object's scope with `{ }` before the second was declared, so ProDG gave both the same slot (ANTCharEntity `fn_7F07BFF8`: the vectors, then the `TRef`).
-- **A base class's inline virtual called by name** (`ANTWorldEntity::Unk7F084810(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
+- **A base class's inline virtual called by name** (`ANTWorldEntity::SetState(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
 - **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `TUnkHudPair`).
 - **Int and float parameter order:** ints and floats take registers from separate sequences, so `(TINT, TINT, TFLOAT, TFLOAT)` and `(TINT, TFLOAT, TINT, TFLOAT)` use the same registers. The order still shows in a caller: the argument moves before a call are scheduled in parameter order, so try the interleavings when only those moves differ. The callee's prologue shows it too: it copies the incoming registers to saved ones in parameter order (`mr r28,r4; fmr f28,f1; fmr f29,f2; mr r27,r5` is `(TINT, TFLOAT, TFLOAT, TINT)`, Unk7F1AAA8C). A scan of every near-miss diff for a float/int move swapped just before a `bl` found six callees declared in the wrong order (AProjectileVlad, AModelInstance, ANTCharEntity, Unk7F1DB3D8, AGUIDisplayContext); the parameter names were ours, so rename the symbol with the new mangling. When every later position matches (AGUIDisplayContext::Unk7F032190), say so in a comment.
 - **A float `while` loop whose first test is the exact reverse of its last** (`cror eq,gt` + `bso` at the top, `blt` at the bottom) only comes from a file built with `-ffast-math`: see docs/compiler.md, "`-ffast-math` in some files".
@@ -2074,7 +2074,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **Read before the increment:** with the list pointer read through such an inline, `list[++i]` reads the list pointer before storing `i` (as the original does); `i++; list[i]` reads it after the store (the compiler can't move a load through a register past the store).
 - **Float tests in an `||` of `&&`s:** each half shows its own form: `!(a <= b)` (`cror un,eq,lt`), `a >= b` jumping to the body (`cror un,eq,gt; bso`), `!(a >= b)` and `!(a > b)` (plain `bgt` past the body). Write each comparison in the form its branch shows; `a > b` gives `ble` and `a <= b` gives `cror ...; bns`.
 - **Two-level clamp written per component:** `if (!(x <= -e) && x < 0) x = -e; else if (!(x >= e) && !(x <= 0)) x = e;` shares one `stfs` for both stores. A shared `static inline` helper taking `TFLOAT &` gives the same first component but addresses the others through a pointer (`lfsu`).
-- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`Unk7F08461C(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
+- **Base-class virtuals called through `this` vs data through a base pointer:** in a class whose `ANTCharEntity` part is at +0x10, the original's `lwz r9, 0x24(r31)` (vtable from `this`) with `add r3, r30, r3` (`r30 = this + 0x10`) is a call written without the `pChar` local (`SetVisible(0)`); data reads through `pChar` use `r30`. Calling through `pChar->` loads the vtable from `r30 + 0x14` instead.
 - **A local holding a call result whose argument is a temporary:** `p = Find(TPString8::Create(...)); m_a[i] = p;` stores after the temporary's destructor; `m_a[i] = Find(TPString8::Create(...));` stores before it.
 - **Early `return false` for a failed test:** `if (!f()) return false; ... return expr;` gives `beq` to a shared `li r3,0` at the end. `if (f()) { ... return expr; } return false;` loads `li r3,0` before the `beq` instead.
 - **Inline `TObject::IsA(pClass)`:** the original loading `&X::ms_oClass` into a saved register before the `GetClass()` call is the inline `obj.IsA(&X::ms_oClass)`; `obj.GetClass()->IsA(&X::ms_oClass)` loads the class address after the call.
@@ -2534,7 +2534,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ### Findings from AEnemySchedule (schedule slots 16 and 17)
 
 - **Where a shared tail lands:** when several `case`s end with the same call
-  (`Unk7F1C1A70(dt)`), ProDG cross-jumps them into one copy placed at the last
+  (`UpdateMoveTask(dt)`), ProDG cross-jumps them into one copy placed at the last
   occurrence in source order. A statement after the `switch` puts the copy at
   the end of the function instead. If the original's copy sits inside a case
   (here right after case 0x1D's own call), write `f(dt); return;` in each case

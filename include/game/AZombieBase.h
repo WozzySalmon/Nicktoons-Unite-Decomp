@@ -42,21 +42,21 @@ public:
     AZombieBase(const TPString8 &a_rName);
     virtual ~AZombieBase();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                                // slot 11
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime);                      // slot 25
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties);                   // slot 34
-    virtual void Unk7F084654();                                                   // slot 35
-    virtual TINT Unk7F084688();                                                   // slot 45
+    virtual void Tick(TFLOAT a_fDeltaTime);                                // slot 11
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime);                      // slot 25
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F1A4FF8"); // slot 33
+    virtual void ProcessParams(class AEntityParams *a_pProperties);                   // slot 34
+    virtual void PostCreate();                                                   // slot 35
+    virtual TINT IsDead();                                                   // slot 45
     // TTRUE while a ghost possesses it or it has an enemy to spawn.
     virtual TBOOL Unk7F0846BC();                                                  // slot 52
     virtual TFLOAT Unk7F07FA60();                                                 // slot 110
-    virtual TINT Unk7F080484();                                                   // slot 111
-    virtual void Unk7F07C2F0(TINT a_iUnk);                                        // slot 133
-    virtual void *Unk7F079730();                                                  // slot 134
-    virtual void Unk7F0797A4();                                                   // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime);                                // slot 141
+    virtual TINT CanBeControlled();                                                   // slot 111
+    virtual void PlayStateAnimation(TINT a_iUnk);                                        // slot 133
+    virtual void *CreateBehaviour();                                                  // slot 134
+    virtual void CreateSchedule();                                                   // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime);                                // slot 141
     virtual TINT Unk7F1A6650();                                                   // slot 145
 
     // Reads the first entry of the property list: the enemy to spawn and its
@@ -116,9 +116,9 @@ inline TBOOL AZombieBase::IsPossessed() const { return m_oSpawn.m_iType != -1 ||
 
 // The inline virtual functions, in the order the original emits them.
 inline TINT AZombieBase::Unk7F1A6650() { return -1; }
-inline TINT AZombieBase::Unk7F080484() { return IsPossessed() && m_iUnk328; }
+inline TINT AZombieBase::CanBeControlled() { return IsPossessed() && m_iUnk328; }
 inline TBOOL AZombieBase::Unk7F0846BC() { return IsPossessed(); }
-inline TINT AZombieBase::Unk7F084688() { return 0; }
+inline TINT AZombieBase::IsDead() { return 0; }
 inline TFLOAT AZombieBase::Unk7F07FA60() { return 2.5f; }
 
 #endif

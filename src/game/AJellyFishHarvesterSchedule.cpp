@@ -35,42 +35,42 @@ void AJellyFishHarvesterSchedule::DeinitialiseClass() {}
 
 AJellyFishHarvesterSchedule::AJellyFishHarvesterSchedule()
 {
-    Unk7F1C17FC(0, s_aiUnkTasksJF, 12);
-    Unk7F1C17FC(1, s_aiUnkTasksJF, 12);
+    AppendCustomInterruptToSchedule(0, s_aiUnkTasksJF, 12);
+    AppendCustomInterruptToSchedule(1, s_aiUnkTasksJF, 12);
 }
 
-void AJellyFishHarvesterSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AJellyFishHarvesterSchedule::OnTaskFailed(TINT a_iUnk)
 {
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
 void AJellyFishHarvesterSchedule::Unk7F0E8364(TINT a_iUnk)
 {
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, TFALSE);
+    AEnemySchedule::OnTaskFinished(a_iUnk, TFALSE);
 }
 
-TBOOL AJellyFishHarvesterSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AJellyFishHarvesterSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x61:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x46, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x46, -1.0f);
         return TTRUE;
     case 0x62:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x47, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x47, -1.0f);
         return TTRUE;
     case 0x63:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x48, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x48, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x61:
-        Unk7F1C1A70(a_fDeltaTime);
+        UpdateMoveTask(a_fDeltaTime);
         // fall through
     case 0x62:
     case 0x63: {
@@ -80,18 +80,18 @@ void AJellyFishHarvesterSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void *AJellyFishHarvesterSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AJellyFishHarvesterSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
     if (a_iUnk >= g_oUnk80128CDC.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80128CDC.m_iUnk0 + 3);
     if (bInRange)
         return g_oUnk80128CDC.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AJellyFishHarvesterSchedule::StrippedConstant()

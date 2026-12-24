@@ -28,15 +28,15 @@ void AShieldCrockerValve::Unk7F1ECBF8()
     AShield::Unk7F1ECBF8();
 }
 
-void AShieldCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldCrockerValve::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C == 1)
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
 }
 
-void AShieldCrockerValve::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldCrockerValve::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
 }
 
 TFLOAT AShieldCrockerValve::UnkStrippedZero()

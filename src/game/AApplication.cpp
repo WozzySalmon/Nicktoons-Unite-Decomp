@@ -485,7 +485,7 @@ void AApplication::Shutdown(TBOOL a_bUnk)
 {
     if (AGameStateController::IsSingletonCreated()) {
         if (AGameStateController::ms_pSingleton->GetUnk()->IsA(&SaveLoad::ms_oClass) == TTRUE)
-            ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetUnk())->Unk7F241110();
+            ((SaveLoadSKU *)AGameStateController::ms_pSingleton->GetUnk())->CancelJob();
     }
     fn_8003A4B4();
     fn_80025D44(1);

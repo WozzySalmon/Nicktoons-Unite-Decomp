@@ -28,7 +28,7 @@ APropDoorElectric::~APropDoorElectric()
 {
 }
 
-void APropDoorElectric::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorElectric::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk1AC == 0)
         Unk7F141C54();
@@ -52,16 +52,16 @@ void APropDoorElectric::Unk7F141C54()
 
 TSTRIPPED TFLOAT APropDoorElectric::UnkStripped() { return -1.0f; }
 
-void APropDoorElectric::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropDoorElectric::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     ATriggerUtil *pBase = static_cast<ATriggerUtil *>(this);
-    pBase->ATriggerUtil::Unk7F0828CC(a_pProperties);
+    pBase->ATriggerUtil::ProcessParams(a_pProperties);
 }
 
-void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropDoorElectric::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropStatic::Unk7F083FF4(a_rcTransform);
+    AWorldPropStatic::SetMatrix(a_rcTransform);
 
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oMatrix = a_rcTransform;
@@ -75,14 +75,14 @@ void APropDoorElectric::Unk7F083FF4(const TMatrix44 &a_rcTransform)
     v.y = TMath::Abs(v.y);
     v.z = TMath::Abs(v.z);
 
-    Unk7F082B04(v);
-    Unk7F0827A0();
+    SetHalfSize(v);
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = v;
 }
 
-void APropDoorElectric::Unk7F084118(const TVector4 &a_rcPosition)
+void APropDoorElectric::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropStatic::Unk7F084118(a_rcPosition);
+    AWorldPropStatic::SetPosition(a_rcPosition);
 
     for (TINT i = 0; i < 3; i++) {
         TVector4 v = a_rcPosition;
@@ -91,9 +91,9 @@ void APropDoorElectric::Unk7F084118(const TVector4 &a_rcPosition)
     }
 }
 
-void APropDoorElectric::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropDoorElectric::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropStatic::Tick(a_fDeltaTime);
 
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 3; i++)
@@ -101,9 +101,9 @@ void APropDoorElectric::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorElectric::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void APropDoorElectric::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
-    ANTWorldEntityStaticMesh::Unk7F083414(a_pUnk, a_iCount);
+    ANTWorldEntityStaticMesh::UpdateVisibility(a_pUnk, a_iCount);
 
     if (m_iUnk1AC == 0 && (m_ucUnkB8 & 0x10)) {
         for (TINT i = 0; i < 3; i++)

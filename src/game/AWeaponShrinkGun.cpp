@@ -55,7 +55,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         if (*ppTarget != TNULL) {
             ANTWorldEntity *pTarget = ppTarget[-1];
             oFrom = pTarget->m_vTranslation;
-            oFrom.y -= pTarget->Unk7F084640()->y;
+            oFrom.y -= pTarget->GetHalfSize()->y;
         }
         else {
             oFrom = oPos;
@@ -82,7 +82,7 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 ANTWorldEntity *pBest = TNULL;
                 TFLOAT fBest = lbl_801984EC;
                 TVector4 oBase = ppTargets[m_iUnk2E4]->m_vTranslation;
-                oBase.y -= ppTargets[m_iUnk2E4]->Unk7F084640()->y;
+                oBase.y -= ppTargets[m_iUnk2E4]->GetHalfSize()->y;
                 for (TUINT32 i = 0; i < uiCount; i++) {
                     ANTWorldEntity *pCandidate = pFound[i].m_pEntity;
                     TFLOAT fDistance = TVector4::DistanceXZ(oBase, pCandidate->m_vTranslation);
@@ -94,11 +94,11 @@ void AWeaponShrinkGun::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                 if (pBest != TNULL) {
                     m_iUnk2E4++;
                     TVector4 oBestPos = pBest->m_vTranslation;
-                    oBestPos.y -= pBest->Unk7F084640()->y;
+                    oBestPos.y -= pBest->GetHalfSize()->y;
                     TVector4 oDiff = oBestPos - oBase;
                     if (oDiff.Magnitude() > 0.0f) {
                         m_aUnk10[m_iUnk2E4].Unk7F1DDF50(oBase, pBest);
-                        pBest->Unk7F084650(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
+                        pBest->HandleMessage(pEntity ? &static_cast<TObject &>(*pEntity) : TNULL, 5, &oPos);
                         ppTargets[m_iUnk2E4] = pBest;
                         return;
                     }
@@ -121,12 +121,12 @@ void AWeaponShrinkGun::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
         TObject &rObject = *pEntity;
         ANTWorldEntity *pTarget = pEntity->m_pUnk16C;
-        if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->Unk7F08466C()) {
+        if (!pTarget->GetClass()->IsA(pTargetClass) || !pTarget->IsResizing()) {
             TVector4 *pPos = &oPos;
             pEffect->Unk7F1DDF50(*pPos, pTarget);
             m_iUnk2E4 = iActive;
             m_aUnk2E8[0] = pTarget;
-            pTarget->Unk7F084650(pEntity ? &rObject : TNULL, 5, pPos);
+            pTarget->HandleMessage(pEntity ? &rObject : TNULL, 5, pPos);
             Unk7F18B524(a_bUnk, TTRUE);
         }
     }

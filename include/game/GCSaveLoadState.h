@@ -33,18 +33,18 @@ public:
     // first, a_iTitle a locale text shown above the question (-1: none).
     void Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected,
                      TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2);
-    void Unk7F244814(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
+    void Ask2(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
                      TINT a_iLabel1, TINT a_iLabel2);
     // The third command isn't stored: its answer's name reads m_iCommand3
     // as it is.
     void Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                      TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3);
-    void Unk7F244BE8(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3, TINT a_iSelected,
+    void Ask3(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3, TINT a_iSelected,
                      TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3);
     void Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                      TINT a_iCommand4, TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2,
                      TINT a_iLabel3, TINT a_iLabel4);
-    void Unk7F245078(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3, TINT a_iCommand4,
+    void Ask4(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3, TINT a_iCommand4,
                      TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3,
                      TINT a_iLabel4);
 

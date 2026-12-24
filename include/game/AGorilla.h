@@ -18,16 +18,16 @@ public:
     virtual ~AGorilla();
 
     virtual TFLOAT Unk7F084634(); // slot 27
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TINT Unk7F080484(); // slot 111, inline after the static initialiser
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TINT CanBeControlled(); // slot 111, inline after the static initialiser
     virtual void Unk7F08048C(); // slot 113
     virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual void Unk7F07C2F0(TINT a_iState); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL Unk145(); // slot 145, inline after the static initialiser
     virtual TINT Unk7F1A857C(const TVector4 &a_rcDirection, TFLOAT a_f1, TFLOAT a_f2, TINT a_iUnk); // slot 150
     // Stripped; only its -1.0f survives in the original's .rodata.
@@ -42,7 +42,7 @@ public:
     TINT m_iUnk2FC;      // 0x2FC
 };
 
-inline TINT AGorilla::Unk7F080484() { return 1; }
+inline TINT AGorilla::CanBeControlled() { return 1; }
 inline TBOOL AGorilla::Unk145() { return TTRUE; }
 
 #endif

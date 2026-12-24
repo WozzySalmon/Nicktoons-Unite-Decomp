@@ -28,21 +28,21 @@ TVibrator::~TVibrator()
 {
 }
 
-TBOOL TVibrator::Unk7F2ABF10(TInputGCDeviceController *a_pController)
+TBOOL TVibrator::Create(TInputGCDeviceController *a_pController)
 {
     m_uiFlags |= 1;
     m_pController = a_pController;
     return TTRUE;
 }
 
-void TVibrator::Unk7F2ABF2C()
+void TVibrator::Destroy()
 {
-    Unk7F2ABF64();
+    Reset();
     m_pController = TNULL;
     m_uiFlags = 0;
 }
 
-void TVibrator::Unk7F2ABF64()
+void TVibrator::Reset()
 {
     m_pSteps = TNULL;
     m_iNumSteps = 0;
@@ -51,17 +51,17 @@ void TVibrator::Unk7F2ABF64()
         m_pController->StopMotorHard();
 }
 
-void TVibrator::Unk7F2ABFA4(TINT a_iEnable)
+void TVibrator::Enable(TINT a_iEnable)
 {
     if (a_iEnable) {
         m_uiFlags |= 1;
     } else {
         m_uiFlags &= ~1;
-        Unk7F2ABF64();
+        Reset();
     }
 }
 
-void TVibrator::Unk7F2ABFF0(TFLOAT a_fDeltaTime)
+void TVibrator::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pController && (m_uiFlags & 1) && !(m_uiFlags & 2) && m_iStep < m_iNumSteps) {
         m_fTime += a_fDeltaTime;
@@ -87,7 +87,7 @@ void TVibrator::Unk7F2ABFF0(TFLOAT a_fDeltaTime)
     }
 }
 
-void TVibrator::Unk7F2AC0E0(TINT a_iPause)
+void TVibrator::Pause(TINT a_iPause)
 {
     if (m_pController) {
         if (a_iPause) {
@@ -95,12 +95,12 @@ void TVibrator::Unk7F2AC0E0(TINT a_iPause)
             m_pController->StopMotorHard();
         } else {
             m_uiFlags &= ~2;
-            Unk7F2ABFF0(0.0f);
+            Update(0.0f);
         }
     }
 }
 
-TBOOL TVibrator::Unk7F2AC144(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps)
+TBOOL TVibrator::RunScript(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps)
 {
     if (m_pController && m_iStep >= m_iNumSteps) {
         m_pSteps = a_pSteps;

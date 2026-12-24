@@ -62,7 +62,7 @@ void AProjectileWaterCannon::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
-        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
             if (!pResult->m_pUnk34->IsA(&AJellyFishHarvester::ms_oClass)) {
@@ -90,8 +90,8 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     for (TUINT32 i = 0; i < uiCount; ++i) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(apFound[i].m_pEntity);
-            if (pPlayer->Unk7F084688() == 0)
-                pPlayer->Unk7F084650(static_cast<TObject *>(this), 0x53, const_cast<TVector4 *>(&a_rPosition));
+            if (pPlayer->IsDead() == 0)
+                pPlayer->HandleMessage(static_cast<TObject *>(this), 0x53, const_cast<TVector4 *>(&a_rPosition));
         }
     }
 
@@ -107,11 +107,11 @@ void AProjectileWaterCannon::Unk7F189BE0(const TVector4 &a_rPosition)
     TFLOAT fDistance = 3.0f;
     ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
     TVector4 vPosition = m_vUnk10 + TVector4::VEC_NEGY;
-    if (pCollision->Unk7F063950(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
-        if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
+    if (pCollision->CollideRayUp(fDistance, TNULL, &vPosition, &vHit, &vNormal) == 1) {
+        if (__builtin_fabsf(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
             vNormal.Negate3(vNormal);
             TMatrix44 mtx = TMatrix44::IDENTITY;
-            mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+            mtx.LookAtDirection(vNormal, TVector4::VEC_POSZ);
             TVector4 vUp = mtx.AsBasisVector4(BASISVECTOR_UP);
             mtx.AsBasisVector4(BASISVECTOR_UP) = mtx.AsBasisVector4(BASISVECTOR_FORWARD);
             vUp.Negate3(vUp);

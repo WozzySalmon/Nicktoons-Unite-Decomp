@@ -34,7 +34,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
       m_oUnk170(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pUnk1E0(TNULL), m_pUnk1E4(TNULL), m_pUnk1E8(TNULL)
 {
-    Unk7F083FF4(TMatrix44::IDENTITY);
+    SetMatrix(TMatrix44::IDENTITY);
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->Unk7F05CBEC();
     oModel->Unk7F05CD80(1);
@@ -44,8 +44,8 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     m_refUnk15C->m_uiUnk14 |= 0x10;
     m_refUnk15C->Unk7F05C808();
     m_refUnk15C->Unk7F05CD80(1);
-    Unk7F08461C(0);
-    Unk7F0823C4(0);
+    SetVisible(0);
+    SetInHash(0);
 }
 
 APhaseSoldierSummon::~APhaseSoldierSummon()
@@ -80,14 +80,14 @@ void APhaseSoldierSummon::Unk81()
         m_iUnk150 = 1;
         m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184;
         Unk7F1E7BB8(0.0f);
-        Unk7F08461C(1);
+        SetVisible(1);
         m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
             AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->Unk7F233D80();
             m_oUnk170.Unk7F1E8F50(pParticle);
         }
-        Unk7F084118(m_pUnk158->m_vTranslation);
+        SetPosition(m_pUnk158->m_vTranslation);
     }
     m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
@@ -111,7 +111,7 @@ void APhaseSoldierSummon::Unk82()
 void APhaseSoldierSummon::Unk7F1E7910()
 {
     m_iUnk150 = 0;
-    Unk7F08461C(0);
+    SetVisible(0);
     m_pAnimD0->KillAllAnimations();
     m_oUnk170.Unk7F1E8FDC();
     if (m_pUnk1E0) {
@@ -124,7 +124,7 @@ void APhaseSoldierSummon::Unk7F1E7910()
     }
 }
 
-void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnk150) {
     case 1: {
@@ -149,13 +149,13 @@ void APhaseSoldierSummon::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
     }
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_oUnk170.Unk7F1E9014(a_fDeltaTime);
 }
 
-void APhaseSoldierSummon::Unk7F084118(const TVector4 &a_rcPosition)
+void APhaseSoldierSummon::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     m_refUnk15C->Unk7F05BEC0(a_rcPosition);
     if (m_pUnk1E4)
         ((AParticle *)m_pUnk1E4)->m_vUnk20 = a_rcPosition;
@@ -164,15 +164,15 @@ void APhaseSoldierSummon::Unk7F084118(const TVector4 &a_rcPosition)
     m_oUnk170.Unk7F1E90B8(a_rcPosition);
 }
 
-void APhaseSoldierSummon::Unk7F083C50()
+void APhaseSoldierSummon::PreRenderUpdate()
 {
-    ANTWorldEntityAnimated::Unk7F083C50();
+    ANTWorldEntityAnimated::PreRenderUpdate();
     m_refUnk15C->Unk7F05D8B4();
 }
 
-void APhaseSoldierSummon::Unk7F08461C(TINT a_iUnk)
+void APhaseSoldierSummon::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     m_refUnk15C->Unk7F05C010(a_iUnk);
 }
 

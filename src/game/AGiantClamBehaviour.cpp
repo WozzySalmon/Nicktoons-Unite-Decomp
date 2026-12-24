@@ -50,12 +50,12 @@ TINT AGiantClamBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-TINT AGiantClamBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
+TINT AGiantClamBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
 {
     TClass *pPlayerClass = &APlayerEntity::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pPlayerClass)) {
         TBOOL bResult = TFALSE;
-        if (a_pEntity->Unk7F0803B8() != 0 || a_pEntity->Unk7F07DB8C() != 0 || a_pEntity->Unk7F084688() != 0)
+        if (a_pEntity->Unk7F0803B8() != 0 || a_pEntity->Unk7F07DB8C() != 0 || a_pEntity->IsDead() != 0)
             bResult = TTRUE;
         return bResult;
     }
@@ -72,46 +72,46 @@ TINT AGiantClamBehaviour::Unk7F1B91EC(ANTCharEntity *a_pEntity)
     return 1;
 }
 
-void AGiantClamBehaviour::Unk7F1B7760()
+void AGiantClamBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
 
     if (((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_pUnk430 != TNULL) {
-        Unk7F1B9C64(Unk7F1B9C6C());
+        SetSelectedEnemy(ChooseEnemy());
     }
 
     TINT iSchedule = 0x3F;
-    Unk7F1B8028();
+    UpdateEnvironment();
     TBOOL bSkipChecks = TTRUE;
     if ((((AGiantClam *)((TUINT8 *)m_pUnk0C - 0x10))->m_oUnk3D4.m_Values[0] & 8) == 0)
         bSkipChecks = TFALSE;
-    if (bSkipChecks == TFALSE && Unk7F1B9338() != TNULL) {
+    if (bSkipChecks == TFALSE && GetSelectedEnemy() != TNULL) {
         TVector4 sPos;
         TVector4 sDelta;
         TVector4 sFacing;
-        Unk7F1B7F84(&sPos);
+        GetEnemyPosition(&sPos);
         TFLOAT fDistance = TVector4::DistanceXZ(sPos, ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation);
         TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
 
-        if (((ANTCharEntity *)Unk7F1B9338())->IsA(&ANTCharEntity::ms_oClass)) {
-            if (((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0
-                || ((ANTCharEntity *)Unk7F1B9338())->Unk7F07DB8C() != 0) {
-                Unk7F1B9C64(Unk7F1B9C6C());
+        if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&ANTCharEntity::ms_oClass)) {
+            if (((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != 0
+                || ((ANTCharEntity *)GetSelectedEnemy())->Unk7F07DB8C() != 0) {
+                SetSelectedEnemy(ChooseEnemy());
                 return;
             }
         }
 
-        if (((ANTCharEntity *)Unk7F1B9338())->IsA(&APlayerEntity::ms_oClass)
-            && ((ANTCharEntity *)Unk7F1B9338())->Unk7F0803B8() != 0) {
+        if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&APlayerEntity::ms_oClass)
+            && ((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != 0) {
             iSchedule = 0x3F;
         } else if (fHeight >= -0.5f && fHeight <= 1.0f
                    && fDistance <= TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04) {
             iSchedule = 0x3C;
-            Unk7F1B7F84(&sDelta);
+            GetEnemyPosition(&sDelta);
             sDelta -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             sDelta.NormaliseXZ();
-            sFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+            sFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
             sFacing.NormaliseXZ();
             TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
             TFLOAT fFov = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
@@ -122,17 +122,17 @@ void AGiantClamBehaviour::Unk7F1B7760()
         }
     }
 
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGiantClamSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
 }
 
-TUnk7F0AEBDCNode *AGiantClamBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *AGiantClamBehaviour::ChooseEnemy()
 {
     if (m_pUnk24.IsEmpty() == 1)
         return TNULL;
-    return (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    return (TUnk7F0AEBDCNode *)FindBestEnemy();
 }
 
-T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()
+T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
 {
     TUnk7F0AEBDCNode *pBest = TNULL;
     TFLOAT fBest = TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
@@ -146,7 +146,7 @@ T2GenericDList::Node *AGiantClamBehaviour::Unk7F1B9280()
                                                 it->m_pUnk08->m_vTranslation);
         vDirection = it->m_pUnk08->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         vDirection.NormaliseXZ();
-        vFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        vFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if (fDistance < fBest &&
@@ -167,4 +167,4 @@ inline TFLOAT AGiantClamBehaviour::Unk7F1B9C14()
     return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
 }
 
-inline void AGiantClamBehaviour::Unk7F1B88AC(TObject *, TINT, const TVector4 &) {}
+inline void AGiantClamBehaviour::HandleMessage(TObject *, TINT, const TVector4 &) {}

@@ -22,17 +22,17 @@ AMusicTrigger::AMusicTrigger()
 
 AMusicTrigger::~AMusicTrigger() {}
 
-void AMusicTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void AMusicTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     TINT iMusic;
     a_pProperties->Unk7F069E58(iMusic, "Music");
     m_iUnk100 = iMusic;
     TBOOL bPlayImmediately = TFALSE;
     a_pProperties->Unk7F069CC4(bPlayImmediately, "PlayImmediately");
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
 }
 
-void AMusicTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AMusicTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)
@@ -45,7 +45,7 @@ void AMusicTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pU
     }
 }
 
-void AMusicTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AMusicTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 1 && m_iUnk104 == 0) {
         if (m_iUnk100 == -2)

@@ -20,9 +20,9 @@ public:
 
     // The names are those of the shared slots in ANTWorldEntity.h: fncmp
     // pairs this unit's functions at slots 11, 34 and 35.
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
 
     // Starts or stops the sound at 0x144 (an address name: the function at
     // fn_7F1351BC has no name in the game or in the Toshi decomps).

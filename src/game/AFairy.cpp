@@ -37,7 +37,7 @@ AFairy::AFairy()
     : m_iUnk170(1), m_pAnim174(TNULL), m_pUnk178(TNULL), m_iUnk17C(-1),
       m_fUnk180(0.0f), m_fUnk184(0.0f), m_pUnk188(TNULL)
 {
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 AFairy::~AFairy()
@@ -60,9 +60,9 @@ AFairy::~AFairy()
     }
 }
 
-void AFairy::Unk7F0828CC(AEntityParams *a_pProperties)
+void AFairy::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     m_iUnk17C = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8("c_spine"));
 
@@ -89,9 +89,9 @@ static inline void SetPosition(AParticle *a_pParticle, TVector4 a_vPosition)
     a_pParticle->m_vUnk10 = a_vPosition;
 }
 
-void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AFairy::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     m_fUnk180 += a_fDeltaTime;
     if (m_pUnk178) {
@@ -108,9 +108,9 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk170 == 0 && Unk7F1A3B84(a_fDeltaTime)) {
         if (m_pUnk178)
             m_pUnk178->Unk7F05C010(0);
-        Unk7F08461C(0);
-        ATriggerUtil::Unk7F13F230(this);
-        Unk7F0823C4(TFALSE);
+        SetVisible(0);
+        ATriggerUtil::TriggerAllTargets(this);
+        SetInHash(TFALSE);
 
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F60, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_801971B4, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
@@ -133,16 +133,16 @@ void AFairy::Unk7F082B5C(TFLOAT a_fDeltaTime)
                                     pRandom->GetFloatMinMax(-1.0f, 1.0f), 1.0f);
                 oDirection.Normalise();
                 TVector4 vOffset = oDirection * 0.5f;
-                SetPosition(pParticle, oMatrix.GetTranslation() + vOffset);
+                ::SetPosition(pParticle, oMatrix.GetTranslation() + vOffset);
             }
             m_fUnk184 = 0.0f;
         }
     }
 }
 
-void AFairy::Unk7F083C50()
+void AFairy::PreRenderUpdate()
 {
-    AWorldPropAnimated::Unk7F083C50();
+    AWorldPropAnimated::PreRenderUpdate();
 
     if (m_pUnk178) {
         TMatrix44 oMatrix;
@@ -153,7 +153,7 @@ void AFairy::Unk7F083C50()
     }
 }
 
-void AFairy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AFairy::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk170 == 1 && a_iUnk == 0x8E) {
         m_iUnk170 = 0;
@@ -162,9 +162,9 @@ void AFairy::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void AFairy::Unk7F082814(TBOOL a_bOn)
+void AFairy::OnVisibilityChanged(TBOOL a_bOn)
 {
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
     if (a_bOn == 1) {
         if (!m_pUnk188) {
@@ -189,9 +189,9 @@ TBOOL AFairy::Unk7F08469C()
 
 TBOOL AFairy::Unk7F1A3B84(TFLOAT a_fDeltaTime)
 {
-    if (m_pAnimD0->Unk7F020E64(s_strAnimDestAFairy.m_oString)) {
-        TFLOAT fStart = m_pAnimD0->Unk7F020F20(s_strAnimDestAFairy.m_oString);
-        TFLOAT fEnd = m_pAnimD0->Unk7F020F98(s_strAnimDestAFairy.m_oString);
+    if (m_pAnimD0->IsPlayingAnimation(s_strAnimDestAFairy.m_oString)) {
+        TFLOAT fStart = m_pAnimD0->GetAnimationTime(s_strAnimDestAFairy.m_oString);
+        TFLOAT fEnd = m_pAnimD0->GetAnimationDuration(s_strAnimDestAFairy.m_oString);
         return (fStart + a_fDeltaTime) >= fEnd;
     }
     return TFALSE;

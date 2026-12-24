@@ -23,7 +23,7 @@ public:
     // returns this, so neither is a constructor. Which one is the Set that
     // OpenToshi has, and what the other is, can't be seen.
     void Unk7F2948EC(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
-    void Unk7F294944(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
+    void Set(const TVector3 &a_rcPoint1, const TVector3 &a_rcPoint2, const TVector3 &a_rcPoint3);
 
     // The signed distance of a point from the plane. OpenToshi has a
     // GetDistance too, but its sum starts at y; TMath::SweptSphereVsTriangle

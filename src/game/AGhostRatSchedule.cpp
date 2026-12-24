@@ -22,9 +22,9 @@ TObject *AGhostRatSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_p
 
 AGhostRatSchedule::AGhostRatSchedule()
 {
-    Unk7F1C17FC(1, &lbl_80197E4C, 1);
-    Unk7F1C17FC(4, &lbl_80197E4C, 1);
-    Unk7F1C17FC(0, &lbl_80197E4C, 1);
+    AppendCustomInterruptToSchedule(1, &lbl_80197E4C, 1);
+    AppendCustomInterruptToSchedule(4, &lbl_80197E4C, 1);
+    AppendCustomInterruptToSchedule(0, &lbl_80197E4C, 1);
 }
 
 void *AGhostRatSchedule::Unk7F0F87D8()
@@ -57,30 +57,30 @@ void AGhostRatSchedule::InitialiseClass()
 
 void AGhostRatSchedule::DeinitialiseClass() {}
 
-TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
 {
     TFLOAT fZero = 0.0f;
     m_pUnk18->m_fUnkC = fZero;
     switch (a_iUnk) {
     case 0x6C: {
-        TVector4 oDir = ((ANTCharEntity *)m_pUnk0C)->Unk7F084050();
+        TVector4 oDir = ((ANTCharEntity *)m_pUnk0C)->GetFacing();
         oDir.Multiply(-3.0f);
         oDir.y = fZero;
         ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
         TVector4 oTarget = pEntity->m_vTranslation + oDir;
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(oTarget, 0, 0.01f, 0);
+        return !((AAINavigator *)m_pUnk24)->BuildPath(oTarget, 0, 0.01f, 0);
     }
     case 0x6D:
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_vTranslation, 0,
+        return !((AAINavigator *)m_pUnk24)->BuildPath(((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_vTranslation, 0,
                                                         ((AGhostRat *)Unk7F0F87D8())->m_pUnk400->m_fUnk80, 0);
     case 0x6E:
         ((AGhostRat *)Unk7F0F87D8())->Unk7F0F7F00();
         return TTRUE;
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
         return !((AAINavigator *)m_pUnk24)
-                    ->Unk7F1BD1FC(((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
+                    ->BuildPath(((AAIBehaviour *)m_pUnk20)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0);
     }
     case 0x0F: {
         m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
@@ -90,62 +90,62 @@ TBOOL AGhostRatSchedule::Unk7F1C0EC0(TINT a_iUnk)
     default:
         break;
     }
-    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    return AEnemySchedule::StartTask(a_iUnk);
 }
 
-void AGhostRatSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x6F:
         m_fUnk5C -= a_fDeltaTime;
         if (m_fUnk5C <= 0.0f) {
             if (((AAINavigator *)m_pUnk24)
-                    ->Unk7F1BD1FC(((AAIBehaviour *)m_pUnk20)->Unk7F1B7858(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
-                Unk7F1C0C58(0x6F, TFALSE);
+                    ->BuildPath(((AAIBehaviour *)m_pUnk20)->GetWanderPosition(g_pUnk80195B40->m_fUnk14), 0, 0.01f, 0))
+                OnTaskFinished(0x6F, TFALSE);
             else
                 m_fUnk5C = g_pUnk80195B40->m_fUnk10;
         } else {
-            Unk7F1C1A70(a_fDeltaTime);
+            UpdateMoveTask(a_fDeltaTime);
         }
         return;
     case 0x6C:
     case 0x6D:
     case 0x6E:
-        Unk7F1C0C58(a_iUnk, TFALSE);
+        OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x0F:
         if (m_pUnk18->Unk7F0E8424() == 0.0f) {
             m_fUnk58 -= a_fDeltaTime;
             if (m_fUnk58 > 0.0f)
                 return;
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
             return;
         }
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         return;
     }
 }
 
-void AGhostRatSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x0F) {
         TUINT32 uiRat = (TUINT32)Unk7F0F87D8() + 0x10;
         ((ANTCharEntity *)uiRat)->Unk7F07F5BC(1);
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-void *AGhostRatSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AGhostRatSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80129390.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80129390.m_iUnk0 + 5);
     if (bInRange)
         return g_oUnk80129390.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oClass,
@@ -158,7 +158,7 @@ TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oCl
 TUnk7F1C27E4Table<6> g_oUnk80129390;
 
 // Stand-in for an inline member removed by the original linker: it leaves
-// the -1.0f after Unk7F1C0358's 0.01f in this unit's .rodata (TSTRIPPED).
+// the -1.0f after UpdateTask's 0.01f in this unit's .rodata (TSTRIPPED).
 TFLOAT AGhostRatSchedule::StrippedConstant()
 {
     static const TFLOAT s_fNegOne[1] = {-1.0f};

@@ -156,7 +156,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
         switch (eMoveResult) {
         case 2:
             if (m_CurrentGoal.m_eMoveType != 1 &&
-                !static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIBehaviour>()->Unk7F1B88A4(eMoveResult) &&
+                !static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIBehaviour>()->OnMoveBlocked(eMoveResult) &&
                 AttemptSteer(a_fDeltaTime))
                 break;
         case 0:
@@ -179,7 +179,7 @@ void AAINavigator::Unk9(TFLOAT a_fDeltaTime)
 void AAINavigator::Unk7F1BCC74() {}
 void AAINavigator::Unk7F1BCC78() {}
 
-void AAINavigator::Unk7F1BCC7C(TBOOL a_bStopMotor)
+void AAINavigator::Stop(TBOOL a_bStopMotor)
 {
     m_CurrentGoal.Reset();
     m_eState = STATE_None;
@@ -269,17 +269,17 @@ TBOOL AAINavigator::BuildPathNetwork(AAINode *a_pStartNode, AAINode *a_pGoalNode
         return TTRUE;
 
     m_fUnkE4 = 0.0f;
-    Unk7F1BCC7C(TFALSE);
+    Stop(TFALSE);
     ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pUnk0C);
     if (pEntity->m_oUnk84.IsSet(1)) {
-        pEntity->Unk7F084118(a_pStartNode->m_vPosition);
+        pEntity->SetPosition(a_pStartNode->m_vPosition);
         if (m_pPathFinder->PathFindNetwork(a_pStartNode, a_pGoalNode, m_pPath) == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
             m_eState = STATE_Moving;
             return TFALSE;
         }
     }
-    Unk7F1BCC7C(TTRUE);
+    Stop(TTRUE);
     return TTRUE;
 }
 
@@ -290,9 +290,9 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
         return TTRUE;
 
     m_fUnkE4 = 0.0f;
-    Unk7F1BCC7C(TFALSE);
+    Stop(TFALSE);
     TVector4 vStart;
-    static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+    static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
     TINT eResult;
     if (TVector4::DistanceSq(a_pGoalNode->m_vPosition, vStart) <= lbl_801981C8) {
         eResult = m_pPathFinder->PathFindLocal(vStart, a_pGoalNode->m_vPosition, m_pPath, a_fRadius);
@@ -309,7 +309,7 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
         }
     }
     if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
         eResult = m_pPathFinder->PathFindNetwork(vStart, a_pGoalNode, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -317,11 +317,11 @@ TBOOL AAINavigator::BuildPathLocal(AAINode *a_pGoalNode, void *a_pUnk, TFLOAT a_
             return TFALSE;
         }
     }
-    Unk7F1BCC7C(TTRUE);
+    Stop(TTRUE);
     return TTRUE;
 }
 
-TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
+TBOOL AAINavigator::BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
                                 const TVector4 *a_pFacing)
 {
     if (!static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pMotor->Unk15())
@@ -333,7 +333,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
     TVector4 vRayStart = a_rvGoal;
     vRayStart.y -= 0.5f;
     // The ray query that puts the goal on the ground.
-    ACollisionObject *pGround = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vRayStart,
+    ACollisionObject *pGround = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vRayStart,
                                TVector4::VEC_POSY, fDistance,
                                static_cast<ANTWorldEntity *>(m_pUnk0C)->m_pUnk20,
                                TNULL, 0, -0xB1, 0x27);
@@ -343,9 +343,9 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
 
     vGoal = vRayStart + TVector4::VEC_POSY * fDistance;
     m_fUnkE4 = 0.0f;
-    Unk7F1BCC7C(TFALSE);
+    Stop(TFALSE);
     TVector4 vStart;
-    static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+    static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
     TINT eResult;
     if (TVector4::DistanceSq(vGoal, vStart) <= lbl_801981C8) {
         eResult = m_pPathFinder->PathFindLocal(vStart, vGoal, m_pPath, a_fRadius);
@@ -362,7 +362,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
         }
     }
     if (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oUnk84.IsSet(1)) {
-        static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F0840F0(vStart);
+        static_cast<ANTWorldEntity *>(m_pUnk0C)->GetPosition(vStart);
         eResult = m_pPathFinder->PathFindNetwork(vStart, vGoal, m_pPath);
         if (eResult == 1) {
             SetGoalWaypoint(m_pPath->m_Path.Begin(), a_pFacing);
@@ -370,7 +370,7 @@ TBOOL AAINavigator::Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a
             return TFALSE;
         }
     }
-    Unk7F1BCC7C(TTRUE);
+    Stop(TTRUE);
     return TTRUE;
 }
 
@@ -380,7 +380,7 @@ void AAINavigator::Unk8()
     m_pPath = static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AAIPath>();
     m_pMotor = static_cast<AGndMotorComponent *>(
         static_cast<ANTWorldEntity *>(m_pUnk0C)->FindComponent<AMotorComponent>());
-    Unk7F1BCC7C(TTRUE);
+    Stop(TTRUE);
 }
 
 TINT AAINavigator::GetNumWaypointsLeft() const

@@ -19,7 +19,7 @@ TObject *AGoddardISDSchedule::CreateTObjectInPlace(void *a_pPtr) { return (TObje
 
 AGoddardISDSchedule::AGoddardISDSchedule()
 {
-    Unk7F1C17FC(1, s_aiGoddardTasks, 9);
+    AppendCustomInterruptToSchedule(1, s_aiGoddardTasks, 9);
 }
 
 void AGoddardISDSchedule::InitialiseClass()
@@ -47,7 +47,7 @@ void AGoddardISDSchedule::InitialiseClass()
 
 void AGoddardISDSchedule::DeinitialiseClass() {}
 
-TBOOL AGoddardISDSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AGoddardISDSchedule::StartTask(TINT a_iUnk)
 {
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
@@ -57,16 +57,16 @@ TBOOL AGoddardISDSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x73:
     case 0x74:
     case 0x75:
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     case 0xB:
-        Unk7F1C0C58(0xB, 0);
+        OnTaskFinished(0xB, 0);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGoddardISDSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x10:
@@ -75,27 +75,27 @@ void AGoddardISDSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x74:
     case 0x75:
         if (Unk7F0C7660())
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 0x72:
         if (Unk7F0C7660())
-            Unk7F1C0C58(0x72, 0);
+            OnTaskFinished(0x72, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void AGoddardISDSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AGoddardISDSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x72) {
         ANTCharEntity &oEntity = *static_cast<ANTCharEntity *>(static_cast<ANTWorldEntity *>(m_pUnk0C));
         static_cast<AGoddardISD &>(oEntity).Unk7F0E9BCC();
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void AGoddardISDSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     switch (a_iUnk) {
     case 0x73: {
@@ -111,7 +111,7 @@ void AGoddardISDSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         break;
     }
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
 TFLOAT AGoddardISDSchedule::Unk7F0C7600()
@@ -129,14 +129,14 @@ TFLOAT AGoddardISDSchedule::Unk7F0C7600()
     }
 }
 
-void *AGoddardISDSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AGoddardISDSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80128E84.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80128E84.m_iUnk0 + 4);
     if (bInRange)
         return g_oUnk80128E84.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AGoddardISDSchedule::StrippedNegOne() { return -1.0f; }

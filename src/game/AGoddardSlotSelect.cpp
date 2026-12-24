@@ -76,7 +76,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             delete m_pUnk60;
         m_pUnk60 = TNULL;
         m_pState140->Unk7F1D7474(5);
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
 
@@ -127,12 +127,12 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         case 2:
             m_pState140->Unk7F1D7494();
             m_pState140->Unk7F1D7474(0);
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         default:
             m_pState140->Unk7F1D7494();
             m_pState140->Unk7F1D7474(4);
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         }
         break;

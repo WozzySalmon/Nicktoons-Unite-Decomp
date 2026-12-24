@@ -48,19 +48,19 @@ APropAnemone::~APropAnemone()
     }
 }
 
-void APropAnemone::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropAnemone::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTramp::Unk7F082B5C(a_fDeltaTime);
+    APropTramp::Tick(a_fDeltaTime);
 
     if (m_iUnk1AC != 1)
         return;
-    if (!m_pAnimD0->Unk7F020ECC(lbl_80196E80))
+    if (!m_pAnimD0->IsAnimationDone(lbl_80196E80))
         return;
-    if (!m_pAnimD0->Unk7F020ECC(lbl_80196E4C))
+    if (!m_pAnimD0->IsAnimationDone(lbl_80196E4C))
         return;
     if (m_iUnk170 != 0)
         return;
-    if (!m_pAnimD0->Unk7F020C54(lbl_8019709C))
+    if (!m_pAnimD0->HasAnimation(lbl_8019709C))
         return;
     m_pAnimD0->PlayAnimation(lbl_8019709C);
 }
@@ -80,13 +80,13 @@ void APropAnemone::Unk7F084660()
     Unk7F15A3D4(m_iUnk1AC);
 }
 
-void APropAnemone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropAnemone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk1AC == 1)
-        APropTramp::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        APropTramp::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
 }
 
-void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x22 && m_iUnk1AC == 0) {
         const TClass *pWaterSprayClass = &AProjectileWaterSpray::ms_oClass;
@@ -99,16 +99,16 @@ void APropAnemone::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             if (pAnimation)
                 pAnimation->Unk7F0246C8(0.5f);
 
-            TFLOAT fLength = m_pAnimD0->Unk7F020F98(lbl_80196E80);
+            TFLOAT fLength = m_pAnimD0->GetAnimationDuration(lbl_80196E80);
             m_pAnimD0->GetModelRef()->Unk7F05D9BC(0, fLength);
         }
     }
 }
 
-void APropAnemone::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069CC4(m_iUnk1AC, "Alive");
-    APropTramp::Unk7F0828CC(a_pProperties);
+    APropTramp::ProcessParams(a_pProperties);
     APropAnemone::Unk03();
 
     if (m_iUnk1AC != 0)

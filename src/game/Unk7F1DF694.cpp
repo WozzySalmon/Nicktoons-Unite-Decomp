@@ -128,7 +128,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
         {
             TFLOAT fDistance = 10.0f;
             TUnk7F063540Hits oHits;
-            ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+            ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
                 if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
@@ -143,7 +143,7 @@ void TUnk7F1DF694::Unk7F1DF8B0()
         if (!bPlaced) {
             TFLOAT fDistance = 10.0f;
             TUnk7F063540Hits oHits;
-            ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+            ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
             TUnk7F063540HitsIterator oCur = oHits.Begin();
             if (pHit != TNULL) {

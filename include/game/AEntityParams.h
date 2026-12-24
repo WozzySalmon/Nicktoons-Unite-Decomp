@@ -6,7 +6,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
-// The property list passed to the world entities' slot 34 (Unk7F0828CC).
+// The property list passed to the world entities' slot 34 (ProcessParams).
 // Its float getter takes the property name as a plain C string (fn_7F069C10
 // compares it case-insensitively), so it is not PProperties.
 class TPString8;

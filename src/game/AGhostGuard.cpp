@@ -30,7 +30,7 @@ AGhostGuard::AGhostGuard()
     m_pUnk400->Unk7F18BA14(pChar);
 
     m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
-    this->AGhostGuard::Unk7F084708();
+    this->AGhostGuard::UpdateAttachments();
 
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     {
@@ -60,7 +60,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     return mResult;
 }
 
-void AGhostGuard::Unk7F084708()
+void AGhostGuard::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
@@ -74,7 +74,7 @@ void AGhostGuard::Unk7F084708()
 
 void AGhostGuard::Unk7F0DC9E4(void *a_pArg)
 {
-    static_cast<AGhostGuard *>(a_pArg)->Unk7F084708();
+    static_cast<AGhostGuard *>(a_pArg)->UpdateAttachments();
 }
 
 void AGhostGuard::Unk7F083758(TVector4 &a_rOut)
@@ -95,7 +95,7 @@ inline TINT AGhostGuard::Unk7F080474()
     return 0;
 }
 
-inline void AGhostGuard::Unk7F084654()
+inline void AGhostGuard::PostCreate()
 {
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }

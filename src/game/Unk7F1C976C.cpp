@@ -63,7 +63,7 @@ void TUnk7F1C976C::Unk01()
                     (TINT)(pColours->m_afUnk134[2] * 255.0f) << 8 | (TINT)(pColours->m_afUnk134[3] * 255.0f);
     T2GUITextureSection *pBar = Unk7F2AECAC("HighlightBar");
     m_pUnk128 = new T2GUIRectangle();
-    m_pUnk128->Unk7F2AE640((TFLOAT)(pBar->m_iUnk10 - pBar->m_iUnk08), (TFLOAT)(pBar->m_iUnk14 - pBar->m_iUnk0C));
+    m_pUnk128->Create((TFLOAT)(pBar->m_iUnk10 - pBar->m_iUnk08), (TFLOAT)(pBar->m_iUnk14 - pBar->m_iUnk0C));
     m_pUnk128->Unk7F2AE710(pBar);
     m_pUnk128->m_iUnk30 = m_pUnk128->m_iUnk2C = 4;
     m_pUnk128->m_iUnk3C = uiBar;

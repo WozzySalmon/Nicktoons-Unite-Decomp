@@ -19,9 +19,9 @@ public:
 
     TBOOL Unk7F01FFD8(TUnk7F01FFD8 *a_pObj);
     void Unk7F020110(TFLOAT a_fDistance);
-    void Unk7F020248(TFLOAT a_fDistance);
-    void Unk7F020380(TFLOAT a_fAngle);
-    void Unk7F0203A4(TFLOAT a_fAngle);
+    void MoveRight(TFLOAT a_fDistance);
+    void Turn(TFLOAT a_fAngle);
+    void Tilt(TFLOAT a_fAngle);
 
     // Stand-ins for stripped inline members; their real bodies are unknown.
     // Stripped moves along the other two axes; only their constants survive.

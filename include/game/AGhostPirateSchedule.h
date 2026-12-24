@@ -51,11 +51,11 @@ class AGhostPirateSchedule : public AGhostSchedule {
 public:
     AGhostPirateSchedule();
     
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual void Unk7F1C0B78(TINT a_iUnk); // slot 14
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TINT Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
+    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual TINT StartTask(TINT a_iUnk); // slot 16
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk7F0C7600(); // slot 19
     virtual TFLOAT Unk7F0C7648(); // slot 25
     virtual TFLOAT Unk7F0C7654(); // slot 26
@@ -63,7 +63,7 @@ public:
     // Stand-in for an empty string whose user was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
     // Stand-in for a member removed by the linker: its -1.0f is left in
-    // .rodata after Unk7F1C0358's 0.0f.
+    // .rodata after UpdateTask's 0.0f.
     static TSTRIPPED TFLOAT StrippedNegOne();
 
 

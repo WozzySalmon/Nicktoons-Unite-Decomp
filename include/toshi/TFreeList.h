@@ -21,7 +21,7 @@ public:
     // Frees the blocks of every free list (as OpenBarnyard's).
     static void DeinitialiseAll();
     // Frees the list's blocks. The name is unknown.
-    void Unk7F28EA14();
+    void FreeChunks();
 
     void *New(TUINT a_uiSize);
     void Delete(void *a_pData);

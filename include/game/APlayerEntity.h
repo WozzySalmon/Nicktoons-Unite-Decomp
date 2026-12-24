@@ -40,40 +40,40 @@ public:
     // are the parent's). Its unit, game/Unk7F09B16C.cpp, is still the
     // original's code; without these, a player class's vtable would hold
     // the parent's functions in these slots.
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual TBOOL Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
-    virtual TVector4 *Unk7F084640(); // slot 28
-    virtual TVector4 Unk7F0847A8(); // slot 29
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33
-    virtual void Unk7F084654(); // slot 35
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
+    virtual TVector4 *GetHalfSize(); // slot 28
+    virtual TVector4 GetCentre(); // slot 29
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) __asm__("fn_7F0A13D8"); // slot 33
+    virtual void PostCreate(); // slot 35
     virtual TINT Unk7F0846AC(); // slot 50
     virtual TINT Unk7F0803B0(); // slot 82
     virtual TBOOL Unk7F07DB44(TINT a_iUnk) __asm__("fn_7F0A4EBC"); // slot 83
     virtual TBOOL Unk7F07DB8C(); // slot 84
     virtual TINT Unk7F0803D4(); // slot 94
     virtual TINT Unk7F08045C(); // slot 97
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual TBOOL Unk7F080464(); // slot 104
     virtual TBOOL Unk7F08046C(); // slot 105
     virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
-    virtual void Unk7F07DA44(TINT a_iUnk) __asm__("fn_7F0A33AC"); // slot 122
+    virtual void AddLife(TINT a_iUnk) __asm__("fn_7F0A33AC"); // slot 122
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
-    virtual void *Unk7F079814(); // slot 135
+    virtual void *CreateMotor(); // slot 135
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime) __asm__("fn_7F0A07C4"); // slot 25
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708(); // slot 55
+    virtual void UpdateAttachments(); // slot 55
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
-    virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
+    virtual TBOOL SetWeapon(TINT a_iState); // slot 95
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime) __asm__("fn_7F0A1DC0"); // slot 141: the movement animation
 
     // Other functions of this unit that subclasses call.
     TBOOL Unk7F0A6934(TINT a_iState, TFLOAT a_fTime);
@@ -186,7 +186,7 @@ public:
     virtual TINT Unk7F09BDF0(void *a_pTarget) __asm__("fn_7F09BDF0"); // slot 164: the player tries to use a_pTarget (1 when it did)
     virtual void Unk7F09D298(TINT a_iUnk); // slot 165: picks the target
     virtual void Unk7F0A2F74(); // slot 166
-    virtual void Unk7F0A76E8(); // slot 167
+    virtual void PlayChargeAnimation(); // slot 167
     virtual void Unk7F0A76EC(TINT); // slot 168
     virtual TBOOL Unk7F09D7D0(ANTWorldEntity *a_pEntity); // slot 169
     virtual TINT Unk7F0A76F0(); // slot 170

@@ -85,7 +85,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkBC->m_fUnk80 = pBlock->m_fUnkD8;
 
     m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk150, fH);
+    m_pUnkC0->Create(fW * pBlock->m_fUnk150, fH);
     m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
     m_pUnkC0->Show();
@@ -120,7 +120,7 @@ TUnk7F20B2E8::TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName)
     m_pUnkC8->m_fUnk80 = pBlock->m_fUnkD8;
 
     m_pUnkCC = new T2GUIRectangle();
-    m_pUnkCC->Unk7F2AE640(fW * pBlock->m_fUnk154, fH);
+    m_pUnkCC->Create(fW * pBlock->m_fUnk154, fH);
     m_pUnkCC->SetAttachment(5, 5);
     m_pUnkCC->m_iUnk3C = 0;
     m_pUnkCC->Show();

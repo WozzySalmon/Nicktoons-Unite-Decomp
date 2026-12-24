@@ -48,11 +48,11 @@ public:
     APropBreakable();
     virtual ~APropBreakable(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
-    virtual TINT Unk7F084688(); // slot 45
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
+    virtual TINT IsDead(); // slot 45
     virtual TBOOL Unk7F084694(); // slot 47
     virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
     virtual void Unk91(); // slot 91
@@ -91,6 +91,6 @@ inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
 inline TINT APropBreakable::Unk7F084694() { return 1; }
 inline TUnk7F1610D0 *APropBreakable::Unk93() { return m_pUnk26C; }
 inline void APropBreakable::Unk95() { m_iUnk268 = m_iUnk264; }
-inline TINT APropBreakable::Unk7F084688() { return m_iUnk268 <= 0 ? 1 : 0; }
+inline TINT APropBreakable::IsDead() { return m_iUnk268 <= 0 ? 1 : 0; }
 
 #endif

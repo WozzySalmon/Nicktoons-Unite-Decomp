@@ -47,7 +47,7 @@ APropIgnitableBreakable::~APropIgnitableBreakable()
     Unk7F131BDC(0);
 }
 
-void APropIgnitableBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropIgnitableBreakable::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
@@ -87,16 +87,16 @@ void APropIgnitableBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 0:
         break;
     }
-    APropBreakable::Unk7F082B5C(a_fDeltaTime);
+    APropBreakable::Tick(a_fDeltaTime);
 }
 
-void APropIgnitableBreakable::Unk7F083C50()
+void APropIgnitableBreakable::PreRenderUpdate()
 {
     if (m_pUnk2C8)
         m_pUnk2C8->Unk7F05D8B4();
 }
 
-void APropIgnitableBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropIgnitableBreakable::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 oIgniteType;
     a_pProperties->Unk7F069F8C(oIgniteType, "IgniteType");
@@ -136,7 +136,7 @@ void APropIgnitableBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
         m_pUnk2C8->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, fGlowSize * 0.5f + fGlowOffset));
         m_pUnk2C8->SetUnk20(TVector4(fGlowSize, fGlowOffset, fGlowSize, 1.0f));
     }
-    APropBreakable::Unk7F0828CC(a_pProperties);
+    APropBreakable::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strUnk2D0, "AnimationOnIgnite");
     a_pProperties->Unk7F069F8C(m_strUnk2D4, "AnimationOnPutOut");
 
@@ -144,7 +144,7 @@ void APropIgnitableBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
     m_iUnk2CC = oRef->Unk7F05C16C(TString8("flame", 0));
 }
 
-void APropIgnitableBreakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropIgnitableBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     switch (a_iUnk) {
     case 6:
@@ -207,9 +207,9 @@ static const TCHAR *s_aAPropIgnitableBreakableIgniteStates[] = {
     "NOT_IGNITED", "IGNITED"
 };
 
-void APropIgnitableBreakable::Unk7F082814(TBOOL a_bOn)
+void APropIgnitableBreakable::OnVisibilityChanged(TBOOL a_bOn)
 {
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn == 0) {
         if (m_pUnk2C0)
             Unk7F1317B4();
@@ -225,8 +225,8 @@ void APropIgnitableBreakable::Unk7F082814(TBOOL a_bOn)
 
 void APropIgnitableBreakable::Unk7F131274()
 {
-    if (Unk7F13F218())
-        Unk7F13F230(this);
+    if (GetFirstTarget())
+        TriggerAllTargets(this);
 }
 
 TINT APropIgnitableBreakable::Unk7F1312BC(const char *a_pName)
@@ -263,7 +263,7 @@ void APropIgnitableBreakable::Unk7F131388()
         m.GetTranslation(vPos);
     } else {
         vPos = m_vTranslation;
-        vPos.y -= Unk7F084640()->y;
+        vPos.y -= GetHalfSize()->y;
     }
     if (m_pUnk2C8) {
         m_pUnk2C8->Unk7F05BEC0(vPos);
@@ -323,7 +323,7 @@ void APropIgnitableBreakable::Unk7F131810(TBOOL a_bUnk)
         m.GetTranslation(vPos);
     } else {
         vPos = m_vTranslation;
-        vPos.y -= Unk7F084640()->y;
+        vPos.y -= GetHalfSize()->y;
     }
     if (a_bUnk != 0) {
         m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
@@ -364,7 +364,7 @@ void APropIgnitableBreakable::Unk7F131BDC(TBOOL a_bOn)
     }
 }
 
-void APropIgnitableBreakable::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk2E0 == 0 || (m_iUnk2E0 == 1 && m_iUnk2E4 == 0)) {
         if (m_iUnk2A8 != 1)

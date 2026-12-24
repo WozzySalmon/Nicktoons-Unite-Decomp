@@ -16,9 +16,9 @@ public:
     // Inline: the original writes this destructor after its static initialiser.
     virtual ~AGorillaBehaviour() {}
 
-    virtual void Unk7F1B7760(); // slot 14
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void SelectSchedule(); // slot 14
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata (as in AActorGary.h).

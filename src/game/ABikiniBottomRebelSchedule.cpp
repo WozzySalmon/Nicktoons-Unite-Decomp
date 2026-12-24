@@ -31,22 +31,22 @@ void ABikiniBottomRebelSchedule::DeinitialiseClass() {}
 
 ABikiniBottomRebelSchedule::ABikiniBottomRebelSchedule()
 {
-    Unk7F1C17FC(0, &lbl_80197D44, 1);
-    Unk7F1C17FC(1, &lbl_80197D44, 1);
+    AppendCustomInterruptToSchedule(0, &lbl_80197D44, 1);
+    AppendCustomInterruptToSchedule(1, &lbl_80197D44, 1);
 }
 
 ABikiniBottomRebelSchedule::~ABikiniBottomRebelSchedule() {}
 
-TBOOL ABikiniBottomRebelSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL ABikiniBottomRebelSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x93) {
         AAIScheduleManager *pManager = m_pUnk18;
-        return m_pUnk20->Unk7F1B9C20(pManager->m_pUnk4 != TNULL ? pManager->m_iUnk8 : -1, 0x93);
+        return m_pUnk20->HandleTaskStart(pManager->m_pUnk4 != TNULL ? pManager->m_iUnk8 : -1, 0x93);
     }
-    return AAISchedule::Unk7F1C0EC0(a_iUnk);
+    return AAISchedule::StartTask(a_iUnk);
 }
 
-void ABikiniBottomRebelSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ABikiniBottomRebelSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x93) {
         TFLOAT fUnk = (m_pUnk18->m_pUnk4 != TNULL) ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : 0.0f;
@@ -57,20 +57,20 @@ void ABikiniBottomRebelSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fLimit = (m_pUnk18->m_pUnk4 != TNULL) ? (*m_pUnk18->m_pUnk4)[m_pUnk18->m_iUnk0].m_fUnk4 : fZero;
         if (fTime <= fLimit)
             return;
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         return;
     }
-    AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+    AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
 }
 
-void *ABikiniBottomRebelSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *ABikiniBottomRebelSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80127818.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80127818.m_iUnk0 + 1);
     if (bInRange)
         return g_oUnk80127818.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+    return AAISchedule::GetScheduleData(a_iUnk);
 }
 
 TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAISchedule::ms_oClass,

@@ -30,7 +30,7 @@ AGhostGeneric::AGhostGeneric()
     m_pUnk400->Unk7F18BA14(pChar);
 
     m_pUnk400->Unk7F1940D4(m_iUnk430 != 3);
-    this->AGhostGeneric::Unk7F084708();
+    this->AGhostGeneric::UpdateAttachments();
 
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     {
@@ -60,7 +60,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     return mResult;
 }
 
-void AGhostGeneric::Unk7F084708()
+void AGhostGeneric::UpdateAttachments()
 {
     TMatrix44 mBone, mLocal, mOut;
 
@@ -75,7 +75,7 @@ void AGhostGeneric::Unk7F084708()
 // The model's callback (registered in the constructor): a_pArg is the ghost.
 void AGhostGeneric::Unk7F0DF95C(void *a_pArg)
 {
-    static_cast<AGhostGeneric *>(a_pArg)->Unk7F084708();
+    static_cast<AGhostGeneric *>(a_pArg)->UpdateAttachments();
 }
 
 // Inline in the original: emitted after the static initialiser.

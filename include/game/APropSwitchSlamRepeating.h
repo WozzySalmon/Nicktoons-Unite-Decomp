@@ -15,9 +15,9 @@ public:
     APropSwitchSlamRepeating();
     virtual ~APropSwitchSlamRepeating();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084654(); // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
+    virtual void PostCreate(); // slot 35
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
 
     // Whether a player entity is inside the search radius.

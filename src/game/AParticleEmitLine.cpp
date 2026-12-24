@@ -86,9 +86,9 @@ void AParticleEmitLine::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirectio
 
     TMatrix44 mMatrix;
     if (fDotY > 0.9f)
-        mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_POSZ);
+        mMatrix.LookAtDirection(*a_pDirection, TVector4::VEC_POSZ);
     else
-        mMatrix.Unk7F2933F8(*a_pDirection, TVector4::VEC_NEGY);
+        mMatrix.LookAtDirection(*a_pDirection, TVector4::VEC_NEGY);
 
     TVector4 vLineDirection = mMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     const TVector4 &rOrigin = a_pEmitter->m_pUnkC->m_pUnk0->m_vPosition;

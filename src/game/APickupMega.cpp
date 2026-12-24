@@ -61,10 +61,10 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     }
 }
 
-void APickupMega::Unk7F082814(TBOOL a_bOn)
+void APickupMega::OnVisibilityChanged(TBOOL a_bOn)
 {
-    if (Unk7F084614()) {
-        APickupSphere::Unk7F082814(a_bOn);
+    if (IsVisible()) {
+        APickupSphere::OnVisibilityChanged(a_bOn);
         if (a_bOn)
             m_pUnk240->PlayAnimation(g_strIdle);
         else
@@ -93,9 +93,9 @@ void APickupMega::Unk7F145D10()
     pSet->Unk7F023B34(m_pUnk244);
 }
 
-void APickupMega::Unk7F084118(const TVector4 &a_rcPosition)
+void APickupMega::SetPosition(const TVector4 &a_rcPosition)
 {
-    APickupSphere::Unk7F084118(a_rcPosition);
+    APickupSphere::SetPosition(a_rcPosition);
     m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F147674();
@@ -110,7 +110,7 @@ void APickupMega::Unk7F142384()
 {
     APickupSphere::Unk7F142384();
     m_pUnk240->PlayAnimation(g_strIdle);
-    m_pUnk240->Unk7F021188(1);
+    m_pUnk240->SetVisible(1);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F1476B8(1);
 }
@@ -119,15 +119,15 @@ void APickupMega::Unk7F1423E4()
 {
     APickupSphere::Unk7F1423E4();
     m_pUnk240->KillAllAnimations();
-    m_pUnk240->Unk7F021188(0);
+    m_pUnk240->SetVisible(0);
     for (TINT i = 0; i < 7; i++)
         m_aUnk248[i].Unk7F1476B8(0);
 }
 
-void APickupMega::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APickupMega::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 == 0 && ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2 || m_iUnk130 == 4)) {
-        APickupSphere::Unk7F082B5C(a_fDeltaTime);
+        APickupSphere::Tick(a_fDeltaTime);
         m_pUnk240->GetModelRef()->Unk7F05BEC0(m_vTranslation);
         m_pUnk240->Update(a_fDeltaTime);
         m_fUnk2D4 += a_fDeltaTime;
@@ -138,9 +138,9 @@ void APickupMega::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APickupMega::Unk7F083C50()
+void APickupMega::PreRenderUpdate()
 {
-    APickupSphere::Unk7F083C50();
+    APickupSphere::PreRenderUpdate();
     if (m_ucUnkB8 & 0x10) m_pUnk240->GetModelRef()->Unk7F05D8B4();
 }
 
@@ -150,7 +150,7 @@ void APickupMega::Unk7F142E48(TINT a_iUnk)
     TBOOL bUnk = (m_iUnk130 != 4 && m_iUnk130 != 1);
     if (bUnk) {
         TINT iFlag = a_iUnk ^ 1;
-        m_pUnk240->Unk7F021188(iFlag);
+        m_pUnk240->SetVisible(iFlag);
         for (TINT i = 0; i < 7; i++)
             m_aUnk248[i].Unk7F1476B8(iFlag);
         m_pUnk240->KillAllAnimations();

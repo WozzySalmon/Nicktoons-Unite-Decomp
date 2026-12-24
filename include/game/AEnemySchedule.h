@@ -32,15 +32,15 @@ public:
 
     virtual void Unk8(); // slot 8
     // fn_7F0E2468 uses this slot's id and returns the schedule-table record.
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual TBOOL Unk7F1C1548(TINT a_iUnk); // slot 12
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
     // fn_7F0E23DC calls slot 15 with (id, 0).
-    virtual void Unk7F1C0B78(TINT a_iUnk); // slot 14
+    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     // Slots 15 and 16 are inherited from AAISchedule; this unit overrides
     // their bodies without repeating main's __asm__ labels.
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk);
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk);
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk);
+    virtual TBOOL StartTask(TINT a_iUnk);
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     // fn_7F0E23DC calls slot 18 and tests its result.
     virtual TBOOL Unk7F0C7660(); // slot 18
     virtual TFLOAT Unk7F0C7600(); // slot 19: the original returns a float in f1

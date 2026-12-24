@@ -15,12 +15,12 @@ public:
     APropBubblePlatform();
     virtual ~APropBubblePlatform(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F150928(); // slot 85
 
     APropTramp *m_pUnk260;   // 0x260

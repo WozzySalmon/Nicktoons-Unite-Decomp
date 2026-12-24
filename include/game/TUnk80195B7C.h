@@ -46,7 +46,7 @@ struct TUnk80195B7C {
     TUnk80195B7CA *m_pUnk0;
     TUnk80195B7CB *m_pUnk4;
     TUnk7F0CCF44Data *m_pUnk8; // ASyndicateGruntSchedule::Unk7F0C7600
-    TUnk80195B7CB *m_pUnkC; // ASyndicateGruntSchedule::Unk7F1C0358
+    TUnk80195B7CB *m_pUnkC; // ASyndicateGruntSchedule::UpdateTask
     TUnk7F0CCF44Data *m_pUnk10; // ASyndicateGruntSchedule::Unk7F0CCEA0
 };
 

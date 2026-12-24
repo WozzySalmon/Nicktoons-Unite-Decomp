@@ -17,7 +17,7 @@ APropTriggerAnimation::~APropTriggerAnimation()
 {
 }
 
-void APropTriggerAnimation::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTriggerAnimation::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk114 > 0.0f)
         m_fUnk114 -= a_fDeltaTime;
@@ -27,19 +27,19 @@ void APropTriggerAnimation::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (m_fUnk11C > 0.0f)
             m_fUnk11C -= a_fDeltaTime;
         else {
-            ANTWorldEntity *pEntity = Unk7F13F218();
+            ANTWorldEntity *pEntity = GetFirstTarget();
             TFLOAT fSpeed = m_fSpeed;
             m_fUnk114 = ((AWorldPropAnimated *)pEntity)->Unk7F13DC64(m_strAnimationName, fSpeed, m_iUnk108);
             m_iUnk110 = iState;
             m_iState120 = 0;
         }
     }
-    APropTrigger::Unk7F082B5C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
 }
 
-void APropTriggerAnimation::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTriggerAnimation::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->Unk7F06A0D4(m_strAnimationName, "AnimationName");
     a_pProperties->Unk7F069E78(m_fSpeed, "Speed");
     a_pProperties->Unk7F069E98(m_iUnk108, "Loop");
@@ -47,12 +47,12 @@ void APropTriggerAnimation::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069C10(m_fUnk118, "Delay");
 }
 
-void APropTriggerAnimation::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerAnimation::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     ATriggerUtil *pList = this;
-    if (pList->Unk7F13F218() == TNULL)
+    if (pList->GetFirstTarget() == TNULL)
         return;
-    AWorldPropAnimated *pProp = (AWorldPropAnimated *)pList->Unk7F13F218();
+    AWorldPropAnimated *pProp = (AWorldPropAnimated *)pList->GetFirstTarget();
     TClass *pPropClass = &AWorldPropAnimated::ms_oClass;
     if (pProp->GetClass()->IsA(pPropClass) == false)
         return;
@@ -62,7 +62,7 @@ void APropTriggerAnimation::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, vo
         return;
     if (Unk7F153FCC(a_rObject) == false)
         return;
-    if (pList->Unk7F13F218() == TNULL)
+    if (pList->GetFirstTarget() == TNULL)
         return;
     m_iState120 = 1;
     m_fUnk11C = m_fUnk118;

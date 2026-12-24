@@ -42,9 +42,9 @@ APropCalamitousBarrier::~APropCalamitousBarrier()
     }
 }
 
-void APropCalamitousBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     m_pAnimD0->GetModelRef()->Unk7F05C808();
     m_pAnimD0->GetModelRef()->Unk7F05C010(1);
@@ -89,18 +89,18 @@ void APropCalamitousBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void APropCalamitousBarrier::Unk7F084654()
+void APropCalamitousBarrier::PostCreate()
 {
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         if (m_aModels19C[i])
-            m_aModels19C[i]->Unk7F05BBDC(Unk7F083F24());
+            m_aModels19C[i]->Unk7F05BBDC(GetTransform());
     }
 }
 
-void APropCalamitousBarrier::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropCalamitousBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
         m_iUnk170 = 1;
@@ -108,7 +108,7 @@ void APropCalamitousBarrier::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropCalamitousBarrier::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fMaxAlpha;
     switch (m_iUnk170) {
@@ -120,8 +120,8 @@ void APropCalamitousBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     m_aModels19C[i]->Unk7F05C010(0);
             }
             m_iUnk170 = 2;
-            Unk7F08461C(0);
-            Unk7F0823C4(TFALSE);
+            SetVisible(0);
+            SetInHash(TFALSE);
             return;
         } else {
             fMaxAlpha = 1.0f - m_fUnk174 * 0.5f;

@@ -24,13 +24,13 @@ ABoxGhost::ABoxGhost()
     m_iUnk4C4 = m_pAnimD0->GetModelRef()->Unk7F05C16C(TString8("c__spine"));
 }
 
-void ABoxGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
 {
-    AActorTokenMiniGame::Unk7F082B5C(a_fDeltaTime);
+    AActorTokenMiniGame::Tick(a_fDeltaTime);
 
     if ((m_ucUnkB8 >> 4) & 1) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F084640()->y * 1.75f);
+            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, GetHalfSize()->y * 1.75f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
@@ -50,7 +50,7 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 void ABoxGhost::Unk7F084724(TVector4 &a_rOut)
 {
     if (m_iUnk4C4 == -1) {
-        CopyVector(a_rOut, Unk7F0847A8());
+        CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk4C4, oMatrix);

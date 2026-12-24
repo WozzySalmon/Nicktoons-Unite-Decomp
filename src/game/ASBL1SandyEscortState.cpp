@@ -26,7 +26,7 @@ ASBL1SandyEscortState::ASBL1SandyEscortState()
     m_vecUnk70 = TVector4::VEC_ZERO;
     m_vecUnk80 = TVector4::VEC_ZERO;
 
-    m_pUnk5C = ANTWorldEntity::Unk7F0835F0(s_strSandy.m_oString);
+    m_pUnk5C = ANTWorldEntity::FindEntity(s_strSandy.m_oString);
     if (m_pUnk5C)
         m_iState60 = 0;
 }
@@ -47,7 +47,7 @@ TBOOL ASBL1SandyEscortState::Unk27(TFLOAT a_fDeltaTime)
 
     switch (m_iState60) {
     case 0: {
-        if (m_pUnk5C->Unk7F084688() != 0) {
+        if (m_pUnk5C->IsDead() != 0) {
             m_iState60 = 1;
             pController->Unk7F070FF4(5);
             SetColourIndex(1);

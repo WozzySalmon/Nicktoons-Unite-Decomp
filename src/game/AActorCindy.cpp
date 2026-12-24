@@ -11,7 +11,7 @@ TDEFINE_CLASS(AActorCindy, ANTWorldEntityAnimated, 0x10000, 16);
 AActorCindy::AActorCindy()
     : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SS_Cindy"))
 {
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 AActorCindy::~AActorCindy() {}

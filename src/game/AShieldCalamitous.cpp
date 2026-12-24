@@ -19,7 +19,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldCalamitous, AShield, 0x10000, 1);
 AShieldCalamitous::AShieldCalamitous(void *a_pUnk, const TVector4 &a_rVec)
     : AShieldJimmy(a_pUnk, 1.0f)
 {
-    Unk7F0827A0();
+    UpdateRadius();
     m_iUnk170 = -1;
     m_vUnk1B0 = a_rVec;
 }
@@ -47,16 +47,16 @@ void AShieldCalamitous::Unk7F1ECBF8()
     AShieldJimmy::Unk7F1ECBF8();
 }
 
-void AShieldCalamitous::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldCalamitous::Tick(TFLOAT a_fDeltaTime)
 {
-    AShieldJimmy::Unk7F082B5C(a_fDeltaTime);
+    AShieldJimmy::Tick(a_fDeltaTime);
 }
 
-void AShieldCalamitous::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldCalamitous::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 v = a_rcPosition;
     v.Add(m_vUnk1B0);
-    AShield::Unk7F084118(v);
+    AShield::SetPosition(v);
     v.y += m_fUnk174 * lbl_80198384;
     TUnk7F1EE708 *pUnk = m_aUnk180;
     TINT i = 3;
@@ -66,7 +66,7 @@ void AShieldCalamitous::Unk7F084118(const TVector4 &a_rcPosition)
     } while (--i);
 }
 
-void AShieldCalamitous::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C == 0)
         return;

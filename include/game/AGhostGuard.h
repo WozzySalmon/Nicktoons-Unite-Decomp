@@ -19,8 +19,8 @@ public:
     AGhostGuard();
     virtual ~AGhostGuard();
 
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F084708(); // slot 55
+    virtual void PostCreate(); // slot 35
+    virtual void UpdateAttachments(); // slot 55
     virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
     virtual TINT Unk7F080474(); // slot 107
     virtual TINT Unk145(); // slot 145

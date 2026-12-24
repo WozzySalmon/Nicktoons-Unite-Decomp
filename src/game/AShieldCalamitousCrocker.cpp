@@ -19,7 +19,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldCalamitousCrocker, AShield, 0x10000, 1);
 AShieldCalamitousCrocker::AShieldCalamitousCrocker(void *a_pUnk, const TVector4 &a_rUnk)
     : AShield(lbl_80197000, TString8("fx_crockershieldglow"), a_pUnk, 1.0f)
 {
-    Unk7F0827A0();
+    UpdateRadius();
     TUnk7F1ED53C **pp = m_apUnk150;
     TINT i = 3;
     do {
@@ -52,21 +52,21 @@ void AShieldCalamitousCrocker::Unk7F1ECBF8()
     AShield::Unk7F1ECBF8();
 }
 
-void AShieldCalamitousCrocker::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldCalamitousCrocker::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C == 1)
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
 }
 
-void AShieldCalamitousCrocker::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldCalamitousCrocker::SetPosition(const TVector4 &a_rcPosition)
 {
     // The shield sits at the position plus its offset at 0x180.
     TVector4 vPosition = a_rcPosition;
     vPosition.Add(m_vUnk180);
-    AShield::Unk7F084118(vPosition);
+    AShield::SetPosition(vPosition);
 }
 
-void AShieldCalamitousCrocker::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldCalamitousCrocker::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TObject *pObject = (TObject *)a_pUnk;
     if (m_iUnk15C != 0) {

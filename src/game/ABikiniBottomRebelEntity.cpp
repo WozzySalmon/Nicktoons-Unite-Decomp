@@ -38,23 +38,23 @@ TDEFINE_CLASS(ABikiniBottomRebelEntity, AFriendEntity, 0x10000, 16);
 ABikiniBottomRebelEntity::ABikiniBottomRebelEntity()
     : AFriendEntity(s_strABikiniBottomRebelEntityBikiniRebel.m_oString), m_iUnk2F0(0), m_pUnk2F8(TNULL)
 {
-    // -1: no message (Unk7F1222C8 skips negative ids).
+    // -1: no message (ShowBumpMessage skips negative ids).
     m_iUnk404 = -1;
     m_iUnk408 = -1;
     m_fUnk3FC = 0.0f;
     m_iUnk400 = 0;
 
-    Unk7F079494();
-    Unk7F079564();
-    Unk7F082720();
-    Unk7F07A5C4(0);
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetPlayerControlled(0);
 
     m_oComponents.m_pMotor->Unk13(2.0f);
 
     TVector4 oUnk(0.15f, 0.6f, 0.15f, 1.0f);
-    Unk7F082B04(oUnk);
+    SetHalfSize(oUnk);
 
-    Unk7F08461C(1);
+    SetVisible(1);
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
 
     m_fUnk15C = 2.0f;
@@ -69,7 +69,7 @@ ABikiniBottomRebelEntity::~ABikiniBottomRebelEntity()
 }
 
 // fn_7F12196C
-void *ABikiniBottomRebelEntity::Unk7F079730()
+void *ABikiniBottomRebelEntity::CreateBehaviour()
 {
     ABikiniBottomRebelBehaviour *pBehaviour =
         (ABikiniBottomRebelBehaviour *)ABikiniBottomRebelBehaviour::ms_oClass.CreateObject();
@@ -82,7 +82,7 @@ void *ABikiniBottomRebelEntity::Unk7F079730()
 }
 
 // fn_7F1219E0
-void ABikiniBottomRebelEntity::Unk7F0797A4()
+void ABikiniBottomRebelEntity::CreateSchedule()
 {
     ABikiniBottomRebelSchedule *pSchedule =
         (ABikiniBottomRebelSchedule *)ABikiniBottomRebelSchedule::ms_oClass.CreateObject();
@@ -94,10 +94,10 @@ void ABikiniBottomRebelEntity::Unk7F0797A4()
 }
 
 // fn_7F121A50
-void ABikiniBottomRebelEntity::Unk7F0828CC(AEntityParams *a_pUnk)
+void ABikiniBottomRebelEntity::ProcessParams(AEntityParams *a_pUnk)
 {
     AEntityParams *pProps = a_pUnk;
-    ANTWorldEntity::Unk7F0828CC(a_pUnk);
+    ANTWorldEntity::ProcessParams(a_pUnk);
 
     pProps->Unk7F069F8C(m_strUnk2F4, "TargetPath");
 
@@ -118,10 +118,10 @@ void ABikiniBottomRebelEntity::Unk7F0828CC(AEntityParams *a_pUnk)
 }
 
 // fn_7F121B50
-void ABikiniBottomRebelEntity::Unk7F084654()
+void ABikiniBottomRebelEntity::PostCreate()
 {
-    m_pUnk2F8 = ANTWorldEntity::Unk7F0835F0(m_strUnk2F4);
-    m_oComponents.m_pBehaviour->Unk7F1B9C04(m_pUnk2F8);
+    m_pUnk2F8 = ANTWorldEntity::FindEntity(m_strUnk2F4);
+    m_oComponents.m_pBehaviour->SetPathNode(m_pUnk2F8);
 
     for (TINT i = 0; i < 16; i++) {
         TString8 &rString = m_aUnk33C[i];
@@ -132,11 +132,11 @@ void ABikiniBottomRebelEntity::Unk7F084654()
             m_apUnk2FC[i] = TNULL;
         }
     }
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }
 
 // fn_7F121C4C
-void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec)
+void ABikiniBottomRebelEntity::HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec)
 {
     if (a_pPlayer == TNULL)
         return;
@@ -146,24 +146,24 @@ void ABikiniBottomRebelEntity::Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector
     if (!rOther.IsA(&APlayerEntity::ms_oClass))
         return;
 
-    Unk7F1222C8();
+    ShowBumpMessage();
 
     ANTWorldEntity &rPlayer = static_cast<ANTWorldEntity &>(rOther);
     TVector4 oDir = rPlayer.GetTranslation() - GetTranslation();
     oDir.NormaliseXZ();
-    m_oComponents.GetNavigator()->Unk7F1BCC7C(1);
+    m_oComponents.GetNavigator()->Stop(1);
     m_oComponents.GetNavigator()->FaceDirection(oDir);
 
     // Starts the salute schedule (0x7B).
-    FindComponent<ABikiniBottomRebelSchedule>()->Unk7F1C1548(0x7B);
+    FindComponent<ABikiniBottomRebelSchedule>()->StartSchedule(0x7B);
     if (m_iUnk2F0 == 0) {
         m_iUnk2F0 = 1;
-        Unk7F12223C();
+        TriggerTargets();
     }
 }
 
 // fn_7F121E10
-void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
+void ABikiniBottomRebelEntity::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x6D:
@@ -186,29 +186,29 @@ void ABikiniBottomRebelEntity::Unk7F07C2F0(TINT a_iUnk)
         return;
     }
     default:
-        ANTCharEntity::Unk7F07C2F0(a_iUnk);
+        ANTCharEntity::PlayStateAnimation(a_iUnk);
         return;
     }
 }
 
 // fn_7F121FA0
-void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void ABikiniBottomRebelEntity::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F084624() == 2) {
+    if (GetState() == 2) {
         // After idle_lp has looped for the timer's 7 to 11 seconds, idle2 or
         // idle3 plays once. When it ends (or the timer passes -7), idle_lp
         // starts again with the timer at 7.
         m_fUnk3FC -= a_fDeltaTime;
-        if (m_fUnk3FC <= 0.0f && m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
+        if (m_fUnk3FC <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString)) {
             TINT iTime = ARandom::ms_pSingleton->m_oRandom.GetInt(5) + 7;
-            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdleLP.m_oString);
+            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
             m_pAnimD0->PlayAnimation(iTime <= 9 ? s_strABikiniBottomRebelEntityIdle2.m_oString
                                                 : s_strABikiniBottomRebelEntityIdle3.m_oString);
             m_fUnk3FC = iTime;
             return;
         }
 
-        if (m_pAnimD0->Unk7F020E64(s_strABikiniBottomRebelEntityIdleLP.m_oString))
+        if (m_pAnimD0->IsPlayingAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString))
             return;
 
         TBOOL bDone = TFALSE;
@@ -217,31 +217,31 @@ void ABikiniBottomRebelEntity::Unk7F07C86C(TFLOAT a_fDeltaTime)
             m_fUnk3FC = 7.0f;
         }
         if (!bDone)
-            bDone = Unk7F122164(s_strABikiniBottomRebelEntityIdle2.m_oString, a_fDeltaTime) ||
-                    Unk7F122164(s_strABikiniBottomRebelEntityIdle3.m_oString, a_fDeltaTime);
+            bDone = IsAnimationEnding(s_strABikiniBottomRebelEntityIdle2.m_oString, a_fDeltaTime) ||
+                    IsAnimationEnding(s_strABikiniBottomRebelEntityIdle3.m_oString, a_fDeltaTime);
         if (bDone) {
-            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdle2.m_oString);
-            m_pAnimD0->Unk7F020DF4(s_strABikiniBottomRebelEntityIdle3.m_oString);
+            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdle2.m_oString);
+            m_pAnimD0->StopAnimation(s_strABikiniBottomRebelEntityIdle3.m_oString);
             m_pAnimD0->PlayAnimation(s_strABikiniBottomRebelEntityIdleLP.m_oString);
         }
     } else {
-        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+        ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }
 }
 
 // fn_7F122164
-bool ABikiniBottomRebelEntity::Unk7F122164(const TPString8 &a_rName, TFLOAT a_fDeltaTime)
+bool ABikiniBottomRebelEntity::IsAnimationEnding(const TPString8 &a_rName, TFLOAT a_fDeltaTime)
 {
-    if (!m_pAnimD0->Unk7F020E64(a_rName))
+    if (!m_pAnimD0->IsPlayingAnimation(a_rName))
         return false;
-    TFLOAT fTime = m_pAnimD0->Unk7F020F20(a_rName);
-    return fTime + a_fDeltaTime >= m_pAnimD0->Unk7F020F98(a_rName);
+    TFLOAT fTime = m_pAnimD0->GetAnimationTime(a_rName);
+    return fTime + a_fDeltaTime >= m_pAnimD0->GetAnimationDuration(a_rName);
 }
 
 // fn_7F1221EC
 TBOOL ABikiniBottomRebelEntity::Unk146(const TPString8 &a_rName)
 {
-    if (m_pAnimD0->Unk7F020E64(a_rName) == TFALSE) {
+    if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
         m_pAnimD0->PlayAnimation(a_rName);
         return TFALSE;
     }
@@ -249,15 +249,15 @@ TBOOL ABikiniBottomRebelEntity::Unk146(const TPString8 &a_rName)
 }
 
 // fn_7F12223C
-void ABikiniBottomRebelEntity::Unk7F12223C()
+void ABikiniBottomRebelEntity::TriggerTargets()
 {
     for (TINT i = 0; i < 16 && m_apUnk2FC[i] != TNULL; i++) {
-        m_apUnk2FC[i]->Unk7F08467C(this, TNULL);
+        m_apUnk2FC[i]->OnTriggered(this, TNULL);
     }
 }
 
 // fn_7F1222C8
-void ABikiniBottomRebelEntity::Unk7F1222C8()
+void ABikiniBottomRebelEntity::ShowBumpMessage()
 {
     TINT iUnk = m_iUnk2F0 ? m_iUnk408 : m_iUnk404;
     if (iUnk < 0)

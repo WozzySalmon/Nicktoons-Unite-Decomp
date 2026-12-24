@@ -42,7 +42,7 @@ APropCrockerValve::APropCrockerValve()
     m_iUnk180 = 0;
     m_pUnk170 = new AShieldCalamitousCrocker(this, TVector4(0.0f, -2.0f, 0.0f, 1.0f));
     m_pUnk170->Unk7F1ECAC4();
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 APropCrockerValve::~APropCrockerValve()
@@ -50,26 +50,26 @@ APropCrockerValve::~APropCrockerValve()
     delete m_pUnk170;
 }
 
-void APropCrockerValve::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropCrockerValve::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 *pTranslation = &m_vTranslation;
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
-    TVector4 v = *pTranslation + (TVector4::VEC_NEGY * Unk7F084640()->y);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
+    TVector4 v = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
     m_pUnk20->m_vUnk10 = v;
 }
 
-void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     if (m_iUnk178 == 1)
         return;
 
-    m_pUnk170->Unk7F082B5C(a_fDeltaTime);
+    m_pUnk170->Tick(a_fDeltaTime);
     if (Unk7F08470C() != 0 && m_iUnk180 == 0) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (pPlayer != TNULL && pPlayer->Unk7F080388() == 1) {
+            if (pPlayer != TNULL && pPlayer->IsPlayerControlled() == 1) {
                 TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk20;
                 TVector4 *pTranslation = &m_vTranslation;
                 TFLOAT fX = m_vTranslation.x - pPlayer->m_vTranslation.x;
@@ -103,10 +103,10 @@ void APropCrockerValve::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
 }
 
-void APropCrockerValve::Unk7F083C50()
+void APropCrockerValve::PreRenderUpdate()
 {
     if (m_pUnk170 != TNULL)
-        m_pUnk170->Unk7F083C50();
+        m_pUnk170->PreRenderUpdate();
 }
 
 void APropCrockerValve::Unk7F129380(TBOOL a_bUnk)
@@ -139,7 +139,7 @@ void APropCrockerValve::Unk7F084718()
     }
 
     TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
-    TVector4 vUnk = Unk7F0847A8();
+    TVector4 vUnk = GetCentre();
     {
         TString8 strExplosion("fx_ddaytrooperexplosion");
         TString8 strExplosionAdd("fx_ddaytrooperexplosionadd");
@@ -151,9 +151,9 @@ void APropCrockerValve::Unk7F084718()
 
     m_fUnk174 = 0.0f;
     m_iUnk178 = 1;
-    m_pAnimD0->Unk7F021188(0);
+    m_pAnimD0->SetVisible(0);
     m_iUnk17C = 0;
-    Unk7F0823C4(0);
+    SetInHash(0);
 }
 
 // Stands for a member the original linker stripped: its -1.0f constant

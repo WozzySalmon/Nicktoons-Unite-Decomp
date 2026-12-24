@@ -17,14 +17,14 @@ APropPausedPlatform::~APropPausedPlatform()
 {
 }
 
-void APropPausedPlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPausedPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     m_iUnk170 = 1;
 }
 
-void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPausedPlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk170 != 1)
         return;
@@ -60,8 +60,8 @@ void APropPausedPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
     if (m_iUnk224 == 0)
         Unk7F14FC98(m_oEntries.Data()[m_iUnk194], a_fDeltaTime);
 
-    if (m_iUnk198 == 0 && ATriggerUtil::Unk7F13F218() != TNULL) {
-        ATriggerUtil::Unk7F13F218()->Unk7F08467C(this, TNULL);
+    if (m_iUnk198 == 0 && ATriggerUtil::GetFirstTarget() != TNULL) {
+        ATriggerUtil::GetFirstTarget()->OnTriggered(this, TNULL);
         m_iUnk170 = 0;
     }
 }

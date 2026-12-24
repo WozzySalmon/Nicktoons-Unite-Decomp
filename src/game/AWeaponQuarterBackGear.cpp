@@ -82,7 +82,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     m_bUnk14 = TFALSE;
                     ((AJimmy *)m_pEntity)->Unk7F099AB4(1);
 
-                    TVector4 vDirection = ((AJimmy *)m_pEntity)->Unk7F084050();
+                    TVector4 vDirection = ((AJimmy *)m_pEntity)->GetFacing();
                     TVector4 vNormal = ((ANTWorldEntity *)m_pEntity)->FindComponent<AGndMotorComponent>()->m_vUnk170;
                     TFLOAT fDot = TVector4::DotProduct3(vDirection, vNormal);
                     TVector4 vReflected = vNormal;
@@ -95,8 +95,8 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
                     Unk7F18B8E0(1, 2, 2);
                 }
                 else if (m_fUnk18 <= 0.0f) {
-                    ((ANTWorldEntity *)m_pEntity)->Unk7F084810(0x88, -1.0f);
-                    TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->Unk7F084050();
+                    ((ANTWorldEntity *)m_pEntity)->SetState(0x88, -1.0f);
+                    TVector4 vDirection = ((ANTWorldEntity *)m_pEntity)->GetFacing();
                     Unk7F198024(vDirection, TTRUE);
                     m_fUnk18 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk48;
                 }
@@ -119,7 +119,7 @@ void AWeaponQuarterBackGear::Unk7F18BA0C(TFLOAT a_fDeltaTime)
         }
     }
 
-    if (((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x87 || ((APlayerEntity *)m_pEntity)->Unk7F084624() == 0x88) {
+    if (((APlayerEntity *)m_pEntity)->GetState() == 0x87 || ((APlayerEntity *)m_pEntity)->GetState() == 0x88) {
         if (m_fUnk28 > 0.0f) {
             m_fUnk28 = 0.0f;
         }
@@ -192,21 +192,21 @@ void AWeaponQuarterBackGear::Unk7F19839C()
         TFLOAT fLimit = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk1C;
         TVector4 vDirection = pTarget->m_vTranslation - ((APlayerEntity *)m_pEntity)->m_vTranslation;
         vDirection.NormaliseXZ();
-        TVector4 vForward = ((APlayerEntity *)m_pEntity)->Unk7F084050();
+        TVector4 vForward = ((APlayerEntity *)m_pEntity)->GetFacing();
         if (vForward.GetAngleBetweenVector(vDirection) <= fLimit) {
             TINT iType = TUnk80195C40::ms_pSingleton->Unk7F196290(TUnk80195C40::Unk7F196500(0xB), 0xB);
             if (m_bUnk14 == 1) {
                 switch (iType) {
                 case 1:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          0xC, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 case 2:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          0xD, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 default:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          0xB, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 }
@@ -214,15 +214,15 @@ void AWeaponQuarterBackGear::Unk7F19839C()
             else {
                 switch (iType) {
                 case 1:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          9, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 case 2:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          0xA, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 default:
-                    pTarget->Unk7F084650(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
+                    pTarget->HandleMessage(m_pEntity ? static_cast<TObject *>((APlayerEntity *)m_pEntity) : TNULL,
                                          8, &((APlayerEntity *)m_pEntity)->m_vTranslation);
                     break;
                 }
@@ -248,8 +248,8 @@ void AWeaponQuarterBackGear::Unk7F1986A4(TINT a_iUnk)
         pAnim->PlayAnimation(lbl_801971D4);
         return;
     }
-    if (pAnim->Unk7F020E64(lbl_801971D4))
-        pAnim->Unk7F020DF4(lbl_801971D4);
+    if (pAnim->IsPlayingAnimation(lbl_801971D4))
+        pAnim->StopAnimation(lbl_801971D4);
 }
 
 void AWeaponQuarterBackGear::Unk7F198708()

@@ -209,7 +209,7 @@ void TUnk7F215A70::Unk7F2167FC(TUnk7F215A70Back *a_pBack)
 {
     if (a_pBack->m_pElement == TNULL) {
         a_pBack->m_pElement = new T2GUIPolygon();
-        a_pBack->m_pElement->Unk7F2AE3F0(4);
+        a_pBack->m_pElement->CreateBuffers(4);
         a_pBack->m_pElement->m_pUnk4C = a_pBack->m_pSection->GetMaterial();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetWidth();
         a_pBack->m_fUnk44 = a_pBack->m_pSection->GetHeight();
@@ -363,7 +363,7 @@ void TUnk7F215A70::Unk7F217220(TUnk7F215A70Back a_oBack)
 void TUnk7F215A70::Unk7F21728C(TUnk7F215A70Piece a_oPiece)
 {
     if (a_oPiece.m_pElement) {
-        a_oPiece.m_pElement->Unk7F2AC944(a_oPiece.m_vUnk0C.x, a_oPiece.m_vUnk0C.y, a_oPiece.m_fUnk08);
+        a_oPiece.m_pElement->SetTransform(a_oPiece.m_vUnk0C.x, a_oPiece.m_vUnk0C.y, a_oPiece.m_fUnk08);
         if (a_oPiece.m_iUnk14 == 0)
             Unk7F217B1C(a_oPiece);
     }
@@ -372,7 +372,7 @@ void TUnk7F215A70::Unk7F21728C(TUnk7F215A70Piece a_oPiece)
 void TUnk7F215A70::Unk7F2172EC(TUnk7F215A70Back a_oBack)
 {
     if (a_oBack.m_pElement)
-        a_oBack.m_pElement->Unk7F2AC944(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
+        a_oBack.m_pElement->SetTransform(a_oBack.m_vUnk0C.x, a_oBack.m_vUnk0C.y, a_oBack.m_fUnk08);
 }
 
 void TUnk7F215A70::Unk7F217324(const TWCHAR *a_wszText)
@@ -456,10 +456,10 @@ void TUnk7F215A70::Unk7F217B64()
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fScreenWidth, fScreenHeight);
     m_fTitleX = fScreenWidth * 0.5f;
     m_fTitleY = fScreenHeight - fHeight - m_fUnk2F4 - TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk1C;
-    m_pTitle->Unk7F2AC944(m_fTitleX, m_fTitleY, 0.0f);
+    m_pTitle->SetTransform(m_fTitleX, m_fTitleY, 0.0f);
 
     TFLOAT fX = m_fTitleX - fWidth * 0.5f;
-    m_pText->Unk7F2AC944(fX, m_fTitleY - m_pFont2C8->GetLinesMargin(), 0.0f);
+    m_pText->SetTransform(fX, m_fTitleY - m_pFont2C8->GetLinesMargin(), 0.0f);
 }
 
 void TUnk7F215A70::Update(TFLOAT a_fDeltaTime)

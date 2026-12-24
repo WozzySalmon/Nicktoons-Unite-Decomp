@@ -82,7 +82,7 @@ void AProjectileCrockerSpawnGrunt::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
 
         TUnk7F063540Hits oHits;
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);

@@ -31,7 +31,7 @@ ACrystalIce::ACrystalIce()
 void ACrystalIce::Unk7F1FA050(const TString8 &a_rModelName)
 {
     ACrystal::Unk7F1FA050(a_rModelName);
-    Unk7F082B04(TVector4(0.2f, 0.4f, 0.2f, 1.0f));
+    SetHalfSize(TVector4(0.2f, 0.4f, 0.2f, 1.0f));
 }
 
 void ACrystalIce::Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
@@ -39,7 +39,7 @@ void ACrystalIce::Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     TMatrix44 oTransform;
 
     oTransform.GetTranslation() = a_rcVec;
-    oTransform.Unk7F2933F8(a_rcDirection, TVector4::VEC_POSX);
+    oTransform.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     oTransform.Unk7F293218(-g_fHalfPi);
 
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -51,6 +51,6 @@ void ACrystalIce::Unk7F1FB784(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     TFLOAT fNeg = -fMin;
     oTransform.Unk7F293218(fNeg + (fMin - fNeg) * pRandom->GetFloat());
 
-    Unk7F083FF4(oTransform);
+    SetMatrix(oTransform);
     Unk7F1FA0E4();
 }

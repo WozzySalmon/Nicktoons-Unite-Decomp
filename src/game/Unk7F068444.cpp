@@ -92,7 +92,7 @@ TBOOL ACollisionObject::Unk7F068684(const TVector4 &a_rOrigin, const TVector4 &a
     if (m_pList == TNULL)
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
     else
-        bResult = m_pList->Unk7F067F1C((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
+        bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, a_iUnk);
     return bResult;
 }
 
@@ -102,7 +102,7 @@ TBOOL ACollisionObject::Unk7F0686D8(const TVector4 &a_rOrigin, const TVector4 &a
 {
     TBOOL bResult;
     if (m_pList != TNULL) {
-        bResult = m_pList->Unk7F067E60((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
+        bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
             ((TUnk7F063540Hits *)a_pHits)->Unk7F069710()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
     } else {
@@ -141,7 +141,7 @@ TBOOL Unk7F06878C(const TVector4 &a_rCenter, TFLOAT a_fRadius, const TVector4 &a
     apVertices[0] = &aCorners[A];                                                                      \
     apVertices[1] = &aCorners[B];                                                                      \
     apVertices[2] = &aCorners[C];                                                                      \
-    oPlane.Unk7F294944(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
+    oPlane.Set(aCorners[A].AsVector3(), aCorners[B].AsVector3(), aCorners[C].AsVector3());     \
     if (TMath::SweptSphereVsTriangle(a_rCenter, a_fRadius, a_rDirection, apVertices, fDistance, oPlane, vNormal) && \
         (fDistance <= *a_pDistance)) {                                                                \
         fNearest = fDistance;                                                                          \

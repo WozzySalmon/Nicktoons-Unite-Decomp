@@ -60,7 +60,7 @@ void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal,
     m_fTimer = 0.6f;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rPosition;
-    oMatrix.Unk7F2933F8(a_rNormal, TVector4::VEC_POSX);
+    oMatrix.LookAtDirection(a_rNormal, TVector4::VEC_POSX);
     oMatrix.Unk7F293218(-lbl_801984CC);
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TFLOAT fTwoPi = lbl_801984D0;

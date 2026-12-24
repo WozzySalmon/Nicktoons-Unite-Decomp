@@ -65,7 +65,7 @@ public:
     typedef T2SortedVector<SortedNodeRef, T2Vector<SortedNodeRef, MAX_NODES>, SortNodeByDist> ClosestNodes;
 
     // The link builder's list of candidate nodes.
-    // An entry of Unk7F1B002C's two node lists. The empty destructor makes
+    // An entry of BuildSegments's two node lists. The empty destructor makes
     // the list's DeleteAll test each entry for TNULL before freeing it, as
     // the original's copy does.
     struct SegmentEntry : public T2DList<SegmentEntry>::Node {
@@ -121,7 +121,7 @@ public:
 
     // Searches from a_pStart for a_pGoal; TTRUE if it is found or a node of
     // segment a_iSegment is linked on the way.
-    TBOOL Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
+    TBOOL CanReach(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment);
 
     // Deletes every node and link.
     void Clear();
@@ -161,38 +161,38 @@ public:
     // with the frame time).
     void Unk7F1AFBB8(TFLOAT a_fDeltaTime);
     // Deletes the links flagged 1 of every node.
-    void Unk7F1AFBBC();
+    void DeleteAutoLinks();
     // The editor's Auto Build button: links every node to the nearby nodes
-    // that a probe entity can move to, then calls Unk7F1B002C.
-    void Unk7F1AFD24();
+    // that a probe entity can move to, then calls BuildSegments.
+    void AutoBuildLinks();
     // Gives every node a segment: nodes that can reach each other share one.
-    void Unk7F1B002C() __asm__("fn_7F1B002C");
+    void BuildSegments() __asm__("fn_7F1B002C");
     // The editor's Auto Place Nodes button: deletes the nodes it placed
     // before (flag 2), then places nodes on the floors of the terrain's
     // collision meshes (only section network_build_segment, unless -1).
-    void Unk7F1B0C34() __asm__("fn_7F1B0C34");
+    void AutoPlaceNodes() __asm__("fn_7F1B0C34");
     // Places a node at the middle of a floor triangle (one that faces up
     // enough, with no edge of 0.5 units or less) if no node is within 1.25
     // units; a triangle bigger than 4 square units is split in three at its
     // middle first. a_bSplit (unused) is set for the parts.
-    void Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit);
+    void PlaceNodeOnTriangle(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit);
     // Deletes the nodes flagged 2.
-    void Unk7F1AFC2C();
+    void DeleteAutoNodes();
     // Deletes every link.
-    void Unk7F1AFCB4();
+    void DeleteAllLinks();
     // Deletes every link of a_pNode.
-    void Unk7F1B059C(AAINode *a_pNode);
+    void DeleteNodeLinks(AAINode *a_pNode);
     // Deletes the links flagged 1 of a_pNode.
-    void Unk7F1B0608(AAINode *a_pNode);
+    void DeleteNodeAutoLinks(AAINode *a_pNode);
     // Deletes the nodes without links, and the nodes whose only link goes
     // to a node with only that link.
-    void Unk7F1B0780();
+    void DeleteIsolatedNodes();
     // Adds to a_pNearby the nodes within 4 units of a_pNode that aren't
     // linked to it (and aren't flagged 0x10).
-    void Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby);
+    void FindUnlinkedNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby);
     // Links a_pNode to each node of a_pNearby that a_pProbeEntity's move
     // probe can walk to and back (within twice its height), or else jump.
-    void Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity);
+    void LinkToNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity);
 
     // Replaces the network with the one in the file; TFALSE when the file
     // can't be loaded.

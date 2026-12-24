@@ -109,7 +109,7 @@ TUnk7F20A894::TUnk7F20A894()
     Unk7F2AC9D8(fW, fH);
 
     m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Unk7F2AE640(fW * pBlock->m_fUnk194, fH);
+    m_pUnkC0->Create(fW * pBlock->m_fUnk194, fH);
     m_pUnkC0->SetAttachment(3, 3);
     m_pUnkC0->m_iUnk3C = 0;
     m_pUnkC0->SetFlag(1, TTRUE);

@@ -48,10 +48,10 @@ TObject *AZombieSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 AZombieSchedule::AZombieSchedule()
 {
-    Unk7F1C17FC(1, lbl_801981A4, 2);
-    Unk7F1C17FC(0, lbl_801981A4, 2);
-    Unk7F1C17FC(0xD, lbl_801981A4, 2);
-    Unk7F1C17FC(0xE, lbl_801981A4, 2);
+    AppendCustomInterruptToSchedule(1, lbl_801981A4, 2);
+    AppendCustomInterruptToSchedule(0, lbl_801981A4, 2);
+    AppendCustomInterruptToSchedule(0xD, lbl_801981A4, 2);
+    AppendCustomInterruptToSchedule(0xE, lbl_801981A4, 2);
 }
 
 void *AZombieSchedule::Unk7F1A76E4() { return m_pUnk0C; }
@@ -73,22 +73,22 @@ void AZombieSchedule::InitialiseClass()
 
 void AZombieSchedule::DeinitialiseClass() {}
 
-TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
 {
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
     case 0x95:
     case 0x96:
     case 0x97: {
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0x26: {
         ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(1);
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
     }
     case 0x21: {
-        if (Unk7F1A76EC()->Unk7F1B9338() != TNULL) {
-            ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1A76EC()->Unk7F1B9338();
+        if (Unk7F1A76EC()->GetSelectedEnemy() != TNULL) {
+            ANTWorldEntity *pTarget = (ANTWorldEntity *)Unk7F1A76EC()->GetSelectedEnemy();
             TVector4 v = pTarget->m_vTranslation - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             v.NormaliseXZ();
             ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk25(v);
@@ -97,35 +97,35 @@ TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0x98: {
         if (((AZombieBase *)Unk7F1A76E4())->Unk7F1A5BB0())
-            return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
+            return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
         return 0;
     }
     case 0xF: {
         TFLOAT fMin = 2.0f;
         TFLOAT fMax = 5.0f;
         m_fUnk40 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0: {
         // DEADLOCAL: the original's goal is at 0x18 in the frame and nothing
         // touches the 16 bytes at 0x8 here; the type and name are guesses.
         TVector4 vUnused;
-        TVector4 vGoal = m_pUnk20->Unk7F1B7858(3.5f);
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vGoal, 0, 0.01f, 0);
+        TVector4 vGoal = m_pUnk20->GetWanderPosition(3.5f);
+        return !((AAINavigator *)m_pUnk24)->BuildPath(vGoal, 0, 0.01f, 0);
     }
     case 4: {
         if (m_pUnk18->GetSchedule() == 0x80) {
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
             return TTRUE;
         }
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 4);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 4);
     }
     default:
-        return AAISchedule::Unk7F1C0EC0(a_iUnk);
+        return AAISchedule::StartTask(a_iUnk);
     }
 }
 
-void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0xF:
@@ -151,36 +151,36 @@ void AZombieSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x26:
         if (((AZombieBase *)Unk7F1A76E4())->m_iUnk328 == 0
-            && ((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 3)
+            && ((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
             Unk7F1A7EB0(0x26);
         return;
     default:
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void AZombieSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AZombieSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
         ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
-    AAISchedule::Unk7F1C0B78(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iUnk);
 }
 
 void AZombieSchedule::Unk7F1A7EB0(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
         ((AZombieBase *)Unk7F1A76E4())->Unk7F1A5FAC(0);
-    AAISchedule::Unk7F1C0C58(a_iUnk, 0);
+    AAISchedule::OnTaskFinished(a_iUnk, 0);
 }
 
-void *AZombieSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AZombieSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk8012C6D8.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk8012C6D8.m_iUnk0 + 8);
     if (bInRange)
         return g_oUnk8012C6D8.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+    return AAISchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AZombieSchedule::StrippedNegOne() { return -1.0f; }

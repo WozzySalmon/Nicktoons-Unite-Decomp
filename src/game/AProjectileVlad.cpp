@@ -122,7 +122,7 @@ void AProjectileVlad::Unk03(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TUnk7F063540Hits oHits;
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
         if (pHit != TNULL) {
             if ((!pHit->m_pUnk34->IsA(&AEnemy::ms_oClass) ||
@@ -179,7 +179,7 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
     m_aModel5C[1]->Unk7F05C010(1);
     m_fUnk88 = 0.0f;
     if (m_pUnk48)
-        m_pUnk48->Unk7F021188(0);
+        m_pUnk48->SetVisible(0);
 
     for (TINT i = 0; i < 2; ++i) {
         if (m_aModel50[i])
@@ -200,10 +200,10 @@ void AProjectileVlad::Unk7F1739E0(const TVector4 &a_rPosition)
 
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(aResults[i].m_pEntity);
         if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0 && pChar->Unk7F0803B8() == TNULL)
-            pChar->Unk7F084650(static_cast<TObject *>(this), 0x50, &m_vUnk10);
+            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
         else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->Unk7F0803B8() == TNULL &&
                  static_cast<APlayerEntity *>(pChar)->m_pUnk44C == TNULL)
-            pChar->Unk7F084650(static_cast<TObject *>(this), 0x50, &m_vUnk10);
+            pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
     }
 }
 
@@ -229,7 +229,7 @@ void AProjectileVlad::Unk06()
         }
         delete m_pUnk4C;
         m_pUnk4C = TNULL;
-        m_pUnk48->Unk7F021188(0);
+        m_pUnk48->SetVisible(0);
         TUnk80195678::ms_pSingleton->Unk7F0218E8(m_pUnk48);
         m_pUnk48 = TNULL;
     }
@@ -305,7 +305,7 @@ void AProjectileVlad::Unk05(const TVector4 &a_rUnk10, const TVector4 &a_rUnk20)
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
             oModel->m_vUnk20.Set(0.5f, 0.5f, 0.5f, 1.0f);
         }
-        m_pUnk48->Unk7F021188(1);
+        m_pUnk48->SetVisible(1);
     }
 
     for (TINT i = 0; i < 2; ++i) {

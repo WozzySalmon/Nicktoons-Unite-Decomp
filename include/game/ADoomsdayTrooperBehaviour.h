@@ -21,15 +21,15 @@ public:
     ADoomsdayTrooperBehaviour();
     virtual ~ADoomsdayTrooperBehaviour();
 
-    virtual void Unk7F1B7760(); // slot 14
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void SelectSchedule(); // slot 14
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     // Stripped from the game; only its -1.0f is left at the end of the
     // unit's float constants.
     static TFLOAT UnkStripped() TSTRIPPED;
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TBOOL Unk7F1B9CA0(); // slot 39
-    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL NeedsNewEnemy(); // slot 39
+    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65

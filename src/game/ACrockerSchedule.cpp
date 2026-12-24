@@ -98,24 +98,24 @@ void ACrockerSchedule::DeinitialiseClass() {}
 
 ACrockerSchedule::ACrockerSchedule()
 {
-    Unk7F1C17FC(1, s_aCrockerInterruptTasks, 13);
+    AppendCustomInterruptToSchedule(1, s_aCrockerInterruptTasks, 13);
 }
 
 ACrockerSchedule::~ACrockerSchedule() {}
 
-void ACrockerSchedule::Unk7F1C0B78(TINT a_iUnk)
+void ACrockerSchedule::OnTaskFailed(TINT a_iUnk)
 {
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void ACrockerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void ACrockerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk >= 0x9D && a_iUnk <= 0x9E)
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, TFALSE);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+    AEnemySchedule::OnTaskFinished(a_iUnk, TFALSE);
 }
 
-TBOOL ACrockerSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL ACrockerSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x9D: {
@@ -123,11 +123,11 @@ TBOOL ACrockerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         TVector4 vUnk(0.0f, 0.0f, 0.0f, 1.0f);
         pBehaviour->Unk7F111BB4(&vUnk);
         if (((ACrockerBehaviour *)m_pUnk20)->Unk7F111EDC()) {
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
             return TTRUE;
         }
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
         break;
     }
     case 0x9E: {
@@ -135,11 +135,11 @@ TBOOL ACrockerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         TVector4 vUnk(0.0f, -1.0f, 0.0f, 1.0f);
         pBehaviour->Unk7F111BB4(&vUnk);
         if (((ACrockerBehaviour *)m_pUnk20)->Unk7F111EDC()) {
-            Unk7F1C0C58(0x9E, TFALSE);
+            OnTaskFinished(0x9E, TFALSE);
             return TTRUE;
         }
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x9E))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x9E))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
         break;
     }
     case 0xA8: {
@@ -147,88 +147,88 @@ TBOOL ACrockerSchedule::Unk7F1C0EC0(TINT a_iUnk)
         TVector4 vUnk(0.0f, -1.0f, 0.0f, 1.0f);
         pBehaviour->Unk7F111CBC(&vUnk);
         if (((ACrockerBehaviour *)m_pUnk20)->Unk7F111EDC()) {
-            Unk7F1C0C58(0xA8, TFALSE);
+            OnTaskFinished(0xA8, TFALSE);
             return TTRUE;
         }
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA8))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA8))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
         break;
     }
     case 0x9A:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x9A))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x93, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x9A))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x93, -1.0f);
         break;
     case 0x9B:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x9B))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x94, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x9B))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x94, -1.0f);
         break;
     case 0x9C: {
         ACrockerBehaviour *pBehaviour = (ACrockerBehaviour *)m_pUnk20;
         TVector4 vUnk(0.0f, 0.0f, 0.0f, 1.0f);
         pBehaviour->Unk7F111BB4(&vUnk);
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x9C))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x95, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x9C))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x95, -1.0f);
         break;
     }
     case 0x9F:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0x9F))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x96, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x9F))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x96, -1.0f);
         break;
     case 0xA0:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA0))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x97, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA0))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x97, -1.0f);
         break;
     case 0xA1:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA1))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x98, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA1))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x98, -1.0f);
         break;
     case 0xA2:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x99, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x99, -1.0f);
         break;
     case 0xA3:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA3))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9A, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA3))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9A, -1.0f);
         break;
     case 0xF:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xF))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xF))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
         break;
     case 9:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 9))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x81, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 9))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x81, -1.0f);
         break;
     case 0xA4:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA4))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9B, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA4))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9B, -1.0f);
         break;
     case 0xA5:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA5))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9C, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA5))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9C, -1.0f);
         break;
     case 0xA6:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA6))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9D, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA6))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9D, -1.0f);
         break;
     case 0xA7:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9E, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9E, -1.0f);
         break;
     case 0xA9:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xA9))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x9F, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xA9))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x9F, -1.0f);
         break;
     case 0xAA:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->GetSchedule(), 0xAA))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0xA0, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0xAA))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0xA0, -1.0f);
         break;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
     return TTRUE;
 }
 
-void ACrockerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     ACrocker *pBoss = (ACrocker *)((TUINT8 *)m_pUnk0C - 0x10);
 
@@ -245,49 +245,49 @@ void ACrockerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xA6:
     case 0xAA:
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x9A:
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         } else {
             TFLOAT fTime = m_pUnk18->m_fUnkC;
             if (fTime > Unk7F110898(pBoss))
-                Unk7F1C0C58(a_iUnk, TFALSE);
+                OnTaskFinished(a_iUnk, TFALSE);
         }
         break;
     case 0xA4:
         if (((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10EBA8())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA5:
         if (pBoss->Unk7F10EBC4())
-            Unk7F1C0C58(0xA5, TFALSE);
+            OnTaskFinished(0xA5, TFALSE);
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA7:
         if (pBoss->Unk7F10F0B0())
-            Unk7F1C0C58(0xA7, TFALSE);
+            OnTaskFinished(0xA7, TFALSE);
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA9:
         if (pBoss->Unk7F10F14C())
-            Unk7F1C0C58(0xA9, TFALSE);
+            OnTaskFinished(0xA9, TFALSE);
         if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x9D:
     case 0x9E:
     case 0xA8:
         if (((ACrockerBehaviour *)m_pUnk20)->Unk7F111EDC())
-            Unk7F1C0C58(a_iUnk, TFALSE);
+            OnTaskFinished(a_iUnk, TFALSE);
         break;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         break;
     }
 }
@@ -296,24 +296,24 @@ void ACrockerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
 // original's .rodata after this function's constants.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
-void *ACrockerSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *ACrockerSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = TFALSE;
     if (a_iUnk >= g_oUnkCrockerScheduleTable.m_iUnk0)
         bInRange = (a_iUnk < g_oUnkCrockerScheduleTable.m_iUnk0 + 14);
     if (bInRange)
         return g_oUnkCrockerScheduleTable.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 void ACrockerSchedule::Unk7F113820()
 {
-    Unk7F1C0B78(m_pUnk18->GetCurrentTask());
+    OnTaskFailed(m_pUnk18->GetCurrentTask());
 }
 
-TBOOL ACrockerSchedule::Unk7F1C1548(TINT a_iUnk)
+TBOOL ACrockerSchedule::StartSchedule(TINT a_iUnk)
 {
-    return AEnemySchedule::Unk7F1C1548(a_iUnk);
+    return AEnemySchedule::StartSchedule(a_iUnk);
 }
 
 TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClass,

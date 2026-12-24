@@ -184,19 +184,19 @@ void TUnk7F06A114::Unk7F06A2F8()
     }
     if (pJimmy == TNULL) {
         pJimmy = (APlayerEntity *)pManager->Unk7F080774(&AJimmy::ms_oClass);
-        pJimmy->Unk7F084118(TVector4(0.0f, -2.5f, 0.0f, 1.0f));
+        pJimmy->SetPosition(TVector4(0.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pTimmy == TNULL) {
         pTimmy = (APlayerEntity *)pManager->Unk7F080774(&ATimmy::ms_oClass);
-        pTimmy->Unk7F084118(TVector4(1.0f, -2.5f, 0.0f, 1.0f));
+        pTimmy->SetPosition(TVector4(1.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pBob == TNULL) {
         pBob = (APlayerEntity *)pManager->Unk7F080774(&ABob::ms_oClass);
-        pBob->Unk7F084118(TVector4(2.0f, -2.5f, 0.0f, 1.0f));
+        pBob->SetPosition(TVector4(2.0f, -2.5f, 0.0f, 1.0f));
     }
     if (pDanny == TNULL) {
         pDanny = (APlayerEntity *)pManager->Unk7F080774(&ADanny::ms_oClass);
-        pDanny->Unk7F084118(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
+        pDanny->SetPosition(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
     }
     TUnk80195D14::ms_pSingleton->Unk7F1C5AD4(pJimmy, pTimmy, pBob, pDanny);
     TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
@@ -606,7 +606,7 @@ TBOOL TUnk7F06A114Region::Unk7F06BDA4(const TVector4 &a_rPoint) const
     TINT i = 0;
     TVector4 *pDelta = &vDelta;
     for (; i <= 2; i++) {
-        if (__builtin_fabsf(pDelta->Unk7F299154(m_avAxes[i])) > m_afExtents[i])
+        if (__builtin_fabsf(pDelta->DotProduct3(m_avAxes[i])) > m_afExtents[i])
             return TFALSE;
     }
     return TTRUE;

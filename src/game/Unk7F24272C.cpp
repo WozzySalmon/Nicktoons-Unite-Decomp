@@ -107,9 +107,9 @@ void TUnk7F24272C::SetStep(TINT a_iStep)
     case 1:
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->m_iMode == 2)
-            Unk7F245078(0x3E0, 1, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 1, 0x3E1);
+            Ask4(0x3E0, 1, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 1, 0x3E1);
         else
-            Unk7F244BE8(0x3E0, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3E1);
+            Ask3(0x3E0, 1, 1, 1, 1, -1, 0x3BE, 0x3BF, 0x3E1);
         break;
     case 2:
         m_pSKU->m_iUnmountResult = fn_8003591C(0, m_pSKU->m_iUnk98, TNULL);
@@ -118,7 +118,7 @@ void TUnk7F24272C::SetStep(TINT a_iStep)
         break;
     case 3:
         m_pSKU->ShowText(TNULL, 5.0f);
-        Unk7F244814(0x3E3, 1, 1, 1, -1, 0x3BE, 0x3BF);
+        Ask2(0x3E3, 1, 1, 1, -1, 0x3BE, 0x3BF);
         break;
     }
 }

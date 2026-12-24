@@ -26,12 +26,12 @@ public:
     virtual ~APropTrigger(); // fn_7F153AD4
 
     // tools/vtdecl.py lbl_800824B8 lbl_80054DD8 include/game/ANTWorldEntity.h:
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     // fn_7F153FCC returns 0/1; APropTriggerEndLevel's slot 32 tests it.
     // a_rObject is the object that touched the trigger.
     virtual TBOOL Unk7F153FCC(TObject &a_rObject); // slot 72

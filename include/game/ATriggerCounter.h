@@ -20,9 +20,9 @@ public:
     ATriggerCounter();
     virtual ~ATriggerCounter();
 
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 / ATriggerUtil slot 2
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 / ATriggerUtil slot 2
+    virtual void PostCreate(); // slot 35
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     TBOOL Unk7F156304();
     void Unk7F156338(TBOOL a_bShow);

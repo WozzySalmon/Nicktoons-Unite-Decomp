@@ -17,7 +17,7 @@ public:
     virtual void Render();
 
     // Sets the width and height (stored at 0x34 and 0x38).
-    void Unk7F2AE640(TFLOAT a_fWidth, TFLOAT a_fHeight);
+    void Create(TFLOAT a_fWidth, TFLOAT a_fHeight);
     // Sets the texture and the whole texture: (0, 0) to (1, 1).
     void Unk7F2AE64C(TINT a_iValue);
     // Sets the texture and the four corners' texture coordinates.

@@ -18,20 +18,20 @@ public:
     virtual ~ASandy();
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
-    void *Unk7F079730();
-    virtual void Unk7F0797A4(); // slot 136: adds the escort schedule
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime = -1.0f); // slot 25
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
+    void *CreateBehaviour();
+    virtual void CreateSchedule(); // slot 136: adds the escort schedule
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F084690(); // slot 46
     virtual TFLOAT Unk7F07FAA4(); // slot 86
     virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL Unk145(); // slot 145
     virtual TBOOL Unk7F0A946C(); // slot 150
     virtual void Unk7F0A9800(); // slot 151

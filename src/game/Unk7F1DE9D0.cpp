@@ -109,7 +109,7 @@ void TUnk7F1DE9D0::Unk7F1DEEFC()
         m_iCount = 3;
     vDirection.Multiply(1.0f / fLength);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    mTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     *(TVector4 *)&mTransform.m_f41 = m_vUnk90;
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);

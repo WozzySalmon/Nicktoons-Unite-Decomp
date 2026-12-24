@@ -14,8 +14,8 @@ TObject *AGorillaSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pP
 
 AGorillaSchedule::AGorillaSchedule()
 {
-    Unk7F1C17FC(1, &lbl_801981B0, 1);
-    Unk7F1C17FC(0, &lbl_801981B0, 1);
+    AppendCustomInterruptToSchedule(1, &lbl_801981B0, 1);
+    AppendCustomInterruptToSchedule(0, &lbl_801981B0, 1);
 }
 
 void AGorillaSchedule::InitialiseClass()
@@ -30,7 +30,7 @@ void AGorillaSchedule::InitialiseClass()
 
 void AGorillaSchedule::DeinitialiseClass() {}
 
-TBOOL AGorillaSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AGorillaSchedule::StartTask(TINT a_iUnk)
 {
     TINT iId = a_iUnk;
     m_pUnk18->m_fUnkC = 0.0f;
@@ -42,33 +42,33 @@ TBOOL AGorillaSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0xF:
     case 0x99: {
         AAIBehaviour *pBehaviour = (AAIBehaviour *)m_pUnk20;
-        return pBehaviour->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, iId);
+        return pBehaviour->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, iId);
     }
     default:
-        return AAISchedule::Unk7F1C0EC0(iId);
+        return AAISchedule::StartTask(iId);
     }
 }
 
-void AGorillaSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGorillaSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 9 || a_iUnk == 0x99) {
         if (Unk7F1A9AEC()) {
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
             return;
         }
     } else {
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void AGorillaSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AGorillaSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
-    AAISchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AAISchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-void AGorillaSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AGorillaSchedule::OnTaskFailed(TINT a_iUnk)
 {
-    AAISchedule::Unk7F1C0B78(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iUnk);
 }
 
 TBOOL AGorillaSchedule::Unk7F1A9AEC()
@@ -85,14 +85,14 @@ TBOOL AGorillaSchedule::Unk7F1A9AEC()
     return bResult;
 }
 
-void *AGorillaSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AGorillaSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk8012C884.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk8012C884.m_iUnk0 + 1);
     if (bInRange)
         return g_oUnk8012C884.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+    return AAISchedule::GetScheduleData(a_iUnk);
 }
 
 TClass AGorillaSchedule::ms_oClass("AGorillaSchedule", &AAISchedule::ms_oClass,

@@ -92,12 +92,12 @@ void AShieldBob::Unk7F1ECBF8()
     }
 }
 
-void AShieldBob::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldBob::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C == 0)
         return;
-    Unk7F084118(((ANTWorldEntity *)m_pUnk160)->m_vTranslation);
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    SetPosition(((ANTWorldEntity *)m_pUnk160)->m_vTranslation);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_fUnk188 += a_fDeltaTime;
     if (m_fUnk188 >= 6.0f)
         m_fUnk188 -= 6.0f;
@@ -147,9 +147,9 @@ TFLOAT AShieldBob::Unk7F1F18F4()
     return fResult;
 }
 
-void AShieldBob::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldBob::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
     m_aModel[0]->Unk7F05BEC0(a_rcPosition);
     m_aModel[1]->Unk7F05BEC0(a_rcPosition);
 }

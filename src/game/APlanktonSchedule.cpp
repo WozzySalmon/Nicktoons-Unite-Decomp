@@ -60,7 +60,7 @@ void APlanktonSchedule::DeinitialiseClass() {}
 
 APlanktonSchedule::APlanktonSchedule() {}
 
-TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
 {
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
@@ -74,19 +74,19 @@ TBOOL APlanktonSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0xB9:
     case 0xBA:
     case 0xBB:
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     case 0x21:
         // Aim at the behaviour's target, or at the singleton's pick when
         // the enemy behaviour refuses it.
-        if (Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)m_pUnk20->Unk7F1B9338(), 0))
-            return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        if (Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
+            return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
         Unk7F0C59F8()->Unk7F0C14B8((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->Unk7F1C73CC(), 0);
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
     }
-    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    return AEnemySchedule::StartTask(a_iUnk);
 }
 
-void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == 1)
         return;
@@ -101,9 +101,9 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xBB:
         if (!Unk7F0C7660())
             return;
-        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         break;
     case 0x26: {
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
@@ -111,16 +111,16 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         APlankton &rBoss = static_cast<APlankton &>(rOwner);
         if (fLimit <= rBoss.Unk7F1074C4())
             return;
-        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->Unk7F020E64(s_strStunned.m_oString))
+        if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;
-        Unk7F1C0C58(0x26, 0);
+        OnTaskFinished(0x26, 0);
         break;
     }
     case 0xB8: {
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
         if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->Unk7F080494())
             return;
-        Unk7F1C0C58(0xB8, 0);
+        OnTaskFinished(0xB8, 0);
         break;
     }
     case 0xB6:
@@ -128,21 +128,21 @@ void APlanktonSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xBA:
         if (!Unk7F0C7660())
             return;
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         break;
     case 0xB5: {
         ANTCharEntity &rOwner = *(ANTCharEntity *)m_pUnk0C;
         if (static_cast<APlankton &>(rOwner).m_iUnk434 != 1)
             return;
-        Unk7F1C0C58(0xB5, 0);
+        OnTaskFinished(0xB5, 0);
         break;
     }
     case 0x1F:
         Unk7F0C59F8()->Unk7F0C15AC(0);
-        AEnemySchedule::Unk7F1C0358(0x1F, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(0x1F, a_fDeltaTime);
         break;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
@@ -159,19 +159,19 @@ TFLOAT APlanktonSchedule::Unk7F0C7600()
     }
 }
 
-void APlanktonSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void APlanktonSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-void *APlanktonSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *APlanktonSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80129924.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80129924.m_iUnk0 + 5);
     if (bInRange)
         return g_oUnk80129924.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT APlanktonSchedule::StrippedConstant()

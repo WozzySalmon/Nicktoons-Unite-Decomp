@@ -16,8 +16,8 @@ public:
 
     virtual ~AShieldBob(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void Unk7F1ECAC4(); // slot 81
     virtual void Unk7F1ECBF8(); // slot 82
     virtual void Unk7F1ECD24(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection); // slot 83

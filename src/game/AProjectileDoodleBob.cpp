@@ -55,7 +55,7 @@ AProjectileDoodleBob::AProjectileDoodleBob()
     } else {
         m_pAnim40 = (AAnimatableObject *)pTable->Unk7F02149C(pFound, 0, 0);
     }
-    m_pAnim40->Unk7F021188(0);
+    m_pAnim40->SetVisible(0);
     Unk7F17BCF0();
     m_pAnim40->PlayAnimation(lbl_8019709C);
 }
@@ -119,8 +119,8 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
                 }
             }
         }
-        if (m_pAnim40->Unk7F020E64(lbl_80197144) == 0 &&
-            m_pAnim40->Unk7F020ECC(lbl_80197144) == 1) {
+        if (m_pAnim40->IsPlayingAnimation(lbl_80197144) == 0 &&
+            m_pAnim40->IsAnimationDone(lbl_80197144) == 1) {
             Unk7F17C86C();
         }
         if (m_pUnk88) {
@@ -170,9 +170,9 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         if (vDirection.y > 0.0f) {
             TVector4 vFlat(vDirection.x, 0.0f, vDirection.z, 1.0f);
             vFlat.Normalise();
-            oMatrix.Unk7F2933F8(vFlat, TVector4::VEC_NEGY);
+            oMatrix.LookAtDirection(vFlat, TVector4::VEC_NEGY);
         } else {
-            oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+            oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
         }
         {
             TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
@@ -182,7 +182,7 @@ void AProjectileDoodleBob::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(vPrev, m_vUnk10);
         ACollisionObject *pHit = TNULL;
         TUnk7F063540Hits oHits;
-        pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
+        pHit = ACollisionManager2::ms_pSingleton->CollideRay(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
                                                         0x27);
         if (pHit) {
             m_vUnk90 = vPrev + vDirection * fDistance;
@@ -312,9 +312,9 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
 
     T2DynamicVector<ANTWorldEntity *> oVector(&lbl_80197624, iCount, iCount);
     for (TUINT32 i = 0; i < iCount; i++) {
-        if (oEntities[i]->Unk7F084614() == 1 &&
+        if (oEntities[i]->IsVisible() == 1 &&
             oEntities[i]->GetClass()->IsA(&APropSwitchPressure::ms_oClass) &&
-            oEntities[i]->Unk7F1B713C(&oEntities[i]->m_vTranslation)) {
+            oEntities[i]->CanBeSeenFrom(&oEntities[i]->m_vTranslation)) {
             const TVector4 &rcPos = m_vUnk10;
             if (rcPos.y - oEntities[i]->m_vTranslation.y < -0.3f)
                 oVector.PushBack(oEntities[i]);
@@ -324,7 +324,7 @@ TBOOL AProjectileDoodleBob::Unk7F17D104(TVector4 &a_rOut, TFLOAT a_fUnk)
     ANTWorldEntity *pBest = Unk7F17D584(&oVector);
     oVector.Clear();
     if (pBest && pBest->IsA(&APropSwitchPressure::ms_oClass) == TTRUE) {
-        a_rOut = pBest->GetTranslation() + TVector4(0.0f, -pBest->Unk7F084640()->y, 0.0f, 1.0f);
+        a_rOut = pBest->GetTranslation() + TVector4(0.0f, -pBest->GetHalfSize()->y, 0.0f, 1.0f);
         return TTRUE;
     }
     a_rOut = TVector4::VEC_ZERO;
@@ -381,7 +381,7 @@ void AProjectileDoodleBob::Unk7F17D768()
     TVector4 vDirection = pCamera->GetMatrix().GetTranslation() - rcPos;
     vDirection.Normalise();
     vDirection.RotateY(lbl_801984CC);
-    oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     {
         TRef<AModelInstance> oModel(m_pAnim40->GetModelRef());
         oModel->Unk7F05BBDC(oMatrix);

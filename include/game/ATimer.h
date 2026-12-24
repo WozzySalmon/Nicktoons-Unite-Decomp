@@ -18,10 +18,10 @@ public:
     ATimer();
     virtual ~ATimer();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     // Slot 43 starts the countdown on the entity addressed by the caller.
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 
     TUINT8 m_aUnkD8[8]; // 0xD8..0xDF
     TFLOAT m_fUnkE0; // 0xE0: initial delay

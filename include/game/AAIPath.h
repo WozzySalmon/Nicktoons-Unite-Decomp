@@ -27,7 +27,7 @@ public:
     ~AAIPath();
 
     void ClearPath();
-    TFLOAT Unk7F1BDC98(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoint) const;
+    TFLOAT DistanceTo(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoint) const;
     void RemoveWaypoints(AAIWaypoint *a_pStart, AAIWaypoint *a_pEnd);
     AAIWaypoint *ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget, const TVector4 &a_rvPosition);
     TBOOL LookAheadOptimise(const OptimiseParams &a_rcParams, AAIWaypoint *a_pWaypoint, AAIWaypoint *&a_pNewWaypoint);

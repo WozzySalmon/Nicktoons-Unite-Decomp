@@ -31,9 +31,9 @@ ACalamitousBehaviour::ACalamitousBehaviour()
 
 ACalamitousBehaviour::~ACalamitousBehaviour() {}
 
-void ACalamitousBehaviour::Unk7F1B7760()
+void ACalamitousBehaviour::SelectSchedule()
 {
-    ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0xAA, -1.0f);
+    ((ANTWorldEntity *)m_pUnk0C)->SetState(0xAA, -1.0f);
     TUnk7F11BAB0 *pEntity = (TUnk7F11BAB0 *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pEntity->m_fUnk858 == 0.0f) {
         TINT iMask = 1 << pEntity->m_iUnk41C;
@@ -41,14 +41,14 @@ void ACalamitousBehaviour::Unk7F1B7760()
         if (!(m_oUnk124.m_Values[0] & iMask))
             bUsed = TFALSE;
         if (bUsed == TFALSE) {
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->Unk7F1C1548(0xA5);
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA5);
             return;
         }
     }
     if (m_fUnk18 > 0.0f)
         return;
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iUsed = Unk7F11B004();
     TINT iSchedule = 1;
     switch (iUsed) {
@@ -75,13 +75,13 @@ void ACalamitousBehaviour::Unk7F1B7760()
         iSchedule = 0xA6;
         m_iUnk120 = 0;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACalamitousSchedule>()->StartSchedule(iSchedule);
 }
 
 // NonMatching (1 instruction): the original reads and writes the used-attack
 // word with `lwzx`/`stwx` and registers known to be 0 as the index (the
 // m_iUnk128 value and the IsBitSet result); ProDG folds the index here.
-void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     ACalamitous *pEntity = (ACalamitous *)((TUINT8 *)m_pUnk0C - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;
@@ -108,10 +108,10 @@ void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVe
     if (iIndex != -1) {
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("barrier%.2d", iIndex);
-        ANTWorldEntity *pBarrier = ANTWorldEntity::Unk7F0835F0(
+        ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         if (pBarrier != TNULL)
-            pBarrier->Unk7F08467C((ANTWorldEntity *)m_pUnk0C, TNULL);
+            pBarrier->OnTriggered((ANTWorldEntity *)m_pUnk0C, TNULL);
     }
 
     iIndex = -1;
@@ -132,7 +132,7 @@ void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVe
     if (iIndex != -1) {
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("generator_%.2d", iIndex);
-        ANTWorldEntity *pGenerator = ANTWorldEntity::Unk7F0835F0(
+        ANTWorldEntity *pGenerator = ANTWorldEntity::FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         ((APropShieldGenerator *)pGenerator)->Unk7F137470();
     }
@@ -142,7 +142,7 @@ void ACalamitousBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVe
         m_iUnk128 = 1;
     }
     pEntity->Unk7F117F2C();
-    pEntity->FindComponent<ACalamitousSchedule>()->Unk7F1C1548(0xA6);
+    pEntity->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA6);
     m_iUnk120 = 0;
 }
 

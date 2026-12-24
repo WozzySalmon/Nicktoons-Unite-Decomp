@@ -39,7 +39,7 @@ static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
 
 template <> AAINetwork *TSingleton<AAINetwork>::ms_pSingleton = TNULL;
 
-// The highest cost Unk7F1AE83C goes on from.
+// The highest cost CanReach goes on from.
 static TFLOAT s_fMaxReachCost = 10000.0f;
 
 // FindPath gives up on paths that cost more than this times the straight
@@ -269,7 +269,7 @@ T2SList<AStarNode>::Iterator AAINetwork::FindInList(AStarNode *a_pNode, T2SList<
     return TNULL;
 }
 
-TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment)
+TBOOL AAINetwork::CanReach(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegment)
 {
     T2SList<AStarNode> oClosedList;
     AStarSortedList oOpenList;
@@ -726,15 +726,15 @@ void AAINetwork::Unk7F1AFBB8(TFLOAT a_fDeltaTime)
 {
 }
 
-void AAINetwork::Unk7F1AFBBC()
+void AAINetwork::DeleteAutoLinks()
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
     T2SList<AAINode>::Iterator end = m_pNodes->End();
     for (; it != end; it++)
-        Unk7F1B0608(it);
+        DeleteNodeAutoLinks(it);
 }
 
-void AAINetwork::Unk7F1AFC2C()
+void AAINetwork::DeleteAutoNodes()
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
     while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
@@ -745,17 +745,17 @@ void AAINetwork::Unk7F1AFC2C()
     }
 }
 
-void AAINetwork::Unk7F1AFCB4()
+void AAINetwork::DeleteAllLinks()
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
     T2SList<AAINode>::Iterator end = m_pNodes->End();
     for (; it != end; it++)
-        Unk7F1B059C(it);
+        DeleteNodeLinks(it);
 }
 
 // The console variables network_build_segment (-1: every terrain section)
 // and network_clear_isolated_nodes (1: the link builder deletes the dead
-// ends, Unk7F1B0780) are in game/Unk7F245D70.cpp.
+// ends, DeleteIsolatedNodes) are in game/Unk7F245D70.cpp.
 
 // sqrtf.
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
@@ -776,7 +776,7 @@ public:
     virtual TBOOL Unk4(const TVector4 &a_rcNormal) { return a_rcNormal.y < -g_fProbeGroundCos; }
 };
 
-void AAINetwork::Unk7F1AFD24()
+void AAINetwork::AutoBuildLinks()
 {
     if (m_pNodes->IsEmpty())
         return;
@@ -793,7 +793,7 @@ void AAINetwork::Unk7F1AFD24()
         T2SList<AAINode>::Iterator it = m_pNodes->Begin();
         T2SList<AAINode>::Iterator end = m_pNodes->End();
         for (; it != end; it++)
-            Unk7F1B0608(it);
+            DeleteNodeAutoLinks(it);
     }
 
     TINT iCount = 0;
@@ -816,35 +816,35 @@ void AAINetwork::Unk7F1AFD24()
 
         // Only the nodes the probe entity can stand at.
         TVector4 vPosition = pNode->m_vPosition;
-        vPosition.y -= pEntity->Unk7F084640()->y;
-        if (pWorld->Unk7F062DA0(vPosition, pEntity->Unk7F084640(), pEntity->m_pUnk20, &oFilter, 8,
+        vPosition.y -= pEntity->GetHalfSize()->y;
+        if (pWorld->CollideAABB(vPosition, pEntity->GetHalfSize(), pEntity->m_pUnk20, &oFilter, 8,
                                 pEntity->m_iUnk24, 0x27) != TNULL)
             continue;
 
         iCount++;
-        Unk7F1B06A8(pNode, &oNearby);
-        Unk7F1B0ED0(pNode, &oNearby, pEntity);
+        FindUnlinkedNearbyNodes(pNode, &oNearby);
+        LinkToNearbyNodes(pNode, &oNearby, pEntity);
         if (iCount > 40)
             iCount = 0;
     }
 
     if (g_cvNetworkClearIsolatedNodes.m_iValue)
-        Unk7F1B0780();
+        DeleteIsolatedNodes();
 
     if (pEntity)
         delete pEntity;
     if (oNearby.ppNodes)
         delete[] oNearby.ppNodes;
 
-    Unk7F1B002C();
+    BuildSegments();
 }
 
-// Unk7F1B002C looks for nodes around a node at most this many...
+// BuildSegments looks for nodes around a node at most this many...
 static TINT s_iSegmentMaxNodes = 200;
 // ...this far around each of 17 points (the node, then two rings of 8).
 static TFLOAT s_fSegmentRange = 30.0f;
 
-void AAINetwork::Unk7F1B002C()
+void AAINetwork::BuildSegments()
 {
     if ((TINT)m_pNodes->Size() <= 0)
         return;
@@ -905,7 +905,7 @@ void AAINetwork::Unk7F1B002C()
             for (TINT j = 0; j < oNearNodes.Size(); j++) {
                 AAINode *pOther = oNearNodes.At(j).pNode;
                 if (pOther->m_uiSegmentID != 0xFE &&
-                    Unk7F1AE83C(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
+                    CanReach(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
                     pEntry->m_pNode->SetSegmentID(pOther->m_uiSegmentID);
                     bFound = TTRUE;
                     break;
@@ -921,7 +921,7 @@ void AAINetwork::Unk7F1B002C()
             itClosedEnd = oClosed.End();
             for (; itClosed != itClosedEnd; ++itClosed) {
                 AAINode *pOther = itClosed->m_pNode;
-                if (Unk7F1AE83C(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
+                if (CanReach(pEntry->m_pNode, pOther, pOther->m_uiSegmentID)) {
                     pEntry->m_pNode->SetSegmentID(pOther->m_uiSegmentID);
                     bFound = TTRUE;
                     break;
@@ -940,7 +940,7 @@ void AAINetwork::Unk7F1B002C()
     oOpen.DeleteAll();
 }
 
-void AAINetwork::Unk7F1B059C(AAINode *a_pNode)
+void AAINetwork::DeleteNodeLinks(AAINode *a_pNode)
 {
     T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
     // The original builds this iterator and doesn't use it.
@@ -953,7 +953,7 @@ void AAINetwork::Unk7F1B059C(AAINode *a_pNode)
     }
 }
 
-void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
+void AAINetwork::DeleteNodeAutoLinks(AAINode *a_pNode)
 {
     T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
 
@@ -974,7 +974,7 @@ void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
 
 extern const TFLOAT g_fUnk801981C0 __asm__("lbl_801981C0");
 
-void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
+void AAINetwork::FindUnlinkedNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby)
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
     T2SList<AAINode>::Iterator end = m_pNodes->End();
@@ -992,7 +992,7 @@ void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
     }
 }
 
-void AAINetwork::Unk7F1B0780()
+void AAINetwork::DeleteIsolatedNodes()
 {
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
     T2SList<AAINode>::Iterator itNode = TNULL;
@@ -1017,17 +1017,17 @@ void AAINetwork::Unk7F1B0780()
     }
 }
 
-// Unk7F1B0888's limits: the shortest edge (squared) and the biggest area.
+// PlaceNodeOnTriangle's limits: the shortest edge (squared) and the biggest area.
 static TFLOAT s_fMinEdgeSq = 0.25f;
 static TFLOAT s_fMaxArea = 4.0f;
 
-// The distance within which a node stops Unk7F1B0888 placing another (read
+// The distance within which a node stops PlaceNodeOnTriangle placing another (read
 // from .sdata2).
 extern const TFLOAT g_fPlaceNodeRange __asm__("lbl_801981CC");
 
 static inline void SetPosition(AAINode *a_pNode, const TVector4 &a_rPosition) { a_pNode->m_vPosition = a_rPosition; }
 
-void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
+void AAINetwork::PlaceNodeOnTriangle(TVector3 **a_ppVertices, const TMatrix44 &a_rcTransform, TBOOL a_bSplit)
 {
     // Only floors.
     TPlane oPlane;
@@ -1066,13 +1066,13 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
         apPart[2] = &vMiddle;
         apPart[0] = a_ppVertices[0];
         apPart[1] = a_ppVertices[1];
-        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+        PlaceNodeOnTriangle(apPart, a_rcTransform, TTRUE);
         apPart[0] = a_ppVertices[1];
         apPart[1] = a_ppVertices[2];
-        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+        PlaceNodeOnTriangle(apPart, a_rcTransform, TTRUE);
         apPart[0] = a_ppVertices[2];
         apPart[1] = a_ppVertices[0];
-        Unk7F1B0888(apPart, a_rcTransform, TTRUE);
+        PlaceNodeOnTriangle(apPart, a_rcTransform, TTRUE);
     } else {
         TVector3 avWorld[3];
         TVector4 vMiddle(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1091,7 +1091,7 @@ void AAINetwork::Unk7F1B0888(TVector3 **a_ppVertices, const TMatrix44 &a_rcTrans
     }
 }
 
-void AAINetwork::Unk7F1B0C34()
+void AAINetwork::AutoPlaceNodes()
 {
     // The nodes placed before.
     T2SList<AAINode>::Iterator it = m_pNodes->Begin();
@@ -1141,18 +1141,18 @@ void AAINetwork::Unk7F1B0C34()
             pList->Unk7F068230(pMesh->m_iBoneID, &mTransform);
 
             for (TINT j = 0; j < iNumTriangles; j++) {
-                TINT iGroup = pMesh->Unk7F2A4EE0(j);
+                TINT iGroup = pMesh->GetGroupForTriangleImp(j);
                 TModelCollisionData::CollGroup *pGroup = &pMesh->m_vecCollGroups.Data()[iGroup];
                 if (pGroup->uiUnk3 & 9) {
                     pMesh->Unk7F2A4F5C(j, (void **)apVertices);
-                    Unk7F1B0888(apVertices, mTransform, TFALSE);
+                    PlaceNodeOnTriangle(apVertices, mTransform, TFALSE);
                 }
             }
         }
     }
 }
 
-void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity)
+void AAINetwork::LinkToNearbyNodes(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEntity *a_pProbeEntity)
 {
     a_pProbeEntity->m_iUnk24 = 0x41;
     AAIMoveProbe *pProbe = a_pProbeEntity->m_oComponents.m_pMoveProbe;
@@ -1169,9 +1169,9 @@ void AAINetwork::Unk7F1B0ED0(AAINode *a_pNode, NodeArray *a_pNearby, ANTWorldEnt
             pProbe->CheckGroundMove(rOtherPosition, vToNode, 2) == 5) {
             TFLOAT fRise1 = vToOther.y - rOtherPosition.y;
             TFLOAT fRise2 = vToNode.y - rOtherPosition.y;
-            if (TMath::Abs(fRise1) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
+            if (TMath::Abs(fRise1) > a_pProbeEntity->GetHalfSize()->y * 2.0f)
                 continue;
-            if (TMath::Abs(fRise2) > a_pProbeEntity->Unk7F084640()->y * 2.0f)
+            if (TMath::Abs(fRise2) > a_pProbeEntity->GetHalfSize()->y * 2.0f)
                 continue;
             AAILink *pLink = CreateLink(a_pNode, pOther);
             pLink->SetFlag(7);

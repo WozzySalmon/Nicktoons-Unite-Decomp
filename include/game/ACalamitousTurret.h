@@ -18,7 +18,7 @@ public:
     ACalamitousTurret();
     ACalamitousTurret(const TPString8 &a_rName);
     virtual ~ACalamitousTurret();
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
 
     void Unk7F11C0A0();
     void Unk7F11C1CC();

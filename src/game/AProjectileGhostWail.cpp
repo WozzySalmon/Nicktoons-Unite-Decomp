@@ -63,20 +63,20 @@ void AProjectileGhostWail::Unk03(TFLOAT a_fDeltaTime)
     oQuery.w = m_fUnk8C * 0.5f;
     TVector4 oUnk;
     TFLOAT fDist = 0.0f;
-    ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->Unk7F064424(
+    ACollisionObject *pFound = ACollisionManager2::ms_pSingleton->CollideSphere(
         &oQuery, &fDist, &oUnk, m_pUnk44->m_pUnk20, TNULL, 0x22, 0xC1, 0x27);
     if (pFound) {
         TObject &rObject = *pFound->m_pUnk34;
         ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
         switch (m_iUnk9C) {
         case 0:
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1A, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1A, &m_vUnk10);
             break;
         case 1:
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1B, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1B, &m_vUnk10);
             break;
         case 2:
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x1C, &m_vUnk10);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x1C, &m_vUnk10);
             break;
         }
     }

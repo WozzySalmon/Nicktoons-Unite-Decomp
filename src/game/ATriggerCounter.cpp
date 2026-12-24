@@ -33,10 +33,10 @@ ATriggerCounter::~ATriggerCounter()
 {
 }
 
-void ATriggerCounter::Unk7F0828CC(AEntityParams *a_pProperties)
+void ATriggerCounter::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strActivator, "Activator");
     a_pProperties->Unk7F069AA8(m_iCounter, "Counter");
     m_iUnkE4 = m_iCounter;
@@ -57,7 +57,7 @@ void ATriggerCounter::Unk7F0828CC(AEntityParams *a_pProperties)
         m_iCounterType = 0;
 }
 
-void ATriggerCounter::Unk7F084654()
+void ATriggerCounter::PostCreate()
 {
     TINT i;
     ANTEntityManager *pSingleton;
@@ -73,7 +73,7 @@ void ATriggerCounter::Unk7F084654()
     }
 }
 
-void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (!a_pUnk)
         return;
@@ -91,7 +91,7 @@ void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             if (m_apTargets[0]) {
                 ANTWorldEntity **ppTarget = m_apTargets;
                 do {
-                    (*ppTarget)->Unk7F08467C(this, TNULL);
+                    (*ppTarget)->OnTriggered(this, TNULL);
                     ppTarget++;
                     i++;
                     if (i > 0x20)
@@ -113,7 +113,7 @@ void ATriggerCounter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         if (m_bShowCounterHud)
             TUnk80195958::ms_pSingleton->m_pUnk60->Unk7F01AEE8();
         if (m_iCounter == 0) {
-            ATriggerUtil::Unk7F13F230(this);
+            ATriggerUtil::TriggerAllTargets(this);
             if (!Unk7F156304())
                 Unk7F156338(0);
             else if (m_bShowCounterHud)

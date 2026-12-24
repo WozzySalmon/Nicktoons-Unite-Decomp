@@ -76,7 +76,7 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
 // pointer, so the original reads m_pAnimD0 through this + 0x10).
 static inline void PlayAnimationOnce(ANTWorldEntityAnimated *a_pEntity, const TPString8 &a_rName)
 {
-    if (a_pEntity->m_pAnimD0->Unk7F020E64(a_rName) == 0)
+    if (a_pEntity->m_pAnimD0->IsPlayingAnimation(a_rName) == 0)
         a_pEntity->m_pAnimD0->PlayAnimation(a_rName);
 }
 
@@ -93,12 +93,12 @@ APopper::APopper()
 {
     m_pUnk41C = TNULL;
     m_fUnk404 = -1.0f;
-    Unk7F08461C(1);
-    Unk7F079494();
-    Unk7F079564();
-    Unk7F082720();
-    Unk7F07A5C4(0);
-    Unk7F082B04(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
+    SetVisible(1);
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetPlayerControlled(0);
+    SetHalfSize(TVector4(0.65f, 1.2f, 0.65f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     SetMotorSpeeds(this, 1.0f, 1.0f);
     ANTCharEntity *pChar = this;
@@ -138,9 +138,9 @@ void APopper::Unk7F103634()
     }
 }
 
-void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APopper::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     ANTCharEntity *pChar = this;
     Unk7F103D30();
     // Turning on the spot towards the motor's goal: turn left or right
@@ -148,27 +148,27 @@ void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     // stand (state 2 from state 1).
     if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->Unk7F0BB178() != 0) {
         TVector4 vGoal = m_oComponents.m_pMotor->Unk24();
-        TVector4 vFacing = pChar->Unk7F084050();
+        TVector4 vFacing = pChar->GetFacing();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
         if (fAngle > 0.5f) {
             m_oComponents.m_pMotor->Unk37(1);
-            Unk7F084810(0x6B, -1.0f);
+            SetState(0x6B, -1.0f);
         } else if (fAngle < -0.5f) {
             m_oComponents.m_pMotor->Unk37(1);
-            Unk7F084810(0x6A, -1.0f);
+            SetState(0x6A, -1.0f);
         } else {
             m_oComponents.m_pMotor->Unk37(0);
             if (m_oComponents.m_pMotor->Unk11() > 0.0f)
-                Unk7F084810(1, -1.0f);
-            else if (Unk7F084624() == 1)
-                Unk7F084810(2, -1.0f);
+                SetState(1, -1.0f);
+            else if (GetState() == 1)
+                SetState(2, -1.0f);
         }
     }
     // The shield follows the gun centre while the popper is free to act.
-    if (m_pUnk41C != TNULL && Unk7F084688() == 0 && GetUnk2B4() == 0 && Unk7F084674() == 0
-        && Unk7F08466C() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
+    if (m_pUnk41C != TNULL && IsDead() == 0 && GetUnk2B4() == 0 && IsResized() == 0
+        && IsResizing() == 0 && Unk7F0C0840() == 0 && m_pUnk3B8 == TNULL) {
         if (m_pUnk41C->Unk7F1ED4DC()) {
-            m_pUnk41C->Unk7F082B5C(a_fDeltaTime);
+            m_pUnk41C->Tick(a_fDeltaTime);
             TMatrix44 mGun;
             {
                 ANTWorldEntityAnimated *pAnimated = this;
@@ -176,8 +176,8 @@ void APopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 oModel->Unk7F05C25C(m_iUnk418, mGun);
             }
             TVector4 vPos = mGun.GetTranslation();
-            vPos.y += Unk7F084640()->y * 0.85f;
-            m_pUnk41C->Unk7F084118(vPos);
+            vPos.y += GetHalfSize()->y * 0.85f;
+            m_pUnk41C->SetPosition(vPos);
         }
         if (!m_pUnk41C->Unk7F1ED4DC())
             m_pUnk41C->Unk7F1ECAC4();
@@ -201,16 +201,16 @@ void APopper::Unk7F103D30()
     TVector4 vTarget;
     TVector4 vFacing;
     TVector4 vCross;
-    if (m_oComponents.GetBehaviour()->Unk7F1B9338() == TNULL)
+    if (m_oComponents.GetBehaviour()->GetSelectedEnemy() == TNULL)
         return;
-    m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
-    vDelta = vTarget - (GetTranslation() + pChar->Unk7F084050());
+    m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
+    vDelta = vTarget - (GetTranslation() + pChar->GetFacing());
     vDelta.NormaliseXZ();
-    vFacing = pChar->Unk7F084050();
+    vFacing = pChar->GetFacing();
     vFacing.NormaliseXZ();
     m_fUnk400 = vFacing.GetAngleBetweenVector(vDelta);
     vCross.CrossProduct(vDelta, vFacing);
-    if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 0)
+    if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
     AAnimatableObject *pAnim = m_pAnimD0;
     TUnk7F02496C *pNode = pAnim->m_oUnk18.Unk7F024B3C(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
@@ -235,7 +235,7 @@ void APopper::Unk7F103D30()
     }
 }
 
-void *APopper::Unk7F079730()
+void *APopper::CreateBehaviour()
 {
     ANTWorldEntity *pOwner = this;
     APopperBehaviour *pBehaviour = (APopperBehaviour *)APopperBehaviour::ms_oClass.CreateObject();
@@ -246,7 +246,7 @@ void *APopper::Unk7F079730()
     return pBehaviour;
 }
 
-void APopper::Unk7F0797A4()
+void APopper::CreateSchedule()
 {
     ANTWorldEntity *pOwner = this;
     APopperSchedule *pSchedule = (APopperSchedule *)APopperSchedule::ms_oClass.CreateObject();
@@ -256,7 +256,7 @@ void APopper::Unk7F0797A4()
     m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void APopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 3) {
         if (m_fUnk404 >= 0.0f)
@@ -264,13 +264,13 @@ void APopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         m_fUnk404 = 3.0f;
     }
     if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0) {
-        m_pUnk41C->Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        m_pUnk41C->HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
     }
-    AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     // Slot 138: the fire events. State 0x67 fires one mine from the first
     // gun at the target (or along the facing); state 0x68 fires one from
@@ -280,28 +280,28 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     if (pFrame->GetClass() != pClass)
         return;
 
-    if (Unk7F084624() == 0x67) {
+    if (GetState() == 0x67) {
         TMatrix44 mGun;
         GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aUnk408[0], mGun);
         TVector4 vStart = mGun.GetTranslation();
         TVector4 vVelocity;
         TFLOAT fDistance;
         if (GetUnk2B4() == 0) {
-            ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
+            ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
             if (pTarget == TNULL) {
-                vVelocity = Unk7F084050();
+                vVelocity = GetFacing();
                 fDistance = 8.0f;
             } else {
-                vVelocity = pTarget->Unk7F0847A8() - vStart;
+                vVelocity = pTarget->GetCentre() - vStart;
                 fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
             }
         } else {
             ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetUnk2B8())->Unk7F0A0CE8(5, 0);
             if (pTarget == TNULL) {
-                vVelocity = Unk7F084050();
+                vVelocity = GetFacing();
                 fDistance = 8.0f;
             } else {
-                vVelocity = pTarget->Unk7F0847A8() - vStart;
+                vVelocity = pTarget->GetCentre() - vStart;
                 fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
             }
         }
@@ -315,7 +315,7 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             pMine->Unk7F189168(this);
             pMine->m_iUnk58 = 1;
         }
-    } else if (Unk7F084624() == 0x68) {
+    } else if (GetState() == 0x68) {
         for (TINT i = 0; i < 4; i++) {
             TMatrix44 mGun;
             TVector4 vVelocity;
@@ -325,7 +325,7 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             mGun.GetTranslation(vStart);
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
-            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
             if (pFrame->m_strName.GetPtr() == lbl_80197228)
                 vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             else if (pFrame->m_strName.GetPtr() == lbl_80197224)
@@ -342,67 +342,67 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     }
 }
 
-void APopper::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void APopper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     (void)a_pBreakpoint;
     if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
         if (GetUnk2B4() == 1)
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         return;
     }
     if (pFrame->m_strName == lbl_80197270) {
         if (GetUnk2B4() == 1) {
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
         }
     } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
         if (GetUnk2B4() == 1) {
-            Unk7F084810(2, -1.0f);
-            Unk7F0803DC(-1);
+            SetState(2, -1.0f);
+            SetWeapon(-1);
             m_oComponents.m_pMotor->Unk7F0BB174(1);
         }
     } else {
-        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
     }
 }
 
-void APopper::Unk7F07C2F0(TINT a_iUnk)
+void APopper::PlayStateAnimation(TINT a_iUnk)
 {
     // Slot 137: entering a state plays its animation; turning (0x69) picks
     // the left or right turn by the side the motor's goal is on.
     switch (a_iUnk) {
     case 0x69: {
         ANTCharEntity *pChar = this;
-        if (m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
+        if (m_oComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
             TVector4 vDelta;
             TVector4 vTarget;
             TVector4 vFacing;
             TVector4 vCross;
-            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+            m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
             vDelta = vTarget - GetTranslation();
             vDelta.NormaliseXZ();
-            vFacing = pChar->Unk7F084050();
+            vFacing = pChar->GetFacing();
             vFacing.GetAngleBetweenVector(vDelta);
             vFacing.NormaliseXZ();
             vFacing.GetAngleBetweenVector(vDelta);
             vDelta.NormaliseXZ();
             vCross.CrossProduct(vDelta, vFacing);
-            if (vCross.y >= 0.0f && m_pAnimD0->Unk7F020E64(lbl_80197290) == 0)
+            if (vCross.y >= 0.0f && m_pAnimD0->IsPlayingAnimation(lbl_80197290) == 0)
                 m_pAnimD0->PlayAnimation(lbl_80197290);
-            else if (m_pAnimD0->Unk7F020E64(lbl_8019728C) == 0)
+            else if (m_pAnimD0->IsPlayingAnimation(lbl_8019728C) == 0)
                 m_pAnimD0->PlayAnimation(lbl_8019728C);
             Unk7F0BFDC4();
         }
         break;
     }
     case 0x67:
-        if (m_pAnimD0->Unk7F020E64(lbl_80196F80) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_80196F80) == 0)
             m_pAnimD0->PlayAnimation(lbl_80196F80);
         break;
     case 0x68:
-        if (m_pAnimD0->Unk7F020E64(lbl_8019722C) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_8019722C) == 0)
             m_pAnimD0->PlayAnimation(lbl_8019722C);
         break;
     case 0:
@@ -428,19 +428,19 @@ void APopper::Unk7F07C2F0(TINT a_iUnk)
     case 0xB:
     case 0xC:
     case 0xD:
-        if (m_pAnimD0->Unk7F020E64(lbl_801971D8) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_801971D8) == 0)
             m_pAnimD0->PlayAnimation(lbl_801971D8);
         break;
     case 0x83:
-        if (m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         break;
     default:
-        AEnemy::Unk7F07C2F0(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }
     // The gun animation stops in state 0x68 and runs otherwise.
-    if (m_pAnimD0->Unk7F020E64(lbl_80196F7C) == 1) {
+    if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1) {
         TUnk7F02496C *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
@@ -451,9 +451,9 @@ void APopper::Unk7F07C2F0(TINT a_iUnk)
     }
 }
 
-void APopper::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void APopper::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+    ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
 void APopper::Unk7F084690()
@@ -461,10 +461,10 @@ void APopper::Unk7F084690()
     ANTCharEntity *pChar = this;
     m_fUnk3A4 = -1.0f;
     m_iUnk3A0 = 0;
-    Unk7F08461C(0);
+    SetVisible(0);
     TUnk80195DB8 *pEffects = TUnk80195DB8::ms_pSingleton;
     pEffects->Unk7F1FF90C(
-        Unk7F0847A8(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
+        GetCentre(), lbl_80196F18, lbl_80196F14, TString8("fx_ddaytrooperexplosion", TNULL),
         TString8("fx_ddaytrooperexplosionadd", TNULL), 0,
         TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     m_pUnk20->m_iUnk38 = 0;
@@ -477,7 +477,7 @@ void APopper::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemy::Unk7F0BCCC0(a_iUnk);
     APopperSchedule *pSchedule = FindComponent<APopperSchedule>();
-    pSchedule->Unk7F1C1548(1);
+    pSchedule->StartSchedule(1);
     if (a_iUnk != 0) {
         m_pUnk41C = new AShieldPopper((ANTWorldEntity *)this);
         m_pUnk41C->Unk7F1ECAC4();
@@ -491,15 +491,15 @@ void APopper::Unk7F0BCCC0(TINT a_iUnk)
     }
     APopperSchedule *pSchedule2 = FindComponent<APopperSchedule>();
     pSchedule2->m_iUnk1C = 0;
-    pSchedule2->m_pUnk18->Unk7F1C2854();
+    pSchedule2->m_pUnk18->Reset();
 }
 
 void APopper::Unk7F08048C()
 {
     m_oComponents.m_pMotor->Unk7F0BB174(0);
     m_oComponents.m_pMotor->Unk26();
-    Unk7F0803DC(0x1A);
-    Unk7F084810(0x67, -1.0f);
+    SetWeapon(0x1A);
+    SetState(0x67, -1.0f);
 }
 
 void APopper::Unk7F080490(TINT a_iUnk)
@@ -509,21 +509,21 @@ void APopper::Unk7F080490(TINT a_iUnk)
     if (a_iUnk == 1) {
         ANTCharEntity *pChar = this;
         pChar->m_oComponents.GetMotor()->Unk7F0BB174(1);
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
         return;
     }
     ANTCharEntity *pChar = this;
     pChar->m_oComponents.GetMotor()->Unk7F0BB174(0);
     m_oComponents.m_pMotor->Unk26();
-    Unk7F0803DC(0x1B);
-    Unk7F084810(0x68, -1.0f);
+    SetWeapon(0x1B);
+    SetState(0x68, -1.0f);
 }
 
-void APopper::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void APopper::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
-    AEnemy::Unk7F083414(a_pUnk, a_iCount);
+    AEnemy::UpdateVisibility(a_pUnk, a_iCount);
     if (m_pUnk41C != TNULL && m_pUnk41C->Unk7F1ED4DC() != 0)
-        m_pUnk41C->Unk7F083C50();
+        m_pUnk41C->PreRenderUpdate();
 }
 
 inline void APopper::Unk7F0BEBC0(const TVector4 &a_rcFrom) {}
@@ -532,13 +532,13 @@ inline TINT APopper::Unk145() { return 0x17; }
 
 inline TINT APopper::Unk7F08470C() { return Unk7F0C0840(); }
 
-inline void APopper::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+inline void APopper::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
 
-inline void APopper::Unk7F07F1A4(TINT /*a_iType*/) {}
+inline void APopper::LaunchKnockback(TINT /*a_iType*/) {}
 
 inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
 
-inline TINT APopper::Unk7F080484() { return 1; }
+inline TINT APopper::CanBeControlled() { return 1; }
 
 // The original's last function constant, -1.0f, belongs to no function left
 // in the file (a stripped one).

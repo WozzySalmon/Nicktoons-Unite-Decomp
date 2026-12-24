@@ -25,14 +25,14 @@ AZombieBase *AZombieBehaviour::Unk7F1A67DC()
     return (AZombieBase *)m_pUnk0C;
 }
 
-void AZombieBehaviour::Unk7F1B7760()
+void AZombieBehaviour::SelectSchedule()
 {
     // m_pUnk0C is the zombie that owns this behaviour. Its slot 24 gives a
     // state; 3 restarts the timer. AAIBehaviour's slot 36 runs afterwards.
     if (m_fUnk18 <= 0.0f) {
-        if (((AZombieBase *)m_pUnk0C)->Unk7F084624() == 3)
+        if (((AZombieBase *)m_pUnk0C)->GetState() == 3)
             m_fUnk18 = 0.2f;
-        Unk7F1B8028();
+        UpdateEnvironment();
         TBOOL bBusy = ((AZombieBase *)m_pUnk0C)->m_oSpawn.m_iType != -1 ||
                       ((AZombieBase *)m_pUnk0C)->m_pGhost != TNULL;
         TINT iUnk;
@@ -41,13 +41,13 @@ void AZombieBehaviour::Unk7F1B7760()
         else
             iUnk = Unk7F1A69F4();
 
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(iUnk);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(iUnk);
     }
 }
 
 TINT AZombieBehaviour::Unk7F1A696C()
 {
-    if ((ANTWorldEntity *)Unk7F1B9338() == TNULL) {
+    if ((ANTWorldEntity *)GetSelectedEnemy() == TNULL) {
         TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(10);
         return iRoll <= 3;
     }
@@ -59,7 +59,7 @@ TINT AZombieBehaviour::Unk7F1A696C()
 
 TINT AZombieBehaviour::Unk7F1A69F4()
 {
-    if ((ANTWorldEntity *)Unk7F1B9338() != TNULL) {
+    if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL) {
         TFLOAT fDistance = Unk7F1A6C54();
         TFLOAT fRange = TUnk80195B88::ms_pSingleton->m_fUnk14;
         if (fDistance <= fRange * fRange)
@@ -77,28 +77,28 @@ TINT AZombieBehaviour::Unk7F1A69F4()
         iResult = 0x81;
     return iResult;
 }
-TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TINT AZombieBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x26:
     case 0xF:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
         break;
     case 0x6:
     case 0x9:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(3, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
         break;
     case 0x95:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x72, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x72, -1.0f);
         break;
     case 0x96:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x71, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x71, -1.0f);
         break;
     case 0x98:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
         break;
     case 0x97:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x73, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x73, -1.0f);
         break;
     case 0x4: {
         AZombieBase *pZombie = Unk7F1A67DC();
@@ -114,7 +114,7 @@ TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
                 iState = fDistance <= fRange * fRange;
             }
         }
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(iState, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(iState, -1.0f);
         break;
     }
     }
@@ -123,9 +123,9 @@ TINT AZombieBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
 
 TFLOAT AZombieBehaviour::Unk7F1A6C54()
 {
-    if ((ANTWorldEntity *)Unk7F1B9338() != TNULL)
+    if ((ANTWorldEntity *)GetSelectedEnemy() != TNULL)
         return TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
-                                    ((ANTWorldEntity *)Unk7F1B9338())->m_vTranslation);
+                                    ((ANTWorldEntity *)GetSelectedEnemy())->m_vTranslation);
     return -1.0f;
 }
 
@@ -136,9 +136,9 @@ TFLOAT AZombieBehaviour::UnkStripped()
     return 0.0f;
 }
 
-TUnk7F0AEBDCNode *AZombieBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *AZombieBehaviour::ChooseEnemy()
 {
-    return (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    return (TUnk7F0AEBDCNode *)FindBestEnemy();
 }
 
 TINT AZombieBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)

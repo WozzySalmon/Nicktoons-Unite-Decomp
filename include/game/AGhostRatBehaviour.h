@@ -15,8 +15,8 @@ public:
     AGhostRatBehaviour();
     virtual ~AGhostRatBehaviour();
 
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual void Unk7F1B7760(); // slot 14
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void SelectSchedule(); // slot 14
 
     // Stand-in for a function the original linker removed: its -1.0f is
     // in this unit's .rodata, after slot 14's constant.

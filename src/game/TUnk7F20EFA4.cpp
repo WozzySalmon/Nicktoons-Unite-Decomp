@@ -279,7 +279,7 @@ void TUnk7F20EFA4::Unk7F20F970(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f
     fTitleHeight += fTitleH + fTitleH;
     m_pUnk38->SetDimensions(fTitleWidth, fTitleHeight);
     fTitleHeight = fTitleHeight * 0.5f;
-    m_pUnk38->Unk7F2AC944(0.0f, -fTotal * 0.5f - fTitleHeight + fTitleH, 0.0f);
+    m_pUnk38->SetTransform(0.0f, -fTotal * 0.5f - fTitleHeight + fTitleH, 0.0f);
     if (!m_oUnk3C.Length())
         m_pUnk38->m_uiFlags &= ~1;
     if (a_iUnk != -1 && m_pSlots[a_iUnk].m_pEntry->m_bEnabled != 0) {
@@ -492,7 +492,7 @@ void TUnk7F20EFA4::Unk7F2104F4(const TWCHAR *a_wszText, TUINT32 a_uiColour)
     m_pUnk54->m_iUnk3C = a_uiColour;
     TFLOAT fWidth, fHeight;
     m_pUnk54->GetDimensions(fWidth, fHeight);
-    m_pUnk58->Unk7F2AE640(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk44);
+    m_pUnk58->Create(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk44);
     m_pUnk58->AddChildTail(m_pUnk54);
     m_pUnk58->m_iUnk3C = 0;
     T2GUIRectangle *pPicture = m_pUnk58;
@@ -535,7 +535,7 @@ void TUnk7F20EFA4::Unk7F210674(const TWCHAR *a_wszText, TUINT32 a_uiColour, TFLO
     ((T2GUITransform *)pfTransform)->PreMultiply(oScale);
     TFLOAT fWidth, fHeight;
     m_pUnk30->GetDimensions(fWidth, fHeight);
-    m_pUnk34->Unk7F2AE640(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14C);
+    m_pUnk34->Create(fWidth, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk14C);
     m_pUnk34->AddChildTail(m_pUnk30);
     m_pUnk34->m_iUnk3C = 0;
     m_pUnk34->m_iUnk30 = m_pUnk34->m_iUnk2C = 7;

@@ -41,7 +41,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_uiUnk44 = 1;
 
     m_pFrame = new T2GUIPolygon();
-    m_pFrame->Unk7F2AE3F0(4);
+    m_pFrame->CreateBuffers(4);
     T2GUITextureSection *pEntry = Unk7F2AECAC("LocationIcon");
     m_pFrame->m_pUnk4C = pEntry->m_pUnk18;
     m_pFrame->m_uiFlags &= ~1u;
@@ -56,7 +56,7 @@ TUnk7F21B410::TUnk7F21B410(ANTWorldEntity *a_pOwner, const TCHAR *a_szName)
     m_fUnk54 = (TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08) * 0.6f;
     m_fUnk58 = (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C) * 0.6f;
     m_pIcon = new T2GUIRectangle();
-    m_pIcon->Unk7F2AE640(m_fUnk54, m_fUnk58);
+    m_pIcon->Create(m_fUnk54, m_fUnk58);
     Unk7F2AE710(m_pIcon, pEntry);
     AddChildTail(m_pIcon);
 
@@ -115,7 +115,7 @@ void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
 void TUnk7F21B410::Unk7F21B964()
 {
     TVector2 vScreen;
-    TVector4 vPos = m_pOwner->Unk7F082C48();
+    TVector4 vPos = m_pOwner->GetEyePosition();
     vPos.y -= 0.5f;
     TINT iRegion = ARenderer::ms_pSingleton->Unk7F056B20(&vPos, (TVector4 *)&vScreen, m_fUnk60 * 0.5f,
                                                            m_fUnk60 * 0.5f, m_fUnk60 * 0.5f, m_fUnk60 * 0.5f);
@@ -158,7 +158,7 @@ void TUnk7F21B410::Unk7F21B964()
     TFLOAT fScaleY = fHeight / (TFLOAT)((TINT *)pMode)[1];
     vScreen.x *= fScaleX;
     vScreen.y *= fScaleY;
-    Unk7F2AC944(vScreen.x, vScreen.y, 0.0f);
+    SetTransform(vScreen.x, vScreen.y, 0.0f);
 }
 
 void TUnk7F21B410::Unk7F21BBC0(TFLOAT a_fDeltaTime)
@@ -180,7 +180,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
         TUnk7F063540Hits oHits;
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
         const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
-        const TVector4 &rPos = m_pOwner->Unk7F082C48();
+        const TVector4 &rPos = m_pOwner->GetEyePosition();
         TVector4 vDir = rPos - rCamera;
         TFLOAT fDistance = vDir.Magnitude();
         if (fDistance <= 0.0f) {
@@ -189,7 +189,7 @@ void TUnk7F21B410::Unk7F21BC04(TFLOAT a_fDeltaTime)
             return;
         }
         vDir.Divide(fDistance);
-        pWorld->Unk7F063540(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
+        pWorld->CollideRay(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
         TBOOL bHidden = TFALSE;
         TUnk7F063540Hits *pHits = &oHits;
         for (TINT i = 0; i < pHits->Unk7F00FCA4(); i++) {

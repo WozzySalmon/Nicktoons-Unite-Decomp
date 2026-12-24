@@ -15,7 +15,7 @@ APropTriggerTogether::APropTriggerTogether()
     Unk7F15573C();
 }
 
-void APropTriggerTogether::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerTogether::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pClass = &APlayerEntity::ms_oClass;
     if (!a_rObject.GetClass()->IsA(pClass))
@@ -33,9 +33,9 @@ void APropTriggerTogether::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, voi
     }
 }
 
-void APropTriggerTogether::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTriggerTogether::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTrigger::Unk7F082B5C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
     TBOOL bAll = TTRUE;
     for (TINT i = 0; i < 4; ++i) {
         if (m_aEntities[i] == TNULL) {
@@ -44,8 +44,8 @@ void APropTriggerTogether::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
     if (bAll == TTRUE) {
-        if (Unk7F13F218() != TNULL)
-            Unk7F13F218()->Unk7F08467C(this, TNULL);
+        if (GetFirstTarget() != TNULL)
+            GetFirstTarget()->OnTriggered(this, TNULL);
     }
     Unk7F15573C();
 }

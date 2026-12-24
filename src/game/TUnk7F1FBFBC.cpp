@@ -89,13 +89,13 @@ void TUnk7F1FBFBC::Unk7F1FBD28(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2,
 void TUnk7F1FBFBC::Unk7F1FBD74(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 0x60; i++)
-        m_apUnk04[i]->Unk7F082B5C(a_fDeltaTime);
+        m_apUnk04[i]->Tick(a_fDeltaTime);
     for (TINT i = 0; i < 0x20; i++)
-        m_apUnk204[i]->Unk7F082B5C(a_fDeltaTime);
+        m_apUnk204[i]->Tick(a_fDeltaTime);
 
     if (m_pUnk284) {
         for (TINT i = 0; i < 0x20; i++)
-            m_apUnk184[i]->Unk7F082B5C(a_fDeltaTime);
+            m_apUnk184[i]->Tick(a_fDeltaTime);
 
         TBOOL bActive = TFALSE;
         ACrystalFire **ppFires = m_apUnk184;

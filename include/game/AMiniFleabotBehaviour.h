@@ -17,13 +17,13 @@ public:
     AMiniFleabotBehaviour();
     virtual ~AMiniFleabotBehaviour();
 
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual void Unk7F1B7760(); // slot 14
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     // The original's fn_7F0C3618 stores its second argument at 0xC4, so
     // this slot takes the target pointer (AAIBehaviour's declaration had
     // no argument).
-    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
     virtual void Unk7F0C2F40(); // slot 57
 
     // Stand-in for a function the original linker removed: its -1.0f is

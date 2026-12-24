@@ -18,10 +18,10 @@ public:
     APickupUnlimitedPower();
     virtual ~APickupUnlimitedPower();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F084118(const TVector4 &a_rcPosition);
-    virtual void Unk7F082814(TBOOL a_bOn);
-    virtual void Unk7F083C50();
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void OnVisibilityChanged(TBOOL a_bOn);
+    virtual void PreRenderUpdate();
     virtual void Unk7F1428AC();
     virtual TINT Unk73(); // slot 73, pure in APickup2
     virtual void Unk7F142384();

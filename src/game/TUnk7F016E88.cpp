@@ -84,7 +84,7 @@ TBOOL TUnk7F016E88::OnAttach()
     TINT iX = m_oRectA8.m_iX;
     TINT iY = m_oRectA8.m_iY;
     iRootW -= iX;
-    m_pUnk84->Unk7F2AC944((TFLOAT)iRootW, (TFLOAT)iY, 0.0f);
+    m_pUnk84->SetTransform((TFLOAT)iRootW, (TFLOAT)iY, 0.0f);
     TFLOAT fW, fH;
     m_pUnk84->GetDimensions(fW, fH);
 
@@ -95,7 +95,7 @@ TBOOL TUnk7F016E88::OnAttach()
     iY += m_oRectA8.m_iHeight;
     m_fUnk9C = (TFLOAT)iRootW;
     m_fUnkA0 = (TFLOAT)iY;
-    m_pUnk80->Unk7F2AC944(m_fUnk9C, m_fUnkA0, 0.0f);
+    m_pUnk80->SetTransform(m_fUnk9C, m_fUnkA0, 0.0f);
     return TUnk7F018898::OnAttach();
 }
 

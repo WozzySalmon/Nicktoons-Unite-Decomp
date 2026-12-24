@@ -114,7 +114,7 @@ AAnimatableObject *TUnk7F02132C::Unk7F02149C(void *a_pFound, TINT a_iUnk1, TINT 
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
-    if (pObject->Unk7F020AA0((TUnk7F021D50 *)a_pFound, a_iUnk1, a_iUnk2))
+    if (pObject->CreateFromType((TUnk7F021D50 *)a_pFound, a_iUnk1, a_iUnk2))
         Unk7F0215AC(pObject);
     return pObject;
 }
@@ -123,7 +123,7 @@ AAnimatableObject *TUnk7F02132C::Unk7F021524(const TCHAR *a_szName, TINT a_iUnk1
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
-    if (pObject->Unk7F0207F8(a_szName, a_iUnk1, a_iUnk2))
+    if (pObject->CreateFromModel(a_szName, a_iUnk1, a_iUnk2))
         Unk7F0215AC(pObject);
     return pObject;
 }
@@ -151,7 +151,7 @@ void TUnk7F02132C::Unk7F0215AC(AAnimatableObject *a_pObject)
         }
         if (bFound == TFALSE) {
             AAnimationBreakpoint *pBreakpoint = AAnimationBreakpoint::CreateBreakpoint(g_strSound, TTRUE);
-            static_cast<AAnimationBreakpointSound *>(pBreakpoint)->Unk7F026C10(m_pMain1C->m_pEntries[i].m_iSound, m_pMain1C->m_pEntries[i].m_fTime);
+            static_cast<AAnimationBreakpointSound *>(pBreakpoint)->SetSound(m_pMain1C->m_pEntries[i].m_iSound, m_pMain1C->m_pEntries[i].m_fTime);
             pAnimation->Unk7F0235F4(pBreakpoint, a_pObject->GetModelRef()->Unk7F05BBAC());
         }
     }

@@ -76,7 +76,7 @@ AAINetworkCreationState::~AAINetworkCreationState()
 TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_bQuit) {
-        Unk7F0111E8();
+        RemoveSelf();
     } else {
         TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk7F01FCE8::GetSingleton()->GetUnk4());
         if (m_iMode == MODE_SELECT || m_iMode == MODE_NEW_LINK) {
@@ -139,7 +139,7 @@ void AAINetworkCreationState::CreateButtons()
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
         m_apButtons[i]->SetCallback((TUnk7F203068::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
         m_apButtons[i]->SetAttachment(0, 0);
-        m_apButtons[i]->Unk7F2AC944(fX, fY, 0.0f);
+        m_apButtons[i]->SetTransform(fX, fY, 0.0f);
         TFLOAT fWidth, fHeight;
         m_apButtons[i]->GetDimensions(fWidth, fHeight);
         fY += fHeight;
@@ -428,8 +428,8 @@ TBOOL AAINetworkCreationState::OnQuit(TUnk7F203068 *a_pButton, CallbackData *a_p
 {
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
-            m_oHiddenEntities.At(i).m_pEntity->Unk7F08461C(m_oHiddenEntities.At(i).m_iUnk0);
-            m_oHiddenEntities.At(i).m_pEntity->Unk7F0823C4(m_oHiddenEntities.At(i).m_bUnk4);
+            m_oHiddenEntities.At(i).m_pEntity->SetVisible(m_oHiddenEntities.At(i).m_iUnk0);
+            m_oHiddenEntities.At(i).m_pEntity->SetInHash(m_oHiddenEntities.At(i).m_bUnk4);
         }
         m_bEntitiesHidden = TFALSE;
         m_oHiddenEntities.Clear();
@@ -508,19 +508,19 @@ TBOOL AAINetworkCreationState::OnSave(TUnk7F203068 *a_pButton, CallbackData *a_p
 
 void AAINetworkCreationState::OnAutoBuildButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1AFD24();
+    AAINetwork::GetSingleton()->AutoBuildLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearAutoLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1AFBBC();
+    AAINetwork::GetSingleton()->DeleteAutoLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
 void AAINetworkCreationState::OnClearLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1AFCB4();
+    AAINetwork::GetSingleton()->DeleteAllLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
@@ -532,7 +532,7 @@ void AAINetworkCreationState::OnDeleteAllNodesButton(TUnk7F203068 *a_pButton, Ca
 
 void AAINetworkCreationState::OnClearAutoNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1AFC2C();
+    AAINetwork::GetSingleton()->DeleteAutoNodes();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
@@ -563,7 +563,7 @@ void AAINetworkCreationState::OnAutoBuiltButton(TUnk7F203068 *a_pButton, Callbac
 
 void AAINetworkCreationState::OnAutoPlaceNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
 {
-    AAINetwork::GetSingleton()->Unk7F1B0C34();
+    AAINetwork::GetSingleton()->AutoPlaceNodes();
     (*a_pData)->m_bUnk104 = TTRUE;
 }
 
@@ -618,8 +618,8 @@ void AAINetworkCreationState::OnToggleEntityVisButton(TUnk7F203068 *a_pButton, C
 {
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->Unk7F08461C((*a_pData)->m_oHiddenEntities.At(i).m_iUnk0);
-            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->Unk7F0823C4((*a_pData)->m_oHiddenEntities.At(i).m_bUnk4);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetVisible((*a_pData)->m_oHiddenEntities.At(i).m_iUnk0);
+            (*a_pData)->m_oHiddenEntities.At(i).m_pEntity->SetInHash((*a_pData)->m_oHiddenEntities.At(i).m_bUnk4);
         }
         (*a_pData)->m_bEntitiesHidden = TFALSE;
         (*a_pData)->m_oHiddenEntities.Clear();
@@ -633,10 +633,10 @@ void AAINetworkCreationState::OnToggleEntityVisButton(TUnk7F203068 *a_pButton, C
             HiddenEntity oHidden;
             oHidden.m_pEntity = pEntity;
             oHidden.m_bUnk4 = (pEntity->m_ucUnkB8 >> 2) & 1;
-            oHidden.m_iUnk0 = pEntity->Unk7F084614();
+            oHidden.m_iUnk0 = pEntity->IsVisible();
             (*a_pData)->m_oHiddenEntities.PushBack(oHidden);
-            pEntity->Unk7F0823C4(TFALSE);
-            pEntity->Unk7F08461C(0);
+            pEntity->SetInHash(TFALSE);
+            pEntity->SetVisible(0);
         }
         (*a_pData)->m_bEntitiesHidden = TTRUE;
     }
@@ -679,7 +679,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
 
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iUnk3C == 0) {
         a_rOut = vStart + vDirection * fDistance;
         if (m_bSnapToGrid)
@@ -824,9 +824,9 @@ void AAINetworkCreationState::SnapToGrid(TVector4 &a_rPosition)
     // Onto the ground above, or else below.
     TVector4 vDirection = TVector4::VEC_POSY;
     TFLOAT fDistance = 5.0f;
-    if (!ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
+    if (!ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27)) {
         vDirection = TVector4::VEC_NEGY;
-        if (!ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
+        if (!ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rPosition, vDirection, fDistance, TNULL, TNULL, 1, -0xB1, 0x27))
             return;
     }
     a_rPosition.Add(vDirection * fDistance);

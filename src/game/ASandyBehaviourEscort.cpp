@@ -50,9 +50,9 @@ void ASandyBehaviourEscort::Unk9(TFLOAT a_fDeltaTime)
         m_fUnkE8 -= a_fDeltaTime;
 }
 
-void ASandyBehaviourEscort::Unk7F1B7760()
+void ASandyBehaviourEscort::SelectSchedule()
 {
-    if (((ANTCharEntity *)m_pUnk0C)->Unk7F084688() != 0)
+    if (((ANTCharEntity *)m_pUnk0C)->IsDead() != 0)
         return;
     if (m_fUnkE8 > 0.0f)
         return;
@@ -77,64 +77,64 @@ void ASandyBehaviourEscort::Unk7F1B7760()
             TINT aiUnk[2];
             aiUnk[0] = iZero;
             aiUnk[1] = iZero;
-            static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC->Unk7F08467C(m_pUnkC8, aiUnk);
+            static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkDC->OnTriggered(m_pUnkC8, aiUnk);
         }
         m_pUnkE0 = m_pUnkC8;
         m_pUnkC8 = static_cast<TUnk7F1B93D4 *>(m_pUnkC8)->m_pUnkD8;
         if (m_pUnkC8 == TNULL) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(1);
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(1);
             return;
         }
     }
     if (m_iUnkEC == TNULL && Unk7F0B558C() == 0) {
         AAINavigator *pNav = (AAINavigator *)((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
-        if (pNav->Unk7F1BD1FC(((ANTCharEntity *)m_pUnkC8)->m_vTranslation, TNULL, 0.01f, 0) == 0) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x77);
+        if (pNav->BuildPath(((ANTCharEntity *)m_pUnkC8)->m_vTranslation, TNULL, 0.01f, 0) == 0) {
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x77);
             return;
         }
-        ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x78);
+        ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x78);
         m_fUnkE8 = 1.0f;
     }
 
 }
 
-TBOOL ASandyBehaviourEscort::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL ASandyBehaviourEscort::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg1) {
     case 0x77:
-        ((ANTCharEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        ((ANTCharEntity *)m_pUnk0C)->SetState(1, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTCharEntity *)m_pUnk0C)->Unk7F084810(0x6C, -1.0f);
+        ((ANTCharEntity *)m_pUnk0C)->SetState(0x6C, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTCharEntity *)m_pUnk0C)->Unk7F084810(0xE, -1.0f);
+        ((ANTCharEntity *)m_pUnk0C)->SetState(0xE, -1.0f);
         return TTRUE;
     }
     return TFALSE;
 }
 
-void ASandyBehaviourEscort::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     if (Unk7F077700(a_iId) && m_iUnkF0 == 0) {
         if (((ANTCharEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(0x79);
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(0x79);
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
         if (pOwner->m_fUnk178 <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
-            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->Unk7F0847A8(), vec, TTRUE);
+            TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
             TUnk80195D48::ms_pSingleton->Unk7F1D9870(pOwner);
-            pOwner->Unk7F07DA44(-Unk7F0768D4(a_iId));
+            pOwner->AddLife(-Unk7F0768D4(a_iId));
         }
-        if (((ANTCharEntity *)m_pUnk0C)->Unk7F084688() && ((ANTCharEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
-            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->Unk7F1C1548(7);
+        if (((ANTCharEntity *)m_pUnk0C)->IsDead() && ((ANTCharEntity *)m_pUnk0C)->GetState() != 0x83) {
+            ((ANTCharEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(7);
             ((ANTCharEntity *)m_pUnk0C)->Unk7F084690();
         }
     }
 }
 
-void ASandyBehaviourEscort::Unk7F1B7740(TINT a_iUnk, void *a_pUnk) {}
+void ASandyBehaviourEscort::OnScheduleFinished(TINT a_iUnk, void *a_pUnk) {}
 
 TBOOL ASandyBehaviourEscort::Unk7F0B5194(TVector4 &a_rOut)
 {

@@ -17,8 +17,8 @@ public:
     ATeleportBlocker();
     virtual ~ATeleportBlocker();
 
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654(); // slot 35
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate(); // slot 35
 
     // Stand-ins for inline members the original linker removed. Their
     // constants are this file's .rodata: 0.0f just after "bad_alloc",

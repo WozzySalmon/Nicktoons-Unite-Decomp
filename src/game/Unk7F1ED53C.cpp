@@ -57,9 +57,9 @@ void TUnk7F1ED53C::Unk7F1ED9E0(const TVector4 &a_rcPosition, TVector4 *a_pUnk, v
     TMatrix44 mTransform;
     mTransform.SetTranslation(a_rcPosition);
     if (TMath::Abs(TVector4::DotProduct3(vDir, TVector4::VEC_NEGY)) > 0.9f)
-        mTransform.Unk7F2933F8(vDir, TVector4::VEC_POSZ);
+        mTransform.LookAtDirection(vDir, TVector4::VEC_POSZ);
     else
-        mTransform.Unk7F2933F8(vDir, TVector4::VEC_NEGY);
+        mTransform.LookAtDirection(vDir, TVector4::VEC_NEGY);
     m_refModel0->Unk7F05BBDC(mTransform);
     m_refModel0->Unk7F05C010(1);
     m_refModel0->Unk7F05C5A0(0.0f);

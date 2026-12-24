@@ -45,7 +45,7 @@ AWeaponUpgradeInfoState::~AWeaponUpgradeInfoState()
 TBOOL AWeaponUpgradeInfoState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk58 != 0) {
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
 
@@ -86,12 +86,12 @@ void AWeaponUpgradeInfoState::OnInsertion()
     Unk7F2AE9D0(m_pUnk5C, pFont, fWidth * 0.7f);
     m_pUnk5C->SetText(m_wszText);
     m_pUnk5C->SetAttachment(4, 4);
-    m_pUnk5C->Unk7F2AC944(0.0f, 15.0f, 0.0f);
+    m_pUnk5C->SetTransform(0.0f, 15.0f, 0.0f);
 
     TFLOAT fWidth2, fHeight2;
     m_pUnk5C->GetDimensions(fWidth2, fHeight2);
     m_pUnk60 = new T2GUIRectangle();
-    Unk7F2AE640(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
+    Create(m_pUnk60, fWidth * 0.85f, fHeight2 + 116.0f);
     m_pUnk60->SetAttachment(4, 4);
     m_pUnk60->SetColour(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 0.0f));
     m_pUnk60->m_uiFlags |= 1;
@@ -99,10 +99,10 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk68 = new TUnk7F21A4EC(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f), 1, 1, (const TCHAR **)lbl_800A5004);
     T2GUITextureSection *pSection = Unk7F2AECAC(m_strUnk2C8.m_pBuffer);
     m_pUnk64 = new T2GUIRectangle();
-    Unk7F2AE640(m_pUnk64, 48.0f, 48.0f);
+    Create(m_pUnk64, 48.0f, 48.0f);
     m_pUnk64->SetAttachment(1, 1);
     Unk7F2AE710(m_pUnk64, pSection);
-    m_pUnk64->Unk7F2AC944(0.0f, 15.0f, 0.0f);
+    m_pUnk64->SetTransform(0.0f, 15.0f, 0.0f);
 
     m_pUnk60->AddChildTail(m_pUnk68);
     m_pUnk60->AddChildTail(m_pUnk5C);

@@ -13,11 +13,11 @@ public:
     APropSnapTo();
     virtual ~APropSnapTo(); // inline
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual TINT Unk7F084614(); // slot 17, inline
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TVector4 Unk7F083A18(); // slot 70, inline
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual TINT IsVisible(); // slot 17, inline
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual TVector4 GetMarkerPosition(); // slot 70, inline
 
     // TTRUE when a prop may snap to it: its 0xD0 is set or its 0xD4 isn't
     // (APropInteractable::Unk7F167B6C, APropPickupable::Unk7F169D44).

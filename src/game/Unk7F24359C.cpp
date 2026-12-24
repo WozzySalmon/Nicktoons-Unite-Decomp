@@ -16,9 +16,9 @@ TUnk7F24359C::TUnk7F24359C(TBOOL a_bSucceeded)
     } else {
         m_pSKU->ShowText(TNULL, 5.0f);
         if (m_pSKU->m_iMode == 2)
-            Unk7F244BE8(0x3CF, 3, 2, 2, 3, -1, -1, 0x3BE, 1);
+            Ask3(0x3CF, 3, 2, 2, 3, -1, -1, 0x3BE, 1);
         else
-            Unk7F244814(0x3CF, 3, 2, 3, -1, -1, -1);
+            Ask2(0x3CF, 3, 2, 3, -1, -1, -1);
     }
 }
 

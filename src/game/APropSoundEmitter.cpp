@@ -28,11 +28,11 @@ APropSoundEmitter::~APropSoundEmitter()
 {
 }
 
-void APropSoundEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropSoundEmitter::ProcessParams(AEntityParams *a_pProperties)
 {
     TINT iSoundEffect;
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069E58(iSoundEffect, "SoundEffect");
     m_iSoundEffect = iSoundEffect;
     a_pProperties->Unk7F069CC4(m_bStartPlaying, "StartPlaying");
@@ -41,7 +41,7 @@ void APropSoundEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069C10(m_fSoundVolumeFraction, "SoundVolumeFraction");
 }
 
-void APropSoundEmitter::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSoundEmitter::Tick(TFLOAT a_fDeltaTime)
 {
     TINT iStartPlaying = m_bStartPlaying;
     TINT iSound;
@@ -61,10 +61,10 @@ void APropSoundEmitter::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_iUnkDC = 0;
         }
     }
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropSoundEmitter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSoundEmitter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     m_bStartPlaying ^= 1;
 }

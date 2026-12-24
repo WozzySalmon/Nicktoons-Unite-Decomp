@@ -15,9 +15,9 @@ public:
     APropValve();
     virtual ~APropValve();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
 
     void Unk7F159944();
 
@@ -26,7 +26,7 @@ public:
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 
     // GCC writes inline virtual functions after the static initialiser.
-    virtual TFLOAT Unk7F08479C() { TFLOAT f = 0.4f; return f + f; } // slot 69
+    virtual TFLOAT GetMarkerHeight() { TFLOAT f = 0.4f; return f + f; } // slot 69
     virtual TINT Unk7F1572C4() { return 0; } // slot 85
 };
 

@@ -433,22 +433,22 @@ void ASSeqController::Unk7F23B5A0()
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "portal", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&APropPortal::ms_oClass);
-                pEntity->Unk7F084654();
-                pEntity->Unk7F08461C(0);
+                pEntity->PostCreate();
+                pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
-                pEntity->Unk7F08461C(0);
+                pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "suck02", -1) == 0) {
                 pEntity = ANTEntityManager::ms_pSingleton->Unk7F080774(&AActorHarvesterSuck::ms_oClass);
-                pEntity->Unk7F08461C(0);
+                pEntity->SetVisible(0);
                 pEntity->m_iUnk04 = iActor;
                 Unk7F23AF1C(iActor, pEntity, 0);
                 continue;
@@ -456,7 +456,7 @@ void ASSeqController::Unk7F23B5A0()
             itActor->GetSecond();
             if (itActor->GetSecond().m_strMesh.m_iStrLen > 0) {
                 AActor *pActor = static_cast<AActor *>(ANTEntityManager::ms_pSingleton->Unk7F080774(&AActor::ms_oClass));
-                if (pActor->Unk7F19D670(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
+                if (pActor->ConnectToModel(itActor->GetSecond().m_strMesh, iActor) == TTRUE) {
                     Unk7F23AF1C(iActor, pActor, 0);
                     pActor->Unk7F23A134(itActor->GetSecond().m_strId.m_pBuffer);
                 } else {

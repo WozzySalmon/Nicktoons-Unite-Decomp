@@ -80,7 +80,7 @@ public:
     TINT m_iUnkD8;                    // 0xD8
 };
 
-void Unk7F2AC944(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("Unk7F2AC944__12T2GUIElementfff");
+void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("SetTransform__12T2GUIElementfff");
 // Formats text a_iText of the locale into a_wszOut (as in TUnk7F20EFA4.h).
 void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");

@@ -27,7 +27,7 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
     m_iUnkAC = 1;
 
     m_pUnk94 = new T2GUIPolygon();
-    m_pUnk94->Unk7F2AE3F0(4);
+    m_pUnk94->CreateBuffers(4);
     m_pUnk94->m_iUnk30 = m_pUnk94->m_iUnk2C = 0;
     m_pUnk94->m_iUnk3C = -0x81;
     T2GUITextureSection *pEntry = Unk7F2AECAC("GreenGlow");
@@ -40,7 +40,7 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
     AddChildHead(m_pUnk94);
 
     m_pUnk90 = new T2GUIPolygon();
-    m_pUnk90->Unk7F2AE3F0(8);
+    m_pUnk90->CreateBuffers(8);
     m_pUnk90->m_iUnk3C = a_iGlowColour;
     m_pUnk90->m_iUnk30 = m_pUnk90->m_iUnk2C = 0;
     AddChildHead(m_pUnk90);
@@ -48,7 +48,7 @@ TUnk7F21A4EC::TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98
     for (TINT i = 0; i < 8; i++) {
         m_apEntry[i] = Unk7F2AECAC(GetStyle()->m_apszNames[i]);
         m_apIcon[i] = new T2GUIPolygon();
-        m_apIcon[i]->Unk7F2AE3F0(4);
+        m_apIcon[i]->CreateBuffers(4);
         m_apIcon[i]->m_pUnk4C = m_apEntry[i]->m_pUnk18;
         m_apIcon[i]->SetAttachment(GetStyle()->m_aiCells[i], 4);
         m_apIcon[i]->m_iUnk3C = a_iIconColour;

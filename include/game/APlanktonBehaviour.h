@@ -16,10 +16,10 @@ public:
     APlanktonBehaviour();
     virtual ~APlanktonBehaviour();
 
-    virtual void Unk7F1B7760(); // slot 14
+    virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F1B9C14(); // slot 29: inline
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     virtual TBOOL Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
     virtual TBOOL Unk7F0C35E4(); // slot 59: inline
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60

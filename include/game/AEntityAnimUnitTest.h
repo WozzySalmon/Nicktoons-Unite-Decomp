@@ -15,8 +15,8 @@ public:
     AEntityAnimUnitTest();
     virtual ~AEntityAnimUnitTest();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual TVector4 Unk7F084834(const TVector4 &a_rVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual TVector4 GetReactionForce(const TVector4 &a_rVec, AMotorComponent *a_pMotor); // slot 31
 
     // Inline members removed by the linker: only their constants remain in
     // the original's .rodata.

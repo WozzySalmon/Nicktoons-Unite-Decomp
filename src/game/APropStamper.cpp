@@ -75,11 +75,11 @@ APropStamper::~APropStamper()
     m_oUnk1B8.Clear();
 }
 
-void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropStamper::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
 
     if (m_iUnk174 == 0) {
         Unk7F1392E8(a_fDeltaTime);
@@ -108,9 +108,9 @@ void APropStamper::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropStamper::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropStamper::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TPString8 oStr;
     a_pProperties->Unk7F069F8C(oStr, "StamperType");
@@ -128,7 +128,7 @@ void APropStamper::Unk7F0828CC(AEntityParams *a_pProperties)
 
     TVector4 vAABB;
     a_pProperties->Unk7F069EB8(vAABB, "AABBDimensions");
-    Unk7F082B04(vAABB);
+    SetHalfSize(vAABB);
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
@@ -208,7 +208,7 @@ void APropStamper::Unk7F1392E8(TFLOAT a_fDeltaTime)
     m_oUnk1A0.Clear();
 }
 
-void APropStamper::Unk7F08467C(ANTWorldEntity *a_pEntity, void *a_pUnk)
+void APropStamper::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk)
 {
     Unk7F139414();
 }
@@ -244,7 +244,7 @@ void APropStamper::Unk7F139444()
 
     TVector4 vCentre;
     TVector4 vExtents;
-    vExtents = *Unk7F084640();
+    vExtents = *GetHalfSize();
     vCentre = m_pUnk20->m_vUnk10;
     vExtents.Abs4();
 
@@ -256,7 +256,7 @@ void APropStamper::Unk7F139444()
     oQuery.m_iMask = m_iUnk24;
     oQuery.m_iFlags = 0;
     oQuery.m_pIgnored = m_pUnk20;
-    ACollisionManager2::ms_pSingleton->Unk7F064734(&m_oUnk1D0, &oQuery, 0x27);
+    ACollisionManager2::ms_pSingleton->CollectInBox(&m_oUnk1D0, &oQuery, 0x27);
 
     for (TINT i = 0; i < m_oUnk1D0.m_oInUse.Count(); i++) {
         ACollisionObject *pObject = (ACollisionObject *)m_oUnk1D0.m_oInUse.AtUnsafe(i)->m_iUnk00;
@@ -265,19 +265,19 @@ void APropStamper::Unk7F139444()
             if (m_oUnk1A0.End() == m_oUnk1A0.Find(pEntity)) {
                 m_oUnk1A0.PushBack(pEntity);
                 const TVector4 &rPosition = m_pUnk20->m_vUnk10;
-                TVector4 vHit = rPosition - TVector4::VEC_NEGY * Unk7F084640()->y;
-                pEntity->Unk7F084650(static_cast<TObject *>(this), 0x59, &vHit);
+                TVector4 vHit = rPosition - TVector4::VEC_NEGY * GetHalfSize()->y;
+                pEntity->HandleMessage(static_cast<TObject *>(this), 0x59, &vHit);
             }
         }
     }
 }
 
-void APropStamper::Unk7F082B04(const TVector4 &a_rcColour)
+void APropStamper::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20) {
         m_pUnk20->m_vUnk20 = a_rcColour;
     }
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 

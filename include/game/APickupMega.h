@@ -26,10 +26,10 @@ public:
                 TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     ~APickupMega();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
-    virtual void Unk7F083C50(); // slot 22
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
+    virtual void PreRenderUpdate(); // slot 22
     virtual void Unk7F1428AC(); // slot 72
     virtual void Unk7F142384(); // slot 77
     virtual void Unk7F1423E4(); // slot 78

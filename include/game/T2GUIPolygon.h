@@ -15,7 +15,7 @@ public:
     virtual void SetDimensions(TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual TBOOL Unk10(const TFLOAT *a_pfPoint);
     // Allocates a_iCount positions and a_iCount texture coordinates.
-    void Unk7F2AE3F0(TINT a_iCount);
+    void CreateBuffers(TINT a_iCount);
     void Unk7F1D6DC8();
     void Unk7F1D6ED8(TFLOAT *a_pfValue);
 

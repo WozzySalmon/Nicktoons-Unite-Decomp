@@ -11,7 +11,7 @@ class TUnk7F1337D8;
 
 // A portal that opens and closes (0x1A0 bytes, 16-aligned). The "fx_portal"
 // model instance at 0x18C is scaled by a five-state animation driven by
-// Unk7F082B5C; the "Type" property selects the ghost variant, which passes
+// Tick; the "Type" property selects the ghost variant, which passes
 // its animation time to another model. Its code is in
 // src/game/APropPortal.cpp.
 class APropPortal : public AWorldPropAnimated {
@@ -22,10 +22,10 @@ public:
     virtual ~APropPortal(); // slot 1
 
     virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table
-    virtual void Unk7F084654(); // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 2 of ATriggerUtil's table
+    virtual void PostCreate(); // slot 35
 
     void Unk7F1336C4(TFLOAT a_fScale);
     void Unk7F133878();

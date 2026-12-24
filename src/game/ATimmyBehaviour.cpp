@@ -18,7 +18,7 @@ ATimmyBehaviour::ATimmyBehaviour() {}
 
 ATimmyBehaviour::~ATimmyBehaviour() {}
 
-void ATimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void ATimmyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_pUnk != TNULL) {
         if (a_iUnk == 2) {
@@ -26,13 +26,13 @@ void ATimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
             TFLOAT fMax = 0.25f;
             m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+            APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
         }
     }
-    APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TBOOL ATimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+TBOOL ATimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
     switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
     case 0:
@@ -48,6 +48,6 @@ TBOOL ATimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
         *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk14;
         return TTRUE;
     default:
-        return AAIBehaviour::Unk7F1B7F64(a_pf1, a_pf2);
+        return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);
     }
 }

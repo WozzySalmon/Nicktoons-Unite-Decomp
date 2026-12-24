@@ -46,13 +46,13 @@ TINT TUnk7F0899C0::Unk10(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)&a_rTarget - 0x10);
-        if (pEnemy->Unk7F0C0840() && pEnemy->Unk7F080484())
+        if (pEnemy->Unk7F0C0840() && pEnemy->CanBeControlled())
             return 2;
     } else if (a_rTarget.IsA(&AFriendEntity::ms_oClass)) {
-        if (((AFriendEntity &)a_rTarget).Unk7F080484() && ((AFriendEntity &)a_rTarget).m_iUnk2B4 == 0)
+        if (((AFriendEntity &)a_rTarget).CanBeControlled() && ((AFriendEntity &)a_rTarget).m_iUnk2B4 == 0)
             return 2;
     } else if (a_rTarget.IsA(&AZombieBase::ms_oClass)) {
-        if (((AZombieBase &)a_rTarget).Unk7F080484())
+        if (((AZombieBase &)a_rTarget).CanBeControlled())
             return 2;
     }
     return 0;

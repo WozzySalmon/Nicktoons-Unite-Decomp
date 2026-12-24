@@ -79,7 +79,7 @@ void TUnk7F1CDE44::Unk01()
     m_pMenu->m_pUnkC->AddChildTail(m_pUnk124);
     TFLOAT fWidth, fHeight;
     m_pMenu->m_pUnkC->GetDimensions(fWidth, fHeight);
-    m_pUnk124->Unk7F2AC944(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
+    m_pUnk124->SetTransform(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk38->m_fUnk28, 0.0f);
 
     Unk7F1CB490(1);
     Unk7F1CB594(1);

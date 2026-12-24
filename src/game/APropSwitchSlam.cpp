@@ -38,7 +38,7 @@ APropSwitchSlam::~APropSwitchSlam()
     }
 }
 
-void APropSwitchSlam::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
+void APropSwitchSlam::HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
 {
     if (m_iUnk170 != 0)
         return;
@@ -49,13 +49,13 @@ void APropSwitchSlam::Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut)
     case 0x2B:
         if (m_pUnk190)
             m_pAnimD0->PlayAnimation(lbl_80196C88);
-        APropSwitch::Unk7F084650(a_pUnk, 0x71, a_pOut);
+        APropSwitch::HandleMessage(a_pUnk, 0x71, a_pOut);
         m_iUnk170 = 1;
         break;
     }
 }
 
-void APropSwitchSlam::Unk7F084654()
+void APropSwitchSlam::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -69,5 +69,5 @@ void APropSwitchSlam::Unk7F084654()
             delete m_pUnk190;
         m_pUnk190 = TNULL;
     }
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }

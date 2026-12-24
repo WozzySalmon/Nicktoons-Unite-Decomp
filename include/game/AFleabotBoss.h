@@ -28,17 +28,17 @@ public:
     AFleabotBoss();
     virtual ~AFleabotBoss();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(class AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(class AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0C07D8(); // slot 146
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147

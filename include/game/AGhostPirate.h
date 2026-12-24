@@ -26,18 +26,18 @@ public:
     AGhostPirate();
     virtual ~AGhostPirate(); // slot 1: fn_7F0DCF54
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F0DD13C
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F0DDA9C
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F0DDB40
-    virtual void Unk7F084708(); // slot 55: fn_7F0DD73C
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F0DD13C
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F0DDA9C
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F0DDB40
+    virtual void UpdateAttachments(); // slot 55: fn_7F0DD73C
     virtual TINT Unk7F08470C(); // slot 56: fn_7F0DDFCC
-    virtual TINT Unk7F080484(); // slot 111: fn_7F0DE248
+    virtual TINT CanBeControlled(); // slot 111: fn_7F0DE248
     virtual void Unk7F0804C4(); // slot 121: fn_7F0DE250
-    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126: fn_7F0DD2AC
-    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133: fn_7F0DDD94
-    virtual AGhostPirateBehaviour *Unk7F079730(); // slot 134: fn_7F0DD018
-    virtual void Unk7F0797A4(); // slot 136: fn_7F0DD090
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141: fn_7F0DDE5C
+    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126: fn_7F0DD2AC
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133: fn_7F0DDD94
+    virtual AGhostPirateBehaviour *CreateBehaviour(); // slot 134: fn_7F0DD018
+    virtual void CreateSchedule(); // slot 136: fn_7F0DD090
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141: fn_7F0DDE5C
     virtual TINT Unk145(); // slot 145: fn_7F0DE240
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147: fn_7F0DD104
     virtual void Unk7F0BE470(); // slot 166: fn_7F0DDBAC

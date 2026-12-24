@@ -27,7 +27,7 @@ void AGoddardISDBehaviour::DeinitialiseClass() {}
 AGoddardISDBehaviour::AGoddardISDBehaviour() {}
 AGoddardISDBehaviour::~AGoddardISDBehaviour() {}
 
-void AGoddardISDBehaviour::Unk7F1B7760()
+void AGoddardISDBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -40,13 +40,13 @@ void AGoddardISDBehaviour::Unk7F1B7760()
     }
     {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        if (pOwner->Unk7F084624() == 0x83)
+        if (pOwner->GetState() == 0x83)
             return;
     }
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iSchedule = 1;
-    if (Unk7F1B9338() != 0) {
+    if (GetSelectedEnemy() != 0) {
         TBOOL bInRange = 0;
         if (m_pUnkC4 != TNULL)
             bInRange = m_pUnkC4->m_fUnk0C == 0.0f;
@@ -65,62 +65,62 @@ void AGoddardISDBehaviour::Unk7F1B7760()
         }
     }
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-    pOwner->FindComponent<AGoddardISDSchedule>()->Unk7F1C1548(iSchedule);
+    pOwner->FindComponent<AGoddardISDSchedule>()->StartSchedule(iSchedule);
 }
 
-TBOOL AGoddardISDBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL AGoddardISDBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x71: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x49, -1.0f);
+        pOwner->SetState(0x49, -1.0f);
         break;
     }
     case 0x72: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x4a, -1.0f);
+        pOwner->SetState(0x4a, -1.0f);
         break;
     }
     case 0x73: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x4b, -1.0f);
+        pOwner->SetState(0x4b, -1.0f);
         break;
     }
     case 0x74: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x4c, -1.0f);
+        pOwner->SetState(0x4c, -1.0f);
         break;
     }
     case 0x75: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x4d, -1.0f);
+        pOwner->SetState(0x4d, -1.0f);
         break;
     }
     case 0x10: {
         ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-        pOwner->Unk7F084810(0x83, -1.0f);
+        pOwner->SetState(0x83, -1.0f);
         break;
     }
     default:
-        return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+        return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return 1;
 }
 
 TFLOAT AGoddardISDBehaviour::UnkStripped() { return -1.0f; }
 
-void AGoddardISDBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AGoddardISDBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
-    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TBOOL AGoddardISDBehaviour::Unk7F1B9CA0()
+TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
 {
     TUnk80195B4CFloats *pFloats;
     if (m_pUnk24.IsEmpty())
         return 0;
-    if (Unk7F1B9338() != 0) {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    if (GetSelectedEnemy() != 0) {
+        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindBestEnemy();
         pFloats = g_pUnk80195B4C->m_pUnk8;
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
@@ -132,7 +132,7 @@ TBOOL AGoddardISDBehaviour::Unk7F1B9CA0()
         if (fOld >= pFloats->m_afUnk0[11] * pFloats->m_afUnk0[11])
             return 1;
     }
-    return AEnemyBehaviour::Unk7F1B9CA0();
+    return AEnemyBehaviour::NeedsNewEnemy();
 }
 
 TINT AGoddardISDBehaviour::Unk7F0EAFEC(TFLOAT a_fDistSq)
@@ -153,7 +153,7 @@ TINT AGoddardISDBehaviour::Unk7F0EAFEC(TFLOAT a_fDistSq)
         iState = 0x18;
     }
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-    pOwner->Unk7F0803DC(iState);
+    pOwner->SetWeapon(iState);
     return iState;
 }
 

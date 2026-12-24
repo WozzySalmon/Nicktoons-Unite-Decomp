@@ -27,17 +27,17 @@ public:
     virtual ~AFriendEntity(); // slot 1
 
     // Other units' functions called directly by ABikiniBottomRebelEntity.
-    void Unk7F079494() __asm__("Unk7F079494__13ANTCharEntity");
-    void Unk7F079564() __asm__("Unk7F079564__13ANTCharEntity");
-    void Unk7F07A5C4(TINT a_iUnk) __asm__("fn_7F07A5C4");
-    void Unk7F07D8B4(TFLOAT a_fDeltaTime) __asm__("Unk7F07D8B4__13ANTCharEntityf");
+    void CreateBaseComponents() __asm__("CreateBaseComponents__13ANTCharEntity");
+    void CreateAIComponents() __asm__("CreateAIComponents__13ANTCharEntity");
+    void SetPlayerControlled(TINT a_iUnk) __asm__("fn_7F07A5C4");
+    void UpdatePendingLife(TFLOAT a_fDeltaTime) __asm__("UpdatePendingLife__13ANTCharEntityf");
     // Unk149's out-of-line copy: the original calls it directly, which a
     // qualified call to the inline empty function would not.
     void Unk7F076878() __asm__("Unk149__13AFriendEntity");
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084690();                     // slot 46
-    virtual TBOOL Unk7F080388();                    // slot 81
+    virtual TBOOL IsPlayerControlled();                    // slot 81
 
     // Main's void guesses for slots 145/146 are corrected here: fn_7F076864
     // returns r3=0, and Unk146 forwards its argument to fn_7F020E64, whose
@@ -63,7 +63,7 @@ public:
 
 // The original emits these after the static initialiser, in this order.
 inline TBOOL AFriendEntity::Unk145() { return TFALSE; }
-inline TBOOL AFriendEntity::Unk7F080388() { return m_iUnk2B4; }
+inline TBOOL AFriendEntity::IsPlayerControlled() { return m_iUnk2B4; }
 inline void AFriendEntity::Unk148() {}
 inline void AFriendEntity::Unk149() {}
 

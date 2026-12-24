@@ -22,14 +22,14 @@ APatrick::APatrick()
     m_fUnk310 = -1.0f;
     m_fUnk314 = -1.0f;
 
-    Unk7F08461C(0);
+    SetVisible(0);
     m_fUnk15C = 3.0f;
     m_fUnk158 = 2.5f;
     m_oUnk84.Set(2, TFALSE);
     APlayerBehaviour *pBehaviour = m_oComponents.m_pBehaviour;
     pBehaviour->m_iUnkF0 = 1;
     pBehaviour->m_iUnkF4 = 0;
-    Unk7F085164(m_oComponents.m_pMotor->Unk24());
+    SetFacingDirection(m_oComponents.m_pMotor->Unk24());
     Unk7F076560();
     Unk7F07678C(0x289);
     Unk7F0767A0(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
@@ -45,28 +45,28 @@ APatrick::APatrick()
     m_strUnk8 = "patrick";
 }
 
-void APatrick::Unk7F08467C(ANTWorldEntity *a_pEntity, void *a_pUnk2)
+void APatrick::OnTriggered(ANTWorldEntity *a_pEntity, void *a_pUnk2)
 {
     TClass *pClass = &APropInteractable::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pClass))
         m_fUnk310 = 0.0f;
-    ASandy::Unk7F08467C(a_pEntity, a_pUnk2);
+    ASandy::OnTriggered(a_pEntity, a_pUnk2);
 }
 
-void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APatrick::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk310 > 2.13f) {
-        Unk7F08461C(1);
+        SetVisible(1);
     } else if (m_fUnk310 >= 0.0f) {
         m_fUnk310 += a_fDeltaTime;
     }
 
-    if (Unk7F084614()) {
-        ASandy::Unk7F082B5C(a_fDeltaTime);
-        if (m_pUnk2F0 && m_oComponents.m_pBehaviour->Unk7F1B9C0C() == TNULL)
+    if (IsVisible()) {
+        ASandy::Tick(a_fDeltaTime);
+        if (m_pUnk2F0 && m_oComponents.m_pBehaviour->GetPathNode() == TNULL)
             m_pUnk2F0->m_iUnk6C = 0;
 
-        if (Unk7F09AD78() && Unk7F084624() == 1) {
+        if (Unk7F09AD78() && GetState() == 1) {
             if (m_fUnk314 < 0.0f) {
                 Unk7F076760(0x289, 1);
                 m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
@@ -79,7 +79,7 @@ void APatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 TBOOL APatrick::Unk7F09AD78()
 {
-    ANTWorldEntity *pState = m_oComponents.m_pBehaviour->Unk7F1B9C0C();
+    ANTWorldEntity *pState = m_oComponents.m_pBehaviour->GetPathNode();
     if (!pState)
         return TFALSE;
 
@@ -107,7 +107,7 @@ TBOOL APatrick::Unk7F09AD78()
 void APatrick::Unk149()
 {
     TINT b = 0;
-    TVector4 vUnk = m_oComponents.m_pBehaviour->Unk7F1B93D4();
+    TVector4 vUnk = m_oComponents.m_pBehaviour->GetPathNodePosition();
     if (vUnk.IsEqual(TVector4::VEC_ZERO) != 1)
         b = m_iUnk318 == 1;
     if (b != 0) {

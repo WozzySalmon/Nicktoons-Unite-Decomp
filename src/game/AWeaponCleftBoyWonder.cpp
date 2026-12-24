@@ -75,7 +75,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
 void AWeaponCleftBoyWonder::Unk64(void *a_pUnk)
 {
     m_pShot->Unk7F1E6A30((TINT)a_pUnk);
-    m_pChin->GetModelRef()->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, a_pUnk);
+    m_pChin->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
     m_pEntity = a_pUnk;
 }
 
@@ -108,20 +108,20 @@ void AWeaponCleftBoyWonder::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
     TINT iMode;
     TFLOAT fDist;
     TFLOAT fDot;
-    if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strSlamFireO.m_oString) == 1) {
+    if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strSlamFire.m_oString) == 1 || static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strSlamFireO.m_oString) == 1) {
         iMode = 0x15;
         static TFLOAT s_fSlamDot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk34 * 0.017453294f);
         fDot = s_fSlamDot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk30;
-    } else if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo1.m_oString) == 1 ||
-               static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo1O.m_oString) == 1) {
+    } else if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo1.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo1O.m_oString) == 1) {
         iMode = 0x12;
         static TFLOAT s_fCombo1Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk24 * 0.017453294f);
         fDot = s_fCombo1Dot;
         fDist = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk20;
         Unk7F18E018(0);
-    } else if (static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo2.m_oString) == 1 ||
-               static_cast<AAnimatableObject *>(Unk6C())->Unk7F020E64(s_strCombo2O.m_oString) == 1) {
+    } else if (static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2.m_oString) == 1 ||
+               static_cast<AAnimatableObject *>(Unk6C())->IsPlayingAnimation(s_strCombo2O.m_oString) == 1) {
         iMode = 0x13;
         static TFLOAT s_fCombo2Dot = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk2C * 0.017453294f);
         fDot = s_fCombo2Dot;
@@ -175,7 +175,7 @@ void AWeaponCleftBoyWonder::Unk7F18E018(TINT a_iIndex)
 
 void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
 {
-    TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->Unk7F0847A8();
+    TVector4 vCentre = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
     for (TINT i = 0; i <= 3; i++) {
         if (m_afTrailTimes[i] > 0.0f) {
             TFLOAT fTime = m_afTrailTimes[i] - a_fDeltaTime;
@@ -192,14 +192,14 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
                     break;
                 case 2:
                 {
-                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
                     vOffset.Multiply(-0.75f);
                     vPos.Add(vOffset);
                     break;
                 }
                 case 3:
                 {
-                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+                    TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
                     vOffset.Multiply(-0.25f);
                     vPos.Add(vOffset);
                     break;
@@ -216,8 +216,8 @@ void AWeaponCleftBoyWonder::Unk7F18E0E4(TFLOAT a_fDeltaTime)
 
 void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
 {
-    TVector4 vPos = static_cast<ANTWorldEntity *>(Unk60())->Unk7F0847A8();
-    TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(Unk60())->Unk7F083F24();
+    TVector4 vPos = static_cast<ANTWorldEntity *>(Unk60())->GetCentre();
+    TMatrix44 oMatrix = static_cast<ANTWorldEntity *>(Unk60())->GetTransform();
     if (m_aTrails[a_iIndex]) {
         switch (a_iIndex) {
         case 0:
@@ -230,7 +230,7 @@ void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
         case 2:
             oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
         {
-            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
             vOffset.Multiply(-0.75f);
             vPos.Add(vOffset);
             break;
@@ -238,7 +238,7 @@ void AWeaponCleftBoyWonder::Unk7F18E2FC(TINT a_iIndex)
         case 3:
             oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
         {
-            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->Unk7F084050();
+            TVector4 vOffset = static_cast<ANTWorldEntity *>(Unk60())->GetFacing();
             vOffset.Multiply(-0.25f);
             vPos.Add(vOffset);
             break;
@@ -255,10 +255,10 @@ void AWeaponCleftBoyWonder::Unk7F18E538()
     TRef<AModelInstance> oChin = m_pChin->GetModelRef();
     oChin->Unk7F05C25C(m_iFingerBone, oBone);
     TVector4 vStart = oBone.GetTranslation();
-    TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F084050();
+    TVector4 vDirection = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     ANTWorldEntity *pTarget = static_cast<ANTCharEntity *>(m_pEntity)->m_pUnk16C;
     if (pTarget) {
-        TVector4 vToTarget = pTarget->Unk7F0847A8() - vStart;
+        TVector4 vToTarget = pTarget->GetCentre() - vStart;
         vDirection = vToTarget;
         vDirection.Normalise();
     }
@@ -291,7 +291,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
     {
         TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
         TUnk7F063540Hits oHits;
-        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance,
+        ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance,
                                                                            &oHits, TNULL, TNULL, 0xA, -0xB1, 0x27);
         if (pResult && (TUINT)(pResult->m_iUnk3C - 1) <= 1 && fDistance >= 0.0f) {
             ANTWorldEntity *pGround = Unk7F069704(pResult);
@@ -309,7 +309,7 @@ void AWeaponCleftBoyWonder::Unk7F18E808(const TVector4 &a_rcFrom, TVector4 &a_rO
     {
         TFLOAT fDistance = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkF8;
         TUnk7F063540Hits oHits;
-        if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
+        if (ACollisionManager2::ms_pSingleton->CollideRay(a_rcFrom, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL,
                                                      1, -0xB1, 0x27)) {
             TUnk7F063540Hits &rHits = oHits;
             if (rHits.Begin() != rHits.End()) {

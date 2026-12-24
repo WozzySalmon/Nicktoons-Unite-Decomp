@@ -20,12 +20,12 @@ public:
     APropPrism();
     virtual ~APropPrism();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);     // slot 11
-    virtual TINT Unk7F084614();                        // slot 17
-    virtual void Unk7F083C50();                        // slot 22
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F084654();                        // slot 35
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime);     // slot 11
+    virtual TINT IsVisible();                        // slot 17
+    virtual void PreRenderUpdate();                        // slot 22
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void PostCreate();                        // slot 35
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     void Unk7F1347CC(TINT a_iUnk);
     void Unk7F134740();

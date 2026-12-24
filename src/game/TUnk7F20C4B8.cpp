@@ -85,7 +85,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkBC->SetAttachment(4, 7);
     m_pUnkBC->Unk7F20E35C(pEntry);
     m_pUnkBC->m_uiFlags |= 1;
-    m_pUnkBC->Unk7F2AC944(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
+    m_pUnkBC->SetTransform(pBlock->m_fUnk48, pBlock->m_fUnk44, 0.0f);
     m_pUnkBC->m_oTransform.Scale(a_fScale, a_fScale);
 
     m_pUnkC0 = new TUnk7F20E260();
@@ -93,7 +93,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkC0->SetAttachment(4, 7);
     m_pUnkC0->Unk7F20E35C(pEntry);
     m_pUnkC0->m_uiFlags |= 1;
-    m_pUnkC0->Unk7F2AC944(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
+    m_pUnkC0->SetTransform(pBlock->m_fUnk48 - pBlock->m_fUnk50, pBlock->m_fUnk44 + pBlock->m_fUnk54, 0.0f);
     m_pUnkC0->m_oTransform.Scale(a_fScale, a_fScale);
     m_pUnkC0->m_oPicture.m_iUnk3C = 0xFF;
 
@@ -108,7 +108,7 @@ TUnk7F20C4B8::TUnk7F20C4B8(APlayerEntity *a_pPlayer, TFLOAT a_fScale)
     m_pUnkC4->GetDimensions(fWidth, fHeight);
 
     m_pUnkC8 = new T2GUIRectangle();
-    m_pUnkC8->Unk7F2AE640(fWidth, fHeight);
+    m_pUnkC8->Create(fWidth, fHeight);
     m_pUnkC8->m_iUnk30 = m_pUnkC8->m_iUnk2C = 6;
     m_pUnkC8->m_uiFlags |= 1;
     m_pUnkC8->m_iUnk3C = 0;

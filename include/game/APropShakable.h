@@ -21,11 +21,11 @@ public:
     APropShakable();
     virtual ~APropShakable(); // slot 1: fn_7F16A3DC
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F16A9A8
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F16A9E8
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34: fn_7F16A584
-    virtual void Unk7F084654(); // slot 35: fn_7F16A890
-    virtual TINT Unk7F084688(); // slot 45: fn_7F16B2A8
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F16A9A8
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F16A9E8
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F16A584
+    virtual void PostCreate(); // slot 35: fn_7F16A890
+    virtual TINT IsDead(); // slot 45: fn_7F16B2A8
     virtual TBOOL Unk7F084694(); // slot 47: fn_7F16B2A0
     virtual TINT Unk7F16B2D0(); // slot 84
     virtual ANTWorldEntity *Unk7F16B2D8(); // slot 85
@@ -55,7 +55,7 @@ public:
 };
 
 inline TBOOL APropShakable::Unk7F084694() { return TTRUE; }
-inline TINT APropShakable::Unk7F084688()
+inline TINT APropShakable::IsDead()
 {
     return (m_iUnk1B8 != 0 && m_iUnk1BC != 0) ? 1 : 0;
 }

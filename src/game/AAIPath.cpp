@@ -24,7 +24,7 @@ void AAIPath::ClearPath()
         AAIWaypoint::sm_FreeList.PushBack(static_cast<T2GenericDList &>(m_Path).PopBack());
 }
 
-TFLOAT AAIPath::Unk7F1BDC98(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoint) const
+TFLOAT AAIPath::DistanceTo(const TVector4 &a_rvPosition, AAIWaypoint *a_pWaypoint) const
 {
     return TVector4::Distance(a_rvPosition, a_pWaypoint->m_vPosition);
 }
@@ -70,7 +70,7 @@ TBOOL AAIPath::LookAheadOptimise(const OptimiseParams &a_rcParams, AAIWaypoint *
 {
     TINT iSteps = 0;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    TFLOAT fDistanceLeft = a_rcParams.m_fLookAheadDistance - Unk7F1BDC98(pEntity->m_vTranslation, a_pWaypoint);
+    TFLOAT fDistanceLeft = a_rcParams.m_fLookAheadDistance - DistanceTo(pEntity->m_vTranslation, a_pWaypoint);
     if (fDistanceLeft < 0.1f)
         return TFALSE;
     return LookAheadOptimiseRecursive(a_pWaypoint, a_pWaypoint->m_vPosition, a_rcParams, TFALSE,
@@ -95,7 +95,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
         if (AAIWaypointIsFlagSet(a_pWaypoint->m_auiFlags, 1) || AAIWaypointIsFlagSet(pNext->m_auiFlags, 1))
             return TFALSE;
 
-        TFLOAT fDistance = Unk7F1BDC98(a_rvPosition, pNext);
+        TFLOAT fDistance = DistanceTo(a_rvPosition, pNext);
         TVector4 vPosition;
         AAIWaypoint *pWaypoint;
 

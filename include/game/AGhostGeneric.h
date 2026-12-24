@@ -17,7 +17,7 @@ public:
     AGhostGeneric();
     virtual ~AGhostGeneric();
 
-    virtual void Unk7F084708(); // slot 55
+    virtual void UpdateAttachments(); // slot 55
     virtual TINT Unk145(); // slot 145
     static void Unk7F0DF95C(void *a_pArg);
 };

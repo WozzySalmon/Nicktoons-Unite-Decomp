@@ -23,7 +23,7 @@ AAlarmLight::~AAlarmLight()
 {
 }
 
-void AAlarmLight::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AAlarmLight::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnkD0 == 0) {
         m_iUnkD0 = 1;
@@ -34,9 +34,9 @@ void AAlarmLight::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void AAlarmLight::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AAlarmLight::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 
     if (m_iUnkD0 != 0) {
         if (m_iUnkD8 != 0) {

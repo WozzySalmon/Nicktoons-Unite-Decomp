@@ -16,8 +16,8 @@ public:
     AActorPatrick();
     virtual ~AActorPatrick();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F1A1AAC();                   // slot 86
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PlayIdleAnimation();                   // slot 86
     virtual TINT Unk7F1A228C();                   // slot 96
 
     TFLOAT m_fUnk4C0;          // 0x4C0

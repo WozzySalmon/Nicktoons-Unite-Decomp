@@ -33,21 +33,21 @@ public:
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fDeltaTime); // slot 7
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual TVector4 Unk7F0847A8(); // slot 29
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F084708(); // slot 55
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
-    virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime); // slot 144
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual TVector4 GetCentre(); // slot 29
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void PostCreate(); // slot 35
+    virtual void UpdateAttachments(); // slot 55
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
+    virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
     virtual TINT Unk145() { return 0x18; } // slot 145
 
     // Non-virtual helpers.

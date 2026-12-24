@@ -113,7 +113,7 @@ void TUnk7F214FF0::SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR 
     for (TINT i = 0; i < 2; i++) {
         pEntry = Unk7F2AECAC("MenuKnob");
         m_apKnob[i] = new T2GUIRectangle();
-        m_apKnob[i]->Unk7F2AE640((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
+        m_apKnob[i]->Create((TFLOAT)(pEntry->m_iUnk10 - pEntry->m_iUnk08), (TFLOAT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         Unk7F2AE710(m_apKnob[i], pEntry);
     }
     TVector2 vUV0, vUV1, vUV2, vUV3;

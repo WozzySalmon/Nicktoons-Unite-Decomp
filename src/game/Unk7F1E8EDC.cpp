@@ -68,7 +68,7 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
     TFLOAT fAlpha = 0.0f;
     TFLOAT fDistance = m_fRange;
     TUnk7F063540Hits oHits;
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         a_rcPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
         TUnk7F063540Hits *pHits = &oHits;
@@ -82,8 +82,8 @@ void TUnk7F1E8F14::Unk7F1E90B8(const TVector4 &a_rcPosition)
             TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             TVector4 vNormal = Unk7F067D3C(pHitData);
             const TVector4 &rUp = TVector4::VEC_POSZ;
-            if (TMath::Abs(vNormal.Unk7F299154(rUp)) < 0.9f) {
-                m_oMatrix.Unk7F2933F8(vNormal, rUp);
+            if (TMath::Abs(vNormal.DotProduct3(rUp)) < 0.9f) {
+                m_oMatrix.LookAtDirection(vNormal, rUp);
                 m_oMatrix.Unk7F293358(m_fAngle);
                 fAlpha = 1.0f - fDistance / m_fRange;
             }

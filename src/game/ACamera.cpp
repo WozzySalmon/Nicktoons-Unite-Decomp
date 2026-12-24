@@ -47,7 +47,7 @@ void ACamera::LookAtPoint(const TVector4 &a_rcEye, const TVector4 &a_rcTarget)
 // Defined after its callers, so they call it (the original never inlines it).
 void ACamera::LookAtDirection(const TVector4 &a_rcVec)
 {
-    m_oMatrix.m_mMatrix.Unk7F2933F8(a_rcVec, s_oCameraDirection);
+    m_oMatrix.m_mMatrix.LookAtDirection(a_rcVec, s_oCameraDirection);
 }
 
 void ACamera::RotateAroundWorldUp(TFLOAT a_fRotation)

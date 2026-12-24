@@ -60,14 +60,14 @@ TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
     return fMin;
 }
 
-void AEnemyBoss::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AEnemyBoss::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk40C == 0 && m_pUnk404->Unk7F019B70() == 1) {
         m_iUnk40C = 1;
         m_pUnk404->Unk7F0181B0(1);
     }
 
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
 
     if (m_pUnk404 != TNULL)
         m_pUnk404->Update(a_fDeltaTime);
@@ -83,17 +83,17 @@ void AEnemyBoss::Unk7F0BCCC0(TINT a_iUnk)
     AEnemy::Unk7F0BCCC0(a_iUnk);
 }
 
-void AEnemyBoss::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AEnemyBoss::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     if (a_iState == 3 && Unk7F0C3AE0())
         return;
     if ((TUINT32)(a_iState - 4) <= 1 || a_iState == 0x10 || a_iState == 0x11 || a_iState == 6 || a_iState == 7)
         return;
 
-    TVector4 vDirection = Unk7F084050();
-    AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+    TVector4 vDirection = GetFacing();
+    AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
     m_oComponents.m_pMotor->Unk25(vDirection);
-    Unk7F085164(vDirection);
+    SetFacingDirection(vDirection);
 }
 
 TBOOL AEnemyBoss::Unk7F0C3AE0()
@@ -115,14 +115,14 @@ void AEnemyBoss::Unk7F0C3B14(TUnk7F01C4FC *a_pElement)
 // The shape of an inlined setter (`if (m_pUnkCC != a_pNew) release the old
 // one; m_pUnkCC = a_pNew;`) called with TNULL: the plain `if (m_pUnkCC)`
 // form compiles one instruction shorter.
-void AEnemyBoss::Unk7F083414(void *a_pUnk, TINT a_iCount)
+void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     ANTWorldEntity *p = this;
     TINT iZero = 0;
-    AEnemy::Unk7F083414(a_pUnk, a_iCount);
+    AEnemy::UpdateVisibility(a_pUnk, a_iCount);
     TINT iUnk = p->m_iUnkCC;
     if (iZero != iUnk)
-        p->Unk7F084790((void *)iUnk, 0);
+        p->OnLODChanging((void *)iUnk, 0);
     p->m_iUnkCC = iZero;
 }
 
@@ -157,7 +157,7 @@ inline TINT AEnemyBoss::Unk7F0C088C() { return 0; }
 inline void AEnemyBoss::Unk7F0C08A4(TBOOL a_bOn) {}
 inline void AEnemyBoss::Unk7F0BFD10() {}
 inline TFLOAT AEnemyBoss::Unk7F0C3D00() { return 0.0f; }
-inline TINT AEnemyBoss::Unk7F080484() { return 0; }
+inline TINT AEnemyBoss::CanBeControlled() { return 0; }
 inline TINT AEnemyBoss::Unk7F0BE9C8(TINT, TINT, TINT, TINT) { return 0; }
 inline void AEnemyBoss::Unk7F084718() {}
 inline void AEnemyBoss::Unk7F0BF248() {}

@@ -28,9 +28,9 @@ ADamageBarrier::~ADamageBarrier()
     }
 }
 
-void ADamageBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
+void ADamageBarrier::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
 
     TPString8 oName;
     if (a_pProperties->Unk7F069F8C(oName, "Model")) {
@@ -46,8 +46,8 @@ void ADamageBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
 
     TVector4 oVec;
     a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
-    Unk7F082B04(oVec);
-    Unk7F0827A0();
+    SetHalfSize(oVec);
+    UpdateRadius();
 
     TINT iUnk44 = (TINT)m_pModel.Get()->m_pUnk18->m_pCollision;
     ACollisionModelSet *pSet = (ACollisionModelSet *)(TUINT)iUnk44;
@@ -60,33 +60,33 @@ void ADamageBarrier::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void ADamageBarrier::Unk7F084654()
+void ADamageBarrier::PostCreate()
 {
     AModelInstance *pModel = m_pModel.Get();
-    TMatrix44 oMatrix = Unk7F083F24();
+    TMatrix44 oMatrix = GetTransform();
     pModel->Unk7F05BBDC(oMatrix);
     m_pModel.Get()->Unk7F05BEC0(m_vTranslation);
     m_pUnk20->m_iUnk38 = 0;
 }
 
-void ADamageBarrier::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void ADamageBarrier::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnkD0 == 1)
-        ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, TNULL);
+        ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
 }
 
-void ADamageBarrier::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ADamageBarrier::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void ADamageBarrier::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ADamageBarrier::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnkD0 == 1) {
-        Unk7F0823C4(TTRUE);
+        SetInHash(TTRUE);
         m_iUnkD0 = 0;
     } else {
-        Unk7F0823C4(TFALSE);
+        SetInHash(TFALSE);
         m_iUnkD0 = 1;
     }
 }
@@ -94,12 +94,12 @@ void ADamageBarrier::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 void ADamageBarrier::Unk7F15E184(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        Unk7F0823C4(TTRUE);
+        SetInHash(TTRUE);
         m_iUnkD0 = a_iUnk;
         Unk7F15E1E4();
         return;
     }
-    Unk7F0823C4(TFALSE);
+    SetInHash(TFALSE);
     m_iUnkD0 = 0;
 }
 
@@ -113,7 +113,7 @@ void ADamageBarrier::Unk7F15E1E4()
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = apFound[i].m_pEntity;
         TVector4 oVec = pEntity->m_vTranslation;
-        Unk7F0836B8(*static_cast<TObject *>(pEntity), &oVec, TNULL, TNULL);
+        OnTouched(*static_cast<TObject *>(pEntity), &oVec, TNULL, TNULL);
     }
 }
 
@@ -122,7 +122,7 @@ void ADamageBarrier::Unk7F15E1E4()
 // moved. The out-of-line copy is stripped, as in the original.
 static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
-    TVector4 oVec = a_pThis->Unk7F0847A8();
+    TVector4 oVec = a_pThis->GetCentre();
     a_pThis->m_pUnk20->m_vUnk10 = oVec;
     if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
@@ -133,17 +133,17 @@ static inline void ADamageBarrier_Moved(ADamageBarrier *a_pThis, const TVector4 
     }
 }
 
-void ADamageBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ADamageBarrier::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntity::SetMatrix(a_rcTransform);
     ADamageBarrier_Moved(this, oOld, m_vTranslation);
 }
 
-void ADamageBarrier::Unk7F084118(const TVector4 &a_rcPosition)
+void ADamageBarrier::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
+    ANTWorldEntity::SetPosition(a_rcPosition);
     ADamageBarrier_Moved(this, oOld, m_vTranslation);
 }
 

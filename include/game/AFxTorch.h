@@ -20,14 +20,14 @@ public:
     AFxTorch();
     virtual ~AFxTorch();
 
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F083C50(); // slot 22
-    virtual TINT Unk7F084614(); // slot 17
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void PreRenderUpdate(); // slot 22
+    virtual TINT IsVisible(); // slot 17
 
     // Helpers in this unit; their names are their addresses in the original.
     void Unk7F1233C8();

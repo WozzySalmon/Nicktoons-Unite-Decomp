@@ -29,7 +29,7 @@ public:
     virtual ~APickupSolid() {}
     virtual TINT Unk73() { return 0; } // slot 73 (main's APickup2 declares TINT)
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F1428AC(); // slot 72
     virtual void Unk7F1429D8(class ACollisionManager2 *a_pUnk, const TVector4 &a_rOffset); // slot 74
     virtual void Unk7F142F50(); // slot 75

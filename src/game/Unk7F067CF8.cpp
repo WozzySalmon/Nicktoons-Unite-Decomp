@@ -81,7 +81,7 @@ TModelCollisionData *ACollisionModelInstance::Unk7F067E30(TINT a_iIndex)
     return pMesh->Unk7F06741C();
 }
 
-TBOOL ACollisionModelInstance::Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TINT iFirst = m_pSet->m_iFirstMesh8C;
     TBOOL bResult = TFALSE;
@@ -91,7 +91,7 @@ TBOOL ACollisionModelInstance::Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+TBOOL ACollisionModelInstance::CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TINT iCount = m_pSet->m_iNumMeshes88;
     for (TINT i = 0; i < iCount; i++) {
@@ -101,7 +101,7 @@ TBOOL ACollisionModelInstance::Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT
     return TFALSE;
 }
 
-TBOOL ACollisionModelInstance::Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
+TBOOL ACollisionModelInstance::CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -119,7 +119,7 @@ TBOOL ACollisionModelInstance::Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT
     return bResult;
 }
 
-TBOOL ACollisionModelInstance::Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
+TBOOL ACollisionModelInstance::CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7)
 {
     TBOOL bResult = TFALSE;
     TINT iCount = m_pSet->m_iNumMeshes88;
@@ -152,7 +152,7 @@ TBOOL ACollisionModelInstance::Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT
     return bResult;
 }
 
-void ACollisionModelInstance::Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
+void ACollisionModelInstance::CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4)
 {
     TINT iCount = m_pSet->m_iNumMeshes88;
     for (TINT i = 0; i < iCount; i++)

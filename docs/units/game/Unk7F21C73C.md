@@ -116,7 +116,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `T2Array` of four 8-byte `TUnk80195D14Device` entries: the original adds
   the array base first), `Unk7F1C63F8` (per-frame update; the timer test is
   an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
-  `cror`), `Unk7F1C64D0` (any player's `Unk7F080388`, no null check; the
+  `cror`), `Unk7F1C64D0` (any player's `IsPlayerControlled`, no null check; the
   world state now calls it as a member). Near miss: the `TUnk80195D1C`
   constructor (`li r4` and `addi r3` for `MemClear` in the other order).
   `Unk7F1C7934` (was `fn_7F1C7934`, the 16-bit sum of the counters) matches

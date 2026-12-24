@@ -103,10 +103,10 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         oMatrix.GetTranslation() = TVector4::VEC_ZERO;
         const TVector4 &rNegY = TVector4::VEC_NEGY;
-        if (TMath::Abs(vDirection.Unk7F299154(rNegY)) > 0.9f)
-            oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_POSZ);
+        if (TMath::Abs(vDirection.DotProduct3(rNegY)) > 0.9f)
+            oMatrix.LookAtDirection(vDirection, TVector4::VEC_POSZ);
         else
-            oMatrix.Unk7F2933F8(vDirection, rNegY);
+            oMatrix.LookAtDirection(vDirection, rNegY);
         oMatrix.TransformVector(vRot);
         m_vUnk60 = m_vUnk10 + vRot * 0.2f;
 
@@ -136,7 +136,7 @@ void AProjectileFlare::Unk03(TFLOAT a_fDeltaTime)
         TUnk7F1808E0 oCallback;
         oCallback.m_pOwner = this;
         TUnk7F063540Hits oHits;
-        if (ACollisionManager2::ms_pSingleton->Unk7F063540(
+        if (ACollisionManager2::ms_pSingleton->CollideRay(
                 vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
             Unk7F1802D0();
@@ -218,7 +218,7 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
             apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
+            apFound[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 6, &vPosition);
         } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             // The search result points at the ANTCharEntity part of the
             // enemy, whose AEnemy owner sits 0x10 before it.
@@ -226,10 +226,10 @@ void AProjectileFlare::Unk7F180558(TFLOAT a_fUnk)
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             // A stunned or otherwise busy enemy is only lit when slot 85
             // returns something.
-            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
-                 rEnemy.Unk7F08466C() == 0) ||
+            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.IsResized() == 0 &&
+                 rEnemy.IsResizing() == 0) ||
                 rEnemy.Unk7F0803B8() != TNULL) {
-                rEnemy.Unk7F084650(static_cast<TObject *>(this), 6, &vPosition);
+                rEnemy.HandleMessage(static_cast<TObject *>(this), 6, &vPosition);
             }
         }
     }
@@ -264,7 +264,7 @@ inline TBOOL TUnk7F1808E0::Unk5(ACollisionObject *a_pHit)
     if (a_pHit->m_pUnk34->GetClass()->IsA(pTriggerClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.Unk7F0836B8(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
+        rEntity.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
     }
     return TFALSE;
 }

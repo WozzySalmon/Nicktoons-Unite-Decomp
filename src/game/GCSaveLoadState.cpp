@@ -86,7 +86,7 @@ void GCSaveLoadState::Unk7F244548(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
-void GCSaveLoadState::Unk7F244814(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
+void GCSaveLoadState::Ask2(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iSelected, TINT a_iTitle,
                                   TINT a_iLabel1, TINT a_iLabel2)
 {
     Unk7F244548(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iSelected, a_iTitle,
@@ -149,7 +149,7 @@ void GCSaveLoadState::Unk7F244880(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
-void GCSaveLoadState::Unk7F244BE8(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
+void GCSaveLoadState::Ask3(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                                   TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2, TINT a_iLabel3)
 {
     Unk7F244880(T2Locale::ms_pSingleton->GetString(a_iText), a_iCommand1, a_iCommand2, a_iCommand3, a_iSelected,
@@ -225,7 +225,7 @@ void GCSaveLoadState::Unk7F244C64(const TWCHAR *a_wszText, TINT a_iCommand1, TIN
     m_pSKU->m_pUnkA8->m_uiFlags |= 1;
 }
 
-void GCSaveLoadState::Unk7F245078(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
+void GCSaveLoadState::Ask4(TINT a_iText, TINT a_iCommand1, TINT a_iCommand2, TINT a_iCommand3,
                                   TINT a_iCommand4, TINT a_iSelected, TINT a_iTitle, TINT a_iLabel1, TINT a_iLabel2,
                                   TINT a_iLabel3, TINT a_iLabel4)
 {

@@ -65,7 +65,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   case that jumps into the middle of that block, write labels (`goto check;`
   / `goto change;`). Three copies of the same `if (f()) g(a, 0); return;` tail
   are not cross-jumped into one (85 instructions against 69); the labels
-  match exactly (AWalkerSchedule `Unk7F1C0358`).
+  match exactly (AWalkerSchedule `UpdateTask`).
 
 <!-- archive: L465-L469 -->
 - **Order of independent statements:** When several outputs read the same
@@ -141,7 +141,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   folds into `addi; cmplwi`, and `a < lo` becomes `cmpwi lo-1; bgt`. When
   one case body sits right after its own range test, with more of the
   compare tree after it, that case is the first in the source
-  (APropBreakable `Unk7F084650`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
+  (APropBreakable `HandleMessage`: cases 0x88-0x8A, 0x1A-0x1C, 0x6A-0x6C).
 
 <!-- archive: L615-L617 -->
 - **Loops:** `for (j = a; j <= a + 1 && j < n; j++)` gets the original's
@@ -295,7 +295,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   When the T2Array member fixes one function but makes another much worse,
   rework the other under the T2Array instead of giving it up: ANTCharEntity's
   destructor needed `m_apUnk2A0` as a T2Array (loop index register), and
-  Unk7F07EC88 then went from 11 to 195 differing until its second iterator
+  UpdateTrail then went from 11 to 195 differing until its second iterator
   was copied from the first (`Iterator itPrev = it;` instead of a second
   `m_apUnk2A0[i]->Begin()`), which matched it.
 
@@ -487,8 +487,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1379-L1381 -->
 - **Switch case order sets the block layout:** the order the cases are
-  written in is the order of their blocks (Unk7F11688C: 0, 2, 1, 3;
-  Unk7F084810: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
+  written in is the order of their blocks (UpdateTurretFire: 0, 2, 1, 3;
+  SetState: 0xAA, 0xA2, 0xA1, 0xA3...0xA7, 0xA9, 0xA8).
 
 <!-- archive: L1401-L1404 -->
 - **Loops over a component list that keep the iterator and the end on the
@@ -515,7 +515,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A reference to a member vector** (`const TVector4 &rcPosition =
   m_vTranslation;`) lets the scheduler hoist the member's y/z loads above
   stores to stack locals (APlankton Unk180, Unk7F108260, ACrocker
-  Unk7F082B5C). It also fixed APropSwitchSlamRepeating's distance test.
+  Tick). It also fixed APropSwitchSlamRepeating's distance test.
 
 <!-- archive: L1433-L1434 -->
 - **`for (...) { if (!x) { ...; break; } }`** matches where the same loop
@@ -661,7 +661,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   range): it needs a third node above 2 whose body differs from the
   range's when the switch is expanded, or `group_case_nodes` merges it into
   the range (`case 3: return;` at the end of a `void` function; an empty
-  `case 3: break;` merges). AEnemyTrigger `Unk7F08467C`.
+  `case 3: break;` merges). AEnemyTrigger `OnTriggered`.
 
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
@@ -777,7 +777,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L2536-L2541 -->
 - **Where a shared tail lands:** when several `case`s end with the same call
-  (`Unk7F1C1A70(dt)`), ProDG cross-jumps them into one copy placed at the last
+  (`UpdateMoveTask(dt)`), ProDG cross-jumps them into one copy placed at the last
   occurrence in source order. A statement after the `switch` puts the copy at
   the end of the function instead. If the original's copy sits inside a case
   (here right after case 0x1D's own call), write `f(dt); return;` in each case
@@ -871,7 +871,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   treated as free of side effects and is hoisted above the branch; a
   non-`const` global (one that sits in `.sdata`, not `.sdata2`, is a
   writable variable anyway) keeps a load in each arm. Making
-  `lbl_80195C0C`/`lbl_80195C10` non-`const` took APropSeesaw `Unk7F084834`
+  `lbl_80195C0C`/`lbl_80195C10` non-`const` took APropSeesaw `GetReactionForce`
   from 22 to 1 differing instruction; the ternary and if/else forms gave
   the same code either way.
 
@@ -1099,7 +1099,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   the loop from 0 and pass `i + 2`: `for (TINT i = 0; i < 3; i++)
   str.Format("...%d", i + 2);`. Strength reduction then makes the second
   register. A loop written `for (i = 2; i < 5; i++)` has one counter and
-  different compares (APropCalamitousBarrier, APropWater `Unk7F0828CC`).
+  different compares (APropCalamitousBarrier, APropWater `ProcessParams`).
 
 - **`mr r3, rThis` before the first call: early return vs body inside an
   `if`.** With `if (a && b) { Call(); ... } return 1;` the first call reuses
@@ -1153,7 +1153,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   result stores; the original stored the result in that branch too and
   returned, so the flag stored last had two more uses before the copies
   were merged and won the tie. A `switch` can do the same: in ANTCharEntity
-  slot 25 (`Unk7F084810`) `this` and the state were in each other's
+  slot 25 (`SetState`) `this` and the state were in each other's
   registers (23 uses over 141 insns against 24 over 137); writing
   `case 2: case 3:` and `case 0xB: ... case 0x81:` as two cases with the
   same body (merged with case 1's copy afterwards) gave `this` the extra
@@ -1267,7 +1267,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   original (5 -> 0).
   The member can also be the argument of an inline: `VEC_ZERO == m_oX`
   makes `&m_oX` the inline `operator==`'s reference parameter, again an
-  unflagged copy. AJellyFish::Unk7F082B5C passes `m_oUnk1B0, m_oUnk1C0` by
+  unflagged copy. AJellyFish::Tick passes `m_oUnk1B0, m_oUnk1C0` by
   value right after testing `m_oUnk1C0`; with
   `(TVector4::VEC_ZERO == m_oUnk1C0) != TTRUE` the second copy's loads
   wait for the first copy's stack stores as in the original (18 -> 0);
@@ -1545,8 +1545,8 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   sweep that put one at every statement boundary of every differing
   function (2026-12-19, about 180 functions) matched six exactly
   (ANTCharEntity `fn_7F07C2F0`, TGUIDeserialisable::Deserialise,
-  APropDoorHold `Unk7F082B5C`, APropWaterCrater `Unk7F0828CC`, ACalamitous
-  `Unk7F118A78`, TUnk7F05ABDC `fn_7F05B290`) and improved 77, several of
+  APropDoorHold `Tick`, APropWaterCrater `ProcessParams`, ACalamitous
+  `UpdateMoveStates`, TUnk7F05ABDC `fn_7F05B290`) and improved 77, several of
   them from dead code after a `return` (`tools/emptyloop.py SRC "DEF("
   NAME` repeats this for one function).
 - **Why it is not used:** OpenBarnyard's release macros
@@ -1574,7 +1574,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   (`TASSERT(!s.IsEmpty())` with an evaluating macro, `if (!s.IsEmpty()) {}`,
   `s.GetString8();`) also ends CSE's path, and many such statements give the
   same match, so one of them is no evidence (APropWaterCrater
-  `Unk7F0828CC`: nine different ones verify). TGUIDeserialisable::Deserialise
+  `ProcessParams`: nine different ones verify). TGUIDeserialisable::Deserialise
   matched instead with `TGUIPropertySpec::GetEnumCount` written as an `if`
   with two returns rather than `?:` (Neon's review 6).
 

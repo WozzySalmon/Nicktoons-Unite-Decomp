@@ -20,14 +20,14 @@ public:
     AEnemyBoss(const TPString8 &a_rName);
     virtual ~AEnemyBoss(); // slot 1, and slot 1 of ATriggerUtil
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664();                 // slot 40
     virtual TINT Unk7F08470C();                 // slot 56
     virtual void Unk7F084718();                 // slot 59
     virtual void Unk7F07E24C();                 // slot 99
-    virtual TINT Unk7F080484();                 // slot 111
+    virtual TINT CanBeControlled();                 // slot 111
     virtual void Unk7F0BCCC0(TINT a_iUnk);                 // slot 147
     virtual TINT Unk7F0BE9C8(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
     virtual void Unk7F0BEBC0(const TVector4 &a_rcFrom);                 // slot 159

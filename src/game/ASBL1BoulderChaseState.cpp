@@ -33,7 +33,7 @@ ASBL1BoulderChaseState::~ASBL1BoulderChaseState()
 void ASBL1BoulderChaseState::Unk7F200D44(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves)
 {
     TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
-    AWaypointEntity *pEntity = (AWaypointEntity *)ANTWorldEntity::Unk7F0835F0(oName);
+    AWaypointEntity *pEntity = (AWaypointEntity *)ANTWorldEntity::FindEntity(oName);
 
     if (pEntity == TNULL)
         return;
@@ -94,14 +94,14 @@ void ASBL1BoulderChaseState::OnInsertion()
         strStart.Format("%s%d", s_szStartPrefix, i + 1);
         strTarget.Format("%s%d", s_szTargetPrefix, i + 1);
 
-        ANTWorldEntity *pStart = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strStart.m_pBuffer));
-        ANTWorldEntity *pTarget = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget.m_pBuffer));
+        ANTWorldEntity *pStart = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strStart.m_pBuffer));
+        ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget.m_pBuffer));
 
         if (pStart != TNULL && pTarget != TNULL) {
-            if (!pPlayer->Unk7F080388()) {
+            if (!pPlayer->IsPlayerControlled()) {
                 pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1B84(pStart->m_vTranslation, pTarget->m_vTranslation);
             } else {
-                pPlayer->Unk7F084118(pStart->m_vTranslation);
+                pPlayer->SetPosition(pStart->m_vTranslation);
                 pPlayer->Unk7F0A33DC();
             }
         }

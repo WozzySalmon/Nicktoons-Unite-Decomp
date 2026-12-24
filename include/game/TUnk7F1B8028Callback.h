@@ -5,7 +5,7 @@
 
 class ANTWorldEntity;
 
-// The callback used by the enemy search in Unk7F1B8028. Its vtable
+// The callback used by the enemy search in UpdateEnvironment. Its vtable
 // (lbl_80097798) has one slot: AEntityHashCallback::Unk1, overridden by the
 // function at 0x7F1B9D48. The search stores the owner at 0x4.
 class TUnk7F1B8028Callback : public AEntityHashCallback {

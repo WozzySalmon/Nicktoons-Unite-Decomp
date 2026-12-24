@@ -24,11 +24,11 @@ TBOOL AAnimationBreakpointSound::Create(const PProperties *a_pProperties)
     TPString8 strName;
     a_pProperties->GetRequiredPropertyValue(strName, g_strSound);
     if (bResult)
-        bResult = Unk7F026B00(strName);
+        bResult = SetSound(strName);
     return bResult;
 }
 
-TBOOL AAnimationBreakpointSound::Unk7F026B00(const TPString8 &a_rName)
+TBOOL AAnimationBreakpointSound::SetSound(const TPString8 &a_rName)
 {
     const TString8 *pString = a_rName;
     TString8 strUpper(*pString);
@@ -40,7 +40,7 @@ TBOOL AAnimationBreakpointSound::Unk7F026B00(const TPString8 &a_rName)
     return TTRUE;
 }
 
-TBOOL AAnimationBreakpointSound::Unk7F026C10(TINT a_iSound, TFLOAT a_fTime)
+TBOOL AAnimationBreakpointSound::SetSound(TINT a_iSound, TFLOAT a_fTime)
 {
     AAnimationBreakpoint::SetTime(a_fTime);
     m_iSoundId = a_iSound;

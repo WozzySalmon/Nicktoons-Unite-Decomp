@@ -60,7 +60,7 @@ TBOOL TUnk801959B8::OnAttach()
     m_pUnk2C->SetFlag(1, TFALSE);
 
     m_pUnk20 = new T2GUIRectangle();
-    m_pUnk20->Unk7F2AE640(1.0f, 1.0f);
+    m_pUnk20->Create(1.0f, 1.0f);
     m_pUnk20->SetFlag(1, TFALSE);
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("TickBit");
@@ -94,7 +94,7 @@ TBOOL TUnk801959B8::OnAttach()
     m_pUnk1C = new T2GUIRectangle();
     TFLOAT fWidth, fHeight;
     Unk7F01B0E8(fWidth, fHeight);
-    m_pUnk1C->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk1C->Create(fWidth, fHeight);
     m_pUnk1C->Show();
     m_pUnk1C->SetAttachment(2, 2);
     m_pUnk1C->m_iUnk3C = 0;
@@ -103,7 +103,7 @@ TBOOL TUnk801959B8::OnAttach()
     m_pUnk1C->AddChildTail(m_pUnk28);
     m_pUnk20->AddChildTail(m_pUnk24);
     pRoot->AddChildTail(m_pUnk1C);
-    m_pUnk2C->Unk7F2AC944((TFLOAT)m_oStyle.m_iX, (TFLOAT)m_oStyle.m_iY, fZero);
+    m_pUnk2C->SetTransform((TFLOAT)m_oStyle.m_iX, (TFLOAT)m_oStyle.m_iY, fZero);
 
     m_pUnk1C->m_oTransform.GetTranslation(m_vUnkE8);
     return TTRUE;
@@ -269,7 +269,7 @@ void TUnk801959B8::Unk7F01AEE8()
         m_oStyle.m_pUnk08 = TUnk80195D08::ms_pSingleton->Unk7F1C5104();
         m_oStyle.m_uiColour = TUnk80195D08::ms_pSingleton->Unk7F1C5268();
         if (m_oStyle.m_pUnk08) {
-            m_pUnk20->Unk7F2AE640((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
+            m_pUnk20->Create((TFLOAT)(m_oStyle.m_pUnk08->m_iUnk10 - m_oStyle.m_pUnk08->m_iUnk08),
                                   (TFLOAT)(m_oStyle.m_pUnk08->m_iUnk14 - m_oStyle.m_pUnk08->m_iUnk0C));
             m_pUnk20->Unk7F2AE710(m_oStyle.m_pUnk08);
         }

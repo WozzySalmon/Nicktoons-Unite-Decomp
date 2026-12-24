@@ -21,15 +21,15 @@ APropMiniGameTrigger::APropMiniGameTrigger() : m_iUnk100(4), m_iUnk104(0) {}
 
 APropMiniGameTrigger::~APropMiniGameTrigger() {}
 
-void APropMiniGameTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropMiniGameTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (!m_iUnk104 && Unk7F153FCC(a_rObject) && m_iUnk100 != 4) {
-        Unk7F08467C(TNULL, TNULL);
+        OnTriggered(TNULL, TNULL);
         m_iUnk104 = 1;
     }
 }
 
-void APropMiniGameTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropMiniGameTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     AGameState *pState = (AGameState *)TUnk80195958::ms_pSingleton;
 
@@ -46,9 +46,9 @@ void APropMiniGameTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     }
 }
 
-void APropMiniGameTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropMiniGameTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
 
     TPString8 strName;
     a_pProperties->Unk7F06A0D4(strName, "MiniGame");

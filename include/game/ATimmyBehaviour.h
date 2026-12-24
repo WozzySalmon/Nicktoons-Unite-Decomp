@@ -14,8 +14,8 @@ public:
     ATimmyBehaviour();
     virtual ~ATimmyBehaviour();
 
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
 };
 
 #endif

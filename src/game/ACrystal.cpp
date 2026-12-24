@@ -42,22 +42,22 @@ void ACrystal::Unk7F1FA050(const TString8 &a_rModelName)
     TUnk80195870::ms_pSingleton->Unk7F059F60(&a_rModelName, pMesh);
     pMesh->m_pUnk2C->Unk7F05C808();
     pMesh->m_pUnk2C->Unk7F05CD80(1);
-    Unk7F083FF4(TMatrix44::IDENTITY);
-    Unk7F08461C(0);
-    Unk7F0823C4(TFALSE);
+    SetMatrix(TMatrix44::IDENTITY);
+    SetVisible(0);
+    SetInHash(TFALSE);
 }
 
 void ACrystal::Unk7F1FA0E4()
 {
     TVector4 vColour(0.001f, 0.001f, 0.001f, 1.0f);
     m_oUnkD0.m_vUnk10 = vColour;
-    Unk7F08461C(1);
+    SetVisible(1);
     m_oUnk100.Unk7F1E5038();
     m_oUnk144.Unk7F1E5038();
     m_iUnk188 = 1;
 }
 
-void ACrystal::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ACrystal::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
@@ -65,7 +65,7 @@ void ACrystal::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
-            Unk7F08461C(0);
+            SetVisible(0);
         } else {
             TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
             m_oUnkD0.m_fUnk28 = fValue;
@@ -74,6 +74,6 @@ void ACrystal::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TMath::Clip(fNew, 0.001f, 1.0f);
             m_oUnkD0.m_vUnk10.Set(fNew, fNew, fNew, 1.0f);
         }
-        ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+        ANTWorldEntity::Tick(a_fDeltaTime);
     }
 }

@@ -11,7 +11,7 @@ TDEFINE_CLASS(AActorWorld, ANTWorldEntityAnimated, 0x10000, 16);
 AActorWorld::AActorWorld()
     : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SS_combo_world"))
 {
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 AActorWorld::~AActorWorld() {}

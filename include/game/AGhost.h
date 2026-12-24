@@ -23,28 +23,28 @@ public:
     AGhost(const TPString8 &a_rName);
     virtual ~AGhost();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084610(class ACollisionObject *a_pUnk); // slot 16
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708() = 0; // slot 55: pure here
+    virtual void UpdateAttachments() = 0; // slot 55: pure here
     virtual TINT Unk7F08470C(); // slot 56
     virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual TBOOL Unk7F0803DC(TINT a_iState); // slot 95
+    virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TINT Unk7F080474(); // slot 107
-    virtual TINT Unk7F080484(); // slot 111
-    virtual void Unk7F07FC00(TINT a_iUnk, TObject *a_pOther); // slot 112
+    virtual TINT CanBeControlled(); // slot 111
+    virtual void SetControlled(TINT a_iUnk, TObject *a_pOther); // slot 112
     virtual void Unk7F08048C(); // slot 113
     virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual TFLOAT Unk7F080494(); // slot 115
     virtual void Unk7F0804C0(); // slot 120
     virtual void Unk7F0804C4(); // slot 121
-    virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
-    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BE57C(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
     virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155

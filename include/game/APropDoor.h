@@ -16,12 +16,12 @@ public:
     APropDoor();
     virtual ~APropDoor(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) = 0; // slot 43: pure in APropDoor
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) = 0; // slot 43: pure in APropDoor
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     void Unk7F13F93C();
     void Unk7F13F9B4();

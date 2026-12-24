@@ -16,7 +16,7 @@ TDEFINE_CLASS(AWorldPropStatic, ANTWorldEntityStaticMesh, 0x10000, 16);
 // 0x7F13EAA4). The out-of-line copy is stripped, as in the original.
 static inline void AWorldPropStatic_Moved(AWorldPropStatic *a_pThis, const TVector4 &a_rOld, const TVector4 &a_rTrans)
 {
-    TVector4 oVec = a_pThis->Unk7F0847A8();
+    TVector4 oVec = a_pThis->GetCentre();
     a_pThis->m_pUnk20->m_vUnk10 = oVec;
     if ((a_pThis->m_ucUnkB8 & 4) != 0) {
         TFLOAT fDistSq = (a_rTrans.x - a_rOld.x) * (a_rTrans.x - a_rOld.x) +
@@ -47,16 +47,16 @@ AWorldPropStatic::~AWorldPropStatic()
     delete m_pUnk20;
 }
 
-void AWorldPropStatic::Unk7F0828CC(AEntityParams *a_pProperties)
+void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
 {
     TUnk7F059C10 *pMesh = &m_oUnkD0;
-    ANTWorldEntityStaticMesh::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntityStaticMesh::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 oVec;
     a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
-    Unk7F082B04(oVec);
-    Unk7F0827A0();
+    SetHalfSize(oVec);
+    UpdateRadius();
 
     // APropBall's matching fn_7F1244CC and APropShrinkable read this 0x44
     // word as an int and cast it to the collision set; the model's 0x4 is
@@ -77,17 +77,17 @@ void AWorldPropStatic::Unk7F0828CC(AEntityParams *a_pProperties)
         m_pUnk20->m_iUnk38 = bSolid;
 }
 
-void AWorldPropStatic::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AWorldPropStatic::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntityStaticMesh::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntityStaticMesh::SetMatrix(a_rcTransform);
     AWorldPropStatic_Moved(this, oOld, m_vTranslation);
 }
 
-void AWorldPropStatic::Unk7F084118(const TVector4 &a_rcPosition)
+void AWorldPropStatic::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntityStaticMesh::Unk7F084118(a_rcPosition);
+    ANTWorldEntityStaticMesh::SetPosition(a_rcPosition);
     AWorldPropStatic_Moved(this, oOld, m_vTranslation);
 }
 

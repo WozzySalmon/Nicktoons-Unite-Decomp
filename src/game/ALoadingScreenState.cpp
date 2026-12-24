@@ -127,20 +127,20 @@ void ALoadingScreenState::OnInsertion()
     m_pEntryCC = pEntry;
     const TFLOAT fOne = 1.0f;
     m_pIconB8 = new T2GUIRectangle();
-    m_pIconB8->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
+    m_pIconB8->Create(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconB8, pEntry);
     m_pIconB8->m_iUnk30 = m_pIconB8->m_iUnk2C = (iSeven = 7);
 
     pEntry = Unk7F2AECAC(pGroup[1]);
     m_pEntryC8 = pEntry;
     m_pIconBC = new T2GUIRectangle();
-    m_pIconBC->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
+    m_pIconBC->Create(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconBC, pEntry);
     m_pIconBC->m_iUnk30 = m_pIconBC->m_iUnk2C = iSeven;
 
     pEntry = Unk7F2AECAC(pGroup[2]);
     m_pIconC0 = new T2GUIRectangle();
-    m_pIconC0->Unk7F2AE640(pEntry->GetWidth(), pEntry->GetHeight());
+    m_pIconC0->Create(pEntry->GetWidth(), pEntry->GetHeight());
     Unk7F2AE710(m_pIconC0, pEntry);
     m_pIconC0->m_iUnk30 = m_pIconC0->m_iUnk2C = iSeven;
 
@@ -166,7 +166,7 @@ void ALoadingScreenState::OnInsertion()
     m_pTextD4 = pText2;
     Unk7F2AE9D0(pText2, pFontC0, Unk7F2AD250(pFontC0, pString, fOne));
     m_pTextD4->SetText((const TWCHAR *)pString);
-    m_pTextD4->Unk7F2AC944(0.0f, fScale * 0.75f, 0.0f);
+    m_pTextD4->SetTransform(0.0f, fScale * 0.75f, 0.0f);
     m_pTextD4->SetUnk58(1);
     pParent->AddChildTail(m_pTextD4);
     m_pTextD4->m_iUnk3C = iColour;
@@ -227,12 +227,12 @@ void ALoadingScreenState::Unk7F009B24(TFLOAT a_fDeltaTime)
     TFLOAT fHeight = m_pEntryC8->GetHeight();
     TFLOAT fNegHalfWidth = -fWidth * 0.5f;
 
-    m_pIconB8->Unk7F2AC944(fWidth * fVar + fNegHalfWidth, 0.0f, 0.0f);
-    m_pIconC0->Unk7F2AC944(fWidth * 0.5f, 0.0f, 0.0f);
+    m_pIconB8->SetTransform(fWidth * fVar + fNegHalfWidth, 0.0f, 0.0f);
+    m_pIconC0->SetTransform(fWidth * 0.5f, 0.0f, 0.0f);
 
     fWidth *= fVar;
     m_pIconBC->SetDimensions(fWidth, fHeight);
-    m_pIconBC->Unk7F2AC944(fWidth * 0.5f + fNegHalfWidth, 0.0f, 0.0f);
+    m_pIconBC->SetTransform(fWidth * 0.5f + fNegHalfWidth, 0.0f, 0.0f);
 
     TVector2 aUV0(m_pEntryC8->m_fUnk1C, m_pEntryC8->m_fUnk20);
     TVector2 aUV1(m_pEntryC8->m_fUnk24, m_pEntryC8->m_fUnk28);

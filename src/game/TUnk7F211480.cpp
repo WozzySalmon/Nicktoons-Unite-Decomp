@@ -27,7 +27,7 @@ void TUnk7F211480::Unk7F211560(const TUnk7F211560Record *a_pRecord)
 {
     m_fUnk60 = a_pRecord->m_fUnkC;
     m_pPicture = new T2GUIRectangle();
-    m_pPicture->Unk7F2AE640(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
+    m_pPicture->Create(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
     Unk7F2AE710(m_pPicture, a_pRecord->m_pMaterial);
     m_pPicture->m_iUnk3C = a_pRecord->m_uiColour;
     m_pPicture->m_iUnk30 = m_pPicture->m_iUnk2C = 4;

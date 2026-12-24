@@ -165,7 +165,7 @@ void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
     m_fUnk90 = a_pRecord->m_f50;
 
     m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Unk7F2AE640(fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
+    m_pUnk68->Create(fWidth * TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68, fHeight);
     m_pUnk68->SetAttachment(3, 3);
     m_pUnk68->m_iUnk3C = 0;
     m_pUnk68->m_uiFlags |= 1;
@@ -189,7 +189,7 @@ void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
     m_pUnk84->m_iUnkEC = 1;
 
     m_pUnk6C = new T2GUIRectangle();
-    m_pUnk6C->Unk7F2AE640(fHeight, fHeight);
+    m_pUnk6C->Create(fHeight, fHeight);
     m_pUnk6C->Unk7F2AE710(a_pRecord->m_p14);
     m_pUnk6C->SetAttachment(5, 5);
     m_pUnk6C->m_uiFlags |= 1;
@@ -198,17 +198,17 @@ void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
 
     TFLOAT fRight = fWidth * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk68);
     m_pUnk70 = new T2GUIRectangle();
-    m_pUnk70->Unk7F2AE640(fRight, fHeight);
+    m_pUnk70->Create(fRight, fHeight);
     m_pUnk70->SetAttachment(5, 5);
     m_pUnk70->m_iUnk3C = 0;
     m_pUnk70->m_uiFlags |= 1;
     m_pUnk74 = new T2GUIRectangle();
-    m_pUnk74->Unk7F2AE640(fRight, fHalf);
+    m_pUnk74->Create(fRight, fHalf);
     m_pUnk74->SetAttachment(1, 1);
     m_pUnk74->m_iUnk3C = 0;
     m_pUnk74->m_uiFlags |= 1;
     m_pUnk78 = new T2GUIRectangle();
-    m_pUnk78->Unk7F2AE640(fRight, fHalf);
+    m_pUnk78->Create(fRight, fHalf);
     m_pUnk78->SetAttachment(7, 7);
     m_pUnk78->m_iUnk3C = 0;
     m_pUnk78->m_uiFlags |= 1;
@@ -270,12 +270,12 @@ void TUnk7F211DF8::Unk7F2121AC(const TUnk7F1D7E78 *a_pRecord)
     pTransform->SetTranslation(pTransform->m_aVectors[2].x + TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk64, pTransform->m_aVectors[2].y);
 
     m_pUnk64 = new T2GUIRectangle();
-    m_pUnk64->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk64->Create(fWidth, fHeight);
     m_pUnk64->SetAttachment(4, 4);
     m_pUnk64->m_iUnk3C = 0;
     m_pUnk64->m_uiFlags |= 1;
     m_pUnk9C = new T2GUIRectangle();
-    m_pUnk9C->Unk7F2AE640(fWidth * 1.2f, fHeight * 1.5f);
+    m_pUnk9C->Create(fWidth * 1.2f, fHeight * 1.5f);
     m_pUnk9C->SetAttachment(4, 4);
     m_pUnk9C->m_iUnk3C = 0;
     m_pUnk9C->m_uiFlags |= 1;
@@ -525,13 +525,13 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
 
     if (a_pRecord->m_pSection) {
         m_pUnk5C = new T2GUIRectangle();
-        m_pUnk5C->Unk7F2AE640(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
+        m_pUnk5C->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
         m_pUnk5C->Unk7F2AE710(a_pRecord->m_pSection);
         m_pUnk5C->SetAttachment(4, 4);
         m_pUnk5C->m_uiFlags |= 1;
         m_pUnk5C->m_oTransform.Scale(0.75f, 0.75f);
         m_pUnk60 = new T2GUIRectangle();
-        m_pUnk60->Unk7F2AE640(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
+        m_pUnk60->Create(a_pRecord->m_pSection->GetWidth(), a_pRecord->m_pSection->GetHeight());
         m_pUnk60->SetAttachment(8, 6);
         m_pUnk60->m_iUnk3C = 0;
         m_pUnk60->m_uiFlags |= 1;
@@ -539,7 +539,7 @@ void TUnk7F2132F0::Init(const TUnk7F2132F0Record *a_pRecord)
     }
 
     m_pUnk58 = new T2GUIRectangle();
-    m_pUnk58->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk58->Create(fWidth, fHeight);
     m_pUnk58->SetAttachment(4, 4);
     m_pUnk58->m_iUnk3C = 0;
     m_pUnk58->m_uiFlags |= 1;

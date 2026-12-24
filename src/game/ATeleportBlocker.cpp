@@ -27,14 +27,14 @@ TFLOAT ATeleportBlocker::UnkStrippedZero()
     return 0.0f;
 }
 
-void ATeleportBlocker::Unk7F0828CC(AEntityParams *a_pProperties)
+void ATeleportBlocker::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
 
     TVector4 oVec;
     a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
-    Unk7F082B04(oVec);
-    Unk7F0827A0();
+    SetHalfSize(oVec);
+    UpdateRadius();
 
     m_pUnk20 = new ACollisionObject(this, 0);
     a_pProperties->Unk7F069E98(m_iUnkD0, "PreventTeleportIntoArea");
@@ -48,9 +48,9 @@ TFLOAT ATeleportBlocker::UnkStrippedNegOne()
     return -1.0f;
 }
 
-void ATeleportBlocker::Unk7F084654()
+void ATeleportBlocker::PostCreate()
 {
-    TVector4 oVec = Unk7F0847A8();
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
-    m_pUnk20->m_vUnk20 = *Unk7F084640();
+    m_pUnk20->m_vUnk20 = *GetHalfSize();
 }

@@ -18,9 +18,9 @@ public:
     AWorldPropStatic(const TPString8 &a_rName);
     virtual ~AWorldPropStatic(); // slot 1
 
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
 
     TUINT8 m_aUnk108[0x110 - 0x108]; // 0x108..0x10F
 };

@@ -128,7 +128,7 @@ void AInGameMainMenuState::OnRemoval()
 
 TBOOL AInGameMainMenuState::Unk7F1CA550()
 {
-    Unk7F0111E8();
+    RemoveSelf();
     return TTRUE;
 }
 
@@ -302,7 +302,7 @@ void AInGameMainMenuState::Unk7F1CAC30()
     lbl_80196140->m_pRootElement->AddChildHead(m_pUnk98);
     m_pUnk9C = new T2GUIPolygon();
     m_pUnk9C->Unk7F1D6ED8(&m_fUnkA0);
-    lbl_80196140->m_pRootElement->Unk7F2AC3C0(m_pUnk9C, m_pUnk98);
+    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk9C, m_pUnk98);
     m_pUnk98->m_uiFlags |= 1;
     m_pUnk9C->m_uiFlags |= 1;
 }

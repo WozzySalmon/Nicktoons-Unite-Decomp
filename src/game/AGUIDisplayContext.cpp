@@ -55,7 +55,7 @@ static inline void RenderPieTriangle(ASpriteShader *a_pShader, TFLOAT a_fCentreX
     a_rV1 = (a_fCentreV + a_fY1 * fHalfHeight) / a_fTexHeight;
     a_rU2 = (a_fCentreU + a_fX2 * fHalfWidth) / a_fTexWidth;
     a_rV2 = (a_fCentreV + a_fY2 * fHalfHeight) / a_fTexHeight;
-    a_pShader->Unk7F04AAFC(a_fCentreX + a_fX0 * fHalfWidth, a_fCentreY + a_fY0 * fHalfHeight,
+    a_pShader->RenderTriangle(a_fCentreX + a_fX0 * fHalfWidth, a_fCentreY + a_fY0 * fHalfHeight,
                            a_fCentreX + a_fX1 * fHalfWidth, a_fCentreY + a_fY1 * fHalfHeight,
                            a_fCentreX + a_fX2 * fHalfWidth, a_fCentreY + a_fY2 * fHalfHeight, a_fDepth, a_rU0, a_rV0,
                            a_rU1, a_rV1, a_rU2, a_rV2);
@@ -365,7 +365,7 @@ void AGUIDisplayContext::Imp_DrawOutlineRectangle(TINT a_iX1, TINT a_iY1, TINT a
                                                   const TGUIColour &a_rcColour)
 {
     m_pShader->SetColour(&a_rcColour);
-    m_pShader->Unk7F04B6F8(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+    m_pShader->RenderOutlineRectangle(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
                            TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
@@ -377,7 +377,7 @@ void AGUIDisplayContext::Imp_DrawFilledRectangle(TINT a_iX1, TINT a_iY1, TINT a_
                                                  const TGUIColour &a_rcColour)
 {
     m_pShader->SetColour(&a_rcColour);
-    m_pShader->Unk7F04B810(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+    m_pShader->RenderFilledRectangle(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
                            TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
@@ -389,7 +389,7 @@ void AGUIDisplayContext::DrawLine(TINT a_iX1, TINT a_iY1, TINT a_iX2, TINT a_iY2
 {
     m_pShader->SetColour(&a_rcColour);
 
-    m_pShader->Unk7F04B5A8(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
+    m_pShader->RenderLine(TVector2((TFLOAT)a_iX1 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY1 + (TFLOAT)m_oClipStack.Top().m_iY),
                            TVector2((TFLOAT)a_iX2 + (TFLOAT)m_oClipStack.Top().m_iX,
                                     (TFLOAT)a_iY2 + (TFLOAT)m_oClipStack.Top().m_iY),
@@ -404,7 +404,7 @@ void AGUIDisplayContext::Unk7F032008(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, T
     TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
     TFLOAT fX2 = a_fX2 + (TFLOAT)m_oClipStack.Top().m_iX;
     TFLOAT fY2 = a_fY2 + (TFLOAT)m_oClipStack.Top().m_iY;
-    m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
+    m_pShader->RenderRectangle(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
 }
 
 void AGUIDisplayContext::Unk7F032190(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fDepth,
@@ -414,7 +414,7 @@ void AGUIDisplayContext::Unk7F032190(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, T
     TFLOAT fY1 = a_fY1 + (TFLOAT)m_oClipStack.Top().m_iY;
     TFLOAT fX2 = a_fX2 + (TFLOAT)m_oClipStack.Top().m_iX;
     TFLOAT fY2 = a_fY2 + (TFLOAT)m_oClipStack.Top().m_iY;
-    m_pShader->Unk7F04AEA0(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
+    m_pShader->RenderRectangle(fX1, fY1, fX2, fY2, a_fDepth, a_fU1, a_fV1, a_fU2, a_fV2);
 }
 
 TFLOAT AGUIDisplayContext::GetBackDepth() { return -15.0f; }

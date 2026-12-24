@@ -30,7 +30,7 @@ ACrystalFire::ACrystalFire()
 void ACrystalFire::Unk7F1FA050(const TString8 &a_rModelName)
 {
     ACrystal::Unk7F1FA050(a_rModelName);
-    Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
+    SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
 }
 
 void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp,
@@ -41,15 +41,15 @@ void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDire
 
     vPosition.y += -0.02f;
     oTransform.GetTranslation() = vPosition;
-    oTransform.Unk7F2933F8(a_rcDirection, a_rcUp);
+    oTransform.LookAtDirection(a_rcDirection, a_rcUp);
     oTransform.Unk7F293218(-g_fHalfPi);
 
-    Unk7F083FF4(oTransform);
+    SetMatrix(oTransform);
     Unk7F1FA0E4();
 
     m_pUnk1D0 = a_pParticle;
     a_pParticle->m_vUnk10 = vPosition;
-    m_oUnk190.Unk7F2933F8(a_rcDirection, TVector4::VEC_POSX);
+    m_oUnk190.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
     m_oUnk190.Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
     m_oUnk190.GetTranslation() = vPosition;
@@ -61,7 +61,7 @@ void ACrystalFire::Unk7F1FAB30(const TVector4 &a_rcVec, const TVector4 &a_rcDire
     m_fUnk1D4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
 }
 
-void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
         TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
@@ -70,7 +70,7 @@ void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
-            Unk7F08461C(0);
+            SetVisible(0);
             AParticle *pParticle = m_pUnk1D0;
             pParticle->Reset();
             m_pUnk1D0 = 0;
@@ -93,6 +93,6 @@ void ACrystalFire::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_oUnkD0.m_vUnk10.Set(fColour, fColour, fColour, 1.0f);
             m_pUnk1D0->m_fUnk5C = fColour;
         }
-        ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+        ANTWorldEntity::Tick(a_fDeltaTime);
     }
 }

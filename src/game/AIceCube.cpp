@@ -59,10 +59,10 @@ AIceCube::AIceCube()
         TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
         m_oUnkD0.GetModel()->Unk7F05D2F0(oVec);
         oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);
-        Unk7F082B04(oVec);
+        SetHalfSize(oVec);
     }
-    Unk7F083FF4(TMatrix44::IDENTITY);
-    Unk7F08461C(0);
+    SetMatrix(TMatrix44::IDENTITY);
+    SetVisible(0);
 
     m_pUnk238 = lbl_801958A0->Unk7F05F25C(TString8("fx_waterpool"));
     m_pUnk238->Unk7F05C010(0);
@@ -80,13 +80,13 @@ AIceCube::~AIceCube()
     }
 }
 
-void AIceCube::Unk7F082B04(const TVector4 &a_rcColour)
+void AIceCube::SetHalfSize(const TVector4 &a_rcColour)
 {
-    ANTWorldEntityStaticMesh::Unk7F082B04(a_rcColour);
+    ANTWorldEntityStaticMesh::SetHalfSize(a_rcColour);
     m_pUnk20->m_vUnk20 = a_rcColour;
-    TVector4 oVec = Unk7F0847A8();
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
-    Unk7F0827A0();
+    UpdateRadius();
 }
 
 void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
@@ -95,8 +95,8 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     m_iUnk230 = 0;
 
     TVector4 oPosition(a_pEntity->m_vTranslation);
-    a_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x11, &oPosition);
-    Unk7F083FF4(a_pEntity->Unk7F083F24());
+    a_pEntity->HandleMessage(static_cast<TObject *>(this), 0x11, &oPosition);
+    SetMatrix(a_pEntity->GetTransform());
 
     if (a_pEntity->Unk7F0846BC())
         m_pUnk20->m_iUnk38 = 0x80;
@@ -108,18 +108,18 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     m_oUnkD0.m_vUnk10 = oColour;
     oColour.Set(m_vUnk220.x, m_vUnk220.z, m_vUnk220.y, 1.0f);
     oColour.Multiply(0.5f);
-    Unk7F082B04(oColour);
+    SetHalfSize(oColour);
     m_vUnk240 = oColour;
 
     Unk7F1FC928();
-    Unk7F08461C(1);
-    Unk7F0823C4(TTRUE);
+    SetVisible(1);
+    SetInHash(TTRUE);
     m_oUnk100.Unk7F1E5038();
     m_oUnk144.Unk7F1E5038();
     m_oUnk188.Unk7F1E5038();
     m_oUnk1CC.Unk7F1E5038();
 
-    m_pUnk238->Unk7F05BBDC(m_pUnk210->Unk7F083F24());
+    m_pUnk238->Unk7F05BBDC(m_pUnk210->GetTransform());
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->Unk7F05C5A0(1.0f);
     if (m_pUnk210->Unk7F08471C())
@@ -127,7 +127,7 @@ void AIceCube::Unk7F1FC59C(ANTWorldEntity *a_pEntity)
     else
         m_pUnk238->Unk7F05C010(0);
 
-    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->Unk7F0847A8(), TVector4::VEC_NEGY, TTRUE);
+    TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::Unk7F1FC89C()
@@ -138,7 +138,7 @@ void AIceCube::Unk7F1FC89C()
     m_oUnk188.Unk7F1E5038();
     m_oUnk1CC.Unk7F1E5038();
     TUnk7F21D4E8 *pParticles = TUnk7F21D4E8::ms_pSingleton;
-    TVector4 oPosition = m_pUnk210->Unk7F0847A8();
+    TVector4 oPosition = m_pUnk210->GetCentre();
     pParticles->Unk7F21D4E8(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -147,9 +147,9 @@ void AIceCube::Unk7F1FC928()
     if (m_pUnk210->Unk7F0846BC())
         return;
 
-    TFLOAT fRadius = (m_pUnk210->Unk7F084640()->x > m_pUnk210->Unk7F084640()->z)
-                        ? m_pUnk210->Unk7F084640()->x
-                        : m_pUnk210->Unk7F084640()->z;
+    TFLOAT fRadius = (m_pUnk210->GetHalfSize()->x > m_pUnk210->GetHalfSize()->z)
+                        ? m_pUnk210->GetHalfSize()->x
+                        : m_pUnk210->GetHalfSize()->z;
     TUINT32 uiCount;
     AEntityHashResult *apFound = AEntityHash::ms_pSingleton->Unk7F075B94(&m_vTranslation, fRadius, &uiCount,
                                                                          TNULL, 0, 0x1F4, 0);
@@ -161,13 +161,13 @@ void AIceCube::Unk7F1FC928()
                 TVector4 oPosition(pEntity->m_vTranslation);
                 if (oPosition.y > -m_vUnk240.y)
                     oPosition.y -= m_vUnk240.y;
-                pEntity->Unk7F084118(oPosition);
+                pEntity->SetPosition(oPosition);
             }
         }
     }
 }
 
-void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AIceCube::Tick(TFLOAT a_fDeltaTime)
 {
     if (!IsInUse())
         return;
@@ -213,7 +213,7 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 oColour(m_vUnk220.x, m_vUnk220.y, m_vUnk220.z * fGrow, 1.0f);
         m_oUnkD0.m_vUnk10 = oColour;
         oColour.Set(m_vUnk240.x, m_vUnk240.y * fGrow, m_vUnk240.z, 1.0f);
-        Unk7F082B04(oColour);
+        SetHalfSize(oColour);
 
         pUnk188->Unk7F1E504C(a_fDeltaTime);
         TFLOAT fFade = pUnk188->m_fUnk38;
@@ -240,14 +240,14 @@ void AIceCube::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
     }
 
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
 void AIceCube::Unk7F1FCF00()
 {
     if (m_pUnk210) {
         m_pUnk210->Unk7F084714(0);
-        Unk7F0823C4(TFALSE);
+        SetInHash(TFALSE);
         m_pUnk210 = TNULL;
         m_pUnk20->m_iUnk38 = 0;
     }
@@ -257,7 +257,7 @@ void AIceCube::Unk7F1FCF6C()
 {
     TUnk7F1E4F50 *pUnk = &m_oUnk100;
     Unk7F1FCF00();
-    Unk7F08461C(0);
+    SetVisible(0);
     m_iUnk230 = -1;
     pUnk->m_fStart = 0.0f;
     pUnk->Unk7F1E5010();
@@ -275,12 +275,12 @@ void AIceCube::Unk7F1FD024()
     Unk7F1FCF6C();
 }
 
-void AIceCube::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void AIceCube::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
-    ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+    ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
 }
 
-void AIceCube::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AIceCube::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     TBOOL bActive = m_iUnk230 != -1;
     if (bActive) {
@@ -295,13 +295,13 @@ void AIceCube::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
 void AIceCube::Unk7F1FD130()
 {
-    TVector4 oPosition = Unk7F0847A8();
+    TVector4 oPosition = GetCentre();
     TVector4 oVelocity = TVector4::VEC_ZERO;
     TVector4 oBaseScale(3.0f, 3.0f, 3.0f, 1.0f);
     TVector4 oScale = oBaseScale;
 
     for (TINT i = 0; i < 10; i++) {
-        oVelocity = Unk7F1AAA8C(2, Unk7F084640()->x + 7.0f, Unk7F084640()->y + 10.0f, 4);
+        oVelocity = Unk7F1AAA8C(2, GetHalfSize()->x + 7.0f, GetHalfSize()->y + 10.0f, 4);
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 
@@ -317,9 +317,9 @@ void AIceCube::Unk7F1FD130()
     }
 }
 
-inline TFLOAT AIceCube::Unk7F082CE0()
+inline TFLOAT AIceCube::GetEyeHeight()
 {
-    return Unk7F084640()->y * 0.5f;
+    return GetHalfSize()->y * 0.5f;
 }
 
 inline TBOOL AIceCube::Unk7F084694()

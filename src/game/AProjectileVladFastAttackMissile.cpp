@@ -145,7 +145,7 @@ void AProjectileVladFastAttackMissile::Unk7F175024(TFLOAT a_fDeltaTime)
     TFLOAT fLength = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fLength);
 
-    if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.Unk7F1E6A38(vHit, 0, 1.0f);

@@ -90,7 +90,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkB4->GetDimensions(fW1, fH1);
 
     m_pUnkB8 = new T2GUIRectangle();
-    m_pUnkB8->Unk7F2AE640(pBlock->m_fUnk180, Unk7F2AD1B8(pFont));
+    m_pUnkB8->Create(pBlock->m_fUnk180, Unk7F2AD1B8(pFont));
     m_pUnkB8->SetAttachment(3, 3);
     m_pUnkB8->SetFlag(1, TTRUE);
     m_pUnkB8->m_iUnk3C = 0;
@@ -107,7 +107,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkBC->GetDimensions(fW, fH);
 
     m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Unk7F2AE640(pBlock->m_fUnk184, fH);
+    m_pUnkC0->Create(pBlock->m_fUnk184, fH);
     m_pUnkC0->SetAttachment(3, 5);
     m_pUnkC0->SetFlag(1, TTRUE);
     m_pUnkC0->m_iUnk3C = 0;
@@ -123,7 +123,7 @@ TUnk7F20E668::TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight)
     m_pUnkC4->GetDimensions(fW2, fH2);
 
     m_pUnkC8 = new T2GUIRectangle();
-    m_pUnkC8->Unk7F2AE640(fW2, fH2);
+    m_pUnkC8->Create(fW2, fH2);
     m_pUnkC8->SetAttachment(5, 5);
     m_pUnkC8->SetFlag(1, TTRUE);
     m_pUnkC8->m_iUnk3C = 0;

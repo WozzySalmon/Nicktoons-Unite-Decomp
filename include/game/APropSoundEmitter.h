@@ -15,9 +15,9 @@ public:
     APropSoundEmitter();
     virtual ~APropSoundEmitter();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);
 
     // Stand-ins for inline members removed by the linker (TSTRIPPED): their
     // float constants stay in the original's .rodata.

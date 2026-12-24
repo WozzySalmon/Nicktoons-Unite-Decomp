@@ -116,7 +116,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
-        m_qRotation.Unk7F293890(oMatrix);
+        m_qRotation.MatToQuat(oMatrix);
         m_vPosition = oMatrix.GetTranslation();
         return;
     }
@@ -124,7 +124,7 @@ void AWeaponWaterSpray::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
     m_pModel->Unk7F05C25C(m_iNozzle, oMatrix);
     TQuaternion qEnd;
-    qEnd.Unk7F293890(oMatrix);
+    qEnd.MatToQuat(oMatrix);
     TINT iCount = Unk7F28FD88(m_fTime * 59.999996f);
     for (TINT i = 1; i <= iCount; i++) {
         TFLOAT fElapsed = (TFLOAT)i * 0.016666668f;

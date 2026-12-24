@@ -35,10 +35,10 @@ TClass AJackFentonBehaviour::ms_oClass("AJackFentonBehaviour", &AEnemyBehaviour:
                                        AJackFentonBehaviour::DeinitialiseClass, 0x10000,
                                        sizeof(AJackFentonBehaviour), 16);
 
-void AJackFentonBehaviour::Unk7F1B7760()
+void AJackFentonBehaviour::SelectSchedule()
 {
     TBOOL bFlag = ARandom::GetSingleton()->m_oRandom.GetInt(10) == 1;
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->Unk7F1C1548(bFlag);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(bFlag);
 }
 
 TFLOAT AJackFentonBehaviour::UnkStripped() { return -1.0f; }

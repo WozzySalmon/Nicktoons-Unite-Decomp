@@ -52,7 +52,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fUnk5C = 0.0f;
         g_oTheApp.SetUnk78(1);
         ((TUnk80195918World *)TUnk80195918::ms_pSingleton)->Unk2(a_fDeltaTime);
-        TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
+        TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
         m_iUnk58 = 3;
         break;
     case 3:
@@ -69,7 +69,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     }
     if (bDone) {
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

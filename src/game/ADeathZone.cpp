@@ -66,14 +66,14 @@ void ADeathZone::Unk7F15E88C()
     s_aADeathZoneFreeList80197404.Unk7F15F9A8();
 }
 
-void ADeathZone::Unk7F0828CC(AEntityParams *a_pProperties)
+void ADeathZone::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     TVector4 oVector;
     const char *szDimensions = "AABBDimensions";
     a_pProperties->Unk7F069EB8(oVector, szDimensions);
-    Unk7F082B04(oVector);
-    Unk7F0827A0();
+    SetHalfSize(oVector);
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = oVector;
 
     const char *szRespawn = "RespawnPoints";
@@ -100,7 +100,7 @@ void ADeathZone::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void ADeathZone::Unk7F084654()
+void ADeathZone::PostCreate()
 {
     for (TINT i = 0; i < 15; i++) {
         TString8 &rString = m_astrUnkD0[i];
@@ -109,7 +109,7 @@ void ADeathZone::Unk7F084654()
         ANTWorldEntity *pFound;
         {
             TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_astrUnkD0[i], 0);
-            pFound = ANTWorldEntity::Unk7F0835F0(oName);
+            pFound = ANTWorldEntity::FindEntity(oName);
         }
         if (pFound)
             m_apUnk184[i] = pFound;
@@ -118,15 +118,15 @@ void ADeathZone::Unk7F084654()
     }
 }
 
-void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void ADeathZone::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (a_rObject.IsA(&ANTCharEntity::ms_oClass)) {
         ANTCharEntity *pChar = &static_cast<ANTCharEntity &>(a_rObject);
         TVector4 oVector = *a_pUnk;
-        oVector.y -= pChar->Unk7F084640()->y;
-        TVector4 oThisPos = Unk7F0847A8();
-        TVector4 *pThisPos = Unk7F084640();
-        TVector4 *pOtherPos = pChar->Unk7F084640();
+        oVector.y -= pChar->GetHalfSize()->y;
+        TVector4 oThisPos = GetCentre();
+        TVector4 *pThisPos = GetHalfSize();
+        TVector4 *pOtherPos = pChar->GetHalfSize();
         if (Unk7F2913C4(&oThisPos, pThisPos, &oVector, pOtherPos, 0) == 0)
             return;
 
@@ -173,7 +173,7 @@ void ADeathZone::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
     if (a_rObject.IsA(&APropInteractable::ms_oClass)
         || a_rObject.IsA(&APropPickupable::ms_oClass)) {
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-        rEntity.Unk7F084650(static_cast<TObject *>(this), 0x68, a_pUnk);
+        rEntity.HandleMessage(static_cast<TObject *>(this), 0x68, a_pUnk);
     }
 }
 
@@ -202,7 +202,7 @@ void ADeathZone::Unk7F15EFE4()
         oIt.m_pNode = pEntry->NextEntry();
         if (pEntry->m_pUnk08 && pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
             ANTCharEntity *pChar = pEntry->m_pUnk08;
-            pChar->Unk7F080240();
+            pChar->ReturnToSafePosition();
             pChar->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         }
     }
@@ -226,9 +226,9 @@ void ADeathZone::Unk7F15F1B4()
     lbl_80195C18 = 1;
 }
 
-void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ADeathZone::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
     TINT iUnk = TUnk80195F00::ms_pSingleton->Unk7F23AC40();
     if (iUnk != 0) {
         if (lbl_80195C18 == 0)
@@ -245,26 +245,26 @@ void ADeathZone::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass)) {
             ANTCharEntity *pChar = pEntry->m_pUnk08;
             ((AEnemy *)((TUINT8 *)pChar - 0x10))->m_oUnk3D4.m_Values[0] |= 4;
-            pChar->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+            pChar->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
             pEntry->Remove();
             s_aADeathZoneFreeList80197404.PushBack(pEntry);
         }
         if (pEntry->m_iUnk14 == 0) {
             pEntry->m_fUnk0C -= a_fDeltaTime;
             if (pEntry->m_fUnk0C <= 0.0f) {
-                pEntry->m_pUnk08->Unk7F084650(static_cast<TObject *>(this), 0x68, &m_vTranslation);
+                pEntry->m_pUnk08->HandleMessage(static_cast<TObject *>(this), 0x68, &m_vTranslation);
                 if (pEntry->m_pUnk08->IsA(&APlayerEntity::ms_oClass)) {
-                    pEntry->m_pUnk08->Unk7F080240();
+                    pEntry->m_pUnk08->ReturnToSafePosition();
                     static_cast<APlayerEntity *>(pEntry->m_pUnk08)->m_uiFlags528 = 0;
                     pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 0x108;
                 } else {
-                    pEntry->m_pUnk08->Unk7F080240();
+                    pEntry->m_pUnk08->ReturnToSafePosition();
                     if (pEntry->m_pUnk08->IsA(&AEnemy::ms_oClass))
                         pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 0xA;
                     else
                         pEntry->m_pUnk08->m_iUnk24 = lbl_80197CFC | 8;
                 }
-                if (pEntry->m_pUnk08->Unk7F080388()) {
+                if (pEntry->m_pUnk08->IsPlayerControlled()) {
                     APlayerInputComponent *pInput = pEntry->m_pUnk08->FindComponent<APlayerInputComponent>();
                     if (pInput != TNULL)
                         pInput->m_fUnk98 = 0.2f;
@@ -302,17 +302,17 @@ void ADeathZone::Unk7F15F814()
 {
 }
 
-void ADeathZone::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ADeathZone::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
-    TVector4 oPos = Unk7F0847A8();
+    ANTWorldEntity::SetMatrix(a_rcTransform);
+    TVector4 oPos = GetCentre();
     m_pUnk20->m_vUnk10 = oPos;
 }
 
-void ADeathZone::Unk7F084118(const TVector4 &a_rcPosition)
+void ADeathZone::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
-    TVector4 oPos = Unk7F0847A8();
+    ANTWorldEntity::SetPosition(a_rcPosition);
+    TVector4 oPos = GetCentre();
     m_pUnk20->m_vUnk10 = oPos;
 }
 

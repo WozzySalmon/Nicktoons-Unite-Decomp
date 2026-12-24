@@ -16,13 +16,13 @@ public:
     AGiantClamBehaviour();
     virtual ~AGiantClamBehaviour();
 
-    virtual void Unk7F1B7760(); // slot 14
-    virtual T2GenericDList::Node *Unk7F1B9280(); // slot 22
+    virtual void SelectSchedule(); // slot 14
+    virtual T2GenericDList::Node *FindBestEnemy(); // slot 22
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT Unk7F1B9C14(); // slot 29: inline, after the static initialiser
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35: inline, empty
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
-    virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35: inline, empty
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
 
     // Stand-ins for inline functions whose data the original linker left in
     // this unit's .rodata: the empty string before "[ERROR] ..." and the

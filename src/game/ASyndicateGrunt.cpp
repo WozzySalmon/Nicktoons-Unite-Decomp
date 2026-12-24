@@ -90,10 +90,10 @@ TDEFINE_CLASS(ASyndicateGrunt, AEnemy, 0x10000, 16);
 
 // Other units' functions called here. Every callee keeps its address name.
 void Unk7F05C25C(TRef<AModelInstance> *a_pRef, TINT a_iBone, TMatrix44 &a_rMatrix) __asm__("fn_7F05C25C");
-void Unk7F079918(ANTWorldEntity *, TINT) __asm__("Unk7F079918__13ANTCharEntityi");
-TObject *Unk7F063110(ACollisionManager2 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
-    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("Unk7F063110__18ACollisionManager2RC8TVector4N21PfP8TVector4fPiPvT8iii");
-void Unk7F083FF4(void *a_pAnim, TFLOAT a_fTime) __asm__("Unk7F083FF4__22ANTWorldEntityAnimatedRC9TMatrix44");
+void ReturnToIdle(ANTWorldEntity *, TINT) __asm__("ReturnToIdle__13ANTCharEntityi");
+TObject *CollideSweptAABB(ACollisionManager2 *, TVector4 *, const TVector4 *, const TVector4 *, const TFLOAT &,
+    void *, void *, void *, void *, TFLOAT, TINT, TINT, TINT, TINT) __asm__("CollideSweptAABB__18ACollisionManager2RC8TVector4N21PfP8TVector4fPiPvT8iii");
+void SetMatrix(void *a_pAnim, TFLOAT a_fTime) __asm__("SetMatrix__22ANTWorldEntityAnimatedRC9TMatrix44");
 // AEnemyBehaviour slot 153 and AAIBehaviour slot 27 read an argument that
 // their shared declarations lack; the address-named declarations are for the
 // calls made through the objects' own code.
@@ -103,12 +103,12 @@ ASyndicateGrunt::ASyndicateGrunt(TINT a_iUnk0, TINT a_iUnk4)
       m_iUnk400(a_iUnk4), m_iUnk408(0), m_iUnk40C(0), m_fUnk414(0.0f), m_iUnk418(0),
       m_fUnk41C(0.0f), m_pUnk420(TNULL), m_iUnk424(0), m_iUnk428(0)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(1);
-    Unk7F079494();
-    Unk7F079564();
-    Unk7F082720();
-    Unk7F07A5C4(0);
-    ANTCharEntity::Unk7F082B04(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
+    ANTWorldEntityAnimated::SetVisible(1);
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetPlayerControlled(0);
+    ANTCharEntity::SetHalfSize(TVector4(0.2f, 0.45f, 0.2f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = g_pUnk80195B7C->m_pUnk10->m_fUnk0;
@@ -142,7 +142,7 @@ static inline TRef<AModelInstance> GetModelRef(ANTWorldEntityAnimated *a_pEntity
     return a_pEntity->m_pAnimD0->GetModelRef();
 }
 
-void *ASyndicateGrunt::Unk7F079730()
+void *ASyndicateGrunt::CreateBehaviour()
 {
     ASyndicateGruntBehaviour *pBehaviour = (ASyndicateGruntBehaviour *)
         ASyndicateGruntBehaviour::ms_oClass.CreateObject();
@@ -153,7 +153,7 @@ void *ASyndicateGrunt::Unk7F079730()
     return pBehaviour;
 }
 
-void ASyndicateGrunt::Unk7F0797A4()
+void ASyndicateGrunt::CreateSchedule()
 {
     ASyndicateGruntSchedule *pSchedule = (ASyndicateGruntSchedule *)
         ASyndicateGruntSchedule::ms_oClass.CreateObject();
@@ -169,16 +169,16 @@ void ASyndicateGrunt::Unk7F0BCCC0(TINT a_iUnk)
     AEnemy::Unk7F0BCCC0(a_iUnk);
 }
 
-void ASyndicateGrunt::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ASyndicateGrunt::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     m_fUnk410 += a_fDeltaTime;
     if (m_pUnk420 != 0) {
         m_fUnk41C += a_fDeltaTime;
         if (m_fUnk41C > 2.2f)
             Unk7F0C9E34();
     }
-    TINT eState = Unk7F084624();
+    TINT eState = GetState();
     switch (eState) {
     case 0x21:
     case 0x22:
@@ -200,7 +200,7 @@ void ASyndicateGrunt::Unk7F0C9760()
     TVector4 vNormal;
     TINT iOut;
     TFLOAT fDelta = 0.05f;
-    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
+    ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
         oMatrix.GetTranslation(), s_vShockExtent, TVector4::VEC_NEGY, &fDelta, &vNormal, 0.0f, &iOut, pChar->m_pUnk20, TNULL, 0,
         -0x93, 0x27);
     if (pHit == TNULL || (TUINT)(pHit->m_iUnk3C - 1) > 1)
@@ -212,18 +212,18 @@ void ASyndicateGrunt::Unk7F0C9760()
          reinterpret_cast<ANTWorldEntity *>(pChar->m_pUnk2B8)->FindComponent<AAIBehaviour>()->Unk7F1B833C(&rTarget) != 0)) {
         TVector4 vHit = oMatrix.GetTranslation();
         if (pChar->m_iUnk2B4 == 1)
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x2D, &vHit);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x2D, &vHit);
         else
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x3C, &vHit);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x3C, &vHit);
         if (Unk7F0BFE78(&rTarget))
             m_iUnk408 = 0;
     }
 }
 
-void ASyndicateGrunt::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ASyndicateGrunt::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     Unk7F0C9E34();
-    AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
 void ASyndicateGrunt::Unk7F084690()
@@ -238,13 +238,13 @@ void ASyndicateGrunt::Unk7F07E24C()
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
-        Unk7F084810(3, -1.0f);
+        SetState(3, -1.0f);
         return;
     }
     if (Unk7F0C0840() == 1)
-        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x17);
+        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x17);
     else
-        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x26);
+        static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
 void ASyndicateGrunt::Unk7F0804C4()
@@ -268,21 +268,21 @@ void ASyndicateGrunt::Unk7F0C9E34()
     }
 }
 
-void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
+void ASyndicateGrunt::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 0x21:
-        if (m_pAnimD0->Unk7F020E64(s_strShockSG.m_oString) == 0) {
+        if (m_pAnimD0->IsPlayingAnimation(s_strShockSG.m_oString) == 0) {
             if (GetUnk2B4() == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
             }
             m_pAnimD0->PlayAnimation(s_strShockSG.m_oString);
-            Unk7F08462C(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(s_strShockSG.m_oString)->m_fUnk28);
+            SetStateTimeOut(m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->Unk7F023ECC(s_strShockSG.m_oString)->m_fUnk28);
         }
         break;
     case 0x22:
-        if (m_pAnimD0->Unk7F020E64(s_strSparkSG.m_oString) == 0) {
+        if (m_pAnimD0->IsPlayingAnimation(s_strSparkSG.m_oString) == 0) {
             if (m_iUnk2B4 == 1) {
                 m_oComponents.m_pMotor->Unk26();
                 m_oComponents.m_pMotor->Unk37(1);
@@ -306,28 +306,28 @@ void ASyndicateGrunt::Unk7F07C2F0(TINT a_iState)
         Unk7F0BFAB4(s_strIdleLpSG.m_oString);
         break;
     default:
-        AEnemy::Unk7F07C2F0(a_iState);
+        AEnemy::PlayStateAnimation(a_iState);
         break;
     }
 }
 
-void ASyndicateGrunt::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void ASyndicateGrunt::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    if (Unk7F084624() == 2) {
+    if (GetState() == 2) {
         m_fUnk414 -= a_fDeltaTime;
-        if (m_fUnk414 <= 0.0f && m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0) {
+        if (m_fUnk414 <= 0.0f && m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0) {
             m_pAnimD0->PlayAnimation(s_strIdle2SG.m_oString);
             m_fUnk414 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(3.0f, 7.0f);
-        } else if (m_pAnimD0->Unk7F020E64(s_strIdle2SG.m_oString) == 0 &&
-                   m_pAnimD0->Unk7F020E64(s_strIdleLpSG.m_oString) == 0) {
+        } else if (m_pAnimD0->IsPlayingAnimation(s_strIdle2SG.m_oString) == 0 &&
+                   m_pAnimD0->IsPlayingAnimation(s_strIdleLpSG.m_oString) == 0) {
             m_pAnimD0->PlayAnimation(s_strIdleLpSG.m_oString);
         }
     } else {
-        ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+        ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
     }
 }
 
-void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void ASyndicateGrunt::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     const TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
@@ -345,7 +345,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         GetModelRef(this)->Unk7F05C25C(m_iBone404, oBone);
         ANTCharEntity *pChar = this;
         vStart = oBone.GetTranslation();
-        vVelocity = pChar->Unk7F084050();
+        vVelocity = pChar->GetFacing();
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
         Unk7F0C9E34();
@@ -358,7 +358,7 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     } else if (pFrame->m_strName == s_strBombReleaseSG.m_oString) {
         if (m_pUnk420 != TNULL) {
             TVector4 vVelocity;
-            vVelocity = Unk7F084050();
+            vVelocity = GetFacing();
             vVelocity.y = -2.0f;
             vVelocity.Multiply(3.5f);
             ((AProjectileGruntBomb *)m_pUnk420)->Unk7F186298(vVelocity);
@@ -379,17 +379,17 @@ void ASyndicateGrunt::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     }
 }
 
-void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName == s_strShockSG.m_oString && GetUnk2B4() == 1) {
         m_oComponents.m_pMotor->Unk37(0);
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strSparkSG.m_oString && GetUnk2B4() == 1) {
         m_oComponents.m_pMotor->Unk37(0);
         ANTWorldEntityAnimated *pAnimated = this;
         if (pAnimated->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strKnockDownSG.m_oString) {
         ((AAnimatableObject *)a_pBreakpoint)->PlayAnimation(s_strRestartSG.m_oString);
         m_oComponents.m_pMotor->Unk26();
@@ -397,27 +397,27 @@ void ASyndicateGrunt::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         m_oComponents.m_pMotor->Unk43(1);
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.m_pMotor->Unk26();
-        if (Unk7F084688() == 0) {
+        if (IsDead() == 0) {
             if (GetUnk2B4() != 1)
-                Unk7F079918(1);
+                ReturnToIdle(1);
             else
-                Unk7F084810(2, -1.0f);
+                SetState(2, -1.0f);
         }
     } else if (pFrame->m_strName == s_strKnockBackSG.m_oString) {
-        if (Unk7F084624() != 0xC && Unk7F084624() != 0xD) {
+        if (GetState() != 0xC && GetState() != 0xD) {
             m_oComponents.m_pMotor->Unk7F0BB174(1);
-            if (Unk7F084688() == 0) {
+            if (IsDead() == 0) {
                 if (GetUnk2B4() != 0)
-                    Unk7F084810(2, -1.0f);
+                    SetState(2, -1.0f);
                 else
-                    Unk7F079918(1);
+                    ReturnToIdle(1);
             }
         }
     }
-    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
-void ASyndicateGrunt::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     if (a_iState == 0x14)
         return;
@@ -426,39 +426,39 @@ void ASyndicateGrunt::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
         m_oComponents.m_pMotor->Unk7F0BB174(1);
         m_oComponents.m_pMotor->Unk43(1);
     }
-    AEnemy::Unk7F084810(a_iState, a_fTime);
+    AEnemy::SetState(a_iState, a_fTime);
 }
 
 void ASyndicateGrunt::Unk7F07E49C(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
-        Unk7F084810(0xB, -1.0f);
+        SetState(0xB, -1.0f);
         return;
     }
-    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x27);
+    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x27);
 }
 
 void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
-        Unk7F084810(0x81, -1.0f);
+        SetState(0x81, -1.0f);
         return;
     }
-    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->Unk7F1C1548(0x26);
+    ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
 void ASyndicateGrunt::Unk7F08048C()
 {
     Unk7F0C9E34();
-    Unk7F084810(0x21, -1.0f);
+    SetState(0x21, -1.0f);
 }
 
 void ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
 {
-    Unk7F0803DC(6);
-    Unk7F084810(0x22, -1.0f);
+    SetWeapon(6);
+    SetState(0x22, -1.0f);
 }
 
 // Stand-in for a function the linker removed: its only trace is a second

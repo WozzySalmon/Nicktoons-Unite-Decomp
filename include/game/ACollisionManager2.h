@@ -86,47 +86,47 @@ public:
     ACollisionManager2();
     virtual ~ACollisionManager2();
 
-    void Unk7F064710(ACollisionObject *a_pFilter);
+    void AddObject(ACollisionObject *a_pFilter);
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
-    void Unk7F064734(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
+    void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk) __asm__("fn_7F064734");
     TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
     // the entity's slot 28 (AEntityAnimUnitTest passes its 0x10 vector), r6
     // the direction, r7/r8/r9 the three outputs and r10 the entity to skip.
     // The four words after the float are the owner, flags, mask and 0x27.
-    void *Unk7F063110(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
+    void *CollideSweptAABB(const TVector4 &a_rStart, const TVector4 &a_rvFilter,
                       const TVector4 &a_rvDirection, TFLOAT *a_pfDelta,
                       TVector4 *a_pvOut, TFLOAT a_fDistance, TINT *a_piOut,
                       void *a_pIgnored, void *a_pOwner, TINT a_iFlags,
                       TINT a_iMask, TINT a_iUnk);
     // The ray cast: the first hit, or TNULL (fn_7F063540 returns r21, set
     // from a list entry's word at 0x20 or a found record).
-    ACollisionObject *Unk7F063540(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
+    ACollisionObject *CollideRay(const TVector4 &a_rStart, const TVector4 &a_rDirection, const TFLOAT &a_rDistance,
                                         void *a_pHits, void *a_pFilter, void *a_pCallback, TINT a_iUnk3, TINT a_iUnk4, TINT a_iUnk5);
     // The search APropTransporter::Unk7F13A280 uses before its slot-14 call.
     // AJellyFish reads the hit object's fields, so the result is a pointer.
-    ACollisionObject *Unk7F062DA0(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
+    ACollisionObject *CollideAABB(const TVector4 &a_rcUnk, void *a_pUnk, void *a_pUnk2,
                      void *a_pUnk3, TINT a_iUnk, TINT a_iUnk2, TINT a_iUnk3) __asm__("fn_7F062DA0");
     // The projectile trace: the entity hit, or TNULL. Its callers (AirBlast,
     // DoomsdayLaser, GhostWail) read its type at 0x3C and the TObject it
     // belongs to at 0x34, with no adjust on the returned pointer.
-    ACollisionObject *Unk7F064424(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
+    ACollisionObject *CollideSphere(TVector4 *a_pQuery, TFLOAT *a_pfValue, void *a_pUnk,
                                 void *a_pIgnored, void *a_pUnk2, TINT a_iUnk1, TINT a_iUnk2,
                                 TINT a_iUnk3);
     // The swept sphere test (fn_7F0640D8): the first hit, or TNULL. Called by
     // AProjectilePocketPoofer and the AI units.
-    ACollisionObject *Unk7F0640D8(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
+    ACollisionObject *CollideSweptSphere(const TVector4 &a_rStart, TFLOAT a_fRadius, TFLOAT a_fExtra, void *a_pUnk,
                               TFLOAT *a_pfDistance, void *a_pUnk2, void *a_pUnk3, void *a_pFilter,
                               void *a_pIgnored, TINT a_iMask, TINT a_iFlags, TINT a_iType);
     // The shorter ray cast (fn_7F063D0C): the first hit, or TNULL.
-    ACollisionObject *Unk7F063D0C(const TVector4 &a_rStart, const TVector4 &a_rDirection,
+    ACollisionObject *CollideRaySolidFast(const TVector4 &a_rStart, const TVector4 &a_rDirection,
                      TFLOAT &a_rDistance, void *a_pFilter, void *a_pCallback,
                      TINT a_iFlags, TINT a_iMask, TINT a_iUnk);
     // AProjectileCleft's wider enemy search. It reads r4..r8 only; the
     // callers' r9/r10 hold leftovers of their own code, not arguments.
-    TBOOL Unk7F063950(const TFLOAT &a_rDistance, void *a_pFilter,
+    TBOOL CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilter,
                       TVector4 *a_pStart, TVector4 *a_pHit, TVector4 *a_pScaled) __asm__("fn_7F063950");
 
     static ACollisionManager2 *ms_pSingleton __asm__("lbl_801958E8");

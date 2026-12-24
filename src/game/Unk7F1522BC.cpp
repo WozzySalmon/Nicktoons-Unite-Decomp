@@ -16,7 +16,7 @@
 extern T2GlobalAllocator lbl_80197624;
 
 // The travelator's three "TriggerBy" names (the table after
-// APropMiniGameTrigger's), defined below Unk7F0828CC: its strings follow
+// APropMiniGameTrigger's), defined below ProcessParams: its strings follow
 // that function's constants.
 extern const TCHAR *lbl_800B81C0[3];
 
@@ -39,7 +39,7 @@ APropTravelator::~APropTravelator()
     m_oEntries.Clear();
 }
 
-void APropTravelator::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTravelator::ProcessParams(AEntityParams *a_pProperties)
 {
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("Direction");
     if (pProperty != TNULL) {
@@ -84,7 +84,7 @@ void APropTravelator::Unk7F0828CC(AEntityParams *a_pProperties)
                 m_oClasses.PushBack(pClass);
         }
     }
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
 }
 
 TINT APropTravelator::Unk7F1528A0(const TCHAR *a_szName) const
@@ -96,9 +96,9 @@ TINT APropTravelator::Unk7F1528A0(const TCHAR *a_szName) const
     return 0;
 }
 
-void APropTravelator::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTravelator::Tick(TFLOAT a_fDeltaTime)
 {
-    APropTrigger::Unk7F082B5C(a_fDeltaTime);
+    APropTrigger::Tick(a_fDeltaTime);
     for (TINT i = 0; i < m_oEntries.Size(); i++) {
         if (Unk7F153140(m_oEntries.At(i).m_pEntity) == 0) {
             if (m_oEntries.At(i).m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
@@ -128,7 +128,7 @@ void APropTravelator::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 const TCHAR *lbl_800B81C0[3] = { "alwaysMove", "trigger", "touch" };
 
-void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTravelator::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (Unk7F153320(a_rObject) != 1)
         return;
@@ -164,7 +164,7 @@ void APropTravelator::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_
     m_oEntries.PushBack(oEntry);
 }
 
-void APropTravelator::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTravelator::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     switch (m_iUnk134) {
     case 0:
@@ -210,7 +210,7 @@ void APropTravelator::Unk7F152DD4(TFLOAT a_fDeltaTime)
         } else {
             TVector4 oNextPosition = oPosition;
             if (Unk7F1531BC(m_oEntries.At(i).m_pEntity, oNextPosition) == 1)
-                m_oEntries.At(i).m_pEntity->Unk7F084118(oPosition);
+                m_oEntries.At(i).m_pEntity->SetPosition(oPosition);
             m_oEntries.At(i).m_fUnk04 = 0.0f;
         }
     }
@@ -220,8 +220,8 @@ TBOOL APropTravelator::Unk7F153140(ANTWorldEntity *a_pEntity)
 {
     TVector4 *pTranslationThis = &m_vTranslation;
     TVector4 *pTranslationOther = &a_pEntity->m_vTranslation;
-    TVector4 *pUnkThis = Unk7F084640();
-    TVector4 *pUnkOther = a_pEntity->Unk7F084640();
+    TVector4 *pUnkThis = GetHalfSize();
+    TVector4 *pUnkOther = a_pEntity->GetHalfSize();
     return Unk7F2913C4(pTranslationThis, pUnkThis, pTranslationOther, pUnkOther, 0);
 }
 
@@ -232,8 +232,8 @@ TBOOL APropTravelator::Unk7F1531BC(ANTWorldEntity *a_pEntity, const TVector4 &a_
     TFLOAT fMagnitude = (a_rVec - a_pEntity->GetTranslation()).Magnitude();
     TINT iOut2;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    ACollisionObject *pResult = (ACollisionObject *)pWorld->Unk7F063110(
-        a_pEntity->Unk7F0847A8(), *a_pEntity->Unk7F084640(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
+    ACollisionObject *pResult = (ACollisionObject *)pWorld->CollideSweptAABB(
+        a_pEntity->GetCentre(), *a_pEntity->GetHalfSize(), oStart, &fMagnitude, &oOut1, 0.0f, &iOut2, m_pUnk20,
         0, 2, -0xB1, 0x27);
     if (pResult != TNULL && (TUINT)(pResult->m_iUnk3C - 1) <= 1)
         return TFALSE;

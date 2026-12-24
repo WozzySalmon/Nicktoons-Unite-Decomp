@@ -110,7 +110,7 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
 {
     m_pOwner = a_pOwner;
     {
-        TVector4 vTarget = a_pOwner->m_pUnk16C->Unk7F0847A8();
+        TVector4 vTarget = a_pOwner->m_pUnk16C->GetCentre();
         m_vUnk40 = vTarget;
     }
     m_iUnk7C = 1;
@@ -128,13 +128,13 @@ void TUnk7F1DB3D8::Unk7F1DBA54(const TVector4 &a_rStart, ANTCharEntity *a_pOwner
     // uses this vector in the same place.
     TVector4 vHitPosition;
     TUnk7F063540Hits oHits;
-    if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rStart, vDirection, fLength, &oHits, pFilter,
+    if (ACollisionManager2::ms_pSingleton->CollideRay(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
         m_vUnk40 = a_rStart + vDirection * fLength;
     }
 
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    mTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     *(TVector4 *)&mTransform.m_f41 = a_rStart;
     TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
     for (TINT i = 0; i < 2; i++) {
@@ -240,13 +240,13 @@ void TUnk7F1DB3D8::Unk7F1DC20C(TVector4 a_vTarget)
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
     TUnk7F063540Hits oHits;
-    TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitB = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitB = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         vLeft, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
-    TUnk7F063540WaterBombResult *pHitC = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pHitC = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         vRight, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
 
     if (pHitA != TNULL) {

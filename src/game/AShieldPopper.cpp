@@ -38,7 +38,7 @@ void AShieldPopper::Unk7F1ECAC4()
 {
     AShield::Unk7F1ECAC4();
     m_iUnk15C = 1;
-    Unk7F08461C(1);
+    SetVisible(1);
     m_pUnk20->m_iUnk38 = 0x80;
 
     {
@@ -47,10 +47,10 @@ void AShieldPopper::Unk7F1ECAC4()
     }
 
     TVector4 oVec;
-    ((APlayerEntity *)m_pUnk160)->Unk7F0840F0(oVec);
-    Unk7F084118(oVec);
+    ((APlayerEntity *)m_pUnk160)->GetPosition(oVec);
+    SetPosition(oVec);
     m_pModel168->Unk7F05C010(1);
-    Unk7F0823C4(1);
+    SetInHash(1);
 }
 
 void AShieldPopper::Unk7F1ECBF8()
@@ -59,7 +59,7 @@ void AShieldPopper::Unk7F1ECBF8()
         AShield::Unk7F1ECBF8();
 }
 
-void AShieldPopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C == 0)
         return;
@@ -79,15 +79,15 @@ void AShieldPopper::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void AShieldPopper::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldPopper::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C != 0)
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
 }
 
-void AShieldPopper::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldPopper::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
 }
 
 TFLOAT AShieldPopper::UnkStrippedNegativeOne()

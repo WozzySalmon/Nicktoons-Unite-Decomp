@@ -54,21 +54,21 @@ void TUnk7F08861C::Unk7F0887D8()
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     TVector4 vPosition = GetOwner()->m_vTranslation;
     TINT iMode;
-    if (((ANTCharEntity *)GetOwner())->Unk7F080388() && !ASSeqController::ms_pSingleton->Unk7F23AC40())
+    if (((ANTCharEntity *)GetOwner())->IsPlayerControlled() && !ASSeqController::ms_pSingleton->Unk7F23AC40())
         iMode = Unk5();
     else
         iMode = 0;
     if (iMode != m_iUnk34 && m_iUnk34 != 0) {
         if (Unk6() != 0) {
-            if (GetOwner()->Unk7F08390C(Unk3())) {
-                TUnk7F0882E4 *pMarker = GetOwner()->Unk7F08394C(Unk3());
+            if (GetOwner()->HasMarker(Unk3())) {
+                TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(Unk3());
                 pMarker->Reset();
                 Unk7F089158(pMarker);
             }
         }
         for (Vector::Iterator it = m_oTargets.Begin(); it != m_oTargets.End(); ++it) {
             TUnk7F08861CEntry oEntry = it.Value();
-            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->Unk7F08394C(Unk3());
+            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(Unk3());
             Unk7F089158(pMarker);
         }
         m_oTargets.Clear();
@@ -83,8 +83,8 @@ void TUnk7F08861C::Unk7F0887D8()
         TUnk7F08861CEntry oEntry = it.Value();
         ANTWorldEntity *pEntity = oEntry.m_pEntity;
         oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
-        if (oEntry.m_fDistance > fRadius || !Unk10(*pEntity) || !oEntry.m_pEntity->Unk7F084614()) {
-            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->Unk7F08394C(Unk3());
+        if (oEntry.m_fDistance > fRadius || !Unk10(*pEntity) || !oEntry.m_pEntity->IsVisible()) {
+            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(Unk3());
             Unk7F089158(pMarker);
             m_oTargets.Erase(it);
         } else {
@@ -98,9 +98,9 @@ void TUnk7F08861C::Unk7F0887D8()
                                                                           TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         ANTWorldEntity *pEntity = aResults[i].m_pEntity;
-        if (!pEntity->Unk7F084614())
+        if (!pEntity->IsVisible())
             continue;
-        if (pEntity->Unk7F08390C(Unk3()))
+        if (pEntity->HasMarker(Unk3()))
             continue;
         TFLOAT fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
         TINT iRating = Unk10(*pEntity);
@@ -110,12 +110,12 @@ void TUnk7F08861C::Unk7F0887D8()
             continue;
         iFound++;
         if (Unk6() != 0) {
-            if (GetOwner()->Unk7F08390C(Unk3()))
+            if (GetOwner()->HasMarker(Unk3()))
                 break;
             TUnk7F0882E4 *pMarker = Unk7F0890E0();
             if (iRating == 1)
                 pMarker->SetUnk10(0.5f);
-            GetOwner()->Unk7F083804(pMarker);
+            GetOwner()->AddMarker(pMarker);
             break;
         }
         TUnk7F08861CEntry oNew = {TNULL, 0};
@@ -128,25 +128,25 @@ void TUnk7F08861C::Unk7F0887D8()
             if (oLast.m_fDistance < oNew.m_fDistance) {
                 m_oTargets.PushBack(oLast);
             } else {
-                TUnk7F0882E4 *pMarker = oLast.m_pEntity->Unk7F08394C(Unk3());
+                TUnk7F0882E4 *pMarker = oLast.m_pEntity->RemoveMarker(Unk3());
                 if (iRating == 1)
                     pMarker->SetUnk10(0.5f);
-                pEntity->Unk7F083804(pMarker);
+                pEntity->AddMarker(pMarker);
                 Unk7F0891AC(oNew);
             }
         } else {
             TUnk7F0882E4 *pMarker = Unk7F0890E0();
             if (iRating == 1)
                 pMarker->SetUnk10(0.5f);
-            if (pEntity->Unk7F083804(pMarker) == 1)
+            if (pEntity->AddMarker(pMarker) == 1)
                 Unk7F0891AC(oNew);
             else
                 Unk7F089158(pMarker);
         }
     }
     if (iFound == 0 && Unk6() != 0) {
-        if (GetOwner()->Unk7F08390C(Unk3())) {
-            TUnk7F0882E4 *pMarker = GetOwner()->Unk7F08394C(Unk3());
+        if (GetOwner()->HasMarker(Unk3())) {
+            TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(Unk3());
             Unk7F089158(pMarker);
         }
     }

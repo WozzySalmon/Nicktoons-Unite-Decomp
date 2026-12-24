@@ -16,11 +16,11 @@ ADoomsdayTrooperShielded::ADoomsdayTrooperShielded(TINT a_iUnk)
 ADoomsdayTrooperShielded::~ADoomsdayTrooperShielded() {}
 
 void ADoomsdayTrooperShielded::Unk7F0BCCC0(TINT a_iUnk) { ADoomsdayTrooper::Unk7F0BCCC0(a_iUnk); }
-void ADoomsdayTrooperShielded::Unk7F082B5C(TFLOAT a_fDeltaTime) { ADoomsdayTrooper::Unk7F082B5C(a_fDeltaTime); }
-void ADoomsdayTrooperShielded::Unk7F083414(void *a_pUnk, TINT a_iCount) { ADoomsdayTrooper::Unk7F083414(a_pUnk, a_iCount); }
-void ADoomsdayTrooperShielded::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void ADoomsdayTrooperShielded::Tick(TFLOAT a_fDeltaTime) { ADoomsdayTrooper::Tick(a_fDeltaTime); }
+void ADoomsdayTrooperShielded::UpdateVisibility(void *a_pUnk, TINT a_iCount) { ADoomsdayTrooper::UpdateVisibility(a_pUnk, a_iCount); }
+void ADoomsdayTrooperShielded::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    ADoomsdayTrooper::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    ADoomsdayTrooper::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
 // After the static initialiser, in the original's emission order.

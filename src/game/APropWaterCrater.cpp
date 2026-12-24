@@ -34,14 +34,14 @@ APropWaterCrater::~APropWaterCrater()
     }
 }
 
-void APropWaterCrater::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk110 != TNULL)
-        m_pUnk110->Unk7F082B5C(a_fDeltaTime);
+        m_pUnk110->Tick(a_fDeltaTime);
 
-    AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropStatic::Tick(a_fDeltaTime);
 
-    if ((m_ucUnkB8 & 0x10) && Unk7F084614() != 0 && m_iUnk118 > 0) {
+    if ((m_ucUnkB8 & 0x10) && IsVisible() != 0 && m_iUnk118 > 0) {
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oUnkD0.m_pUnk2C->Unk7F05C25C(m_iUnk118, oMatrix);
@@ -54,10 +54,10 @@ void APropWaterCrater::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropWaterCrater::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropWaterCrater::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     TPString8 oWaterName(TNULL);
     a_pProperties->Unk7F06A0D4(oWaterName, "WaterName");
@@ -90,8 +90,8 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
 
     TString8 strCreator((T2Allocator *)TNULL);
     strCreator = a_szCreator;
-    Unk7F082B04(a_rColour);
-    Unk7F0827A0();
+    SetHalfSize(a_rColour);
+    UpdateRadius();
 
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     {
@@ -99,7 +99,7 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
         pManager->Unk7F059F60(&strWaterProp, &m_oUnkD0);
     }
 
-    Unk7F08461C(1);
+    SetVisible(1);
 
     ACollisionModelSet *pSet = m_oUnkD0.GetModel()->m_pUnk18->m_pCollision;
     if (pSet) {
@@ -114,25 +114,25 @@ void APropWaterCrater::Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rC
     m_iUnk118 = m_oUnkD0.m_pUnk2C->Unk7F05C1C0(TString8("ch_nozzle"));
 }
 
-void APropWaterCrater::Unk7F084118(const TVector4 &a_rcPosition)
+void APropWaterCrater::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oResult = a_rcPosition + TVector4::VEC_NEGY * m_fUnk114;
-    m_pUnk110->Unk7F084118(oResult);
-    AWorldPropStatic::Unk7F084118(a_rcPosition);
+    m_pUnk110->SetPosition(oResult);
+    AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
-void APropWaterCrater::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropWaterCrater::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    TMatrix44 oMatrix = m_pUnk110->Unk7F083F24();
-    oMatrix.Unk7F2933F8(TVector4::VEC_NEGX, TVector4::VEC_NEGY);
-    m_pUnk110->Unk7F083FF4(oMatrix);
-    AWorldPropStatic::Unk7F083FF4(a_rcTransform);
+    TMatrix44 oMatrix = m_pUnk110->GetTransform();
+    oMatrix.LookAtDirection(TVector4::VEC_NEGX, TVector4::VEC_NEGY);
+    m_pUnk110->SetMatrix(oMatrix);
+    AWorldPropStatic::SetMatrix(a_rcTransform);
 }
 
-void APropWaterCrater::Unk7F08461C(TINT a_iUnk)
+void APropWaterCrater::SetVisible(TINT a_iUnk)
 {
-    m_pUnk110->Unk7F08461C(a_iUnk);
-    AWorldPropStatic::Unk7F08461C(a_iUnk);
+    m_pUnk110->SetVisible(a_iUnk);
+    AWorldPropStatic::SetVisible(a_iUnk);
 }
 
 // A stand-in for a function the original linker removed: the -1.0f just

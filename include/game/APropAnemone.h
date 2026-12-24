@@ -17,10 +17,10 @@ public:
     APropAnemone();
     virtual ~APropAnemone();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34, ATriggerUtil slot 2
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34, ATriggerUtil slot 2
     virtual void Unk7F084658(); // slot 37
     virtual void Unk7F08465C(TFLOAT a_fDeltaTime); // slot 38
     virtual void Unk7F084660(); // slot 39

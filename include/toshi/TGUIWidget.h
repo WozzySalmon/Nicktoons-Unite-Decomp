@@ -128,7 +128,7 @@ public:
     virtual TBOOL ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const;
     virtual TBOOL Serialise(PProperties *a_pProperties);
     virtual PropertySet *GetPropertyInfoSet() const;
-    // Main had this as Unk7F082B5C(TFLOAT); the original's slot 11 is
+    // Main had this as Tick(TFLOAT); the original's slot 11 is
     // fn_7F276674, a no-argument getter (lbl_80195FB4), so that signature
     // belongs to another class. TGUIWindow's vtable proves this one.
     virtual PropertySet *GetPropertyInfoOrderedSet() const;

@@ -18,10 +18,10 @@ public:
     virtual ~ASandyBehaviourEscort();
 
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual void Unk7F1B7760(); // slot 14
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void SelectSchedule(); // slot 14
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
     TBOOL Unk7F0B5194(TVector4 &a_rOut);
     TBOOL Unk7F0B53A8(TVector4 &a_rOut);

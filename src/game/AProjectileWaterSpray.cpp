@@ -57,7 +57,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
     if (m_pUnk40 != TNULL)
         pIgnore = m_pUnk40->m_pUnk20;
 
-    ACollisionObject *pResult = pManager->Unk7F063540(
+    ACollisionObject *pResult = pManager->CollideRay(
         vStart, vDir, fDistance, &oHits, pIgnore, &oCallback, TNULL, 0x41, lbl_80198068);
     if (pResult != TNULL) {
         TVector4 vHit = vStart + vDir * fDistance;
@@ -69,7 +69,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
                 TUnk7F0649Hit *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
                 if (pHit->m_iUnk10 == 0) {
                     TVector4 vSurface = Unk7F067D3C(pHit);
-                    if (TMath::Abs(vSurface.Unk7F299154(TVector4::VEC_NEGY)) >= 0.75f) {
+                    if (TMath::Abs(vSurface.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                         TUnk80195D60::ms_pSingleton->Unk7F1E1590(vHit, vSurface, 0, 0.5f);
                         bFound = TTRUE;
                         break;
@@ -86,7 +86,7 @@ void AProjectileWaterSpray::Unk03(TFLOAT a_fDeltaTime)
         if ((TUINT)(pResult->m_iUnk3C - 1) <= 1) {
             TObject &rObject = *pResult->m_pUnk34;
             ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
-            rTarget.Unk7F084650(static_cast<TObject *>(this), 0x22, &vHit);
+            rTarget.HandleMessage(static_cast<TObject *>(this), 0x22, &vHit);
         }
         Unk06();
         // The jump this return makes is where the loop pass moves the
@@ -136,11 +136,11 @@ inline TBOOL TUnk8008C780Obj::Unk5(ACollisionObject *a_pHit)
     if (a_pHit->m_pUnk34->IsA(&APropTrigger::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.Unk7F0836B8(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
+        rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
     } else if (a_pHit->m_pUnk34->IsA(&APropWater::ms_oClass)) {
         TObject &rObject = *a_pHit->m_pUnk34;
         ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-        rEntity.Unk7F0836B8(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
+        rEntity.OnTouched(*static_cast<TObject *>(m_pUnk04), TNULL, TNULL, TNULL);
     }
     return TFALSE;
 }

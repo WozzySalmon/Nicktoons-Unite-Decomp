@@ -21,14 +21,14 @@ APropEndLevel::~APropEndLevel()
 {
 }
 
-void APropEndLevel::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropEndLevel::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x8E)
         TUnk80195958::ms_pSingleton->Unk7F06EFE8(m_iUnk110);
 }
 
-void APropEndLevel::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropEndLevel::ProcessParams(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069CC4(m_iUnk110, "ShowGoddard");
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
 }

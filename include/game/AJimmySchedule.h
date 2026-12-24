@@ -5,7 +5,7 @@
 
 // A player schedule for Jimmy (0x60 bytes, no data of its own). The
 // constructor calls the APlayerSchedule constructor and sets its vtable;
-// slot 16 (Unk7F1C0EC0) changes the parent's for the schedule numbered 0x12.
+// slot 16 (StartTask) changes the parent's for the schedule numbered 0x12.
 // The code is in src/game/AJimmySchedule.cpp.
 class AJimmySchedule : public APlayerSchedule {
     TDECLARE_CLASS();
@@ -13,7 +13,7 @@ class AJimmySchedule : public APlayerSchedule {
 public:
     AJimmySchedule();
 
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
 };
 
 #endif

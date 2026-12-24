@@ -25,7 +25,7 @@ public:
 
     // Slot 11 (OpenToshi's TranslateSchedule): the schedule record of a
     // schedule id.
-    virtual void *Unk7F1C1D6C(TINT a_iUnk) = 0;
+    virtual void *GetScheduleData(TINT a_iUnk) = 0;
 };
 
 // The custom interrupts of one schedule (OpenToshi's T2Vector of
@@ -76,31 +76,31 @@ public:
 
     // Slot 11: the default schedules' records (AEnemySchedule returns its own
     // tables' records).
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     // Slot 12 (StartSchedule): returns the active flag at 0x1C.
-    virtual TBOOL Unk7F1C1548(TINT a_iUnk); // slot 12
+    virtual TBOOL StartSchedule(TINT a_iUnk); // slot 12
     // Slot 13 (CanScheduleInterrupt): searches the schedule's own and custom
     // interrupt lists for a_iUnk.
-    virtual TBOOL Unk7F1C168C(TINT a_iUnk); // slot 13
+    virtual TBOOL CanScheduleInterrupt(TINT a_iUnk); // slot 13
     // Slot 14 (OnTaskFailed).
-    virtual void Unk7F1C0B78(TINT a_iUnk); // slot 14
+    virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     // Slot 15 (OnTaskFinished): AGiantClamSchedule passes (id, 0).
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     // Slot 16 (StartTask): AJimmySchedule passes 0x12.
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     // Slot 17 (UpdateTask).
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
     // Registers the schedules allowed to interrupt a_eSchedule
     // (AppendCustomInterruptToSchedule); the game's derived schedules use it
     // for the custom interrupts in their constructor.
-    void Unk7F1C17FC(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules);
+    void AppendCustomInterruptToSchedule(TINT a_eSchedule, const TINT *a_pSchedules, TINT a_iNumSchedules);
     // Follows the navigator: finishes or fails the task when it stops, and
     // tells the owner when its moving state changes.
-    void Unk7F1C1A70(TFLOAT a_fDeltaTime);
+    void UpdateMoveTask(TFLOAT a_fDeltaTime);
     // The owner's state for the current move: 0x14 on the ground (flag 4 of
     // the owner's 0x84), else 1.
-    TINT Unk7F1C1D20();
+    TINT GetMoveState();
 
     AAIScheduleManager *m_pUnk18; // 0x18: the schedule manager (fn_7F1C2810)
     TINT m_iUnk1C;          // 0x1C: TTRUE while a schedule runs

@@ -134,7 +134,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A product of two constants computed at run time (`lfs 5.0; lfs k; fmuls`) came through an inline parameter.** `5.0f * k` written out is folded to one constant; `DegToRad(5.0f)` with `static inline TFLOAT DegToRad(TFLOAT d) { return d * k; }` keeps both constants and the `fmuls`, once per call (AProjectilePopperMine `Unk05`).
 
 <!-- archive: L709-L709 -->
-- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.Unk7F299154(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
+- **Passing a local through a static inline wrapper** (`TVector4::DotProduct3(v, w)` calling `v.DotProduct3(w)`) forms `&v` again at the call (`addi r3, r1, N`) instead of reusing the saved register that holds it for other calls. In a loop this also keeps the address out of loop-invariant motion: `qRotation.Slerp(qEnd, t)` (an inline member over the static `Slerp(out, start, end, t)`) and `oRotation.TransformVector(v)` form `&qEnd` and `&oRotation` at each call where the direct static calls hoist them into saved registers (AWeaponWaterSpray). A plain assignment `p->m_vPos = vLocal;` can also copy through a register holding `&vLocal` (the address formed once for an earlier call such as `RotateVector(v, m, v)`); an inline setter (`p->SetPosition(vLocal)`) reads the local straight from the frame (AProjectileAirBlastVortex).
 
 - **Why a direct call keeps `&local` in a saved register.** At `-O2`
   (`flag_expensive_optimizations`) `calls.c` `precompute_register_parameters`
@@ -186,7 +186,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the first copy is expanded before B. An inline helper called twice gives
   the pool order too, but its reference parameters change the registers
   (AModelInstance fn_7F05D5AC).
-  The registers can show it too: `ACalamitous::Unk7F116F24` had two
+  The registers can show it too: `ACalamitous::PickTargetPlayer` had two
   callee-saved registers swapped (the hoisted `1` of `uiMask &= ~(1 << i)`
   and a vector's address) until its `if (a < b || !(a <= c)) clear;` was
   written `if (a < b) clear; else if (!(a <= c)) clear;`, the same code
@@ -211,7 +211,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (ProDG rejects `&__typeof__(*p)::m_vX` without the typedef). Real
   setters found this way: the TUnk7F16DD94 constructor's four rows,
   AModelInstance::SetUnk60/70/80, AGoddardISD::SetUnk4D0,
-  TUnk7F1DC898Beam::SetUnkA0 (APlankton::Unk7F082B5C: with the setter, CSE
+  TUnk7F1DC898Beam::SetUnkA0 (APlankton::Tick: with the setter, CSE
   also takes the copied w word from the register that copied it into the
   local, so the original's late `lwz` of the source's w appears).
   A by-value parameter gives yet another copy. In a class whose unit emits
@@ -255,7 +255,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Iterator passed by reference:** a call that passes a named iterator's own stack address (no copy first) means a reference parameter. `T2DList<T>::InsertBefore` takes `const Iterator &` (mangled `RC`): the sound manager's sorted insert passes its loop iterator directly. Temporaries look the same either way.
 
 <!-- archive: L989-L989 -->
-- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::Unk7F293890(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
+- **An `inline` helper around a call stops the frame address from being kept in a register (CSE barrier):** `TMatrix44::MatToQuat(q, m)` written directly, with `&q` also passed to a later call, makes GCC keep `fp+offset` in a callee-saved register across the call (one extra `stmw` register, every later offset differs). The original does not: wrap the first call in `inline void GetRotation(TQuaternion &, const TMatrix44 &)`. A by-value return of the inline function adds a copy; an out-parameter does not (`Unk7F089CDC::Unk8`).
 
 ## A float constant used several times in a constructor
 
@@ -266,7 +266,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
 
 <!-- archive: L1035-L1035 -->
-- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.Unk7F299154(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
+- **An inline wrapper's reference parameter keeps `&local` too:** `TVector4::DotProduct3(m_v, vNormal)` (static inline over the out-of-line `m_v.DotProduct3(vNormal)`) puts `&vNormal` in a pseudo (`addi r30, r1, 0x18; mr r4, r30`) that the following `TVector4 vReflect = vNormal;` copies from; calling the member directly passes `addi r4, r1, 0x18` and recomputes the address after the call (APropInteractable::Unk7F164210, 16 off until both dot products used `DotProduct3`).
 
 - **Colour bytes taken apart early and packed only after a call**
   (`srwi rA,c,24; extrwi rB,c,8,8; extrwi rC,c,8,16` among earlier calls,
@@ -383,7 +383,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `cmpwi 0x15; bgt` (the value is propagated at RTL level, after folding).
   When the original's `bge`/`blt` constant is not the one a literal would
   give and no inline is in sight, try a local declared at the top of the
-  function (ANTCharEntity `fn_7F079990`, ACalamitous `Unk7F07C2F0`; the
+  function (ANTCharEntity `fn_7F079990`, ACalamitous `PlayStateAnimation`; the
   permuter found both as a dummy temporary).
 
 <!-- archive: L1270-L1274 -->
@@ -399,7 +399,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   the flag gets `BASE_REGS` (`regs_loads_stores.md`, "`r0` or `r9` for an
   index"). APropGeneratorMain's target and barrier slots verified that way
   (`slwi r9,r9,2; lwzx r10,r8,r9`); ASoundManager's `m_aGroups` lookup in
-  `Unk7F03E1AC` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and AVibrationManager's
+  `PauseAllCues` (`mulli r9,r9,0x1c; lwzx r0,r28,r9`) and AVibrationManager's
   entry store in `Unk7F02F81C` (`slwi r9,r3,5; addi r11,r30,4` before the
   copy) match through such an accessor as well.
 
@@ -573,7 +573,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `Max(Max(a, b), c)` (that compares through the chosen pointer), but a
   test with one `Max` per arm: `const TFLOAT &rMax = !(a <= b) ? Max(a, c)
   : Max(b, c);` (the shared tail is cross-jumped). APropTravelator
-  `Unk7F0836B8`, 32 -> 0.
+  `OnTouched`, 32 -> 0.
 
 <!-- archive: L1658-L1661 -->
 - **Argument order follows variables, not literals.** A mask held in a local
@@ -1039,7 +1039,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   m_pAnimD0->GetModelRef()->B();`) instead of keeping a `TRef` local. A
   getter that returns a member of an embedded object (`m_oUnkD0.GetModel()`)
   keeps the base pointer in a register across the calls
-  (APropCalamitousBarrier, APropWater `Unk7F082B5C`).
+  (APropCalamitousBarrier, APropWater `Tick`).
 - **A packed colour constant (`lis`/`ori`) placed one instruction off in a
   loop preheader:** the source may have built it with an inline helper
   that folds to the constant. Its return value goes through an extra
@@ -1079,7 +1079,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pass any ordinary store, so the scheduler loads it early (the original
   loads the first one before the first FIFO store). Top-level `const`
   doesn't change the mangled name, so the header may keep plain `TFLOAT`
-  (ASpriteShader `Unk7F04AAFC`, 14 differing to 0; the SDK's GX helpers
+  (ASpriteShader `RenderTriangle`, 14 differing to 0; the SDK's GX helpers
   take `const f32` the same way).
 
 ## Findings from the particle marker units (Unk7F1DFF10, Unk7F1DF694, Unk7F1D8D04)
@@ -1165,7 +1165,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`addi r9,rThis,off`, one use, then `mr r27,r9` for later uses** of
   the same base: an inline member reached through the base conversion
   (`GetAnimatable()->...`). The inline's `this` is its own pseudo, and the
-  later conversion (`Unk7F084050()` on the base) is found equal by CSE and
+  later conversion (`GetFacing()` on the base) is found equal by CSE and
   copied from it. A cast (`static_cast<Base *>(this)->m_p`) or a
   base-pointer local computes the base once, straight into the saved
   register (AJellyFishHarvester `Unk7F0E5FD8`). The same holds for a
@@ -1436,7 +1436,7 @@ Check them before treating a swap as an allocation tie.
   again at each test. A local `TINT iIndex = 0;` or a literal 0 folds away.
   Both the word and the mask must come from inlines (one of them alone
   doesn't do it). TBitField's one-word `SetBit`/`IsBitSet` are written so: it
-  matched ACalamitousBehaviour (2 functions), ACalamitous `Unk7F07BB8C` and
+  matched ACalamitousBehaviour (2 functions), ACalamitous `OnAnimationEnd` and
   LexerT `skipWhiteSpace` (607 to 4 differing) at once (2026-12-23, found by
   Astra).
 - **Calls through a second inline can lose it:** wrapping such an accessor in

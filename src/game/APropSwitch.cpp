@@ -18,7 +18,7 @@ APropSwitch::APropSwitch()
     m_iUnk174 = 0;
     m_fUnk178 = 0.0f;
     m_fUnk17C = 0.0f;
-    ANTWorldEntityAnimated::Unk7F08461C(1);
+    ANTWorldEntityAnimated::SetVisible(1);
 }
 
 APropSwitch::APropSwitch(const TPString8 &a_rName)
@@ -32,17 +32,17 @@ APropSwitch::APropSwitch(const TPString8 &a_rName)
     m_fUnk184 = 0.0f;
     m_iUnk188 = 1;
     m_iUnk18C = 1;
-    ANTWorldEntityAnimated::Unk7F08461C(1);
+    ANTWorldEntityAnimated::SetVisible(1);
 }
 
 APropSwitch::~APropSwitch() {}
 
-void APropSwitch::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
 {
     a_pProperties->Unk7F069C10(m_fUnk178, "Delay");
     a_pProperties->Unk7F069CC4(m_iUnk174, "TriggerOnce");
     a_pProperties->Unk7F069CC4(m_iUnk18C, "Activated");
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
@@ -55,20 +55,20 @@ TBOOL APropSwitch::Unk7F08469C()
     return bResult;
 }
 
-void APropSwitch::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSwitch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     m_iUnk18C = 1;
 }
 
-void APropSwitch::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSwitch::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_fUnk17C > 0.0f) {
         m_fUnk17C -= a_fDeltaTime;
         if (m_fUnk17C <= 0.0f) {
             m_iUnk170 = 1;
-            Unk7F13F230(this);
+            TriggerAllTargets(this);
         }
     }
     if (m_fUnk180 > 0.0f)
@@ -94,12 +94,12 @@ void APropSwitch::Unk7F156F48(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropSwitch::Unk7F083C50()
+void APropSwitch::PreRenderUpdate()
 {
-    AWorldPropAnimated::Unk7F083C50();
+    AWorldPropAnimated::PreRenderUpdate();
 }
 
-void APropSwitch::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropSwitch::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x71)
         Unk7F1571D0();
@@ -113,5 +113,5 @@ void APropSwitch::Unk7F1571D0()
         return;
     }
     m_iUnk170 = 1;
-    Unk7F13F230(this);
+    TriggerAllTargets(this);
 }

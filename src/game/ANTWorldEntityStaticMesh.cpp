@@ -33,47 +33,47 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
     TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
     const TString8 *pName = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
     pManager->Unk7F059F60(pName, &m_oUnkD0);
-    ANTWorldEntityStaticMesh::Unk7F08461C(1);
+    ANTWorldEntityStaticMesh::SetVisible(1);
 }
 
-void ANTWorldEntityStaticMesh::Unk7F0828CC(AEntityParams *a_pProperties)
+void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
 
     TPString8 oModel;
     if (a_pProperties->Unk7F069F8C(oModel, "Model")) {
         const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
             TUnk80195870::ms_pSingleton->Unk7F059F60(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
-            Unk7F08461C(1);
+            SetVisible(1);
         }
     }
 }
 
-TINT ANTWorldEntityStaticMesh::Unk7F084614()
+TINT ANTWorldEntityStaticMesh::IsVisible()
 {
     return m_oUnkD0.m_iUnk20;
 }
 
-void ANTWorldEntityStaticMesh::Unk7F08461C(TINT a_iUnk)
+void ANTWorldEntityStaticMesh::SetVisible(TINT a_iUnk)
 {
     m_oUnkD0.m_iUnk20 = a_iUnk;
 }
 
-void ANTWorldEntityStaticMesh::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ANTWorldEntityStaticMesh::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntity::SetMatrix(a_rcTransform);
 }
 
-void ANTWorldEntityStaticMesh::Unk7F084118(const TVector4 &a_rcPosition)
+void ANTWorldEntityStaticMesh::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
+    ANTWorldEntity::SetPosition(a_rcPosition);
 }
 
-void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
+void ANTWorldEntityStaticMesh::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     if (!m_oUnkD0.Unk2C()) {
-        ANTWorldEntity::Unk7F083414(a_pPlanes, a_iCount);
+        ANTWorldEntity::UpdateVisibility(a_pPlanes, a_iCount);
         return;
     }
     TVector4 vCentre;
@@ -106,19 +106,19 @@ void ANTWorldEntityStaticMesh::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 
     if (m_oUnkD0.m_iUnk24 != 0) {
         if (!bVisible)
-            Unk7F082814(0);
+            OnVisibilityChanged(0);
     } else if (bVisible) {
-        Unk7F082814(1);
+        OnVisibilityChanged(1);
     }
 
     SetUnkB8(0x10, bVisible);
     m_oUnkD0.m_iUnk24 = bVisible;
 
-    if (Unk7F084614()) {
+    if (IsVisible()) {
         if (m_ucUnkB8 & 0x10)
-            Unk7F083C50();
+            PreRenderUpdate();
         else
-            Unk7F084708();
+            UpdateAttachments();
     }
 }
 
@@ -128,9 +128,9 @@ void ANTWorldEntityStaticMesh::Unk7F084620(TFLOAT a_fUnk)
         m_oUnkD0.m_fUnk28 = a_fUnk;
 }
 
-void ANTWorldEntityStaticMesh::Unk7F083C50()
+void ANTWorldEntityStaticMesh::PreRenderUpdate()
 {
-    ANTWorldEntity::Unk7F083C50();
+    ANTWorldEntity::PreRenderUpdate();
     TUnk7F059C10 *pMesh = &m_oUnkD0;
     if (pMesh->Unk2C())
         pMesh->m_pUnk2C->Unk7F05D8B4();

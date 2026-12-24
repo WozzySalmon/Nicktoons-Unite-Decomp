@@ -165,12 +165,12 @@ void ATerrainInterface::Unk7F046124(TUnk7F04616C *a_pArg)
         TUnk80196104::ms_pSingleton->Unk7F2AF7D0(1);
         if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();
-            pSection->m_pCollisionSet28E0->Unk7F0674F8(*pEntity->m_ppModel);
+            pSection->m_pCollisionSet28E0->Create(*pEntity->m_ppModel);
             pSection->m_pCollisionSet28E0->Unk7F00FCC8();
             pSection->m_oList28E4.Unk7F067E24(pSection->m_pCollisionSet28E0, pEntity);
             ACollisionObject *pFilter = &pSection->m_oFilter2900;
             pFilter->m_pList = &pSection->m_oList28E4;
-            ACollisionManager2::ms_pSingleton->Unk7F064710(pFilter);
+            ACollisionManager2::ms_pSingleton->AddObject(pFilter);
         }
     }
 

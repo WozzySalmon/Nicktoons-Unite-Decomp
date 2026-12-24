@@ -293,8 +293,8 @@ void TUnk7F00C614::Unk7F00CF20()
         m_apArrows[1]->m_uiFlags &= ~1;
     }
 
-    m_apArrows[0]->Unk7F2AC944(0.0f, -fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
-    m_apArrows[1]->Unk7F2AC944(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
+    m_apArrows[0]->SetTransform(0.0f, -fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
+    m_apArrows[1]->SetTransform(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
 
     // Both arrows scaled in height.
     m_apArrows[0]->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C);

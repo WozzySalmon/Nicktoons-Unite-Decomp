@@ -18,8 +18,8 @@ AJellyFishHarvesterBottom::~AJellyFishHarvesterBottom() {}
 void AJellyFishHarvesterBottom::Unk7F0E804C(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
-        Unk7F08461C(1);
+        SetVisible(1);
     } else {
-        Unk7F08461C(0);
+        SetVisible(0);
     }
 }

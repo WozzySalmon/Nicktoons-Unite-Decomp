@@ -82,10 +82,10 @@ void AProjectileCrockerPowerDrain::Unk05(const TVector4 &a_rUnk10, const TVector
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     const TVector4 &rDirection = oDirection;
     const TVector4 &rDown = TVector4::VEC_NEGY;
-    if (TMath::Abs(rDirection.Unk7F299154(rDown)) > 0.9f)
-        oMatrix.Unk7F2933F8(rDirection, TVector4::VEC_POSX);
+    if (TMath::Abs(rDirection.DotProduct3(rDown)) > 0.9f)
+        oMatrix.LookAtDirection(rDirection, TVector4::VEC_POSX);
     else
-        oMatrix.Unk7F2933F8(rDirection, rDown);
+        oMatrix.LookAtDirection(rDirection, rDown);
 
     m_oModel = TUnk7F05EF50::ms_pSingleton->Unk7F05F25C(TString8("crocker_missile", 0));
     m_oModel->Unk7F05C010(0);
@@ -132,7 +132,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
         TUnk7F063540Hits oHits;
 
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);
         if (m_fTime > 3.0f || (pHit && !pHit->m_pUnk34->IsA(&ACalamitous::ms_oClass))) {
             if (pHit && pHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
@@ -146,7 +146,7 @@ void AProjectileCrockerPowerDrain::Unk03(TFLOAT a_fDeltaTime)
             TVector4 oPosition = TVector4::VEC_ZERO;
             if (m_pHitPlayer) {
                 TFLOAT fHeight = 3.0f;
-                if (ACollisionManager2::ms_pSingleton->Unk7F063540(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
+                if (ACollisionManager2::ms_pSingleton->CollideRay(m_vUnk10, TVector4::VEC_POSY, fHeight, &oHits,
                                                              m_pOwner->m_pUnk20, TNULL, 1, -0xB1, 0x27))
                     oPosition = m_vUnk10 + TVector4::VEC_POSY * fHeight;
                 else
@@ -280,7 +280,7 @@ void AProjectileCrockerPowerDrain::Unk7F16F424()
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
             AMotorComponent *pMotor = (AMotorComponent *)pEntity->m_oComponents.m_pMotor;
             if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
-                pEntity->Unk7F084650(static_cast<TObject *>(m_pOwner), 0x5B, &m_vUnk10);
+                pEntity->HandleMessage(static_cast<TObject *>(m_pOwner), 0x5B, &m_vUnk10);
         }
     }
 }
@@ -293,21 +293,21 @@ void AProjectileCrockerPowerDrain::Unk7F16F560(TFLOAT a_fDeltaTime)
     TVector4 &rUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
     TVector4 &rForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
 
-    TFLOAT fRight = rRight.Unk7F299154(m_vUnk130);
+    TFLOAT fRight = rRight.DotProduct3(m_vUnk130);
     TFLOAT fSign = TMath::Sign(fRight);
     TFLOAT fSpeed = fSign * 4.0f;
     fRight -= m_fTime * fSpeed;
     if (fRight * fSign < 0.0f)
         fRight = 0.0f;
 
-    TFLOAT fUp = rUp.Unk7F299154(m_vUnk130);
+    TFLOAT fUp = rUp.DotProduct3(m_vUnk130);
     fSign = TMath::Sign(fUp);
     fSpeed = fSign * 4.0f;
     fUp -= m_fTime * fSpeed;
     if (fUp * fSign < 0.0f)
         fUp = 0.0f;
 
-    TFLOAT fForward = rForward.Unk7F299154(m_vUnk130);
+    TFLOAT fForward = rForward.DotProduct3(m_vUnk130);
     TFLOAT fT = m_fTime + 0.3f;
     fForward += TMath::Abs(fT * fT * fT) * 10.0f;
     if (fForward > 20.0f)

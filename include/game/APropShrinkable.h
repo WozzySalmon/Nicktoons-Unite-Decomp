@@ -18,15 +18,15 @@ public:
     APropShrinkable();
     virtual ~APropShrinkable();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual TINT Unk7F084664() { return 1; } // slot 40
-    virtual bool Unk7F08466C() { return m_iUnk160 == 1; } // slot 41
-    virtual TINT Unk7F084674() { return m_iUnk160 == 3; } // slot 42
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual bool IsResizing() { return m_iUnk160 == 1; } // slot 41
+    virtual TINT IsResized() { return m_iUnk160 == 3; } // slot 42
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void Unk7F16BF0C(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 72: stores at +0x180
 
     // Called by slot 11 to test whether there is room to shrink.
@@ -64,8 +64,8 @@ class APropShrinkableWithTrigger : public APropShrinkable {
 public:
     APropShrinkableWithTrigger();
     virtual ~APropShrinkableWithTrigger();
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     TINT m_iUnk190;        // 0x190: set the first time the slot is used
     TUINT8 m_aUnk194[0xC]; // 0x194

@@ -29,12 +29,12 @@ TBOOL ACollisionObject::Unk7F069444(const TVector4 &a_rCenter, const TVector4 &a
         TVector4 vHalf = m_vUnk20;
         bResult = Unk7F06878C(a_rCenter, a_fUnk1, a_rHalf, a_pDistance, a_pOut, m_vUnk10, vHalf);
     } else
-        bResult = m_pList->Unk7F068144((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
+        bResult = m_pList->CollideSweptSphere((TINT)&a_rCenter, a_fUnk1, (TINT)&a_rHalf, (TINT)a_pDistance,
                                        (TINT)a_pOut, a_fUnk2, a_iUnk5, a_iUnk7, a_iUnk6);
     return bResult;
 }
 
-TBOOL ACollisionObject::Unk7F0694D4(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
+TBOOL ACollisionObject::SphereIntersectsAABB(const TVector4 &a_rSphere, const TVector4 &a_rCenter, const TVector4 &a_rHalf)
 {
     TVector4 vDelta = a_rSphere - a_rCenter;
     TFLOAT fX = __builtin_fabsf(vDelta.x);
@@ -71,9 +71,9 @@ TBOOL ACollisionObject::Unk7F069604(const TVector4 &a_rSphere, TINT a_i2, TINT a
 {
     TBOOL bResult;
     if (m_pList == TNULL)
-        bResult = Unk7F0694D4(a_rSphere, m_vUnk10, m_vUnk20);
+        bResult = SphereIntersectsAABB(a_rSphere, m_vUnk10, m_vUnk20);
     else
-        bResult = m_pList->Unk7F067FB4((TINT)&a_rSphere, a_i2, a_i3, a_i4, a_i5);
+        bResult = m_pList->CollideSphere((TINT)&a_rSphere, a_i2, a_i3, a_i4, a_i5);
     return bResult;
 }
 
@@ -88,7 +88,7 @@ TUnk7F0627ACRecord *Unk7F0627AC(void *a_pHits, TINT a_iUnk) __asm__("Unk7F0627AC
 void ACollisionObject::Unk7F069648(const TVector4 &a_rCenter, const TVector4 &a_rHalf, void *a_pHits, TINT a_iUnk)
 {
     if (m_pList != TNULL) {
-        m_pList->Unk7F0683C4((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
+        m_pList->CollideBox((TINT)&a_rCenter, (TINT)&a_rHalf, (TINT)a_pHits, a_iUnk);
         return;
     }
     if (TMath::AABBVsAABB(a_rCenter, a_rHalf, m_vUnk10, m_vUnk20, TNULL)) {

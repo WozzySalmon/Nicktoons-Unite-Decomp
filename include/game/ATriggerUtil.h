@@ -32,20 +32,20 @@ public:
     // Slot 2 has the name of ANTWorldEntity's slot 34: AEnemy and the props
     // put one function in both slots, so one override covers both. Reads
     // the targets' names.
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties) __asm__("fn_7F13EDB8"); // slot 2
+    virtual void ProcessParams(AEntityParams *a_pProperties) __asm__("fn_7F13EDB8"); // slot 2
 
     // Returns the name of the target at a_iIndex (empty when there is none).
-    TString8 Unk7F13EF18(TINT a_iIndex);
+    TString8 GetTargetName(TINT a_iIndex);
     // Adds a target holding a_pEntity (TFALSE for none).
-    TBOOL Unk7F13EFD0(ANTWorldEntity *a_pEntity);
+    TBOOL AddTarget(ANTWorldEntity *a_pEntity);
     // Sets the entity of the target at a_iIndex.
-    void Unk7F13F020(ANTWorldEntity *a_pEntity, TINT a_iIndex);
+    void SetTargetEntity(ANTWorldEntity *a_pEntity, TINT a_iIndex);
     // Forgets every target.
-    void Unk7F13F060();
+    void ClearTargets();
     // The entity of the first target (TNULL when there are none).
-    ANTWorldEntity *Unk7F13F218();
+    ANTWorldEntity *GetFirstTarget();
     // Passes a_pEntity to each target's entity (its slot 43).
-    void Unk7F13F230(ANTWorldEntity *a_pEntity);
+    void TriggerAllTargets(ANTWorldEntity *a_pEntity);
 
     List m_oList; // 0x0
 };

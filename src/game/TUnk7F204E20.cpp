@@ -86,14 +86,14 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pUnk54->GetDimensions(fW, fH);
 
     m_pUnk50 = new T2GUIRectangle();
-    m_pUnk50->Unk7F2AE640(fW, fH);
+    m_pUnk50->Create(fW, fH);
     m_pUnk50->SetAttachment(4, 4);
     m_pUnk50->Show();
     m_pUnk50->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
 
     const TCHAR *szBar = "Bar";
     m_pUnk60 = new T2GUIRectangle();
-    m_pUnk60->Unk7F2AE640(fW * pBlock->m_fUnk70, fH);
+    m_pUnk60->Create(fW * pBlock->m_fUnk70, fH);
     m_pUnk60->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pUnk60->SetAttachment(5, 5);
     m_pUnk60->Show();
@@ -111,7 +111,7 @@ TUnk7F204E20::TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLO
     m_pUnk60->AddChildTail(m_pUnk5C);
 
     m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Unk7F2AE640(fW * pBlock->m_fUnk78, fH);
+    m_pUnk68->Create(fW * pBlock->m_fUnk78, fH);
     m_pUnk68->SetAttachment(3, 3);
     m_pUnk68->SetColour(Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.0f));
     m_pUnk68->Show();

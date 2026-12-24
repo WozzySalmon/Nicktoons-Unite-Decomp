@@ -17,9 +17,9 @@ public:
     ADoomsdayTrooperShielded(TINT a_iUnk = 0);
     virtual ~ADoomsdayTrooperShielded(); // slot 1: fn_7F0D34AC
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT Unk145(); // slot 145: returns 8
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TINT Unk7F0D17D0(); // slot 179: returns 1

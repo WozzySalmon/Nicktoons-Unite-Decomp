@@ -25,7 +25,7 @@ void TUnk7F202744::SetText(const TWCHAR *a_wszText, TUnk801956C0 *a_pFont, TFLOA
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     SetDimensions(fWidth, Unk7F2AD1B8(pFont));
     m_fUnk68 = Unk7F2AD1B8(pFont) + a_fSpacing;
-    Unk7F2AC944(0.0f, m_fUnk68, 0.0f);
+    SetTransform(0.0f, m_fUnk68, 0.0f);
     m_uiFlags |= 1;
 }
 
@@ -40,7 +40,7 @@ void TUnk7F202744::Tick(TFLOAT a_fDeltaTime)
         m_fUnk68 -= a_fDeltaTime * 25.0f;
         if (-m_fUnk68 > m_fUnk64)
             m_uiFlags &= ~1;
-        Unk7F2AC944(0.0f, m_fUnk68, 0.0f);
+        SetTransform(0.0f, m_fUnk68, 0.0f);
         T2GUIElement::Tick(a_fDeltaTime);
     }
 }

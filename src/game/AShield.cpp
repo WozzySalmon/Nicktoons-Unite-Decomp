@@ -34,7 +34,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     : ANTWorldEntityAnimated(a_rName), m_iUnk15C(0), m_pUnk160(static_cast<ANTWorldEntity *>(a_pOwner)), m_iUnk164(0),
       m_iUnk16C(-1), m_iUnk170(-1), m_fUnk174(a_fUnk)
 {
-    ANTWorldEntityAnimated::Unk7F083FF4(TMatrix44::IDENTITY);
+    ANTWorldEntityAnimated::SetMatrix(TMatrix44::IDENTITY);
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
 
     ACollisionModelSet *pSet;
@@ -51,8 +51,8 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
         m_pUnk20->m_pList = pList;
     }
 
-    Unk7F082B04(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
-    ANTWorldEntityAnimated::Unk7F08461C(0);
+    SetHalfSize(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
+    ANTWorldEntityAnimated::SetVisible(0);
     m_pAnimD0->GetModelRef()->Unk7F05C808();
     m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
     TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
@@ -67,7 +67,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pModel168->Unk7F05C808();
     m_pModel168->Unk7F05CD80(1);
     m_pModel168->SetUnk20(vUnk);
-    Unk7F0823C4(0);
+    SetInHash(0);
 }
 
 AShield::~AShield()
@@ -99,17 +99,17 @@ void AShield::Unk7F1EC8E0()
     pSet->Unk7F023B34(m_pAnimation);
 }
 
-void AShield::Unk7F082B04(const TVector4 &a_rcColour)
+void AShield::SetHalfSize(const TVector4 &a_rcColour)
 {
     m_pUnk20->m_vUnk20 = a_rcColour;
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
 void AShield::Unk7F1ECAC4()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     m_iUnk15C = 1;
-    Unk7F08461C(1);
+    SetVisible(1);
     m_pUnk20->m_iUnk38 = 0x20;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -117,16 +117,16 @@ void AShield::Unk7F1ECAC4()
     }
     Unk7F1ED36C();
     m_pModel168->Unk7F05C010(1);
-    Unk7F0823C4(1);
+    SetInHash(1);
     Unk7F1ECCA4(1);
 }
 
 void AShield::Unk7F1ECBF8()
 {
     Unk7F1ECCA4(0);
-    Unk7F0823C4(0);
+    SetInHash(0);
     m_iUnk15C = 0;
-    Unk7F08461C(0);
+    SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
     m_pModel168->Unk7F05C010(0);
     TUnk7F1ED53C **pp = m_apUnk150;
@@ -154,10 +154,10 @@ void AShield::Unk7F1ECD24(const TVector4 &a_rPosition, const TVector4 &a_rDirect
     Unk7F1ECBF8();
     static_cast<APlayerEntity *>(pOwner)->Unk7F0A0190(-5);
     static_cast<APlayerEntity *>(pOwner)->Unk7F0A5668(0);
-    pOwner->Unk7F084810(2, -1.0f);
+    pOwner->SetState(2, -1.0f);
 }
 
-void AShield::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C != 0) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
@@ -193,11 +193,11 @@ void AShield::Unk7F1ED048()
     }
 }
 
-void AShield::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShield::Tick(TFLOAT a_fDeltaTime)
 {
     Unk7F1ED048();
     Unk7F1ED36C();
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     TFLOAT fLargest = m_apUnk150[0]->Unk7F1EDE8C();
     for (TINT i = 1; i < 3; i++) {
         TFLOAT f = m_apUnk150[i]->Unk7F1EDE8C();
@@ -231,9 +231,9 @@ TBOOL AShield::Unk7F1ED224(void *a_pUnk)
     return 0;
 }
 
-void AShield::Unk7F084118(const TVector4 &a_rcPosition)
+void AShield::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     TVector4 v(a_rcPosition);
     v.y += m_fUnk174 * -0.65f;
     m_pUnk20->m_vUnk10 = v;
@@ -247,9 +247,9 @@ void AShield::Unk7F084118(const TVector4 &a_rcPosition)
     } while (--i);
 }
 
-void AShield::Unk7F083C50()
+void AShield::PreRenderUpdate()
 {
-    ANTWorldEntityAnimated::Unk7F083C50();
+    ANTWorldEntityAnimated::PreRenderUpdate();
     m_pModel168->Unk7F05D8B4();
 }
 
@@ -257,7 +257,7 @@ void AShield::Unk7F1ED36C()
 {
     TVector4 vOffset;
     static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);
-    Unk7F084118(m_pUnk160->m_vTranslation + vOffset);
+    SetPosition(m_pUnk160->m_vTranslation + vOffset);
 }
 
 // The original's last function constant, -1.0f, belongs to no function left

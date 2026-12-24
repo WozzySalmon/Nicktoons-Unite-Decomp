@@ -16,7 +16,7 @@
 
 extern TUnk7F013380 *lbl_80195FFC;
 
-void Unk7F2AC944(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("Unk7F2AC944__12T2GUIElementfff");
+void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
 void Unk7F012460(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
 void Unk7F0124B0(void *, TINT, TINT, const PPropertyValue &) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void Unk7F1CAAEC(void *, TINT) __asm__("SetInputEvent__20AInGameMainMenuStatePv");
@@ -93,12 +93,12 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
 void AControllerRemovedState::Unk7F013AA0()
 {
     if (m_iUnk2C0 != 0) {
-        AGameState::Unk7F0111E8();
+        AGameState::RemoveSelf();
         TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
         Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->Unk7F027F8C());
         g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
     } else {
-        AGameState::Unk7F0111E8();
+        AGameState::RemoveSelf();
     }
 }
 
@@ -119,7 +119,7 @@ void AControllerRemovedState::OnInsertion()
     m_iUnk64 = g_oTheApp.m_unk74;
     g_oTheApp.SetUnk74(0);
     m_iUnk2C4 = ASoundManager::ms_pSingleton->Unk7F03E3B8();
-    ASoundManager::ms_pSingleton->Unk7F03E1AC(1);
+    ASoundManager::ms_pSingleton->PauseAllCues(1);
 }
 
 void AControllerRemovedState::OnRemoval()
@@ -135,7 +135,7 @@ void AControllerRemovedState::OnRemoval()
 
     ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0), 0);
     ASoundManager::ms_pSingleton->Unk7F03E060(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0), 0);
-    ASoundManager::ms_pSingleton->Unk7F03E1AC(m_iUnk2C4);
+    ASoundManager::ms_pSingleton->PauseAllCues(m_iUnk2C4);
 }
 
 TINT AControllerRemovedState::Unk7F013DD0(TInputDeviceController *a_pDevice)

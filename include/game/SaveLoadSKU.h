@@ -40,13 +40,13 @@ public:
     virtual TINT Unk35();
 
     // Cancels and deletes the job (AApplication).
-    void Unk7F241110();
+    void CancelJob();
     // Shows a message for a_fTime seconds (TNULL hides it).
     void ShowText(const TWCHAR *a_wszText, TFLOAT a_fTime);
     // Fills the save file's comment and its icon and banner pictures.
     void Unk7F241544();
     // Unmounts the card if the callbacks said so.
-    void Unk7F24168C();
+    void UnmountIfNeeded();
     void SetTextVisible(TBOOL a_bVisible);
     // (The jobs' "mode is 3 or 4" tests compare twice, which an inline
     // getter gives; a direct read is folded into one range test. The
@@ -55,7 +55,7 @@ public:
     void SetTextTime(TFLOAT a_fTime);
 
     // The memory-card callbacks: they ask for the card to be unmounted.
-    static void Unk7F2416D4(TINT a_iChannel, TINT a_iResult);
+    static void OnCardMounted(TINT a_iChannel, TINT a_iResult);
     static void Unk7F241704();
 
 private:

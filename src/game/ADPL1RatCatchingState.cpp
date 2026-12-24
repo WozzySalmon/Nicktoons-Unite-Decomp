@@ -39,7 +39,7 @@ ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
     m_pUnk6C = TNULL;
     m_pUnk64 = ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "RatRoomDoor"));
     if (m_pUnk64 != TNULL)
-        m_pUnk64->Unk7F08467C(TNULL, TNULL);
+        m_pUnk64->OnTriggered(TNULL, TNULL);
     m_pUnk68 = ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "OvershadowBoxDoor"));
     AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), "BoxGhost")));
     if (pBoxGhost != TNULL)
@@ -73,7 +73,7 @@ TBOOL ADPL1RatCatchingState::Unk27(TFLOAT a_fDeltaTime)
             m_iState5C = 1;
             m_fTimer60 = 4.0f;
             if (m_pUnk68 != TNULL)
-                m_pUnk68->Unk7F08467C(TNULL, TNULL);
+                m_pUnk68->OnTriggered(TNULL, TNULL);
         }
         return TTRUE;
     case 1:

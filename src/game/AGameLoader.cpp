@@ -25,7 +25,7 @@ TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
 
 // Other units' functions, named after their addresses.
 void Unk7F13F0E4() __asm__("fn_7F13F0E4");
-void Unk7F13F178() __asm__("fn_7F13F178");
+void DestroyNodePool() __asm__("fn_7F13F178");
 void Unk7F1EF144();
 void Unk7F1EF1AC();
 void Unk7F025878() __asm__("fn_7F025878");
@@ -80,7 +80,7 @@ void AGameLoader::Unk7F00FE10()
     ADeathZone::Unk7F15E88C();
     TUnk80195CD4::ms_pSingleton->Unk7F062B1C();
     AAIWaypoint::sm_FreeList.DeleteAll();
-    Unk7F13F178();
+    DestroyNodePool();
     TUnk7F1EF680List::Unk7F1EFDAC();
     Unk7F1EF1AC();
     TUnk7F2B38EC::Unk7F2B3964();

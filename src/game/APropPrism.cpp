@@ -45,14 +45,14 @@ APropPrism::~APropPrism()
     }
 }
 
-void APropPrism::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPrism::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    this->ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    this->ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 oColour(0.1f, 0.1f, 0.1f, 1.0f);
-    Unk7F082B04(oColour);
-    Unk7F0827A0();
+    SetHalfSize(oColour);
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = oColour;
 
     TPString8 strType;
@@ -95,15 +95,15 @@ void APropPrism::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void APropPrism::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPrism::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 != 1) {
         Unk7F134740();
-        this->ATriggerUtil::Unk7F13F230(this);
+        this->ATriggerUtil::TriggerAllTargets(this);
     }
 }
 
-void APropPrism::Unk7F084654()
+void APropPrism::PostCreate()
 {
     TINT i;
     {
@@ -111,7 +111,7 @@ void APropPrism::Unk7F084654()
         oPos.y -= 1.0f;
         for (i = 0; i < 5; i++) {
             if (m_arefUnk110[i]) {
-                m_arefUnk110[i]->Unk7F05BBDC(Unk7F083F24());
+                m_arefUnk110[i]->Unk7F05BBDC(GetTransform());
                 m_arefUnk110[i]->Unk7F05BEC0(oPos);
                 oPos.y -= 4.827833176f;
             }
@@ -121,7 +121,7 @@ void APropPrism::Unk7F084654()
         TVector4 oPos = m_vTranslation;
         TVector4 oDir;
         {
-            TMatrix44 oMatrix = Unk7F083F24();
+            TMatrix44 oMatrix = GetTransform();
             oMatrix.GetBasisVector4(BASISVECTOR_FORWARD, oDir);
         }
         oDir.w = 1.0f;
@@ -135,18 +135,18 @@ void APropPrism::Unk7F084654()
             }
         }
         if (m_refUnk13C)
-            m_refUnk13C->Unk7F05BBDC(Unk7F083F24());
+            m_refUnk13C->Unk7F05BBDC(GetTransform());
     }
 }
 
-void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPrism::Tick(TFLOAT a_fDeltaTime)
 {
     if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         Unk7F1347CC(0);
     else if (m_iUnk170 == 1)
         Unk7F1347CC(1);
 
-    AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropStatic::Tick(a_fDeltaTime);
 
     if (m_iUnk170 == 1) {
         m_fUnk144 += a_fDeltaTime;
@@ -179,9 +179,9 @@ void APropPrism::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropPrism::Unk7F083C50()
+void APropPrism::PreRenderUpdate()
 {
-    AWorldPropStatic::Unk7F083C50();
+    AWorldPropStatic::PreRenderUpdate();
     for (TINT i = 0; i < 11; i++) {
         if (m_arefUnk110[i])
             m_arefUnk110[i]->Unk7F05D8B4();
@@ -201,7 +201,7 @@ void APropPrism::Unk7F134740()
     m_fUnk144 = 0.0f;
 }
 
-TINT APropPrism::Unk7F084614()
+TINT APropPrism::IsVisible()
 {
     return 1;
 }

@@ -53,7 +53,7 @@ void APickupLife::Unk7F142384()
 {
     APickupSphere::Unk7F142384();
     m_fUnk248 = 1.0f;
-    m_pUnk240->Unk7F021188(1);
+    m_pUnk240->SetVisible(1);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
     m_pUnk240->GetModelRef()->Unk7F05C808();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
@@ -71,7 +71,7 @@ void APickupLife::Unk7F142E48(TINT a_iUnk)
     if (m_iUnk130 != 4 && m_iUnk130 != 1)
         bFlag = TTRUE;
     if (bFlag)
-        m_pUnk240->Unk7F021188(a_iUnk ^ 1);
+        m_pUnk240->SetVisible(a_iUnk ^ 1);
 }
 
 void APickupLife::Unk7F144D98(const TString8 &a_rName)
@@ -90,7 +90,7 @@ void APickupLife::Unk7F144D98(const TString8 &a_rName)
     m_pUnk240->GetModelRef()->Unk7F05C808();
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
     Unk7F145064();
-    m_pUnk240->Unk7F021188(0);
+    m_pUnk240->SetVisible(0);
     m_pUnk240->PlayAnimation(g_strUnk80196E60);
     m_pUnk240->GetModelRef()->m_uiUnk14 |= 0x10;
 }
@@ -105,15 +105,15 @@ void APickupLife::Unk7F145064()
     pAnim->Unk7F023B34(m_pUnk244);
 }
 
-void APickupLife::Unk7F084118(const TVector4 &a_rcPosition)
+void APickupLife::SetPosition(const TVector4 &a_rcPosition)
 {
-    APickupSphere::Unk7F084118(a_rcPosition);
+    APickupSphere::SetPosition(a_rcPosition);
     TVector4 vPos = m_vTranslation;
-    m_pUnk240->Unk7F021188(1);
+    m_pUnk240->SetVisible(1);
     m_pUnk240->GetModelRef()->Unk7F05BD54(vPos, TVector4::VEC_POSX);
 }
 
-void APickupLife::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APickupLife::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 == 0) {
         TINT iFlag = m_ucUnkB8 & 0x10;
@@ -125,7 +125,7 @@ void APickupLife::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_fUnk248 += a_fDeltaTime * 0.5f;
         TMath::Clip(m_fUnk248, 1.0f, 1.5f);
         (*(AModelInstance **)&m_aUnk180)->m_vUnk20.Set(m_fUnk248, m_fUnk248, m_fUnk248, 1.0f);
-        APickupSphere::Unk7F082B5C(a_fDeltaTime);
+        APickupSphere::Tick(a_fDeltaTime);
     }
 }
 
@@ -138,11 +138,11 @@ void APickupLife::Unk7F1428AC()
     APickupSphere::Unk7F1428AC();
 }
 
-void APickupLife::Unk7F083C50()
+void APickupLife::PreRenderUpdate()
 {
     if (m_pUnk240 != TNULL)
         m_pUnk240->GetModelRef()->Unk7F05D8B4();
-    APickupSphere::Unk7F083C50();
+    APickupSphere::PreRenderUpdate();
 }
 
 // Inline: the original emits it after the static initialiser.

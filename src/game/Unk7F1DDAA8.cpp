@@ -97,7 +97,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTar
     m_iUnk6C = 1;
     TVector4 vTarget = a_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
-    TMath::Clip(fHeight, vTarget.y - (a_pTarget->Unk7F084640()->y * 2.0f), vTarget.y);
+    TMath::Clip(fHeight, vTarget.y - (a_pTarget->GetHalfSize()->y * 2.0f), vTarget.y);
     m_vUnk80 = a_rPos;
     vTarget.y = fHeight;
     TVector4 vDirection = vTarget - a_rPos;
@@ -109,7 +109,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DDF50(const TVector4 &a_rPos, ANTWorldEntity *a_pTar
         m_iCount = 3;
     vDirection.Multiply(1.0f / fLength);
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    mTransform.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     *(TVector4 *)&mTransform.m_f41 = a_rPos;
     for (TINT i = 0; i < m_iCount; i++) {
         TVector4 vScale(1.0f, 0.0001f, 1.0f, 1.0f);
@@ -135,7 +135,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE254(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
             m_fUnk70 = m_fUnk78;
             TVector4 vTarget = m_pTarget->m_vTranslation;
             TFLOAT fHeight = a_rPos.y;
-            TMath::Clip(fHeight, vTarget.y - m_pTarget->Unk7F084640()->y * 2.0f, vTarget.y);
+            TMath::Clip(fHeight, vTarget.y - m_pTarget->GetHalfSize()->y * 2.0f, vTarget.y);
             vTarget.y = fHeight;
             TVector4 vDirection = vTarget - a_rPos;
             TFLOAT fLength = vDirection.Magnitude();
@@ -201,7 +201,7 @@ void TUnk7F1DDAA8Aim::Unk7F1DE668(const TVector4 &a_rPos, TFLOAT a_fDeltaTime)
 {
     TVector4 vTarget = m_pTarget->m_vTranslation;
     TFLOAT fHeight = a_rPos.y;
-    TMath::Clip(fHeight, vTarget.y - (m_pTarget->Unk7F084640()->y * 2.0f), vTarget.y);
+    TMath::Clip(fHeight, vTarget.y - (m_pTarget->GetHalfSize()->y * 2.0f), vTarget.y);
     vTarget.y = fHeight;
     TVector4 vDirection = vTarget - a_rPos;
     TFLOAT fLength = vDirection.Magnitude();

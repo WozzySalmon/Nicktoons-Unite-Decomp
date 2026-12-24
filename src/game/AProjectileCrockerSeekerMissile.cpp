@@ -67,7 +67,7 @@ static inline APlayerEntity &AsPlayer(TObject &a_rObject) { return static_cast<A
 void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
 {
     TVector4 oVector(m_pUnk54->m_vTranslation);
-    TVector4 *pVector = m_pUnk54->Unk7F084640();
+    TVector4 *pVector = m_pUnk54->GetHalfSize();
     oVector.y -= pVector->y * 0.5f;
 
     m_fUnk5C += a_fDeltaTime;
@@ -95,14 +95,14 @@ void AProjectileCrockerSeekerMissile::Unk03(TFLOAT a_fDeltaTime)
     if (lbl_801984F0 < fDistance) {
         TUnk7F063540Hits oHits;
 
-        ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             oPrevious, oDirection, fDistance, &oHits, m_pUnk50->m_pUnk20,
             TNULL, 0, iMask, lbl_80198068);
         if (pRayHit) {
             if (!pRayHit->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
                 if (pRayHit->m_pUnk34->IsA(&APlayerEntity::ms_oClass)) {
                     TVector4 oHit = oPrevious + oDirection * fDistance;
-                    AsPlayer(*pRayHit->m_pUnk34).Unk7F084650(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
+                    AsPlayer(*pRayHit->m_pUnk34).HandleMessage(static_cast<TObject *>(m_pUnk50), 0x5A, &oHit);
                 }
                 Unk06();
             }

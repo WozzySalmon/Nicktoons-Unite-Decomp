@@ -396,7 +396,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
         ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), pInst->m_szArg1, TNULL));
         if (pEntity)
-            pEntity->Unk7F08467C(TNULL, TNULL);
+            pEntity->OnTriggered(TNULL, TNULL);
     } else {
         ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
         if (pActor != TNULL) {

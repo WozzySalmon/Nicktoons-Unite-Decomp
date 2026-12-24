@@ -23,23 +23,23 @@ AAvoidanceBarrier::~AAvoidanceBarrier()
     delete m_pUnk20;
 }
 
-void AAvoidanceBarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AAvoidanceBarrier::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
-    TVector4 oVec = Unk7F0847A8();
+    ANTWorldEntity::SetMatrix(a_rcTransform);
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
 }
 
-void AAvoidanceBarrier::Unk7F084118(const TVector4 &a_rcPosition)
+void AAvoidanceBarrier::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
-    TVector4 oVec = Unk7F0847A8();
+    ANTWorldEntity::SetPosition(a_rcPosition);
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
 }
 
-void AAvoidanceBarrier::Unk7F082B04(const TVector4 &a_rcColour)
+void AAvoidanceBarrier::SetHalfSize(const TVector4 &a_rcColour)
 {
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_pUnk20->m_vUnk20 = a_rcColour;
-    Unk7F0827A0();
+    UpdateRadius();
 }

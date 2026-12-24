@@ -57,7 +57,7 @@ void TUnk7F03800C::SetTexture(const TCHAR *a_szName)
             TINT iWidth = TMath::Round(fWidth * (s_aiTUnk7F03800CColumnWidths[iColumn] / fTotalWidth));
             strName.Format("%s_%d.tga", a_szName, iTile + 1);
             m_apUnk50[iTile] = new T2GUIPolygon();
-            m_apUnk50[iTile]->Unk7F2AE3F0(4);
+            m_apUnk50[iTile]->CreateBuffers(4);
             m_apUnk50[iTile]->SetAttachment(0, 0);
             ASpriteMaterial *pMaterial =
                 (ASpriteMaterial *)lbl_80196140->GetUnk00()->CreateMaterialFromName(strName.m_pBuffer);

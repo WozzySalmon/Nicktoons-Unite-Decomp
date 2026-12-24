@@ -67,7 +67,7 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = 100.0f;
     TUnk7F063540Hits oHits;
 
-    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, TNULL,
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, 1, -0xB1, 0x27);
     if (pResult && pResult->m_iUnk3C == 0) {
         TVector4 vHit = vStart + vDirection * fDistance;

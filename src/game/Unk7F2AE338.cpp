@@ -27,7 +27,7 @@ T2GUIPolygon::~T2GUIPolygon()
         delete[] m_pFloats54;
 }
 
-void T2GUIPolygon::Unk7F2AE3F0(TINT a_iCount)
+void T2GUIPolygon::CreateBuffers(TINT a_iCount)
 {
     m_iUnk50 = a_iCount;
     m_pFloats54 = (TFLOAT *)new TVector2[a_iCount];

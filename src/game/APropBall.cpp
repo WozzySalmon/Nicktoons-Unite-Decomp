@@ -24,7 +24,7 @@ APropBall::APropBall()
     : APropPickupable(1.0f, 0, 1, 0.65f, 0.05f)
 {
     TVector4 v(0.2f, 0.2f, 0.2f, 1.0f);
-    Unk7F082B04(v);
+    SetHalfSize(v);
     Unk7F1246DC(g_strUnk80196BE4);
     Unk7F1244CC();
 }
@@ -43,9 +43,9 @@ APropBall::~APropBall()
     }
 }
 
-void APropBall::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropBall::Tick(TFLOAT a_fDeltaTime)
 {
-    APropPickupable::Unk7F082B5C(a_fDeltaTime);
+    APropPickupable::Tick(a_fDeltaTime);
 }
 
 void APropBall::Unk7F1244CC()
@@ -58,7 +58,7 @@ void APropBall::Unk7F1244CC()
             pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = *Unk7F084640();
+            m_pUnk20->m_vUnk20 = *GetHalfSize();
         }
     }
 }
@@ -75,14 +75,14 @@ void APropBall::Unk7F1246DC(TPString8 &a_rName)
     m_pAnimD0->GetModelRef()->Unk7F05C808();
 }
 
-void APropBall::Unk7F08461C(TINT a_iUnk)
+void APropBall::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_pAnimD0)
-        m_pAnimD0->Unk7F021188(a_iUnk);
+        m_pAnimD0->SetVisible(a_iUnk);
 }
 
-void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropBall::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pOtherClass = &ANTCharEntity::ms_oClass;
     TClass *pClass = a_rObject.GetClass();
@@ -93,9 +93,9 @@ void APropBall::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2,
     }
 }
 
-void APropBall::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBall::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
-    APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
 // Stands in for a function the linker stripped: its -1.0f is the last

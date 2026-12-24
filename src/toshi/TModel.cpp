@@ -77,7 +77,7 @@ void TModelCollisionData::Unk7F2A4E7C()
     m_vecCollGroups.Clear();
 }
 
-TINT TModelCollisionData::Unk7F2A4EE0(TINT a_iFace)
+TINT TModelCollisionData::GetGroupForTriangleImp(TINT a_iFace)
 {
     TINT iNumGroups = m_vecCollGroups.Size();
     TINT iNumFaces = 0;

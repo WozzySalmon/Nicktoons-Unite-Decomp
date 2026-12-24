@@ -82,11 +82,11 @@ public:
     void Normalise();
     TFLOAT NormaliseMag();
     // x * x' + y * y' + z * z' (DotProduct3, static or member).
-    TFLOAT Unk7F299154(const TVector4 &a_rcVec) const;
+    TFLOAT DotProduct3(const TVector4 &a_rcVec) const;
     // OpenBarnyard's static DotProduct3, inline over the member. Passing a
     // local through it makes ProDG form the local's address again at the call
     // instead of reusing a saved register (AProjectileFreezeRayCharged).
-    static TFLOAT DotProduct3(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.Unk7F299154(a_rcVec2); }
+    static TFLOAT DotProduct3(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2) { return a_rcVec1.DotProduct3(a_rcVec2); }
     static TFLOAT DistanceSq(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT Distance(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);
     static TFLOAT DistanceXZ(const TVector4 &a_rcVec1, const TVector4 &a_rcVec2);

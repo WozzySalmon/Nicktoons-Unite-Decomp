@@ -33,13 +33,13 @@ public:
     // that is phasing is near.
     // (Not matched yet: the original puts the glow colour's multiply setup
     // in the near branch and the zero colour after it.)
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime) __asm__("fn_7F13DE64"); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F13DE64"); // slot 11
     // Slots 12 and 14 move the prop, then update the AABB's centre, the
     // model and the entity hash.
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform) __asm__("fn_7F13D90C"); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition) __asm__("fn_7F13DAB8"); // slot 14
     // Reads "AABBDimensions", "Phaseable" and "Solid".
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
 
     // Creates the prop at a transform with an AABB and a model name. No
     // fourth argument: neither this nor APropTramp's override reads r7,

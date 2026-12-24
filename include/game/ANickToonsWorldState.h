@@ -90,7 +90,7 @@ public:
 
     void Unk7F03CBE8(TINT a_iValue) __asm__("Unk7F03CBE8__13ASoundManageri");
     void Unk7F03E060(TPString8 *a_pName, TINT a_iUnk) __asm__("Unk7F03E060__13ASoundManagerRC9TPString8i");
-    void Unk7F03E1AC(TINT a_iUnk) __asm__("Unk7F03E1AC__13ASoundManageri");
+    void PauseAllCues(TINT a_iUnk) __asm__("PauseAllCues__13ASoundManageri");
     TINT Unk7F03E3B8() __asm__("Unk7F03E3B8__13ASoundManager");
     // Used by AApplication.
     TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");

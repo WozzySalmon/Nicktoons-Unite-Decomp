@@ -24,10 +24,10 @@ public:
     APropStamper();
     virtual ~APropStamper();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     void Unk7F138FF8();
     TINT Unk7F139284(const char *a_pName);

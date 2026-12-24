@@ -15,11 +15,11 @@ AActorHarvesterSuck::~AActorHarvesterSuck()
 {
 }
 
-void AActorHarvesterSuck::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AActorHarvesterSuck::Tick(TFLOAT a_fDeltaTime)
 {
     TUnk7F1E5474 *pUnk = &m_oUnk170;
     if (m_oUnk170.m_iUnk00 != 0) {
-        TVector4 vDir = Unk7F084050();
+        TVector4 vDir = GetFacing();
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
         TVector4 vPos = GetTranslation();
@@ -27,13 +27,13 @@ void AActorHarvesterSuck::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TVector4 vTarget = vPos + vDir * -2.0f;
         pUnk->Unk7F1E5BF8(a_fDeltaTime, &m_vTranslation, &vDir, vTarget);
     }
-    AActor::Unk7F082B5C(a_fDeltaTime);
+    AActor::Tick(a_fDeltaTime);
 }
 
-void AActorHarvesterSuck::Unk7F08461C(TINT a_iUnk)
+void AActorHarvesterSuck::SetVisible(TINT a_iUnk)
 {
     if (a_iUnk != 0) {
-        TVector4 vDir = Unk7F084050();
+        TVector4 vDir = GetFacing();
         TUnk7F1E5474 *pUnk = &m_oUnk170;
         vDir.y = 0.0f;
         vDir.NormaliseXZ();
@@ -47,7 +47,7 @@ void AActorHarvesterSuck::Unk7F08461C(TINT a_iUnk)
     }
 }
 
-void AActorHarvesterSuck::Unk7F083C50()
+void AActorHarvesterSuck::PreRenderUpdate()
 {
     m_oUnk170.Unk7F1E5CEC();
 }

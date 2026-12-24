@@ -237,13 +237,13 @@ void TUnk7F1CF054::Unk7F1CFB28()
     m_pUnk50->m_iUnk30 = m_pUnk50->m_iUnk2C = 4;
     TFLOAT fWidth, fHeight;
     m_pUnk68->GetDimensions(fWidth, fHeight);
-    m_pUnk50->Unk7F2AC944(fX, fHeight + 25.0f, fX);
+    m_pUnk50->SetTransform(fX, fHeight + 25.0f, fX);
     pRoot->GetDimensions(fWidth, fHeight);
     m_pUnk50->SetDimensions(fWidth * 0.75f, 300.0f);
 
     T2GUITextureSection *pSection = T2GUITextureSectionManager::GetTextureSection("HighlightBar");
     m_pUnk74 = new T2GUIRectangle();
-    m_pUnk74->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
+    m_pUnk74->Create(pSection->GetWidth(), pSection->GetHeight());
     m_pUnk74->Unk7F2AE710(pSection);
     m_pUnk74->m_iUnk30 = m_pUnk74->m_iUnk2C = 4;
     m_pUnk74->SetColour(0x1950557F);
@@ -258,15 +258,15 @@ void TUnk7F1CF054::Unk12()
     TFLOAT fBottom = 1.0f - m_fUnk84 / fTotal;
     TFLOAT fTop = 1.0f - m_fUnk7C / fTotal;
     TFLOAT fHalf = fTotal * 0.5f;
-    m_pUnk68->Unk7F2AC944(0.0f, -fHalf * fBottom - 15.0f, 0.0f);
-    m_pUnk50->Unk7F2AC944(0.0f, fHalf * fTop + 15.0f, 0.0f);
+    m_pUnk68->SetTransform(0.0f, -fHalf * fBottom - 15.0f, 0.0f);
+    m_pUnk50->SetTransform(0.0f, fHalf * fTop + 15.0f, 0.0f);
     m_pUnk68->m_uiFlags &= ~1;
     m_pUnk50->m_uiFlags &= ~1;
     TUnk7F203B2C *pPrompt = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pUnk8C = pPrompt;
     pPrompt->Unk7F203D2C();
     m_pUnk8C->m_iUnk30 = m_pUnk8C->m_iUnk2C = 7;
-    m_pUnk8C->Unk7F2AC944(0.0f, 25.0f, 0.0f);
+    m_pUnk8C->SetTransform(0.0f, 25.0f, 0.0f);
     m_pUnk50->AddChildTail(m_pUnk8C);
     m_oStack.Push(&m_pUnk8C);
     Unk7F1CFF98(0.0f);
@@ -328,7 +328,7 @@ void TUnk7F1D06E4::Unk12()
         fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new T2GUIElement();
         m_ppUnk58[i]->SetAttachment(1, 1);
-        m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
+        m_ppUnk58[i]->SetTransform(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
         m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
         m_ppUnk54[i] = new T2GUITextBox();
@@ -384,7 +384,7 @@ void TUnk7F1D0704::Unk12()
         fWidth = pFont->GetWidth(wszText, 0.7f);
         m_ppUnk58[i] = new T2GUIElement();
         m_ppUnk58[i]->SetAttachment(1, 1);
-        m_ppUnk58[i]->Unk7F2AC944(0.0f, fY, 0.0f);
+        m_ppUnk58[i]->SetTransform(0.0f, fY, 0.0f);
         m_ppUnk58[i]->SetDimensions(fWidth, fStep);
         m_pUnk50->m_pUnk9C->AddChildTail(m_ppUnk58[i]);
         m_ppUnk54[i] = new T2GUITextBox();

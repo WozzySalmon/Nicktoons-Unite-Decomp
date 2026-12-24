@@ -20,7 +20,7 @@ void ADoomsdayTrooperBehaviour::DeinitialiseClass() { g_oUnk801283F8.Unk7F1C29DC
 ADoomsdayTrooperBehaviour::ADoomsdayTrooperBehaviour() : m_iUnk120(0) {}
 ADoomsdayTrooperBehaviour::~ADoomsdayTrooperBehaviour() {}
 
-void ADoomsdayTrooperBehaviour::Unk7F1B7760()
+void ADoomsdayTrooperBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -28,11 +28,11 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iSchedule;
-    if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
         iSchedule = 0x1C;
         switch (Unk7F0D20E8(Unk7F0C3568())) {
         case 8:
@@ -50,7 +50,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B7760()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ADoomsdayTrooperSchedule>()->StartSchedule(iSchedule);
 }
 
 TINT ADoomsdayTrooperBehaviour::Unk7F0C1E2C(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
@@ -64,7 +64,7 @@ TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_i
 {
     void *pFound = Unk7F0C1308(a_iUnk2);
     if (pFound) {
-        Unk7F1B9C64((TUnk7F0AEBDCNode *)pFound);
+        SetSelectedEnemy((TUnk7F0AEBDCNode *)pFound);
         return 1;
     }
     return 0;
@@ -72,7 +72,7 @@ TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_i
 
 TBOOL ADoomsdayTrooperBehaviour::Unk7F0C1E6C(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
 
-void ADoomsdayTrooperBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
+void ADoomsdayTrooperBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
     if (a_pTarget == TNULL || Unk7F1B833C(a_pTarget->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pTarget) {
@@ -85,7 +85,7 @@ void ADoomsdayTrooperBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
     }
 }
 
-TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
 {
     TFLOAT fBest = lbl_801984EC;
     TUnk7F0AEBDCNode *pBest = TNULL;
@@ -98,77 +98,77 @@ TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::Unk7F1B9C6C()
     }
     if (pBest)
         return pBest;
-    return AEnemyBehaviour::Unk7F1B9C6C();
+    return AEnemyBehaviour::ChooseEnemy();
 }
 
-TBOOL ADoomsdayTrooperBehaviour::Unk7F1B9CA0()
+TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
 {
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     if (pEnemy->Unk7F0D0ADC() != 0) {
-        TUnk7F0AEBDCNode *pTarget = (TUnk7F0AEBDCNode *)Unk7F1B9280();
+        TUnk7F0AEBDCNode *pTarget = (TUnk7F0AEBDCNode *)FindBestEnemy();
         if (pTarget == TNULL)
             return m_pUnk24.IsEmpty() ^ 1;
-        void *pId = Unk7F1B9338();
+        void *pId = GetSelectedEnemy();
         return pTarget->m_pUnk08 != pId;
     } else {
-        return AEnemyBehaviour::Unk7F1B9CA0();
+        return AEnemyBehaviour::NeedsNewEnemy();
     }
 }
 
-TBOOL ADoomsdayTrooperBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL ADoomsdayTrooperBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x2D:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x23, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x23, -1.0f);
         break;
     case 0x34:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x24, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x24, -1.0f);
         break;
     case 0x35:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x25, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x25, -1.0f);
         break;
     case 0x36:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x26, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x26, -1.0f);
         break;
     case 0x2E:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x27, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x27, -1.0f);
         break;
     case 0x2F:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x28, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x28, -1.0f);
         break;
     case 0x30:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x29, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x29, -1.0f);
         break;
     case 0x31:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x2A, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x2A, -1.0f);
         break;
     case 0x2C:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x2C, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x2C, -1.0f);
         break;
     case 0x32:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x7C, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x7C, -1.0f);
         break;
     case 0x26:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1F, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1F, -1.0f);
         break;
     case 0x28:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f);
         break;
     case 0x29:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x20, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         break;
     case 0x22:
     case 0x33:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x7A, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x7A, -1.0f);
         break;
     default:
-        return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+        return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return TTRUE;
 }
@@ -204,7 +204,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(T
     }
     if ((TUINT)(iResult - 9) <= 1U)
         m_iUnk120 = 0;
-    pEnemy->Unk7F0803DC(iResult);
+    pEnemy->SetWeapon(iResult);
     return (TUnkAttackId)iResult;
 }
 
@@ -234,7 +234,7 @@ TBOOL ADoomsdayTrooperBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOA
     }
 }
 
-void ADoomsdayTrooperBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x19 && a_pUnk == (void *)1) {
         m_iUnk120 = (TINT)a_pUnk;

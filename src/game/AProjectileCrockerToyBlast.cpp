@@ -104,7 +104,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vUnk10);
 
         TUnk7F063540Hits oHits;
-        ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);
         if (m_oUnk50.IsFinished() || pRayHit != TNULL) {
@@ -114,7 +114,7 @@ void AProjectileCrockerToyBlast::Unk03(TFLOAT a_fDeltaTime)
             // Looks up from the impact for the ground (the distance comes
             // back shortened to the hit).
             TFLOAT fGroundDistance = 3.0f;
-            ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+            ACollisionObject *pGroundHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 m_vUnk10, TVector4::VEC_POSY, fGroundDistance, &oHits.m_iCount,
                 (void *)m_pUnk44->m_iUnk30, TNULL, 1, -0xB1, 0x27);
             TVector4 oPosition = TVector4::VEC_ZERO;
@@ -248,7 +248,7 @@ void AProjectileCrockerToyBlast::Unk7F171E5C()
                     if (!bFound) {
                         m_apHit[iSlot] = pEntity;
                         m_apHit[iSlot + 1] = TNULL;
-                        pEntity->Unk7F084650((TObject *)this, 0x5D, &m_vUnk10);
+                        pEntity->HandleMessage((TObject *)this, 0x5D, &m_vUnk10);
                     }
                 }
             }

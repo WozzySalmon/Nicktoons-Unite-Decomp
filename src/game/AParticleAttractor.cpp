@@ -69,9 +69,9 @@ void AParticleAttractor::Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     const TVector4 &rVelocity = GetEmitter(a_pParticle)->m_vUnk90;
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     if (TMath::Abs(TVector4::DotProduct3(rVelocity, TVector4::VEC_NEGY)) > 0.9f)
-        oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_POSZ);
+        oMatrix.LookAtDirection(rVelocity, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(rVelocity, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(rVelocity, TVector4::VEC_NEGY);
     oMatrix.GetTranslation() = GetEmitter(a_pParticle)->m_pHolder->m_vUnk20;
 
     TVector4 vTarget = m_vPosition;

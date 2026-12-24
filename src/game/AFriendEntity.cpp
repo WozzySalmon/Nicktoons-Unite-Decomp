@@ -36,16 +36,16 @@ void AFriendEntity::Unk7F076560()
 
 TBOOL AFriendEntity::Unk146(const TPString8 &a_rName)
 {
-    if (m_pAnimD0->Unk7F020E64(a_rName) == TFALSE) {
+    if (m_pAnimD0->IsPlayingAnimation(a_rName) == TFALSE) {
         m_pAnimD0->PlayAnimation(a_rName);
         return TFALSE;
     }
     return TTRUE;
 }
 
-void AFriendEntity::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AFriendEntity::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTCharEntity::Tick(a_fDeltaTime);
     if (m_pHudElement != TNULL)
         m_pHudElement->Update(a_fDeltaTime);
     if (m_pHelper != TNULL)

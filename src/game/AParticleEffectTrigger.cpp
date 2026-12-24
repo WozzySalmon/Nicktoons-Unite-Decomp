@@ -26,9 +26,9 @@ AParticleEffectTrigger::~AParticleEffectTrigger()
 {
 }
 
-void AParticleEffectTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void AParticleEffectTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
 
     a_pProperties->Unk7F069CC4(m_bTriggerOnce, "TriggerOnce");
     a_pProperties->Unk7F069E78(m_fMinTime, "MinTime");
@@ -40,29 +40,29 @@ void AParticleEffectTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F06A0D4(m_strType, "Type");
     TVector4 vAABB(6.0f, 6.0f, 6.0f);
     a_pProperties->Unk7F069D88(vAABB, "AABBDimensions");
-    Unk7F082B04(vAABB);
+    SetHalfSize(vAABB);
     a_pProperties->Unk7F069CC4(m_bStartOn, "StartOn");
 }
 
-void AParticleEffectTrigger::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AParticleEffectTrigger::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TMatrix44 mTransform = a_rcTransform;
 
-    mTransform.GetTranslation().y += Unk7F084640()->y;
-    ANTWorldEntity::Unk7F083FF4(mTransform);
+    mTransform.GetTranslation().y += GetHalfSize()->y;
+    ANTWorldEntity::SetMatrix(mTransform);
 }
 
-void AParticleEffectTrigger::Unk7F084118(const TVector4 &a_rcPosition)
+void AParticleEffectTrigger::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 vPosition = a_rcPosition;
 
-    vPosition.y += Unk7F084640()->y;
-    ANTWorldEntity::Unk7F084118(vPosition);
+    vPosition.y += GetHalfSize()->y;
+    ANTWorldEntity::SetPosition(vPosition);
 }
 
-void AParticleEffectTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AParticleEffectTrigger::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 
     if (m_bTriggerOnce) {
         if (m_bStartOn && !m_bUnkEC) {
@@ -93,9 +93,9 @@ void *AParticleEffectTrigger::Unk7F123DF8()
     TVector4 vPosition = m_vTranslation;
     TPString8 *pType = &m_strType;
 
-    vPosition.y -= Unk7F084640()->y;
+    vPosition.y -= GetHalfSize()->y;
     TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
-    TVector4 vDirection = Unk7F084050();
+    TVector4 vDirection = GetFacing();
     return pManager->Unk7F21D4E8(*pType, vPosition, vDirection, 1);
 }
 
@@ -107,9 +107,9 @@ void AParticleEffectTrigger::Unk7F123EA0()
     }
 }
 
-void AParticleEffectTrigger::Unk7F082814(TBOOL a_bOn)
+void AParticleEffectTrigger::OnVisibilityChanged(TBOOL a_bOn)
 {
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
     if (m_bStartOn && m_fUnkD4 == -1.0f) {
         if (a_bOn) {
@@ -120,7 +120,7 @@ void AParticleEffectTrigger::Unk7F082814(TBOOL a_bOn)
     }
 }
 
-void AParticleEffectTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AParticleEffectTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     TBOOL bStartOn = m_bStartOn ^ 1;
 

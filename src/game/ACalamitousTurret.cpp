@@ -84,7 +84,7 @@ void ACalamitousTurret::Unk7F11C214()
     pSet->Unk7F023B34(m_pUnk154);
 }
 
-void ACalamitousTurret::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ACalamitousTurret::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk158 > 0.0f) {
         m_fUnk158 -= a_fDeltaTime;
@@ -94,7 +94,7 @@ void ACalamitousTurret::Unk7F082B5C(TFLOAT a_fDeltaTime)
             oModel->m_vUnk50 = TVector4::VEC_ZERO;
         }
     }
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 }
 
 TFLOAT ACalamitousTurret::StrippedNegOne() { return -1.0f; }

@@ -7,7 +7,7 @@ class TClass;
 
 // Jack Fenton's enemy behaviour (0x120 bytes, like its parent). Its
 // constructor sets 4.0f at 0xCC and 0 at 0x18; its override of slot 14
-// (Unk7F1B7760 in main's AAIBehaviour.h, OpenToshi's SelectSchedule) starts
+// (SelectSchedule in main's AAIBehaviour.h, OpenToshi's SelectSchedule) starts
 // an AEnemySchedule from the owner's component list, with a flag that is 0
 // for schedule 1 and 1 for every other draw of TRandom::GetInt(10). The code
 // is in src/game/AJackFentonBehaviour.cpp.
@@ -18,7 +18,7 @@ public:
     AJackFentonBehaviour();
     virtual ~AJackFentonBehaviour();
 
-    virtual void Unk7F1B7760();
+    virtual void SelectSchedule();
 
     // Stand-in for a function the original linker removed: its -1.0f is
     // in this unit's .rodata, after the constructor's 0.0f.

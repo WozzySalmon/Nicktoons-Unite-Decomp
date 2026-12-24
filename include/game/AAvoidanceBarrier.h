@@ -15,9 +15,9 @@ public:
     AAvoidanceBarrier();
     virtual ~AAvoidanceBarrier();
 
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition);                               // slot 14
-    virtual void Unk7F082B04(const TVector4 &a_rcColour);     // slot 66
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition);                               // slot 14
+    virtual void SetHalfSize(const TVector4 &a_rcColour);     // slot 66
     virtual TINT Unk7F084648() { return 0; }                  // slot 30
 
     // Stand-in for a removed inline member: its constants are in this unit's

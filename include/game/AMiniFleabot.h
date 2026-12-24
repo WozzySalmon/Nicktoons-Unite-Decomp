@@ -28,17 +28,17 @@ public:
     AMiniFleabot();
     virtual ~AMiniFleabot(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
     virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual AMiniFleabotBehaviour *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual AMiniFleabotBehaviour *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual TBOOL Unk7F080464(); // slot 104
@@ -68,7 +68,7 @@ public:
     TVector4 m_vUnk460;     // 0x460..0x46F: where the jump started
     TFLOAT m_fUnk470;       // 0x470: the attack timer
     TFLOAT m_fUnk474;       // 0x474: how long the attack has been running
-    // 0x478: the bomb being fired (Unk7F07C2F0 creates it with type 0x18 and
+    // 0x478: the bomb being fired (PlayStateAnimation creates it with type 0x18 and
     // sets its owner and bone; Unk7F0FBA10 calls its slot 7).
     AProjectileFleabotBomb *m_pUnk478;
     TRef<AModelInstance> m_oModelRefs[2]; // 0x47C: [0] shockwave, [1] volume light

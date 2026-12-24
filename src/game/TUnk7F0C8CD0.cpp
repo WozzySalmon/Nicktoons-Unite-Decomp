@@ -126,8 +126,8 @@ TUnk7F0C8CD0::TUnk7F0C8CD0()
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
         TVector4 vColour(0.43f, 0.43f, 0.43f, 1.0f);
         m_apProps[i]->Unk92(oMatrix, vColour, szModel, 1);
-        m_apProps[i]->Unk7F08461C(0);
-        m_apProps[i]->Unk7F0823C4(TFALSE);
+        m_apProps[i]->SetVisible(0);
+        m_apProps[i]->SetInHash(TFALSE);
         m_apProps[i]->m_pUnk20->m_iUnk38 = 0;
         m_apProps[i]->m_iUnk24 = 0;
         m_aiFlags[i] = 1;

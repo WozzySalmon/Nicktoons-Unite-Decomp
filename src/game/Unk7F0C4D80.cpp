@@ -124,7 +124,7 @@ TBOOL TUnk7F0C4D80::Select(TINT a_iKind, TINT a_iSide)
                 TBOOL bAll = TTRUE;
                 for (TINT j = 0; j < pAnims->m_iCount; j++) {
                     TPString8Static **ppName = &pAnims->m_ppNames[j];
-                    if (!pAnim->Unk7F020C54((*ppName)->m_oString))
+                    if (!pAnim->HasAnimation((*ppName)->m_oString))
                         bAll = TFALSE;
                 }
                 if (bAll == TTRUE && iFound == -1)

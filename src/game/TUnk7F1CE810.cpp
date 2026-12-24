@@ -63,7 +63,7 @@ void TUnk7F1CE810::Unk7F1CE928(const TWCHAR *a_wszText, TINT a_iCharacter)
     Unk7F1CEDF4(a_wszText);
     if (a_iCharacter) {
         T2GUITextureSection *pSection = ASSeqState::Unk7F23E918(a_iCharacter);
-        m_pUnk138->Unk7F2AE640(pSection->GetWidth(), pSection->GetHeight());
+        m_pUnk138->Create(pSection->GetWidth(), pSection->GetHeight());
         // The material is read first; each corner's UV pair is copied
         // through TVector2's array constructor (a load and a store per float).
         T2GUIMaterial *pMaterial = pSection->GetMaterial();

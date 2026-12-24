@@ -115,14 +115,14 @@ TBOOL TUnk7F017890::OnAttach()
     iRootW -= (TINT)m_p8C;
     TINT iTop = pLayout->m_iUnk04;
     TFLOAT fLeft = (TFLOAT)iRootW;
-    m_pUnk94->Unk7F2AC944(fLeft, (TFLOAT)iTop, 0.0f);
+    m_pUnk94->SetTransform(fLeft, (TFLOAT)iTop, 0.0f);
     TFLOAT fW, fH;
     m_pUnk94->GetDimensions(fW, fH);
 
     m_pUnk98->RemoveFromParent();
     m_pUnk98->SetAttachment(0, 0);
     pRoot->AddChildTail(m_pUnk98);
-    m_pUnk98->Unk7F2AC944(fLeft, (TFLOAT)(iTop + (TINT)fH), 0.0f);
+    m_pUnk98->SetTransform(fLeft, (TFLOAT)(iTop + (TINT)fH), 0.0f);
     TVector2 vFlip0, vFlip1, vFlip2, vFlip3;
     m_pUnk98->GetPicture()->Unk7F2AE748(&vFlip0, &vFlip1, &vFlip2, &vFlip3);
     m_pUnk98->GetPicture()->Unk7F2AE6CC(&vFlip3, &vFlip2, &vFlip1, &vFlip0);
@@ -134,7 +134,7 @@ TBOOL TUnk7F017890::OnAttach()
     TFLOAT fY = (TFLOAT)(iTop + pLayout->m_iUnk1C);
     m_fUnkBC = fX;
     m_fUnkC0 = fY;
-    m_pUnkA4->Unk7F2AC944(fX, fY, 0.0f);
+    m_pUnkA4->SetTransform(fX, fY, 0.0f);
 
     m_pUnkA0->RemoveFromParent();
     m_pUnkA0->SetAttachment(0, 0);
@@ -143,7 +143,7 @@ TBOOL TUnk7F017890::OnAttach()
     TFLOAT fY2 = (TFLOAT)(iTop + pLayout->m_iUnk24);
     m_fUnkB4 = fX2;
     m_fUnkB8 = fY2;
-    m_pUnkA0->Unk7F2AC944(fX2, fY2, 0.0f);
+    m_pUnkA0->SetTransform(fX2, fY2, 0.0f);
     m_pUnkA0->GetPicture()->Unk7F2AE748(&vUV0, &vUV1, &vUV2, &vUV3);
     m_pUnkA0->GetPicture()->Unk7F2AE6CC(&vUV3, &vUV2, &vUV1, &vUV0);
     return TUnk7F018898::OnAttach();

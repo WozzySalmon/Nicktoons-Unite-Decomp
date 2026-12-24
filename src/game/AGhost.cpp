@@ -103,9 +103,9 @@ void AGhost::Unk7F0D6570()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
 
-    pChar->Unk7F079494();
-    pChar->Unk7F079564();
-    pChar->Unk7F082720();
+    pChar->CreateBaseComponents();
+    pChar->CreateAIComponents();
+    pChar->ResetComponents();
 }
 
 // Near miss by registers only: the original gives the second character
@@ -113,12 +113,12 @@ void AGhost::Unk7F0D6570()
 void AGhost::Unk7F0D65B0()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
-    GHOST_CHAR->Unk7F08461C(1);
-    pChar->Unk7F07A5C4(0);
+    GHOST_CHAR->SetVisible(1);
+    pChar->SetPlayerControlled(0);
     Unk7F0D7B20(0);
     pChar->m_fUnk158 = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk4;
     pChar->m_fUnk15C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk8;
-    GHOST_CHAR->Unk7F082B04(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
+    GHOST_CHAR->SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
     m_fUnk418 = 0.3f;
     GHOST_CHAR->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
@@ -137,7 +137,7 @@ void AGhost::Unk7F0D65B0()
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->Unk19(1.0f);
 }
 
-void *AGhost::Unk7F079730()
+void *AGhost::CreateBehaviour()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
     AGhostBehaviour *pBehaviour =
@@ -150,7 +150,7 @@ void *AGhost::Unk7F079730()
     return pBehaviour;
 }
 
-void AGhost::Unk7F0797A4()
+void AGhost::CreateSchedule()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
     AGhostSchedule *pSchedule =
@@ -168,7 +168,7 @@ void AGhost::Unk7F0BCCC0(TINT a_iUnk)
     m_pUnk42C = TNULL;
     if (a_iUnk == 1) {
         Unk7F0D7B20(0);
-        Unk7F084810(2, -1.0f);
+        SetState(2, -1.0f);
     } else {
         Unk7F0D7B20(7);
     }
@@ -177,15 +177,15 @@ void AGhost::Unk7F0BCCC0(TINT a_iUnk)
         m_pUnk400->Unk7F18B490(a_iUnk);
         m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
         if (a_iUnk != 0)
-            Unk7F084708();
+            UpdateAttachments();
     }
 }
 
-void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AGhost::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     ANTCharEntity *pChar = GHOST_CHAR;
-    if (pChar->m_iUnk2B4 != 0 && m_iUnk430 == 3 && GHOST_CHAR->Unk7F084624() != 0x32 && m_fUnk43C > 0.0f) {
+    if (pChar->m_iUnk2B4 != 0 && m_iUnk430 == 3 && GHOST_CHAR->GetState() != 0x32 && m_fUnk43C > 0.0f) {
         m_fUnk43C -= a_fDeltaTime;
         if (m_fUnk43C <= 0.0f)
             Unk7F0D7B20(0);
@@ -200,7 +200,7 @@ void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
     switch (m_iUnk430) {
     case 5:
     case 6:
-        GHOST_CHAR->Unk7F084118(((ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124)->m_vTranslation);
+        GHOST_CHAR->SetPosition(((ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124)->m_vTranslation);
         return;
     case 2:
         if (m_iUnk428 == 1) {
@@ -213,7 +213,7 @@ void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
         break;
     }
-    switch (GHOST_CHAR->Unk7F084624()) {
+    switch (GHOST_CHAR->GetState()) {
     case 0x81:
     case 0x82:
         Unk7F0C0818();
@@ -224,11 +224,11 @@ void AGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
 // Near miss: the original computes the other character's address
 // (`subi r3, r28, 0x18`) before its vtable load, keeps the flag word's
 // address from a `lwzu`, and loads slot 85's vtable through `this`.
-void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     TObject &rObject = *static_cast<TObject *>(a_pUnk);
     ANTCharEntity *pChar = GHOST_CHAR;
-    if (GHOST_CHAR->Unk7F084624() == 0x83 || m_iUnk430 == 5 || m_iUnk430 == 6)
+    if (GHOST_CHAR->GetState() == 0x83 || m_iUnk430 == 5 || m_iUnk430 == 6)
         return;
 
     switch (a_iState) {
@@ -239,7 +239,7 @@ void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         break;
     case 0x68:
     case 0x8C:
-        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
 
@@ -254,16 +254,16 @@ void AGhost::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         if (rObject.GetClass()->IsA(pClass)) {
             ANTCharEntity *pOther = static_cast<ANTCharEntity *>(&rObject);
             if (pOther->Unk7F0803B8()) {
-                AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+                AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
                 return;
             }
         }
         if (Unk7F0777D0(a_iState) == 1)
-            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+            AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
     default:
-        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         m_oUnk3D4.Toggle(0);
         if (!m_oUnk3D4.IsSet(0)) {
             Unk7F0D9034();
@@ -288,14 +288,14 @@ TINT AGhost::Unk7F0BD6E0()
 // subtraction before storing any of them.
 void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
-    if (GHOST_CHAR->Unk7F084624() == 3 && m_iUnk430 != 1) {
-        TVector4 vFacing = a_pEntity->Unk7F084050();
+    if (GHOST_CHAR->GetState() == 3 && m_iUnk430 != 1) {
+        TVector4 vFacing = a_pEntity->GetFacing();
         TVector4 vToGhost = GHOST_CHAR->GetTranslation() - a_pEntity->GetTranslation();
         if (TMath::Abs(vFacing.GetAngleBetweenVector(vToGhost)) < 0.25f) {
             TVector4 vAway = a_pEntity->GetTranslation() - GHOST_CHAR->GetTranslation();
             vAway.NormaliseXZ();
             GHOST_CHAR->m_oComponents.m_pMotor->Unk25(vAway);
-            GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x32);
+            GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x32);
         }
     }
 }
@@ -323,7 +323,7 @@ void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
             m_pUnk400->Unk7F18B468()->Unk7F05C5A0(1.0f);
         }
         Unk7F0D7B20(3);
-        GHOST_CHAR->Unk7F08461C(1);
+        GHOST_CHAR->SetVisible(1);
         for (TUINT i = 0; i <= 3; i++)
             TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->Unk8();
         TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
@@ -342,7 +342,7 @@ void AGhost::Unk7F0D71A4(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
             m_vUnk450.NormaliseXZ();
         }
 
-        TVector4 vSize = *((ANTWorldEntity *)pBehaviour->m_pUnk124)->Unk7F084640();
+        TVector4 vSize = *((ANTWorldEntity *)pBehaviour->m_pUnk124)->GetHalfSize();
         TFLOAT fScale = vSize.z;
         if (fScale < vSize.x)
             fScale = vSize.x;
@@ -363,7 +363,7 @@ void AGhost::Unk7F084690()
 
 void AGhost::Unk7F0BE470()
 {
-    GHOST_CHAR->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x38);
+    GHOST_CHAR->FindComponent<AGhostSchedule>()->StartSchedule(0x38);
 }
 
 // Near miss: the original loads the motor pointer through `this` (0xAC)
@@ -396,7 +396,7 @@ void AGhost::Unk7F0D76A4(TINT a_iUnk)
 
 void AGhost::Unk7F0D77A8(TFLOAT a_fDeltaTime)
 {
-    const TVector4 &rDirection = GHOST_CHAR->Unk7F084050();
+    const TVector4 &rDirection = GHOST_CHAR->GetFacing();
     TVector4 vVelocity;
     GHOST_CHAR->m_oComponents.m_pMotor->Unk17(vVelocity);
     vVelocity.x = rDirection.x * m_fUnk464;
@@ -409,7 +409,7 @@ void AGhost::Unk7F0D77A8(TFLOAT a_fDeltaTime)
 TFLOAT AGhost::Unk7F0D7840()
 {
     TFLOAT fDistance = 0.0f;
-    TVector4 vDirection = GHOST_CHAR->Unk7F084050();
+    TVector4 vDirection = GHOST_CHAR->GetFacing();
     vDirection.NormaliseXZ();
     TUnk80195B28Inner *pTable = TUnk80195B28::ms_pSingleton->m_pUnk4;
     TINT iCount = pTable->m_iUnk1C;
@@ -507,8 +507,8 @@ void AGhost::Unk7F0D7B20(TINT a_iUnk)
         TClass *pClass = &AZombieBase::ms_oClass;
         if (pTarget->GetClass()->IsA(pClass)) {
             static_cast<AZombieBase *>(pTarget)->Unk7F1A54C0(pChar);
-            pTarget->Unk7F084810(2, -1.0f);
-            rComponents.m_pBehaviour->Unk7F1B7760();
+            pTarget->SetState(2, -1.0f);
+            rComponents.m_pBehaviour->SelectSchedule();
         }
     }
     case 4:
@@ -526,7 +526,7 @@ void AGhost::Unk7F0D7B20(TINT a_iUnk)
         pChar->m_iUnk164 = 0xF;
         static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour)->SetUnk10(0);
         pChar->m_pAnimD0->KillAllAnimations();
-        GHOST_CHAR->Unk7F08461C(0);
+        GHOST_CHAR->SetVisible(0);
         if (m_pUnk400 != TNULL)
             m_pUnk400->Unk7F18B490(0);
         for (TUINT i = 0; i <= 3; i++)
@@ -550,8 +550,8 @@ TBOOL AGhost::Unk7F0D7F5C()
 {
     TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
 
-    if (rComponents.m_pBehaviour->Unk7F1B9338() != TNULL) {
-        ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->Unk7F1B9338());
+    if (rComponents.m_pBehaviour->GetSelectedEnemy() != TNULL) {
+        ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->GetSelectedEnemy());
         if (pTarget->Unk7F0803B8() == TNULL && m_iUnk430 == 0)
             Unk7F0D7B20(3);
         else if (pTarget->Unk7F0803B8() != TNULL && m_iUnk430 != 0)
@@ -561,9 +561,9 @@ TBOOL AGhost::Unk7F0D7F5C()
     return TFALSE;
 }
 
-void AGhost::Unk7F07A364(TFLOAT a_fDeltaTime)
+void AGhost::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    GHOST_CHAR->ANTCharEntity::Unk7F07A364(a_fDeltaTime);
+    GHOST_CHAR->ANTCharEntity::UpdateScale(a_fDeltaTime);
     AModelInstance *pModel = m_pUnk400->Unk7F18B468();
     TFLOAT fScale = GHOST_CHAR->m_fUnk240;
     pModel->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
@@ -590,7 +590,7 @@ TBOOL AGhost::Unk7F0D8158(void *a_pEntity)
     return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0DAB34(a_pEntity);
 }
 
-TBOOL AGhost::Unk7F0803DC(TINT a_iState)
+TBOOL AGhost::SetWeapon(TINT a_iState)
 {
     if (a_iState == 0xE) {
         ANTCharEntity *pChar = GHOST_CHAR;
@@ -614,7 +614,7 @@ void AGhost::Unk7F0BEED0()
     Unk7F0D7B20(3);
 }
 
-void AGhost::Unk7F07C2F0(TINT a_iUnk)
+void AGhost::PlayStateAnimation(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x32:
@@ -650,34 +650,34 @@ void AGhost::Unk7F07C2F0(TINT a_iUnk)
         Unk7F0BFAB4(s_strAGhostRecoil.m_oString);
         break;
     default:
-        AEnemy::Unk7F07C2F0(a_iUnk);
+        AEnemy::PlayStateAnimation(a_iUnk);
         break;
     }
 }
 
-void AGhost::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
 
     if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
         GHOST_CHAR->m_oComponents.m_pMotor->Unk37(0);
-        GHOST_CHAR->Unk7F084810(2, -1.0f);
+        GHOST_CHAR->SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(1);
         ANTCharEntity *pChar = GHOST_CHAR;
         if (pChar->m_pAnimD0->m_oUnk18.Unk7F024BC8() == TNULL) {
             m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
-            GHOST_CHAR->Unk7F084810(2, -1.0f);
+            GHOST_CHAR->SetState(2, -1.0f);
         }
     }
-    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
 // Near miss in the ImpactStart branch only: the original's subtraction
 // takes the ghost's position into r9 and the target's into r11, and loads
 // the ghost's y and z first.
-void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
@@ -692,7 +692,7 @@ void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         TVector4 vDirection;
         ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
         if (pTarget == TNULL) {
-            vDirection = pChar->Unk7F084050();
+            vDirection = pChar->GetFacing();
         } else {
             TVector4 vToTarget = pTarget->GetTranslation() - GHOST_CHAR->GetTranslation();
             vToTarget.NormaliseXZ();
@@ -720,7 +720,7 @@ void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
         Unk7F0D8904();
     } else if (pFrame->m_strName == s_strAGhostChargeEnd.m_oString) {
         m_iUnk428 = 2;
-        TVector4 vDirection = GHOST_CHAR->Unk7F084050();
+        TVector4 vDirection = GHOST_CHAR->GetFacing();
         vDirection.NormaliseXZ();
         ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 0;
         m_fUnk468 = GHOST_CHAR->m_oComponents.m_pMotor->Unk11() * 5.0f;
@@ -734,7 +734,7 @@ void AGhost::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             TINT iBone = 0x43;
             if (pChar->m_iUnk2B4 != 0)
                 iBone = 0x31;
-            Unk7F0C00D4(pChar->Unk7F084050(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk4,
+            Unk7F0C00D4(pChar->GetFacing(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk4,
                         Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
         } else {
             Unk7F0D8904();
@@ -749,17 +749,17 @@ void AGhost::Unk7F0D8904()
     if (pChar->m_iUnk2B4 != 0)
         iBone = 0x32;
 
-    Unk7F0C00D4(pChar->Unk7F084050(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnkC, Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
+    Unk7F0C00D4(pChar->GetFacing(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnkC, Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
 
     if (pChar->m_iUnk2B4 == 0) {
         TFLOAT fDistance = 1.5f;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-        ACollisionObject *pHit = pCollision->Unk7F063D0C(
-            GHOST_CHAR->Unk7F0847A8(), pChar->Unk7F084050(), fDistance, pChar->m_pUnk20, TNULL, 0x28, -0xB1, 0x27);
+        ACollisionObject *pHit = pCollision->CollideRaySolidFast(
+            GHOST_CHAR->GetCentre(), pChar->GetFacing(), fDistance, pChar->m_pUnk20, TNULL, 0x28, -0xB1, 0x27);
         if (pHit == TNULL) {
-            TVector4 vEnd = GHOST_CHAR->Unk7F0847A8() + pChar->Unk7F084050() * fDistance;
-            TFLOAT fHeight = 2.0f * (GHOST_CHAR->Unk7F084640()->y + lbl_801981D4);
-            if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pUnk20,
+            TVector4 vEnd = GHOST_CHAR->GetCentre() + pChar->GetFacing() * fDistance;
+            TFLOAT fHeight = 2.0f * (GHOST_CHAR->GetHalfSize()->y + lbl_801981D4);
+            if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vEnd, TVector4::VEC_POSY, fHeight, pChar->m_pUnk20,
                                                          TNULL, 0, -0xB1, 0x27) != TNULL)
                 return;
         }
@@ -775,7 +775,7 @@ void AGhost::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
             return;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
         if (pPlayer->Unk7F0A6F0C() || pPlayer->Unk7F07DB8C())
-            GHOST_CHAR->FindComponent<AAISchedule>()->Unk7F1C1548(0x36);
+            GHOST_CHAR->FindComponent<AAISchedule>()->StartSchedule(0x36);
     }
 }
 
@@ -785,8 +785,8 @@ void AGhost::Unk7F08048C()
         Unk7F0D7B20(3);
 
     ANTCharEntity *pChar = GHOST_CHAR;
-    Unk7F0803DC(0xD);
-    Unk7F084810(0x32, -1.0f);
+    SetWeapon(0xD);
+    SetState(0x32, -1.0f);
 
     TUnk7F076068 oCallback(pChar);
     TUINT32 uiCount;
@@ -797,22 +797,22 @@ void AGhost::Unk7F08048C()
         if (pFound[i].m_pEntity->GetClass()->IsA(&AEnemy::ms_oClass))
             m_pUnk16C = pFound[i].m_pEntity;
     }
-    GHOST_CHAR->Unk7F07B1D0();
+    GHOST_CHAR->TurnTowardsTarget();
 }
 
 void AGhost::Unk7F080490(TINT a_iUnk)
 {
     if (m_iUnk430 != 3)
         Unk7F0D7B20(3);
-    Unk7F0803DC(0xC);
-    Unk7F084810(0x33, -1.0f);
+    SetWeapon(0xC);
+    SetState(0x33, -1.0f);
 }
 
-void AGhost::Unk7F07FC00(TINT a_iUnk, TObject *a_pOther)
+void AGhost::SetControlled(TINT a_iUnk, TObject *a_pOther)
 {
     TINT iState = a_iUnk;
 
-    AEnemy::Unk7F07FC00(a_iUnk, a_pOther);
+    AEnemy::SetControlled(a_iUnk, a_pOther);
     if (iState == 0) {
         Unk7F0D7B20(3);
         return;
@@ -882,7 +882,7 @@ inline void AGhost::Unk7F0D9464(TINT a_iUnk) { m_iUnk434 = a_iUnk; }
 
 inline TFLOAT AGhost::Unk7F080494() { return 2.2f; }
 
-inline TINT AGhost::Unk7F080484() { return 1; }
+inline TINT AGhost::CanBeControlled() { return 1; }
 
 inline void AGhost::Unk7F0804C4()
 {

@@ -187,7 +187,7 @@ void AAbilityPod::Unk7F11EE58()
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
     m_pModel1C8->Unk7F05C010(1);
     m_pModel1C8->Unk7F05BBDC(TMatrix44::IDENTITY);
@@ -253,21 +253,21 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
                 m_pModel1C8->Unk7F05C010(0);
                 m_iUnk1B0 = iOld;
             } else {
-                m_pAnim1BC->Unk7F021188(0);
-                m_pAnim1BC->Unk7F020DF4(s_strAnimLoop.m_oString);
-                m_pPlayer194->Unk7F084810(2, -1.0f);
+                m_pAnim1BC->SetVisible(0);
+                m_pAnim1BC->StopAnimation(s_strAnimLoop.m_oString);
+                m_pPlayer194->SetState(2, -1.0f);
                 m_pPlayer194->m_oComponents.m_pMotor->Unk41(false);
             }
             break;
         case 2:
-            m_pAnim1BC->Unk7F021188(1);
+            m_pAnim1BC->SetVisible(1);
             m_pAnim1BC->PlayAnimation(s_strAnimLoop.m_oString);
-            m_pPlayer194->Unk7F084810(0x12, -1.0f);
+            m_pPlayer194->SetState(0x12, -1.0f);
             m_pPlayer194->m_oComponents.m_pMotor->Unk41(true);
             {
-                TMatrix44 oMatrix = Unk7F083F24();
+                TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -2.0f, 0.0f);
-                oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(
                     m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
             }
@@ -282,7 +282,7 @@ void AAbilityPod::Unk7F11FD24(TINT a_iState)
     }
 }
 
-void AAbilityPod::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
+void AAbilityPod::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut)
 {
     if (a_iId == 0x75) {
         if (m_iUnk188 == 0) {
@@ -320,7 +320,7 @@ void AAbilityPod::Unk7F11FFF4()
     pUnk5C->Unk7F1CE6C4(pText, it->m_Value);
 }
 
-void AAbilityPod::Unk7F0828CC(AEntityParams *a_pProperties)
+void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
 {
     const char *pAbility;
     a_pProperties->Unk7F06A0F4(pAbility, "Ability");
@@ -332,19 +332,19 @@ void AAbilityPod::Unk7F0828CC(AEntityParams *a_pProperties)
     m_iUnk1B8 = TUnk80195F28::ms_pSingleton->Unk7F245634(pHint);
 
     Unk7F11EE58();
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     // Only x, y and z are set.
     TVector4 vColour;
     vColour.x = 1.0f;
     vColour.y = 1.2f;
     vColour.z = 1.0f;
-    Unk7F082B04(vColour);
-    Unk7F0827A0();
-    Unk7F08461C(1);
+    SetHalfSize(vColour);
+    UpdateRadius();
+    SetVisible(1);
 }
 
-void AAbilityPod::Unk7F084654()
+void AAbilityPod::PostCreate()
 {
     TVector4 v;
     m_pAnimD0->GetModelRef()->Unk7F05BF24Out(v);
@@ -360,22 +360,22 @@ void AAbilityPod::Unk7F084654()
     m.RotateX(-lbl_801984CC);
     m_pModel1C4->Unk7F05BBDC(m);
     m_pModel1C8->Unk7F05BBDC(m);
-    AWorldPropAnimated::Unk7F084654();
+    AWorldPropAnimated::PostCreate();
 }
 
-void AAbilityPod::Unk7F083C50()
+void AAbilityPod::PreRenderUpdate()
 {
     m_pModel1C8->Unk7F05D8B4();
     TMatrix44 m;
     m_pModel1C8->Unk7F05BDBC(m);
     m.RotateY(-lbl_801984CC);
     m_pModel1C8->Unk7F05BBDC(m);
-    AWorldPropAnimated::Unk7F083C50();
+    AWorldPropAnimated::PreRenderUpdate();
 }
 
-void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
     if ((m_ucUnkB8 & 0x10) || m_iUnk170 == 0) {
         m_oUnk268.Unk7F1F6ED4(a_fDeltaTime);
         m_oUnk27C.Unk7F1F6ED4(a_fDeltaTime);
@@ -411,9 +411,9 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
 
             if (m_fUnk18C > 0.15f && m_iUnk1B0 == 0) {
-                TMatrix44 oMatrix = Unk7F083F24();
+                TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
-                oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
                 m_iUnk1B0 = 1;
             }
@@ -426,7 +426,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_pModel1C0->Unk7F05CFAC(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
             break;
         case 2:
-            if (!m_pPlayer194->Unk7F080388()) {
+            if (!m_pPlayer194->IsPlayerControlled()) {
                 Unk7F11FD24(1);
             } else if (m_fUnk18C > 3.0f) {
                 m_iUnk188 = 1;
@@ -436,7 +436,7 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 List::Iterator itEnd = m_oList.End();
                 for (it++; it != itEnd; it++) {
                     if (it->m_pUnk4)
-                        it->m_pUnk4->Unk7F08467C(this, TNULL);
+                        it->m_pUnk4->OnTriggered(this, TNULL);
                 }
                 Unk7F11FFF4();
                 TUnk80195C40::ms_pSingleton->Unk7F194F78(m_iUnk174, m_iUnk190, 1);
@@ -460,9 +460,9 @@ void AAbilityPod::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
 
             if (m_fUnk18C > 0.85f && m_iUnk1B4 == 0) {
-                TMatrix44 oMatrix = Unk7F083F24();
+                TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
-                oMatrix.Unk7F2933F8(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
+                oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
                 m_oUnk200.Unk7F1E6E70(oMatrix);
                 m_iUnk1B4 = 1;
             }
@@ -475,7 +475,7 @@ TBOOL AAbilityPod::Unk7F08469C()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 0)
-        bResult = (m_pAnimD0->Unk7F020E64(s_strAnimClose.m_oString) == 0);
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0);
     return bResult;
 }
 
@@ -483,7 +483,7 @@ TBOOL AAbilityPod::Unk7F120FA8()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 1)
-        bResult = (m_pAnimD0->Unk7F020E64(s_strAnimOpen.m_oString) == 0);
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimOpen.m_oString) == 0);
     return bResult;
 }
 
@@ -491,7 +491,7 @@ TBOOL AAbilityPod::Unk7F120FF0()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 1)
-        bResult = (m_pAnimD0->Unk7F020E64(s_strAnimLoop.m_oString) == 0);
+        bResult = (m_pAnimD0->IsPlayingAnimation(s_strAnimLoop.m_oString) == 0);
     return bResult;
 }
 
@@ -505,9 +505,9 @@ TBOOL AAbilityPod::Unk7F121040()
     return (TUnk80195D14::ms_pSingleton->Unk7F1C67D4(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
 }
 
-TVector4 AAbilityPod::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
-    if ((m_iUnk170 == 0 && m_pAnimD0->Unk7F020E64(s_strAnimClose.m_oString) == 0) ||
+    if ((m_iUnk170 == 0 && m_pAnimD0->IsPlayingAnimation(s_strAnimClose.m_oString) == 0) ||
         (m_pPlayer194 != TNULL && static_cast<ANTWorldEntity *>(a_pMotor->m_pUnk0C) == static_cast<ANTWorldEntity *>(m_pPlayer194)))
         return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
     if (a_rcVec.y > 0.95f) {
@@ -518,5 +518,5 @@ TVector4 AAbilityPod::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pM
     return a_rcVec * a_pMotor->Unk11();
 }
 
-// A stripped function's constant (-1.0) after Unk7F084834's.
+// A stripped function's constant (-1.0) after GetReactionForce's.
 static TSTRIPPED TFLOAT AAbilityPod_StrippedMinusOne() { return -1.0f; }

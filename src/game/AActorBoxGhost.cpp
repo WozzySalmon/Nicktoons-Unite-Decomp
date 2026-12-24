@@ -38,7 +38,7 @@ AActorBoxGhost::AActorBoxGhost()
     m_iUnk174 = 0;
     m_pUnk178 = TNULL;
 
-    Unk7F08461C(1);
+    SetVisible(1);
 
     m_strUnk8 = "boxGhost";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
@@ -55,7 +55,7 @@ AActorBoxGhost::~AActorBoxGhost()
     }
 }
 
-void AActorBoxGhost::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk170 == 0) {
         if (m_iUnk174 == 0) {
@@ -74,12 +74,12 @@ void AActorBoxGhost::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void AActorBoxGhost::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AActorBoxGhost::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    if (m_pAnimD0->Unk7F020ECC(s_strTalkBL6BoxGhost.m_oString) &&
-        !m_pAnimD0->Unk7F020E64(s_strIdleBoxGhost.m_oString))
+    if (m_pAnimD0->IsAnimationDone(s_strTalkBL6BoxGhost.m_oString) &&
+        !m_pAnimD0->IsPlayingAnimation(s_strIdleBoxGhost.m_oString))
         m_pAnimD0->PlayAnimation(s_strIdleBoxGhost.m_oString);
 }
 

@@ -109,7 +109,7 @@ public:
     // Frees the vertices and indices and clears the groups.
     void Unk7F2A4E7C();
     // The group that a_iFace is in (OpenBarnyard's?).
-    TINT Unk7F2A4EE0(TINT a_iFace);
+    TINT GetGroupForTriangleImp(TINT a_iFace);
     // The three vertices of a triangle.
     void Unk7F2A4F5C(TINT a_iTriangle, void **a_ppVertices);
 

@@ -21,21 +21,21 @@ public:
     ABikiniBottomRebelEntity();
     virtual ~ABikiniBottomRebelEntity();
 
-    virtual void Unk7F084650(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pUnk); // slot 34
-    virtual void Unk7F084654(); // slot 35: pooled names of the animations
+    virtual void HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
+    virtual void ProcessParams(AEntityParams *a_pUnk); // slot 34
+    virtual void PostCreate(); // slot 35: pooled names of the animations
     virtual TBOOL Unk7F08469C() { return 1; } // slot 48
 
-    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
-    virtual void *Unk7F079730(); // slot 134: adds a behaviour
-    virtual void Unk7F0797A4(); // slot 136: adds a schedule
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void *CreateBehaviour(); // slot 134: adds a behaviour
+    virtual void CreateSchedule(); // slot 136: adds a schedule
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
 
     virtual TBOOL Unk146(const TPString8 &a_rName); // slot 146
 
-    bool Unk7F122164(const TPString8 &a_rName, TFLOAT a_fDeltaTime);
-    void Unk7F12223C();
-    void Unk7F1222C8();
+    bool IsAnimationEnding(const TPString8 &a_rName, TFLOAT a_fDeltaTime);
+    void TriggerTargets();
+    void ShowBumpMessage();
 
     TINT m_iUnk2F0;                  // 0x2F0
     TPString8 m_strUnk2F4;           // 0x2F4: name of the target path entity

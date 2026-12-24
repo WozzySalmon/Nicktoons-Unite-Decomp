@@ -25,16 +25,16 @@ AActorPatrick::AActorPatrick()
     m_fUnk4C0 = 0.0f;
 }
 
-void AActorPatrick::Unk7F1A1AAC()
+void AActorPatrick::PlayIdleAnimation()
 {
-    if (!m_pAnimD0->Unk7F020E64(s_strFollow.m_oString) &&
+    if (!m_pAnimD0->IsPlayingAnimation(s_strFollow.m_oString) &&
         ARandom::GetSingleton()->m_oRandom.GetInt(2) == 1 &&
         m_fUnk4C0 < 0.0f)
     {
         m_pAnimD0->PlayAnimation(s_strFollow.m_oString);
     }
-    else if (!m_pAnimD0->Unk7F020E64(s_strIdle.m_oString) &&
-             !m_pAnimD0->Unk7F020E64(s_strFollow.m_oString))
+    else if (!m_pAnimD0->IsPlayingAnimation(s_strIdle.m_oString) &&
+             !m_pAnimD0->IsPlayingAnimation(s_strFollow.m_oString))
     {
         m_pAnimD0->PlayAnimation(s_strIdle.m_oString);
         TFLOAT fMin = 0.5f;
@@ -43,10 +43,10 @@ void AActorPatrick::Unk7F1A1AAC()
     }
 }
 
-void AActorPatrick::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AActorPatrick::Tick(TFLOAT a_fDeltaTime)
 {
     if ((m_ucUnkB8 & 0x10) && m_fUnk4C0 > 0.0f) {
         m_fUnk4C0 -= a_fDeltaTime;
     }
-    AActorTokenMiniGame::Unk7F082B5C(a_fDeltaTime);
+    AActorTokenMiniGame::Tick(a_fDeltaTime);
 }

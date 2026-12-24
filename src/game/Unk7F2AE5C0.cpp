@@ -14,7 +14,7 @@ T2GUIRectangle::~T2GUIRectangle()
 {
 }
 
-void T2GUIRectangle::Unk7F2AE640(TFLOAT a_fWidth, TFLOAT a_fHeight)
+void T2GUIRectangle::Create(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
     m_fUnk34 = a_fWidth;
     m_fUnk38 = a_fHeight;

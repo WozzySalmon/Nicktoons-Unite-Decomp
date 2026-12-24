@@ -79,12 +79,12 @@ AMiniFleabot::AMiniFleabot()
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
 
-    ANTWorldEntityAnimated::Unk7F08461C(1);
-    Unk7F079494();
-    Unk7F079564();
-    Unk7F082720();
-    Unk7F07A5C4(0);
-    ANTCharEntity::Unk7F082B04(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
+    ANTWorldEntityAnimated::SetVisible(1);
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetPlayerControlled(0);
+    ANTCharEntity::SetHalfSize(TVector4(0.4f, 0.3f, 0.4f, 1.0f));
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     ANTCharEntity *pChar = this;
     pChar->m_fUnk158 = 6.0f;
@@ -126,37 +126,37 @@ static inline void FollowBone(AProjectileFleabotBomb *a_pBomb, TINT a_iBone)
     a_pBomb->m_iUnk54 = a_iBone;
 }
 
-void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AMiniFleabot::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk400 != 0 && m_oUnk420.m_iUnk3C != 0)
         Unk7F0FB6CC(a_fDeltaTime);
 
     if (m_oUnk3D4.IsSet(3) && m_iUnk400 != 0) {
-        Unk7F084810(0x63, -1.0f);
+        SetState(0x63, -1.0f);
         m_oUnk420.Cancel();
     }
 
     TVector4 vTarget;
-    if (m_pUnk478 != TNULL && m_oComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
-        m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
+    if (m_pUnk478 != TNULL && m_oComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
+        m_oComponents.GetBehaviour()->GetEnemyPosition(&vTarget);
         vTarget.Substract(GetTranslation());
         vTarget.NormaliseXZ();
         TVector4 vForward;
-        vForward = Unk7F084050();
+        vForward = GetFacing();
         vForward.NormaliseXZ();
         if (vForward.GetAngleBetweenVector(vTarget) > lbl_801984C8 * 0.2f) {
             Unk7F0FBA10();
-            ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->Unk7F1C1548(0x64);
+            ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x64);
         }
     }
 
-    if (Unk7F084624() == 0x60) {
+    if (GetState() == 0x60) {
         m_oComponents.m_pMotor->Unk17(vTarget);
         if (vTarget.y > 0.0f)
-            Unk7F084810(0x62, -1.0f);
-    } else if (Unk7F084624() == 0x62) {
+            SetState(0x62, -1.0f);
+    } else if (GetState() == 0x62) {
         Unk7F0BFDC4();
-    } else if (Unk7F084624() == 0x63) {
+    } else if (GetState() == 0x63) {
         m_oComponents.m_pMotor->Unk18(TVector4::VEC_ZERO);
     }
 
@@ -167,7 +167,7 @@ void AMiniFleabot::Unk7F082B5C(TFLOAT a_fDeltaTime)
             Unk7F0FBA10();
     }
     Unk7F0FD650(a_fDeltaTime);
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
 }
 
 void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
@@ -178,7 +178,7 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
     pPlanner->Unk7F1ACF14(a_fDeltaTime);
     pPlanner->Unk7F1ACF3C(vTarget, fLookAhead);
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
-        Unk7F084810(0x63, -1.0f);
+        SetState(0x63, -1.0f);
         pPlanner->m_iUnk3C = 0;
         return;
     }
@@ -186,20 +186,20 @@ void AMiniFleabot::Unk7F0FB6CC(TFLOAT a_fDeltaTime)
     TVector4 vDirection = vTarget - GetTranslation();
     vDirection.Normalise();
     TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
-    TVector4 vStart = Unk7F0847A8() - Unk7F084050() * 0.3f;
+    TVector4 vStart = GetCentre() - GetFacing() * 0.3f;
 
     TUnk7F063540Hits oHits;
 
-    ACollisionObject *pHit1 = ACollisionManager2::GetSingleton()->Unk7F063540(Unk7F0847A8(), vDirection, fDistance, &oHits,
+    ACollisionObject *pHit1 = ACollisionManager2::GetSingleton()->CollideRay(GetCentre(), vDirection, fDistance, &oHits,
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
     fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
-    ACollisionObject *pHit2 = ACollisionManager2::GetSingleton()->Unk7F063540(vStart, vDirection, fDistance, &oHits,
+    ACollisionObject *pHit2 = ACollisionManager2::GetSingleton()->CollideRay(vStart, vDirection, fDistance, &oHits,
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
-    if (pHit1 != TNULL || pHit2 != TNULL || !Unk7F1B713C(&vTarget)) {
-        Unk7F084810(0x63, -1.0f);
+    if (pHit1 != TNULL || pHit2 != TNULL || !CanBeSeenFrom(&vTarget)) {
+        SetState(0x63, -1.0f);
         m_oUnk420.m_iUnk3C = 0;
     } else {
-        Unk7F084118(vTarget);
+        SetPosition(vTarget);
     }
 }
 
@@ -212,7 +212,7 @@ void AMiniFleabot::Unk7F0FBA10()
     }
 }
 
-AMiniFleabotBehaviour *AMiniFleabot::Unk7F079730()
+AMiniFleabotBehaviour *AMiniFleabot::CreateBehaviour()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AMiniFleabotBehaviour *pBehaviour =
@@ -225,7 +225,7 @@ AMiniFleabotBehaviour *AMiniFleabot::Unk7F079730()
     return pBehaviour;
 }
 
-void AMiniFleabot::Unk7F0797A4()
+void AMiniFleabot::CreateSchedule()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     AMiniFleabotSchedule *pSchedule =
@@ -237,13 +237,13 @@ void AMiniFleabot::Unk7F0797A4()
     pChar->m_oComponents.Unk7F074AB4(pSchedule);
 }
 
-void AMiniFleabot::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AMiniFleabot::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if ((TUINT32)(a_iUnk - 6) > 1 && (m_iUnk400 == 0 || a_iUnk == 0x11))
-        AEnemy::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-void AMiniFleabot::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
+void AMiniFleabot::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
     // A plain four-float aggregate: its brace initialiser has a non-constant
     // member, so the guarded initialiser clears it with memset first.
@@ -254,14 +254,14 @@ void AMiniFleabot::Unk7F07BE88(TINT a_iUnk, TVector4 &a_rOut)
     a_rOut = reinterpret_cast<TVector4 &>(s_oValues);
 }
 
-void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AMiniFleabot::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() == pClass && pFrame->m_strName.GetPtr() == lbl_80197220 && m_pUnk478 != TNULL) {
         TVector4 vVelocity;
         ANTCharEntity &rChar = GetChar();
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->GetSelectedEnemy();
         if (pTarget != TNULL) {
             TMatrix44 oMatrix;
             // DEADLOCAL: 16 bytes of the original's frame (0x58) that no
@@ -271,13 +271,13 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
             TVector4 vGun;
             rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iUnk414, oMatrix);
             oMatrix.GetTranslation(vGun);
-            vVelocity = (pTarget->GetTranslation() + pTarget->Unk7F082C48()) / 2.0f - vGun;
+            vVelocity = (pTarget->GetTranslation() + pTarget->GetEyePosition()) / 2.0f - vGun;
             TFLOAT fMagnitude = vVelocity.Magnitude();
             vVelocity.Normalise();
             vVelocity.Multiply(fMagnitude * 1.2f);
             vVelocity.y = -5.0f;
         } else {
-            TVector4 vDirection = rChar.Unk7F084050() * 6.0f;
+            TVector4 vDirection = rChar.GetFacing() * 6.0f;
             vVelocity = vDirection;
             vVelocity.y = -5.0f;
         }
@@ -287,22 +287,22 @@ void AMiniFleabot::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
     }
 }
 
-void AMiniFleabot::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AMiniFleabot::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName.GetPtr() == lbl_80197244)
-        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->Unk7F084810(2, -1.0f);
-    AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+        static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this))->SetState(2, -1.0f);
+    AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
 }
 
-void AMiniFleabot::Unk7F07C2F0(TINT a_iUnk)
+void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
 {
     if (m_pUnk478 != TNULL)
         Unk7F0FBA10();
 
     switch (a_iUnk) {
     case 0x65: {
-        if (m_pAnimD0->Unk7F020E64(lbl_80196FCC) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_80196FCC) == 0)
             m_pAnimD0->PlayAnimation(lbl_80196FCC);
         TVector4 vGun;
         TVector4 vDirection;
@@ -313,7 +313,7 @@ void AMiniFleabot::Unk7F07C2F0(TINT a_iUnk)
         }
         ANTCharEntity *pChar = this;
         oMatrix.GetTranslation(vGun);
-        vDirection = pChar->Unk7F084050();
+        vDirection = pChar->GetFacing();
         m_pUnk478 = (AProjectileFleabotBomb *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0x18, vGun, vDirection);
         if (m_pUnk478 != TNULL) {
             m_fUnk470 = 0.0f;
@@ -323,7 +323,7 @@ void AMiniFleabot::Unk7F07C2F0(TINT a_iUnk)
         return;
     }
     case 0x60:
-        if (m_pAnimD0->Unk7F020E64(lbl_801970EC) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_801970EC) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970EC);
         TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vUnk460 = m_vTranslation;
@@ -332,11 +332,11 @@ void AMiniFleabot::Unk7F07C2F0(TINT a_iUnk)
         m_iUnk400 = 1;
         return;
     case 0x62:
-        if (m_pAnimD0->Unk7F020E64(lbl_801970CC) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_801970CC) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970CC);
         return;
     case 0x63: {
-        if (m_pAnimD0->Unk7F020E64(lbl_801970D8) == 0)
+        if (m_pAnimD0->IsPlayingAnimation(lbl_801970D8) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970D8);
         m_iUnk400 = 0;
         TVector4 vFoot;
@@ -354,33 +354,33 @@ void AMiniFleabot::Unk7F07C2F0(TINT a_iUnk)
     case 0x61:
         break;
     }
-    AEnemy::Unk7F07C2F0(a_iUnk);
+    AEnemy::PlayStateAnimation(a_iUnk);
 }
 
-void AMiniFleabot::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void AMiniFleabot::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
-    switch (Unk7F084624()) {
+    switch (GetState()) {
     case 2:
         m_fUnk474 -= a_fDeltaTime;
         if (m_fUnk474 <= 0.0f) {
-            if (m_pAnimD0->Unk7F020E64(lbl_801970A0) == 0) {
+            if (m_pAnimD0->IsPlayingAnimation(lbl_801970A0) == 0) {
                 m_pAnimD0->PlayAnimation(lbl_801970A0);
                 TFLOAT fMin = 2.0f;
                 TFLOAT fMax = 6.0f;
                 m_fUnk474 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fMin, fMax);
             }
-        } else if (m_pAnimD0->Unk7F020E64(lbl_801970A8) == 0) {
+        } else if (m_pAnimD0->IsPlayingAnimation(lbl_801970A8) == 0) {
             m_pAnimD0->PlayAnimation(lbl_801970A8);
         }
         return;
     case 0x65:
-        if (m_pAnimD0->Unk7F020E64(lbl_80196FCC) == 1) {
+        if (m_pAnimD0->IsPlayingAnimation(lbl_80196FCC) == 1) {
             AAnimatableObject *pAnim = m_pAnimD0;
-            pAnim->Unk7F021050(lbl_80196FCC, pAnim->Unk7F020F98(lbl_80196FCC) / g_pUnk80195B58->m_pUnk0->m_fUnk20);
+            pAnim->SetAnimationSpeed(lbl_80196FCC, pAnim->GetAnimationDuration(lbl_80196FCC) / g_pUnk80195B58->m_pUnk0->m_fUnk20);
         }
         break;
     }
-    AEnemy::Unk7F07C86C(a_fDeltaTime);
+    AEnemy::UpdateStateAnimation(a_fDeltaTime);
 }
 
 // A search result that is a character. The name is a guess: the loop below
@@ -400,11 +400,11 @@ void AMiniFleabot::Unk7F0FC574()
         m_iUnk404 = 0;
     } else {
         TFLOAT fDistance = 1.0f;
-        vDirection = Unk7F084050();
+        vDirection = GetFacing();
         TUnk7F074AC0 &rComponents = m_oComponents;
         AAINode *pBest = TNULL;
-        if (rComponents.GetBehaviour()->Unk7F1B9338() != TNULL) {
-            rComponents.GetBehaviour()->Unk7F1B7F84(&vDirection);
+        if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
+            rComponents.GetBehaviour()->GetEnemyPosition(&vDirection);
             vDirection.Substract(m_vTranslation);
             fDistance = vDirection.MagnitudeXZ();
             vDirection.NormaliseXZ();
@@ -451,7 +451,7 @@ void AMiniFleabot::Unk7F0FC574()
 
             TFLOAT fLength = 0.1f;
             TUnk7F063540Hits oHits;
-            if (ACollisionManager2::GetSingleton()->Unk7F063540(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
+            if (ACollisionManager2::GetSingleton()->CollideRay(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
                                                           TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL, 1, 0x40,
                                                           0x27) != TNULL)
                 bGround = TTRUE;
@@ -479,7 +479,7 @@ void AMiniFleabot::Unk7F0FC574()
                 fLength = TVector4::Distance(vStart, vNext);
                 fLength += GetUnk80();
                 TUnk7F063540Hits oPathHits;
-                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
                 if (pHit != TNULL) {
                     TObject *pObject = pHit->m_pUnk34;
@@ -520,19 +520,19 @@ void AMiniFleabot::Unk7F0FC574()
 
 void AMiniFleabot::Unk7F084690()
 {
-    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(Unk7F0847A8(), lbl_80196F18, lbl_80196F14,
+    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(), lbl_80196F18, lbl_80196F14,
                                                TString8("fx_ddaytrooperexplosion"),
                                                TString8("fx_ddaytrooperexplosionadd"), 0,
                                                TVector4(0.99215698f, 0.55686003f, 0.29803899f, 1.0f), 1, 0.75f);
     Unk7F0FBA10();
-    Unk7F08461C(0);
+    SetVisible(0);
     AEnemy::Unk7F084690();
 }
 
 void AMiniFleabot::Unk7F0BCCC0(TINT a_iUnk)
 {
     AEnemy::Unk7F0BCCC0(a_iUnk);
-    ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->Unk7F1C1548(0x13);
+    ((ANTWorldEntity *)this)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(0x13);
 }
 
 void AMiniFleabot::Unk7F0FD15C()
@@ -558,10 +558,10 @@ void AMiniFleabot::Unk7F0FD15C()
         void *pFilter = m_pUnk20;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vStart = GetTranslation() + TVector4::VEC_NEGY;
-        if (pCollision->Unk7F063950(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
-            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
+        if (pCollision->CollideRayUp(fDistance, pFilter, &vStart, &vHit, &vNormal) == TTRUE) {
+            if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+                oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
 
                 TVector4 vPosition = vHit;
                 vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
@@ -638,7 +638,7 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
             if (pChar->Unk7F0803B8() == m_pUnk224) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
                 if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->Unk15())
-                    pChar->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
+                    pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
@@ -648,12 +648,12 @@ void AMiniFleabot::Unk7F0FD650(TFLOAT a_fDeltaTime)
                 vDirection.w = 0.0f;
                 vDirection.Normalise();
                 TVector4 vHit = m_vTranslation + vDirection * fRadius;
-                pShield->Unk7F084650(static_cast<TObject *>(this), 0x55, &vHit);
+                pShield->HandleMessage(static_cast<TObject *>(this), 0x55, &vHit);
             }
         } else if (apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
+            apFound[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
         } else if (apFound[i].m_pEntity->IsA(&AIceCube::ms_oClass)) {
-            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x55, &m_vTranslation);
+            apFound[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
         }
     }
 }

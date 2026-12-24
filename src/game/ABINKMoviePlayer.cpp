@@ -174,7 +174,7 @@ TBOOL ABINKMoviePlayer::DrawMovie(TViewport *a_pViewport)
             TVector2 vUV1 = m_oRect.UV1;
             TVector2 vUV2 = m_oRect.UV2;
             pShader->SetMaterial(m_oRect.pMaterial);
-            pShader->Unk7F04AEA0(vPos1.x, vPos1.y, vPos2.x, vPos2.y, -10.0f, vUV1.x, vUV1.y, vUV2.x, vUV2.y);
+            pShader->RenderRectangle(vPos1.x, vPos1.y, vPos2.x, vPos2.y, -10.0f, vUV1.x, vUV1.y, vUV2.x, vUV2.y);
         }
     }
     return TTRUE;

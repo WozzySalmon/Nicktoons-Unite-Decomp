@@ -41,29 +41,29 @@ void AGiantClamSchedule::DeinitialiseClass() {}
 
 AGiantClamSchedule::AGiantClamSchedule() {}
 
-TBOOL AGiantClamSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AGiantClamSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x5E:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3F, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3F, -1.0f);
         return TTRUE;
     case 0x5B:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3C, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3C, -1.0f);
         return TTRUE;
     case 0x5C:
         ((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 |= 0x40;
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3D, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3D, -1.0f);
         return TTRUE;
     case 0x5D:
         ((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 &= ~0x40;
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3E, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AGiantClamSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AGiantClamSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x5B:
@@ -71,21 +71,21 @@ void AGiantClamSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x5D:
     case 0x5E:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void *AGiantClamSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AGiantClamSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80128BBC.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80128BBC.m_iUnk0 + 4);
     if (bInRange)
         return g_oUnk80128BBC.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AGiantClamSchedule::StrippedConstant()

@@ -28,11 +28,11 @@ public:
     void Unk7F0D4D1C(TINT a_iUnk);
     void Unk7F0D505C(TUnk7F129738 *a_pUnk);
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084810(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetState(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void Unk7F15092C(ANTWorldEntity *a_pEntity); // slot 89
     virtual void Unk7F0D3BCC(); // slot 90
     virtual TObject *Unk7F0D3C04(); // slot 91

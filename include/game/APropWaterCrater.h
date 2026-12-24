@@ -20,11 +20,11 @@ public:
 
     // Slots of AWorldPropStatic (the address names come from
     // include/game/ANTWorldEntity.h).
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform);
-    virtual void Unk7F084118(const TVector4 &a_rcPosition);
-    virtual void Unk7F08461C(TINT a_iUnk);
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
+    virtual void Tick(TFLOAT a_fDeltaTime);
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform);
+    virtual void SetPosition(const TVector4 &a_rcPosition);
+    virtual void SetVisible(TINT a_iUnk);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
 
     void Unk7F13C748(const TVector4 &a_rUnk1, const TVector4 &a_rColour, const TCHAR *a_szCreator,
                      const TVector4 &a_rUnk2, const TCHAR *a_szWaterProp, TINT a_iUnk6, TINT a_iUnk7,

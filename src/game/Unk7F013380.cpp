@@ -38,7 +38,7 @@ TUnk7F013380::TUnk7F013380()
     m_pIcon->m_uiFlags |= 1;
     m_pIcon->Unk7F2AE64C((TINT)m_pMaterial);
     m_pIcon->m_iUnk30 = m_pIcon->m_iUnk2C = 8;
-    m_pIcon->Unk7F2AC944(-24.0f, -24.0f, 0.0f);
+    m_pIcon->SetTransform(-24.0f, -24.0f, 0.0f);
     pRoot->AddChildTail(m_pIcon);
 }
 

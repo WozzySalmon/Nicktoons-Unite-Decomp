@@ -40,11 +40,11 @@ void ASanyEscortSchedule::DeinitialiseClass() {}
 
 ASanyEscortSchedule::ASanyEscortSchedule()
 {
-    Unk7F1C17FC(0x77, s_aiConstructorTasks, 3);
-    Unk7F1C17FC(0x78, lbl_80197D68, 2);
+    AppendCustomInterruptToSchedule(0x77, s_aiConstructorTasks, 3);
+    AppendCustomInterruptToSchedule(0x78, lbl_80197D68, 2);
 }
 
-void *ASanyEscortSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *ASanyEscortSchedule::GetScheduleData(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
@@ -58,10 +58,10 @@ void *ASanyEscortSchedule::Unk7F1C1D6C(TINT a_iUnk)
         bInRange = (a_iUnk < g_oUnk80127AB4.m_iUnk0 + 1);
     if (bInRange)
         return g_oUnk80127AB4.Get(a_iUnk);
-    return AAISchedule::Unk7F1C1D6C(a_iUnk);
+    return AAISchedule::GetScheduleData(a_iUnk);
 }
 
-TBOOL ASanyEscortSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL ASanyEscortSchedule::StartTask(TINT a_iUnk)
 {
     TVector4 vec;
     AAIBehaviour *pUnk20 = m_pUnk20;
@@ -69,30 +69,30 @@ TBOOL ASanyEscortSchedule::Unk7F1C0EC0(TINT a_iUnk)
     switch (a_iUnk) {
     case 0x90:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5194(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x91:
         bFound = ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B53A8(vec);
-        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vec, 0, 0.01f, 0) == 0)
+        if (bFound != 0 && ((AAINavigator *)m_pUnk24)->BuildPath(vec, 0, 0.01f, 0) == 0)
             return TTRUE;
         return TFALSE;
     case 0x92:
         ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5524();
         return TTRUE;
     case 0x0F:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
-        ((AAINavigator *)m_pUnk24)->Unk7F1BCC7C(1);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
+        ((AAINavigator *)m_pUnk24)->Stop(1);
         return TTRUE;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AAISchedule::Unk7F1C0EC0(a_iUnk);
+        return AAISchedule::StartTask(a_iUnk);
     }
 }
 
-void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     AAIBehaviour *pUnk20 = m_pUnk20;
     AFriendEntity *pFriend = 0;
@@ -104,13 +104,13 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x10:
         break;
     case 0x90:
-        Unk7F1C0C58(0x90, 0);
+        OnTaskFinished(0x90, 0);
         break;
     case 0x92:
-        Unk7F1C0C58(0x92, 0);
+        OnTaskFinished(0x92, 0);
         break;
     case 0x91:
-        Unk7F1C0C58(0x91, 0);
+        OnTaskFinished(0x91, 0);
         break;
     case 4: {
         TINT id = -1;
@@ -119,14 +119,14 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (id == 0x77) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5534() != 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 1) {
-                Unk7F1C1548(0x78);
+                StartSchedule(0x78);
                 if (pFriend != 0)
                     pFriend->Unk148();
             } else {
-                AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+                AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
             }
         } else {
-            AAISchedule::Unk7F1C0358(4, a_fDeltaTime);
+            AAISchedule::UpdateTask(4, a_fDeltaTime);
         }
         break;
     }
@@ -137,26 +137,26 @@ void ASanyEscortSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (id == 0x78) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
                 ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5594() == 0)
-                Unk7F1C0C58(0xF, 0);
+                OnTaskFinished(0xF, 0);
         } else {
-            AAISchedule::Unk7F1C0358(0xF, a_fDeltaTime);
+            AAISchedule::UpdateTask(0xF, a_fDeltaTime);
         }
         break;
     }
     default:
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         break;
     }
 }
 
-void ASanyEscortSchedule::Unk7F1C0B78(TINT a_iUnk)
+void ASanyEscortSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 4) {
-        Unk7F1C0C58(4, 0);
-        Unk7F1C1548(0x78);
+        OnTaskFinished(4, 0);
+        StartSchedule(0x78);
         static_cast<ASandyBehaviourEscort *>(m_pUnk20)->m_fUnkE8 = 2.0f;
     }
-    AAISchedule::Unk7F1C0B78(a_iUnk);
+    AAISchedule::OnTaskFailed(a_iUnk);
 }
 
 TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oClass,

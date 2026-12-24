@@ -17,9 +17,9 @@ public:
     APropMiniGameTrigger(); // fn_7F151ED0, now __20APropMiniGameTrigger
     virtual ~APropMiniGameTrigger(); // fn_7F151F34
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32, fn_7F151F7C
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34, fn_7F1520BC
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43, fn_7F152004
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32, fn_7F151F7C
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34, fn_7F1520BC
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43, fn_7F152004
 
     // Compares the property with the three mini-game names in lbl_800B81B4.
     TINT Unk7F152164(const TCHAR *a_szName); // fn_7F152164

@@ -48,7 +48,7 @@ AProjectileAirBlast::AProjectileAirBlast()
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
         oModel->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, 6.5f));
     }
-    m_pUnk40->Unk7F021188(0);
+    m_pUnk40->SetVisible(0);
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
         oModel->Unk7F05CBEC();
@@ -88,7 +88,7 @@ void AProjectileAirBlast::Unk7F1776BC(ANTWorldEntity *a_pEntity, TINT a_iUnk2, c
 
     m_pUnk40->GetModelRef()->Unk7F05BBDC(a_rcTransform);
     m_pUnk40->GetModelRef()->Unk7F05C5A0(1.0f);
-    m_pUnk40->Unk7F021188(1);
+    m_pUnk40->SetVisible(1);
 
     TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->Unk7F024674();
     m_fUnk54 = m_fUnk58 = fTime;
@@ -167,7 +167,7 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
     TVector4 vPos = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     vPos.w = fRadius;
 
-    ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->Unk7F064424(
+    ACollisionObject *pEntity = ACollisionManager2::ms_pSingleton->CollideSphere(
         &vPos, &fDist, aUnk10, m_pUnk4C->m_pUnk20, TNULL, 0x20, 0xC1, lbl_80198068);
     if (pEntity) {
         if ((TUINT)(pEntity->m_iUnk3C - 1) <= 1U) {
@@ -177,14 +177,14 @@ void AProjectileAirBlast::Unk03(TFLOAT a_fDeltaTime)
             vPos.w = 1.0f;
             TObject &oObject = *pEntity->m_pUnk34;
             ANTWorldEntity *pTarget = &static_cast<ANTWorldEntity &>(oObject);
-            pTarget->Unk7F084650(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
+            pTarget->HandleMessage(static_cast<TObject *>(this), m_iUnk48 != 0 ? 2 : 1, &vSum);
         }
     }
 }
 
 void AProjectileAirBlast::Unk06()
 {
-    m_pUnk40->Unk7F021188(0);
+    m_pUnk40->SetVisible(0);
     AProjectile::Unk06();
 }
 

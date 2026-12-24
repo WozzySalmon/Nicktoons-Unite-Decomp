@@ -40,30 +40,30 @@ public:
     // Creates the object from a model name (its animation set is a new,
     // empty one called "default"). Returns whether it was created.
     // (Not matched yet: two loads in another order.)
-    TBOOL Unk7F0207F8(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk) __asm__("fn_7F0207F8");
+    TBOOL CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk) __asm__("fn_7F0207F8");
     // Creates the object from a type (the model and its animation sets).
-    TBOOL Unk7F020AA0(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk);
+    TBOOL CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk);
     // Whether the animation set has the named animation.
-    TBOOL Unk7F020C54(const TPString8 &a_rcName) const;
+    TBOOL HasAnimation(const TPString8 &a_rcName) const;
     // Plays the named animation; returns it or TNULL.
     TUnk7F02496C *PlayAnimation(const TPString8 &a_rcName);
-    TUnk7F02496C *Unk7F020D24(const TPString8 &a_rcName);
+    TUnk7F02496C *TryPlayAnimation(const TPString8 &a_rcName);
     // Blends the named animation out; TFALSE if it doesn't play.
-    TBOOL Unk7F020DF4(const TPString8 &a_rcName);
+    TBOOL StopAnimation(const TPString8 &a_rcName);
     // Whether the named animation plays.
-    TBOOL Unk7F020E64(const TPString8 &a_rcName);
+    TBOOL IsPlayingAnimation(const TPString8 &a_rcName);
     // Whether the named animation neither plays nor is queued.
-    TBOOL Unk7F020ECC(const TPString8 &a_rcName);
+    TBOOL IsAnimationDone(const TPString8 &a_rcName);
     // The named animation's time (0 if it doesn't play) and duration (-1 if
     // the set doesn't have it).
-    TFLOAT Unk7F020F20(const TPString8 &a_rcName);
-    TFLOAT Unk7F020F98(const TPString8 &a_rcName);
+    TFLOAT GetAnimationTime(const TPString8 &a_rcName);
+    TFLOAT GetAnimationDuration(const TPString8 &a_rcName);
     // Sets the speed of a named main animation; TFALSE if it doesn't play.
-    TBOOL Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fSpeed);
+    TBOOL SetAnimationSpeed(const TPString8 &a_rcName, TFLOAT a_fSpeed);
     // Stops every animation, sending their events.
     void KillAllAnimations();
     // Passes a_iUnk on to the model's Unk7F05C010.
-    void Unk7F021188(TINT a_iUnk);
+    void SetVisible(TINT a_iUnk);
     // GCC 2.95 would write these out of line in AAnimatableObject.cpp (it
     // emits every inline member of a class whose vtable it writes); the
     // original has no copies.
@@ -87,7 +87,7 @@ private:
 public:
     TBOOL m_bCreated;                          // 0x40
     TGenericEmitter m_oEmitter44;              // 0x44..0x4F: AActor listens to this
-    TRef<ANamedAnimationSet> m_refAnimationSet; // 0x50: the set Unk7F0207F8 makes
+    TRef<ANamedAnimationSet> m_refAnimationSet; // 0x50: the set CreateFromModel makes
 };
 
 #endif

@@ -23,13 +23,13 @@ public:
     AJackFenton();
     virtual ~AJackFenton(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual TINT Unk7F084664(); // slot 40
     virtual void Unk7F084690(); // slot 46
-    virtual TBOOL Unk7F080388(); // slot 81
+    virtual TBOOL IsPlayerControlled(); // slot 81
     virtual TINT Unk7F0803D4(); // slot 94
     virtual void Unk7F07E24C(); // slot 99
     virtual TBOOL Unk7F080464(); // slot 104
@@ -37,12 +37,12 @@ public:
     virtual void Unk7F08048C(); // slot 113
     virtual void Unk7F080490(TINT a_iUnk); // slot 114
     virtual TFLOAT Unk7F080494(); // slot 115
-    virtual void Unk7F07C2F0(TINT a_iUnk); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BFB04(TINT a_iUnk); // slot 156
@@ -51,7 +51,7 @@ public:
 
     TINT m_iUnk400; // 0x400: the glove state
     TRef<AModelInstance> m_aGloves[2]; // 0x404: the left and right gloves
-    TFLOAT m_afGloveTimes[2]; // 0x40C: how long each glove has been out (see Unk7F082B5C)
+    TFLOAT m_afGloveTimes[2]; // 0x40C: how long each glove has been out (see Tick)
     TINT m_iUnk414; // 0x414: the left glove's hand bone
     TINT m_iUnk418; // 0x418: the right glove's hand bone
     TUnk7F1F6E64 m_oUnk41C; // 0x41C

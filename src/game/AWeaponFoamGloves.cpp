@@ -364,13 +364,13 @@ void AWeaponFoamGloves::Unk7F191A30(const TMatrix44 &a_rcIn, TMatrix44 &a_rMatri
 {
     a_rMatrix.Identity();
     TVector4 vScaled;
-    TMatrix44 oEntity = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
+    TMatrix44 oEntity = static_cast<ANTWorldEntity *>(m_pEntity)->GetTransform();
     // Reflects each row (and then the position, relative to the holder)
     // across the plane through the holder with the holder's right vector as
     // its normal: v - 2 * (v . n) * n.
     for (TINT i = 0; i < 3; i++) {
         vScaled = oEntity.AsBasisVector4(BASISVECTOR_RIGHT);
-        vScaled.Multiply(vScaled.Unk7F299154(a_rcIn.AsBasisVector4((BASISVECTOR)i)) * -2.0f);
+        vScaled.Multiply(vScaled.DotProduct3(a_rcIn.AsBasisVector4((BASISVECTOR)i)) * -2.0f);
         a_rMatrix.SetBasisVector4((BASISVECTOR)i, vScaled + a_rcIn.AsBasisVector4((BASISVECTOR)i));
     }
     TVector4 vDelta = a_rcIn.GetTranslation() - oEntity.GetTranslation();

@@ -20,7 +20,7 @@ public:
                  TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3);
     virtual ~APickupSmall() {}
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
 
     TFLOAT Unk7F147968(TINT a_iIndex, TFLOAT a_fValue);
 

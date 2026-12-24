@@ -59,40 +59,40 @@ APropDoor::~APropDoor()
     }
 }
 
-void APropDoor::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropDoor::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
 
     const TVector4 &rcPosition = m_vTranslation;
-    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * Unk7F084640()->y;
+    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
     m_pUnk20->m_vUnk10 = oPosition;
 }
 
-void APropDoor::Unk7F084118(const TVector4 &a_rcPosition)
+void APropDoor::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
 
     const TVector4 &rcPosition = m_vTranslation;
-    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * Unk7F084640()->y;
+    TVector4 oPosition = rcPosition + TVector4::VEC_NEGY * GetHalfSize()->y;
     m_pUnk20->m_vUnk10 = oPosition;
 }
 
-void APropDoor::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropDoor::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->Unk7F05BBDC(Unk7F083F24());
+        oRef->Unk7F05BBDC(GetTransform());
     }
 
     if (m_iUnk170 == 0) {
-        if (m_pAnimD0->Unk7F020ECC(lbl_80196E74) == 1) {
+        if (m_pAnimD0->IsAnimationDone(lbl_80196E74) == 1) {
             m_iUnk170 = 1;
             m_pUnk194 = TNULL;
         }
     }
-    if (m_iUnk170 == 2 && m_pAnimD0->Unk7F020ECC(lbl_80196E50) == 1) {
+    if (m_iUnk170 == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E50) == 1) {
         m_iUnk170 = 3;
         m_pUnk194 = TNULL;
     }
@@ -151,7 +151,7 @@ void APropDoor::Unk7F13FA54(const TPString8 &a_rName)
         TFLOAT fTime = pAnimation->Unk7F02470C();
         fSpeed = fDuration - fTime;
         TFLOAT fDuration2 = pAnimation->Unk7F024674();
-        TFLOAT fAnimLength = pObject->Unk7F020F98(a_rName);
+        TFLOAT fAnimLength = pObject->GetAnimationDuration(a_rName);
         fSpeed = (fSpeed / fDuration2) * fAnimLength;
     }
 
@@ -173,17 +173,17 @@ void APropDoor::Unk7F13FB1C()
     m_pUnk194->Unk7F024750(1.0f);
 }
 
-void APropDoor::Unk7F082B04(const TVector4 &a_rcColour)
+void APropDoor::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
         m_pUnk20->m_vUnk20 = a_rcColour;
-    AWorldPropAnimated::Unk7F082B04(a_rcColour);
+    AWorldPropAnimated::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropDoor::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropDoor::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TINT iGarageDoor;
     TVector4 oDimensions;
@@ -198,7 +198,7 @@ void APropDoor::Unk7F0828CC(AEntityParams *a_pProperties)
     } else {
         a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
     }
-    Unk7F082B04(oDimensions);
+    SetHalfSize(oDimensions);
     a_pProperties->Unk7F069CC4(m_bUnk188, "StayOpen");
     Unk7F13FE44();
 

@@ -15,7 +15,7 @@ class ACrystalFireCrack : public ACrystal {
 public:
     ACrystalFireCrack();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F1FA050(const TString8 &a_rModelName);                   // slot 72
 
     void Unk7F1FB274(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp);

@@ -91,7 +91,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
     // original indexes m_apPicture with a register holding 0, 4 and 8).
     TINT iPicture = 0;
     m_apPicture[iPicture] = new T2GUIPolygon();
-    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     m_apPicture[iPicture]->m_iUnk3C = 0x911CBCFF;
     T2GUIMaterial *pGradient = Unk7F2AECAC(a_szGradient)->GetMaterial();
@@ -101,7 +101,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
 
     iPicture++;
     m_apPicture[iPicture] = new T2GUIPolygon();
-    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloud = Unk7F2AECAC(a_szCloud)->GetMaterial();
     pCloud->Unk7(0);
@@ -111,7 +111,7 @@ void TUnk7F2029D8::Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const
 
     iPicture++;
     m_apPicture[iPicture] = new T2GUIPolygon();
-    m_apPicture[iPicture]->Unk7F2AE3F0(4);
+    m_apPicture[iPicture]->CreateBuffers(4);
     m_apPicture[iPicture]->m_iUnk30 = m_apPicture[iPicture]->m_iUnk2C = 0;
     T2GUIMaterial *pCloudAdditive = Unk7F2AECAC(a_szCloudAdditive)->GetMaterial();
     pCloudAdditive->Unk7(3);

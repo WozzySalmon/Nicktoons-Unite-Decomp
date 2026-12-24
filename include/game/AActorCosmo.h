@@ -14,8 +14,8 @@ public:
     AActorCosmo();
     virtual ~AActorCosmo();
 
-    virtual TFLOAT Unk7F08479C(); // slot 69
-    virtual void Unk7F1A19F8();   // slot 84
+    virtual TFLOAT GetMarkerHeight(); // slot 69
+    virtual void PlayTalkAnimation();   // slot 84
     virtual void Unk7F1A1CAC(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);   // slot 94
     virtual TINT Unk7F1A228C();   // slot 96
     virtual TINT Unk7F19EB20();   // slot 97
@@ -23,8 +23,8 @@ public:
 
 // Inline: the original emits these after the static initialiser, in this order.
 inline AActorCosmo::~AActorCosmo() {}
-inline TFLOAT AActorCosmo::Unk7F08479C() { return 0.8f; }
-inline void AActorCosmo::Unk7F1A19F8() {}
+inline TFLOAT AActorCosmo::GetMarkerHeight() { return 0.8f; }
+inline void AActorCosmo::PlayTalkAnimation() {}
 inline TINT AActorCosmo::Unk7F19EB20() { return 1; }
 inline TINT AActorCosmo::Unk7F1A228C() { return 0x11; }
 

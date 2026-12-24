@@ -16,9 +16,9 @@ public:
     ~AWalkerBehaviour();
 
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
-    virtual void Unk7F1B7760(); // slot 14: choose a schedule
-    virtual TVector4 Unk7F1B7858(TFLOAT a_fDeltaTime); // slot 19
-    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
+    virtual void SelectSchedule(); // slot 14: choose a schedule
+    virtual TVector4 GetWanderPosition(TFLOAT a_fDeltaTime); // slot 19
+    virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     virtual TFLOAT Unk7F1B9C14(); // slot 29
     virtual TINT Unk67(); // slot 67: number of ghost guards nearby
     virtual void Unk68(TFLOAT a_fMin, TFLOAT a_fMax); // slot 68: move away

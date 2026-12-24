@@ -21,10 +21,10 @@ public:
 
     AZombieBase *Unk7F1A67DC();
 
-    virtual void Unk7F1B7760(); // slot 14
+    virtual void SelectSchedule(); // slot 14
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27 (fn_7F1A6D08)
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
 
     TINT Unk7F1A696C();
     TINT Unk7F1A69F4();

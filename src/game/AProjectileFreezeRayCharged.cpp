@@ -96,7 +96,7 @@ void AProjectileFreezeRayCharged::Unk03(TFLOAT a_fDeltaTime)
 
 void AProjectileFreezeRayCharged::Unk7F18355C(TFLOAT a_fDeltaTime)
 {
-    m_pUnk64->Unk7F082B5C(a_fDeltaTime);
+    m_pUnk64->Tick(a_fDeltaTime);
     m_oUnk70.Unk7F1E7084(a_fDeltaTime);
     if (m_pUnk64->m_iUnk188 == 0)
         Unk06();
@@ -164,7 +164,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hits oHits;
 
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         vStart, vDirection, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, 0xC1, lbl_80198068);
     if (pHit != TNULL) {
         TUnk7F063540HitsIterator oCur = oHits.Begin();
@@ -198,7 +198,7 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 m_pUnk64->Unk7F1FB784(vHit, vNormal);
 
                 TQuaternion oRotation;
-                oRotation.Unk7F293890(TMatrix44::IDENTITY);
+                oRotation.MatToQuat(TMatrix44::IDENTITY);
                 TINT iShards = TUnk8019599C::ms_pSingleton->m_pUnk34->m_iUnkB4;
                 TFLOAT fTwoPi = lbl_801984D0;
                 TFLOAT fStep = fTwoPi / iShards;
@@ -225,9 +225,9 @@ void AProjectileFreezeRayCharged::Unk7F1836C0(TFLOAT a_fDeltaTime)
                 TMatrix44 oMatrix;
                 oMatrix.SetTranslation(vPosition);
                 if (TMath::Abs(TVector4::DotProduct3(vUp, TVector4::VEC_NEGY)) > 0.9f)
-                    oMatrix.Unk7F2933F8(vUp, TVector4::VEC_POSZ);
+                    oMatrix.LookAtDirection(vUp, TVector4::VEC_POSZ);
                 else
-                    oMatrix.Unk7F2933F8(vUp, TVector4::VEC_NEGY);
+                    oMatrix.LookAtDirection(vUp, TVector4::VEC_NEGY);
                 m_oUnk70.Unk7F1E6E70(oMatrix);
                 ASoundManager::ms_pSingleton->Unk7F03CE84(0x53, vHit.AsVector3(), -1.0f);
             } else {

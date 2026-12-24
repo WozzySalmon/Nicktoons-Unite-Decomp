@@ -14,8 +14,8 @@ public:
     ABikiniBottomRebelBehaviour();
     virtual ~ABikiniBottomRebelBehaviour();
 
-    virtual void Unk7F1B7760(); // slot 14
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void SelectSchedule(); // slot 14
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata (as in AActorGary.h).

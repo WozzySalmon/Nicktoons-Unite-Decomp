@@ -25,7 +25,7 @@ inline TBOOL TUnk8004FF50Deleter::Unk7(ANTWorldEntity *) { return TFALSE; }
 inline TUnk8004FF50Deleter::~TUnk8004FF50Deleter() {}
 inline TBOOL TUnk8004FF50Deleter::Unk4(const TVector4 &a_rcNormal)
 {
-    return a_rcNormal.Unk7F299154(TVector4::VEC_NEGY) >= 0.7f;
+    return a_rcNormal.DotProduct3(TVector4::VEC_NEGY) >= 0.7f;
 }
 
 #endif

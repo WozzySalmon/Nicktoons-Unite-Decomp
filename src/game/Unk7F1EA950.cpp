@@ -148,7 +148,7 @@ void TUnk7F1EA950::Unk7F1EAA50(TFLOAT a_fDeltaTime)
                     lbl_80195D80 = TNULL;
                 }
             } else {
-                if (m_pOwner->Unk7F084624() == 0x81 || m_pOwner->Unk7F084624() == 0xB)
+                if (m_pOwner->GetState() == 0x81 || m_pOwner->GetState() == 0xB)
                     m_fTimer = 0.0f;
                 Unk7F1EAD74(a_fDeltaTime);
             }
@@ -166,7 +166,7 @@ void TUnk7F1EA950::Unk7F1EAD74(TFLOAT a_fDeltaTime)
             m_afAngle[i] -= g_fTwoPi;
         oSpin.Unk7F293218(g_afChainTilts[i]);
         oSpin.Unk7F2932B8(m_afAngle[i]);
-        m_aRings[i] = Multiply(m_pOwner->Unk7F083F24(), oSpin);
+        m_aRings[i] = Multiply(m_pOwner->GetTransform(), oSpin);
         m_aRings[i].GetTranslation().y -= m_pOwner->Unk158() + ms_afHeights[i];
         m_aRings[i].Unk7F293218(g_fHalfPi);
         if (m_apChains[i])

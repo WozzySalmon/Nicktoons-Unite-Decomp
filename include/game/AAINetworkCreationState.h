@@ -100,7 +100,7 @@ public:
 
     // An entity that Toggle Entity Vis hid, with what to restore.
     struct HiddenEntity {
-        TINT m_iUnk0;              // 0x0: the entity's Unk7F084614()
+        TINT m_iUnk0;              // 0x0: the entity's IsVisible()
         TBOOL m_bUnk4;             // 0x4: bit 2 of its byte at 0xB8
         ANTWorldEntity *m_pEntity; // 0x8
     };

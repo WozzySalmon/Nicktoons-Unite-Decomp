@@ -26,19 +26,19 @@ public:
     virtual ~AWalker(); // slot 1
 
     // Virtual slots, named after AEnemyBoss's / ANTWorldEntity's slot.
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708(); // slot 55
-    virtual TBOOL Unk7F085EEC(void *a_pUnk); // slot 76
-    virtual void Unk7F07DD00(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98 (inline)
-    virtual void Unk7F07C2F0(TINT a_iState); // slot 133
-    virtual AWalkerBehaviour *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
+    virtual void UpdateAttachments(); // slot 55
+    virtual TBOOL UpdateSequenceAnimation(void *a_pUnk); // slot 76
+    virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98 (inline)
+    virtual void PlayStateAnimation(TINT a_iState); // slot 133
+    virtual AWalkerBehaviour *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT Unk145(); // slot 145 (inline)
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BE1E4(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
@@ -84,6 +84,6 @@ public:
 // The original's inline virtual functions, emitted after its static
 // initialiser in this order.
 inline TINT AWalker::Unk145() { return 0x12; }
-inline void AWalker::Unk7F07DD00(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
+inline void AWalker::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
 
 #endif

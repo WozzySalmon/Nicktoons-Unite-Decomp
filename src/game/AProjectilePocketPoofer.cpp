@@ -133,7 +133,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
 
     TVector4 vHit;
     void *pUnk;
-    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->Unk7F0640D8(
+    ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideSweptSphere(
         vPrev, 0.1f, 0.0f, &vDirection, &fDistance, &vHit, &pUnk, TNULL, m_pUnk44->m_pUnk20,
         bBoth ? 0xD1 : 0xC1, 0x20, lbl_80198068);
     if (pResult) {
@@ -150,7 +150,7 @@ void AProjectilePocketPoofer::Unk03(TFLOAT a_fDeltaTime)
                 iFlag = 0xF;
             else
                 iFlag = 0xE;
-            rTarget.Unk7F084650(static_cast<TObject *>(this), iFlag, &vSum);
+            rTarget.HandleMessage(static_cast<TObject *>(this), iFlag, &vSum);
         }
         Unk06();
     }

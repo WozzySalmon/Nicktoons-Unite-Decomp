@@ -134,7 +134,7 @@ void TUnk7F129738::Unk7F129E50()
         m_iUnk08 = 0;
         m_pOwner = TNULL;
         m_iUnk70 = 0;
-        m_pUnk04->Unk7F020DF4(lbl_80197124);
+        m_pUnk04->StopAnimation(lbl_80197124);
         Unk7F12A440(0);
         m_fUnk80 = 1.0f;
     }
@@ -161,7 +161,7 @@ void TUnk7F129738::Unk7F129EBC(TFLOAT a_fDelta)
         m_iUnk74 = 3;
         return;
     case 3:
-        if (!m_pUnk04->Unk7F020E64(lbl_80197298) || m_pUnk04->Unk7F020ECC(lbl_80197298)) {
+        if (!m_pUnk04->IsPlayingAnimation(lbl_80197298) || m_pUnk04->IsAnimationDone(lbl_80197298)) {
             m_pUnk04->PlayAnimation(lbl_80197124);
             m_iUnk74 = 4;
             return;
@@ -217,7 +217,7 @@ void TUnk7F129738::Unk7F12A244(const TVector4 &a_rVec)
 void TUnk7F129738::Unk7F12A440(TINT a_iUnk)
 {
     if (m_pUnk04 != TNULL)
-        m_pUnk04->Unk7F021188(a_iUnk);
+        m_pUnk04->SetVisible(a_iUnk);
 }
 
 void TUnk7F129738::Unk7F12A46C()
@@ -238,12 +238,12 @@ void TUnk7F129738::Unk7F12A46C()
     if (uiCount != 0) {
         TUnk7F12AA80 oCandidates;
         for (TUINT32 i = 0; i < uiCount; i++) {
-            if (oResults[i]->Unk7F084614() == 1
+            if (oResults[i]->IsVisible() == 1
                 && ((oResults[i]->IsA(&AEnemy::ms_oClass) && !oResults[i]->IsA(&APlankton::ms_oClass))
                     || oResults[i]->GetClass() == &AJellyFish::ms_oClass)) {
                 ANTWorldEntity *pEntity = oResults[i];
                 TVector4 oArea = Unk7F12A84C();
-                if (pEntity->Unk7F1B713C(&oArea) != 0)
+                if (pEntity->CanBeSeenFrom(&oArea) != 0)
                     oCandidates.Unk7F12AA80(&oResults[i]);
             }
         }

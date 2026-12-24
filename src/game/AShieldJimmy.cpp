@@ -65,18 +65,18 @@ void AShieldJimmy::Unk7F1ECBF8()
     }
 }
 
-void AShieldJimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldJimmy::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C) {
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
         for (TINT i = 0; i < 3; i++)
             m_aUnk180[i].Unk7F1EE7BC(a_fDeltaTime);
     }
 }
 
-void AShieldJimmy::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
     TVector4 v = a_rcPosition;
     v.y += lbl_80198384;
     for (TINT i = 0; i < 3; i++)

@@ -52,9 +52,9 @@ TObject *ADoomsdayTrooperSchedule::CreateTObjectInPlace(void *a_pPtr) { return n
 
 ADoomsdayTrooperSchedule::ADoomsdayTrooperSchedule()
 {
-    Unk7F1C17FC(1, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
-    Unk7F1C17FC(0, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
-    Unk7F1C17FC(4, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12);
+    AppendCustomInterruptToSchedule(1, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
+    AppendCustomInterruptToSchedule(0, s_aiADoomsdayTrooperScheduleAllInterrupts, 14);
+    AppendCustomInterruptToSchedule(4, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12);
     Unk7F0C591C(&lbl_80197DE8);
 }
 
@@ -73,7 +73,7 @@ void ADoomsdayTrooperSchedule::InitialiseClass()
 
 void ADoomsdayTrooperSchedule::DeinitialiseClass() {}
 
-TBOOL ADoomsdayTrooperSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
 {
     m_pUnk18->m_fUnkC = 0.0f;
     switch (a_iUnk) {
@@ -82,7 +82,7 @@ TBOOL ADoomsdayTrooperSchedule::Unk7F1C0EC0(TINT a_iUnk)
         ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);
         pEnemy->Unk7F0D0260(1);
         (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C15AC(0);
-        return (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x2C);
+        return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x2C);
     }
     case 0x2D:
     case 0x2E:
@@ -92,35 +92,35 @@ TBOOL ADoomsdayTrooperSchedule::Unk7F1C0EC0(TINT a_iUnk)
     case 0x33:
     case 0x35:
     case 0x36:
-        return (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
+        return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     case 0x34: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0C60() != 0) {
-            m_pUnk18->Unk7F1C28E8();
+            m_pUnk18->ExpireTask();
             return TTRUE;
         }
-        void *pTarget = (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9338();
+        void *pTarget = (static_cast<AEnemyBehaviour *>(m_pUnk20))->GetSelectedEnemy();
         if (pTarget != TNULL) {
             TFLOAT fTime = (static_cast<ANTWorldEntity *>(m_pUnk0C))->m_fUnk80 + (static_cast<ANTWorldEntity *>(pTarget))->m_fUnk80;
             TVector4 vPoint;
             AEnemyBehaviour *pBehaviour = static_cast<AEnemyBehaviour *>(Unk7F0C59F8());
             if (pBehaviour->Unk7F0C2374(&vPoint, fTime, -1, 0, 1, 1, 1))
-                return (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x34);
+                return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x34);
         }
         return TFALSE;
     }
     case 0x1F:
-        return AEnemySchedule::Unk7F1C0EC0(0x1F);
+        return AEnemySchedule::StartTask(0x1F);
     case 0x1A:
-        if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F1B9338() != TNULL)
-            return AEnemySchedule::Unk7F1C0EC0(0x1A);
+        if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->GetSelectedEnemy() != TNULL)
+            return AEnemySchedule::StartTask(0x1A);
         return TFALSE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
+void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
 {
     switch (a_iUnk) {
     case 0x2C: {
@@ -128,36 +128,36 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
         switch (pEntity->m_iUnk440) {
         case -1: {
             AEnemySchedule *pBase = this;
-            pBase->Unk7F1C0B78(0x2C);
+            pBase->OnTaskFailed(0x2C);
             return;
         }
         case 3:
-            Unk7F1C0C58(0x2C, 0);
+            OnTaskFinished(0x2C, 0);
             return;
         case 0:
         default:
             if ((TUINT)((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() - 1) <= 1U)
-                Unk7F1C1A70(a_fUnk);
+                UpdateMoveTask(a_fUnk);
             if (Unk7F0C7660() != 0)
-                Unk7F1C0C58(a_iUnk, 0);
+                OnTaskFinished(a_iUnk, 0);
             return;
         }
     }
     case 0x2D:
-        if (Unk7F0C7660() != 0 || (static_cast<ANTWorldEntity *>(m_pUnk0C))->Unk7F084624() == 2)
-            Unk7F1C0C58(0x2D, 0);
+        if (Unk7F0C7660() != 0 || (static_cast<ANTWorldEntity *>(m_pUnk0C))->GetState() == 2)
+            OnTaskFinished(0x2D, 0);
         return;
     case 0x34:
         (static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C15AC(0);
         if (Unk7F0C7660() != 0) {
-            Unk7F1C0C58(0x34, 0);
+            OnTaskFinished(0x34, 0);
             return;
         }
         if (!((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() >
               g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38))
-            (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BCC7C(1);
+            (static_cast<AAINavigator *>(m_pUnk24))->Stop(1);
         if ((TUINT)((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() - 1) <= 1U)
-            Unk7F1C1A70(a_fUnk);
+            UpdateMoveTask(a_fUnk);
         return;
     case 9:
     case 0x2E:
@@ -165,15 +165,15 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
     case 0x31:
     case 0x36:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 0x32:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 0x33:
         if (Unk7F0C7660() != 0) {
-            Unk7F1C0C58(0x33, 0);
+            OnTaskFinished(0x33, 0);
             return;
         }
         {
@@ -187,36 +187,36 @@ void ADoomsdayTrooperSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fUnk)
             return;
         static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk3AC();
         static_cast<TUnk7F0D2468Entity *>(m_pUnk0C)->ClearUnk42C();
-        Unk7F1C0C58(0x35, 0);
+        OnTaskFinished(0x35, 0);
         return;
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->Unk7F0C3568() <=
                 g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38 ||
             Unk7F0C7660() != 0)
-            Unk7F1C0C58(0x1D, 0);
+            OnTaskFinished(0x1D, 0);
         return;
     }
     default:
-        return AEnemySchedule::Unk7F1C0358(a_iUnk, a_fUnk);
+        return AEnemySchedule::UpdateTask(a_iUnk, a_fUnk);
     }
 }
 
-void ADoomsdayTrooperSchedule::Unk7F1C0B78(TINT a_iUnk)
+void ADoomsdayTrooperSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x1D) {
-        (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BCC7C(1);
-        Unk7F1C0C58(0x1D, 0);
+        (static_cast<AAINavigator *>(m_pUnk24))->Stop(1);
+        OnTaskFinished(0x1D, 0);
         return;
     }
     if (a_iUnk == 0x2C) {
-        (static_cast<AAINavigator *>(m_pUnk24))->Unk7F1BCC7C(1);
+        (static_cast<AAINavigator *>(m_pUnk24))->Stop(1);
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
         ((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0260(0);
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void ADoomsdayTrooperSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     ADoomsdayTrooperSchedule *pThis = this;
     // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
@@ -233,7 +233,7 @@ void ADoomsdayTrooperSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
         pEnemy->Unk7F0C07D8();
         break;
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
 TFLOAT ADoomsdayTrooperSchedule::Unk7F0C7600()
@@ -252,14 +252,14 @@ TFLOAT ADoomsdayTrooperSchedule::Unk7F0C7600()
     }
 }
 
-void *ADoomsdayTrooperSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *ADoomsdayTrooperSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80128438.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80128438.m_iUnk0 + 8);
     if (bInRange)
         return g_oUnk80128438.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT ADoomsdayTrooperSchedule::UnkStrippedNegOne()

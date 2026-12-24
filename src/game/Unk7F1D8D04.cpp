@@ -64,7 +64,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 void TUnk7F1D8D04::Unk7F1D8D90()
 {
     TBOOL bClear = TTRUE;
-    if (((ANTWorldEntity *)m_pOwner)->Unk7F084614() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucUnkB8 & 0x10)) {
+    if (((ANTWorldEntity *)m_pOwner)->IsVisible() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucUnkB8 & 0x10)) {
         TVector4 vPosition = ((ANTWorldEntity *)m_pOwner)->m_vTranslation;
         if (m_pParticle != TNULL && m_vUnk20.IsEqual(vPosition)) {
             bClear = TFALSE;
@@ -76,7 +76,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
             {
                 TFLOAT fDistance = 3.0f;
                 TUnk7F063540Hits oHits;
-                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
                     if (Unk7F069704(pHit)->TestUnkB8(0x80)) {
@@ -100,7 +100,7 @@ void TUnk7F1D8D04::Unk7F1D8D90()
             if (bClear == TTRUE) {
                 TFLOAT fDistance = 3.0f;
                 TUnk7F063540Hits oHits;
-                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+                ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
                 if (pHit != TNULL) {
                     TUnk7F063540HitsIterator oCur = oHits.Begin();

@@ -147,7 +147,7 @@ void Unk7F05D258(AModelInstance *a_pThis) __asm__("fn_7F05D258");
 
 // Builds the matrix with the given up vector that looks along a direction
 // (the direction is made square to the up vector first). OpenToshi's
-// LookAtDirection does the same (TMatrix44::Unk7F2933F8).
+// LookAtDirection does the same (TMatrix44::LookAtDirection).
 void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir) __asm__("fn_7F05C418");
 
 // Stand-in for the constants of a function stripped from the retail build
@@ -369,7 +369,7 @@ void Unk7F05C334(TMatrix44 *a_pOut, const TVector4 *a_pDir)
 
 void Unk7F05C418(TMatrix44 *a_pOut, const TVector4 *a_pUp, const TVector4 *a_pDir)
 {
-    TFLOAT fDot = a_pUp->Unk7F299154(*a_pDir);
+    TFLOAT fDot = a_pUp->DotProduct3(*a_pDir);
     // One expression: the original keeps the product's temporary at 0x18,
     // which the right vector takes after it.
     TVector4 vForward = *a_pDir - *a_pUp * fDot;
@@ -719,7 +719,7 @@ void AModelInstance::Unk7F05D5AC()
         vForward.y = -vForward.y;
         vForward.z = -vForward.z;
         vForward.w = 1.0f;
-        mTurn.Unk7F2933F8(vDirection, vForward);
+        mTurn.LookAtDirection(vDirection, vForward);
     } else if (__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) > 0.99f) {
         ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
@@ -727,9 +727,9 @@ void AModelInstance::Unk7F05D5AC()
         vForward.y = -vForward.y;
         vForward.z = -vForward.z;
         vForward.w = 1.0f;
-        mTurn.Unk7F2933F8(vDirection, vForward);
+        mTurn.LookAtDirection(vDirection, vForward);
     } else {
-        mTurn.Unk7F2933F8(m_vUnk40, vDirection);
+        mTurn.LookAtDirection(m_vUnk40, vDirection);
         TVector4 &rRight = mTurn.AsBasisVector4(BASISVECTOR_RIGHT);
         rRight.Negate3(rRight);
         TVector4 &rUp = mTurn.AsBasisVector4(BASISVECTOR_UP);

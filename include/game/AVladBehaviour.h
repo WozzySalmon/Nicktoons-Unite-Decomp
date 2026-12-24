@@ -15,9 +15,9 @@ public:
     AVladBehaviour();
     virtual ~AVladBehaviour(); // slot 3
 
-    virtual void Unk7F1B7760(); // slot 14
+    virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F1B9C14(); // slot 29
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual TINT Unk7F0F1A54(); // slot 67
 };
 

@@ -282,7 +282,7 @@ public:
     ACollisionModel **Unk7F067888(TINT a_iIndex);
     void Unk7F067A7C();
     void Unk7F067AB8(ACollisionModel **a_ppItem);
-    TBOOL Unk7F0674F8(TModel *a_pSource);
+    TBOOL Create(TModel *a_pSource);
 
     TINT m_iCount;                  // 0x0
     ACollisionModel *m_apUnk04[0x20];  // 0x4
@@ -776,7 +776,7 @@ TBOOL ACollisionModel::Unk7F0650D0(ACollisionModelInstance *a_pList, TVector4 *a
             TFLOAT fHit = pHit->m_fUnk4;
             if (fHit < fBest) {
                 TINT iFace = pHit->m_iUnk0;
-                TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
+                TINT iGroup = pGroupData->GetGroupForTriangleImp(iFace);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 TBOOL bMatch = (pGroup->uiUnk3 & a_iMask) != 0;
@@ -801,7 +801,7 @@ TBOOL ACollisionModel::Unk7F0650D0(ACollisionModelInstance *a_pList, TVector4 *a
             for (i = 0; i < iHits; i++) {
                 TUnk80195910Hit *pHit = &((TUnk80195910Query *)lbl_80195910)->m_pUnk98[i];
                 TFLOAT fHit = pHit->m_fUnk4;
-                TINT iGroup = pGroupData->Unk7F2A4EE0(pHit->m_iUnk0);
+                TINT iGroup = pGroupData->GetGroupForTriangleImp(pHit->m_iUnk0);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 if (pGroup->uiUnk3 & a_iMask) {
@@ -869,7 +869,7 @@ TBOOL ACollisionModel::Unk7F065414(ACollisionModelInstance *a_pList, TVector4 *a
             TFLOAT fHit = pHit->m_fUnk4;
             if (fHit < fBest) {
                 TINT iFace = pHit->m_iUnk0;
-                TINT iGroup = pGroupData->Unk7F2A4EE0(iFace);
+                TINT iGroup = pGroupData->GetGroupForTriangleImp(iFace);
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 TBOOL bMatch = (pGroup->uiUnk3 & a_iMask) != 0;
@@ -935,7 +935,7 @@ TBOOL ACollisionModel::Unk7F065644(ACollisionModelInstance *a_pList, TVector4 *a
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = pFaces[i];
         pCollision->Unk7F2A4F5C(iFace, oHit.m_apVertices);
-        oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
+        oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);
         TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
         if (rGroup.uiUnk3 & a_iMask) {
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
@@ -1020,7 +1020,7 @@ void ACollisionModel::Unk7F065CCC(ACollisionModelInstance *a_pList, TVector4 *a_
     TVector4 vNormal;
     for (TINT i = 0; i < iCount; i++) {
         TINT iFace = pFaces[i];
-        TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
+        TINT iGroup = pCollision->GetGroupForTriangleImp(iFace);
         TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
         TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
         if (pGroup->uiUnk3 & a_iMask) {
@@ -1086,7 +1086,7 @@ TBOOL ACollisionModel::Unk7F065F5C(ACollisionModelInstance *a_pList, TVector4 *a
                 if (pFilter->Unk4(&vWorld))
                     continue;
             }
-            TINT iGroup = pCollision->Unk7F2A4EE0(iFace);
+            TINT iGroup = pCollision->GetGroupForTriangleImp(iFace);
             TModelCollisionData::CollGroupVector &rGroups = pCollision->m_vecCollGroups;
             TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
             if (pGroup->uiUnk3 & a_iMask)
@@ -1172,9 +1172,9 @@ TBOOL ACollisionModel::Unk7F066200(ACollisionModelInstance *a_pList, TVector4 *a
                 if (a_pFilter->Unk0(&vWorld))
                     continue;
             }
-            if (oHit.m_vNormal.Unk7F299154(rcDirection) >= 0.0f)
+            if (oHit.m_vNormal.DotProduct3(rcDirection) >= 0.0f)
                 continue;
-            oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
+            oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
             if (!(rGroup.uiUnk3 & a_iMask))
                 continue;
@@ -1202,8 +1202,8 @@ TBOOL ACollisionModel::Unk7F066200(ACollisionModelInstance *a_pList, TVector4 *a
             vDelta.Substract(vPoint, rcCentre);
             if (vDelta.MagnitudeSq() > g_fEpsilon) {
                 afAxis[0] = TVector4::DotProduct3(vDelta, *s_apUnk800B7FEC[0]) / rcExtents.x;
-                afAxis[1] = vDelta.Unk7F299154(*s_apUnk800B7FEC[1]) / rcExtents.y;
-                afAxis[2] = vDelta.Unk7F299154(*s_apUnk800B7FEC[2]) / rcExtents.z;
+                afAxis[1] = vDelta.DotProduct3(*s_apUnk800B7FEC[1]) / rcExtents.y;
+                afAxis[2] = vDelta.DotProduct3(*s_apUnk800B7FEC[2]) / rcExtents.z;
                 TINT iAxis;
                 TFLOAT fX = TMath::Abs(afAxis[0]);
                 TFLOAT fY = TMath::Abs(afAxis[1]);
@@ -1303,7 +1303,7 @@ TBOOL ACollisionModel::Unk7F066A50(ACollisionModelInstance *a_pList, TVector4 *a
             oPlane.Unk7F2948EC(*(TVector3 *)oHit.m_apVertices[0], *(TVector3 *)oHit.m_apVertices[1],
                                *(TVector3 *)oHit.m_apVertices[2]);
             oHit.m_oPlane = oPlane;
-            oHit.m_iGroup = pCollision->Unk7F2A4EE0(iFace);
+            oHit.m_iGroup = pCollision->GetGroupForTriangleImp(iFace);
             TModelCollisionData::CollGroup &rGroup = pCollision->m_vecCollGroups.Data()[oHit.m_iGroup];
             if (!(rGroup.uiUnk3 & a_iMask))
                 continue;
@@ -1435,7 +1435,7 @@ ACollisionModelSet::~ACollisionModelSet()
     Unk7F067A7C();
 }
 
-TBOOL ACollisionModelSet::Unk7F0674F8(TModel *a_pSource)
+TBOOL ACollisionModelSet::Create(TModel *a_pSource)
 {
     m_pUnk84 = a_pSource;
     TBOOL bResult = TTRUE;

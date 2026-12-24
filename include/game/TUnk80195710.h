@@ -75,7 +75,7 @@ public:
     void UnkStripped1(TINT a_iTrack, TINT a_iUnk10, TINT a_iUnk1C) TSTRIPPED;
 
     // Queues a command (on the second list while the queue is held).
-    void Unk7F03A0F8(TUnk80195710Command *a_pCommand);
+    void QueueCommand(TUnk80195710Command *a_pCommand);
     // Deletes every queued command and the current one.
     void Unk7F03A134();
     // Stops the sound.
@@ -86,12 +86,12 @@ public:
     TFLOAT Unk7F03A4D8();
     // Sets the sound's volume to a_fVolume times the group's.
     void Unk7F03A568(TFLOAT a_fVolume);
-    // Same as Unk7F03A5E8 (nothing uses the result).
+    // Same as IsPlaying (nothing uses the result).
     void Unk7F03A5C8();
     // TTRUE while a sound is playing.
-    TBOOL Unk7F03A5E8();
-    void Unk7F03A600(TINT a_iPause);
-    void Unk7F03A65C(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
+    TBOOL IsPlaying();
+    void SetPaused(TINT a_iPause);
+    void PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2);
 
     // TTRUE while the list at 0x24 holds something or 0x1C is set; the
     // front end updates the manager until it is not.

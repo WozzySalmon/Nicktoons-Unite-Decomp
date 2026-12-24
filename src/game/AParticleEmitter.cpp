@@ -832,13 +832,13 @@ void AParticleEmitter::Unk7F233FCC()
         vToCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vUnk10;
         vToCamera.Normalise();
 
-        if (TMath::Abs(vDirection.Unk7F299154(vToCamera)) > 0.99f) {
+        if (TMath::Abs(vDirection.DotProduct3(vToCamera)) > 0.99f) {
             TVector4 vRight;
             TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
             vRight.w = 1.0f;
-            pMatrix->Unk7F2933F8(vToCamera, vRight);
+            pMatrix->LookAtDirection(vToCamera, vRight);
         } else {
-            pMatrix->Unk7F2933F8(vDirection, vToCamera);
+            pMatrix->LookAtDirection(vDirection, vToCamera);
         }
 
         // Swaps the up and forward rows (through the getter and setter: the

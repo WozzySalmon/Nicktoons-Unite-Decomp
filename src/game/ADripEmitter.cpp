@@ -31,11 +31,11 @@ ADripEmitter::~ADripEmitter()
 {
 }
 
-void ADripEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
+void ADripEmitter::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069C10(m_fInitSpeed, "InitSpeed");
     a_pProperties->Unk7F069C10(m_fGravity, "Gravity");
     a_pProperties->Unk7F069C10(m_fFriction, "Friction");
@@ -47,29 +47,29 @@ void ADripEmitter::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F06A0D4(m_strType, "Type");
     m_iType = Unk7F1E147C(m_strType.GetString8().m_pBuffer);
     a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
-    Unk7F082B04(oVec);
+    SetHalfSize(oVec);
 }
 
-void ADripEmitter::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ADripEmitter::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TMatrix44 oTransform(a_rcTransform);
-    ANTWorldEntity::Unk7F083FF4(oTransform);
+    ANTWorldEntity::SetMatrix(oTransform);
 }
 
-void ADripEmitter::Unk7F084118(const TVector4 &a_rcPosition)
+void ADripEmitter::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oPosition(a_rcPosition);
-    ANTWorldEntity::Unk7F084118(oPosition);
+    ANTWorldEntity::SetPosition(oPosition);
 }
 
-void ADripEmitter::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void ADripEmitter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     m_bStartOn ^= 1;
 }
 
-void ADripEmitter::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ADripEmitter::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 
     if ((m_ucUnkB8 & 0x10) != 0 && m_bStartOn) {
         TFLOAT fRemaining = m_fUnkD4 - a_fDeltaTime;
@@ -97,7 +97,7 @@ void ADripEmitter::Unk7F1229B4()
 
     TVector4 oPosition;
     oPosition = m_vTranslation;
-    oPosition.y -= 2.0f * ((TVector4 *)Unk7F084640())->y;
+    oPosition.y -= 2.0f * ((TVector4 *)GetHalfSize())->y;
     pProjectile = TUnk80195C20::ms_pSingleton->Unk7F16D5C4(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);
     if (!pProjectile)

@@ -68,8 +68,8 @@ ANTWorldEntity *ANTEntityManager::Unk7F080774(TClass *a_pClass)
 
 void ANTEntityManager::Unk7F0807D8(ANTWorldEntity *a_pEntity)
 {
-    a_pEntity->Unk7F08461C(0);
-    a_pEntity->Unk7F0823C4(TFALSE);
+    a_pEntity->SetVisible(0);
+    a_pEntity->SetInHash(TFALSE);
 }
 
 void ANTEntityManager::Unk7F080828(ANTWorldEntity *a_pEntity)
@@ -115,7 +115,7 @@ void ANTEntityManager::Unk7F0809E4(TFLOAT a_fDeltaTime)
             const TVector4 &rPosition = pEntity->m_vTranslation;
             TVector4 vOldPosition;
             vOldPosition = rPosition;
-            pEntity->Unk7F082B5C(a_fDeltaTime);
+            pEntity->Tick(a_fDeltaTime);
             if (pEntity->m_ucUnkB8 & 4) {
                 TFLOAT fX = rPosition.x - vOldPosition.x;
                 TFLOAT fZ = rPosition.z - vOldPosition.z;
@@ -204,14 +204,14 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
                 if (pClass) {
                     ANTWorldEntity *pEntity = Unk7F080774((TClass *)pClass);
                     if (rEntry.HasProperties())
-                        pEntity->Unk7F0828CC(&rEntry);
+                        pEntity->ProcessParams(&rEntry);
                     if (rEntry.HasMatrix()) {
                         TMatrix44 transform = *rEntry.m_pMatrix;
                         Unk7F081A60(transform);
-                        pEntity->Unk7F083FF4(transform);
+                        pEntity->SetMatrix(transform);
                     }
                     if (rEntry.HasVector())
-                        pEntity->Unk7F084118(*rEntry.m_pVector);
+                        pEntity->SetPosition(*rEntry.m_pVector);
                     AEntityHash::ms_pSingleton->Unk7F075594(pEntity, 0);
                 }
             }
@@ -219,7 +219,7 @@ void ANTEntityManager::Unk7F080B88(const TString8 &a_rName)
     }
 
     for (T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin(); it != m_oEntities.End(); it++)
-        it->Unk7F084654();
+        it->PostCreate();
 
     Unk7F0811DC();
     trb.Close();
@@ -267,11 +267,11 @@ void ANTEntityManager::Unk7F0811DC()
 
             TString8 strName;
             for (TINT i = 0; i <= 0x20; i++) {
-                strName = pList->Unk7F13EF18(i);
+                strName = pList->GetTargetName(i);
                 if (strName.Length()) {
                     ANTWorldEntity *pFound = Unk7F081A3C(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName, TNULL));
                     if (pFound)
-                        pList->Unk7F13F020(pFound, i);
+                        pList->SetTargetEntity(pFound, i);
                 } else if (i > 0) {
                     break;
                 }
@@ -285,7 +285,7 @@ void ANTEntityManager::Unk7F081680(void *a_pUnk, TINT a_iUnk)
     T2SList<ANTWorldEntity>::Iterator it = m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = m_oEntities.End();
     for (; it != end; it++)
-        it->Unk7F083414(a_pUnk, a_iUnk);
+        it->UpdateVisibility(a_pUnk, a_iUnk);
 }
 
 ANTWorldEntity *ANTEntityManager::Unk7F081718(TINT a_iId)
@@ -355,7 +355,7 @@ void ANTEntityManager::Unk7F081990()
 
 ANTWorldEntity *ANTEntityManager::Unk7F081A3C(const TPString8 &a_rName)
 {
-    return ANTWorldEntity::Unk7F0835F0(a_rName);
+    return ANTWorldEntity::FindEntity(a_rName);
 }
 
 void ANTEntityManager::Unk7F081A60(TMatrix44 &a_rMatrix) {}

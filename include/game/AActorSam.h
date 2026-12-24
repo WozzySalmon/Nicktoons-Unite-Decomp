@@ -14,13 +14,13 @@ public:
     AActorSam();
     virtual ~AActorSam();
 
-    virtual void Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // copies m_fUnk28C to m_fUnk288
+    virtual void OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // copies m_fUnk28C to m_fUnk288
     virtual TINT Unk7F1A228C(); // returns 0x1c
 };
 
 // Inline: the original emits these after the static initialiser.
 inline AActorSam::~AActorSam() {}
 inline TINT AActorSam::Unk7F1A228C() { return 0x1c; }
-inline void AActorSam::Unk7F1A1C0C(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fUnk288 = m_fUnk28C; }
+inline void AActorSam::OnTalkIntro(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) { m_fUnk288 = m_fUnk28C; }
 
 #endif

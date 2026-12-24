@@ -16,9 +16,9 @@ public:
     class APhaseSoldier *Unk7F0EDF28();
     class APhaseSoldierBehaviour *Unk7F0EDF34();
 
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime);  // slot 17
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime);  // slot 17
 
     // Written out of line after the static initialiser.
     virtual TFLOAT Unk7F0C7630(); // slot 23

@@ -51,7 +51,7 @@ void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
     // close below it.
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
-    TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F084050();
+    TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     vForward.Normalise();
     vForward.w = 1.0f;
     vForward.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk50);
@@ -63,7 +63,7 @@ void AWeaponBubbleWand::Unk7F18D078(TINT a_iUnk)
         if (pBomb) {
             pBomb->m_iUnk25C = (TINT)m_pEntity;
             pBomb->Unk7F127234(0);
-            pBomb->Unk7F084118(vPosition);
+            pBomb->SetPosition(vPosition);
             pBomb->Unk92(m_iUnk14);
             if (m_iUnk14 == 1)
                 m_pUnk1C = pBomb;
@@ -90,13 +90,13 @@ void AWeaponBubbleWand::Unk7F18BA0C(TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix;
     m_pUnk04->Unk7F05C25C(m_iUnk10, oMatrix);
     TVector4 vTranslation = oMatrix.GetTranslation();
-    oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->Unk7F083F24();
+    oMatrix = static_cast<ANTWorldEntity *>(m_pEntity)->GetTransform();
     oMatrix.SetTranslation(vTranslation);
-    TVector4 vOffset = *m_pUnk1C->Unk7F084640();
+    TVector4 vOffset = *m_pUnk1C->GetHalfSize();
     vOffset.x = 0.0f;
     TVector4 vPosition = vOffset;
     TransformInPlace(vPosition, oMatrix);
-    m_pUnk1C->Unk7F084118(vPosition);
+    m_pUnk1C->SetPosition(vPosition);
 }
 
 // Stands for a member the original linker stripped: its -1.0f constant
@@ -139,7 +139,7 @@ TBOOL AWeaponBubbleWand::Unk7F18D4F8(TVector4 &a_rOut)
 {
     a_rOut.w = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54;
     TVector4 oNegY = TVector4::VEC_NEGY;
-    return ACollisionManager2::ms_pSingleton->Unk7F064424(
+    return ACollisionManager2::ms_pSingleton->CollideSphere(
         &a_rOut,
         &TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54,
         &oNegY,

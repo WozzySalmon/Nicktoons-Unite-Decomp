@@ -69,24 +69,24 @@ void AFleabotBossSchedule::DeinitialiseClass() {}
 AFleabotBossSchedule::AFleabotBossSchedule()
 {
     m_iUnk58 = 0;
-    Unk7F1C17FC(0, s_aiInterruptTasks, 5);
-    Unk7F1C17FC(1, s_aiInterruptTasks, 5);
-    Unk7F1C17FC(4, &lbl_80197E50, 1);
+    AppendCustomInterruptToSchedule(0, s_aiInterruptTasks, 5);
+    AppendCustomInterruptToSchedule(1, s_aiInterruptTasks, 5);
+    AppendCustomInterruptToSchedule(4, &lbl_80197E50, 1);
 }
 
-void AFleabotBossSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AFleabotBossSchedule::OnTaskFailed(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x88:
     case 0x89:
     case 0x8B:
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         return;
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void AFleabotBossSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AFleabotBossSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     switch (a_iUnk) {
     case 0x10: {
@@ -101,57 +101,57 @@ void AFleabotBossSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
             pSingleton->Unk7F011918(pState);
             m_iUnk58 = 1;
         }
-        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     }
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TBOOL AFleabotBossSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AFleabotBossSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x88:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x64, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x64, -1.0f);
         return TTRUE;
     case 0x89:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x65, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x65, -1.0f);
         return TTRUE;
     case 0x8C:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x60, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x60, -1.0f);
         return TTRUE;
     case 0x8A:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x66, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x66, -1.0f);
         return TTRUE;
     case 0x8B:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x9:
     case 0xA:
     case 0xB:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(3, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(3, -1.0f);
         return TTRUE;
     case 0x10:
-        if (!m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x10))
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        if (!m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x10))
+            ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AFleabotBossSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     AFleabotBossSchedule *pThis = this;
     switch (a_iUnk) {
     case 0x8C: {
-        // As in Unk7F1C0C58: a cast adds a null check.
+        // As in OnTaskFinished: a cast adds a null check.
         AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pUnk0C - 0x10);
-        if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pUnk0C)->Unk7F084624() == 0x63)
-            pThis->Unk7F1C0C58(a_iUnk, 0);
+        if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pUnk0C)->GetState() == 0x63)
+            pThis->OnTaskFinished(a_iUnk, 0);
         if (pThis->Unk7F0C7660())
-            pThis->Unk7F1C0C58(a_iUnk, 0);
+            pThis->OnTaskFinished(a_iUnk, 0);
         return;
     }
     case 0x10:
@@ -163,21 +163,21 @@ void AFleabotBossSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x8A:
     case 0x8B:
         if (pThis->Unk7F0C7660())
-            pThis->Unk7F1C0C58(a_iUnk, 0);
+            pThis->OnTaskFinished(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void *AFleabotBossSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AFleabotBossSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk801295F4.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk801295F4.m_iUnk0 + 5);
     if (bInRange)
         return g_oUnk801295F4.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AFleabotBossSchedule::StrippedNegOne()

@@ -14,7 +14,7 @@ public:
     AActorJorgen();
     virtual ~AActorJorgen();
 
-    virtual void Unk7F084654(); // slot 35: the parent name from ANTWorldEntity.h
+    virtual void PostCreate(); // slot 35: the parent name from ANTWorldEntity.h
     virtual TINT Unk7F1A228C(); // slot 96: the parent name from AActorTokenMiniGame.h
 
     static TFLOAT UnkStripped() TSTRIPPED;

@@ -88,7 +88,7 @@ TINT A2GUIRenderer::GetHeight(void *a_pMaterial)
     return ((ASpriteTexture *)((TMaterial *)a_pMaterial)->m_pTextures[0])->m_iHeight;
 }
 
-void A2GUIRenderer::Unk7F0391F8(TFLOAT *a_pfX, TFLOAT *a_pfY)
+void A2GUIRenderer::ScaleCoords(TFLOAT *a_pfX, TFLOAT *a_pfY)
 {
     TRenderDisplayMode *pMode = TRenderInterface::ms_pSingleton->GetCurrentDisplayParams();
     TFLOAT fWidth, fHeight;
@@ -147,11 +147,11 @@ void A2GUIRenderer::RenderRectangle(const TVector2 &a_rMin, const TVector2 &a_rM
                                    const TVector2 &a_rUV1)
 {
     m_pShader->Unk7F04BF28(m_iUnk18);
-    m_pShader->Unk7F04AE44(a_rMin, a_rUV0, a_rMax, a_rUV1, 0.0f);
+    m_pShader->RenderRectangle(a_rMin, a_rUV0, a_rMax, a_rUV1, 0.0f);
 }
 
 void A2GUIRenderer::RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount)
 {
     m_pShader->Unk7F04BF28(m_iUnk18);
-    m_pShader->Unk7F04B288(a_pVertices, a_pUVs, a_uiCount);
+    m_pShader->RenderTriStrip(a_pVertices, a_pUVs, a_uiCount);
 }

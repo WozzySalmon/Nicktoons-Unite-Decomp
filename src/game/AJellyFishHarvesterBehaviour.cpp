@@ -37,24 +37,24 @@ TClass AJellyFishHarvesterBehaviour::ms_oClass("AJellyFishHarvesterBehaviour", &
                                                AJellyFishHarvesterBehaviour::DeinitialiseClass, 0x10000,
                                                sizeof(AJellyFishHarvesterBehaviour), 16);
 
-void AJellyFishHarvesterBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AJellyFishHarvesterBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
-    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
 void AJellyFishHarvesterBehaviour::Unk7F0E77A4()
 {
-    TVector4 v = Unk7F1B93D4();
+    TVector4 v = GetPathNodePosition();
     TVector4 *pV = &v;
 
     TBOOL bSame = pV->IsEqual(TVector4::VEC_ZERO);
     if (bSame)
-        Unk7F1B7F84(&m_vec130);
+        GetEnemyPosition(&m_vec130);
     else
         m_vec130 = *pV;
 }
 
-void AJellyFishHarvesterBehaviour::Unk7F1B7760()
+void AJellyFishHarvesterBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -62,23 +62,23 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084688() != 0)
+    if (((ANTWorldEntity *)m_pUnk0C)->IsDead() != 0)
         return;
 
-    Unk7F1B8028();
-    if (Unk7F1B9338() == 0) {
-        Unk7F1B9C64(Unk7F1B9C6C());
+    UpdateEnvironment();
+    if (GetSelectedEnemy() == 0) {
+        SetSelectedEnemy(ChooseEnemy());
     }
 
     TINT iStateId;
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F08466C() != 0) {
+    if (((ANTWorldEntity *)m_pUnk0C)->IsResizing() != 0) {
         iStateId = 1;
         Unk7F0E7DB8(1);
     } else {
         const TVector4 &vPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-        TVector4 v = vPos - Unk7F1B93D4();
+        TVector4 v = vPos - GetPathNodePosition();
         v.y = 0.0f;
         TFLOAT fMagnitude = v.Magnitude();
 
@@ -97,7 +97,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
                     iStateId = 0x43;
                 } else {
                     iStateId = 0x41;
-                    Unk7F1B9434();
+                    AdvancePathNode();
                     Unk7F0E77A4();
                 }
             } else {
@@ -112,7 +112,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
             } else {
                 Unk7F0E7DB8(2);
                 iStateId = 0x41;
-                Unk7F1B9434();
+                AdvancePathNode();
                 Unk7F0E77A4();
             }
             break;
@@ -123,7 +123,7 @@ void AJellyFishHarvesterBehaviour::Unk7F1B7760()
         }
     }
 
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishHarvesterSchedule>()->Unk7F1C1548(iStateId);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishHarvesterSchedule>()->StartSchedule(iStateId);
 }
 
 TVector4 AJellyFishHarvesterBehaviour::Unk7F0E7C08()
@@ -139,7 +139,7 @@ TBOOL AJellyFishHarvesterBehaviour::Unk7F0E7C6C()
     TVector4 vDirection;
     vDirection = m_vec130 - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     vDirection.NormaliseXZ();
-    vFacing = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+    vFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
     vFacing.NormaliseXZ();
     return vFacing.GetAngleBetweenVector(vDirection) >= 0.3f;
 }
@@ -149,9 +149,9 @@ TBOOL AJellyFishHarvesterBehaviour::Unk7F0E7C6C()
 // follows the other float constants in this unit's .rodata.
 TFLOAT AJellyFishHarvesterBehaviour::UnkStripped() { return -1.0f; }
 
-void AJellyFishHarvesterBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void AJellyFishHarvesterBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
-    AEnemyBehaviour::Unk7F1B88AC(a_pSender, a_iId, a_rcUnk);
+    AEnemyBehaviour::HandleMessage(a_pSender, a_iId, a_rcUnk);
     Unk7F0E7DB8(3);
 }
 

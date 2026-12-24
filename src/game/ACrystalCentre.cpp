@@ -52,7 +52,7 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
             v.y += -0.02f;
             pObj->m_vUnk10 = v;
 
-            m_mtx1A0.Unk7F2933F8(a_rUnk2, TVector4::VEC_POSX);
+            m_mtx1A0.LookAtDirection(a_rUnk2, TVector4::VEC_POSX);
             TFLOAT fScale = lbl_801984D0;
             m_mtx1A0.Unk7F293358(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
             m_mtx1A0.SetTranslation(v);
@@ -64,7 +64,7 @@ void ACrystalCentre::Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk
 
 void ACrystalCentre::Unk7F1FA680()
 {
-    Unk7F08461C(0);
+    SetVisible(0);
     m_iUnk188 = 0;
     m_iUnk1E0 = 0;
     if (m_pUnk1E4 != 0) {
@@ -73,7 +73,7 @@ void ACrystalCentre::Unk7F1FA680()
     }
 }
 
-void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
+void ACrystalCentre::Tick(TFLOAT a_fTime)
 {
     if (m_iUnk188 == 0)
         return;
@@ -94,7 +94,7 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
     pObj144->Unk7F1E504C(a_fTime);
     TFLOAT fValue = pObj144->m_fUnk38;
     if (fValue <= 0.0f) {
-        Unk7F08461C(0);
+        SetVisible(0);
         m_iUnk1E0 = 2;
     } else {
         m_oUnkD0.m_fUnk28 = fValue;
@@ -105,5 +105,5 @@ void ACrystalCentre::Unk7F082B5C(TFLOAT a_fTime)
         fScaled *= m_fUnk190;
         m_oUnkD0.m_vUnk10.Set(fScaled, fScaled, fScaled, 1.0f);
     }
-    ANTWorldEntity::Unk7F082B5C(a_fTime);
+    ANTWorldEntity::Tick(a_fTime);
 }

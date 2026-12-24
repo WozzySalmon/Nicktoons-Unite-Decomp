@@ -17,13 +17,13 @@ ABarrier::~ABarrier()
     delete m_pUnk20;
 }
 
-void ABarrier::Unk7F0828CC(AEntityParams *a_pProperties)
+void ABarrier::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 oVec;
     a_pProperties->Unk7F069EB8(oVec, "AABBDimensions");
     TVector4 *pVec = &oVec;
     pVec->Multiply(0.5f);
-    Unk7F082B04(*pVec);
+    SetHalfSize(*pVec);
 
     m_pUnk20->m_vUnk20 = *pVec;
 
@@ -50,16 +50,16 @@ TSTRIPPED TFLOAT ABarrier::UnkStripped2()
     return -1.0f;
 }
 
-void ABarrier::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ABarrier::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
-    TVector4 oVec = Unk7F0847A8();
+    ANTWorldEntity::SetMatrix(a_rcTransform);
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
 }
 
-void ABarrier::Unk7F084118(const TVector4 &a_rcPosition)
+void ABarrier::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
-    TVector4 oVec = Unk7F0847A8();
+    ANTWorldEntity::SetPosition(a_rcPosition);
+    TVector4 oVec = GetCentre();
     m_pUnk20->m_vUnk10 = oVec;
 }

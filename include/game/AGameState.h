@@ -91,7 +91,7 @@ public:
     void SetColourIndex(TINT a_iIndex);
     static void SetColour(TINT a_iIndex, TUINT32 a_uiColour);
     // Callers pass the state, but it isn't used.
-    void Unk7F0111E8();
+    void RemoveSelf();
 
     TUnk7F034AE8 m_HUDParams;             // 0xC
     T2DList<AGameState> m_ChildStates;    // 0x30

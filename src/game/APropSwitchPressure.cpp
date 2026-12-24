@@ -53,7 +53,7 @@ APropSwitchPressure::~APropSwitchPressure()
     }
 }
 
-void APropSwitchPressure::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSwitchPressure::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TBOOL bUnk = TTRUE;
     if (lbl_8019727C == *(TINT *)a_pUnk3)
@@ -71,15 +71,15 @@ void APropSwitchPressure::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void
         m_iUnk198 = 1;
         break;
     case 0:
-        APropSwitch::Unk7F084650(&a_rObject, 0x71, a_pUnk);
+        APropSwitch::HandleMessage(&a_rObject, 0x71, a_pUnk);
         m_iUnk170 = 1;
         break;
     }
 }
 
-void APropSwitchPressure::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
 {
-    APropSwitch::Unk7F082B5C(a_fDeltaTime);
+    APropSwitch::Tick(a_fDeltaTime);
     if (m_iUnk198 == 3)
         return;
     m_fUnk1A0 -= a_fDeltaTime;
@@ -92,12 +92,12 @@ void APropSwitchPressure::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_iUnk198 = 2;
         }
     }
-    if (m_iUnk198 == 1 && m_pAnimD0->Unk7F020ECC(lbl_80196E70) == 1) {
-        APropSwitch::Unk7F084650((TObject *)this, 0x71, TNULL);
+    if (m_iUnk198 == 1 && m_pAnimD0->IsAnimationDone(lbl_80196E70) == 1) {
+        APropSwitch::HandleMessage((TObject *)this, 0x71, TNULL);
         m_iUnk170 = 1;
         m_iUnk198 = 0;
     }
-    if (m_iUnk198 == 2 && m_pAnimD0->Unk7F020ECC(lbl_80196E6C) == 1)
+    if (m_iUnk198 == 2 && m_pAnimD0->IsAnimationDone(lbl_80196E6C) == 1)
         m_iUnk198 = 3;
 }
 
@@ -111,7 +111,7 @@ void APropSwitchPressure::Unk7F1577D8(const TPString8 &a_rName)
     }
 }
 
-void APropSwitchPressure::Unk7F084654()
+void APropSwitchPressure::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
@@ -124,5 +124,5 @@ void APropSwitchPressure::Unk7F084654()
     if (m_pUnk194->Unk7F02322C(&lbl_80196E6C, m_pAnimD0->GetModelRef()->Unk7F05BBAC(), oVec) == 1)
         pSet->Unk7F023B34(m_pUnk194);
 
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
 }

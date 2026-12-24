@@ -42,13 +42,13 @@ APropPlayerTeleport::~APropPlayerTeleport()
     delete m_pUnk20;
 }
 
-void APropPlayerTeleport::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPlayerTeleport::Tick(TFLOAT a_fDeltaTime)
 {
     Unk7F1324C8(a_fDeltaTime, 0);
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropPlayerTeleport::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk124 != 1)
         return;
@@ -62,25 +62,25 @@ void APropPlayerTeleport::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void
 
     ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
     TVector4 vPoint = *a_pUnk;
-    vPoint.y -= rChar.Unk7F084640()->y;
+    vPoint.y -= rChar.GetHalfSize()->y;
 
-    TVector4 vNormal = Unk7F0847A8();
-    if (Unk7F2913C4(&vNormal, Unk7F084640(), &vPoint, rChar.Unk7F084640(), 0) != 0) {
+    TVector4 vNormal = GetCentre();
+    if (Unk7F2913C4(&vNormal, GetHalfSize(), &vPoint, rChar.GetHalfSize(), 0) != 0) {
         Unk7F132398();
         if (m_iUnk128 == 1)
             m_iUnk124 = 0;
     }
 }
 
-void APropPlayerTeleport::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPlayerTeleport::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 vDimensions;
     AEntityParams *pProperties = a_pProperties;
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069D88(vDimensions, "AABBDimensions");
-    Unk7F082B04(vDimensions);
-    Unk7F0827A0();
+    SetHalfSize(vDimensions);
+    UpdateRadius();
     m_pUnk20->m_vUnk20 = vDimensions;
     pProperties->Unk7F069EB8(m_vUnkD0, "RespawnPoint");
     a_pProperties->Unk7F069CC4(m_iUnk128, "TriggerOnce");
@@ -103,11 +103,11 @@ TVector4 APropPlayerTeleport::Unk7F13226C(TINT a_iIndex) const
     return *pOffset + m_vUnkD0;
 }
 
-void APropPlayerTeleport::Unk7F084654()
+void APropPlayerTeleport::PostCreate()
 {
-    TVector4 vDirection = Unk7F0847A8();
+    TVector4 vDirection = GetCentre();
     m_pUnk20->m_vUnk10 = vDirection;
-    m_pUnk20->m_vUnk20 = *Unk7F084640();
+    m_pUnk20->m_vUnk20 = *GetHalfSize();
 }
 
 void APropPlayerTeleport::Unk7F132398()
@@ -161,17 +161,17 @@ void APropPlayerTeleport::Unk7F1324C8(TFLOAT a_fDelta, TINT a_iArg)
 
             TUnk7F074AB4 *pMotor;
             if (pPlayer->m_pUnk44C != TNULL) {
-                pPlayer->m_pUnk44C->Unk7F084118(vDestination);
+                pPlayer->m_pUnk44C->SetPosition(vDestination);
                 ANTCharEntity *pChar = pPlayer->m_pUnk44C;
                 pChar->SetUnk2D0(vDestination);
                 pMotor = pPlayer->m_pUnk44C->m_oComponents.m_pMotor;
             } else {
-                pPlayer->Unk7F084118(vDestination);
+                pPlayer->SetPosition(vDestination);
                 pPlayer->SetUnk2D0(vDestination);
                 pMotor = pPlayer->m_oComponents.m_pMotor;
             }
             pPlayer->m_iUnk24 = lbl_80197CFC | 0x108;
-            pMotor->Unk25(Unk7F084050());
+            pMotor->Unk25(GetFacing());
             pMotor->Unk37(0);
 
             m_oPlayers.Erase(m_oPlayers.GetIterator(i));
@@ -188,7 +188,7 @@ void APropPlayerTeleport::Unk7F1326CC()
     Unk7F1324C8(0.0f, 1);
 }
 
-void APropPlayerTeleport::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPlayerTeleport::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk124 != 0) {
         Unk7F132398();

@@ -72,11 +72,11 @@ public:
     void Transpose(const TMatrix44 &a_rcMatrix);
     // this = a_rcMatrix1 + a_rcMatrix2 (the skin shader blends bone
     // matrices with it).
-    void Unk7F292CC4(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
+    void Add(const TMatrix44 &a_rcMatrix1, const TMatrix44 &a_rcMatrix2);
     // this += a_rcMatrix (the skin shader's weighted bone sum).
     TMatrix44 &operator+=(const TMatrix44 &a_rcMatrix)
     {
-        Unk7F292CC4(*this, a_rcMatrix);
+        Add(*this, a_rcMatrix);
         return *this;
     }
     // this = a_rcLeft * a_rcRight.
@@ -130,7 +130,7 @@ public:
     void Unk7F293358(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
-    void Unk7F2933F8(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
+    void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp) __asm__("fn_7F2933F8");
     // a_rOut = a_rcMatrix * a_rcVector, with the translation (OpenToshi's).
     static void TransformVector(TVector3 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector3 &a_rcVector);
     static void TransformVector(TVector4 &a_rOut, const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVector);
@@ -149,7 +149,7 @@ public:
     // a_rOut = a_rcPlane transformed by a_rcMatrix (no scale).
     static void TransformPlaneOrthogonal(TPlane &a_rOut, const TMatrix44 &a_rcMatrix, const TPlane &a_rcPlane);
     // The rotation of a_rcMatrix as a quaternion (OpenToshi's MatToQuat).
-    static void Unk7F293890(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix) __asm__("fn_7F293890");
+    static void MatToQuat(TQuaternion &a_rOut, const TMatrix44 &a_rcMatrix) __asm__("fn_7F293890");
     // Sets the rotation part from a quaternion and clears the rest.
     TMatrix44 &SetFromQuaternion(const TQuaternion &a_rcQuat);
     // this = a_rcParent with the rotation a_rcQuat and the translation

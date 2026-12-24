@@ -16,9 +16,9 @@ public:
     ABoxGhost();
     virtual ~ABoxGhost();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F084724(TVector4 &a_rOut); // slot 61
-    virtual TFLOAT Unk7F08479C();                                          // slot 69
+    virtual TFLOAT GetMarkerHeight();                                          // slot 69
     virtual TINT Unk7F1A228C();                                            // slot 96
 
     TINT m_iUnk4C0;            // 0x4C0
@@ -28,7 +28,7 @@ public:
 
 // Inline: the original emits these after the static initialiser, in this order.
 inline ABoxGhost::~ABoxGhost() {}
-inline TFLOAT ABoxGhost::Unk7F08479C() { return -0.7f; }
+inline TFLOAT ABoxGhost::GetMarkerHeight() { return -0.7f; }
 inline TINT ABoxGhost::Unk7F1A228C() { return 0x1e; }
 
 #endif

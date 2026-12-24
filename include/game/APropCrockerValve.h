@@ -18,9 +18,9 @@ public:
 
     // Declared in emission order: GCC writes the out-of-line functions in
     // the order of the definitions in the .cpp.
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083C50(); // slot 22
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PreRenderUpdate(); // slot 22
     void Unk7F129380(TBOOL a_bUnk); // called by ACrocker
     virtual void Unk7F084718(); // slot 59
 
@@ -29,7 +29,7 @@ public:
     // fn_7F1296AC stores its argument.
     virtual void Unk7F084714(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 58
     virtual TBOOL Unk7F084694() { return !m_iUnk178; } // slot 47
-    virtual TINT Unk7F084688() { return m_iUnk178 == 1; } // slot 45
+    virtual TINT IsDead() { return m_iUnk178 == 1; } // slot 45
     virtual TINT Unk7F08470C() { return m_iUnk17C; } // slot 56
 
     // A member the original linker stripped (see the .cpp).

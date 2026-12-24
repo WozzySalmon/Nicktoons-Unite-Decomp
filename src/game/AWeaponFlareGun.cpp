@@ -61,7 +61,7 @@ void AWeaponFlareGun::Unk7F18F8D0(const TVector4 &a_rDirection, const TVector4 *
     TVector4 vDirection(a_rDirection);
     vDirection.NormaliseXZ();
     TMatrix44 oDirectionMatrix;
-    oDirectionMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+    oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     // 0.017453294f (pi/180) is the float at lbl_8008D1A0 in the original.
     oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk68 * 0.017453294f);
     oDirectionMatrix.GetTranslation() = vPosition;

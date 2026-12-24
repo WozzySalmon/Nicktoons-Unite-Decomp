@@ -158,7 +158,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk80->GetDimensions(fWidth, fBarHeight);
 
     m_pUnk78 = new T2GUIRectangle();
-    m_pUnk78->Unk7F2AE640(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
+    m_pUnk78->Create(fLeftWidth + fWidth + fRightWidth, m_fUnk98);
     TFLOAT fKnobStart = 0.0f;
     m_pUnk78->SetAttachment(3, 3);
     m_pUnk78->m_uiFlags |= 1;
@@ -170,7 +170,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
 
     TFLOAT fLabelWidth = a_pRecord->m_fUnk30 * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08;
     m_pUnk68 = new T2GUIRectangle();
-    m_pUnk68->Unk7F2AE640(fLabelWidth, fHeight);
+    m_pUnk68->Create(fLabelWidth, fHeight);
     m_pUnk68->m_iUnk3C = 0;
     m_pUnk68->SetAttachment(3, 3);
     m_pUnk68->m_uiFlags |= 1;
@@ -195,7 +195,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk68->AddChildTail(m_pUnk70);
 
     m_pUnk6C = new T2GUIRectangle();
-    m_pUnk6C->Unk7F2AE640(a_pRecord->m_fUnk30 * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
+    m_pUnk6C->Create(a_pRecord->m_fUnk30 * (1.0f - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk08), fHeight);
     m_pUnk6C->m_iUnk3C = 0;
     m_pUnk6C->SetAttachment(5, 5);
     m_pUnk6C->m_uiFlags |= 1;
@@ -221,7 +221,7 @@ void TUnk7F213EE8::Init(const TUnk7F213EE8Record *a_pRecord)
     m_pUnk6C->AddChildTail(m_pUnk74);
 
     m_pUnk64 = new T2GUIRectangle();
-    m_pUnk64->Unk7F2AE640(a_pRecord->m_fUnk30, fHeight);
+    m_pUnk64->Create(a_pRecord->m_fUnk30, fHeight);
     m_pUnk64->SetAttachment(4, 4);
     m_pUnk64->m_uiFlags |= 1;
     m_pUnk64->m_iUnk3C = 0;
@@ -312,7 +312,7 @@ void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
         }
         TMath::Clip(fNewX, m_fUnk9C, m_fUnkA0);
         TMath::Clip(m_fValue, 0.0f, 1.0f);
-        m_pUnk7C->Unk7F2AC944(fNewX, fY, 0.0f);
+        m_pUnk7C->SetTransform(fNewX, fY, 0.0f);
         Unk7F214F24();
     }
 }
@@ -320,7 +320,7 @@ void TUnk7F213EE8::Unk7F214DA4(TINT a_iDirection)
 
 void TUnk7F213EE8::Unk7F214E84(TFLOAT a_fValue)
 {
-    m_pUnk7C->Unk7F2AC944(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
+    m_pUnk7C->SetTransform(a_fValue * m_fUnk94 + m_fUnk9C, m_pUnk7C->m_oTransform.m_aVectors[2].y, 0.0f);
 }
 
 

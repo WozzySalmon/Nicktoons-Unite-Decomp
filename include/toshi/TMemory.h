@@ -130,7 +130,7 @@ inline void *operator new(TUINT a_uiSize)
 
 // On one line: with -g every line counts toward a loop's size for the
 // scheduler, and every inlined destructor has a copy of this
-// (ASoundManager::Unk7F0401BC; docs/compiler.md, "`-g` (debug info)").
+// (ASoundManager::CancelCueEvents; docs/compiler.md, "`-g` (debug info)").
 inline void operator delete(void *a_pMem) { TFree(a_pMem); }
 
 // And the array forms (TModel::LoadTRB and ~TModel).

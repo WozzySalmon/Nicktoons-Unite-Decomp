@@ -57,7 +57,7 @@ GCSaveLoadState *TUnk7F24187C::Unk27(TFLOAT a_fDeltaTime)
             m_iStep = 3;
         } else if (!m_pSKU->m_bUnmount) {
             m_pSKU->m_iUnmountResult =
-                fn_80033D5C(0, lbl_80175DE0, SaveLoadSKU::Unk7F241704, SaveLoadSKU::Unk7F2416D4);
+                fn_80033D5C(0, lbl_80175DE0, SaveLoadSKU::Unk7F241704, SaveLoadSKU::OnCardMounted);
             m_iStep = 1;
         } else {
             m_pSKU->m_iUnmountResult = fn_80033560(0, TNULL);

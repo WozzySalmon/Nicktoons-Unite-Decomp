@@ -21,7 +21,7 @@ ADannyBehaviour::ADannyBehaviour() {}
 
 ADannyBehaviour::~ADannyBehaviour() {}
 
-void ADannyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void ADannyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_pUnk != TNULL) {
         if (a_iUnk == 2) {
@@ -29,19 +29,19 @@ void ADannyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
             TFLOAT fMax = 0.25f;
             m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+            APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
         }
     } else {
-        APlayerBehaviour::Unk7F1B7740(a_iUnk, TNULL);
+        APlayerBehaviour::OnScheduleFinished(a_iUnk, TNULL);
     }
 }
 
-TBOOL ADannyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+TBOOL ADannyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
     ANTCharEntity *pUnk = ((APlayerEntity *)pOwner)->m_pUnk44C;
     if (pUnk != TNULL)
-        return pUnk->m_oComponents.m_pBehaviour->Unk7F1B7F64(a_pf1, a_pf2);
+        return pUnk->m_oComponents.m_pBehaviour->GetAttackRange(a_pf1, a_pf2);
 
     switch (pOwner->m_iUnk174) {
     case 0:
@@ -57,11 +57,11 @@ TBOOL ADannyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
         *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk20;
         return TTRUE;
     default:
-        return AAIBehaviour::Unk7F1B7F64(a_pf1, a_pf2);
+        return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);
     }
 }
 
-T2GenericDList::Node *ADannyBehaviour::Unk7F1B9280()
+T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
 {
     T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)((TUINT8 *)this + 0x24);
     TUnk7F0AEBDCNode *pBest = TNULL;

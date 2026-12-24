@@ -17,9 +17,9 @@ public:
 
     virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk);
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084654();                    // slot 35
-    virtual void Unk7F084708();                    // slot 55
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PostCreate();                    // slot 35
+    virtual void UpdateAttachments();                    // slot 55
 
     TINT m_iUnk150;        // 0x150: bone "ch_ship"
     TINT m_iUnk154;        // 0x154: bone "locator_anchor"

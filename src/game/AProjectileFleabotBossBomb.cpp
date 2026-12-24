@@ -194,7 +194,7 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
         TINT iMask = -0x93;
         TUnk7F063540Hits oHits;
 
-        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+        TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
         if (pResult) {
             TVector4 vSound = vStart + vDirection * fDistance;
@@ -204,11 +204,11 @@ void AProjectileFleabotBossBomb::Unk03(TFLOAT a_fDeltaTime)
                 TObject &rObject = *pResult->m_pUnk34;
                 ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
                 if (rEntity.Unk7F0803B8() == TNULL)
-                    rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
+                    rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             } else if (pResult->m_pUnk34->IsA(&AShield::ms_oClass)) {
                 TObject &rObject = *pResult->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-                rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
+                rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
             TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);

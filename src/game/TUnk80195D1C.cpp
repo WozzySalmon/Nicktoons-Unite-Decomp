@@ -67,7 +67,7 @@ void TUnk80195D1C::Unk7F1C7808(TINT a_iIndex)
     TINT iRest = iTotal - iShare * iPlayers;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(i);
-        if (pPlayer != TNULL && pPlayer->Unk7F080388()) {
+        if (pPlayer != TNULL && pPlayer->IsPlayerControlled()) {
             m_aiOld[i] += iShare;
             if (!bGaveRest) {
                 m_aiOld[i] += iRest;

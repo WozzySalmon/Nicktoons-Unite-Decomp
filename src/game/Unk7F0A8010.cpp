@@ -68,12 +68,12 @@ void TUnk7F0A8010::Unk7F0A81DC()
     else
         fStep = 0.0f;
 
-    TVector4 vForward = m_pPlayer->Unk7F084050();
+    TVector4 vForward = m_pPlayer->GetFacing();
     TVector4 *pLook;
     if (m_pPlayer->m_pUnk44C == TNULL)
-        pLook = m_pPlayer->Unk7F084640();
+        pLook = m_pPlayer->GetHalfSize();
     else
-        pLook = m_pPlayer->m_pUnk44C->Unk7F084640();
+        pLook = m_pPlayer->m_pUnk44C->GetHalfSize();
     TVector4 vLook = *pLook;
     TFLOAT fReach = TMath::Max(vLook.x, vLook.z);
     if (fReach > 0.15f)

@@ -413,7 +413,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   A function-local `static const TFLOAT a[4]` is also written in place,
   among the constants of the function that declares it; an array the
   original has between two functions' constants is usually one
-  (AGiantClam `Unk7F07BE88`, `s_afUnk800667A8`).
+  (AGiantClam `GetTurnSettings`, `s_afUnk800667A8`).
   A small one (8 bytes or less) goes to `.sdata2` instead, but ProDG
   still writes an unused copy of its initialiser into `.rodata` among the
   function's constants. If the original reads the table through `r13` and

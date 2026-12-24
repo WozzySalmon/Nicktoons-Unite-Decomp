@@ -75,11 +75,11 @@ TINT TUnk7F08A78C::Unk10(ANTWorldEntity &a_rTarget)
         return 0;
     if (a_rTarget.IsA(&AEnemy::ms_oClass)) {
         AEnemy &rEnemy = (AEnemy &)a_rTarget;
-        if (a_rTarget.IsA(&AJellyFishHarvester::ms_oClass) && !rEnemy.Unk7F084688())
-            return a_rTarget.Unk7F08466C() == 0 ? 2 : 0;
+        if (a_rTarget.IsA(&AJellyFishHarvester::ms_oClass) && !rEnemy.IsDead())
+            return a_rTarget.IsResizing() == 0 ? 2 : 0;
         if (rEnemy.Unk7F0C0840()) {
-            if (!rEnemy.Unk7F084688())
-                return !rEnemy.Unk7F084674() && rEnemy.Unk7F084664() ? 2 : 0;
+            if (!rEnemy.IsDead())
+                return !rEnemy.IsResized() && rEnemy.Unk7F084664() ? 2 : 0;
         }
         return 0;
     }

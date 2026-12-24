@@ -11,20 +11,20 @@
 
 TDEFINE_CLASS(APropTriggerSS, APropTrigger, 0x10000, 16);
 
-void APropTriggerSS::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTriggerSS::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropTrigger::Unk7F0828CC(a_pProperties);
+    APropTrigger::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069F8C(m_strSequence, "Sequence");
     a_pProperties->Unk7F069CC4(m_iUnk100, "EndLevel");
 }
 
-void APropTriggerSS::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTriggerSS::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (Unk7F153FCC(a_rObject))
         Unk7F154D98();
 }
 
-void APropTriggerSS::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTriggerSS::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     Unk7F154D98();
 }
@@ -36,7 +36,7 @@ void APropTriggerSS::Unk7F154D98()
     if (!bNoName && m_iUnk104 == 0
         && !ASSeqController::ms_pSingleton->Unk7F23AC40()) {
         m_iUnk104 = 1;
-        ATriggerUtil::Unk7F13F230(this);
+        ATriggerUtil::TriggerAllTargets(this);
 
         if (!ASSeqController::ms_pSingleton->Unk7F23AC40()) {
             if (ASSeqController::ms_pSingleton->Unk7F23AC6C(
@@ -57,7 +57,7 @@ TBOOL APropTriggerSS::Unk7F153FCC(TObject &a_rObject)
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_rObject.GetClass()->IsA(pClass)) {
             ANTWorldEntity &a_rEntity = static_cast<ANTWorldEntity &>(a_rObject);
-            bResult = static_cast<ANTCharEntity &>(a_rEntity).Unk7F080388();
+            bResult = static_cast<ANTCharEntity &>(a_rEntity).IsPlayerControlled();
         }
     }
     return bResult;

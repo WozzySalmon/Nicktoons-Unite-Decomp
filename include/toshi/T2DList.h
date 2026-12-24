@@ -52,7 +52,7 @@ public:
 
     // Empty, as in OpenBarnyard (it only asserts that the list is empty):
     // a local list then takes its stack slot where it is declared
-    // (AAINetwork::Unk7F1B002C).
+    // (AAINetwork::BuildSegments).
     ~T2DList() {}
 
     class Iterator {

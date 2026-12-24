@@ -88,9 +88,9 @@ static TUnk800B7048Entry s_aUnk7F02FAC8Table[10] = {
     { s_aUnk7F02FAC8Glyphs9, 2 },
 };
 
-void Unk7F2AC144(TINT a_i0, TINT a_i1) __asm__("Unk7F2AC144__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
+void RunScript(TINT a_i0, TINT a_i1) __asm__("RunScript__9TVibratorPQ224TInputGCDeviceController12MotorCommandi");
 
-TBOOL Unk7F2ABF10(TVibrator *a_pEntry) __asm__("Unk7F2ABF10__9TVibratorP24TInputGCDeviceController");
+TBOOL Create(TVibrator *a_pEntry) __asm__("Create__9TVibratorP24TInputGCDeviceController");
 
 void *Unk7F2ADD64(const char *a_szName) __asm__("FindFont__16T2GUIFontManagerPCc");
 
@@ -158,12 +158,12 @@ void AVibrationManager::Unk7F02F408(TFLOAT a_fDeltaTime)
             TINT iIndex = ai00[i];
             APlayerEntity *pPlayer = pManager->GetPlayer(i);
             if (pPlayer != TNULL && iIndex != -1) {
-                if (pPlayer->Unk7F080388() == TTRUE && pManager->m_aiControllers[i] != 0) {
+                if (pPlayer->IsPlayerControlled() == TTRUE && pManager->m_aiControllers[i] != 0) {
                     TInputDevice *pDevice = (TInputDevice *)pManager->m_aiControllers[i];
                     TVibrator *pMap = pInput->Unk7F027D18(pDevice);
                     if (pMap != TNULL && m_iUnk408 == 0) {
                         TUnk7F02F74CEntry *p = &pEntries[iIndex];
-                        reinterpret_cast<TVibrator *>(pMap)->Unk7F2AC144(
+                        reinterpret_cast<TVibrator *>(pMap)->RunScript(
                             (TInputGCDeviceController::MotorCommand *)p->m_pSounds, p->m_iNumSounds);
                     }
                 }
@@ -330,7 +330,7 @@ void TUnk7F02FA7C::Unk7F02FB6C(TFLOAT a_fValue)
 {
     if (((m_iFlags & 1) || TUnk801956B4::ms_pSingleton->m_iUnkEC == 0) && !(m_iFlags & 2)) {
         for (TINT i = 0; i < m_iCount; i++)
-            m_pEntries[i].Unk7F2ABFF0(a_fValue);
+            m_pEntries[i].Update(a_fValue);
     }
 }
 
@@ -346,7 +346,7 @@ void TUnk7F02FA7C::Unk7F02FBFC()
 void TUnk7F02FA7C::Unk7F02FC78(TINT a_iValue)
 {
     for (TINT i = 0; i < m_iCount; i++)
-        m_pEntries[i].Unk7F2AC0E0(a_iValue);
+        m_pEntries[i].Pause(a_iValue);
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 2) : (m_iFlags & ~2);
 }
 
@@ -355,7 +355,7 @@ void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.Unk7F2408F8(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController != TNULL)
-            m_pEntries[i].Unk7F2ABFA4(a_iValue);
+            m_pEntries[i].Enable(a_iValue);
     }
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
 }
@@ -364,11 +364,11 @@ TVibrator *TUnk7F02FA7C::Unk7F02FDA0()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController == TNULL) {
-            if (Unk7F2ABF10(&m_pEntries[i]) != 0) {
-                m_pEntries[i].Unk7F2ABFA4(m_iFlags & 1);
+            if (Create(&m_pEntries[i]) != 0) {
+                m_pEntries[i].Enable(m_iFlags & 1);
                 return &m_pEntries[i];
             }
-            m_pEntries[i].Unk7F2ABF2C();
+            m_pEntries[i].Destroy();
             return TNULL;
         }
     }

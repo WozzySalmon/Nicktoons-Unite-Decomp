@@ -14,13 +14,13 @@ public:
     AActorWanda();
     virtual ~AActorWanda();
 
-    virtual void Unk7F1A19F8(); // slot 84
+    virtual void PlayTalkAnimation(); // slot 84
     virtual TINT Unk7F1A2768(); // slot 97
 };
 
 // Inline: the original emits these after the static initialiser.
 inline AActorWanda::~AActorWanda() {}
-inline void AActorWanda::Unk7F1A19F8() {}
+inline void AActorWanda::PlayTalkAnimation() {}
 inline TINT AActorWanda::Unk7F1A2768() { return 1; }
 
 #endif

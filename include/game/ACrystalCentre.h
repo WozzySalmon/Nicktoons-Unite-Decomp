@@ -14,7 +14,7 @@ class ACrystalCentre : public ACrystalIce {
 public:
     ACrystalCentre();
 
-    virtual void Unk7F082B5C(TFLOAT a_fTime); // slot 11
+    virtual void Tick(TFLOAT a_fTime); // slot 11
     virtual void Unk7F1FB784(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2); // slot 73
 
     void Unk7F1FA494(const TString8 &a_rModelName, TFLOAT a_fTime);

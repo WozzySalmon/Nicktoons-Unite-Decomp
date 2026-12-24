@@ -65,10 +65,10 @@ void TUnk7F1E7DC8::Unk7F1E7F18(const TVector4 &a_rPosition, void *a_pFilter, ANT
         TVector4 vNormal;
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
         TVector4 vFrom(a_rPosition + TVector4::VEC_NEGY);
-        if (pCollision->Unk7F063950(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
-            if (__builtin_fabsf(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
+        if (pCollision->CollideRayUp(fDistance, a_pFilter, &vFrom, &vHit, &vNormal) == 1) {
+            if (__builtin_fabsf(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 TMatrix44 mtx(TMatrix44::IDENTITY);
-                mtx.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+                mtx.LookAtDirection(vNormal, TVector4::VEC_POSZ);
                 vHit.y += -0.02f;
                 mtx.GetTranslation() = vHit;
                 TVector4 vOld;
@@ -147,10 +147,10 @@ void TUnk7F1E7DC8::Unk7F1E8444(TFLOAT a_fDeltaTime)
                 vDir.w = 0.0f;
                 vDir.Normalise();
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
-                pShield->Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x57, &vTarget);
+                pShield->HandleMessage(static_cast<TObject *>(m_pUnk40), 0x57, &vTarget);
             }
         } else if (pPlayer->Unk7F0803B8() == TNULL) {
-            pPlayer->Unk7F084650(static_cast<TObject *>(m_pUnk40), 0x57, &m_vUnk30);
+            pPlayer->HandleMessage(static_cast<TObject *>(m_pUnk40), 0x57, &m_vUnk30);
         }
     }
 }

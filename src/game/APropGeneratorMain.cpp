@@ -68,7 +68,7 @@ APropGeneratorMain::APropGeneratorMain()
     TUtil::MemClear(m_apszBarriers1A0.GetArray(), 0x10);
     m_pEffect1D8 = TNULL;
     m_pEffect1DC = TNULL;
-    Unk7F08461C(1);
+    SetVisible(1);
 }
 
 APropGeneratorMain::~APropGeneratorMain()
@@ -137,10 +137,10 @@ APropGeneratorMain::~APropGeneratorMain()
     }
 }
 
-void APropGeneratorMain::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropGeneratorMain::ProcessParams(AEntityParams *a_pProperties)
 {
     TINT iLen;
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
     Unk7F12DC20();
 
     m_fUnk23C = 3.0f;
@@ -186,18 +186,18 @@ void APropGeneratorMain::Unk7F0828CC(AEntityParams *a_pProperties)
     }
 }
 
-void APropGeneratorMain::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     Unk7F12F3F4(0);
     m_pAnimD0->KillAllAnimations();
     m_iState1E0 = 0;
     Unk7F12E540();
-    Unk7F08461C(0);
-    Unk7F0823C4(TFALSE);
+    SetVisible(0);
+    SetInHash(TFALSE);
     m_pUnk38->Unk7F1FD024();
 
     TUnk80195DB8 *pMgr = TUnk80195DB8::ms_pSingleton;
-    TVector4 oPos = Unk7F0847A8();
+    TVector4 oPos = GetCentre();
     {
         TString8 str1("fx_ddaytrooperexplosion");
         TString8 str2("fx_ddaytrooperexplosionadd");
@@ -207,16 +207,16 @@ void APropGeneratorMain::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     TUnk80195960::ms_pSingleton->Unk7F071F60(2, 0.05f, 2.0f);
 }
 
-void APropGeneratorMain::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkCC == 2)
         return;
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
     if (Unk7F08470C() && m_iState1E0 != 3) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (pPlayer && pPlayer->Unk7F080388() == 1) {
+            if (pPlayer && pPlayer->IsPlayerControlled() == 1) {
                 TFLOAT fDx = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fDz = GetTranslation().z - pPlayer->m_vTranslation.z;
                 if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >= fDx * fDx + fDz * fDz) {
@@ -341,15 +341,15 @@ void APropGeneratorMain::Unk7F12D9A8(TINT a_iUnk)
     }
 }
 
-void APropGeneratorMain::Unk7F083C50()
+void APropGeneratorMain::PreRenderUpdate()
 {
     if (m_pModel1B8)
         m_pModel1B8->Unk7F05D8B4();
 }
 
-void APropGeneratorMain::Unk7F084654()
+void APropGeneratorMain::PostCreate()
 {
-    ANTWorldEntityAnimated::Unk7F084654();
+    ANTWorldEntityAnimated::PostCreate();
     TString8 strTarget;
     TString8 strBarrier;
     for (TINT i = 0; i < 4; i++) {
@@ -357,9 +357,9 @@ void APropGeneratorMain::Unk7F084654()
         strBarrier = Unk7F12E5C0(i);
         if (strTarget.Length() == 0)
             break;
-        APropInteractable *pTarget = static_cast<APropInteractable *>(ANTWorldEntity::Unk7F0835F0(
+        APropInteractable *pTarget = static_cast<APropInteractable *>(ANTWorldEntity::FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget)));
-        ANTWorldEntity *pBarrier = ANTWorldEntity::Unk7F0835F0(
+        ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
             TPString8::Create(TUnk80196050::GetTPString8Pool(), strBarrier));
         if (pTarget) {
             pTarget->Unk92(TUnk7F16810C_1);
@@ -487,7 +487,7 @@ void APropGeneratorMain::Unk7F12DC20()
     }
 }
 
-void APropGeneratorMain::Unk7F12E540() { Unk7F13F230(this); }
+void APropGeneratorMain::Unk7F12E540() { TriggerAllTargets(this); }
 
 TString8 APropGeneratorMain::Unk7F12E568(TINT a_iIndex) const
 {
@@ -517,7 +517,7 @@ TINT APropGeneratorMain::Unk7F12E638()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {
-        if (m_apTargets170[i] && m_apTargets170[i]->Unk7F084614()) {
+        if (m_apTargets170[i] && m_apTargets170[i]->IsVisible()) {
             if (iCount == m_iIndex1F8)
                 return i;
             iCount++;
@@ -566,7 +566,7 @@ void APropGeneratorMain::Unk7F12E6C4()
     TVector4 vDir = pTarget->m_vTranslation - m_vTranslation;
     vDir.Normalise();
     TMatrix44 mFrame = TMatrix44::IDENTITY;
-    mFrame.Unk7F2933F8(TVector4::VEC_POSY, vDir);
+    mFrame.LookAtDirection(TVector4::VEC_POSY, vDir);
     TVector4 vRow = mFrame.AsBasisVector4(BASISVECTOR_UP);
     vRow.Negate3(vRow);
     mFrame.AsBasisVector4(BASISVECTOR_UP) = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
@@ -710,13 +710,13 @@ TINT APropGeneratorMain::Unk7F12F624()
 {
     TINT iCount = 0;
     for (TINT i = 0; i < 4; i++) {
-        if (m_apTargets170[i] && m_apTargets170[i]->Unk7F084614())
+        if (m_apTargets170[i] && m_apTargets170[i]->IsVisible())
             iCount++;
     }
     return iCount;
 }
 
-void APropGeneratorMain::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropGeneratorMain::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iState1E0 == 3 && m_pUnk38) {
         m_pUnk38->Unk7F1FD024();
@@ -724,9 +724,9 @@ void APropGeneratorMain::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut
     }
 }
 
-void APropGeneratorMain::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropGeneratorMain::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iState1E0 != 0)
-        ANTWorldEntity::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, TNULL);
+        ANTWorldEntity::OnTouched(a_rObject, a_pUnk, a_pUnk2, TNULL);
 }
 

@@ -23,12 +23,12 @@ AActorJorgen::AActorJorgen()
     m_strUnk8 = "jorgen";
 }
 
-void AActorJorgen::Unk7F084654()
+void AActorJorgen::PostCreate()
 {
-    AActorTokenMiniGame::Unk7F084654();
+    AActorTokenMiniGame::PostCreate();
 
     TVector4 vUnk(0.8f, 1.25f, 0.8f, 1.0f);
-    Unk7F082B04(vUnk);
+    SetHalfSize(vUnk);
     m_pUnk20->m_vUnk20 = vUnk;
 }
 

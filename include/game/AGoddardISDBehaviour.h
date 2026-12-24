@@ -19,11 +19,11 @@ public:
     AGoddardISDBehaviour();
     virtual ~AGoddardISDBehaviour();
 
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk);   // slot 12
-    virtual void Unk7F1B7760();                            // slot 14
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk);   // slot 12
+    virtual void SelectSchedule();                            // slot 14
     virtual TFLOAT Unk7F1B9C14();                          // slot 29
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TBOOL Unk7F1B9CA0();                          // slot 39
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL NeedsNewEnemy();                          // slot 39
     virtual TBOOL Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
 
     // Chooses an animation state from a squared distance and the three

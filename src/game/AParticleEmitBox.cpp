@@ -61,9 +61,9 @@ void AParticleEmitBox::Unk5(AParticleEmitter *a_pEmitter, TVector4 *a_pDirection
 
     TMatrix44 oMatrix;
     if (__builtin_fabsf(TVector4::DotProduct3(vVelocity, TVector4::VEC_NEGY)) > 0.9f)
-        oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_POSZ);
+        oMatrix.LookAtDirection(vVelocity, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(vVelocity, TVector4::VEC_NEGY);
+        oMatrix.LookAtDirection(vVelocity, TVector4::VEC_NEGY);
 
     TVector4 vRight = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
     TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);

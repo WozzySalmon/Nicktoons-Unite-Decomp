@@ -70,9 +70,9 @@ APropFleabossGenerator::~APropFleabossGenerator()
     }
 }
 
-void APropFleabossGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
 
     for (TINT i = 0; i < 3; i++) {
         if (!m_aUnk118[i]) {
@@ -116,16 +116,16 @@ void APropFleabossGenerator::Unk7F0828CC(AEntityParams *a_pProperties)
         m_oUnk128->Unk7F05BBDC(TMatrix44::IDENTITY);
     }
 
-    Unk7F082B04(TVector4(1.7f, 2.8f, 1.7f));
-    Unk7F0827A0();
+    SetHalfSize(TVector4(1.7f, 2.8f, 1.7f));
+    UpdateRadius();
 }
 
-void APropFleabossGenerator::Unk7F084654()
+void APropFleabossGenerator::PostCreate()
 {
     TINT i;
     {
         AModelInstance *pOwnerModel = m_oUnkD0.m_pUnk2C;
-        TMatrix44 oTransform = Unk7F083F24();
+        TMatrix44 oTransform = GetTransform();
         pOwnerModel->Unk7F05BBDC(oTransform);
     }
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
@@ -142,20 +142,20 @@ void APropFleabossGenerator::Unk7F084654()
     pD0->m_pUnk2C->Unk7F05C25C(m_aiUnk178[0], oMatrix);
 
     if (m_oUnk110)
-        m_oUnk110->Unk7F05BBDC(Unk7F083F24());
+        m_oUnk110->Unk7F05BBDC(GetTransform());
     if (m_oUnk114)
-        m_oUnk114->Unk7F05BBDC(Unk7F083F24());
+        m_oUnk114->Unk7F05BBDC(GetTransform());
     if (m_oUnk124)
         m_oUnk124->Unk7F05BEC0(oMatrix.GetTranslation());
     if (m_oUnk128) {
-        m_oUnk128->Unk7F05BBDC(Unk7F083F24());
+        m_oUnk128->Unk7F05BBDC(GetTransform());
         m_oUnk128->Unk7F05BEC0(oMatrix.GetTranslation());
     }
 }
 
-void APropFleabossGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropFleabossGenerator::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropStatic::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropStatic::Tick(a_fDeltaTime);
 
     m_fUnk188 += a_fDeltaTime;
     if (m_fUnk188 >= 0.05f) {
@@ -189,14 +189,14 @@ void APropFleabossGenerator::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropFleabossGenerator::Unk7F083C50()
+void APropFleabossGenerator::PreRenderUpdate()
 {
-    AWorldPropStatic::Unk7F083C50();
+    AWorldPropStatic::PreRenderUpdate();
     if (m_oUnk124)
         m_oUnk124->Unk7F05D8B4();
 }
 
-void APropFleabossGenerator::Unk7F082814(TBOOL a_bOn)
+void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
 {
     if (a_bOn == 1) {
         for (TINT i = 0; i < 3; i++) {

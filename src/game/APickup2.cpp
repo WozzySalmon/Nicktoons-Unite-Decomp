@@ -51,11 +51,11 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     if (pUnk->m_pUnk2C->Unk7F05C5C4() != TFALSE)
         pUnk->m_pUnk2C->Unk7F05CD80(1);
 
-    AWorldPropStatic::Unk7F083FF4(TMatrix44::IDENTITY);
+    AWorldPropStatic::SetMatrix(TMatrix44::IDENTITY);
 
     TVector4 vColour(0.25f, 0.25f, 0.25f);
-    Unk7F082B04(vColour);
-    ANTWorldEntityStaticMesh::Unk7F08461C(1);
+    SetHalfSize(vColour);
+    ANTWorldEntityStaticMesh::SetVisible(1);
 }
 
 APickup2::~APickup2()
@@ -80,23 +80,23 @@ void APickup2::Unk7F1423E4()
     m_iUnk130 = 1;
 }
 
-void APickup2::Unk7F0828CC(AEntityParams *a_pProperties)
+void APickup2::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069C10(m_fUnk154, "Respawn");
 }
 
-void APickup2::Unk7F084654()
+void APickup2::PostCreate()
 {
-    Unk7F0840F0(m_vUnk140);
+    GetPosition(m_vUnk140);
 }
 
-void APickup2::Unk7F082B04(const TVector4 &a_rcColour)
+void APickup2::SetHalfSize(const TVector4 &a_rcColour)
 {
     m_pUnk20->m_vUnk20 = a_rcColour;
     m_fUnk80 = 2.0f;
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
 }
 
 // Compute the product before overwriting the destination. Both homing
@@ -108,12 +108,12 @@ static inline void ScaleVector(TVector4 &a_rResult, const TVector4 &a_rcVector, 
     a_rResult = vProduct;
 }
 
-void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APickup2::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 != 0)
         return;
 
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 
     switch (m_iUnk130) {
     case 2:
@@ -122,7 +122,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
     case 4:
         m_fUnk150 -= a_fDeltaTime;
         if (m_fUnk150 < 0.0f) {
-            Unk7F08461C(1);
+            SetVisible(1);
             m_iUnk130 = 0;
             Unk7F142384();
         }
@@ -138,7 +138,7 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             return;
         }
         {
-            TVector4 vDir = m_pUnk164->Unk7F0847A8() - GetTranslation();
+            TVector4 vDir = m_pUnk164->GetCentre() - GetTranslation();
             vDir.Normalise();
             TVector4 vMove;
             TVector4 vVelocity;
@@ -147,12 +147,12 @@ void APickup2::Unk7F082B5C(TFLOAT a_fDeltaTime)
             TFLOAT fDistance = vMove.Magnitude();
             TINT iHit;
             ACollisionObject *pCollision = m_pUnk164->m_pUnk20;
-            if (pCollision->Unk7F068608(Unk7F0847A8(), Unk7F084640(), vDir, &fDistance,
+            if (pCollision->Unk7F068608(GetCentre(), GetHalfSize(), vDir, &fDistance,
                                                  vVelocity, 0.0f, &iHit, 0x27, 0) != 0) {
                 Unk7F1427D0();
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
-                APickup2::Unk7F084118(vNew);
+                APickup2::SetPosition(vNew);
                 m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
             }
         }
@@ -163,18 +163,18 @@ void APickup2::Unk7F1427D0()
 {
     APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->Unk7F1C6AEC(m_iUnk16C);
     if (pPlayer != TNULL) {
-        Unk7F0836B8(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
-        if (pPlayer->Unk7F080388() != 0) {
-            if (pPlayer->Unk7F084688() == 0)
+        OnTouched(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
+        if (pPlayer->IsPlayerControlled() != 0) {
+            if (pPlayer->IsDead() == 0)
                 return;
         }
     }
     Unk7F1428AC();
 }
 
-void APickup2::Unk7F084118(const TVector4 &a_rcPosition)
+void APickup2::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropStatic::Unk7F084118(a_rcPosition);
+    AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
 void APickup2::Unk7F1428AC()
@@ -186,20 +186,20 @@ void APickup2::Unk7F1428AC()
         TUnk80195730::ms_pSingleton->Unk7F03CBE8(m_uiUnk15C);
 
     pBase = static_cast<ATriggerUtil *>(this);
-    if (pBase->Unk7F13F218() != TNULL) {
-        ANTWorldEntity *pOther = pBase->Unk7F13F218();
-        pOther->Unk7F08467C(this, TNULL);
+    if (pBase->GetFirstTarget() != TNULL) {
+        ANTWorldEntity *pOther = pBase->GetFirstTarget();
+        pOther->OnTriggered(this, TNULL);
     }
 
-    Unk7F08461C(0);
+    SetVisible(0);
     if (m_fUnk154 > 0.0f) {
         Unk7F1423E4();
         m_iUnk130 = 4;
         m_fUnk150 = m_fUnk154;
         m_pUnk164 = TNULL;
-        Unk7F084118(m_vUnk140);
+        SetPosition(m_vUnk140);
     } else {
-        Unk7F0823C4(TFALSE);
+        SetInHash(TFALSE);
         Unk7F1423E4();
     }
 }
@@ -225,8 +225,8 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     TVector4 vResult;
     TINT iOut;
 
-    void *pHit = pWorld->Unk7F063110(
-            Unk7F0847A8() + TVector4(0.0f, m_fUnk110, 0.0f), *Unk7F084640(), vScaled, &fMag, &vResult, 0.0f, &iOut,
+    void *pHit = pWorld->CollideSweptAABB(
+            GetCentre() + TVector4(0.0f, m_fUnk110, 0.0f), *GetHalfSize(), vScaled, &fMag, &vResult, 0.0f, &iOut,
             reinterpret_cast<TUnk7F063540Source *>(m_pUnk170)->m_pUnk20,
             TNULL, 8, -0xB1, 0x27);
     if (pHit != TNULL) {
@@ -235,7 +235,7 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
             Unk7F142F50();
             m_iUnk130 = 0;
         } else {
-            TFLOAT fDot = m_vUnk120.Unk7F299154(vResult);
+            TFLOAT fDot = m_vUnk120.DotProduct3(vResult);
             TVector4 vPush = vResult;
             vPush.Multiply(2.0f * fDot);
             m_vUnk120 -= vPush;
@@ -244,12 +244,12 @@ void APickup2::Unk7F142A1C(TFLOAT a_fDeltaTime)
     }
 
     TVector4 vPos = GetTranslation() + m_vUnk120 * a_fDeltaTime;
-    APickup2::Unk7F084118(vPos);
+    APickup2::SetPosition(vPos);
 }
 
 TSTRIPPED TFLOAT APickup2::UnkStripped() { return -1.0f; }
 
-void APickup2::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TObject *pObject = &a_rObject;
     if (m_iUnk158 != 0 || m_iUnk130 == 4 || pObject == TNULL)
@@ -261,11 +261,11 @@ void APickup2::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, 
 
     ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(*pObject);
     ANTWorldEntity *pEntity = &rEntity;
-    if (pEntity->Unk7F084688() != 0)
+    if (pEntity->IsDead() != 0)
         return;
-    if (((ANTCharEntity *)pEntity)->Unk7F080388() == 1) {
+    if (((ANTCharEntity *)pEntity)->IsPlayerControlled() == 1) {
         TObject *pThisObject = this;
-        pEntity->Unk7F084650(pThisObject, m_iUnk160, TNULL);
+        pEntity->HandleMessage(pThisObject, m_iUnk160, TNULL);
         Unk7F1428AC();
     }
 }
@@ -287,5 +287,5 @@ void APickup2::Unk7F142E48(TINT a_iUnk)
     if (iState != 4 && iState != 1)
         bSet = TTRUE;
     if (bSet != TFALSE)
-        ANTWorldEntityStaticMesh::Unk7F08461C(a_iUnk ^ 1);
+        ANTWorldEntityStaticMesh::SetVisible(a_iUnk ^ 1);
 }

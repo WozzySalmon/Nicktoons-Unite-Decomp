@@ -44,7 +44,7 @@ void TUnk7F087768::Unk7F087884(TPString8 a_oName)
     } else {
         m_pUnk34 = (AAnimatableObject *)pManager->Unk7F02149C(pFound, 0, 0);
     }
-    m_pUnk34->Unk7F021188(0);
+    m_pUnk34->SetVisible(0);
     m_pUnk34->GetModelRef()->Unk7F05C990();
     m_pUnk34->GetModelRef()->m_uiUnk14 |= 0x10;
     m_pUnk34->GetModelRef()->SetUnk50(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
@@ -82,7 +82,7 @@ void TUnk7F087768::Unk8()
 
 void TUnk7F087768::SetUnk18(TINT a_iUnk)
 {
-    m_pUnk34->Unk7F021188(a_iUnk);
+    m_pUnk34->SetVisible(a_iUnk);
     if (a_iUnk == 1)
         m_pUnk34->PlayAnimation(lbl_80196E54);
     else

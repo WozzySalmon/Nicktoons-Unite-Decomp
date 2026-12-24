@@ -12,8 +12,8 @@ class APropTriggerWaypoint : public APropTrigger {
 public:
     virtual ~APropTriggerWaypoint() {}
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
 
     const TCHAR *m_szWaypoint; // 0x100, "Waypoint"
     TUINT8 m_aUnk104[0xC];     // 0x104..0x10F

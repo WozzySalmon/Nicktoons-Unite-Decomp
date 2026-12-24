@@ -60,9 +60,9 @@ APropWater::~APropWater()
 
 void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
 {
-    Unk7F082B04(a_rcColour);
+    SetHalfSize(a_rcColour);
     TUnk7F059C10 *pModel = &m_oUnkD0;
-    Unk7F0827A0();
+    UpdateRadius();
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
     TUnk80195870::ms_pSingleton->Unk7F059F60(&sName, pModel);
@@ -75,19 +75,19 @@ void APropWater::Unk7F13B418(const TVector4 &a_rcPosition, const TVector4 &a_rcC
     m_pUnk20->m_vUnk20 = a_rcColour;
     m_pUnk20->m_iUnk38 = 0;
     m_oUnk164.Set(a_f2, a_f3);
-    Unk7F084118(a_rcPosition);
-    Unk7F08461C(0);
+    SetPosition(a_rcPosition);
+    SetVisible(0);
     TVector4 v(0.0f, 0.0f, 0.0f, m_fUnk80);
     pModel->m_pUnk2C->Unk7F05D2F0(v);
 }
 
-void APropWater::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropWater::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TClass *pSprayClass = &AProjectileWaterSpray::ms_oClass;
     if (a_rObject.GetClass()->IsA(pSprayClass)) {
         m_iUnk140++;
         if (m_iUnk140 > m_iUnk154 && m_fUnk144 <= 0.0f) {
-            Unk7F084650(&a_rObject, 0x22, TNULL);
+            HandleMessage(&a_rObject, 0x22, TNULL);
             m_iUnk140 = 0;
             m_fUnk144 = m_fUnk150;
         }
@@ -96,7 +96,7 @@ void APropWater::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2
     a_rObject.GetClass()->IsA(pBobClass);
 }
 
-void APropWater::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
+void APropWater::HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
 {
     switch (a_iId) {
     case 0x85:
@@ -107,14 +107,14 @@ void APropWater::Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pUnk2)
         break;
     case 0x86:
     case 0x22:
-        Unk7F08461C(1);
+        SetVisible(1);
         if (m_iUnk120 != 3)
             Unk7F13BF70();
         break;
     }
 }
 
-void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
+void APropWater::Tick(TFLOAT a_fDelta)
 {
     if (m_iUnk160 == 0) {
         if (m_ucUnkB8 & 0x10) {
@@ -140,7 +140,7 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
         case 0: {
             m_fUnk114 -= a_fDelta * m_fUnk158;
             if (m_fUnk114 > m_fUnk118) {
-                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
+                AWorldPropStatic::SetPosition(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             } else {
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
@@ -153,7 +153,7 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
                 m_fUnk114 = m_fUnk118;
                 m_iUnk124 = 2;
             } else {
-                AWorldPropStatic::Unk7F084118(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
+                AWorldPropStatic::SetPosition(m_vUnk130 + (TVector4::VEC_POSY * (1.0f - m_fUnk114)) * m_fUnk128);
             }
             break;
         }
@@ -165,12 +165,12 @@ void APropWater::Unk7F082B5C(TFLOAT a_fDelta)
 
     if (m_fUnk144 > 0.0f)
         m_fUnk144 -= a_fDelta;
-    AWorldPropStatic::Unk7F082B5C(a_fDelta);
+    AWorldPropStatic::Tick(a_fDelta);
 }
 
-void APropWater::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropWater::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropStatic::Unk7F0828CC(a_pProperties);
+    AWorldPropStatic::ProcessParams(a_pProperties);
     TUnk7F059C10 *pModel = &m_oUnkD0;
     pModel->m_pUnk2C->Unk7F05C808();
     pModel->m_pUnk2C->Unk7F05CD80(1);
@@ -218,13 +218,13 @@ void APropWater::Unk7F0828CC(AEntityParams *a_pProperties)
     m_oUnkD0.GetModel()->Unk7F05D2F0(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
 }
 
-void APropWater::Unk7F084654()
+void APropWater::PostCreate()
 {
-    m_oUnkD0.m_pUnk2C->Unk7F05BBDC(Unk7F083F24());
+    m_oUnkD0.m_pUnk2C->Unk7F05BBDC(GetTransform());
     for (TINT i = 0; i < 3; i++) {
         AModelInstance *pModel = m_aRef178[i].Get();
         if (pModel)
-            pModel->Unk7F05BBDC(Unk7F083F24());
+            pModel->Unk7F05BBDC(GetTransform());
     }
 }
 
@@ -288,16 +288,16 @@ TSTRIPPED const TCHAR *APropWater::UnkStripped(TINT a_iLevel)
     return "WATER_LEVEL_FULL";
 }
 
-void APropWater::Unk7F084118(const TVector4 &a_rcPosition)
+void APropWater::SetPosition(const TVector4 &a_rcPosition)
 {
     TFLOAT fDepth = (3 - m_iUnk120) / 3.0f;
     m_vUnk130 = a_rcPosition + TVector4::VEC_NEGY * (m_fUnk128 * fDepth);
-    AWorldPropStatic::Unk7F084118(a_rcPosition);
+    AWorldPropStatic::SetPosition(a_rcPosition);
 }
 
-void APropWater::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropWater::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
-    Unk7F08461C(1);
+    SetVisible(1);
     TINT iLevel = m_iUnk15C;
     if (iLevel == 1) {
         if (m_iUnk120 != 3) {
@@ -318,5 +318,5 @@ inline void APropWater::Unk7F084714(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
 inline TINT APropWater::Unk7F08470C() { return 1; }
 inline TINT APropWater::Unk7F08471C() { return 0; }
 
-// A stripped function's constant (-1.0) after Unk7F084118's.
+// A stripped function's constant (-1.0) after SetPosition's.
 static TSTRIPPED TFLOAT APropWater_StrippedMinusOne() { return -1.0f; }

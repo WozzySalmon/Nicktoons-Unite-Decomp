@@ -44,8 +44,8 @@ TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rv
             vSide.CrossProduct(vDirection, TVector4::VEC_NEGY);
 
             // The larger of the bounding box's z and x extents.
-            TFLOAT fSize = TMath::Max(((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->z,
-                                      ((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->x);
+            TFLOAT fSize = TMath::Max(((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->z,
+                                      ((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->x);
 
             vSide.Multiply(fSize * 2.5f);
             TFLOAT fRadius = fSize * 1.1f;
@@ -84,7 +84,7 @@ TINT AAIPathFinder::PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_r
         if (iResult > 0)
             return iResult;
     }
-    if (bJump && bOnGround && ((ANTCharEntity *)m_pUnk0C)->Unk7F07EB78(a_rvStart, a_rvGoal) != 0) {
+    if (bJump && bOnGround && ((ANTCharEntity *)m_pUnk0C)->CanJumpBetween(a_rvStart, a_rvGoal) != 0) {
         iResult = PathFindLocal_Imp(a_rvStart, a_rvGoal, a_pPath, a_fRadius, 1);
         if (iResult > 0)
             return iResult;
@@ -159,7 +159,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             AMotorComponent *pOurMotor = ((ANTCharEntity *)m_pUnk0C)->FindComponent<AMotorComponent>();
             if (fDistSq > 4.0f) {
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if (pTheirMotor->Unk23().Unk7F299154(pOurMotor->Unk23()) > 0.0f &&
+            } else if (pTheirMotor->Unk23().DotProduct3(pOurMotor->Unk23()) > 0.0f &&
                        pOurMotor->Unk11() > 0.1f &&
                        (TMath::Abs(pOurMotor->Unk11() - pTheirMotor->Unk11()) < 0.2f ||
                         pTheirMotor->Unk11() > pOurMotor->Unk11())) {
@@ -183,7 +183,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         if (((ANTCharEntity *)m_pUnk0C)->m_oUnk84.IsSet(0)) {
             TVector4 vApex;
             TVector4 vDelta = vGoal - a_rvStart;
-            if (Unk7F1BFBC0(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
+            if (Triangulate(a_rvStart, a_rvGoal, vApex, vDelta.Magnitude(), a_eMoveKind)) {
                 AAIWaypoint *pGoal = AAIWaypoint::GetFreeWaypoint();
                 AAIWaypoint *pApex = AAIWaypoint::GetFreeWaypoint();
                 InitWaypoint(pGoal, a_rvGoal, 0.01f);
@@ -326,7 +326,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
 
     AAIMoveProbe *pProbe = ((ANTCharEntity *)m_pUnk0C)->m_oComponents.m_pMoveProbe;
     // Built from the bounding box and never read (a stripped debug use).
-    TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->y, 0.0f, 1.0f);
+    TVector4 vOffset(0.0f, -((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->y, 0.0f, 1.0f);
     TINT iNumNodes = a_rCache.m_iFilledSize;
     TVector4 vGoal = a_rvPosition;
     TVector4 vStart = a_rvPosition;
@@ -363,7 +363,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
                 vStart = a_rCache.m_apNodes[i]->m_vPosition;
             else
                 vGoal = a_rCache.m_apNodes[i]->m_vPosition;
-            if (((ANTCharEntity *)m_pUnk0C)->Unk7F07EB78(vStart, vGoal) != 0 &&
+            if (((ANTCharEntity *)m_pUnk0C)->CanJumpBetween(vStart, vGoal) != 0 &&
                 pProbe->CheckJumpMove(vStart, vGoal, a_uiProbeFlags) == 5) {
                 a_rMoveKind = 1;
                 return a_rCache.m_apNodes[i];
@@ -388,7 +388,7 @@ AAINode *AAIPathFinder::GetClosestReachableNode(const TVector4 &a_rvPosition, TU
     return TNULL;
 }
 
-TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
+TBOOL AAIPathFinder::Triangulate(const TVector4 &a_rvStart, const TVector4 &a_rvGoal,
                                  TVector4 &a_rvOutApex, TFLOAT a_fDistance, TINT a_eMoveKind)
 {
     if (a_eMoveKind != 0)
@@ -403,7 +403,7 @@ TBOOL AAIPathFinder::Unk7F1BFBC0(const TVector4 &a_rvStart, const TVector4 &a_rv
     TVector4 vGoal;
     vEnd = a_rvStart + vDirection * a_fDistance;
 
-    TFLOAT fStep = ((ANTCharEntity *)m_pUnk0C)->Unk7F084640()->x * 4.0f;
+    TFLOAT fStep = ((ANTCharEntity *)m_pUnk0C)->GetHalfSize()->x * 4.0f;
     TVector4 avApexes[2];
     TINT iNumApexes = 0;
     TINT iApex = -1;

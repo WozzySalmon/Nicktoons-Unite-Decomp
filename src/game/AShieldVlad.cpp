@@ -80,7 +80,7 @@ void AShieldVlad::Unk7F1ECBF8()
     }
 }
 
-void AShieldVlad::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void AShieldVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk15C != 0 && !Unk7F1ED224(a_pUnk)) {
         TUnk7F1ED53C *pEffect = Unk7F1ED1F8();
@@ -93,18 +93,18 @@ void AShieldVlad::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 }
 
-void AShieldVlad::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldVlad::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
         for (TINT i = 3; i; i--)
             m_aUnk180[3 - i].Unk7F1F0BC4(a_fDeltaTime);
     }
 }
 
-void AShieldVlad::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldVlad::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
     TVector4 v = a_rcPosition;
     v.y += m_fUnk174 * lbl_80198384;
     for (TINT i = 3; i; i--)

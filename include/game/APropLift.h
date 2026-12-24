@@ -14,7 +14,7 @@ public:
     APropLift();
     virtual ~APropLift(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
 
     // The other virtual functions are APropPlatform's.
 

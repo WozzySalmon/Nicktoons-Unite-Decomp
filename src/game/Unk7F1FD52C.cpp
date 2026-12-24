@@ -18,7 +18,7 @@ TUnk80195DA0::TUnk80195DA0()
 {
     for (TINT i = 0; i < 4; i++) {
         m_apCubes[i] = (AIceCube *)Unk7F080774(g_pEntityManager, &AIceCube::ms_oClass);
-        m_apCubes[i]->Unk7F0823C4(TFALSE);
+        m_apCubes[i]->SetInHash(TFALSE);
     }
 }
 
@@ -40,7 +40,7 @@ void TUnk80195DA0::Unk7F1FD598(ANTWorldEntity *a_pEntity)
 void TUnk80195DA0::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 4; i++)
-        m_apCubes[i]->Unk7F082B5C(a_fDeltaTime);
+        m_apCubes[i]->Tick(a_fDeltaTime);
 }
 
 AIceCube *TUnk80195DA0::FindFreeCube()

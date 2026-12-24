@@ -42,7 +42,7 @@ AMiniFleabotSchedule::AMiniFleabotSchedule()
 {
 }
 
-void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AMiniFleabotSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x63) {
         // The owner is the enemy's entity part, 0x10 into AEnemy; a cast adds a
@@ -50,25 +50,25 @@ void AMiniFleabotSchedule::Unk7F1C0B78(TINT a_iUnk)
         ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0FBA10();
         return;
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void AMiniFleabotSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AMiniFleabotSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
         TUINT8 *pBytes = (TUINT8 *)m_pUnk0C - 0x10;
         ((AEnemy *)pBytes)->Unk7F0C07D8();
         return;
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TBOOL AMiniFleabotSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AMiniFleabotSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 4:
     case 0x86: {
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x60, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x60, -1.0f);
         TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk10;
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnkC;
         TFLOAT fValue = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
@@ -80,62 +80,62 @@ TBOOL AMiniFleabotSchedule::Unk7F1C0EC0(TINT a_iUnk)
     }
     case 0x87: {
         m_iUnk5C = 0;
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x65, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x65, -1.0f);
         TFLOAT fMin = g_pUnk80195B58->m_pUnk0->m_fUnk1C;
         TFLOAT fMax = g_pUnk80195B58->m_pUnk0->m_fUnk18;
         m_fUnk58 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         return TTRUE;
     }
     case 0xF:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(2, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(2, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AMiniFleabotSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 4:
     case 0x86:
         if (((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk400 == 0
-            && ((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x63)
-            Unk7F1C0C58(a_iUnk, 0);
+            && ((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x63)
+            OnTaskFinished(a_iUnk, 0);
         // fall through
     case 0x87:
         if (m_pUnk18->m_fUnkC > g_pUnk80195B58->m_pUnk0->m_fUnk20)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         return;
     case 0xF: {
         AAIScheduleManager *pManager = m_pUnk18;
         if (pManager->m_fUnkC > m_fUnk58) {
-            Unk7F1C0C58(pManager->m_pUnk4 != TNULL
+            OnTaskFinished(pManager->m_pUnk4 != TNULL
                             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_iUnk0 : -1, 0);
         }
         return;
     }
     case 0x1E:
-        if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x1B)
-            Unk7F1C0C58(a_iUnk, 0);
+        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x1B)
+            OnTaskFinished(a_iUnk, 0);
         return;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void *AMiniFleabotSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AMiniFleabotSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80129520.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80129520.m_iUnk0 + 2);
     if (bInRange)
         return g_oUnk80129520.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AMiniFleabotSchedule::StrippedNegOne() { return -1.0f; }

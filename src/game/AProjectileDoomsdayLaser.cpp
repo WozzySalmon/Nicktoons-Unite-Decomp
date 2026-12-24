@@ -89,7 +89,7 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
     m_pUnk44->GetModelRef()->m_uiUnk14 |= 0x10;
 
     m_pUnk44->PlayAnimation(lbl_80196E60);
-    m_pUnk44->Unk7F021188(1);
+    m_pUnk44->SetVisible(1);
 
     {
         AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(lbl_80196F20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
@@ -104,10 +104,10 @@ void AProjectileDoomsdayLaser::Unk05(const TVector4 &a_rUnk10, const TVector4 &a
         m_mUnk60 = TMatrix44::IDENTITY;
         const TVector4 &rUp = TVector4::VEC_NEGY;
         if (TMath::Abs(TVector4::DotProduct3(vDir, rUp)) < 0.9f) {
-            m_mUnk60.Unk7F2933F8(vDir, rUp);
+            m_mUnk60.LookAtDirection(vDir, rUp);
         }
         else {
-            m_mUnk60.Unk7F2933F8(vDir, TVector4::VEC_POSX);
+            m_mUnk60.LookAtDirection(vDir, TVector4::VEC_POSX);
         }
 
         m_mUnk60.GetTranslation() = m_vUnk10;
@@ -215,7 +215,7 @@ void AProjectileDoomsdayLaser::Unk03(TFLOAT a_fDeltaTime)
                     TVector4 vPos = m_vUnk10 + vDir * fMag;
                     TObject &rObject = *pHit->m_pUnk34;
                     ANTWorldEntity &rTarget = static_cast<ANTWorldEntity &>(rObject);
-                    rTarget.Unk7F084650(static_cast<TObject *>(this), iUnk, &vPos);
+                    rTarget.HandleMessage(static_cast<TObject *>(this), iUnk, &vPos);
                 }
                 Unk06();
                 return;
@@ -260,7 +260,7 @@ ACollisionObject *AProjectileDoomsdayLaser::Unk7F17ECD4(TINT a_iUnk)
     TUINT8 aUnk20[0x10];
     vPos.w = fRadius;
 
-    return ACollisionManager2::ms_pSingleton->Unk7F064424(
+    return ACollisionManager2::ms_pSingleton->CollideSphere(
         &vPos,
         &fUnk30,
         aUnk20,

@@ -28,21 +28,21 @@ void ADoodleBobSchedule::DeinitialiseClass() {}
 
 ADoodleBobSchedule::ADoodleBobSchedule()
 {
-    Unk7F1C17FC(1, &lbl_80197D48, 1);
+    AppendCustomInterruptToSchedule(1, &lbl_80197D48, 1);
 }
 
 ADoodleBobSchedule::~ADoodleBobSchedule() {}
 
-TBOOL ADoodleBobSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x94) {
-        return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x94);
+        return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x94);
     } else {
-        return AAISchedule::Unk7F1C0EC0(a_iUnk);
+        return AAISchedule::StartTask(a_iUnk);
     }
 }
 
-void ADoodleBobSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void ADoodleBobSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x94) {
         TFLOAT f = m_pUnk18->Unk7F0E8424();
@@ -52,14 +52,14 @@ void ADoodleBobSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
             TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
 
             if (fTime > fLimit)
-                Unk7F1C0C58(a_iUnk, 0);
+                OnTaskFinished(a_iUnk, 0);
         }
     } else {
-        AAISchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
     }
 }
 
-void *ADoodleBobSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *ADoodleBobSchedule::GetScheduleData(TINT a_iUnk)
 {
     TINT iBase = s_oDoodleBobSchedules.m_iUnk0;
     TINT iId = a_iUnk;
@@ -73,7 +73,7 @@ void *ADoodleBobSchedule::Unk7F1C1D6C(TINT a_iUnk)
     if (iFound) {
         return &s_oDoodleBobSchedules.m_oRecord + (iId - iBase);
     } else {
-        return AAISchedule::Unk7F1C1D6C(a_iUnk);
+        return AAISchedule::GetScheduleData(a_iUnk);
     }
 }
 

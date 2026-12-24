@@ -60,7 +60,7 @@ public:
     virtual TBOOL Unk8() = 0;
     virtual TINT Unk7F23A158(); // slot 9
     // Detaches an entity (ANTWorldEntityAnimated's reads r4).
-    virtual void Unk7F23A160(class ANTWorldEntity *a_pEntity); // slot 10
+    virtual void DetachEntity(class ANTWorldEntity *a_pEntity); // slot 10
 
     TINT m_iUnk00;        // 0x00: ASyndicateGrunt clears it on a prop's 0x38 entity
     TINT m_iUnk04;        // 0x04: the entity id (ANTEntityManager looks entities up by it; AActor stores its second argument here)
@@ -82,100 +82,100 @@ class ANTWorldEntity : public TUnk7F23A0D8, public TObject, public T2SList<ANTWo
     TDECLARE_CLASS();
 
 public:
-    // The entities with a name ("Name" property), for Unk7F0835F0.
+    // The entities with a name ("Name" property), for FindEntity.
     typedef T2Map<TPString8, ANTWorldEntity *, TPString8::Comparator> NameMap;
 
     ANTWorldEntity();
     // The rotation (0x50) and translation (0x60) as a matrix.
-    TMatrix44 Unk7F083F24();
+    TMatrix44 GetTransform();
     // Rotates (0, 0, 1) by the entity's rotation and returns it.
-    TVector4 Unk7F084050() const;
+    TVector4 GetFacing() const;
     // Copies the translation at 0x60 into a vector.
-    void Unk7F0840F0(TVector4 &a_rOut);
+    void GetPosition(TVector4 &a_rOut);
     // Sets or clears bit 2 of the byte at 0xB8 and adds the entity to the
     // entity hash or takes it out.
-    void Unk7F0823C4(TBOOL a_bSet);
+    void SetInHash(TBOOL a_bSet);
     // Advances the timers of the components whose 0x10 is 1 and calls their
     // slot 9 when one runs out.
-    void Unk7F082450(TFLOAT a_fDeltaTime);
+    void UpdateComponentTimers(TFLOAT a_fDeltaTime);
     // Finds a world entity by its pooled name (ASBL1SandyEscortState looks
     // up "sandy" with it).
-    static ANTWorldEntity *Unk7F0835F0(const TPString8 &a_rName);
+    static ANTWorldEntity *FindEntity(const TPString8 &a_rName);
     // The model callback in this unit: calls slot 55 on the entity in r3.
-    static void Unk7F083E9C(void *a_pArg);
+    static void UpdateAttachmentsCallback(void *a_pArg);
     // Stores the magnitude of the vector from slot 28 at 0x80.
-    void Unk7F0827A0();
+    void UpdateRadius();
     // Calls slot 8 of every component.
-    void Unk7F082720();
+    void ResetComponents();
     // AJellyFish's slot 97 passes a normalised direction, the frame time, a
     // float written through r5 and five tuning floats (ANTCharEntity's call
     // sets f1 up before r5, so the frame time comes first).
-    TINT Unk7F082520(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
+    TINT TurnToDirection(const TVector4 &a_rcDirection, TFLOAT a_fDeltaTime, TFLOAT &a_rfOut,
                      TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4, TFLOAT a_f5);
     // The index of a knockback name ("kb_none"...), 0 if unknown.
-    TINT Unk7F082A9C(const TCHAR *a_szName);
+    TINT GetKnockbackType(const TCHAR *a_szName);
     // The translation with its y lowered by slot 36.
-    TVector4 Unk7F082C48();
+    TVector4 GetEyePosition();
     // TTRUE if the collision object (0x20) has its 0x38 set.
-    TBOOL Unk7F083E80();
+    TBOOL IsCollidable();
     // Normalises the rotation quaternion.
-    void Unk7F083ED0();
+    void NormaliseRotation();
     virtual ~ANTWorldEntity(); // slot 1
 
     virtual TBOOL Unk5(TINT a_iUnk, void *a_pUnk); // slot 5
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: ANTCharEntity's returns 1 or 0; ATimmy tests it
     virtual TBOOL Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk); // slot 7
     virtual TBOOL Unk8(); // slot 8
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: the overrides read f1
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the overrides read f1
     // Slot 12 sets the rotation (0x50) and the translation (0x60) from a
-    // matrix; Unk7F083F24 returns them as one.
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    // Slot 13 turns the entity to face a direction (TMatrix44::Unk7F2933F8
+    // matrix; GetTransform returns them as one.
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    // Slot 13 turns the entity to face a direction (TMatrix44::LookAtDirection
     // builds the rotation from both vectors).
-    virtual void Unk7F0840B4(const TVector4 &a_rcDirection, const TVector4 &a_rcUp); // slot 13
+    virtual void SetFacing(const TVector4 &a_rcDirection, const TVector4 &a_rcUp); // slot 13
     // Sets the position (copies a_rcPosition to 0x60).
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual TBOOL Unk7F084608() { return TFALSE; } // slot 15
     virtual void Unk7F084610(class ACollisionObject *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
-    virtual TINT Unk7F084614() { return 0; } // slot 17: APropSnapTo's override returns 1
-    virtual void Unk7F08461C(TINT a_iUnk) {} // slot 18: AActorCarl passes 1
+    virtual TINT IsVisible() { return 0; } // slot 17: APropSnapTo's override returns 1
+    virtual void SetVisible(TINT a_iUnk) {} // slot 18: AActorCarl passes 1
     // Called by APropSeesaw's slot 34 after it has set up the animation.
     // Slot 19 sets or clears bit 4 of the byte at 0xB8 and passes the flag on
     // to every component.
-    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
+    virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     // Slot 20: the per-frame visibility update (ANTEntityManager passes the
     // view planes and their count on).
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     // Slot 21: TTRUE when the entity's sphere (slot 29's centre, the radius
     // at 0x80) is inside all a_iCount planes.
-    virtual TBOOL Unk7F083358(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
-    virtual void Unk7F083C50(); // slot 22: moves the markers to the entity
+    virtual TBOOL IsInFrustum(const TVector4 *a_pPlanes, TINT a_iCount); // slot 21
+    virtual void PreRenderUpdate(); // slot 22: moves the markers to the entity
     virtual void Unk7F084620(TFLOAT a_fUnk) {} // slot 23: ANTWorldEntityStaticMesh's override stores f1
-    virtual TINT Unk7F084624() { return m_iUnk88; } // slot 24: AFleabotBossSchedule compares it with 0x63
+    virtual TINT GetState() { return m_iUnk88; } // slot 24: AFleabotBossSchedule compares it with 0x63
     // Slot 25 sets the state at 0x88 with its time, the time at 0x8C to 0
     // and clears bit 0 of m_ucUnkB8. Inline: AZombieBase's override calls
     // it by name and keeps the state in r4 only through it.
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void Unk7F08462C(TFLOAT a_fUnk) { m_fUnk90 = a_fUnk; } // slot 26
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void SetStateTimeOut(TFLOAT a_fUnk) { m_fUnk90 = a_fUnk; } // slot 26
     virtual TFLOAT Unk7F084634() { return 0.25f; } // slot 27
     // ABoxGhost reads the vector this returns (0x70).
-    virtual TVector4 *Unk7F084640() { return &m_vUnk70; } // slot 28
+    virtual TVector4 *GetHalfSize() { return &m_vUnk70; } // slot 28
     // Slot 29: the centre (the translation lowered by 0x74).
-    virtual TVector4 Unk7F0847A8(); // slot 29
+    virtual TVector4 GetCentre(); // slot 29
     virtual TINT Unk7F084648() { return 0; } // slot 30: AAvoidanceBarrier's override returns 0
     // Slot 31: returns a vector by value (r3); the base returns (0, 0, 0, 1),
     // ANTCharEntity's override reads a_rcVec (r5).
     // The second argument is the motor component asking: AGndMotorComponent
     // passes itself (its only callers, in Unk7F0B6614.s: mr r6, r28).
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     // Slot 32: a_rObject is the other object (ANTWorldEntity's own version
     // hits it with slot 33 when it is an ANTCharEntity and this entity does
     // damage) and a_pUnk is passed on to its slot 33.
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {} // slot 33
-    virtual void Unk7F0828CC(class AEntityParams *a_pProperties); // slot 34: reads the entity's properties
-    virtual void Unk7F084654() {} // slot 35
-    virtual TFLOAT Unk7F082CE0(); // slot 36: the float at 0x74 times 1.9
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut) {} // slot 33
+    virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34: reads the entity's properties
+    virtual void PostCreate() {} // slot 35
+    virtual TFLOAT GetEyeHeight(); // slot 36: the float at 0x74 times 1.9
     virtual void Unk7F084658() {} // slot 37
     // Slot 38: the AI network editor calls it on every entity each frame
     // with the frame time.
@@ -184,15 +184,15 @@ public:
     virtual TINT Unk7F084664() { return 0; } // slot 40
     // Slot 41 returns a real bool: the player's target filter (fn_7F0A7CCC)
     // negates it with xori. AProjectileFlareFalling tests the result.
-    virtual bool Unk7F08466C() { return 0; } // slot 41
-    virtual TINT Unk7F084674() { return 0; } // slot 42: AProjectileFlare tests the result
+    virtual bool IsResizing() { return 0; } // slot 41
+    virtual TINT IsResized() { return 0; } // slot 42: AProjectileFlare tests the result
     // Slot 43: APropShrinkableWithTrigger calls it on another entity with
     // itself and 0; AActorTokenMiniGame's override reads a_pUnk2 as a
     // struct (a word, then an entity whose position it takes).
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2) {} // slot 43
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) {} // slot 43
     // AProjectileVlad tests this slot's result.
     virtual TBOOL Unk7F084680() { return TFALSE; } // slot 44
-    virtual TINT Unk7F084688() { return 1; } // slot 45: tested != 0 by ASBL1SandyEscortState
+    virtual TINT IsDead() { return 1; } // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void Unk7F084690() {} // slot 46
     virtual TBOOL Unk7F084694() { return TFALSE; } // slot 47
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
@@ -203,8 +203,8 @@ public:
     virtual TBOOL Unk7F0846BC() { return TFALSE; } // slot 52
     virtual TINT Unk7F0846C4() { return 0; } // slot 53: APropBreakable compares the result with 1
     virtual TINT Unk7F0846CC() { return 0; } // slot 54: AAbilityPod's override returns 1
-    virtual void Unk4(TFLOAT a_fDeltaTime) { Unk7F082B5C(a_fDeltaTime); } // slot 4
-    virtual void Unk7F084708() {} // slot 55
+    virtual void Unk4(TFLOAT a_fDeltaTime) { Tick(a_fDeltaTime); } // slot 4
+    virtual void UpdateAttachments() {} // slot 55
     virtual TINT Unk7F08470C() { return 0; } // slot 56
     // Writes the vector of slot 28 scaled and turned to screen axes.
     virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
@@ -212,36 +212,36 @@ public:
     virtual void Unk7F084718() {} // slot 59
     virtual TINT Unk7F08471C() { return 1; } // slot 60
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
-    virtual void Unk7F084724(TVector4 &a_rOut) { a_rOut = Unk7F0847A8(); } // slot 61
+    virtual void Unk7F084724(TVector4 &a_rOut) { a_rOut = GetCentre(); } // slot 61
     // Slots 62 to 64 manage the entity's two marker objects (at 0x3C and
     // 0x40; the object's kind, at its 0x20, is the argument of the other
     // two). Slot 62 takes a marker and returns 1 when it kept it, slot 63
     // tells whether the entity has a marker of that kind and slot 64 hands
     // it back.
-    virtual TINT Unk7F083804(TUnk7F0882E4 *a_pMarker); // slot 62
-    virtual TBOOL Unk7F08390C(TINT a_iKind); // slot 63
-    virtual TUnk7F0882E4 *Unk7F08394C(TINT a_iKind); // slot 64
+    virtual TINT AddMarker(TUnk7F0882E4 *a_pMarker); // slot 62
+    virtual TBOOL HasMarker(TINT a_iKind); // slot 63
+    virtual TUnk7F0882E4 *RemoveMarker(TINT a_iKind); // slot 64
     // Slot 65: ANTWorldEntity's slot 20 calls it when the level of detail
     // at 0xCC changes (the old one in r4, the new one in r5); other callers
     // pass a vector (AFleabotBoss, APropDoorElectric) or a model and 0, so
     // the first argument stays untyped.
-    virtual void Unk7F084790(void *a_pUnk, TINT a_iUnk) {} // slot 65
+    virtual void OnLODChanging(void *a_pUnk, TINT a_iUnk) {} // slot 65
     // Slot 66: ACrystalFireCrack passes TVector4(0.4f, 0.3f, 0.4f, 1.0f).
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
-    virtual void Unk7F084794() {} // slot 67
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
+    virtual void OnStateTimedOut() {} // slot 67
     virtual void Unk7F084798(TINT, TINT, TINT) {} // slot 68: ABob's override reads r4-r6
     // AActorCosmo returns 0.8f from its own constant in this slot.
-    virtual TFLOAT Unk7F08479C() { return 0.4f; } // slot 69
+    virtual TFLOAT GetMarkerHeight() { return 0.4f; } // slot 69
     // Slot 70: where the first marker goes (the centre lowered by 0x74 and
     // slot 69). APropSnapTo's override writes the returned vector through
     // r3 (the hidden return pointer), with no explicit arguments.
-    virtual TVector4 Unk7F083A18(); // slot 70
+    virtual TVector4 GetMarkerPosition(); // slot 70
     // Slot 71: the offset of the two markers from slot 70's point, along x
     // or z, whichever faces the camera less.
-    virtual TVector4 Unk7F083B04(); // slot 71
+    virtual TVector4 GetMarkerOffset(); // slot 71
 
     // Collision proximity test on this entity's position.
-    TBOOL Unk7F1B713C(const TVector4 *a_pPosition);
+    TBOOL CanBeSeenFrom(const TVector4 *a_pPosition);
     const TVector4 &GetTranslation() const TSTRIPPED;
     // The word at 0x24, which the sweep and box tests take as their mask.
     TINT GetUnk24() const TSTRIPPED;
@@ -365,13 +365,13 @@ inline TBOOL ANTWorldEntity::TestUnkB8(TINT a_iMask) const { return (m_ucUnkB8 &
 inline void ANTWorldEntity::SetUnkCC(TINT a_iDetail)
 {
     if (a_iDetail != m_iUnkCC)
-        Unk7F084790((void *)m_iUnkCC, a_iDetail);
+        OnLODChanging((void *)m_iUnkCC, a_iDetail);
     m_iUnkCC = a_iDetail;
 }
 
 // The inline virtual functions defined outside the class: the original
 // emits them last, in this order.
-inline TVector4 ANTWorldEntity::Unk7F0847A8()
+inline TVector4 ANTWorldEntity::GetCentre()
 {
     TVector4 vCentre;
     vCentre = m_vTranslation;
@@ -379,7 +379,7 @@ inline TVector4 ANTWorldEntity::Unk7F0847A8()
     return vCentre;
 }
 
-inline void ANTWorldEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
+inline void ANTWorldEntity::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     m_iUnk88 = a_iState;
     m_fUnk8C = 0.0f;
@@ -387,7 +387,7 @@ inline void ANTWorldEntity::Unk7F084810(TINT a_iState, TFLOAT a_fTime)
     m_ucUnkB8 &= ~1u;
 }
 
-inline TVector4 ANTWorldEntity::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+inline TVector4 ANTWorldEntity::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     return TVector4(0.0f, 0.0f, 0.0f, 1.0f);
 }

@@ -109,7 +109,7 @@ TBOOL TUnk7F022F6C::Unk7F02338C(const PProperties *a_pProperties, TSkeleton *a_p
     pIt = *(void **)((const TUINT8 *)a_pProperties + 0xC);
     PProperties *pBreakpoint;
     while ((pBreakpoint = a_pProperties->Unk7F285CBC(g_strBreakpoint, &pIt)) != TNULL)
-        Unk7F0235F4(AAnimationBreakpoint::Unk7F022B1C(pBreakpoint, TTRUE), a_pSkeleton);
+        Unk7F0235F4(AAnimationBreakpoint::CreateFromProperties(pBreakpoint, TTRUE), a_pSkeleton);
     return TTRUE;
 }
 

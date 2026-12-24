@@ -20,7 +20,7 @@ TUnk7F037D6C::~TUnk7F037D6C()
 
 void TUnk7F037D6C::Unk7F037E50(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+    m_oPicture.Create(a_fWidth, a_fHeight);
 }
 
 void TUnk7F037D6C::Unk7F037E74(TINT a_iIndex, T2GUITextureSection *a_pEntry)

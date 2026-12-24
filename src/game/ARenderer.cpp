@@ -656,7 +656,7 @@ TINT ARenderer::Unk7F056B20(TVector4 *a_pPoint, TVector4 *a_pScreen, TFLOAT a_fL
         TMath::Clip(fCos, -1.0f, 1.0f);
         TVector4 vSide;
         vSide.CrossProduct(vFlat, vForward);
-        TFLOAT fSide = vSide.Unk7F299154(vDown);
+        TFLOAT fSide = vSide.DotProduct3(vDown);
         TFLOAT fAngle = Unk7F311134(fCos) * TMath::Sign(fSide);
         if (fAngle >= -fMaxLeft && fAngle <= fMaxRight) {
             bInX = TTRUE;
@@ -705,7 +705,7 @@ void ARenderer::Unk7F05708C(ACamera *a_pCamera, const TVector2 *a_pScreen, TVect
     TQuaternion oRot;
     TQuaternion *pRot = &oRot;
     const TVector3 *pPos = (const TVector3 *)&a_pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TMatrix44::Unk7F293890(*pRot, a_pCamera->GetMatrix());
+    TMatrix44::MatToQuat(*pRot, a_pCamera->GetMatrix());
     Unk7F0570F4(pPos, pRot, a_pScreen, a_pOrigin, a_pDir);
 }
 

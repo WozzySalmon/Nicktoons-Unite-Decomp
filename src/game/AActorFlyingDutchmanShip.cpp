@@ -60,14 +60,14 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     m_pUnk178->Unk7F02322C(&s_strL6CS2.m_oString, m_pUnk16C->GetModelRef()->Unk7F05BBAC(), lbl_800E8B40);
     pSet->Unk7F023B34(m_pUnk178);
 
-    m_pUnk16C->Unk7F021188(0);
-    m_pUnk170->Unk7F021188(0);
+    m_pUnk16C->SetVisible(0);
+    m_pUnk170->SetVisible(0);
 
-    m_pAnimD0->GetModelRef()->Unk7F05D948(&ANTWorldEntity::Unk7F083E9C, this);
+    m_pAnimD0->GetModelRef()->Unk7F05D948(&ANTWorldEntity::UpdateAttachmentsCallback, this);
 
-    m_pUnk168 = ANTWorldEntity::Unk7F0835F0(s_strFDutchman.m_oString);
-    m_pUnk174 = ANTWorldEntity::Unk7F0835F0(s_strDutchmansShip.m_oString);
-    Unk7F08461C(0);
+    m_pUnk168 = ANTWorldEntity::FindEntity(s_strFDutchman.m_oString);
+    m_pUnk174 = ANTWorldEntity::FindEntity(s_strDutchmansShip.m_oString);
+    SetVisible(0);
 }
 
 AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
@@ -82,15 +82,15 @@ AActorFlyingDutchmanShip::~AActorFlyingDutchmanShip()
         delete m_pUnk178;
 }
 
-void AActorFlyingDutchmanShip::Unk7F084654()
+void AActorFlyingDutchmanShip::PostCreate()
 {
-    m_pUnk168 = ANTWorldEntity::Unk7F0835F0(s_strFDutchman.m_oString);
-    m_pUnk174 = ANTWorldEntity::Unk7F0835F0(s_strDutchmansShip.m_oString);
+    m_pUnk168 = ANTWorldEntity::FindEntity(s_strFDutchman.m_oString);
+    m_pUnk174 = ANTWorldEntity::FindEntity(s_strDutchmansShip.m_oString);
 }
 
-void AActorFlyingDutchmanShip::Unk7F084708()
+void AActorFlyingDutchmanShip::UpdateAttachments()
 {
-    if (Unk7F084614() == 0)
+    if (IsVisible() == 0)
         return;
 
     TMatrix44 mTransform;
@@ -100,7 +100,7 @@ void AActorFlyingDutchmanShip::Unk7F084708()
         oModel->Unk7F05C25C(m_iUnk150, mTransform);
     }
     mTransform.Unk7F2932B8(lbl_801984C8);
-    m_pUnk174->Unk7F083FF4(mTransform);
+    m_pUnk174->SetMatrix(mTransform);
 
     {
         TRef<AModelInstance> oModel(m_pUnk170->GetModelRef());
@@ -113,7 +113,7 @@ void AActorFlyingDutchmanShip::Unk7F084708()
     }
     mTransform.Unk7F293218(-lbl_801984CC);
     mTransform.Unk7F2932B8(lbl_801984C8);
-    m_pUnk168->Unk7F083FF4(mTransform);
+    m_pUnk168->SetMatrix(mTransform);
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -128,9 +128,9 @@ void AActorFlyingDutchmanShip::Unk7F084708()
     }
 }
 
-void AActorFlyingDutchmanShip::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AActorFlyingDutchmanShip::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     m_pUnk16C->Update(a_fDeltaTime);
     m_pUnk170->Update(a_fDeltaTime);
 
@@ -140,8 +140,8 @@ void AActorFlyingDutchmanShip::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
 TBOOL AActorFlyingDutchmanShip::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 {
-    m_pUnk16C->Unk7F021188(a_iUnk1);
-    m_pUnk170->Unk7F021188(a_iUnk1);
+    m_pUnk16C->SetVisible(a_iUnk1);
+    m_pUnk170->SetVisible(a_iUnk1);
     return ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 

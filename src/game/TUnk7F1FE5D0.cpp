@@ -130,7 +130,7 @@ void TUnk7F1FE5D0::Unk7F1FEDB0(TFLOAT a_fDeltaTime)
         return;
 
     if (m_pUnkB0) {
-        m_vec00 = m_pUnkB0->Unk7F0847A8();
+        m_vec00 = m_pUnkB0->GetCentre();
         if (m_aModels[0])
             m_aModels[0]->Unk7F05BEC0(m_vec00);
         if (m_aModels[1])

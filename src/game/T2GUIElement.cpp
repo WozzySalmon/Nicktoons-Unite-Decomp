@@ -79,12 +79,12 @@ void T2GUIElement::AddChildTail(T2GUIElement *a_pChild)
     a_pChild->LinkBefore(m_oChildren);
 }
 
-void T2GUIElement::Unk7F2AC398(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
+void T2GUIElement::InsertChildBefore(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
 {
     a_pChild1->LinkBefore(*a_pChild2);
 }
 
-void T2GUIElement::Unk7F2AC3C0(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
+void T2GUIElement::InsertChildAfter(T2GUIElement *a_pChild1, T2GUIElement *a_pChild2)
 {
     a_pChild1->LinkAfter(*a_pChild2);
 }
@@ -207,7 +207,7 @@ void T2GUIElement::Unk4()
     lbl_80196140->PopTransform();
 }
 
-void T2GUIElement::Unk7F2AC944(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
+void T2GUIElement::SetTransform(TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ)
 {
     T2GUITransform *pTransform = &m_oTransform;
     pTransform->SetIdentity();

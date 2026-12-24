@@ -33,7 +33,7 @@ void TUnk7F1CEA3C::Unk7F1CEB78()
     TFLOAT fWidth, fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
     m_pUnk124 = new T2GUIRectangle();
-    m_pUnk124->Unk7F2AE640(fWidth, fHeight);
+    m_pUnk124->Create(fWidth, fHeight);
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 4;
     m_pUnk124->m_iUnk3C = 0x3F;
     m_pUnk124->m_uiFlags |= 1;

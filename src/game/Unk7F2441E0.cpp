@@ -19,7 +19,7 @@ TUnk7F2441E0::TUnk7F2441E0(TBOOL a_bSucceeded, TINT a_iUnk)
     } else {
         TINT iText = m_pSKU->m_iUnk98 >= 0 ? 0x3DC : 0x3C9;
         m_pSKU->ShowText(TNULL, 5.0f);
-        Unk7F244814(iText, 3, 1, 3, -1, -1, 0x3BE);
+        Ask2(iText, 3, 1, 3, -1, -1, 0x3BE);
     }
 }
 

@@ -26,7 +26,7 @@ void AMiniFleabotBehaviour::InitialiseClass() { g_oUnk801294E0.Unk7F1C296C(); }
 
 void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.Unk7F1C29DC(); }
 
-void AMiniFleabotBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
+void AMiniFleabotBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
     if (m_pUnkC4 != TNULL)
         g_oUnk801294E0.Unk7F1C2D34(m_pUnkC4->m_pUnk08);
@@ -35,12 +35,12 @@ void AMiniFleabotBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget)
     m_pUnkC4 = a_pTarget;
 }
 
-void AMiniFleabotBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AMiniFleabotBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
-    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-void AMiniFleabotBehaviour::Unk7F1B7760()
+void AMiniFleabotBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -49,24 +49,24 @@ void AMiniFleabotBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iSchedule;
-    if (Unk7F1B9338() != TNULL && IsUnkC4AtZero()) {
+    if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
         if (m_iUnk120 == 1) {
             m_iUnk120 = 0;
             iSchedule = 0x63;
         } else {
             TVector4 oPos;
-            Unk7F1B7F84(&oPos);
+            GetEnemyPosition(&oPos);
             TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, oPos);
             TVector4 vDir;
             TVector4 vForward;
             vDir = oPos - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
             vDir.NormaliseXZ();
-            vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+            vForward = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
             vForward.NormaliseXZ();
             TFLOAT fAngle = vForward.GetAngleBetweenVector(vDir);
             TUnk80195B58Data *pData = g_pUnk80195B58->m_pUnk4;
@@ -78,7 +78,7 @@ void AMiniFleabotBehaviour::Unk7F1B7760()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AMiniFleabotSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AMiniFleabotSchedule>()->StartSchedule(iSchedule);
 }
 
 void AMiniFleabotBehaviour::Unk7F0C2F40()

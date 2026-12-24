@@ -22,12 +22,12 @@ public:
     void *Unk7F123DF8(); // returns the effect handle
     void Unk7F123EA0(); // stops m_pUnkD0
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F082814(TBOOL a_bOn); // slot 19
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
-    virtual void Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
+    virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
 
     AParticleSystemGeneric *m_pUnkD0;      // 0xD0: the running effect
     TFLOAT m_fUnkD4;                // 0xD4: the countdown

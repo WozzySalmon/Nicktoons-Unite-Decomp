@@ -376,7 +376,7 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
                     pBar->Unk7F20D6DC(0);
                     pBar->Unk7F20D260(0);
                 }
-                if (pPlayer->Unk7F084688() == 1) {
+                if (pPlayer->IsDead() == 1) {
                     pBar->Unk7F20D260(1);
                     m_aiUnk30[i] = 0;
                 }

@@ -139,7 +139,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         return TTRUE;
     }
 
-    Unk7F0111E8();
+    RemoveSelf();
     return TFALSE;
 
 parent:

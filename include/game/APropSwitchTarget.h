@@ -14,11 +14,11 @@ public:
     APropSwitchTarget();
     virtual ~APropSwitchTarget();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
-    virtual void Unk7F084654(); // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
+    virtual void PostCreate(); // slot 35
     virtual TBOOL Unk7F084694() { return APropSwitch::Unk7F08469C(); } // slot 47
-    virtual TINT Unk7F084688() { return APropSwitch::Unk7F08469C() ^ 1; } // slot 45
+    virtual TINT IsDead() { return APropSwitch::Unk7F08469C() ^ 1; } // slot 45
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation

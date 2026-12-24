@@ -81,7 +81,7 @@ public:
 class ACollisionModelSet {
 public:
     ACollisionModelSet() __asm__("fn_7F067434");
-    void Unk7F0674F8(TModel *a_pModel) __asm__("Unk7F0674F8__18ACollisionModelSetP6TModel");
+    void Create(TModel *a_pModel) __asm__("Create__18ACollisionModelSetP6TModel");
     TINT Unk7F00FCC8() __asm__("fn_7F00FCC8");
     virtual ~ACollisionModelSet(); // fn_7F06745C
     // The mesh array's address, as an inline (the searches add the offset of
@@ -106,13 +106,13 @@ public:
     // The world matrix of bone a_iBone of the entity (-1: the entity's own).
     void Unk7F068230(TINT a_iBone, TMatrix44 *a_pOut);
     // The searches over the set's meshes.
-    TBOOL Unk7F067E60(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
-    TBOOL Unk7F067F1C(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
-    TBOOL Unk7F067FB4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
+    TBOOL CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
+    TBOOL CollideRay(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
+    TBOOL CollideSphere(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5);
     TBOOL Unk7F068068(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8);
-    TBOOL Unk7F068144(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7);
+    TBOOL CollideSweptSphere(TINT a_i1, TFLOAT a_f1, TINT a_i2, TINT a_i3, TINT a_i4, TFLOAT a_f2, TINT a_i5, TINT a_i6, TINT a_i7);
     TBOOL Unk7F068318(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
-    void Unk7F0683C4(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
+    void CollideBox(TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4);
     ACollisionModelSet *m_pSet;       // 0x8: set by Unk7F067E24
     TUnk7F0674F8 *m_pEntity;    // 0xC: set by Unk7F067E24
 };

@@ -60,8 +60,8 @@ APropPlatform::APropPlatform(const TPString8 &a_rName, TINT a_iUnk)
             pList->Unk7F067E24(pSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         }
-        Unk7F08461C(1);
-        Unk7F082720();
+        SetVisible(1);
+        ResetComponents();
     }
 }
 
@@ -72,13 +72,13 @@ APropPlatform::~APropPlatform()
 
 extern const TFLOAT g_fEpsilon __asm__("lbl_801984F0");
 
-void APropPlatform::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPlatform::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TVector4 vDimensions;
     a_pProperties->Unk7F069EB8(vDimensions, "AABBDimensions");
-    Unk7F082B04(vDimensions);
+    SetHalfSize(vDimensions);
 
     TUnk7F0699C0 *pPath = a_pProperties->Unk7F0699C0("Path");
     if (pPath != TNULL && pPath->m_iUnk08 == 7) {
@@ -143,9 +143,9 @@ TINT APropPlatform::Unk7F14F178(const char *a_pName)
     return 0;
 }
 
-void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk170 == 1 && m_oEntries.Size() > 1) {
         if (m_iUnk1F8 == 0) {
@@ -163,7 +163,7 @@ void APropPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
                     if (m_iUnk174 == 1) {
                         if (m_iUnk178 == 1) {
                             Unk7F1505B0();
-                            Unk7F084118(m_vUnk1A0);
+                            SetPosition(m_vUnk1A0);
                             m_iUnk194 = 0;
                             m_oUnk1B0 = m_oEntries.Data()[m_iUnk194].m_oUnk10.m_oPos;
                             m_oUnk1C0 = m_oEntries.Data()[++m_iUnk194].m_oUnk10.m_oPos;
@@ -233,8 +233,8 @@ void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     TVector4 vHit;
     TINT iHitCount;
     ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-    ACollisionObject *pHit = (ACollisionObject *)pWorld->Unk7F063110(
-        Unk7F0847A8(), *Unk7F084640(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
+    ACollisionObject *pHit = (ACollisionObject *)pWorld->CollideSweptAABB(
+        GetCentre(), *GetHalfSize(), vDirection, &fDistance, &vHit, 0.0f, &iHitCount,
         m_pUnk20, TNULL, 2, -1, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1) {
         TObject &rObject = *pHit->m_pUnk34;
@@ -256,7 +256,7 @@ void APropPlatform::Unk7F14F90C(TVector4 a_vFrom, TVector4 a_vTo, TFLOAT a_fDelt
     }
 
     m_iUnk22C = 0;
-    Unk7F084118(vPos);
+    SetPosition(vPos);
     if (bArrived == 1) {
         m_iUnk198 = 3;
         if (m_vTranslation.IsEqual(m_vUnk1A0))
@@ -280,7 +280,7 @@ void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
         m_fUnk218 = a_oEntry.m_af20[4];
         m_iUnk220 = 1;
     }
-    TMatrix44 oMatrix = Unk7F083F24();
+    TMatrix44 oMatrix = GetTransform();
     TFLOAT fStep = (a_fDeltaTime / m_fUnk214) * m_fUnk218;
     if (m_fUnk21C + a_fDeltaTime >= m_fUnk214) {
         oMatrix.Unk7F2932B8(m_fUnk218 - m_fUnk210);
@@ -293,7 +293,7 @@ void APropPlatform::Unk7F14FC98(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
         m_fUnk210 += fStep;
         m_fUnk21C += a_fDeltaTime;
     }
-    Unk7F083FF4(oMatrix);
+    SetMatrix(oMatrix);
 }
 
 void APropPlatform::Unk7F14FDE4(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
@@ -445,25 +445,25 @@ TUnk7F15039CGroup::TUnk7F15039CGroup() : m_iUnk1D4(0), m_iUnk1D8(0), m_iUnk1DC(0
 #define m_iUnk1D8 m_oUnk1D4.m_iUnk1D8
 #define m_iUnk1DC m_oUnk1D4.m_iUnk1DC
 
-void APropPlatform::Unk7F082B04(const TVector4 &a_rcColour)
+void APropPlatform::SetHalfSize(const TVector4 &a_rcColour)
 {
     if (m_pUnk20)
         m_pUnk20->m_vUnk20 = a_rcColour;
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropPlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk1D0 == 2)
         m_iUnk170 = 1;
     if (a_rObject.IsA(&APropInteractable::ms_oClass)) {
         APropInteractable *pObject = static_cast<APropInteractable *>(&a_rObject);
-        pObject->Unk7F084650(static_cast<TObject *>(this), 0x6E, &m_vTranslation);
+        pObject->HandleMessage(static_cast<TObject *>(this), 0x6E, &m_vTranslation);
     }
 }
 
-void APropPlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk1D0 == 1)
         m_iUnk170 = 1;
@@ -477,7 +477,7 @@ static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rc
     return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
 }
 
-TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pUnk)
+TVector4 APropPlatform::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pUnk)
 {
     TFLOAT x = 0.0f;
     TFLOAT y = 0.0f;
@@ -498,9 +498,9 @@ TVector4 APropPlatform::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_
     return TVector4(x, y, z, fOne);
 }
 
-void APropPlatform::Unk7F084654()
+void APropPlatform::PostCreate()
 {
-    Unk7F084118(m_oEntries.m_pEntries[0].m_oUnk10.m_oPos);
+    SetPosition(m_oEntries.m_pEntries[0].m_oUnk10.m_oPos);
 }
 
 void APropPlatform::Unk7F1505B0()

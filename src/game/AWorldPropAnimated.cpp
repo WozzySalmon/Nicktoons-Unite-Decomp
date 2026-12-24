@@ -52,15 +52,15 @@ AWorldPropAnimated::~AWorldPropAnimated()
     }
 }
 
-void AWorldPropAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
+void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntityAnimated::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntityAnimated::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 oVec;
     if (a_pProperties->Unk7F069D88(oVec, "AABBDimensions")) {
-        Unk7F082B04(oVec);
-        Unk7F0827A0();
+        SetHalfSize(oVec);
+        UpdateRadius();
     }
 
     if (m_pUnk20 == TNULL) {
@@ -102,16 +102,16 @@ void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVecto
         m_pAnimD0 = pTable->Unk7F021524(a_szName, (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
         m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
-    Unk7F08461C(1);
-    Unk7F082B04(*a_pAABB);
-    Unk7F0827A0();
+    SetVisible(1);
+    SetHalfSize(*a_pAABB);
+    UpdateRadius();
 
     if (m_pUnk20 == TNULL) {
         m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
@@ -126,7 +126,7 @@ void AWorldPropAnimated::Unk7F13D4A4(const TMatrix44 *a_pTransform, const TVecto
     }
 
     m_pUnk20->m_iUnk38 &= ~0x10;
-    Unk7F083FF4(*a_pTransform);
+    SetMatrix(*a_pTransform);
 }
 
 // Shared by the slot-12 and slot-14 overrides: tells the entity hash the
@@ -142,23 +142,23 @@ static inline void AWorldPropAnimated_HashCheck(AWorldPropAnimated *a_pThis, con
     }
 }
 
-void AWorldPropAnimated::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AWorldPropAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     if (m_pUnk20)
-        m_pUnk20->SetUnk10(Unk7F0847A8());
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+        m_pUnk20->SetUnk10(GetCentre());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
-void AWorldPropAnimated::Unk7F084118(const TVector4 &a_rcPosition)
+void AWorldPropAnimated::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 oOld = m_vTranslation;
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     if (m_pUnk20)
-        m_pUnk20->SetUnk10(Unk7F0847A8());
-    m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+        m_pUnk20->SetUnk10(GetCentre());
+    m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
     AWorldPropAnimated_HashCheck(this, oOld);
 }
 
@@ -190,14 +190,14 @@ static inline TFLOAT AWorldPropAnimated_DistanceSqXZ(const TVector4 &a_rA, const
     return (a_rA.x - a_rB.x) * (a_rA.x - a_rB.x) + (a_rA.z - a_rB.z) * (a_rA.z - a_rB.z);
 }
 
-void AWorldPropAnimated::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
     if (Unk7F13E2B8() == TTRUE) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
-            if (pPlayer && pPlayer->Unk7F080388() == TTRUE) {
+            if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
                 if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
                     AWorldPropAnimated_DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation)) {
                     bNear = TTRUE;

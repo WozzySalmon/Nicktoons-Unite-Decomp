@@ -62,9 +62,9 @@ APropBreakable::~APropBreakable()
     }
 }
 
-void APropBreakable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropBreakable::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropPickupable::Unk7F0828CC(a_pProperties);
+    APropPickupable::ProcessParams(a_pProperties);
 
     TPString8 oString;
     a_pProperties->Unk7F069F8C(oString, "Type");
@@ -100,7 +100,7 @@ TBOOL APropBreakable::Unk7F0846A4(ANTWorldEntity *)
     return bResult;
 }
 
-void APropBreakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBreakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     // The shared slot's first argument is main's void * to a TObject; the
     // entity's TObject base sits at 0x18.
@@ -121,7 +121,7 @@ void APropBreakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     case 0x88:
     case 0x89:
     case 0x8A:
-        APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+        APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
         return;
     case 0x1A:
     case 0x1B:
@@ -151,7 +151,7 @@ void APropBreakable::Unk96()
     if (m_iUnk298 != -1)
         ASoundManager::ms_pSingleton->Unk7F03CE84(m_iUnk298, m_vTranslation.AsVector3(), -1.0f);
 
-    Unk7F08461C(0);
+    SetVisible(0);
     TVector4 vDir = TVector4::VEC_ZERO;
     TVector4 vPos = GetTranslation();
     if (m_str258.GetString8().Length() != 0)
@@ -172,9 +172,9 @@ void APropBreakable::Unk96()
     }
 
     ATriggerUtil *pList = this;
-    if (pList->Unk7F13F218() != TNULL) {
-        ANTWorldEntity *pEntity = pList->Unk7F13F218();
-        pEntity->Unk7F08467C(this, 0);
+    if (pList->GetFirstTarget() != TNULL) {
+        ANTWorldEntity *pEntity = pList->GetFirstTarget();
+        pEntity->OnTriggered(this, 0);
     }
     ANTEntityManager::ms_pSingleton->Unk7F0807D8(this);
 }
@@ -194,8 +194,8 @@ void APropBreakable::Unk7F161004()
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
-        pAnimated->Unk7F083FF4(Unk7F083F24());
-        pAnimated->Unk7F084118(m_vTranslation);
+        pAnimated->SetMatrix(GetTransform());
+        pAnimated->SetPosition(m_vTranslation);
         pAnimated->Unk7F1429D8((ACollisionManager2 *)this, vUnk);
     }
 }
@@ -208,9 +208,9 @@ TBOOL APropBreakable::Unk94(TUnk7F1610D0 *a_pTarget)
     return TTRUE;
 }
 
-void APropBreakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropBreakable::Tick(TFLOAT a_fDeltaTime)
 {
-    APropPickupable::Unk7F082B5C(a_fDeltaTime);
+    APropPickupable::Tick(a_fDeltaTime);
     TINT iState = m_iUnk28C;
     if (iState == 1) {
         if (m_pUnk288 != 0) {
@@ -246,7 +246,7 @@ void APropBreakable::Unk91()
     APropPickupable::Unk91();
 }
 
-void APropBreakable::Unk7F084654()
+void APropBreakable::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
@@ -257,5 +257,5 @@ void APropBreakable::Unk7F084654()
         delete m_pUnk288;
         m_pUnk288 = TNULL;
     }
-    APropPickupable::Unk7F084654();
+    APropPickupable::PostCreate();
 }

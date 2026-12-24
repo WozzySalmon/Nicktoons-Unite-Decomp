@@ -15,8 +15,8 @@ public:
 
     APropTriggerTogether();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32: fn_7F155588
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32: fn_7F155588
 
     void Unk7F15573C();
 

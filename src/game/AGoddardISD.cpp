@@ -73,16 +73,16 @@ AGoddardISD::AGoddardISD()
         0.1f);
     m_oUnk430.m_pOwner = this;
 
-    Unk7F08461C(1);
-    Unk7F079494();
-    Unk7F079564();
-    Unk7F082720();
-    Unk7F08461C(1);
-    Unk7F07A5C4(0);
+    SetVisible(1);
+    CreateBaseComponents();
+    CreateAIComponents();
+    ResetComponents();
+    SetVisible(1);
+    SetPlayerControlled(0);
 
     {
         TVector4 vColour(0.4f, 0.7f, 0.4f, 1.0f);
-        Unk7F082B04(vColour);
+        SetHalfSize(vColour);
     }
     {
         ANTCharEntity *pThis = static_cast<ANTCharEntity *>(this);
@@ -116,7 +116,7 @@ AGoddardISD::~AGoddardISD()
     m_oUnk430.Unk7F1DCBC0(2);
 }
 
-void *AGoddardISD::Unk7F079730()
+void *AGoddardISD::CreateBehaviour()
 {
     ANTCharEntity *pOwner = this;
     AEnemyBehaviour *pBehaviour = (AEnemyBehaviour *)AGoddardISDBehaviour::ms_oClass.CreateObject();
@@ -127,7 +127,7 @@ void *AGoddardISD::Unk7F079730()
     return pBehaviour;
 }
 
-void AGoddardISD::Unk7F0797A4()
+void AGoddardISD::CreateSchedule()
 {
     ANTCharEntity *pOwner = this;
     AEnemySchedule *pSchedule = (AEnemySchedule *)AGoddardISDSchedule::ms_oClass.CreateObject();
@@ -151,7 +151,7 @@ void AGoddardISD::Unk7F084690()
 {
     Unk7F0E91A4(0);
     Unk7F0BE268(0);
-    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(Unk7F0847A8(),
+    TUnk80195DB8::GetSingleton()->Unk7F1FF90C(GetCentre(),
         lbl_80196F18, lbl_80196F14,
         TString8("fx_ddaytrooperexplosion"), TString8("fx_ddaytrooperexplosionadd"), 0,
         TVector4(0.992156982421875f, 0.5568600296974182f, 0.2980389893054962f, 1.0f), 1, 0.75f);
@@ -159,19 +159,19 @@ void AGoddardISD::Unk7F084690()
     Unk7F0C07D8();
 }
 
-void AGoddardISD::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AGoddardISD::Tick(TFLOAT a_fDeltaTime)
 {
-    AEnemy::Unk7F082B5C(a_fDeltaTime);
+    AEnemy::Tick(a_fDeltaTime);
     if (m_pModel4F0 != TNULL) {
         TMatrix44 oMatrix;
         {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->Unk7F05C25C(m_iBone414, oMatrix);
         }
-        m_pModel4F0->Unk7F084118(oMatrix.GetTranslation());
+        m_pModel4F0->SetPosition(oMatrix.GetTranslation());
     }
     TBOOL bPulse = TFALSE;
-    switch (Unk7F084624()) {
+    switch (GetState()) {
     case 0x4A:
         Unk7F0E9270(a_fDeltaTime);
         break;
@@ -201,9 +201,9 @@ void AGoddardISD::Unk7F0E91A4(TBOOL a_bOn)
     }
 }
 
-void AGoddardISD::Unk7F083C50()
+void AGoddardISD::PreRenderUpdate()
 {
-    ANTCharEntity::Unk7F083C50();
+    ANTCharEntity::PreRenderUpdate();
     TUnk80195D40 *pUnk = &m_oUnk430;
     TBOOL bActive = pUnk->m_iUnk6C != 0;
     if (bActive != 0)
@@ -224,9 +224,9 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
     switch (m_iUnk418) {
     case 0: {
         TVector4 vTarget;
-        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->Unk7F1B9338();
+        ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->GetSelectedEnemy();
         if (pTarget == TNULL)
-            vTarget = GetTranslation() + Unk7F084050() * 3.0f;
+            vTarget = GetTranslation() + GetFacing() * 3.0f;
         else
             vTarget = pTarget->m_vTranslation;
         vDirection = vTarget - vStart;
@@ -259,7 +259,7 @@ void AGoddardISD::Unk7F0E9270(TFLOAT a_fDeltaTime)
 void AGoddardISD::Unk7F0E966C()
 {
     ANTCharEntity &rChar = GetChar();
-    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->Unk7F1B9338();
+    ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.m_pBehaviour->GetSelectedEnemy();
     TMatrix44 oBoneMatrix;
     rChar.GetAnimatable()->GetModelRef()->Unk7F05C25C(m_iBone408, oBoneMatrix);
     TVector4 vStart = oBoneMatrix.GetTranslation();
@@ -269,11 +269,11 @@ void AGoddardISD::Unk7F0E966C()
     // Read and not used (the original copies the motor's vector too).
     vVelocity = m_oComponents.m_pMotor->Unk24();
     if (pTarget == TNULL) {
-        vTarget = GetTranslation() + rSelf.Unk7F084050() * 3.0f;
+        vTarget = GetTranslation() + rSelf.GetFacing() * 3.0f;
     } else {
         vTarget = pTarget->m_vTranslation;
         TFLOAT fDistance = 5.0f;
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vTarget, TVector4::VEC_POSY, fDistance,
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vTarget, TVector4::VEC_POSY, fDistance,
                     rSelf.m_pUnk20, TNULL, 1, -0xB1, 0x27);
         if (pHit && pHit->m_iUnk3C == 0)
             vTarget.y += fDistance;
@@ -289,13 +289,13 @@ void AGoddardISD::Unk7F0E9A24(const TVector4 &a_rFrom, const TVector4 &a_rDirect
     TVector4 vDirection = a_rDirection;
     vDirection.Normalise();
     TFLOAT fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14] + 3.0f;
-    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
+    ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(a_rFrom, vDirection, fDistance, m_pUnk20, TNULL,
                                                                     0, -0xB1, 0x27);
     if (pHit != TNULL) {
         if ((TUINT32)(pHit->m_iUnk3C - 1) <= 1U) {
             TObject &rObject = *pHit->m_pUnk34;
             ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-            rEntity.Unk7F084650(static_cast<TObject *>(this), 0x48, const_cast<TVector4 *>(&a_rFrom));
+            rEntity.HandleMessage(static_cast<TObject *>(this), 0x48, const_cast<TVector4 *>(&a_rFrom));
         }
     } else {
         fDistance = g_pUnk80195B4C->m_pUnk8->m_afUnk0[14];
@@ -331,7 +331,7 @@ void AGoddardISD::Unk7F0E9C18(TINT a_iUnk)
         pShot->m_pUnkA4 = this;
 }
 
-void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
+void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
 {
     if (m_oUnk3D4.IsSet(3)) {
         if (Unk7F0BDF80(a_iState) != 0) {
@@ -351,7 +351,7 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 0x8B:
     case 0x8C:
         Unk7F0E9BCC();
-        AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     case 0x1A:
     case 0x1B:
@@ -365,11 +365,11 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
     ANTCharEntity *pEntity = this;
     if (pEntity->m_iUnk2B4 != 0 && Unk7F0777D0(a_iState) != 0) {
-        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->Unk7F084650(a_pUnk, a_iState, a_pOut);
+        reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
     if (Unk7F0BDF80(a_iState) == 0) {
-        ANTCharEntity::Unk7F084650(a_pUnk, a_iState, a_pOut);
+        ANTCharEntity::HandleMessage(a_pUnk, a_iState, a_pOut);
         return;
     }
     TVector4 vDirection;
@@ -380,13 +380,13 @@ void AGoddardISD::Unk7F084650(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
             vDirection = pTarget->m_vTranslation - GetTranslation();
         else
             vDirection = *a_pOut;
-        vFacing = Unk7F084050();
+        vFacing = GetFacing();
         vFacing.NormaliseXZ();
         vDirection.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
-        if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || Unk7F084674() != 0) {
+        if ((fAngle >= -lbl_801984CC && fAngle <= lbl_801984CC) || IsResized() != 0) {
             Unk7F0E9BCC();
-            AEnemy::Unk7F084650(a_pUnk, a_iState, a_pOut);
+            AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
             TUnk80195D48::ms_pSingleton->Unk7F1D9870(static_cast<ANTCharEntity *>(this));
         }
     } else {
@@ -398,15 +398,15 @@ void AGoddardISD::Unk7F0EA0B8(TINT a_iUnk)
 {
     m_iUnk404 = a_iUnk;
     if (m_pModel4F0 != TNULL) {
-        m_pModel4F0->Unk7F08461C(a_iUnk);
-        m_pModel4F0->Unk7F0823C4(a_iUnk);
+        m_pModel4F0->SetVisible(a_iUnk);
+        m_pModel4F0->SetInHash(a_iUnk);
     }
 }
 
 
 void AGoddardISD::Unk7F08048C()
 {
-    Unk7F084810(0x4B, -1.0f);
+    SetState(0x4B, -1.0f);
 }
 
 void AGoddardISD::Unk7F080490(TINT a_iUnk)
@@ -416,11 +416,11 @@ void AGoddardISD::Unk7F080490(TINT a_iUnk)
         if (pEntity->m_pAnimD0->m_oUnk18.Unk7F024B3C(pEntity->m_pAnimD0->m_oUnk18.m_llAnimRefs, s_strGoddardBeam.m_oString) != 0)
             pEntity->m_pAnimD0->KillAllAnimations();
     } else {
-        Unk7F084810(0x49, -1.0f);
+        SetState(0x49, -1.0f);
     }
 }
 
-void AGoddardISD::Unk7F07C2F0(TINT a_iState)
+void AGoddardISD::PlayStateAnimation(TINT a_iState)
 {
     switch (a_iState) {
     case 0x49: Unk7F0BFAB4(s_strGoddardPulse.m_oString); break;
@@ -429,20 +429,20 @@ void AGoddardISD::Unk7F07C2F0(TINT a_iState)
     case 0x4C: Unk7F0BFAB4(s_strGoddardSpawn.m_oString); break;
     case 0x83: Unk7F0BFAB4(s_strDeath.m_oString); break;
     case 0x4A: Unk7F0BFAB4(s_strGoddardBeam.m_oString); m_iUnk418 = 0; break;
-    case 0x1F: AEnemy::Unk7F07C2F0(2); break;
-    case 0x1E: AEnemy::Unk7F07C2F0(3); break;
-    default: AEnemy::Unk7F07C2F0(a_iState); break;
+    case 0x1F: AEnemy::PlayStateAnimation(2); break;
+    case 0x1E: AEnemy::PlayStateAnimation(3); break;
+    default: AEnemy::PlayStateAnimation(a_iState); break;
     }
 }
 
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.017453294f; }
 
-void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
+void AGoddardISD::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
 {
     AAnimationBreakpointFrame *pFrame = (AAnimationBreakpointFrame *)a_pUnk;
     if (pFrame->IsExactly(&AAnimationBreakpointFrame::ms_oClass)) {
         ANTCharEntity *pEntity = this;
-        switch (Unk7F084624()) {
+        switch (GetState()) {
         case 0x49:
             if (pFrame->m_strName.GetPtr() == s_strShootLeft.m_oString.GetPtr())
                 Unk7F0E9C18(0);
@@ -455,7 +455,7 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
                 TINT iBone = 0x46;
                 if (pEntity->m_iUnk2B4 != 0)
                     iBone = 0x34;
-                Unk7F0C00D4(pEntity->Unk7F084050(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
+                Unk7F0C00D4(pEntity->GetFacing(), 1.7f, Unk7F312390(DegreesToRadians(140.0f)), iBone, 1,
                             TVector4::VEC_ZERO);
             }
             break;
@@ -478,34 +478,34 @@ void AGoddardISD::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     }
 }
 
-void AGoddardISD::Unk7F07C86C(TFLOAT a_fDeltaTime)
+void AGoddardISD::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pEntity = this;
-    if (pEntity->m_pAnimD0->Unk7F020E64(s_strGoddardBeam.m_oString) != 0) {
+    if (pEntity->m_pAnimD0->IsPlayingAnimation(s_strGoddardBeam.m_oString) != 0) {
         if (m_iUnk418 == 1)
-            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 0.05f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[3]);
+            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.05f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[3]);
         else if (m_iUnk418 == 2)
-            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 0.3f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4]);
+            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 0.3f / g_pUnk80195B4C->m_pUnk4->m_afUnk0[4]);
         else
-            pEntity->m_pAnimD0->Unk7F021050(s_strGoddardBeam.m_oString, 1.0f);
+            pEntity->m_pAnimD0->SetAnimationSpeed(s_strGoddardBeam.m_oString, 1.0f);
     }
-    ANTCharEntity::Unk7F07C86C(a_fDeltaTime);
+    ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void AGoddardISD::Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
+void AGoddardISD::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
 {
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
     if (pFrame->m_strName.GetPtr() == s_strGoddardClaw.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iUnk2B4 != 0)
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
         m_iUnk400 = 0;
     } else if (pFrame->m_strName.GetPtr() == s_strGoddardPulse.m_oString.GetPtr()) {
         ANTCharEntity *pEntity = this;
         if (pEntity->m_iUnk2B4 != 0 && pEntity->m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0)
-            Unk7F084810(2, -1.0f);
+            SetState(2, -1.0f);
     } else {
-        AEnemy::Unk7F07BB8C(a_pBreakpoint, a_pEntry);
+        AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
     }
 }
 
@@ -530,6 +530,6 @@ inline void AGoddardISD::Unk7F0804C4()
     m_fUnk178 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[5];
 }
 
-// Stand-in for a stripped function: its -1.0f sits after Unk7F07BB8C's
+// Stand-in for a stripped function: its -1.0f sits after OnAnimationEnd's
 // constants, before the vtables.
 static TSTRIPPED void AGoddardISD_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = -1.0f; }

@@ -65,7 +65,7 @@ public:
 
     // OpenBarnyard's Get: the four bytes as 0 to 1 floats. The scale is
     // written in each line (not as a local const): the original pools the
-    // int-to-float constant before 1/255 (ABarHudElement::Unk7F0163E8).
+    // int-to-float constant before 1/255 (ABarHudElement::UpdateFadeOut).
     void Get(TFLOAT &a_rfAlpha, TFLOAT &a_rfRed, TFLOAT &a_rfGreen, TFLOAT &a_rfBlue) const
     {
         a_rfAlpha = (TUINT)m_uiAlpha * (1.0f / 255.0f);

@@ -21,31 +21,31 @@ TDEFINE_CLASS(APropSmallBubblePlatform, APropPlatform, 0x10000, 16);
 APropSmallBubblePlatform::APropSmallBubblePlatform()
     : APropPlatform(g_strBubble, 0), m_fUnk260(0.67f)
 {
-    Unk7F08461C(1);
+    SetVisible(1);
     m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
 }
 
 APropSmallBubblePlatform::~APropSmallBubblePlatform() {}
 
-void APropSmallBubblePlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropSmallBubblePlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (m_iUnk170 == 1) {
-        if (m_pAnimD0->Unk7F020E64(g_strAnimIdle))
-            m_pAnimD0->Unk7F020DF4(g_strAnimIdle);
-        APropPlatform::Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        if (m_pAnimD0->IsPlayingAnimation(g_strAnimIdle))
+            m_pAnimD0->StopAnimation(g_strAnimIdle);
+        APropPlatform::OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
     }
 }
 
-void APropSmallBubblePlatform::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropSmallBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     if (m_pUnk20 == 0) {
         m_pUnk20 = new ACollisionObject((TObject *)this, -1);
     }
-    APropPlatform::Unk7F0828CC(a_pProperties);
-    Unk7F082B04(*Unk7F084640() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
+    APropPlatform::ProcessParams(a_pProperties);
+    SetHalfSize(*GetHalfSize() * TVector4(m_fUnk260, m_fUnk260, m_fUnk260, 1.0f));
 }
 
-void APropSmallBubblePlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropSmallBubblePlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 0) {
         m_iUnk170 = 1;
@@ -53,9 +53,9 @@ void APropSmallBubblePlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2
     }
 }
 
-void APropSmallBubblePlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropSmallBubblePlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    APropPlatform::Unk7F082B5C(a_fDeltaTime);
+    APropPlatform::Tick(a_fDeltaTime);
     if (m_pAnimD0->m_oUnk18.Unk7F024BC8() == 0) {
         m_pAnimD0->KillAllAnimations();
         m_pAnimD0->PlayAnimation(g_strAnimIdle);

@@ -50,7 +50,7 @@ TClass ACrockerBehaviour::ms_oClass("ACrockerBehaviour", &AEnemyBehaviour::ms_oC
                                     ACrockerBehaviour::DeinitialiseClass, 0x10000,
                                     sizeof(ACrockerBehaviour), 16);
 
-void ACrockerBehaviour::Unk7F1B7760()
+void ACrockerBehaviour::SelectSchedule()
 {
     TINT iSchedule = 1;
     TBOOL bLowHealth = TFALSE;
@@ -108,17 +108,17 @@ void ACrockerBehaviour::Unk7F1B7760()
         if (iSchedule == 0x96 && pBoss->m_iUnk410 == 0)
             iSchedule = 0x93;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(iSchedule);
 }
 
-void ACrockerBehaviour::Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
+void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk)
 {
     if (((ANTCharEntity *)m_pUnk0C)->m_iUnk180 == 0) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(0x90);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);
         m_iUnk124 = 0;
         ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10F16C(0.0f);
     } else {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->Unk7F1C1548(0x97);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x97);
         m_iUnk124 = 1;
     }
 }
@@ -234,7 +234,7 @@ void TUnk7F111F98::Unk7F1120DC(TINT a_iStage)
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName);
         ANTWorldEntity *pEntity = TNULL;
         if (oName.GetString8().Length() != 0) {
-            ANTWorldEntity *pFound = ANTWorldEntity::Unk7F0835F0(oName);
+            ANTWorldEntity *pFound = ANTWorldEntity::FindEntity(oName);
             if (pFound != TNULL)
                 pEntity = pFound;
         }

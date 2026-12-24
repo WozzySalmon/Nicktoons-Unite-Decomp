@@ -81,7 +81,7 @@ void AProjectileFlareFalling::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fMagnitude = vDelta.Magnitude();
     vDelta.Multiply(1.0f / fMagnitude);
 
-    if (ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
+    if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fMagnitude, TNULL, TNULL, 8, 0x41, 0x27) != TNULL) {
         m_vUnk20 = TVector4::VEC_ZERO;
         m_vUnk10 = vOld;
         Unk06();
@@ -104,7 +104,7 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&APropIgnitableBreakable::ms_oClass) ||
             apFound[i].m_pEntity->IsA(&APropInteractable::ms_oClass)) {
-            apFound[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+            apFound[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 7, &oBox);
         } else if (apFound[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             // The search result points at the ANTCharEntity part of the enemy,
             // whose AEnemy owner sits 0x10 before it.
@@ -112,10 +112,10 @@ void AProjectileFlareFalling::Unk7F18105C(TFLOAT a_fUnk)
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
             // A stunned or otherwise busy enemy is only lit when slot 85
             // returns something.
-            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.Unk7F084674() == 0 &&
-                 rEnemy.Unk7F08466C() == 0) ||
+            if ((rEnemy.Unk7F0C0840() == 0 && rEnemy.IsResized() == 0 &&
+                 rEnemy.IsResizing() == 0) ||
                 rEnemy.Unk7F0803B8() != TNULL) {
-                rEnemy.Unk7F084650(static_cast<TObject *>(this), 7, &oBox);
+                rEnemy.HandleMessage(static_cast<TObject *>(this), 7, &oBox);
             }
         }
     }

@@ -14,10 +14,10 @@ class AGhostRatSchedule : public AEnemySchedule {
 public:
     AGhostRatSchedule();
 
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
     // Non-virtual helper: the component's owner pointer at 0x0C points at
     // AGhostRat+0x10, so subtract 0x10 to get the rat.

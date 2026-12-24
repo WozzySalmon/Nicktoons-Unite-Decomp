@@ -269,7 +269,7 @@ Every counted model pointer is a `TRef<AModelInstance>` (`include/toshi/TRef.h`)
   `Increment()` ends a block for CSE, so the `operator=` that follows keeps
   its second read of the source (`lwz rX,0(rSrc)` after the compare) and
   `this` sits in a register (`addi r8,r1,8`). A plain `TPString8 strName;`
-  lets CSE fold both (ABob's `Unk7F08E154`).
+  lets CSE fold both (ABob's `CreateSoakedModel`).
 
 ## `TBitField<N>`
 

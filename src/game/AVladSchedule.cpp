@@ -78,11 +78,11 @@ void AVladSchedule::DeinitialiseClass() {}
 
 AVladSchedule::AVladSchedule()
 {
-    Unk7F1C17FC(0, s_aiUnk8006A984, 14);
-    Unk7F1C17FC(1, s_aiUnk8006A984, 14);
+    AppendCustomInterruptToSchedule(0, s_aiUnk8006A984, 14);
+    AppendCustomInterruptToSchedule(1, s_aiUnk8006A984, 14);
 }
 
-void AVladSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AVladSchedule::OnTaskFailed(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
@@ -93,10 +93,10 @@ void AVladSchedule::Unk7F1C0B78(TINT a_iUnk)
         ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12C0();
         break;
     }
-    AEnemySchedule::Unk7F1C0B78(a_iUnk);
+    AEnemySchedule::OnTaskFailed(a_iUnk);
 }
 
-void AVladSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AVladSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x10) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
@@ -107,40 +107,40 @@ void AVladSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
                   ? &s_strL4CS2.m_oString.GetPtr()->m_oString : &TPString8::ms_sEmpty),
             1));
     } else {
-        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
     }
 }
 
-TBOOL AVladSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AVladSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x77:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x78:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x53, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x53, -1.0f);
         return TTRUE;
     case 0x79:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4F, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4F, -1.0f);
         return TTRUE;
     case 0x7A:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x50, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x50, -1.0f);
         return TTRUE;
     case 0x7B:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x51, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x51, -1.0f);
         return TTRUE;
     case 0x7C:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x52, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x52, -1.0f);
         return TTRUE;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         return TTRUE;
     default:
-        return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+        return AEnemySchedule::StartTask(a_iUnk);
     }
 }
 
-void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 0x7A: {
@@ -149,7 +149,7 @@ void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TFLOAT fDelta = pManager->m_pUnk4 != TNULL
             ? (*pManager->m_pUnk4)[pManager->m_iUnk0].m_fUnk4 : 0.0f;
         if (fTime > fDelta * ((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0F12F0())
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
     }
     // fall through
     case 0x10:
@@ -159,26 +159,26 @@ void AVladSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x7B:
     case 0x7C:
         if (Unk7F0C7660() != 0)
-            Unk7F1C0C58(a_iUnk, 0);
+            OnTaskFinished(a_iUnk, 0);
         break;
     case 9:
         if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || Unk7F0C7660() != 0)
-            Unk7F1C0C58(9, 0);
+            OnTaskFinished(9, 0);
         // fall through
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         break;
     }
 }
 
-void *AVladSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AVladSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk8012913C.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk8012913C.m_iUnk0 + 5);
     if (bInRange)
         return g_oUnk8012913C.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AVladSchedule::StrippedConstant()

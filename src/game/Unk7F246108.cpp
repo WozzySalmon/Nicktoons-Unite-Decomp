@@ -52,15 +52,15 @@ extern "C" const TCHAR *lbl_800B6F40[][5];
 // the screen came up.
 static signed char s_abChannelPaused[64];
 
-void TUnk80195F48::Unk7F246108()
+void TUnk80195F48::CheckCallback()
 {
     if (IsSingletonCreated())
-        ms_pSingleton->Unk7F2461F0();
+        ms_pSingleton->Check();
 }
 
 TUnk80195F48::TUnk80195F48()
 {
-    new TUnk7F28E5DC(Unk7F246108);
+    new TUnk7F28E5DC(CheckCallback);
 }
 
 TUnk80195F48::~TUnk80195F48()
@@ -69,13 +69,13 @@ TUnk80195F48::~TUnk80195F48()
         delete TUnk7F28E5DC::ms_pInstance;
 }
 
-void TUnk80195F48::Unk7F2461F0()
+void TUnk80195F48::Check()
 {
-    if (Unk7F24622C())
-        Unk7F24627C();
+    if (IsError())
+        Show();
 }
 
-TBOOL TUnk80195F48::Unk7F24622C()
+TBOOL TUnk80195F48::IsError()
 {
     switch (fn_800228E8()) {
         case -1:
@@ -89,15 +89,15 @@ TBOOL TUnk80195F48::Unk7F24622C()
     }
 }
 
-void TUnk80195F48::Unk7F24627C()
+void TUnk80195F48::Show()
 {
     const TCHAR *szMessage = "Unknown Disc Error.";
-    Unk7F24632C();
+    ResetLanguage();
     Unk7F2463FC();
 
     do {
         TINT iStatus = fn_800228E8();
-        const TCHAR *szStatus = Unk7F246338(iStatus);
+        const TCHAR *szStatus = GetMessage(iStatus);
         if (szStatus)
             szMessage = szStatus;
         if (iStatus != -1)
@@ -111,12 +111,12 @@ void TUnk80195F48::Unk7F24627C()
     Unk7F2464F8();
 }
 
-void TUnk80195F48::Unk7F24632C()
+void TUnk80195F48::ResetLanguage()
 {
     m_iUnk04 = 0;
 }
 
-const TCHAR *TUnk80195F48::Unk7F246338(TINT a_iStatus)
+const TCHAR *TUnk80195F48::GetMessage(TINT a_iStatus)
 {
     switch (a_iStatus) {
         case 5:

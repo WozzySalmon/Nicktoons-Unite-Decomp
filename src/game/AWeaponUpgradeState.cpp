@@ -44,7 +44,7 @@ TBOOL AWeaponUpgradeState::OnUpdate(TFLOAT a_fDeltaTime)
             AGameLoader::Unk7F00FE58(0x12, 0);
         else {
             g_oTheApp.SetUnk74(1);
-            Unk7F0111E8();
+            RemoveSelf();
         }
         return TTRUE;
     }
@@ -76,7 +76,7 @@ void AWeaponUpgradeState::OnInsertion()
 
     m_pUnk5C = new T2GUIPolygon();
     m_pUnk5C->Unk7F1D6ED8(&m_fUnk6C);
-    lbl_80196140->m_pRootElement->Unk7F2AC3C0(m_pUnk5C, m_pUnk58);
+    lbl_80196140->m_pRootElement->InsertChildAfter(m_pUnk5C, m_pUnk58);
 
     m_pUnk60 = new TUnk7F1D06E4(this);
 
@@ -272,7 +272,7 @@ void AWeaponUpgradeState::Unk7F1D6B78(TINT a_iUnk)
         g_oTheApp.SetUnk78(0);
         m_iUnk70 = iPage;
         g_oTheApp.SetUnk74(1);
-        Unk7F0111E8();
+        RemoveSelf();
         break;
     case 6:
         m_pUnk58->m_iUnk3C = 0xFF;
@@ -301,7 +301,7 @@ void T2GUIPolygon::Unk7F1D6DC8()
 
     T2GUITextureSection *pEntry = Unk7F2AECAC("MetalChunk");
     pEntry->m_pUnk18->Unk7(6);
-    this->Unk7F2AE3F0(4);
+    this->CreateBuffers(4);
     this->m_pUnk4C = pEntry->m_pUnk18;
     this->m_iUnk3C = -1;
     TVector2 *pPositions = (TVector2 *)this->m_pFloats54;
@@ -327,7 +327,7 @@ void T2GUIPolygon::Unk7F1D6ED8(TFLOAT *a_pfValue)
     pRoot->GetDimensions(fWidth, fHeight);
 
     pEntry = Unk7F2AECAC("MetalOverlay");
-    this->Unk7F2AE3F0(4);
+    this->CreateBuffers(4);
     this->m_pUnk4C = pEntry->m_pUnk18;
     *a_pfValue = 0.0f;
     // A grey from the helper (alpha 1.0f): its 1.0f is pooled before 255.0f.

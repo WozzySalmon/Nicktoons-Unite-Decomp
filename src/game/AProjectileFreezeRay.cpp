@@ -45,7 +45,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
 
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063D0C(vOldPosition, vDirection, fDistance,
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOldPosition, vDirection, fDistance,
                                  m_pUnk40->m_pUnk20, &oQuery, 0x20, 0xC1, lbl_80198068);
         if (pHit != TNULL || m_iUnk478) {
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
@@ -78,7 +78,7 @@ void AProjectileFreezeRay::Unk03(TFLOAT a_fDeltaTime)
                 if (pParticle != TNULL) {
                     vHitPosition.y += -0.02f;
                     pParticle->SetUnk10(vHitPosition);
-                    m_aoUnk70[m_iUnk470].Unk7F2933F8(vNormal, TVector4::VEC_POSX);
+                    m_aoUnk70[m_iUnk470].LookAtDirection(vNormal, TVector4::VEC_POSX);
                     TFLOAT fTwoPi = lbl_801984D0;
                     m_aoUnk70[m_iUnk470].Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
                     pParticle->SetMatrix(m_aoUnk70[m_iUnk470]);
@@ -153,7 +153,7 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         TUnk7F063540Hits oHits;
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F063540(
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                                  a_rUnk10, TVector4::VEC_POSY, fDistance, &oHits,
                                  m_pUnk40->m_pUnk20, &oQuery, 0xA, -0xB1, 0x27);
         if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f &&
@@ -168,14 +168,14 @@ TBOOL AProjectileFreezeRay::Unk7F182A04(const TVector4 &a_rUnk10, TVector4 &a_rO
         TUnk7F063540Hits oHits;
         TUnk7F182EBC oQuery;
         oQuery.m_pOwner = this;
-        if (ACollisionManager2::ms_pSingleton->Unk7F063540(a_rUnk10, TVector4::VEC_POSY, fDistance,
+        if (ACollisionManager2::ms_pSingleton->CollideRay(a_rUnk10, TVector4::VEC_POSY, fDistance,
                         &oHits, m_pUnk40->m_pUnk20, &oQuery, 1, -0xB1, 0x27) != 0) {
             TUnk7F063540Hits *pHits = &oHits;
             TUnk7F063540HitsIterator oCur = pHits->Begin();
             if (oCur != pHits->End()) {
                 a_rOut = a_rUnk10 + TVector4::VEC_POSY * fDistance;
                 a_rNormal = Unk7F067D3C(&oCur.m_pHits->m_aHits[oCur.m_iIndex]);
-                if (lbl_8019847C <= a_rNormal.Unk7F299154(TVector4::VEC_NEGY))
+                if (lbl_8019847C <= a_rNormal.DotProduct3(TVector4::VEC_NEGY))
                     return 1;
             }
         }
@@ -198,7 +198,7 @@ inline TBOOL TUnk7F182EBC::Unk5(ACollisionObject *a_pHit)
             // casts go through named references, so there is no null test.
             TObject &rTriggerObject = *a_pHit->m_pUnk34;
             ANTWorldEntity &rTrigger = static_cast<ANTWorldEntity &>(rTriggerObject);
-            rTrigger.Unk7F0836B8(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
+            rTrigger.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
         } else if (rEntity.Unk7F08470C()) {
             TUnk80195DA0::ms_pSingleton->Unk7F1FD598(&rEntity);
             m_pOwner->m_iUnk478 = 1;

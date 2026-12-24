@@ -141,10 +141,10 @@ void TUnk7F1F53C4::Update(TFLOAT a_fDeltaTime)
         vSphere.w = m_fTime * m_fRadius;
         TFLOAT fDistance = 0.0f;
         TUINT8 aUnk[0x10];
-        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->Unk7F064424(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
+        ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideSphere(&vSphere, &fDistance, aUnk, m_pOwner->m_pUnk20, TNULL, 0, -0xB1, 0x27);
         if (pHit && pHit->m_pUnk34->IsA(&AEnemy::ms_oClass)) {
             TObject &oObject = *pHit->m_pUnk34;
-            static_cast<ANTWorldEntity &>(oObject).Unk7F084650(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
+            static_cast<ANTWorldEntity &>(oObject).HandleMessage(static_cast<TObject *>(m_pOwner), 0x23, &m_vPosition);
         }
     }
 

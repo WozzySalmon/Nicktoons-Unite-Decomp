@@ -41,9 +41,9 @@ ASyndicateGruntW::~ASyndicateGruntW()
     }
 }
 
-void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ASyndicateGruntW::Tick(TFLOAT a_fDeltaTime)
 {
-    ASyndicateGrunt::Unk7F082B5C(a_fDeltaTime);
+    ASyndicateGrunt::Tick(a_fDeltaTime);
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -52,9 +52,9 @@ void ASyndicateGruntW::Unk7F082B5C(TFLOAT a_fDeltaTime)
     m_pModel430->Unk7F05BBDC(oMatrix);
 }
 
-void ASyndicateGruntW::Unk7F083C50()
+void ASyndicateGruntW::PreRenderUpdate()
 {
-    ANTCharEntity::Unk7F083C50();
+    ANTCharEntity::PreRenderUpdate();
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -63,10 +63,10 @@ void ASyndicateGruntW::Unk7F083C50()
     m_pModel430->Unk7F05BBDC(oMatrix);
 }
 
-void ASyndicateGruntW::Unk7F08461C(TINT a_iUnk)
+void ASyndicateGruntW::SetVisible(TINT a_iUnk)
 {
     m_pModel430->Unk7F05C010(a_iUnk);
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
 }
 
 void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
@@ -81,12 +81,12 @@ void ASyndicateGruntW::Unk7F0C091C(TFLOAT a_fUnk)
 void ASyndicateGruntW::Unk7F0BCCC0(TINT a_iUnk)
 {
     ASyndicateGrunt::Unk7F0BCCC0(a_iUnk);
-    Unk7F08461C(a_iUnk);
+    SetVisible(a_iUnk);
 }
 
-void ASyndicateGruntW::Unk7F07A364(TFLOAT a_fDeltaTime)
+void ASyndicateGruntW::UpdateScale(TFLOAT a_fDeltaTime)
 {
-    ANTCharEntity::Unk7F07A364(a_fDeltaTime);
+    ANTCharEntity::UpdateScale(a_fDeltaTime);
     AModelInstance *pModel = m_pModel430;
     pModel->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }

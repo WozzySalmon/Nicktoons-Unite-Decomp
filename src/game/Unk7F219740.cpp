@@ -69,7 +69,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkB4->GetDimensions(fNameWidth, fNameHeight);
 
     m_pUnkB8 = new T2GUIRectangle();
-    m_pUnkB8->Unk7F2AE640(pData->m_fUnk110, pFont->GetLineHeight());
+    m_pUnkB8->Create(pData->m_fUnk110, pFont->GetLineHeight());
     m_pUnkB8->SetAttachment(3, 3);
     m_pUnkB8->Show();
     m_pUnkB8->m_iUnk3C = 0;
@@ -87,7 +87,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkBC->GetDimensions(fPictureWidth, fPictureHeight);
 
     m_pUnkC0 = new T2GUIRectangle();
-    m_pUnkC0->Unk7F2AE640(pData->m_fUnk170, fPictureHeight);
+    m_pUnkC0->Create(pData->m_fUnk170, fPictureHeight);
     m_pUnkC0->SetAttachment(5, 3);
     m_pUnkC0->Show();
     m_pUnkC0->m_iUnk3C = 0;
@@ -117,7 +117,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkCC->GetDimensions(fTokenWidth, fTokenHeight);
 
     m_pUnkC4 = new T2GUIRectangle();
-    m_pUnkC4->Unk7F2AE640(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
+    m_pUnkC4->Create(pData->m_fUnk114, TMath::Max(fCounterHeight, fTokenHeight));
     m_pUnkC4->SetAttachment(5, 3);
     m_pUnkC4->Show();
     m_pUnkC4->m_iUnk3C = 0;
@@ -134,7 +134,7 @@ TUnk7F219740::TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCo
     m_pUnkD0->GetDimensions(fStarWidth, fStarHeight);
 
     m_pUnkD4 = new T2GUIRectangle();
-    m_pUnkD4->Unk7F2AE640(pData->m_fUnk168, fStarHeight);
+    m_pUnkD4->Create(pData->m_fUnk168, fStarHeight);
     m_pUnkD4->SetAttachment(5, 3);
     m_pUnkD4->Show();
     m_pUnkD4->m_iUnk3C = 0;

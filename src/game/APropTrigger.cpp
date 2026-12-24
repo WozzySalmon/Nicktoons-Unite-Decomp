@@ -21,7 +21,7 @@ APropTrigger::APropTrigger()
     , m_oClasses(&lbl_80197624, 8, 8)
 {
     m_pUnk20 = new ACollisionObject(static_cast<TObject *>(this), 0);
-    Unk7F083FF4(TMatrix44::IDENTITY);
+    SetMatrix(TMatrix44::IDENTITY);
 }
 
 APropTrigger::~APropTrigger()
@@ -29,43 +29,43 @@ APropTrigger::~APropTrigger()
     delete m_pUnk20;
 }
 
-void APropTrigger::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropTrigger::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     TVector4 *pTranslation = &m_vTranslation;
 
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntity::SetMatrix(a_rcTransform);
 
-    TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * Unk7F084640()->y);
+    TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
     m_pUnk20->m_vUnk10 = oPos;
 }
 
-void APropTrigger::Unk7F084118(const TVector4 &a_rcPosition)
+void APropTrigger::SetPosition(const TVector4 &a_rcPosition)
 {
     TVector4 *pTranslation = &m_vTranslation;
 
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
+    ANTWorldEntity::SetPosition(a_rcPosition);
 
-    TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * Unk7F084640()->y);
+    TVector4 oPos = *pTranslation + (TVector4::VEC_NEGY * GetHalfSize()->y);
     m_pUnk20->m_vUnk10 = oPos;
 }
 
-void APropTrigger::Unk7F082B04(const TVector4 &a_rcColour)
+void APropTrigger::SetHalfSize(const TVector4 &a_rcColour)
 {
     m_pUnk20->m_vUnk20 = a_rcColour;
-    ANTWorldEntity::Unk7F082B04(a_rcColour);
+    ANTWorldEntity::SetHalfSize(a_rcColour);
     m_fUnk80 = a_rcColour.Magnitude();
 }
 
-void APropTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
     TVector4 oDimensions;
     const char **pName;
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     a_pProperties->Unk7F069EB8(oDimensions, "AABBDimensions");
-    Unk7F082B04(oDimensions);
+    SetHalfSize(oDimensions);
 
     TUnk7F0699C0 *pProperty = a_pProperties->Unk7F0699C0("CanTrigger");
     if (pProperty != TNULL) {
@@ -86,18 +86,18 @@ void APropTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069CC4(m_bTriggerOnce, "TriggerOnce");
 }
 
-void APropTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTrigger::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-void APropTrigger::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTrigger::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE)
         return;
     if (m_bTriggerOnce == TFALSE || (m_bTriggerOnce == TTRUE && m_iUnkE0 == 0)) {
         if (Unk7F153FCC(a_rObject)) {
-            ATriggerUtil::Unk7F13F230(this);
+            ATriggerUtil::TriggerAllTargets(this);
             m_iUnkE0 = 1;
         }
     }

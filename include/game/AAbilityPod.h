@@ -35,16 +35,16 @@ public:
     AAbilityPod();
     virtual ~AAbilityPod();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);       // slot 11
-    virtual void Unk7F083C50();                          // slot 22
+    virtual void Tick(TFLOAT a_fDeltaTime);       // slot 11
+    virtual void PreRenderUpdate();                          // slot 22
     // slot 35 (the original vtable has it there, not in slot 23)
-    virtual void Unk7F084654();
-    virtual TVector4 Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties);                            // slot 34
+    virtual void PostCreate();
+    virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
+    virtual void HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
+    virtual void ProcessParams(AEntityParams *a_pProperties);                            // slot 34
     virtual TBOOL Unk7F08469C();                         // slot 48
     virtual TINT Unk7F0846CC();                          // slot 54
-    virtual TFLOAT Unk7F08479C();                        // slot 69
+    virtual TFLOAT GetMarkerHeight();                        // slot 69
 
     void Unk7F11ED24();
 
@@ -94,7 +94,7 @@ public:
 };
 
 inline TINT AAbilityPod::Unk7F0846CC() { return 1; }
-inline TFLOAT AAbilityPod::Unk7F08479C() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }
+inline TFLOAT AAbilityPod::GetMarkerHeight() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }
 
 inline void AAbilityPod::AddHint(TINT a_iAbility, TINT a_iString)
 {

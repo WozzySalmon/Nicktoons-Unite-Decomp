@@ -84,7 +84,7 @@ void AFlyThroughState::OnDeactivate()
 TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkC0 != 0) {
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
 
@@ -92,18 +92,18 @@ TBOOL AFlyThroughState::OnUpdate(TFLOAT a_fDeltaTime)
     ANTEntityManager::ms_pSingleton->Unk7F0809E4(a_fDeltaTime);
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
-    TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
+    TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
     if (m_Unk58.m_fUnk5C > 0.0f) {
         m_Unk58.m_fUnk5C -= a_fDeltaTime;
         if (m_Unk58.m_fUnk5C <= 0.0f) {
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         }
     } else {
         if (!TUnk80195960::ms_pSingleton->Unk7F073500(m_Unk58.m_String)) {
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         }
     }

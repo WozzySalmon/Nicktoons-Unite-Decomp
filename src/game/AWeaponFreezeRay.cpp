@@ -67,7 +67,7 @@ void AWeaponFreezeRay::Unk64(void *a_pUnk)
 {
     {
         TRef<AModelInstance> oRef = m_pUnk18->GetModelRef();
-        ((AModelInstance *)oRef.Get())->Unk7F05D948(&ANTWorldEntity::Unk7F083E9C, a_pUnk);
+        ((AModelInstance *)oRef.Get())->Unk7F05D948(&ANTWorldEntity::UpdateAttachmentsCallback, a_pUnk);
     }
     m_pEntity = a_pUnk;
 }
@@ -134,7 +134,7 @@ void AWeaponFreezeRay::Unk7F18BA10(const TVector4 &a_rVec, TBOOL a_bUnk)
         TVector4 vDirection = a_rVec;
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
-        oDirectionMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+        oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
         oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
         oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
         TVector4 vFireDirection = vDirection * (fDamage * 0.5f);

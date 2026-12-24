@@ -64,14 +64,14 @@ APropPrismMain::~APropPrismMain()
     }
 }
 
-void APropPrismMain::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
 
     TVector4 vUnk(1.0f, 1.0f, 1.0f, 1.0f);
-    Unk7F082B04(vUnk);
-    Unk7F0827A0();
+    SetHalfSize(vUnk);
+    UpdateRadius();
     if (m_pUnk20)
         m_pUnk20->m_vUnk20 = vUnk;
 
@@ -81,30 +81,30 @@ void APropPrismMain::Unk7F0828CC(AEntityParams *a_pProperties)
     pUnk->m_pUnk2C->Unk7F05CD80(0);
 }
 
-void APropPrismMain::Unk7F084654()
+void APropPrismMain::PostCreate()
 {
     if (m_pModel110) {
         AModelInstance *pModel = m_pModel110;
-        TMatrix44 mTransform = Unk7F083F24();
+        TMatrix44 mTransform = GetTransform();
         pModel->Unk7F05BBDC(mTransform);
         m_pModel110->Unk7F05C010(1);
     }
     if (m_pModel114) {
         AModelInstance *pModel = m_pModel114;
-        TMatrix44 mTransform = Unk7F083F24();
+        TMatrix44 mTransform = GetTransform();
         pModel->Unk7F05BBDC(mTransform);
         m_pModel114->Unk7F05C010(1);
     }
 }
 
-void APropPrismMain::Unk7F082B5C(TFLOAT a_fDelta)
+void APropPrismMain::Tick(TFLOAT a_fDelta)
 {
     if (TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation) > 625.0f)
         Unk7F1351BC(TFALSE);
     else
         Unk7F1351BC(TTRUE);
 
-    AWorldPropStatic::Unk7F082B5C(a_fDelta);
+    AWorldPropStatic::Tick(a_fDelta);
     TUnk7F1F6E64 *pUnk130 = &m_oUnk130;
     pUnk130->TUnk7F1F6E64::Unk7F1F6ED4(a_fDelta);
 

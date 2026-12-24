@@ -25,10 +25,10 @@ void AVladBehaviour::DeinitialiseClass() {}
 AVladBehaviour::AVladBehaviour() {}
 AVladBehaviour::~AVladBehaviour() {}
 
-void AVladBehaviour::Unk7F1B7760()
+void AVladBehaviour::SelectSchedule()
 {
     if (((AVlad *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk498 == 8) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(1);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(1);
         return;
     }
     if (m_fUnk18 > 0.0f)
@@ -38,8 +38,8 @@ void AVladBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
-        Unk7F1B8028();
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x83) {
+        UpdateEnvironment();
         TINT iSchedule;
         // The original materialises this bit as 0/1 before testing it.
         TBOOL bFlag = 1;
@@ -60,7 +60,7 @@ void AVladBehaviour::Unk7F1B7760()
         } else {
             iSchedule = 1;
         }
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(iSchedule);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(iSchedule);
     }
 }
 
@@ -81,16 +81,16 @@ TINT AVladBehaviour::Unk7F0F1A54()
     return iCount;
 }
 
-void AVladBehaviour::Unk7F1B88AC(TObject *, TINT, const TVector4 &)
+void AVladBehaviour::HandleMessage(TObject *, TINT, const TVector4 &)
 {
     AVlad *pVlad = (AVlad *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pVlad->m_iUnk180 <= 0) {
-        if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 0x83) {
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(7);
+        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 0x83) {
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(7);
             ((ANTWorldEntity *)m_pUnk0C)->Unk7F084690();
         }
-    } else if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 3) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->Unk7F1C1548(4);
+    } else if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3) {
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AVladSchedule>()->StartSchedule(4);
         TUnk80195D48::ms_pSingleton->Unk7F1D9870(m_pUnk0C);
     }
 }
@@ -103,5 +103,5 @@ TClass AVladBehaviour::ms_oClass("AVladBehaviour", &AEnemyBehaviour::ms_oClass,
                                  sizeof(AVladBehaviour), 16);
 
 // Dead-stripped in the retail binary; only its -1.0f constant survives, after
-// the 0.0f and 0.2f of Unk7F1B7760.
+// the 0.0f and 0.2f of SelectSchedule.
 TSTRIPPED static TFLOAT AVladBehaviour_StrippedMinusOne() { return -1.0f; }

@@ -49,8 +49,8 @@ TObject *AWalkerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pPt
 
 AWalkerSchedule::AWalkerSchedule()
 {
-    Unk7F1C17FC(0, s_aiAWalkerScheduleUnk758, 14);
-    Unk7F1C17FC(1, s_aiAWalkerScheduleUnk758, 14);
+    AppendCustomInterruptToSchedule(0, s_aiAWalkerScheduleUnk758, 14);
+    AppendCustomInterruptToSchedule(1, s_aiAWalkerScheduleUnk758, 14);
 }
 
 void AWalkerSchedule::InitialiseClass()
@@ -66,7 +66,7 @@ void AWalkerSchedule::InitialiseClass()
 
 void AWalkerSchedule::DeinitialiseClass() {}
 
-void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk)
+void AWalkerSchedule::OnTaskFailed(TINT a_iUnk)
 {
     AWalkerSchedule *pThis = this;
     TINT iUnk = a_iUnk;
@@ -79,13 +79,13 @@ void AWalkerSchedule::Unk7F1C0B78(TINT a_iUnk)
     case 0x82:
     case 0x83:
     case 0x84:
-        pThis->Unk7F1C0C58(iUnk, 0);
+        pThis->OnTaskFinished(iUnk, 0);
         break;
     }
-    AEnemySchedule::Unk7F1C0B78(iUnk);
+    AEnemySchedule::OnTaskFailed(iUnk);
 }
 
-void AWalkerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
+void AWalkerSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     AWalkerSchedule *pThis = this;
     pThis->m_fUnk58 = -1.0f;
@@ -102,51 +102,51 @@ void AWalkerSchedule::Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk)
     }
     case 0x7E:
         pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk18;
-        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     case 0x82:
         pThis->m_fUnk58 = g_pUnk80195B1C->m_pUnkC->m_fUnk1C;
-        AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+        AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
         return;
     }
-    AEnemySchedule::Unk7F1C0C58(a_iUnk, a_bUnk);
+    AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
+TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
 {
     switch (a_iUnk) {
     case 0x7D:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f);
         return TTRUE;
     case 0x7E:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x55, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x55, -1.0f);
         return TTRUE;
     case 0x7F:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x54, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x54, -1.0f);
         return TTRUE;
     case 0x81:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x56, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x56, -1.0f);
         return TTRUE;
     case 0x80:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x57, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x57, -1.0f);
         return TTRUE;
     case 0x82: {
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x58, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x58, -1.0f);
         ((AWalkerBehaviour *)m_pUnk20)->m_fUnk124 = 4.0f;
         return TTRUE;
     }
     case 0x83:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x59, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x59, -1.0f);
         return TTRUE;
     case 0x84:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x5A, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x5A, -1.0f);
         return TTRUE;
     case 0x1B: {
-        if (m_pUnk20->Unk7F1B9338()) {
+        if (m_pUnk20->GetSelectedEnemy()) {
             TVector4 oTarget;
             TVector4 oPos;
-            ((AAIBehaviour *)Unk7F0C59F8())->Unk7F1B7F84(&oTarget);
-            ((ANTWorldEntity *)m_pUnk0C)->Unk7F0840F0(oPos);
+            ((AAIBehaviour *)Unk7F0C59F8())->GetEnemyPosition(&oTarget);
+            ((ANTWorldEntity *)m_pUnk0C)->GetPosition(oPos);
             oTarget -= oPos;
             // The distance becomes the step length: 3 beyond 4.5, 2 beyond
             // 3.5, 1 beyond 2.5, else no step.
@@ -162,26 +162,26 @@ TBOOL AWalkerSchedule::Unk7F1C0EC0(TINT a_iUnk)
                 fForce = 0.0f;
             if (fForce > 0.0f) {
                 AAINavigator *pNavigator = (AAINavigator *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pNavigator;
-                return !pNavigator->Unk7F1BD1FC(oPos + oTarget * fForce, 0, 0.5f, 0);
+                return !pNavigator->BuildPath(oPos + oTarget * fForce, 0, 0.5f, 0);
             }
         }
         return TTRUE;
     }
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x83, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x83, -1.0f);
         return TTRUE;
     }
-    return AEnemySchedule::Unk7F1C0EC0(a_iUnk);
+    return AEnemySchedule::StartTask(a_iUnk);
 }
 
-// The original has one call each of Unk7F0C7660 and Unk7F1C0C58(a_iUnk, 0),
+// The original has one call each of Unk7F0C7660 and OnTaskFinished(a_iUnk, 0),
 // shared by the cases in this block order: the labels reproduce it.
-void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
+void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 9:
         if (((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1)
-            Unk7F1C0C58(9, 0);
+            OnTaskFinished(9, 0);
         goto check;
     case 0xF: {
         TFLOAT fTime = m_fUnk58;
@@ -203,27 +203,27 @@ void AWalkerSchedule::Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime)
         if (!Unk7F0C7660())
             return;
     change:
-        Unk7F1C0C58(a_iUnk, 0);
+        OnTaskFinished(a_iUnk, 0);
         break;
     default:
-        AEnemySchedule::Unk7F1C0358(a_iUnk, a_fDeltaTime);
+        AEnemySchedule::UpdateTask(a_iUnk, a_fDeltaTime);
         break;
     }
 }
 
 void AWalkerSchedule::Unk7F0F71C4()
 {
-    this->Unk7F1C1548(0x56);
+    this->StartSchedule(0x56);
 }
 
-void *AWalkerSchedule::Unk7F1C1D6C(TINT a_iUnk)
+void *AWalkerSchedule::GetScheduleData(TINT a_iUnk)
 {
     TBOOL bInRange = 0;
     if (a_iUnk >= g_oUnk80129240.m_iUnk0)
         bInRange = (a_iUnk < g_oUnk80129240.m_iUnk0 + 5);
     if (bInRange)
         return g_oUnk80129240.Get(a_iUnk);
-    return AEnemySchedule::Unk7F1C1D6C(a_iUnk);
+    return AEnemySchedule::GetScheduleData(a_iUnk);
 }
 
 TFLOAT AWalkerSchedule::StrippedNegOne()

@@ -15,19 +15,19 @@ public:
 
     // Slots 6 and 11 of the main vtable (lbl_8008E6D0).
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3);
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);
+    virtual void Tick(TFLOAT a_fDeltaTime);
 
     // Connects this actor to the animatable object's model and its animation
     // events. The second argument is stored at 0x4.
-    TBOOL Unk7F19D670(const TString8 &a_rString, TINT a_iId);
+    TBOOL ConnectToModel(const TString8 &a_rString, TINT a_iId);
     // Called for each c_r_hand breakpoint event (the middle argument is the
     // emitter's owner and is not read here).
-    void Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint);
+    void OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint);
     // Starts/stops the sound held in m_iUnk164.
-    void Unk7F19DCA8(TINT a_iEnable, TINT a_iSound);
+    void SetSoundPlaying(TINT a_iEnable, TINT a_iSound);
 
-    static TBOOL Unk7F19D934(void *a_pCaller, void *a_pOwner, void *a_pData);
-    static TBOOL Unk7F19D954(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL HandleAnimationEvents(void *a_pCaller, void *a_pOwner, void *a_pData);
 
     TGenericListener m_oListener; // 0x150
     TINT m_iUnk164;               // 0x164: the current sound id

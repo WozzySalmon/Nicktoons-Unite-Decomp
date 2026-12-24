@@ -42,8 +42,8 @@ AWalkerShockwave::AWalkerShockwave()
     m_pModel = lbl_801958A0->Unk7F05F25C(TString8("fx_walkershockwaveadd", TNULL));
 
     m_pModel->Unk7F05CBEC();
-    Unk7F083FF4(TMatrix44::IDENTITY);
-    Unk7F08461C(0);
+    SetMatrix(TMatrix44::IDENTITY);
+    SetVisible(0);
 }
 
 AWalkerShockwave::~AWalkerShockwave()
@@ -81,7 +81,7 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
     m_pOwner154 = a_pOwner;
     m_fUnk158 = 0.0f;
     m_iUnk160 = a_iUnk;
-    Unk7F084118(a_rVec);
+    SetPosition(a_rVec);
 
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -95,11 +95,11 @@ void AWalkerShockwave::Unk7F1EB610(ANTWorldEntity *a_pOwner, const TVector4 &a_r
 
     m_pModel->Unk7F05C5A0(0.0f);
 
-    Unk7F08461C(1);
+    SetVisible(1);
     m_pAnimD0->PlayAnimation(lbl_80196E64)->Unk7F0246C8(1.5f);
 }
 
-void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOld = m_fUnk158;
     if (fOld == -1.0f)
@@ -112,7 +112,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
 
     if (fTime >= 2.0f) {
         m_fUnk158 = -1.0f;
-        Unk7F08461C(0);
+        SetVisible(0);
         m_pAnimD0->KillAllAnimations();
         return;
     }
@@ -145,7 +145,7 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
         }
     }
 
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 
     if (m_fUnk158 >= 0.16500000655651093f) {
         TFLOAT fAnim;
@@ -200,28 +200,28 @@ void AWalkerShockwave::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 vDir.w = 0.0f;
                 vDir.Normalise();
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
-                pShield->Unk7F084650(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
+                pShield->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
         } else if ((TINT)pPlayer->Unk7F0803B8() == m_iUnk160) {
-            pPlayer->Unk7F084650(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
+            pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
         }
     }
 }
 
-void AWalkerShockwave::Unk7F08461C(TINT a_iUnk)
+void AWalkerShockwave::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     m_pModel->Unk7F05C010(a_iUnk);
 }
 
-void AWalkerShockwave::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AWalkerShockwave::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntityAnimated::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntityAnimated::SetMatrix(a_rcTransform);
     m_pModel->Unk7F05BBDC(a_rcTransform);
 }
 
-void AWalkerShockwave::Unk7F084118(const TVector4 &a_rcPosition)
+void AWalkerShockwave::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntityAnimated::Unk7F084118(a_rcPosition);
+    ANTWorldEntityAnimated::SetPosition(a_rcPosition);
     m_pModel->Unk7F05BEC0(a_rcPosition);
 }

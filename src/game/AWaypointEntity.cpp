@@ -21,9 +21,9 @@ AWaypointEntity::~AWaypointEntity()
 {
 }
 
-void AWaypointEntity::Unk7F0828CC(AEntityParams *a_pProperties)
+void AWaypointEntity::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     m_iUnkD4 = 0;
     a_pProperties->Unk7F069CC4(m_iUnkD4, "Loop");
     a_pProperties->Unk7F069ED8(m_szUnkD8, "NextWaypoint");
@@ -35,7 +35,7 @@ static inline TPString8 GetWaypointName(const ANTWorldEntity &a_rEntity)
     return a_rEntity.m_strUnkB4;
 }
 
-void AWaypointEntity::Unk7F084654()
+void AWaypointEntity::PostCreate()
 {
     TINT iLength = GetWaypointName(*this).GetString8().Length();
     const TCHAR *szName = GetWaypointName(*this).GetString();
@@ -65,20 +65,20 @@ void AWaypointEntity::Unk7F084654()
 
     TStringManager::Unk80007FF0(acName + i, "%d", iNumber + 1);
 
-    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0)));
-    m_pUnkD8 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkD8, 0));
+    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0)));
+    m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkD8, 0));
 
     if (!m_pUnkD8) {
         if (m_pUnkD0) {
             m_pUnkD8 = m_pUnkD0;
         } else if (m_iUnkD4 == 1) {
             TStringManager::Unk80007FF0(acName + i, "1");
-            m_pUnkD8 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0));
+            m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0));
         }
     }
 
-    Unk7F0823C4(0);
+    SetInHash(0);
 
     if (m_pUnkDC)
-        m_pUnkDC = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkDC, 0));
+        m_pUnkDC = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkDC, 0));
 }

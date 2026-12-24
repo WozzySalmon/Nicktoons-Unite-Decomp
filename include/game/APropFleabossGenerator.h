@@ -21,11 +21,11 @@ public:
     APropFleabossGenerator();
     virtual ~APropFleabossGenerator();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);                  // slot 11
-    virtual void Unk7F082814(TBOOL a_bOn);                          // slot 19
-    virtual void Unk7F083C50();                                     // slot 22
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties);          // slot 34 and ATriggerUtil slot 2
-    virtual void Unk7F084654();                                     // slot 35
+    virtual void Tick(TFLOAT a_fDeltaTime);                  // slot 11
+    virtual void OnVisibilityChanged(TBOOL a_bOn);                          // slot 19
+    virtual void PreRenderUpdate();                                     // slot 22
+    virtual void ProcessParams(AEntityParams *a_pProperties);          // slot 34 and ATriggerUtil slot 2
+    virtual void PostCreate();                                     // slot 35
 
     TRef<AModelInstance> m_oUnk110;      // 0x110
     TRef<AModelInstance> m_oUnk114;      // 0x114

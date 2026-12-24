@@ -14,18 +14,18 @@ class TVibrator {
 public:
     TVibrator();
     // Stops the motor and lets go of the pad.
-    void Unk7F2ABF2C();
+    void Destroy();
     // Gives the entry its pad and turns it on; returns TTRUE.
-    TBOOL Unk7F2ABF10(TInputGCDeviceController *a_pController);
+    TBOOL Create(TInputGCDeviceController *a_pController);
     // Turns it on (and off, which stops the motor).
-    void Unk7F2ABFA4(TINT a_iEnable);
+    void Enable(TINT a_iEnable);
     // Plays the steps that are due.
-    void Unk7F2ABFF0(TFLOAT a_fDeltaTime);
+    void Update(TFLOAT a_fDeltaTime);
     // Pauses it (stopping the motor) or goes on.
-    void Unk7F2AC0E0(TINT a_iPause);
-    void Unk7F2ABF64();
+    void Pause(TINT a_iPause);
+    void Reset();
     // Starts a_iNumSteps steps if it has a pad and has finished the last ones.
-    TBOOL Unk7F2AC144(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps);
+    TBOOL RunScript(TInputGCDeviceController::MotorCommand *a_pSteps, TINT a_iNumSteps);
 
     ~TVibrator();
 

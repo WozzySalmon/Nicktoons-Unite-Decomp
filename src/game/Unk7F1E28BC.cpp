@@ -129,7 +129,7 @@ TBOOL TUnk7F1E28BC::Unk7F1E2B98(TINT a_iMax)
                     pBeam = &m_aoBeams[m_iCount];
                     pBeam->m_oBeam.Unk7F1DEE74(aoCandidates[e].m_vPos, Unk7F1E3000(m_iCount));
                     m_iCount++;
-                    pPlayer->Unk7F084650(m_pUnk2E0 ? m_pUnk2E0 + 0x18 : TNULL, 0x65, TNULL);
+                    pPlayer->HandleMessage(m_pUnk2E0 ? m_pUnk2E0 + 0x18 : TNULL, 0x65, TNULL);
                     iAdded++;
                     bStarted = TTRUE;
                     if (iAdded >= a_iMax)
@@ -154,7 +154,7 @@ TVector4 TUnk7F1E28BC::Unk7F1E2F14(TINT a_iBeam)
     TUnk7F1E30B4 *pFrom = &m_aoBeams[pBeam->m_iUnkA0];
     ANTWorldEntity *pEntity = pFrom->m_pUnkA4;
     TVector4 vPosition = pEntity->m_vTranslation;
-    vPosition.y -= pEntity->Unk7F084640()->y * 0.5f;
+    vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
     TUnk7F1E30B4 *pTo = &m_aoBeams[pBeam->m_iUnkA0];
     return pTo->m_pUnkA4->m_vTranslation;
 }
@@ -164,7 +164,7 @@ TVector4 TUnk7F1E28BC::Unk7F1E3000(TINT a_iBeam)
     TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
     ANTWorldEntity *pEntity = pBeam->m_pUnkA4;
     TVector4 vPosition = pEntity->m_vTranslation;
-    vPosition.y -= pEntity->Unk7F084640()->y * 0.5f;
+    vPosition.y -= pEntity->GetHalfSize()->y * 0.5f;
     return vPosition;
 }
 

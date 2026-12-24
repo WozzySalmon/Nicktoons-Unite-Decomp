@@ -35,15 +35,15 @@ AFxTorch::~AFxTorch()
 
 }
 
-void AFxTorch::Unk7F0828CC(AEntityParams *a_pProperties)
+void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     a_pProperties->Unk7F06A0D4(m_strFireType, "FireType");
     a_pProperties->Unk7F06A0D4(m_strSmokeType, "SmokeType");
 
     TVector4 oVec(6.0f, 6.0f, 6.0f);
     a_pProperties->Unk7F069D88(oVec, "AABBDimensions");
-    Unk7F082B04(oVec);
+    SetHalfSize(oVec);
 
     a_pProperties->Unk7F069CC4(m_iStartOn, "StartOn");
     a_pProperties->Unk7F069E78(m_fSmokeOffset, "SmokeOffset");
@@ -72,26 +72,26 @@ void AFxTorch::Unk7F0828CC(AEntityParams *a_pProperties)
     m_pModel->Unk7F05C010(m_iStartOn);
 }
 
-void AFxTorch::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void AFxTorch::SetMatrix(const TMatrix44 &a_rcTransform)
 {
     m_pModel->Unk7F05BEC0(a_rcTransform.GetTranslation());
     TMatrix44 oMatrix = a_rcTransform;
-    oMatrix.GetTranslation().y += Unk7F084640()->y;
-    ANTWorldEntity::Unk7F083FF4(oMatrix);
+    oMatrix.GetTranslation().y += GetHalfSize()->y;
+    ANTWorldEntity::SetMatrix(oMatrix);
 }
 
-void AFxTorch::Unk7F084118(const TVector4 &a_rcPosition)
+void AFxTorch::SetPosition(const TVector4 &a_rcPosition)
 {
     m_pModel->Unk7F05BEC0(a_rcPosition);
     TVector4 oPosition = a_rcPosition;
-    oPosition.y = oPosition.y + Unk7F084640()->y;
-    ANTWorldEntity::Unk7F084118(oPosition);
+    oPosition.y = oPosition.y + GetHalfSize()->y;
+    ANTWorldEntity::SetPosition(oPosition);
 }
 
 void AFxTorch::Unk7F1233C8()
 {
     TVector4 oPosition = m_vTranslation;
-    oPosition.y -= Unk7F084640()->y;
+    oPosition.y -= GetHalfSize()->y;
     m_pFireEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
     oPosition.y -= m_fSmokeOffset;
     m_pSmokeEffect = TUnk7F21D4E8::ms_pSingleton->Unk7F21D4E8(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
@@ -110,9 +110,9 @@ void AFxTorch::Unk7F123498()
     }
 }
 
-void AFxTorch::Unk7F082814(TBOOL a_bOn)
+void AFxTorch::OnVisibilityChanged(TBOOL a_bOn)
 {
-    ANTWorldEntity::Unk7F082814(a_bOn);
+    ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (m_iStartOn) {
         if (a_bOn) {
             Unk7F1233C8();
@@ -122,17 +122,17 @@ void AFxTorch::Unk7F082814(TBOOL a_bOn)
     }
 }
 
-void AFxTorch::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AFxTorch::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
 }
 
-void AFxTorch::Unk7F083C50()
+void AFxTorch::PreRenderUpdate()
 {
-    ANTWorldEntity::Unk7F083C50();
+    ANTWorldEntity::PreRenderUpdate();
     m_pModel->Unk7F05D8B4();
 }
 
-TINT AFxTorch::Unk7F084614()
+TINT AFxTorch::IsVisible()
 {
     return m_pModel->m_uiUnk14 & 1;
 }
@@ -148,7 +148,7 @@ void AFxTorch::Unk7F1235A0(TINT a_iOn)
     }
 }
 
-void AFxTorch::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AFxTorch::Tick(TFLOAT a_fDeltaTime)
 {
     TFLOAT fDistSq = TVector4::DistanceSq(TUnk80195670::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION), m_vTranslation);
     TINT iNear = fDistSq <= 400.0f;
@@ -156,5 +156,5 @@ void AFxTorch::Unk7F082B5C(TFLOAT a_fDeltaTime)
         Unk7F1235A0(0);
     else
         Unk7F1235A0(1);
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }

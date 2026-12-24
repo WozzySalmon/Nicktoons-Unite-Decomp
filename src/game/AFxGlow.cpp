@@ -18,9 +18,9 @@ AFxGlow::~AFxGlow()
 {
 }
 
-void AFxGlow::Unk7F0828CC(AEntityParams *a_pProperties)
+void AFxGlow::ProcessParams(AEntityParams *a_pProperties)
 {
-    ANTWorldEntityStaticMesh::Unk7F0828CC(a_pProperties);
+    ANTWorldEntityStaticMesh::ProcessParams(a_pProperties);
 
     m_oUnkD0.GetModel()->Unk7F05C808();
     m_oUnkD0.GetModel()->m_uiUnk14 |= 0x10;
@@ -47,12 +47,12 @@ void AFxGlow::Unk7F0828CC(AEntityParams *a_pProperties)
         pScale = pOther;
     oVec.Multiply(*pScale);
 
-    Unk7F082B04(oVec);
+    SetHalfSize(oVec);
     a_pProperties->Unk7F069CC4(m_iStartOn, "StartOn");
 }
 
-void AFxGlow::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AFxGlow::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     m_iStartOn ^= 1;
-    Unk7F08461C(m_iStartOn);
+    SetVisible(m_iStartOn);
 }

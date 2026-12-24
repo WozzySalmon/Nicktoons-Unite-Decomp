@@ -68,7 +68,7 @@ void TUnk7F203068::Tick(TFLOAT a_fDeltaTime)
     TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
     TFLOAT fX = (TFLOAT)pScreen->m_iPointerX;
     TFLOAT fY = (TFLOAT)pScreen->m_iPointerY;
-    lbl_80196140->GetUnk00()->Unk7F0391F8(&fX, &fY);
+    lbl_80196140->GetUnk00()->ScaleCoords(&fX, &fY);
     T2GUITransform oTransform;
     Unk7F2ACABC(oTransform);
     TVector2 vPoint;

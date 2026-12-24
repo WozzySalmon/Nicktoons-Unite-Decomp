@@ -20,9 +20,9 @@ public:
 
     void Unk7F1577D8(const TPString8 &a_rName);
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084654();                    // slot 35
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void PostCreate();                    // slot 35
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the two named animations

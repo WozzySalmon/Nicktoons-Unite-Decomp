@@ -25,7 +25,7 @@ public:
     // AAnimationBreakpoint<Type>, untimed unless a_bTimed is true.
     static AAnimationBreakpoint *CreateBreakpoint(const TPString8 &a_rcType, TBOOL a_bTimed);
     // Reads the "Type" property and calls Create on the new breakpoint.
-    static AAnimationBreakpoint *Unk7F022B1C(const PProperties *a_pProperties, TBOOL a_bTimed);
+    static AAnimationBreakpoint *CreateFromProperties(const PProperties *a_pProperties, TBOOL a_bTimed);
 
     TFLOAT m_fTime; // 0x4
 };

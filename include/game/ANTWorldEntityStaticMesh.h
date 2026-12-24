@@ -23,14 +23,14 @@ public:
     ANTWorldEntityStaticMesh(const TPString8 &a_rName);
     virtual ~ANTWorldEntityStaticMesh(); // slot 1
 
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual TINT Unk7F084614(); // slot 17
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
-    virtual void Unk7F083C50(); // slot 22
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties); // slot 34
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual TINT IsVisible(); // slot 17
+    virtual void SetVisible(TINT a_iUnk); // slot 18
+    virtual void PreRenderUpdate(); // slot 22
+    virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
 
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void Unk7F084620(TFLOAT a_fUnk); // slot 23
 
     TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF

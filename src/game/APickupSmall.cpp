@@ -26,14 +26,14 @@ APickupSmall::APickupSmall(TINT a_iUnk, const TString8 &a_rName, const TString8 
     m_oUnkD0.m_pUnk2C->Unk7F05D2F0(oVec);
 }
 
-void APickupSmall::Unk7F082B5C(TFLOAT a_fUnk)
+void APickupSmall::Tick(TFLOAT a_fUnk)
 {
     if (m_iUnk158 != 0)
         return;
     if (!(m_ucUnkB8 & 0x10) && m_iUnk130 != 2 && m_iUnk130 != 4)
         return;
 
-    APickupSphere::Unk7F082B5C(a_fUnk);
+    APickupSphere::Tick(a_fUnk);
 
     m_fUnk240 += a_fUnk;
     if (m_fUnk240 >= 2.0f) {

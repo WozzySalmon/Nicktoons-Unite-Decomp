@@ -35,7 +35,7 @@ APropGoddard::APropGoddard()
     m_iState188 = 0;
     TUtil::MemClear(m_apAnimation170, sizeof(m_apAnimation170));
 
-    Unk7F08461C(1);
+    SetVisible(1);
 
     m_strUnk8 = "Goddard";
     TUnk80195D40::ms_pSingleton->Unk7F1D947C(this, 0.85f);
@@ -52,10 +52,10 @@ APropGoddard::~APropGoddard()
     }
 }
 
-void APropGoddard::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropGoddard::Tick(TFLOAT a_fDeltaTime)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() == TTRUE) {
-        ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+        ANTWorldEntityAnimated::Tick(a_fDeltaTime);
         return;
     }
 
@@ -108,7 +108,7 @@ void APropGoddard::Unk7F082B5C(TFLOAT a_fDeltaTime)
         break;
     }
 
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 }
 
 void APropGoddard::Unk7F130000(TINT a_iState)
@@ -148,13 +148,13 @@ void APropGoddard::Unk7F130000(TINT a_iState)
     m_iState188 = a_iState;
 }
 
-void APropGoddard::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropGoddard::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (a_iUnk == 0x72 && m_iState188 == 2)
         Unk7F130000(3);
 }
 
-void APropGoddard::Unk7F084654()
+void APropGoddard::PostCreate()
 {
     AAnimatableObject *pAnimD0 = m_pAnimD0;
     TUnk7F023748 oVec;
@@ -174,7 +174,7 @@ void APropGoddard::Unk7F084654()
     }
 
     pAnimD0->PlayAnimation(m_apAnimation170[0]->m_oName);
-    AWorldPropAnimated::Unk7F084654();
+    AWorldPropAnimated::PostCreate();
 }
 
 TPString8Static s_strAPropGoddard("goddard");

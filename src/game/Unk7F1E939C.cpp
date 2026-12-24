@@ -117,10 +117,10 @@ void TUnk7F1E939C::Unk7F1E9C44()
         vPosition.Multiply(0.5f);
     } else if (m_pOwner->IsA(&ACalamitous::ms_oClass)) {
         ANTCharEntity &rOwner = *m_pOwner;
-        TMatrix44 oMatrix = static_cast<ACalamitous &>(rOwner).Unk7F117F5C();
+        TMatrix44 oMatrix = static_cast<ACalamitous &>(rOwner).GetGunMatrix();
         vPosition = oMatrix.GetTranslation();
     } else {
-        m_pOwner->Unk7F0840F0(vPosition);
+        m_pOwner->GetPosition(vPosition);
     }
     Unk7F1EA888(vPosition);
     Unk7F1EA8EC(1);
@@ -187,10 +187,10 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
     if (m_pOwner->IsA(&AVlad::ms_oClass)) {
         ANTCharEntity &rOwner = *m_pOwner;
         pTarget = static_cast<AVlad &>(rOwner).Unk7F0F04B0();
-    } else if (m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338() &&
-               static_cast<ANTWorldEntity *>(m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338())
+    } else if (m_pOwner->m_oComponents.m_pBehaviour->GetSelectedEnemy() &&
+               static_cast<ANTWorldEntity *>(m_pOwner->m_oComponents.m_pBehaviour->GetSelectedEnemy())
                    ->IsA(&ANTCharEntity::ms_oClass)) {
-        pTarget = static_cast<ANTCharEntity *>(m_pOwner->m_oComponents.m_pBehaviour->Unk7F1B9338());
+        pTarget = static_cast<ANTCharEntity *>(m_pOwner->m_oComponents.m_pBehaviour->GetSelectedEnemy());
     }
 
     // Each branch's vectors are block-scoped: the original reuses their
@@ -228,7 +228,7 @@ void TUnk7F1E939C::Unk7F1E9F34(TFLOAT a_fDeltaTime)
         TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ) + TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk3C;
         vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
         vPosition = vOffset;
-        TMatrix44::TransformVector(vPosition, m_pOwner->Unk7F083F24(), vPosition);
+        TMatrix44::TransformVector(vPosition, m_pOwner->GetTransform(), vPosition);
     }
 
     TVector4 vVelocity = TVector4::VEC_POSY * TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;

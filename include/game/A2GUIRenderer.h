@@ -33,7 +33,7 @@ public:
     virtual void RenderTriStrip(TVector2 *a_pVertices, TVector2 *a_pUVs, TUINT32 a_uiCount);
 
     // Scales a point from the display's pixels into the root element's.
-    void Unk7F0391F8(TFLOAT *a_pfX, TFLOAT *a_pfY);
+    void ScaleCoords(TFLOAT *a_pfX, TFLOAT *a_pfY);
 
     AGUIDisplayContext *m_pDisplayContext; // 0x20
     ASpriteShader *m_pShader;              // 0x24

@@ -24,12 +24,12 @@ APopperBehaviour::APopperBehaviour()
 
 APopperBehaviour::~APopperBehaviour() {}
 
-void APopperBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void APopperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
-    AEnemyBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AEnemyBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-void APopperBehaviour::Unk7F1B7760()
+void APopperBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
@@ -37,24 +37,24 @@ void APopperBehaviour::Unk7F1B7760()
         m_fUnk18 = 0.2f;
         return;
     }
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
     AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
     if (pEnemy->Unk7F0C0840() == 1)
         return;
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     TINT iSchedule;
     if (m_oFlags20.IsSet(0)) {
         TVector4 vTarget;
-        Unk7F1B7F84(&vTarget);
+        GetEnemyPosition(&vTarget);
         TVector4 vDir;
         TVector4 vForward;
         const TVector4 &rcPos = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
         TFLOAT fDistSq = TVector4::DistanceSqXZ(vTarget, rcPos);
         vDir = vTarget - rcPos;
         vDir.NormaliseXZ();
-        vForward = ((ANTWorldEntity *)m_pUnk0C)->Unk7F084050();
+        vForward = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
         vForward.NormaliseXZ();
         if (vForward.GetAngleBetweenVector(vDir) > 0.785f) {
             iSchedule = 0x6C;
@@ -81,7 +81,7 @@ void APopperBehaviour::Unk7F1B7760()
     } else {
         iSchedule = 1;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APopperSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APopperSchedule>()->StartSchedule(iSchedule);
 }
 
 void APopperBehaviour::Unk9(TFLOAT a_fDeltaTime)

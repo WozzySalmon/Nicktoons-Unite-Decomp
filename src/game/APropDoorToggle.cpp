@@ -14,9 +14,9 @@ APropDoorToggle::APropDoorToggle() : APropDoor() {}
 
 APropDoorToggle::~APropDoorToggle() {}
 
-void APropDoorToggle::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropDoorToggle::Tick(TFLOAT a_fDeltaTime)
 {
-    APropDoor::Unk7F082B5C(a_fDeltaTime);
+    APropDoor::Tick(a_fDeltaTime);
     TBOOL bValid = m_pAnimD0->m_oUnk18.Unk7F024BC8() ? TTRUE : TFALSE;
     if (!bValid) {
         if (m_iUnk170 == 0)
@@ -26,7 +26,7 @@ void APropDoorToggle::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorToggle::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorToggle::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk170 == 1)
         APropDoor::Unk7F13F93C();

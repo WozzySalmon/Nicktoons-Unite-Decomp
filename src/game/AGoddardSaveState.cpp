@@ -61,13 +61,13 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_iStep == 5) {
         if (m_iUnk64)
             ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(1);
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
     if (m_iStep == 4) {
         if (m_iUnk64)
             ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
 
@@ -96,7 +96,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             m_pUnk5C = TNULL;
             if (m_iUnk64)
                 ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         }
         break;
@@ -118,7 +118,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         } else {
             if (m_iUnk64)
                 ((TUnk7F1D0750 *)m_iUnk64)->Unk7F1D07F8(0);
-            Unk7F0111E8();
+            RemoveSelf();
             return TTRUE;
         }
         break;

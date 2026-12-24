@@ -34,49 +34,49 @@ public:
     virtual ~ACalamitous(); // slot 1: fn_7F1147F4
 
     virtual TBOOL Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
-    virtual void Unk7F083414(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual TVector4 Unk7F0847A8(); // slot 29: fn_7F11A6E8
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F115408
-    virtual void Unk7F084654(); // slot 35
-    virtual void Unk7F084708(); // slot 55: fn_7F1152B4
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133: fn_7F115DCC
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
-    virtual void Unk7F07BB8C(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F11561C
-    virtual void Unk7F07C86C(TFLOAT a_fDeltaTime); // slot 141
-    virtual void Unk7F07BFF8(TFLOAT a_fDeltaTime); // slot 144
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: fn_7F114EA0
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14: fn_7F119610
+    virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20: fn_7F1180B4
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual TVector4 GetCentre(); // slot 29: fn_7F11A6E8
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F115408
+    virtual void PostCreate(); // slot 35
+    virtual void UpdateAttachments(); // slot 55: fn_7F1152B4
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133: fn_7F115DCC
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140: fn_7F11561C
+    virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
+    virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
     virtual TINT Unk145(); // slot 145: fn_7F11A6E0
     virtual TINT Unk7F0C0840(); // slot 158: fn_7F11A71C
     virtual TFLOAT Unk7F0C3D00(); // slot 179: fn_7F11A714
 
     // Non-virtual functions, named after the address of their original code.
-    void Unk7F115194();
-    static void Unk7F1153D0(void *a_pArg);
-    class APlayerEntity *Unk7F116118();
+    void MoveToCurrentCharacter();
+    static void UpdateAttachmentsCallback(void *a_pArg);
+    class APlayerEntity *FindClosestFreePlayer();
     void Unk7F116330();
-    void Unk7F116550(TFLOAT a_fDeltaTime);
-    void Unk7F11688C(TFLOAT a_fDeltaTime);
-    void Unk7F116C88();
-    class APlayerEntity *Unk7F116F24(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFLOAT a_fRange);
+    void UpdateShields(TFLOAT a_fDeltaTime);
+    void UpdateTurretFire(TFLOAT a_fDeltaTime);
+    void FireArcShot();
+    class APlayerEntity *PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFLOAT a_fRange);
     void Unk7F1173C8();
     void Unk7F11757C(TFLOAT a_fDeltaTime);
-    void Unk7F1176B0();
+    void LobAirBlastGrenade();
     void Unk7F117A0C();
-    void Unk7F117C28();
+    void LobPulseGrenade();
     void Unk7F117F2C();
-    TMatrix44 Unk7F117F5C();
+    TMatrix44 GetGunMatrix();
     // The generators' callbacks (the constructor gives them to the four
     // generator props, with the boss as their last argument): destroyed, and
     // switched on or off.
-    static void Unk7F118144(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss);
-    static void Unk7F1185B4(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss);
-    void Unk7F118A78(TFLOAT a_fDeltaTime);
+    static void OnGeneratorDestroyed(ANTWorldEntity *a_pGenerator, ACalamitous *a_pBoss);
+    static void OnGeneratorToggled(ANTWorldEntity *a_pGenerator, TINT a_iOn, ACalamitous *a_pBoss);
+    void UpdateMoveStates(TFLOAT a_fDeltaTime);
     TBOOL Unk7F118E68();
-    TVector4 Unk7F118D58();
+    TVector4 GetRandomSpawnPosition();
     void Unk7F1196E8(TFLOAT a_fDeltaTime);
     void Unk7F119750(TFLOAT a_fMinRange, TFLOAT a_fMaxRange);
 
@@ -105,7 +105,7 @@ public:
     TINT m_iUnk45C;      // 0x45C
     TINT m_iUnk460;      // 0x460
     TFLOAT m_fUnk464;    // 0x464
-    TINT m_iUnk468;      // 0x468: the player Unk7F116F24 picked last time
+    TINT m_iUnk468;      // 0x468: the player PickTargetPlayer picked last time
     TFLOAT m_afUnk46C[4]; // 0x46C..0x47B: per-shield time before it can come back
     TINT m_aiUnk47C[4]; // 0x47C..0x48B
     TFLOAT m_afUnk48C[4]; // 0x48C..0x49B: turret activation timers

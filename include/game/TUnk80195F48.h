@@ -4,7 +4,7 @@
 #include "toshi/TSingleton.h"
 
 // The disc error screen (0x18 bytes, code in game/Unk7F246108.cpp).
-// AApplication makes it; its constructor registers Unk7F246108 as the
+// AApplication makes it; its constructor registers CheckCallback as the
 // callback of a TUnk7F28E5DC. When the drive reports an error it pauses the
 // sound channels, the movie and the rumble, shows the message for the drive's
 // status until the drive is ready again, and resumes them.
@@ -14,18 +14,18 @@ public:
     ~TUnk80195F48();
 
     // The callback: checks the disc if the screen exists.
-    static void Unk7F246108();
+    static void CheckCallback();
 
     // Shows the screen if the drive reports an error.
-    void Unk7F2461F0();
+    void Check();
     // Whether the drive's status is an error (fatal, no disc, cover open,
     // wrong disc or retry).
-    TBOOL Unk7F24622C();
+    TBOOL IsError();
     // Shows the message until the drive is ready again.
-    void Unk7F24627C();
-    void Unk7F24632C();
+    void Show();
+    void ResetLanguage();
     // The message for a drive status (TNULL for the others).
-    const TCHAR *Unk7F246338(TINT a_iStatus);
+    const TCHAR *GetMessage(TINT a_iStatus);
     // Pauses the sound channels, the movie and the rumble.
     void Unk7F2463FC();
     // Resumes them.

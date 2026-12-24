@@ -34,7 +34,7 @@ public:
     virtual void Unk94(AEnemy *) {}
 
     TUINT8 m_aUnkD0[0x220]; // 0xD0..0x2EF
-    // AGhostSchedule::Unk7F1C0EC0 builds this test as a 0/1 value before
+    // AGhostSchedule::StartTask builds this test as a 0/1 value before
     // testing it (an inline).
     TBOOL HasUnk2F0() const { return m_iUnk2F4 != -1 || m_pUnk2F0 != TNULL; }
 

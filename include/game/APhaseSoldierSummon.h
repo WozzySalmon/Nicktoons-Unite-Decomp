@@ -26,10 +26,10 @@ public:
     APhaseSoldierSummon(ANTWorldEntity *a_pOwner);
     virtual ~APhaseSoldierSummon();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime);              // slot 11
-    virtual void Unk7F084118(const TVector4 &a_rcPosition);     // slot 14
-    virtual void Unk7F08461C(TINT a_iUnk);                      // slot 18
-    virtual void Unk7F083C50();                                 // slot 22
+    virtual void Tick(TFLOAT a_fDeltaTime);              // slot 11
+    virtual void SetPosition(const TVector4 &a_rcPosition);     // slot 14
+    virtual void SetVisible(TINT a_iUnk);                      // slot 18
+    virtual void PreRenderUpdate();                                 // slot 22
     virtual void Unk81();                                       // slot 81
     virtual void Unk82();                                       // slot 82
     virtual TINT Unk83();                                       // slot 83

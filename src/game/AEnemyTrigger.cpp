@@ -48,7 +48,7 @@ AEnemyTrigger::~AEnemyTrigger()
     m_oWaves.Clear();
 }
 
-void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
 {
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0)
         return;
@@ -85,11 +85,11 @@ void AEnemyTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
                 m_iUnk100 = 1;
             } else if (m_bUnkF8 == 1) {
                 m_iUnk100 = 3;
-                ATriggerUtil::Unk7F13F230(this);
+                ATriggerUtil::TriggerAllTargets(this);
             }
         }
     }
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
 void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
@@ -117,7 +117,7 @@ void AEnemyTrigger::Unk7F0C7B2C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AEnemyTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (a_pUnk != TNULL) {
         const TString8 &strSelf = m_strUnkFC.GetString8();
@@ -178,9 +178,9 @@ void AEnemyTrigger::Unk7F0C7E1C(AEnemy *a_pEnemy)
     }
 }
 
-void AEnemyTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void AEnemyTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    ATriggerUtil::Unk7F0828CC(a_pProperties);
+    ATriggerUtil::ProcessParams(a_pProperties);
     TUnk7F069A64List *pList = a_pProperties->Unk7F069A64();
     if (pList == TNULL)
         return;
@@ -198,7 +198,7 @@ void AEnemyTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
 
         TUnk7F0C84BC oEntry;
         oEntry.m_iUnk00 = Unk7F0C877C(pClass);
-        oEntry.m_qUnk20.Unk7F293890(*pDesc->m_pMatrix);
+        oEntry.m_qUnk20.MatToQuat(*pDesc->m_pMatrix);
         oEntry.m_vUnk10 = *pDesc->m_pVector;
         oEntry.m_ucUnk30 = 1;
         oEntry.m_ucUnk31 = 1;
@@ -213,7 +213,7 @@ void AEnemyTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
         m_oWaves.PushBack(oEntry);
     }
 
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
     Unk7F0C8380();
     a_pProperties->Unk7F069CC4(m_bUnkF8, "TriggerOnce");
     a_pProperties->Unk7F069F8C(m_strUnkFC, "Stopper");
@@ -221,22 +221,22 @@ void AEnemyTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069AA8(m_iUnk104, "EnemyWavesCount");
 }
 
-void AEnemyTrigger::Unk7F084654()
+void AEnemyTrigger::PostCreate()
 {
     for (TINT i = 0; i < m_oWaves.Size(); i++) {
         // The wave's name, then the entity it names.
         if (m_oWaves.Data()[i].m_pUnk40 != TNULL)
-            m_oWaves.Data()[i].m_pUnk40 = ANTWorldEntity::Unk7F0835F0(
+            m_oWaves.Data()[i].m_pUnk40 = ANTWorldEntity::FindEntity(
                 TPString8::Create(TUnk80196050::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pUnk40, 0));
         void *pEntity = m_oWaves.Data()[i].m_pUnk40;
         if (pEntity == TNULL && m_szUnk1C0 != 0) {
             ANTWorldEntity *pFound =
-                ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnk1C0, 0));
+                ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnk1C0, 0));
             if (pFound != TNULL)
                 m_oWaves.Data()[i].m_pUnk40 = pFound;
         }
         if (!((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->IsEmpty())
-            m_oWaves.Data()[i].m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(
+            m_oWaves.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(
                 TUnk80196050::GetTPString8Pool(), ((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->m_pBuffer, 0));
         else
             m_oWaves.Data()[i].m_pUnk38 = TNULL;

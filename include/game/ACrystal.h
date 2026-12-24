@@ -18,7 +18,7 @@ public:
     ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual ~ACrystal() {}
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void Unk7F1FA050(const TString8 &a_rModelName);                   // slot 72
 
     void Unk7F1FA0E4();

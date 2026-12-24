@@ -19,10 +19,10 @@ public:
     AWalkerShield();
     virtual ~AWalkerShield(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F083FF4(const TMatrix44 &a_rcTransform); // slot 12
-    virtual void Unk7F084118(const TVector4 &a_rcPosition); // slot 14
-    virtual void Unk7F08461C(TINT a_iUnk); // slot 18
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void SetMatrix(const TMatrix44 &a_rcTransform); // slot 12
+    virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
+    virtual void SetVisible(TINT a_iUnk); // slot 18
 
     void BuildAnimation(); // fn_7F1F7738
     void Unk7F1F7B64();

@@ -33,7 +33,7 @@ TBOOL Unk7F012F60(TObject *a_pDevice)
         TINT iPlayer = pPlayers->Unk7F1C69C4(pDevice);
         APlayerEntity *pPlayer = pPlayers->GetPlayer(iPlayer);
         if (pPlayer != TNULL) {
-            if (pPlayer->Unk7F080388() == 1)
+            if (pPlayer->IsPlayerControlled() == 1)
                 return TTRUE;
         }
     }
@@ -102,7 +102,7 @@ void Unk7F0132FC(TObject *a_pDevice)
         if (TUnk7F02FA7C::ms_pSingleton->Unk7F02FE44(0, &pSounds, &iCount) == 1) {
             TVibrator *pEntry = reinterpret_cast<TVibrator *>(
                 TUnk801956A0::ms_pSingleton->Unk7F027D18(static_cast<TInputDevice *>(a_pDevice)));
-            pEntry->Unk7F2AC144(
+            pEntry->RunScript(
                 reinterpret_cast<TInputGCDeviceController::MotorCommand *>(const_cast<TUnk800B7048Float *>(pSounds)),
                 iCount);
         }

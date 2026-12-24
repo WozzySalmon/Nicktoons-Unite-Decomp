@@ -19,8 +19,8 @@ public:
 
     // Virtual slots 34 and 11 of AWorldPropStatic (addresses' names from
     // include/game/ANTWorldEntity.h).
-    virtual void Unk7F0828CC(AEntityParams *a_pProperties);
-    virtual void Unk7F082B5C(TFLOAT a_fDelta);
+    virtual void ProcessParams(AEntityParams *a_pProperties);
+    virtual void Tick(TFLOAT a_fDelta);
 
     static TFLOAT UnkStripped() TSTRIPPED;
 

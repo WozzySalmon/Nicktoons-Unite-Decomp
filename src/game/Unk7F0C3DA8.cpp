@@ -237,7 +237,7 @@ void TUnk80195AE0::Unk7F0C404C(TINT a_iKey, TINT a_iCount)
             AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->Unk7F080774(pClass));
             pNode->m_pUnk08 = pEnemy;
             pNode->m_pUnk08->Unk7F0BCCC0(0);
-            pNode->m_pUnk08->Unk7F0823C4(0);
+            pNode->m_pUnk08->SetInHash(0);
             pNode->m_pUnk08->m_oUnk3D4.Set(7, TTRUE);
             ANTEntityManager::ms_pSingleton->Unk7F080878(pNode->m_pUnk08);
             m_aoUnk04[a_iKey].PushBack(pNode);
@@ -278,17 +278,17 @@ TUnk7F0C4380 *TUnk80195AE0::Unk7F0C4380(TINT a_iType, const TVector4 &a_rVec, co
         TMatrix44 oMatrix;
         oMatrix.SetFromQuaternion(a_rQuat);
         ANTEntityManager::Unk7F081A60(oMatrix);
-        pEnemy->Unk7F083FF4(oMatrix);
-        pEnemy->Unk7F084118(a_rVec);
+        pEnemy->SetMatrix(oMatrix);
+        pEnemy->SetPosition(a_rVec);
         pEnemy->m_iUnk3D8 = a_iUnk30;
         pEnemy->m_iUnk3DC = a_iUnk31;
         pEnemy->m_uiUnk3E0 = a_iUnk32;
-        pEnemy->Unk7F13EFD0(static_cast<ANTWorldEntity *>(a_pUnk38));
+        pEnemy->AddTarget(static_cast<ANTWorldEntity *>(a_pUnk38));
         if (a_pUnk40 != TNULL)
-            pEnemy->m_oComponents.GetBehaviour()->Unk7F1B9C04(static_cast<ANTWorldEntity *>(a_pUnk40));
+            pEnemy->m_oComponents.GetBehaviour()->SetPathNode(static_cast<ANTWorldEntity *>(a_pUnk40));
         pEnemy->Unk7F0BCCC0(1);
-        pEnemy->Unk7F0823C4(1);
-        pEnemy->Unk7F084708();
+        pEnemy->SetInHash(1);
+        pEnemy->UpdateAttachments();
         pEnemy->Unk7F0BFB04(m_iUnk1B4);
         pEnemy->SetUnkB8Bit6();
         if (a_iUnk == 1)
@@ -318,7 +318,7 @@ void TUnk80195AE0::Unk7F0C4630(AEnemy *a_pEnemy)
     if (pFound) {
         pFound->Remove();
         a_pEnemy->Unk7F0BCCC0(0);
-        a_pEnemy->Unk7F0823C4(0);
+        a_pEnemy->SetInHash(0);
         a_pEnemy->ClearUnkB8Bit6();
         ANTEntityManager::ms_pSingleton->Unk7F080878(a_pEnemy);
         m_aoUnk04[a_pEnemy->Unk145()].PushBack(pFound);

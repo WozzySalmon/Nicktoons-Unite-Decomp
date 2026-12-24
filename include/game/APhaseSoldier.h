@@ -17,18 +17,18 @@ public:
     APhaseSoldier();
     virtual ~APhaseSoldier(); // slot 1
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708(); // slot 55
+    virtual void UpdateAttachments(); // slot 55
     virtual TINT Unk7F08470C(); // slot 56
     virtual void *Unk7F0803B8(); // slot 85
     virtual TINT Unk145(); // slot 145
-    virtual void Unk7F084810(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual void Unk7F07C2F0(TINT a_iUnk = 0); // slot 133
-    virtual APhaseSoldierBehaviour *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
+    virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
+    virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
+    virtual APhaseSoldierBehaviour *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138
     virtual void Unk7F0BCCC0(TINT a_iUnk); // slot 147
     virtual void Unk7F0BF248(); // slot 167
 

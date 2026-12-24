@@ -245,7 +245,7 @@ TBOOL TUnk801956A0::Unk7F027F20(TUINT a_uiIndex) const
 void TUnk801956A0::Unk7F027F50(TINT a_iUnk, TUINT a_uiIndex)
 {
     if (a_uiIndex <= 3 && m_apCommands[a_uiIndex])
-        m_apCommands[a_uiIndex]->Unk7F2ABFA4(a_iUnk);
+        m_apCommands[a_uiIndex]->Enable(a_iUnk);
 }
 
 TInputDevice *TUnk801956A0::Unk7F027F8C() const

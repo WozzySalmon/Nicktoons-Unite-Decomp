@@ -79,7 +79,7 @@ SaveLoadSKU::SaveLoadSKU(TUnk7F240314 *a_pSaveData, TBOOL a_bBackground) : SaveL
         m_pBackground->SetDimensions(fScreenWidth, fScreenHeight);
         m_pBackground->m_iUnk3C = 0xFF;
         m_pBackground->m_uiFlags &= ~1;
-        pScreen->Unk7F2AC398(m_pBackground, pRoot);
+        pScreen->InsertChildBefore(m_pBackground, pRoot);
     }
 
     AInputMapManager *pInputMapManager = g_pInputMapManager;
@@ -140,7 +140,7 @@ void SaveLoadSKU::OnRemoval()
         m_pBackground->m_uiFlags &= ~1;
 }
 
-void SaveLoadSKU::Unk7F241110()
+void SaveLoadSKU::CancelJob()
 {
     if (m_pJob) {
         m_pJob->Unk28();
@@ -148,7 +148,7 @@ void SaveLoadSKU::Unk7F241110()
             delete m_pJob;
         m_pJob = TNULL;
     }
-    Unk7F24168C();
+    UnmountIfNeeded();
 }
 
 void SaveLoadSKU::Unk27()
@@ -217,8 +217,8 @@ TBOOL SaveLoadSKU::OnUpdate(TFLOAT a_fDeltaTime)
         m_pJob = m_pJob->Unk27(a_fDeltaTime);
         return TTRUE;
     }
-    Unk7F24168C();
-    Unk7F0111E8();
+    UnmountIfNeeded();
+    RemoveSelf();
     return TFALSE;
 }
 
@@ -271,7 +271,7 @@ void SaveLoadSKU::OnDeactivate()
     AGameState::OnDeactivate();
 }
 
-void SaveLoadSKU::Unk7F24168C()
+void SaveLoadSKU::UnmountIfNeeded()
 {
     if (m_bUnmount) {
         m_iUnmountResult = fn_80033F98(0);
@@ -279,7 +279,7 @@ void SaveLoadSKU::Unk7F24168C()
     }
 }
 
-void SaveLoadSKU::Unk7F2416D4(TINT a_iChannel, TINT a_iResult)
+void SaveLoadSKU::OnCardMounted(TINT a_iChannel, TINT a_iResult)
 {
     switch (a_iResult) {
     case 0:

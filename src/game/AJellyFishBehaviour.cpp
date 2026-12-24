@@ -51,20 +51,20 @@ void AJellyFishBehaviour::Unk9(TFLOAT a_fDeltaTime)
     AAIBehaviour::Unk9(a_fDeltaTime);
 }
 
-void AJellyFishBehaviour::Unk7F1B7760()
+void AJellyFishBehaviour::SelectSchedule()
 {
     if (m_fUnk18 > 0.0f)
         return;
 
     if (((AJellyFish *)m_pUnk0C)->Unk7F0D4B14() == 1)
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->Unk7F1C1548(0x2d);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2d);
     else
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->Unk7F1C1548(1);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(1);
 }
 
-void AJellyFishBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AJellyFishBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
-    AAIBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
 TINT AJellyFishBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
@@ -85,18 +85,18 @@ TINT AJellyFishBehaviour::Unk7F1B833C(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-void AJellyFishBehaviour::Unk7F1B88AC(TObject *, TINT a_iId, const TVector4 &)
+void AJellyFishBehaviour::HandleMessage(TObject *, TINT a_iId, const TVector4 &)
 {
     if (a_iId == 0x22) {
         if (((AJellyFish *)m_pUnk0C)->m_iUnk264 != 2)
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->Unk7F1C1548(0x2b);
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(0x2b);
     } else if (Unk7F0776EC(a_iId) != 0) {
-        if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() != 3)
-            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->Unk7F1C1548(4);
+        if (((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
+            ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AJellyFishSchedule>()->StartSchedule(4);
     }
 }
 
 // Stand-in for the stripped inline function that leaves -1.0f here.
 TFLOAT AJellyFishBehaviour::UnkStrippedFloat() { return -1.0f; }
 
-inline void AJellyFishBehaviour::Unk7F1B9C64(TUnk7F0AEBDCNode *) {}
+inline void AJellyFishBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *) {}

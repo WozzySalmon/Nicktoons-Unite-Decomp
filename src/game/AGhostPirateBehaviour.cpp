@@ -25,7 +25,7 @@ TDEFINE_CLASS(AGhostPirateBehaviour, AGhostBehaviour, 0x10000, 16);
 
 AGhostPirateBehaviour::AGhostPirateBehaviour() {}
 
-void AGhostPirateBehaviour::Unk7F1B7740(TINT a_iUnk, void *)
+void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
 {
     if (a_iUnk != 0x3A)
         return;
@@ -35,13 +35,13 @@ void AGhostPirateBehaviour::Unk7F1B7740(TINT a_iUnk, void *)
     pEntity->m_oComponents.m_pMotor->Unk13(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
 }
 
-void AGhostPirateBehaviour::Unk7F1B7760()
+void AGhostPirateBehaviour::SelectSchedule()
 {
     TINT iSchedule;
 
     if (m_fUnk18 > 0.0f)
         return;
-    if (((ANTWorldEntity *)m_pUnk0C)->Unk7F084624() == 0x83)
+    if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0x83)
         return;
     if (((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->Unk15() == 0) {
         m_fUnk18 = 0.2f;
@@ -49,45 +49,45 @@ void AGhostPirateBehaviour::Unk7F1B7760()
     }
 
     if (((TUnk7F0DE3C8 *)m_pUnk0C)->m_iUnk420 == 1) {
-        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(0x17);
+        ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(0x17);
         return;
     }
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     iSchedule = 1;
-    if (Unk7F1B9338() != 0 && IsUnkC4AtZero()) {
-        ((TUnk7F0DE3C8 *)m_pUnk0C)->Unk7F0803DC(0xF);
+    if (GetSelectedEnemy() != 0 && IsUnkC4AtZero()) {
+        ((TUnk7F0DE3C8 *)m_pUnk0C)->SetWeapon(0xF);
         iSchedule = 0x3A;
     }
-    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->Unk7F1C1548(iSchedule);
+    ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
 }
 
-TBOOL AGhostPirateBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL AGhostPirateBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
     case 0x56:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x38, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x38, -1.0f);
         break;
     case 0x57:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x39, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x39, -1.0f);
         break;
     case 0x58:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3A, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3A, -1.0f);
         break;
     case 0x59:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x3B, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x3B, -1.0f);
         break;
     case 0x5A:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x20, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x20, -1.0f);
         break;
     case 0x2A:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1, -1.0f);
         break;
     case 0x10:
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1E, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1E, -1.0f);
         break;
     default:
-        return AGhostBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+        return AGhostBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return 1;
 }
@@ -118,7 +118,7 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
     TFLOAT fBest = lbl_801984EC;
     T2DList<TUnk7F0AEBDCNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
-        if ((void *)it->m_pUnk08 != Unk7F1B9338()) {
+        if ((void *)it->m_pUnk08 != GetSelectedEnemy()) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
             if (fDistance < fBest) {
                 pBest = it;
@@ -129,7 +129,7 @@ void AGhostPirateBehaviour::Unk7F0DE7F8()
 
     // Target the nearest player other than the current target.
     if (pBest)
-        Unk7F1B9C64(pBest);
+        SetSelectedEnemy(pBest);
 }
 
 // Inline: emitted after the static initialiser.

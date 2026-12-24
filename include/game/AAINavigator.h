@@ -30,7 +30,7 @@ public:
     void Unk7F1BCC74();
     void Unk7F1BCC78();
 
-    void Unk7F1BCC7C(TBOOL a_bStopMotor);
+    void Stop(TBOOL a_bStopMotor);
     TBOOL GetEndGoal(TVector4 &a_rvOutGoal);
     TINT GetNumWaypointsLeft() const;
     TBOOL IsNearEndGoal(TFLOAT a_fDistance);
@@ -48,7 +48,7 @@ public:
                            TFLOAT a_fRadius, const TVector4 *a_pFacing);
     // Builds a path to a_rvGoal, first moved to the ground below it: the
     // local search, then the network (same arguments as BuildPathLocal).
-    TBOOL Unk7F1BD1FC(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
+    TBOOL BuildPath(const TVector4 &a_rvGoal, void *a_pUnk, TFLOAT a_fRadius,
                       const TVector4 *a_pFacing);
 
     // The schedule reads the state word at 0x18 as an integer (1 or 2).

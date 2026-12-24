@@ -108,7 +108,7 @@ TBOOL Unk7F069444(ACollisionObject *a_pObject, const TVector4 &a_rStart, TFLOAT 
 
 inline void GetRotation(TQuaternion &a_rResult, const TMatrix44 &a_rMatrix)
 {
-    TMatrix44::Unk7F293890(a_rResult, a_rMatrix);
+    TMatrix44::MatToQuat(a_rResult, a_rMatrix);
 }
 
 void TUnk7F089CDC::Unk8()

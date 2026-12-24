@@ -93,9 +93,9 @@ APropShakable::~APropShakable()
     m_oVector.Clear();
 }
 
-void APropShakable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropShakable::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
     Unk7F16AE70();
 
     a_pProperties->Unk7F069F8C(m_strUnk174, "Type");
@@ -126,7 +126,7 @@ void APropShakable::Unk7F16A690(AEntityParams *a_pProperties)
             continue;
         TUnk7F16B0DC record;
         record.m_iUnk0 = Unk7F0C877C(pClass);
-        record.m_qUnk20.Unk7F293890(*pTarget->m_pMatrix);
+        record.m_qUnk20.MatToQuat(*pTarget->m_pMatrix);
         record.m_vUnk10 = *pTarget->m_pVector;
         pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk30, "MinPickups");
         pTarget->Unk7F069B5C((TBOOL &)record.m_ucUnk31, "MaxPickups");
@@ -144,26 +144,26 @@ void APropShakable::Unk7F16A690(AEntityParams *a_pProperties)
     }
 }
 
-void APropShakable::Unk7F084654()
+void APropShakable::PostCreate()
 {
     for (TINT i = 0; i < m_oVector.Size(); i++) {
         if (!m_oVector.At(i).m_strUnk34.IsEmpty()) {
-            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::Unk7F0835F0(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
+            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
         } else {
             m_oVector.At(i).m_pUnk38 = TNULL;
         }
     }
-    AWorldPropAnimated::Unk7F084654();
+    AWorldPropAnimated::PostCreate();
 }
 
-void APropShakable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropShakable::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk1A8 > 0.0f)
         m_fUnk1A8 -= a_fDeltaTime;
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 }
 
-void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     if (m_iUnk1BC != 0 && !(m_iUnk1BC == 1 && m_iUnk1B8 == 0))
         return;
@@ -182,8 +182,8 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             // The asm calls slot 74 on the pickup with this and the offset.
             APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->Unk7F14AA28(iType));
             if (pSpawned) {
-                pSpawned->Unk7F084118(m_vTranslation);
-                pSpawned->Unk7F083FF4(Unk7F083F24());
+                pSpawned->SetPosition(m_vTranslation);
+                pSpawned->SetMatrix(GetTransform());
                 pSpawned->Unk7F1429D8((ACollisionManager2 *)this, vecTo);
             }
         }
@@ -207,7 +207,7 @@ void APropShakable::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
         if (m_apUnk19C[m_iUnk1AC]) {
             m_apUnk19C[m_iUnk1AC]->m_pUnk400 = this;
-            m_apUnk19C[m_iUnk1AC]->Unk7F13EFD0(Unk7F13F218());
+            m_apUnk19C[m_iUnk1AC]->AddTarget(GetFirstTarget());
             m_apUnk19C[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
             m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
             if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {

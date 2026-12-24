@@ -15,8 +15,8 @@ public:
     APropSwitchQuarterBackSmash();
     virtual ~APropSwitchQuarterBackSmash();
 
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084654(); // slot 35
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void PostCreate(); // slot 35
     virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
 
     // The helpers in this unit: the first recognises Jimmy (slot 24 is 0x87

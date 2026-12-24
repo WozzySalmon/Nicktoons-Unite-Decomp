@@ -17,12 +17,12 @@ public:
     AIceCube();
     virtual ~AIceCube();
 
-    virtual void Unk7F082B5C(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
-    virtual void Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
+    virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
+    virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
+    virtual TFLOAT GetEyeHeight(); // slot 36
     virtual TBOOL Unk7F084694(); // slot 47
-    virtual void Unk7F082B04(const TVector4 &a_rcColour); // slot 66
+    virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     void Unk7F1FC59C(ANTWorldEntity *a_pEntity);
     void Unk7F1FC89C();

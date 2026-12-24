@@ -23,19 +23,19 @@ public:
     virtual void SetUnk10(TINT a_iUnk); // slot 4
     virtual void Unk8(); // slot 8
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
-    virtual void Unk7F1B9C00(TINT a_iUnk); // slot 11
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
-    virtual void Unk7F1B7760(); // slot 14
-    virtual TVector4 Unk7F1B79E8(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
+    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void SelectSchedule(); // slot 14
+    virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT Unk7F1B9C14(); // slot 29
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
-    virtual void Unk7F1B8028(); // slot 36
-    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
-    virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
-    virtual TFLOAT Unk7F1B9C38(ANTWorldEntity *a_pEnemy); // slot 43
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void UpdateEnvironment(); // slot 36
+    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
+    virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT Unk7F1B9C44(); // slot 44
     virtual TFLOAT Unk7F1B9C50(); // slot 45
     // Slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread). Returns

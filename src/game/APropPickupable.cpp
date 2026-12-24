@@ -107,9 +107,9 @@ APropPickupable::~APropPickupable()
 {
 }
 
-void APropPickupable::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropPickupable::ProcessParams(AEntityParams *a_pProperties)
 {
-    AWorldPropAnimated::Unk7F0828CC(a_pProperties);
+    AWorldPropAnimated::ProcessParams(a_pProperties);
 
     TFLOAT fWeight;
     if (a_pProperties->Unk7F069C10(fWeight, "ObjectWeight"))
@@ -139,7 +139,7 @@ void APropPickupable::Unk88(TVector4 *a_pVectors, TVector4 *a_pVector,
     AWorldPropAnimated::Unk7F13D4A4(&oMatrix, &oVec, a_szName);
     m_iUnk18C = a_iUnk18C;
     m_iUnk1FC = a_iUnk1FC;
-    Unk7F084654();
+    PostCreate();
 }
 
 // The holder passed as a TObject. Casting a reference parameter leaves out
@@ -149,16 +149,16 @@ static inline ANTWorldEntity &AsWorldEntity(TObject &a_rObject)
     return static_cast<ANTWorldEntity &>(a_rObject);
 }
 
-void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropPickupable::Tick(TFLOAT a_fDeltaTime)
 {
-    AWorldPropAnimated::Unk7F082B5C(a_fDeltaTime);
+    AWorldPropAnimated::Tick(a_fDeltaTime);
 
     if (m_iUnk1A4 == 1 || (m_iUnk248 == 1 && m_iUnk1A8 == 1)) {
         switch (m_iUnk1F0) {
         case 1:
             m_fUnk1F4 -= a_fDeltaTime;
             if (m_fUnk1F4 < 0.0f) {
-                Unk7F08461C(0);
+                SetVisible(0);
                 m_iUnk1F0 = 2;
                 m_fUnk1F4 = 3.0f;
             }
@@ -166,9 +166,9 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         case 2:
             m_fUnk1F4 -= a_fDeltaTime;
             if (m_fUnk1F4 < 0.0f) {
-                Unk7F08461C(1);
+                SetVisible(1);
                 m_iUnk1F0 = 0;
-                Unk7F083FF4(m_oMat1B0);
+                SetMatrix(m_oMat1B0);
                 m_iUnk248 = 0;
                 ClearUnkB8Bit6();
             }
@@ -192,7 +192,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TMatrix44 oMatrix;
         oMatrix.SetFromQuaternion(oQuat);
         oMatrix.SetTranslation(GetTranslation());
-        Unk7F083FF4(oMatrix);
+        SetMatrix(oMatrix);
     }
 
     // y grows by the weight each second, up to 18.
@@ -213,21 +213,21 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         oCallback.m_pUnk8 = m_pUnk194;
 
     TINT iOut;
-    ACollisionObject *pHit = static_cast<ACollisionObject *>(ACollisionManager2::GetSingleton()->Unk7F063110(
-        Unk7F0847A8(), *Unk7F084640(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetUnk20(), &oCallback, 0,
+    ACollisionObject *pHit = static_cast<ACollisionObject *>(ACollisionManager2::GetSingleton()->CollideSweptAABB(
+        GetCentre(), *GetHalfSize(), oDir, &fDistance, &oHitNormal, 0.0f, &iOut, GetUnk20(), &oCallback, 0,
         GetUnk24(), 0x27));
     if (m_iUnk19C == 1 && oCallback.m_iUnkC == 0)
         m_iUnk19C = 0;
 
     if (pHit == TNULL) {
         // Nothing in the way: move the whole step (less a little).
-        Unk7F084118(GetTranslation() + oDir * (fDistance * 0.95f));
+        SetPosition(GetTranslation() + oDir * (fDistance * 0.95f));
 
         if (m_iUnk20C == 1) {
             ANTWorldEntity *pTarget = m_pUnk210;
             if (TVector4::DistanceSqXZ(GetTranslation(), pTarget->GetTranslation()) < 0.01f) {
                 m_vUnk170.x = m_vUnk170.z = 0.0f;
-                pTarget->Unk7F08467C(this, 0);
+                pTarget->OnTriggered(this, 0);
                 m_pUnk210 = TNULL;
                 m_iUnk20C = 0;
             }
@@ -251,7 +251,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
         if (pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass)) {
             ANTWorldEntity &rEntity = AsWorldEntity(*pHit->m_pUnk34);
             TPString8 oName;
-            rEntity.Unk7F0836B8(*this, &pHit->m_vUnk10, &oHitNormal, &oName);
+            rEntity.OnTouched(*this, &pHit->m_vUnk10, &oHitNormal, &oName);
         }
 
         if (m_vUnk170.Magnitude() <= m_fUnk184 * a_fDeltaTime) {
@@ -264,7 +264,7 @@ void APropPickupable::Unk7F082B5C(TFLOAT a_fDeltaTime)
             oReflect *= fDot;
             m_vUnk170 -= oReflect;
             m_vUnk170.Multiply(m_fUnk1F8);
-            TFLOAT fUp = TMath::Abs(oHitNormal.Unk7F299154(TVector4(TVector4::VEC_NEGY)));
+            TFLOAT fUp = TMath::Abs(oHitNormal.DotProduct3(TVector4(TVector4::VEC_NEGY)));
             if (fUp > g_fEpsilon) {
                 m_vUnk170.x -= m_vUnk170.x * m_fUnk200 * fUp;
                 m_vUnk170.z -= m_vUnk170.z * m_fUnk200 * fUp;
@@ -280,7 +280,7 @@ static inline TFLOAT DotProductXZ(const TVector4 &a_rcVec1, const TVector4 &a_rc
     return a_rcVec1.x * a_rcVec2.x + a_rcVec1.z * a_rcVec2.z;
 }
 
-void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
+void APropPickupable::HandleMessage(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
 {
     switch (a_iId) {
     case 0x88:
@@ -298,7 +298,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             TBOOL bFound = TFALSE;
             oDir = pEntity->m_vTranslation - GetTranslation();
             oDir.NormaliseXZ();
-            TVector4 oFacing = m_pUnk194->Unk7F084050();
+            TVector4 oFacing = m_pUnk194->GetFacing();
             if (DotProductXZ(oDir, oFacing) > 0.0f ||
                 TVector4::DistanceXZ(pEntity->m_vTranslation, m_vTranslation) < 0.25f)
                 bFound = TTRUE;
@@ -317,14 +317,14 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                 m_iUnk20C = 1;
                 m_pUnk210 = pEntity;
                 if (fTime > 0.3f) {
-                    m_qUnk230.Unk7F293890(Unk7F083F24());
-                    m_qUnk220.Unk7F293890(pEntity->Unk7F083F24());
+                    m_qUnk230.MatToQuat(GetTransform());
+                    m_qUnk220.MatToQuat(pEntity->GetTransform());
                     m_fUnk244 = 0.0f;
                     m_fUnk240 = 1.0f / fTime;
                 } else {
-                    TMatrix44 oMatrix = pEntity->Unk7F083F24();
+                    TMatrix44 oMatrix = pEntity->GetTransform();
                     oMatrix.SetTranslation(m_vTranslation);
-                    Unk7F083FF4(oMatrix);
+                    SetMatrix(oMatrix);
                 }
                 goto done;
             }
@@ -335,7 +335,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
             TVector4 vUnused;
             m_iUnk20C = 0;
             m_pUnk210 = TNULL;
-            m_vUnk170 = m_pUnk194->Unk7F084050();
+            m_vUnk170 = m_pUnk194->GetFacing();
             m_vUnk170.w = 1.0f;
             m_vUnk170.NormaliseXZ();
             if (a_iId == 0x89) {
@@ -361,7 +361,7 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
         return;
     }
     case 0x68:
-        Unk7F08461C(0);
+        SetVisible(0);
         m_iUnk248 = 1;
         return;
     }
@@ -397,7 +397,7 @@ void APropPickupable::Unk84(TINT a_iUnk)
     }
 }
 
-void APropPickupable::Unk7F084654()
+void APropPickupable::PostCreate()
 {
     if (Unk7F0846A4(TNULL)) {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -411,8 +411,8 @@ void APropPickupable::Unk7F084654()
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         oModel->m_uiUnk14 &= ~8;
     }
-    m_oMat1B0 = Unk7F083F24();
-    AWorldPropAnimated::Unk7F084654();
+    m_oMat1B0 = GetTransform();
+    AWorldPropAnimated::PostCreate();
 }
 
 void APropPickupable::Unk7F169CE0(TObject &a_rObject)
@@ -435,9 +435,9 @@ ANTWorldEntity *APropPickupable::Unk7F169D44()
             continue;
         if (TVector4::DistanceSq(m_pUnk194->m_vTranslation, pResults[i].m_pEntity->m_vTranslation) >= fMaxDistSq)
             continue;
-        TVector4 vA = m_pUnk194->Unk7F0847A8();
-        TVector4 vB = pResults[i].m_pEntity->Unk7F0847A8();
-        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->Unk7F084640()))
+        TVector4 vA = m_pUnk194->GetCentre();
+        TVector4 vB = pResults[i].m_pEntity->GetCentre();
+        if (Unk7F169EA4(&vA, &vB, pResults[i].m_pEntity->GetHalfSize()))
             pFound = pResults[i].m_pEntity;
     }
     return pFound;
@@ -456,7 +456,7 @@ TBOOL APropPickupable::Unk7F169EA4(TVector4 *a_pA, TVector4 *a_pB, TVector4 *a_p
 void APropPickupable::Unk7F169F20(TObject &a_rObject)
 {
     Unk7F169CE0(*((ACollisionObject *)&a_rObject)->m_pUnk34);
-    Unk7F084650(static_cast<TObject *>(this), 0x6E, TNULL);
+    HandleMessage(static_cast<TObject *>(this), 0x6E, TNULL);
     m_pUnk208 = TNULL;
 }
 
@@ -468,7 +468,7 @@ void APropPickupable::Unk7F169F7C()
     // The original tests the first result on every pass (a game bug).
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (pResults->m_pEntity != this)
-            pResults[i].m_pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
+            pResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(this), 0x6F, &m_vTranslation);
     }
 }
 

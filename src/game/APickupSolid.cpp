@@ -47,17 +47,17 @@ void APickupSolid::Unk7F142384()
     APickup2::Unk7F142384();
 }
 
-void APickupSolid::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APickupSolid::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk158 != 0)
         return;
 
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
     if ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2) {
-        TMatrix44 oTransform = Unk7F083F24();
+        TMatrix44 oTransform = GetTransform();
         oTransform.Unk7F2932B8(a_fDeltaTime);
-        Unk7F083FF4(oTransform);
-        APickup2::Unk7F082B5C(a_fDeltaTime);
+        SetMatrix(oTransform);
+        APickup2::Tick(a_fDeltaTime);
     }
     if (m_iUnk184 == 1) {
         m_fUnk190 -= a_fDeltaTime;
@@ -125,8 +125,8 @@ void APickupSolid::Unk7F147EC4(TFLOAT a_fDeltaTime)
             }
         }
     } else {
-        Unk7F08461C(0);
-        Unk7F0823C4(TFALSE);
+        SetVisible(0);
+        SetInHash(TFALSE);
         Unk7F1423E4();
     }
 }
@@ -139,9 +139,9 @@ void APickupSolid::Unk7F148004()
     TFLOAT fScale = m_vUnk120.Magnitude() * 0.1f;
     m_pUnk180->Unk7F22BE9C(TMath::Min(fScale, 1.0f));
 
-    TVector4 vPos = Unk7F0847A8();
+    TVector4 vPos = GetCentre();
     m_pUnk180->m_vUnk10 = vPos;
-    TMatrix44 oTransform = Unk7F083F24();
+    TMatrix44 oTransform = GetTransform();
     m_pUnk180->m_vUnk90 = oTransform.AsBasisVector4(BASISVECTOR_RIGHT);
 }
 
@@ -156,7 +156,7 @@ void APickupSolid::Unk7F148100()
     pEffect->Unk7F22B778(1, TTRUE);
     TUnk8019599C *pSingleton = TUnk8019599C::ms_pSingleton;
     pEffect->m_fUnk60 = 1.0f / pSingleton->m_pUnk34->m_fUnk18C;
-    Unk7F0827A0();
+    UpdateRadius();
     TFLOAT fRadius = m_fUnk80 * 1.6f;
         pEffect->m_fUnk64 = fRadius * 0.5f;
     pEffect->Unk7F229B7C(1.0f / 60.0f);

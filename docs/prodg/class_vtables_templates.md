@@ -315,9 +315,9 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   base in a register. A plain member access (`m_pAnimD0`, `m_iUnk24`) or
   `static_cast<Base *>(this)->m` folds the offset into one displacement;
   a local `ANTCharEntity *pSelf = this;` used for those accesses and for
-  the base's calls (`pSelf->Unk7F084050()`) gives the original's register.
+  the base's calls (`pSelf->GetFacing()`) gives the original's register.
 - **`addi r9,this,0x10` then `mr rN,r9`:** the conversion was computed for
-  an earlier use (an implicit call such as `Unk7F084050()`, or an inline
+  an earlier use (an implicit call such as `GetFacing()`, or an inline
   base method such as `GetAnimatable()`), and the local base pointer is
   declared after it; CSE turns the local into a copy.
 - **A second copy of `this + 0x10` live only in one branch:** that branch
@@ -325,7 +325,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   other code uses implicit calls (AJellyFishHarvester `Unk7F0BCCC0`).
 - Found on AJellyFishHarvester (`Unk7F0BCCC0` matched; `Unk7F0E5FD8`,
   `Unk7F0E4AA8`) and AGoddardISD (`Unk7F0E9270`, `Unk7F0E966C`,
-  `Unk7F084650`).
+  `HandleMessage`).
 - **Hand-written vector classes whose functions sit among a template's
   instances were template instances too.** Under `-frepo` the chosen
   template functions come after the unit's ordinary functions in the order

@@ -144,15 +144,15 @@ void ASSeqState::OnInsertion()
     TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(0);
+        pEntity->SetVisible(0);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(0);
+        pEntity->SetVisible(0);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(0);
+        pEntity->SetVisible(0);
     if (!g_oTheApp.m_unkBC)
         pController->m_pFade->Reset(TTRUE);
 }
@@ -170,15 +170,15 @@ void ASSeqState::OnRemoval()
     TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(1);
+        pEntity->SetVisible(1);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(1);
+        pEntity->SetVisible(1);
     sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->Unk7F081A3C(sName);
     if (pEntity)
-        pEntity->Unk7F08461C(1);
+        pEntity->SetVisible(1);
 
     TUnk80195D14::ms_pSingleton->m_Unk2B0.Unk7F1DFD80(1);
     TUnk7F218C84 *pOverlay = &m_oUnkD0;
@@ -235,7 +235,7 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
         TUnk80195AE0::ms_pSingleton->Unk7F0C4894(23);
     }
     if (!m_pUnkC4) {
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
     if (TUnk80195F10::ms_pSingleton->Unk7F23F120()) {
@@ -269,11 +269,11 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
     TUnk80195C20::ms_pSingleton->Unk7F16D41C(a_fDeltaTime);
     TUnk80195D30::ms_pSingleton->Unk7F1D8C40(a_fDeltaTime);
     TUnk80195F00::ms_pSingleton->Unk7F23A4AC(a_fDeltaTime);
-    TUnk80195960::ms_pSingleton->Unk7F082B5C(a_fDeltaTime);
+    TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
     TUnk80195C50::ms_pSingleton->Unk7F1AC0D4(TUnk80195670::ms_pSingleton->GetUnk4());
 
     if (m_pUnkC4->m_bPlaying == 0) {
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
     if (TUnk80195F00::ms_pSingleton->m_pFade->Unk7F23CDAC() && !IsMessageShown())
@@ -363,7 +363,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
         Unk7F2AEFB4();
     }
     T2GUITextureSection *pEntry = Unk7F23E918(a_iCharacter);
-    pIcon->Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
+    pIcon->Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
     // As in TUnk7F1CE810::Unk7F1CE928: the material is read first and each
     // UV pair is copied with TVector2's array constructor (a load and a
@@ -410,7 +410,7 @@ void ASSeqState::Unk7F23E474(TINT a_iCharacter, TINT a_iUnk)
     pIcon->m_uiFlags |= 1u;
     if ((TUINT)(a_iCharacter - 5) <= 3U) {
         pEntry = Unk7F2AECAC("JimmyHair");
-        m_oUnk318.Unk7F2AE640((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
+        m_oUnk318.Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                     (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
         if (a_iUnk == 0) {
             T2GUIMaterial *pMaterial = pEntry->GetMaterial();

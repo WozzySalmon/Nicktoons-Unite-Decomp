@@ -12,12 +12,12 @@ class APlanktonSchedule : public AEnemySchedule {
 public:
     APlanktonSchedule();
 
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual void Unk7F1C0C58(TINT a_iUnk, TBOOL a_bUnk); // slot 15
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     // Slot 17: the original's function reads a float in f1, which the
     // shared AEnemySchedule.h declaration does not have; see notes.md.
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     virtual TFLOAT Unk7F0C7600(); // slot 19
 
     // Stand-ins for inline members removed by the linker (TSTRIPPED): they

@@ -31,14 +31,14 @@ TBOOL AActor::Unk6(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS") == 0 ||
         TStringManager::String8CompareNoCase(m_strUnk8.m_pBuffer, "harvester_SS_02") == 0) {
         if (a_iUnk1 == 1)
-            Unk7F19DCA8(1, 0x104);
+            SetSoundPlaying(1, 0x104);
         else
-            Unk7F19DCA8(0, -1);
+            SetSoundPlaying(0, -1);
     }
     return ANTWorldEntityAnimated::Unk6(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-TBOOL AActor::Unk7F19D670(const TString8 &a_rString, TINT a_iId)
+TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 {
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString);
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
@@ -49,37 +49,37 @@ TBOOL AActor::Unk7F19D670(const TString8 &a_rString, TINT a_iId)
         if (m_pAnimD0 == TNULL)
             return TFALSE;
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     } else {
         m_pAnimD0 = pManager->Unk7F02149C(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel.Get()->m_oEmitter8, this, ANTWorldEntityAnimated::ModelEventCallback, 0);
     }
 
     m_iUnk04 = a_iId;
-    Unk7F08461C(0);
-    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::Unk7F083E9C, this);
-    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, Unk7F19D934, 0);
+    SetVisible(0);
+    m_pAnimD0->GetModelRef()->Unk7F05D948(ANTWorldEntity::UpdateAttachmentsCallback, this);
+    m_oListener.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
     return TTRUE;
 }
 
-TBOOL AActor::Unk7F19D934(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL AActor::AnimationEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return Unk7F19D954(a_pCaller, a_pOwner, a_pData);
+    return HandleAnimationEvents(a_pCaller, a_pOwner, a_pData);
 }
 
-TBOOL AActor::Unk7F19D954(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL AActor::HandleAnimationEvents(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
     TUnk7F19D954Data *pData = (TUnk7F19D954Data *)a_pData;
     TINT iCount = pData->GetCount();
     for (TINT i = 0; i < iCount; i++) {
         if (pData->m_aEntries[i].m_iType == 2)
-            ((AActor *)a_pCaller)->Unk7F19D9CC((AAnimatableObject *)a_pOwner, pData->m_aEntries[i].m_pBreakpoint);
+            ((AActor *)a_pCaller)->OnHandBreakpoint((AAnimatableObject *)a_pOwner, pData->m_aEntries[i].m_pBreakpoint);
     }
     return TTRUE;
 }
 
-void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint)
+void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpointFrame *a_pBreakpoint)
 {
     TVector4 vPosition;
     TVector4 vDirection;
@@ -105,14 +105,14 @@ void AActor::Unk7F19D9CC(AAnimatableObject *a_pObject, AAnimationBreakpointFrame
         pProjectile->Unk7F174A54(this);
 }
 
-void AActor::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AActor::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk164 != -1)
         ASoundManager::ms_pSingleton->Unk7F03D92C(m_iUnk164, m_vTranslation, 0.0f);
-    ANTWorldEntityAnimated::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntityAnimated::Tick(a_fDeltaTime);
 }
 
-void AActor::Unk7F19DCA8(TINT a_iEnable, TINT a_iSound)
+void AActor::SetSoundPlaying(TINT a_iEnable, TINT a_iSound)
 {
     if (a_iEnable == 1) {
         if (m_iUnk164 == -1)

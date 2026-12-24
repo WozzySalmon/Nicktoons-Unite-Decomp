@@ -25,9 +25,9 @@ public:
     ADoodleBobSchedule();
     virtual ~ADoodleBobSchedule(); // slot 3
 
-    virtual void *Unk7F1C1D6C(TINT a_iUnk); // slot 11
-    virtual TBOOL Unk7F1C0EC0(TINT a_iUnk); // slot 16
-    virtual void Unk7F1C0358(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
+    virtual void *GetScheduleData(TINT a_iUnk); // slot 11
+    virtual TBOOL StartTask(TINT a_iUnk); // slot 16
+    virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
 
     // An inline member the original linker removed: its "" is the four
     // zero bytes after "bad_alloc" in this unit's .rodata (as in AActorGary.h).

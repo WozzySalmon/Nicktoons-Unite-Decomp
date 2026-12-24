@@ -84,22 +84,22 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TINT i = 0;
     m_apUnk50[i] = new TUnk7F1D3B0C(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3B48(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3AD0(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
     m_apUnk50[i] = new TUnk7F1D3A94(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->Unk7F1D0D3C(pRoot, aSlots[i].m_fX < 0.0f);
-    m_apUnk50[i]->m_pUnk78->Unk7F2AC944(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
+    m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
     // The row the prompts are in, under the last list.
     TFLOAT fListY = m_apUnk50[3]->m_pUnk78->m_oTransform.m_aVectors[2].y;
@@ -109,7 +109,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->SetDimensions(fWidth * 1.9f, 48.0f);
     m_pUnk74->SetAttachment(4, 4);
     TFLOAT fGap = 10.0f;
-    m_pUnk74->Unk7F2AC944(0.0f, fHeight * 0.5f + fListY + fGap, 0.0f);
+    m_pUnk74->SetTransform(0.0f, fHeight * 0.5f + fListY + fGap, 0.0f);
     pRoot->AddChildTail(m_pUnk74);
 
     TFLOAT fPromptX;
@@ -118,7 +118,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
     m_apUnk60[0]->Unk7F203D2C();
     m_apUnk60[0]->SetAttachment(3, 0);
-    m_apUnk60[0]->Unk7F2AC944(0.0f, 0.0f, 0.0f);
+    m_apUnk60[0]->SetTransform(0.0f, 0.0f, 0.0f);
     m_apUnk60[0]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX = fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[0]);
@@ -126,7 +126,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
     m_apUnk60[1]->Unk7F203D2C();
     m_apUnk60[1]->SetAttachment(3, 0);
-    m_apUnk60[1]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
+    m_apUnk60[1]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[1]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX += fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[1]);
@@ -134,7 +134,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
     m_apUnk60[2]->Unk7F203D2C();
     m_apUnk60[2]->SetAttachment(3, 0);
-    m_apUnk60[2]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
+    m_apUnk60[2]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[2]->GetDimensions(fPromptWidth, fPromptHeight);
     fPromptX += fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[2]);
@@ -143,7 +143,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
     m_apUnk60[3]->Unk7F203D2C();
     m_apUnk60[3]->SetAttachment(3, 0);
-    m_apUnk60[3]->Unk7F2AC944(fPromptX, 0.0f, 0.0f);
+    m_apUnk60[3]->SetTransform(fPromptX, 0.0f, 0.0f);
     m_apUnk60[3]->GetDimensions(fPromptWidth, fPromptHeight);
     m_pUnk74->AddChildTail(m_apUnk60[3]);
 
@@ -155,7 +155,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk70->SetText(T2Locale::ms_pSingleton->GetString(0x407));
     m_pUnk70->SetScale(fScale);
     m_pUnk70->SetUnk58(0);
-    m_pUnk70->Unk7F2AC944(0.0f, 15.0f, 0.0f);
+    m_pUnk70->SetTransform(0.0f, 15.0f, 0.0f);
     m_pUnk74->AddChildTail(m_pUnk70);
 
     TUnk80195730::ms_pSingleton->Unk7F03CBE8(0);

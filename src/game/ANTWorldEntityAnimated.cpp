@@ -50,12 +50,12 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
         m_pAnimD0 = pTable->Unk7F021524(a_rName.GetString(), (TINT)this, 0);
         if (m_pAnimD0) {
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
     } else {
         m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+        m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
     m_pUnkF8 = new TUnk7F022F6C(&lbl_80197624);
     for (TINT i = 0; i < 2; i++) {
@@ -100,64 +100,64 @@ ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
     m_pUnkE8 = TNULL;
 }
 
-void ANTWorldEntityAnimated::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void ANTWorldEntityAnimated::Tick(TFLOAT a_fDeltaTime)
 {
-    ANTWorldEntity::Unk7F082B5C(a_fDeltaTime);
+    ANTWorldEntity::Tick(a_fDeltaTime);
 }
 
-TINT ANTWorldEntityAnimated::Unk7F084614()
+TINT ANTWorldEntityAnimated::IsVisible()
 {
     if (m_pAnimD0)
         return m_pAnimD0->GetModelInstance()->m_uiUnk14 & 1;
     return 0;
 }
 
-void ANTWorldEntityAnimated::Unk7F08461C(TINT a_iUnk)
+void ANTWorldEntityAnimated::SetVisible(TINT a_iUnk)
 {
     if (m_pAnimD0)
-        m_pAnimD0->Unk7F021188(a_iUnk);
+        m_pAnimD0->SetVisible(a_iUnk);
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7F084EF4(void *a_pOwner, void *a_pData)
+TBOOL ANTWorldEntityAnimated::OnModelEvent(void *a_pOwner, void *a_pData)
 {
     switch (*(TINT *)a_pData) {
     case 0:
-        Unk7F082814(TTRUE);
+        OnVisibilityChanged(TTRUE);
         break;
     case 1:
-        Unk7F082814(TFALSE);
+        OnVisibilityChanged(TFALSE);
         break;
     }
     return TTRUE;
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7F084F6C(void *a_pCaller, void *a_pOwner, void *a_pData)
+TBOOL ANTWorldEntityAnimated::ModelEventCallback(void *a_pCaller, void *a_pOwner, void *a_pData)
 {
-    return ((ANTWorldEntityAnimated *)a_pCaller)->Unk7F084EF4(a_pOwner, a_pData);
+    return ((ANTWorldEntityAnimated *)a_pCaller)->OnModelEvent(a_pOwner, a_pData);
 }
 
-void ANTWorldEntityAnimated::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void ANTWorldEntityAnimated::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    ANTWorldEntity::Unk7F083FF4(a_rcTransform);
+    ANTWorldEntity::SetMatrix(a_rcTransform);
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+        m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
 }
 
-void ANTWorldEntityAnimated::Unk7F084118(const TVector4 &a_rcPosition)
+void ANTWorldEntityAnimated::SetPosition(const TVector4 &a_rcPosition)
 {
-    ANTWorldEntity::Unk7F084118(a_rcPosition);
+    ANTWorldEntity::SetPosition(a_rcPosition);
     if (m_pAnimD0)
-        m_pAnimD0->GetModelRef()->Unk7F05BBDC(Unk7F083F24());
+        m_pAnimD0->GetModelRef()->Unk7F05BBDC(GetTransform());
 }
 
-void ANTWorldEntityAnimated::Unk7F085164(const TVector4 &a_rcDirection)
+void ANTWorldEntityAnimated::SetFacingDirection(const TVector4 &a_rcDirection)
 {
-    ANTWorldEntity::Unk7F0840B4(a_rcDirection, TVector4::VEC_NEGY);
+    ANTWorldEntity::SetFacing(a_rcDirection, TVector4::VEC_NEGY);
     if (m_pAnimD0)
         m_pAnimD0->GetModelRef()->Unk7F05BF78(a_rcDirection);
 }
 
-void ANTWorldEntityAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
+void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 strModel;
     if (a_pProperties->Unk7F069F8C(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {
@@ -167,14 +167,14 @@ void ANTWorldEntityAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
             m_pAnimD0 = pTable->Unk7F021524(strModel.GetString(), (TINT)this, 0);
             if (m_pAnimD0) {
                 TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-                m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+                m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
             }
         } else {
             m_pAnimD0 = pTable->Unk7F02149C(pFound, (TINT)this, 0);
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+            m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
         }
-        Unk7F08461C(1);
+        SetVisible(1);
     }
     if (a_pProperties->Unk7F069F8C(m_strUnkEC, "Animation") && ((const TString8 *)m_strUnkEC)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
@@ -190,19 +190,19 @@ void ANTWorldEntityAnimated::Unk7F0828CC(AEntityParams *a_pProperties)
             m_pAnimD0->PlayAnimation(m_strUnkEC);
         }
     }
-    ANTWorldEntity::Unk7F0828CC(a_pProperties);
+    ANTWorldEntity::ProcessParams(a_pProperties);
 }
 
-void ANTWorldEntityAnimated::Unk7F084654()
+void ANTWorldEntityAnimated::PostCreate()
 {
     if (m_pAnimD0)
         TUnk7F02132C::ms_pSingleton->Unk7F0215AC(m_pAnimD0);
 }
 
-void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
+void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
 {
     if (m_pAnimD0 == TNULL) {
-        ANTWorldEntity::Unk7F083414(a_pPlanes, a_iCount);
+        ANTWorldEntity::UpdateVisibility(a_pPlanes, a_iCount);
         return;
     }
     TVector4 vCentre;
@@ -242,11 +242,11 @@ void ANTWorldEntityAnimated::Unk7F083414(void *a_pPlanes, TINT a_iCount)
 
     SetUnkB8(0x10, bVisible);
 
-    if (Unk7F084614()) {
+    if (IsVisible()) {
         if (m_ucUnkB8 & 0x10)
-            Unk7F083C50();
+            PreRenderUpdate();
         else
-            Unk7F084708();
+            UpdateAttachments();
     }
 }
 
@@ -294,25 +294,25 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
             m_iUnkF4 = pAnim->m_iLoops;
             m_iUnkF0 = pAnim->m_iLoops == -1;
             m_iUnk30 = 3;
-            Unk7F084810(4, -1.0f);
+            SetState(4, -1.0f);
         }
         break;
     }
     case 10: {
         const ASSeq::CommandInstruction *pCommand = (const ASSeq::CommandInstruction *)a_pEvent;
         if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "particleStart") == 0) {
-            Unk7F086538(pCommand->m_szArg1, pCommand->m_szArg2);
+            StartParticleEffect(pCommand->m_szArg1, pCommand->m_szArg2);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "particleStop") == 0) {
-            Unk7F0867E8(pCommand->m_szArg1);
+            StopParticleEffect(pCommand->m_szArg1);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "Hide") == 0) {
-            Unk7F08461C(0);
+            SetVisible(0);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "show") == 0) {
-            Unk7F08461C(1);
+            SetVisible(1);
         } else if (TStringManager::String8CompareNoCase(pCommand->m_szCommand, "attachToParentNode") == 0) {
             ANTWorldEntityAnimated *pParent = static_cast<ANTWorldEntityAnimated *>(
                 ANTEntityManager::ms_pSingleton->Unk7F081798(TString8(pCommand->m_szArg1)));
             if (pParent)
-                pParent->Unk7F0860B8(pCommand->m_szArg2, this);
+                pParent->AttachEntity(pCommand->m_szArg2, this);
         }
         break;
     }
@@ -325,16 +325,16 @@ TBOOL ANTWorldEntityAnimated::Unk5(TINT a_iEvent, void *a_pEvent)
 TBOOL ANTWorldEntityAnimated::Unk7(TINT a_iMode, void *a_pInstance, TFLOAT a_fUnk)
 {
     if (m_iUnk30 == 3)
-        return Unk7F085EEC(a_pInstance);
+        return UpdateSequenceAnimation(a_pInstance);
     return ANTWorldEntity::Unk7(a_iMode, a_pInstance, a_fUnk);
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7F085EEC(void *a_pEvent)
+TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
 {
     const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
     TBOOL bDone = TFALSE;
     TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
-    if (m_pAnimD0->Unk7F020E64(strName)) {
+    if (m_pAnimD0->IsPlayingAnimation(strName)) {
         TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->Unk7F024674();
         if (pRef->Unk7F02470C() > fEnd - 0.1f) {
@@ -348,7 +348,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F085EEC(void *a_pEvent)
                 }
             } else {
                 if (m_iUnkF0 == 0) {
-                    m_pAnimD0->Unk7F020DF4(pRef->m_pNamedAnimation->m_oName);
+                    m_pAnimD0->StopAnimation(pRef->m_pNamedAnimation->m_oName);
                     if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
                         m_pAnimD0->PlayAnimation(TPString8::Create(TUnk80196050::GetTPString8Pool(), "idle"));
                 }
@@ -363,7 +363,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F085EEC(void *a_pEvent)
     return bDone;
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7F0860B8(const TCHAR *a_szBone, ANTWorldEntity *a_pEntity)
+TBOOL ANTWorldEntityAnimated::AttachEntity(const TCHAR *a_szBone, ANTWorldEntity *a_pEntity)
 {
     TINT iBone = m_pAnimD0->GetModelRef()->Unk7F05C1C0(TString8(a_szBone));
     if (m_iNumAttachments > 1 || iBone == -1 || a_pEntity == TNULL)
@@ -379,7 +379,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F0860B8(const TCHAR *a_szBone, ANTWorldEntity 
     return TFALSE;
 }
 
-void ANTWorldEntityAnimated::Unk7F23A160(ANTWorldEntity *a_pEntity)
+void ANTWorldEntityAnimated::DetachEntity(ANTWorldEntity *a_pEntity)
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_aAttachments[i].m_pEntity == a_pEntity) {
@@ -391,7 +391,7 @@ void ANTWorldEntityAnimated::Unk7F23A160(ANTWorldEntity *a_pEntity)
     }
 }
 
-void ANTWorldEntityAnimated::Unk7F086264()
+void ANTWorldEntityAnimated::MoveAttachments()
 {
     if (m_iNumAttachments > 0) {
         for (TINT i = 0; i < 2; i++) {
@@ -400,7 +400,7 @@ void ANTWorldEntityAnimated::Unk7F086264()
                 m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aAttachments[i].m_iBone, mBone);
                 mBone.Unk7F293218(-g_fHalfPi);
                 mBone.Unk7F2932B8(g_fPi);
-                m_aAttachments[i].m_pEntity->Unk7F083FF4(mBone);
+                m_aAttachments[i].m_pEntity->SetMatrix(mBone);
             }
         }
     }
@@ -418,12 +418,12 @@ void ANTWorldEntityAnimated::Unk7F086264()
     }
 }
 
-void ANTWorldEntityAnimated::Unk7F084708()
+void ANTWorldEntityAnimated::UpdateAttachments()
 {
-    Unk7F086264();
+    MoveAttachments();
 }
 
-TBOOL ANTWorldEntityAnimated::Unk7F086538(const TCHAR *a_szName, const TCHAR *a_szBone)
+TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const TCHAR *a_szBone)
 {
     if (m_iNumParticles > 4)
         return TFALSE;
@@ -433,7 +433,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F086538(const TCHAR *a_szName, const TCHAR *a_
     TVector4 vDirection;
     if (iBone == -1) {
         vPosition = m_vTranslation;
-        TMatrix44 mTransform = Unk7F083F24();
+        TMatrix44 mTransform = GetTransform();
         vDirection = mTransform.AsBasisVector3(BASISVECTOR_UP);
     } else {
         TMatrix44 mBone;
@@ -459,7 +459,7 @@ TBOOL ANTWorldEntityAnimated::Unk7F086538(const TCHAR *a_szName, const TCHAR *a_
     return TFALSE;
 }
 
-void ANTWorldEntityAnimated::Unk7F0867E8(const TCHAR *a_szName)
+void ANTWorldEntityAnimated::StopParticleEffect(const TCHAR *a_szName)
 {
     if (m_iNumParticles != 0) {
         TUINT32 uiName = TStringManager::String8Hash(a_szName);
@@ -479,18 +479,18 @@ void ANTWorldEntityAnimated::Unk7F084620(TFLOAT a_fUnk)
         m_pAnimD0->GetModelRef()->Unk7F05C5A0(a_fUnk);
 }
 
-void ANTWorldEntityAnimated::Unk7F083C50()
+void ANTWorldEntityAnimated::PreRenderUpdate()
 {
-    ANTWorldEntity::Unk7F083C50();
+    ANTWorldEntity::PreRenderUpdate();
     if (m_pAnimD0)
         m_pAnimD0->GetModelRef()->Unk7F05D8B4();
 }
 
-void ANTWorldEntityAnimated::Unk7F086A10()
+void ANTWorldEntityAnimated::ConnectModelEvents()
 {
     m_oListenerD4.Disconnect();
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-    m_oListenerD4.Connect(&oModel->m_oEmitter8, this, Unk7F084F6C, 0);
+    m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
 }
 
 TClass ANTWorldEntityAnimated::ms_oClass("ANTWorldEntityAnimated", &ANTWorldEntity::ms_oClass,

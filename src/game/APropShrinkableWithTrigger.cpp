@@ -16,16 +16,16 @@ APropShrinkableWithTrigger::APropShrinkableWithTrigger()
 
 APropShrinkableWithTrigger::~APropShrinkableWithTrigger() {}
 
-void APropShrinkableWithTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropShrinkableWithTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropShrinkable::Unk7F0828CC(a_pProperties);
+    APropShrinkable::ProcessParams(a_pProperties);
 }
 
-void APropShrinkableWithTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropShrinkableWithTrigger::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk160 == 3 && m_iUnk190 == 0) {
-        Unk7F13F218()->Unk7F08467C(this, TNULL);
+        GetFirstTarget()->OnTriggered(this, TNULL);
         m_iUnk190 = 1;
     }
-    APropShrinkable::Unk7F082B5C(a_fDeltaTime);
+    APropShrinkable::Tick(a_fDeltaTime);
 }

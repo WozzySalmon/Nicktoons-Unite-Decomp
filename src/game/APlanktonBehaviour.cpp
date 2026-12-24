@@ -22,25 +22,25 @@ APlanktonBehaviour::APlanktonBehaviour() {}
 
 APlanktonBehaviour::~APlanktonBehaviour() {}
 
-TBOOL APlanktonBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL APlanktonBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     switch (a_iArg2) {
-    case 0xB2: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x74, -1.0f); break;
-    case 0xB5: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x4E, -1.0f); break;
-    case 0xB6: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x75, -1.0f); break;
-    case 0xB3: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x67, -1.0f); break;
-    case 0xB4: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x68, -1.0f); break;
-    case 0xB7: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x76, -1.0f); break;
-    case 0xB8: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x77, -1.0f); break;
-    case 0xB9: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x78, -1.0f); break;
-    case 0xBA: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x79, -1.0f); break;
-    case 0xBB: ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(0x1D, -1.0f); break;
-    default: return AEnemyBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+    case 0xB2: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x74, -1.0f); break;
+    case 0xB5: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x4E, -1.0f); break;
+    case 0xB6: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x75, -1.0f); break;
+    case 0xB3: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x67, -1.0f); break;
+    case 0xB4: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x68, -1.0f); break;
+    case 0xB7: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x76, -1.0f); break;
+    case 0xB8: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x77, -1.0f); break;
+    case 0xB9: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x78, -1.0f); break;
+    case 0xBA: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x79, -1.0f); break;
+    case 0xBB: ((ANTWorldEntity *)m_pUnk0C)->SetState(0x1D, -1.0f); break;
+    default: return AEnemyBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
     }
     return 1;
 }
 
-void APlanktonBehaviour::Unk7F1B7760()
+void APlanktonBehaviour::SelectSchedule()
 {
     APlankton *pPlankton = (APlankton *)((TUINT8 *)m_pUnk0C - 0x10);
     if (m_fUnk18 > 0.0f)
@@ -48,7 +48,7 @@ void APlanktonBehaviour::Unk7F1B7760()
     if (TUnk80195F00::ms_pSingleton->Unk7F23AC40() != 0)
         return;
 
-    Unk7F1B8028();
+    UpdateEnvironment();
     pPlankton->Unk7F107A98();
     TINT iSchedule = 0x8A;
     switch (pPlankton->m_iUnk428) {
@@ -60,7 +60,7 @@ void APlanktonBehaviour::Unk7F1B7760()
         iSchedule = 0x8D;
 
     APlanktonSchedule *pSchedule = ((ANTWorldEntity *)m_pUnk0C)->FindComponent<APlanktonSchedule>();
-    pSchedule->Unk7F1C1548(iSchedule);
+    pSchedule->StartSchedule(iSchedule);
 }
 
 TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
@@ -105,7 +105,7 @@ TBOOL APlanktonBehaviour::Unk7F0C14B8(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     return bResult;
 }
 
-TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
+TUnk7F0AEBDCNode *APlanktonBehaviour::ChooseEnemy()
 {
     TVector4 oPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     TUnk7F0AEBDCNode *pBest = TNULL;
@@ -115,9 +115,9 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
 
     for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         ANTCharEntity *pEntity = it->m_pUnk08;
-        if (pEntity->Unk7F084688())
+        if (pEntity->IsDead())
             continue;
-        if (pEntity->Unk7F080388()) {
+        if (pEntity->IsPlayerControlled()) {
             TFLOAT fDistance = TVector4::DistanceSq(oPosition, it->m_pUnk08->m_vTranslation);
             if (fBest == -1.0f || fDistance < fBest) {
                 fBest = fDistance;
@@ -137,7 +137,7 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::Unk7F1B9C6C()
     if (pAlternate != TNULL)
         return pAlternate;
     Unk7F0C35D4();
-    return (TUnk7F0AEBDCNode *)Unk7F1B9280();
+    return (TUnk7F0AEBDCNode *)FindBestEnemy();
 }
 
 TBOOL APlanktonBehaviour::Unk7F0C227C(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)

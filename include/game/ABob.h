@@ -20,33 +20,33 @@ public:
     // Overrides of shared slots, in vtable order. The parent function is
     // named in the comment; the types are the parent's declarations.
     virtual TBOOL Unk6(TINT, ASSeq *, TINT); // slot 6
-    virtual void Unk7F082B5C(TFLOAT); // slot 11
-    virtual TINT Unk7F084614(); // slot 17
-    virtual void Unk7F08461C(TINT); // slot 18
-    virtual void Unk7F084810(TINT, TFLOAT); // slot 25
-    virtual TFLOAT Unk7F082CE0(); // slot 36
+    virtual void Tick(TFLOAT); // slot 11
+    virtual TINT IsVisible(); // slot 17
+    virtual void SetVisible(TINT); // slot 18
+    virtual void SetState(TINT, TFLOAT); // slot 25
+    virtual TFLOAT GetEyeHeight(); // slot 36
     virtual void Unk7F084690(); // slot 46
-    virtual void Unk7F084708(); // slot 55
+    virtual void UpdateAttachments(); // slot 55
     virtual void Unk7F084798(TINT, TINT, TINT); // slot 68
     // Inline: GCC writes it after the static initialiser, and its 0.4f
     // after the static initialiser's constants.
-    virtual TFLOAT Unk7F08479C() // slot 69
+    virtual TFLOAT GetMarkerHeight() // slot 69
     {
         TFLOAT fHeight = 0.4f;
         TFLOAT fOffset = 0.4f;
         return fHeight - fOffset;
     }
     virtual TINT Unk7F07EB70(TINT); // slot 93
-    virtual TBOOL Unk7F0803DC(TINT); // slot 95
+    virtual TBOOL SetWeapon(TINT); // slot 95
     virtual TBOOL Unk7F0804A0(); // slot 116
-    virtual void Unk7F079990(TFLOAT a_fDeltaTime); // slot 131
-    virtual void Unk7F07A364(TFLOAT a_fDeltaTime); // slot 132
-    virtual void Unk7F07C2F0(TINT); // slot 133
-    virtual void *Unk7F079730(); // slot 134
-    virtual void Unk7F0797A4(); // slot 136
-    virtual void Unk7F080534(class AAnimationBreakpoint *, void *); // slot 138
-    virtual void Unk7F07BB8C(class AAnimationBreakpoint *, void *); // slot 140
-    virtual void Unk7F07C86C(TFLOAT); // slot 141
+    virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
+    virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
+    virtual void PlayStateAnimation(TINT); // slot 133
+    virtual void *CreateBehaviour(); // slot 134
+    virtual void CreateSchedule(); // slot 136
+    virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *, void *); // slot 138
+    virtual void OnAnimationEnd(class AAnimationBreakpoint *, void *); // slot 140
+    virtual void UpdateStateAnimation(TFLOAT); // slot 141
     virtual TBOOL Unk7F0A2B08(); // slot 146
     virtual TBOOL Unk7F09CFE4(); // slot 147
     virtual void Unk7F09C968(TINT); // slot 149
@@ -56,7 +56,7 @@ public:
     virtual TBOOL Unk7F0A56A8(); // slot 160
     virtual void Unk7F0A76E4(TINT); // slot 162
     virtual TBOOL Unk7F09C768(TINT); // slot 163
-    virtual void Unk7F0A76E8(); // slot 167
+    virtual void PlayChargeAnimation(); // slot 167
     virtual void Unk7F0A76EC(TINT); // slot 168
     virtual void Unk7F0A76F8(); // slot 171
     virtual TBOOL Unk7F09C7FC(); // slot 175
@@ -68,21 +68,21 @@ public:
     virtual const TCHAR *Unk195(); // slot 195: pure in the parent
     virtual TINT Unk7F0A771C(); // slot 196
     virtual TINT Unk7F0A7724(TINT); // slot 197
-    virtual void Unk7F08E640(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C
+    virtual void SetSoaked(TINT a_iSoaked); // slot 199: new in ABob; sets m_iUnk55C
 
     // Other members of this unit (address names).
     void Unk7F08CED4();
     void Unk7F08D040();
     TBOOL Unk7F08D0C4(TINT);
     void Unk7F08D1A0();
-    void Unk7F08DCC4();
+    void DripWater();
     void Unk7F08DEE0(TFLOAT);
     void Unk7F08E034();
-    void Unk7F08E154();
-    TBOOL Unk7F08E9F0();
-    void Unk7F08F1C8(TINT);
-    TBOOL Unk7F08F2E0();
-    TBOOL Unk7F08FB54();
+    void CreateSoakedModel();
+    TBOOL IsAtWater();
+    void UseWater(TINT);
+    TBOOL CanSoak();
+    TBOOL HasSoakUpgrade();
 
     // ABob's own data starts at 0x540; the fields below 0x540 are in
     // ANTCharEntity.h and APlayerEntity.h.
@@ -100,7 +100,7 @@ public:
     TINT m_iUnk56C;    // 0x56C
     TINT m_iUnk570[8]; // 0x570..0x58F: drip joint names
     TFLOAT m_fUnk590;  // 0x590: the soak timer
-    AParticleEmitter *m_pUnk594; // 0x594: the drip emitter (Unk7F08DCC4 takes a particle from it)
+    AParticleEmitter *m_pUnk594; // 0x594: the drip emitter (DripWater takes a particle from it)
     TINT m_iUnk598;    // 0x598
     TFLOAT m_fUnk59C;  // 0x59C: the soak level
     TINT m_iUnk5A0;    // 0x5A0: the last random karate animation

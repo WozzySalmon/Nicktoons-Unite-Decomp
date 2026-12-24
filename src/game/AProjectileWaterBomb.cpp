@@ -151,7 +151,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     TUnk7F063540Hits oHits;
 
-    TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->Unk7F063540(
+    TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);
     if (pResult != TNULL && !pResult->m_pUnk34->IsA(&ACalamitous::ms_oClass)) {
         TVector4 vSound = vStart + vDirection * fDistance;
@@ -161,7 +161,7 @@ void AProjectileWaterBomb::Unk03(TFLOAT a_fDeltaTime)
             TObject &rObject = *pResult->m_pUnk34;
             ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
             if (rEntity.Unk7F0803B8() == TNULL) {
-                rEntity.Unk7F084650(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
+                rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
             }
         }
         Unk06();

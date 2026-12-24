@@ -29,23 +29,23 @@ AFlyingDutchman::AFlyingDutchman()
     m_pAnimD0->GetModelRef()->Unk7F05D180();
 }
 
-void AFlyingDutchman::Unk7F084654()
+void AFlyingDutchman::PostCreate()
 {
-    AActorTokenMiniGame::Unk7F084654();
+    AActorTokenMiniGame::PostCreate();
 
-    Unk7F082B04(TVector4(1.0f, 1.7f, 1.0f, 1.0f));
+    SetHalfSize(TVector4(1.0f, 1.7f, 1.0f, 1.0f));
     ACollisionObject *pFilter = m_pUnk20;
-    pFilter->m_vUnk20 = *Unk7F084640();
-    Unk7F0827A0();
+    pFilter->m_vUnk20 = *GetHalfSize();
+    UpdateRadius();
 }
 
-void AFlyingDutchman::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AFlyingDutchman::Tick(TFLOAT a_fDeltaTime)
 {
-    AActorTokenMiniGame::Unk7F082B5C(a_fDeltaTime);
+    AActorTokenMiniGame::Tick(a_fDeltaTime);
     TBOOL bLit = (m_ucUnkB8 & 0x10) >> 4;
     if (bLit) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, Unk7F084640()->y * 3.0f);
+            TUnk80195D88::ms_pSingleton->Unk7F1F85B4(this, GetHalfSize()->y * 3.0f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
@@ -65,7 +65,7 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
 void AFlyingDutchman::Unk7F084724(TVector4 &a_rOut)
 {
     if (m_iUnk4C4 == -1) {
-        CopyVector(a_rOut, Unk7F0847A8());
+        CopyVector(a_rOut, GetCentre());
     } else {
         TMatrix44 oMatrix;
         m_pAnimD0->GetModelRef()->Unk7F05C25C(m_iUnk4C4, oMatrix);

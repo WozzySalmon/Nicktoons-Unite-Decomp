@@ -127,7 +127,7 @@ TBOOL AEntityHash::Unk7F075704(ANTWorldEntity *a_pEntity, const TVector3 &a_rcPo
         a_pEntity->m_uiUnk94 = ms_uiTimeStamp;
 
         TVector4 vPos;
-        a_pEntity->Unk7F0840F0(vPos);
+        a_pEntity->GetPosition(vPos);
         TFLOAT fEntityRadius = a_pEntity->m_fUnk80;
         TFLOAT fDistSq;
         if (a_iUnk == 0) {

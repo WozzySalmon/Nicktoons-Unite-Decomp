@@ -74,7 +74,7 @@ void TUnk7F20E260::Tick(TFLOAT a_fDeltaTime)
 
 void TUnk7F20E260::Unk7F20E338(TFLOAT a_fWidth, TFLOAT a_fHeight)
 {
-    m_oPicture.Unk7F2AE640(a_fWidth, a_fHeight);
+    m_oPicture.Create(a_fWidth, a_fHeight);
 }
 
 void TUnk7F20E260::Unk7F20E35C(T2GUITextureSection *a_pMaterial)

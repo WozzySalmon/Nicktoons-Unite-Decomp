@@ -65,23 +65,23 @@ public:
 
     virtual void Unk9(TFLOAT a_fDeltaTime); // slot 9
     // Slot 11 records a task id in the history (m_aTasks).
-    virtual void Unk7F1B9C00(TINT a_iUnk); // slot 11
-    virtual void Unk7F1B7740(TINT a_iUnk, void *a_pUnk); // slot 12
+    virtual void OnScheduleStarted(TINT a_iUnk); // slot 11
+    virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual TBOOL Unk7F1B7758(); // slot 13
-    virtual TBOOL Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
+    virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
     virtual TINT Unk7F1B833C(ANTCharEntity *a_pEntity); // slot 27
-    virtual TBOOL Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2); // slot 33
+    virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     // The node of the character list at 0x24 whose entity is the player
     // a_iId belongs to (fn_7F076FD0 gives the player's index).
     TUnk7F0AEBDCNode *Unk7F0C1308(TINT a_iId);
     // The entity of that node, or TNULL.
     ANTCharEntity *Unk7F0C13B8(TINT a_iId);
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
-    virtual TBOOL Unk7F1B9CA0(); // slot 39
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual TBOOL NeedsNewEnemy(); // slot 39
     TBOOL NeedsNewTarget() TSTRIPPED;
-    virtual void Unk7F1B9C64(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *Unk7F1B9C6C(); // slot 41
-    virtual TINT Unk7F1B91EC(ANTCharEntity *a_pEntity); // slot 42
+    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     virtual void *Unk7F1B9C5C(); // slot 46: the collision callback
     virtual void Unk7F0C16F8(); // slot 47
     // Slot 48 counts the history entries of task a_iId (newest first) up to

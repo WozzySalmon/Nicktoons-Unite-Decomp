@@ -82,10 +82,10 @@ void TUnk7F1EE708::Unk7F1EE820()
     TMatrix44 oMatrix;
     m_refModel->Unk7F05BDBC(oMatrix);
     const TVector4 &rNegY = TVector4::VEC_NEGY;
-    if (TMath::Abs(pDirection->Unk7F299154(rNegY)) > 0.9f)
-        oMatrix.Unk7F2933F8(*pDirection, TVector4::VEC_POSZ);
+    if (TMath::Abs(pDirection->DotProduct3(rNegY)) > 0.9f)
+        oMatrix.LookAtDirection(*pDirection, TVector4::VEC_POSZ);
     else
-        oMatrix.Unk7F2933F8(*pDirection, rNegY);
+        oMatrix.LookAtDirection(*pDirection, rNegY);
     m_refModel->Unk7F05BBDC(oMatrix);
 }
 

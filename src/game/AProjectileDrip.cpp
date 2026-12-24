@@ -46,7 +46,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
 
     TUnk7F063540Hits oHits;
 
-    if (ACollisionManager2::ms_pSingleton->Unk7F063540(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
+    if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->Unk7F03CE84(100, m_vUnk10.AsVector3(), -1.0f);
 
         TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
@@ -55,7 +55,7 @@ void AProjectileDrip::Unk03(TFLOAT a_fDeltaTime)
             TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
             if (rHit.m_iUnk10 == 0) {
                 TVector4 vNormal = Unk7F067D3C(&rHit);
-                if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_NEGY)) >= 0.75f) {
+                if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
                     TUnk80195D60::ms_pSingleton->Unk7F1E1590(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
                     break;

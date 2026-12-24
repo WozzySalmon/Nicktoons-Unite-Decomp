@@ -108,7 +108,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             TMatrix44 oMatrix;
             m_pUnk4C->Unk7F05BDBC(oMatrix);
             oMatrix.SetTranslation(m_vUnk10);
-            oMatrix.Unk7F2933F8(vDirection, TVector4::VEC_NEGY);
+            oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
             oMatrix.Unk7F293218(DegToRad(-90.0f));
             m_pUnk4C->Unk7F05BBDC(oMatrix);
         }
@@ -123,7 +123,7 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
         TVector4 vNormal;
         TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
         TINT iOut;
-        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->Unk7F063110(
+        ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::ms_pSingleton->CollideSweptAABB(
             vStart, vBox, vDirection, &fDistance, &vNormal, 0.0f, &iOut,
             m_pUnk7C->m_pUnk20, TNULL, 0, iMask, 0x27);
         if (pHit) {
@@ -134,11 +134,11 @@ void AProjectilePopperMine::Unk03(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vHit;
                 TVector4 vHitNormal;
-                if (ACollisionManager2::ms_pSingleton->Unk7F063950(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
+                if (ACollisionManager2::ms_pSingleton->CollideRayUp(fHeight, m_pUnk7C->m_pUnk20, &vStart, &vHit,
                                                              &vHitNormal)) {
                     TMatrix44 oMatrix = TMatrix44::IDENTITY;
                     if (TMath::Abs(TVector4::DotProduct3(vHitNormal, TVector4::VEC_POSZ)) < 0.9f) {
-                        oMatrix.Unk7F2933F8(vHitNormal, TVector4::VEC_POSZ);
+                        oMatrix.LookAtDirection(vHitNormal, TVector4::VEC_POSZ);
                         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                         oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                         vForward.Negate3(vForward);
@@ -319,7 +319,7 @@ void AProjectilePopperMine::Unk7F18870C()
             if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
                 ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
                  rObject.IsA(&APlayerEntity::ms_oClass))) {
-                if (!apFound[i].m_pEntity->Unk7F084688()) {
+                if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
                         Unk7F188B00();
                         return;
@@ -329,7 +329,7 @@ void AProjectilePopperMine::Unk7F18870C()
                 }
             } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
                        pChar->m_iUnk2B4 == 0) {
-                if (!apFound[i].m_pEntity->Unk7F084688()) {
+                if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
                         Unk7F188B00();
                         return;
@@ -353,12 +353,12 @@ void AProjectilePopperMine::Unk7F1888E0()
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *p = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
-            if (!p->Unk7F084688() && !p->Unk7F0803B8())
-                p->Unk7F084650(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
+            if (!p->IsDead() && !p->Unk7F0803B8())
+                p->HandleMessage(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             const TVector4 &rPosition = m_vUnk10;
             TVector4 vPosition(rPosition);
-            apFound[i].m_pEntity->Unk7F084650(
+            apFound[i].m_pEntity->HandleMessage(
                 m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &vPosition);
         }
     }

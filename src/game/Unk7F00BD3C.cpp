@@ -76,7 +76,7 @@ void TUnk7F00BD3C::OnInsertion()
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
     m_pPanel = new T2GUIRectangle();
-    m_pPanel->Unk7F2AE640(fWidth, fHeight);
+    m_pPanel->Create(fWidth, fHeight);
     m_pPanel->SetAttachment(4, 4);
     m_pPanel->m_iUnk3C = 0xFF;
     m_pPanel->Show();
@@ -134,13 +134,13 @@ TBOOL TUnk7F00BD3C::OnUpdate(TFLOAT a_fDeltaTime)
         ARenderer::ms_pSingleton->m_iUnk58 = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     case 1:
         ARenderer::ms_pSingleton->m_iUnk58 = 1;
         if (m_pAnswer)
             *m_pAnswer = iAnswer;
-        Unk7F0111E8();
+        RemoveSelf();
         return TTRUE;
     }
     return AGameState::OnUpdate(a_fDeltaTime);

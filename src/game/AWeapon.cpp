@@ -115,11 +115,11 @@ TINT AWeapon::Unk7F18B644(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT a_iUnk
                 TVector4 oDir = pTarget->m_vTranslation -
                                 ((ANTWorldEntity *)m_pEntity)->m_vTranslation;
                 oDir.Normalise();
-                TFLOAT fDot = a_rVec.Unk7F299154(oDir);
+                TFLOAT fDot = a_rVec.DotProduct3(oDir);
                 if (fDot <= a_fDotLimit)
                     continue;
-                TVector4 oDelta = pTarget->Unk7F0847A8() - oDir * *(TFLOAT *)((TUINT8 *)pTarget + 0x80);
-                pTarget->Unk7F084650(
+                TVector4 oDelta = pTarget->GetCentre() - oDir * *(TFLOAT *)((TUINT8 *)pTarget + 0x80);
+                pTarget->HandleMessage(
                     m_pEntity ? (void *)((TUINT8 *)m_pEntity + 0x18) : TNULL, a_iUnk, &oDelta);
                 ++iHandled;
             }

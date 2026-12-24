@@ -15,7 +15,7 @@ public:
     AFleabotBossBehaviour();
     virtual ~AFleabotBossBehaviour();
 
-    virtual void Unk7F1B7760();               // slot 14
+    virtual void SelectSchedule();               // slot 14
     virtual TFLOAT Unk7F1B9C14();             // slot 29, inline
     virtual TINT Unk67();                     // slot 67
 

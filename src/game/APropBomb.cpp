@@ -63,7 +63,7 @@ APropBomb::APropBomb()
     m_fUnk270 = 0.0f;
     m_fUnk274 = 1.0f;
     m_vUnk280.Set(0.2f, 0.2f, 0.2f, 1.0f);
-    Unk7F082B04(m_vUnk280);
+    SetHalfSize(m_vUnk280);
     Unk7F126BB4(g_strUnk80196BE4);
     Unk7F126998();
 
@@ -85,7 +85,7 @@ APropBomb::APropBomb()
     m_aRefs268[1]->Unk7F05BBDC(TMatrix44::IDENTITY);
     m_aRefs268[1]->Unk7F05C010(0);
     m_aRefs268[1]->Unk7F05C808();
-    Unk7F0823C4(TFALSE);
+    SetInHash(TFALSE);
 }
 
 APropBomb::~APropBomb()
@@ -129,19 +129,19 @@ void APropBomb::Unk92(TINT a_iUnk)
     m_vUnk170 = TVector4::VEC_ZERO;
     m_iUnk204 = 0;
     m_iUnk198 = 1;
-    Unk7F0823C4(TTRUE);
-    Unk7F082B04(m_vUnk280);
+    SetInHash(TTRUE);
+    SetHalfSize(m_vUnk280);
     m_pUnk20->m_vUnk20 = m_vUnk280;
 }
 
 void APropBomb::Unk93()
 {
     m_iUnk254 = 0;
-    Unk7F08461C(0);
+    SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
     m_oRef260->Unk7F05C010(0);
     m_oRef264->Unk7F05C010(0);
-    Unk7F0823C4(TFALSE);
+    SetInHash(TFALSE);
 }
 
 void APropBomb::Unk7F1253F8()
@@ -157,10 +157,10 @@ void APropBomb::Unk7F1253F8()
 // times the size) until it is armed; 4 and 5 tick and pulse the glow; 6
 // explodes (effects, the scorch decal under it, the players' rumble and the
 // sound); 7 fades the scorch rings; 8 hands the bomb back to its manager.
-void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropBomb::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk254 != 0)
-        APropPickupable::Unk7F082B5C(a_fDeltaTime);
+        APropPickupable::Tick(a_fDeltaTime);
     if (m_iUnk254 != 3)
         m_fUnk258 -= a_fDeltaTime;
 
@@ -176,18 +176,18 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             m_fUnk270 = fScale * 0.75f + 0.25f;
             if (m_fUnk270 > 0.0f) {
-                Unk7F08461C(1);
+                SetVisible(1);
                 m_oRef260->Unk7F05C010(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
-                Unk7F082B04(m_vUnk280 * m_fUnk270);
+                SetHalfSize(m_vUnk280 * m_fUnk270);
                 m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
             } else {
-                Unk7F08461C(0);
+                SetVisible(0);
             }
         } else {
-            Unk7F08461C(1);
+            SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.0f, 1.0f, 1.0f, 1.0f));
             m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
@@ -209,22 +209,22 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             }
             m_fUnk270 = (fScale * 0.75f + 0.25f) * 1.8f;
             if (m_fUnk270 > 0.0f) {
-                Unk7F08461C(1);
+                SetVisible(1);
                 m_oRef260->Unk7F05C010(1);
                 m_pAnimD0->GetModelRef()->SetUnk20(TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f));
                 m_pAnimD0->GetModelRef()->Unk7F05C5A0(fAnim);
                 m_oRef260->m_vUnk20 = TVector4(m_fUnk270, m_fUnk270, m_fUnk270, 1.0f);
-                Unk7F082B04(m_vUnk280 * m_fUnk270);
+                SetHalfSize(m_vUnk280 * m_fUnk270);
                 m_pUnk20->m_vUnk20 = m_vUnk280 * m_fUnk270;
             } else {
-                Unk7F08461C(0);
+                SetVisible(0);
             }
         } else {
-            Unk7F08461C(1);
+            SetVisible(1);
             m_pAnimD0->GetModelRef()->SetUnk20(TVector4(1.8f, 1.8f, 1.8f, 1.0f));
             m_pAnimD0->GetModelRef()->Unk7F05C5A0(1.0f);
             m_oRef260->m_vUnk20 = TVector4(1.8f, 1.8f, 1.8f, 1.0f);
-            Unk7F082B04(m_vUnk280 * 1.8f);
+            SetHalfSize(m_vUnk280 * 1.8f);
             m_pUnk20->m_vUnk20 = m_vUnk280 * 1.8f;
             m_iUnk254 = 3;
             m_fUnk270 = 1.8f;
@@ -274,11 +274,11 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = 3.0f;
         void *pFilter = m_pUnk20;
         TVector4 vStart = m_vTranslation + TVector4::VEC_NEGY;
-        if (ACollisionManager2::ms_pSingleton->Unk7F063950(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
-            if (TMath::Abs(vNormal.Unk7F299154(TVector4::VEC_POSZ)) < 0.9f) {
+        if (ACollisionManager2::ms_pSingleton->CollideRayUp(fDistance, pFilter, &vStart, &vPos, &vNormal) == 1) {
+            if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_POSZ)) < 0.9f) {
                 vNormal.Negate3(vNormal);
                 TMatrix44 oMatrix = TMatrix44::IDENTITY;
-                oMatrix.Unk7F2933F8(vNormal, TVector4::VEC_POSZ);
+                oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
                 TVector4 vUp = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 oMatrix.AsBasisVector4(BASISVECTOR_UP) = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
                 vUp.Negate3(vUp);
@@ -302,7 +302,7 @@ void APropBomb::Unk7F082B5C(TFLOAT a_fDeltaTime)
             m_aRefs268[0]->Unk7F05C010(0);
             m_aRefs268[1]->Unk7F05C010(0);
         }
-        Unk7F08461C(0);
+        SetVisible(0);
         m_pUnk20->m_iUnk38 = 0;
         m_oRef264->Unk7F05C010(0);
         m_oRef260->Unk7F05C010(0);
@@ -380,9 +380,9 @@ void APropBomb::Unk7F126804()
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
-        if (pEntity->Unk7F0846BC() && !pEntity->Unk7F084688()) {
-            if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->Unk7F084624() == 0x77)
-                pEntity->Unk7F0836B8(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
+        if (pEntity->Unk7F0846BC() && !pEntity->IsDead()) {
+            if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->GetState() == 0x77)
+                pEntity->OnTouched(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
             else if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) {
                 m_fUnk258 = 0.0f;
                 m_iUnk254 = 6;
@@ -401,7 +401,7 @@ void APropBomb::Unk7F126998()
             pList->Unk7F067E24((ACollisionModelSet *)iSet, (TUnk7F0674F8 *)m_pAnimD0->GetModelRef()->m_pUnk04);
             m_pUnk20->m_pList = pList;
         } else {
-            m_pUnk20->m_vUnk20 = *Unk7F084640();
+            m_pUnk20->m_vUnk20 = *GetHalfSize();
         }
     }
     m_pUnk20->m_iUnk38 = 0;
@@ -419,35 +419,35 @@ void APropBomb::Unk7F126BB4(TPString8 &a_rName)
     m_pAnimD0->GetModelRef()->Unk7F05C808();
 }
 
-void APropBomb::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropBomb::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
     Unk7F126DE0();
 }
 
-void APropBomb::Unk7F084118(const TVector4 &a_rcPosition)
+void APropBomb::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
     Unk7F126DE0();
 }
 
-void APropBomb::Unk7F08461C(TINT a_iUnk)
+void APropBomb::SetVisible(TINT a_iUnk)
 {
-    ANTWorldEntityAnimated::Unk7F08461C(a_iUnk);
+    ANTWorldEntityAnimated::SetVisible(a_iUnk);
     if (m_pAnimD0)
-        m_pAnimD0->Unk7F021188(a_iUnk);
+        m_pAnimD0->SetVisible(a_iUnk);
 }
 
-void APropBomb::Unk7F083C50()
+void APropBomb::PreRenderUpdate()
 {
-    ANTWorldEntityAnimated::Unk7F083C50();
+    ANTWorldEntityAnimated::PreRenderUpdate();
     m_oRef260->Unk7F05D8B4();
     m_oRef264->Unk7F05D8B4();
 }
 
 void APropBomb::Unk7F126DE0()
 {
-    TVector4 vPosition = Unk7F083F24().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vPosition = GetTransform().AsBasisVector4(BASISVECTOR_UP);
     vPosition.Multiply(m_fUnk270 * -0.2f);
     vPosition = GetTranslation() + vPosition;
     m_oRef260->Unk7F05BEC0(vPosition);
@@ -488,14 +488,14 @@ void APropBomb::Unk7F126EE8()
         for (TUINT32 i = 0; i < iCount; i++) {
             ANTWorldEntity *pEntity = oEntities[i];
             TObject &rObject = *pEntity;
-            if (pEntity->Unk7F084614() == 1) {
+            if (pEntity->IsVisible() == 1) {
                 if (rObject.IsA(&AEnemy::ms_oClass) == TTRUE || rObject.IsA(&APropInteractable::ms_oClass) == TTRUE)
-                    pEntity->Unk7F084650(static_cast<TObject *>(this), iUnk, &m_vTranslation);
+                    pEntity->HandleMessage(static_cast<TObject *>(this), iUnk, &m_vTranslation);
                 else if (rObject.IsA(&APlayerEntity::ms_oClass) == TTRUE && pEntity == m_pUnk194) {
-                    pEntity->Unk7F084650(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
+                    pEntity->HandleMessage(static_cast<TObject *>(this), 0x6D, &m_vTranslation);
                     ((APlayerEntity *)pEntity)->Unk7F0A4FAC();
                 } else
-                    pEntity->Unk7F084650(static_cast<TObject *>(this), iType, &m_vTranslation);
+                    pEntity->HandleMessage(static_cast<TObject *>(this), iType, &m_vTranslation);
             }
         }
     }
@@ -518,7 +518,7 @@ TBOOL APropBomb::Unk7F127260(ANTWorldEntity *a_pEntity) const
     return bResult;
 }
 
-void APropBomb::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
+void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 {
     ANTWorldEntity *pOther = m_pUnk208;
     if (pOther && !pOther->IsA(&APlankton::ms_oClass)) {
@@ -529,7 +529,7 @@ void APropBomb::Unk7F084650(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_fUnk258 = 0.0f;
         }
     }
-    APropPickupable::Unk7F084650(a_pUnk, a_iUnk, a_pOut);
+    APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
 TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
@@ -559,7 +559,7 @@ void APropBomb::Unk7F127444()
 {
     m_fUnk258 = 1.0f;
     m_iUnk254 = 4;
-    Unk7F08461C(0);
+    SetVisible(0);
     m_oRef260->Unk7F05C010(0);
     m_oRef264->Unk7F05C010(0);
     m_aRefs268[0]->Unk7F05C010(0);
@@ -573,7 +573,7 @@ void APropBomb::Unk7F1274CC()
     m_pUnk20->m_iUnk38 = 0;
 }
 
-TVector4 APropBomb::Unk7F084834(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
+TVector4 APropBomb::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)
 {
     if (a_rcVec.y > 0.0f) {
         TVector4 vDir = ((ANTWorldEntity *)a_pMotor->m_pUnk0C)->GetTranslation() - GetTranslation();

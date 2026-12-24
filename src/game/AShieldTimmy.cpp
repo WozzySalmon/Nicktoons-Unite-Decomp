@@ -73,10 +73,10 @@ void AShieldTimmy::Unk7F1ECBF8()
     }
 }
 
-void AShieldTimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void AShieldTimmy::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk15C != 0) {
-        AShield::Unk7F082B5C(a_fDeltaTime);
+        AShield::Tick(a_fDeltaTime);
         m_fUnk184 -= a_fDeltaTime;
         if (m_fUnk184 <= 0.0f) {
             TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
@@ -110,9 +110,9 @@ void AShieldTimmy::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void AShieldTimmy::Unk7F084118(const TVector4 &a_rcPosition)
+void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
 {
-    AShield::Unk7F084118(a_rcPosition);
+    AShield::SetPosition(a_rcPosition);
 
     TVector4 vPosition = a_rcPosition;
     vPosition.y += lbl_80198384;

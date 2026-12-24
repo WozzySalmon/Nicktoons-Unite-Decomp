@@ -15,8 +15,8 @@ public:
     ACalamitousBehaviour();
     virtual ~ACalamitousBehaviour(); // slot 3
 
-    virtual void Unk7F1B7760(); // slot 14
-    virtual void Unk7F1B88AC(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
+    virtual void SelectSchedule(); // slot 14
+    virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
     TINT Unk7F11AECC();
     TINT Unk7F11B004();

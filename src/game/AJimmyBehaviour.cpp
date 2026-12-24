@@ -18,7 +18,7 @@ AJimmyBehaviour::AJimmyBehaviour() {}
 
 AJimmyBehaviour::~AJimmyBehaviour() {}
 
-void AJimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
+void AJimmyBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_pUnk != TNULL) {
         if (a_iUnk == 2) {
@@ -26,27 +26,27 @@ void AJimmyBehaviour::Unk7F1B7740(TINT a_iUnk, void *a_pUnk)
             TFLOAT fMax = 0.25f;
             m_fUnk18 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
         } else {
-            APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+            APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
         }
     }
-    APlayerBehaviour::Unk7F1B7740(a_iUnk, a_pUnk);
+    APlayerBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TBOOL AJimmyBehaviour::Unk7F1B9C20(TINT a_iArg1, TINT a_iArg2)
+TBOOL AJimmyBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
 {
     if (a_iArg2 == 6) {
-        ((ANTWorldEntity *)m_pUnk0C)->Unk7F084810(1, -1.0f);
+        ((ANTWorldEntity *)m_pUnk0C)->SetState(1, -1.0f);
         return TTRUE;
     }
-    return APlayerBehaviour::Unk7F1B9C20(a_iArg1, a_iArg2);
+    return APlayerBehaviour::HandleTaskStart(a_iArg1, a_iArg2);
 }
 
-TBOOL AJimmyBehaviour::Unk7F1B9C28(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed)
+TBOOL AJimmyBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed)
 {
     return TFALSE;
 }
 
-TBOOL AJimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
+TBOOL AJimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 {
     switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
     case 0:
@@ -66,6 +66,6 @@ TBOOL AJimmyBehaviour::Unk7F1B7F64(TFLOAT *a_pf1, TFLOAT *a_pf2)
         *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98;
         return TTRUE;
     default:
-        return AAIBehaviour::Unk7F1B7F64(a_pf1, a_pf2);
+        return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);
     }
 }

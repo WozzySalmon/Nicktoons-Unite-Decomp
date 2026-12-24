@@ -16,16 +16,16 @@ APropDoorTrigger::APropDoorTrigger() : m_fUnk1A0(0.0f), m_fUnk1A4(0.0f), m_iUnk1
 
 APropDoorTrigger::~APropDoorTrigger() {}
 
-void APropDoorTrigger::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropDoorTrigger::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropDoor::Unk7F0828CC(a_pProperties);
+    APropDoor::ProcessParams(a_pProperties);
     a_pProperties->Unk7F069C10(m_fUnk1A0, "Delay");
     a_pProperties->Unk7F069F8C(m_strUnk1AC, "PermanentTrigger");
 }
 
-void APropDoorTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropDoorTrigger::Tick(TFLOAT a_fDeltaTime)
 {
-    APropDoor::Unk7F082B5C(a_fDeltaTime);
+    APropDoor::Tick(a_fDeltaTime);
     if (m_ucUnkB8 & 0x10) {
         switch (m_iUnk170) {
         case 0:
@@ -45,7 +45,7 @@ void APropDoorTrigger::Unk7F082B5C(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropDoorTrigger::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropDoorTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (m_iUnk174 == 1) {
         APropDoor::Unk7F13F9B4();

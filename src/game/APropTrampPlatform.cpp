@@ -23,7 +23,7 @@ TDEFINE_CLASS(APropTrampPlatform, APropLift, 0x10000, 16);
 
 APropTrampPlatform::APropTrampPlatform() : m_pUnk270(TNULL), m_pUnk274(TNULL), m_fUnk278(3.5f), m_iUnk27C(1)
 {
-    Unk7F08461C(0);
+    SetVisible(0);
 }
 
 APropTrampPlatform::~APropTrampPlatform()
@@ -39,22 +39,22 @@ APropTrampPlatform::~APropTrampPlatform()
         delete m_pUnk274;
 }
 
-void APropTrampPlatform::Unk7F082B5C(TFLOAT a_fDeltaTime)
+void APropTrampPlatform::Tick(TFLOAT a_fDeltaTime)
 {
-    m_pUnk270->Unk7F082B5C(a_fDeltaTime);
+    m_pUnk270->Tick(a_fDeltaTime);
 
     if (m_iUnk27C == 1) {
-        APropLift::Unk7F082B5C(a_fDeltaTime);
+        APropLift::Tick(a_fDeltaTime);
         return;
     }
-    APropPlatform::Unk7F082B5C(a_fDeltaTime);
+    APropPlatform::Tick(a_fDeltaTime);
 }
 
-void APropTrampPlatform::Unk7F0836B8(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
+void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3)
 {
     TPString8 *pName = static_cast<TPString8 *>(a_pUnk3);
     if (lbl_80197128 == *pName) {
-        m_pUnk270->Unk7F0836B8(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
+        m_pUnk270->OnTouched(a_rObject, a_pUnk, a_pUnk2, a_pUnk3);
         Unk7F150928();
     }
 }
@@ -67,9 +67,9 @@ void APropTrampPlatform::Unk7F150928()
         pAnimation->Unk7F0246C8(m_fUnk278);
 }
 
-void APropTrampPlatform::Unk7F0828CC(AEntityParams *a_pProperties)
+void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
 {
-    APropLift::Unk7F0828CC(a_pProperties);
+    APropLift::ProcessParams(a_pProperties);
 
     m_pUnk270 = new APropTramp(
         TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->Unk7F05BBD0(), TNULL), this);
@@ -80,7 +80,7 @@ void APropTrampPlatform::Unk7F0828CC(AEntityParams *a_pProperties)
     a_pProperties->Unk7F069F8C(m_strUnk280, "Stopper");
 }
 
-void APropTrampPlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
+void APropTrampPlatform::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     if (a_pUnk != TNULL) {
         TINT iCompare;
@@ -95,21 +95,21 @@ void APropTrampPlatform::Unk7F08467C(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             return;
         }
     }
-    APropLift::Unk7F08467C(a_pUnk, a_pUnk2);
+    APropLift::OnTriggered(a_pUnk, a_pUnk2);
 }
 
-void APropTrampPlatform::Unk7F083FF4(const TMatrix44 &a_rcTransform)
+void APropTrampPlatform::SetMatrix(const TMatrix44 &a_rcTransform)
 {
-    AWorldPropAnimated::Unk7F083FF4(a_rcTransform);
+    AWorldPropAnimated::SetMatrix(a_rcTransform);
 
-    m_pUnk270->Unk7F083FF4(a_rcTransform);
+    m_pUnk270->SetMatrix(a_rcTransform);
 }
 
-void APropTrampPlatform::Unk7F084118(const TVector4 &a_rcPosition)
+void APropTrampPlatform::SetPosition(const TVector4 &a_rcPosition)
 {
-    AWorldPropAnimated::Unk7F084118(a_rcPosition);
+    AWorldPropAnimated::SetPosition(a_rcPosition);
 
-    m_pUnk270->Unk7F084118(a_rcPosition);
+    m_pUnk270->SetPosition(a_rcPosition);
 }
 
 void APropTrampPlatform::Unk7F1515E0()

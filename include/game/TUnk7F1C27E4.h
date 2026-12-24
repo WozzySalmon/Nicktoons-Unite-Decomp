@@ -39,7 +39,7 @@ struct TUnk7F1C2378Pair {
 struct AAIScheduleManager {
     AAIScheduleManager();
     // Slot 0 of its vtable (lbl_80098388): adds to the current task's time.
-    virtual void Unk7F1C2844(TFLOAT a_fDelta);
+    virtual void Update(TFLOAT a_fDelta);
 
     TINT m_iUnk0;                  // 0x0
     const TUnk7F1C2378Pair **m_pUnk4; // 0x4: points to the task table
@@ -59,14 +59,14 @@ struct AAIScheduleManager {
     const TINT *GetRecord() const TSTRIPPED;
 
     // Updates the current task's time from the task-pair table.
-    void Unk7F1C28E8();
-    void Unk7F1C2854();
+    void ExpireTask();
+    void Reset();
     // The current task pair is the table's last.
     TBOOL IsLastTask() const TSTRIPPED;
     // Moves on to the next task pair (unless the last is current).
-    void Unk7F1C286C();
+    void AdvanceTask();
     // Sets the task table and its index, then resets the time.
-    void Unk7F1C28BC(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
+    void SetScheduleList(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
 };
 
 inline TFLOAT AAIScheduleManager::Unk7F0E8438() const

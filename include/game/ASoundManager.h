@@ -385,15 +385,15 @@ public:
     virtual void OnDestroy();
     virtual void OnChildDied(TClass *a_pClass, TTask *a_pDeletedTask);
     virtual void OnDeactivate();
-    // Slot 15, after TTask's: calls Unk7F03E1AC with the opposite.
+    // Slot 15, after TTask's: calls PauseAllCues with the opposite.
     virtual void Unk15(TBOOL a_bUnk);
 
     // The listener's callback (TKernelInterface's event).
-    static TBOOL Unk7F03B770(void *a_pCaller, void *a_pOwner, void *a_pData);
+    static TBOOL OnSystemPause(void *a_pCaller, void *a_pOwner, void *a_pData);
     // 1 pauses the channels of every voice whose group pauses (counted, so
     // pauses nest); 0 undoes one pause and, at the last, restarts the
     // channels that were not paused on their own.
-    void Unk7F03E1AC(TINT a_bPause);
+    void PauseAllCues(TINT a_bPause);
 
     // The update, as the pause screens call it.
     // TSTRIPPED: inlined everywhere; the original has no copy of its own.
@@ -409,7 +409,7 @@ public:
     // The air blaster changes a playing sound's pitch and reads its step.
     // Plays a sound at a position with an explicit volume (AActor's slot 11).
     void Unk7F03D92C(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fTime);
-    ASoundCommand *Unk7F03E810(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                const TVector3 &a_rcPosition, ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     void Unk7F03D768(TINT a_iSound, TFLOAT a_fVolume);
     void Unk7F03D2F4(TINT a_iSound, TFLOAT a_fVolume);
@@ -429,7 +429,7 @@ public:
     // TTRUE while voice a_iVoice is paused, has commands waiting or one of
     // its channels plays (a stream's channel counts until it has started).
     // OpenBarnyard's IsCuePlaying.
-    TBOOL Unk7F03E4C8(TINT a_iVoice);
+    TBOOL IsCuePlaying(TINT a_iVoice);
     ASoundVoice *GetVoice(TINT a_iVoice) TSTRIPPED;
     // Pauses (1) or unpauses voice a_iVoice; unpausing moves its start time
     // on by the time it was paused and puts it back in the command list.
@@ -506,7 +506,7 @@ public:
     TBOOL Unk7F03E3B8();
     // Sets sound a_iSound's volume (0 to 1) over a_fTime seconds.
     void Unk7F03D31C(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
-    ASoundCommand *Unk7F03E728(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     // Sets the value of each of a_pVoice's commands of type a_iType.
     void Unk7F0402B8(ASoundVoice *a_pVoice, TINT a_iType, TFLOAT a_fValue);
@@ -518,15 +518,15 @@ public:
     // at random, each as likely as its weight.
     TINT Unk7F040374(ASoundDef *a_pSound, TINT a_iTrack, TINT a_iStart, TINT a_iEnd);
     // Removes a_pVoice's commands of type a_iType.
-    void Unk7F0401BC(ASoundVoice *a_pVoice, TINT a_iType);
+    void CancelCueEvents(ASoundVoice *a_pVoice, TINT a_iType);
     // Make a command for a voice (fn_7F03E650 without a value, fn_7F03E728
     // with a float, fn_7F03E810 with a position) and queue it.
-    ASoundCommand *Unk7F03E650(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
+    ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample,
                                ASoundVoicePart *a_pPart, TINT a_iUnk1, TINT a_iUnk2);
     // Adds a_pCommand to a_pVoice's commands in time order and, when the
     // first command changes, re-sorts the voice in the manager's list
     // (OpenBarnyard's AddEventToCue).
-    void Unk7F03E904(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
+    void AddEventToCue(ASoundVoice *a_pVoice, ASoundCommand *a_pCommand);
     // Command handlers: stop the part (fn_7F03F9C4, through fn_7F03F9EC),
     // set its volume, its frequency, its position.
     // Frees a channel: stops every part of the voice whose channel has the
@@ -539,10 +539,10 @@ public:
     void Unk7F03F370(ASoundCommand *a_pCommand);
     // Starts a stream once FMOD has opened it; 1 when it is done with
     // (started or failed), 0 while it is still opening.
-    TINT Unk7F03EB58(ASoundStream *a_pStream, TINT a_iChannel);
+    TINT UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel);
     // Command type 1: start a streamed part.
     void Unk7F03F830(ASoundCommand *a_pCommand);
-    void Unk7F03F9C4(ASoundCommand *a_pCommand);
+    void EventHandler_StopAudio(ASoundCommand *a_pCommand);
     void Unk7F03F9EC(ASoundVoice *a_pVoice, ASoundVoicePart *a_pPart);
     void Unk7F03FA88(ASoundCommand *a_pCommand);
     void Unk7F03FB84(ASoundCommand *a_pCommand);

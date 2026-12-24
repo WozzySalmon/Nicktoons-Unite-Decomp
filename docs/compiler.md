@@ -142,7 +142,7 @@ How to write float code:
   product was in a variable of its own (`TFLOAT fT = t / 0.27f;`) or went
   through an inline.
 - `x - x` is folded to 0. An `fsubs f1,f1,f1` in the original is two variables
-  with the same value (ABob `Unk7F08479C`).
+  with the same value (ABob `GetMarkerHeight`).
 - Advice in `docs/prodg/` and notes in `docs/units/` that say a file does or
   doesn't use the flag, or to write `!(a >= b)`, are from before this was known.
 
@@ -191,7 +191,7 @@ What to know when a loop is near the limit:
 - **How the source is laid out matters.** Every new source line in the loop,
   and in each inline function used there, is a note. `operator delete`
   (TMemory.h) and `T2Allocator::Delete` are written on one line for this:
-  over several lines, `ASoundManager::Unk7F0401BC`'s loop is 112 instead of
+  over several lines, `ASoundManager::CancelCueEvents`'s loop is 112 instead of
   96 and stops matching. That the original had them on one line is a guess
   that fits every function so far.
 - Every inlined destructor costs notes, even an empty one: g++ 2.95's
