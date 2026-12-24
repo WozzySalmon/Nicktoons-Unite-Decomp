@@ -417,12 +417,13 @@ void TUnk7F21D4E8::Unk7F21D60C()
     m_vUnk100 = m_vUnk130 - m_vUnk140;
 }
 
+// Narrows a count for CreatePools. TGUIFont::BreakStringEuropean needs the same
+// inline for its segments' sizes; the name is a guess.
+static inline TUINT16 MeshSize(TINT a_iSize) { return (TUINT16)a_iSize; }
+
 // Makes the free list of meshes lbl_80195E00 long (one mesh for each
 // definition, with its material), then, the first time, the nodes of the
 // effects: one for each effect of each library entry, in the entry's list.
-// Not matched (193 lines differ, the same code in other registers): the
-// original keeps CreatePools' 64 and 96 in saved registers (hoisted out of
-// the loop) and the new node in two registers.
 void TUnk7F21D4E8::Unk7F21D8F0()
 {
     TINT i;
@@ -434,11 +435,16 @@ void TUnk7F21D4E8::Unk7F21D8F0()
                 delete pNode;
         }
     } else {
+        // CONSTLOCAL: the function matches only with the two sizes in locals
+        // (the original keeps them in registers); the names are Volcano
+        // Island's (TParticleSystem::CreateMeshes).
+        TINT iMaxVerts = 64;
+        TINT iMaxIndices = 96;
         for (i = m_oListA14.Count(); i < lbl_80195E00; i++) {
             TUnkFxNodeA *pNode = new TUnkFxNodeA;
             pNode->m_pMesh = pShader->CreateMesh(TNULL);
             if (pNode->m_pMesh) {
-                if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, 64, 96) == TTRUE) {
+                if (pNode->m_pMesh->CreatePools((ASysMesh::FLAGS)0x64, MeshSize(iMaxVerts), MeshSize(iMaxIndices)) == TTRUE) {
                     if (i >= m_oListD68.Count())
                         pNode->m_pMesh->m_pMaterial = (TMaterial *)Unk7F21D120(0);
                     else
@@ -451,18 +457,19 @@ void TUnk7F21D4E8::Unk7F21D8F0()
                     pMesh->Invalidate();
                     pMesh->OnDestroy();
                     delete pMesh;
+                    pNode->m_pMesh = TNULL;
                 }
-                pNode->m_pMesh = TNULL;
             }
             delete pNode;
+            pNode = TNULL;
         }
     }
     if (m_oUnk78.m_pValue == TNULL) {
         TINT iTotal = 0;
+        TINT iNode = 0;
         for (i = 0; i < m_oListB24.Count(); i++)
             iTotal += Unk7F21D1F4(i)->m_iObjects;
         m_oUnk78.m_pValue = new TUnkFxNodeC[iTotal];
-        TINT iNode = 0;
         for (i = 0; i < m_oListB24.Count(); i++) {
             TUnkFxNodeB *pEntry = Unk7F21D1F4(i);
             if (pEntry->m_iObjects != 0) {
@@ -769,6 +776,9 @@ TINT TUnk7F21D4E8::Unk7F21F4E0()
 
 void TUnk7F21D4E8::Unk7F21F6BC(TINT a_iUnk)
 {
+    // DUMMYLOCAL: matches when lbl_80195E00 or lbl_80195DFC is also set once
+    // before (to any constant: the store is dropped, but it takes r0). Nothing
+    // shows which one the original had, or to what.
     lbl_80195DF4 = a_iUnk;
     lbl_80195E00 = m_oListD68.Count();
     lbl_80195DF8 = 0.7f;
