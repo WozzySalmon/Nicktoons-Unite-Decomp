@@ -259,11 +259,12 @@ TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
 {
     T2SList<AStarNode> oClosedList;
     AStarSortedList oOpenList;
+    AStarNode *pNode;
 
     if (m_oAStarPool.IsEmpty())
         FillAStarPool();
 
-    AStarNode *pStartNode = (AStarNode *)m_oAStarPool.PopBack();
+    AStarNode *pStartNode = m_oAStarPool.PopBack();
     pStartNode->node = a_pStart;
     pStartNode->pParent = TNULL;
     pStartNode->fCost = 0.0f;
@@ -277,99 +278,109 @@ TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
     TBOOL bReached = TFALSE;
 
     while (!oOpenList.IsEmpty() && !bReached) {
-        AStarNode *pCurNode = (AStarNode *)oOpenList.PopFront();
+        AStarNode *pCurNode = oOpenList.PopFront();
         pCurNode->node->ClearFlag(AAINode::FLAG_InOpenList);
 
-        if (pCurNode->node->m_oLinks.Size() != 0) {
-            if (pCurNode->node == a_pGoal) {
-                for (AStarNode *pNode = pCurNode; pNode != TNULL; pNode = pNode->pParent) {
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                }
+        if (pCurNode->node->m_oLinks.Size() == 0) {
+            oClosedList.PushBack(pCurNode);
+            pCurNode->node->SetFlag(AAINode::FLAG_InClosedList);
+            continue;
+        }
 
-                m_oAStarPool.PushBack(pCurNode);
-                pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-
-                while (!oClosedList.IsEmpty()) {
-                    AStarNode *pNode = (AStarNode *)oClosedList.PopBack();
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                while (!oOpenList.IsEmpty()) {
-                    AStarNode *pNode = (AStarNode *)oOpenList.PopBack();
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                return TTRUE;
+        if (pCurNode->node == a_pGoal) {
+            for (AStarNode *pPathNode = pCurNode; pPathNode != TNULL; pPathNode = pPathNode->pParent) {
+                pPathNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pPathNode->node->ClearFlag(AAINode::FLAG_InClosedList);
             }
 
-            T2DynamicVector<AAILink *>::Iterator itEnd = pCurNode->node->m_oLinks.End();
-            T2DynamicVector<AAILink *>::Iterator it = pCurNode->node->m_oLinks.Begin();
+            m_oAStarPool.PushBack(pCurNode);
+            pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+            pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
 
-            for (; it != itEnd; ++it) {
-                AAILink *pLink = it.Value();
-                AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+            while (!oClosedList.IsEmpty()) {
+                pNode = oClosedList.PopBack();
+                pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
 
-                if (pOtherNode->m_uiSegmentID == a_iSegment) {
-                    bReached = TTRUE;
-                    break;
-                }
+            while (!oOpenList.IsEmpty()) {
+                pNode = oOpenList.PopBack();
+                pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
 
-                TFLOAT fCost = pCurNode->fCost;
-                if (fCost > s_fMaxReachCost)
+            return TTRUE;
+        }
+
+        T2DynamicVector<AAILink *> &rLinks = pCurNode->node->m_oLinks;
+        T2DynamicVector<AAILink *>::Iterator itEnd = rLinks.End();
+        T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
+
+        for (; it != itEnd; ++it) {
+            AAILink *pLink = it.Value();
+            AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+
+            if (pOtherNode->m_uiSegmentID == a_iSegment) {
+                bReached = TTRUE;
+                break;
+            }
+
+            TFLOAT fCost = pCurNode->fCost;
+            if (fCost > s_fMaxReachCost)
+                continue;
+
+            AStarNode *pOpenNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
+                pOpenNode = FindNodeInList(pOtherNode, oOpenList);
+                if (pOpenNode && pOpenNode->fCost <= fCost)
                     continue;
+            } else {
+                pOpenNode = TNULL;
+            }
 
-                AStarNode *pOpenNode = TNULL;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
-                    pOpenNode = FindNodeInList(pOtherNode, oOpenList);
-                    if (pOpenNode && pOpenNode->fCost <= fCost)
-                        continue;
-                }
+            AStarNode *pClosedNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
+                pClosedNode = FindNodeInList(pOtherNode, oClosedList);
+                if (pClosedNode && pClosedNode->fCost <= fCost)
+                    continue;
+            } else {
+                pClosedNode = TNULL;
+            }
 
-                AStarNode *pClosedNode = TNULL;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
-                    pClosedNode = FindNodeInList(pOtherNode, oClosedList);
-                    if (pClosedNode && pClosedNode->fCost <= fCost)
-                        continue;
-                }
+            AStarNode *pComparisonNode;
 
-                AStarNode *pComparisonNode;
+            if (pOpenNode) {
+                pComparisonNode = pOpenNode;
+                pComparisonNode->pParent = pCurNode;
+            } else if (pClosedNode) {
+                // Reopened
+                pComparisonNode = pClosedNode;
+                pComparisonNode->pParent = pCurNode;
+                T2SList<AStarNode>::Iterator itClosed = FindInList(pComparisonNode, oClosedList);
+                oClosedList.Erase(itClosed);
+                pComparisonNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+            } else {
+                if (m_oAStarPool.IsEmpty())
+                    FillAStarPool();
 
-                if (pOpenNode) {
-                    pComparisonNode = pOpenNode;
-                    pComparisonNode->pParent = pCurNode;
-                } else if (pClosedNode) {
-                    // Reopened
-                    pComparisonNode = pClosedNode;
-                    pComparisonNode->pParent = pCurNode;
-                    oClosedList.Erase(FindInList(pComparisonNode, oClosedList));
-                    pComparisonNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                } else {
-                    if (m_oAStarPool.IsEmpty())
-                        FillAStarPool();
+                pComparisonNode = m_oAStarPool.PopBack();
+                AAILink *pNewLink = it.Value();
+                pComparisonNode->node = (pCurNode->node == pNewLink->m_pNodeA) ? pNewLink->m_pNodeB : pNewLink->m_pNodeA;
+                pComparisonNode->pParent = pCurNode;
+                pComparisonNode->fCost = 0.0f;
+                pComparisonNode->fGuess = 0.0f;
+                pComparisonNode->fTotal = 0.0f;
+            }
 
-                    pComparisonNode = (AStarNode *)m_oAStarPool.PopBack();
-                    AAILink *pNewLink = it.Value();
-                    pComparisonNode->node = (pCurNode->node == pNewLink->m_pNodeA) ? pNewLink->m_pNodeB : pNewLink->m_pNodeA;
-                    pComparisonNode->pParent = pCurNode;
-                    pComparisonNode->fCost = 0.0f;
-                    pComparisonNode->fGuess = 0.0f;
-                    pComparisonNode->fTotal = 0.0f;
-                }
+            pComparisonNode->fCost = fCost;
+            pComparisonNode->fGuess = AStarHeuristic(pComparisonNode, a_pGoal);
+            pComparisonNode->fTotal = pComparisonNode->fCost + pComparisonNode->fGuess;
 
-                pComparisonNode->fCost = fCost;
-                pComparisonNode->fGuess = AStarHeuristic(pComparisonNode, a_pGoal);
-                pComparisonNode->fTotal = pComparisonNode->fCost + pComparisonNode->fGuess;
-
-                if (pOpenNode == TNULL) {
-                    oOpenList.Push(pComparisonNode);
-                    pComparisonNode->node->SetFlag(AAINode::FLAG_InOpenList);
-                }
+            if (pOpenNode == TNULL) {
+                oOpenList.Push(pComparisonNode);
+                pComparisonNode->node->SetFlag(AAINode::FLAG_InOpenList);
             }
         }
 
@@ -378,14 +389,14 @@ TBOOL AAINetwork::Unk7F1AE83C(AAINode *a_pStart, AAINode *a_pGoal, TINT a_iSegme
     }
 
     while (!oClosedList.IsEmpty()) {
-        AStarNode *pNode = (AStarNode *)oClosedList.PopBack();
+        pNode = oClosedList.PopBack();
         pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
         pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
         m_oAStarPool.PushBack(pNode);
     }
 
     while (!oOpenList.IsEmpty()) {
-        AStarNode *pNode = (AStarNode *)oOpenList.PopBack();
+        pNode = oOpenList.PopBack();
         pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
         pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
         m_oAStarPool.PushBack(pNode);
@@ -410,11 +421,12 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
     TFLOAT fMaxCost = TVector4::Distance(a_pStart->m_vPosition, a_pGoal->m_vPosition) * s_fMaxPathCostFactor;
     T2SList<AStarNode> oClosedList;
     AStarSortedList oOpenList;
+    AStarNode *pNode;
 
     if (m_oAStarPool.IsEmpty())
         FillAStarPool();
 
-    AStarNode *pStartNode = (AStarNode *)m_oAStarPool.PopBack();
+    AStarNode *pStartNode = m_oAStarPool.PopBack();
     pStartNode->node = a_pStart;
     pStartNode->pParent = TNULL;
     pStartNode->fCost = 0.0f;
@@ -429,101 +441,111 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
     T2DynamicVector<AAILink *>::Iterator it;
 
     while (!oOpenList.IsEmpty()) {
-        AStarNode *pCurNode = (AStarNode *)oOpenList.PopFront();
+        AStarNode *pCurNode = oOpenList.PopFront();
         pCurNode->node->ClearFlag(AAINode::FLAG_InOpenList);
 
-        if (pCurNode->node->m_oLinks.Size() != 0) {
-            if (pCurNode->node == a_pGoal) {
-                if (a_pCost) {
-                    *a_pCost = pCurNode->pParent->fTotal;
-                    *a_pCost += MoveCost(pCurNode->pParent->node, pCurNode->node, a_pEntity, a_iStaleFlags);
-                    *a_pCost += AStarHeuristic(pCurNode->pParent, pCurNode->node);
-                }
+        if (pCurNode->node->m_oLinks.Size() == 0) {
+            oClosedList.PushBack(pCurNode);
+            pCurNode->node->SetFlag(AAINode::FLAG_InClosedList);
+            continue;
+        }
 
-                for (AStarNode *pNode = pCurNode; pNode != TNULL; pNode = pNode->pParent) {
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    a_pPath->PushBack(pNode->node);
-                }
-
-                m_oAStarPool.PushBack(pCurNode);
-                pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-
-                while (!oClosedList.IsEmpty()) {
-                    AStarNode *pNode = (AStarNode *)oClosedList.PopBack();
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                while (!oOpenList.IsEmpty()) {
-                    AStarNode *pNode = (AStarNode *)oOpenList.PopBack();
-                    pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                    pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
-                    m_oAStarPool.PushBack(pNode);
-                }
-
-                return TTRUE;
+        if (pCurNode->node == a_pGoal) {
+            if (a_pCost) {
+                *a_pCost = pCurNode->pParent->fTotal;
+                *a_pCost += MoveCost(pCurNode->pParent->node, pCurNode->node, a_pEntity, a_iStaleFlags);
+                *a_pCost += AStarHeuristic(pCurNode->pParent, pCurNode->node);
             }
 
-            itEnd = pCurNode->node->m_oLinks.End();
-            it = pCurNode->node->m_oLinks.Begin();
+            for (AStarNode *pPathNode = pCurNode; pPathNode != TNULL; pPathNode = pPathNode->pParent) {
+                pPathNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pPathNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                a_pPath->PushBack(pPathNode->node);
+            }
 
-            for (; it != itEnd; ++it) {
-                AAILink *pLink = it.Value();
-                AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+            m_oAStarPool.PushBack(pCurNode);
+            pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+            pCurNode->node->ClearFlag(AAINode::FLAG_InClosedList);
 
-                TFLOAT fCost = pCurNode->fCost + MoveCost(pCurNode->node, pOtherNode, a_pEntity, a_iStaleFlags);
-                if (fCost > fMaxCost)
+            while (!oClosedList.IsEmpty()) {
+                pNode = oClosedList.PopBack();
+                pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
+
+            while (!oOpenList.IsEmpty()) {
+                pNode = oOpenList.PopBack();
+                pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+                pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
+                m_oAStarPool.PushBack(pNode);
+            }
+
+            return TTRUE;
+        }
+
+        T2DynamicVector<AAILink *> &rLinks = pCurNode->node->m_oLinks;
+        itEnd = rLinks.End();
+        it = rLinks.Begin();
+
+        for (; it != itEnd; ++it) {
+            AAILink *pLink = it.Value();
+            AAINode *pOtherNode = (pCurNode->node == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+
+            TFLOAT fCost = pCurNode->fCost + MoveCost(pCurNode->node, pOtherNode, a_pEntity, a_iStaleFlags);
+            if (fCost > fMaxCost)
+                continue;
+
+            AStarNode *pOpenNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
+                pOpenNode = FindNodeInList(pOtherNode, oOpenList);
+                if (pOpenNode && pOpenNode->fCost <= fCost)
                     continue;
+            } else {
+                pOpenNode = TNULL;
+            }
 
-                AStarNode *pOpenNode = TNULL;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InOpenList)) {
-                    pOpenNode = FindNodeInList(pOtherNode, oOpenList);
-                    if (pOpenNode && pOpenNode->fCost <= fCost)
-                        continue;
-                }
+            AStarNode *pClosedNode;
+            if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
+                pClosedNode = FindNodeInList(pOtherNode, oClosedList);
+                if (pClosedNode && pClosedNode->fCost <= fCost)
+                    continue;
+            } else {
+                pClosedNode = TNULL;
+            }
 
-                AStarNode *pClosedNode = TNULL;
-                if (pOtherNode->IsFlagged(AAINode::FLAG_InClosedList)) {
-                    pClosedNode = FindNodeInList(pOtherNode, oClosedList);
-                    if (pClosedNode && pClosedNode->fCost <= fCost)
-                        continue;
-                }
+            AStarNode *pComparisonNode;
 
-                AStarNode *pComparisonNode;
+            if (pOpenNode) {
+                pComparisonNode = pOpenNode;
+                pComparisonNode->pParent = pCurNode;
+            } else if (pClosedNode) {
+                // Reopened
+                pComparisonNode = pClosedNode;
+                pComparisonNode->pParent = pCurNode;
+                T2SList<AStarNode>::Iterator itClosed = FindInList(pComparisonNode, oClosedList);
+                oClosedList.Erase(itClosed);
+                pComparisonNode->node->ClearFlag(AAINode::FLAG_InClosedList);
+            } else {
+                if (m_oAStarPool.IsEmpty())
+                    FillAStarPool();
 
-                if (pOpenNode) {
-                    pComparisonNode = pOpenNode;
-                    pComparisonNode->pParent = pCurNode;
-                } else if (pClosedNode) {
-                    // Reopened
-                    pComparisonNode = pClosedNode;
-                    pComparisonNode->pParent = pCurNode;
-                    oClosedList.Erase(FindInList(pComparisonNode, oClosedList));
-                    pComparisonNode->node->ClearFlag(AAINode::FLAG_InClosedList);
-                } else {
-                    if (m_oAStarPool.IsEmpty())
-                        FillAStarPool();
+                pComparisonNode = m_oAStarPool.PopBack();
+                AAILink *pNewLink = it.Value();
+                pComparisonNode->node = (pCurNode->node == pNewLink->m_pNodeA) ? pNewLink->m_pNodeB : pNewLink->m_pNodeA;
+                pComparisonNode->pParent = pCurNode;
+                pComparisonNode->fCost = 0.0f;
+                pComparisonNode->fGuess = 0.0f;
+                pComparisonNode->fTotal = 0.0f;
+            }
 
-                    pComparisonNode = (AStarNode *)m_oAStarPool.PopBack();
-                    AAILink *pNewLink = it.Value();
-                    pComparisonNode->node = (pCurNode->node == pNewLink->m_pNodeA) ? pNewLink->m_pNodeB : pNewLink->m_pNodeA;
-                    pComparisonNode->pParent = pCurNode;
-                    pComparisonNode->fCost = 0.0f;
-                    pComparisonNode->fGuess = 0.0f;
-                    pComparisonNode->fTotal = 0.0f;
-                }
+            pComparisonNode->fCost = fCost;
+            pComparisonNode->fGuess = AStarHeuristic(pComparisonNode, a_pGoal);
+            pComparisonNode->fTotal = pComparisonNode->fCost + pComparisonNode->fGuess;
 
-                pComparisonNode->fCost = fCost;
-                pComparisonNode->fGuess = AStarHeuristic(pComparisonNode, a_pGoal);
-                pComparisonNode->fTotal = pComparisonNode->fCost + pComparisonNode->fGuess;
-
-                if (pOpenNode == TNULL) {
-                    oOpenList.Push(pComparisonNode);
-                    pComparisonNode->node->SetFlag(AAINode::FLAG_InOpenList);
-                }
+            if (pOpenNode == TNULL) {
+                oOpenList.Push(pComparisonNode);
+                pComparisonNode->node->SetFlag(AAINode::FLAG_InOpenList);
             }
         }
 
@@ -532,14 +554,14 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
     }
 
     while (!oClosedList.IsEmpty()) {
-        AStarNode *pNode = (AStarNode *)oClosedList.PopBack();
+        pNode = oClosedList.PopBack();
         pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
         pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
         m_oAStarPool.PushBack(pNode);
     }
 
     while (!oOpenList.IsEmpty()) {
-        AStarNode *pNode = (AStarNode *)oOpenList.PopBack();
+        pNode = oOpenList.PopBack();
         pNode->node->ClearFlag(AAINode::FLAG_InClosedList);
         pNode->node->ClearFlag(AAINode::FLAG_InOpenList);
         m_oAStarPool.PushBack(pNode);
@@ -564,7 +586,7 @@ TFLOAT AAINetwork::AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal)
     return TVector4::Distance(a_pNode->node->m_vPosition, a_pGoal->m_vPosition);
 }
 
-TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags)
+TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TINT a_iStaleFlags)
 {
     TFLOAT fCost = TVector4::Distance(a_pFrom->m_vPosition, a_pTo->m_vPosition);
     AAILink *pLink = a_pFrom->GetLinkTo(a_pTo);
@@ -576,7 +598,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
             fCost *= s_fJumpCostFactor;
     }
 
-    if (pLink->IsFlagged(0x10) || !(pLink->m_uiFlags & a_uiStaleFlags) || pLink->IsStaleImp())
+    if (pLink->IsFlagged(0x10) || !(pLink->m_uiFlags & a_iStaleFlags) || pLink->IsStaleImp())
         fCost += 10000.0f;
 
     return fCost;

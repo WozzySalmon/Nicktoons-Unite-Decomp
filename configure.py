@@ -1118,7 +1118,7 @@ config.libs = [
             Object(Matching, "game/AAISteer.cpp"),
             Object(Matching, "game/AParticleEmitter.cpp"),
             Object(Matching, "game/AAIMoveSolver.cpp"),
-            Object(NonMatching, "game/AAINetwork.cpp"),
+            Object(NonMatching, "game/AAINetwork.cpp", cflags=cflags_game_fastmath),
             Object(Matching, "game/AAINetworkCreationState.cpp"),
             Object(NonMatching, "game/AAIMoveProbe.cpp"),
             Object(Matching, "game/Unk7F009F24.cpp"),

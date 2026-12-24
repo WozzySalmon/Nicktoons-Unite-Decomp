@@ -117,6 +117,12 @@ The evidence:
   pair whose first `blt` jumps straight into the second body: jump
   threading reverses the float compare only under `-ffast-math` (see
   docs/prodg/floats_math.md).
+- A three-way comparator shows it: `if (a < b) return -1; if (a > b) return 1;
+  return 0;` inlined into `if (cmp < 0)` gives `fcmpu; li -1; blt; mfcr;
+  extrwi` only with the flag (jump optimisation turns the second pair into a
+  store-flag). Without it the same source keeps two branches, and the forms
+  that do give `mfcr` (`iResult = a > b`) load the -1 before the compare and
+  let CSE reuse what the `if` read. `AAINetwork`'s open list has it.
 - An integer loop can show it as well: `while (n-- > 0)` with a signed `n`,
   entered by a plain `b` to one bottom test (`cmpwi`, `addi`, `bgt`). Without
   the flag the test is copied to the top and stays there (see

@@ -38,10 +38,11 @@ struct AStarNode : public T2SList<AStarNode>::Node {
 struct AStarNodeSortResults {
     TINT operator()(const AStarNode &a_rcVal1, const AStarNode &a_rcVal2) const
     {
-        TINT iResult = -1;
-        if (!(a_rcVal1.fTotal < a_rcVal2.fTotal))
-            iResult = a_rcVal1.fTotal > a_rcVal2.fTotal;
-        return iResult;
+        if (a_rcVal1.fTotal < a_rcVal2.fTotal)
+            return -1;
+        if (a_rcVal1.fTotal > a_rcVal2.fTotal)
+            return 1;
+        return 0;
     }
 };
 
@@ -155,7 +156,7 @@ public:
     static T2SList<AStarNode>::Iterator FindInList(AStarNode *a_pNode, T2SList<AStarNode> &a_rList);
 
     TFLOAT AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal);
-    TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TUINT8 a_uiStaleFlags);
+    TFLOAT MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_pEntity, TINT a_iStaleFlags);
 
     // Does nothing (the network editor and fn_7F06ADE0 call it every frame
     // with the frame time).

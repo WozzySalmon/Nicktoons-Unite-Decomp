@@ -64,6 +64,12 @@ public:
         T2GenericSList::Node *m_pNode; // 0x0
     };
 
+    // Typed, as in OpenToshi (AAINetwork's path searches need them: through
+    // these inlines the list's address stays out of its cleanup loops).
+    T *PopBack() { return static_cast<T *>(T2GenericSList::PopBack()); }
+    T *PopFront() { return static_cast<T *>(T2GenericSList::PopFront()); }
+    void PushBack(T2GenericSList::Node *a_pNode) { T2GenericSList::PushBack(a_pNode); }
+
     // OpenBarnyard's: the list is cleared when it goes (AAINetwork).
     ~T2SList() { Clear(); }
 
