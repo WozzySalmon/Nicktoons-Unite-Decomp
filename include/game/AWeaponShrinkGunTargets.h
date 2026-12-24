@@ -43,13 +43,13 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TINT Unk7F084664(); // slot 40
+    virtual TINT CanBeShrunk(); // slot 40
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42
     virtual void OnDeath(); // slot 46
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual TFLOAT Unk7F07FAA4(); // slot 86
-    virtual TFLOAT Unk7F07FAB0(); // slot 87
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual TFLOAT GetAcceleration(); // slot 86
+    virtual TFLOAT GetDeceleration(); // slot 87
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
@@ -61,10 +61,10 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual TBOOL Unk7F0C0800(); // slot 148
+    virtual TBOOL IsSpawned(); // slot 148
     virtual void ApplyDamage(TINT a_iUnk, void *a_pAttacker, TINT a_iKind, TVector4 *a_pPosition); // slot 150
     virtual TINT IsKnockedDown(); // slot 158
-    virtual TFLOAT Unk7F0C3D00(); // slot 179
+    virtual TFLOAT GetBossHealthFraction(); // slot 179
 
     // Non-virtual helpers; they keep their addresses' names.
     void SetSuckSound(TINT a_iUnk);

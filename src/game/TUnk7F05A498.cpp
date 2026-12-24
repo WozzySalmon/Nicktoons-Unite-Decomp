@@ -166,7 +166,7 @@ void *TUnk7F05A498::RegisterLibrary(TTRB *a_pTRB)
             TUnk7F05A510Node *pNode = m_oFree.PopBack();
             pNode->SetUp(pEntry);
             m_oActive.PushBack(pNode);
-            pLibrary->m_oRecords.Unk7F05A9F0(&pNode);
+            pLibrary->m_oRecords.PushItem(&pNode);
             pNode->m_iUnk18++;
         }
     }
@@ -177,8 +177,8 @@ void *TUnk7F05A498::RegisterLibrary(TTRB *a_pTRB)
 void TUnk7F05A498::UnloadLibrary(TINT a_iLibrary)
 {
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
-    for (TINT i = 0; i < pLibrary->m_oRecords.Unk7F05AA38(); i++) {
-        TUnk7F05A510Node *pNode = *(TUnk7F05A510Node **)pLibrary->m_oRecords.Unk7F05AA40(i);
+    for (TINT i = 0; i < pLibrary->m_oRecords.Size(); i++) {
+        TUnk7F05A510Node *pNode = *(TUnk7F05A510Node **)pLibrary->m_oRecords.At(i);
         pNode->m_iUnk18--;
         pNode->Remove();
         pNode->Release();

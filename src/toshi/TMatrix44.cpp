@@ -245,7 +245,7 @@ void TMatrix44::RotateZ(TFLOAT a_fAngle)
     m_f23 = f13 * -fSin + f23 * fCos;
 }
 
-void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
+void TMatrix44::RotateX2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);
@@ -259,7 +259,7 @@ void TMatrix44::Unk7F293218(TFLOAT a_fAngle)
     m_f33 = f23 * -fSin + f33 * fCos;
 }
 
-void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
+void TMatrix44::RotateY2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);
@@ -273,7 +273,7 @@ void TMatrix44::Unk7F2932B8(TFLOAT a_fAngle)
     m_f33 = f13 * fSin + f33 * fCos;
 }
 
-void TMatrix44::Unk7F293358(TFLOAT a_fAngle)
+void TMatrix44::RotateZ2(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
     TMath::SinCos(a_fAngle, fSin, fCos);

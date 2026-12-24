@@ -32,7 +32,7 @@ public:
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
                              const TCHAR *a_szName); // slot 81
-    virtual void Unk7F07DB8C(); // slot 84
+    virtual void CreateAnimations(); // slot 84
 
     TINT m_iUnk170;            // 0x170
     T2DynamicVector<ANTCharEntity *> m_aUnk174; // 0x174..0x18B: the characters on it

@@ -76,7 +76,7 @@ AGUIRenderObject *TUnk7F03534C::GetRenderObject()
     return m_pUnk4;
 }
 
-TINT TUnk7F03534C::Unk7F03535C()
+TINT TUnk7F03534C::BeginGUI()
 {
     TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)
@@ -84,7 +84,7 @@ TINT TUnk7F03534C::Unk7F03535C()
     return 1;
 }
 
-TINT TUnk7F03534C::Unk7F0353A8()
+TINT TUnk7F03534C::PaintGUI()
 {
     AGUIRenderObject *pUnk4 = GetRenderObject();
     TUnk7F035288 *pUnk38 = pUnk4->GetGUISystem();
@@ -97,7 +97,7 @@ TINT TUnk7F03534C::Unk7F0353A8()
     return 1;
 }
 
-TINT TUnk7F03534C::Unk7F03540C()
+TINT TUnk7F03534C::EndGUI()
 {
     TUnk7F035288 *pUnk38 = GetRenderObject()->GetGUISystem();
     if (pUnk38 != TNULL)

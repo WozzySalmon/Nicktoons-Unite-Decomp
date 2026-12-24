@@ -25,7 +25,7 @@
 #include "game/TUnk801956A0.h"
 #include "toshi/TMath.h"
 
-void TUnk7F1C27E4Record::Unk7F1C27E4(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
+void TUnk7F1C27E4Record::SetSchedule(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
                                      const void *a_pUnk2, TINT a_iUnk2, const void *a_pName)
 {
     m_aiUnk[1] = a_iUnk1;

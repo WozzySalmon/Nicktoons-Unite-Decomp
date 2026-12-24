@@ -49,8 +49,8 @@ public:
     virtual void PostCreate();                                                   // slot 35
     virtual TINT IsDead();                                                   // slot 45
     // TTRUE while a ghost possesses it or it has an enemy to spawn.
-    virtual TBOOL Unk7F0846BC();                                                  // slot 52
-    virtual TFLOAT Unk7F07FA60();                                                 // slot 110
+    virtual TBOOL IsHostile();                                                  // slot 52
+    virtual TFLOAT GetFollowerSize();                                                 // slot 110
     virtual TINT CanBeControlled();                                                   // slot 111
     virtual void PlayStateAnimation(TINT a_iUnk);                                        // slot 133
     virtual void *CreateBehaviour();                                                  // slot 134
@@ -117,8 +117,8 @@ inline TBOOL AZombieBase::IsPossessed() const { return m_oSpawn.m_iType != -1 ||
 // The inline virtual functions, in the order the original emits them.
 inline TINT AZombieBase::Unk7F1A6650() { return -1; }
 inline TINT AZombieBase::CanBeControlled() { return IsPossessed() && m_iUnk328; }
-inline TBOOL AZombieBase::Unk7F0846BC() { return IsPossessed(); }
+inline TBOOL AZombieBase::IsHostile() { return IsPossessed(); }
 inline TINT AZombieBase::IsDead() { return 0; }
-inline TFLOAT AZombieBase::Unk7F07FA60() { return 2.5f; }
+inline TFLOAT AZombieBase::GetFollowerSize() { return 2.5f; }
 
 #endif

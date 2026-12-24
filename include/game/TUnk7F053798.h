@@ -37,7 +37,7 @@ class TUnk7F05ABDC;
 class TUnk7F053798 : public TSingleton<TUnk7F053798> {
 public:
     TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08);
-    void Unk7F053870(TINT a_iUnk);
+    void Destruct(TINT a_iUnk);
     void AddLight(TINT a_iUnk, TFLOAT a_fUnk, const TVector4 &a_rVec,
                      TUINT8 a_ucUnk1, TUINT8 a_ucUnk2, TUINT8 a_ucUnk3);
     void ClearLights();

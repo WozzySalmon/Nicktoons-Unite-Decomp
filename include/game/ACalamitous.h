@@ -51,23 +51,23 @@ public:
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144
     virtual TINT GetEnemyType(); // slot 145: fn_7F11A6E0
     virtual TINT IsKnockedDown(); // slot 158: fn_7F11A71C
-    virtual TFLOAT Unk7F0C3D00(); // slot 179: fn_7F11A714
+    virtual TFLOAT GetBossHealthFraction(); // slot 179: fn_7F11A714
 
     // Non-virtual functions, named after the address of their original code.
     void MoveToCurrentCharacter();
     static void UpdateAttachmentsCallback(void *a_pArg);
     class APlayerEntity *FindClosestFreePlayer();
-    void Unk7F116330();
+    void FireTurretShot();
     void UpdateShields(TFLOAT a_fDeltaTime);
     void UpdateTurretFire(TFLOAT a_fDeltaTime);
     void FireArcShot();
     class APlayerEntity *PickTargetPlayer(TFLOAT a_fAngle, TFLOAT a_fMinRange, TFLOAT a_fRange);
     void FireStraightShot();
-    void Unk7F11757C(TFLOAT a_fDeltaTime);
+    void StartTurretLaser(TFLOAT a_fDeltaTime);
     void LobAirBlastGrenade();
-    void Unk7F117A0C();
+    void FireTurretAtPlayer();
     void LobPulseGrenade();
-    void Unk7F117F2C();
+    void PlayTurretDestroyed();
     TMatrix44 GetGunMatrix();
     // The generators' callbacks (the constructor gives them to the four
     // generator props, with the boss as their last argument): destroyed, and
@@ -92,7 +92,7 @@ public:
     static void TiltDirection(TVector4 &a_rDir, TFLOAT a_fAngle);
     void PlayCharacterSound(TINT a_iUnk, const TVector3 *a_pPosition);
     ACalamitousTurret *GetTurret(TINT a_iUnk);
-    void Unk7F11A3C0(TINT a_iUnk);
+    void SetMarkersFlag(TINT a_iUnk);
 
     TFLOAT m_fUnk410; // 0x410
     TFLOAT m_fUnk414; // 0x414

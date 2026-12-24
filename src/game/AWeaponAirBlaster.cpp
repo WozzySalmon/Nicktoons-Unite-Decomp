@@ -202,7 +202,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
     }
     TVector4 vPosition = oMatrix.GetTranslation();
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    oMatrix.Unk7F293358(pRandom->GetFloatMax(lbl_801984D0));
+    oMatrix.RotateZ2(pRandom->GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
         Rumble(1, 2, 4);
     TBOOL bGrenade = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(8), 8) == 2;
@@ -213,7 +213,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         vDir.w = 1.0f;
         TMatrix44 oDirection;
         oDirection.LookAtDirection(vDir, TVector4::VEC_NEGY);
-        oDirection.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
+        oDirection.RotateX2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
         oDirection.GetBasisVector4(BASISVECTOR_FORWARD, vDir);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pEntity);
@@ -304,7 +304,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
     m_fAngle += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
     if (lbl_801984D0 <= m_fAngle)
         m_fAngle -= lbl_801984D0;
-    oMatrix.Unk7F293358(m_fAngle);
+    oMatrix.RotateZ2(m_fAngle);
     m_pUnk10->SetMatrix(oMatrix);
     m_pUnk14->SetPosition(oMatrix.GetTranslation());
 }

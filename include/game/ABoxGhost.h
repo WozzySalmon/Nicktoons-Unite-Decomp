@@ -17,9 +17,9 @@ public:
     virtual ~ABoxGhost();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084724(TVector4 &a_rOut); // slot 61
+    virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61
     virtual TFLOAT GetMarkerHeight();                                          // slot 69
-    virtual TINT Unk7F1A228C();                                            // slot 96
+    virtual TINT GetPortrait();                                            // slot 96
 
     TINT m_iUnk4C0;            // 0x4C0
     TINT m_iUnk4C4;            // 0x4C4: -1, or the model's "c__spine" bone
@@ -29,6 +29,6 @@ public:
 // Inline: the original emits these after the static initialiser, in this order.
 inline ABoxGhost::~ABoxGhost() {}
 inline TFLOAT ABoxGhost::GetMarkerHeight() { return -0.7f; }
-inline TINT ABoxGhost::Unk7F1A228C() { return 0x1e; }
+inline TINT ABoxGhost::GetPortrait() { return 0x1e; }
 
 #endif

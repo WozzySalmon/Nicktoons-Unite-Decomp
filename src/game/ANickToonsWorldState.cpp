@@ -160,7 +160,7 @@ void ANickToonsWorldState::OnInsertion()
     TUnk80195F00::ms_pSingleton->FindActors();
     SetFreeMode(m_pUnk64, TUnk80195D14::ms_pSingleton->GetPlayer(0));
     SetCamera(m_pUnk64, g_oTheApp.m_pUnk34->GetUnk4());
-    Unk7F06EFF8();
+    AssignFirstDevice();
     CreateTokenHUD();
     CreateTimerHUD();
     TMalloc(0xF4, TNULL, TNULL, -1);
@@ -351,7 +351,7 @@ TBOOL TUnk80195958::OpenPauseMenu(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk7F06E48C(TInputDevice *a_pDevice)
+TBOOL ANickToonsWorldState::OnAllPlayersDead(TInputDevice *a_pDevice)
 {
     if (m_bUnk50 & 1) {
         TINT bUnk = 1;
@@ -367,7 +367,7 @@ TBOOL ANickToonsWorldState::Unk7F06E48C(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk7F06E538(TInputDevice *a_pDevice)
+TBOOL ANickToonsWorldState::OnEscortFailed(TInputDevice *a_pDevice)
 {
     if (m_bUnk50 & 1) {
         TINT bUnk = 1;
@@ -383,7 +383,7 @@ TBOOL ANickToonsWorldState::Unk7F06E538(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-TBOOL ANickToonsWorldState::Unk7F06E5E4(TInputDevice *a_pDevice)
+TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
 {
     if (m_bUnk50 & 1) {
         TINT bUnk = 1;
@@ -486,12 +486,12 @@ void ANickToonsWorldState::UpdateFadeFromBlack(TFLOAT a_fDeltaTime)
     AGameState::SetColour(1, (TINT)(fValue * 255.0f));
 }
 
-TBOOL ANickToonsWorldState::Unk7F06E9E4(TINT a_iUnused)
+TBOOL ANickToonsWorldState::EndLevelCommand(TINT a_iUnused)
 {
     if (TUnk80195958::ms_pSingleton->m_pUnk58->m_uiUnk08 == 0xC)
         TUnk80195958::ms_pSingleton->m_fUnk9C = 0.001f;
     else
-        TUnk80195958::ms_pSingleton->Unk7F06EFE8(1);
+        TUnk80195958::ms_pSingleton->FinishLevel(1);
     return TTRUE;
 }
 
@@ -574,13 +574,13 @@ void ANickToonsWorldState::HideMessage()
     AGameState::HideMessage();
 }
 
-void TUnk80195958::Unk7F06EFE8(TINT a_iValue)
+void TUnk80195958::FinishLevel(TINT a_iValue)
 {
     m_iUnk90 = a_iValue;
     m_iUnk88 = 1;
 }
 
-void ANickToonsWorldState::Unk7F06EFF8()
+void ANickToonsWorldState::AssignFirstDevice()
 {
     TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
     if (pPlayers->IsAnyControlled() == 0 && lbl_80195DE4 != 0)

@@ -65,14 +65,14 @@ public:
     virtual void PostCreate(); // slot 35
     virtual void UpdateAttachments(); // slot 55
 
-    virtual void Unk7F086BE0(AAnimatableObject *a_pAnim = TNULL); // slot 72
+    virtual void SetAnimatable(AAnimatableObject *a_pAnim = TNULL); // slot 72
     virtual void SetFacingDirection(const TVector4 &a_rcDirection); // slot 73: ACrocker passes a temporary
     // Attaches a_pEntity at the bone a_szBone (at most two); TTRUE if it did.
     virtual TBOOL AttachEntity(const TCHAR *a_szBone, ANTWorldEntity *a_pEntity); // slot 74
     virtual void ConnectModelEvents(); // slot 75
     // The sequence animation's update; TTRUE when it is over.
     virtual TBOOL UpdateSequenceAnimation(void *a_pEvent); // slot 76
-    virtual void Unk7F086BE8(TVector4 &a_rOut); // slot 77
+    virtual void GetShieldOffset(TVector4 &a_rOut); // slot 77
     // Starts a particle effect at a bone (at most five); TTRUE if it did.
     virtual TBOOL StartParticleEffect(const TCHAR *a_szName, const TCHAR *a_szBone); // slot 78: doesn't match yet
     // Stops the particle effects called a_szName.
@@ -108,9 +108,9 @@ public:
 
 // Inline: the original emits them after the static initialiser, with the
 // 1.0f last in the unit's .rodata.
-inline void ANTWorldEntityAnimated::Unk7F086BE0(AAnimatableObject *a_pAnim) { m_pAnimD0 = a_pAnim; }
+inline void ANTWorldEntityAnimated::SetAnimatable(AAnimatableObject *a_pAnim) { m_pAnimD0 = a_pAnim; }
 
-inline void ANTWorldEntityAnimated::Unk7F086BE8(TVector4 &a_rOut) { a_rOut.Set(0.0f, 0.0f, 0.0f, 1.0f); }
+inline void ANTWorldEntityAnimated::GetShieldOffset(TVector4 &a_rOut) { a_rOut.Set(0.0f, 0.0f, 0.0f, 1.0f); }
 
 inline AAnimatableObject *ANTWorldEntityAnimated::GetAnimatable() const { return m_pAnimD0; }
 

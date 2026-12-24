@@ -134,7 +134,7 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
         m_aModels[i]->SetOpacity(fValue);
         m_aModels[i]->m_vUnk20 = oColour;
         m_aModels[i]->GetMatrix(oMatrix);
-        oMatrix.Unk7F2932B8(TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
+        oMatrix.RotateY2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
         oMatrix.SetTranslation(oPosition);
         m_aModels[i]->SetMatrix(oMatrix);
     }

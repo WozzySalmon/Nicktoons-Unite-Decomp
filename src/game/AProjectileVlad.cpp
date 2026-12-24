@@ -141,7 +141,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         for (TUINT32 i = 0; i < uiFound; ++i) {
             if (aResults[i].m_pEntity == m_pActor)
                 continue;
-            if (!aResults[i].m_pEntity->Unk7F084680())
+            if (!aResults[i].m_pEntity->IsCharacter())
                 continue;
             ANTWorldEntity *pEntity = aResults[i].m_pEntity;
             if (!pEntity->IsA(&AEnemy::ms_oClass) ||
@@ -199,9 +199,9 @@ void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
             continue;
 
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(aResults[i].m_pEntity);
-        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0 && pChar->Unk7F0803B8() == TNULL)
+        if (pChar->IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0 && pChar->GetPhasedOut() == TNULL)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
-        else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->Unk7F0803B8() == TNULL &&
+        else if (pChar->IsA(&APlayerEntity::ms_oClass) && pChar->GetPhasedOut() == TNULL &&
                  static_cast<APlayerEntity *>(pChar)->m_pUnk44C == TNULL)
             pChar->HandleMessage(static_cast<TObject *>(this), 0x50, &m_vUnk10);
     }

@@ -70,11 +70,11 @@ void TUnk7F1C86F0::Update(TFLOAT a_fDeltaTime)
             SetMenuMusic(0);
             SetMenuPaused(0);
             TUnk80195710::ms_pSingleton->Unk7F03A5C8();
-            m_pState->Unk7F1CAAAC();
+            m_pState->RequestClose();
             SwitchTo(TNULL);
             g_oTheApp.SetUnk78(0);
         } else {
-            m_pState->Unk7F1CAAB8();
+            m_pState->RequestQuit();
             SwitchTo(TNULL);
             g_oTheApp.SetUnk78(0);
             g_oTheApp.SetUnk74(0);

@@ -300,7 +300,7 @@ TBOOL AVibrationManager::GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_pp
 {
     TUnk7F02FA7C *pSingleton = TUnk7F02FA7C::ms_pSingleton;
     if (pSingleton != TNULL)
-        return pSingleton->Unk7F02FE44(a_iIndex, a_ppSounds, a_pCount);
+        return pSingleton->GetPattern(a_iIndex, a_ppSounds, a_pCount);
     return TFALSE;
 }
 
@@ -317,16 +317,16 @@ TUnk7F02FA7C::~TUnk7F02FA7C()
     ms_pSingleton = TNULL;
 }
 
-TBOOL TUnk7F02FA7C::Unk7F02FAC8()
+TBOOL TUnk7F02FA7C::CreateVibrators()
 {
     m_pEntries = new TVibrator[4];
     m_iCount = 4;
     m_iFlags = 1;
-    Unk7F02FCFC(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.m_bUnk9 == 1);
+    SetEnabled(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.m_bUnk9 == 1);
     return TTRUE;
 }
 
-void TUnk7F02FA7C::Unk7F02FB6C(TFLOAT a_fValue)
+void TUnk7F02FA7C::UpdateVibrators(TFLOAT a_fValue)
 {
     if (((m_iFlags & 1) || TUnk801956B4::ms_pSingleton->m_iUnkEC == 0) && !(m_iFlags & 2)) {
         for (TINT i = 0; i < m_iCount; i++)
@@ -334,7 +334,7 @@ void TUnk7F02FA7C::Unk7F02FB6C(TFLOAT a_fValue)
     }
 }
 
-void TUnk7F02FA7C::Unk7F02FBFC()
+void TUnk7F02FA7C::DestroyVibrators()
 {
     if (m_pEntries != TNULL) {
         delete[] m_pEntries;
@@ -343,14 +343,14 @@ void TUnk7F02FA7C::Unk7F02FBFC()
     m_iCount = 0;
 }
 
-void TUnk7F02FA7C::Unk7F02FC78(TINT a_iValue)
+void TUnk7F02FA7C::SetPaused(TINT a_iValue)
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_pEntries[i].Pause(a_iValue);
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 2) : (m_iFlags & ~2);
 }
 
-void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
+void TUnk7F02FA7C::SetEnabled(TINT a_iValue)
 {
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -360,7 +360,7 @@ void TUnk7F02FA7C::Unk7F02FCFC(TINT a_iValue)
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
 }
 
-TVibrator *TUnk7F02FA7C::Unk7F02FDA0()
+TVibrator *TUnk7F02FA7C::TakeVibrator()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController == TNULL) {
@@ -375,7 +375,7 @@ TVibrator *TUnk7F02FA7C::Unk7F02FDA0()
     return TNULL;
 }
 
-TBOOL TUnk7F02FA7C::Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
+TBOOL TUnk7F02FA7C::GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
 {
     if (a_iIndex <= 9) {
         *a_ppSounds = s_aUnk7F02FAC8Table[a_iIndex].m_pSounds;

@@ -78,8 +78,8 @@ public:
     void MoveBelowRechargePoint();
     TBOOL IsAtStrafeEnd() const;
     TBOOL Unk7F10F14C() const;
-    void Unk7F10F16C(TFLOAT a_fValue);
-    TBOOL Unk7F10F174() const;
+    void SetStageTime(TFLOAT a_fValue);
+    TBOOL IsStageTimeUp() const;
     void UpdateRechargeEffect(TFLOAT a_fDeltaTime);
     void UpdateShieldEffects();
     void SetHoverSound(TBOOL a_bOn);

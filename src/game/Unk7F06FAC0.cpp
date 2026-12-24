@@ -239,7 +239,7 @@ TUnk80195960::TUnk80195960(TUnk7F06BDA4World *a_pWorld)
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
         oModel->GetMatrix(oMatrix);
     }
-    oMatrix.Unk7F293218(-lbl_801984CC);
+    oMatrix.RotateX2(-lbl_801984CC);
     {
         TRef<AModelInstance> oModel = m_pUnk51C->GetModelRef();
         oModel->SetMatrix(oMatrix);
@@ -724,9 +724,9 @@ void TUnk80195960::ApplyShakes()
         vShake.x = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
         vShake.y = rRandom.GetFloatMinMax(-1.0f, 1.0f) * fTotal * 0.2f;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        oMatrix.Unk7F293218(vShake.x);
-        oMatrix.Unk7F293358(vShake.y);
-        oMatrix.Unk7F2932B8(-vShake.z);
+        oMatrix.RotateX2(vShake.x);
+        oMatrix.RotateZ2(vShake.y);
+        oMatrix.RotateY2(-vShake.z);
         ((ACamera *)m_pUnk164)->SetShakeMatrix(oMatrix);
         for (TINT j = 0; j <= 3; j++) {
             if (m_aiUnk550[j] == -1)

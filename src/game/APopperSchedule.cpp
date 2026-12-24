@@ -34,9 +34,9 @@ void APopperSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksPopper;
     g_oUnk801296F8.m_iUnk0 = 0x6c;
-    g_oUnk801296F8.Get(0x6c)->Unk7F1C27E4(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
-    g_oUnk801296F8.Get(0x6e)->Unk7F1C27E4(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
-    g_oUnk801296F8.Get(0x6d)->Unk7F1C27E4(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
+    g_oUnk801296F8.Get(0x6c)->SetSchedule(0x6c, s_aTurnTasksPopper, 2, pList, 12, "Popper_Turn");
+    g_oUnk801296F8.Get(0x6e)->SetSchedule(0x6e, s_aSlowMissileTasks, 3, pList, 12, "Popper_SlowMissile");
+    g_oUnk801296F8.Get(0x6d)->SetSchedule(0x6d, s_aFastMissileTasks, 3, pList, 12, "Popper_FastMissile");
 }
 
 void APopperSchedule::DeinitialiseClass() {}
@@ -88,7 +88,7 @@ void APopperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x8d:
     case 0x8e:
     case 0x8f:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 9:

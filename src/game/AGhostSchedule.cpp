@@ -115,15 +115,15 @@ void AGhostSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksGhost;
     g_oUnk801288B0.m_iUnk0 = 0x30;
-    g_oUnk801288B0.Get(0x30)->Unk7F1C27E4(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
-    g_oUnk801288B0.Get(0x31)->Unk7F1C27E4(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
-    g_oUnk801288B0.Get(0x32)->Unk7F1C27E4(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
-    g_oUnk801288B0.Get(0x33)->Unk7F1C27E4(0x33, s_aAGhostSchedulePossessEntityTasks, 4, pList, 0xB, "GHOSTSCHEDULE_PossessEntity");
-    g_oUnk801288B0.Get(0x34)->Unk7F1C27E4(0x34, s_aAGhostScheduleHideInPropTasks, 4, pList, 0xB, "GHOSTSCHEDULE_HideInProp");
-    g_oUnk801288B0.Get(0x35)->Unk7F1C27E4(0x35, s_aAGhostScheduleInitExorcisedTasks, 1, pList, 0xB, "GHOSTSCHEDULE_InitExorcised");
-    g_oUnk801288B0.Get(0x36)->Unk7F1C27E4(0x36, s_aAGhostScheduleHitShieldTasks, 2, s_aiHitShieldTasks, 0xA, "GHOSTSCHEDULE_HitShield");
-    g_oUnk801288B0.Get(0x37)->Unk7F1C27E4(0x37, s_aAGhostScheduleRetreatTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Retreat");
-    g_oUnk801288B0.Get(0x38)->Unk7F1C27E4(0x38, s_aAGhostScheduleDeathTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Death");
+    g_oUnk801288B0.Get(0x30)->SetSchedule(0x30, s_aAGhostScheduleSwingAttackTasks, 5, pList, 0xB, "GHOSTSCHEDULE_SwingAttack");
+    g_oUnk801288B0.Get(0x31)->SetSchedule(0x31, s_aAGhostScheduleChargeAttackTasks, 3, pList, 0xB, "GHOSTSCHEDULE_ChargeAttack");
+    g_oUnk801288B0.Get(0x32)->SetSchedule(0x32, s_aAGhostScheduleSideStepTasks, 2, s_aiSideStepTasks, 9, "GHOSTSCHEDULE_SideStep");
+    g_oUnk801288B0.Get(0x33)->SetSchedule(0x33, s_aAGhostSchedulePossessEntityTasks, 4, pList, 0xB, "GHOSTSCHEDULE_PossessEntity");
+    g_oUnk801288B0.Get(0x34)->SetSchedule(0x34, s_aAGhostScheduleHideInPropTasks, 4, pList, 0xB, "GHOSTSCHEDULE_HideInProp");
+    g_oUnk801288B0.Get(0x35)->SetSchedule(0x35, s_aAGhostScheduleInitExorcisedTasks, 1, pList, 0xB, "GHOSTSCHEDULE_InitExorcised");
+    g_oUnk801288B0.Get(0x36)->SetSchedule(0x36, s_aAGhostScheduleHitShieldTasks, 2, s_aiHitShieldTasks, 0xA, "GHOSTSCHEDULE_HitShield");
+    g_oUnk801288B0.Get(0x37)->SetSchedule(0x37, s_aAGhostScheduleRetreatTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Retreat");
+    g_oUnk801288B0.Get(0x38)->SetSchedule(0x38, s_aAGhostScheduleDeathTasks, 3, TNULL, 0, "GHOSTSCHEDULE_Death");
 }
 
 void AGhostSchedule::DeinitialiseClass() {}
@@ -223,7 +223,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x4C:
     case 0x53:
     case 0x55:
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x4F:
@@ -236,7 +236,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             return;
         case 1:
         case 2:
-            if (Unk7F0C7660())
+            if (IsTaskTimeUp())
                 OnTaskFinished(a_iUnk, TFALSE);
             return;
         }
@@ -249,7 +249,7 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(GetBehaviour())->m_pUnk124;
         if (pTarget == TNULL)
             OnTaskFailed(0x46);
-        if ((Unk7F0C7660() && static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) ||
+        if ((IsTaskTimeUp() && static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(1.0f, pTarget)) ||
             static_cast<AGhostBehaviour *>(GetBehaviour())->IsWithinAttackRange(0.55f, pTarget))
             OnTaskFinished(a_iUnk, TFALSE);
         else
@@ -278,12 +278,12 @@ void AGhostSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFailed(a_iUnk);
             return;
         }
-        if (Unk7F0C7660()) {
+        if (IsTaskTimeUp()) {
             OnTaskFinished(a_iUnk, TFALSE);
             return;
         }
         if (m_pUnk18->m_fUnkC > 0.5f)
-            GetGhost()->UpdateDeathFade(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->Unk7F0E8424() - 0.4f);
+            GetGhost()->UpdateDeathFade(m_pUnk18->m_fUnkC - 0.5f, m_pUnk18->GetTaskTimeLimit() - 0.4f);
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x47: {
@@ -311,7 +311,7 @@ void AGhostSchedule::OnTaskFailed(TINT a_iUnk)
         break;
     case 0x48:
         ((AAINavigator *)m_pUnk24)->Stop(1);
-        static_cast<AGhostBehaviour *>(GetBehaviour())->Unk7F0DAAB0();
+        static_cast<AGhostBehaviour *>(GetBehaviour())->CancelPossession();
         AEnemySchedule::OnTaskFailed(0x48);
         break;
     default:
@@ -370,7 +370,7 @@ TINT AGhostSchedule::Unk7F0DC1C0()
     return 1;
 }
 
-TFLOAT AGhostSchedule::Unk7F0C7600()
+TFLOAT AGhostSchedule::GetAttackWaitTime()
 {
     TINT iState = GetGhost()->m_iUnk174;
     switch (iState) {

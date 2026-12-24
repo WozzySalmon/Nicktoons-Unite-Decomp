@@ -22,7 +22,7 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT Unk7F0E7E58(); // slot 67, inline
     virtual TFLOAT Unk7F0E7E68(); // slot 68, inline
-    virtual TFLOAT Unk7F1B9C14(); // slot 29, inline
+    virtual TFLOAT GetSightRange(); // slot 29, inline
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
 
     void UpdateGoal();
@@ -48,7 +48,7 @@ inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F0E7E68()
     return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
 }
 
-inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F1B9C14()
+inline TFLOAT AJellyFishHarvesterBehaviour::GetSightRange()
 {
     return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk4->m_fUnkC;
 }

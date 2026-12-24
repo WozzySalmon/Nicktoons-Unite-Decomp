@@ -98,12 +98,12 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     a_pEntity->HandleMessage(static_cast<TObject *>(this), 0x11, &oPosition);
     SetMatrix(a_pEntity->GetTransform());
 
-    if (a_pEntity->Unk7F0846BC())
+    if (a_pEntity->IsHostile())
         m_pUnk20->m_iUnk38 = 0x80;
     else
         m_pUnk20->m_iUnk38 = -1;
 
-    a_pEntity->Unk7F083758(m_vUnk220);
+    a_pEntity->GetIceCubeSize(m_vUnk220);
     TVector4 oColour = m_vUnk220 * 0.001f;
     m_oUnkD0.m_vUnk10 = oColour;
     oColour.Set(m_vUnk220.x, m_vUnk220.z, m_vUnk220.y, 1.0f);
@@ -122,7 +122,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     m_pUnk238->SetMatrix(m_pUnk210->GetTransform());
     m_pUnk238->m_vUnk20.Set(0.1f, 0.1f, 0.1f, 1.0f);
     m_pUnk238->SetOpacity(1.0f);
-    if (m_pUnk210->Unk7F08471C())
+    if (m_pUnk210->ShowsIceCube())
         m_pUnk238->SetVisible(1);
     else
         m_pUnk238->SetVisible(0);
@@ -144,7 +144,7 @@ void AIceCube::Shatter()
 
 void AIceCube::HitNearbyEntities()
 {
-    if (m_pUnk210->Unk7F0846BC())
+    if (m_pUnk210->IsHostile())
         return;
 
     TFLOAT fRadius = (m_pUnk210->GetHalfSize()->x > m_pUnk210->GetHalfSize()->z)
@@ -157,7 +157,7 @@ void AIceCube::HitNearbyEntities()
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTWorldEntity *pEntity = apFound[i].m_pEntity;
-            if (pEntity->Unk7F0846AC() || pEntity->Unk7F0846BC()) {
+            if (pEntity->IsPlayer() || pEntity->IsHostile()) {
                 TVector4 oPosition(pEntity->m_vTranslation);
                 if (oPosition.y > -m_vUnk240.y)
                     oPosition.y -= m_vUnk240.y;
@@ -246,7 +246,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
 void AIceCube::ReleaseEntity()
 {
     if (m_pUnk210) {
-        m_pUnk210->Unk7F084714(0);
+        m_pUnk210->OnFrozen(0);
         SetInHash(TFALSE);
         m_pUnk210 = TNULL;
         m_pUnk20->m_iUnk38 = 0;
@@ -270,7 +270,7 @@ void AIceCube::Reset()
 void AIceCube::Explode()
 {
     SpawnShards();
-    m_pUnk210->Unk7F084718();
+    m_pUnk210->OnIceCubeBroken();
     ASoundManager::ms_pSingleton->PlayCue3D(0x54, m_vTranslation.AsVector3(), -1.0f);
     Reset();
 }
@@ -322,7 +322,7 @@ inline TFLOAT AIceCube::GetEyeHeight()
     return GetHalfSize()->y * 0.5f;
 }
 
-inline TBOOL AIceCube::Unk7F084694()
+inline TBOOL AIceCube::IsAttackableProp()
 {
     return TTRUE;
 }

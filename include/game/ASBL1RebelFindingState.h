@@ -21,7 +21,7 @@ public:
     virtual void OnRemoval();
     virtual TBOOL UpdateGame(TFLOAT a_fDeltaTime);
 
-    void Unk7F201B60();
+    void ResetState();
     // TTRUE once every rebel's m_iUnk2F0 is set.
     TBOOL AreAllRebelsFound();
     void StartGame();

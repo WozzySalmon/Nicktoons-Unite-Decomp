@@ -47,7 +47,7 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
     m_pAnimD0->GetModelRef()->Unk7F05CA5C();
 }
 
-TBOOL APropSwitch::Unk7F08469C()
+TBOOL APropSwitch::CanInteract()
 {
     TBOOL bResult = TFALSE;
     if ((m_iUnk170 == 0 || m_iUnk174 == 0) && m_fUnk180 <= 0.0f && m_iUnk18C)
@@ -79,7 +79,7 @@ void APropSwitch::Tick(TFLOAT a_fDeltaTime)
 
 void APropSwitch::UpdateGlow(TFLOAT a_fDeltaTime)
 {
-    if (!Unk7F1572C4())
+    if (!HasGlow())
         return;
 
     if (m_iUnk170 == 1) {

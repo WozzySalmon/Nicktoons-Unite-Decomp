@@ -193,7 +193,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         // in front of it; otherwise the wave hits the player.
         AShield *pShield = pPlayer->GetShield();
         if (pShield->IsUp()) {
-            if (pShield->Unk7F1ED4D4() == m_iUnk160) {
+            if (pShield->GetPhase() == m_iUnk160) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDir = vOwner;
                 vDir.Substract(vShield);
@@ -202,7 +202,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
                 TVector4 vTarget = vShield + vDir * lbl_80198388;
                 pShield->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vTarget);
             }
-        } else if ((TINT)pPlayer->Unk7F0803B8() == m_iUnk160) {
+        } else if ((TINT)pPlayer->GetPhasedOut() == m_iUnk160) {
             pPlayer->HandleMessage(static_cast<TObject *>(m_pOwner154), 0x49, &vOwner);
         }
     }

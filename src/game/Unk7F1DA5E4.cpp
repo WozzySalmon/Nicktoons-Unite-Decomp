@@ -42,7 +42,7 @@ extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-void Unk7F05D374(AModelInstance *a_pModel) __asm__("Unk7F05D374__14AModelInstance");
+void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
@@ -95,7 +95,7 @@ void TUnk7F1DA5E4::Start(TINT a_iKey, AParticle *a_pUnk1, AParticle *a_pUnk2, AP
     m_apUnk04[1]->m_fUnk5C = m_fUnk18 * a_fUnk;
     m_apUnk04[2]->m_fUnk5C = a_fUnk * 1.6f;
     TVector4 vColour;
-    Unk7F07F95C(a_iKey, &vColour);
+    GetTargetBonePosition(a_iKey, &vColour);
     static TUINT32 s_uiColour = MakeColour(0xFF, 0xFF, 0xFF, 0x00);
     for (TINT i = 0; i < 3; i++) {
         m_apUnk04[i]->m_vUnk10 = vColour;
@@ -163,7 +163,7 @@ void TUnk7F1DA5E4::FollowEntity()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;
-        Unk7F07F95C(m_iKey, &vColour);
+        GetTargetBonePosition(m_iKey, &vColour);
         for (TINT i = 0; i < 3; i++)
             m_apUnk04[i]->m_vUnk10 = vColour;
     }

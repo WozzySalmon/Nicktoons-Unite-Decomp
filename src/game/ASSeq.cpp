@@ -29,15 +29,15 @@ TINT ASSeq::ms_aInstructionSizes[NUM_TRACKS_TABLE] = {
 };
 
 ASSeq::StartFunction ASSeq::ms_apfnStart[NUM_TRACKS_TABLE] = {
-    &ASSeq::Unk7F239364, &ASSeq::Unk7F2392F4, &ASSeq::Unk7F2393D0, &ASSeq::Unk7F239360,
-    &ASSeq::Unk7F2392F4, &ASSeq::StartVoice,  &ASSeq::ShowMessage,  &ASSeq::StartFade,
+    &ASSeq::StartPlace, &ASSeq::StartActorInstruction, &ASSeq::StartWalk, &ASSeq::Unk7F239360,
+    &ASSeq::StartActorInstruction, &ASSeq::StartVoice,  &ASSeq::ShowMessage,  &ASSeq::StartFade,
     &ASSeq::StartActorFlag, &ASSeq::Unk7F2396B8, &ASSeq::StartCommand, &ASSeq::ShowSubtitle,
     &ASSeq::StartEnd,
 };
 
 ASSeq::UpdateFunction ASSeq::ms_apfnUpdate[NUM_TRACKS_TABLE] = {
-    &ASSeq::Unk7F239B8C, &ASSeq::Unk7F239AB4, &ASSeq::Unk7F239C10, &ASSeq::UpdateWait,
-    &ASSeq::Unk7F239AB4, &ASSeq::UpdateVoice, &ASSeq::IsMessageDone, &ASSeq::IsFadeDone,
+    &ASSeq::UpdatePlace, &ASSeq::UpdateActorInstruction, &ASSeq::UpdateWalk, &ASSeq::UpdateWait,
+    &ASSeq::UpdateActorInstruction, &ASSeq::UpdateVoice, &ASSeq::IsMessageDone, &ASSeq::IsFadeDone,
     &ASSeq::UpdateReturnTrue, &ASSeq::SetFlag, &ASSeq::UpdateMiniGame, &ASSeq::UpdateSubtitle,
     &ASSeq::UpdateReturnFalse,
 };
@@ -276,12 +276,12 @@ void ASSeq::OnFinished()
         m_pFinishedCallback(this, m_pOnFinishedUserData);
     if (m_bUnk48) {
         m_bUnk48 = 0;
-        TUnk80195958::ms_pSingleton->Unk7F06EFE8(1);
+        TUnk80195958::ms_pSingleton->FinishLevel(1);
     }
     m_pController->OnScriptEnded(this);
 }
 
-void ASSeq::Unk7F2392F4(TINT a_iTrack)
+void ASSeq::StartActorInstruction(TINT a_iTrack)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
@@ -293,7 +293,7 @@ void ASSeq::Unk7F239360(TINT a_iUnk)
 {
 }
 
-void ASSeq::Unk7F239364(TINT a_iTrack)
+void ASSeq::StartPlace(TINT a_iTrack)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
@@ -301,7 +301,7 @@ void ASSeq::Unk7F239364(TINT a_iTrack)
         pActor->StartInstruction(pInst->m_iType, pInst);
 }
 
-void ASSeq::Unk7F2393D0(TINT a_iTrack)
+void ASSeq::StartWalk(TINT a_iTrack)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
@@ -382,7 +382,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
         TFLOAT f2 = TStringManager::String8ToFloat(pInst->m_szArg2);
         TUnk80195960::ms_pSingleton->AddShake(1, f1, f2);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "popUp", -1) == 0) {
-        ((ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState())->Unk7F23E46C(1);
+        ((ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState())->SetMode(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "fog", -1) == 0) {
         TFLOAT fStart = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT fEnd = TStringManager::String8ToFloat(pInst->m_szArg2);
@@ -432,7 +432,7 @@ void ASSeq::ShowSubtitle(TINT a_iTrack)
     }
 }
 
-TBOOL ASSeq::Unk7F239AB4(TINT a_iTrack, TFLOAT a_fDeltaTime)
+TBOOL ASSeq::UpdateActorInstruction(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
@@ -453,7 +453,7 @@ TBOOL ASSeq::IsMessageDone(TINT a_iUnk, TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL ASSeq::Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime)
+TBOOL ASSeq::UpdatePlace(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);
@@ -462,7 +462,7 @@ TBOOL ASSeq::Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-TBOOL ASSeq::Unk7F239C10(TINT a_iTrack, TFLOAT a_fDeltaTime)
+TBOOL ASSeq::UpdateWalk(TINT a_iTrack, TFLOAT a_fDeltaTime)
 {
     Instruction *pInst = m_ppTracks[a_iTrack];
     ANTWorldEntity *pActor = m_pController->GetActor(m_pScriptHeader->m_apTrackActors[a_iTrack]);

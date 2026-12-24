@@ -29,20 +29,20 @@ public:
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void PreRenderUpdate(); // slot 22
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
-    virtual TFLOAT Unk7F084634(); // slot 27
+    virtual TFLOAT GetGroundCheckRadius(); // slot 27
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F084714(TINT a_iUnk); // slot 58
-    virtual void Unk7F084718(); // slot 59
-    virtual void Unk7F086BE8(TVector4 &a_rOut); // slot 77
-    virtual TFLOAT Unk7F07FAB0(); // slot 87
-    virtual void Unk7F07E24C(); // slot 99
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual TFLOAT Unk7F080494(); // slot 115
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnIceCubeBroken(); // slot 59
+    virtual void GetShieldOffset(TVector4 &a_rOut); // slot 77
+    virtual TFLOAT GetDeceleration(); // slot 87
+    virtual void StartKnockback1(); // slot 99
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual TFLOAT GetChargeTime(); // slot 115
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -50,14 +50,14 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual TINT GetEnemyType(); // slot 145 (pure in AEnemy)
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual void Unk7F0C0818(); // slot 149
+    virtual void UpdateGetUp(); // slot 149
     virtual TBOOL TakesDamageFrom(TINT a_iKind); // slot 154
-    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
+    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
     virtual void Die(); // slot 166
     virtual void PutInPoofer(); // slot 167
-    virtual void Unk7F0BECEC(); // slot 170
-    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
-    virtual TINT Unk7F0D17D0(); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
+    virtual void KnockDown(); // slot 170
+    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
+    virtual TINT IsShieldedType(); // slot 179 (new): fn_7F0D17D0 returns 0 in r3
 
     // Stand-ins for inline members removed by the original linker; their
     // strings and constant stay in this unit's .rodata.
@@ -67,11 +67,11 @@ public:
     // Non-virtual helpers, all emitted before the static initialiser.
     void Unk7F0D0260(TINT a_iUnk);
     TBOOL HasShield();
-    TINT Unk7F0D0C68();
-    TINT Unk7F0D0C60();
+    TINT TakeKnockbackFlag();
+    TINT IsTrooperShieldUp();
     
-    void Unk7F0CF304(TINT a_iUnk);
-    void Unk7F0CF434();
+    void AttackFrontOrBack(TINT a_iUnk);
+    void AttackFront();
     void FireMissile();
     void Unk7F0D0548();
     void Unk7F0D054C();
@@ -80,7 +80,7 @@ public:
     void StopMissileEffect();
     void Unk7F0D0A9C();
     void UpdateCharge(TFLOAT a_fDeltaTime);
-    TINT Unk7F0D0E44();
+    TINT GetStartHealth();
     void SetShieldUp(TINT a_iUnk);
 
     TUnk7F1E34B0 m_oUnk400;     // 0x400..0x417: the dash effect

@@ -141,14 +141,14 @@ TBOOL AGameState::Unk9(void *a_pUnk1, void *a_pUnk2)
     return TFALSE;
 }
 
-TBOOL AGameState::Unk7F010818()
+TBOOL AGameState::AreControllersPresent()
 {
     return TTRUE;
 }
 
 TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    if (!Unk7F010818()) {
+    if (!AreControllersPresent()) {
         AControllerRemovedState *pState = new AControllerRemovedState(1, PauseOnControllerReinserted());
         TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
 

@@ -167,7 +167,7 @@ public:
     virtual ~TUnk80195D0C();
 };
 extern "C" {
-void Unk7F02FEF4() __asm__("Unk7F02FEF4__Fv");
+void FreeFonts() __asm__("FreeFonts__Fv");
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
 void fn_7F263FA4(void);
@@ -200,7 +200,7 @@ extern TINT lbl_80195B20;
 extern "C" {
 void fn_7F006B28(TINT *, TINT *, TINT);
 void fn_7F015224(void);
-void Unk7F02FE88() __asm__("Unk7F02FE88__Fv");
+void LoadFonts() __asm__("LoadFonts__Fv");
 }
 
 // The object InitApp makes last: a SaveLoadSKU (game/SaveLoadSKU.cpp) whose
@@ -339,7 +339,7 @@ void AApplication::InitApp()
     m_pUnk6C = new TUnk7F2402AC;
     m_pUnk68 = new TUnk7F240314(0x2000, 0x20, 0x2040, 0);
     m_pUnk48->SetSpeakerMode(g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.GetSpeakerMode());
-    m_pUnk48->Unk7F040F0C(0xFF);
+    m_pUnk48->SetMasterVolume(0xFF);
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
         TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music");
@@ -391,7 +391,7 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     T2GUIFontManager::Open("data/gui/fonts.trb");
     T2GUITextureSectionManager::Open("data/gui/texsec.trb");
-    Unk7F02FE88();
+    LoadFonts();
     PrintMemInfo("16", TNULL);
     m_pUnk20->Update(0.0f);
     m_pUnkD0 = new TUnk7F2458BC;
@@ -410,7 +410,7 @@ void AApplication::InitApp()
 
     PrintMemInfo("17", TNULL);
     m_pUnk28 = new TUnk7F02FA7C;
-    if (!m_pUnk28->Unk7F02FAC8())
+    if (!m_pUnk28->CreateVibrators())
         return;
 
     m_pUnk2C = new AVibrationManager;
@@ -545,7 +545,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 if (m_pUnk34)
                     m_pUnk34->Update(a_fDeltaTime);
                 if (m_pUnk28)
-                    m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
+                    m_pUnk28->UpdateVibrators(a_fDeltaTime);
                 if (m_pUnk2C)
                     m_pUnk2C->Update(a_fDeltaTime);
                 if (TUnk80195DE0::IsSingletonCreated())
@@ -561,7 +561,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                     m_pUnk48->Update(a_fDeltaTime);
                     m_pUnk58->Update(a_fDeltaTime);
                     if (m_pUnk28)
-                        m_pUnk28->Unk7F02FB6C(a_fDeltaTime);
+                        m_pUnk28->UpdateVibrators(a_fDeltaTime);
                     if (m_pUnk2C)
                         m_pUnk2C->Update(a_fDeltaTime);
                 }
@@ -591,7 +591,7 @@ TBOOL AApplication::OnDestroy()
         delete m_pUnkD0;
         m_pUnkD0 = TNULL;
         T2GUITextureSectionManager::Close();
-        Unk7F02FEF4();
+        FreeFonts();
         T2GUIFontManager::Close("data/gui/fonts.trb");
         fn_7F2ADC38();
         TUnk7F05A498::ms_pSingleton->UnloadLibrary(m_unkC4);
@@ -644,7 +644,7 @@ TBOOL AApplication::OnDestroy()
             m_pUnk30 = TNULL;
         }
         if (m_pUnk28) {
-            m_pUnk28->Unk7F02FBFC();
+            m_pUnk28->DestroyVibrators();
             delete m_pUnk28;
             m_pUnk28 = TNULL;
         }

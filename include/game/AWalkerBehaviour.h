@@ -5,7 +5,7 @@
 
 // The walking boss's behaviour (0x130 bytes, parent AEnemyBehaviour). Its
 // unit is src/game/AWalkerBehaviour.cpp. AAIBehaviour's slot 24 reports the
-// state checked here, and slot 15 of the entity (AEnemy::Unk7F084608) says
+// state checked here, and slot 15 of the entity (AEnemy::OnFellOutOfWorld) says
 // whether the behaviour may pick a new schedule. New virtual slots 67 and
 // 68 count nearby ghost guards and ask the navigator to move away.
 class AWalkerBehaviour : public AEnemyBehaviour {
@@ -19,7 +19,7 @@ public:
     virtual void SelectSchedule(); // slot 14: choose a schedule
     virtual TVector4 GetWanderPosition(TFLOAT a_fDeltaTime); // slot 19
     virtual TBOOL GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2); // slot 25
-    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TFLOAT GetSightRange(); // slot 29
     virtual TINT CountGhostGuards(); // slot 67: number of ghost guards nearby
     virtual void MoveAwayFromEnemy(TFLOAT a_fMin, TFLOAT a_fMax); // slot 68: move away
 

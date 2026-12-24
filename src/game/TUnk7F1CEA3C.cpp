@@ -68,7 +68,7 @@ TBOOL TUnk7F1CEA3C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 {
     if (a_iCommand == 1 && m_iUnk134 == 1) {
         m_iUnk128 = 0;
-        m_pState->Unk7F1CAAAC();
+        m_pState->RequestClose();
         SwitchTo(TNULL);
     }
     return TTRUE;

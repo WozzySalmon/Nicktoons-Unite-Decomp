@@ -443,7 +443,7 @@ void AMiniFleabot::PlanJump()
             TBOOL bOccupied = TFALSE;
             TBOOL bGround = TFALSE;
             for (TUINT32 i = 0; i < uiCount; i++) {
-                if (IsCharacter(apFound[i].m_pEntity)) {
+                if (::IsCharacter(apFound[i].m_pEntity)) {
                     bOccupied = TTRUE;
                     break;
                 }
@@ -635,14 +635,14 @@ void AMiniFleabot::UpdateShockwave(TFLOAT a_fDeltaTime)
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
-            if (pChar->Unk7F0803B8() == m_pUnk224) {
+            if (pChar->GetPhasedOut() == m_pUnk224) {
                 AMotorComponent *pMotor = (AMotorComponent *)pChar->m_oComponents.m_pMotor;
                 if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                     pChar->HandleMessage(static_cast<TObject *>(this), 0x55, &m_vTranslation);
             }
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             AShield *pShield = static_cast<AShield *>(apFound[i].m_pEntity);
-            if ((void *)pShield->Unk7F1ED4D4() == m_pUnk224) {
+            if ((void *)pShield->GetPhase() == m_pUnk224) {
                 TVector4 vDirection = pShield->m_vTranslation;
                 vDirection -= GetTranslation();
                 vDirection.w = 0.0f;
@@ -676,14 +676,14 @@ void AMiniFleabot::StopShockwave()
 TFLOAT AMiniFleabot::UnkStrippedMinusOne() { return -1.0f; }
 
 // The original's remaining inline virtuals follow the static initialiser.
-inline TINT AMiniFleabot::Unk7F08470C()
+inline TINT AMiniFleabot::CanBeFrozen()
 {
     TINT iResult = 0;
-    if (m_iUnk400 == 0 && AEnemy::Unk7F08470C() != 0)
+    if (m_iUnk400 == 0 && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }
 inline TINT AMiniFleabot::GetEnemyType() { return 0x15; }
-inline TBOOL AMiniFleabot::Unk7F080464() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
-inline TBOOL AMiniFleabot::Unk7F08046C() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
+inline TBOOL AMiniFleabot::CanBeKnockedDown() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
+inline TBOOL AMiniFleabot::CanBeLaunched() { return ((AEnemy *)this)->IsKnockedDown() ^ 1; }
 

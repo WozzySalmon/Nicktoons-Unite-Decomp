@@ -14,7 +14,7 @@ public:
 
 inline TBOOL TUnk8008BBF0::Accept(ANTWorldEntity *a_pEntity)
 {
-    return (TBOOL)a_pEntity->Unk7F08470C();
+    return (TBOOL)a_pEntity->CanBeFrozen();
 }
 
 #endif

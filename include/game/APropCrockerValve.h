@@ -22,15 +22,15 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PreRenderUpdate(); // slot 22
     void SetShielded(TBOOL a_bUnk); // called by ACrocker
-    virtual void Unk7F084718(); // slot 59
+    virtual void OnIceCubeBroken(); // slot 59
 
     // GCC writes these inline virtual functions after the static
     // initialiser, in this order.
     // fn_7F1296AC stores its argument.
-    virtual void Unk7F084714(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 58
-    virtual TBOOL Unk7F084694() { return !m_iUnk178; } // slot 47
+    virtual void OnFrozen(TINT a_iUnk) { m_iUnk180 = a_iUnk; } // slot 58
+    virtual TBOOL IsAttackableProp() { return !m_iUnk178; } // slot 47
     virtual TINT IsDead() { return m_iUnk178 == 1; } // slot 45
-    virtual TINT Unk7F08470C() { return m_iUnk17C; } // slot 56
+    virtual TINT CanBeFrozen() { return m_iUnk17C; } // slot 56
 
     // A member the original linker stripped (see the .cpp).
     TFLOAT UnkStripped() TSTRIPPED;

@@ -46,7 +46,7 @@ void APhaseSoldierBehaviour::Tick(TFLOAT a_fDeltaTime)
     APhaseSoldier **pp = m_apUnk124;
     TINT i = 3;
     while (i != 0) {
-        if (*pp && (*pp)->Unk7F0C0800() == 0)
+        if (*pp && (*pp)->IsSpawned() == 0)
             RemoveClone(*pp);
         pp++;
         i--;

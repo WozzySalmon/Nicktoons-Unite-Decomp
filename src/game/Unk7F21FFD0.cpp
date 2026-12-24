@@ -53,7 +53,7 @@ TUnk7F220120::~TUnk7F220120()
 
 TBOOL TUnk7F220120::IsVisible()
 {
-    return m_oSystem.m_pEmitter->Unk7F233E38() > 0;
+    return m_oSystem.m_pEmitter->GetCount() > 0;
 }
 
 void TUnk7F220120::InitParticles()
@@ -78,7 +78,7 @@ void TUnk7F220120::Reset()
 void TUnk7F220120::Render()
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
-    pSystem->m_pEmitter->Unk7F233E2C(m_usUnk2);
+    pSystem->m_pEmitter->SetRenderCount(m_usUnk2);
     pSystem->Render();
 }
 
@@ -86,6 +86,6 @@ TBOOL TUnk7F220120::Update(TFLOAT a_fDelta)
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->Update(a_fDelta);
-    m_usCount = pSystem->m_pEmitter->Unk7F233E38();
+    m_usCount = pSystem->m_pEmitter->GetCount();
     return pSystem->m_bFinished ^ 1;
 }

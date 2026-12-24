@@ -135,8 +135,8 @@ public:
     virtual void SetFacing(const TVector4 &a_rcDirection, const TVector4 &a_rcUp); // slot 13
     // Sets the position (copies a_rcPosition to 0x60).
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
-    virtual TBOOL Unk7F084608() { return TFALSE; } // slot 15
-    virtual void Unk7F084610(class ACollisionObject *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
+    virtual TBOOL OnFellOutOfWorld() { return TFALSE; } // slot 15
+    virtual void OnPathObstructed(class ACollisionObject *a_pUnk) {} // slot 16: AAIPathFinder passes its probe's collision object
     virtual TINT IsVisible() { return 0; } // slot 17: APropSnapTo's override returns 1
     virtual void SetVisible(TINT a_iUnk) {} // slot 18: AActorCarl passes 1
     // Called by APropSeesaw's slot 34 after it has set up the animation.
@@ -157,7 +157,7 @@ public:
     // it by name and keeps the state in r4 only through it.
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void SetStateTimeOut(TFLOAT a_fUnk) { m_fUnk90 = a_fUnk; } // slot 26
-    virtual TFLOAT Unk7F084634() { return 0.25f; } // slot 27
+    virtual TFLOAT GetGroundCheckRadius() { return 0.25f; } // slot 27
     // ABoxGhost reads the vector this returns (0x70).
     virtual TVector4 *GetHalfSize() { return &m_vUnk70; } // slot 28
     // Slot 29: the centre (the translation lowered by 0x74).
@@ -176,12 +176,12 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34: reads the entity's properties
     virtual void PostCreate() {} // slot 35
     virtual TFLOAT GetEyeHeight(); // slot 36: the float at 0x74 times 1.9
-    virtual void Unk7F084658() {} // slot 37
+    virtual void RemoveNetworkNodes() {} // slot 37
     // Slot 38: the AI network editor calls it on every entity each frame
     // with the frame time.
-    virtual void Unk7F08465C(TFLOAT a_fDeltaTime) {} // slot 38
-    virtual void Unk7F084660() {} // slot 39
-    virtual TINT Unk7F084664() { return 0; } // slot 40
+    virtual void UpdateNetworkEdit(TFLOAT a_fDeltaTime) {} // slot 38
+    virtual void AddNetworkNodes() {} // slot 39
+    virtual TINT CanBeShrunk() { return 0; } // slot 40
     // Slot 41 returns a real bool: the player's target filter (TUnk7F0A7CCC::Accept)
     // negates it with xori. AProjectileFlareFalling tests the result.
     virtual bool IsResizing() { return 0; } // slot 41
@@ -191,28 +191,28 @@ public:
     // struct (a word, then an entity whose position it takes).
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2) {} // slot 43
     // AProjectileVlad tests this slot's result.
-    virtual TBOOL Unk7F084680() { return TFALSE; } // slot 44
+    virtual TBOOL IsCharacter() { return TFALSE; } // slot 44
     virtual TINT IsDead() { return 1; } // slot 45: tested != 0 by ASBL1SandyEscortState
     virtual void OnDeath() {} // slot 46
-    virtual TBOOL Unk7F084694() { return TFALSE; } // slot 47
-    virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther) { return TFALSE; } // slot 49: a_pOther is the entity asking (callers pass themselves or TNULL; no override reads it)
+    virtual TBOOL IsAttackableProp() { return TFALSE; } // slot 47
+    virtual TBOOL CanInteract() { return TFALSE; } // slot 48
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther) { return TFALSE; } // slot 49: a_pOther is the entity asking (callers pass themselves or TNULL; no override reads it)
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual TINT Unk7F0846AC() { return 0; } // slot 50: every override returns a word in r3 (the collision queries test it)
-    virtual TINT Unk7F0846B4() { return 0; } // slot 51
-    virtual TBOOL Unk7F0846BC() { return TFALSE; } // slot 52
+    virtual TINT IsPlayer() { return 0; } // slot 50: every override returns a word in r3 (the collision queries test it)
+    virtual TINT IsWater() { return 0; } // slot 51
+    virtual TBOOL IsHostile() { return TFALSE; } // slot 52
     virtual TINT Unk7F0846C4() { return 0; } // slot 53: APropBreakable compares the result with 1
-    virtual TINT Unk7F0846CC() { return 0; } // slot 54: AAbilityPod's override returns 1
+    virtual TINT PushesCharacters() { return 0; } // slot 54: AAbilityPod's override returns 1
     virtual void TickActor(TFLOAT a_fDeltaTime) { Tick(a_fDeltaTime); } // slot 4
     virtual void UpdateAttachments() {} // slot 55
-    virtual TINT Unk7F08470C() { return 0; } // slot 56
+    virtual TINT CanBeFrozen() { return 0; } // slot 56
     // Writes the vector of slot 28 scaled and turned to screen axes.
-    virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
-    virtual void Unk7F084714(TINT a_iUnk) {} // slot 58 (overrides store or test r4)
-    virtual void Unk7F084718() {} // slot 59
-    virtual TINT Unk7F08471C() { return 1; } // slot 60
+    virtual void GetIceCubeSize(TVector4 &a_rOut); // slot 57
+    virtual void OnFrozen(TINT a_iUnk) {} // slot 58 (overrides store or test r4)
+    virtual void OnIceCubeBroken() {} // slot 59
+    virtual TINT ShowsIceCube() { return 1; } // slot 60
     // Writes a position to a_rOut (r4): the base copies slot 29's vector there.
-    virtual void Unk7F084724(TVector4 &a_rOut) { a_rOut = GetCentre(); } // slot 61
+    virtual void GetTargetPosition(TVector4 &a_rOut) { a_rOut = GetCentre(); } // slot 61
     // Slots 62 to 64 manage the entity's two marker objects (at 0x3C and
     // 0x40; the object's kind, at its 0x20, is the argument of the other
     // two). Slot 62 takes a marker and returns 1 when it kept it, slot 63

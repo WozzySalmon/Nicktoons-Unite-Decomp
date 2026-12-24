@@ -28,7 +28,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32 (main)
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TINT Unk7F08470C(); // slot 56
+    virtual TINT CanBeFrozen(); // slot 56
     virtual void OnLODChanging(void *a_pUnk, TINT a_iUnk); // slot 65
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133

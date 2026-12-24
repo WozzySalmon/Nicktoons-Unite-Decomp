@@ -102,7 +102,7 @@ TFLOAT TUnk7F1F6434::GetScreenWidth()
     ARenderer *pRender = ARenderer::ms_pSingleton;
     TFLOAT fWidth = 0.0f;
     TVector2 vScreenSize;
-    pRender->Unk7F056888((TFLOAT *)&vScreenSize);
+    pRender->GetScreenSize((TFLOAT *)&vScreenSize);
     AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
     TVector2 vScreen;
     pRender->IsOnScreen(&m_pParticle->m_vUnk10, (TVector4 *)&vScreen);

@@ -91,7 +91,7 @@ public:
     void PlayCue(TINT a_iValue) __asm__("PlayCue__13ASoundManageri");
     void PauseCategory(TPString8 *a_pName, TINT a_iUnk) __asm__("PauseCategory__13ASoundManagerRC9TPString8i");
     void PauseAllCues(TINT a_iUnk) __asm__("PauseAllCues__13ASoundManageri");
-    TINT Unk7F03E3B8() __asm__("Unk7F03E3B8__13ASoundManager");
+    TINT IsPaused() __asm__("IsPaused__13ASoundManager");
     // Used by AApplication.
     TBOOL Load(const TCHAR *a_szFile) __asm__("Load__13ASoundManagerPCc");
     void UpdateSampleFrequencies(TUnk7F043640 *a_pUnk) __asm__("UpdateSampleFrequencies__13ASoundManagerP10ASoundBank");
@@ -136,20 +136,20 @@ public:
     TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);
     TBOOL HandleCameraCommand(TINT a_iCommand);
     void UpdateCamera(TFLOAT a_fDeltaTime);
-    TBOOL Unk7F06E48C(TInputDevice *a_pDevice);
-    TBOOL Unk7F06E538(TInputDevice *a_pDevice);
-    TBOOL Unk7F06E5E4(TInputDevice *a_pDevice);
+    TBOOL OnAllPlayersDead(TInputDevice *a_pDevice);
+    TBOOL OnEscortFailed(TInputDevice *a_pDevice);
+    TBOOL OnOutOfLives(TInputDevice *a_pDevice);
     void FadeOutHUD();
     void UpdateFadeToBlack(TFLOAT a_fDeltaTime);
     void UpdateFadeFromBlack(TFLOAT a_fDeltaTime);
     // Uses only the singleton; AInputMap's combo passes 0 (unused).
-    static TBOOL Unk7F06E9E4(TINT a_iUnused);
+    static TBOOL EndLevelCommand(TINT a_iUnused);
     void CreateTokenHUD();
     void CreateTimerHUD();
     void StartOpeningSequence();
     void TriggerEntitiesNamed(const TCHAR *a_szName);
     void TriggerRoomEntities();
-    void Unk7F06EFF8();
+    void AssignFirstDevice();
     static TUnk7F06F36C GetStickAxes(ANTWorldGameState *a_pState,
                                         const TInputInterface::InputEvent *a_pEvent,
                                         TINT a_iDoodad);

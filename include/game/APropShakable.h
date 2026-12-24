@@ -26,7 +26,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F16A584
     virtual void PostCreate(); // slot 35: fn_7F16A890
     virtual TINT IsDead(); // slot 45: fn_7F16B2A8
-    virtual TBOOL Unk7F084694(); // slot 47: fn_7F16B2A0
+    virtual TBOOL IsAttackableProp(); // slot 47: fn_7F16B2A0
     virtual TINT Unk7F16B2D0(); // slot 84
     virtual ANTWorldEntity *Unk7F16B2D8(); // slot 85
     virtual TBOOL ClaimBy(ANTWorldEntity *a_pTarget); // slot 86
@@ -54,7 +54,7 @@ public:
     TUINT8 m_aUnk1C4[0xC];              // 0x1C4..0x1CF
 };
 
-inline TBOOL APropShakable::Unk7F084694() { return TTRUE; }
+inline TBOOL APropShakable::IsAttackableProp() { return TTRUE; }
 inline TINT APropShakable::IsDead()
 {
     return (m_iUnk1B8 != 0 && m_iUnk1BC != 0) ? 1 : 0;

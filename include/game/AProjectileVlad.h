@@ -27,7 +27,7 @@ public:
     virtual void Finish();
     virtual void OnLifeTimeEnd();
     // Slot 11 (fn_7F174A54): AActor passes itself when it fires one.
-    virtual void Unk7F174A54(AActor *a_pActor);
+    virtual void SetActor(AActor *a_pActor);
 
     void StartImpactEffects(const TVector4 &a_rPosition);
     void UpdateImpactRing(TFLOAT a_fDeltaTime, TINT a_iIndex);
@@ -48,6 +48,6 @@ public:
     TUINT8 m_aUnk8C[4];               // 0x8C
 };
 
-inline void AProjectileVlad::Unk7F174A54(AActor *a_pActor) { m_pActor = a_pActor; }
+inline void AProjectileVlad::SetActor(AActor *a_pActor) { m_pActor = a_pActor; }
 
 #endif

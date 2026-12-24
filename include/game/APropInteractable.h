@@ -78,18 +78,18 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate(); // slot 35
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual TINT Unk7F084664(); // slot 40
+    virtual TINT CanBeShrunk(); // slot 40
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual TINT IsDead(); // slot 45
-    virtual TBOOL Unk7F084694(); // slot 47
-    virtual TBOOL Unk7F08469C(); // slot 48
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F083758(TVector4 &a_rOut); // slot 57
-    virtual void Unk7F084714(TINT a_iUnk); // slot 58
-    virtual void Unk7F084718(); // slot 59
+    virtual TBOOL IsAttackableProp(); // slot 47
+    virtual TBOOL CanInteract(); // slot 48
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual void GetIceCubeSize(TVector4 &a_rOut); // slot 57
+    virtual void OnFrozen(TINT a_iUnk); // slot 58
+    virtual void OnIceCubeBroken(); // slot 59
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual TFLOAT GetMarkerHeight(); // slot 69
 

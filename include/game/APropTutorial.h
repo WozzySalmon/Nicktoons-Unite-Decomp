@@ -33,7 +33,7 @@ public:
     virtual void OnVisibilityChanged(TBOOL a_bOn); // slot 19
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
-    virtual TBOOL Unk7F08469C(); // slot 48, inline after the class
+    virtual TBOOL CanInteract(); // slot 48, inline after the class
 
     void UpdateGlow();
     void ShowHint();

@@ -40,13 +40,13 @@ TINT TUnk7F0895D8::RateTarget(ANTWorldEntity &a_rTarget)
 {
     TClass *pInteractable = &APropInteractable::ms_oClass;
     if (a_rTarget.GetClass()->IsA(pInteractable))
-        return (a_rTarget.Unk7F08469C() && ((APropInteractable &)a_rTarget).CanBePickedUp() == 0) ? 2 : 0;
+        return (a_rTarget.CanInteract() && ((APropInteractable &)a_rTarget).CanBePickedUp() == 0) ? 2 : 0;
     TClass *pValve = &APropValve::ms_oClass;
     if (!a_rTarget.GetClass()->IsA(pValve)) {
         TClass *pAbilityPod = &AAbilityPod::ms_oClass;
         if (a_rTarget.GetClass()->IsA(pAbilityPod)) {
-            if (a_rTarget.Unk7F08469C()) {
-                if (((AAbilityPod &)a_rTarget).Unk7F121038() == 0)
+            if (a_rTarget.CanInteract()) {
+                if (((AAbilityPod &)a_rTarget).IsForAnyPlayer() == 0)
                     return (((APlayerEntity *)GetOwner())->m_pUnk318 == ((AAbilityPod &)a_rTarget).m_iUnk190) ? 2 : 1;
                 return 2;
             }
@@ -56,14 +56,14 @@ TINT TUnk7F0895D8::RateTarget(ANTWorldEntity &a_rTarget)
             // CONSTLOCAL: the function matches only with this constant in a local; the
             // name is a guess.
             const TFLOAT fRadiusSq = 0.75f * 0.75f;
-            if (a_rTarget.Unk7F08469C()) {
+            if (a_rTarget.CanInteract()) {
                 TVector4 *pPosition = &a_rTarget.m_vTranslation;
                 if (TVector4::DistanceSqXZ(GetOwner()->m_vTranslation, *pPosition) < fRadiusSq)
                     return 2;
             }
             return 0;
         }
-        if (a_rTarget.Unk7F08469C())
+        if (a_rTarget.CanInteract())
             return 2;
     }
     return 0;

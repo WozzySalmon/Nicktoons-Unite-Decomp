@@ -50,7 +50,7 @@ public:
     ~TUnk80195870();
     void UpdateMeshes();
     void ClearItems();
-    void Unk7F05A22C();
+    void DestroyEntries();
     TUnk80195870Entry *FindOrLoadModel(const TString8 &a_rName);
     TUnk80195870Entry *FindEntry(TINT a_iKey);
 

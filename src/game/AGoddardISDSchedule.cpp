@@ -39,10 +39,10 @@ void AGoddardISDSchedule::InitialiseClass()
 
     const void *pList = s_aiGoddardTasks;
     g_oUnk80128E84.m_iUnk0 = 0x4A;
-    g_oUnk80128E84.Get(0x4B)->Unk7F1C27E4(0x4B, s_aPulseTasks, 4, pList, 9, "GoddardISD_PulseAttack");
-    g_oUnk80128E84.Get(0x4C)->Unk7F1C27E4(0x4C, s_aBeamTasks, 4, pList, 9, "GoddardISD_BeamAttack");
-    g_oUnk80128E84.Get(0x4D)->Unk7F1C27E4(0x4D, s_aClawTasks, 4, pList, 9, "GoddardISD_ClawAttack");
-    g_oUnk80128E84.Get(0x4A)->Unk7F1C27E4(0x4A, s_aSpawnTasks, 3, pList, 9, "GoddardISD_Spawn");
+    g_oUnk80128E84.Get(0x4B)->SetSchedule(0x4B, s_aPulseTasks, 4, pList, 9, "GoddardISD_PulseAttack");
+    g_oUnk80128E84.Get(0x4C)->SetSchedule(0x4C, s_aBeamTasks, 4, pList, 9, "GoddardISD_BeamAttack");
+    g_oUnk80128E84.Get(0x4D)->SetSchedule(0x4D, s_aClawTasks, 4, pList, 9, "GoddardISD_ClawAttack");
+    g_oUnk80128E84.Get(0x4A)->SetSchedule(0x4A, s_aSpawnTasks, 3, pList, 9, "GoddardISD_Spawn");
 }
 
 void AGoddardISDSchedule::DeinitialiseClass() {}
@@ -74,11 +74,11 @@ void AGoddardISDSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x73:
     case 0x74:
     case 0x75:
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x72:
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(0x72, 0);
         return;
     default:
@@ -114,7 +114,7 @@ void AGoddardISDSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TFLOAT AGoddardISDSchedule::Unk7F0C7600()
+TFLOAT AGoddardISDSchedule::GetAttackWaitTime()
 {
     TINT iState = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
     switch (iState) {

@@ -127,7 +127,7 @@ void ANetworkEditState::OnRemoval()
     delete m_pCollision;
     m_pCollision = TNULL;
     if (m_pList)
-        m_pList->Unk7F067DFC(3);
+        m_pList->Destruct(3);
     m_pList = TNULL;
     delete m_pSet;
     m_pSet = TNULL;

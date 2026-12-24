@@ -34,12 +34,12 @@ public:
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual void StopActions(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 68
-    virtual TINT Unk7F07EB70(TINT a_iState); // slot 93
+    virtual TINT GetTouchAttack(TINT a_iState); // slot 93
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TBOOL IsKnockedBack(); // slot 106
-    virtual TBOOL Unk7F0804A0(); // slot 116
+    virtual TBOOL AttackDrawsHelp(); // slot 116
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual TFLOAT Unk7F0804F8(); // slot 127
+    virtual TFLOAT GetTurnTolerance(); // slot 127
     virtual void CheckLanding(); // slot 130
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
@@ -50,10 +50,10 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual void UpdateAttackButton(TINT a_iUnk = 0); // slot 149
-    virtual TBOOL Unk7F0A3BDC(); // slot 155
+    virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual TFLOAT GetEffectHeight(); // slot 158
-    virtual void Unk7F0A7654(); // slot 159
-    virtual TBOOL Unk7F0A56A8(); // slot 160
+    virtual void OnKilledEnemy(); // slot 159
+    virtual TBOOL CanSwapPlayer(); // slot 160
     virtual void Attack(TINT a_iUnk); // slot 162
     virtual TBOOL CanAttack(TINT a_iUnk); // slot 163
     virtual void PickTarget(TINT a_iUnk); // slot 165

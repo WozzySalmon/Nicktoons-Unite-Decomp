@@ -209,7 +209,7 @@ void AGhostPirate::MeleeSwing()
     }
 }
 
-void AGhostPirate::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     (void)a_iUnk;
 
@@ -279,7 +279,7 @@ void AGhostPirate::SetGhostly(TINT a_iUnk)
         return;
     }
 
-    if (Unk7F0803B8() != TNULL) {
+    if (GetPhasedOut() != TNULL) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
 
         pChar->m_iUnk164 = 7;
@@ -401,7 +401,7 @@ void AGhostPirate::EndStun()
 {
     AEnemy::EndStun();
 
-    TINT iState = (TINT)Unk7F0803B8();
+    TINT iState = (TINT)GetPhasedOut();
     TINT iUnk = 3;
 
     if (iState != 0)
@@ -409,13 +409,13 @@ void AGhostPirate::EndStun()
     SetGhostState(iUnk);
 }
 
-TINT AGhostPirate::Unk7F08470C()
+TINT AGhostPirate::CanBeFrozen()
 {
     TINT iResult = 0;
 
     if (GetState() != 0x39) {
         TBOOL bUnk = TFALSE;
-        if (Unk7F0803B8() == 0 && AEnemy::Unk7F08470C() != 0)
+        if (GetPhasedOut() == 0 && AEnemy::CanBeFrozen() != 0)
             bUnk = TTRUE;
         if (bUnk != 0)
             iResult = 1;
@@ -426,7 +426,7 @@ TINT AGhostPirate::Unk7F08470C()
 // Inline in the original: emitted after the static initialiser.
 inline TINT AGhostPirate::GetEnemyType() { return 0xA; }
 inline TINT AGhostPirate::CanBeControlled() { return 0; }
-inline void AGhostPirate::Unk7F0804C4()
+inline void AGhostPirate::StartHitCooldown()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(static_cast<AEnemy *>(this));
     pChar->m_fUnk178 = TUnk80195B34::ms_pSingleton->m_fUnk4;

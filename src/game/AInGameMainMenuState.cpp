@@ -251,12 +251,12 @@ void AInGameMainMenuState::SetMenu(TUnk7F1CAEC0 *a_pMenu)
     m_pMenu = a_pMenu;
 }
 
-void AInGameMainMenuState::Unk7F1CAAAC()
+void AInGameMainMenuState::RequestClose()
 {
     m_iUnk64 = 1;
 }
 
-void AInGameMainMenuState::Unk7F1CAAB8()
+void AInGameMainMenuState::RequestQuit()
 {
     m_iUnk6C = 1;
 }

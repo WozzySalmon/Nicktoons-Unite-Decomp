@@ -146,11 +146,11 @@ public:
     TUINT8 m_aUnk00[8];
 };
 
-void Unk7F03535C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03535C__12TUnk7F03534C");
+void BeginGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("BeginGUI__12TUnk7F03534C");
 
-void Unk7F0353A8(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F0353A8__12TUnk7F03534C");
+void PaintGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("PaintGUI__12TUnk7F03534C");
 
-void Unk7F03540C(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("Unk7F03540C__12TUnk7F03534C");
+void EndGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__12TUnk7F03534C");
 
 void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__12TUnk80195D30");
 
@@ -499,9 +499,9 @@ void ARenderer::RenderGUIObject(TINT a_iIndex, TFLOAT)
     pViewport->Begin();
     TUnk7F03534C oUnk;
     oUnk.SetRenderObject(pObject);
-    Unk7F03535C(&oUnk, pViewport);
-    Unk7F0353A8(&oUnk, pViewport);
-    Unk7F03540C(&oUnk, pViewport);
+    BeginGUI(&oUnk, pViewport);
+    PaintGUI(&oUnk, pViewport);
+    EndGUI(&oUnk, pViewport);
     pViewport->End();
     pRenderer->BeginEndSceneHAL();
     pRenderer->SetCurrentContext(pOld);
@@ -530,7 +530,7 @@ void ARenderer::SetCameraObject(const TMatrix44 *a_pMatrix, ACamera *a_pCamera)
     m_pUnkC->SetNear(a_pCamera->m_oMatrix.m_fNear);
 }
 
-void ARenderer::Unk7F056888(TFLOAT *a_pOut)
+void ARenderer::GetScreenSize(TFLOAT *a_pOut)
 {
     TFLOAT *pParams = (TFLOAT *)&m_pUnk8->m_pRenderCtx->m_oParams;
     a_pOut[0] = pParams[2];

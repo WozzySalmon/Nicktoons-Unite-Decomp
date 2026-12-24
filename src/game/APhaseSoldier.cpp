@@ -105,7 +105,7 @@ APhaseSoldier::APhaseSoldier()
     TRef<AModelInstance> oModelRef = pChar->m_pAnimD0->GetModelRef();
     m_iUnk404 = oModelRef->GetBone(TString8("ch_l_locator"));
     m_iUnk400 = oModelRef->GetBone(TString8("ch_r_locator"));
-    oModelRef->Unk7F05D870();
+    oModelRef->SetPhase1();
     m_oUnk300.Set(1, TFALSE);
     m_oUnk300.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->AddShadow(pChar, 0.85f);
@@ -183,7 +183,7 @@ void APhaseSoldier::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     if (m_iUnk408 == 3
         || (a_pUnk != TNULL && ((TObject *)a_pUnk)->IsA(&ANTCharEntity::ms_oClass)
-            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->Unk7F0803B8())) {
+            && (static_cast<ANTCharEntity *>(static_cast<TObject *>(a_pUnk)))->GetPhasedOut())) {
         AEnemy::HandleMessage(a_pUnk, a_iUnk, a_pOut);
     }
 }
@@ -331,25 +331,25 @@ void APhaseSoldier::SetIdleMode(TINT a_iState)
     case 0: {
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 3;
-        Unk7F07F678(1);
+        ShowPhased(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F07F5BC(1);
+        SetPhasedOut(1);
         break;
     }
     case 3: {
         ANTCharEntity *pChar = this;
         pChar->m_iUnk164 = 1;
-        Unk7F07F678(0);
+        ShowPhased(0);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 8;
-        Unk7F07F5BC(0);
+        SetPhasedOut(0);
         break;
     }
     }
 }
 
-void *APhaseSoldier::Unk7F0803B8()
+void *APhaseSoldier::GetPhasedOut()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     if (static_cast<AEnemy *>(this)->GetState() != 0x42)
@@ -357,14 +357,14 @@ void *APhaseSoldier::Unk7F0803B8()
     return TNULL;
 }
 
-TINT APhaseSoldier::Unk7F08470C()
+TINT APhaseSoldier::CanBeFrozen()
 {
     if (static_cast<AEnemy *>(this)->GetState() == 0x42)
         return 0;
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
     (void)pChar;
     TINT iResult = 0;
-    if (!static_cast<AEnemy *>(this)->Unk7F0803B8() && AEnemy::Unk7F08470C())
+    if (!static_cast<AEnemy *>(this)->GetPhasedOut() && AEnemy::CanBeFrozen())
         iResult = 1;
     return iResult;
 }
@@ -372,7 +372,7 @@ TINT APhaseSoldier::Unk7F08470C()
 void APhaseSoldier::PutInPoofer()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    if (static_cast<AEnemy *>(this)->Unk7F0803B8() == TNULL)
+    if (static_cast<AEnemy *>(this)->GetPhasedOut() == TNULL)
         AEnemy::PutInPoofer();
 }
 
@@ -407,11 +407,11 @@ void APhaseSoldier::UpdateAttachmentsCallback(void *a_pArg)
 
 inline TINT APhaseSoldier::GetEnemyType() { return 0xD; }
 
-inline TBOOL APhaseSoldier::Unk7F080464() { return TTRUE; }
+inline TBOOL APhaseSoldier::CanBeKnockedDown() { return TTRUE; }
 
-inline TBOOL APhaseSoldier::Unk7F08046C() { return TTRUE; }
+inline TBOOL APhaseSoldier::CanBeLaunched() { return TTRUE; }
 
-inline void APhaseSoldier::Unk7F0804C4()
+inline void APhaseSoldier::StartHitCooldown()
 {
     m_fUnk178 = g_pUnk80195B64->m_pUnk0->m_fUnk10;
 }

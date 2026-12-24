@@ -92,7 +92,7 @@ int main(int argc, char **argv)
     TUtil::ToshiCreate("", 0, 0);
     TMemory::DumpMemInfo();
     TMemory::DebugPrintHALMemInfo("start");
-    TFreeList::Unk7F28E91C();
+    TFreeList::PreallocateAll();
     TMemory::TestMemIntegrity(TNULL);
     ReferenceGUIClasses();
     TMemory::DebugPrintHALMemInfo(TNULL);

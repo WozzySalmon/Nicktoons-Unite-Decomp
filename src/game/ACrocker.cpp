@@ -288,9 +288,9 @@ ACrocker::ACrocker()
     m_oComponents.m_pMotor->SetUnk10(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     m_oUnk5B0.Reset();
-    Unk7F0C37D0();
+    CreateVoice();
     Unk7F0C3BF4(0x25B);
-    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk04,
+    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk08);
 }
 
@@ -562,10 +562,10 @@ void ACrocker::UpdateAttachments()
 {
     TMatrix44 oMatrix;
     m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk420, oMatrix);
-    oMatrix.Unk7F293218(DegreesToRadians(180.0f));
+    oMatrix.RotateX2(DegreesToRadians(180.0f));
     m_oWand55C->SetMatrix(oMatrix);
     GetModelRef(this)->GetBoneMatrix(m_iUnk424, oMatrix);
-    oMatrix.Unk7F293218(DegreesToRadians(180.0f));
+    oMatrix.RotateX2(DegreesToRadians(180.0f));
     m_oWand560->SetMatrix(oMatrix);
     MoveAttachments();
 }
@@ -687,7 +687,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             FireMissile(1);
         } else if (pFrame->m_strName == s_strCrockerStrafebegincharge.m_oString) {
             m_iUnk664 = 1;
-            Unk7F0C3BC8(0x25C, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk0C);
+            SayMaybe(0x25C, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk0C);
         }
         break;
     case 0x99:
@@ -716,7 +716,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
                     StartWandEffect(3);
-                    Unk7F0C3BC8(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
+                    SayMaybe(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
                 }
             }
         }
@@ -1203,9 +1203,9 @@ TBOOL ACrocker::IsAtStrafeEnd() const { return (m_vUnk610 - m_vUnk640).Magnitude
 
 TBOOL ACrocker::Unk7F10F14C() const { return m_fUnk660 >= 40.0f; }
 
-void ACrocker::Unk7F10F16C(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
+void ACrocker::SetStageTime(TFLOAT a_fValue) { m_fUnk66C = a_fValue; }
 
-TBOOL ACrocker::Unk7F10F174() const { return m_fUnk66C <= 0.0f; }
+TBOOL ACrocker::IsStageTimeUp() const { return m_fUnk66C <= 0.0f; }
 
 // Fires a missile from the wand in a_iHand (0 or 1) along the strafe
 // direction, curving it sideways.

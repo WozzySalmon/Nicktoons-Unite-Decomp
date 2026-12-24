@@ -16,7 +16,7 @@ public:
     virtual ~AFleabotBossBehaviour();
 
     virtual void SelectSchedule();               // slot 14
-    virtual TFLOAT Unk7F1B9C14();             // slot 29, inline
+    virtual TFLOAT GetSightRange();             // slot 29, inline
     virtual TINT CountMiniFleabots();                     // slot 67
 
     // Stand-in for a function the original linker removed: its -1.0f is in
@@ -25,7 +25,7 @@ public:
 };
 
 // Inline: emitted after this unit's static initialiser.
-inline TFLOAT AFleabotBossBehaviour::Unk7F1B9C14()
+inline TFLOAT AFleabotBossBehaviour::GetSightRange()
 {
     return g_pUnk80195B1C->m_pUnk4->m_fUnk8;
 }

@@ -43,7 +43,7 @@ public:
 
     // fn_7F0A806C: the destructor with its in-charge flag (3 deletes the
     // object); the player calls it directly.
-    void Unk7F0A806C(TINT a_iFlags);
+    void Destruct(TINT a_iFlags);
     // Adds a_pTarget (fn_7F0A8094).
     void Add(ANTCharEntity *a_pTarget);
     // Looks for a_pTarget (TUnk7F0A8010::GetPosition); returns its entry.

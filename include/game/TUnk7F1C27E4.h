@@ -12,7 +12,7 @@
 struct TUnk7F1C27E4Record {
     TINT m_aiUnk[5];
 
-    void Unk7F1C27E4(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
+    void SetSchedule(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
                      const void *a_pUnk2, TINT a_iUnk2,
                      const void *a_pName);
 };
@@ -48,8 +48,8 @@ struct AAIScheduleManager {
 
     // AJellyFishHarvesterSchedule's slot 17 reads the pair at m_iUnk0
     // (defined in game/AAISchedule.h: its 0.0f isn't in this class's unit).
-    TFLOAT Unk7F0E8424() const;
-    TFLOAT Unk7F0E8438() const TSTRIPPED;
+    TFLOAT GetTaskTimeLimit() const;
+    TFLOAT GetTaskTime() const TSTRIPPED;
 
     // The current task's id (-1 with no schedule).
     TINT GetCurrentTask() const TSTRIPPED;
@@ -69,7 +69,7 @@ struct AAIScheduleManager {
     void SetScheduleList(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
 };
 
-inline TFLOAT AAIScheduleManager::Unk7F0E8438() const
+inline TFLOAT AAIScheduleManager::GetTaskTime() const
 {
     return m_fUnkC;
 }

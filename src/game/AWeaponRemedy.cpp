@@ -116,7 +116,7 @@ AWeaponRemedy::~AWeaponRemedy()
     }
 }
 
-void AWeaponRemedy::Unk7F1992F4()
+void AWeaponRemedy::OnOpened()
 {
     if (m_iUnkB8 == 2) {
         m_iUnkB8 = 1;
@@ -169,8 +169,8 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             oModel->GetBoneMatrix(m_iUnkBC, oMat);
         }
 
-        oMat.Unk7F293358(lbl_801984C8);
-        oMat.Unk7F2932B8(lbl_801984CC);
+        oMat.RotateZ2(lbl_801984C8);
+        oMat.RotateY2(lbl_801984CC);
 
         {
             TRef<AModelInstance> oModel(m_pUnkA8->GetModelRef());
@@ -202,7 +202,7 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             break;
         case 2:
             if (m_pUnkA8->IsAnimationDone(lbl_80196E74) == 1 || m_pUnkA8->IsPlayingAnimation(lbl_80196E74) == TNULL) {
-                Unk7F1992F4();
+                OnOpened();
                 m_pUnkA8->StopAnimation(lbl_80196E74);
                 m_pUnkA8->PlayAnimation(lbl_80196E60);
             }

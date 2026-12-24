@@ -19,14 +19,14 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33: fn_7F1571A8
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34: fn_7F156D34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43: fn_7F156E90
-    virtual TBOOL Unk7F08469C(); // slot 48: fn_7F156E48
+    virtual TBOOL CanInteract(); // slot 48: fn_7F156E48
     void UpdateGlow(TFLOAT a_fDeltaTime); // fn_7F156F48
     void Press(); // fn_7F1571D0
 
     // Slot 84: the countdown state. Slot 85 is tested before the model's
     // sound state is changed; the base class always returns 1.
-    virtual void Unk7F1572BC(TINT a_iUnk) { m_iUnk170 = a_iUnk; } // slot 84
-    virtual TINT Unk7F1572C4() { return 1; } // slot 85
+    virtual void SetSwitchState(TINT a_iUnk) { m_iUnk170 = a_iUnk; } // slot 84
+    virtual TINT HasGlow() { return 1; } // slot 85
 
     TINT m_iUnk170;   // 0x170
     TINT m_iUnk174;   // 0x174

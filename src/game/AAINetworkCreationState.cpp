@@ -99,7 +99,7 @@ TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
         T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
         T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
         for (; it != end; it++)
-            it->Unk7F08465C(a_fDeltaTime);
+            it->UpdateNetworkEdit(a_fDeltaTime);
     }
     return TTRUE;
 }
@@ -194,7 +194,7 @@ void AAINetworkCreationState::OnActivate()
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
     for (; it != end; it++)
-        it->Unk7F084658();
+        it->RemoveNetworkNodes();
 }
 
 void AAINetworkCreationState::OnDeactivate()
@@ -206,7 +206,7 @@ void AAINetworkCreationState::OnDeactivate()
     T2SList<ANTWorldEntity>::Iterator it = ANTEntityManager::ms_pSingleton->m_oEntities.Begin();
     T2SList<ANTWorldEntity>::Iterator end = ANTEntityManager::ms_pSingleton->m_oEntities.End();
     for (; it != end; it++)
-        it->Unk7F084660();
+        it->AddNetworkNodes();
 }
 
 TBOOL AAINetworkCreationState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)

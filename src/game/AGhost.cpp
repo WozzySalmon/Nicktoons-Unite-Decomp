@@ -130,9 +130,9 @@ void AGhost::ResetGhost()
     m_vUnk450 = TVector4::VEC_ZERO;
     {
         TRef<AModelInstance> oModel(pOwner->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05D870();
+        oModel->SetPhase1();
     }
-    GHOST_CHAR->Unk7F07F678(1);
+    GHOST_CHAR->ShowPhased(1);
     TUnk80195D40::ms_pSingleton->AddShadow(GHOST_CHAR, 0.85f);
     GHOST_CHAR->FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
 }
@@ -216,7 +216,7 @@ void AGhost::Tick(TFLOAT a_fDeltaTime)
     switch (GHOST_CHAR->GetState()) {
     case 0x81:
     case 0x82:
-        Unk7F0C0818();
+        UpdateGetUp();
         break;
     }
 }
@@ -234,7 +234,7 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     switch (a_iState) {
     case 6:
     case 7:
-        if (Unk7F0803B8() && pChar->GetUnk2B4() == 0)
+        if (GetPhasedOut() && pChar->GetUnk2B4() == 0)
             SetGhostState(3);
         break;
     case 0x68:
@@ -253,7 +253,7 @@ void AGhost::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
         TClass *pClass = &ADanny::ms_oClass;
         if (rObject.GetClass()->IsA(pClass)) {
             ANTCharEntity *pOther = static_cast<ANTCharEntity *>(&rObject);
-            if (pOther->Unk7F0803B8()) {
+            if (pOther->GetPhasedOut()) {
                 AEnemy::HandleMessage(a_pUnk, a_iState, a_pOut);
                 return;
             }
@@ -286,7 +286,7 @@ TINT AGhost::CanBePossessed()
 
 // Near miss: the original computes all three differences of each vector
 // subtraction before storing any of them.
-void AGhost::Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhost::OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (GHOST_CHAR->GetState() == 3 && m_iUnk430 != 1) {
         TVector4 vFacing = a_pEntity->GetFacing();
@@ -434,7 +434,7 @@ void AGhost::SetPhased(TINT a_iUnk)
             m_pUnk400->SetVisible(TTRUE);
             m_pUnk400->SetGhostly(TTRUE);
         }
-        GHOST_CHAR->Unk7F07F5BC(1);
+        GHOST_CHAR->SetPhasedOut(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
     } else {
@@ -442,8 +442,8 @@ void AGhost::SetPhased(TINT a_iUnk)
             m_pUnk400->SetVisible(TTRUE);
             m_pUnk400->SetGhostly(TFALSE);
         }
-        GHOST_CHAR->Unk7F07F5BC(0);
-        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->SetPhasedOut(0);
+        GHOST_CHAR->ShowPhased(0);
         pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
         if (pChar->m_iUnk2B4 != 0)
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0x108;
@@ -452,7 +452,7 @@ void AGhost::SetPhased(TINT a_iUnk)
     }
 }
 
-void AGhost::Unk7F0804C0()
+void AGhost::OnPossessed()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
 
@@ -472,20 +472,20 @@ void AGhost::SetGhostState(TINT a_iUnk)
     case 0: {
         ANTCharEntity *pChar = GHOST_CHAR;
         pChar->m_iUnk164 = 7;
-        GHOST_CHAR->Unk7F07F678(1);
+        GHOST_CHAR->ShowPhased(1);
         SetPhased(1);
         break;
     }
     case 1: {
         ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->ShowPhased(0);
         pChar->m_iUnk164 = 1;
         SetPhased(0);
         break;
     }
     case 3: {
         ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->ShowPhased(0);
         pChar->m_iUnk164 = 1;
         SetPhased(0);
         break;
@@ -520,7 +520,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
             oModel->SetOpacity(1.0f);
         }
         ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->ShowPhased(0);
         pChar->m_oUnk84.Set(0, TTRUE);
         SetPhased(1);
         pChar->m_iUnk164 = 0xF;
@@ -535,8 +535,8 @@ void AGhost::SetGhostState(TINT a_iUnk)
     }
     case 7: {
         ANTCharEntity *pChar = GHOST_CHAR;
-        GHOST_CHAR->Unk7F07F5BC(0);
-        GHOST_CHAR->Unk7F07F678(0);
+        GHOST_CHAR->SetPhasedOut(0);
+        GHOST_CHAR->ShowPhased(0);
         if (m_pUnk400 != TNULL) {
             m_pUnk400->SetVisible(1);
             m_pUnk400->SetGhostly(0);
@@ -552,9 +552,9 @@ TBOOL AGhost::MatchTargetPhase()
 
     if (rComponents.m_pBehaviour->GetSelectedEnemy() != TNULL) {
         ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->GetSelectedEnemy());
-        if (pTarget->Unk7F0803B8() == TNULL && m_iUnk430 == 0)
+        if (pTarget->GetPhasedOut() == TNULL && m_iUnk430 == 0)
             SetGhostState(3);
-        else if (pTarget->Unk7F0803B8() != TNULL && m_iUnk430 != 0)
+        else if (pTarget->GetPhasedOut() != TNULL && m_iUnk430 != 0)
             SetGhostState(0);
         return TTRUE;
     }
@@ -587,14 +587,14 @@ void AGhost::ReleaseFromPoofer()
 // on to the behaviour.
 TBOOL AGhost::AcceptsTarget(void *a_pEntity)
 {
-    return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->Unk7F0DAB34(a_pEntity);
+    return static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->SetPossessTarget(a_pEntity);
 }
 
 TBOOL AGhost::SetWeapon(TINT a_iState)
 {
     if (a_iState == 0xE) {
         ANTCharEntity *pChar = GHOST_CHAR;
-        pChar->m_iUnk164 = Unk7F0803CC() | 4;
+        pChar->m_iUnk164 = GetMoveProbeFlags() | 4;
     }
     m_iUnk174 = a_iState;
     return TTRUE;
@@ -664,7 +664,7 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         GHOST_CHAR->m_oComponents.m_pMotor->SetMovementLocked(0);
         GHOST_CHAR->SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(1);
+        GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(1);
         ANTCharEntity *pChar = GHOST_CHAR;
         if (pChar->m_pAnimD0->m_oUnk18.GetMainAnimation() == TNULL) {
             m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
@@ -700,7 +700,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             GHOST_CHAR->m_oComponents.m_pMotor->SetFacing(vDirection);
         }
         GHOST_CHAR->m_oComponents.m_pMotor->Push(vDirection * 4.0f, 0.85f, -15.0f);
-        GHOST_CHAR->m_oComponents.m_pMotor->Unk7F0BB174(0);
+        GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(0);
     } else if (pFrame->m_strName == s_strAGhostImpactEnd.m_oString) {
     } else if (pFrame->m_strName == s_strAGhostChargeStart.m_oString) {
         SetGhostState(2);
@@ -767,19 +767,19 @@ void AGhost::MeleeSwing()
     }
 }
 
-void AGhost::Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk)
+void AGhost::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 {
     if (GHOST_CHAR->m_iUnk2B4 == 0 && a_pEntity != TNULL) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (!a_pEntity->GetClass()->IsA(pClass) || a_iUnk != 0x44)
             return;
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(a_pEntity);
-        if (pPlayer->IsShieldUp() || pPlayer->Unk7F07DB8C())
+        if (pPlayer->IsShieldUp() || pPlayer->IsGuarded())
             GHOST_CHAR->FindComponent<AAISchedule>()->StartSchedule(0x36);
     }
 }
 
-void AGhost::Unk7F08048C()
+void AGhost::PossessedAttack()
 {
     if (m_iUnk430 != 3)
         SetGhostState(3);
@@ -800,7 +800,7 @@ void AGhost::Unk7F08048C()
     GHOST_CHAR->TurnTowardsTarget();
 }
 
-void AGhost::Unk7F080490(TINT a_iUnk)
+void AGhost::PossessedChargeAttack(TINT a_iUnk)
 {
     if (m_iUnk430 != 3)
         SetGhostState(3);
@@ -859,7 +859,7 @@ void AGhost::StopRibbon()
     }
 }
 
-void AGhost::Unk7F084610(ACollisionObject *a_pUnk)
+void AGhost::OnPathObstructed(ACollisionObject *a_pUnk)
 {
     // The original flips bit 0x10 and tests it (`xori` then `andi.`).
     if (m_iUnk430 != 0 && a_pUnk->m_iUnk3C != 0 && ((a_pUnk->m_iUnk38 ^ 0x10) & 0x10))
@@ -867,11 +867,11 @@ void AGhost::Unk7F084610(ACollisionObject *a_pUnk)
 }
 
 // Inline in the original: emitted after the static initialiser.
-inline TINT AGhost::Unk7F08470C()
+inline TINT AGhost::CanBeFrozen()
 {
     TINT iResult = 0;
 
-    if (Unk7F0803B8() == TNULL && AEnemy::Unk7F08470C() != 0)
+    if (GetPhasedOut() == TNULL && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }
@@ -880,22 +880,22 @@ inline TINT AGhost::Unk7F080474() { return m_iUnk434; }
 
 inline void AGhost::Unk7F0D9464(TINT a_iUnk) { m_iUnk434 = a_iUnk; }
 
-inline TFLOAT AGhost::Unk7F080494() { return 2.2f; }
+inline TFLOAT AGhost::GetChargeTime() { return 2.2f; }
 
 inline TINT AGhost::CanBeControlled() { return 1; }
 
-inline void AGhost::Unk7F0804C4()
+inline void AGhost::StartHitCooldown()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
 
     pChar->m_fUnk178 = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk18;
 }
 
-inline TFLOAT AGhost::Unk7F07FAB0()
+inline TFLOAT AGhost::GetDeceleration()
 {
     TFLOAT fResult = m_fUnk468;
 
     if (fResult == 0.0f)
-        fResult = GHOST_CHAR->ANTCharEntity::Unk7F07FAB0();
+        fResult = GHOST_CHAR->ANTCharEntity::GetDeceleration();
     return fResult;
 }

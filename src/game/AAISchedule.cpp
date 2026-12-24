@@ -71,7 +71,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     switch (a_iUnk) {
     case 6: {
-        TBOOL bTimedOut = (m_pUnk18->Unk7F0E8424() > 0.0f) && (m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424());
+        TBOOL bTimedOut = (m_pUnk18->GetTaskTimeLimit() > 0.0f) && (m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit());
         TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
         if (bTimedOut || bNear) {
             if (!StartTask(m_pUnk18->GetCurrentTask())) {
@@ -83,7 +83,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 5:
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()) {
             OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
             return;
         }
@@ -91,7 +91,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         break;
     case 15:
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
         break;
     case 9:
@@ -110,14 +110,14 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 13:
     case 14: {
         TBOOL bDone = TTRUE;
-        if (m_pUnk18->Unk7F0E8424() == 0.0f || m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() == 0.0f || m_pUnk18->GetTaskTime() <= m_pUnk18->GetTaskTimeLimit())
             bDone = TFALSE;
         ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
         if (!((AMotorComponent *)pOwner->m_oComponents.m_pMotor)->IsOnGround())
             bDone = TFALSE;
         if (((ANTWorldEntity *)m_pUnk0C)->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rOwner = *(ANTWorldEntity *)m_pUnk0C;
-            if (static_cast<AEnemy &>(rOwner).Unk7F0BE44C())
+            if (static_cast<AEnemy &>(rOwner).IsHitAnimationDone())
                 bDone = TFALSE;
         }
         if (((ANTWorldEntity *)m_pUnk0C)->GetState() == 0xC)
@@ -126,7 +126,7 @@ void AAISchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             bDone = TTRUE;
         if (bDone) {
             OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
-            ((AMotorComponent *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor)->Unk7F0BB174(1);
+            ((AMotorComponent *)((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor)->SetSteeringEnabled(1);
         }
         break;
     }

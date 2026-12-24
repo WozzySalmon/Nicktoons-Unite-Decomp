@@ -94,9 +94,9 @@ TBOOL TUnk7F018898::Show()
 {
     // An enemy's ANTCharEntity part is 0x10 bytes into it; the original
     // converts without a null test.
-    if (m_pUnk1C->Unk7F0846BC()) {
+    if (m_pUnk1C->IsHostile()) {
         AEnemy *pEnemy = (AEnemy *)((TUINT8 *)m_pUnk1C - 0x10);
-        if (pEnemy->Unk7F0C0800() == TTRUE)
+        if (pEnemy->IsSpawned() == TTRUE)
             ShowElement(1);
     }
     const TClass *pClass = &AFriendEntity::ms_oClass;

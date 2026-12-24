@@ -146,7 +146,7 @@ void TUnk7F1F8870::Update(TFLOAT a_fDeltaTime)
                 m_aoModels[2]->SetMatrix(oMatrix);
             }
             TVector4 vPosition;
-            m_pOwner->Unk7F07F95C(vPosition);
+            m_pOwner->GetTargetBonePosition(vPosition);
             vPosition.y -= 0.1f;
             for (i = 0; i < 3; i++) {
                 if (m_aoModels[i])

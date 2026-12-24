@@ -18,11 +18,11 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual void HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual TFLOAT Unk7F080494(); // slot 115
-    virtual void Unk7F0804C4(); // slot 121
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual TFLOAT GetChargeTime(); // slot 115
+    virtual void StartHitCooldown(); // slot 121
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -40,7 +40,7 @@ public:
     void TraceBeam(const TVector4 &a_rFrom, const TVector4 &a_rDirection, TVector4 &a_rOut);
     void StopBeam();
     void FireMissile(TINT a_iUnk);
-    void Unk7F0EA0B8(TINT a_iUnk);
+    void SetImmuneShield(TINT a_iUnk);
     // Inline: the copy reads the vector from its frame slot (UpdateAttack).
     void SetUnk4D0(const TVector4 &a_rVec) TSTRIPPED;
 

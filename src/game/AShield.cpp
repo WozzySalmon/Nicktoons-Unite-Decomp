@@ -85,7 +85,7 @@ AShield::~AShield()
     if (m_pAnimation)
         delete m_pAnimation;
     if (m_pUnk20->m_pList)
-        m_pUnk20->m_pList->Unk7F067DFC(3);
+        m_pUnk20->m_pList->Destruct(3);
     delete m_pUnk20;
 }
 
@@ -256,7 +256,7 @@ void AShield::PreRenderUpdate()
 void AShield::FollowOwner()
 {
     TVector4 vOffset;
-    static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->Unk7F086BE8(vOffset);
+    static_cast<ANTWorldEntityAnimated *>(m_pUnk160)->GetShieldOffset(vOffset);
     SetPosition(m_pUnk160->m_vTranslation + vOffset);
 }
 

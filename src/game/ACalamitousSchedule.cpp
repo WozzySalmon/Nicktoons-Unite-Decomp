@@ -48,14 +48,14 @@ void ACalamitousSchedule::InitialiseClass()
 {
     const void *pList = s_aiCalamitousTasks;
     g_oUnk80129E44.m_iUnk0 = 0x9F;
-    g_oUnk80129E44.Get(0x9F)->Unk7F1C27E4(0x9F, s_aStage1Tasks, 5, pList, 3, "Calamitous_Stage1");
-    g_oUnk80129E44.Get(0xA0)->Unk7F1C27E4(0xA0, s_aStage2Tasks, 4, pList, 3, "Calamitous_Stage2");
-    g_oUnk80129E44.Get(0xA1)->Unk7F1C27E4(0xA1, s_aStage3Tasks, 3, pList, 3, "Calamitous_Stage3");
-    g_oUnk80129E44.Get(0xA2)->Unk7F1C27E4(0xA2, s_aStage4ATasks, 3, pList, 3, "Calamitous_Stage4A");
-    g_oUnk80129E44.Get(0xA3)->Unk7F1C27E4(0xA3, s_aStage4BTasks, 2, pList, 3, "Calamitous_Stage4B");
-    g_oUnk80129E44.Get(0xA4)->Unk7F1C27E4(0xA4, lbl_80197EE0, 1, TNULL, 0, "Calamitous_Cycle");
-    g_oUnk80129E44.Get(0xA5)->Unk7F1C27E4(0xA5, s_aStunnedTasks, 3, pList, 3, "Calamitous_Stunned");
-    g_oUnk80129E44.Get(0xA6)->Unk7F1C27E4(0xA6, lbl_80197EE8, 1, pList, 3, "Calamitous_Summon");
+    g_oUnk80129E44.Get(0x9F)->SetSchedule(0x9F, s_aStage1Tasks, 5, pList, 3, "Calamitous_Stage1");
+    g_oUnk80129E44.Get(0xA0)->SetSchedule(0xA0, s_aStage2Tasks, 4, pList, 3, "Calamitous_Stage2");
+    g_oUnk80129E44.Get(0xA1)->SetSchedule(0xA1, s_aStage3Tasks, 3, pList, 3, "Calamitous_Stage3");
+    g_oUnk80129E44.Get(0xA2)->SetSchedule(0xA2, s_aStage4ATasks, 3, pList, 3, "Calamitous_Stage4A");
+    g_oUnk80129E44.Get(0xA3)->SetSchedule(0xA3, s_aStage4BTasks, 2, pList, 3, "Calamitous_Stage4B");
+    g_oUnk80129E44.Get(0xA4)->SetSchedule(0xA4, lbl_80197EE0, 1, TNULL, 0, "Calamitous_Cycle");
+    g_oUnk80129E44.Get(0xA5)->SetSchedule(0xA5, s_aStunnedTasks, 3, pList, 3, "Calamitous_Stunned");
+    g_oUnk80129E44.Get(0xA6)->SetSchedule(0xA6, lbl_80197EE8, 1, pList, 3, "Calamitous_Summon");
 }
 
 void ACalamitousSchedule::DeinitialiseClass() {}
@@ -125,10 +125,10 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xAB:
     case 0xAC: {
         if (((TUnk7F11BAB0 *)m_pUnk0C)->m_pUnk850 == TNULL) {
-            TFLOAT f = m_pUnk18->Unk7F0E8424();
+            TFLOAT f = m_pUnk18->GetTaskTimeLimit();
             if (f > 0.0f) {
-                TFLOAT fTime = m_pUnk18->Unk7F0E8438();
-                TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
+                TFLOAT fTime = m_pUnk18->GetTaskTime();
+                TFLOAT fLimit = m_pUnk18->GetTaskTimeLimit();
                 if (fTime <= fLimit)
                     return;
             } else {
@@ -150,10 +150,10 @@ void ACalamitousSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xF:
     case 0xAD:
     case 0xB0: {
-        TFLOAT f = m_pUnk18->Unk7F0E8424();
+        TFLOAT f = m_pUnk18->GetTaskTimeLimit();
         if (f > 0.0f) {
-            TFLOAT fTime = m_pUnk18->Unk7F0E8438();
-            TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
+            TFLOAT fTime = m_pUnk18->GetTaskTime();
+            TFLOAT fLimit = m_pUnk18->GetTaskTimeLimit();
             if (fTime > fLimit) {
                 OnTaskFinished(a_iUnk, 0);
                 return;

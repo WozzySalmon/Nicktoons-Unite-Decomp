@@ -39,7 +39,7 @@ void APickupDamageBoost::Tick(TFLOAT a_fDeltaTime)
         return;
 
     APickupSmall::Tick(a_fDeltaTime);
-    m_mUnk3D0.Unk7F2932B8(a_fDeltaTime * 3.0f);
+    m_mUnk3D0.RotateY2(a_fDeltaTime * 3.0f);
     m_mUnk3D0.GetTranslation() = m_vTranslation;
     for (TINT i = 0; i <= 2; i++) {
         TMatrix44 oMatrix = m_mUnk3D0;

@@ -24,7 +24,7 @@ public:
     virtual void HandleMessage(void *a_pPlayer, TINT a_iUnk, TVector4 *a_pVec); // slot 33
     virtual void ProcessParams(AEntityParams *a_pUnk); // slot 34
     virtual void PostCreate(); // slot 35: pooled names of the animations
-    virtual TBOOL Unk7F08469C() { return 1; } // slot 48
+    virtual TBOOL CanInteract() { return 1; } // slot 48
 
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134: adds a behaviour

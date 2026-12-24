@@ -62,13 +62,13 @@ void ADoomsdayTrooperSchedule::InitialiseClass()
 {
     const void *pList = s_aiADoomsdayTrooperScheduleAllInterrupts;
     g_oUnk80128438.m_iUnk0 = 0x19;
-    g_oUnk80128438.Get(0x19)->Unk7F1C27E4(0x19, s_aADoomsdayTrooperScheduleChargeTasks, 7, pList, 14, "DoomSchedule_ChargeSequence");
-    g_oUnk80128438.Get(0x1A)->Unk7F1C27E4(0x1A, s_aADoomsdayTrooperScheduleSpinTasks, 4, pList, 14, "DoomSchedule_SpinSequence");
-    g_oUnk80128438.Get(0x1C)->Unk7F1C27E4(0x1C, s_aADoomsdayTrooperScheduleJavelinTasks, 10, pList, 14, "DoomSchedule_JavelinSequence");
-    g_oUnk80128438.Get(0x1D)->Unk7F1C27E4(0x1D, s_aADoomsdayTrooperScheduleKnockDownTasks, 2, TNULL, 0, "DoomSchedule_KnockDown");
-    g_oUnk80128438.Get(0x1E)->Unk7F1C27E4(0x1E, s_aADoomsdayTrooperScheduleRecoilTasks, 2, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12, "DoomSchedule_Recoil");
-    g_oUnk80128438.Get(0x1F)->Unk7F1C27E4(0x1F, s_aADoomsdayTrooperScheduleRetaliateTasks, 4, TNULL, 0, "DoomSchedule_Retaliate");
-    g_oUnk80128438.Get(0x20)->Unk7F1C27E4(0x20, s_aADoomsdayTrooperScheduleBlockTasks, 4, pList, 14, "DoomSchedule_Block");
+    g_oUnk80128438.Get(0x19)->SetSchedule(0x19, s_aADoomsdayTrooperScheduleChargeTasks, 7, pList, 14, "DoomSchedule_ChargeSequence");
+    g_oUnk80128438.Get(0x1A)->SetSchedule(0x1A, s_aADoomsdayTrooperScheduleSpinTasks, 4, pList, 14, "DoomSchedule_SpinSequence");
+    g_oUnk80128438.Get(0x1C)->SetSchedule(0x1C, s_aADoomsdayTrooperScheduleJavelinTasks, 10, pList, 14, "DoomSchedule_JavelinSequence");
+    g_oUnk80128438.Get(0x1D)->SetSchedule(0x1D, s_aADoomsdayTrooperScheduleKnockDownTasks, 2, TNULL, 0, "DoomSchedule_KnockDown");
+    g_oUnk80128438.Get(0x1E)->SetSchedule(0x1E, s_aADoomsdayTrooperScheduleRecoilTasks, 2, s_aiADoomsdayTrooperScheduleCommonInterrupts, 12, "DoomSchedule_Recoil");
+    g_oUnk80128438.Get(0x1F)->SetSchedule(0x1F, s_aADoomsdayTrooperScheduleRetaliateTasks, 4, TNULL, 0, "DoomSchedule_Retaliate");
+    g_oUnk80128438.Get(0x20)->SetSchedule(0x20, s_aADoomsdayTrooperScheduleBlockTasks, 4, pList, 14, "DoomSchedule_Block");
 }
 
 void ADoomsdayTrooperSchedule::DeinitialiseClass() {}
@@ -95,7 +95,7 @@ TBOOL ADoomsdayTrooperSchedule::StartTask(TINT a_iUnk)
         return (static_cast<AEnemyBehaviour *>(m_pUnk20))->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     case 0x34: {
         // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
-        if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F0D0C60() != 0) {
+        if (((ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10))->IsTrooperShieldUp() != 0) {
             m_pUnk18->ExpireTask();
             return TTRUE;
         }
@@ -138,18 +138,18 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
         default:
             if ((TUINT)((static_cast<AAINavigator *>(m_pUnk24))->GetStateUnk18() - 1) <= 1U)
                 UpdateMoveTask(a_fUnk);
-            if (Unk7F0C7660() != 0)
+            if (IsTaskTimeUp() != 0)
                 OnTaskFinished(a_iUnk, 0);
             return;
         }
     }
     case 0x2D:
-        if (Unk7F0C7660() != 0 || (static_cast<ANTWorldEntity *>(m_pUnk0C))->GetState() == 2)
+        if (IsTaskTimeUp() != 0 || (static_cast<ANTWorldEntity *>(m_pUnk0C))->GetState() == 2)
             OnTaskFinished(0x2D, 0);
         return;
     case 0x34:
         (static_cast<AEnemyBehaviour *>(m_pUnk20))->FaceSelectedEnemy(0);
-        if (Unk7F0C7660() != 0) {
+        if (IsTaskTimeUp() != 0) {
             OnTaskFinished(0x34, 0);
             return;
         }
@@ -164,22 +164,22 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
     case 0x30:
     case 0x31:
     case 0x36:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x32:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x33:
-        if (Unk7F0C7660() != 0) {
+        if (IsTaskTimeUp() != 0) {
             OnTaskFinished(0x33, 0);
             return;
         }
         {
             // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
             ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);
-            pEnemy->UpdateDeathFade(m_pUnk18->m_fUnkC, m_pUnk18->Unk7F0E8424());
+            pEnemy->UpdateDeathFade(m_pUnk18->m_fUnkC, m_pUnk18->GetTaskTimeLimit());
         }
         return;
     case 0x35:
@@ -192,7 +192,7 @@ void ADoomsdayTrooperSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fUnk)
     case 0x1D: {
         if ((static_cast<AEnemyBehaviour *>(m_pUnk20))->GetSelectedEnemyDistanceSq() <=
                 g_pUnk80195AFC->m_pUnkC->m_fUnk38 * g_pUnk80195AFC->m_pUnkC->m_fUnk38 ||
-            Unk7F0C7660() != 0)
+            IsTaskTimeUp() != 0)
             OnTaskFinished(0x1D, 0);
         return;
     }
@@ -236,7 +236,7 @@ void ADoomsdayTrooperSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }
 
-TFLOAT ADoomsdayTrooperSchedule::Unk7F0C7600()
+TFLOAT ADoomsdayTrooperSchedule::GetAttackWaitTime()
 {
     // Enemy component's owner adjust: AEnemy starts 0x10 before m_pUnk0C.
     ADoomsdayTrooper *pEnemy = (ADoomsdayTrooper *)((TUINT8 *)m_pUnk0C - 0x10);

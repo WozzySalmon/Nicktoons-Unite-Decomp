@@ -80,7 +80,7 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
         m_fTimer60 -= a_fDeltaTime;
         if (m_fTimer60 <= 0.0f) {
             if (m_pUnk6C != TNULL)
-                m_pUnk6C->Unk7F19E254();
+                m_pUnk6C->OnGameWon();
             TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(0);
             TUnk80195D08::ms_pSingleton->m_iUnk14 = 0xB;
             TUnk80195D08::ms_pSingleton->ClearTokens();

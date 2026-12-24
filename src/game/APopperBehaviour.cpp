@@ -111,7 +111,7 @@ TClass APopperBehaviour::ms_oClass("APopperBehaviour", &AEnemyBehaviour::ms_oCla
                                    0x10000, sizeof(APopperBehaviour), 16);
 
 // Inline: emitted after the static initialiser.
-inline TFLOAT APopperBehaviour::Unk7F1B9C14()
+inline TFLOAT APopperBehaviour::GetSightRange()
 {
     return TUnk80195B70::ms_pSingleton->m_pUnk4->m_fUnk0;
 }

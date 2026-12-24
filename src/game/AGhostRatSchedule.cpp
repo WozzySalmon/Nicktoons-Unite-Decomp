@@ -48,11 +48,11 @@ void AGhostRatSchedule::InitialiseClass()
         {0x6D, 0.0f}, {4, 0.0f}, {0x6E, 0.0f},
     };
     g_oUnk80129390.m_iUnk0 = 0x5B;
-    g_oUnk80129390.Get(0x5B)->Unk7F1C27E4(0x5B, lbl_80197E44, 1, &lbl_80197E4C, 1, "GhostRatSchedule_Idle");
-    g_oUnk80129390.Get(0x5C)->Unk7F1C27E4(0x5C, s_aIdleTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Wander");
-    g_oUnk80129390.Get(0x5D)->Unk7F1C27E4(0x5D, s_aWanderTasks, 2, &lbl_80197E4C, 1, "GhostRatSchedule_WanderBack");
-    g_oUnk80129390.Get(0x5F)->Unk7F1C27E4(0x5F, s_aHideTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Hide");
-    g_oUnk80129390.Get(0x5E)->Unk7F1C27E4(0x5E, s_aDeathTasks, 3, TNULL, 0, "GhostRatSchedule_Death");
+    g_oUnk80129390.Get(0x5B)->SetSchedule(0x5B, lbl_80197E44, 1, &lbl_80197E4C, 1, "GhostRatSchedule_Idle");
+    g_oUnk80129390.Get(0x5C)->SetSchedule(0x5C, s_aIdleTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Wander");
+    g_oUnk80129390.Get(0x5D)->SetSchedule(0x5D, s_aWanderTasks, 2, &lbl_80197E4C, 1, "GhostRatSchedule_WanderBack");
+    g_oUnk80129390.Get(0x5F)->SetSchedule(0x5F, s_aHideTasks, 3, &lbl_80197E4C, 1, "GhostRatSchedule_Hide");
+    g_oUnk80129390.Get(0x5E)->SetSchedule(0x5E, s_aDeathTasks, 3, TNULL, 0, "GhostRatSchedule_Death");
 }
 
 void AGhostRatSchedule::DeinitialiseClass() {}
@@ -74,7 +74,7 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
         return !((AAINavigator *)m_pUnk24)->BuildPath(((AGhostRat *)GetRat())->m_pUnk400->m_vTranslation, 0,
                                                         ((AGhostRat *)GetRat())->m_pUnk400->m_fUnk80, 0);
     case 0x6E:
-        ((AGhostRat *)GetRat())->Unk7F0F7F00();
+        ((AGhostRat *)GetRat())->Disappear();
         return TTRUE;
     case 0x6F: {
         m_fUnk5C = g_pUnk80195B40->m_fUnk10;
@@ -84,7 +84,7 @@ TBOOL AGhostRatSchedule::StartTask(TINT a_iUnk)
     }
     case 0x0F: {
         m_fUnk58 = ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(g_pUnk80195B40->m_fUnk1C, g_pUnk80195B40->m_fUnk20);
-        ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->Unk7F07F5BC(0);
+        ((ANTCharEntity *)((TUINT8 *)GetRat() + 0x10))->SetPhasedOut(0);
         break;
     }
     default:
@@ -114,7 +114,7 @@ void AGhostRatSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, TFALSE);
         return;
     case 0x0F:
-        if (m_pUnk18->Unk7F0E8424() == 0.0f) {
+        if (m_pUnk18->GetTaskTimeLimit() == 0.0f) {
             m_fUnk58 -= a_fDeltaTime;
             if (m_fUnk58 > 0.0f)
                 return;
@@ -133,7 +133,7 @@ void AGhostRatSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
 {
     if (a_iUnk == 0x0F) {
         TUINT32 uiRat = (TUINT32)GetRat() + 0x10;
-        ((ANTCharEntity *)uiRat)->Unk7F07F5BC(1);
+        ((ANTCharEntity *)uiRat)->SetPhasedOut(1);
     }
     AEnemySchedule::OnTaskFinished(a_iUnk, a_bUnk);
 }

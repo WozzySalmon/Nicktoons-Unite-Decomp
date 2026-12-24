@@ -45,7 +45,7 @@ public:
     virtual void SetFrozen(TINT a_iUnk); // slot 156
 
     // Helpers, all before the unit's static initialiser.
-    void Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2);
+    void SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2);
     void UpdatePhase(TFLOAT a_fDeltaTime);
     void SetPhase(TINT a_iState);
     void GrabPlayerInHand();
@@ -84,6 +84,6 @@ public:
 // The original's inline virtual functions, emitted after its static
 // initialiser in this order.
 inline TINT AWalker::GetEnemyType() { return 0x12; }
-inline void AWalker::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->Unk7F07E24C(); }
+inline void AWalker::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { static_cast<ANTCharEntity *>(this)->StartKnockback1(); }
 
 #endif

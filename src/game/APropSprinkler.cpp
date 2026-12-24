@@ -120,20 +120,20 @@ void APropSprinkler::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     m_iUnk188 ^= 1;
 }
 
-void APropSprinkler::Unk7F083758(TVector4 &a_rOut)
+void APropSprinkler::GetIceCubeSize(TVector4 &a_rOut)
 {
     TVector4 v(0.5f, 0.5f, 1.4f, 1.0f);
     a_rOut = v;
 }
 
 // A stand-in for a stripped member: the original's .rodata has an
-// unreferenced -1.0f after Unk7F083758's constants. The real body is unknown.
+// unreferenced -1.0f after GetIceCubeSize's constants. The real body is unknown.
 TSTRIPPED TFLOAT APropSprinkler::UnkStripped()
 {
     return -1.0f;
 }
 
-void APropSprinkler::Unk7F084714(TINT a_iUnk)
+void APropSprinkler::OnFrozen(TINT a_iUnk)
 {
     if (a_iUnk) {
         Stop();

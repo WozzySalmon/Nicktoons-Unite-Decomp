@@ -17,7 +17,7 @@ public:
     ~TFreeList();
 
     // Calls SetCapacity(m_iCapacity) on every free list. The name is unknown.
-    static void Unk7F28E91C();
+    static void PreallocateAll();
     // Frees the blocks of every free list (as OpenBarnyard's).
     static void DeinitialiseAll();
     // Frees the list's blocks. The name is unknown.

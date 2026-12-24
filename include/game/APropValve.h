@@ -27,7 +27,7 @@ public:
 
     // GCC writes inline virtual functions after the static initialiser.
     virtual TFLOAT GetMarkerHeight() { TFLOAT f = 0.4f; return f + f; } // slot 69
-    virtual TINT Unk7F1572C4() { return 0; } // slot 85
+    virtual TINT HasGlow() { return 0; } // slot 85
 };
 
 #endif

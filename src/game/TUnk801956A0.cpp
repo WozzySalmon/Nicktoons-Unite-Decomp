@@ -163,7 +163,7 @@ TBOOL TUnk801956A0::InputCallback(TUnk801956A0 *a_pCaller, void *a_pOwner,
     TUnk801956A0 *pThis = a_pCaller;
     if (pEvent->m_pSource != pThis->m_pKeyboard && pEvent->m_pSource != pThis->m_pMouse &&
         !pThis->IsActive(pEvent->m_pSource)) {
-        return AGameStateController::ms_pSingleton->Unk7F011F7C(pEvent);
+        return AGameStateController::ms_pSingleton->ProcessInactiveDeviceInput(pEvent);
     }
     if (TUnk801956D8::ms_pSingleton->Unk7F0365DC(pEvent) != 1)
         AGameStateController::ms_pSingleton->Unk7F011E78(pEvent);
@@ -189,7 +189,7 @@ TUnkCommand TUnk801956A0::GetCommandFor(TInputDevice *a_pDevice)
 
 void TUnk801956A0::TakeVibrator(TInputDevice *a_pDevice, TINT a_iIndex)
 {
-    m_apCommands[a_iIndex] = TUnk7F02FA7C::ms_pSingleton->Unk7F02FDA0();
+    m_apCommands[a_iIndex] = TUnk7F02FA7C::ms_pSingleton->TakeVibrator();
 }
 
 TINT TUnk801956A0::GetPort(const TUnkCommand &a_rCommand)

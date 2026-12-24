@@ -87,7 +87,7 @@ void AMiniFleabotBehaviour::OnLureStarted()
     ((AMiniFleabot *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk404 = 1;
 }
 
-inline TFLOAT AMiniFleabotBehaviour::Unk7F1B9C14()
+inline TFLOAT AMiniFleabotBehaviour::GetSightRange()
 {
     return g_pUnk80195B58->m_pUnk4->m_fUnk0;
 }

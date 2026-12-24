@@ -221,14 +221,14 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
     if (m_aTrails[a_iIndex]) {
         switch (a_iIndex) {
         case 0:
-            oMatrix.Unk7F293358(lbl_801984C8 * 0.125f);
+            oMatrix.RotateZ2(lbl_801984C8 * 0.125f);
             break;
         case 1:
-            oMatrix.Unk7F293358(lbl_801984C8 * 0.875f);
+            oMatrix.RotateZ2(lbl_801984C8 * 0.875f);
             vPos.y -= 0.4f;
             break;
         case 2:
-            oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
+            oMatrix.RotateZ2(lbl_801984C8 * 0.5f);
         {
             TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.75f);
@@ -236,7 +236,7 @@ void AWeaponCleftBoyWonder::PlaceTrail(TINT a_iIndex)
             break;
         }
         case 3:
-            oMatrix.Unk7F293358(lbl_801984C8 * 0.5f);
+            oMatrix.RotateZ2(lbl_801984C8 * 0.5f);
         {
             TVector4 vOffset = static_cast<ANTWorldEntity *>(GetEntity())->GetFacing();
             vOffset.Multiply(-0.25f);

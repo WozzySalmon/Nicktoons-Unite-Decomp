@@ -127,7 +127,7 @@ void TUnk7F1C8B04::ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen)
     TUnk80195710::ms_pSingleton->Unk7F03A5C8();
     TUnk801956B4::ms_pSingleton->ClearLost();
     TUnk801956B4::ms_pSingleton->JoinAllDevices(0);
-    pScreen->m_pState->Unk7F1CAAAC();
+    pScreen->m_pState->RequestClose();
     pScreen->SwitchTo(TNULL);
     g_oTheApp.SetUnk78(0);
 }

@@ -26,9 +26,9 @@ void AJellyFishHarvesterSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasksJF;
     g_oUnk80128CDC.m_iUnk0 = 0x41;
-    g_oUnk80128CDC.Get(0x41)->Unk7F1C27E4(0x41, lbl_80197E28, 1, pList, 12, "JFHarvesterSchedule_Face");
-    g_oUnk80128CDC.Get(0x42)->Unk7F1C27E4(0x42, lbl_80197E30, 1, pList, 12, "JFHarvesterSchedule_Chase");
-    g_oUnk80128CDC.Get(0x43)->Unk7F1C27E4(0x43, lbl_80197E38, 1, TNULL, 0, "JFHarvesterSchedule_SpitOut");
+    g_oUnk80128CDC.Get(0x41)->SetSchedule(0x41, lbl_80197E28, 1, pList, 12, "JFHarvesterSchedule_Face");
+    g_oUnk80128CDC.Get(0x42)->SetSchedule(0x42, lbl_80197E30, 1, pList, 12, "JFHarvesterSchedule_Chase");
+    g_oUnk80128CDC.Get(0x43)->SetSchedule(0x43, lbl_80197E38, 1, TNULL, 0, "JFHarvesterSchedule_SpitOut");
 }
 
 void AJellyFishHarvesterSchedule::DeinitialiseClass() {}
@@ -74,8 +74,8 @@ void AJellyFishHarvesterSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         // fall through
     case 0x62:
     case 0x63: {
-        TFLOAT fValue = m_pUnk18->Unk7F0E8424();
-        if (fValue > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        TFLOAT fValue = m_pUnk18->GetTaskTimeLimit();
+        if (fValue > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             FinishTask(a_iUnk);
         return;
     }

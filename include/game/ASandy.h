@@ -26,15 +26,15 @@ public:
     virtual void CreateSchedule(); // slot 136: adds the escort schedule
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
     virtual void OnDeath(); // slot 46
-    virtual TFLOAT Unk7F07FAA4(); // slot 86
-    virtual TFLOAT Unk7F07FAB0(); // slot 87
+    virtual TFLOAT GetAcceleration(); // slot 86
+    virtual TFLOAT GetDeceleration(); // slot 87
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TBOOL Unk145(); // slot 145
-    virtual TBOOL Unk7F0A946C(); // slot 150
-    virtual void Unk7F0A9800(); // slot 151
+    virtual TBOOL IsPathOffNetwork(); // slot 150
+    virtual void OnIntroOver(); // slot 151
     virtual const TCHAR *GetFaceName(); // slot 152
 
     TBOOL IsPlayingFollowMe();
@@ -55,8 +55,8 @@ public:
 };
 
 inline TBOOL ASandy::Unk145() { return TTRUE; }
-inline TFLOAT ASandy::Unk7F07FAA4() { return (m_ucUnkB8 & 0x10) ? 8.0f : 30.0f; }
-inline TFLOAT ASandy::Unk7F07FAB0() { return (m_ucUnkB8 & 0x10) ? 16.0f : 50.0f; }
+inline TFLOAT ASandy::GetAcceleration() { return (m_ucUnkB8 & 0x10) ? 8.0f : 30.0f; }
+inline TFLOAT ASandy::GetDeceleration() { return (m_ucUnkB8 & 0x10) ? 16.0f : 50.0f; }
 inline const TCHAR *ASandy::UnkStrippedEmpty() { return ""; }
 inline const TCHAR *ASandy::GetFaceName() { return "Sandy"; }
 

@@ -65,7 +65,7 @@ public:
 
     void CollectByPlayer();
     void UpdateFall(TFLOAT a_fDeltaTime);
-    void Unk7F142E34(TINT a_iUnk);
+    void SetPickupCue(TINT a_iUnk);
 };
 
 inline APickup2::APickup2() {}

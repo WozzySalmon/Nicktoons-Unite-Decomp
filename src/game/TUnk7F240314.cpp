@@ -113,7 +113,7 @@ void ApplyVolumes(TUnk7F240314_C0 *a_pThis)
         ASoundManager::GetSingleton()->SetSpeakerMode(a_pThis->GetSpeakerMode());
     }
     if (TUnk7F02FA7C::ms_pSingleton)
-        TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(a_pThis->m_bUnk9 == TTRUE);
+        TUnk7F02FA7C::ms_pSingleton->SetEnabled(a_pThis->m_bUnk9 == TTRUE);
 }
 
 TBOOL TUnk7F240314_C0::IsValid()

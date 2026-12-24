@@ -139,7 +139,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Many parked FRAMEGAP functions match or nearly match with it at one
   `if`, which shows where the original's 16 untouched bytes were busy:
   APropTramp `Tick`, AAIPathFinder `GetClosestReachableNode` and
-  APlayerBehaviour `Unk7F0B1CB0` (0 differ), AAISteer
+  APlayerBehaviour `StartReturnSearch` (0 differ), AAISteer
   `AddMoveConstraints` (0, either loop `if`), AFleabotBoss `GetWantedFacing`
   and Unk7F064A8C `fn_7F065F5C` (1), TUnk7F057970 `fn_7F0587AC` (4: the
   slot keeps `Multiply`'s freed inline frame from being reused),

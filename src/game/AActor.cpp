@@ -102,7 +102,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
     AProjectileVlad *pProjectile = (AProjectileVlad *)
         TUnk80195C20::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile)
-        pProjectile->Unk7F174A54(this);
+        pProjectile->SetActor(this);
 }
 
 void AActor::Tick(TFLOAT a_fDeltaTime)

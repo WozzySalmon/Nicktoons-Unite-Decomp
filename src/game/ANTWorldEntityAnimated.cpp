@@ -398,8 +398,8 @@ void ANTWorldEntityAnimated::MoveAttachments()
             if (m_aAttachments[i].m_pEntity) {
                 TMatrix44 mBone;
                 m_pAnimD0->GetModelRef()->GetBoneMatrix(m_aAttachments[i].m_iBone, mBone);
-                mBone.Unk7F293218(-g_fHalfPi);
-                mBone.Unk7F2932B8(g_fPi);
+                mBone.RotateX2(-g_fHalfPi);
+                mBone.RotateY2(g_fPi);
                 m_aAttachments[i].m_pEntity->SetMatrix(mBone);
             }
         }

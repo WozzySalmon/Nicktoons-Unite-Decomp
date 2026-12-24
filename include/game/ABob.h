@@ -36,9 +36,9 @@ public:
         TFLOAT fOffset = 0.4f;
         return fHeight - fOffset;
     }
-    virtual TINT Unk7F07EB70(TINT); // slot 93
+    virtual TINT GetTouchAttack(TINT); // slot 93
     virtual TBOOL SetWeapon(TINT); // slot 95
-    virtual TBOOL Unk7F0804A0(); // slot 116
+    virtual TBOOL AttackDrawsHelp(); // slot 116
     virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT); // slot 133
@@ -50,10 +50,10 @@ public:
     virtual TBOOL CanJumpAttack(); // slot 146
     virtual TBOOL CanUseWeapon(); // slot 147
     virtual void UpdateAttackButton(TINT); // slot 149
-    virtual TBOOL Unk7F0A3BDC(); // slot 155
+    virtual TBOOL CanSwitchWeapon(); // slot 155
     virtual TFLOAT GetEffectHeight(); // slot 158: pure in the parent
-    virtual void Unk7F0A7654(); // slot 159
-    virtual TBOOL Unk7F0A56A8(); // slot 160
+    virtual void OnKilledEnemy(); // slot 159
+    virtual TBOOL CanSwapPlayer(); // slot 160
     virtual void Attack(TINT); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
     virtual void PlayChargeAnimation(); // slot 167

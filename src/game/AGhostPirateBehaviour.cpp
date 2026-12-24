@@ -133,7 +133,7 @@ void AGhostPirateBehaviour::SwitchEnemy()
 }
 
 // Inline: emitted after the static initialiser.
-inline TFLOAT AGhostPirateBehaviour::Unk7F1B9C14()
+inline TFLOAT AGhostPirateBehaviour::GetSightRange()
 {
     return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC;
 }

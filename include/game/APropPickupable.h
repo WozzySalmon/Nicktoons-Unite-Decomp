@@ -23,8 +23,8 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
     virtual void PostCreate(); // slot 35
-    virtual TBOOL Unk7F08469C(); // slot 48
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
+    virtual TBOOL CanInteract(); // slot 48
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
 
     virtual void SetHeldLook(TINT a_iUnk); // slot 84: the carrier passes 1 on pickup, 0 on release; APropPickupable stores it at 0x1A0
     virtual TBOOL CanBeThrown(); // slot 85: returns m_iUnk1FC ("CanBeThrown")

@@ -244,7 +244,7 @@ void AJackFenton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, voi
 
 void AJackFenton::OnDeath() {}
 
-void AJackFenton::Unk7F08048C()
+void AJackFenton::PossessedAttack()
 {
     AEnemy *pEnemy = this;
     switch (pEnemy->GetState()) {
@@ -265,9 +265,9 @@ void AJackFenton::Unk7F08048C()
     }
 }
 
-void AJackFenton::Unk7F080490(TINT a_iUnk)
+void AJackFenton::PossessedChargeAttack(TINT a_iUnk)
 {
-    static_cast<AEnemy *>(this)->Unk7F08048C();
+    static_cast<AEnemy *>(this)->PossessedAttack();
 }
 
 void AJackFenton::PlayStateAnimation(TINT a_iUnk)
@@ -399,11 +399,11 @@ void AJackFenton::SetFrozen(TINT a_iUnk)
 // after the static initialiser, in the order of these definitions.
 inline TINT AJackFenton::GetEnemyType() { return 0x14; }
 
-inline TBOOL AJackFenton::Unk7F080464() { return TFALSE; }
+inline TBOOL AJackFenton::CanBeKnockedDown() { return TFALSE; }
 
-inline TBOOL AJackFenton::Unk7F08046C() { return TFALSE; }
+inline TBOOL AJackFenton::CanBeLaunched() { return TFALSE; }
 
-inline TINT AJackFenton::Unk7F084664() { return 0; }
+inline TINT AJackFenton::CanBeShrunk() { return 0; }
 
 inline TINT AJackFenton::IsKnockedDown() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4 ^ 1; }
 
@@ -421,9 +421,9 @@ inline TINT AJackFenton::IsAttacking()
 
 inline TBOOL AJackFenton::IsPlayerControlled() { return static_cast<ANTCharEntity *>(this)->m_iUnk2B4; }
 
-inline TFLOAT AJackFenton::Unk7F080494() { return 0.1f; }
+inline TFLOAT AJackFenton::GetChargeTime() { return 0.1f; }
 
-inline void AJackFenton::Unk7F07E24C() { ANTCharEntity::Unk7F07E24C(); }
+inline void AJackFenton::StartKnockback1() { ANTCharEntity::StartKnockback1(); }
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

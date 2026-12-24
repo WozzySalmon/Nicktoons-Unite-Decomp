@@ -419,7 +419,7 @@ static inline TBOOL AgeParticle(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (a_pParticle->m_fAge < a_pParticle->m_fLifeTime) {
         a_pParticle->m_fAge += a_fDeltaTime;
         if (a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)
-            a_pParticle->Unk7F22C33C();
+            a_pParticle->OnExpired();
     }
     return IsDead(a_pParticle);
 }
@@ -754,12 +754,12 @@ TBOOL AParticleEmitter::GetNumParticles()
     return m_pUnkC->m_iUnkC0;
 }
 
-void AParticleEmitter::Unk7F233E2C(TINT a_iValue)
+void AParticleEmitter::SetRenderCount(TINT a_iValue)
 {
     m_pUnkC->m_iUnkC8 = a_iValue;
 }
 
-TINT AParticleEmitter::Unk7F233E38()
+TINT AParticleEmitter::GetCount()
 {
     return m_pUnkC->m_iUnkC4;
 }

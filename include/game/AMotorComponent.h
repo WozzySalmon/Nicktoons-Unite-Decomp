@@ -47,9 +47,9 @@ public:
     virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual TFLOAT GetPushTime() = 0;
     virtual TINT CanJump();
-    virtual void Unk7F0BB160(TINT a_iUnk);
+    virtual void SetJumpDisabled(TINT a_iUnk);
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
-    virtual const TVector4 &Unk7F0BB168();
+    virtual const TVector4 &GetJumpOverride();
     virtual TINT IsMovementLocked() = 0;
     virtual void SetMovementLocked(TINT a_iUnk) = 0;
     virtual TBOOL IsGravityEnabled() = 0;
@@ -58,8 +58,8 @@ public:
     virtual void SetSlidingDisabled(bool a_bUnk) = 0;
     virtual void SetGravityScale(TFLOAT a_fUnk) = 0;
     virtual void SetFaceVelocity(TINT a_iUnk) = 0;
-    virtual void Unk7F0BB174(TINT a_iUnk);
-    virtual TINT Unk7F0BB178();
+    virtual void SetSteeringEnabled(TINT a_iUnk);
+    virtual TINT IsSteeringEnabled();
     virtual TVector4 GetGroundNormal() = 0;
 };
 
@@ -68,10 +68,10 @@ inline void AMotorComponent::SetStick(const TVector2 &a_rVec, TFLOAT a_fDeltaTim
 inline void AMotorComponent::Jump(TINT a_iUnk) {}
 inline void AMotorComponent::Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2) {}
 inline TINT AMotorComponent::CanJump() { return 0; }
-inline void AMotorComponent::Unk7F0BB160(TINT a_iUnk) {}
+inline void AMotorComponent::SetJumpDisabled(TINT a_iUnk) {}
 inline void AMotorComponent::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
-inline const TVector4 &AMotorComponent::Unk7F0BB168() { return TVector4::VEC_ZERO; }
-inline void AMotorComponent::Unk7F0BB174(TINT a_iUnk) {}
-inline TINT AMotorComponent::Unk7F0BB178() { return 0; }
+inline const TVector4 &AMotorComponent::GetJumpOverride() { return TVector4::VEC_ZERO; }
+inline void AMotorComponent::SetSteeringEnabled(TINT a_iUnk) {}
+inline TINT AMotorComponent::IsSteeringEnabled() { return 0; }
 
 #endif

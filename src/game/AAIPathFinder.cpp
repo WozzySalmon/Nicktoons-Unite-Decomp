@@ -31,7 +31,7 @@ AAIPathFinder::~AAIPathFinder()
 {
 }
 
-TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction)
+TBOOL AAIPathFinder::AskToStepAside(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction)
 {
     if (a_pObstruction->IsA(&ANTCharEntity::ms_oClass)) {
         // a_pObstruction is the entity's TObject part at +0x18, so the +0x88
@@ -50,9 +50,9 @@ TBOOL AAIPathFinder::Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rv
             vSide.Multiply(fSize * 2.5f);
             TFLOAT fRadius = fSize * 1.1f;
             // Free on one side or the other.
-            if (pOther->Unk7F1B854C(vSide, fRadius) == 0) {
+            if (pOther->StepAside(vSide, fRadius) == 0) {
                 vSide.Negate3(vSide);
-                return pOther->Unk7F1B854C(vSide, fRadius);
+                return pOther->StepAside(vSide, fRadius);
             }
             return TTRUE;
         }
@@ -117,7 +117,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
 
     switch (a_eMoveKind) {
     case 0:
-        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
+        iResult = m_pProbe->CheckGroundMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, vGoal, a_fRadius);
@@ -126,7 +126,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
         break;
     case 1:
-        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
+        iResult = m_pProbe->CheckJumpMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, vGoal, a_fRadius);
@@ -136,7 +136,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
         }
         break;
     case 2:
-        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->Unk7F0803CC());
+        iResult = m_pProbe->CheckFlyMove(vStart, vGoal, ((ANTCharEntity *)m_pUnk0C)->GetMoveProbeFlags());
         if (!IsBlocked(iResult)) {
             AAIWaypoint *pWaypoint = AAIWaypoint::GetFreeWaypoint();
             InitWaypoint(pWaypoint, a_rvGoal, a_fRadius);
@@ -165,7 +165,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
                         pTheirMotor->GetCurrentSpeed() > pOurMotor->GetCurrentSpeed())) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
-            } else if (Unk7F1BE650(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
+            } else if (AskToStepAside(a_rvStart, a_rvGoal, m_pProbe->m_oObstruction.m_pObject->m_pUnk34)) {
                 vGoal = a_rvGoal;
                 iResult = m_pProbe->CheckGroundMove(vStart, vGoal, 2);
             }
@@ -194,7 +194,7 @@ TINT AAIPathFinder::PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 
             }
         }
         if (m_pProbe->m_oObstruction.m_pObject != TNULL) {
-            ((ANTCharEntity *)m_pUnk0C)->Unk7F084610(m_pProbe->m_oObstruction.m_pObject);
+            ((ANTCharEntity *)m_pUnk0C)->OnPathObstructed(m_pProbe->m_oObstruction.m_pObject);
             TUINT uiType = m_pProbe->m_oObstruction.m_pObject->m_iUnk3C;
             if ((uiType - 1) <= 1)
                 return -2;

@@ -32,7 +32,7 @@ public:
     virtual ~AAIPathFinder();
     virtual void ResetComponent(); // ANTEntityComponent's slot 8
 
-    TBOOL Unk7F1BE650(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction);
+    TBOOL AskToStepAside(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, TObject *a_pObstruction);
     TINT PathFindLocal(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius);
     TINT PathFindLocal_Imp(const TVector4 &a_rvStart, const TVector4 &a_rvGoal, AAIPath *a_pPath, TFLOAT a_fRadius, TINT a_eMoveKind);
     TINT PathFindNetwork(const TVector4 &a_rvStart, AAINode *a_pGoalNode, AAIPath *a_pPath);

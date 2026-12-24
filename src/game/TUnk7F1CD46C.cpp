@@ -87,10 +87,10 @@ void TUnk7F1CD46C::Open()
             TUnk80195710::ms_pSingleton->Play(iSound, 1.0f, -1.0f);
     }
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))Unk7F1CDE2C, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x15A), (void (*)(void *))OnEntry1, &m_pSelf,
                          TUnk801956C0::ms_pUnk801956C4, 10.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))Unk7F1CDE1C, &m_pSelf,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11F), (void (*)(void *))OnEntry0, &m_pSelf,
                          TUnk801956C0::ms_pUnk801956C4, -1.0f, -1.0f);
     if (m_iUnk130 == 0)
         m_pMenu->LayOut(2, pColours->m_fUnkD8, 0.0f, pColours->m_fUnkB4, 50.0f);
@@ -145,7 +145,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
     case 0:
         TUnk80195710::ms_pSingleton->FadeOut(1.0f);
         TUnk80195D0C::ms_pSingleton->Reset();
-        m_pState->Unk7F1CAAB8();
+        m_pState->RequestQuit();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
@@ -154,7 +154,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
         TUnk80195710::ms_pSingleton->FadeOut(1.0f);
         ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
         TUnk80195D0C::ms_pSingleton->Reset();
-        m_pState->Unk7F1CAAAC();
+        m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);
@@ -204,12 +204,12 @@ void TUnk7F1CD46C::OnDeactivate()
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk1B8);
 }
 
-void TUnk7F1CD46C::Unk7F1CDE1C(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CD46C::OnEntry0(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 0;
 }
 
-void TUnk7F1CD46C::Unk7F1CDE2C(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CD46C::OnEntry1(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 1;
 }

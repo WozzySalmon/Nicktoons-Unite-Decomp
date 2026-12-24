@@ -720,7 +720,7 @@ TBOOL TGUIWidget::SerialiseParameters(PProperties *a_pProperties)
 
             if (!oValue.IsEmpty()) {
                 if (oValue.GetType() == &TGUITextureSection::ms_oClass)
-                    oValue = PPropertyValue(static_cast<TGUITextureSection *>(oValue.Unk7F2612B4())->GetName());
+                    oValue = PPropertyValue(static_cast<TGUITextureSection *>(oValue.GetTextureSection())->GetName());
 
                 a_pProperties->AddProperty(m_pStyle->GetParameterInfo(i)->m_strName, oValue);
             }

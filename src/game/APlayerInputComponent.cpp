@@ -116,13 +116,13 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk24 != 0) {
-        pPlayer->Unk7F0A3CFC();
+        pPlayer->OnJumpPressed();
         m_iUnk24 = 0;
     }
     if (m_iUnk28 != 0)
-        pPlayer->Unk7F0A3D8C(0);
+        pPlayer->OnJumpButton(0);
     if (m_iUnk2C != 0) {
-        pPlayer->Unk7F0A3D8C(1);
+        pPlayer->OnJumpButton(1);
         m_iUnk2C = 0;
         m_iUnk28 = 0;
     }
@@ -155,7 +155,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
             m_fUnk90 -= a_fDeltaTime;
         } else {
             m_fUnk90 = 0.3f;
-            if (pPlayer->Unk7F0A3BDC()) {
+            if (pPlayer->CanSwitchWeapon()) {
                 TUnk80195C40::ms_pSingleton->SelectNext(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
                     ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
@@ -167,7 +167,7 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
             m_fUnk94 -= a_fDeltaTime;
         } else {
             m_fUnk94 = 0.3f;
-            if (pPlayer->Unk7F0A3BDC()) {
+            if (pPlayer->CanSwitchWeapon()) {
                 TUnk80195C40::ms_pSingleton->SelectPrevious(pPlayer->m_pUnk318);
                 TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
                     ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
@@ -323,7 +323,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
                     break;
                 }
             } else {
-                if (((APlayerEntity *)m_pUnk0C)->Unk7F0A56A8() != TTRUE)
+                if (((APlayerEntity *)m_pUnk0C)->CanSwapPlayer() != TTRUE)
                     return 0;
                 switch (a_iDoodad) {
                 case 0x10:

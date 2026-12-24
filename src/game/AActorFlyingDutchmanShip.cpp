@@ -99,7 +99,7 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iUnk150, mTransform);
     }
-    mTransform.Unk7F2932B8(lbl_801984C8);
+    mTransform.RotateY2(lbl_801984C8);
     m_pUnk174->SetMatrix(mTransform);
 
     {
@@ -111,16 +111,16 @@ void AActorFlyingDutchmanShip::UpdateAttachments()
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iUnk158, mTransform);
     }
-    mTransform.Unk7F293218(-lbl_801984CC);
-    mTransform.Unk7F2932B8(lbl_801984C8);
+    mTransform.RotateX2(-lbl_801984CC);
+    mTransform.RotateY2(lbl_801984C8);
     m_pUnk168->SetMatrix(mTransform);
 
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iUnk154, mTransform);
     }
-    mTransform.Unk7F293218(-lbl_801984CC);
-    mTransform.Unk7F2932B8(lbl_801984C8);
+    mTransform.RotateX2(-lbl_801984CC);
+    mTransform.RotateY2(lbl_801984C8);
 
     {
         TRef<AModelInstance> oModel(m_pUnk16C->GetModelRef());

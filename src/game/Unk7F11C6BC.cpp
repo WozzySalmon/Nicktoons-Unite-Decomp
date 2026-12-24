@@ -135,7 +135,7 @@ void AAbilityPod::CreateModels()
 {
     switch (m_iUnk190) {
     case 3:
-        Unk7F086BE0(CreateAnimatedModel(&s_strPickUpDP.m_oString));
+        SetAnimatable(CreateAnimatedModel(&s_strPickUpDP.m_oString));
         m_pModel1C8 = CreatePlainModel(&s_strLogoDP.m_oString);
         m_pModel1C0 = CreatePlainModel(&s_strTube.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLight.m_oString);
@@ -145,7 +145,7 @@ void AAbilityPod::CreateModels()
         m_pStr264 = s_strWidth;
         break;
     case 2:
-        Unk7F086BE0(CreateAnimatedModel(&s_strPickupSB.m_oString));
+        SetAnimatable(CreateAnimatedModel(&s_strPickupSB.m_oString));
         m_pModel1C8 = CreatePlainModel(&s_strLogoSB.m_oString);
         m_pModel1C0 = CreatePlainModel(&s_strTubeSB.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightSB.m_oString);
@@ -155,7 +155,7 @@ void AAbilityPod::CreateModels()
         m_pStr264 = s_strAbilityPodChargeJN;
         break;
     case 0:
-        Unk7F086BE0(CreateAnimatedModel(&s_strPickupJN.m_oString));
+        SetAnimatable(CreateAnimatedModel(&s_strPickupJN.m_oString));
         m_pModel1C8 = CreatePlainModel(&s_strLogoJN.m_oString);
         m_pModel1C0 = CreatePlainModel(&s_strTubeJN.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightJN.m_oString);
@@ -165,7 +165,7 @@ void AAbilityPod::CreateModels()
         m_pStr264 = s_strAbilityPodChargeDP;
         break;
     case 1:
-        Unk7F086BE0(CreateAnimatedModel(&s_strPickupTT.m_oString));
+        SetAnimatable(CreateAnimatedModel(&s_strPickupTT.m_oString));
         m_pModel1C8 = CreatePlainModel(&s_strLogoTT.m_oString);
         m_pModel1C0 = CreatePlainModel(&s_strTubeTT.m_oString);
         m_pModel1C4 = CreatePlainModel(&s_strVolumeLightTT.m_oString);
@@ -471,7 +471,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL AAbilityPod::Unk7F08469C()
+TBOOL AAbilityPod::CanInteract()
 {
     TBOOL bResult = 0;
     if (m_iUnk170 == 0)
@@ -495,7 +495,7 @@ TBOOL AAbilityPod::IsLoopDone()
     return bResult;
 }
 
-TINT AAbilityPod::Unk7F121038()
+TINT AAbilityPod::IsForAnyPlayer()
 {
     return m_iUnk188;
 }

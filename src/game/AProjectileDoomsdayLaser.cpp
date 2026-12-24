@@ -273,7 +273,7 @@ ACollisionObject *AProjectileDoomsdayLaser::CheckHit(TINT a_iUnk)
 
 void AProjectileDoomsdayLaser::UpdateBillboards()
 {
-    if (Unk7F0D11F4(0, &m_pUnk40) != 0) {
+    if (RefDiffers(0, &m_pUnk40) != 0) {
         m_pUnk40->UpdateBillboard();
     }
 

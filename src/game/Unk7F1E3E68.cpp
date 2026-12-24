@@ -220,7 +220,7 @@ void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
 
         AShield *pShield = pPlayer->GetShield();
         if (pShield->IsUp()) {
-            if (pShield->Unk7F1ED4D4() == 0) {
+            if (pShield->GetPhase() == 0) {
                 TVector4 vShield = pShield->m_vTranslation;
                 TVector4 vDirection = m_vUnk40;
                 vDirection -= vShield;
@@ -229,7 +229,7 @@ void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
                 TVector4 vTarget = vShield + vDirection * lbl_80198388;
                 pShield->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pUnk50)), 0x57, &vTarget);
             }
-        } else if (!pPlayer->Unk7F0803B8()) {
+        } else if (!pPlayer->GetPhasedOut()) {
             pPlayer->HandleMessage(static_cast<TObject *>(static_cast<ANTWorldEntity *>(m_pUnk50)), 0x57, &m_vUnk40);
         }
     }

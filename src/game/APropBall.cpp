@@ -71,7 +71,7 @@ void APropBall::CreateModel(TPString8 &a_rName)
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk254, 0);
     else
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk254, 0);
-    Unk7F086BE0(m_pAnimD0);
+    SetAnimatable(m_pAnimD0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
@@ -102,7 +102,7 @@ void APropBall::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 // constant before the vtables.
 TFLOAT APropBall::UnkStripped() { return -1.0f; }
 
-inline TBOOL APropBall::Unk7F0846A4(ANTWorldEntity *)
+inline TBOOL APropBall::CanBePickedUpBy(ANTWorldEntity *)
 {
     return TFALSE;
 }

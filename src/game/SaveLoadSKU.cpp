@@ -290,7 +290,7 @@ void SaveLoadSKU::OnCardMounted(TINT a_iChannel, TINT a_iResult)
     }
 }
 
-void SaveLoadSKU::Unk7F241704()
+void SaveLoadSKU::OnCardDetached()
 {
     ms_pSingleton->m_bUnmount = TFALSE;
 }

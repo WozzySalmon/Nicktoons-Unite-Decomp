@@ -25,7 +25,7 @@ AFlyThroughState::AFlyThroughState(APropFlyThroughTrigger *a_pTrigger, const TPS
 
 AFlyThroughState::~AFlyThroughState()
 {
-    Unk7F1C83C0(0);
+    SetVibrationAllowed(0);
 }
 
 TBOOL AFlyThroughState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
@@ -35,7 +35,7 @@ TBOOL AFlyThroughState::ProcessCommand(TINT a_iCommand, const TInputInterface::I
 
 void AFlyThroughState::OnInsertion()
 {
-    Unk7F1C83C0(1);
+    SetVibrationAllowed(1);
     m_iUnkC0 = !TUnk80195960::ms_pSingleton->PlayFlyThrough(m_Unk58.m_String);
     if (m_Unk58.m_fUnk5C == 0.0f)
         m_Unk58.m_fUnk5C = TUnk80195960::ms_pSingleton->GetFlyThroughLength(m_Unk58.m_String);
@@ -64,20 +64,20 @@ void AFlyThroughState::OnRemoval()
     AGameState::OnRemoval();
     m_pTrigger->TriggerEndTarget();
     m_HUDParams.SetFlags(m_iUnkC4);
-    Unk7F1C83C0(0);
+    SetVibrationAllowed(0);
 }
 
 void AFlyThroughState::OnActivate()
 {
     AGameState::OnActivate();
-    Unk7F1C83C0(1);
+    SetVibrationAllowed(1);
     m_iUnkC4 = m_HUDParams.m_uiFlags;
     m_HUDParams.SetFlags(0x20);
 }
 
 void AFlyThroughState::OnDeactivate()
 {
-    Unk7F1C83C0(0);
+    SetVibrationAllowed(0);
     AGameState::OnDeactivate();
 }
 
@@ -126,7 +126,7 @@ TBOOL AFlyThroughState::OnDeviceRemoved(void *a_pUnk)
     return TTRUE;
 }
 
-void AFlyThroughState::Unk7F1C83C0(TINT a_iValue)
+void AFlyThroughState::SetVibrationAllowed(TINT a_iValue)
 {
     AVibrationManager *pSingleton = AVibrationManager::ms_pSingleton;
     TBOOL bCreated = TTRUE;

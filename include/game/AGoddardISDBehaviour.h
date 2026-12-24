@@ -21,7 +21,7 @@ public:
 
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk);   // slot 12
     virtual void SelectSchedule();                            // slot 14
-    virtual TFLOAT Unk7F1B9C14();                          // slot 29
+    virtual TFLOAT GetSightRange();                          // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL NeedsNewEnemy();                          // slot 39
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
@@ -38,7 +38,7 @@ public:
 
 
 // Inline: emitted after the static initialiser.
-inline TFLOAT AGoddardISDBehaviour::Unk7F1B9C14()
+inline TFLOAT AGoddardISDBehaviour::GetSightRange()
 {
     return g_pUnk80195B4C->m_pUnk0->m_afUnk04[0];
 }

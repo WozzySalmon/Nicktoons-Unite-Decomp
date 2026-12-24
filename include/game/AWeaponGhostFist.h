@@ -58,7 +58,7 @@ public:
     void MoveFistEffects(const TVector4 &a_rVec, const TVector4 &a_rVec1);
     void MoveFistEffectsFrom(const TVector4 &a_rVec, const TVector4 &a_rVec1, const TVector4 &a_rVec2);
     void SetCollisionMask(TINT a_iUnk);
-    void Unk7F193B9C(TINT a_iUnk);
+    void SetStrike(TINT a_iUnk);
 
     TUnk7F1E52B8 m_unk10;
     TUnk7F1E52B8 m_unk20;

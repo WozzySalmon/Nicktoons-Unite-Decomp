@@ -32,14 +32,14 @@ public:
 class TUnk7F0468D0 : public ACollisionModelInstance {
 public:
     TUnk7F0468D0() : ACollisionModelInstance() {}
-    ~TUnk7F0468D0() { Unk7F067DFC(2); }
+    ~TUnk7F0468D0() { Destruct(2); }
 };
 
 // ATerrainSection (0x2960 bytes): a 4-byte list node, then TObject at 0x4.
 // Its constructor is inlined into the create functions and fn_7F046684.
 class ATerrainSection : public T2SList<ATerrainSection>::Node, public TObject {
 public:
-    void Unk7F046890();
+    void DisableFade();
 
     TUnk7F0674F8 *m_pUnk08; // 0x8
     TDECLARE_CLASS();

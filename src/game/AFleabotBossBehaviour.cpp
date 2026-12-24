@@ -97,7 +97,7 @@ TINT AFleabotBossBehaviour::CountMiniFleabots()
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     const TVector4 *pPos = &pEntity->m_vTranslation;
-    TFLOAT fRange = Unk7F1B9C14();
+    TFLOAT fRange = GetSightRange();
     AEntityHashResult *apFound = pHash->FindInRadius(pPos, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AMiniFleabot::ms_oClass))

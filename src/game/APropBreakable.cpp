@@ -92,7 +92,7 @@ void APropBreakable::CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector
     m_bUnk294 = TTRUE;
 }
 
-TBOOL APropBreakable::Unk7F0846A4(ANTWorldEntity *)
+TBOOL APropBreakable::CanBePickedUpBy(ANTWorldEntity *)
 {
     TBOOL bResult = TFALSE;
     if (m_bUnk294 && IsHeld() != 1)

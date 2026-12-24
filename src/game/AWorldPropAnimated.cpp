@@ -47,7 +47,7 @@ AWorldPropAnimated::~AWorldPropAnimated()
 {
     if (m_pUnk20) {
         if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Unk7F067DFC(3);
+            m_pUnk20->m_pList->Destruct(3);
         delete m_pUnk20;
     }
 }
@@ -222,7 +222,7 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         }
-    } else if (Unk7F08470C() == 0) {
+    } else if (CanBeFrozen() == 0) {
         m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         m_fGlowTime = 0.0f;
     }

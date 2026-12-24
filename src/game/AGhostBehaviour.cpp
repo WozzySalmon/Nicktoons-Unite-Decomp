@@ -50,7 +50,7 @@ TClass AGhostBehaviour::ms_oClass("AGhostBehaviour", &AEnemyBehaviour::ms_oClass
 
 TUnk7F1C2928 g_oAGhostBehaviourTasks;
 
-AEnemy *AGhostBehaviour::Unk7F0D9640()
+AEnemy *AGhostBehaviour::GetGhostEnemy()
 {
     // The behaviour sits at +0x20 of its owner component; the AEnemy part
     // of the entity starts 0x10 before that component (docs/prodg_notes.md).
@@ -72,17 +72,17 @@ void AGhostBehaviour::OnScheduleStarted(TINT a_iUnk)
 void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 {
     if (a_iUnk == 0x34 && a_pUnk != TNULL)
-        static_cast<AGhost *>(Unk7F0D9640())->SetGhostState(3);
+        static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     if (a_iUnk == 0x33 && a_pUnk != TNULL) {
         if (m_pUnk124 != TNULL) {
             if (static_cast<TObject *>((ANTWorldEntity *)m_pUnk124)->IsA(&AZombieBase::ms_oClass))
                 ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
         }
         {
-            TRef<AModelInstance> oModel = Unk7F0D9640()->m_pAnimD0->GetModelRef();
+            TRef<AModelInstance> oModel = GetGhostEnemy()->m_pAnimD0->GetModelRef();
             oModel->SetOpacity(1.0f);
         }
-        static_cast<AGhost *>(Unk7F0D9640())->SetGhostState(3);
+        static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(3);
     }
     switch (a_iUnk) {
     case 0x11:
@@ -101,7 +101,7 @@ void AGhostBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
         ANTCharEntity *pChar = GetOwner();
         AGhost *pGhost = GetGhost();
         pChar->m_oComponents.m_pMotor->SetMaxSpeed(pChar->m_fUnk15C * pChar->m_fUnk160 + pChar->m_fUnk15C);
-        pChar->m_iUnk164 = pGhost->Unk7F0803CC() & ~4;
+        pChar->m_iUnk164 = pGhost->GetMoveProbeFlags() & ~4;
         break;
     }
     default:
@@ -122,7 +122,7 @@ void AGhostBehaviour::SelectSchedule()
             SelectCombatSchedule();
             break;
         case 3:
-            Unk7F0D9CF4();
+            SelectPossessSchedule();
             break;
         default:
             GetGhost()->SetGhostState(0);
@@ -144,13 +144,13 @@ void AGhostBehaviour::SelectCombatSchedule()
             switch (ChooseWeapon(fDistance)) {
             case 0xD: {
                 iSchedule = 0x30;
-                ANTCharEntity &rChar = *Unk7F0D9640();
+                ANTCharEntity &rChar = *GetGhostEnemy();
                 rChar.SetWeapon(0xD);
                 break;
             }
             case 0xC: {
                 iSchedule = 0x31;
-                ANTCharEntity &rChar = *Unk7F0D9640();
+                ANTCharEntity &rChar = *GetGhostEnemy();
                 rChar.SetWeapon(0xC);
                 break;
             }
@@ -168,12 +168,12 @@ void AGhostBehaviour::SelectCombatSchedule()
     GetOwner()->FindComponent<AGhostSchedule>()->StartSchedule(iSchedule);
 }
 
-void AGhostBehaviour::Unk7F0D9CF4()
+void AGhostBehaviour::SelectPossessSchedule()
 {
     TINT iSchedule = 1;
     ANTCharEntity &rOwner = *GetOwner();
     AGhost &rGhost = static_cast<AGhost &>(rOwner);
-    if (rGhost.m_iUnk414 == 1 && Unk7F0DA7B8() == 0) {
+    if (rGhost.m_iUnk414 == 1 && FindPossessTarget() == 0) {
         iSchedule = 0x33;
         rGhost.SetWeapon(0xE);
     }
@@ -205,12 +205,12 @@ TBOOL AGhostBehaviour::HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFa
 
 TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 {
-    if ((TUINT)((AGhost *)Unk7F0D9640())->m_iUnk430 > 1 && a_iArg2 != 0x11)
-        static_cast<AGhost *>(Unk7F0D9640())->SetGhostState(0);
+    if ((TUINT)((AGhost *)GetGhostEnemy())->m_iUnk430 > 1 && a_iArg2 != 0x11)
+        static_cast<AGhost *>(GetGhostEnemy())->SetGhostState(0);
     return AEnemyBehaviour::OnHitByAttack(a_iArg1, a_iArg2, a_iArg3);
 }
 
-TINT AGhostBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk7F0AEBDCNode *p = FindPlayerNode(a_iUnk2);
     if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pUnk08)) {
@@ -227,7 +227,7 @@ TBOOL AGhostBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     return TTRUE;
 }
 
-void AGhostBehaviour::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { Unk7F0DAAB0(); }
+void AGhostBehaviour::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { CancelPossession(); }
 
 void AGhostBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
 {
@@ -301,7 +301,7 @@ TINT AGhostBehaviour::GetNumPointsAroundTarget()
 
 TVector4 AGhostBehaviour::FindDashPosition()
 {
-    TVector4 vFacing = Unk7F0D9640()->GetFacing();
+    TVector4 vFacing = GetGhostEnemy()->GetFacing();
     vFacing.NormaliseXZ();
     TVector4 vHit;
     TVector4 vDirection;
@@ -313,11 +313,11 @@ TVector4 AGhostBehaviour::FindDashPosition()
     vStep.Multiply(fDistance);
     for (TINT i = 0; i <= 1; i++) {
         ACollisionManager2 *pCollision = ACollisionManager2::ms_pSingleton;
-        void *pHit = pCollision->CollideSweptAABB(Unk7F0D9640()->m_vTranslation + vStep, *Unk7F0D9640()->GetHalfSize(),
+        void *pHit = pCollision->CollideSweptAABB(GetGhostEnemy()->m_vTranslation + vStep, *GetGhostEnemy()->GetHalfSize(),
                                              vDirection, &fDistance, &vHit, 0.0f, &iOut,
                                              ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20, TNULL, 0, -0x93, 0x27);
         if (pHit == TNULL)
-            return Unk7F0D9640()->m_vTranslation + vStep;
+            return GetGhostEnemy()->m_vTranslation + vStep;
         vStep.Multiply(-1.0f);
     }
     return TVector4::VEC_ZERO;
@@ -329,9 +329,9 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
         return -1;
     ANTCharEntity &rOwner = *GetOwner();
     if (static_cast<AGhost &>(rOwner).m_iUnk430 == 0 &&
-        ((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() == TNULL)
+        ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() == TNULL)
         return 0xC;
-    if (((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != TNULL)
+    if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != TNULL)
         return 0xD;
     // 0xC beyond the first range, 0xD inside the second (and 75% of the
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
@@ -354,7 +354,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     return i;
 }
 
-TINT AGhostBehaviour::Unk7F0DA7B8()
+TINT AGhostBehaviour::FindPossessTarget()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
     TUnk7F076068 oCallback(pOwner);
@@ -370,7 +370,7 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
     vOrigin.y -= ((ANTWorldEntity *)m_pUnk0C)->GetHalfSize()->y;
     void *pFilter = ((ANTWorldEntity *)m_pUnk0C)->m_pUnk20;
     for (TUINT32 i = 0; i < uiCount; i++) {
-        if (Unk7F0DABB8(pResults[i].m_pEntity) == TTRUE) {
+        if (CanPossess(pResults[i].m_pEntity) == TTRUE) {
             TFLOAT fDistSq = TVector4::DistanceSq(vPosition, pResults[i].m_pEntity->m_vTranslation);
             vTarget = pResults[i].m_pEntity->m_vTranslation;
             vTarget.y -= pResults[i].m_pEntity->GetHalfSize()->y;
@@ -399,18 +399,18 @@ TINT AGhostBehaviour::Unk7F0DA7B8()
     return 2;
 }
 
-void AGhostBehaviour::Unk7F0DAAB0()
+void AGhostBehaviour::CancelPossession()
 {
     if (m_iUnk120 == 0) {
         ((AZombieBase *)m_pUnk124)->Unreserve((ANTCharEntity *)m_pUnk0C);
-        static_cast<AGhost *>(Unk7F0D9640())->m_pUnk42C = m_pUnk124;
+        static_cast<AGhost *>(GetGhostEnemy())->m_pUnk42C = m_pUnk124;
         ((ANTWorldEntity *)m_pUnk124)->m_oComponents.m_pMotor->SetMovementLocked(0);
     }
     m_pUnk124 = TNULL;
     m_iUnk120 = 2;
 }
 
-TBOOL AGhostBehaviour::Unk7F0DAB34(void *a_pEntity)
+TBOOL AGhostBehaviour::SetPossessTarget(void *a_pEntity)
 {
     m_pUnk124 = a_pEntity;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)a_pEntity;
@@ -429,7 +429,7 @@ TFLOAT AGhostBehaviour::StrippedZero() { return 0.0f; }
 
 TFLOAT AGhostBehaviour::StrippedThreeAndAHalf() { return 3.5f; }
 
-TBOOL AGhostBehaviour::Unk7F0DABB8(void *a_pEntity)
+TBOOL AGhostBehaviour::CanPossess(void *a_pEntity)
 {
     AZombieBase *pZombie = (AZombieBase *)a_pEntity;
     if (pZombie->IsA(&AZombieBase::ms_oClass)) {

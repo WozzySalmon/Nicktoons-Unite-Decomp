@@ -55,7 +55,7 @@ void APickupSolid::Tick(TFLOAT a_fDeltaTime)
     ANTWorldEntity::Tick(a_fDeltaTime);
     if ((m_ucUnkB8 & 0x10) != 0 || m_iUnk130 == 2) {
         TMatrix44 oTransform = GetTransform();
-        oTransform.Unk7F2932B8(a_fDeltaTime);
+        oTransform.RotateY2(a_fDeltaTime);
         SetMatrix(oTransform);
         APickup2::Tick(a_fDeltaTime);
     }

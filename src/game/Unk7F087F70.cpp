@@ -47,7 +47,7 @@ TINT TUnk7F087F70::GetMode()
 TINT TUnk7F087F70::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropValve::ms_oClass))
-        return a_rTarget.Unk7F08469C() ? 2 : 0;
+        return a_rTarget.CanInteract() ? 2 : 0;
     if (a_rTarget.IsA(&APropInteractable::ms_oClass))
         return ((APropInteractable &)a_rTarget).CanBePickedUp() ? 2 : 0;
     return 0;

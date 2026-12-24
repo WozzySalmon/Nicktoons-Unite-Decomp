@@ -44,7 +44,7 @@ public:
     TUnk7F03AE80() __asm__("__13ASoundManager");
     void SetCategoryVolume(const TPString8 &a_rName, TFLOAT a_fUnk, TFLOAT a_fUnk2) __asm__("SetCategoryVolume__13ASoundManagerRC9TPString8ff"); // fn_7F03D4A4
     void SetSpeakerMode(TINT a_iUnk) __asm__("SetSpeakerMode__13ASoundManageri"); // fn_7F03FD24
-    void Unk7F040F0C(TINT a_iUnk) __asm__("Unk7F040F0C__13ASoundManageri"); // fn_7F040F0C
+    void SetMasterVolume(TINT a_iUnk) __asm__("SetMasterVolume__13ASoundManageri"); // fn_7F040F0C
     TINT m_unk04[(0xAAF60 - 4) / 4];
 };
 
@@ -82,7 +82,7 @@ public:
     void Unk7F012120() __asm__("Unk7F012120__20AGameStateController");               // fn_7F012120
     void Unk7F0117E8() __asm__("DestroyCurrentState__20AGameStateController");               // fn_7F0117E8
     void Unk7F011E78(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
-    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent) __asm__("Unk7F011F7C__20AGameStateControllerPCQ215TInputInterface10InputEvent");
+    TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent) __asm__("ProcessInactiveDeviceInput__20AGameStateControllerPCQ215TInputInterface10InputEvent");
     void Shutdown() __asm__("Shutdown__20AGameStateController");                  // fn_7F011FD0
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
     static AGameStateController *ms_pSingleton __asm__("_t10TSingleton1Z20AGameStateController.ms_pSingleton");
@@ -308,7 +308,7 @@ public:
     void GetScreenRay(const TVector3 *a_pPos, const TQuaternion *a_pRot, const TVector2 *a_pScreen,
                      TVector3 *a_pOrigin, TVector3 *a_pDir);
     void Unk7F056808(TFLOAT a_fDeltaTime);
-    void Unk7F056888(TFLOAT *a_pOut);
+    void GetScreenSize(TFLOAT *a_pOut);
     TBOOL IsOnScreen(TVector4 *a_pUnk1, TVector4 *a_pUnk2);
     // Where a world point is on the screen (0 on it, 1-8 the side it is
     // off, 9 at the camera); a_pScreen gets the position, kept inside the

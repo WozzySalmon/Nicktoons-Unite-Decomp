@@ -376,7 +376,7 @@ void APropIgnitableBreakable::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 }
 
 // The original emits this after the static initialiser: it is inline.
-inline TBOOL APropIgnitableBreakable::Unk7F084694()
+inline TBOOL APropIgnitableBreakable::IsAttackableProp()
 {
     return m_iUnk2A8 != 1;
 }

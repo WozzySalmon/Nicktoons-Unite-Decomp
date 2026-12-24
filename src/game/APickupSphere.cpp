@@ -43,7 +43,7 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
         m_aUnk180[1] = lbl_801958A0->CreateInstance(a_rName3);
 
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk180[i])) {
+        if (RefDiffers(0, &m_aUnk180[i])) {
             m_aUnk180[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aUnk180[i]->m_uiUnk14 |= 0x10;
             m_aUnk180[i]->SetVisible(1);
@@ -76,7 +76,7 @@ void APickupSphere::Activate()
     m_iUnk234 = 1;
     APickup2::Activate();
     m_aUnk180[0]->SetVisible(1);
-    if (Unk7F0D11F4(0, &m_aUnk180[1]))
+    if (RefDiffers(0, &m_aUnk180[1]))
         m_aUnk180[1]->SetVisible(1);
     m_oUnk188.StartAtMaximum();
 
@@ -112,7 +112,7 @@ void APickupSphere::Deactivate()
     APickup2::Deactivate();
     m_aUnk180[0]->SetVisible(0);
     m_aUnk180[0]->SetPosition(m_vUnk140);
-    if (Unk7F0D11F4(0, &m_aUnk180[1])) {
+    if (RefDiffers(0, &m_aUnk180[1])) {
         m_aUnk180[1]->SetVisible(0);
         m_aUnk180[1]->SetPosition(m_vUnk140);
     }
@@ -154,11 +154,11 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
 
     TMatrix44 mTransform = GetTransform();
     TMatrix44 *pTransform = &mTransform;
-    pTransform->Unk7F293218(m_fUnk224 * a_fDeltaTime);
-    pTransform->Unk7F2932B8(m_fUnk228 * a_fDeltaTime);
+    pTransform->RotateX2(m_fUnk224 * a_fDeltaTime);
+    pTransform->RotateY2(m_fUnk228 * a_fDeltaTime);
     SetMatrix(*pTransform);
     m_aUnk180[0]->AddTurn(m_fUnk22C * a_fDeltaTime);
-    if (Unk7F0D11F4(0, &m_aUnk180[1]))
+    if (RefDiffers(0, &m_aUnk180[1]))
         m_aUnk180[1]->AddTurn(m_fUnk230 * a_fDeltaTime);
 }
 
@@ -170,7 +170,7 @@ void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
     if (bUnk)
         pObj->UpdateAt(vPos, a_fUnk);
     m_aUnk180[0]->SetPosition(vPos);
-    if (Unk7F0D11F4(0, &m_aUnk180[1]))
+    if (RefDiffers(0, &m_aUnk180[1]))
         m_aUnk180[1]->SetPosition(vPos);
 }
 
@@ -258,7 +258,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
             }
         }
         for (TINT i = 0; i < 2; i++) {
-            if (Unk7F0D11F4(0, &m_aUnk180[i]))
+            if (RefDiffers(0, &m_aUnk180[i]))
                 m_aUnk180[i]->SetVisible(0);
         }
         return;
@@ -285,7 +285,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
         UpdateSpherePosition(0.0f);
     }
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk180[i]))
+        if (RefDiffers(0, &m_aUnk180[i]))
             m_aUnk180[i]->SetVisible(1);
     }
 }
@@ -295,7 +295,7 @@ void APickupSphere::PreRenderUpdate()
     ANTWorldEntityStaticMesh::PreRenderUpdate();
     if ((m_ucUnkB8 & 0x10) != 0) {
         for (TINT i = 0; i < 2; i++) {
-            if (Unk7F0D11F4(0, &m_aUnk180[i]))
+            if (RefDiffers(0, &m_aUnk180[i]))
                 m_aUnk180[i]->UpdateBillboard();
         }
     }
@@ -305,7 +305,7 @@ void APickupSphere::SetFade(TFLOAT a_fUnk)
 {
     m_oUnkD0.m_fUnk28 = a_fUnk;
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk180[i]))
+        if (RefDiffers(0, &m_aUnk180[i]))
             m_aUnk180[i]->SetOpacity(a_fUnk);
     }
     m_oUnk1A0.SetAlpha(a_fUnk);

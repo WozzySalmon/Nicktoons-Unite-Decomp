@@ -64,9 +64,9 @@ class TUnk7F03534C {
 public:
     void SetRenderObject(AGUIRenderObject *a_pUnk4);
     AGUIRenderObject *GetRenderObject();
-    TINT Unk7F03535C();
-    TINT Unk7F0353A8();
-    TINT Unk7F03540C();
+    TINT BeginGUI();
+    TINT PaintGUI();
+    TINT EndGUI();
 
     TUINT8 m_aUnk00[4];            // 0x0
     AGUIRenderObject *m_pUnk4;    // 0x4

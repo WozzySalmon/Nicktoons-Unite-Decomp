@@ -1079,7 +1079,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 ## Findings from the camera controller unit (Init)
 
 - A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code. Why: GCC 2.95 splits a switch's cases by count (the middle case becomes the pivot) unless every case value is printable ASCII (-1..127 with no control character), in which case it weighs them with a character cost table. Small state numbers such as 2, 3, 6, 7 are control characters, so the count rule applies and one extra case moves the pivot (Nicktoons Unite `AGoddardSaveState::OnUpdate`: an empty `case 1:` turns pivot 3 into the original's pivot 2).
-- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::Unk7F0D20E8` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
+- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::ChooseAttack` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
 - A local that must live on the stack (floats the original stores and reloads around calls) is best declared as a `TVector3` and assigned member by member; plain `TFLOAT` locals stay in callee-saved registers. Stack slot order follows declaration order, so declare scratch vectors (`vDelta`) before the ones copied from the camera.
 - A literal bound to a `const T &` (e.g. passed to `TMath::Max`) makes ProDG copy it through a memory temporary with `lwz`/`stw` (integer registers), as the original does for such temporaries; a plain `1.0f` is kept in a float register. Don't fake that with a meaningless call such as `TMath::Max(1.0f, 1.0f)` (tried in fn_7F072400 and removed: not natural code).
 - Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied).
@@ -1141,7 +1141,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 - **A by-value `TVector4` parameter:** the caller copies the vector (`TVector4::VEC_ZERO`'s four words) to its stack and passes the copy's address. A named `TVector4 vZero = VEC_ZERO;` passed by const reference gives the same copy but keeps its stack slot for the rest of the function.
 - **Temporaries in an `if` condition live until the end of the `if` statement.** When the original reuses the stack slots of a call's temporary arguments for later locals, the call was its own statement: `ACollisionObject *pHit = pCollision->CollideRaySolidFast(GHOST_CHAR->GetCentre(), ...); if (pHit == TNULL)` (AGhost `MeleeSwing`, AGhostPirate `MeleeSwing`). The reverse: when a call's temporary in a branch gets a new slot instead of the condition temporary's, the call is in that `if`'s `else`. If the original reaches that one copy of the call from two tests (a null pointer and a failed facing test), the source repeats the null test in a second `if` (`if (p) { v = ...; } if (p && Dot(v, Get()) > 0) {...} else Call(Get());`); jump threading merges the null paths (APlayerEntity `fn_7F0A07C4`).
 - **`a == 5 || a == 6` becomes one range check** (`addi r9, r9, -5; cmplwi r9, 1`); a local, a switch, `!=` with `&&` or the constant first all fold the same way. The original's separate `cmpwi 5; beq; cmpwi 6; bne` comes from an inline getter (`GetUnk430() == 5 || GetUnk430() == 6`, AGhost slot 179), as the vault's "adjacent-constant compares" note says. Inside a longer `||` chain (`x == 0x83 || a == 5 || a == 6`) the tests also stay separate.
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `OnPlayerAttack` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 - **`!(a >= b) ? a : b` in a `TFLOAT` local** gives `fmr f13, f0; fcmpu; cror un, eq, gt; bso; fmr f13, f31` (the default value first). `TMath::Min` (by reference) forces both values to memory.
 - **An override that ignores its arguments still declares them** when a caller passes them: AGhost slot 179 passes its three arguments to AGhostBehaviour's slot 67, which only calls another member.
 
@@ -1761,7 +1761,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   destructors it pulls in (a `T2DynamicVector<T>` member's virtual
   destructor); defined after the class's out-of-line functions, they come
   after them. Move the definitions to match the original's order
-  (AGiantClam `Unk145`, `Unk7F08470C`).
+  (AGiantClam `Unk145`, `CanBeFrozen`).
 - `_GLOBAL_.I/.D.<name>` is named after the file's first global, which for
   a class file is `GetClass__C<class>`; rename the pair after a split.
   An initialised global variable counts too: defined above `GetClass` it
@@ -2526,7 +2526,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   implicit one emitted at the end of the unit; when the original has the
   destructor right after the constructor, declare and define it. Member
   functions defined `inline` in the .cpp are emitted after the static
-  initialiser (as `Unk7F1B9C14` is in several behaviour units).
+  initialiser (as `GetSightRange` is in several behaviour units).
 - **Stand-in constants:** an out-of-line stand-in puts its constant before
   the vtable; an inline one (defined in the header) puts it after the class
   name.
@@ -2588,7 +2588,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `0x60(r8)` and `y`/`z` through a hoisted `addi r10,r8,0x60`. The same
   reference declared before the loop reuses the register from an earlier
   test with no copy. Try both when the original has a lone `mr` before a
-  loop (APlayerBehaviour `Unk7F0AFDF0`).
+  loop (APlayerBehaviour `CheckOffScreen`).
 - **`TMatrix44` has a user-declared copy constructor (`*this = other`), like
   `TVector4`.** With only the implicit one, `TMatrix44 m2 = m;` is a block
   copy whose loop takes the source address into the first register

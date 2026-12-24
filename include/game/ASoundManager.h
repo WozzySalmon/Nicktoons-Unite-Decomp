@@ -421,8 +421,8 @@ public:
     TINT PlayMusicLooped(TINT a_iSound);
     // Play music (the three differ in the extra words they pass to fn_7F03CC28).
     TINT PlayMusic(TINT a_iSound);
-    TINT Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2);
-    void Unk7F040F0C(TINT a_iUnk);
+    TINT PlayCueWithOptions(TINT a_iSound, TINT a_i1, TINT a_i2);
+    void SetMasterVolume(TINT a_iUnk);
     // Stores a_bOn; when it is 0, sets every one of the 128 sounds' volume
     // (the main menu's first screen calls it with 0).
     void SetMuted(TBOOL a_bOn);
@@ -503,7 +503,7 @@ public:
 
     TINT PlayCueEx(TINT a_iSound, TSoundExtra a_oExtra);
     TINT PlayCueEx(TINT a_iSound, TINT a_i0, TSoundExtra a_oExtra, TFLOAT a_fVolume, TFLOAT a_fPitch);
-    TBOOL Unk7F03E3B8();
+    TBOOL IsPaused();
     // Sets sound a_iSound's volume (0 to 1) over a_fTime seconds.
     void SetCueVolume(TINT a_iSound, TFLOAT a_fVolume, TFLOAT a_fTime);
     ASoundCommand *CreateSoundEvent(TINT a_iType, TFLOAT a_fTime, ASoundVoice *a_pVoice, ASoundSample *a_pSample, TFLOAT a_fValue,

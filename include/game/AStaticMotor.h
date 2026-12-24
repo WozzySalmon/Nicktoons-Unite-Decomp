@@ -38,7 +38,7 @@ public:
     virtual void Unk47();
     virtual TFLOAT GetPushTime();
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
-    virtual const TVector4 &Unk7F0BB168();
+    virtual const TVector4 &GetJumpOverride();
     virtual TINT IsMovementLocked();
     virtual void SetMovementLocked(TINT a_iUnk);
     virtual void SetGravityScale(TFLOAT a_fUnk);
@@ -75,7 +75,7 @@ inline void AStaticMotor::Jump(TINT a_iUnk) {}
 inline void AStaticMotor::Unk47() {}
 inline TFLOAT AStaticMotor::GetPushTime() { return 0.0f; }
 inline void AStaticMotor::SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk) {}
-inline const TVector4 &AStaticMotor::Unk7F0BB168() { return TVector4::VEC_ZERO; }
+inline const TVector4 &AStaticMotor::GetJumpOverride() { return TVector4::VEC_ZERO; }
 inline TINT AStaticMotor::IsMovementLocked() { return 1; }
 inline void AStaticMotor::SetMovementLocked(TINT a_iUnk) {}
 inline void AStaticMotor::SetGravityScale(TFLOAT a_fUnk) {}

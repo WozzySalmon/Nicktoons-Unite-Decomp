@@ -56,9 +56,9 @@ public:
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TINT StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual TFLOAT Unk7F0C7600(); // slot 19
-    virtual TFLOAT Unk7F0C7648(); // slot 25
-    virtual TFLOAT Unk7F0C7654(); // slot 26
+    virtual TFLOAT GetAttackWaitTime(); // slot 19
+    virtual TFLOAT GetTask28Time(); // slot 25
+    virtual TFLOAT GetTask29Time(); // slot 26
 
     // Stand-in for an empty string whose user was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
@@ -71,8 +71,8 @@ public:
 };
 
 // Inline, emitted after this file's static initialiser.
-inline TFLOAT AGhostPirateSchedule::Unk7F0C7648() { return 0.63f; }
-inline TFLOAT AGhostPirateSchedule::Unk7F0C7654() { return 0.47f; }
+inline TFLOAT AGhostPirateSchedule::GetTask28Time() { return 0.63f; }
+inline TFLOAT AGhostPirateSchedule::GetTask29Time() { return 0.47f; }
 inline const TCHAR *AGhostPirateSchedule::UnkStripped() { return ""; }
 
 #endif

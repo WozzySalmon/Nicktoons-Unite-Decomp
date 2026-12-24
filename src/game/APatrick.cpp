@@ -32,7 +32,7 @@ APatrick::APatrick()
     SetFacingDirection(m_oComponents.m_pMotor->GetFacing());
     CreateHelper();
     Unk7F07678C(0x289);
-    Unk7F0767A0(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
+    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
                 TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk08);
 
@@ -68,7 +68,7 @@ void APatrick::Tick(TFLOAT a_fDeltaTime)
 
         if (IsPlayingFlyThrough() && GetState() == 1) {
             if (m_fUnk314 < 0.0f) {
-                Unk7F076760(0x289, 1);
+                SayMaybe(0x289, 1);
                 m_fUnk314 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(5.0f, 8.0f);
             } else {
                 m_fUnk314 -= a_fDeltaTime;
@@ -114,10 +114,10 @@ void APatrick::Unk149()
         TUnk7F011E50Object *pObject = AGameStateController::ms_pSingleton->GetUnk();
         TClass *pClass = &AFlyThroughState::ms_oClass;
         if (pObject->IsA(pClass)) {
-            Unk7F076760(0x28A, 1);
+            SayMaybe(0x28A, 1);
             m_iUnk318 = 0;
         } else {
-            Unk7F076760(0x28A, TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk10);
+            SayMaybe(0x28A, TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk10);
         }
     } else {
         m_iUnk318 = 1;
@@ -130,12 +130,12 @@ inline TBOOL APatrick::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-inline TBOOL APatrick::Unk7F0A946C()
+inline TBOOL APatrick::IsPathOffNetwork()
 {
     return TTRUE;
 }
 
-inline void APatrick::Unk7F0A9800()
+inline void APatrick::OnIntroOver()
 {
 }
 

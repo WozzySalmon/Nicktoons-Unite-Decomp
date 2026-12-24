@@ -38,7 +38,7 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
     vPosition.y += -0.03f;
     oTransform.GetTranslation() = vPosition;
     oTransform.LookAtDirection(a_rcDirection, a_rcUp);
-    oTransform.Unk7F293218(-g_fHalfPi);
+    oTransform.RotateX2(-g_fHalfPi);
 
     SetMatrix(oTransform);
     pMesh->m_pUnk2C->SetFXMeshValues(0.0f, 0, 0.0f, 0);

@@ -17,7 +17,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
-    virtual TINT Unk7F1572C4() { return 0; } // slot 85: fn_7F156AE8, inline
+    virtual TINT HasGlow() { return 0; } // slot 85: fn_7F156AE8, inline
 
     // Builds the named animation from the model's set (fn_7F15686C).
     void CreateAnimations();

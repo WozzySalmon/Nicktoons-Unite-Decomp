@@ -21,8 +21,8 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual void *Unk7F0803B8(); // slot 85
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual void *GetPhasedOut(); // slot 85
     virtual TINT GetEnemyType(); // slot 145
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
@@ -33,9 +33,9 @@ public:
     virtual void PutInPoofer(); // slot 167
 
     // Written out of line after the static initialiser.
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F0804C4(); // slot 121
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
+    virtual void StartHitCooldown(); // slot 121
 
     // Non-virtual helpers (all before the static initialiser).
     APhaseSoldierBehaviour *GetSoldierBehaviour();

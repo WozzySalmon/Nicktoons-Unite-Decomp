@@ -22,7 +22,7 @@ public:
     virtual void Unk7F0BAC34() __asm__("IsSlidingEnabled__18AGndMotorComponent");
     virtual void Unk7F0BAC3C(TINT a_iUnk) __asm__("SetSlidingDisabled__18AGndMotorComponentb");
     // fn_7F0BAC00, fn_7F0BAC08 and fn_7F0BAC10 are AMotorComponent's SetGravityScale,
-    // SetFaceVelocity and Unk7F0BB174 (slots 0x150, 0x158, 0x160): call them by those.
+    // SetFaceVelocity and SetSteeringEnabled (slots 0x150, 0x158, 0x160): call them by those.
 
     TUINT8 m_aUnk18[0xC]; // 0x18..0x23
     TINT m_iUnk24;        // 0x24
@@ -65,7 +65,7 @@ public:
     AAINavigator *m_pNavigator;   // 0xC (entity 0xA8)
     AAISteer *m_pSteer;           // 0x10 (entity 0xAC)
     // 0x14 (entity 0xB0): AddComponent stores an AActorComponent here, but the
-    // AI code reads it as an AAIBehaviour (m_iUnk10, AAIBehaviour::Unk7F1B8318).
+    // AI code reads it as an AAIBehaviour (m_iUnk10, AAIBehaviour::StartAlert).
     AAIBehaviour *m_pUnk14;
 };
 

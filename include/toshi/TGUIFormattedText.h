@@ -66,7 +66,7 @@ public:
 
     TBOOL m_bTemporaryString; // 0x10
 
-    void Unk7F280BB4(TINT a_iFlag);
+    void Destruct(TINT a_iFlag);
 };
 
 #endif

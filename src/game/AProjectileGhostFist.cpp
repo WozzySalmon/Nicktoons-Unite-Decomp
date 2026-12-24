@@ -200,14 +200,14 @@ void AProjectileGhostFist::OnLifeTimeEnd()
     Finish();
 }
 
-void AProjectileGhostFist::Unk7F184C44(TINT a_iUnk)
+void AProjectileGhostFist::SetHand(TINT a_iUnk)
 {
     m_iUnkD8 = a_iUnk;
 }
 
 void AProjectileGhostFist::RollMatrix(TFLOAT a_fValue)
 {
-    m_mtx60.Unk7F293358(a_fValue);
+    m_mtx60.RotateZ2(a_fValue);
 }
 
 void AProjectileGhostFist::SetOffset(const TVector4 &a_rVec)

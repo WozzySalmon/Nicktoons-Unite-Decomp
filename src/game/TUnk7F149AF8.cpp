@@ -12,7 +12,7 @@
 
 // The helper at fn_7F0D11F4 tests one pointer against the first word of the
 // argument; the code here passes 0 and the address of a model reference.
-TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
+TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -60,7 +60,7 @@ void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
         m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk0[i])) {
+        if (RefDiffers(0, &m_aUnk0[i])) {
             m_aUnk0[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aUnk0[i]->m_uiUnk14 |= 0x10;
             m_aUnk0[i]->SetVisible(1);
@@ -70,14 +70,14 @@ void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
         }
     }
 
-    m_oMatrix.Unk7F2932B8(-a_fUnk3 * lbl_801984D0);
+    m_oMatrix.RotateY2(-a_fUnk3 * lbl_801984D0);
     if (a_fUnk3 <= 0.5f) {
         TFLOAT fValue = 2.0f * (1.0f - (2.0f * a_fUnk3)) - 1.0f;
-        m_oMatrix.Unk7F293218(fValue);
+        m_oMatrix.RotateX2(fValue);
         m_oUnk50.StartAt(1, fValue);
     } else {
         TFLOAT fValue = (a_fUnk3 - 0.5f) * 4.0f - 1.0f;
-        m_oMatrix.Unk7F293218(fValue);
+        m_oMatrix.RotateX2(fValue);
         m_oUnk50.StartAt(0, fValue);
     }
 }
@@ -86,7 +86,7 @@ void TUnk7F149AF8::SetVisible(TINT a_iUnk)
 {
     m_oUnk8->SetVisible(a_iUnk);
     m_aUnk0[0]->SetVisible(a_iUnk);
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->SetVisible(a_iUnk);
 }
 
@@ -94,10 +94,10 @@ void TUnk7F149AF8::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
     TFLOAT fOld = m_oUnk50.GetValue();
     m_oUnk50.Update(a_fScale);
-    m_oMatrix.Unk7F293218(m_oUnk50.GetValue() - fOld);
+    m_oMatrix.RotateX2(m_oUnk50.GetValue() - fOld);
 
     m_aUnk0[0]->AddTurn(m_fUnk68 * a_fScale);
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->AddTurn(m_fUnk6C * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
@@ -116,14 +116,14 @@ void TUnk7F149AF8::PlaceModels(const TMatrix44 &a_rMatrix)
 
     m_oUnk8->SetMatrix(oCopy);
     m_aUnk0[0]->SetPosition(vPosition);
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->SetPosition(vPosition);
 }
 
 void TUnk7F149AF8::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk0[i]))
+        if (RefDiffers(0, &m_aUnk0[i]))
             m_aUnk0[i]->UpdateBillboard();
     }
 }

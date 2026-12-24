@@ -430,8 +430,8 @@ TBOOL TUnk80195D14::IsOnlyDannyPossessing()
         return TFALSE;
     if (m_apPlayers[3]->IsPlayerControlled()) {
         if (m_apPlayers[3]->m_pUnk44C)
-            return (TBOOL)m_apPlayers[3]->m_pUnk44C->Unk7F0803B8();
-        return (TBOOL)m_apPlayers[3]->Unk7F0803B8();
+            return (TBOOL)m_apPlayers[3]->m_pUnk44C->GetPhasedOut();
+        return (TBOOL)m_apPlayers[3]->GetPhasedOut();
     }
     return TTRUE;
 }
@@ -505,7 +505,7 @@ void TUnk80195D14::TeleportAIPlayers()
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = m_apPlayers[i];
         if (pPlayer != TNULL && !pPlayer->IsPlayerControlled())
-            m_apPlayers[i]->m_oComponents.m_pBehaviour->Unk7F0B1CB0();
+            m_apPlayers[i]->m_oComponents.m_pBehaviour->StartReturnSearch();
     }
 }
 

@@ -31,7 +31,7 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual void SetHeldLook(TINT a_iUnk); // slot 84
     virtual TBOOL IsBomb(); // slot 90
     // AWeaponBubbleWand passes its state (unused here).

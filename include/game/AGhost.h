@@ -24,21 +24,21 @@ public:
     virtual ~AGhost();
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual void Unk7F084610(class ACollisionObject *a_pUnk); // slot 16
+    virtual void OnPathObstructed(class ACollisionObject *a_pUnk); // slot 16
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments() = 0; // slot 55: pure here
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual TFLOAT Unk7F07FAB0(); // slot 87
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual TFLOAT GetDeceleration(); // slot 87
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
     virtual TINT Unk7F080474(); // slot 107
     virtual TINT CanBeControlled(); // slot 111
     virtual void SetControlled(TINT a_iUnk, TObject *a_pOther); // slot 112
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual TFLOAT Unk7F080494(); // slot 115
-    virtual void Unk7F0804C0(); // slot 120
-    virtual void Unk7F0804C4(); // slot 121
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual TFLOAT GetChargeTime(); // slot 115
+    virtual void OnPossessed(); // slot 120
+    virtual void StartHitCooldown(); // slot 121
     virtual void UpdateScale(TFLOAT a_fDeltaTime); // slot 132
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
@@ -47,13 +47,13 @@ public:
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void UpdateDeathFade(TFLOAT a_fUnk1, TFLOAT a_fUnk2); // slot 152
-    virtual void Unk7F0C0834(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
+    virtual void OnPlayerAttack(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 155
     virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
     virtual void Die(); // slot 166
     virtual void PutInPoofer(); // slot 167
     virtual void ReleaseFromPoofer(); // slot 168
     virtual void EndStun(); // slot 171
-    virtual void Unk7F0C0908(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
+    virtual void OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk); // slot 174
     virtual TINT CanBePossessed(); // slot 176: returns 0 or 1
     virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 179
     virtual void SetFloating(TINT a_iUnk); // slot 180

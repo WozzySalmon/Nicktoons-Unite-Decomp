@@ -41,7 +41,7 @@ public:
     TUINT8 m_aUnkB4[0x124 - 0xB4];
     TINT m_iUnk124;              // 0x124
 
-    void Unk7F06EFE8(TINT a_iUnk);
+    void FinishLevel(TINT a_iUnk);
     TBOOL OpenPauseMenu(class TInputDevice *a_pDevice);
     void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
     void ShowHUD();

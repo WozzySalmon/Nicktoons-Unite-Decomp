@@ -161,13 +161,13 @@ void AGorilla::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     ANTCharEntity::UpdateStateAnimation(a_fDeltaTime);
 }
 
-void AGorilla::Unk7F08048C()
+void AGorilla::PossessedAttack()
 {
     SetWeapon(0x16);
     SetState(0x6F, -1.0f);
 }
 
-void AGorilla::Unk7F080490(TINT a_iUnk)
+void AGorilla::PossessedChargeAttack(TINT a_iUnk)
 {
     if (a_iUnk == 0) {
         SetWeapon(0x16);
@@ -201,7 +201,7 @@ void AGorilla::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntr
         if (m_iUnk2B4 != 0)
             SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGorillaRecoil.m_oString) {
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         if (m_iUnk2B4 != 0)
             SetState(2, -1.0f);
     }
@@ -243,7 +243,7 @@ TSTRIPPED TFLOAT AGorilla::UnkStripped()
     return -1.0f;
 }
 
-TFLOAT AGorilla::Unk7F084634()
+TFLOAT AGorilla::GetGroundCheckRadius()
 {
     return lbl_80195C4C;
 }

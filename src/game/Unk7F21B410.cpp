@@ -95,7 +95,7 @@ void TUnk7F21B410::SetArrowAngle(TFLOAT a_fAngle)
 
 void TUnk7F21B410::Tick(TFLOAT a_fDeltaTime)
 {
-    if (m_pOwner->Unk7F0846AC() && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
+    if (m_pOwner->IsPlayer() && ((APlayerEntity *)m_pOwner)->m_uiFlags528) {
         m_uiFlags &= ~1u;
     } else {
         if (m_iUnk6C == 1)

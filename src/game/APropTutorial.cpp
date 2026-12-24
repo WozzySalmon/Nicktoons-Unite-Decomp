@@ -113,7 +113,7 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
         v.y += pGlow->m_fUnk8;
 
         TMatrix44 m = GetTransform();
-        m.Unk7F2932B8(a_fDeltaTime);
+        m.RotateY2(a_fDeltaTime);
         m.GetTranslation() = v;
         SetMatrix(m);
 
@@ -210,7 +210,7 @@ void APropTutorial::ProcessParams(AEntityParams *a_pProperties)
     m_pAnimD0->GetModelRef()->SetBlendModeByClass();
 }
 
-inline TBOOL APropTutorial::Unk7F08469C()
+inline TBOOL APropTutorial::CanInteract()
 {
     return TTRUE;
 }

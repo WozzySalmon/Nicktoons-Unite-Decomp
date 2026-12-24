@@ -219,7 +219,7 @@ void TUnk7F017890::Update(TFLOAT a_fDeltaTime)
     if (IsElementShown() == (void *)1 && m_pUnk88 != TNULL && m_pUnkA4 != TNULL && m_pUnkA0 != TNULL) {
         SetBackgroundFraction((TFLOAT)m_pUnk88->m_iUnk180 / (TFLOAT)m_pUnk88->m_iUnk17C);
         AEnemyBoss *pBoss = (AEnemyBoss *)((TUINT8 *)m_pUnk88 - 0x10);
-        SetBarFraction(pBoss->Unk7F0C3D00());
+        SetBarFraction(pBoss->GetBossHealthFraction());
     }
     TUnk7F018898::Update(a_fDeltaTime);
 }

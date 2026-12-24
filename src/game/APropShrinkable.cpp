@@ -45,7 +45,7 @@ APropShrinkable::~APropShrinkable()
         TUnk80195870::ms_pSingleton->RemoveMesh(&m_oUnk110);
 
     if (m_pFilter->m_pList != TNULL)
-        m_pFilter->m_pList->Unk7F067DFC(3);
+        m_pFilter->m_pList->Destruct(3);
 
     delete m_pFilter;
 }

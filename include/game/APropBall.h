@@ -21,7 +21,7 @@ public:
     virtual void SetVisible(TINT a_iUnk); // slot 18
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49: inline, emitted after the static initialiser
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49: inline, emitted after the static initialiser
 
     TFLOAT UnkStripped() TSTRIPPED;
 

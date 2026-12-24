@@ -312,11 +312,11 @@ void APropWater::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 }
 
 // Inline: the original emits them after the static initialiser, in this order.
-inline TBOOL APropWater::Unk7F08469C() { return 0; }
-inline TINT APropWater::Unk7F0846B4() { return 1; }
-inline void APropWater::Unk7F084714(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
-inline TINT APropWater::Unk7F08470C() { return 1; }
-inline TINT APropWater::Unk7F08471C() { return 0; }
+inline TBOOL APropWater::CanInteract() { return 0; }
+inline TINT APropWater::IsWater() { return 1; }
+inline void APropWater::OnFrozen(TINT a_iUnk) { m_iUnk160 = a_iUnk; }
+inline TINT APropWater::CanBeFrozen() { return 1; }
+inline TINT APropWater::ShowsIceCube() { return 0; }
 
 // A stripped function's constant (-1.0) after SetPosition's.
 static TSTRIPPED TFLOAT APropWater_StrippedMinusOne() { return -1.0f; }

@@ -86,7 +86,7 @@ public:
     void StartSave();
     void SetStep(TINT a_iStep);
     void DeleteMemory();
-    void Unk7F1D77BC(TINT a_iUnk);
+    void SetOpener(TINT a_iUnk);
 
     TINT m_iStep;                 // 0x58
     TUnk7F240314 *m_pUnk5C;       // 0x5C

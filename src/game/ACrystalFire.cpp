@@ -42,7 +42,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     vPosition.y += -0.02f;
     oTransform.GetTranslation() = vPosition;
     oTransform.LookAtDirection(a_rcDirection, a_rcUp);
-    oTransform.Unk7F293218(-g_fHalfPi);
+    oTransform.RotateX2(-g_fHalfPi);
 
     SetMatrix(oTransform);
     StartGrowing();
@@ -51,7 +51,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     a_pParticle->m_vUnk10 = vPosition;
     m_oUnk190.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
     const TFLOAT fTwoPi = g_fTwoPi;
-    m_oUnk190.Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+    m_oUnk190.RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
     m_oUnk190.GetTranslation() = vPosition;
     m_pUnk1D0->m_pUnk6C = &m_oUnk190;
 

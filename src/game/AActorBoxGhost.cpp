@@ -83,12 +83,12 @@ void AActorBoxGhost::Tick(TFLOAT a_fDeltaTime)
         m_pAnimD0->PlayAnimation(s_strIdleBoxGhost.m_oString);
 }
 
-void AActorBoxGhost::Unk7F19E254()
+void AActorBoxGhost::OnGameWon()
 {
     m_iUnk170 = 1;
 }
 
-inline TBOOL AActorBoxGhost::Unk7F08469C()
+inline TBOOL AActorBoxGhost::CanInteract()
 {
     return TTRUE;
 }

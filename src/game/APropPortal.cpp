@@ -131,7 +131,7 @@ void APropPortal::Tick(TFLOAT a_fDeltaTime)
         }
         if (m_refUnk18C.Get()) {
             TMatrix44 m = GetTransform();
-            m.Unk7F293358(-m_fUnk170 * lbl_801984D0 * 0.25f);
+            m.RotateZ2(-m_fUnk170 * lbl_801984D0 * 0.25f);
             m_refUnk18C->SetMatrix(m);
         }
     }

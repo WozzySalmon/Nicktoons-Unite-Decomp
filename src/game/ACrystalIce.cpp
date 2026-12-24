@@ -40,16 +40,16 @@ void ACrystalIce::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
 
     oTransform.GetTranslation() = a_rcVec;
     oTransform.LookAtDirection(a_rcDirection, TVector4::VEC_POSX);
-    oTransform.Unk7F293218(-g_fHalfPi);
+    oTransform.RotateX2(-g_fHalfPi);
 
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TFLOAT fTwoPi = g_fTwoPi;
-    oTransform.Unk7F2932B8(fTwoPi * pRandom->GetFloat());
+    oTransform.RotateY2(fTwoPi * pRandom->GetFloat());
 
     TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pInner->m_fUnk20;
     TFLOAT fNeg = -fMin;
-    oTransform.Unk7F293218(fNeg + (fMin - fNeg) * pRandom->GetFloat());
+    oTransform.RotateX2(fNeg + (fMin - fNeg) * pRandom->GetFloat());
 
     SetMatrix(oTransform);
     StartGrowing();

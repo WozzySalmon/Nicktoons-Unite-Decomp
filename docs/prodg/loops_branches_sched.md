@@ -395,7 +395,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - A switch tree with the original's `cmpwi 4; beq; blt` shape (the case below 4 reached without its own compare) came out only after adding an empty `case 5: break;`: the extra node makes 4 the pivot of the upper half. The jump to the end is merged, so the case costs no code. Why: GCC 2.95 splits a switch's cases by count (the middle case becomes the pivot) unless every case value is printable ASCII (-1..127 with no control character), in which case it weighs them with a character cost table. Small state numbers such as 2, 3, 6, 7 are control characters, so the count rule applies and one extra case moves the pivot (Nicktoons Unite `AGoddardSaveState::OnUpdate`: an empty `case 1:` turns pivot 3 into the original's pivot 2).
 
 <!-- archive: L1082-L1082 -->
-- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::Unk7F0D20E8` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
+- **The character cost table only applies to integer switch indexes.** A switch over an enum type always splits its cases by count, even when every case value is printable ASCII. So when an int switch over values such as -1, 8, 9 picks the wrong pivot, try switching over an enum. In Nicktoons Unite, `ADoomsdayTrooperBehaviour::ChooseAttack` returns `TUnkAttackId`, and slot 14's switch over it gets the original's pivot 8; switched as an int, the pivot is 9.
 
 <!-- archive: L1087-L1088 -->
 - `if (a) {A} else {B}` puts B first in the object when the test is written the other way round; when the original's else-branch directly follows the loop, write the condition as the negation (`if (uiArea >= uiAreas) {B} else {A}`).
@@ -803,7 +803,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `0x60(r8)` and `y`/`z` through a hoisted `addi r10,r8,0x60`. The same
   reference declared before the loop reuses the register from an earlier
   test with no copy. Try both when the original has a lone `mr` before a
-  loop (APlayerBehaviour `Unk7F0AFDF0`).
+  loop (APlayerBehaviour `CheckOffScreen`).
 
 <!-- archive: L2598-L2600 -->
 - **Two blocks the original repeats are written out twice:** GCC 2.95 at
@@ -1209,7 +1209,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   callee's own code compiles the same). The mirror case: AZombieBase
   `fn_7F1A4FF8` had `mr r3` first where the original sets `r4` first;
   `AGhost::AcceptsTarget` ends with a call, and returning that call's `TBOOL`
-  (`return ...->Unk7F0DAB34(a_pEntity);`, same code for the callee) matched
+  (`return ...->SetPossessTarget(a_pEntity);`, same code for the callee) matched
   it. Only a callee whose return value can't be seen in its own code (it
   returns `*this`, or the result of a call at its end) is open to this.
   A constructor counts as returning a value (GCC 2.95's constructors

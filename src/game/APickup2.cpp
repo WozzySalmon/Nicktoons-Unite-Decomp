@@ -181,7 +181,7 @@ void APickup2::OnCollected()
 {
     ATriggerUtil *pBase;
     if (m_uiUnk15C == 0xFFFFFFFF)
-        Unk7F142E34(1);
+        SetPickupCue(1);
     else
         TUnk80195730::ms_pSingleton->PlayCue(m_uiUnk15C);
 
@@ -270,7 +270,7 @@ void APickup2::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, vo
     }
 }
 
-void APickup2::Unk7F142E34(TINT a_iUnk)
+void APickup2::SetPickupCue(TINT a_iUnk)
 {
     if (a_iUnk == 1)
         m_uiUnk15C = 2;

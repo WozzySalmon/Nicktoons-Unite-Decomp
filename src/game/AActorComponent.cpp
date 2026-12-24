@@ -25,7 +25,7 @@ void AActorComponent::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk18) {
         m_fUnk1C += a_fDeltaTime;
         TMatrix44 oTransform = ((ANTWorldEntity *)m_pUnk0C)->GetTransform();
-        oTransform.Unk7F2932B8((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
+        oTransform.RotateY2((m_fUnk20 * 0.017453294f / m_fUnk24) * a_fDeltaTime);
         ((ANTWorldEntity *)m_pUnk0C)->SetMatrix(oTransform);
         ((ANTWorldEntity *)m_pUnk0C)->m_oComponents.m_pMotor->SetFacing(oTransform.AsBasisVector4(BASISVECTOR_FORWARD));
         if (m_fUnk1C >= m_fUnk24)

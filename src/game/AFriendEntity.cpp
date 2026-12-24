@@ -75,7 +75,7 @@ void AFriendEntity::OnDeath()
     ShowHudElement(0);
 }
 
-void AFriendEntity::Unk7F076760(TINT a_iUnk, TINT a_iRange)
+void AFriendEntity::SayMaybe(TINT a_iUnk, TINT a_iRange)
 {
     if (m_pHelper != TNULL)
         m_pHelper->SayMaybe(a_iUnk, a_iRange);
@@ -87,7 +87,7 @@ void AFriendEntity::Unk7F07678C(TINT a_iUnk)
         m_pHelper->m_iUnk04 = a_iUnk;
 }
 
-void AFriendEntity::Unk7F0767A0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2)
+void AFriendEntity::SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2)
 {
     if (m_pHelper != TNULL)
         m_pHelper->SetIdleSound(a_iUnk, a_f1, a_f2);

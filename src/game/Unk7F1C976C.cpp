@@ -130,7 +130,7 @@ void TUnk7F1C976C::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk08 == 0) {
         ASoundManager::ms_pSingleton->Reset();
         TUnk80195710::ms_pSingleton->Unk7F03A5C8();
-        m_pState->Unk7F1CAAAC();
+        m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
         g_oTheApp.SetUnk74(0);

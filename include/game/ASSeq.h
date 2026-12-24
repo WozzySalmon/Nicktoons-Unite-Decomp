@@ -178,10 +178,10 @@ public:
 
     // The instruction handlers. The three copies of the actor event and its
     // update are kept under their addresses: they are identical in the game.
-    void Unk7F2392F4(TINT a_iTrack);
+    void StartActorInstruction(TINT a_iTrack);
     void Unk7F239360(TINT a_iUnk);
-    void Unk7F239364(TINT a_iTrack);
-    void Unk7F2393D0(TINT a_iTrack);
+    void StartPlace(TINT a_iTrack);
+    void StartWalk(TINT a_iTrack);
     void StartVoice(TINT a_iTrack);
     void ShowMessage(TINT a_iTrack);
     void StartFade(TINT a_iTrack);
@@ -190,11 +190,11 @@ public:
     void StartCommand(TINT a_iTrack);
     void StartEnd(TINT a_iUnk);
     void ShowSubtitle(TINT a_iTrack);
-    TBOOL Unk7F239AB4(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateActorInstruction(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL UpdateReturnTrue(TINT a_iUnk, TFLOAT a_fDeltaTime);
     TBOOL IsMessageDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239B8C(TINT a_iTrack, TFLOAT a_fDeltaTime);
-    TBOOL Unk7F239C10(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdatePlace(TINT a_iTrack, TFLOAT a_fDeltaTime);
+    TBOOL UpdateWalk(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL UpdateWait(TINT a_iTrack, TFLOAT a_fDeltaTime);
     TBOOL IsFadeDone(TINT a_iUnk, TFLOAT a_fDeltaTime);
     TBOOL UpdateVoice(TINT a_iTrack, TFLOAT a_fDeltaTime);

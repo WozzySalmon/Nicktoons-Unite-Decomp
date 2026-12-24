@@ -77,21 +77,21 @@ void ACrockerSchedule::InitialiseClass()
 
     const char *pszFall = "Crocker_Fall";
     g_oUnkCrockerScheduleTable.m_iUnk0 = 0x90;
-    g_oUnkCrockerScheduleTable.Get(0x90)->Unk7F1C27E4(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
-    g_oUnkCrockerScheduleTable.Get(0x91)->Unk7F1C27E4(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, pszFall);
-    g_oUnkCrockerScheduleTable.Get(0x92)->Unk7F1C27E4(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, "Crocker_SpawnGrunts");
+    g_oUnkCrockerScheduleTable.Get(0x90)->SetSchedule(0x90, s_aCrockerFallTasks, 5, TNULL, 0, pszFall);
+    g_oUnkCrockerScheduleTable.Get(0x91)->SetSchedule(0x91, s_aCrockerFallTasks2, 3, TNULL, 0, pszFall);
+    g_oUnkCrockerScheduleTable.Get(0x92)->SetSchedule(0x92, s_aCrockerSpawnTasks, 2, lbl_80197ED4, 2, "Crocker_SpawnGrunts");
     const char *pszPattern1 = "Crocker_Pattern1";
-    g_oUnkCrockerScheduleTable.Get(0x93)->Unk7F1C27E4(0x93, s_aCrockerPattern1Tasks, 8, lbl_80197ED4, 2, pszPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x94)->Unk7F1C27E4(0x94, s_aCrockerPattern3Tasks, 2, lbl_80197ED4, 2, pszPattern1);
-    g_oUnkCrockerScheduleTable.Get(0x95)->Unk7F1C27E4(0x95, lbl_80197ECC, 1, TNULL, 0, "Crocker_Pattern2");
-    g_oUnkCrockerScheduleTable.Get(0x96)->Unk7F1C27E4(0x96, s_aCrockerStage1Tasks, 8, TNULL, 0, "Crocker_Pattern3");
-    g_oUnkCrockerScheduleTable.Get(0x97)->Unk7F1C27E4(0x97, s_aCrockerRecoilTasks, 2, lbl_80197EDC, 1, "Crocker_Recoil");
-    g_oUnkCrockerScheduleTable.Get(0x98)->Unk7F1C27E4(0x98, s_aCrockerStage1Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage1PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x99)->Unk7F1C27E4(0x99, s_aCrockerStage1Tasks3, 6, lbl_80197ED4, 2, "Crocker_Stage1PatternB");
-    g_oUnkCrockerScheduleTable.Get(0x9A)->Unk7F1C27E4(0x9A, s_aCrockerStage2Tasks, 6, lbl_80197ED4, 2, "Crocker_Stage2PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x9B)->Unk7F1C27E4(0x9B, s_aCrockerStage2Tasks2, 12, lbl_80197ED4, 2, "Crocker_Stage2PatternB");
-    g_oUnkCrockerScheduleTable.Get(0x9C)->Unk7F1C27E4(0x9C, s_aCrockerStage3Tasks, 8, lbl_80197ED4, 2, "Crocker_Stage3PatternA");
-    g_oUnkCrockerScheduleTable.Get(0x9D)->Unk7F1C27E4(0x9D, s_aCrockerStage3Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage3PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x93)->SetSchedule(0x93, s_aCrockerPattern1Tasks, 8, lbl_80197ED4, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x94)->SetSchedule(0x94, s_aCrockerPattern3Tasks, 2, lbl_80197ED4, 2, pszPattern1);
+    g_oUnkCrockerScheduleTable.Get(0x95)->SetSchedule(0x95, lbl_80197ECC, 1, TNULL, 0, "Crocker_Pattern2");
+    g_oUnkCrockerScheduleTable.Get(0x96)->SetSchedule(0x96, s_aCrockerStage1Tasks, 8, TNULL, 0, "Crocker_Pattern3");
+    g_oUnkCrockerScheduleTable.Get(0x97)->SetSchedule(0x97, s_aCrockerRecoilTasks, 2, lbl_80197EDC, 1, "Crocker_Recoil");
+    g_oUnkCrockerScheduleTable.Get(0x98)->SetSchedule(0x98, s_aCrockerStage1Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage1PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x99)->SetSchedule(0x99, s_aCrockerStage1Tasks3, 6, lbl_80197ED4, 2, "Crocker_Stage1PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9A)->SetSchedule(0x9A, s_aCrockerStage2Tasks, 6, lbl_80197ED4, 2, "Crocker_Stage2PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9B)->SetSchedule(0x9B, s_aCrockerStage2Tasks2, 12, lbl_80197ED4, 2, "Crocker_Stage2PatternB");
+    g_oUnkCrockerScheduleTable.Get(0x9C)->SetSchedule(0x9C, s_aCrockerStage3Tasks, 8, lbl_80197ED4, 2, "Crocker_Stage3PatternA");
+    g_oUnkCrockerScheduleTable.Get(0x9D)->SetSchedule(0x9D, s_aCrockerStage3Tasks2, 2, lbl_80197ED4, 2, "Crocker_Stage3PatternB");
 }
 
 void ACrockerSchedule::DeinitialiseClass() {}
@@ -244,11 +244,11 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xA3:
     case 0xA6:
     case 0xAA:
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x9A:
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()) {
             OnTaskFinished(a_iUnk, TFALSE);
         } else {
             TFLOAT fTime = m_pUnk18->m_fUnkC;
@@ -259,25 +259,25 @@ void ACrockerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xA4:
         if (((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->HasReachedHeight())
             OnTaskFinished(a_iUnk, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA5:
         if (pBoss->IsAtRechargePoint())
             OnTaskFinished(0xA5, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA7:
         if (pBoss->IsAtStrafeEnd())
             OnTaskFinished(0xA7, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0xA9:
         if (pBoss->Unk7F10F14C())
             OnTaskFinished(0xA9, TFALSE);
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x9D:

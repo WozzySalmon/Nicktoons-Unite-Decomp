@@ -33,7 +33,7 @@ void ASanyEscortSchedule::InitialiseClass()
         {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
     };
     g_oUnk80127AB4.m_iUnk0 = 0x79;
-    g_oUnk80127AB4.Get(0x79)->Unk7F1C27E4(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
+    g_oUnk80127AB4.Get(0x79)->SetSchedule(0x79, s_aTasks, 6, lbl_80197D70, 1, "Sandy_Escort_Flee");
 }
 
 void ASanyEscortSchedule::DeinitialiseClass() {}
@@ -136,7 +136,7 @@ void ASanyEscortSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             id = m_pUnk18->m_iUnk8;
         if (id == 0x78) {
             if (((ASandyBehaviourEscort *)pUnk20)->Unk7F0B558C() == 0 &&
-                ((ASandyBehaviourEscort *)pUnk20)->Unk7F0B5594() == 0)
+                ((ASandyBehaviourEscort *)pUnk20)->GetEscortFlag() == 0)
                 OnTaskFinished(0xF, 0);
         } else {
             AAISchedule::UpdateTask(0xF, a_fDeltaTime);

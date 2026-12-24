@@ -21,13 +21,13 @@ public:
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
-    virtual TINT Unk7F08470C(); // slot 56
+    virtual TINT CanBeFrozen(); // slot 56
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual void LaunchKnockback(TINT a_iType); // slot 103
     virtual TINT CanBeControlled(); // slot 111
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual TFLOAT Unk7F080494(); // slot 115
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual TFLOAT GetChargeTime(); // slot 115
     virtual void PlayStateAnimation(TINT a_iUnk);
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136

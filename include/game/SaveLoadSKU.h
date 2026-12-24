@@ -56,7 +56,7 @@ public:
 
     // The memory-card callbacks: they ask for the card to be unmounted.
     static void OnCardMounted(TINT a_iChannel, TINT a_iResult);
-    static void Unk7F241704();
+    static void OnCardDetached();
 
 private:
     // Loads a whole file into an aligned buffer.

@@ -41,7 +41,7 @@ extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-void Unk7F05D374(AModelInstance *a_pModel) __asm__("Unk7F05D374__14AModelInstance");
+void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
@@ -174,7 +174,7 @@ void TUnk7F1DB3D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
             if (m_iUnk84 == 0) {
                 TClass *pClass = &AWalker::ms_oClass;
                 if (m_pOwner->GetClass()->IsA(pClass))
-                    m_pOwner->FindComponent<AWalkerSchedule>()->Unk7F0F71C4();
+                    m_pOwner->FindComponent<AWalkerSchedule>()->OnCatchMissed();
             }
         } else {
             CheckCharactersOnLine(a_rVec);
@@ -274,7 +274,7 @@ found:
         if (pEntity->GetClass()->IsA(pPlayerClass)) {
             APlayerEntity *pPlayer = (APlayerEntity *)pEntity;
             if (pPlayer->GetShield()->IsUp() == 0) {
-                ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->Unk7F0F363C(1, (TINT)pEntity);
+                ((AWalker *)((TUINT8 *)m_pOwner - 0x10))->SetCaughtPlayer(1, (TINT)pEntity);
                 m_iUnk84 = 1;
                 return;
             }

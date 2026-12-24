@@ -27,7 +27,7 @@ TUnk7F00E458::~TUnk7F00E458()
 
 void TUnk7F00E458::Close()
 {
-    m_pState->Unk7F007518();
+    m_pState->HideBackground();
 }
 
 void TUnk7F00E458::OnDeactivate()

@@ -51,7 +51,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 TObject &rObject = *pHit->m_pUnk34;
                 ANTWorldEntity &rEntity = static_cast<ANTWorldEntity &>(rObject);
-                if (rEntity.Unk7F08470C())
+                if (rEntity.CanBeFrozen())
                     TUnk80195DA0::ms_pSingleton->FreezeEntity(GetHitEntity(pHit));
             }
             TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E2C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
@@ -80,7 +80,7 @@ void AProjectileFreezeRay::Update(TFLOAT a_fDeltaTime)
                     pParticle->SetUnk10(vHitPosition);
                     m_aoUnk70[m_iUnk470].LookAtDirection(vNormal, TVector4::VEC_POSX);
                     TFLOAT fTwoPi = lbl_801984D0;
-                    m_aoUnk70[m_iUnk470].Unk7F293358(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
+                    m_aoUnk70[m_iUnk470].RotateZ2(fTwoPi * ARandom::GetSingleton()->m_oRandom.GetFloat());
                     pParticle->SetMatrix(m_aoUnk70[m_iUnk470]);
                     ++m_iUnk470;
                 }
@@ -199,7 +199,7 @@ inline TBOOL TUnk7F182EBC::HitNonSolidObject(ACollisionObject *a_pHit)
             TObject &rTriggerObject = *a_pHit->m_pUnk34;
             ANTWorldEntity &rTrigger = static_cast<ANTWorldEntity &>(rTriggerObject);
             rTrigger.OnTouched(*static_cast<TObject *>(m_pOwner), TNULL, TNULL, TNULL);
-        } else if (rEntity.Unk7F08470C()) {
+        } else if (rEntity.CanBeFrozen()) {
             TUnk80195DA0::ms_pSingleton->FreezeEntity(&rEntity);
             m_pOwner->m_iUnk478 = 1;
         }

@@ -99,9 +99,9 @@ AVlad::AVlad()
         m_pShield410 = new AShieldVlad((TINT)pChar, 2.0f);
         m_iUnk498 = 0;
         pChar->m_oUnk84.Set(2, TFALSE);
-        GetModel(pChar)->Unk7F05D870();
+        GetModel(pChar)->SetPhase1();
     }
-    ANTCharEntity::Unk7F07F678(0);
+    ANTCharEntity::ShowPhased(0);
     TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
     m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
@@ -110,9 +110,9 @@ AVlad::AVlad()
     FindPoints();
     if (TUnk80195AE0::ms_pSingleton->GetNumWaiting(0xF) <= 3)
         TUnk80195AE0::ms_pSingleton->CreateEnemies(0xF, 4);
-    Unk7F0C37D0();
+    CreateVoice();
     Unk7F0C3BF4(0x265);
-    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk04,
+    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk08);
 }
 
@@ -297,7 +297,7 @@ void AVlad::SetPhase(TINT a_iState)
     m_iUnk498 = a_iState;
 }
 
-TFLOAT AVlad::Unk7F0C3D00()
+TFLOAT AVlad::GetBossHealthFraction()
 {
     TUnk7F0F5E48Object *p = g_pUnk80195B1C->m_pUnkC;
     if (m_iUnk42C < p->m_iUnkCC)
@@ -376,7 +376,7 @@ void AVlad::FireAtTarget()
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Fire(0x13, vHand, vDirection);
     if (pProjectile)
-        pProjectile->Unk7F174A54((AActor *)static_cast<ANTCharEntity *>(this));
+        pProjectile->SetActor((AActor *)static_cast<ANTCharEntity *>(this));
     m_iUnk428++;
 }
 
@@ -420,7 +420,7 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
 
     if (IsPlayerAttack(a_iUnk) && a_iUnk != 4 && a_iUnk != 5 && m_pShield410->IsUp() == 0) {
-        if (Unk7F0803B8()) {
+        if (GetPhasedOut()) {
             m_iUnk414 = 1;
             if (m_iUnk498 != 1)
                 SetPhase(1);
@@ -428,10 +428,10 @@ void AVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         if (m_iUnk498 == 4) {
             m_iUnk414 = 1;
             ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-            Unk7F07F678(1);
+            ShowPhased(1);
             pChar->m_pUnk20->m_iUnk38 = 0x10;
             pChar->m_iUnk24 = 0x50;
-            Unk7F07F5BC(1);
+            SetPhasedOut(1);
             FindComponent<AVladSchedule>()->StartSchedule(4);
         } else {
             AEnemyBoss::HandleMessage(a_pUnk, a_iUnk, a_pOut);
@@ -455,10 +455,10 @@ void AVlad::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strVladCluster) {
         m_iUnk414 = 1;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        Unk7F07F678(1);
+        ShowPhased(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F07F5BC(1);
+        SetPhasedOut(1);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
     }
@@ -479,8 +479,8 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
                 SetPhase(6);
                 return;
             }
-            Unk7F07F678(0);
-            Unk7F07F5BC(0);
+            ShowPhased(0);
+            SetPhasedOut(0);
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
             if (m_iUnk498 == 1)
@@ -493,12 +493,12 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
         } else if (GetState() == 0x4E) {
             SummonMinions();
         } else if (GetState() == 0x53) {
-            Unk7F07F678(0);
-            Unk7F07F5BC(0);
+            ShowPhased(0);
+            SetPhasedOut(0);
             pChar->m_pUnk20->m_iUnk38 = lbl_80197CF8 & ~0x10;
             pChar->m_iUnk24 = TUnk80197CFC::ms_iFlags | 0xA;
             TVector4 vDestination = m_vUnk450;
-            if (Unk7F0C3818(vDestination, 8.0f) > 0.2f)
+            if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
                 SetPhase(2);
             else
                 SetPhase(3);
@@ -506,10 +506,10 @@ void AVlad::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_p
     } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strMode) {
         if (GetState() == 0x52) {
             SetVisible(1);
-            Unk7F07F678(1);
+            ShowPhased(1);
         } else if (GetState() == 0x51) {
             SetVisible(0);
-            Unk7F07F678(0);
+            ShowPhased(0);
         }
     } else if (pFrame->m_strName == TUnk7F0EE51CStrings::ms_strShoot) {
         FireAtTarget();
@@ -564,10 +564,10 @@ void AVlad::PlayStateAnimation(TINT a_iState)
         if (m_pAnimD0->IsPlayingAnimation(TUnk7F0EE51CStrings::ms_strPhaseOut) == 0)
             m_pAnimD0->PlayAnimation(TUnk7F0EE51CStrings::ms_strPhaseOut);
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        Unk7F07F678(1);
+        ShowPhased(1);
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
-        Unk7F07F5BC(1);
+        SetPhasedOut(1);
         break;
     }
     case 3:
@@ -630,7 +630,7 @@ void AVlad::SummonMinions()
         TFLOAT fMax = 0.0f;
         for (TINT j = 0; j < 4; j++) {
             TVector4 vPoint = m_apSummonPoints[j]->m_vTranslation;
-            TFLOAT fDistance = Unk7F0C3818(vPoint, 8.0f);
+            TFLOAT fDistance = GetNearestCharacterDistanceSq(vPoint, 8.0f);
             if (fDistance > fMax) {
                 fMax = fDistance;
                 iBest = j;
@@ -642,9 +642,9 @@ void AVlad::SummonMinions()
             TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack04")));
         TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(
             0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
-        pSummoned->m_oComponents.m_pUnk14->Unk7F1B8318();
+        pSummoned->m_oComponents.m_pUnk14->StartAlert();
     }
-    Unk7F0C3BC8(0x266, TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk0C);
+    SayMaybe(0x266, TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk0C);
 }
 
 void AVlad::ChoosePosition()
@@ -652,7 +652,7 @@ void AVlad::ChoosePosition()
     switch (m_iUnk498) {
     case 1: {
         TVector4 vDestination = m_vUnk450;
-        if (Unk7F0C3818(vDestination, 8.0f) > 0.2f)
+        if (GetNearestCharacterDistanceSq(vDestination, 8.0f) > 0.2f)
             SetPosition(m_vUnk450);
         else
             m_iUnk498 = 3;
@@ -668,7 +668,7 @@ void AVlad::ChoosePosition()
         TINT iBest = 0;
         for (TINT i = 0; i < 4; i++) {
             TVector4 vPosition = m_apUnk460[i]->m_vTranslation;
-            TFLOAT fDistance = Unk7F0C3818(vPosition, 8.0f);
+            TFLOAT fDistance = GetNearestCharacterDistanceSq(vPosition, 8.0f);
             if (fDistance > fMax) {
                 fMax = fDistance;
                 iBest = i;

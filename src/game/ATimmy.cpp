@@ -573,9 +573,9 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
     }
 
     if (m_pActiveWeapon && !bOne) {
-        Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
+        SetAnimatable((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
         ConnectAnimationEvents();
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_oComponents.m_pMotor->SetSlidingDisabled(TFALSE);
         m_oComponents.m_pMotor->SetMovementLocked(0);
@@ -812,7 +812,7 @@ void ATimmy::SetWeaponVisible(TBOOL a_bUnk)
         m_pActiveWeapon->SetVisible(a_bUnk);
 }
 
-TINT ATimmy::Unk7F07EB70(TINT a_iState)
+TINT ATimmy::GetTouchAttack(TINT a_iState)
 {
     switch (a_iState) {
     case 0x85:
@@ -843,7 +843,7 @@ void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)
     }
 }
 
-void ATimmy::Unk7F0A7654()
+void ATimmy::OnKilledEnemy()
 {
 }
 
@@ -859,8 +859,8 @@ void ATimmy::UpdateAttachments()
             TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_iBone590, oMatrix);
         }
-        oMatrix.Unk7F293218(-lbl_801984CC);
-        oMatrix.Unk7F2932B8(lbl_801984C8);
+        oMatrix.RotateX2(-lbl_801984CC);
+        oMatrix.RotateY2(lbl_801984C8);
         m_aModel598[m_iUnk594]->SetMatrix(oMatrix);
     }
     APlayerEntity::UpdateAttachments();
@@ -875,14 +875,14 @@ TBOOL ATimmy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             m_pActiveWeapon->SetVisible(0);
             m_pActiveWeapon->SetFiring(0);
             m_pAnimD0->SetVisible(0);
-            Unk7F086BE0((AAnimatableObject *)m_pWeapon554->GetWeaponModel());
+            SetAnimatable((AAnimatableObject *)m_pWeapon554->GetWeaponModel());
             m_pAnimD0->SetVisible(1);
             m_pAnimD0->PlayAnimation(g_strIdleSS.m_oString);
         } else {
             m_pWeapon554->SetFiring(0);
             m_pActiveWeapon->SetFiring(1);
             m_pAnimD0->SetVisible(0);
-            Unk7F086BE0((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
+            SetAnimatable((AAnimatableObject *)m_pActiveWeapon->GetWeaponModel());
             m_pAnimD0->SetVisible(1);
             m_pActiveWeapon->SetVisible(1);
         }
@@ -953,7 +953,7 @@ TINT ATimmy::IsAtFullSpeed()
     return fValue >= fLimit;
 }
 
-TBOOL ATimmy::Unk7F0A3BDC()
+TBOOL ATimmy::CanSwitchWeapon()
 {
     TBOOL bAttack = TFALSE;
     TINT iUnk340 = m_iUnk340;
@@ -962,16 +962,16 @@ TBOOL ATimmy::Unk7F0A3BDC()
     TBOOL bUnk = IsKnockedBack();
     TINT iState = m_pRemedy560->m_iUnkC0;
     TBOOL bResult = TFALSE;
-    if (APlayerEntity::Unk7F0A3BDC() && iUnk340 == 0 && !bAttack && !bUnk)
+    if (APlayerEntity::CanSwitchWeapon() && iUnk340 == 0 && !bAttack && !bUnk)
         bResult = iState == 0;
     return bResult;
 }
 
-TINT ATimmy::Unk7F0A56A8()
+TINT ATimmy::CanSwapPlayer()
 {
     TINT iResult = 0;
     if (m_pRemedy560->m_iUnkC0 == 0) {
-        TINT i = APlayerEntity::Unk7F0A56A8();
+        TINT i = APlayerEntity::CanSwapPlayer();
         iResult = (0 - (i ^ 1)) + (i ^ 1) + ((i ^ 1) == 0);
     }
     return iResult;

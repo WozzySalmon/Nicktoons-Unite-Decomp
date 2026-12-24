@@ -79,7 +79,7 @@ APropSeesaw::~APropSeesaw()
     T2GenericSList &rList1A0 = *m_oList1A0.List();
     while (!rList1A0.IsEmpty())
         TFree(rList1A0.PopFront());
-    Unk7F084658();
+    RemoveNetworkNodes();
     if (m_pAnimD0) {
         m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnk184);
         delete m_pUnk184;
@@ -88,7 +88,7 @@ APropSeesaw::~APropSeesaw()
     m_oList19C.List()->Clear();
 }
 
-void APropSeesaw::Unk7F084658()
+void APropSeesaw::RemoveNetworkNodes()
 {
     if (m_pUnk18C) {
         AAINetwork::GetSingleton()->DeleteNode(m_pUnk18C);

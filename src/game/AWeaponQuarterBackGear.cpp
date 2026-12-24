@@ -64,9 +64,9 @@ void AWeaponQuarterBackGear::SetOwner(void *a_pEntity)
 
 void AWeaponQuarterBackGear::SetVisible(TBOOL a_bUnk)
 {
-    if (Unk7F0D11F4(0, &m_pUnk04))
+    if (RefDiffers(0, &m_pUnk04))
         m_pUnk04->SetVisible(a_bUnk);
-    if (Unk7F0D11F4(0, &m_pUnk30))
+    if (RefDiffers(0, &m_pUnk30))
         m_pUnk30->SetVisible(a_bUnk);
 }
 
@@ -172,7 +172,7 @@ void AWeaponQuarterBackGear::ResetGear()
     m_fUnk48 = 0.0f;
     StopRun();
     StopCharge();
-    ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->Unk7F0BABB4();
+    ((AGndMotorComponent *)((APlayerEntity *)m_pEntity)->m_oComponents.m_pMotor)->ClearPush();
 }
 
 void AWeaponQuarterBackGear::StopRun()

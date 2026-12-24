@@ -341,7 +341,7 @@ TBOOL ASSeqState::IsMessageShown()
     return TFALSE;
 }
 
-void ASSeqState::Unk7F23E46C(TINT a_iMode)
+void ASSeqState::SetMode(TINT a_iMode)
 {
     m_iUnk12C = a_iMode;
 }

@@ -118,7 +118,7 @@ AModelLoader::AModelLoader()
 
 AModelLoader::~AModelLoader()
 {
-    s_oFreeMaterials.Unk7F05EC1C();
+    s_oFreeMaterials.ClearList();
     TMaterial *pDefault = s_pDefaultMaterial;
     if (pDefault) {
         pDefault->OnDestroy();

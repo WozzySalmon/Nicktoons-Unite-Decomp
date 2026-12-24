@@ -25,7 +25,7 @@ void AGorillaSchedule::InitialiseClass()
         {7, 0.0f}, {9, 0.8f}, {0x99, 1.67f}, {0, 0.0f}, {5, 3.0f},
     };
     g_oUnk8012C884.m_iUnk0 = 0x88;
-    g_oUnk8012C884.Get(0x88)->Unk7F1C27E4(0x88, s_aRecoilTasks, 5, &lbl_801981B0, 1, "GorillaSchedule_Recoil");
+    g_oUnk8012C884.Get(0x88)->SetSchedule(0x88, s_aRecoilTasks, 5, &lbl_801981B0, 1, "GorillaSchedule_Recoil");
 }
 
 void AGorillaSchedule::DeinitialiseClass() {}

@@ -178,7 +178,7 @@ void TUnk7F1E5D34::Update(TFLOAT a_fDeltaTime)
             TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_iHeadBone, oHead);
         }
-        oHead.Unk7F293358(g_fHalfPi);
+        oHead.RotateZ2(g_fHalfPi);
     } else {
         TRef<AModelInstance> oModel(static_cast<ANTWorldEntityAnimated *>(m_pOwner)->m_pAnimD0->GetModelRef());
         oModel->GetBoneMatrix(m_iLocatorBone, oHead);
@@ -198,23 +198,23 @@ void TUnk7F1E5D34::Update(TFLOAT a_fDeltaTime)
 
         TMatrix44 oTilt = TMatrix44::IDENTITY;
         if (i == 1)
-            oTilt.Unk7F293218(m_afSwing[i] + s_fRingTilt);
+            oTilt.RotateX2(m_afSwing[i] + s_fRingTilt);
         else
-            oTilt.Unk7F293218(m_afSwing[i]);
+            oTilt.RotateX2(m_afSwing[i]);
         TMatrix44 oSpin = oTilt;
 
         m_afSpin[i] = s_afSpinSpeed[i] * a_fDeltaTime + m_afSpin[i];
         if (g_fTwoPi <= m_afSpin[i])
             m_afSpin[i] -= g_fTwoPi;
-        oTilt.Unk7F2932B8(m_afSpin[i]);
+        oTilt.RotateY2(m_afSpin[i]);
 
         m_afTwist[i] = s_afTwistSpeed[i] * a_fDeltaTime + m_afTwist[i];
         if (g_fTwoPi <= m_afTwist[i])
             m_afTwist[i] -= g_fTwoPi;
-        oSpin.Unk7F2932B8(m_afTwist[i]);
+        oSpin.RotateY2(m_afTwist[i]);
 
         m_aRings[i] = Multiply(oHead, oSpin);
-        m_aRings[i].Unk7F293218(g_fHalfPi);
+        m_aRings[i].RotateX2(g_fHalfPi);
         if (m_apOrbits[i])
             m_apOrbits[i]->m_vUnk10 = m_aRings[i].GetTranslation();
 

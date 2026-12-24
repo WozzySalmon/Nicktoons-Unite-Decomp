@@ -57,7 +57,7 @@ AAIWaypoint *AAIPath::ShortcutPath(AAIWaypoint *a_pStart, AAIWaypoint *a_pTarget
         pWaypoint->m_fRadius = 0.01f;
         pWaypoint->m_pNode = TNULL;
         AAIWaypointClearFlags(pWaypoint->m_auiFlags);
-        m_Path.InsertAfter(m_Path.Unk7F1BD934(a_pTarget), pWaypoint);
+        m_Path.InsertAfter(m_Path.IteratorAt(a_pTarget), pWaypoint);
         RemoveWaypoints(a_pStart, a_pTarget);
         return pWaypoint;
     }
@@ -105,7 +105,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
             vPosition = pNext->m_vPosition;
             a_rfDistanceLeft -= fDistance;
             if (pWaypoint == m_Path.Back()) {
-                if (a_bCanShortcut && Unk7F1BE2C4(pWaypoint) && CanShortcut(vPosition)) {
+                if (a_bCanShortcut && CanSkipWaypoint(pWaypoint) && CanShortcut(vPosition)) {
                     a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, pWaypoint, vPosition);
                     return TTRUE;
                 }
@@ -127,7 +127,7 @@ TBOOL AAIPath::LookAheadOptimiseRecursive(AAIWaypoint *a_pWaypoint, const TVecto
             return TTRUE;
     }
 
-    if (a_bCanShortcut && Unk7F1BE2C4(a_pWaypoint) && CanShortcut(a_rvPosition)) {
+    if (a_bCanShortcut && CanSkipWaypoint(a_pWaypoint) && CanShortcut(a_rvPosition)) {
         a_pNewWaypoint = ShortcutPath(a_pStartWaypoint, a_pWaypoint, a_rvPosition);
         return TTRUE;
     }
@@ -142,7 +142,7 @@ TBOOL AAIPath::CanShortcut(const TVector4 &a_rvPosition) const
     return pProbe->CheckGroundMove(pEntity->m_vTranslation, vGoal, 2) == 5;
 }
 
-TBOOL AAIPath::Unk7F1BE2C4(AAIWaypoint *a_pWaypoint) const
+TBOOL AAIPath::CanSkipWaypoint(AAIWaypoint *a_pWaypoint) const
 {
     TBOOL bFlag = 1;
     if ((a_pWaypoint->m_uiFlags & 1) == 0)
@@ -160,7 +160,7 @@ AAIWaypoint *AAIPath::OptimisePath(AAIWaypoint *a_pStartWaypoint)
         return pNewWaypoint;
 
     AAIWaypoint *pNext = (AAIWaypoint *)a_pStartWaypoint->m_pNext;
-    if (Unk7F1BE2C4(a_pStartWaypoint) && CanShortcut(pNext->m_vPosition))
+    if (CanSkipWaypoint(a_pStartWaypoint) && CanShortcut(pNext->m_vPosition))
     {
         pNewWaypoint = ShortcutPath(a_pStartWaypoint, pNext, pNext->m_vPosition);
         return pNewWaypoint;

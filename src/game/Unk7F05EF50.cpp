@@ -26,7 +26,7 @@ TUnk7F05EF50::~TUnk7F05EF50()
 {
     delete TUnk80195870::ms_pSingleton;
     if (lbl_80195844)
-        lbl_80195844->Unk7F053870(3);
+        lbl_80195844->Destruct(3);
     UnloadAll();
     TRenderInterface *pRender = TRenderInterface::ms_pSingleton;
     pRender->FlushDyingResources();

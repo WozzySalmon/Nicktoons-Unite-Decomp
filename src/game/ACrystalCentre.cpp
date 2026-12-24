@@ -54,7 +54,7 @@ void ACrystalCentre::Spawn(const TVector4 &a_rUnk1, const TVector4 &a_rUnk2)
 
             m_mtx1A0.LookAtDirection(a_rUnk2, TVector4::VEC_POSX);
             TFLOAT fScale = lbl_801984D0;
-            m_mtx1A0.Unk7F293358(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
+            m_mtx1A0.RotateZ2(fScale * ARandom::GetSingleton()->m_oRandom.GetFloat());
             m_mtx1A0.SetTranslation(v);
             pObj->m_pUnk6C = &m_mtx1A0;
         }

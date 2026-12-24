@@ -43,7 +43,7 @@ void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
         if (m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState == 0) {
             if (m_pMemory)
                 delete m_pMemory;
-            m_pState->Unk7F0076A0(0xE);
+            m_pState->StartLevel(0xE);
             SwitchTo(TNULL);
         } else {
             SwitchTo(new TUnk7F00C614(m_pState, m_pMemory));

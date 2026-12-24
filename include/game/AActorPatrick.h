@@ -18,7 +18,7 @@ public:
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PlayIdleAnimation();                   // slot 86
-    virtual TINT Unk7F1A228C();                   // slot 96
+    virtual TINT GetPortrait();                   // slot 96
 
     TFLOAT m_fUnk4C0;          // 0x4C0
     TUINT8 m_aUnk4C4[0xC];     // 0x4C4..0x4CF, to keep the TClass size at 0x4D0
@@ -27,6 +27,6 @@ public:
 // Inline: the original emits these after the static initialiser, in this
 // order.
 inline AActorPatrick::~AActorPatrick() {}
-inline TINT AActorPatrick::Unk7F1A228C() { return 0x21; }
+inline TINT AActorPatrick::GetPortrait() { return 0x21; }
 
 #endif

@@ -23,10 +23,10 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
-    virtual TINT Unk7F084664();                 // slot 40
-    virtual TINT Unk7F08470C();                 // slot 56
-    virtual void Unk7F084718();                 // slot 59
-    virtual void Unk7F07E24C();                 // slot 99
+    virtual TINT CanBeShrunk();                 // slot 40
+    virtual TINT CanBeFrozen();                 // slot 56
+    virtual void OnIceCubeBroken();                 // slot 59
+    virtual void StartKnockback1();                 // slot 99
     virtual TINT CanBeControlled();                 // slot 111
     virtual void Reset(TINT a_iUnk);                 // slot 147
     virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
@@ -39,17 +39,17 @@ public:
     virtual void ClearLure();                 // slot 165
     virtual void PutInPoofer();                 // slot 167
     virtual void ReleaseFromPoofer();                 // slot 168
-    virtual void Unk7F0BECEC();                 // slot 170
-    virtual TFLOAT Unk7F0C3D00();              // slot 179
+    virtual void KnockDown();                 // slot 170
+    virtual TFLOAT GetBossHealthFraction();              // slot 179
 
     // Non-virtual helpers (all before the static initialiser).
-    void Unk7F0C37D0();
-    TFLOAT Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius);
+    void CreateVoice();
+    TFLOAT GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius);
     TBOOL UpdateBar();
     void SetHudElement(TUnk7F01C4FC *a_pElement);
-    void Unk7F0C3BC8(TINT a_iUnk, TINT a_iRange);
+    void SayMaybe(TINT a_iUnk, TINT a_iRange);
     void Unk7F0C3BF4(TINT a_iUnk);
-    void Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
+    void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk400;         // 0x400: starts at -1.0
     TUnk7F01C4FC *m_pUnk404;  // 0x404

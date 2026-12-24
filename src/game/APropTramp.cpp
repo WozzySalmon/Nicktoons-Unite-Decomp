@@ -48,7 +48,7 @@ APropTramp::APropTramp(const TPString8 &a_rName, APropPlatform *a_pOwner)
     }
     SetVisible(1);
     ResetComponents();
-    Unk7F07DB8C();
+    CreateAnimations();
 }
 
 APropTramp::~APropTramp()
@@ -171,7 +171,7 @@ void APropTramp::ProcessParams(AEntityParams *a_pProperties)
     m_iUnk19C = iSound;
     if (iSound == -1)
         m_iUnk19C = 0x46;
-    Unk7F07DB8C();
+    CreateAnimations();
     TVector4 v;
     const TCHAR *szDims = "AABBDimensions";
     AEntityParams *pProps = a_pProperties;
@@ -188,10 +188,10 @@ void APropTramp::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB,
     AWorldPropAnimated::Create(&oMatrix, &oVec, a_szName);
     m_pUnk20->m_iUnk38 = lbl_80197CF8 | 0x10;
     m_iUnk19C = 0x46;
-    Unk7F07DB8C();
+    CreateAnimations();
 }
 
-void APropTramp::Unk7F07DB8C()
+void APropTramp::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 

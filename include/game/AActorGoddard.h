@@ -13,10 +13,10 @@ public:
     AActorGoddard();
     virtual ~AActorGoddard();
 
-    virtual TINT Unk7F1A228C(); // slot 96: returns 0x22
+    virtual TINT GetPortrait(); // slot 96: returns 0x22
 };
 
 inline AActorGoddard::~AActorGoddard() {}
-inline TINT AActorGoddard::Unk7F1A228C() { return 0x22; }
+inline TINT AActorGoddard::GetPortrait() { return 0x22; }
 
 #endif

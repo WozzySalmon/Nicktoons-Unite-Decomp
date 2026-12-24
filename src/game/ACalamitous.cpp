@@ -181,7 +181,7 @@ TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 
 // External helpers from units that are still original code. They keep the
 // names of their addresses.
-void Unk7F2932B8(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("Unk7F2932B8__9TMatrix44f");
+void RotateY2(TMatrix44 &a_rMatrix, TFLOAT a_fAngle) __asm__("RotateY2__9TMatrix44f");
 
 TFLOAT Unk7F3115AC(TFLOAT a_fX, TFLOAT a_fY) __asm__("fn_7F3115AC");
 
@@ -286,9 +286,9 @@ ACalamitous::ACalamitous()
     m_pCollision854->SetPosition(m_vecUnk880);
     GetModelRef(pChar)->Unk7F05D0AC();
     pChar->ANTWorldEntity::AddMarker(new TUnk7F087768(5, s_strACalamitousInteraction.m_oString, 1.0f));
-    Unk7F0C37D0();
+    CreateVoice();
     Unk7F0C3BF4(0x267);
-    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk8->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk8->m_fUnk04,
+    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk8->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk8->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk8->m_fUnk08);
 }
 
@@ -446,7 +446,7 @@ void ACalamitous::UpdateAttachments()
             TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
             oModel->GetBoneMatrix(m_aiUnk420[i], oMatrix);
         }
-        Unk7F2932B8(oMatrix, lbl_801984C8);
+        RotateY2(oMatrix, lbl_801984C8);
         m_apTurret[i]->SetMatrix(oMatrix);
     }
 }
@@ -552,7 +552,7 @@ void ACalamitous::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
 }
 
 // Enters a state: resets the timers and counters of the attack or move it
-// starts. 0xA5 also tells Unk7F11A3C0 to pass the flag on.
+// starts. 0xA5 also tells SetMarkersFlag to pass the flag on.
 void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     TINT iFlag = 0;
@@ -589,7 +589,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
             m_aiUnk450[2] = -1;
             m_iUnk45C = 0;
         } else if (m_iUnk41C == 1) {
-            Unk7F117A0C();
+            FireTurretAtPlayer();
         } else {
             LobAirBlastGrenade();
         }
@@ -645,7 +645,7 @@ void ACalamitous::SetState(TINT a_iState, TFLOAT a_fTime)
         m_fUnk4A4 = g_pUnk80195B1C->m_pUnkC->m_fUnk12C;
         break;
     }
-    Unk7F11A3C0(iFlag);
+    SetMarkersFlag(iFlag);
     AEnemyBoss::SetState(a_iState, a_fTime);
 }
 
@@ -749,7 +749,7 @@ APlayerEntity *ACalamitous::FindClosestFreePlayer()
     return pClosest;
 }
 
-void ACalamitous::Unk7F116330()
+void ACalamitous::FireTurretShot()
 {
     TVector4 vPosition;
     TVector4 vDirection;
@@ -848,7 +848,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
                 if (m_fUnk464 <= 0.0f) {
                     m_iUnk45C++;
                     m_fUnk464 = 0.4f;
-                    Unk7F116330();
+                    FireTurretShot();
                 }
             }
         } else if (GetState() == 0xA4) {
@@ -882,7 +882,7 @@ void ACalamitous::UpdateTurretFire(TFLOAT a_fDeltaTime)
             if (m_fUnk464 > 0.0f) {
                 m_fUnk464 -= a_fDeltaTime;
                 if (m_fUnk464 <= 0.0f)
-                    Unk7F11757C(a_fDeltaTime);
+                    StartTurretLaser(a_fDeltaTime);
             } else if (m_oUnk560.m_iState != 1) {
                 m_iUnk860 = 1;
             }
@@ -998,12 +998,12 @@ void ACalamitous::FireStraightShot()
     AProjectileVlad *pProjectile =
         (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile) {
-        pProjectile->Unk7F174A54((AActor *)static_cast<ANTCharEntity *>(this));
+        pProjectile->SetActor((AActor *)static_cast<ANTCharEntity *>(this));
         ASoundManager::ms_pSingleton->PlayCue3D(0x268, vPosition.AsVector3(), -1.0f);
     }
 }
 
-void ACalamitous::Unk7F11757C(TFLOAT a_fDeltaTime)
+void ACalamitous::StartTurretLaser(TFLOAT a_fDeltaTime)
 {
     TVector4 vPosition;
     // DEADLOCAL: 16 bytes of the original's frame that no instruction
@@ -1056,7 +1056,7 @@ void ACalamitous::LobAirBlastGrenade()
     }
 }
 
-void ACalamitous::Unk7F117A0C()
+void ACalamitous::FireTurretAtPlayer()
 {
     TVector4 vVelocity;
     TVector4 vPosition;
@@ -1117,7 +1117,7 @@ void ACalamitous::LobPulseGrenade()
     }
 }
 
-void ACalamitous::Unk7F117F2C()
+void ACalamitous::PlayTurretDestroyed()
 {
     m_apTurret[m_iUnk41C]->PlayDestroyedAnimation();
 }
@@ -1519,7 +1519,7 @@ void ACalamitous::TiltDirection(TVector4 &a_rDir, TFLOAT a_fAngle)
 {
     TMatrix44 oMatrix;
     oMatrix.LookAtDirection(a_rDir, TVector4::VEC_NEGY);
-    oMatrix.Unk7F293218(a_fAngle);
+    oMatrix.RotateX2(a_fAngle);
     a_rDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
 }
 
@@ -1545,7 +1545,7 @@ ACalamitousTurret *ACalamitous::GetTurret(TINT a_iUnk)
     return m_apTurret[a_iUnk];
 }
 
-void ACalamitous::Unk7F11A3C0(TINT a_iUnk)
+void ACalamitous::SetMarkersFlag(TINT a_iUnk)
 {
     // The entity's two markers (0x3C, 0x40); kind 5 is this unit's node.
     TUnk7F11A3C0Node *pNode = (TUnk7F11A3C0Node *)m_pMarker;
@@ -1563,7 +1563,7 @@ inline TVector4 ACalamitous::GetCentre()
     return m_vecUnk440;
 }
 
-inline TFLOAT ACalamitous::Unk7F0C3D00() { return m_fUnk85C; }
+inline TFLOAT ACalamitous::GetBossHealthFraction() { return m_fUnk85C; }
 
 inline TINT ACalamitous::IsKnockedDown()
 {

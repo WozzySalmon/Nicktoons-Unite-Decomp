@@ -108,7 +108,7 @@ void TGUITextComponent::Paint(TGUIDisplayContext *a_pDisplayContext, PPropertyVa
 void TGUITextComponent::DestroyCache(void *a_pData) const
 {
     if (a_pData)
-        ((TGUIFormattedText *)a_pData)->Unk7F280BB4(3);
+        ((TGUIFormattedText *)a_pData)->Destruct(3);
 }
 
 TGUIFormattedText *TGUITextComponent::BuildCache(PPropertyValue *a_pParameters, const TGUIRectangle &a_rcRect) const
@@ -121,9 +121,9 @@ TGUIFormattedText *TGUITextComponent::BuildCache(PPropertyValue *a_pParameters, 
 }
 
 // These two inline functions come after the static initialiser, in this order.
-// Unk7F280BB4 is the formatted text's inline destructor: its argument is the
+// Destruct is the formatted text's inline destructor: its argument is the
 // C++ destructor flag (3 from DestroyCache's delete).
-inline void TGUIFormattedText::Unk7F280BB4(TINT a_iFlag)
+inline void TGUIFormattedText::Destruct(TINT a_iFlag)
 {
     DeleteAll();
     if (a_iFlag & 1)

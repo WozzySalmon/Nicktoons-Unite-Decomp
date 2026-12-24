@@ -109,14 +109,14 @@ public:
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     // AGhostPirateSchedule calls this with an id and tests the result.
     virtual TBOOL IsInAttackRange(TINT a_iUnk, TFLOAT a_fDistSq); // slot 28
-    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TFLOAT GetSightRange(); // slot 29
     // Slot 30: AAINavigator's tick asks it about a blocked move (it passes
     // the motor's move result); TRUE ends the move as failed. Returns
     // TFALSE here, and no class overrides it.
     virtual TBOOL OnMoveBlocked(TINT a_iMoveResult); // slot 30
     // fn_7F1B854C reads the vector in r4 and the float in f1 and returns a
     // 0/1 result (AAIPathFinder's obstruction check calls this slot).
-    virtual TBOOL Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius); // slot 31
+    virtual TBOOL StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius); // slot 31
     virtual TBOOL Unk7F1B889C(); // slot 32
     // ADoodleBobBehaviour's slot 33 calls this with two arguments and tests
     // its result as a TBOOL (fn_7F0AEF94); this implementation ignores them.
@@ -148,8 +148,8 @@ public:
     // Slot 43: a threat weight for an enemy (r4: APlayerBehaviour's override
     // tests its class); slot 38 scales each enemy's threat rating by it.
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
-    virtual TFLOAT Unk7F1B9C44(); // slot 44
-    virtual TFLOAT Unk7F1B9C50(); // slot 45
+    virtual TFLOAT GetCombatFollowDistance(); // slot 44
+    virtual TFLOAT GetFollowDistance(); // slot 45
     virtual void *GetLOSCollisionFunctor(); // slot 46: returns 0
 
     // Tests bit a_iBit of m_oFlags1C the way TBitField<32>::IsSet does: the
@@ -163,7 +163,7 @@ public:
     TBOOL IsUnkC4AtZero() const TSTRIPPED;
 
     void MarkAttacked(TFLOAT a_fTime);
-    void Unk7F1B8318();
+    void StartAlert();
     TBOOL IsInEnemyList(ANTWorldEntity *a_pEntity);
     void AddEnemy(ANTWorldEntity *a_pEntity);
     void GetApproachPosition(const TVector4 &a_rvTarget, TVector4 &a_rOut, TFLOAT a_fUnk1, TFLOAT a_fUnk2);

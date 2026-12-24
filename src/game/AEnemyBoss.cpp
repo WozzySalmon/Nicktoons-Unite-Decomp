@@ -35,12 +35,12 @@ AEnemyBoss::~AEnemyBoss()
         delete m_pUnk408;
 }
 
-void AEnemyBoss::Unk7F0C37D0()
+void AEnemyBoss::CreateVoice()
 {
     m_pUnk408 = new TUnk7F0873E0(this);
 }
 
-TFLOAT AEnemyBoss::Unk7F0C3818(const TVector4 &a_rPosition, TFLOAT a_fRadius)
+TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius)
 {
     TFLOAT fMin = lbl_801984EC;
     TUINT32 uiCount;
@@ -126,7 +126,7 @@ void AEnemyBoss::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     p->m_iUnkCC = iZero;
 }
 
-void AEnemyBoss::Unk7F0C3BC8(TINT a_iUnk, TINT a_iRange)
+void AEnemyBoss::SayMaybe(TINT a_iUnk, TINT a_iRange)
 {
     if (m_pUnk408 != TNULL)
         m_pUnk408->SayMaybe(a_iUnk, a_iRange);
@@ -138,7 +138,7 @@ void AEnemyBoss::Unk7F0C3BF4(TINT a_iUnk)
         m_pUnk408->m_iUnk04 = a_iUnk;
 }
 
-void AEnemyBoss::Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     if (m_pUnk408 != TNULL)
         m_pUnk408->SetIdleSound(a_iUnk, a_fUnk1, a_fUnk2);
@@ -147,8 +147,8 @@ void AEnemyBoss::Unk7F0C3C08(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
 
-inline TINT AEnemyBoss::Unk7F084664() { return 0; }
-inline TINT AEnemyBoss::Unk7F08470C() { return 0; }
+inline TINT AEnemyBoss::CanBeShrunk() { return 0; }
+inline TINT AEnemyBoss::CanBeFrozen() { return 0; }
 inline void AEnemyBoss::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 inline void AEnemyBoss::SetLure(TUnk7F129738 *a_pUnk) {}
 inline TINT AEnemyBoss::HasLureStarted() { return 0; }
@@ -156,14 +156,14 @@ inline void AEnemyBoss::SetLureStarted(TBOOL a_bOn) {}
 inline TINT AEnemyBoss::HasLureEnded() { return 0; }
 inline void AEnemyBoss::SetLureEnded(TBOOL a_bOn) {}
 inline void AEnemyBoss::ClearLure() {}
-inline TFLOAT AEnemyBoss::Unk7F0C3D00() { return 0.0f; }
+inline TFLOAT AEnemyBoss::GetBossHealthFraction() { return 0.0f; }
 inline TINT AEnemyBoss::CanBeControlled() { return 0; }
 inline TINT AEnemyBoss::Stun(TINT, TINT, TINT, TINT) { return 0; }
-inline void AEnemyBoss::Unk7F084718() {}
+inline void AEnemyBoss::OnIceCubeBroken() {}
 inline void AEnemyBoss::PutInPoofer() {}
 inline void AEnemyBoss::ReleaseFromPoofer() {}
-inline void AEnemyBoss::Unk7F0BECEC() {}
-inline void AEnemyBoss::Unk7F07E24C()
+inline void AEnemyBoss::KnockDown() {}
+inline void AEnemyBoss::StartKnockback1()
 {
-    ANTCharEntity::Unk7F07E24C();
+    ANTCharEntity::StartKnockback1();
 }

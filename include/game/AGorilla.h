@@ -17,11 +17,11 @@ public:
     AGorilla();
     virtual ~AGorilla();
 
-    virtual TFLOAT Unk7F084634(); // slot 27
+    virtual TFLOAT GetGroundCheckRadius(); // slot 27
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT CanBeControlled(); // slot 111, inline after the static initialiser
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
     virtual void PlayStateAnimation(TINT a_iState); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136

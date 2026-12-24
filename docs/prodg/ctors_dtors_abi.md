@@ -302,7 +302,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AGhost
 
 <!-- archive: L1144-L1144 -->
-- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `Unk7F0C0834` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
+- **Two shapes of `TVector4` subtraction:** in most of the game (ADanny, Unk7F06A114, Init, AGhost slot 138) each difference is stored as soon as it is computed, which is the header's `operator-`. In AGhost `OnPlayerAttack` and `OnShieldHit` and AGhostPirate `MeleeSwing` all three differences are computed before any store. A `Set(x - o.x, ...)` operator- gives that shape but loses six verified functions elsewhere, so the header keeps the first form; the source of the second shape is still unknown.
 
 ## Findings from ASSeqController
 
@@ -448,7 +448,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   destructors it pulls in (a `T2DynamicVector<T>` member's virtual
   destructor); defined after the class's out-of-line functions, they come
   after them. Move the definitions to match the original's order
-  (AGiantClam `Unk145`, `Unk7F08470C`).
+  (AGiantClam `Unk145`, `CanBeFrozen`).
 
 ## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
@@ -631,7 +631,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   implicit one emitted at the end of the unit; when the original has the
   destructor right after the constructor, declare and define it. Member
   functions defined `inline` in the .cpp are emitted after the static
-  initialiser (as `Unk7F1B9C14` is in several behaviour units).
+  initialiser (as `GetSightRange` is in several behaviour units).
 
 ## Findings from ACrockerBehaviour, AAIDefaultSchedules and APlayerSchedule
 

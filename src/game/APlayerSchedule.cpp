@@ -101,17 +101,17 @@ void APlayerSchedule::InitialiseClass()
 {
     const TINT *pInts = s_aAPlayerScheduleInterruptIds;
     g_oAPlayerScheduleDefinitions.m_iUnk0 = 0x70;
-    g_oAPlayerScheduleDefinitions.Get(0x70)->Unk7F1C27E4(0x70, s_aAPlayerScheduleAttackTasks, 6, pInts, 6,
+    g_oAPlayerScheduleDefinitions.Get(0x70)->SetSchedule(0x70, s_aAPlayerScheduleAttackTasks, 6, pInts, 6,
                                          "PlayerSchedule_AttackSequence");
-    g_oAPlayerScheduleDefinitions.Get(0x71)->Unk7F1C27E4(0x71, s_aAPlayerScheduleSeeSawTasks, 4, TNULL, 0,
+    g_oAPlayerScheduleDefinitions.Get(0x71)->SetSchedule(0x71, s_aAPlayerScheduleSeeSawTasks, 4, TNULL, 0,
                                          "PlayerSchedule_SeeSawAssist");
-    g_oAPlayerScheduleDefinitions.Get(0x72)->Unk7F1C27E4(0x72, s_aAPlayerScheduleBoulderTasks, 2, TNULL, 0,
+    g_oAPlayerScheduleDefinitions.Get(0x72)->SetSchedule(0x72, s_aAPlayerScheduleBoulderTasks, 2, TNULL, 0,
                                          "PlayerSchedule_BoulderRun");
-    g_oAPlayerScheduleDefinitions.Get(0x73)->Unk7F1C27E4(0x73, s_aAPlayerScheduleShieldTasks, 1, TNULL, 0,
+    g_oAPlayerScheduleDefinitions.Get(0x73)->SetSchedule(0x73, s_aAPlayerScheduleShieldTasks, 1, TNULL, 0,
                                          "PlayerSchedule_Shield");
-    g_oAPlayerScheduleDefinitions.Get(0x74)->Unk7F1C27E4(0x74, s_aAPlayerScheduleChainedStruggleTasks, 1, pInts, 6,
+    g_oAPlayerScheduleDefinitions.Get(0x74)->SetSchedule(0x74, s_aAPlayerScheduleChainedStruggleTasks, 1, pInts, 6,
                                          "PlayerSchedule_ChainedStruggle");
-    g_oAPlayerScheduleDefinitions.Get(0x75)->Unk7F1C27E4(0x75, s_aAPlayerSchedulePlayerDeathTasks, 2, TNULL, 0,
+    g_oAPlayerScheduleDefinitions.Get(0x75)->SetSchedule(0x75, s_aAPlayerSchedulePlayerDeathTasks, 2, TNULL, 0,
                                          "PlayerSchedule_PlayerDeath");
 }
 
@@ -234,7 +234,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     case 6: {
         static_cast<ANTCharEntity *>(m_pUnk0C)->m_fUnk160 = g_cvAIFollowspeedBoost.m_fValue;
-        if (pBehaviour->Unk7F0AFDF0() == 2)
+        if (pBehaviour->CheckOffScreen() == 2)
             break;
         TVector4 vGoal = m_pUnk20->GetFollowPosition(TNULL, TNULL);
         if (TVector4::DistanceSq(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation, vGoal) <= 0.0225f) {
@@ -321,27 +321,27 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x12:
     case 0x14:
     case 0x15:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
+        if (m_pUnk18->GetTaskTimeLimit() <= 0.0f)
             return;
-        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTime() <= m_pUnk18->GetTaskTimeLimit())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0x17:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
+        if (m_pUnk18->GetTaskTimeLimit() <= 0.0f)
             return;
-        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTime() <= m_pUnk18->GetTaskTimeLimit())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
     case 6: {
         TBOOL bTimeUp = TFALSE;
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
             bTimeUp = TTRUE;
         TBOOL bNear = m_pUnk24->IsNearEndGoal(0.5f);
         APlayerBehaviour *pBehaviour = static_cast<APlayerBehaviour *>(m_pUnk20);
         TBOOL bCanAct = pBehaviour->ShouldFollow(1);
-        if (pBehaviour->Unk7F0AFDF0() == 2) {
+        if (pBehaviour->CheckOffScreen() == 2) {
             OnTaskFailed(m_pUnk18->GetCurrentTask());
             return;
         }
@@ -357,7 +357,7 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x13:
-        if (m_pUnk18->Unk7F0E8438() <= m_pUnk18->Unk7F0E8424())
+        if (m_pUnk18->GetTaskTime() <= m_pUnk18->GetTaskTimeLimit())
             return;
         if (static_cast<APlayerEntity *>(m_pUnk0C)->IsAttacking())
             return;
@@ -367,7 +367,7 @@ void APlayerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0xBD: {
-        if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+        if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()) {
             OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
             return;
         }

@@ -85,8 +85,8 @@ public:
     virtual TBOOL Unk12();
 
     // Callbacks (the screen is the entry's data).
-    static void Unk7F1CDE1C(TUnk7F1CBB30Entry *a_pEntry);
-    static void Unk7F1CDE2C(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry0(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry1(TUnk7F1CBB30Entry *a_pEntry);
 
     TUnk7F1CD46C *m_pSelf;       // 0x120
     TINT m_iUnk124;              // 0x124
@@ -112,9 +112,9 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    static void Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry);
-    static void Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry);
-    static void Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry0(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry1(TUnk7F1CBB30Entry *a_pEntry);
+    static void OnEntry2(TUnk7F1CBB30Entry *a_pEntry);
     // A stand-in for a function the original linker removed: its 1.0f and
     // 0.0f are the last constants in TUnk7F1CDE44.cpp's .rodata.
     static TFLOAT UnkStripped(TFLOAT a_fValue) TSTRIPPED;

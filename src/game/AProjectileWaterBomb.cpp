@@ -160,7 +160,7 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
         if (pResult->m_pUnk34->IsA(&ANTCharEntity::ms_oClass)) {
             TObject &rObject = *pResult->m_pUnk34;
             ANTCharEntity &rEntity = static_cast<ANTCharEntity &>(rObject);
-            if (rEntity.Unk7F0803B8() == TNULL) {
+            if (rEntity.GetPhasedOut() == TNULL) {
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x63, &vSound);
             }
         }

@@ -23,7 +23,7 @@ public:
     virtual void PreRenderUpdate(); // slot 22
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
-    virtual TBOOL Unk7F08469C(); // slot 48
+    virtual TBOOL CanInteract(); // slot 48
 
     TBOOL HasArrived(TFLOAT a_fDeltaTime);
 

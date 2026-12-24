@@ -50,8 +50,8 @@ public:
     // Starts a_pMenu (its Unk01) and keeps it at 0x5C.
     void SetMenu(TUnk7F1CAEC0 *a_pMenu);
     // Set the flags at 0x64 and 0x6C.
-    void Unk7F1CAAAC();
-    void Unk7F1CAAB8();
+    void RequestClose();
+    void RequestQuit();
     // Quits to the front end (OnUpdate, when 0x6C alone is set).
     void QuitToFrontEnd();
     void SetInputEvent(void *a_pInputEvent);

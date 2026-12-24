@@ -171,7 +171,7 @@ extern const TFLOAT g_fUnk801984E0 __asm__("lbl_801984E0");
 
 extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
 
-void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
+void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 
 TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
 {
@@ -184,19 +184,19 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
     vDir = vEnd - vStart;
     TFLOAT fLength = vDir.Magnitude();
     if (fLength <= 0.0f) {
-        Unk7F078B88(this, vStart, a_rvPosition);
+        CentreToFeet(this, vStart, a_rvPosition);
         return a_vMove;
     }
     TFLOAT fDist = fLength;
     vDir /= fLength;
     TINT iUnk;
-    TFLOAT fRadius = Unk7F084634();
+    TFLOAT fRadius = GetGroundCheckRadius();
     TUnk80054388 oHitFilter;
     oHitFilter.m_pHits = a_pHits;
     ACollisionObject *pHit = (ACollisionObject *)ACollisionManager2::GetSingleton()->CollideSweptAABB(
         vStart, *GetHalfSize(), vDir, &fDist, &vNormal, fRadius, &iUnk, m_pUnk20, &oHitFilter, 0, m_iUnk24, 4);
     if (pHit == TNULL) {
-        Unk7F078B88(this, vEnd, a_rvPosition);
+        CentreToFeet(this, vEnd, a_rvPosition);
         return a_vMove;
     } else {
         TVector4 vSavedStart = vStart;
@@ -206,9 +206,9 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
             TFLOAT fSlope = 0.0f;
             if (fUp < 1.0f)
                 fSlope = (1.0f - fUp) / (1.0f - g_fUnk801981D0);
-            fRadius = Unk7F084634() + fSlope * g_fUnk801984E0;
+            fRadius = GetGroundCheckRadius() + fSlope * g_fUnk801984E0;
         } else {
-            fRadius = Unk7F084634();
+            fRadius = GetGroundCheckRadius();
         }
         fRadius += g_fUnk801981D4;
         vStart.y -= fRadius;
@@ -226,7 +226,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
             if (pHit != TNULL) {
                 vEnd.y += fRadius - g_cvCollisionVerticalPushback.m_fValue;
                 PushOutOfSurface(vMove, vNormal, g_cvCollisionVerticalPushback.m_fValue);
-                Unk7F078B88(this, vEnd, a_rvPosition);
+                CentreToFeet(this, vEnd, a_rvPosition);
                 if (a_pHits)
                     a_pHits->AddHit(pHit, vNormal, oGroundFilter.m_strGroup);
                 return vMove;
@@ -235,11 +235,11 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
         vStart = vSavedStart;
         vEnd = vSavedEnd;
         if (SlideAlongWalls(vStart, vMove, a_pHits)) {
-            Unk7F078B88(this, vStart + vMove, a_rvPosition);
+            CentreToFeet(this, vStart + vMove, a_rvPosition);
             return vMove;
         }
     }
-    Unk7F078B88(this, GetCentre(), a_rvPosition);
+    CentreToFeet(this, GetCentre(), a_rvPosition);
     if (a_pHits)
         a_pHits->Clear();
     return TVector4::VEC_ZERO;
@@ -251,7 +251,7 @@ TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition,
 // comes between the callbacks above and the one below, as in the original. It
 // can't be a member: ANTCharEntity's inline members are only written in the
 // unit with its vtable (game/ANTCharEntity.cpp).
-inline void Unk7F078B88(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut)
+inline void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut)
 {
     a_rOut = a_rcCentre;
     a_rOut.y += a_pEntity->GetHalfSize()->y;

@@ -13,7 +13,7 @@ TUnk7F015E8C::~TUnk7F015E8C()
 void TUnk7F015E8C::DeleteNodes()
 {
     for (TINT i = 0; i < 16; i++) {
-        m_apNodes[i]->Unk7F015C28();
+        m_apNodes[i]->ReleaseNodes();
         delete m_apNodes[i];
     }
 }

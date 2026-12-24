@@ -253,7 +253,7 @@ void AJimmy::Tick(TFLOAT a_fDeltaTime)
             m_pUnk550->GetMaxTargets();
             SetState(7, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
-            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->SetSteeringEnabled(0);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
     }
@@ -489,7 +489,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
                 vDirection.NormaliseXZ();
                 m_pUnk554->StartDash(vDirection, TFALSE);
                 SetFacingDirection(vDirection);
-                Unk7F0804B0(0);
+                SetCallingForHelp(0);
                 m_iUnk560 = 1;
             }
         } else {
@@ -514,7 +514,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
         ResetCharge();
     } else if (pFrame->m_strName == g_strShrinkerOverload.m_oString) {
         bHandled = TTRUE;
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
         m_iUnk31C = 0;
         ReturnToIdle(1);
@@ -526,7 +526,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_iUnk388 = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
-            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->SetSteeringEnabled(0);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
         } else if (FindComponent<APlayerInputComponent>()->m_iUnk4C == 1) {
             OnWeaponCharged();
@@ -540,7 +540,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_fUnk55C = 0.0f;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
-            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->SetSteeringEnabled(0);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
         bHandled = TTRUE;
@@ -640,16 +640,16 @@ void AJimmy::SetState(TINT a_iState, TFLOAT a_fTime)
 {
     if (SetPossessedState(a_iState, a_fTime))
         return;
-    if (GetState() == 7 && m_oComponents.m_pMotor->Unk7F0BB178() == 0)
+    if (GetState() == 7 && m_oComponents.m_pMotor->IsSteeringEnabled() == 0)
         return;
-    TINT iUnk = m_oComponents.m_pMotor->Unk7F0BB178();
+    TINT iUnk = m_oComponents.m_pMotor->IsSteeringEnabled();
     APlayerEntity::SetState(a_iState, a_fTime);
     if (a_iState == 3 || a_iState == 0x81 || a_iState == 0xB)
         return;
     if (m_pUnk550 == TNULL || !m_pUnk550->IsAiming())
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
-    else if (iUnk == 0 && m_oComponents.m_pMotor->Unk7F0BB178() == 1)
-        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
+    else if (iUnk == 0 && m_oComponents.m_pMotor->IsSteeringEnabled() == 1)
+        m_oComponents.m_pMotor->SetSteeringEnabled(0);
 }
 
 void AJimmy::PlayStateAnimation(TINT a_iUnk)
@@ -930,7 +930,7 @@ void AJimmy::Attack(TINT a_iUnk)
             m_iUnk388 = 1;
             SetState(0x84, -1.0f);
             m_oComponents.m_pMotor->StopImmediate();
-            m_oComponents.m_pMotor->Unk7F0BB174(0);
+            m_oComponents.m_pMotor->SetSteeringEnabled(0);
             m_oComponents.m_pMotor->SetFaceVelocity(0);
         }
         break;
@@ -958,7 +958,7 @@ void AJimmy::Attack(TINT a_iUnk)
             vDirection.NormaliseXZ();
             m_pUnk554->StartDash(vDirection, TFALSE);
             SetFacingDirection(vDirection);
-            Unk7F0804B0(0);
+            SetCallingForHelp(0);
         }
         break;
     }
@@ -1006,7 +1006,7 @@ TBOOL AJimmy::CanAttack(TINT a_iUnk)
         ANTWorldEntity *pOther = (ANTWorldEntity *)a_iUnk;
         if (pOther == TNULL)
             return TFALSE;
-        return pOther->Unk7F084664();
+        return pOther->CanBeShrunk();
     }
     return APlayerEntity::CanAttack(a_iUnk);
 }
@@ -1022,7 +1022,7 @@ TINT AJimmy::IgnoresTarget(ANTWorldEntity *a_pOther)
 {
     if (a_pOther != TNULL && m_iUnk174 == 1) {
         TINT iResult = 0;
-        if (a_pOther->Unk7F084664())
+        if (a_pOther->CanBeShrunk())
             iResult = a_pOther->IsResized() == 0;
         return iResult;
     }
@@ -1138,13 +1138,13 @@ void AJimmy::SetWeaponVisible(TINT a_iUnk)
 void AJimmy::EndShrinkGun()
 {
     m_pAnimD0->StopAnimation(g_strShrinkerFireLp.m_oString);
-    m_oComponents.m_pMotor->Unk7F0BB174(1);
+    m_oComponents.m_pMotor->SetSteeringEnabled(1);
     m_oComponents.m_pMotor->SetFaceVelocity(1);
     SetWeapon(m_iUnk558);
     ReturnToIdle(1);
 }
 
-TINT AJimmy::Unk7F07EB70(TINT a_iState)
+TINT AJimmy::GetTouchAttack(TINT a_iState)
 {
     switch (a_iState) {
     case 0x85:
@@ -1176,7 +1176,7 @@ void AJimmy::UpdateAttackButton(TINT a_iUnk)
                 vDirection.NormaliseXZ();
                 m_pUnk554->StartDash(vDirection, 0);
                 SetFacingDirection(vDirection);
-                Unk7F0804B0(0);
+                SetCallingForHelp(0);
                 m_iUnk560 = a_iUnk;
             }
         }
@@ -1197,7 +1197,7 @@ void AJimmy::UpdateScale(TFLOAT a_fDeltaTime)
     m_pUnk554->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }
 
-void AJimmy::Unk7F0A7654()
+void AJimmy::OnKilledEnemy()
 {
     ASoundManager::ms_pSingleton->IsCueActive(m_iUnk3C8);
 }
@@ -1274,14 +1274,14 @@ TBOOL AJimmy::IsKnockedBack()
     return ANTCharEntity::IsKnockedBack();
 }
 
-TBOOL AJimmy::Unk7F0A3BDC()
+TBOOL AJimmy::CanSwitchWeapon()
 {
     TBOOL bBusy = TFALSE;
     if (m_pUnk554->m_bUnk1C || m_pUnk554->m_bUnk14)
         bBusy = TTRUE;
     TBOOL bResult = TFALSE;
     TBOOL bShrinkGun = m_iUnk174 == 1;
-    if (APlayerEntity::Unk7F0A3BDC() && !bBusy)
+    if (APlayerEntity::CanSwitchWeapon() && !bBusy)
         bResult = !bShrinkGun;
     return bResult;
 }
@@ -1322,7 +1322,7 @@ void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
     APlayerEntity::GetTurnSettings(a_iUnk, a_rOut);
 }
 
-TFLOAT AJimmy::Unk7F0804F8()
+TFLOAT AJimmy::GetTurnTolerance()
 {
     if (m_iUnk174 == 2 && GetState() == 0x88 && m_pUnk554->m_bUnk14)
         return 3.12f;
@@ -1373,7 +1373,7 @@ void AJimmy::UseSpecial(TINT a_iUnk)
     }
 }
 
-TBOOL AJimmy::Unk7F0804A0()
+TBOOL AJimmy::AttackDrawsHelp()
 {
     if (GetState() != 0x87)
         return TTRUE;
@@ -1413,10 +1413,10 @@ TINT AJimmy::PlayIdleAnimation(TINT a_iUnk)
     return 0;
 }
 
-TBOOL AJimmy::Unk7F0A56A8()
+TBOOL AJimmy::CanSwapPlayer()
 {
     TBOOL bResult = TFALSE;
-    if (m_iUnk174 != 1 && APlayerEntity::Unk7F0A56A8())
+    if (m_iUnk174 != 1 && APlayerEntity::CanSwapPlayer())
         bResult = TTRUE;
     return bResult;
 }

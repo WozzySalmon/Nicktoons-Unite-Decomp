@@ -415,7 +415,7 @@ void TUnk80195710::SetPaused(TINT a_iPause)
 void TUnk80195710::PlayStreamed(TINT a_iTrack, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnk8 = a_iTrack;
-    m_iUnk4 = ASoundManager::ms_pSingleton->Unk7F041038(a_iTrack, a_iUnk1, a_iUnk2);
+    m_iUnk4 = ASoundManager::ms_pSingleton->PlayCueWithOptions(a_iTrack, a_iUnk1, a_iUnk2);
     if (m_iUnk4 != -1)
         m_iUnk18 = 1;
     else

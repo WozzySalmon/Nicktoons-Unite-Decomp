@@ -23,9 +23,9 @@ public:
     // that it replaces the parent's slot.
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
-    virtual TBOOL Unk7F08469C(); // slot 48
+    virtual TBOOL CanInteract(); // slot 48
 
-    void Unk7F19E254();
+    void OnGameWon();
 
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174

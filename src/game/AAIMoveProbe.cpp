@@ -56,8 +56,8 @@ struct AAIProbePoly {
 
 // The polygons of one collision object (a TStack: the top, then the items).
 struct AAIProbePolys {
-    TINT Size() __asm__("Unk7F064A34__12TUnk7F064A34");
-    AAIProbePoly **At(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
+    TINT Size() __asm__("Size__12TUnk7F064A34");
+    AAIProbePoly **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 
     TINT m_iTop;
 };
@@ -265,7 +265,7 @@ TINT AAIMoveProbe::CheckGroundMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal
         return PROBERESULT_Clear;
 
     TFLOAT fHeight = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetHalfSize()->z * 2.0f;
-    TFLOAT fStepHeight = static_cast<ANTWorldEntity *>(m_pUnk0C)->Unk7F084634();
+    TFLOAT fStepHeight = static_cast<ANTWorldEntity *>(m_pUnk0C)->GetGroundCheckRadius();
     return SteppedGroundTest(a_rvStart, a_rvGoal, fHeight, fStepHeight, fStepHeight, a_uiFlags);
 }
 

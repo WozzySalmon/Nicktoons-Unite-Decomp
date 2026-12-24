@@ -24,7 +24,7 @@ TObject *ABikiniBottomRebelSchedule::CreateTObjectInPlace(void *a_pPtr) { return
 void ABikiniBottomRebelSchedule::InitialiseClass()
 {
     g_oUnk80127818.m_iUnk0 = 0x7B;
-    g_oUnk80127818.Get(0x7B)->Unk7F1C27E4(0x7B, s_aSaluteTasks, 2, TNULL, 0, "BikiniBottomRebel_Salute");
+    g_oUnk80127818.Get(0x7B)->SetSchedule(0x7B, s_aSaluteTasks, 2, TNULL, 0, "BikiniBottomRebel_Salute");
 }
 
 void ABikiniBottomRebelSchedule::DeinitialiseClass() {}

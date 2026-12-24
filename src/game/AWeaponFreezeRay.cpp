@@ -135,7 +135,7 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
         oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-        oDirectionMatrix.Unk7F293218(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
+        oDirectionMatrix.RotateX2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
         oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
         TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
         TVector4 vExtra = vDirection * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;

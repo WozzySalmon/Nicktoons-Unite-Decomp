@@ -69,7 +69,7 @@ void TUnk7F1F0768::Update(TFLOAT a_fUnk)
     m_pModel0->SetOpacity(GetOpacity());
     TMatrix44 matrix;
     m_pModel0->GetMatrix(matrix);
-    matrix.Unk7F293218(lbl_801984CC * a_fUnk);
+    matrix.RotateX2(lbl_801984CC * a_fUnk);
     m_pModel0->SetMatrix(matrix);
 }
 TFLOAT TUnk7F1F0768::GetOpacity()

@@ -8,7 +8,7 @@
 
 TFreeList *TFreeList::ms_pLastList = TNULL;
 
-void TFreeList::Unk7F28E91C()
+void TFreeList::PreallocateAll()
 {
     for (TFreeList *pList = ms_pLastList; pList; pList = pList->m_pPrevList)
         pList->SetCapacity(pList->m_iCapacity);

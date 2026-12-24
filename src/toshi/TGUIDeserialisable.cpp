@@ -129,11 +129,11 @@ TBOOL TGUIDeserialisable::Serialise(PProperties *a_pProperties)
             a_pProperties->AddProperty(pSpec->GetName(), PPropertyValue(pSpec->GetEnumName(oValue.GetInteger())));
         }
         else if (pSpec->GetType() == &TGUITextureSection::ms_oClass) {
-            TGUITextureSection *pSection = static_cast<TGUITextureSection *>(oValue.Unk7F2612B4());
+            TGUITextureSection *pSection = static_cast<TGUITextureSection *>(oValue.GetTextureSection());
             a_pProperties->AddProperty(pSpec->GetName(), PPropertyValue(pSection->GetName()));
         }
         else if (pSpec->GetType() == &TGUIStyle::ms_oClass) {
-            TGUIStyle *pStyle = static_cast<TGUIStyle *>(oValue.Unk7F2612D4());
+            TGUIStyle *pStyle = static_cast<TGUIStyle *>(oValue.GetStyle());
             a_pProperties->AddProperty(pSpec->GetName(), PPropertyValue(pStyle->GetName()));
         }
         else if (oValue.IsDefined() && !oValue.IsEmpty()) {
@@ -256,12 +256,12 @@ void TGUIDeserialisable::CreatePropertySets(PropertySet *&a_rpSet, PropertySet *
         AddPropertySpec(a_rpSet, a_rpOrderedSet, (*it)->Clone());
 }
 
-TObject *PPropertyValue::Unk7F2612B4() const
+TObject *PPropertyValue::GetTextureSection() const
 {
     return GetTObject();
 }
 
-TObject *PPropertyValue::Unk7F2612D4() const
+TObject *PPropertyValue::GetStyle() const
 {
     return GetTObject();
 }

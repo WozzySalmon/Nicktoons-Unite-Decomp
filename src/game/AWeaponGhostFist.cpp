@@ -129,7 +129,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     switch (m_iUnk58) {
     case 0: {
         oColour.Set(0.0f, 0.75f, 0.5f, 1.0f);
-        m_pHit->Unk7F184C44(0);
+        m_pHit->SetHand(0);
         m_pHit->SetOffset(oColour);
         m_pHit->RollMatrix(lbl_801984C8 * 0.125f);
         m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
@@ -137,7 +137,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     }
     case 1: {
         oColour.Set(0.0f, 0.74f, 0.5f, 1.0f);
-        m_pHit->Unk7F184C44(1);
+        m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
         m_pHit->RollMatrix(-lbl_801984C8 * 0.125f);
         m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
@@ -145,7 +145,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     }
     case 2: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
-        m_pHit->Unk7F184C44(1);
+        m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
         m_pHit->SetSpiral(lbl_801984C8 * 1.75f, lbl_801984C8 * 4.0f);
         m_pHit->Unk7F184CE4(lbl_801984D0 + lbl_801984D0);
@@ -153,7 +153,7 @@ void AWeaponGhostFist::FireFist(const TVector4 &a_rVec)
     }
     case 3: {
         oColour.Set(0.0f, 0.7f, 0.5f, 1.0f);
-        m_pHit->Unk7F184C44(1);
+        m_pHit->SetHand(1);
         m_pHit->SetOffset(oColour);
         m_pHit->RollMatrix(-lbl_801984CC);
         m_pHit->SetSpiral(lbl_801984C8 * 0.25f, lbl_801984C8 * 1.75f);
@@ -168,7 +168,7 @@ void AWeaponGhostFist::SetCollisionMask(TINT a_iUnk)
     m_iUnk50 = a_iUnk == 1 ? 0x10 : 0xC1;
 }
 
-void AWeaponGhostFist::Unk7F193B9C(TINT a_iUnk)
+void AWeaponGhostFist::SetStrike(TINT a_iUnk)
 {
     m_iUnk58 = a_iUnk;
 }

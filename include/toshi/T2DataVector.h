@@ -72,7 +72,7 @@ public:
     Iterator Erase(const Iterator &a_rFrom, const Iterator &a_rTo);
     // Drops the elements past a_iSize and reallocates to that capacity. The
     // name is unknown.
-    void Unk7F041788(TINT a_iSize);
+    void SetCapacity(TINT a_iSize);
 
     T &operator[](TINT a_iIndex) { return ((T *)m_poElements)[a_iIndex]; }
 
@@ -171,7 +171,7 @@ typename T2DataVector<T>::Iterator T2DataVector<T>::Erase(const Iterator &a_rFro
 }
 
 template <class T>
-void T2DataVector<T>::Unk7F041788(TINT a_iSize)
+void T2DataVector<T>::SetCapacity(TINT a_iSize)
 {
     if (a_iSize < m_iNumElements)
         Erase(Iterator(a_iSize, this), Iterator(m_iNumElements, this));

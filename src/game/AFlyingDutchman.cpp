@@ -62,7 +62,7 @@ static inline void CopyVector(TVector4 &a_rOut, TVector4 a_vValue)
     a_rOut = a_vValue;
 }
 
-void AFlyingDutchman::Unk7F084724(TVector4 &a_rOut)
+void AFlyingDutchman::GetTargetPosition(TVector4 &a_rOut)
 {
     if (m_iUnk4C4 == -1) {
         CopyVector(a_rOut, GetCentre());

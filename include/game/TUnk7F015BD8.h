@@ -40,7 +40,7 @@ public:
 class TUnk7F015C24 : public T2DList<TUnk7F015C28Node> {
 public:
     // Calls every node's Unk04, then deletes them all.
-    void Unk7F015C28();
+    void ReleaseNodes();
     void Clear();
 };
 

@@ -93,10 +93,10 @@ public:
     TINT Unk7F013E48(TInputDeviceController *a_pDevice);
     TINT Unk7F013E50(TInputDeviceController *a_pDevice);
     TINT Unk7F013E58(TINT a_iValue);
-    void Unk7F013E60(TINT a_iValue);
-    void Unk7F013E98(TINT a_iValue, TINT a_iIndex, TINT a_iUnk);
-    void Unk7F013F00();
-    void Unk7F013AA0();
+    void ClearMessage(TINT a_iValue);
+    void ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk);
+    void ShowContinueMessage();
+    void OnControllersBack();
     TINT GetControllerPort(TInputDeviceController *a_pDevice);
 
     TUnk7F21863C *m_pUnk58;       // 0x58

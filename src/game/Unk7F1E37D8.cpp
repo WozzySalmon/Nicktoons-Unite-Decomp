@@ -97,7 +97,7 @@ void TUnk7F1E37D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 }
 
 // Adds the frame time to the age of a particle with a lifetime (not -1)
-// that is still alive, and calls Unk7F22C33C once it runs out. An inline
+// that is still alive, and calls OnExpired once it runs out. An inline
 // function: written out in EmitAt, the loads of the lifetime and of the
 // -1.0f constant swap places. It can't be an AParticle member in AParticle.h:
 // AParticle.cpp would then emit its -1.0f constant.
@@ -106,7 +106,7 @@ static inline void UpdateAge(AParticle *a_pParticle, TFLOAT a_fDeltaTime)
     if (a_pParticle->m_fLifeTime != -1.0f && a_pParticle->m_fAge < a_pParticle->m_fLifeTime) {
         a_pParticle->m_fAge += a_fDeltaTime;
         if (a_pParticle->m_fAge >= a_pParticle->m_fLifeTime)
-            a_pParticle->Unk7F22C33C();
+            a_pParticle->OnExpired();
     }
 }
 

@@ -164,7 +164,7 @@ TINT ASyndicateGruntBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_
     return 0;
 }
 
-TINT ASyndicateGruntBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindPlayerNode(a_iUnk2);
     if (pNode != TNULL) {
@@ -258,7 +258,7 @@ TBOOL ASyndicateGruntBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, 
     return AEnemyBehaviour::GetPreferredRange(a_pf1, a_pf2, a_pf3, -1);
 }
 
-TFLOAT ASyndicateGruntBehaviour::Unk7F1B9C14()
+TFLOAT ASyndicateGruntBehaviour::GetSightRange()
 {
     ASyndicateGrunt *pGrunt = static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10));
     return pGrunt->GetAttackMemoryTime();

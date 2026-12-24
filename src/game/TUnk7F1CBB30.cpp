@@ -303,13 +303,13 @@ void TUnk7F1CBB30::Update(TFLOAT a_fDeltaTime)
             return;
         }
         if (m_iUnk144 == 0) {
-            m_pState->Unk7F1CAAAC();
+            m_pState->RequestClose();
             SwitchTo(TNULL);
             return;
         }
         break;
     case 3:
-        m_pState->Unk7F1CAAAC();
+        m_pState->RequestClose();
         SwitchTo(TNULL);
         return;
     }
@@ -407,7 +407,7 @@ void TUnk7F1CBB30::SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest
         if (m_iUnk144 == 0) {
             if (((TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1) == 0 || a_iUnk == 1) && a_bNoTest == 0) {
                 RumbleAllDevices();
-                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(1);
+                TUnk7F02FA7C::ms_pSingleton->SetEnabled(1);
             }
         } else {
             SetControllerVibration(1);
@@ -415,7 +415,7 @@ void TUnk7F1CBB30::SetVibrationOption(TINT a_iValue, TINT a_iUnk, TINT a_bNoTest
     } else if (a_iValue == 1) {
         if (m_iUnk144 == 0) {
             if (TUnk7F02FA7C::ms_pSingleton->m_iFlags & 1)
-                TUnk7F02FA7C::ms_pSingleton->Unk7F02FCFC(0);
+                TUnk7F02FA7C::ms_pSingleton->SetEnabled(0);
         } else {
             SetControllerVibration(0);
         }

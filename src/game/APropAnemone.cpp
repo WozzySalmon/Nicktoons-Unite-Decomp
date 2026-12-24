@@ -65,16 +65,16 @@ void APropAnemone::Tick(TFLOAT a_fDeltaTime)
     m_pAnimD0->PlayAnimation(lbl_8019709C);
 }
 
-void APropAnemone::Unk7F084658()
+void APropAnemone::RemoveNetworkNodes()
 {
     m_pFound = TNULL;
 }
 
-void APropAnemone::Unk7F08465C(TFLOAT a_fDeltaTime)
+void APropAnemone::UpdateNetworkEdit(TFLOAT a_fDeltaTime)
 {
 }
 
-void APropAnemone::Unk7F084660()
+void APropAnemone::AddNetworkNodes()
 {
     APropAnemone::Unk03();
     SetLinksOpen(m_iUnk1AC);
@@ -154,9 +154,9 @@ void APropAnemone::SetLinksOpen(TINT a_iState)
 // Inline: the original emits these after the static initialiser, in this
 // order (slot 48, then slot 47, then slot 85).
 
-void APropAnemone::Unk7F07DB8C()
+void APropAnemone::CreateAnimations()
 {
-    APropTramp::Unk7F07DB8C();
+    APropTramp::CreateAnimations();
 
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     m_pAnimation1 = new TUnk7F022F6C(&lbl_80197624);
@@ -193,6 +193,6 @@ TFLOAT APropAnemone::UnkStrippedMinusOne()
     return -1.0f;
 }
 
-inline TBOOL APropAnemone::Unk7F08469C() { return 0; }
-inline TBOOL APropAnemone::Unk7F084694() { return 1; }
+inline TBOOL APropAnemone::CanInteract() { return 0; }
+inline TBOOL APropAnemone::IsAttackableProp() { return 1; }
 inline TINT APropAnemone::IsAlive() { return m_iUnk1AC; }

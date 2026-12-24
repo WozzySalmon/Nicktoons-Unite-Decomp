@@ -79,11 +79,11 @@ TINT TUnk7F08A78C::RateTarget(ANTWorldEntity &a_rTarget)
             return a_rTarget.IsResizing() == 0 ? 2 : 0;
         if (rEnemy.IsKnockedDown()) {
             if (!rEnemy.IsDead())
-                return !rEnemy.IsResized() && rEnemy.Unk7F084664() ? 2 : 0;
+                return !rEnemy.IsResized() && rEnemy.CanBeShrunk() ? 2 : 0;
         }
         return 0;
     }
-    return a_rTarget.Unk7F084664() ? 2 : 0;
+    return a_rTarget.CanBeShrunk() ? 2 : 0;
 }
 
 TINT TUnk7F08A78C::GetNumMarkers() { return 5; }

@@ -17,7 +17,7 @@ void TUnk7F1F8380::Attach(ANTWorldEntity *a_pEntity, AParticle *a_pParticle)
     m_pParticle = a_pParticle;
     m_pEntity = a_pEntity;
     TVector4 vPosition;
-    a_pEntity->Unk7F084724(vPosition);
+    a_pEntity->GetTargetPosition(vPosition);
     m_pParticle->m_vUnk10 = vPosition;
 }
 
@@ -32,7 +32,7 @@ void TUnk7F1F8380::FollowEntity()
 {
     if (IsActive()) {
         TVector4 vPosition;
-        m_pEntity->Unk7F084724(vPosition);
+        m_pEntity->GetTargetPosition(vPosition);
         m_pParticle->m_vUnk10 = vPosition;
     }
 }

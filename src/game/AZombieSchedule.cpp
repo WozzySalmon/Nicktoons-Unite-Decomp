@@ -54,21 +54,21 @@ AZombieSchedule::AZombieSchedule()
     AppendCustomInterruptToSchedule(0xE, lbl_801981A4, 2);
 }
 
-void *AZombieSchedule::Unk7F1A76E4() { return m_pUnk0C; }
+void *AZombieSchedule::GetZombie() { return m_pUnk0C; }
 
 AAIBehaviour *AZombieSchedule::GetBehaviour() { return m_pUnk20; }
 
 void AZombieSchedule::InitialiseClass()
 {
     g_oUnk8012C6D8.m_iUnk0 = 0x7F;
-    g_oUnk8012C6D8.Get(0x7F)->Unk7F1C27E4(0x7F, s_aAZombieScheduleRecoilTasks, 2, lbl_801981A4, 2, "ZombieSchedule_Recoil");
-    g_oUnk8012C6D8.Get(0x80)->Unk7F1C27E4(0x80, s_aAZombieScheduleExorcisedTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Exorcised");
-    g_oUnk8012C6D8.Get(0x81)->Unk7F1C27E4(0x81, s_aAZombieScheduleWanderTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Wander");
-    g_oUnk8012C6D8.Get(0x82)->Unk7F1C27E4(0x82, s_aAZombieScheduleRubEyesTasks, 2, lbl_801981A4, 2, "ZombieSchedule_RubEyes");
-    g_oUnk8012C6D8.Get(0x83)->Unk7F1C27E4(0x83, s_aAZombieScheduleScratchHeadTasks, 2, lbl_801981A4, 2, "ZombieSchedule_ScratchHead");
-    g_oUnk8012C6D8.Get(0x84)->Unk7F1C27E4(0x84, s_aAZombieScheduleCowerTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Cower");
-    g_oUnk8012C6D8.Get(0x85)->Unk7F1C27E4(0x85, s_aAZombieScheduleSummonTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Summon");
-    g_oUnk8012C6D8.Get(0x86)->Unk7F1C27E4(0x86, s_aAZombieScheduleStunnedTasks, 3, &lbl_801981AC, 1, "ZombieSchedule_Stunned");
+    g_oUnk8012C6D8.Get(0x7F)->SetSchedule(0x7F, s_aAZombieScheduleRecoilTasks, 2, lbl_801981A4, 2, "ZombieSchedule_Recoil");
+    g_oUnk8012C6D8.Get(0x80)->SetSchedule(0x80, s_aAZombieScheduleExorcisedTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Exorcised");
+    g_oUnk8012C6D8.Get(0x81)->SetSchedule(0x81, s_aAZombieScheduleWanderTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Wander");
+    g_oUnk8012C6D8.Get(0x82)->SetSchedule(0x82, s_aAZombieScheduleRubEyesTasks, 2, lbl_801981A4, 2, "ZombieSchedule_RubEyes");
+    g_oUnk8012C6D8.Get(0x83)->SetSchedule(0x83, s_aAZombieScheduleScratchHeadTasks, 2, lbl_801981A4, 2, "ZombieSchedule_ScratchHead");
+    g_oUnk8012C6D8.Get(0x84)->SetSchedule(0x84, s_aAZombieScheduleCowerTasks, 3, lbl_801981A4, 2, "ZombieSchedule_Cower");
+    g_oUnk8012C6D8.Get(0x85)->SetSchedule(0x85, s_aAZombieScheduleSummonTasks, 5, lbl_801981A4, 2, "ZombieSchedule_Summon");
+    g_oUnk8012C6D8.Get(0x86)->SetSchedule(0x86, s_aAZombieScheduleStunnedTasks, 3, &lbl_801981AC, 1, "ZombieSchedule_Stunned");
 }
 
 void AZombieSchedule::DeinitialiseClass() {}
@@ -83,7 +83,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0x26: {
-        ((AZombieBase *)Unk7F1A76E4())->SetStunned(1);
+        ((AZombieBase *)GetZombie())->SetStunned(1);
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x26);
     }
     case 0x21: {
@@ -96,7 +96,7 @@ TBOOL AZombieSchedule::StartTask(TINT a_iUnk)
         return TTRUE;
     }
     case 0x98: {
-        if (((AZombieBase *)Unk7F1A76E4())->IsSummonSpaceFree())
+        if (((AZombieBase *)GetZombie())->IsSummonSpaceFree())
             return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, 0x98);
         return 0;
     }
@@ -130,29 +130,29 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     switch (a_iUnk) {
     case 0xF:
         if (m_fUnk40 < m_pUnk18->m_fUnkC)
-            Unk7F1A7EB0(0xF);
+            FinishTask(0xF);
         return;
     case 9:
     case 0x95:
     case 0x96:
     case 0x97:
     case 0x98: {
-        TFLOAT fTask = m_pUnk18->Unk7F0E8424();
+        TFLOAT fTask = m_pUnk18->GetTaskTimeLimit();
         TFLOAT fZero = 0.0f;
         if (fTask > fZero) {
             TFLOAT fTime = m_pUnk18->m_fUnkC;
-            if (fTime > m_pUnk18->Unk7F0E8424())
-                Unk7F1A7EB0(a_iUnk);
+            if (fTime > m_pUnk18->GetTaskTimeLimit())
+                FinishTask(a_iUnk);
         }
         return;
     }
     case 0x21:
-        Unk7F1A7EB0(0x21);
+        FinishTask(0x21);
         return;
     case 0x26:
-        if (((AZombieBase *)Unk7F1A76E4())->m_iUnk328 == 0
+        if (((AZombieBase *)GetZombie())->m_iUnk328 == 0
             && ((ANTWorldEntity *)m_pUnk0C)->GetState() != 3)
-            Unk7F1A7EB0(0x26);
+            FinishTask(0x26);
         return;
     default:
         AAISchedule::UpdateTask(a_iUnk, a_fDeltaTime);
@@ -162,14 +162,14 @@ void AZombieSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 void AZombieSchedule::OnTaskFailed(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
-        ((AZombieBase *)Unk7F1A76E4())->SetStunned(0);
+        ((AZombieBase *)GetZombie())->SetStunned(0);
     AAISchedule::OnTaskFailed(a_iUnk);
 }
 
-void AZombieSchedule::Unk7F1A7EB0(TINT a_iUnk)
+void AZombieSchedule::FinishTask(TINT a_iUnk)
 {
     if (a_iUnk == 0x26)
-        ((AZombieBase *)Unk7F1A76E4())->SetStunned(0);
+        ((AZombieBase *)GetZombie())->SetStunned(0);
     AAISchedule::OnTaskFinished(a_iUnk, 0);
 }
 

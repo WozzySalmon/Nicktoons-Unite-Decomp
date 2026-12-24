@@ -37,10 +37,10 @@ public:
     virtual void OnDeath(); // slot 46
     virtual void UpdateAttachments(); // slot 55
     virtual void StopActions(TINT, TINT, TINT); // slot 68
-    virtual TINT Unk7F07EB70(TINT a_iUnk); // slot 93
+    virtual TINT GetTouchAttack(TINT a_iUnk); // slot 93
     virtual TINT IsAttacking(); // slot 94
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95
-    virtual TFLOAT Unk7F07FA60(); // slot 110
+    virtual TFLOAT GetFollowerSize(); // slot 110
         virtual void UpdateJumpStates(TFLOAT a_fDeltaTime); // slot 131: fn_7F0918A8
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133: fn_7F094388
     virtual void *CreateBehaviour(); // slot 134: fn_7F090E64
@@ -53,11 +53,11 @@ public:
     virtual void UpdateAttackButton(TINT); // slot 149: fn_7F0939C0
     virtual TINT OnShieldButton(TINT a_iOn, TINT a_iRetry); // slot 150: fn_7F093988
     virtual void OnCommandButton(TINT a_iUnk); // slot 151: fn_7F09395C
-    virtual TBOOL Unk7F0A3BDC(); // slot 155: fn_7F0944A0
-    virtual void Unk7F0A3CFC(); // slot 156: fn_7F094514
-    virtual void Unk7F0A3D8C(TINT a_iUnk); // slot 157: fn_7F094590
+    virtual TBOOL CanSwitchWeapon(); // slot 155: fn_7F0944A0
+    virtual void OnJumpPressed(); // slot 156: fn_7F094514
+    virtual void OnJumpButton(TINT a_iUnk); // slot 157: fn_7F094590
     virtual TFLOAT GetEffectHeight(); // slot 158: fn_7F094698
-    virtual void Unk7F0A7654(); // slot 159: fn_7F0946A8
+    virtual void OnKilledEnemy(); // slot 159: fn_7F0946A8
     virtual void Attack(TINT); // slot 162: fn_7F092BA4
     virtual TBOOL CanAttack(TINT); // slot 163: fn_7F092B48
     virtual void PlayChargeAnimation(); // slot 167: fn_7F0928AC
@@ -70,7 +70,7 @@ public:
     virtual const TCHAR *GetCharacterName(); // slot 195: fn_7F095020
     virtual TINT GetNumIdleAnimations(); // slot 196: fn_7F09502C
     virtual TINT PlayIdleAnimation(TINT); // slot 197: fn_7F095034
-    virtual TINT Unk7F0A772C(); // slot 198: fn_7F095720 (inline: after the static initialiser)
+    virtual TINT PlaysPhaseSound(); // slot 198: fn_7F095720 (inline: after the static initialiser)
     virtual TFLOAT GetRunSpeed(); // slot 199
     virtual TFLOAT GetWalkSpeed(); // slot 200
 
@@ -99,12 +99,12 @@ public:
     void OnFistCharged();
     TINT CanGhostWail();
     void StopGhostWail();
-    TINT Unk7F09443C(TINT a_iUnk);
+    TINT TrySetPhased(TINT a_iUnk);
     TINT CanPossess();
     TINT TryPossess(void *a_pUnk);
 };
 
 inline TBOOL ADanny::CanCharge() { return APlayerEntity::CanCharge(); }
-inline TINT ADanny::Unk7F0A772C() { return m_iUnk588; }
+inline TINT ADanny::PlaysPhaseSound() { return m_iUnk588; }
 
 #endif

@@ -53,8 +53,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual TINT IsDead(); // slot 45
-    virtual TBOOL Unk7F084694(); // slot 47
-    virtual TBOOL Unk7F0846A4(ANTWorldEntity *a_pOther); // slot 49
+    virtual TBOOL IsAttackableProp(); // slot 47
+    virtual TBOOL CanBePickedUpBy(ANTWorldEntity *a_pOther); // slot 49
     virtual void ResetPickupState(); // slot 91
     virtual void CreateWithHealth(const TMatrix44 &a_rcMatrix, const TVector4 &a_rcVec, const TCHAR *a_szModel, TINT a_iUnk); // slot 92
     virtual TUnk7F1610D0 *GetHitListener(); // slot 93
@@ -88,7 +88,7 @@ public:
 };
 
 inline const TCHAR *APropBreakable::UnkStrippedString() { return ""; }
-inline TINT APropBreakable::Unk7F084694() { return 1; }
+inline TINT APropBreakable::IsAttackableProp() { return 1; }
 inline TUnk7F1610D0 *APropBreakable::GetHitListener() { return m_pUnk26C; }
 inline void APropBreakable::RestoreHealth() { m_iUnk268 = m_iUnk264; }
 inline TINT APropBreakable::IsDead() { return m_iUnk268 <= 0 ? 1 : 0; }

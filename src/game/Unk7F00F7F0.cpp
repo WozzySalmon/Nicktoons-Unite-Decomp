@@ -86,7 +86,7 @@ void TUnk7F00F7F0::Update(TFLOAT a_fDeltaTime)
         default:
             if (m_pMemory)
                 delete m_pMemory;
-            m_pState->Unk7F0076A0(0xE);
+            m_pState->StartLevel(0xE);
             SwitchTo(TNULL);
             break;
         }

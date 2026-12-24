@@ -109,7 +109,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
             m_pUnk4C->GetMatrix(oMatrix);
             oMatrix.SetTranslation(m_vUnk10);
             oMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-            oMatrix.Unk7F293218(DegToRad(-90.0f));
+            oMatrix.RotateX2(DegToRad(-90.0f));
             m_pUnk4C->SetMatrix(oMatrix);
         }
         if (m_pUnk54)
@@ -317,7 +317,7 @@ void AProjectilePopperMine::CheckTargetsNear()
             // merges them); the extra uses decide the register order of
             // this, rObject, apFound and the loop's offset.
             if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 == 0 &&
-                ((pChar->Unk7F0846BC() && pChar->m_iUnk2B4 != 0) ||
+                ((pChar->IsHostile() && pChar->m_iUnk2B4 != 0) ||
                  rObject.IsA(&APlayerEntity::ms_oClass))) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
@@ -327,7 +327,7 @@ void AProjectilePopperMine::CheckTargetsNear()
                     HitCharactersNearby();
                     return;
                 }
-            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->Unk7F0846BC() &&
+            } else if (static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 != 0 && pChar->IsHostile() &&
                        pChar->m_iUnk2B4 == 0) {
                 if (!apFound[i].m_pEntity->IsDead()) {
                     if ((TUINT32)(m_iUnk5C - 2) <= 1U) {
@@ -353,7 +353,7 @@ void AProjectilePopperMine::HitCharactersNearby()
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
             ANTCharEntity *p = static_cast<ANTCharEntity *>(apFound[i].m_pEntity);
-            if (!p->IsDead() && !p->Unk7F0803B8())
+            if (!p->IsDead() && !p->GetPhasedOut())
                 p->HandleMessage(m_pUnk7C ? static_cast<TObject *>(m_pUnk7C) : TNULL, iType, &v);
         } else if (apFound[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             const TVector4 &rPosition = m_vUnk10;

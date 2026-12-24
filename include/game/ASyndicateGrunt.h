@@ -25,15 +25,15 @@ public:
     virtual void SetState(TINT a_iState, TFLOAT a_fTime); // slot 25
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
-    virtual void Unk7F07E24C(); // slot 99
-    virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100
-    virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F08048C(); // slot 113
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114
-    virtual TFLOAT Unk7F080494(); // slot 115
-    virtual void Unk7F0804C4(); // slot 121
+    virtual void StartKnockback1(); // slot 99
+    virtual void StartKnockback2(const TVector4 &a_rcDirection); // slot 100
+    virtual void StartKnockback3(const TVector4 &a_rcDirection); // slot 101
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
+    virtual void PossessedAttack(); // slot 113
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114
+    virtual TFLOAT GetChargeTime(); // slot 115
+    virtual void StartHitCooldown(); // slot 121
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136

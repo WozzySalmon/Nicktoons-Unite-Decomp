@@ -125,9 +125,9 @@ public:
     void RotateZ(TFLOAT a_fAngle);
     // Three more functions with the same code as RotateX, RotateY and
     // RotateZ, in that order; the game's code calls these.
-    void Unk7F293218(TFLOAT a_fAngle);
-    void Unk7F2932B8(TFLOAT a_fAngle);
-    void Unk7F293358(TFLOAT a_fAngle);
+    void RotateX2(TFLOAT a_fAngle);
+    void RotateY2(TFLOAT a_fAngle);
+    void RotateZ2(TFLOAT a_fAngle);
     // Sets the matrix's rotation from a direction and an up vector, which
     // chooses the remaining axis (OpenToshi's LookAtDirection).
     void LookAtDirection(const TVector4 &a_rcDirection, const TVector4 &a_rcUp);

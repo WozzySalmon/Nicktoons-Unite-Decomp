@@ -20,7 +20,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);                       // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate();                                          // slot 35
-    virtual TBOOL Unk7F08469C();                                         // slot 48
+    virtual TBOOL CanInteract();                                         // slot 48
     virtual TFLOAT GetMarkerHeight();                                        // slot 69
 
     void SetGoddardState(TINT a_iState);
@@ -31,7 +31,7 @@ public:
 };
 
 // Inline in the original: both are emitted after the static initialiser.
-inline TBOOL APropGoddard::Unk7F08469C() { return m_iState188 == 2; }
+inline TBOOL APropGoddard::CanInteract() { return m_iState188 == 2; }
 inline TFLOAT APropGoddard::GetMarkerHeight() { return 0.6f; }
 
 #endif

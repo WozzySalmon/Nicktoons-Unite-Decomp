@@ -18,7 +18,7 @@ public:
     // Slot 17: the original's function reads a float in f1, which the
     // shared AEnemySchedule.h declaration does not have; see notes.md.
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual TFLOAT GetAttackWaitTime(); // slot 19
 
     // Stand-ins for inline members removed by the linker (TSTRIPPED): they
     // emit the -1.0f and the "centreway" string left in this unit's .rodata.

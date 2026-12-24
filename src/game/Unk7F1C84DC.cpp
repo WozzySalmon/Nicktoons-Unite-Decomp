@@ -39,7 +39,7 @@ void TUnk7F1C84DC::Update(TFLOAT a_fDeltaTime)
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
     if (m_iUnk08 == 0) {
-        m_pState->Unk7F1CAAB8();
+        m_pState->RequestQuit();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
     }

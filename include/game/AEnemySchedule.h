@@ -42,16 +42,16 @@ public:
     virtual TBOOL StartTask(TINT a_iUnk);
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
     // fn_7F0E23DC calls slot 18 and tests its result.
-    virtual TBOOL Unk7F0C7660(); // slot 18
-    virtual TFLOAT Unk7F0C7600(); // slot 19: the original returns a float in f1
-    virtual TFLOAT Unk7F0C760C(); // slot 20
+    virtual TBOOL IsTaskTimeUp(); // slot 18
+    virtual TFLOAT GetAttackWaitTime(); // slot 19: the original returns a float in f1
+    virtual TFLOAT GetBackOffDistance(); // slot 20
     virtual TFLOAT Unk7F0C7618(); // slot 21
-    virtual TFLOAT Unk7F0C7624(); // slot 22
+    virtual TFLOAT GetRepathTime(); // slot 22
     // APhaseSoldierSchedule's override returns 0.7f from this slot.
-    virtual TFLOAT Unk7F0C7630(); // slot 23
-    virtual TFLOAT Unk7F0C763C(); // slot 24
-    virtual TFLOAT Unk7F0C7648(); // slot 25
-    virtual TFLOAT Unk7F0C7654(); // slot 26
+    virtual TFLOAT GetAttackMoveTime(); // slot 23
+    virtual TFLOAT GetMinJumpTime(); // slot 24
+    virtual TFLOAT GetTask28Time(); // slot 25
+    virtual TFLOAT GetTask29Time(); // slot 26
 
     // Registers the enemy's task ids 0x0D-0x17 with the given table.
     void SetKnockbackInterrupts(const void *a_pUnk);
@@ -63,18 +63,18 @@ public:
     TINT m_iUnk54;     // 0x54: the task chosen by StartKnockbackTask
 };
 
-inline TFLOAT AEnemySchedule::Unk7F0C7600() { return 0.5f; }
-inline TFLOAT AEnemySchedule::Unk7F0C760C() { return 2.5f; }
+inline TFLOAT AEnemySchedule::GetAttackWaitTime() { return 0.5f; }
+inline TFLOAT AEnemySchedule::GetBackOffDistance() { return 2.5f; }
 inline TFLOAT AEnemySchedule::Unk7F0C7618() { return 0.4f; }
-inline TFLOAT AEnemySchedule::Unk7F0C7624() { return 0.3f; }
-inline TFLOAT AEnemySchedule::Unk7F0C7630() { return 0.4f; }
-inline TFLOAT AEnemySchedule::Unk7F0C763C() { return 0.3f; }
-inline TFLOAT AEnemySchedule::Unk7F0C7648() { return 0.3f; }
-inline TFLOAT AEnemySchedule::Unk7F0C7654() { return 0.97f; }
-inline TBOOL AEnemySchedule::Unk7F0C7660()
+inline TFLOAT AEnemySchedule::GetRepathTime() { return 0.3f; }
+inline TFLOAT AEnemySchedule::GetAttackMoveTime() { return 0.4f; }
+inline TFLOAT AEnemySchedule::GetMinJumpTime() { return 0.3f; }
+inline TFLOAT AEnemySchedule::GetTask28Time() { return 0.3f; }
+inline TFLOAT AEnemySchedule::GetTask29Time() { return 0.97f; }
+inline TBOOL AEnemySchedule::IsTaskTimeUp()
 {
     TBOOL bResult = 0;
-    if (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424())
+    if (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit())
         bResult = 1;
     return bResult;
 }

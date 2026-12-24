@@ -28,13 +28,13 @@ public:
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 133
     virtual AGhostRatBehaviour *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
-    virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
+    virtual void SetPhasedOut(TINT a_iUnk); // slot 142
     virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147
 
     // Non-virtual helpers, all before the static initialiser.
     TBOOL CanSteal();
-    void Unk7F0F7F00();
+    void Disappear();
     void Unk7F0F7FA0();
 
     ANTCharEntity *m_pUnk400; // 0x400: the character being chased

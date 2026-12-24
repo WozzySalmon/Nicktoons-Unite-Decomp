@@ -37,11 +37,11 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties);              // slot 34
     virtual void PostCreate();                                         // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2);     // slot 43
-    virtual TBOOL Unk7F08469C();                                        // slot 48
-    virtual TINT Unk7F0846B4();                                         // slot 51
-    virtual TINT Unk7F08470C();                                         // slot 56
-    virtual void Unk7F084714(TINT a_iUnk);                                         // slot 58
-    virtual TINT Unk7F08471C();                                         // slot 60
+    virtual TBOOL CanInteract();                                        // slot 48
+    virtual TINT IsWater();                                         // slot 51
+    virtual TINT CanBeFrozen();                                         // slot 56
+    virtual void OnFrozen(TINT a_iUnk);                                         // slot 58
+    virtual TINT ShowsIceCube();                                         // slot 60
 
     // r4 goes to slot 14 (the position) and r5 to slot 66 (lha 0x70 and
     // 0x210 in the original), then r5 is copied to the 0x20 object.

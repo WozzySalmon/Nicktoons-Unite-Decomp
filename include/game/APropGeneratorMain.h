@@ -34,8 +34,8 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT Unk7F08470C(); // slot 56
-    virtual void Unk7F084714(TINT a_iUnk); // slot 58
+    virtual TINT CanBeFrozen(); // slot 56
+    virtual void OnFrozen(TINT a_iUnk); // slot 58
 
     void Unk7F12CE78(AEntityParams *a_pProperties);
     void Unk7F12D230(TFLOAT a_fDeltaTime);
@@ -97,6 +97,6 @@ public:
     TUINT8 m_aUnk25C[4];                   // 0x25C..0x25F
 };
 
-inline TINT APropGeneratorMain::Unk7F08470C() { return m_iState1E0 != 0 ? 1 : 0; }
+inline TINT APropGeneratorMain::CanBeFrozen() { return m_iState1E0 != 0 ? 1 : 0; }
 
 #endif

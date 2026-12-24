@@ -15,13 +15,13 @@ public:
     virtual ~AActorJorgen();
 
     virtual void PostCreate(); // slot 35: the parent name from ANTWorldEntity.h
-    virtual TINT Unk7F1A228C(); // slot 96: the parent name from AActorTokenMiniGame.h
+    virtual TINT GetPortrait(); // slot 96: the parent name from AActorTokenMiniGame.h
 
     static TFLOAT UnkStripped() TSTRIPPED;
 };
 
 // Inline: the original emits these after the static initialiser.
 inline AActorJorgen::~AActorJorgen() {}
-inline TINT AActorJorgen::Unk7F1A228C() { return 0x1a; }
+inline TINT AActorJorgen::GetPortrait() { return 0x1a; }
 
 #endif

@@ -64,10 +64,10 @@ void APhaseSoldierSchedule::InitialiseClass()
     const void *pList = s_aiUnkTasksPS;
     g_oUnk80129028.m_iUnk0 = 0x45;
     const char *pName = "PSOLDIERSCHEDULE_Summon";
-    g_oUnk80129028.Get(0x45)->Unk7F1C27E4(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
-    g_oUnk80129028.Get(0x46)->Unk7F1C27E4(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
-    g_oUnk80129028.Get(0x47)->Unk7F1C27E4(0x47, s_aPhaseSoldierThirdTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Strike");
-    g_oUnk80129028.Get(0x48)->Unk7F1C27E4(0x48, s_aPhaseSoldierStrikeTasks, 2, pList, 10, pName);
+    g_oUnk80129028.Get(0x45)->SetSchedule(0x45, s_aPhaseSoldierSummonTasks, 8, pList, 10, pName);
+    g_oUnk80129028.Get(0x46)->SetSchedule(0x46, s_aPhaseSoldierTeleportTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Teleport");
+    g_oUnk80129028.Get(0x47)->SetSchedule(0x47, s_aPhaseSoldierThirdTasks, 3, pList, 10, "PSOLDIERSCHEDULE_Strike");
+    g_oUnk80129028.Get(0x48)->SetSchedule(0x48, s_aPhaseSoldierStrikeTasks, 2, pList, 10, pName);
 }
 
 void APhaseSoldierSchedule::DeinitialiseClass() {}
@@ -123,7 +123,7 @@ void APhaseSoldierSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x6A:
     case 0x6B:
     case 0x10:
-        if (Unk7F0C7660() != 0) {
+        if (IsTaskTimeUp() != 0) {
             OnTaskFinished(a_iUnk, 0);
             return;
         }

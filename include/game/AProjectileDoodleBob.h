@@ -36,7 +36,7 @@ public:
     TBOOL FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk);
     ANTWorldEntity *PickMostInLine(T2DynamicVector<ANTWorldEntity *> *a_pVector);
     void StartUnfold();
-    void Unk7F17D9FC();
+    void RequestEnd();
     void ApplyGravity(TFLOAT a_fDeltaTime);
 
     AAnimatableObject *m_pAnim40; // 0x40

@@ -43,7 +43,7 @@ public:
 
     // Resets the four letterbox text slots (called when the sequence skips).
     void ClearTextSlots();
-    void Unk7F23E46C(TINT a_iMode);
+    void SetMode(TINT a_iMode);
     // Adds a character's portrait and the chapter title to the letterbox.
     void AddCharacter(TINT a_iCharacter, TINT a_iUnk);
     static T2GUITextureSection *GetPortrait(TINT a_iCharacter);

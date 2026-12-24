@@ -42,8 +42,8 @@ public:
     virtual TVector4 GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor); // slot 31
     virtual void HandleMessage(void *a_pUnk, TINT a_iId, TVector4 *a_pOut);        // slot 33
     virtual void ProcessParams(AEntityParams *a_pProperties);                            // slot 34
-    virtual TBOOL Unk7F08469C();                         // slot 48
-    virtual TINT Unk7F0846CC();                          // slot 54
+    virtual TBOOL CanInteract();                         // slot 48
+    virtual TINT PushesCharacters();                          // slot 54
     virtual TFLOAT GetMarkerHeight();                        // slot 69
 
     void InitColours();
@@ -62,7 +62,7 @@ public:
     void Unk7F1201BC(AEntityParams *a_pProperties);
     TBOOL IsOpen();
     TBOOL IsLoopDone();
-    TINT Unk7F121038();
+    TINT IsForAnyPlayer();
     TBOOL IsPlayerNear();
 
     TINT m_iUnk170;                  // 0x170: the pickup's state (0, 1 or 2)
@@ -93,7 +93,7 @@ public:
     TUnk7F1F6E64 m_oUnk27C;          // 0x27C..0x28F
 };
 
-inline TINT AAbilityPod::Unk7F0846CC() { return 1; }
+inline TINT AAbilityPod::PushesCharacters() { return 1; }
 inline TFLOAT AAbilityPod::GetMarkerHeight() { return (m_iUnk188 != 0) ? -1.4f : -0.4f; }
 
 inline void AAbilityPod::AddHint(TINT a_iAbility, TINT a_iString)

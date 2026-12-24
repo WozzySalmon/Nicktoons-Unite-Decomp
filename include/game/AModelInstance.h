@@ -84,13 +84,13 @@ public:
     // Marks its skin materials (fn_7F05D180 reads no arguments but this).
     void Unk7F05D180();
     void SetUpOpacity() __asm__("SetUpOpacity__FP14AModelInstancef");
-    void Unk7F05D508(TFLOAT a_fUnk);
-    void Unk7F05D870();
+    void SetObjectOpacity(TFLOAT a_fUnk);
+    void SetPhase1();
     void SetBlendModeOpaque();
     void ScaleBoundingRadius(TFLOAT a_fScale);
-    void Unk7F05D374();
+    void SetMaterialFlag8();
     void FaceCamera();
-    void Unk7F05D82C();
+    void SetPhase0();
     void UpdateStateBlend(TFLOAT a_fDeltaTime);
     // Checks whether the model has a skin material (AModelInstance::HasSkinMaterial).
     TBOOL HasSkinMaterial();
@@ -204,7 +204,7 @@ inline void SetModelUnk20(AModelInstance *a_pModel, TFLOAT a_fValue)
 }
 
 // Compares the first word of a TRef's pointer with a_iUnk (defined in game/ADoomsdayTrooper.cpp).
-TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<AModelInstance> *a_pRef);
+TBOOL RefDiffers(TINT a_iUnk, TRef<AModelInstance> *a_pRef);
 
 inline class TUnk7F2A40E0 *AModelInstance::GetSceneObject() const { return (class TUnk7F2A40E0 *)m_pUnk04; }
 

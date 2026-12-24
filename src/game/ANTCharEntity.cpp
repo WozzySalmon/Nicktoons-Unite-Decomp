@@ -256,7 +256,7 @@ ANTCharEntity::~ANTCharEntity()
     }
     m_oListener210.Disconnect();
     if (m_pUnk20->m_pList != TNULL)
-        m_pUnk20->m_pList->Unk7F067DFC(3);
+        m_pUnk20->m_pList->Destruct(3);
     if (m_pUnk20 != TNULL)
         delete m_pUnk20;
     if (m_pUnk184 != TNULL) {
@@ -440,8 +440,8 @@ void ANTCharEntity::Tick(TFLOAT a_fDeltaTime)
     m_fUnk168 += a_fDeltaTime;
     if (IsAttacking()) {
         m_fUnk168 = 0.0f;
-        if (Unk7F0804A0() == 1)
-            Unk7F0804B0(1);
+        if (AttackDrawsHelp() == 1)
+            SetCallingForHelp(1);
     }
     for (TINT i = 0; i <= 1; i++) {
         if (m_apUnk298[i] != TNULL && m_apUnk298[i]->m_iOn != 0)
@@ -661,7 +661,7 @@ TBOOL ANTCharEntity::HandleAnimationEvents(AAnimationBreakpoint *a_pBreakpoint, 
         TUnk7F19D954Entry *pEntry = &a_pList->m_aEntries[i];
         switch (pEntry->m_iType) {
         case 0:
-            Unk7F080538(a_pBreakpoint, pEntry);
+            OnEntityBreakpoint(a_pBreakpoint, pEntry);
             break;
         case 1:
             OnAnimationEnd(a_pBreakpoint, pEntry);
@@ -797,7 +797,7 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     if (pName == s_strANTCharEntityRestart.m_oString.GetPtr()) {
         if (m_oComponents.m_pUnk14->m_iUnk10 == 0) {
             m_oComponents.m_pMotor->SetFaceVelocity(1);
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
             m_oComponents.m_pMotor->StopImmediate();
             SetState(2, -1.0f);
             SetPlayerControlled(IsPlayerControlled());
@@ -805,12 +805,12 @@ void ANTCharEntity::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_
     } else {
         if (pName == lbl_80197104.GetPtr()) {
             m_oComponents.m_pMotor->SetFaceVelocity(1);
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
             ReturnToIdle(1);
             return;
         }
         if (pName == lbl_801971D8.GetPtr()) {
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
             m_oComponents.m_pMotor->SetFaceVelocity(1);
             ReturnToIdle(1);
         }
@@ -845,7 +845,7 @@ void ANTCharEntity::UpdateFacing(TFLOAT a_fDeltaTime)
         vDirection.NormaliseXZ();
         TVector4 vUnk;
         GetTurnSettings(GetState(), vUnk);
-        if (TurnToDirection(vDirection, a_fDeltaTime, m_fUnk234, Unk7F0804F8(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
+        if (TurnToDirection(vDirection, a_fDeltaTime, m_fUnk234, GetTurnTolerance(), vUnk.x, vUnk.y, vUnk.z, vUnk.w) == 1)
             m_fUnk234 = 0.0f;
     }
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -1048,7 +1048,7 @@ TBOOL ANTCharEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
         m_vUnk2D0 = vPos;
         m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
         TMatrix44 mTransform = GetTransform();
-        mTransform.Unk7F2932B8(pPlace->m_fYaw * 0.017453294f);
+        mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
         SetMatrix(mTransform);
         m_oComponents.m_pMotor->SetFacing(GetFacing());
         m_iUnk30 = a_iType;
@@ -1226,21 +1226,21 @@ TBOOL ANTCharEntity::SetInvulnerable(TINT a_iUnk)
     return 0;
 }
 
-TBOOL ANTCharEntity::Unk7F07DB8C()
+TBOOL ANTCharEntity::IsGuarded()
 {
     if (m_pUnk2B8 != TNULL)
-        return reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->Unk7F07DB8C();
+        return reinterpret_cast<ANTCharEntity *>(m_pUnk2B8)->IsGuarded();
     return 0;
 }
 
 TINT ANTCharEntity::ChooseKnockbackState(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget)
 {
     if (a_iState >= 7 && a_iState <= 9) {
-        if (Unk7F08046C() == 0)
+        if (CanBeLaunched() == 0)
             a_iState -= 3;
     }
     if (a_iState >= 4 && a_iState <= 6) {
-        if (Unk7F080464() == 0)
+        if (CanBeKnockedDown() == 0)
             a_iState = 1;
     }
     if (a_iSet != 0) {
@@ -1256,7 +1256,7 @@ TINT ANTCharEntity::ChooseKnockbackState(TINT a_iState, TINT a_iSet, const TVect
 // along it, the others go to slot 102.
 void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
 {
-    if (!Unk7F0804B8())
+    if (!CanBeKnockedBack())
         return;
     TVector4 vTarget = *a_pTarget;
     vTarget.y = 0.0f;
@@ -1267,13 +1267,13 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
     case 1: {
         m_iUnk280 = iState;
         m_vUnk270 = vTarget;
-        Unk7F07E24C();
+        StartKnockback1();
         TVector4 vJump = vTarget;
         vJump.y = 0.0f;
         vJump.Normalise();
         vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
         m_oComponents.m_pMotor->Push(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
-        m_oComponents.m_pMotor->Unk7F0BB174(0);
+        m_oComponents.m_pMotor->SetSteeringEnabled(0);
         break;
     }
     case 2: {
@@ -1283,8 +1283,8 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         vJump.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk04 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk04);
         m_oComponents.m_pMotor->Push(vJump, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk04, -15.0f);
         m_oComponents.m_pMotor->Push(vJump * 0.1f, 0.0f, -15.0f);
-        m_oComponents.m_pMotor->Unk7F0BB174(0);
-        Unk7F07E374(vJump);
+        m_oComponents.m_pMotor->SetSteeringEnabled(0);
+        StartKnockback2(vJump);
         break;
     }
     case 3: {
@@ -1298,32 +1298,32 @@ void ANTCharEntity::StartKnockback(TINT a_iState, const TVector4 *a_pTarget)
         vFacing.Negate3(vFacing);
         vFacing.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vFacing);
-        m_oComponents.m_pMotor->Unk7F0BB174(0);
-        Unk7F07E49C(vJump);
+        m_oComponents.m_pMotor->SetSteeringEnabled(0);
+        StartKnockback3(vJump);
         break;
     }
     case 4:
-        Unk7F07E5C4(4, vTarget);
+        StartKnockbackFall(4, vTarget);
         break;
     case 5:
-        Unk7F07E5C4(5, vTarget);
+        StartKnockbackFall(5, vTarget);
         break;
     case 6:
-        Unk7F07E5C4(6, vTarget);
+        StartKnockbackFall(6, vTarget);
         break;
     case 7:
-        Unk7F07E5C4(7, vTarget);
+        StartKnockbackFall(7, vTarget);
         break;
     case 8:
-        Unk7F07E5C4(8, vTarget);
+        StartKnockbackFall(8, vTarget);
         break;
     case 9:
-        Unk7F07E5C4(9, vTarget);
+        StartKnockbackFall(9, vTarget);
         break;
     }
 }
 
-void ANTCharEntity::Unk7F07E24C()
+void ANTCharEntity::StartKnockback1()
 {
     if (IsPlayerControlled() == 1) {
         SetState(3, -1.0f);
@@ -1332,7 +1332,7 @@ void ANTCharEntity::Unk7F07E24C()
     FindComponent<AAISchedule>()->StartSchedule(4);
 }
 
-void ANTCharEntity::Unk7F07E374(const TVector4 &a_rcDirection)
+void ANTCharEntity::StartKnockback2(const TVector4 &a_rcDirection)
 {
     if (IsPlayerControlled() == 1) {
         SetState(0x81, -1.0f);
@@ -1341,7 +1341,7 @@ void ANTCharEntity::Unk7F07E374(const TVector4 &a_rcDirection)
     FindComponent<AAISchedule>()->StartSchedule(5);
 }
 
-void ANTCharEntity::Unk7F07E49C(const TVector4 &a_rcDirection)
+void ANTCharEntity::StartKnockback3(const TVector4 &a_rcDirection)
 {
     if (IsPlayerControlled() == 1) {
         SetState(0xB, -1.0f);
@@ -1350,7 +1350,7 @@ void ANTCharEntity::Unk7F07E49C(const TVector4 &a_rcDirection)
     FindComponent<AAISchedule>()->StartSchedule(6);
 }
 
-void ANTCharEntity::Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget)
+void ANTCharEntity::StartKnockbackFall(TINT a_iState, const TVector4 &a_rcTarget)
 {
     m_iUnk280 = a_iState;
     m_vUnk270 = a_rcTarget;
@@ -1406,7 +1406,7 @@ TBOOL ANTCharEntity::IsKnockedBack()
     return m_oComponents.m_pMotor->GetPushTime() > 0.0f;
 }
 
-TINT ANTCharEntity::Unk7F07EB70(TINT) { return -1; }
+TINT ANTCharEntity::GetTouchAttack(TINT) { return -1; }
 
 TBOOL ANTCharEntity::CanJumpBetween(const TVector4 &a_rcStart, const TVector4 &a_rcGoal)
 {
@@ -1555,11 +1555,11 @@ void ANTCharEntity::LaunchKnockback(TINT a_iType)
     vFacing.NormaliseXZ();
     m_oComponents.m_pMotor->SetFacing(vFacing);
     m_oComponents.m_pMotor->SetFaceVelocity(0);
-    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    m_oComponents.m_pMotor->SetSteeringEnabled(0);
     m_oComponents.m_pMotor->SetGravityDisabled(0);
 }
 
-void ANTCharEntity::Unk7F07F5BC(TINT a_iUnk)
+void ANTCharEntity::SetPhasedOut(TINT a_iUnk)
 {
     if (m_pUnk224 != (void *)a_iUnk) {
         if (IsVisible() != 0)
@@ -1574,7 +1574,7 @@ void ANTCharEntity::ConnectAnimationEvents()
     m_oListener210.Connect(&m_pAnimD0->m_oEmitter44, this, AnimationEventCallback, 0);
 }
 
-void ANTCharEntity::Unk7F07F678(TINT a_iUnk)
+void ANTCharEntity::ShowPhased(TINT a_iUnk)
 {
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -1586,7 +1586,7 @@ void ANTCharEntity::Unk7F07F678(TINT a_iUnk)
     }
     if (m_ucUnkB8 & 0x10) {
         if (a_iUnk != 0)
-            TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
+            TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
         else
             TUnk80195D88::ms_pSingleton->RemoveFollower(this);
     }
@@ -1605,22 +1605,22 @@ void ANTCharEntity::OnVisibilityChanged(TBOOL a_bOn)
     }
     if (bFlag) {
         if (a_bOn != 0)
-            TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
+            TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
         else
             TUnk80195D88::ms_pSingleton->RemoveFollower(this);
     }
 }
 
-void ANTCharEntity::Unk7F084724(TVector4 &a_rOut)
+void ANTCharEntity::GetTargetPosition(TVector4 &a_rOut)
 {
     if (m_iUnk2C0 == -1) {
-        ANTWorldEntity::Unk7F084724(a_rOut);
+        ANTWorldEntity::GetTargetPosition(a_rOut);
     } else {
-        Unk7F07F95C(a_rOut);
+        GetTargetBonePosition(a_rOut);
     }
 }
 
-void ANTCharEntity::Unk7F07F95C(TVector4 &a_rOut)
+void ANTCharEntity::GetTargetBonePosition(TVector4 &a_rOut)
 {
     TMatrix44 oMatrix;
     if (m_iUnk2C0 == -1) {
@@ -1634,14 +1634,14 @@ void ANTCharEntity::Unk7F07F95C(TVector4 &a_rOut)
     a_rOut = oMatrix.GetTranslation();
 }
 
-TFLOAT ANTCharEntity::Unk7F07FA60()
+TFLOAT ANTCharEntity::GetFollowerSize()
 {
     return GetHalfSize()->y * 3.0f;
 }
 
-TFLOAT ANTCharEntity::Unk7F07FAA4() { return 8.0f; }
+TFLOAT ANTCharEntity::GetAcceleration() { return 8.0f; }
 
-TFLOAT ANTCharEntity::Unk7F07FAB0() { return 16.0f; }
+TFLOAT ANTCharEntity::GetDeceleration() { return 16.0f; }
 
 TBOOL ANTCharEntity::IsNearPathEnd()
 {
@@ -1694,11 +1694,11 @@ inline TINT ANTCharEntity::IsDead() { return m_iUnk180 + m_iUnk294 <= 0; }
 
 inline TINT ANTCharEntity::IsInvulnerable() { return m_iUnk22C; }
 
-inline void *ANTCharEntity::Unk7F0803B8() { return m_pUnk224; }
+inline void *ANTCharEntity::GetPhasedOut() { return m_pUnk224; }
 
-inline TFLOAT ANTCharEntity::Unk7F0803C0() { return 1.5f; }
+inline TFLOAT ANTCharEntity::GetSteerTime() { return 1.5f; }
 
-inline TINT ANTCharEntity::Unk7F0803CC() { return m_iUnk164; }
+inline TINT ANTCharEntity::GetMoveProbeFlags() { return m_iUnk164; }
 
 inline TINT ANTCharEntity::IsAttacking() { return 0; }
 
@@ -1710,9 +1710,9 @@ inline TINT ANTCharEntity::IsResized() { return m_fUnk240 != 1.0f && !IsResizing
 
 inline TINT ANTCharEntity::IsShielding() { return 0; }
 
-inline TBOOL ANTCharEntity::Unk7F080464() { return 0; }
+inline TBOOL ANTCharEntity::CanBeKnockedDown() { return 0; }
 
-inline TBOOL ANTCharEntity::Unk7F08046C() { return 0; }
+inline TBOOL ANTCharEntity::CanBeLaunched() { return 0; }
 
 inline TINT ANTCharEntity::Unk7F080474() { return 0; }
 
@@ -1720,23 +1720,23 @@ inline void ANTCharEntity::Unk7F08047C(TFLOAT a_fUnk) { m_fUnk228 = a_fUnk; }
 
 inline TINT ANTCharEntity::CanBeControlled() { return 0; }
 
-inline void ANTCharEntity::Unk7F08048C() {}
+inline void ANTCharEntity::PossessedAttack() {}
 
-inline void ANTCharEntity::Unk7F080490(TINT) {}
+inline void ANTCharEntity::PossessedChargeAttack(TINT) {}
 
-inline TFLOAT ANTCharEntity::Unk7F080494() { return -1.0f; }
+inline TFLOAT ANTCharEntity::GetChargeTime() { return -1.0f; }
 
-inline TBOOL ANTCharEntity::Unk7F0804A0() { return 1; }
+inline TBOOL ANTCharEntity::AttackDrawsHelp() { return 1; }
 
-inline TINT ANTCharEntity::Unk7F0804A8() { return m_iUnk2C4; }
+inline TINT ANTCharEntity::IsCallingForHelp() { return m_iUnk2C4; }
 
-inline void ANTCharEntity::Unk7F0804B0(TINT a_iUnk) { m_iUnk2C4 = a_iUnk; }
+inline void ANTCharEntity::SetCallingForHelp(TINT a_iUnk) { m_iUnk2C4 = a_iUnk; }
 
-inline TINT ANTCharEntity::Unk7F0804B8() { return 1; }
+inline TINT ANTCharEntity::CanBeKnockedBack() { return 1; }
 
-inline void ANTCharEntity::Unk7F0804C0() {}
+inline void ANTCharEntity::OnPossessed() {}
 
-inline void ANTCharEntity::Unk7F0804C4() { m_fUnk178 = lbl_80197CDC; }
+inline void ANTCharEntity::StartHitCooldown() { m_fUnk178 = lbl_80197CDC; }
 
 // The word at 0x24 of the object at 0xC of the tuning-data singleton: the
 // other units read it as a float (ADannyBehaviour), this one as a word.
@@ -1749,19 +1749,19 @@ inline TFLOAT ANTCharEntity::Unk7F0804E0() { return 0.001f; }
 
 inline TFLOAT ANTCharEntity::Unk7F0804EC() { return 0.001f; }
 
-inline TFLOAT ANTCharEntity::Unk7F0804F8() { return 0.05f; }
+inline TFLOAT ANTCharEntity::GetTurnTolerance() { return 0.05f; }
 
 inline TVector4 ANTCharEntity::GetHitFlashColour() { return TVector4(1.0f, -1.0f, -1.0f, 1.0f); }
 
-inline TINT ANTCharEntity::Unk7F0846AC() { return 0; }
+inline TINT ANTCharEntity::IsPlayer() { return 0; }
 
 inline void ANTCharEntity::OnAnimationBreakpoint(AAnimationBreakpoint *, void *) {}
 
-inline void ANTCharEntity::Unk7F080538(AAnimationBreakpoint *, void *) {}
+inline void ANTCharEntity::OnEntityBreakpoint(AAnimationBreakpoint *, void *) {}
 
 inline void ANTCharEntity::StopActions(TINT, TINT, TINT) {}
 
-inline TBOOL ANTCharEntity::Unk7F084680() { return 1; }
+inline TBOOL ANTCharEntity::IsCharacter() { return 1; }
 
 inline TINT ANTCharEntity::Unk7F080548() { return 0; }
 

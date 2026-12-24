@@ -34,7 +34,7 @@ public:
     virtual void Break(); // slot 96
     virtual void Ignite(); // slot 97, new in this class
     // Inline: the original emits it after the static initialiser.
-    virtual TBOOL Unk7F084694(); // slot 47
+    virtual TBOOL IsAttackableProp(); // slot 47
 
     void Extinguish();
     void TriggerIfTarget();

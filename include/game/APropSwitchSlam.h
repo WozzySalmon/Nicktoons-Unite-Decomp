@@ -16,7 +16,7 @@ public:
 
     virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
     virtual void PostCreate();                                                                  // slot 35
-    virtual TBOOL Unk7F08469C() { return TFALSE; }                                               // slot 48
+    virtual TBOOL CanInteract() { return TFALSE; }                                               // slot 48
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TUINT8 m_aUnk194[0xC];   // 0x194..0x19F

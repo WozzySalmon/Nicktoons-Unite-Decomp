@@ -198,7 +198,7 @@ ASoundManager::~ASoundManager()
     m_oNameMap.Clear();
     m_oGroupMap.Clear();
     for (TINT i = 0; i < 16; i++) {
-        m_aGroups[i].m_oVoices.Unk7F05EC1C();
+        m_aGroups[i].m_oVoices.ClearList();
     }
     m_oUnkA8E18.Clear();
     ASoundBank::DestroyAll();
@@ -220,7 +220,7 @@ TBOOL ASoundManager::Reset()
     for (TINT iSound = 0x293; iSound < iEnd; iSound++) {
         ASoundDef *pSounds = m_oSounds.m_aSounds;
         pSounds[iSound].m_oSamples.Clear();
-        pSounds[iSound].m_oSamples.Unk7F041788(0);
+        pSounds[iSound].m_oSamples.SetCapacity(0);
         m_oUnkA8E18.Push(iSound);
     }
     m_fTime = 0.0f;
@@ -1101,7 +1101,7 @@ TINT ASoundManager::IsCuePaused(TINT a_iSound)
     return iResult;
 }
 
-TBOOL ASoundManager::Unk7F03E3B8()
+TBOOL ASoundManager::IsPaused()
 {
     return ms_iUnk80195738 > 0;
 }
@@ -1926,7 +1926,7 @@ void ASoundManager::QueueSample(ASoundVoice *a_pVoice, TINT a_iSample, TINT a_iT
     CreateSoundEvent(iStream, fStart, a_pVoice, &pSound->m_oSamples[a_iSample], vParams, TNULL, a_uiFlags, a_iTrack);
 }
 
-void ASoundManager::Unk7F040F0C(TINT a_iUnk)
+void ASoundManager::SetMasterVolume(TINT a_iUnk)
 {
     fn_7F2D6DE4(a_iUnk);
 }
@@ -1951,7 +1951,7 @@ TINT ASoundManager::PlayMusicLooped(TINT a_iSound)
     return PlayCueEx(a_iSound, oExtra);
 }
 
-TINT ASoundManager::Unk7F041038(TINT a_iSound, TINT a_i1, TINT a_i2)
+TINT ASoundManager::PlayCueWithOptions(TINT a_iSound, TINT a_i1, TINT a_i2)
 {
     if (a_iSound == -1)
         return -1;

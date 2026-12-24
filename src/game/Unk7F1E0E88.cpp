@@ -61,10 +61,10 @@ void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal,
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION) = a_rPosition;
     oMatrix.LookAtDirection(a_rNormal, TVector4::VEC_POSX);
-    oMatrix.Unk7F293218(-lbl_801984CC);
+    oMatrix.RotateX2(-lbl_801984CC);
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     TFLOAT fTwoPi = lbl_801984D0;
-    oMatrix.Unk7F2932B8(fTwoPi * pRandom->GetFloat());
+    oMatrix.RotateY2(fTwoPi * pRandom->GetFloat());
     m_oModel->SetMatrix(oMatrix);
 }
 

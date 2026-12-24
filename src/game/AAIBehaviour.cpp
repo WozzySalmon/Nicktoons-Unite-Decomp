@@ -62,7 +62,7 @@ inline void AAIBehaviour::SetPathNode(ANTWorldEntity *a_pEntity) { m_pUnkC8 = a_
 
 inline ANTWorldEntity *AAIBehaviour::GetPathNode() { return m_pUnkC8; }
 
-inline TFLOAT AAIBehaviour::Unk7F1B9C14() { return 5.0f; }
+inline TFLOAT AAIBehaviour::GetSightRange() { return 5.0f; }
 
 inline TBOOL AAIBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2) { return TFALSE; }
 
@@ -72,9 +72,9 @@ inline TINT AAIBehaviour::Unk7F1B9C30(ANTWorldEntity *a_pEntity) { return 0; }
 
 inline TFLOAT AAIBehaviour::GetThreatWeight(ANTWorldEntity *a_pEnemy) { return 1.0f; }
 
-inline TFLOAT AAIBehaviour::Unk7F1B9C44() { return 2.5f; }
+inline TFLOAT AAIBehaviour::GetCombatFollowDistance() { return 2.5f; }
 
-inline TFLOAT AAIBehaviour::Unk7F1B9C50() { return 1.3f; }
+inline TFLOAT AAIBehaviour::GetFollowDistance() { return 1.3f; }
 
 inline void *AAIBehaviour::GetLOSCollisionFunctor() { return TNULL; }
 
@@ -208,8 +208,8 @@ TVector4 AAIBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_p
                 return ((ANTWorldEntity *)pPlayer)->m_vTranslation + vDir;
             }
             if (m_pUnk24.IsEmpty() == 0)
-                return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * Unk7F1B9C44();
-            return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * Unk7F1B9C50();
+                return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * GetCombatFollowDistance();
+            return ((ANTWorldEntity *)pPlayer)->GetTranslation() + vDir * GetFollowDistance();
         }
     }
     if (a_ppPlayer != TNULL)
@@ -258,7 +258,7 @@ TBOOL AAIBehaviour::GetEnemyPosition(TVector4 *a_pOut)
 // address around: a constructor or a setter; the name is a guess).
 inline TBOOL TUnk7F1B8028Callback::Accept(ANTWorldEntity *a_pEntity)
 {
-    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->Unk7F084680())
+    if (m_pUnk04 == (void *)a_pEntity || !a_pEntity->IsCharacter())
         return TFALSE;
     return TTRUE;
 }
@@ -284,9 +284,9 @@ void AAIBehaviour::UpdateEnvironment()
     TUINT32 uiCount;
     const TVector4 &rPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
-    TFLOAT fRange = Unk7F1B9C14();
+    TFLOAT fRange = GetSightRange();
     AEntityHashResult *pResults = pHash->FindInRadius(&rPosition, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
-    TFLOAT fRangeSq = Unk7F1B9C14();
+    TFLOAT fRangeSq = GetSightRange();
     fRangeSq *= fRangeSq;
     for (TUINT32 i = 0; i < uiCount; i++) {
         const TVector4 &rOwnPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
@@ -310,7 +310,7 @@ void AAIBehaviour::UpdateEnvironment()
     m_fUnkC0 = 0.0f;
 }
 
-void AAIBehaviour::Unk7F1B8318()
+void AAIBehaviour::StartAlert()
 {
     m_oFlags1C.Set(4, TTRUE);
     this->m_fUnkDC = 10.0f;
@@ -346,7 +346,7 @@ void AAIBehaviour::AddEnemy(ANTWorldEntity *a_pEntity)
     ((AAIBehaviourEnemyList &)m_pUnk24).Push((TUnk7F0AEBDCNode *)pEnemy);
 }
 
-TBOOL AAIBehaviour::Unk7F1B854C(const TVector4 &a_rDirection, TFLOAT a_fRadius)
+TBOOL AAIBehaviour::StepAside(const TVector4 &a_rDirection, TFLOAT a_fRadius)
 {
     if (m_iUnk10 == 0 || m_oFlags20.IsSet(1))
         return TFALSE;
@@ -423,7 +423,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
         TFLOAT fRange = vDir.Magnitude();
         vDir.Divide(fRange);
         ACollisionObject *pHit = pWorld->CollideRaySolidFast(vEye, vDir, fRange, pIgnore, GetLOSCollisionFunctor(), 0, -0xB1, 0x27);
-        if (fRange > Unk7F1B9C14() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
+        if (fRange > GetSightRange() || (pHit != TNULL && pHit->m_pUnk34 != pEnemy->m_pEnemy)) {
             pEnemy->m_fLostTime += a_fDeltaTime;
             if (pEnemy->m_fLostTime > 10.0f) {
                 pEnemy->Remove();
@@ -475,7 +475,7 @@ void AAIBehaviour::UpdateMemory(TFLOAT a_fDeltaTime)
 TINT AAIBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
 {
     ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;
-    if (a_pEntity->Unk7F0803B8() == (void *)1 && pOwner->Unk7F0803B8() == 0) {
+    if (a_pEntity->GetPhasedOut() == (void *)1 && pOwner->GetPhasedOut() == 0) {
         if (!m_oFlags1C.IsSet(4))
             return 1;
     }

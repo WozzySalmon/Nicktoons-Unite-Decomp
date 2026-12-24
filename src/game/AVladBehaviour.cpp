@@ -71,7 +71,7 @@ TINT AVladBehaviour::CountEnemiesNear()
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
     TVector4 *pPosition = &pOwner->m_vTranslation;
-    TFLOAT fRadius = Unk7F1B9C14();
+    TFLOAT fRadius = GetSightRange();
     AEntityHashResult *apFound = pSingleton->FindInRadius(pPosition, fRadius, &uiCount, &oCallback, 0, 0x1F4, 0);
     TINT iCount = 0;
     for (TUINT32 i = 0; i < uiCount; ++i) {

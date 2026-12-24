@@ -31,8 +31,8 @@ void AMiniFleabotSchedule::InitialiseClass()
 {
     const void *pList = s_aiMiniFleabotTasks;
     g_oUnk80129520.m_iUnk0 = 0x63;
-    g_oUnk80129520.Get(0x63)->Unk7F1C27E4(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
-    g_oUnk80129520.Get(0x64)->Unk7F1C27E4(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
+    g_oUnk80129520.Get(0x63)->SetSchedule(0x63, s_aMiniFleabotMoveTasks, 3, pList, 10, "MiniFleabot_Missile");
+    g_oUnk80129520.Get(0x64)->SetSchedule(0x64, s_aMiniFleabotMissileTasks, 3, pList, 10, "MiniFleabot_Move");
 }
 
 void AMiniFleabotSchedule::DeinitialiseClass() {}
@@ -108,7 +108,7 @@ void AMiniFleabotSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         return;
     case 0xF: {

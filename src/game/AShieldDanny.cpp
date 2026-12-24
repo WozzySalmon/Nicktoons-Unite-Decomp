@@ -37,12 +37,12 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     p0->SetUp(oMatrix, 0.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
-    oMatrix.Unk7F293358(lbl_801984C8 * (1.0f / 3.0f));
-    oMatrix.Unk7F293218(2.0f * lbl_801984C8 * (1.0f / 3.0f));
+    oMatrix.RotateZ2(lbl_801984C8 * (1.0f / 3.0f));
+    oMatrix.RotateX2(2.0f * lbl_801984C8 * (1.0f / 3.0f));
     p1->SetUp(oMatrix, 1.0f / 3.0f, 1.0f);
     oMatrix = TMatrix44::IDENTITY;
-    oMatrix.Unk7F293358(2.0f * lbl_801984C8 * (1.0f / 3.0f));
-    oMatrix.Unk7F293218(lbl_801984C8 * (-2.0f / 3.0f));
+    oMatrix.RotateZ2(2.0f * lbl_801984C8 * (1.0f / 3.0f));
+    oMatrix.RotateX2(lbl_801984C8 * (-2.0f / 3.0f));
     p2->SetUp(oMatrix, 2.0f / 3.0f, 1.0f);
     m_iUnk170 = 0x43;
 }

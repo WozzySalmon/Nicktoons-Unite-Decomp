@@ -57,11 +57,11 @@ void AFleabotBossSchedule::InitialiseClass()
 {
     const void *pList = s_aiScheduleTasks;
     g_oUnk801295F4.m_iUnk0 = 0x66;
-    g_oUnk801295F4.Get(0x66)->Unk7F1C27E4(0x66, s_aTurnTasks, 2, pList, 12, "FleabotBoss_Turn");
-    g_oUnk801295F4.Get(0x67)->Unk7F1C27E4(0x67, s_aMissileTasks, 2, pList, 12, "FleabotBoss_Missile");
-    g_oUnk801295F4.Get(0x69)->Unk7F1C27E4(0x69, s_aRechargeTasks, 2, &lbl_80197E50, 1, "FleabotBoss_Recharge");
-    g_oUnk801295F4.Get(0x6A)->Unk7F1C27E4(0x6A, s_aSummonTasks, 2, pList, 12, "FleabotBoss_Summon");
-    g_oUnk801295F4.Get(0x68)->Unk7F1C27E4(0x68, s_aJumpTasks, 2, TNULL, 0, "FleabotBoss_Jump");
+    g_oUnk801295F4.Get(0x66)->SetSchedule(0x66, s_aTurnTasks, 2, pList, 12, "FleabotBoss_Turn");
+    g_oUnk801295F4.Get(0x67)->SetSchedule(0x67, s_aMissileTasks, 2, pList, 12, "FleabotBoss_Missile");
+    g_oUnk801295F4.Get(0x69)->SetSchedule(0x69, s_aRechargeTasks, 2, &lbl_80197E50, 1, "FleabotBoss_Recharge");
+    g_oUnk801295F4.Get(0x6A)->SetSchedule(0x6A, s_aSummonTasks, 2, pList, 12, "FleabotBoss_Summon");
+    g_oUnk801295F4.Get(0x68)->SetSchedule(0x68, s_aJumpTasks, 2, TNULL, 0, "FleabotBoss_Jump");
 }
 
 void AFleabotBossSchedule::DeinitialiseClass() {}
@@ -150,7 +150,7 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         AFleabotBoss *pBoss = (AFleabotBoss *)((TUINT8 *)pThis->m_pUnk0C - 0x10);
         if (pBoss->m_iUnk418 == 0 && ((ANTWorldEntity *)pThis->m_pUnk0C)->GetState() == 0x63)
             pThis->OnTaskFinished(a_iUnk, 0);
-        if (pThis->Unk7F0C7660())
+        if (pThis->IsTaskTimeUp())
             pThis->OnTaskFinished(a_iUnk, 0);
         return;
     }
@@ -162,7 +162,7 @@ void AFleabotBossSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x89:
     case 0x8A:
     case 0x8B:
-        if (pThis->Unk7F0C7660())
+        if (pThis->IsTaskTimeUp())
             pThis->OnTaskFinished(a_iUnk, 0);
         return;
     default:

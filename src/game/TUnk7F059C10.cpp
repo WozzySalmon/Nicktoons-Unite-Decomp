@@ -116,7 +116,7 @@ void TUnk7F059C10::SetUpMeshOpacity(TFLOAT a_fValue)
 
 void TUnk7F059C10::SetMeshOpacity(TFLOAT a_fValue)
 {
-    m_pUnk2C->Unk7F05D508(a_fValue);
+    m_pUnk2C->SetObjectOpacity(a_fValue);
     m_fUnk28 = a_fValue;
 }
 
@@ -125,7 +125,7 @@ TUnk80195870::TUnk80195870() {}
 TUnk80195870::~TUnk80195870()
 {
     ClearItems();
-    Unk7F05A22C();
+    DestroyEntries();
 }
 
 // Lets go of every item's slot, then deletes the items.
@@ -213,7 +213,7 @@ void TUnk80195870::UpdateMeshes()
 }
 
 // The loop over the slots' (empty) destructors.
-void TUnk80195870::Unk7F05A22C()
+void TUnk80195870::DestroyEntries()
 {
     for (TINT i = 0; i < 100; i++)
         m_aEntries[i].~TUnk80195870Entry();

@@ -40,7 +40,7 @@ public:
     // Gives an input event to the current state: first as commands of its
     // input map, then the event itself.
     TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
-    TBOOL Unk7F011F7C(const TInputInterface::InputEvent *a_pEvent);
+    TBOOL ProcessInactiveDeviceInput(const TInputInterface::InputEvent *a_pEvent);
     // Destroys every state but the bottom one (only the current one is
     // deactivated).
     void Shutdown();

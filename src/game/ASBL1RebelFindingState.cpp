@@ -26,7 +26,7 @@ ASBL1RebelFindingState::ASBL1RebelFindingState()
     : m_iState(4), m_vecRebels(&lbl_80197624, 4, 4)
 {
     m_fTimer = 0.0f;
-    Unk7F201B60();
+    ResetState();
 }
 
 ASBL1RebelFindingState::~ASBL1RebelFindingState()
@@ -84,7 +84,7 @@ TBOOL ASBL1RebelFindingState::UpdateGame(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void ASBL1RebelFindingState::Unk7F201B60()
+void ASBL1RebelFindingState::ResetState()
 {
     m_iState = 0;
 }

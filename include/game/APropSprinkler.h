@@ -28,9 +28,9 @@ public:
     virtual void OnVisibilityChanged(TBOOL a_bOn);                         // slot 19
     virtual void ProcessParams(class AEntityParams *a_pProperties);   // slot 34
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT Unk7F08470C() { return 1; }                       // slot 56 (inline)
-    virtual void Unk7F083758(TVector4 &a_rOut);                    // slot 57
-    virtual void Unk7F084714(TINT a_iUnk);                         // slot 58
+    virtual TINT CanBeFrozen() { return 1; }                       // slot 56 (inline)
+    virtual void GetIceCubeSize(TVector4 &a_rOut);                    // slot 57
+    virtual void OnFrozen(TINT a_iUnk);                         // slot 58
     virtual void SetHalfSize(const TVector4 &a_rcColour);          // slot 66
 
     TINT HandleAnimationEvents(void *a_pUnk, TUnk7F19D954Data *a_pData);

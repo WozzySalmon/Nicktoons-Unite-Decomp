@@ -22,7 +22,7 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TINT GetEnemyType(); // slot 145: returns 8
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual TINT Unk7F0D17D0(); // slot 179: returns 1
+    virtual TINT IsShieldedType(); // slot 179: returns 1
 
 };
 

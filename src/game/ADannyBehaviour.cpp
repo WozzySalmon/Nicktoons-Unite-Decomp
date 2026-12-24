@@ -73,7 +73,7 @@ T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
         TClass *pClass = &ANTCharEntity::ms_oClass;
         if (((ANTCharEntity *)m_pUnk0C)->GetClass()->IsA(pClass)
             && ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->GetClass()->IsA(pClass)
-            && (((ANTCharEntity *)m_pUnk0C)->Unk7F0803B8() == ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->Unk7F0803B8()
+            && (((ANTCharEntity *)m_pUnk0C)->GetPhasedOut() == ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->GetPhasedOut()
                 || ((ANTCharEntity *)m_pUnk0C)->m_iUnk174 == 3)) {
             TFLOAT fDist = TVector4::DistanceSq(((ANTCharEntity *)m_pUnk0C)->m_vTranslation,
                                                 ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->m_vTranslation);

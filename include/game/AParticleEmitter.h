@@ -90,8 +90,8 @@ public:
     AParticle *EmitOne();
     void EmitCount(TINT a_iCount);
     TBOOL GetNumParticles();
-    void Unk7F233E2C(TINT a_iValue);
-    TINT Unk7F233E38();
+    void SetRenderCount(TINT a_iValue);
+    TINT GetCount();
     // TTRUE once the emitter is done (stopped, or past its type's
     // lifetime, AParticleEmitterType::m_fUnk18, unless that is -1).
     TBOOL IsFinished();

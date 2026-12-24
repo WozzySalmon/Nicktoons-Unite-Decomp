@@ -54,11 +54,11 @@ public:
     virtual bool IsResizing(); // slot 41
     virtual TINT IsResized(); // slot 42: AProjectileFlare tests the result
     // fn_7F080540 returns 1 (AProjectileVlad tests the slot result).
-    virtual TBOOL Unk7F084680(); // slot 44
+    virtual TBOOL IsCharacter(); // slot 44
     virtual TINT IsDead(); // slot 45
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual TINT Unk7F0846AC(); // slot 50
-    virtual void Unk7F084724(TVector4 &a_rOut); // slot 61
+    virtual TINT IsPlayer(); // slot 50
+    virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
     virtual void OnStateTimedOut(); // slot 67
     virtual void StopActions(TINT, TINT, TINT); // slot 68
@@ -66,51 +66,51 @@ public:
     virtual TBOOL IsPlayerControlled(); // slot 81: AGameState tests it before adding a controller
     virtual TINT IsInvulnerable(); // slot 82
     virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
-    virtual TBOOL Unk7F07DB8C(); // slot 84
-    virtual void *Unk7F0803B8(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
-    virtual TFLOAT Unk7F07FAA4(); // slot 86: the original returns f1 (60.0f here)
-    virtual TFLOAT Unk7F07FAB0(); // slot 87: the original returns f1
+    virtual TBOOL IsGuarded(); // slot 84
+    virtual void *GetPhasedOut(); // slot 85: AWeapon reads the result; AProjectileWaterBomb only hits a character whose result is null
+    virtual TFLOAT GetAcceleration(); // slot 86: the original returns f1 (60.0f here)
+    virtual TFLOAT GetDeceleration(); // slot 87: the original returns f1
     virtual TBOOL IsNearPathEnd(); // slot 88
     // fn_7F07EB78 reads the two vectors in r4/r5 and returns a 0/1 result
     // (AAIPathFinder's extra jump precondition).
     virtual TBOOL CanJumpBetween(const TVector4 &a_rcStart, const TVector4 &a_rcGoal); // slot 89
     virtual TBOOL CanStandOn(ANTWorldEntity *a_pOther); // slot 90: AAIMoveProbe passes the entity of a collision object
-    virtual TFLOAT Unk7F0803C0(); // slot 91: returns 1.5f
-    virtual TINT Unk7F0803CC(); // slot 92: fn_7F0803CC returns the word at 0x164
-    virtual TINT Unk7F07EB70(TINT); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
+    virtual TFLOAT GetSteerTime(); // slot 91: returns 1.5f
+    virtual TINT GetMoveProbeFlags(); // slot 92: fn_7F0803CC returns the word at 0x164
+    virtual TINT GetTouchAttack(TINT); // slot 93: returns -1; ABob's maps 0x85/0x86 to 0x2B
     virtual TINT IsAttacking(); // slot 94: no caller sets r4
     // fn_7F0803DC stores r4 at 0x174; AWeaponPhaseShift's update passes 0.
     virtual TBOOL SetWeapon(TINT a_iState); // slot 95: returns 1
     virtual void SetScale(TFLOAT a_fScale); // slot 96
     virtual TINT IsShielding(); // slot 97: APropBreakable subtracts its result
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual void Unk7F07E24C(); // slot 99
-    virtual void Unk7F07E374(const TVector4 &a_rcDirection); // slot 100: AEnemy passes a direction on
-    virtual void Unk7F07E49C(const TVector4 &a_rcDirection); // slot 101: AEnemy passes a direction on
-    virtual void Unk7F07E5C4(TINT a_iState, const TVector4 &a_rcTarget); // slot 102
+    virtual void StartKnockback1(); // slot 99
+    virtual void StartKnockback2(const TVector4 &a_rcDirection); // slot 100: AEnemy passes a direction on
+    virtual void StartKnockback3(const TVector4 &a_rcDirection); // slot 101: AEnemy passes a direction on
+    virtual void StartKnockbackFall(TINT a_iState, const TVector4 &a_rcTarget); // slot 102
     // Slot 103: a jump of type a_iType (the state at 0x280 when 0).
     virtual void LaunchKnockback(TINT a_iType); // slot 103
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
     virtual TBOOL IsKnockedBack(); // slot 106
     virtual TINT Unk7F080474(); // slot 107: AGhost's fn_7F0D945C and AGhostGuard's override return r3
     virtual void Unk7F08047C(TFLOAT a_fUnk); // slot 108
-    virtual void Unk7F07F678(TINT a_iUnk); // slot 109: fn_7F07F678 reads r4
-    virtual TFLOAT Unk7F07FA60(); // slot 110
+    virtual void ShowPhased(TINT a_iUnk); // slot 109: fn_7F07F678 reads r4
+    virtual TFLOAT GetFollowerSize(); // slot 110
     virtual TINT CanBeControlled(); // slot 111: the original returns 1
     // Slot 112: fn_7F07B414 passes 1 and the other entity, or 0 and TNULL;
     // AEnemy and AGhost pass r5 on untouched.
     virtual void SetControlled(TINT a_iOn, TObject *a_pOther); // slot 112
-    virtual void Unk7F08048C(); // slot 113
+    virtual void PossessedAttack(); // slot 113
     // fn_7F10AAC8 compares this slot's float result with the task's time.
-    virtual void Unk7F080490(TINT a_iUnk); // slot 114: returns nothing (the overrides leave f1 alone)
-    virtual TFLOAT Unk7F080494(); // slot 115
-    virtual TBOOL Unk7F0804A0(); // slot 116: returns 1
-    virtual TINT Unk7F0804A8(); // slot 117
-    virtual void Unk7F0804B0(TINT a_iUnk); // slot 118
-    virtual TINT Unk7F0804B8(); // slot 119
-    virtual void Unk7F0804C0(); // slot 120
-    virtual void Unk7F0804C4(); // slot 121
+    virtual void PossessedChargeAttack(TINT a_iUnk); // slot 114: returns nothing (the overrides leave f1 alone)
+    virtual TFLOAT GetChargeTime(); // slot 115
+    virtual TBOOL AttackDrawsHelp(); // slot 116: returns 1
+    virtual TINT IsCallingForHelp(); // slot 117
+    virtual void SetCallingForHelp(TINT a_iUnk); // slot 118
+    virtual TINT CanBeKnockedBack(); // slot 119
+    virtual void OnPossessed(); // slot 120
+    virtual void StartHitCooldown(); // slot 121
     virtual void AddLife(TINT a_iUnk); // slot 122
     virtual void *GetLifeStep(); // slot 123
     virtual TFLOAT Unk7F0804E0(); // slot 124
@@ -119,7 +119,7 @@ public:
     // selects which of two colour tables to copy); AGhostPirate's slot-126
     // override reads both.
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
-    virtual TFLOAT Unk7F0804F8(); // slot 127
+    virtual TFLOAT GetTurnTolerance(); // slot 127
     virtual TVector4 GetHitFlashColour(); // slot 128
     virtual TBOOL IsBusy(); // slot 129: 0 in states 0-2 and 15-16, else 1
     virtual void CheckLanding(); // slot 130
@@ -132,12 +132,12 @@ public:
     virtual void CreateSchedule(); // slot 136
     virtual void *CreateActorComponent(); // slot 137
     virtual void OnAnimationBreakpoint(class AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk); // slot 138: fn_7F07B334 passes the breakpoint (r4) and an entry's word at 0xC (r5); the enemies (APhaseSoldier too) read the frame from r5
-    virtual void Unk7F080538(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 139
+    virtual void OnEntityBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 139
     virtual void OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry); // slot 140
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     // AGhostRat's override fn_7F0F7D64 tests r4, and its schedule passes 0
     // or 1; the base declaration must have that argument.
-    virtual void Unk7F07F5BC(TINT a_iUnk); // slot 142
+    virtual void SetPhasedOut(TINT a_iUnk); // slot 142
     virtual TINT Unk7F080548(); // slot 143
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 144: reads f1
     void StartHitFlash();
@@ -155,7 +155,7 @@ public:
     TFLOAT GetCameraDistance();
     // The offset from the camera.
     TVector4 GetCameraOffset();
-    void Unk7F07F95C(TVector4 &a_rOut);
+    void GetTargetBonePosition(TVector4 &a_rOut);
     void UpdatePendingLife(TFLOAT a_fDeltaTime);
     void EnableTrail(TINT a_iIndex, TINT a_iOn);
     // Samples the trail a_iIndex (the slot-11 update calls it).

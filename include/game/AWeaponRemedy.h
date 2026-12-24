@@ -28,7 +28,7 @@ public:
     virtual void SetOwner(void *a_pEntity);
     virtual TBOOL IsUnlocked() { return TFALSE; }
 
-    void Unk7F1992F4();
+    void OnOpened();
     void EndRemedy();
     void CancelRemedy();
     void SetLocatorBone(TINT a_iUnk);

@@ -77,9 +77,9 @@ void AGhostGuard::UpdateAttachmentsCallback(void *a_pArg)
     static_cast<AGhostGuard *>(a_pArg)->UpdateAttachments();
 }
 
-void AGhostGuard::Unk7F083758(TVector4 &a_rOut)
+void AGhostGuard::GetIceCubeSize(TVector4 &a_rOut)
 {
-    ANTWorldEntity::Unk7F083758(a_rOut);
+    ANTWorldEntity::GetIceCubeSize(a_rOut);
     a_rOut.Multiply(TVector4(2.0f, 2.0f, 1.0f));
 }
 

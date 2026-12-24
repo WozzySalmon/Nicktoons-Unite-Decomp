@@ -48,7 +48,7 @@ TUnk7F069724Filter::TUnk7F069724Filter()
 static inline void *GetCharTeam(TObject &a_rObject)
 {
     ANTCharEntity &rChar = static_cast<ANTCharEntity &>(a_rObject);
-    return rChar.Unk7F0803B8();
+    return rChar.GetPhasedOut();
 }
 
 // Takes the collision object (ACollisionObject) where the base's declaration has

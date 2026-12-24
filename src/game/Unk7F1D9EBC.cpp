@@ -42,7 +42,7 @@ extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
-void Unk7F05D374(AModelInstance *a_pModel) __asm__("Unk7F05D374__14AModelInstance");
+void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
 TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
@@ -77,7 +77,7 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
         m_apModels[i]->SetBlendModeAlpha();
         m_apModels[i]->Unk7F05CD80(1);
         m_apModels[i]->SetVisible(0);
-        Unk7F05D374(m_apModels[i]);
+        SetMaterialFlag8(m_apModels[i]);
     }
     m_oUnk08.AddKey(30.3f, 2.5f);
     m_oUnk08.AddKey(-7.58f, 0.5f);
@@ -111,7 +111,7 @@ void TUnk7F1D9EBC::Start(TINT a_iKey)
     m_oUnk90.Reset();
     m_oUnkD4.Reset();
     TVector4 vColour;
-    Unk7F07F95C(a_iKey, &vColour);
+    GetTargetBonePosition(a_iKey, &vColour);
     m_apModels[0]->SetPosition(vColour);
     m_apModels[0]->SetOpacity(1.0f);
     TFLOAT fFirst = pFirst->m_fUnk38;
@@ -189,7 +189,7 @@ void TUnk7F1D9EBC::UpdateBillboards()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;
-        Unk7F07F95C(m_iKey, &vColour);
+        GetTargetBonePosition(m_iKey, &vColour);
         for (TINT i = 0; i < 2; i++) {
             m_apModels[i]->SetPosition(vColour);
             m_apModels[i]->UpdateBillboard();

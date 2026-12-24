@@ -75,7 +75,7 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         TFLOAT fHigh = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk24;
         vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
         if (m_pUnk1C)
-            m_pUnk1C->Unk7F17D9FC();
+            m_pUnk1C->RequestEnd();
         // The pool hands out the plane as its placeholder element type.
         m_pUnk1C = (AProjectileDoodleBob *)TUnk80195C20::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pUnk1C) {

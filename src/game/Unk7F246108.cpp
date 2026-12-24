@@ -159,7 +159,7 @@ void TUnk80195F48::PauseEverything()
 
     if (TUnk7F02FA7C::ms_pSingleton) {
         m_iRumblePaused = (TUnk7F02FA7C::ms_pSingleton->m_iFlags >> 1) & 1;
-        TUnk7F02FA7C::ms_pSingleton->Unk7F02FC78(1);
+        TUnk7F02FA7C::ms_pSingleton->SetPaused(1);
     }
 }
 
@@ -182,5 +182,5 @@ void TUnk80195F48::ResumeEverything()
     }
 
     if (TUnk7F02FA7C::ms_pSingleton)
-        TUnk7F02FA7C::ms_pSingleton->Unk7F02FC78(m_iRumblePaused);
+        TUnk7F02FA7C::ms_pSingleton->SetPaused(m_iRumblePaused);
 }

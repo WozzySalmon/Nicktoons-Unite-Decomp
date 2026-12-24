@@ -23,10 +23,10 @@ void OpenAllLevels();
 void ToggleInfiniteEnergy(TINT a_iValue) __asm__("ToggleInfiniteEnergy__Fv");
 
 void GiveTokens();
-void Unk7F0271FC();
-void Unk7F027268();
-void Unk7F0272D4();
-void Unk7F027340();
+void UnlockDannyWeapons();
+void UnlockTimmyWeapons();
+void UnlockJimmyWeapons();
+void UnlockBobWeapons();
 void UnlockAllWeapons();
 void SetAllWeapons0();
 void SetAllWeapons1();
@@ -38,10 +38,10 @@ void CheatOpenLevels();
 
 static const TUnk80195698Sequence s_aTUnk80195698Sequences[] = {
     {{16, 17, 17, 17, 2, 2, 0, 0, 0, 0}, 6, GiveTokens},
-    {{2, 17, 18, 18, 33, 1, 0, 0, 0, 0}, 6, Unk7F0271FC},
-    {{2, 17, 18, 18, 31, 1, 0, 0, 0, 0}, 6, Unk7F0272D4},
-    {{2, 17, 18, 18, 2, 1, 0, 0, 0, 0}, 6, Unk7F027268},
-    {{2, 17, 18, 18, 1, 1, 0, 0, 0, 0}, 6, Unk7F027340},
+    {{2, 17, 18, 18, 33, 1, 0, 0, 0, 0}, 6, UnlockDannyWeapons},
+    {{2, 17, 18, 18, 31, 1, 0, 0, 0, 0}, 6, UnlockJimmyWeapons},
+    {{2, 17, 18, 18, 2, 1, 0, 0, 0, 0}, 6, UnlockTimmyWeapons},
+    {{2, 17, 18, 18, 1, 1, 0, 0, 0, 0}, 6, UnlockBobWeapons},
     {{16, 16, 16, 2, 2, 33, 0, 0, 0, 0}, 6, UnlockAllWeapons},
     {{2, 16, 16, 17, 33, 2, 0, 0, 0, 0}, 6, SetAllWeapons0},
     {{2, 16, 16, 17, 31, 2, 0, 0, 0, 0}, 6, SetAllWeapons1},
@@ -162,7 +162,7 @@ void GiveTokens()
     }
 }
 
-void Unk7F0271FC()
+void UnlockDannyWeapons()
 {
     TUnk80195C40::ms_pSingleton->SetUnlocked(1, 3, 1);
     TUnk80195C40::ms_pSingleton->SetUnlocked(2, 3, 1);
@@ -170,7 +170,7 @@ void Unk7F0271FC()
     TUnk80195C40::ms_pSingleton->SetUnlocked(0, 3, 1);
 }
 
-void Unk7F027268()
+void UnlockTimmyWeapons()
 {
     TUnk80195C40::ms_pSingleton->SetUnlocked(14, 1, 1);
     TUnk80195C40::ms_pSingleton->SetUnlocked(15, 1, 1);
@@ -178,7 +178,7 @@ void Unk7F027268()
     TUnk80195C40::ms_pSingleton->SetUnlocked(6, 1, 1);
 }
 
-void Unk7F0272D4()
+void UnlockJimmyWeapons()
 {
     TUnk80195C40::ms_pSingleton->SetUnlocked(9, 0, 1);
     TUnk80195C40::ms_pSingleton->SetUnlocked(10, 0, 1);
@@ -186,7 +186,7 @@ void Unk7F0272D4()
     TUnk80195C40::ms_pSingleton->SetUnlocked(8, 0, 1);
 }
 
-void Unk7F027340()
+void UnlockBobWeapons()
 {
     TUnk80195C40::ms_pSingleton->SetUnlocked(5, 2, 1);
     TUnk80195C40::ms_pSingleton->SetUnlocked(6, 2, 1);
@@ -199,6 +199,6 @@ void SetAllWeapons0() { TUnk80195C40::ms_pSingleton->SetAllLevels(0); }
 void SetAllWeapons1() { TUnk80195C40::ms_pSingleton->SetAllLevels(1); }
 void SetAllWeapons2() { TUnk80195C40::ms_pSingleton->SetAllLevels(2); }
 void CheatInfiniteEnergy() { ToggleInfiniteEnergy(0); }
-void CheatSkipLevel() { ANickToonsWorldState::Unk7F06E9E4(0); }
+void CheatSkipLevel() { ANickToonsWorldState::EndLevelCommand(0); }
 void CheatExtraLife() { TUnk80195D0C::ms_pSingleton->AddLives(1); }
 void CheatOpenLevels() { OpenAllLevels(); }

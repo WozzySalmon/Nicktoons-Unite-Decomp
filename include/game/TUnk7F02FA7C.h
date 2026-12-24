@@ -42,13 +42,13 @@ public:
     TUnk7F02FA7C();
     ~TUnk7F02FA7C();
 
-    TBOOL Unk7F02FAC8();
-    void Unk7F02FB6C(TFLOAT a_fValue);
-    void Unk7F02FBFC();
-    void Unk7F02FC78(TINT a_iValue);
-    void Unk7F02FCFC(TINT a_iValue);
-    TVibrator *Unk7F02FDA0();
-    TBOOL Unk7F02FE44(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
+    TBOOL CreateVibrators();
+    void UpdateVibrators(TFLOAT a_fValue);
+    void DestroyVibrators();
+    void SetPaused(TINT a_iValue);
+    void SetEnabled(TINT a_iValue);
+    TVibrator *TakeVibrator();
+    TBOOL GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount);
 
     static TUnk7F02FA7C *ms_pSingleton; // lbl_801956BC, this unit's .sdata
 

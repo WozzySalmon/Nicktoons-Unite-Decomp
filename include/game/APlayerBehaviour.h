@@ -28,7 +28,7 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual TVector4 GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT *a_pfDistance); // slot 20
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
-    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TFLOAT GetSightRange(); // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual void UpdateEnvironment(); // slot 36
@@ -36,8 +36,8 @@ public:
     virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
-    virtual TFLOAT Unk7F1B9C44(); // slot 44
-    virtual TFLOAT Unk7F1B9C50(); // slot 45
+    virtual TFLOAT GetCombatFollowDistance(); // slot 44
+    virtual TFLOAT GetFollowDistance(); // slot 45
     // Slot 47: APlayerEntity's fn_7F0A31BC passes itself (unread). Returns
     // the schedule's slot-12 result, or TFALSE.
     virtual TBOOL OnFollowCommand(ANTWorldEntity *a_pCaller); // slot 47
@@ -50,17 +50,17 @@ public:
     // their addresses.
     TINT GetHealChance();
     TBOOL ShouldSeekHealth();
-    TINT Unk7F0AFDF0();
+    TINT CheckOffScreen();
     TINT ShouldFollow(TBOOL a_bUnk);
     TBOOL IsStandingOnProp();
     void ChooseSchedule();
     TBOOL IsFarFromPlayers();
-    TINT Unk7F0B19B0();
+    TINT ChooseNearbySchedule();
     void StartScriptedMove(const TVector4 &a_rStart, const TVector4 &a_rTarget);
     void EndScriptedMove();
-    void Unk7F0B1A94();
+    void AskToFollow();
     void StartUsePodSchedule();
-    TINT Unk7F0B1CB0();
+    TINT StartReturnSearch();
 
     TFLOAT m_afUnkE0[4]; // 0xE0
     TINT m_iUnkF0; // 0xF0

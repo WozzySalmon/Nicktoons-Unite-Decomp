@@ -111,7 +111,7 @@ void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
         TMatrix44 mTransform;
         m_refModel10->GetMatrix(mTransform);
         TFLOAT fTurn = a_fDeltaTime * 0.25f;
-        mTransform.Unk7F293358(lbl_801984C8 * fTurn);
+        mTransform.RotateZ2(lbl_801984C8 * fTurn);
         m_refModel10->SetMatrix(mTransform);
     }
 }

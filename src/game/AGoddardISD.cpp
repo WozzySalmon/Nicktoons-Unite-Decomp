@@ -90,7 +90,7 @@ AGoddardISD::AGoddardISD()
         pThis->m_fUnk15C = g_pUnk80195B4C->m_pUnk0->m_afUnk04[2];
     }
 
-    Unk7F0EA0B8(1);
+    SetImmuneShield(1);
 
     FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
@@ -104,7 +104,7 @@ AGoddardISD::AGoddardISD()
     m_iUnk2C0 = m_iBone414;
 
     m_pModel4F0 = new ANTWorldEntityAnimated(s_strGoddardImmShield.m_oString);
-    Unk7F0EA0B8(0);
+    SetImmuneShield(0);
     TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 0.85f);
 }
 
@@ -140,7 +140,7 @@ void AGoddardISD::CreateSchedule()
 void AGoddardISD::Reset(TINT a_iUnk)
 {
     if (a_iUnk)
-        Unk7F0EA0B8(1);
+        SetImmuneShield(1);
     else
         SetHoverSound(0);
     m_oUnk430.Stop();
@@ -358,7 +358,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     case 0x1C:
         if (m_iUnk404 != 0) {
             StopBeam();
-            Unk7F0EA0B8(0);
+            SetImmuneShield(0);
             return;
         }
         break;
@@ -394,7 +394,7 @@ void AGoddardISD::HandleMessage(void *a_pUnk, TINT a_iState, TVector4 *a_pOut)
     }
 }
 
-void AGoddardISD::Unk7F0EA0B8(TINT a_iUnk)
+void AGoddardISD::SetImmuneShield(TINT a_iUnk)
 {
     m_iUnk404 = a_iUnk;
     if (m_pModel4F0 != TNULL) {
@@ -404,12 +404,12 @@ void AGoddardISD::Unk7F0EA0B8(TINT a_iUnk)
 }
 
 
-void AGoddardISD::Unk7F08048C()
+void AGoddardISD::PossessedAttack()
 {
     SetState(0x4B, -1.0f);
 }
 
-void AGoddardISD::Unk7F080490(TINT a_iUnk)
+void AGoddardISD::PossessedChargeAttack(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         ANTCharEntity *pEntity = this;
@@ -517,15 +517,15 @@ TClass AGoddardISD::ms_oClass("AGoddardISD", &AEnemy::ms_oClass,
 // The rest are the original's inline virtual functions: GCC writes them
 // after the static initialiser, in the order of these definitions.
 inline TINT AGoddardISD::GetEnemyType() { return 0xE; }
-inline TFLOAT AGoddardISD::Unk7F080494() { return -1.0f; }
-inline TINT AGoddardISD::Unk7F08470C()
+inline TFLOAT AGoddardISD::GetChargeTime() { return -1.0f; }
+inline TINT AGoddardISD::CanBeFrozen()
 {
     TINT iResult = 0;
-    if (m_iUnk404 == 0 && AEnemy::Unk7F08470C() != 0)
+    if (m_iUnk404 == 0 && AEnemy::CanBeFrozen() != 0)
         iResult = 1;
     return iResult;
 }
-inline void AGoddardISD::Unk7F0804C4()
+inline void AGoddardISD::StartHitCooldown()
 {
     m_fUnk178 = g_pUnk80195B4C->m_pUnk0->m_afUnk04[5];
 }

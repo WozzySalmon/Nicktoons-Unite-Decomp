@@ -31,10 +31,10 @@ void AGiantClamSchedule::InitialiseClass()
 {
     const void *pList = s_aiUnkTasks;
     g_oUnk80128BBC.m_iUnk0 = 0x3C;
-    g_oUnk80128BBC.Get(0x3C)->Unk7F1C27E4(0x3C, lbl_80197E18, 1, pList, 13, "GClamSchedule_Scare");
-    g_oUnk80128BBC.Get(0x3D)->Unk7F1C27E4(0x3D, s_aSnapTasks, 4, TNULL, 0, "GClamSchedule_Snap");
-    g_oUnk80128BBC.Get(0x3E)->Unk7F1C27E4(0x3E, s_aTrampolineTasks, 2, TNULL, 0, "GClamSchedule_Trampoline");
-    g_oUnk80128BBC.Get(0x3F)->Unk7F1C27E4(0x3F, lbl_80197E20, 1, pList, 13, "GClamSchedule_Idle");
+    g_oUnk80128BBC.Get(0x3C)->SetSchedule(0x3C, lbl_80197E18, 1, pList, 13, "GClamSchedule_Scare");
+    g_oUnk80128BBC.Get(0x3D)->SetSchedule(0x3D, s_aSnapTasks, 4, TNULL, 0, "GClamSchedule_Snap");
+    g_oUnk80128BBC.Get(0x3E)->SetSchedule(0x3E, s_aTrampolineTasks, 2, TNULL, 0, "GClamSchedule_Trampoline");
+    g_oUnk80128BBC.Get(0x3F)->SetSchedule(0x3F, lbl_80197E20, 1, pList, 13, "GClamSchedule_Idle");
 }
 
 void AGiantClamSchedule::DeinitialiseClass() {}
@@ -70,7 +70,7 @@ void AGiantClamSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x5C:
     case 0x5D:
     case 0x5E:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         return;
     default:

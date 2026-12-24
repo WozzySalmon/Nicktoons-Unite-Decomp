@@ -212,7 +212,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnkCC == 2)
         return;
     AWorldPropAnimated::Tick(a_fDeltaTime);
-    if (Unk7F08470C() && m_iState1E0 != 3) {
+    if (CanBeFrozen() && m_iState1E0 != 3) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
@@ -292,7 +292,7 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-void APropGeneratorMain::Unk7F084714(TINT a_iUnk)
+void APropGeneratorMain::OnFrozen(TINT a_iUnk)
 {
     if (a_iUnk == 1) {
         m_iState1E0 = 3;

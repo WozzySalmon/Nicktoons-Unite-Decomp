@@ -149,7 +149,7 @@ void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
         }
     }
     if (IsPossessed() == TTRUE)
-        TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
+        TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
     ANTEntityManager::ms_pSingleton->ReserveEnemyType(m_oSpawn.m_iType, 4, TTRUE);
 }
 
@@ -167,7 +167,7 @@ void AZombieBase::Tick(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity::Tick(a_fDeltaTime);
     for (TINT i = 0; i < 4; i++) {
-        if (m_apGhosts[i] != TNULL && !m_apGhosts[i]->Unk7F0C0800()) {
+        if (m_apGhosts[i] != TNULL && !m_apGhosts[i]->IsSpawned()) {
             m_apGhosts[i] = TNULL;
             m_iNumGhosts--;
         }
@@ -264,7 +264,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
             ref->BlendToState(0, 0.0f);
         }
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
-        TUnk80195D88::ms_pSingleton->AddFollower(this, Unk7F07FA60());
+        TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
         return;
     }
     m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk08;

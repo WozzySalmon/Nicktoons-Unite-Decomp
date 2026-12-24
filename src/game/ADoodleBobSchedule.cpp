@@ -21,7 +21,7 @@ TObject *ADoodleBobSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_
 void ADoodleBobSchedule::InitialiseClass()
 {
     s_oDoodleBobSchedules.m_iUnk0 = 0x7d;
-    s_oDoodleBobSchedules.m_oRecord.Unk7F1C27E4(0x7d, s_aUnk, 3, 0, 0, "DoodleBob_AvoidAttack");
+    s_oDoodleBobSchedules.m_oRecord.SetSchedule(0x7d, s_aUnk, 3, 0, 0, "DoodleBob_AvoidAttack");
 }
 
 void ADoodleBobSchedule::DeinitialiseClass() {}
@@ -45,11 +45,11 @@ TBOOL ADoodleBobSchedule::StartTask(TINT a_iUnk)
 void ADoodleBobSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
     if (a_iUnk == 0x94) {
-        TFLOAT f = m_pUnk18->Unk7F0E8424();
+        TFLOAT f = m_pUnk18->GetTaskTimeLimit();
 
         if (f > 0.0f) {
-            TFLOAT fTime = m_pUnk18->Unk7F0E8438();
-            TFLOAT fLimit = m_pUnk18->Unk7F0E8424();
+            TFLOAT fTime = m_pUnk18->GetTaskTime();
+            TFLOAT fLimit = m_pUnk18->GetTaskTimeLimit();
 
             if (fTime > fLimit)
                 OnTaskFinished(a_iUnk, 0);

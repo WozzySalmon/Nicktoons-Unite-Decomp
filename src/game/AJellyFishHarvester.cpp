@@ -306,9 +306,9 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
             pEntity->SetVisible(0);
         }
         if (pEntity->IsPlayerControlled()) {
-            if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
+            if (pEntity->IsHostile() && pEntity->m_iUnk2B4) {
                 reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-            } else if (pEntity->Unk7F0846AC()) {
+            } else if (pEntity->IsPlayer()) {
                 pEntity->FindComponent<APlayerInputComponent>()->SetUnk64(1);
             }
         } else {
@@ -327,9 +327,9 @@ void AJellyFishHarvester::Tick(TFLOAT a_fDeltaTime)
             if (pResults[j].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(pResults[j].m_pEntity);
                 // The class tests go through the TObject base, which the
-                // original computes before Unk7F0803B8 and keeps in a register.
+                // original computes before GetPhasedOut and keeps in a register.
                 TObject &rObject = *pChar;
-                if (!pChar->Unk7F0803B8() &&
+                if (!pChar->GetPhasedOut() &&
                     ((rObject.IsA(&APlayerEntity::ms_oClass) && pChar->m_iUnk2B4 == 0) ||
                      (rObject.IsA(&AEnemy::ms_oClass) && pChar->m_iUnk2B4 != 0))) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
@@ -615,10 +615,10 @@ void AJellyFishHarvester::HoldCharacter(ANTCharEntity *a_pEntity)
     a_pEntity->m_iUnk24 = 0;
     ANTWorldEntity *pController = TNULL;
     if (a_pEntity->IsPlayerControlled()) {
-        if (a_pEntity->Unk7F0846BC() && a_pEntity->m_iUnk2B4) {
+        if (a_pEntity->IsHostile() && a_pEntity->m_iUnk2B4) {
             pController = reinterpret_cast<ANTWorldEntity *>(a_pEntity->m_pUnk2B8);
             pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-        } else if (a_pEntity->Unk7F0846AC()) {
+        } else if (a_pEntity->IsPlayer()) {
             pController = a_pEntity;
             static_cast<APlayerEntity *>(a_pEntity)->StopAttack();
             a_pEntity->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
@@ -687,10 +687,10 @@ void AJellyFishHarvester::ReleaseLast()
         pEntity->m_iUnk24 = lbl_80197CFC | 0x108;
         pEntity->m_oComponents.m_pMotor->SetUnk10(1);
         if (pEntity->IsPlayerControlled()) {
-            if (pEntity->Unk7F0846BC() && pEntity->m_iUnk2B4) {
+            if (pEntity->IsHostile() && pEntity->m_iUnk2B4) {
                 pController = reinterpret_cast<ANTWorldEntity *>(pEntity->m_pUnk2B8);
                 pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-            } else if (pEntity->Unk7F0846AC()) {
+            } else if (pEntity->IsPlayer()) {
                 pController = pEntity;
                 pController->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             }
@@ -893,7 +893,7 @@ void AJellyFishHarvester::Reset(TINT a_iUnk)
     }
 }
 
-TBOOL AJellyFishHarvester::Unk7F0C0800()
+TBOOL AJellyFishHarvester::IsSpawned()
 {
     TBOOL bFlag = 1;
     if ((m_oUnk300.m_Values[0] & 1) == 0)
@@ -911,13 +911,13 @@ inline void AJellyFishHarvester::UpdateScale(TFLOAT a_fDeltaTime) {}
 
 inline TINT AJellyFishHarvester::GetEnemyType() { return 0xC; }
 
-inline TFLOAT AJellyFishHarvester::Unk7F0C3D00() { return m_fUnk430; }
+inline TFLOAT AJellyFishHarvester::GetBossHealthFraction() { return m_fUnk430; }
 
-inline TFLOAT AJellyFishHarvester::Unk7F07FAA4() { return s_fUnk80067B08; }
+inline TFLOAT AJellyFishHarvester::GetAcceleration() { return s_fUnk80067B08; }
 
-inline TFLOAT AJellyFishHarvester::Unk7F07FAB0() { return s_fUnk80067B0C; }
+inline TFLOAT AJellyFishHarvester::GetDeceleration() { return s_fUnk80067B0C; }
 
-inline TINT AJellyFishHarvester::Unk7F084664() { return 1; }
+inline TINT AJellyFishHarvester::CanBeShrunk() { return 1; }
 
 inline bool AJellyFishHarvester::IsResizing() { return m_iUnk410 != 0; }
 
@@ -925,6 +925,6 @@ inline TINT AJellyFishHarvester::IsResized() { return m_iUnk410 == 2; }
 
 inline TINT AJellyFishHarvester::IsKnockedDown() { return IsResized(); }
 
-inline TINT AJellyFishHarvester::Unk7F08470C() { return 0; }
+inline TINT AJellyFishHarvester::CanBeFrozen() { return 0; }
 
-inline void AJellyFishHarvester::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+inline void AJellyFishHarvester::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { StartKnockback1(); }

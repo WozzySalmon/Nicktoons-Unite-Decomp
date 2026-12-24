@@ -34,7 +34,7 @@ void ADoomsdayTrooperBehaviour::SelectSchedule()
     TINT iSchedule;
     if (GetSelectedEnemy() != TNULL && IsUnkC4AtZero()) {
         iSchedule = 0x1C;
-        switch (Unk7F0D20E8(GetSelectedEnemyDistanceSq())) {
+        switch (ChooseAttack(GetSelectedEnemyDistanceSq())) {
         case 8:
             iSchedule = 0x19;
             break;
@@ -60,7 +60,7 @@ TINT ADoomsdayTrooperBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a
     return 0;
 }
 
-TINT ADoomsdayTrooperBehaviour::Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
+TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
     void *pFound = FindPlayerNode(a_iUnk2);
     if (pFound) {
@@ -173,14 +173,14 @@ TBOOL ADoomsdayTrooperBehaviour::HandleTaskStart(TINT a_iArg1, TINT a_iArg2)
     return TTRUE;
 }
 
-ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(TFLOAT a_fUnk)
+ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::ChooseAttack(TFLOAT a_fUnk)
 {
     TINT iRoll = ARandom::GetSingleton()->m_oRandom.GetInt(100);
     // AEnemy's ANTCharEntity base is at +0x10: the component owner is
     // that base, so adjust back to AEnemy before the downcast.
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
-    TINT iFlag = pEnemy->Unk7F0D0C68();
+    TINT iFlag = pEnemy->TakeKnockbackFlag();
     TUnk80195AFCObject *pTuning = g_pUnk80195AFC->m_pUnkC;
     TFLOAT fSmall = pTuning->m_fUnk10;
     TFLOAT fLarge = pTuning->m_fUnk38 + 5.0f;
@@ -190,7 +190,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(T
         if (iFlag != 0)
             iResult = 9;
     } else if (a_fUnk <= fLarge * fLarge) {
-        if (a_fUnk >= pTuning->m_fUnk20 * pTuning->m_fUnk20 && pEnemy->Unk7F0D17D0() != 1) {
+        if (a_fUnk >= pTuning->m_fUnk20 * pTuning->m_fUnk20 && pEnemy->IsShieldedType() != 1) {
             iResult = 8;
             if (iRoll <= 0x40)
                 iResult = 10;
@@ -199,7 +199,7 @@ ADoomsdayTrooperBehaviour::TUnkAttackId ADoomsdayTrooperBehaviour::Unk7F0D20E8(T
         }
     } else {
         iResult = 10;
-        if (pEnemy->Unk7F0D17D0() == 1)
+        if (pEnemy->IsShieldedType() == 1)
             iResult = 8;
     }
     if ((TUINT)(iResult - 9) <= 1U)

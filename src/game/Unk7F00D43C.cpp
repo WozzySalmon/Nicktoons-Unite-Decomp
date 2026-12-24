@@ -70,16 +70,16 @@ TUnk7F00D59C::TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
     m_pSelf = this;
 }
 
-void Unk7F00DCF0(void *a_pData);
-void Unk7F00DD00(void *a_pData);
+void SetSaveMenuStep2(void *a_pData);
+void SetSaveMenuStep4(void *a_pData);
 
 void TUnk7F00D59C::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xF6), Unk7F00DCF0, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xF6), SetSaveMenuStep2, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11C), Unk7F00DD00, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x11C), SetSaveMenuStep4, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF5));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
@@ -134,7 +134,7 @@ void TUnk7F00D59C::SetStep(TINT a_iStep)
         TUnk7F240314_C *pData = g_oTheApp.m_pUnk68->m_pUnkC;
         pData->GetSlot(0)->m_oData.Init();
         pData->GetSlot(0)->m_iState = 1;
-        m_pState->Unk7F0076A0(0xE);
+        m_pState->StartLevel(0xE);
         SwitchTo(TNULL);
         return;
     }
@@ -185,7 +185,7 @@ void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
             m_iUnk08 = 2;
             break;
         default:
-            m_pState->Unk7F0076A0(0xE);
+            m_pState->StartLevel(0xE);
             SwitchTo(TNULL);
             break;
         }
@@ -236,12 +236,12 @@ void TUnk7F00D59C::OnDeactivate()
 }
 
 // The two entries' callbacks: a_pData is the screen's m_pSelf.
-void Unk7F00DCF0(void *a_pData)
+void SetSaveMenuStep2(void *a_pData)
 {
     (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 2;
 }
 
-void Unk7F00DD00(void *a_pData)
+void SetSaveMenuStep4(void *a_pData)
 {
     (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 4;
 }

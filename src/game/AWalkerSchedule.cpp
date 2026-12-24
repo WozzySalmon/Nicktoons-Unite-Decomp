@@ -56,12 +56,12 @@ AWalkerSchedule::AWalkerSchedule()
 void AWalkerSchedule::InitialiseClass()
 {
     g_oUnk80129240.m_iUnk0 = 0x55;
-    g_oUnk80129240.Get(0x55)->Unk7F1C27E4(0x55, s_aAWalkerScheduleUnk524, 3, TNULL, 0, "Walker_Summon");
+    g_oUnk80129240.Get(0x55)->SetSchedule(0x55, s_aAWalkerScheduleUnk524, 3, TNULL, 0, "Walker_Summon");
     const void *pList = s_aiAWalkerScheduleUnk730;
-    g_oUnk80129240.Get(0x56)->Unk7F1C27E4(0x56, s_aAWalkerScheduleUnk53C, 4, pList, 10, "Walker_JumpSlam");
-    g_oUnk80129240.Get(0x59)->Unk7F1C27E4(0x59, s_aAWalkerScheduleUnk594, 3, TNULL, 0, "Walker_Teleport");
-    g_oUnk80129240.Get(0x57)->Unk7F1C27E4(0x57, s_aAWalkerScheduleUnk55C, 4, pList, 10, "Walker_Charge");
-    g_oUnk80129240.Get(0x58)->Unk7F1C27E4(0x58, s_aAWalkerScheduleUnk57C, 3, pList, 10, "Walker_GhostBlast");
+    g_oUnk80129240.Get(0x56)->SetSchedule(0x56, s_aAWalkerScheduleUnk53C, 4, pList, 10, "Walker_JumpSlam");
+    g_oUnk80129240.Get(0x59)->SetSchedule(0x59, s_aAWalkerScheduleUnk594, 3, TNULL, 0, "Walker_Teleport");
+    g_oUnk80129240.Get(0x57)->SetSchedule(0x57, s_aAWalkerScheduleUnk55C, 4, pList, 10, "Walker_Charge");
+    g_oUnk80129240.Get(0x58)->SetSchedule(0x58, s_aAWalkerScheduleUnk57C, 3, pList, 10, "Walker_GhostBlast");
 }
 
 void AWalkerSchedule::DeinitialiseClass() {}
@@ -174,7 +174,7 @@ TBOOL AWalkerSchedule::StartTask(TINT a_iUnk)
     return AEnemySchedule::StartTask(a_iUnk);
 }
 
-// The original has one call each of Unk7F0C7660 and OnTaskFinished(a_iUnk, 0),
+// The original has one call each of IsTaskTimeUp and OnTaskFinished(a_iUnk, 0),
 // shared by the cases in this block order: the labels reproduce it.
 void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
 {
@@ -200,7 +200,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x83:
     case 0x84:
     check:
-        if (!Unk7F0C7660())
+        if (!IsTaskTimeUp())
             return;
     change:
         OnTaskFinished(a_iUnk, 0);
@@ -211,7 +211,7 @@ void AWalkerSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-void AWalkerSchedule::Unk7F0F71C4()
+void AWalkerSchedule::OnCatchMissed()
 {
     this->StartSchedule(0x56);
 }

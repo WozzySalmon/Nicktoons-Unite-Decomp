@@ -27,7 +27,7 @@ void ClearTargets(T2GenericSList *a_pList) __asm__("ClearTargets__12ATriggerUtil
 
 // The pickup entity of kind a_iIndex. The caller passes a second, unused
 // argument (0 in r4).
-static ANTWorldEntity *Unk7F14A7A4(TINT a_iIndex, TINT)
+static ANTWorldEntity *CreateRewardPickup(TINT a_iIndex, TINT)
 {
     switch (a_iIndex) {
     case 0: return ANTEntityManager::ms_pSingleton->CreateEntity(&APickupPower::ms_oClass);
@@ -59,7 +59,7 @@ void TUnk7F14A874::CreatePickups()
     TINT iIndex = 0;
     for (TINT i = 0; i < 9; i++) {
         for (TINT j = 0; j < lbl_8007FB74[i]; j++) {
-            m_apPickups[iIndex] = Unk7F14A7A4(i, 0);
+            m_apPickups[iIndex] = CreateRewardPickup(i, 0);
             if (m_apPickups[iIndex] != TNULL) {
                 ((APickup2 *)m_apPickups[iIndex])->Deactivate();
                 m_apPickups[iIndex]->SetInHash(TFALSE);

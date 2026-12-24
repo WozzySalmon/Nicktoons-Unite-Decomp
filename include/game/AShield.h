@@ -39,9 +39,9 @@ public:
     // Slot 83: AShieldDanny's override spawns an effect at the position,
     // facing the direction (r4, r5); the base ignores both.
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
-    virtual void Unk7F1ED4CC(TINT a_iUnk); // slot 84
+    virtual void SetPhase(TINT a_iUnk); // slot 84
     // AProjectileAirBlastGrenade tests the result of this slot.
-    virtual TBOOL Unk7F1ED4D4(); // slot 85
+    virtual TBOOL GetPhase(); // slot 85
     // Returns m_iUnk15C (fn_7F1ED4DC).
     virtual TBOOL IsUp(); // slot 86
 
@@ -71,8 +71,8 @@ public:
 // Inline in the header: ADoomsdayTrooper's slot 20 calls slot 86 on its
 // member shield and the original inlines it there. The out-of-line copies
 // come last in AShield's unit.
-inline void AShield::Unk7F1ED4CC(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
-inline TINT AShield::Unk7F1ED4D4() { return m_iUnk164; }
+inline void AShield::SetPhase(TINT a_iUnk) { m_iUnk164 = a_iUnk; }
+inline TINT AShield::GetPhase() { return m_iUnk164; }
 inline TBOOL AShield::IsUp() { return m_iUnk15C; }
 
 #endif

@@ -63,9 +63,9 @@ public:
     virtual void Push(const TVector4 &a_rVec, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
     virtual TFLOAT GetPushTime();
     virtual TINT CanJump();
-    virtual void Unk7F0BB160(TINT a_iUnk);
+    virtual void SetJumpDisabled(TINT a_iUnk);
     virtual void SetPushForce(const TVector4 &a_rVec, TFLOAT a_fUnk);
-    virtual const TVector4 &Unk7F0BB168();
+    virtual const TVector4 &GetJumpOverride();
     virtual TINT IsMovementLocked();
     virtual void SetMovementLocked(TINT a_iUnk);
     virtual TBOOL IsGravityEnabled();
@@ -74,15 +74,15 @@ public:
     virtual void SetSlidingDisabled(bool a_bUnk);
     virtual void SetGravityScale(TFLOAT a_fUnk);
     virtual void SetFaceVelocity(TINT a_iUnk);
-    virtual void Unk7F0BB174(TINT a_iUnk);
-    virtual TINT Unk7F0BB178();
+    virtual void SetSteeringEnabled(TINT a_iUnk);
+    virtual TINT IsSteeringEnabled();
     virtual TVector4 GetGroundNormal();
     // Slot 47: clears the push (0x110 and 0x120).
-    virtual void Unk7F0BABB4();
+    virtual void ClearPush();
     // Slot 48: stores !a_iUnk at 0x140 (ADanny's state 0x13 turns it on and off).
-    virtual void Unk7F0BAC48(bool a_bUnk);
-    virtual TINT Unk7F0BAC54();
-    virtual TINT Unk7F0BAC64();
+    virtual void SetSkiddingDisabled(bool a_bUnk);
+    virtual TINT IsSkiddingEnabled();
+    virtual TINT IsJumpDisabled();
     virtual void Unk7F0BAC6C(TINT a_iUnk);
     virtual void CheckGround();
     // Slot 53: the walk of MoveToGoal (MoveToGoal passes its goal and delta time on):
@@ -182,9 +182,9 @@ inline TBOOL AGndMotorComponent::IsOnGround()
 }
 inline TBOOL AGndMotorComponent::IsOnTerrain() { return m_iUnk80 == 1; }
 inline TVector4 AGndMotorComponent::GetGroundNormal() { return m_vUnk90; }
-inline const TVector4 &AGndMotorComponent::Unk7F0BB168() { return m_vUnkA0; }
+inline const TVector4 &AGndMotorComponent::GetJumpOverride() { return m_vUnkA0; }
 inline TFLOAT AGndMotorComponent::GetPushTime() { return m_fUnk110; }
-inline void AGndMotorComponent::Unk7F0BABB4()
+inline void AGndMotorComponent::ClearPush()
 {
     m_fUnk110 = 0.0f;
     m_vUnk120 = TVector4::VEC_ZERO;
@@ -193,16 +193,16 @@ inline TINT AGndMotorComponent::IsMovementLocked() { return m_iUnk100; }
 inline void AGndMotorComponent::SetMovementLocked(TINT a_iUnk) { m_iUnk100 = a_iUnk; }
 inline void AGndMotorComponent::SetGravityScale(TFLOAT a_fUnk) { m_fUnk104 = a_fUnk; }
 inline void AGndMotorComponent::SetFaceVelocity(TINT a_iUnk) { m_bUnk130 = a_iUnk; }
-inline void AGndMotorComponent::Unk7F0BB174(TINT a_iUnk) { m_bUnk134 = a_iUnk; }
-inline TINT AGndMotorComponent::Unk7F0BB178() { return m_bUnk134; }
+inline void AGndMotorComponent::SetSteeringEnabled(TINT a_iUnk) { m_bUnk134 = a_iUnk; }
+inline TINT AGndMotorComponent::IsSteeringEnabled() { return m_bUnk134; }
 inline TBOOL AGndMotorComponent::IsGravityEnabled() { return m_bUnk138; }
 inline void AGndMotorComponent::SetGravityDisabled(bool a_bUnk) { m_bUnk138 = !a_bUnk; }
 inline TBOOL AGndMotorComponent::IsSlidingEnabled() { return m_bUnk13C; }
 inline void AGndMotorComponent::SetSlidingDisabled(bool a_bUnk) { m_bUnk13C = !a_bUnk; }
-inline void AGndMotorComponent::Unk7F0BAC48(bool a_bUnk) { m_bUnk140 = !a_bUnk; }
-inline TINT AGndMotorComponent::Unk7F0BAC54() { return m_bUnk140; }
-inline void AGndMotorComponent::Unk7F0BB160(TINT a_iUnk) { m_iUnk144 = a_iUnk; }
-inline TINT AGndMotorComponent::Unk7F0BAC64() { return m_iUnk144; }
+inline void AGndMotorComponent::SetSkiddingDisabled(bool a_bUnk) { m_bUnk140 = !a_bUnk; }
+inline TINT AGndMotorComponent::IsSkiddingEnabled() { return m_bUnk140; }
+inline void AGndMotorComponent::SetJumpDisabled(TINT a_iUnk) { m_iUnk144 = a_iUnk; }
+inline TINT AGndMotorComponent::IsJumpDisabled() { return m_iUnk144; }
 inline void AGndMotorComponent::Unk7F0BAC6C(TINT a_iUnk) { m_iUnk168 = a_iUnk; }
 inline void AGndMotorComponent::SetMaxSpeed(TFLOAT a_fUnk) { m_fUnk60 = a_fUnk; }
 inline TFLOAT AGndMotorComponent::GetFriction()

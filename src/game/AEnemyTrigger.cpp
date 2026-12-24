@@ -61,7 +61,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
         TBOOL bAllDead = 1;
         for (TINT i = 0; i < 20; i++) {
             if (m_aPairs[i].m_pEnemy != TNULL) {
-                if (m_aPairs[i].m_pEnemy->Unk7F0C0800() != 1) {
+                if (m_aPairs[i].m_pEnemy->IsSpawned() != 1) {
                     m_aPairs[i].m_pWave->m_iUnk3C = 2;
                     TUnk80195AE0::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
                     m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;

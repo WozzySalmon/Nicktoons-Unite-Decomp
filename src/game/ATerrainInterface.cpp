@@ -259,18 +259,18 @@ void ATerrainInterface::UpdateSections()
     T2SList<ATerrainSection>::Iterator it(m_llSections3C.Begin());
     T2SList<ATerrainSection>::Iterator end(m_llSections3C.End());
     while (it != end) {
-        it->Unk7F046890();
+        it->DisableFade();
         it++;
     }
 }
 
 // Stand-ins for functions the original linker removed: their constants sit
-// between CreateSection's and Unk7F046890's, and after the last function's.
+// between CreateSection's and DisableFade's, and after the last function's.
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedA(TBOOL a_bFlag) { return a_bFlag ? -100.0f : 0.0f; }
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedB() { return 0.0f; }
 static TSTRIPPED TFLOAT ATerrainInterface_StrippedC(TBOOL a_bFlag) { return a_bFlag ? 0.0f : -1.0f; }
 
-void ATerrainSection::Unk7F046890()
+void ATerrainSection::DisableFade()
 {
     m_pUnk08->EnableSkeletonUpdate();
     TUnk7F0674F8 *pEntity = m_pUnk08;

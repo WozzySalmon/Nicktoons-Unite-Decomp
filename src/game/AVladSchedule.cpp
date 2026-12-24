@@ -67,11 +67,11 @@ void AVladSchedule::InitialiseClass()
 {
     const TINT *pList = s_aiDefaultTasks;
     g_oUnk8012913C.m_iUnk0 = 0x4F;
-    g_oUnk8012913C.Get(0x4F)->Unk7F1C27E4(0x4F, s_aVladSummonTasks, 2, pList, 11, "Vlad_Summon");
-    g_oUnk8012913C.Get(0x50)->Unk7F1C27E4(0x50, s_aVladShieldTasks, 2, TNULL, 0, "Vlad_Shield");
-    g_oUnk8012913C.Get(0x53)->Unk7F1C27E4(0x53, s_aVladTeleportTasks, 3, &lbl_80197E40, 1, "Vlad_Teleport");
-    g_oUnk8012913C.Get(0x52)->Unk7F1C27E4(0x52, s_aVladClusterTasks, 5, pList, 11, "Vlad_Cluster");
-    g_oUnk8012913C.Get(0x51)->Unk7F1C27E4(0x51, s_aVladMissileTasks, 3, pList, 11, "Vlad_Missile");
+    g_oUnk8012913C.Get(0x4F)->SetSchedule(0x4F, s_aVladSummonTasks, 2, pList, 11, "Vlad_Summon");
+    g_oUnk8012913C.Get(0x50)->SetSchedule(0x50, s_aVladShieldTasks, 2, TNULL, 0, "Vlad_Shield");
+    g_oUnk8012913C.Get(0x53)->SetSchedule(0x53, s_aVladTeleportTasks, 3, &lbl_80197E40, 1, "Vlad_Teleport");
+    g_oUnk8012913C.Get(0x52)->SetSchedule(0x52, s_aVladClusterTasks, 5, pList, 11, "Vlad_Cluster");
+    g_oUnk8012913C.Get(0x51)->SetSchedule(0x51, s_aVladMissileTasks, 3, pList, 11, "Vlad_Missile");
 }
 
 void AVladSchedule::DeinitialiseClass() {}
@@ -158,11 +158,11 @@ void AVladSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0x79:
     case 0x7B:
     case 0x7C:
-        if (Unk7F0C7660() != 0)
+        if (IsTaskTimeUp() != 0)
             OnTaskFinished(a_iUnk, 0);
         break;
     case 9:
-        if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || Unk7F0C7660() != 0)
+        if ((((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 1) || IsTaskTimeUp() != 0)
             OnTaskFinished(9, 0);
         // fall through
     default:

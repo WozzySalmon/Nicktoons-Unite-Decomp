@@ -431,11 +431,11 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
                 TObject &rObject = *pHits[i].m_pHit->m_pUnk34;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
                 pEntity->OnTouched(*(TObject *)GetOwner(), &vPosition, &pHits[i].m_vNormal, &pHits[i].m_strGroup);
-                TINT iUnk = GetOwner()->Unk7F07EB70(GetOwner()->GetState());
+                TINT iUnk = GetOwner()->GetTouchAttack(GetOwner()->GetState());
                 if (iUnk != -1 &&
-                    (!pEntity->Unk7F0846BC() ||
-                     (pEntity->Unk7F0846BC() && rObject.IsA(&AEnemy::ms_oClass) &&
-                      static_cast<ANTCharEntity *>(pEntity)->Unk7F0803B8() == GetOwner()->Unk7F0803B8())))
+                    (!pEntity->IsHostile() ||
+                     (pEntity->IsHostile() && rObject.IsA(&AEnemy::ms_oClass) &&
+                      static_cast<ANTCharEntity *>(pEntity)->GetPhasedOut() == GetOwner()->GetPhasedOut())))
                     pEntity->HandleMessage((TObject *)GetOwner(), iUnk, &vPosition);
             }
             TFLOAT fUp = -pHits[i].m_vNormal.y;
@@ -548,7 +548,7 @@ void AGndMotorComponent::MoveOwner(TFLOAT a_fDeltaTime)
                 TObject &rObject = *oHits[i].m_pHit->m_pUnk34;
                 ANTWorldEntity *pEntity = &static_cast<ANTWorldEntity &>(rObject);
                 pEntity->OnTouched(*(TObject *)GetOwner(), &vPosition, &oHits[i].m_vNormal, &oHits[i].m_strGroup);
-                TINT iUnk = GetOwner()->Unk7F07EB70(GetOwner()->GetState());
+                TINT iUnk = GetOwner()->GetTouchAttack(GetOwner()->GetState());
                 if (iUnk != -1)
                     pEntity->HandleMessage((TObject *)GetOwner(), iUnk, &vPosition);
             }
@@ -642,7 +642,7 @@ void AGndMotorComponent::Tick(TFLOAT a_fDeltaTime)
     }
 
     ANTCharEntity *pOwner = GetOwner();
-    if (pOwner->m_vTranslation.y > 200.0f && !pOwner->Unk7F084608()) {
+    if (pOwner->m_vTranslation.y > 200.0f && !pOwner->OnFellOutOfWorld()) {
         TVector4 vPos = GetOwner()->m_vTranslation;
         vPos.y = -25.0f;
         m_vVelocity.y = 0.0f;
@@ -699,15 +699,15 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
         m_vUnk20.NormaliseXZ();
     }
     TBOOL bSpeedUp = TTRUE;
-    if (GetOwner()->IsNearPathEnd() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
-        if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
-            m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
+    if (GetOwner()->IsNearPathEnd() && GetOwner()->GetDeceleration() > 0.0f && m_fUnk64 > 0.0f) {
+        if (m_fUnk64 / GetOwner()->GetDeceleration() >= fDistance / m_fUnk64) {
+            m_fUnk64 -= GetOwner()->GetDeceleration() * a_fDeltaTime;
             m_fUnk64 = TMath::Max(m_fUnk64, 0.25f);
             bSpeedUp = TFALSE;
         }
     }
     if (bSpeedUp && m_fUnk64 < m_fUnk60) {
-        TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
+        TFLOAT fStep = GetOwner()->GetAcceleration() * a_fDeltaTime;
         TFLOAT fRoom = m_fUnk60 - m_fUnk64;
         m_fUnk64 += TMath::Min(fStep, fRoom);
     }
@@ -732,7 +732,7 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
     // makes the copy.
     TVector4 vWanted = vGoal;
     TINT iResult;
-    switch (m_pMoveProbe->CheckGroundMove(vStart, vGoal, GetOwner()->Unk7F0803CC())) {
+    switch (m_pMoveProbe->CheckGroundMove(vStart, vGoal, GetOwner()->GetMoveProbeFlags())) {
     case 1:
     case 2:
         if (m_pMoveProbe->m_oObstruction.m_pObject != TNULL) {
@@ -745,7 +745,7 @@ TINT AGndMotorComponent::WalkToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelt
                 ANTCharEntity *pOwner = GetOwner();
                 TObject &rOther = *m_pMoveProbe->m_oObstruction.m_pObject->m_pUnk34;
                 ANTCharEntity &rChar = static_cast<ANTCharEntity &>(rOther);
-                if (rChar.Unk7F0803B8() != pOwner->Unk7F0803B8()) {
+                if (rChar.GetPhasedOut() != pOwner->GetPhasedOut()) {
                     iResult = 3;
                     break;
                 }
@@ -857,8 +857,8 @@ void AGndMotorComponent::Jump(TINT a_iUnk)
     if (GetOwner()->GetState() == 2)
         StopImmediate();
     TVector4 vJump(0.0f, -8.0f, 0.0f, 1.0f);
-    if (Unk7F0BB168().MagnitudeSq() > 0.0f)
-        vJump = Unk7F0BB168();
+    if (GetJumpOverride().MagnitudeSq() > 0.0f)
+        vJump = GetJumpOverride();
     Push(vJump, 0.0f, -15.0f);
     GetOwner()->SetState(0x14, -1.0f);
 }
@@ -967,14 +967,14 @@ TINT AGndMotorComponent::FlyToGoal(const AIMoveGoal_t &a_rcGoal, TFLOAT a_fDelta
         m_vUnk20.NormaliseXZ();
     }
     TBOOL bSpeedUp = TTRUE;
-    if (GetOwner()->IsNearPathEnd() && GetOwner()->Unk7F07FAB0() > 0.0f && m_fUnk64 > 0.0f) {
-        if (m_fUnk64 / GetOwner()->Unk7F07FAB0() >= fDistance / m_fUnk64) {
+    if (GetOwner()->IsNearPathEnd() && GetOwner()->GetDeceleration() > 0.0f && m_fUnk64 > 0.0f) {
+        if (m_fUnk64 / GetOwner()->GetDeceleration() >= fDistance / m_fUnk64) {
             bSpeedUp = TFALSE;
-            m_fUnk64 -= GetOwner()->Unk7F07FAB0() * a_fDeltaTime;
+            m_fUnk64 -= GetOwner()->GetDeceleration() * a_fDeltaTime;
         }
     }
     if (bSpeedUp && m_fUnk64 < m_fUnk60) {
-        TFLOAT fStep = GetOwner()->Unk7F07FAA4() * a_fDeltaTime;
+        TFLOAT fStep = GetOwner()->GetAcceleration() * a_fDeltaTime;
         TFLOAT fRoom = m_fUnk60 - m_fUnk64;
         m_fUnk64 += TMath::Min(fStep, fRoom);
     }
@@ -993,7 +993,7 @@ inline TBOOL AGndMotorEntityFilter::HitIgnorableObject(ANTWorldEntity *a_pEntity
 {
     ACollisionObject *pHit = (ACollisionObject *)a_pEntity;
     TBOOL bIgnore = TFALSE;
-    if ((TUINT)(pHit->m_iUnk3C - 1) > 1 || !GetHitEntity(pHit)->Unk7F0846CC())
+    if ((TUINT)(pHit->m_iUnk3C - 1) > 1 || !GetHitEntity(pHit)->PushesCharacters())
         bIgnore = TTRUE;
     return bIgnore;
 }

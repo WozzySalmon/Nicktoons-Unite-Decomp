@@ -40,7 +40,7 @@ public:
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TINT Unk7F0846CC() { return m_iUnk198 == 1; } // slot 54
+    virtual TINT PushesCharacters() { return m_iUnk198 == 1; } // slot 54
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     virtual void Unk7F1505B0(); // slot 84

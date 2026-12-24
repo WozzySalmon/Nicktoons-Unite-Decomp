@@ -19,7 +19,7 @@ public:
 
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule(); // slot 14
-    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TFLOAT GetSightRange(); // slot 29
     // The original's fn_7F0C3618 stores its second argument at 0xC4, so
     // this slot takes the target pointer (AAIBehaviour's declaration had
     // no argument).

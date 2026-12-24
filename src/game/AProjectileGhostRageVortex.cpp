@@ -131,7 +131,7 @@ void AProjectileGhostRageVortex::Update(TFLOAT a_fDeltaTime)
         m_aRefUnk40[i]->m_vUnk20.Set(fScale * 1.7f, fScale * 1.7f, fScale * 1.7f, 1.0f);
         m_aRefUnk40[i]->GetMatrix(oMatrix);
         TFLOAT fTurn = a_fDeltaTime * 20.0f;
-            oMatrix.Unk7F2932B8(fScale * fTurn);
+            oMatrix.RotateY2(fScale * fTurn);
         m_aRefUnk40[i]->SetMatrix(oMatrix);
         m_aRefUnk40[i]->SetPosition(oPosition);
     }

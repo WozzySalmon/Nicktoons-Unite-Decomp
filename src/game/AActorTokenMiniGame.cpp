@@ -271,7 +271,7 @@ void AActorTokenMiniGame::ShowDialog(TINT a_iString, TINT a_iUnk)
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
     TWCHAR *pText = T2Locale::ms_pSingleton->GetString(a_iString);
-    TINT iUnk = a_iUnk == 1 ? Unk7F1A228C() : 0;
+    TINT iUnk = a_iUnk == 1 ? GetPortrait() : 0;
     pUnk5C->ShowCharacterMessage(pText, iUnk);
 }
 

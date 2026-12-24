@@ -279,7 +279,7 @@ public:
     ACollisionModelSet();
     virtual ~ACollisionModelSet();
     TINT Size() __asm__("Size__18ACollisionModelSet");
-    ACollisionModel **Unk7F067888(TINT a_iIndex);
+    ACollisionModel **At(TINT a_iIndex);
     void Clear();
     void PushBack(ACollisionModel **a_ppItem);
     TBOOL Create(TModel *a_pSource);
@@ -298,7 +298,7 @@ extern const TFLOAT g_fMaxFloat __asm__("lbl_801984EC");
 
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
-    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
+    TINT Size() __asm__("Size__12TUnk7F064A34");
     TINT m_iUnk0;
 };
 
@@ -582,8 +582,8 @@ struct TUnk7F0672DCTriangle {
 
 // The array the triangles are kept in (count first, then the pointers).
 struct TUnk7F0672DCArray {
-    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
-    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
+    TINT Size() __asm__("Size__12TUnk7F064A34");
+    TUnk7F0672DCTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 };
 
 struct TUnk7F0672DCSet {
@@ -1379,9 +1379,9 @@ TBOOL CollideRayWithTriangles(const TVector4 &a_rOrigin, const TVector4 &a_rDire
                   TUnk7F0672DCSet *a_pSet, TUnk7F062DA0Filter *a_pFilter)
 {
     TINT iHits = 0;
-    for (TINT i = 0; i < a_pSet->m_oArray.Unk7F064A34(); i++) {
-        if ((*a_pSet->m_oArray.Unk7F067888(i))->m_iUnk0 == 0) {
-            TUnk7F0672DCTriangle *pTriangle = *a_pSet->m_oArray.Unk7F067888(i);
+    for (TINT i = 0; i < a_pSet->m_oArray.Size(); i++) {
+        if ((*a_pSet->m_oArray.At(i))->m_iUnk0 == 0) {
+            TUnk7F0672DCTriangle *pTriangle = *a_pSet->m_oArray.At(i);
             TFLOAT *apVertices[3];
             apVertices[0] = pTriangle->m_aVertices[0];
             apVertices[1] = pTriangle->m_aVertices[1];
@@ -1507,7 +1507,7 @@ TUnk7F065644HitVector::Iterator TUnk7F065644HitVector::InsertBefore(Iterator a_i
     return a_itInsertBefore;
 }
 
-ACollisionModel **ACollisionModelSet::Unk7F067888(TINT a_iIndex)
+ACollisionModel **ACollisionModelSet::At(TINT a_iIndex)
 {
     return &m_apUnk04[a_iIndex];
 }

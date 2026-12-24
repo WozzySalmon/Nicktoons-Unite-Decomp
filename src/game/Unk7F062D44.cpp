@@ -189,7 +189,7 @@ public:
     ACollisionModelSet() __asm__("__18ACollisionModelSet");
     virtual ~ACollisionModelSet();
     TINT Size() __asm__("Size__18ACollisionModelSet");
-    ACollisionModel **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
+    ACollisionModel **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
     void Clear() __asm__("Clear__18ACollisionModelSet");
     void PushBack(ACollisionModel **a_ppItem) __asm__("PushBack__18ACollisionModelSetPP15ACollisionModel");
     TBOOL Create(TModel *a_pSource) __asm__("Create__18ACollisionModelSetP6TModel");
@@ -205,7 +205,7 @@ extern TUnk80195910 *lbl_80195910 __asm__("lbl_80195910");
 
 // A reference count whose reader adds one (called by the section loops).
 struct TUnk7F064A34 {
-    TINT Unk7F064A34();
+    TINT Size();
     TINT m_iUnk0;
 };
 
@@ -336,8 +336,8 @@ struct TUnk7F0672DCTriangle {
 
 // The array the triangles are kept in (count first, then the pointers).
 struct TUnk7F0672DCArray {
-    TINT Unk7F064A34() __asm__("Unk7F064A34__12TUnk7F064A34");
-    TUnk7F0672DCTriangle **Unk7F067888(TINT a_iIndex) __asm__("Unk7F067888__18ACollisionModelSeti");
+    TINT Size() __asm__("Size__12TUnk7F064A34");
+    TUnk7F0672DCTriangle **At(TINT a_iIndex) __asm__("At__18ACollisionModelSeti");
 };
 
 struct TUnk7F0672DCSet {
@@ -434,11 +434,11 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (a_iUnk & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -488,11 +488,11 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (a_iFlags & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -574,11 +574,11 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk3 & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (a_iUnk3 & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -697,11 +697,11 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (a_iFlags & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -772,7 +772,7 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
     if ((a_iFlags & 1) == 0) {
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iFlags & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -847,11 +847,11 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
                                                                               TNULL, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (a_iUnk1 & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (a_iUnk1 & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             ACollisionObject *pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -928,7 +928,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
             if (!pEntry)
                 break;
             ::CollideBox(pObject, pCentre, pExtents, pEntry, a_iUnk);
-            if (pEntry->m_oUnk4.Unk7F064A34() <= 0)
+            if (pEntry->m_oUnk4.Size() <= 0)
                 pCache->ReturnOwner(pEntry);
         }
     }
@@ -946,11 +946,11 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
                                                                               pQuery->m_pUnk40, 0, 0x1F4, 0);
         for (TUINT32 i = 0; i < uiCount; i++) {
             if (pQuery->m_iUnk30 & 8) {
-                if (pResults[i].m_pEntity->Unk7F084680())
+                if (pResults[i].m_pEntity->IsCharacter())
                     continue;
             }
             if (pQuery->m_iUnk30 & 0x20) {
-                if (pResults[i].m_pEntity->Unk7F0846AC())
+                if (pResults[i].m_pEntity->IsPlayer())
                     continue;
             }
             pObject = pResults[i].m_pEntity->m_pUnk20;
@@ -964,7 +964,7 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
             if (!pEntry)
                 break;
             ::CollideBox(pObject, pCentre, pExtents, pEntry, a_iUnk);
-            if (pEntry->m_oUnk4.Unk7F064A34() <= 0)
+            if (pEntry->m_oUnk4.Size() <= 0)
                 pCache->ReturnOwner(pEntry);
         }
     }
@@ -995,7 +995,7 @@ void TUnk7F068444List::PushBack(ACollisionObject *a_pItem)
     a_pItem->m_oNode.InsertBefore(&m_oRoot);
 }
 
-TINT TUnk7F064A34::Unk7F064A34()
+TINT TUnk7F064A34::Size()
 {
     return m_iUnk0 + 1;
 }

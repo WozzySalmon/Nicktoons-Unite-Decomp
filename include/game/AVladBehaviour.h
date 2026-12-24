@@ -16,12 +16,12 @@ public:
     virtual ~AVladBehaviour(); // slot 3
 
     virtual void SelectSchedule(); // slot 14
-    virtual TFLOAT Unk7F1B9C14(); // slot 29
+    virtual TFLOAT GetSightRange(); // slot 29
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual TINT CountEnemiesNear(); // slot 67
 };
 
 // The inline override is emitted after this unit's static initialiser.
-inline TFLOAT AVladBehaviour::Unk7F1B9C14() { return g_pUnk80195B1C->m_pUnk4->m_fUnk00; }
+inline TFLOAT AVladBehaviour::GetSightRange() { return g_pUnk80195B1C->m_pUnk4->m_fUnk00; }
 
 #endif

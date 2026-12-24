@@ -49,10 +49,10 @@ void AParticle::Reset()
     m_iUnk6C = 0;
     if (m_pUnk50)
         m_pUnk50 = TNULL;
-    Unk7F22C33C();
+    OnExpired();
 }
 
-void AParticle::Unk7F22C33C()
+void AParticle::OnExpired()
 {
 }
 

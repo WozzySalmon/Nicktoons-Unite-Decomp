@@ -68,7 +68,7 @@ TUnk7F053798::TUnk7F053798(TINT a_iUnk04, TINT a_iUnk08)
     m_pUnk1C = new TUnk7F053E80[m_iUnk08];
 }
 
-void TUnk7F053798::Unk7F053870(TINT a_iUnk)
+void TUnk7F053798::Destruct(TINT a_iUnk)
 {
     if (m_pUnk10)
         TFree(m_pUnk10);

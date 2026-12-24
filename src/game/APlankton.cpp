@@ -156,9 +156,9 @@ APlankton::APlankton()
         m_apUnk754[i] = TNULL;
     Reset(1);
     m_oComponents.m_pMotor->SetUnk10(0);
-    Unk7F0C37D0();
+    CreateVoice();
     Unk7F0C3BF4(0x260);
-    Unk7F0C3C08(TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk04,
+    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk04,
                 TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk08);
     TModel *pModel;
     {
@@ -300,7 +300,7 @@ TINT APlankton::ChooseDestination()
         if (TVector4::DistanceSq(m_vTranslation, m_vUnk460) > 0.25f) {
             m_fUnk44C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
             if (ASSeqController::ms_pSingleton->IsPlaying() == 0)
-                Unk7F0C3BC8(0x264, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk14);
+                SayMaybe(0x264, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk14);
             return 1;
         }
         break;
@@ -324,7 +324,7 @@ TINT APlankton::ChooseDestination()
     return 0;
 }
 
-TFLOAT APlankton::Unk7F080494()
+TFLOAT APlankton::GetChargeTime()
 {
     TFLOAT fA = (TFLOAT)m_iUnk180;
     TFLOAT fB = (TFLOAT)m_iUnk17C * 0.5f;
@@ -437,7 +437,7 @@ TINT APlankton::KnockBack(TObject &a_rObject, TVector4 *a_pPosition)
     vPush.Normalise();
     vPush.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
     m_oComponents.m_pMotor->Push(vPush, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
-    m_oComponents.m_pMotor->Unk7F0BB174(1);
+    m_oComponents.m_pMotor->SetSteeringEnabled(1);
     FindComponent<APlanktonSchedule>()->StartSchedule(0x8E);
     return 1;
 }
@@ -547,7 +547,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk438)
         UpdateMinionSpawning(a_fDeltaTime);
     if (m_iUnk428 == 0 && !ASSeqController::ms_pSingleton->IsPlaying())
-        Unk7F0C3BC8(0x262, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk0C);
+        SayMaybe(0x262, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk0C);
 }
 
 void APlankton::Unk7F1080C8() {}
@@ -645,7 +645,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
     } else if (pFrame->m_strName == s_strPlanktonFleeDown.m_oString) {
         SetState(0x16, -1.0f);
         if (!ASSeqController::ms_pSingleton->IsPlaying())
-            Unk7F0C3BC8(0x261, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk10);
+            SayMaybe(0x261, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk10);
     } else if (pFrame->m_strName == s_strPlanktonFleeLand.m_oString) {
         TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
         TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
@@ -816,7 +816,7 @@ void APlankton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEnt
         }
     } else if (pFrame->m_strName == s_strPlanktonStunnedFlinch.m_oString) {
         m_iUnk3BC = -1;
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         PlayLoopingAnimation(s_strPlanktonStunnedLoop.m_oString);
     }
     AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -849,7 +849,7 @@ TINT APlankton::GetNumMinions()
     return TUnk80195AE0::ms_pSingleton->GetNumOut(5) + TUnk80195AE0::ms_pSingleton->GetNumOut(4);
 }
 
-TFLOAT APlankton::Unk7F0C3D00()
+TFLOAT APlankton::GetBossHealthFraction()
 {
     return m_fUnk75C;
 }

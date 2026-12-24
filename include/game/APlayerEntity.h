@@ -47,16 +47,16 @@ public:
     virtual TVector4 GetCentre(); // slot 29
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
-    virtual TINT Unk7F0846AC(); // slot 50
+    virtual TINT IsPlayer(); // slot 50
     virtual TINT IsInvulnerable(); // slot 82
     virtual TBOOL SetInvulnerable(TINT a_iUnk); // slot 83
-    virtual TBOOL Unk7F07DB8C(); // slot 84
+    virtual TBOOL IsGuarded(); // slot 84
     virtual TINT IsAttacking(); // slot 94
     virtual TINT IsShielding(); // slot 97
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
-    virtual void Unk7F07F678(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
+    virtual void ShowPhased(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
     virtual void AddLife(TINT a_iUnk); // slot 122
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125
@@ -81,7 +81,7 @@ public:
     void ClearQueuedVoice();
     // Takes control of a_pTarget (its slot 33 with 0x8B); 1 when it did.
     TINT StartPossession(ANTCharEntity *a_pTarget);
-    TINT Unk7F0A6908();
+    TINT GetPossessionCost();
 
     void CreateHUD(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
@@ -102,7 +102,7 @@ public:
     void MoveCarriedBomb();
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
     TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
-    void Unk7F0A55FC();
+    void ResetHeldPropLook();
     // TUnk7F01D234's functions (game/ACamera.cpp), called on this object.
     void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__12TUnk7F01D234");
     void ReleaseWeaponPicture() __asm__("ReleaseWeaponPicture__12TUnk7F01D234");
@@ -138,7 +138,7 @@ public:
     // True when m_iUnk2E4 and m_iUnk2F4 add up to nothing left (ABob's
     // "FireBubbles" then does nothing).
     TBOOL IsEmpty() const TSTRIPPED;
-    // The word at 0x2E4 (the energy that HasEnergy and Unk7F0A6908 pay from).
+    // The word at 0x2E4 (the energy that HasEnergy and GetPossessionCost pay from).
     TINT GetUnk2E4() const TSTRIPPED;
     // ANTCharEntity's slot 33 tests it as a TBOOL before scaling a hit.
     TBOOL HasUnk2F4() const TSTRIPPED;
@@ -173,13 +173,13 @@ public:
     virtual void OnCommandButton(TINT a_iUnk); // slot 151
     virtual void SwitchToPlayer(TINT a_iPlayer) __asm__("SwitchToPlayerImpl__FP13APlayerEntityi"); // slot 152: SwitchToPlayerImpl reads the player index in r4 (5 = none)
     virtual TBOOL TryAttack(TINT a_iUnk, ANTWorldEntity *a_pOther); // slot 153
-    virtual TINT Unk7F0A3AE0(); // slot 154
-    virtual TBOOL Unk7F0A3BDC(); // slot 155
-    virtual void Unk7F0A3CFC(); // slot 156
-    virtual void Unk7F0A3D8C(TINT a_iUnk); // slot 157
+    virtual TINT IsStunEffectOn(); // slot 154
+    virtual TBOOL CanSwitchWeapon(); // slot 155
+    virtual void OnJumpPressed(); // slot 156
+    virtual void OnJumpButton(TINT a_iUnk); // slot 157
     virtual TFLOAT GetEffectHeight() = 0; // slot 158: pure, returns a float (AJimmy's fn_7F0997C4 loads f1)
-    virtual void Unk7F0A7654(); // slot 159
-    virtual TBOOL Unk7F0A56A8(); // slot 160
+    virtual void OnKilledEnemy(); // slot 159
+    virtual TBOOL CanSwapPlayer(); // slot 160
     virtual void DropBomb(); // slot 161
     virtual void Attack(TINT); // slot 162
     virtual TBOOL CanAttack(TINT); // slot 163
@@ -205,8 +205,8 @@ public:
     virtual TFLOAT GetIdleDelay(); // slot 180
     virtual void Unk7F0A3F30() __asm__("fn_7F0A3F30"); // slot 181
     virtual TBOOL ShouldSayOutOfEnergy(); // slot 182
-    virtual TBOOL Unk7F0A4044(); // slot 183
-    virtual TBOOL Unk7F0A4120(); // slot 184
+    virtual TBOOL RollVoiceChance(); // slot 183
+    virtual TBOOL RollQueuedVoiceChance(); // slot 184
     virtual void SayOutOfEnergy(); // slot 185
     virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
     virtual void QueueVoice(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
@@ -220,7 +220,7 @@ public:
     virtual const TCHAR *GetCharacterName() = 0; // slot 195: pure; returns the character's name ("Bob")
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT); // slot 197
-    virtual TINT Unk7F0A772C(); // slot 198 (returns an int)
+    virtual TINT PlaysPhaseSound(); // slot 198 (returns an int)
 
     TINT m_iUnk2E0;                // 0x2E0: starts at 100
     TINT m_iUnk2E4;               // 0x2E4: AWeaponQuarterBackGear's state test

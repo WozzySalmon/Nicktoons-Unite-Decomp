@@ -24,5 +24,5 @@ void ADoomsdayTrooperShielded::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4
 }
 
 // After the static initialiser, in the original's emission order.
-inline TINT ADoomsdayTrooperShielded::Unk7F0D17D0() { return 1; }
+inline TINT ADoomsdayTrooperShielded::IsShieldedType() { return 1; }
 inline TINT ADoomsdayTrooperShielded::GetEnemyType() { return 8; }

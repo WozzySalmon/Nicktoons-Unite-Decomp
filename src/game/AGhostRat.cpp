@@ -69,7 +69,7 @@ AGhostRat::AGhostRat()
 
     GetChar().m_fUnk158 = g_pUnk80195B40->m_fUnk4;
     GetChar().m_fUnk15C = g_pUnk80195B40->m_fUnk8;
-    GetChar().GetAnimatable()->GetModelRef()->Unk7F05D870();
+    GetChar().GetAnimatable()->GetModelRef()->SetPhase1();
     ANTCharEntity *pChar2 = static_cast<ANTCharEntity *>(this);
     TUnk80195D40::ms_pSingleton->AddShadow(pChar2, 0.85f);
     m_iUnk180 = pChar2->m_iUnk17C = g_pUnk80195B40->m_iUnk0;
@@ -137,7 +137,7 @@ void AGhostRat::CreateSchedule()
 void AGhostRat::Reset(TINT a_iUnk)
 {
     AEnemy::Reset(a_iUnk);
-    static_cast<ANTCharEntity *>(this)->Unk7F07F5BC(a_iUnk);
+    static_cast<ANTCharEntity *>(this)->SetPhasedOut(a_iUnk);
     if (a_iUnk != 0) {
         m_fUnk420 = g_pUnk80195B40->m_fUnkC;
         m_pUnk400 = TNULL;
@@ -152,7 +152,7 @@ void AGhostRat::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 
     if (IsPlayerAttack((TINT)a_iUnk) || IsPropAttack((TINT)a_iUnk)) {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        if (pChar->m_iUnk2B4 == 0 && Unk7F0BE018(-1) == TFALSE) {
+        if (pChar->m_iUnk2B4 == 0 && IsInHitCooldown(-1) == TFALSE) {
             OnDeath();
             AGhostRatSchedule *pSchedule = ((ANTWorldEntity *)pChar)->FindComponent<AGhostRatSchedule>();
             pSchedule->StartSchedule(0x5E);
@@ -164,17 +164,17 @@ void AGhostRat::OnDeath()
 {
     m_iUnk3D8 = 0;
     m_iUnk3DC = 0;
-    Unk7F07F678(0);
-    Unk7F07F5BC(0);
+    ShowPhased(0);
+    SetPhasedOut(0);
     AEnemy::OnDeath();
 }
 
-void AGhostRat::Unk7F07F5BC(TINT a_iUnk)
+void AGhostRat::SetPhasedOut(TINT a_iUnk)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
-    ANTCharEntity::Unk7F07F5BC(a_iUnk);
-    Unk7F07F678(a_iUnk);
+    ANTCharEntity::SetPhasedOut(a_iUnk);
+    ShowPhased(a_iUnk);
 
     if (a_iUnk != 0) {
         pChar->m_pUnk20->m_iUnk38 = 0;
@@ -218,11 +218,11 @@ TBOOL AGhostRat::CanSteal()
     return bResult;
 }
 
-void AGhostRat::Unk7F0F7F00()
+void AGhostRat::Disappear()
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    Unk7F07F5BC(0);
-    pChar->m_iUnk164 = Unk7F0803CC() & ~4;
+    SetPhasedOut(0);
+    pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
     NotifyRemoved();
 
     m_pUnk400->m_iUnk1AC -= (m_pUnk400->m_iUnk1AC > 0 ? 1 : 0);
@@ -233,7 +233,7 @@ void AGhostRat::Unk7F0F7FA0()
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
 
     m_fUnk420 = g_pUnk80195B40->m_fUnkC;
-    pChar->m_iUnk164 = Unk7F0803CC() & ~4;
+    pChar->m_iUnk164 = GetMoveProbeFlags() & ~4;
 }
 
 // Inline virtual functions are written after the static initialiser.

@@ -30,7 +30,7 @@ public:
     virtual void OnLifeTimeEnd();
 
     void SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2);
-    void Unk7F184C44(TINT a_iUnk);
+    void SetHand(TINT a_iUnk);
     void RollMatrix(TFLOAT a_fValue);
     void SetOffset(const TVector4 &a_rVec);
     void SetSpiral(TFLOAT a_fValue1, TFLOAT a_fValue2);

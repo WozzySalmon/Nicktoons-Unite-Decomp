@@ -46,7 +46,7 @@ void TUnk7F1D0750::OpenSaveState()
 {
     AGoddardSaveState *pState = new AGoddardSaveState();
     m_pUnk9C = pState;
-    pState->Unk7F1D77BC((TINT)this);
+    pState->SetOpener((TINT)this);
     AGameStateController::ms_pSingleton->Unk7F011918(m_pUnk9C);
 }
 

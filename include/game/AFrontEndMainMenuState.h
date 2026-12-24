@@ -32,9 +32,9 @@ public:
     void Unk7F006DFC();
     TBOOL LoadLevel(TINT a_iLevel);
     void SetPicture(const TCHAR *a_szName);
-    void Unk7F007518();
+    void HideBackground();
     void SetMenu(TUnk7F00B270 *a_pMenu);
-    void Unk7F0076A0(TINT a_iUnk);
+    void StartLevel(TINT a_iUnk);
 
     TUnk7F00B270 *m_pUnk58;   // 0x58
     TINT m_iUnk5C;            // 0x5C

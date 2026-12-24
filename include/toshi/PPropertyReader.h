@@ -138,8 +138,8 @@ public:
 
     // Two no-op casts of GetTObject() used by Serialise. Their names are the
     // addresses: no Toshi decomp has them. Defined in TGUIDeserialisable.cpp.
-    TObject *Unk7F2612B4() const;
-    TObject *Unk7F2612D4() const;
+    TObject *GetTextureSection() const;
+    TObject *GetStyle() const;
 
 private:
     void ReleaseReference();

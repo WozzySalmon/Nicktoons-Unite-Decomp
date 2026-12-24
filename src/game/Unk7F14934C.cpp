@@ -12,7 +12,7 @@
 
 // The helper at fn_7F0D11F4 tests one pointer against the first word of the
 // argument; the code here passes 0 and the address of a model reference.
-TBOOL Unk7F0D11F4(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
+TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
 extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -59,7 +59,7 @@ void TUnk7F14934C::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
         m_aUnk0[1] = lbl_801958A0->CreateInstance(a_rName2);
 
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk0[i])) {
+        if (RefDiffers(0, &m_aUnk0[i])) {
             m_aUnk0[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aUnk0[i]->m_uiUnk14 |= 0x10;
             m_aUnk0[i]->SetVisible(1);
@@ -74,14 +74,14 @@ void TUnk7F14934C::SetVisible(TINT a_iUnk)
 {
     m_oUnk8->SetVisible(a_iUnk);
     m_aUnk0[0]->SetVisible(a_iUnk);
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->SetVisible(a_iUnk);
 }
 
 void TUnk7F14934C::Update(const TMatrix44 &a_rMatrix, TFLOAT a_fScale)
 {
     m_aUnk0[0]->AddTurn(m_fUnkC * a_fScale);
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->AddTurn(m_fUnk10 * a_fScale);
 
     TMatrix44 oMatrix = a_rMatrix;
@@ -92,14 +92,14 @@ void TUnk7F14934C::PlaceModels(const TMatrix44 &a_rMatrix)
 {
     m_oUnk8->SetMatrix(a_rMatrix);
     m_aUnk0[0]->SetPosition(a_rMatrix.GetTranslation());
-    if (Unk7F0D11F4(0, &m_aUnk0[1]))
+    if (RefDiffers(0, &m_aUnk0[1]))
         m_aUnk0[1]->SetPosition(a_rMatrix.GetTranslation());
 }
 
 void TUnk7F14934C::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++) {
-        if (Unk7F0D11F4(0, &m_aUnk0[i]))
+        if (RefDiffers(0, &m_aUnk0[i]))
             m_aUnk0[i]->UpdateBillboard();
     }
 }

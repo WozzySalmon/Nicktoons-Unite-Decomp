@@ -56,7 +56,7 @@ public:
     virtual void OnDeactivate();
     virtual TINT CheckForControllerRemoval();
 
-    void Unk7F1C83C0(TINT a_iValue);
+    void SetVibrationAllowed(TINT a_iValue);
 
     AFlyStringStorage m_Unk58;  // 0x58
     ALetterBoxHudElement m_Hud; // 0x64

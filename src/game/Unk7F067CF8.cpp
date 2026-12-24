@@ -63,7 +63,7 @@ ACollisionModelInstance::ACollisionModelInstance()
 {
 }
 
-void ACollisionModelInstance::Unk7F067DFC(TINT a_iMode)
+void ACollisionModelInstance::Destruct(TINT a_iMode)
 {
     if (a_iMode & 1)
         TFree(this);

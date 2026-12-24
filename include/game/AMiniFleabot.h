@@ -31,7 +31,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void OnDeath(); // slot 46
-    virtual TINT Unk7F08470C(); // slot 56
+    virtual TINT CanBeFrozen(); // slot 56
     virtual void GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut); // slot 126
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual AMiniFleabotBehaviour *CreateBehaviour(); // slot 134
@@ -41,8 +41,8 @@ public:
     virtual void UpdateStateAnimation(TFLOAT a_fDeltaTime); // slot 141
     virtual TINT GetEnemyType(); // slot 145
     virtual void Reset(TINT a_iUnk); // slot 147
-    virtual TBOOL Unk7F080464(); // slot 104
-    virtual TBOOL Unk7F08046C(); // slot 105
+    virtual TBOOL CanBeKnockedDown(); // slot 104
+    virtual TBOOL CanBeLaunched(); // slot 105
     virtual void UpdateJump(TFLOAT a_fDeltaTime); // slot 179 (new)
 
     // Non-virtual helpers, all before the static initialiser.

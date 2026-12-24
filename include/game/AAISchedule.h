@@ -5,7 +5,7 @@
 #include "game/TUnk7F1C27E4.h"
 #include "toshi/T2Map.h"
 
-inline TFLOAT AAIScheduleManager::Unk7F0E8424() const
+inline TFLOAT AAIScheduleManager::GetTaskTimeLimit() const
 {
     if (m_pUnk4 != TNULL)
         return (*m_pUnk4)[m_iUnk0].m_fUnk4;

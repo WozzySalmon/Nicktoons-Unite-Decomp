@@ -21,7 +21,7 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3); // slot 32
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual TFLOAT GetEyeHeight(); // slot 36
-    virtual TBOOL Unk7F084694(); // slot 47
+    virtual TBOOL IsAttackableProp(); // slot 47
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     void Freeze(ANTWorldEntity *a_pEntity);

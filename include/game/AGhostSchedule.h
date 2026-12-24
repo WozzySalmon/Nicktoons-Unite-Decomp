@@ -32,11 +32,11 @@ public:
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual TFLOAT GetAttackWaitTime(); // slot 19
     virtual TINT Unk7F0DC1C0(); // slot 27
 
     // A function the original linker removed: its -1.0f stays in .rodata
-    // after Unk7F0C7600's 0.5f, just before the vtable.
+    // after GetAttackWaitTime's 0.5f, just before the vtable.
     static TSTRIPPED TFLOAT StrippedNegOne();
 
     TINT m_iUnk58; // 0x58

@@ -32,24 +32,24 @@ public:
     virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
+    virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
-    virtual TFLOAT Unk7F1B9C14(); // slot 29: inline, emitted after the static initialiser
+    virtual TFLOAT GetSightRange(); // slot 29: inline, emitted after the static initialiser
 
-    // The attack id Unk7F0D20E8 picks (8, 9 or 10; slot 14 also tests -1).
+    // The attack id ChooseAttack picks (8, 9 or 10; slot 14 also tests -1).
     // An enum, not an int: GCC only uses its case-cost table for int switch
     // indexes, and slot 14's case tree is the one built without it.
     enum TUnkAttackId {
         TUnkAttackId_None = -1
     };
 
-    TUnkAttackId Unk7F0D20E8(TFLOAT a_fUnk);
+    TUnkAttackId ChooseAttack(TFLOAT a_fUnk);
 
     TINT m_iUnk120;                 // 0x120: the last chosen attack id
     TUINT8 m_aUnk124[0x130 - 0x124]; // 0x124..0x12F
 };
 
-inline TFLOAT ADoomsdayTrooperBehaviour::Unk7F1B9C14()
+inline TFLOAT ADoomsdayTrooperBehaviour::GetSightRange()
 {
     return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk00;
 }

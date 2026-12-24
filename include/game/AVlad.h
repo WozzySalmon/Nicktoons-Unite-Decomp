@@ -39,7 +39,7 @@ public:
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual void SetFrozen(TINT a_iUnk); // slot 156
     virtual TINT IsKnockedDown(); // slot 158
-    virtual TFLOAT Unk7F0C3D00(); // slot 179
+    virtual TFLOAT GetBossHealthFraction(); // slot 179
     virtual void FindPoints(); // slot 180
 
     void UpdatePhase();

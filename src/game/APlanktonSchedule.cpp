@@ -46,14 +46,14 @@ void APlanktonSchedule::InitialiseClass()
 {
     const void *pList = TNULL;
     g_oUnk80129924.m_iUnk0 = 0x8A;
-    g_oUnk80129924.Get(0x8A)->Unk7F1C27E4(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
+    g_oUnk80129924.Get(0x8A)->SetSchedule(0x8A, s_aPlanktonBombardTasks, 3, pList, 0, "PlanktonSchedule_Bombard");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8B)->Unk7F1C27E4(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
-    g_oUnk80129924.Get(0x8C)->Unk7F1C27E4(0x8C, s_aPlanktonDashTasks, 6, &lbl_80197E5C, 1, "PlanktonSchedule_Dash");
+    g_oUnk80129924.Get(0x8B)->SetSchedule(0x8B, s_aPlanktonLaserTasks, 2, pList, 0, "PlanktonSchedule_Laser");
+    g_oUnk80129924.Get(0x8C)->SetSchedule(0x8C, s_aPlanktonDashTasks, 6, &lbl_80197E5C, 1, "PlanktonSchedule_Dash");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8D)->Unk7F1C27E4(0x8D, s_aPlanktonFleeTasks, 2, pList, 0, "PlanktonSchedule_Flee");
+    g_oUnk80129924.Get(0x8D)->SetSchedule(0x8D, s_aPlanktonFleeTasks, 2, pList, 0, "PlanktonSchedule_Flee");
     pList = TNULL;
-    g_oUnk80129924.Get(0x8E)->Unk7F1C27E4(0x8E, s_aPlanktonStunnedTasks, 4, pList, 0, "PlanktonSchedule_Stunned");
+    g_oUnk80129924.Get(0x8E)->SetSchedule(0x8E, s_aPlanktonStunnedTasks, 4, pList, 0, "PlanktonSchedule_Stunned");
 }
 
 void APlanktonSchedule::DeinitialiseClass() {}
@@ -99,7 +99,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xB4:
     case 0xB7:
     case 0xBB:
-        if (!Unk7F0C7660())
+        if (!IsTaskTimeUp())
             return;
         if (((ANTCharEntity *)m_pUnk0C)->m_pAnimD0->IsPlayingAnimation(s_strStunned.m_oString))
             return;
@@ -118,7 +118,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
     case 0xB8: {
         TFLOAT fLimit = m_pUnk18->m_fUnkC;
-        if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->Unk7F080494())
+        if (fLimit <= ((ANTCharEntity *)m_pUnk0C)->GetChargeTime())
             return;
         OnTaskFinished(0xB8, 0);
         break;
@@ -126,7 +126,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     case 0xB6:
     case 0xB9:
     case 0xBA:
-        if (!Unk7F0C7660())
+        if (!IsTaskTimeUp())
             return;
         OnTaskFinished(a_iUnk, 0);
         break;
@@ -146,7 +146,7 @@ void APlanktonSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT APlanktonSchedule::Unk7F0C7600()
+TFLOAT APlanktonSchedule::GetAttackWaitTime()
 {
     // m_pUnk0C is the ANTCharEntity part, 0x10 into the boss.
     switch (((APlankton *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk428) {

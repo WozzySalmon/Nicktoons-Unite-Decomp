@@ -21,12 +21,12 @@ public:
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime);  // slot 17
 
     // Written out of line after the static initialiser.
-    virtual TFLOAT Unk7F0C7630(); // slot 23
+    virtual TFLOAT GetAttackMoveTime(); // slot 23
 
     // Stand-in for an inline member the original linker removed.
     static TSTRIPPED TFLOAT StrippedConstant();
 };
 
-inline TFLOAT APhaseSoldierSchedule::Unk7F0C7630() { return 0.7f; }
+inline TFLOAT APhaseSoldierSchedule::GetAttackMoveTime() { return 0.7f; }
 
 #endif

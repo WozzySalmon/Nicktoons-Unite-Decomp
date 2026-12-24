@@ -219,7 +219,7 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
     m_pUnk6C->m_uiFlags &= ~1;
 }
 
-void AFrontEndMainMenuState::Unk7F007518()
+void AFrontEndMainMenuState::HideBackground()
 {
     SetPicture(TNULL);
     m_pUnk6C->m_uiFlags |= 1;
@@ -257,7 +257,7 @@ void AFrontEndMainMenuState::SetMenu(TUnk7F00B270 *a_pMenu)
     m_pUnk58 = a_pMenu;
 }
 
-void AFrontEndMainMenuState::Unk7F0076A0(TINT a_iUnk)
+void AFrontEndMainMenuState::StartLevel(TINT a_iUnk)
 {
     m_iUnk60 = a_iUnk;
     m_iUnk5C = 1;

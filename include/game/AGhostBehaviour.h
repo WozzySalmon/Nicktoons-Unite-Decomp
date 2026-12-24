@@ -28,7 +28,7 @@ public:
     virtual void OnScheduleStarted(TINT a_iUnk);          // slot 11
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk); // slot 12
     virtual void SelectSchedule();                     // slot 14
-    virtual TFLOAT Unk7F1B9C14();                   // slot 29
+    virtual TFLOAT GetSightRange();                   // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
     virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
@@ -36,27 +36,27 @@ public:
     virtual TINT GetNumPointsAroundTarget();                     // slot 61
     virtual TFLOAT GetPersonalSpaceFactor();                  // slot 62
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
-    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
+    virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66
     // Slot 67: AGhost's slot 179 passes its own arguments on; this ignores them.
     virtual void OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector); // slot 67
 
-    AEnemy *Unk7F0D9640();
+    AEnemy *GetGhostEnemy();
     // The ghost that owns this behaviour (m_pUnk0C is its ANTCharEntity part,
     // 0x10 into the AGhost); the -0x10 folds into field offsets.
     AGhost *GetGhost() const TSTRIPPED;
     void SelectCombatSchedule();
-    void Unk7F0D9CF4();
+    void SelectPossessSchedule();
     // Returns by value (r3 is the result, r4 is this).
     TVector4 FindDashPosition();
     TINT ChooseWeapon(TFLOAT a_fDistance);
-    TINT Unk7F0DA7B8();
+    TINT FindPossessTarget();
     void ReleaseTarget();
-    void Unk7F0DAAB0();
-    TBOOL Unk7F0DAB34(void *a_pEntity);
-    TBOOL Unk7F0DABB8(void *a_pEntity);
+    void CancelPossession();
+    TBOOL SetPossessTarget(void *a_pEntity);
+    TBOOL CanPossess(void *a_pEntity);
     // Functions the original linker removed: their constants stay in
-    // .rodata (0.0f and 3.5f before Unk7F0DABB8's 0.0f, -1.0f after it,
+    // .rodata (0.0f and 3.5f before CanPossess's 0.0f, -1.0f after it,
     // just before the vtable).
     static TSTRIPPED TFLOAT StrippedZero();
     static TSTRIPPED TFLOAT StrippedThreeAndAHalf();
@@ -70,7 +70,7 @@ public:
 // The two inline slots and the inline destructor, emitted after the static
 // initialiser (like the original's fn_7F0DAD30/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
-inline TFLOAT AGhostBehaviour::Unk7F1B9C14() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
+inline TFLOAT AGhostBehaviour::GetSightRange() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
 inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }

@@ -28,9 +28,9 @@ public:
     void ResetPathProgress();
     TBOOL IsPlayerTooFar();
     TBOOL Unk7F0B558C();
-    void *Unk7F0B5594();
-    void Unk7F0B559C();
-    void Unk7F0B55A8();
+    void *GetEscortFlag();
+    void ClearEscortFlag();
+    void SetEscortFlag();
 
     // Stand-ins for the removed inline members whose strings and constants
     // stay in the original's .rodata between "bad_alloc" and the vtable.

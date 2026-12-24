@@ -27,7 +27,7 @@ public:
     virtual void ResetComponent(); // ResetComponent
     virtual void Tick(TFLOAT a_fDeltaTime); // Tick
 
-    void Unk7F1BCC74();
+    void DrawWaypoints();
     void Unk7F1BCC78();
 
     void Stop(TBOOL a_bStopMotor);

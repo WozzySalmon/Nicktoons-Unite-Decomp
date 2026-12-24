@@ -42,7 +42,7 @@ void TUnk7F1E6E18::Burst()
         TFLOAT fStep = lbl_801984D0 / (TFLOAT)(TUINT)m_iUnk4;
         for (TUINT i = 0; i < (TUINT)m_iUnk4; i++) {
             AParticle *pParticle = pEmitter->EmitOne();
-            m_oUnk10.Unk7F293358(fStep);
+            m_oUnk10.RotateZ2(fStep);
             if (pParticle) {
                 TVector4 vVelocity = pParticle->m_vUnk20;
                 TFLOAT fSpeed = vVelocity.Magnitude();

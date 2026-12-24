@@ -283,13 +283,13 @@ void APropPlatform::UpdateRotation(TUnk7F14E150 a_oEntry, TFLOAT a_fDeltaTime)
     TMatrix44 oMatrix = GetTransform();
     TFLOAT fStep = (a_fDeltaTime / m_fUnk214) * m_fUnk218;
     if (m_fUnk21C + a_fDeltaTime >= m_fUnk214) {
-        oMatrix.Unk7F2932B8(m_fUnk218 - m_fUnk210);
+        oMatrix.RotateY2(m_fUnk218 - m_fUnk210);
         m_iUnk224 = 1;
         m_iUnk220 = 0;
         m_fUnk210 = 0.0f;
         m_fUnk21C = 0.0f;
     } else {
-        oMatrix.Unk7F2932B8(fStep);
+        oMatrix.RotateY2(fStep);
         m_fUnk210 += fStep;
         m_fUnk21C += a_fDeltaTime;
     }

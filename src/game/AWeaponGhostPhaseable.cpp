@@ -28,7 +28,7 @@ AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);
         m_pUnk04 = pManager->CreateInstance(oName);
     }
-    m_pUnk04->Unk7F05D870();
+    m_pUnk04->SetPhase1();
     m_pUnk04->m_uiUnk14 &= ~8;
     m_pUnk04->SetBlendModeAlpha();
     m_pUnk04->SetVisible(1);

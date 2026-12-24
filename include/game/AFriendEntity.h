@@ -51,9 +51,9 @@ public:
     void CreateHelper();
     void SetHudElement(TUnk7F01D9B8 *a_pHudElement);
     void ShowHudElement(TINT a_iUnk);
-    void Unk7F076760(TINT a_iUnk, TINT a_iRange);
+    void SayMaybe(TINT a_iUnk, TINT a_iRange);
     void Unk7F07678C(TINT a_iUnk);
-    void Unk7F0767A0(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
+    void SetIdleSound(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2);
 
     TUnk7F01D9B8 *m_pHudElement;  // 0x2E0
     TINT m_iUnk2E4;               // 0x2E4

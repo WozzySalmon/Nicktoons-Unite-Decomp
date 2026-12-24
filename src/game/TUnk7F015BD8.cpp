@@ -8,7 +8,7 @@ TUnk7F015BD8::~TUnk7F015BD8()
     m_oRecords.ClearRecords();
 }
 
-void TUnk7F015C24::Unk7F015C28()
+void TUnk7F015C24::ReleaseNodes()
 {
     Iterator it;
     for (it = Begin(); it != End(); ++it)

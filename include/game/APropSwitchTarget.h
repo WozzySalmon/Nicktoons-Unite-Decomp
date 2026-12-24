@@ -17,9 +17,9 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void HandleMessage(void *a_pUnk, TINT a_iKey, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
-    virtual TBOOL Unk7F084694() { return APropSwitch::Unk7F08469C(); } // slot 47
-    virtual TINT IsDead() { return APropSwitch::Unk7F08469C() ^ 1; } // slot 45
-    virtual TBOOL Unk7F08469C() { return TFALSE; } // slot 48
+    virtual TBOOL IsAttackableProp() { return APropSwitch::CanInteract(); } // slot 47
+    virtual TINT IsDead() { return APropSwitch::CanInteract() ^ 1; } // slot 45
+    virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 
     TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194

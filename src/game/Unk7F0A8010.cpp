@@ -22,7 +22,7 @@ TUnk7F0A8010::TUnk7F0A8010(APlayerEntity *a_pPlayer)
     m_pPlayer = a_pPlayer;
 }
 
-void TUnk7F0A8010::Unk7F0A806C(TINT a_iFlags)
+void TUnk7F0A8010::Destruct(TINT a_iFlags)
 {
     if (a_iFlags & 1)
         TFree(this);

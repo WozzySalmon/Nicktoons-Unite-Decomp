@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The two objects ACalamitous's Unk7F11A3C0 reads at the entity's 0x3C and
+// The two objects ACalamitous's SetMarkersFlag reads at the entity's 0x3C and
 // 0x40. The word at 0x20 is a state (5 selects the second virtual call), and
 // the vtable pointer is at 0x24; the function called is slot 9.
 class TUnk7F11A3C0Base {

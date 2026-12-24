@@ -17,7 +17,7 @@ void *TUnk801956C8::ms_pSingleton = TNULL;
 TUnk801956CC *TUnk801956CC::ms_pSingleton = TNULL;
 void *TUnk801956D0::ms_pSingleton = TNULL;
 
-void Unk7F02FE88()
+void LoadFonts()
 {
     TUnk801956C0::ms_pSingleton = static_cast<TUnk801956C0 *>(Unk7F2ADD64("Rekord_16"));
     TUnk801956C4::ms_pValue = Unk7F2ADD64("CCThatsAllFolks_18");
@@ -26,7 +26,7 @@ void Unk7F02FE88()
     TUnk801956D0::ms_pSingleton = Unk7F2ADD64("DebugFont");
 }
 
-void Unk7F02FEF4()
+void FreeFonts()
 {
     Unk7F2ADDA4(TUnk801956C0::ms_pSingleton);
     TUnk801956C0::ms_pSingleton = TNULL;

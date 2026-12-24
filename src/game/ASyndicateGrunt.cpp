@@ -234,7 +234,7 @@ void ASyndicateGrunt::OnDeath()
     AEnemy::OnDeath();
 }
 
-void ASyndicateGrunt::Unk7F07E24C()
+void ASyndicateGrunt::StartKnockback1()
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
@@ -247,7 +247,7 @@ void ASyndicateGrunt::Unk7F07E24C()
         static_cast<ANTWorldEntity *>(this)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
-void ASyndicateGrunt::Unk7F0804C4()
+void ASyndicateGrunt::StartHitCooldown()
 {
     TFLOAT *pf = &static_cast<ANTCharEntity *>(this)->m_fUnk178;
     switch (m_iUnk400) {
@@ -395,7 +395,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
         m_oComponents.m_pMotor->StopImmediate();
     } else if (pFrame->m_strName == s_strRestartSG.m_oString) {
         m_oComponents.m_pMotor->SetFaceVelocity(1);
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->StopImmediate();
         if (IsDead() == 0) {
             if (GetUnk2B4() != 1)
@@ -405,7 +405,7 @@ void ASyndicateGrunt::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *
         }
     } else if (pFrame->m_strName == s_strKnockBackSG.m_oString) {
         if (GetState() != 0xC && GetState() != 0xD) {
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
             if (IsDead() == 0) {
                 if (GetUnk2B4() != 0)
                     SetState(2, -1.0f);
@@ -423,13 +423,13 @@ void ASyndicateGrunt::SetState(TINT a_iState, TFLOAT a_fTime)
         return;
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB
         && a_iState != 0xC && a_iState != 0xD) {
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         m_oComponents.m_pMotor->SetFaceVelocity(1);
     }
     AEnemy::SetState(a_iState, a_fTime);
 }
 
-void ASyndicateGrunt::Unk7F07E49C(const TVector4 &a_rcDirection)
+void ASyndicateGrunt::StartKnockback3(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
@@ -439,7 +439,7 @@ void ASyndicateGrunt::Unk7F07E49C(const TVector4 &a_rcDirection)
     ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x27);
 }
 
-void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
+void ASyndicateGrunt::StartKnockback2(const TVector4 &a_rcDirection)
 {
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(this);
     if (pEntity->m_iUnk2B4 == 1) {
@@ -449,26 +449,26 @@ void ASyndicateGrunt::Unk7F07E374(const TVector4 &a_rcDirection)
     ((ANTWorldEntity *)pEntity)->FindComponent<ASyndicateGruntSchedule>()->StartSchedule(0x26);
 }
 
-void ASyndicateGrunt::Unk7F08048C()
+void ASyndicateGrunt::PossessedAttack()
 {
     ClearProjectile();
     SetState(0x21, -1.0f);
 }
 
-void ASyndicateGrunt::Unk7F080490(TINT /* a_iUnk */)
+void ASyndicateGrunt::PossessedChargeAttack(TINT /* a_iUnk */)
 {
     SetWeapon(6);
     SetState(0x22, -1.0f);
 }
 
 // Stand-in for a function the linker removed: its only trace is a second
-// -1.0f after Unk7F080490's.
+// -1.0f after PossessedChargeAttack's.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
 inline TINT ASyndicateGrunt::GetEnemyType() { return 0; }
 inline TFLOAT ASyndicateGrunt::GetAttackMemoryTime() { return g_pUnk80195B7C->m_pUnk4->m_fUnk0; }
 // Its 1.0f comes after the class name in .rodata: deferred inline
 // functions are compiled after the static initialiser.
-inline TFLOAT ASyndicateGrunt::Unk7F080494() { return 1.0f; }
-inline TBOOL ASyndicateGrunt::Unk7F080464() { return TTRUE; }
-inline TBOOL ASyndicateGrunt::Unk7F08046C() { return TTRUE; }
+inline TFLOAT ASyndicateGrunt::GetChargeTime() { return 1.0f; }
+inline TBOOL ASyndicateGrunt::CanBeKnockedDown() { return TTRUE; }
+inline TBOOL ASyndicateGrunt::CanBeLaunched() { return TTRUE; }

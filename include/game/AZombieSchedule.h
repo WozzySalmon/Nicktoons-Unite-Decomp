@@ -21,10 +21,10 @@ public:
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual void Unk7F1A7EB0(TINT a_iUnk); // slot 18
+    virtual void FinishTask(TINT a_iUnk); // slot 18
 
     // The two one-instruction helpers in this unit.
-    void *Unk7F1A76E4();
+    void *GetZombie();
     AAIBehaviour *GetBehaviour();
 
     TFLOAT m_fUnk40; // 0x40: delay set by slot 16, tested by slot 17

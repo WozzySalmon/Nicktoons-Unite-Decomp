@@ -52,7 +52,7 @@ public:
 };
 
 // Looks up the colour of the effect with the key a_iKey (the name is unknown).
-void Unk7F07F95C(TINT a_iKey, TVector4 *a_pColour) __asm__("Unk7F07F95C__13ANTCharEntityR8TVector4");
+void GetTargetBonePosition(TINT a_iKey, TVector4 *a_pColour) __asm__("GetTargetBonePosition__13ANTCharEntityR8TVector4");
 
 // One of the six 0x124-byte phase glow effects of TUnk7F1D9754 (constructor
 // fn_7F1D9EBC). The unit is original code still; only what the manager reads

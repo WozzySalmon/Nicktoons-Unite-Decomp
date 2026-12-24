@@ -29,7 +29,7 @@ public:
     virtual void OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUnk2, void *a_pUnk3);
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
-    virtual void Unk7F084658(); // slot 37
+    virtual void RemoveNetworkNodes(); // slot 37
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66
 
     // The lists are placed in raw storage so that their roots are set by

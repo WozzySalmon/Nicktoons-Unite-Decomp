@@ -238,7 +238,7 @@ TBOOL ANTWorldEntity::StartInstruction(TINT a_iType, void *a_pInstruction)
             SetMatrix(TMatrix44::IDENTITY);
             SetPosition(vPos);
             TMatrix44 mTransform = GetTransform();
-            mTransform.Unk7F2932B8(pPlace->m_fYaw * 0.017453294f);
+            mTransform.RotateY2(pPlace->m_fYaw * 0.017453294f);
             SetMatrix(mTransform);
             m_iUnk30 = a_iType;
             break;
@@ -307,7 +307,7 @@ TBOOL ANTWorldEntity::UpdateInstruction(TINT a_iMode, void *a_pInstruction, TFLO
         ASSeq::TurnInstruction *pTurn = (ASSeq::TurnInstruction *)a_pInstruction;
         m_fUnkC0 += a_fDeltaTime;
         TMatrix44 mTransform = GetTransform();
-        mTransform.Unk7F2932B8(pTurn->m_fAngle * 0.017453294f / pTurn->m_fTime * a_fDeltaTime);
+        mTransform.RotateY2(pTurn->m_fAngle * 0.017453294f / pTurn->m_fTime * a_fDeltaTime);
         SetMatrix(mTransform);
         return m_fUnkC0 >= pTurn->m_fTime;
     }
@@ -388,7 +388,7 @@ void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
     }
 }
 
-void ANTWorldEntity::Unk7F083758(TVector4 &a_rOut)
+void ANTWorldEntity::GetIceCubeSize(TVector4 &a_rOut)
 {
     TVector4 v = *GetHalfSize() * 2.0f;
     TFLOAT fScale = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10;

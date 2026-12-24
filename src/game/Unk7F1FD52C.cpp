@@ -29,7 +29,7 @@ void TUnk80195DA0::FreezeEntity(ANTWorldEntity *a_pEntity)
         pCube = FindFreeCube();
         if (pCube != TNULL) {
             pCube->Freeze(a_pEntity);
-            a_pEntity->Unk7F084714(1);
+            a_pEntity->OnFrozen(1);
         }
     } else {
         pCube->Shatter();

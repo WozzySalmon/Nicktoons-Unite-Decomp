@@ -42,7 +42,7 @@ AWorldPropStatic::~AWorldPropStatic()
 {
     if (m_pUnk20) {
         if (m_pUnk20->m_pList)
-            m_pUnk20->m_pList->Unk7F067DFC(3);
+            m_pUnk20->m_pList->Destruct(3);
     }
     delete m_pUnk20;
 }

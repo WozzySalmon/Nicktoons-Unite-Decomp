@@ -185,7 +185,7 @@ TINT AWalkerBehaviour::CountGhostGuards()
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     const TVector4 *pPos = &pOwner->m_vTranslation;
-    TFLOAT fRange = Unk7F1B9C14() + 4.0f;
+    TFLOAT fRange = GetSightRange() + 4.0f;
     AEntityHashResult *apFound = pHash->FindInRadius(pPos, fRange, &uiCount, &oCallback, 0, 0x1F4, 0);
     for (TUINT32 i = 0; i < uiCount; i++) {
         if (apFound[i].m_pEntity->GetClass()->IsA(&AGhostGuard::ms_oClass))
@@ -205,7 +205,7 @@ TBOOL AWalkerBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 // Unk67's constants, before the vtable.
 static TSTRIPPED TFLOAT StrippedNegOne() { return -1.0f; }
 
-inline TFLOAT AWalkerBehaviour::Unk7F1B9C14()
+inline TFLOAT AWalkerBehaviour::GetSightRange()
 {
     return g_pUnk80195B1C->m_pUnk4->m_fUnk04;
 }

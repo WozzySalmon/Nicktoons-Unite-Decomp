@@ -170,7 +170,7 @@ APlayerBehaviour::APlayerBehaviour()
 {
     m_fUnkCC = 2.0f;
     TFLOAT fSpeed = m_fUnkCC;
-    m_fUnkD0 = Unk7F1B9C14() + fSpeed;
+    m_fUnkD0 = GetSightRange() + fSpeed;
     TUtil::MemClear(m_afUnkE0, 0x10);
 }
 
@@ -190,7 +190,7 @@ void APlayerBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
     AAIBehaviour::OnScheduleFinished(a_iUnk, a_pUnk);
 }
 
-TINT APlayerBehaviour::Unk7F0AFDF0()
+TINT APlayerBehaviour::CheckOffScreen()
 {
     if (m_iUnkF0 != 0)
         return 0;
@@ -215,7 +215,7 @@ TINT APlayerBehaviour::Unk7F0AFDF0()
     }
     if (fBest > s_fAPlayerBehaviourBound) {
         m_fUnk120 = s_fAPlayerBehaviourSpeed;
-        return Unk7F0B1CB0() ? 1 : 2;
+        return StartReturnSearch() ? 1 : 2;
     }
     return 0;
 }
@@ -250,17 +250,17 @@ void APlayerBehaviour::UpdateEnvironment()
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL && pPlayer->IsPlayerControlled() && pPlayer->m_pUnk16C != TNULL &&
             IsTargetValid((ANTCharEntity *)pPlayer->m_pUnk16C) &&
-            (pPlayer->IsAttacking() || pPlayer->m_fUnk168 <= 4.0f) && pPlayer->Unk7F0804A8()) {
+            (pPlayer->IsAttacking() || pPlayer->m_fUnk168 <= 4.0f) && pPlayer->IsCallingForHelp()) {
             bFound = TTRUE;
             m_afUnkE0[i] = s_fAPlayerBehaviourAccel;
-        } else if (m_afUnkE0[i] > 0.0f && pPlayer->Unk7F0804A8()) {
+        } else if (m_afUnkE0[i] > 0.0f && pPlayer->IsCallingForHelp()) {
             bFound = TTRUE;
         }
     }
     m_oFlags1C.SetBit(3, bFound);
     AAIBehaviour::UpdateEnvironment();
-    m_fUnkCC = (m_oFlags1C.IsSet(4) == TTRUE) ? Unk7F1B9C14() : 2.0f;
-    m_fUnkD0 = Unk7F1B9C14() + 2.0f;
+    m_fUnkCC = (m_oFlags1C.IsSet(4) == TTRUE) ? GetSightRange() : 2.0f;
+    m_fUnkD0 = GetSightRange() + 2.0f;
     if (m_pUnk12C != TNULL && ((ANTWorldEntity *)m_pUnk12C)->IsDead())
         m_pUnk12C = TNULL;
 }
@@ -424,7 +424,7 @@ TUnk7F0AEBDCNode *APlayerBehaviour::ChooseEnemy()
     return TNULL;
 }
 
-TFLOAT APlayerBehaviour::Unk7F1B9C44()
+TFLOAT APlayerBehaviour::GetCombatFollowDistance()
 {
     TINT iUnk = 1;
     if (!(m_oFlags1C.m_Values[0] & 0x10))
@@ -444,7 +444,7 @@ TBOOL APlayerBehaviour::OnFollowCommand(ANTWorldEntity *a_pCaller)
     return TFALSE;
 }
 
-TFLOAT APlayerBehaviour::Unk7F1B9C14()
+TFLOAT APlayerBehaviour::GetSightRange()
 {
     TINT iUnk = 1;
     if (!(m_oFlags1C.m_Values[0] & 0x10))
@@ -533,7 +533,7 @@ void APlayerBehaviour::ChooseSchedule()
         pPlayer->SetPosition(pSearch->m_vUnkFC0);
     }
     UpdateEnvironment();
-    if (Unk7F0AFDF0() == 1)
+    if (CheckOffScreen() == 1)
         return;
     if (!(((ANTWorldEntity *)m_pUnk0C)->m_ucUnkB8 & 0x10)) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AAISchedule>()->StartSchedule(2);
@@ -552,7 +552,7 @@ void APlayerBehaviour::ChooseSchedule()
     } else if (ShouldFollow(0)) {
         iSchedule = 2;
     } else if (TUnk80195D14::ms_pSingleton->GetNumControlled()) {
-        iSchedule = Unk7F0B19B0();
+        iSchedule = ChooseNearbySchedule();
     } else {
         iSchedule = 0;
     }
@@ -571,7 +571,7 @@ TBOOL APlayerBehaviour::IsFarFromPlayers()
     return TTRUE;
 }
 
-TINT APlayerBehaviour::Unk7F0B19B0()
+TINT APlayerBehaviour::ChooseNearbySchedule()
 {
     TBOOL bUnk = TTRUE;
     if (!(m_oFlags1C.m_Values[0] & 0x10))
@@ -588,14 +588,14 @@ TINT APlayerBehaviour::Unk7F0B19B0()
             APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
             if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer &&
                 pPlayer->IsPlayerControlled() == 0)
-                pPlayer->m_oComponents.m_pBehaviour->Unk7F0B1A94();
+                pPlayer->m_oComponents.m_pBehaviour->AskToFollow();
         }
         return 2;
     }
     return 1;
 }
 
-void APlayerBehaviour::Unk7F0B1A94() { m_iUnk124 = 1; }
+void APlayerBehaviour::AskToFollow() { m_iUnk124 = 1; }
 
 void APlayerBehaviour::StartUsePodSchedule()
 {
@@ -620,7 +620,7 @@ void APlayerBehaviour::EndScriptedMove()
     m_vUnk110 = TVector4::VEC_ZERO;
 }
 
-TINT APlayerBehaviour::Unk7F0B1CB0()
+TINT APlayerBehaviour::StartReturnSearch()
 {
     if (m_iUnkF0 == 0 && AAINetwork::IsSingletonCreated()) {
         m_fUnk120 = s_fAPlayerBehaviourSpeed;
@@ -663,7 +663,7 @@ TVector4 APlayerBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT 
     return ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
 }
 
-TFLOAT APlayerBehaviour::Unk7F1B9C50()
+TFLOAT APlayerBehaviour::GetFollowDistance()
 {
     if (m_iUnkD4 == -1)
         return 1.5f;

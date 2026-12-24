@@ -100,7 +100,7 @@ class ACollisionModelInstance : public T2GenericDList::Node {
 public:
     ACollisionModelInstance();
     void Create(ACollisionModelSet *a_pSet, TUnk7F0674F8 *a_pEntity);
-    void Unk7F067DFC(TINT a_iMode);
+    void Destruct(TINT a_iMode);
     // The set's collision mesh a_iIndex.
     TModelCollisionData *GetCollisionData(TINT a_iIndex);
     // The world matrix of bone a_iBone of the entity (-1: the entity's own).

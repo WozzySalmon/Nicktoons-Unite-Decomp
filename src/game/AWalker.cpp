@@ -131,7 +131,7 @@ AWalker::AWalker()
     TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.5f);
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
-        oModel->Unk7F05D870();
+        oModel->SetPhase1();
     }
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());
@@ -180,7 +180,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnkA50 == 1) {
         if (!m_oUnk780.IsActive() && m_iUnkA90 != 0)
             m_oUnk780.Catch((APlayerEntity *)m_iUnkA90);
-        Unk7F0F363C(0, 0);
+        SetCaughtPlayer(0, 0);
     }
     m_oUnk780.Update(a_fDeltaTime);
     if (m_oShield890.IsActive())
@@ -213,7 +213,7 @@ void AWalker::Tick(TFLOAT a_fDeltaTime)
     AEnemyBoss::Tick(a_fDeltaTime);
 }
 
-void AWalker::Unk7F0F363C(TINT a_iUnk1, TINT a_iUnk2)
+void AWalker::SetCaughtPlayer(TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnkA50 = a_iUnk1;
     m_iUnkA90 = a_iUnk2;
@@ -264,8 +264,8 @@ void AWalker::SetPhase(TINT a_iState)
         m_fUnkA7C = -1.0f;
         m_fUnkA78 = fTime;
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        Unk7F07F5BC(1);
-        Unk7F07F678(1);
+        SetPhasedOut(1);
+        ShowPhased(1);
         pChar->m_iUnk164 = 7;
         pChar->m_pUnk20->m_iUnk38 = 0x10;
         pChar->m_iUnk24 = 0x50;
@@ -278,8 +278,8 @@ void AWalker::SetPhase(TINT a_iState)
     }
     case 5: {
         ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-        Unk7F07F5BC(0);
-        Unk7F07F678(0);
+        SetPhasedOut(0);
+        ShowPhased(0);
         pChar->m_iUnk164 = a_iState;
         pChar->m_pUnk20->m_iUnk38 = 3;
         pChar->m_iUnk24 = lbl_80197CFC | 2;
@@ -427,7 +427,7 @@ void AWalker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         vFoot = mFoot.GetTranslation();
         for (TINT i = 0; i < 2; i++) {
             if (IsFree(m_aShockwaves[i])) {
-                m_aShockwaves[i].StartWave(this, vFoot, (TINT)Unk7F0803B8());
+                m_aShockwaves[i].StartWave(this, vFoot, (TINT)GetPhasedOut());
                 return;
             }
         }
@@ -469,7 +469,7 @@ void AWalker::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     } else if (iId == lbl_80197160.GetPtr()) {
         pChar->m_pUnk20->m_iUnk38 = 0;
         pChar->m_iUnk24 = 0x40;
-        Unk7F07F678(0);
+        ShowPhased(0);
         SetVisible(0);
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -676,7 +676,7 @@ void AWalker::SummonMinions()
     for (TINT i = ((AWalkerBehaviour *)m_oComponents.m_pBehaviour)->CountGhostGuards(); i < 4; i++) {
         TFLOAT fBest = 0.0f;
         for (TINT j = 0; j < 4; j++) {
-            TFLOAT fScore = Unk7F0C3818(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);
+            TFLOAT fScore = GetNearestCharacterDistanceSq(TVector4(m_aTargetsA98[j]->m_vTranslation), 5.0f);
             if (fScore > fBest) {
                 fBest = fScore;
                 iBest = j;
@@ -701,7 +701,7 @@ void AWalker::SummonMinions()
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
         TUnk80195AE0::ms_pSingleton->SpawnEnemy(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
-            ->m_oComponents.m_pUnk14->Unk7F1B8318();
+            ->m_oComponents.m_pUnk14->StartAlert();
     }
 }
 

@@ -399,13 +399,13 @@ void APropPickupable::SetHeldLook(TINT a_iUnk)
 
 void APropPickupable::PostCreate()
 {
-    if (Unk7F0846A4(TNULL)) {
+    if (CanBePickedUpBy(TNULL)) {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
         oModel->HasSkinMaterial();
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
-        oModel->Unk7F05D870();
+        oModel->SetPhase1();
     }
     {
         TRef<AModelInstance> oModel = m_pAnimD0->GetModelRef();
@@ -481,14 +481,14 @@ void APropPickupable::ResetPickupState()
     m_iUnk20C = 0;
 }
 
-inline TBOOL APropPickupable::Unk7F0846A4(ANTWorldEntity *)
+inline TBOOL APropPickupable::CanBePickedUpBy(ANTWorldEntity *)
 {
     return IsHeld() ^ 1;
 }
 
-inline TBOOL APropPickupable::Unk7F08469C()
+inline TBOOL APropPickupable::CanInteract()
 {
-    return Unk7F0846A4(TNULL);
+    return CanBePickedUpBy(TNULL);
 }
 
 inline TBOOL APropPickupable::CanBeThrown()

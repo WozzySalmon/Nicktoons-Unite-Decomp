@@ -114,7 +114,7 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
     TFLOAT fT = m_fUnk118 * 0.066666f;
         TFLOAT fAngle = g_fTwoPi * fT;
     TMatrix44 mTransform = TMatrix44::IDENTITY;
-    mTransform.Unk7F2932B8(-fAngle);
+    mTransform.RotateY2(-fAngle);
     TVector4 *pTranslation = &m_vTranslation;
     mTransform.GetTranslation() = *pTranslation;
     TUnk7F1F6E64 *pUnk11C = &m_oUnk11C;

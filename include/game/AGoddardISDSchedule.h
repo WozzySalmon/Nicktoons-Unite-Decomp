@@ -22,7 +22,7 @@ public:
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime); // slot 17
-    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual TFLOAT GetAttackWaitTime(); // slot 19
 
     // Stand-ins for inline member functions removed by the linker: their
     // float constants are in this unit's .rodata but no retained code uses

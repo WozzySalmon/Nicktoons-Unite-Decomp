@@ -41,9 +41,9 @@ public:
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void PostCreate(); // slot 35
     virtual void OnDeath(); // slot 46
-    virtual void Unk7F07E24C(); // slot 99: inline
-    virtual TFLOAT Unk7F080494(); // slot 115
-    virtual TINT Unk7F0804B8(); // slot 119: inline
+    virtual void StartKnockback1(); // slot 99: inline
+    virtual TFLOAT GetChargeTime(); // slot 115
+    virtual TINT CanBeKnockedBack(); // slot 119: inline
     virtual void PlayStateAnimation(TINT a_iUnk = 0); // slot 133
     virtual void *CreateBehaviour(); // slot 134
     virtual void CreateSchedule(); // slot 136
@@ -53,7 +53,7 @@ public:
     virtual TINT GetEnemyType(); // slot 145: inline
     virtual void Reset(TINT a_iUnk); // slot 147
     virtual TINT IsKnockedDown(); // slot 158: inline
-    virtual TFLOAT Unk7F0C3D00(); // slot 179
+    virtual TFLOAT GetBossHealthFraction(); // slot 179
     virtual TINT KnockBack(TObject &a_rObject, TVector4 *a_pPosition); // slot 180
 
     void StopBeams();
@@ -119,7 +119,7 @@ public:
 };
 
 inline TINT APlankton::GetEnemyType() { return 0x19; }
-inline TINT APlankton::Unk7F0804B8() { return 0; }
+inline TINT APlankton::CanBeKnockedBack() { return 0; }
 // TTRUE in states 0x1F and 0x1E.
 inline TINT APlankton::IsKnockedDown()
 {
@@ -129,7 +129,7 @@ inline TINT APlankton::IsKnockedDown()
     return iResult;
 }
 
-inline void APlankton::Unk7F07E24C() { AEnemy::Unk7F07E24C(); }
+inline void APlankton::StartKnockback1() { AEnemy::StartKnockback1(); }
 
 inline TVector4 APlankton::GetFloorway(TINT a_iIndex) const { return m_avUnk470[a_iIndex].m_vPosition; }
 

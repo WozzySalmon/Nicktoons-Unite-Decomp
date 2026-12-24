@@ -71,7 +71,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
 {
     if ((m_uiFlags & 1) == 0) {
         TFLOAT fNow = g_oTheApp.m_fUnk84;
-        m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pUnk0C)->Unk7F0803C0();
+        m_fSteerEndTime = fNow + static_cast<ANTCharEntity *>(m_pUnk0C)->GetSteerTime();
         m_uiFlags |= 1;
         m_SteerGoal = m_CurrentGoal;
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->ResetComponent();
@@ -87,7 +87,7 @@ TBOOL AAINavigator::AttemptSteer(TFLOAT a_fDeltaTime)
         static_cast<ANTWorldEntity *>(m_pUnk0C)->m_oComponents.m_pSteer->RenderConstraints();
 
     if (pWaypoint != TNULL) {
-        m_pPath->m_Path.InsertBefore(m_pPath->m_Path.Unk7F1BD934(m_pCurrentWaypoint), pWaypoint);
+        m_pPath->m_Path.InsertBefore(m_pPath->m_Path.IteratorAt(m_pCurrentWaypoint), pWaypoint);
         TVector4 vFacing = m_pCurrentWaypoint->m_vPosition - pWaypoint->m_vPosition;
         vFacing.NormaliseXZ();
         SetGoalWaypoint(pWaypoint, TNULL);
@@ -133,7 +133,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
     if (m_eState == STATE_Moving) {
         m_fUnk08 = lbl_80197D78;
         if (cvShowWaypoints.GetBool())
-            Unk7F1BCC74();
+            DrawWaypoints();
         if (cvShowGoal.GetBool())
             Unk7F1BCC78();
         CheckProgress();
@@ -176,7 +176,7 @@ void AAINavigator::Tick(TFLOAT a_fDeltaTime)
     m_vLastPosition = static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation;
 }
 
-void AAINavigator::Unk7F1BCC74() {}
+void AAINavigator::DrawWaypoints() {}
 void AAINavigator::Unk7F1BCC78() {}
 
 void AAINavigator::Stop(TBOOL a_bStopMotor)
@@ -433,7 +433,7 @@ TBOOL AAINavigator::GetEndGoal(TVector4 &a_rvOutGoal)
 }
 
 // Explicit copies of the path-list templates used above.
-template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Unk7F1BD934(AAIWaypoint *) const;
+template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::IteratorAt(AAIWaypoint *) const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::Begin() const;
 template AAIWaypoint *T2DList<AAIWaypoint>::Back() const;
 template T2DList<AAIWaypoint>::Iterator T2DList<AAIWaypoint>::InsertBefore(

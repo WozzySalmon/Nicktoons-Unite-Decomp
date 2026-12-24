@@ -70,27 +70,27 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             }
         }
         if (!bFound) {
-            Unk7F013AA0();
+            OnControllersBack();
             return TTRUE;
         }
         TINT iValue = Unk7F013E48(pDevice);
         if (iState != 0 && Unk7F013E58(iValue) == 0)
-            Unk7F013E60(iValue);
+            ClearMessage(iValue);
         else
-            Unk7F013E98(iValue, GetControllerPort(pDevice), iState);
+            ShowReinsertMessage(iValue, GetControllerPort(pDevice), iState);
         m_pUnk58->SetFlag(1, TTRUE);
     } else {
         if (TUnk801956A0::ms_pSingleton->CountControllers() > 0) {
-            Unk7F013AA0();
+            OnControllersBack();
             return TTRUE;
         }
         m_pUnk58->SetFlag(1, TTRUE);
-        Unk7F013F00();
+        ShowContinueMessage();
     }
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void AControllerRemovedState::Unk7F013AA0()
+void AControllerRemovedState::OnControllersBack()
 {
     if (m_iUnk2C0 != 0) {
         AGameState::RemoveSelf();
@@ -118,7 +118,7 @@ void AControllerRemovedState::OnInsertion()
     AGameState::OnInsertion();
     m_iUnk64 = g_oTheApp.m_unk74;
     g_oTheApp.SetUnk74(0);
-    m_iUnk2C4 = ASoundManager::ms_pSingleton->Unk7F03E3B8();
+    m_iUnk2C4 = ASoundManager::ms_pSingleton->IsPaused();
     ASoundManager::ms_pSingleton->PauseAllCues(1);
 }
 
@@ -149,21 +149,21 @@ TINT AControllerRemovedState::Unk7F013E48(TInputDeviceController *a_pDevice) { r
 TINT AControllerRemovedState::Unk7F013E50(TInputDeviceController *a_pDevice) { return 0; }
 TINT AControllerRemovedState::Unk7F013E58(TINT a_iValue) { return 0; }
 
-void AControllerRemovedState::Unk7F013E60(TINT a_iValue)
+void AControllerRemovedState::ClearMessage(TINT a_iValue)
 {
     m_uiUnk68 = 0;
     void *pRecord = &m_uiUnk68;
     m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
-void AControllerRemovedState::Unk7F013E98(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
+void AControllerRemovedState::ShowReinsertMessage(TINT a_iValue, TINT a_iIndex, TINT a_iUnk)
 {
     void *pRecord = &m_uiUnk68;
     Unk7F0124B0(pRecord, 0x12C, 0x3E8, PPropertyValue(a_iIndex + 1));
     m_pUnk58->SetMessage((const TWCHAR *)pRecord, 0);
 }
 
-void AControllerRemovedState::Unk7F013F00()
+void AControllerRemovedState::ShowContinueMessage()
 {
     void *pRecord = &m_uiUnk68;
     Unk7F012460(pRecord, 0x12C, 0x3E9);

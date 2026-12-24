@@ -66,7 +66,7 @@ public:
 
     virtual TBOOL Unk13();
     // Opens the controller-removed state instead while a controller is
-    // missing (Unk7F010818).
+    // missing (AreControllersPresent).
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -82,7 +82,7 @@ public:
     virtual TINT PauseOnControllerReinserted();
 
     // Returns TTRUE (the controllers are there?).
-    TBOOL Unk7F010818();
+    TBOOL AreControllersPresent();
 
     void AddChildState(AGameState *a_pChildState);
     // Takes a_pChildState out of its list, removes and deletes it.

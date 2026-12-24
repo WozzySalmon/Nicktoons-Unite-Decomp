@@ -60,7 +60,7 @@ public:
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14
     virtual void OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk); // slot 15
     virtual TBOOL StartTask(TINT a_iUnk); // slot 16
-    virtual TFLOAT Unk7F0C7600(); // slot 19
+    virtual TFLOAT GetAttackWaitTime(); // slot 19
     virtual void UpdateTask(TINT a_iUnk, TFLOAT a_fUnk); // slot 17
 
 

@@ -101,7 +101,7 @@ TINT AWeapon::HitEntitiesInFront(const TVector4 &a_rVec, TFLOAT a_fMaxDist, TINT
         AEntityHashResult &rResult = AEntityHashResultAt(pResults, i);
         ANTWorldEntity *pTarget = rResult.m_pEntity;
         if (*(void **)((TUINT8 *)pTarget + 0x20)) {
-            void *pSelfFlags = ((APlayerEntity *)m_pEntity)->Unk7F0803B8();
+            void *pSelfFlags = ((APlayerEntity *)m_pEntity)->GetPhasedOut();
             TUINT8 *pFlags = *(TUINT8 **)((TUINT8 *)pTarget + 0x20);
             TINT iMask = 0xC1;
             if (pSelfFlags)
@@ -143,11 +143,11 @@ inline TBOOL TUnk8008C9E8::Accept(ANTWorldEntity *a_pEntity)
     if (m_pEntity == a_pEntity)
         goto zero;
     bResult = TFALSE;
-    if (a_pEntity->Unk7F0846BC() != 0) {
+    if (a_pEntity->IsHostile() != 0) {
         bResult = TTRUE;
         goto done;
     }
-    if (a_pEntity->Unk7F084694() != 0) {
+    if (a_pEntity->IsAttackableProp() != 0) {
         bResult = TTRUE;
         goto done;
     }

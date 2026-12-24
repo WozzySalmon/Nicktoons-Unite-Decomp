@@ -65,7 +65,7 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
         return;
 
     m_pUnk170->Tick(a_fDeltaTime);
-    if (Unk7F08470C() != 0 && m_iUnk180 == 0) {
+    if (CanBeFrozen() != 0 && m_iUnk180 == 0) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
@@ -131,7 +131,7 @@ void APropCrockerValve::SetShielded(TBOOL a_bUnk)
     }
 }
 
-void APropCrockerValve::Unk7F084718()
+void APropCrockerValve::OnIceCubeBroken()
 {
     if (m_pUnk170->IsUp() == 1 || m_iUnk178 == 1) {
         m_pUnk38 = TNULL;
@@ -157,5 +157,5 @@ void APropCrockerValve::Unk7F084718()
 }
 
 // Stands for a member the original linker stripped: its -1.0f constant
-// follows Unk7F084718's in this unit's .rodata.
+// follows OnIceCubeBroken's in this unit's .rodata.
 TSTRIPPED TFLOAT APropCrockerValve::UnkStripped() { return -1.0f; }

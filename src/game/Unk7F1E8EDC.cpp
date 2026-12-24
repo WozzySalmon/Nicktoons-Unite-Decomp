@@ -84,7 +84,7 @@ void TUnk7F1E8F14::PlaceOnFloor(const TVector4 &a_rcPosition)
             const TVector4 &rUp = TVector4::VEC_POSZ;
             if (TMath::Abs(vNormal.DotProduct3(rUp)) < 0.9f) {
                 m_oMatrix.LookAtDirection(vNormal, rUp);
-                m_oMatrix.Unk7F293358(m_fAngle);
+                m_oMatrix.RotateZ2(m_fAngle);
                 fAlpha = 1.0f - fDistance / m_fRange;
             }
         }

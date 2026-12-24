@@ -390,7 +390,7 @@ void AProjectileDoodleBob::StartUnfold()
     ResetLifeTime();
 }
 
-void AProjectileDoodleBob::Unk7F17D9FC()
+void AProjectileDoodleBob::RequestEnd()
 {
     m_oFlagsB4.Set(4, TTRUE);
 }

@@ -21,7 +21,7 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);                          // slot 9
     virtual void OnScheduleFinished(TINT a_iUnk, void *a_pUnk);             // slot 12
     virtual void SelectSchedule();                                      // slot 14
-    virtual TFLOAT Unk7F1B9C14();                                    // slot 29
+    virtual TFLOAT GetSightRange();                                    // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2);           // slot 33
     virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3,
@@ -49,7 +49,7 @@ public:
     TUINT8 m_aUnk138[0x8];            // 0x138..0x13F
 };
 
-inline TFLOAT APhaseSoldierBehaviour::Unk7F1B9C14()
+inline TFLOAT APhaseSoldierBehaviour::GetSightRange()
 {
     return g_pUnk80195B64->m_pUnk0->m_fUnk4;
 }

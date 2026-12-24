@@ -164,7 +164,7 @@ void APropPrism::Tick(TFLOAT a_fDeltaTime)
         TFLOAT fT = m_fUnk140 * 0.3f;
         TFLOAT fAngle = g_fTwoPi * fT;
         TMatrix44 oMatrix = TMatrix44::IDENTITY;
-        oMatrix.Unk7F2932B8(-fAngle);
+        oMatrix.RotateY2(-fAngle);
         oMatrix.SetTranslation(m_vTranslation);
         m_oUnk15C.Update(a_fDeltaTime);
         if (m_refUnk13C) {

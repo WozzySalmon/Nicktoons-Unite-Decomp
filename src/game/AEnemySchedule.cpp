@@ -66,17 +66,17 @@ void AEnemySchedule::InitialiseClass()
 {
     const TINT *pList = s_aiAEnemyScheduleInterrupts;
     g_oAEnemyScheduleSchedules.m_iUnk0 = 0xD;
-    g_oAEnemyScheduleSchedules.Get(0xD)->Unk7F1C27E4(0xD, s_aAEnemyScheduleSurroundTasks, 2, pList, 10, "EnemySchedule_Surround");
-    g_oAEnemyScheduleSchedules.Get(0xE)->Unk7F1C27E4(0xE, s_aAEnemyScheduleSurroundIdleTasks, 1, pList, 10, "EnemySchedule_SurroundIdle");
-    g_oAEnemyScheduleSchedules.Get(0xF)->Unk7F1C27E4(0xF, s_aAEnemySchedulePatrolTasks, 3, pList, 10, "ENEMYSCHEDULE_Patrol");
-    g_oAEnemyScheduleSchedules.Get(0x11)->Unk7F1C27E4(0x11, s_aAEnemyScheduleRetreatTasks, 2, pList, 10, "EnemySchedule_Retreat");
-    g_oAEnemyScheduleSchedules.Get(0x12)->Unk7F1C27E4(0x12, s_aAEnemyScheduleRepositionTasks, 2, pList, 10, "EnemySchedule_Reposition");
-    g_oAEnemyScheduleSchedules.Get(0x14)->Unk7F1C27E4(0x14, s_aAEnemyScheduleGetEntityTasks, 3, pList, 10, "EnemySchedule_GetEntity");
-    g_oAEnemyScheduleSchedules.Get(0x15)->Unk7F1C27E4(0x15, s_aAEnemyScheduleLookAtEntityTasks, 1, pList, 10, "EnemySchedule_LookAtEntity");
-    g_oAEnemyScheduleSchedules.Get(0x10)->Unk7F1C27E4(0x10, s_aAEnemyScheduleDeathTasks, 3, TNULL, 0, "EnemySchedule_Death");
-    g_oAEnemyScheduleSchedules.Get(0x13)->Unk7F1C27E4(0x13, s_aAEnemyScheduleSpawnTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Spawn");
-    g_oAEnemyScheduleSchedules.Get(0x16)->Unk7F1C27E4(0x16, s_aAEnemyScheduleFreezeTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Freeze");
-    g_oAEnemyScheduleSchedules.Get(0x17)->Unk7F1C27E4(0x17, s_aAEnemyScheduleStunnedTasks, 4, s_aiAEnemyScheduleStunInterrupts, 4, "EnemySchedule_Stunned");
+    g_oAEnemyScheduleSchedules.Get(0xD)->SetSchedule(0xD, s_aAEnemyScheduleSurroundTasks, 2, pList, 10, "EnemySchedule_Surround");
+    g_oAEnemyScheduleSchedules.Get(0xE)->SetSchedule(0xE, s_aAEnemyScheduleSurroundIdleTasks, 1, pList, 10, "EnemySchedule_SurroundIdle");
+    g_oAEnemyScheduleSchedules.Get(0xF)->SetSchedule(0xF, s_aAEnemySchedulePatrolTasks, 3, pList, 10, "ENEMYSCHEDULE_Patrol");
+    g_oAEnemyScheduleSchedules.Get(0x11)->SetSchedule(0x11, s_aAEnemyScheduleRetreatTasks, 2, pList, 10, "EnemySchedule_Retreat");
+    g_oAEnemyScheduleSchedules.Get(0x12)->SetSchedule(0x12, s_aAEnemyScheduleRepositionTasks, 2, pList, 10, "EnemySchedule_Reposition");
+    g_oAEnemyScheduleSchedules.Get(0x14)->SetSchedule(0x14, s_aAEnemyScheduleGetEntityTasks, 3, pList, 10, "EnemySchedule_GetEntity");
+    g_oAEnemyScheduleSchedules.Get(0x15)->SetSchedule(0x15, s_aAEnemyScheduleLookAtEntityTasks, 1, pList, 10, "EnemySchedule_LookAtEntity");
+    g_oAEnemyScheduleSchedules.Get(0x10)->SetSchedule(0x10, s_aAEnemyScheduleDeathTasks, 3, TNULL, 0, "EnemySchedule_Death");
+    g_oAEnemyScheduleSchedules.Get(0x13)->SetSchedule(0x13, s_aAEnemyScheduleSpawnTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Spawn");
+    g_oAEnemyScheduleSchedules.Get(0x16)->SetSchedule(0x16, s_aAEnemyScheduleFreezeTasks, 2, s_aiAEnemyScheduleSpawnInterrupts, 1, "EnemySchedule_Freeze");
+    g_oAEnemyScheduleSchedules.Get(0x17)->SetSchedule(0x17, s_aAEnemyScheduleStunnedTasks, 4, s_aiAEnemyScheduleStunInterrupts, 4, "EnemySchedule_Stunned");
 }
 
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleTasks[1] = {{0x1C, 0.0f}};
@@ -135,7 +135,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         }
         TVector4 vPoint;
         if (GetEnemyBehaviour()->FindPointAroundTarget(&vPoint, -1.0f, -1, TNULL, TTRUE, TTRUE, TTRUE)) {
-            m_fUnk44 = Unk7F0C7624();
+            m_fUnk44 = GetRepathTime();
             return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x1A);
         }
         TVector4 vTarget = m_pUnk20->GetPathNodePosition();
@@ -177,7 +177,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         TVector4 vPoint;
         if (!GetEnemyBehaviour()->FindPointAroundTarget(&vPoint, fRadius, -1, TNULL, TTRUE, TTRUE, TTRUE))
             break;
-        m_fUnk44 = Unk7F0C7624();
+        m_fUnk44 = GetRepathTime();
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
     }
     case 0x1D: {
@@ -208,7 +208,7 @@ TBOOL AEnemySchedule::StartTask(TINT a_iUnk)
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
     case 0x1F:
         m_pUnk24->Stop(1);
-        m_fUnk40 = Unk7F0C7600();
+        m_fUnk40 = GetAttackWaitTime();
         return m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), 0x1F);
     case 0x1C:
     case 0x21:
@@ -259,12 +259,12 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x1E:
     case 0x25:
-        if (!Unk7F0C7660())
+        if (!IsTaskTimeUp())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0x10:
-        if (!Unk7F0C7660() && (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
+        if (!IsTaskTimeUp() && (static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10))
             return;
         OnTaskFinished(0x10, 0);
         return;
@@ -275,31 +275,31 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(0x27, 0);
         return;
     case 0x28:
-        if (m_pUnk18->Unk7F0E8438() < Unk7F0C7648())
+        if (m_pUnk18->GetTaskTime() < GetTask28Time())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
     case 0x29:
-        if (m_pUnk18->Unk7F0E8438() < Unk7F0C7654())
+        if (m_pUnk18->GetTaskTime() < GetTask29Time())
             return;
         OnTaskFinished(0x29, 0);
         return;
     case 0x1F:
     case 0x20:
-        if (m_pUnk18->Unk7F0E8438() > m_fUnk40) {
+        if (m_pUnk18->GetTaskTime() > m_fUnk40) {
             OnTaskFinished(a_iUnk, 0);
             return;
         }
         GetEnemyBehaviour()->FaceSelectedEnemy(0);
         return;
     case 0x1A:
-        if (!Unk7F0C7660()) {
+        if (!IsTaskTimeUp()) {
             m_fUnk44 -= a_fDeltaTime;
             if (m_fUnk44 > 0.0f) {
                 UpdateMoveTask(a_fDeltaTime);
                 return;
             }
-            m_fUnk44 = Unk7F0C7624();
+            m_fUnk44 = GetRepathTime();
             TVector4 oPoint;
             if (GetEnemyBehaviour()->FindPointAroundTarget(&oPoint, -1.0f, -1, TNULL, TTRUE, TTRUE, TTRUE)) {
                 m_pUnk20->HandleTaskStart(m_pUnk18->GetSchedule(), a_iUnk);
@@ -310,7 +310,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     case 0x2A: {
         TFLOAT fDistance = GetEnemyBehaviour()->GetBestEnemyDistanceSq();
-        if (fDistance >= Unk7F0C760C() * Unk7F0C760C() || Unk7F0C7660()) {
+        if (fDistance >= GetBackOffDistance() * GetBackOffDistance() || IsTaskTimeUp()) {
             OnTaskFinished(0x2A, 0);
             return;
         }
@@ -318,7 +318,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         return;
     }
     case 0x1D:
-        if (m_pUnk18->Unk7F0E8438() <= Unk7F0C7630()) {
+        if (m_pUnk18->GetTaskTime() <= GetAttackMoveTime()) {
             if (GetEnemyBehaviour()->GetSelectedEnemyDistanceSq() > GetEnemyBehaviour()->GetWantedDistanceSq()) {
                 UpdateMoveTask(a_fDeltaTime);
                 return;
@@ -330,14 +330,14 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         UpdateMoveTask(a_fDeltaTime);
         return;
     case 0x22:
-        if (m_pUnk18->Unk7F0E8424() <= 0.0f)
+        if (m_pUnk18->GetTaskTimeLimit() <= 0.0f)
             return;
         if (!(static_cast<ANTWorldEntity *>(m_pUnk0C)->m_ucUnkB8 & 0x10) ||
-            m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()) {
+            m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()) {
             OnTaskFinished(a_iUnk, 0);
             return;
         }
-        GetEnemy()->UpdateDeathFade(m_pUnk18->Unk7F0E8438(), m_pUnk18->Unk7F0E8424());
+        GetEnemy()->UpdateDeathFade(m_pUnk18->GetTaskTime(), m_pUnk18->GetTaskTimeLimit());
         return;
     case 0x23:
         if (!GetEnemy()->m_oUnk3D4.IsSet(3)) {
@@ -347,27 +347,27 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         GetEnemy()->m_pAnimD0->KillAllAnimations();
         return;
     case 0x26:
-        if ((GetEnemy()->m_fUnk3A4 > 0.0f || GetEnemy()->Unk7F0BE44C()) && !GetEnemy()->IsDead())
+        if ((GetEnemy()->m_fUnk3A4 > 0.0f || GetEnemy()->IsHitAnimationDone()) && !GetEnemy()->IsDead())
             return;
         OnTaskFinished(a_iUnk, 0);
         return;
     case 9:
-        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 3)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 3)
             return;
         OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
         return;
     case 0xA:
-        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0x81)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0x81)
             return;
         OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
         return;
     case 0xB:
-        if (!Unk7F0C7660() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0xB)
+        if (!IsTaskTimeUp() && static_cast<ANTWorldEntity *>(m_pUnk0C)->GetState() == 0xB)
             return;
         OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
         return;
     case 0xF: {
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
         if (!m_pUnk20->GetSelectedEnemy())
             return;
@@ -377,7 +377,7 @@ void AEnemySchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TVector4 oTarget;
         static_cast<ANTWorldEntity *>(m_pUnk20->GetSelectedEnemy())->GetPosition(oTarget);
         if (TVector4::DistanceSq(oTarget, static_cast<ANTWorldEntity *>(m_pUnk0C)->m_vTranslation) >
-            Unk7F0C760C() * Unk7F0C760C())
+            GetBackOffDistance() * GetBackOffDistance())
             return;
         OnTaskFinished(m_pUnk18->GetCurrentTask(), 0);
         return;
@@ -406,7 +406,7 @@ void AEnemySchedule::OnTaskFailed(TINT a_iUnk)
         break;
     }
     ANTCharEntity &rOwner = *static_cast<ANTCharEntity *>(m_pUnk0C);
-    static_cast<AEnemy &>(rOwner).Unk7F0BE428();
+    static_cast<AEnemy &>(rOwner).StopHitAnimation();
     if (GetEnemy()->m_oUnk3D4.IsSet(3)) {
         m_iUnk1C = 0;
         m_pUnk20->OnScheduleFinished(m_pUnk18->GetSchedule(), (void *)TTRUE);
@@ -509,22 +509,22 @@ TBOOL AEnemySchedule::IsKnockbackDone(TFLOAT a_fDeltaTime)
     case 9: {
         bDone = TFALSE;
         TFLOAT fTime = m_pUnk18->m_fUnkC;
-        if (fTime >= Unk7F0C763C())
+        if (fTime >= GetMinJumpTime())
             bDone = OwnerMotor(this)->IsOnGround() == TTRUE;
         return bDone;
     }
     case 0xA:
     case 0xB:
         bDone = TFALSE;
-        if (GetEnemy()->Unk7F0BE44C() == 0)
+        if (GetEnemy()->IsHitAnimationDone() == 0)
             bDone = OwnerMotor(this)->IsOnGround() == TTRUE;
         return bDone;
     case 0xC:
     case 0xD:
     case 0xE:
-        if (GetEnemy()->Unk7F0BE44C() == 0 && OwnerMotor(this)->IsOnGround() == TTRUE) {
+        if (GetEnemy()->IsHitAnimationDone() == 0 && OwnerMotor(this)->IsOnGround() == TTRUE) {
             OwnerMotor(this)->SetGravityDisabled(TTRUE);
-            OwnerMotor(this)->Unk7F0BB174(1);
+            OwnerMotor(this)->SetSteeringEnabled(1);
             return TTRUE;
         }
         return TFALSE;

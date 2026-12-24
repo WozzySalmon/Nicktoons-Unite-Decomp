@@ -20,7 +20,7 @@ public:
 
     // Sets the age and the lifetime back to 0.
     void Reset();
-    void Unk7F22C33C();
+    void OnExpired();
     // The alpha is the colour's low byte (0 to 255 for 0 to 1).
     void SetAlpha(TFLOAT a_fAlpha);
     TFLOAT GetAlpha();

@@ -162,7 +162,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk2E4 == 0 && ASSeqController::ms_pSingleton->IsPlaying() == 0) {
         m_iUnk2E4 = 1;
-        Unk7F0A9800();
+        OnIntroOver();
     }
     if (m_pUnk2F0 != TNULL) {
         TBOOL bFlag = 0;
@@ -235,8 +235,8 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
 {
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
-        if (m_fUnk304 < 0.0f && Unk7F0A946C() != 0 &&
-            static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->Unk7F0B5594() == 0 &&
+        if (m_fUnk304 < 0.0f && IsPathOffNetwork() != 0 &&
+            static_cast<ASandyBehaviourEscort *>(static_cast<AAIBehaviour *>(m_oComponents.m_pBehaviour))->GetEscortFlag() == 0 &&
             m_iUnk308 == 0) {
             if (m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
                 m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
@@ -254,11 +254,11 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 }
 
-// The node search of Unk7F0A946C: at most 10 nodes within 6.0 of a waypoint.
+// The node search of IsPathOffNetwork: at most 10 nodes within 6.0 of a waypoint.
 static TINT s_iWaypointMaxNodes __asm__("lbl_80195A48") = 10;
 static TFLOAT s_fWaypointNodeRange __asm__("lbl_80195A4C") = 6.0f;
 
-TBOOL ASandy::Unk7F0A946C()
+TBOOL ASandy::IsPathOffNetwork()
 {
     AWaypointEntity *pEntity = static_cast<AWaypointEntity *>(m_oComponents.m_pBehaviour->GetPathNode());
     while (pEntity != TNULL) {
@@ -282,7 +282,7 @@ void ASandy::OnDeath()
     if (m_pUnk300->m_iUnk18 == 0)
         m_pUnk300->Start();
     AFriendEntity::OnDeath();
-    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->Unk7F06E538(TUnk801956A0::ms_pSingleton->GetFirstDevice());
+    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->OnEscortFailed(TUnk801956A0::ms_pSingleton->GetFirstDevice());
 }
 
 TBOOL ASandy::IsPlayingFollowMe()
@@ -297,8 +297,8 @@ void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     if (pCommand != TNULL) {
         switch (pCommand->m_iCommand) {
         case 0:
-            if (pBehaviour->Unk7F0B5594() == 0)
-                pBehaviour->Unk7F0B55A8();
+            if (pBehaviour->GetEscortFlag() == 0)
+                pBehaviour->SetEscortFlag();
             return;
         case 1:
             break;
@@ -308,14 +308,14 @@ void ASandy::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
             ResetComponents();
             m_pUnk2FC = pTarget;
             pBehaviour->SetPathNode(pTarget);
-            pBehaviour->Unk7F0B55A8();
+            pBehaviour->SetEscortFlag();
             m_iUnk2F4 = 0;
             return;
         }
         }
     }
-    if (pBehaviour->Unk7F0B5594() != 0) {
-        pBehaviour->Unk7F0B559C();
+    if (pBehaviour->GetEscortFlag() != 0) {
+        pBehaviour->ClearEscortFlag();
         m_iUnk2F4 = 1;
     }
 }
@@ -343,7 +343,7 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     return ANTCharEntity::SetInSequence(a_iUnk1, a_pUnk2, a_iUnk3);
 }
 
-void ASandy::Unk7F0A9800()
+void ASandy::OnIntroOver()
 {
     m_pHudElement->Unk7F017438(1);
 }

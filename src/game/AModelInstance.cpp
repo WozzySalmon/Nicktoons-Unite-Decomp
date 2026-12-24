@@ -639,7 +639,7 @@ void AModelInstance::SetBoundingSphere(const TVector4 &a_rVec)
 
 // Sets flag 8 on every material.
 // Sets material flag 8 on every mesh of every LOD (inlined by both
-// Unk7F05D374 and SetUpOpacity).
+// SetMaterialFlag8 and SetUpOpacity).
 static inline void SetMeshMaterialFlag8(TModel *a_pModel)
 {
     for (TINT iLOD = 0; iLOD < a_pModel->m_iNumLODs; iLOD++) {
@@ -649,7 +649,7 @@ static inline void SetMeshMaterialFlag8(TModel *a_pModel)
     }
 }
 
-void AModelInstance::Unk7F05D374()
+void AModelInstance::SetMaterialFlag8()
 {
     SetMeshMaterialFlag8(ModelOf(this));
 }
@@ -666,7 +666,7 @@ void SetUpOpacity(AModelInstance *a_pThis, TFLOAT a_fOpacity)
 
 // Stores an opacity on the scene object and flags it (the same as
 // fn_7F05C5A0, a second copy).
-void AModelInstance::Unk7F05D508(TFLOAT a_fUnk)
+void AModelInstance::SetObjectOpacity(TFLOAT a_fUnk)
 {
     TUINT8 *pObject = (TUINT8 *)m_pUnk04;
     *(TFLOAT *)(pObject + 0x88) = a_fUnk;
@@ -738,19 +738,19 @@ void AModelInstance::FaceCamera()
         rUp.z = -rUp.z;
     }
     if (m_fUnk30 != 0.0f)
-        mTurn.Unk7F293358(m_fUnk30);
+        mTurn.RotateZ2(m_fUnk30);
     ::GetModelPosition(this, mTurn.GetTranslation());
     SetMatrix(mTurn);
 }
 
-void AModelInstance::Unk7F05D82C()
+void AModelInstance::SetPhase0()
 {
     TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(0);
     m_aiUnk98[0] = pEntry[0];
     m_aiUnk98[1] = pEntry[1];
 }
 
-void AModelInstance::Unk7F05D870()
+void AModelInstance::SetPhase1()
 {
     TINT *pEntry = TUnk80195918::ms_pSingleton->GetPhase(1);
     m_aiUnk98[0] = pEntry[0];

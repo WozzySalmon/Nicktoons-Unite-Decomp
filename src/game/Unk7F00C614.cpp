@@ -72,7 +72,7 @@ void TUnk7F00C614::Update(TFLOAT a_fDeltaTime)
             delete m_pMemory;
         if (m_iLevel == 0)
             m_iLevel = 0xE;
-        m_pState->Unk7F0076A0(m_iLevel);
+        m_pState->StartLevel(m_iLevel);
         SwitchTo(TNULL);
         break;
     case 0:

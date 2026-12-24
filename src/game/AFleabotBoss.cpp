@@ -183,7 +183,7 @@ TVector4 AFleabotBoss::GetWantedPosition()
         TVector4 vBest = static_cast<ANTWorldEntity *>(this)->m_vTranslation;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
-            TFLOAT f = Unk7F0C3818(v, 8.0f);
+            TFLOAT f = GetNearestCharacterDistanceSq(v, 8.0f);
             if (f > fBest) {
                 fBest = f;
                 vBest = m_apWaypoints[i]->m_vTranslation;
@@ -472,9 +472,9 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
             break;
         }
         TMatrix44 oShake = TMatrix44::IDENTITY;
-        oShake.Unk7F293218(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
-        oShake.Unk7F2932B8(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
-        oShake.Unk7F293358(fAngle);
+        oShake.RotateX2(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
+        oShake.RotateY2(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
+        oShake.RotateZ2(fAngle);
         TUnk80195960::ms_pSingleton->m_pUnk164->Unk7F01F8B4(oShake);
         m_fUnk44C += a_fDeltaTime;
     } else {
@@ -533,7 +533,7 @@ void AFleabotBoss::SpawnMinions()
         TFLOAT fBest = 0.0f;
         for (TINT i = 0; i <= 4; i++) {
             TVector4 v = m_apWaypoints[i]->m_vTranslation;
-            TFLOAT f = Unk7F0C3818(v, 8.0f);
+            TFLOAT f = GetNearestCharacterDistanceSq(v, 8.0f);
             if (f > fBest) {
                 fBest = f;
                 iBest = i;
@@ -848,8 +848,8 @@ inline TINT AFleabotBoss::GetEnemyType() { return 0x16; }
 inline void AFleabotBoss::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/)
 {
     // The original calls slot 99 of the character part (AEnemyBoss's
-    // Unk7F07E24C), after stepping over AEnemy's 0x10-byte first base.
-    Unk7F07E24C();
+    // StartKnockback1), after stepping over AEnemy's 0x10-byte first base.
+    StartKnockback1();
 }
 
 // The original's last function constant, -1.0f, is read by no code: a

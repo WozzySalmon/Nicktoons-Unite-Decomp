@@ -99,7 +99,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                     TRef<AModelInstance> ref = ((APlayerEntity *)m_pEntity)->m_pAnimD0->GetModelRef();
                     ref->GetBoneMatrix(m_iHeadBone, oMatrix);
                 }
-                oMatrix.Unk7F293218(-lbl_801984CC);
+                oMatrix.RotateX2(-lbl_801984CC);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
                 TINT iUpgraded = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(3), 3);

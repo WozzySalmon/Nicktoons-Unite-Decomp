@@ -634,7 +634,7 @@ void ABob::Attack(TINT a_iUnk)
                 m_pAnimD0->PlayAnimation(s_strSpatulaFire.m_oString);
             }
             SetState(0x8F, -1.0f);
-            Unk7F0804B0(0);
+            SetCallingForHelp(0);
             break;
         case 0: {
             TBOOL bCharged = TFALSE;
@@ -667,7 +667,7 @@ void ABob::Attack(TINT a_iUnk)
             TVector4 vDirection = GetAimDirection(this, m_vTranslation);
             vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40);
             TVector4 vTarget = GetCentre() + vDirection * fDistance;
-            if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, Unk7F084634(), 2, 1.0f) == TTRUE) {
+            if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, GetGroundCheckRadius(), 2, 1.0f) == TTRUE) {
                 m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40;
                 m_oComponents.m_pMotor->Push(vDirection, fDistance, -15.0f);
             }
@@ -1059,7 +1059,7 @@ void ABob::SetState(TINT a_iState, TFLOAT a_fTime)
         m_oComponents.m_pMotor->SetMovementLocked(1);
     }
     if (a_iState != 3 && a_iState != 0x81 && a_iState != 0xB)
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
     if ((TUINT32)(a_iState - 0xF) > 1)
         APlayerEntity::SetState(a_iState, a_fTime);
 }
@@ -1115,7 +1115,7 @@ TBOOL ABob::CanAirAttack()
     return bResult;
 }
 
-TBOOL ABob::Unk7F0A3BDC()
+TBOOL ABob::CanSwitchWeapon()
 {
     TBOOL bBusy = TFALSE;
     if (m_iUnk174 == 2) {
@@ -1126,7 +1126,7 @@ TBOOL ABob::Unk7F0A3BDC()
             bBusy = TTRUE;
     }
     TBOOL bResult = TFALSE;
-    if (APlayerEntity::Unk7F0A3BDC())
+    if (APlayerEntity::CanSwitchWeapon())
         bResult = bBusy ^ 1;
     return bResult;
 }
@@ -1163,7 +1163,7 @@ TBOOL ABob::CanSoak()
     return bResult;
 }
 
-TINT ABob::Unk7F07EB70(TINT a_iMode)
+TINT ABob::GetTouchAttack(TINT a_iMode)
 {
     switch (a_iMode) {
     case 0x85:
@@ -1187,7 +1187,7 @@ void ABob::UpdateScale(TFLOAT a_fDeltaTime)
     ((AWeapon *)m_pUnk554)->GetModel()->m_vUnk20.Set(m_fUnk240, m_fUnk240, m_fUnk240, 1.0f);
 }
 
-void ABob::Unk7F0A7654()
+void ABob::OnKilledEnemy()
 {
     ASoundManager::ms_pSingleton->IsCueActive(m_iUnk3C8);
 }
@@ -1217,8 +1217,8 @@ void ABob::UpdateAttachments()
         }
         TINT iLocator = ((AWeapon *)m_pUnk554)->GetModel()->GetBone(TString8("c_locator01"));
         ((AWeapon *)m_pUnk554)->GetModel()->GetBoneLocalMatrix(iLocator, oMatrix2);
-        oHead.Unk7F293218(g_fHalfPi);
-        oHead.Unk7F293358(g_fPi);
+        oHead.RotateX2(g_fHalfPi);
+        oHead.RotateZ2(g_fPi);
         oMatrix1 = Multiply(oHead, oMatrix2);
         ((AWeapon *)m_pUnk554)->GetModel()->SetMatrix(oMatrix1);
         break;
@@ -1300,7 +1300,7 @@ TBOOL ABob::HasSoakUpgrade()
     return r == 1 || r == 2;
 }
 
-TBOOL ABob::Unk7F0804A0()
+TBOOL ABob::AttackDrawsHelp()
 {
     return GetState() != 0x8F;
 }
@@ -1347,11 +1347,11 @@ TINT ABob::PlayIdleAnimation(TINT a_iUnk)
     return 0;
 }
 
-TBOOL ABob::Unk7F0A56A8()
+TBOOL ABob::CanSwapPlayer()
 {
     if (m_iUnk55C == 1 || m_pAnimD0->IsPlayingAnimation(s_strSwappose.m_oString) != 0)
         return TFALSE;
-    return APlayerEntity::Unk7F0A56A8();
+    return APlayerEntity::CanSwapPlayer();
 }
 
 TBOOL ABob::CanUseWeapon()

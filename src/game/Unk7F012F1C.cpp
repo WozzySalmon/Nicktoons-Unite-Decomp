@@ -99,7 +99,7 @@ void RumbleDevice(TObject *a_pDevice)
     if (a_pDevice != TNULL) {
         const TUnk800B7048Float *pSounds = TNULL;
         TINT iCount = 0;
-        if (TUnk7F02FA7C::ms_pSingleton->Unk7F02FE44(0, &pSounds, &iCount) == 1) {
+        if (TUnk7F02FA7C::ms_pSingleton->GetPattern(0, &pSounds, &iCount) == 1) {
             TVibrator *pEntry = reinterpret_cast<TVibrator *>(
                 TUnk801956A0::ms_pSingleton->GetVibrator(static_cast<TInputDevice *>(a_pDevice)));
             pEntry->RunScript(

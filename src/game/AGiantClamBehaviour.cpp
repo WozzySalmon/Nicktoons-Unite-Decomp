@@ -55,7 +55,7 @@ TINT AGiantClamBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     TClass *pPlayerClass = &APlayerEntity::ms_oClass;
     if (a_pEntity->GetClass()->IsA(pPlayerClass)) {
         TBOOL bResult = TFALSE;
-        if (a_pEntity->Unk7F0803B8() != 0 || a_pEntity->Unk7F07DB8C() != 0 || a_pEntity->IsDead() != 0)
+        if (a_pEntity->GetPhasedOut() != 0 || a_pEntity->IsGuarded() != 0 || a_pEntity->IsDead() != 0)
             bResult = TTRUE;
         return bResult;
     }
@@ -66,7 +66,7 @@ TINT AGiantClamBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
         // check the original does not have.
         AEnemy *pEnemy = static_cast<AEnemy *>(static_cast<void *>((TUINT8 *)a_pEntity - sizeof(TStubBaseNode10)));
         if (a_pEntity->m_iUnk2B4 != 0)
-            return pEnemy->Unk7F07DB8C();
+            return pEnemy->IsGuarded();
         return 0;
     }
     return 1;
@@ -95,15 +95,15 @@ void AGiantClamBehaviour::SelectSchedule()
         TFLOAT fHeight = sPos.y - ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation.y;
 
         if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&ANTCharEntity::ms_oClass)) {
-            if (((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != 0
-                || ((ANTCharEntity *)GetSelectedEnemy())->Unk7F07DB8C() != 0) {
+            if (((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0
+                || ((ANTCharEntity *)GetSelectedEnemy())->IsGuarded() != 0) {
                 SetSelectedEnemy(ChooseEnemy());
                 return;
             }
         }
 
         if (((ANTCharEntity *)GetSelectedEnemy())->IsA(&APlayerEntity::ms_oClass)
-            && ((ANTCharEntity *)GetSelectedEnemy())->Unk7F0803B8() != 0) {
+            && ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0) {
             iSchedule = 0x3F;
         } else if (fHeight >= -0.5f && fHeight <= 1.0f
                    && fDistance <= TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04) {
@@ -162,7 +162,7 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
 // Out of line so its -1.0f goes before the vtable, as in the original.
 TFLOAT AGiantClamBehaviour::UnkStrippedFloat() { return -1.0f; }
 
-inline TFLOAT AGiantClamBehaviour::Unk7F1B9C14()
+inline TFLOAT AGiantClamBehaviour::GetSightRange()
 {
     return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
 }

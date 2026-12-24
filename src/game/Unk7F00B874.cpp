@@ -60,18 +60,18 @@ TUnk7F00B874::TUnk7F00B874(AFrontEndMainMenuState *a_pState)
     m_pSelf = this;
 }
 
-void Unk7F00BC14(void *a_pData);
-void Unk7F00BC24(void *a_pData);
-void Unk7F00BC34(void *a_pData);
+void SetMainMenuStep1(void *a_pData);
+void SetMainMenuStep3(void *a_pData);
+void SetMainMenuStep5(void *a_pData);
 
 void TUnk7F00B874::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x119), Unk7F00BC14, &m_pSelf, 0, -1.0f, -1.0f)
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x119), SetMainMenuStep1, &m_pSelf, 0, -1.0f, -1.0f)
         ->SetEnabled(TTRUE);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xFA), Unk7F00BC24, &m_pSelf, 0, -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x10F), Unk7F00BC34, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0xFA), SetMainMenuStep3, &m_pSelf, 0, -1.0f, -1.0f);
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x10F), SetMainMenuStep5, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0xF4));
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
@@ -131,17 +131,17 @@ void TUnk7F00B874::OnDeactivate()
 }
 
 // The three entries' callbacks: a_pData is the screen's m_pSelf.
-void Unk7F00BC14(void *a_pData)
+void SetMainMenuStep1(void *a_pData)
 {
     (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 1;
 }
 
-void Unk7F00BC24(void *a_pData)
+void SetMainMenuStep3(void *a_pData)
 {
     (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 3;
 }
 
-void Unk7F00BC34(void *a_pData)
+void SetMainMenuStep5(void *a_pData)
 {
     (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 5;
 }

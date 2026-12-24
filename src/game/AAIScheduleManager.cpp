@@ -37,7 +37,7 @@ void AAIScheduleManager::SetScheduleList(const TUnk7F1C2378Pair **a_ppUnk4, TINT
 }
 
 // The current task pair's float (0.0f with no task table; the same as
-// AAIScheduleManager::Unk7F0E8424) plus 0.01f.
+// AAIScheduleManager::GetTaskTimeLimit) plus 0.01f.
 void AAIScheduleManager::ExpireTask()
 {
     TFLOAT fTime = m_pUnk4 != TNULL ? (*m_pUnk4)[m_iUnk0].m_fUnk4 : 0.0f;

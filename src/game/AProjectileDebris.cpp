@@ -152,9 +152,9 @@ void AProjectileDebris::Update(TFLOAT a_fDeltaTime)
     else
         m_fUnk68 += a_fDeltaTime * 0.3f;
 
-    oMatrix.Unk7F293218(m_fUnk60);
-    oMatrix.Unk7F2932B8(m_fUnk64);
-    oMatrix.Unk7F293358(m_fUnk68);
+    oMatrix.RotateX2(m_fUnk60);
+    oMatrix.RotateY2(m_fUnk64);
+    oMatrix.RotateZ2(m_fUnk68);
     m_pUnk44->SetMatrix(oMatrix);
 
     m_fUnk6C -= a_fDeltaTime * 0.5f;

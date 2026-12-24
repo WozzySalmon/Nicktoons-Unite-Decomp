@@ -173,7 +173,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
             TVector4 vNormal;
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 ANTWorldEntity *pEntity = GetHitEntity(pHit);
-                if (pEntity->Unk7F08470C())
+                if (pEntity->CanBeFrozen())
                     TUnk80195DA0::ms_pSingleton->FreezeEntity(pEntity);
                 vNormal = TVector4::VEC_POSY;
             } else {
@@ -192,7 +192,7 @@ void AProjectileFreezeRayCharged::UpdateFlight(TFLOAT a_fDeltaTime)
                         &uiCount, &oCallback, 0, 0x1F4, 0);
                 for (TUINT32 i = 0; i < uiCount; ++i) {
                     ANTWorldEntity *pEntity = aResults[i].m_pEntity;
-                    if (pEntity->Unk7F08470C())
+                    if (pEntity->CanBeFrozen())
                         TUnk80195DA0::ms_pSingleton->FreezeEntity(pEntity);
                 }
                 m_pUnk64->Spawn(vHit, vNormal);

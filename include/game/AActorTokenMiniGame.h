@@ -48,7 +48,7 @@ public:
     virtual void ProcessParams(AEntityParams *a_pProperties); // slot 34
     virtual void PostCreate(); // slot 35
     virtual void OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2); // slot 43
-    virtual TBOOL Unk7F08469C(); // slot 48
+    virtual TBOOL CanInteract(); // slot 48
     virtual void PlayTalkAnimation(); // slot 84
     virtual TBOOL HasTalkFinished(TFLOAT a_fUnk); // slot 85
     virtual void PlayIdleAnimation(); // slot 86
@@ -61,7 +61,7 @@ public:
     virtual void OnTalkComplete(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 93
     virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
     virtual void OnTalkAfterwards(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 95
-    virtual TINT Unk7F1A228C(); // slot 96
+    virtual TINT GetPortrait(); // slot 96
 
     TUINT8 m_aUnk170[0x100]; // 0x170..0x26F
     TINT m_iUnk270;          // 0x270
@@ -84,9 +84,9 @@ public:
 
 // These four are emitted after the static initialiser in the original, like
 // AActorSandy's inline functions.
-inline TBOOL AActorTokenMiniGame::Unk7F08469C() { return TTRUE; }
+inline TBOOL AActorTokenMiniGame::CanInteract() { return TTRUE; }
 inline void AActorTokenMiniGame::Unk7F1A2284(ANTWorldEntity *a_pUnk, void *a_pUnk2) {}
 inline void AActorTokenMiniGame::Unk7F1A2288(ANTWorldEntity *a_pUnk, void *a_pUnk2) {}
-inline TINT AActorTokenMiniGame::Unk7F1A228C() { return 0; }
+inline TINT AActorTokenMiniGame::GetPortrait() { return 0; }
 
 #endif

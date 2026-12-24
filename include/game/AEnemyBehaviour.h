@@ -105,7 +105,7 @@ public:
     virtual TBOOL IsWithinAttackRange(TFLOAT a_fUnk, ANTWorldEntity *a_pEntity); // slot 56
     virtual void OnLureStarted(); // slot 57
     virtual void Unk7F0C35D4(); // slot 58
-    virtual TBOOL Unk7F0C35E4(); // slot 59
+    virtual TBOOL TurnsToAttacker(); // slot 59
     // fn_7F0C227C writes two floats through r4 and r6 and returns 0; the
     // ghost pirate's override reads all four arguments.
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
@@ -115,7 +115,7 @@ public:
     // the sender, the event id and the vector's address.
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 64
-    virtual TINT Unk7F0C3610(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
+    virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
     // Slot 66 reads its third argument as a vector (the hit's origin):
     // with a TINT parameter cast to a pointer, two float loads swap registers.
     virtual TBOOL OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3); // slot 66

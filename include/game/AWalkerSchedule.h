@@ -14,7 +14,7 @@ class AWalkerSchedule : public AEnemySchedule {
 public:
     AWalkerSchedule();
 
-    void Unk7F0F71C4();
+    void OnCatchMissed();
 
     virtual void *GetScheduleData(TINT a_iUnk); // slot 11
     virtual void OnTaskFailed(TINT a_iUnk); // slot 14

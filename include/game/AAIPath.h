@@ -35,7 +35,7 @@ public:
                                      TBOOL a_bCanShortcut, TFLOAT &a_rfDistanceLeft, TINT &a_riSteps,
                                      AAIWaypoint *a_pStartWaypoint, AAIWaypoint *&a_pNewWaypoint);
     TBOOL CanShortcut(const TVector4 &a_rvPosition) const;
-    TBOOL Unk7F1BE2C4(AAIWaypoint *a_pWaypoint) const;
+    TBOOL CanSkipWaypoint(AAIWaypoint *a_pWaypoint) const;
     AAIWaypoint *OptimisePath(AAIWaypoint *a_pStartWaypoint);
 
     static OptimiseParams ms_oOptimiseParams;

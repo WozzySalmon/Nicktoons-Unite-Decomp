@@ -50,7 +50,7 @@ void AGiantClam::InitialiseClass() {}
 void AGiantClam::DeinitialiseClass() {}
 
 inline TINT AGiantClam::GetEnemyType() { return 0xB; }
-inline TINT AGiantClam::Unk7F08470C() { return 0; }
+inline TINT AGiantClam::CanBeFrozen() { return 0; }
 
 AGiantClam::AGiantClam()
     : AEnemy(lbl_80197058), m_vecPlayers(&lbl_80197624, 4, 4),
@@ -94,9 +94,9 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
     if (m_pUnk430) {
         m_pUnk430->m_oComponents.m_pMotor->SetMovementLocked(1);
         if (m_pUnk430->IsPlayerControlled()) {
-            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4) {
+            if (m_pUnk430->IsHostile() && m_pUnk430->m_iUnk2B4) {
                 reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-            } else if (m_pUnk430->Unk7F0846AC()) {
+            } else if (m_pUnk430->IsPlayer()) {
                 static_cast<APlayerEntity *>(m_pUnk430)->UpdateAttackButton(1);
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
@@ -124,7 +124,7 @@ void AGiantClam::Tick(TFLOAT a_fDeltaTime)
         TVector4 vUnused;
         pMotor->GetVelocity(vPosition);
         TFLOAT fHeight = s_fNeg11_5 - vPosition.y;
-        if (pPlayer->IsPlayerControlled() && pPlayer->Unk7F0846AC()) {
+        if (pPlayer->IsPlayerControlled() && pPlayer->IsPlayer()) {
             APlayerInputComponent *pInput = pPlayer->FindComponent<APlayerInputComponent>();
             if (pInput->m_vUnk1C.Magnitude() / (TFLOAT)pInput->m_iUnk30 > 0.0f)
                 pMotor->Push(TVector4(0.0f, fHeight, 0.0f, s_fOne2), 0.0f, s_fNeg15);
@@ -216,9 +216,9 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         m_pUnk430 = a_pTarget;
         m_pUnk430->m_oComponents.m_pMotor->SetMovementLocked(1);
         if (m_pUnk430->IsPlayerControlled()) {
-            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4) {
+            if (m_pUnk430->IsHostile() && m_pUnk430->m_iUnk2B4) {
                 reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
-            } else if (m_pUnk430->Unk7F0846AC()) {
+            } else if (m_pUnk430->IsPlayer()) {
                 APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk430);
                 pPlayer->StopAttack();
                 if (pPlayer->m_iUnk340) {
@@ -240,8 +240,8 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
             pPlayer->SetShielding(0);
             pPlayer->SetState(2, s_fNegOne);
         }
-        if (m_pUnk430->Unk7F0803B8())
-            m_pUnk430->Unk7F07F678(0);
+        if (m_pUnk430->GetPhasedOut())
+            m_pUnk430->ShowPhased(0);
         m_pUnk430->SetVisible(0);
         m_vUnk420 = m_pUnk430->m_vTranslation;
         m_pUnk430->SetPosition(GetTranslation());
@@ -256,17 +256,17 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
         m_pUnk430->SetVisible(1);
         m_pUnk430->m_oComponents.m_pMotor->SetMovementLocked(0);
         if (m_pUnk430->IsPlayerControlled()) {
-            if (m_pUnk430->Unk7F0846BC() && m_pUnk430->m_iUnk2B4)
+            if (m_pUnk430->IsHostile() && m_pUnk430->m_iUnk2B4)
                 reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-            else if (m_pUnk430->Unk7F0846AC())
+            else if (m_pUnk430->IsPlayer())
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 1);
         } else {
             m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(1);
         }
         m_pUnk430->HandleMessage(static_cast<TObject *>(this), 0x42, &m_vTranslation);
-        if (m_pUnk430->Unk7F0803B8())
-            m_pUnk430->Unk7F07F678(1);
+        if (m_pUnk430->GetPhasedOut())
+            m_pUnk430->ShowPhased(1);
         m_pUnk430 = a_pTarget;
     }
 }

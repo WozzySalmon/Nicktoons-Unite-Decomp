@@ -195,17 +195,17 @@ TBOOL ASandyBehaviourEscort::Unk7F0B558C()
     return TFALSE;
 }
 
-void *ASandyBehaviourEscort::Unk7F0B5594()
+void *ASandyBehaviourEscort::GetEscortFlag()
 {
     return (void *)m_iUnkEC;
 }
 
-void ASandyBehaviourEscort::Unk7F0B559C()
+void ASandyBehaviourEscort::ClearEscortFlag()
 {
     m_iUnkEC = TNULL;
 }
 
-void ASandyBehaviourEscort::Unk7F0B55A8()
+void ASandyBehaviourEscort::SetEscortFlag()
 {
     if (m_iUnkEC == TNULL)
         m_iUnkEC = 1;

@@ -138,7 +138,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     m_fUnk50 += lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime;
     if (lbl_801984D0 <= m_fUnk50)
         m_fUnk50 -= lbl_801984D0;
-    oDirection.Unk7F293358(m_fUnk50);
+    oDirection.RotateZ2(m_fUnk50);
     m_oRef40->SetMatrix(oDirection);
     m_oRef44->SetPosition(m_vUnk10);
 
@@ -164,7 +164,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
             TVector4 vNormal;
             if ((TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
                 ANTCharEntity *pChar = static_cast<ANTCharEntity *>(GetHitEntity(pHit));
-                if ((pChar->Unk7F0846BC() && pChar->Unk7F0803B8()) || !pChar->Unk7F0846BC()) {
+                if ((pChar->IsHostile() && pChar->GetPhasedOut()) || !pChar->IsHostile()) {
                     pChar->HandleMessage(static_cast<TObject *>(this), m_iUnkC8, &vHit);
                     vNormal = TVector4::VEC_POSY;
                 }
@@ -179,7 +179,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
 
             if (TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY) >= 0.5f || m_iUnkC8 == 100) {
                 oDirection.LookAtDirection(vNormal, TVector4::VEC_POSX);
-                oDirection.Unk7F293358(m_fUnk50);
+                oDirection.RotateZ2(m_fUnk50);
                 oDirection.SetTranslation(vHit);
                 m_oRef40->SetMatrix(oDirection);
                 m_oRef44->SetPosition(vHit);
@@ -191,7 +191,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 m_oEffect.StartDelayed(oDirection);
                 m_pUnkC0 = (AProjectileAirBlastVortex *)TUnk80195C20::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
                 if (m_pUnkC0) {
-                    oDirection.Unk7F293218(-lbl_801984CC);
+                    oDirection.RotateX2(-lbl_801984CC);
                     oDirection.SetTranslation(vHit);
                     m_pUnkC0->StartAt(oDirection);
                 }
@@ -227,7 +227,7 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
     m_oRef44->m_vUnk20.Set(fSize, fSize, fSize, 1.0f);
     TMatrix44 oMatrix;
     m_oRef40->GetMatrix(oMatrix);
-    oMatrix.Unk7F293358(-lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime);
+    oMatrix.RotateZ2(-lbl_8019599C->m_pUnk34->m_fUnk24 * a_fDeltaTime);
     if (m_pUnkC0) {
         TVector4 vPosition;
         GetVortexPosition(m_pUnkC0, vPosition);
@@ -245,12 +245,12 @@ void AProjectileAirBlastGrenade::UpdateExplosion(TFLOAT a_fDeltaTime)
             continue;
         if (m_iUnkC8 == 100 && aResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
             APlayerEntity *pPlayer = static_cast<APlayerEntity *>(aResults[i].m_pEntity);
-            if (!pPlayer->Unk7F0803B8())
+            if (!pPlayer->GetPhasedOut())
                 pPlayer->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AEnemy::ms_oClass)) {
             ANTWorldEntity &rEntity = *aResults[i].m_pEntity;
             AEnemy &rEnemy = static_cast<AEnemy &>(rEntity);
-            if (!rEnemy.Unk7F0803B8())
+            if (!rEnemy.GetPhasedOut())
                 rEnemy.HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);
         } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
             aResults[i].m_pEntity->HandleMessage(static_cast<TObject *>(m_pUnk48), m_iUnkC8, &m_vUnk10);

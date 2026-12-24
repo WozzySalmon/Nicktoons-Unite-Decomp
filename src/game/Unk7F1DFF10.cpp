@@ -145,7 +145,7 @@ TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
         if ((fHeight < 0.0f && fHeight > -1.0f) || (fHeight > 0.0f && fHeight < 1.0f)) {
             if (aResults[i].m_pEntity->IsA(&ANTCharEntity::ms_oClass)) {
                 ANTCharEntity *pChar = (ANTCharEntity *)aResults[i].m_pEntity;
-                if ((TINT)pChar->Unk7F0803B8() == m_iUnk18) {
+                if ((TINT)pChar->GetPhasedOut() == m_iUnk18) {
                     TUnk7F074AB4 *pMotor = pChar->m_oComponents.m_pMotor;
                     if (pMotor->IsA(&AGndMotorComponent::ms_oClass) && pMotor->IsOnGround())
                         pChar->HandleMessage(static_cast<TObject *>((ANTWorldEntity *)m_pUnk00), m_iUnk04,
@@ -153,7 +153,7 @@ TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
                 }
             } else if (aResults[i].m_pEntity->IsA(&AShield::ms_oClass)) {
                 AShield *pShield = (AShield *)aResults[i].m_pEntity;
-                if (pShield->Unk7F1ED4D4() == m_iUnk18) {
+                if (pShield->GetPhase() == m_iUnk18) {
                     TVector4 vDir = pShield->m_vTranslation;
                     vDir -= m_pParticle->m_vUnk10;
                     vDir.w = 0.0f;

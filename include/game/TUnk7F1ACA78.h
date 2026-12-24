@@ -107,12 +107,12 @@ public:
     void Clear();
 
     // The last item's address.
-    T *Unk7F05A9BC();
+    T *Top();
     // Pushes an item.
-    void Unk7F05A9F0(const T *a_pItem);
-    TINT Unk7F05AA38();
+    void PushItem(const T *a_pItem);
+    TINT Size();
     // The address of item a_iIndex.
-    T *Unk7F05AA40(TINT a_iIndex);
+    T *At(TINT a_iIndex);
 };
 
 template <class T>
@@ -129,28 +129,28 @@ void TUnk7F299EC0Stack<T>::Clear()
 }
 
 template <class T>
-T *TUnk7F299EC0Stack<T>::Unk7F05A9BC()
+T *TUnk7F299EC0Stack<T>::Top()
 {
     return (T *)((TUINT8 *)Blocks()[(m_iCount - 1) / m_iBlockItems] + ((m_iCount - 1) % m_iBlockItems) * m_iItemSize);
 }
 
 template <class T>
-void TUnk7F299EC0Stack<T>::Unk7F05A9F0(const T *a_pItem)
+void TUnk7F299EC0Stack<T>::PushItem(const T *a_pItem)
 {
     Push();
-    T *pSlot = Unk7F05A9BC();
+    T *pSlot = Top();
     if (pSlot != TNULL)
         *pSlot = *a_pItem;
 }
 
 template <class T>
-TINT TUnk7F299EC0Stack<T>::Unk7F05AA38()
+TINT TUnk7F299EC0Stack<T>::Size()
 {
     return m_iCount;
 }
 
 template <class T>
-T *TUnk7F299EC0Stack<T>::Unk7F05AA40(TINT a_iIndex)
+T *TUnk7F299EC0Stack<T>::At(TINT a_iIndex)
 {
     return (T *)((TUINT8 *)Blocks()[a_iIndex / m_iBlockItems] + (a_iIndex % m_iBlockItems) * m_iItemSize);
 }

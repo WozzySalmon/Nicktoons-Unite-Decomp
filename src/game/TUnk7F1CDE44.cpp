@@ -61,11 +61,11 @@ TUnk7F1CDE44::~TUnk7F1CDE44()
 void TUnk7F1CDE44::Open()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x168));
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))Unk7F1CE474, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x169), (void (*)(void *))OnEntry0, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))Unk7F1CE484, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x163), (void (*)(void *))OnEntry1, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
-    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))Unk7F1CE494, &m_pSelf, TNULL,
+    m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x16A), (void (*)(void *))OnEntry2, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->AddTextEntry(m_wszName, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
     m_pMenu->AddTextEntry(m_wszUnk98, TNULL, &m_pSelf, TUnk801956C0::ms_pSingleton, 0.0f, -1.0f);
@@ -123,7 +123,7 @@ void TUnk7F1CDE44::Update(TFLOAT a_fDeltaTime)
         SetMenuMusic(0);
         SetMenuPaused(0);
         TUnk80195710::ms_pSingleton->Unk7F03A5C8();
-        m_pState->Unk7F1CAAAC();
+        m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
         break;
@@ -151,17 +151,17 @@ void TUnk7F1CDE44::OnDeactivate()
 {
 }
 
-void TUnk7F1CDE44::Unk7F1CE474(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CDE44::OnEntry0(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 0;
 }
 
-void TUnk7F1CDE44::Unk7F1CE484(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CDE44::OnEntry1(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 1;
 }
 
-void TUnk7F1CDE44::Unk7F1CE494(TUnk7F1CBB30Entry *a_pEntry)
+void TUnk7F1CDE44::OnEntry2(TUnk7F1CBB30Entry *a_pEntry)
 {
     a_pEntry->m_pScreen->m_iUnk08 = 2;
 }

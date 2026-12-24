@@ -380,7 +380,7 @@ void APropBomb::HitEntitiesInFlight()
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
-        if (pEntity->Unk7F0846BC() && !pEntity->IsDead()) {
+        if (pEntity->IsHostile() && !pEntity->IsDead()) {
             if (pEntity->IsA(&APlankton::ms_oClass) == TTRUE && pEntity->GetState() == 0x77)
                 pEntity->OnTouched(*static_cast<TObject *>(this), &m_vTranslation, TNULL, TNULL);
             else if (((ANTCharEntity *)pEntity)->m_iUnk2B4 == 0) {
@@ -415,7 +415,7 @@ void APropBomb::CreateModel(TPString8 &a_rName)
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromModel(a_rName.GetString8().m_pBuffer, m_iUnk25C, 0);
     else
         m_pAnimD0 = (AAnimatableObject *)pTable->CreateObjectFromType(pFound, m_iUnk25C, 0);
-    Unk7F086BE0(m_pAnimD0);
+    SetAnimatable(m_pAnimD0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
 }
 
@@ -532,7 +532,7 @@ void APropBomb::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     APropPickupable::HandleMessage(a_pUnk, a_iUnk, a_pOut);
 }
 
-TBOOL APropBomb::Unk7F0846A4(ANTWorldEntity *)
+TBOOL APropBomb::CanBePickedUpBy(ANTWorldEntity *)
 {
     switch (m_iUnk254) {
     case 1:

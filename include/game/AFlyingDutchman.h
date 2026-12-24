@@ -20,8 +20,8 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void PostCreate();                    // slot 35
     virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);                    // slot 94
-    virtual TINT Unk7F1A228C();                    // slot 96
-    virtual void Unk7F084724(TVector4 &a_rOut); // slot 61: writes through r4
+    virtual TINT GetPortrait();                    // slot 96
+    virtual void GetTargetPosition(TVector4 &a_rOut); // slot 61: writes through r4
 
     static TFLOAT UnkStripped() TSTRIPPED;   // stand-in for the original's -1.0f
     const TCHAR *UnkStripped2() TSTRIPPED; // stand-in for the original's ""
@@ -32,7 +32,7 @@ public:
 };
 
 inline AFlyingDutchman::~AFlyingDutchman() {}
-inline TINT AFlyingDutchman::Unk7F1A228C() { return 0x20; }
+inline TINT AFlyingDutchman::GetPortrait() { return 0x20; }
 inline const TCHAR *AFlyingDutchman::UnkStripped2() { return ""; }
 
 #endif

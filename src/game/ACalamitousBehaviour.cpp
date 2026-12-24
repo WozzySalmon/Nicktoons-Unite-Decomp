@@ -141,7 +141,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         TUnk80195958::ms_pSingleton->m_fUnk9C = 1.0f;
         m_iUnk128 = 1;
     }
-    pEntity->Unk7F117F2C();
+    pEntity->PlayTurretDestroyed();
     pEntity->FindComponent<ACalamitousSchedule>()->StartSchedule(0xA6);
     m_iUnk120 = 0;
 }

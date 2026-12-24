@@ -17,11 +17,11 @@ public:
     virtual ~AActorSandy();
 
     virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 94
-    virtual TINT Unk7F1A228C(); // slot 96
+    virtual TINT GetPortrait(); // slot 96
 };
 
 // Inline: the original emits these after the static initialiser.
 inline AActorSandy::~AActorSandy() {}
-inline TINT AActorSandy::Unk7F1A228C() { return 0x17; }
+inline TINT AActorSandy::GetPortrait() { return 0x17; }
 
 #endif

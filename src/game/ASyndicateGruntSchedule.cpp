@@ -56,13 +56,13 @@ void ASyndicateGruntSchedule::InitialiseClass()
 
     const void *pList = s_aiASyndicateGruntScheduleFollowTasks;
     g_oUnk80128100.m_iUnk0 = 0x22;
-    g_oUnk80128100.Get(0x22)->Unk7F1C27E4(0x22, lbl_80197DE0, 1, pList, 0xB, "GruntSchedule_FollowMobSequence");
-    g_oUnk80128100.Get(0x23)->Unk7F1C27E4(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
-    g_oUnk80128100.Get(0x24)->Unk7F1C27E4(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
-    g_oUnk80128100.Get(0x25)->Unk7F1C27E4(0x25, s_aASyndicateGruntScheduleSparkTasks, 4, pList, 0xB, "GruntSchedule_SparkSequence");
+    g_oUnk80128100.Get(0x22)->SetSchedule(0x22, lbl_80197DE0, 1, pList, 0xB, "GruntSchedule_FollowMobSequence");
+    g_oUnk80128100.Get(0x23)->SetSchedule(0x23, s_aASyndicateGruntScheduleFleeTasks, 5, pList, 0xB, "GruntSchedule_FleeSequence");
+    g_oUnk80128100.Get(0x24)->SetSchedule(0x24, s_aASyndicateGruntScheduleShockTasks, 4, pList, 0xB, "GruntSchedule_ShockSequence");
+    g_oUnk80128100.Get(0x25)->SetSchedule(0x25, s_aASyndicateGruntScheduleSparkTasks, 4, pList, 0xB, "GruntSchedule_SparkSequence");
     const void *pKnockList = s_aiASyndicateGruntScheduleKnockTasks;
-    g_oUnk80128100.Get(0x26)->Unk7F1C27E4(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, pKnockList, 9, "GruntSchedule_Recoil");
-    g_oUnk80128100.Get(0x27)->Unk7F1C27E4(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, pKnockList, 9, "GruntSchedule_KnockDown");
+    g_oUnk80128100.Get(0x26)->SetSchedule(0x26, s_aASyndicateGruntScheduleRecoilTasks, 2, pKnockList, 9, "GruntSchedule_Recoil");
+    g_oUnk80128100.Get(0x27)->SetSchedule(0x27, s_aASyndicateGruntScheduleKnockDownTasks, 2, pKnockList, 9, "GruntSchedule_KnockDown");
 }
 
 void ASyndicateGruntSchedule::DeinitialiseClass() {}
@@ -110,7 +110,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     case 0x9:
     case 0x3C:
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(a_iUnk, TFALSE);
         else
             ((AEnemyBehaviour *)m_pUnk20)->FaceSelectedEnemy(0);
@@ -122,7 +122,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         break;
     }
     case 0x39:
-        if (Unk7F0C7660())
+        if (IsTaskTimeUp())
             OnTaskFinished(a_iUnk, TFALSE);
         // Fall through: both tasks hand the delta time to the base class.
     case 0x37:
@@ -134,7 +134,7 @@ void ASyndicateGruntSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         TBOOL bInRange = TFALSE;
         if (fDistance <= fRange * fRange)
             bInRange = fDistance >= 0.0f;
-        if (bInRange || (m_pUnk18->Unk7F0E8424() > 0.0f && m_pUnk18->Unk7F0E8438() > m_pUnk18->Unk7F0E8424()))
+        if (bInRange || (m_pUnk18->GetTaskTimeLimit() > 0.0f && m_pUnk18->GetTaskTime() > m_pUnk18->GetTaskTimeLimit()))
             OnTaskFinished(m_pUnk18->GetCurrentTask(), TFALSE);
         break;
     }
@@ -165,7 +165,7 @@ TBOOL ASyndicateGruntSchedule::IsEnemyInMeleeRange()
     return TTRUE;
 }
 
-TFLOAT ASyndicateGruntSchedule::Unk7F0C7600()
+TFLOAT ASyndicateGruntSchedule::GetAttackWaitTime()
 {
     ASyndicateGrunt *pGrunt = (ASyndicateGrunt *)((TUINT8 *)m_pUnk0C - 0x10);
     ANTCharEntity *pChar = (ANTCharEntity *)m_pUnk0C;

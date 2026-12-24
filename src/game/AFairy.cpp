@@ -182,7 +182,7 @@ void AFairy::OnVisibilityChanged(TBOOL a_bOn)
     }
 }
 
-TBOOL AFairy::Unk7F08469C()
+TBOOL AFairy::CanInteract()
 {
     return m_iUnk170;
 }

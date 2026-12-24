@@ -23,7 +23,7 @@ public:
     virtual void SetPosition(const TVector4 &a_rcPosition); // slot 14
     virtual void HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut); // slot 33
     virtual void ProcessParams(class AEntityParams *a_pProperties); // slot 34 and ATriggerUtil slot 2
-    virtual TINT Unk7F084664() { return 1; } // slot 40
+    virtual TINT CanBeShrunk() { return 1; } // slot 40
     virtual bool IsResizing() { return m_iUnk160 == 1; } // slot 41
     virtual TINT IsResized() { return m_iUnk160 == 3; } // slot 42
     virtual void SetHalfSize(const TVector4 &a_rcColour); // slot 66

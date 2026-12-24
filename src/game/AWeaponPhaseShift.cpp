@@ -39,7 +39,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     if (m_fUnk14 > 0.0f) {
         m_fUnk14 -= a_fDeltaTime;
         if (m_fUnk14 <= 0.0f)
-            ((APlayerEntity *)m_pEntity)->Unk7F07F678(m_iUnk10);
+            ((APlayerEntity *)m_pEntity)->ShowPhased(m_iUnk10);
     }
 
     if (m_iUnk10 != 1 || ((APlayerEntity *)m_pEntity)->m_pUnk44C != TNULL)
@@ -59,7 +59,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             m_fUnk18 = 0.0f;
             TUnk80195C40::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
-            ((APlayerEntity *)m_pEntity)->Unk7F0A55FC();
+            ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
             TUnk80195958::ms_pSingleton->Unk7F06E690(5);
             TUnk80195958::ms_pSingleton->ShowHUD();
         }
@@ -95,7 +95,7 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedFist(0);
         SetHovering(0);
         m_fUnk18 = 0.0f;
-        if (((APlayerEntity *)m_pEntity)->Unk7F0A772C() == 1)
+        if (((APlayerEntity *)m_pEntity)->PlaysPhaseSound() == 1)
             ASoundManager::ms_pSingleton->PlayCue3D(0x7B, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     }
     return 1;

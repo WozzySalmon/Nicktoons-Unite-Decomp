@@ -17,7 +17,7 @@ public:
     virtual TFLOAT GetMarkerHeight(); // slot 69
     virtual void PlayTalkAnimation();   // slot 84
     virtual void OnTalkFinished(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut);   // slot 94
-    virtual TINT Unk7F1A228C();   // slot 96
+    virtual TINT GetPortrait();   // slot 96
     virtual TINT Unk7F19EB20();   // slot 97
 };
 
@@ -26,6 +26,6 @@ inline AActorCosmo::~AActorCosmo() {}
 inline TFLOAT AActorCosmo::GetMarkerHeight() { return 0.8f; }
 inline void AActorCosmo::PlayTalkAnimation() {}
 inline TINT AActorCosmo::Unk7F19EB20() { return 1; }
-inline TINT AActorCosmo::Unk7F1A228C() { return 0x11; }
+inline TINT AActorCosmo::GetPortrait() { return 0x11; }
 
 #endif

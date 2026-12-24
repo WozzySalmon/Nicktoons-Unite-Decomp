@@ -146,7 +146,7 @@ void APopper::Tick(TFLOAT a_fDeltaTime)
     // Turning on the spot towards the motor's goal: turn left or right
     // (states 0x6B / 0x6A) beyond half a radian, else walk (state 1) or
     // stand (state 2 from state 1).
-    if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->Unk7F0BB178() != 0) {
+    if (pChar->m_iUnk2B4 == 1 && m_oComponents.m_pMotor->IsSteeringEnabled() != 0) {
         TVector4 vGoal = m_oComponents.m_pMotor->GetFacing();
         TVector4 vFacing = pChar->GetFacing();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vGoal);
@@ -349,19 +349,19 @@ void APopper::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry
     if (pFrame->m_strName == lbl_801971D8 || pFrame->m_strName == lbl_8019726C) {
         if (GetUnk2B4() == 1)
             SetState(2, -1.0f);
-        m_oComponents.m_pMotor->Unk7F0BB174(1);
+        m_oComponents.m_pMotor->SetSteeringEnabled(1);
         return;
     }
     if (pFrame->m_strName == lbl_80197270) {
         if (GetUnk2B4() == 1) {
             SetState(2, -1.0f);
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
     } else if (pFrame->m_strName == lbl_80196F80 || pFrame->m_strName == lbl_8019722C) {
         if (GetUnk2B4() == 1) {
             SetState(2, -1.0f);
             SetWeapon(-1);
-            m_oComponents.m_pMotor->Unk7F0BB174(1);
+            m_oComponents.m_pMotor->SetSteeringEnabled(1);
         }
     } else {
         AEnemy::OnAnimationEnd(a_pBreakpoint, a_pEntry);
@@ -494,26 +494,26 @@ void APopper::Reset(TINT a_iUnk)
     pSchedule2->m_pUnk18->Reset();
 }
 
-void APopper::Unk7F08048C()
+void APopper::PossessedAttack()
 {
-    m_oComponents.m_pMotor->Unk7F0BB174(0);
+    m_oComponents.m_pMotor->SetSteeringEnabled(0);
     m_oComponents.m_pMotor->StopImmediate();
     SetWeapon(0x1A);
     SetState(0x67, -1.0f);
 }
 
-void APopper::Unk7F080490(TINT a_iUnk)
+void APopper::PossessedChargeAttack(TINT a_iUnk)
 {
     // Each branch reads the motor through its own ANTCharEntity pointer, so
     // this + 0x10 is set up before the first motor call in both.
     if (a_iUnk == 1) {
         ANTCharEntity *pChar = this;
-        pChar->m_oComponents.GetMotor()->Unk7F0BB174(1);
+        pChar->m_oComponents.GetMotor()->SetSteeringEnabled(1);
         SetState(2, -1.0f);
         return;
     }
     ANTCharEntity *pChar = this;
-    pChar->m_oComponents.GetMotor()->Unk7F0BB174(0);
+    pChar->m_oComponents.GetMotor()->SetSteeringEnabled(0);
     m_oComponents.m_pMotor->StopImmediate();
     SetWeapon(0x1B);
     SetState(0x68, -1.0f);
@@ -530,13 +530,13 @@ inline void APopper::JumpAwayFrom(const TVector4 &a_rcFrom) {}
 
 inline TINT APopper::GetEnemyType() { return 0x17; }
 
-inline TINT APopper::Unk7F08470C() { return IsKnockedDown(); }
+inline TINT APopper::CanBeFrozen() { return IsKnockedDown(); }
 
-inline void APopper::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { Unk7F07E24C(); }
+inline void APopper::StartKnockback(TINT /*a_iUnk*/, const TVector4 * /*a_pUnk*/) { StartKnockback1(); }
 
 inline void APopper::LaunchKnockback(TINT /*a_iType*/) {}
 
-inline TFLOAT APopper::Unk7F080494() { return -1.0f; }
+inline TFLOAT APopper::GetChargeTime() { return -1.0f; }
 
 inline TINT APopper::CanBeControlled() { return 1; }
 

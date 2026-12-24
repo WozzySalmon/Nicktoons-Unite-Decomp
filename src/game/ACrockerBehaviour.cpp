@@ -61,10 +61,10 @@ void ACrockerBehaviour::SelectSchedule()
     switch (iState) {
     case -1:
         iState = 0;
-        pBoss->Unk7F10F16C(GetStageTime(pBoss->m_iUnk410));
+        pBoss->SetStageTime(GetStageTime(pBoss->m_iUnk410));
         break;
     case 0:
-        if (pBoss->Unk7F10F174()) {
+        if (pBoss->IsStageTimeUp()) {
             if (((ANTCharEntity *)pEntity)->m_iUnk180 + ((ANTCharEntity *)pEntity)->m_iUnk294 <
                 ((ANTCharEntity *)pEntity)->m_iUnk17C)
                 bLowHealth = TTRUE;
@@ -94,7 +94,7 @@ void ACrockerBehaviour::SelectSchedule()
         if (iState != m_iUnk120) {
             m_iUnk120 = iState;
             if (iState == 0) {
-                pBoss->Unk7F10F16C(GetStageTime(pBoss->m_iUnk410));
+                pBoss->SetStageTime(GetStageTime(pBoss->m_iUnk410));
                 m_iUnk124 = iState;
             } else {
                 m_iUnk124 = 0;
@@ -116,7 +116,7 @@ void ACrockerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVec
     if (((ANTCharEntity *)m_pUnk0C)->m_iUnk180 == 0) {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x90);
         m_iUnk124 = 0;
-        ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->Unk7F10F16C(0.0f);
+        ((ACrocker *)((TUINT8 *)m_pUnk0C - 0x10))->SetStageTime(0.0f);
     } else {
         ((ANTWorldEntity *)m_pUnk0C)->FindComponent<ACrockerSchedule>()->StartSchedule(0x97);
         m_iUnk124 = 1;

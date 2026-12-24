@@ -67,7 +67,7 @@ static inline const TGUITextureSection *GetElementTextureSection(const TGUIEleme
                                                                  const PPropertyValue *a_pParameters)
 {
     if (a_pElement->m_iParameter > 0 && a_pParameters[a_pElement->m_iParameter - 1].IsDefined())
-        return static_cast<const TGUITextureSection *>(a_pParameters[a_pElement->m_iParameter - 1].Unk7F2612B4());
+        return static_cast<const TGUITextureSection *>(a_pParameters[a_pElement->m_iParameter - 1].GetTextureSection());
 
     return a_pElement->m_pTextureSection;
 }
