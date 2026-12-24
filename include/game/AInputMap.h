@@ -56,22 +56,23 @@ public:
         Iterator End();
         Iterator Insert(const TINT &a_rDoodad, const TINT &a_rCommand);
 
+        static TINT CompareDoodads(const Doodad &a_riFirst, const Doodad &a_riSecond) { return a_riFirst - a_riSecond; }
+
         // The last binding of a doodad, and the next binding of the same
         // doodad after a_pNode (OpenBarnyard's T2Map::FindLast/FindNext;
         // AInputMapManager::GetEventCommands).
         Iterator FindLast(Doodad a_iDoodad) const
         {
-            Mapping oKey;
-            oKey.m_iDoodad = a_iDoodad;
-            const Mapping &rKey = oKey;
+            const Doodad &rDoodad = a_iDoodad;
             Node *pNode = static_cast<Node *>(m_oRoot.m_pLeft);
             while (pNode != &ms_oNil) {
-                TINT iCmp = Comparator::Compare(pNode->m_Value, rKey);
+                TINT iCmp = CompareDoodads(pNode->m_Value.m_iDoodad, rDoodad);
                 if (iCmp == 0) {
-                    while (pNode->m_pLeft != &ms_oNil &&
-                           Comparator::Compare(static_cast<Node *>(pNode->m_pLeft)->m_Value, rKey) == 0)
-                        pNode = static_cast<Node *>(pNode->m_pLeft);
-                    Iterator it(pNode);
+                    Node *pLast = pNode;
+                    while (pLast->m_pLeft != &ms_oNil &&
+                           CompareDoodads(static_cast<Node *>(pLast->m_pLeft)->m_Value.m_iDoodad, rDoodad) == 0)
+                        pLast = static_cast<Node *>(pLast->m_pLeft);
+                    Iterator it(pLast);
                     return it;
                 }
                 pNode = static_cast<Node *>(iCmp > 0 ? pNode->m_pLeft : pNode->m_pRight);

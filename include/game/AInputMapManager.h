@@ -28,9 +28,6 @@ public:
 
     void Clear() __asm__("Clear__t15T2DynamicVector1Zi");
     TINT Size() const __asm__("Size__Ct15T2DynamicVector1Zi");
-    // Inline; defined in game/AInputMapManager.cpp after the vector's
-    // explicit specialisations.
-    void AddCommand(TINT a_iCommand);
 
     T2DynamicVector<TINT> m_oCommands; // 0x0
 };

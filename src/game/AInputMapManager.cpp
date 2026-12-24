@@ -64,12 +64,6 @@ template <> AInputMap *&InputMapStack::Pop();
 template <> TBOOL InputMapStack::IsEmpty() const;
 template <> AInputMap *&InputMapStack::Top();
 
-inline void AInputCommandArray::AddCommand(TINT a_iCommand)
-{
-    if (m_oCommands.Capacity() > Size())
-        m_oCommands.PushBack(a_iCommand);
-}
-
 TDEFINE_CLASS(AInputMapManager, TObject, 0x10000, 4);
 
 // The singleton pointer is lbl_801956AC, which other units read under that
@@ -332,8 +326,12 @@ void AInputMapManager::GetEventCommands(const TInputInterface::InputEvent *a_pEv
             CommandMap::Iterator itCommand = m_oCommandMap.Find(iCommand);
 
             TBOOL bAllowed = itCommand != m_oCommandMap.End() && (itCommand->GetSecond().m_iEventType & uiEventFlag);
-            if (bAllowed)
-                a_rCommands.AddCommand(it->m_iCommand);
+            if (bAllowed) {
+                if (a_rCommands.Size() < a_rCommands.m_oCommands.Capacity()) {
+                    TINT iNewCommand = it->m_iCommand;
+                    a_rCommands.m_oCommands.PushBack(iNewCommand);
+                }
+            }
 
             it = m_pActiveInputMap->m_DoodadToCommandMap.FindNext(it.GetNode(), a_pEvent->m_iDoodad);
         }
