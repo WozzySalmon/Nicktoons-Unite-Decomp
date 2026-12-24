@@ -275,43 +275,44 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
     // Slot 138: the fire events. State 0x67 fires one mine from the first
     // gun at the target (or along the facing); state 0x68 fires one from
     // each gun outwards, at the speed the event's name picks.
-    // Near miss: the original copies this + 0x10 into r24 after the state
-    // call, tests the target in each branch, and lays out the loop's
-    // reference after the start vector.
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pUnk);
     TClass *pClass = &AAnimationBreakpointFrame::ms_oClass;
     if (pFrame->GetClass() != pClass)
         return;
 
-    ANTCharEntity *pChar = this;
     if (Unk7F084624() == 0x67) {
         TMatrix44 mGun;
-        {
-            TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-            oModel->Unk7F05C25C(m_aUnk408[0], mGun);
-        }
-        TVector4 vStart;
-        vStart = mGun.GetTranslation();
-        ANTWorldEntity *pTarget = pChar->m_iUnk2B4 == 0
-            ? (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338()
-            : reinterpret_cast<APlayerEntity *>(pChar->m_pUnk2B8)->Unk7F0A0CE8(5, 0);
+        GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aUnk408[0], mGun);
+        TVector4 vStart = mGun.GetTranslation();
         TVector4 vVelocity;
         TFLOAT fDistance;
-        if (pTarget == TNULL) {
-            vVelocity = pChar->Unk7F084050();
-            fDistance = 8.0f;
+        if (GetUnk2B4() == 0) {
+            ANTWorldEntity *pTarget = (ANTWorldEntity *)m_oComponents.GetBehaviour()->Unk7F1B9338();
+            if (pTarget == TNULL) {
+                vVelocity = Unk7F084050();
+                fDistance = 8.0f;
+            } else {
+                vVelocity = pTarget->Unk7F0847A8() - vStart;
+                fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
+            }
         } else {
-            vVelocity = pTarget->Unk7F0847A8() - vStart;
-            fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
+            ANTWorldEntity *pTarget = reinterpret_cast<APlayerEntity *>(GetUnk2B8())->Unk7F0A0CE8(5, 0);
+            if (pTarget == TNULL) {
+                vVelocity = Unk7F084050();
+                fDistance = 8.0f;
+            } else {
+                vVelocity = pTarget->Unk7F0847A8() - vStart;
+                fDistance = TVector4::DistanceXZ(pTarget->m_vTranslation, m_vTranslation);
+            }
         }
         vVelocity.Normalise();
-        vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk1C);
+        vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk1C;
         vVelocity.y -= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
             (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
         if (pMine != TNULL) {
-            pMine->Unk7F189168(pChar);
+            pMine->Unk7F189168(this);
             pMine->m_iUnk58 = 1;
         }
     } else if (Unk7F084624() == 0x68) {
@@ -320,19 +321,19 @@ void APopper::Unk7F080534(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnk)
             TVector4 vVelocity;
             TVector4 vTarget;
             TVector4 vStart;
-            m_pAnimD0->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
-            vStart = mGun.GetTranslation();
+            GetAnimatable()->GetModelRef()->Unk7F05C25C(m_aUnk408[i], mGun);
+            mGun.GetTranslation(vStart);
             vVelocity = vStart - GetTranslation();
             vVelocity.NormaliseXZ();
-            m_oComponents.m_pBehaviour->Unk7F1B7F84(&vTarget);
+            m_oComponents.GetBehaviour()->Unk7F1B7F84(&vTarget);
             if (pFrame->m_strName.GetPtr() == lbl_80197228)
-                vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
+                vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             else if (pFrame->m_strName.GetPtr() == lbl_80197224)
-                vVelocity.Multiply(TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14);
+                vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             AProjectilePopperMine *pMine =
                 (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Unk7F16D5C4(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
-                pMine->Unk7F189168(pChar);
+                pMine->Unk7F189168(this);
                 pMine->m_iUnk58 = 0;
             }
         }
