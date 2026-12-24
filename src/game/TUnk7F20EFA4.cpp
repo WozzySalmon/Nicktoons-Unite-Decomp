@@ -78,8 +78,8 @@ static inline void GetComponents(TUINT32 a_uiColour, TINT &a_riR, TINT &a_riG, T
 TUnk7F20EFA4::TUnk7F20EFA4(TINT a_iCapacity, TUnkGUIElement *a_pParent, TINT a_iUnk2, TINT a_iUnk3,
                            TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6, TFLOAT a_fWidth,
                            TFLOAT a_fHeight)
-    : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk18(0.0f), m_fUnk1C(0.0f), m_fUnk20(a_fUnk6),
-      m_fUnk24(0.9f), m_fUnk28(1.0f), m_pUnk30(TNULL), m_pUnk38(TNULL), m_pUnk68(TNULL), m_iUnk6C(1)
+    : m_iCount(0), m_iCapacity(a_iCapacity), m_iUnk14(0), m_fUnk20(a_fUnk6), m_fUnk24(0.9f), m_fUnk28(1.0f),
+      m_pUnk30(TNULL), m_pUnk38(TNULL), m_pUnk68(TNULL), m_iUnk6C(1)
 {
     m_pFont = TUnk801956C0::ms_pUnk801956C4;
     TINT iR, iG, iB, iA;

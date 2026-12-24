@@ -159,6 +159,16 @@ struct TUnk7F213EE8Record {
 // The menu built at fn_7F20EFA4 (0x74 bytes); the vtable pointer is at 0x70,
 // after the data. One class, no base: its constructor stores the vtable
 // pointer before it builds the strings at 0x3C-0x5C.
+// The menu's two floats at 0x18 (nothing reads them): an object with its own
+// inline constructor. A float constant in an inlined function is loaded only
+// after the stores before it, as the menu's constructor does.
+struct TUnk7F20EFA4Unk18 {
+    TUnk7F20EFA4Unk18() : m_fUnk00(0.0f), m_fUnk04(0.0f) {}
+
+    TFLOAT m_fUnk00; // 0x0
+    TFLOAT m_fUnk04; // 0x4
+};
+
 class TUnk7F20EFA4 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, TUnkGUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
@@ -202,8 +212,7 @@ public:
     TUnk7F038698 *m_pUnkC;      // 0xC: the highlight bar
     TUnk801956C0 *m_pFont;      // 0x10
     TINT m_iUnk14;              // 0x14
-    TFLOAT m_fUnk18;            // 0x18
-    TFLOAT m_fUnk1C;            // 0x1C
+    TUnk7F20EFA4Unk18 m_oUnk18; // 0x18
     TFLOAT m_fUnk20;            // 0x20
     TFLOAT m_fUnk24;            // 0x24
     TFLOAT m_fUnk28;            // 0x28
