@@ -724,7 +724,7 @@ config.libs = [
             Object(Matching, "game/ASBL1BoulderChaseState.cpp"),
             Object(Matching, "game/ASBL1RebelFindingState.cpp"),
             Object(Matching, "game/AFxTorch.cpp"),
-            Object(NonMatching, "game/AProjectileGhostFist.cpp"),
+            Object(Matching, "game/AProjectileGhostFist.cpp"),
             Object(Matching, "game/AProjectileCrockerSpawnGrunt.cpp"),
             Object(Matching, "game/AProjectileFlareFalling.cpp"),
             Object(Matching, "game/AProjectileGhostRageVortex.cpp"),

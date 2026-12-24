@@ -97,6 +97,12 @@ void AProjectileGhostFist::Unk7F1842F0(void *a_pEntity, TINT a_iUnk1, TINT a_iUn
         m_pUnkD4 = pSystem->GetEmitter(lbl_80197050);
 }
 
+// A particle's position through a setter (the name is a guess).
+static inline void SetParticlePosition(AParticle *a_pParticle, const TVector4 &a_rcPosition)
+{
+    a_pParticle->m_vUnk10 = a_rcPosition;
+}
+
 void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk30 == 0)
@@ -118,28 +124,34 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
         return;
 
     TFLOAT fMin = 1.0f;
-    if (m_pUnkD0->m_uUnk00)
-        fMin = m_pUnkD0->Unk7F22BEF8(m_pUnkD0->Unk7F22BF48(m_pUnkD0->m_uUnk00 - 1));
+    if (m_pUnkD0->m_uUnk00) {
+        TINT iPoint = m_pUnkD0->Unk7F22BF48(m_pUnkD0->m_uUnk00 - 1);
+        fMin = m_pUnkD0->Unk7F22BEF8(iPoint);
+    }
 
     oPos.Add(m_vUnkB0);
     m_pUnkD0->m_vUnk10 = oPos;
-    TUnk7F2346A0 *pHolder = m_pUnkD4->m_pUnkC;
-    ((AParticle *)pHolder->m_pUnk0)->m_vUnk20 = oPos;
+    ((AParticle *)m_pUnkD4->m_pUnkC->m_pUnk0)->m_vUnk20 = oPos;
 
     TFLOAT fStep = lbl_801984C8 * (1.0f / 60.0f);
     TFLOAT fEnd = m_fUnkE4 * m_fUnk40 * 2.5f + m_fUnkDC;
     TINT iMax = (TINT)((fEnd - m_fUnkA0) / (fStep * 6.0f)) + 1;
     TINT iStep = 0;
     while (m_fUnkA0 < m_fUnkE0 && m_fUnkA0 < fEnd) {
+        // CONSTLOCAL: the function matches only with this constant in a local; the
+        // name is a guess.
+        TFLOAT fScale = 1.0f;
         for (TINT i = 0; i < 6; ++i) {
-            // FRAMEGAP: the original's frame has oRot at 0x18, vAxis 0x28,
-            // oQuat 0x48 and oOut 0x68: the 16 bytes at 0x38 and at 0x58 are
-            // never touched (here the frame is 16 bytes smaller). Unused
-            // locals are not written (no padding locals).
+            // DEADLOCAL (vUnused1, vUnused2): the original's frame has oRot at 0x18,
+            // vAxis 0x28, oQuat 0x48 and oOut 0x68, and nothing touches the 16
+            // bytes at 0x38 and at 0x58; the types and names are guesses.
             TVector4 oRot;
             TVector4 vAxis;
+            TVector4 vUnused1;
+            TQuaternion oQuat;
+            TVector4 vUnused2;
             m_mtx60.GetBasisVector4(BASISVECTOR_UP, vAxis);
-            TQuaternion oQuat = lbl_8012EEC0;
+            oQuat = lbl_8012EEC0;
             TFLOAT fAngle = m_fUnkA0;
             if (m_iUnkD8 == 1)
                 oQuat.Unk7F294BB0(vAxis, -fAngle);
@@ -147,14 +159,14 @@ void AProjectileGhostFist::Unk03(TFLOAT a_fDeltaTime)
                 oQuat.Unk7F294BB0(vAxis, fAngle);
 
             m_mtx60.GetBasisVector4(BASISVECTOR_FORWARD, oRot);
-            TQuaternion::RotateVector(oRot, oQuat, oRot);
-            oRot *= 1.0f;
+            oQuat.RotateVector(oRot);
+            oRot *= fScale;
             TVector4 oOut = oRot;
-            if (!(pHolder->m_pUnk4->m_uiUnkDC & 0x10))
+            if (!(m_pUnkD4->m_pUnkC->m_pUnk4->m_uiUnkDC & 0x10))
                 oOut.Add(oPos);
             AParticle *pParticle = m_pUnkD4->Unk7F233D80();
             if (pParticle)
-                pParticle->m_vUnk10 = oOut;
+                SetParticlePosition(pParticle, oOut);
 
             if (i == 5) {
                 if (++iStep > iMax)

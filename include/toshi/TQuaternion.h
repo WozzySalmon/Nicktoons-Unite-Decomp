@@ -68,6 +68,8 @@ public:
     // q * v * conjugate(q).
     static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec) __asm__("fn_7F294E88");
     static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec) __asm__("fn_7F294F84");
+    // In place, as TMatrix44's (AProjectileGhostFist's sparks).
+    void RotateVector(TVector4 &a_rVector) const { RotateVector(a_rVector, *this, a_rVector); }
 
     TFLOAT x; // 0x0
     TFLOAT y; // 0x4
