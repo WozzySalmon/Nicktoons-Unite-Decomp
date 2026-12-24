@@ -9,7 +9,7 @@
 // (constructor fn_7F20E668, code in game/TUnk7F20E668.cpp; vtable lbl_800A4188).
 class TUnk7F20E668 : public TUnk7F20DA24 {
 public:
-    TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20E668");
+    TUnk7F20E668(TINT a_iUnk, TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~TUnk7F20E668();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();

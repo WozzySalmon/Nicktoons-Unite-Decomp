@@ -50,7 +50,7 @@ struct TUnk80195710Params {
 // time through the sound manager and runs a queue of fade commands.
 class TUnk80195710 : public TUnkSingletonBaseD<TUnk80195710> {
 public:
-    TUnk80195710() __asm__("fn_7F039DC4");
+    TUnk80195710();
     ~TUnk80195710();
 
     void FadeOut(TFLOAT a_fUnk);

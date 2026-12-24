@@ -15,7 +15,7 @@
 class TUnk7F1D3A94 : public TUnk7F1D08E0 {
 public:
     TUnk7F1D3A94(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
-                 TFLOAT a_fHeight) __asm__("fn_7F1D3A94");
+                 TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Jimmy"; }
@@ -25,7 +25,7 @@ public:
 class TUnk7F1D3B0C : public TUnk7F1D08E0 {
 public:
     TUnk7F1D3B0C(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
-                 TFLOAT a_fHeight) __asm__("fn_7F1D3B0C");
+                 TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Danny"; }
@@ -35,7 +35,7 @@ public:
 class TUnk7F1D3AD0 : public TUnk7F1D08E0 {
 public:
     TUnk7F1D3AD0(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
-                 TFLOAT a_fHeight) __asm__("fn_7F1D3AD0");
+                 TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Timmy"; }
@@ -45,7 +45,7 @@ public:
 class TUnk7F1D3B48 : public TUnk7F1D08E0 {
 public:
     TUnk7F1D3B48(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60, TFLOAT a_fWidth,
-                 TFLOAT a_fHeight) __asm__("fn_7F1D3B48");
+                 TFLOAT a_fHeight);
     virtual TINT GetPlayerIndex();
     virtual TINT CreateItems();
     virtual const TCHAR *GetPictureName() { return "Bob"; }

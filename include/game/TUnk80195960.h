@@ -164,7 +164,7 @@ public:
     virtual TBOOL StartInstruction(TINT a_iType, void *a_pCommand) __asm__("fn_7F0729AC");
 
     // Not called outside the unit.
-    TUnk80195960(TUnk7F06BDA4World *a_pWorld) __asm__("fn_7F06FB78");
+    TUnk80195960(TUnk7F06BDA4World *a_pWorld);
     virtual ~TUnk80195960(); // slot 1: fn_7F070468
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11: the per-frame update
     virtual TBOOL SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3); // slot 6: starts and ends the fly-through mode

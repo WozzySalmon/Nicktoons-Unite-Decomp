@@ -27,7 +27,7 @@
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
 extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
-extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("fn_7F059AFC");
+extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__16TUnk80195870ItemPCcRC9TMatrix44");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 

@@ -11,7 +11,7 @@ class APlayerEntity;
 // lbl_800A3A78).
 class TUnk7F20B2E8 : public TUnk7F20DA24 {
 public:
-    TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName) __asm__("fn_7F20B2E8");
+    TUnk7F20B2E8(APlayerEntity *a_pOwner, const TCHAR *a_szName);
     virtual ~TUnk7F20B2E8();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();

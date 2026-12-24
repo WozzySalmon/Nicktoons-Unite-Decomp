@@ -56,7 +56,7 @@ public:
     virtual void StartKnockback(TINT a_iUnk, const TVector4 *a_pUnk); // slot 98
     virtual TBOOL CanBeKnockedDown(); // slot 104
     virtual TBOOL CanBeLaunched(); // slot 105
-    virtual void ShowPhased(TINT a_iUnk) __asm__("fn_7F0A4E68"); // slot 109
+    virtual void ShowPhased(TINT a_iUnk); // slot 109
     virtual void AddLife(TINT a_iUnk); // slot 122
     virtual TFLOAT Unk7F0804E0(); // slot 124
     virtual TFLOAT Unk7F0804EC(); // slot 125

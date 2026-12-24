@@ -21,7 +21,7 @@ class ANTCharEntity;
 class TUnk7F1DB3D8 {
 public:
     TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
-                 TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3) __asm__("fn_7F1DB3D8");
+                 TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3);
     ~TUnk7F1DB3D8();
     void Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner);
     void Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime);

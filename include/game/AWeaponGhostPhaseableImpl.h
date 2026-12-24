@@ -29,7 +29,7 @@ public:
 // vptr is at 0 because the virtual functions are inherited.
 class TUnk7F069724 : public TUnk7F069724Base {
 public:
-    TUnk7F069724() __asm__("fn_7F069724");
+    TUnk7F069724() __asm__("__18TUnk7F069724Filter");
 
     TINT m_iUnk04; // 0x4
 };

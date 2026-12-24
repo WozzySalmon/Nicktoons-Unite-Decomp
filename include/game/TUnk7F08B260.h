@@ -7,7 +7,7 @@
 // marks the water props the player can spray.
 class TUnk7F08B260 : public TUnk7F08861C {
 public:
-    TUnk7F08B260(ANTWorldEntity *a_pOwner) __asm__("fn_7F08B260");
+    TUnk7F08B260(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F08B260();
 
     virtual TINT GetMarkerSlot();

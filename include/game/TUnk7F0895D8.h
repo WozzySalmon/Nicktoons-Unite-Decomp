@@ -7,7 +7,7 @@
 // marks the props the player can interact with.
 class TUnk7F0895D8 : public TUnk7F08861C {
 public:
-    TUnk7F0895D8(ANTWorldEntity *a_pOwner) __asm__("fn_7F0895D8");
+    TUnk7F0895D8(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F0895D8();
 
     virtual TINT GetMarkerSlot() { return 2; }

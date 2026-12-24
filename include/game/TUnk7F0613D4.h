@@ -14,7 +14,7 @@ struct TUnk7F0613D4Region {
 // base class (0x440 bytes). The code is in src/game/Unk7F05EF50.cpp.
 class TUnk7F0613D4 : public TViewport {
 public:
-    TUnk7F0613D4() __asm__("fn_7F0613D4");
+    TUnk7F0613D4();
     // No written destructor: the implicit one (which only calls the
     // base's) is the one in the vtable at fn_7F062264.
 

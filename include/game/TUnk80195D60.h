@@ -38,7 +38,7 @@ class TUnk80195D60 : public TSingleton<TUnk80195D60> {
 public:
     enum { NUM_PER_KIND = 16, NUM_SPLASHES = 32 };
 
-    TUnk80195D60() __asm__("fn_7F1E14E0");
+    TUnk80195D60();
     virtual ~TUnk80195D60();
 
     // Starts a splash of kind a_iKind (0 water, 1 toxic) when one is free.

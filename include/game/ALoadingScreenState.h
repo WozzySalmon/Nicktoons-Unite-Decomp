@@ -46,7 +46,7 @@ class TUnk7F05A510Node;
 class TTextureLibrary;
 class TUnk7F05A498 : public TSingleton<TUnk7F05A498> {
 public:
-    TUnk7F05A498() __asm__("fn_7F05A498");
+    TUnk7F05A498();
     ~TUnk7F05A498();
     void Init();
     void DeleteFreeRecords();

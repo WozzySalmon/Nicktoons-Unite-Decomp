@@ -23,7 +23,7 @@ struct TUnk80195D14Device {
 // destructor.
 class TUnk80195D14 : public TUnkSingletonBaseD<TUnk80195D14> {
 public:
-    TUnk80195D14() __asm__("fn_7F1C55BC");
+    TUnk80195D14();
     virtual ~TUnk80195D14();
     // Gives a_pDevice to the first player in the world that has none
     // (TFALSE when the device already has a player or none is free).

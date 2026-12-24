@@ -19,7 +19,7 @@ public:
     // bar turns back by as much); a_iIndex goes to the two bars.
     TUnk7F204E20(APlayerEntity *a_pOwner, TVector2 a_vNameOffset, TFLOAT a_fWidth,
                  TFLOAT a_fHeight, TFLOAT a_fAngle, TINT a_iNameAnchor, TINT a_iNamePivot,
-                 TINT a_iIndex) __asm__("fn_7F204E20");
+                 TINT a_iIndex);
     virtual ~TUnk7F204E20();
     virtual void Tick(TFLOAT a_fDeltaTime);
 

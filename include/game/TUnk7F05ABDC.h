@@ -22,12 +22,12 @@ class TUnk7F05ABDC {
 public:
     typedef T2DynamicVector<TRef<AModelInstance> > RefVector;
 
-    TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName) __asm__("fn_7F05ABDC");
+    TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName);
     virtual ~TUnk7F05ABDC();
 
     // Makes the short (at most 8 characters) model name out of a path.
     void GetShortName(const TString8 &a_rPath, TString8 &a_rOut);
-    TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath) __asm__("fn_7F05AD30");
+    TUnk7F05ABDC(TFile *a_pFile, const TString8 &a_rPath);
     // Makes a new model instance of the model and keeps a reference.
     TRef<AModelInstance> CreateInstance();
     void Unk7F05B290(AModelInstance *a_pInstance) __asm__("fn_7F05B290");

@@ -52,7 +52,7 @@ struct TUnk7F060FA4Textures {
 // loader's list, its name, its textures and its TRB.
 class TUnk7F060FA4 : public T2DList<TUnk7F060FA4>::Node {
 public:
-    TUnk7F060FA4() __asm__("fn_7F060FA4");
+    TUnk7F060FA4();
     ~TUnk7F060FA4();
 
     void Clear();

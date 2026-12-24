@@ -13,7 +13,7 @@ class T2GUITextBox;
 class TUnk7F038DD8;
 class TUnk7F21863C : public TUnk7F21A4EC {
 public:
-    TUnk7F21863C() __asm__("fn_7F21863C");
+    TUnk7F21863C();
     virtual ~TUnk7F21863C();
     // Slot 1 (fn_7F218BEC): makes the text blink.
     virtual void Tick(TFLOAT a_fDeltaTime);

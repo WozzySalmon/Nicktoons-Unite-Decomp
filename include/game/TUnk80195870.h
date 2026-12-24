@@ -35,7 +35,7 @@ class TUnk80195870Item : public T2GenericSList::Node {
 public:
     // Takes a reference to the named model (the entity manager passes the
     // name and the transform).
-    TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix) __asm__("fn_7F059AFC");
+    TUnk80195870Item(const TCHAR *a_szName, const TMatrix44 &a_rMatrix);
     ~TUnk80195870Item();
 
     TUINT8 m_aUnk04[0xC];  // 0x4

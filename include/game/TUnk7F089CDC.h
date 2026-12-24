@@ -12,7 +12,7 @@ class AModelInstance;
 // at 0x48 that wraps at 1.33).
 class TUnk7F089CDC : public TUnk7F0882E4 {
 public:
-    TUnk7F089CDC() __asm__("fn_7F089CDC");
+    TUnk7F089CDC();
     virtual ~TUnk7F089CDC();
 
     virtual void Reset();

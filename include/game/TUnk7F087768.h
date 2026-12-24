@@ -13,7 +13,7 @@ class TUnk7F022F6C;
 // (game/Unk7F0899C0.cpp: kind 0, "Interaction": kind 5 ...).
 class TUnk7F087768 : public TUnk7F0882E4 {
 public:
-    TUnk7F087768(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30) __asm__("fn_7F087768");
+    TUnk7F087768(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30);
     virtual ~TUnk7F087768();
 
     virtual void Reset();

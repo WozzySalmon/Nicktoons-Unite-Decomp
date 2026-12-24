@@ -13,8 +13,7 @@ class AModelInstance;
 // player component's sibling in game/Unk7F0873E0.cpp creates it.
 class TUnk7F08ADB0 : public TUnk7F0882E4 {
 public:
-    TUnk7F08ADB0(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60)
-        __asm__("fn_7F08ADB0");
+    TUnk7F08ADB0(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60);
     virtual ~TUnk7F08ADB0();
 
     virtual void Reset();

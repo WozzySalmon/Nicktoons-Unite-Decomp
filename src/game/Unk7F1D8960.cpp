@@ -69,9 +69,9 @@ extern TUnkFxMgr610 *lbl_80195DB8 __asm__("_t10TSingleton1Z12TUnk80195DB8.ms_pSi
 extern TUnk7F1FFB9C *lbl_80195DC0 __asm__("_t10TSingleton1Z12TUnk7F1FFB9C.ms_pSingleton");
 
 void *Unk7F1D9410Ctor(void *) __asm__("__12TUnk7F1D9410");
-void *Unk7F1D9754Ctor(void *) __asm__("fn_7F1D9754");
-void *Unk7F1F8550Ctor(void *) __asm__("fn_7F1F8550");
-void *Unk7F1E14E0Ctor(void *) __asm__("fn_7F1E14E0");
+void *Unk7F1D9754Ctor(void *) __asm__("__12TUnk7F1D9754");
+void *Unk7F1F8550Ctor(void *) __asm__("__12TUnk80195D88");
+void *Unk7F1E14E0Ctor(void *) __asm__("__12TUnk80195D60");
 void *Unk7F1FBFBCCtor(void *) __asm__("__12TUnk7F1FBFBC");
 void *Unk7F1FD52CCtor(void *) __asm__("__12TUnk80195DA0");
 void *Unk7F1F9CB0Ctor(void *) __asm__("__12TUnk7F1F9CB0");

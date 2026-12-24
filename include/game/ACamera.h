@@ -128,7 +128,7 @@ struct TUnkHudPair {
 class TUnk7F204E20 : public T2GUIElement {
 public:
     TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
-                 TINT a_i4, TINT a_i5, TINT a_i6) __asm__("fn_7F204E20");
+                 TINT a_i4, TINT a_i5, TINT a_i6) __asm__("__12TUnk7F204E20P13APlayerEntityG8TVector2fffiii");
     void ShowWeapon() __asm__("ShowWeapon__12TUnk7F204E20");
     void ShowWeaponHeld() __asm__("ShowWeaponHeld__12TUnk7F204E20");
     void ReleaseWeapon() __asm__("ReleaseWeapon__12TUnk7F204E20");
@@ -148,7 +148,7 @@ public:
 };
 class TUnk7F20A894 : public TUnk7F204B5CData {
 public:
-    TUnk7F20A894() __asm__("fn_7F20A894");
+    TUnk7F20A894();
     void StartFades() __asm__("StartFades__12TUnk7F20A894");
     void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__12TUnk7F20A894Ul");
     void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F20A894i");

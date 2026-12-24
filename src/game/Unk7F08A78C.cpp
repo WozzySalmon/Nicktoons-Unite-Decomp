@@ -29,7 +29,7 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 // next unit).
 class TUnk7F089CDC {
 public:
-    TUnk7F089CDC() __asm__("fn_7F089CDC");
+    TUnk7F089CDC() __asm__("__12TUnk7F089CDC");
     TUINT8 m_aUnk00[0x50];
 };
 

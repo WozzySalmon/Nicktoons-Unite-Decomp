@@ -94,7 +94,7 @@ struct TUnk7F20E668Counter {
 // with token and star pictures. The code is in game/Unk7F219740.cpp.
 class TUnk7F219740 : public TUnk7F20DA24 {
 public:
-    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount) __asm__("fn_7F219740");
+    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);
     virtual ~TUnk7F219740();
     // Slot 1 (TUnk7F219740::Tick).
     virtual void Tick(TFLOAT a_fDeltaTime);

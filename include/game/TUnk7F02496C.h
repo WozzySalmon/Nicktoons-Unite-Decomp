@@ -13,7 +13,7 @@ class TUnk7F022F6C; // game/TUnk7F022F6C.h: the named animation
 // interface takes them from a pool of 0x200 (game/Unk7F024610.cpp).
 class TUnk7F02496C : public T2DList<TUnk7F02496C>::Node {
 public:
-    TUnk7F02496C() __asm__("fn_7F024610");
+    TUnk7F02496C();
     // Empty: the pool frees refs with delete (a null test, then TFree).
     ~TUnk7F02496C() {}
 

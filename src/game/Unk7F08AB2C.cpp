@@ -14,7 +14,7 @@
 // (constructor fn_7F087768, in game/Unk7F0873E0.cpp).
 class TUnk7F087768 {
 public:
-    TUnk7F087768(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("fn_7F087768");
+    TUnk7F087768(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12TUnk7F087768iG9TPString8f");
     TUINT8 m_aUnk00[0x40];
 };
 

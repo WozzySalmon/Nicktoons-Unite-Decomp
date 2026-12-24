@@ -32,7 +32,7 @@ class AWeaponUpgradeState;
 // adds a pure slot 15.
 class TUnk7F1CF054 : public TUnk7F1CEFE4 {
 public:
-    TUnk7F1CF054(AWeaponUpgradeState *a_pState) __asm__("fn_7F1CF054");
+    TUnk7F1CF054(AWeaponUpgradeState *a_pState);
     virtual ~TUnk7F1CF054();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);

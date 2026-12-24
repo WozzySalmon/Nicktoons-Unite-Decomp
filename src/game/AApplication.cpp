@@ -87,7 +87,7 @@ extern TUnk800E86DC *(*lbl_801960B0)();
 
 class TUnk7F05A498 { // 0x1C bytes
 public:
-    TUnk7F05A498() __asm__("fn_7F05A498");
+    TUnk7F05A498() __asm__("__12TUnk7F05A498");
     ~TUnk7F05A498();                                 // fn_7F05A4C8
     TINT LoadLibrary(const TCHAR *a_szName) __asm__("LoadLibrary__12TUnk7F05A498PCc");         // fn_7F05A5E4
     void UnloadLibrary(TINT a_iUnk);                                          // fn_7F05A778
@@ -146,7 +146,7 @@ public:
 };
 class TUnk80195710 {
 public:
-    TUnk80195710() __asm__("fn_7F039DC4"); // fn_7F039DC4, 0x48 bytes
+    TUnk80195710() __asm__("__12TUnk80195710"); // fn_7F039DC4, 0x48 bytes
     ~TUnk80195710();                  // fn_7F039E38
     void Update(TFLOAT a_fDeltaTime); // fn_7F039E8C
     UNK_SINGLETON_STATICS(TUnk80195710, "lbl_80195710");

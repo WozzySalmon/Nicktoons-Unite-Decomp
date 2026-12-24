@@ -30,7 +30,7 @@ struct TUnk7F0C4D80Set {
 // last has ended (code in game/Unk7F0C4D80.cpp).
 class TUnk7F0C4D80 {
 public:
-    TUnk7F0C4D80(AEnemy *a_pOwner) __asm__("fn_7F0C4D80");
+    TUnk7F0C4D80(AEnemy *a_pOwner);
     // Starts the animations a_iKind and a_iSide select, if the enemy is on the ground.
     void Start(TINT a_iKind, TINT a_iSide);
     void Stop();

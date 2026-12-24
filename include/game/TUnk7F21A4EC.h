@@ -26,7 +26,7 @@ struct TUnk7F21A4ECStyle {
 class TUnk7F21A4EC : public T2GUIElement {
 public:
     TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
-                 const TCHAR **a_ppNames) __asm__("fn_7F21A4EC");
+                 const TCHAR **a_ppNames);
     virtual ~TUnk7F21A4EC();
     virtual void Render();
 

@@ -12,7 +12,7 @@ class ANTCharEntity;
 // are needed here; their code stays in another unit.
 class TUnk7F0873E0 {
 public:
-    TUnk7F0873E0(ANTCharEntity *a_pEntity) __asm__("fn_7F0873E0");
+    TUnk7F0873E0(ANTCharEntity *a_pEntity);
     virtual ~TUnk7F0873E0();
 
     virtual void Update(TFLOAT a_fUnk);

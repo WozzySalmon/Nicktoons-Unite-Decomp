@@ -15,7 +15,7 @@ class AParticleEmitter;
 // game/Unk7F1E1E94.cpp; the functions keep their addresses' names.
 class TUnk7F1E1E94 {
 public:
-    TUnk7F1E1E94() __asm__("fn_7F1E1E94");
+    TUnk7F1E1E94();
 
     // Gives the particle back.
     ~TUnk7F1E1E94();

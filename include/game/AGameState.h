@@ -16,7 +16,7 @@ class TUnk7F038C88;
 // (fn_7F03682C) without using the parameters; Remove does nothing.
 class TUnk7F034AE8 {
 public:
-    TUnk7F034AE8() __asm__("fn_7F034AE8");
+    TUnk7F034AE8();
     ~TUnk7F034AE8();
 
     void Apply();

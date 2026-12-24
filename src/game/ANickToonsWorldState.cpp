@@ -60,7 +60,7 @@ void PauseCategory(void *a_pUnk, const TPString8 &a_rName, TINT a_iUnk) __asm__(
 void AttachToCorner(TUnk7F215A70 *a_pMessageBox, T2GUIElement *a_pElement)
     __asm__("AttachToCorner__12TUnk7F215A70P12T2GUIElement");
 void Unk7F2AF2A4(const TFLOAT *a_pValue, TFLOAT a_fValue) __asm__("Rotate__14T2GUITransformf");
-TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("fn_7F06FB78");
+TUnk7F071634 *Unk7F06FB78(void *a_pAlloc, void *a_pWorld) __asm__("__12TUnk80195960P17TUnk7F06BDA4World");
 void SetCamera(TUnk7F071634 *a_pObject, AFreeCamera *a_pCamera) __asm__("SetCamera__12TUnk80195960P7ACamera");
 void SetFreeMode(TUnk7F071634 *a_pObject, APlayerEntity *a_pPlayer) __asm__("SetFreeMode__12TUnk80195960i");
 void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__12TUnk80195960f");

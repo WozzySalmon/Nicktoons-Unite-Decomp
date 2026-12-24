@@ -26,7 +26,7 @@ public:
 // started when the first is used and stopped when the last is gone.
 class TUnk80195D88 : public TUnk80195D88Singleton {
 public:
-    TUnk80195D88() __asm__("fn_7F1F8550");
+    TUnk80195D88();
     virtual ~TUnk80195D88();
 
     // Gives a_pEntity a follower (or finds the one it has) and starts the

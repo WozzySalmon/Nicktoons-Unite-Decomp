@@ -19,7 +19,7 @@ class TUnk80195D50 : public TSingleton<TUnk80195D50> {
 public:
     enum { NUM_SHOTS = 16, NUM_KINDS = 3 };
 
-    TUnk80195D50() __asm__("fn_7F1E0AA8");
+    TUnk80195D50();
     virtual ~TUnk80195D50();
     // Starts a shockwave of kind a_iKind at a_pPos; the entity is the owner.
     // fn_7F1E0B30 reads only r4-r7 and f1-f4; r8/r9 at its call sites are

@@ -142,7 +142,7 @@ public:
 // with 0 (attached) and 1 (damaged).
 class TUnk7F01C4FC : public TUnk7F017890 {
 public:
-    TUnk7F01C4FC(void *a_pUnk) __asm__("fn_7F01C4FC");
+    TUnk7F01C4FC(void *a_pUnk);
     virtual ~TUnk7F01C4FC();
 
     // Ignores its object: tests whether the current sequence state is an

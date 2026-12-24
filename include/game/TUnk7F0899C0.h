@@ -7,7 +7,7 @@
 // A player component (vtable lbl_80055C40, constructor fn_7F0899C0).
 class TUnk7F0899C0 : public TUnk7F08861C {
 public:
-    TUnk7F0899C0(ANTWorldEntity *a_pOwner) __asm__("fn_7F0899C0");
+    TUnk7F0899C0(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F0899C0();
 
     virtual TINT GetMarkerSlot();

@@ -11,10 +11,13 @@ compiler gives each one (the function at the same place in the object). With
 --apply it renames them in symbols.txt, removes the labels from the declarations
 that make that name, and changes the label to the new name where another file
 declares the function differently. Then run `python3 configure.py && ninja`,
-tools/check_link.py and tools/report_diff.py.
+tools/check_link.py and tools/report_diff.py. If the link stops without a
+message, another file declares a function of the same class and name with other
+parameters: give that declaration the new name as its label.
 
 Left alone, with the reason listed by -v:
-  - names that are an address (Unk7F0124D8, fn_...);
+  - names that are an address (Unk7F0124D8, fn_...), except constructors: they
+    are called like their class, whatever that is;
   - names whose comment says that they are guessed, made up or unknown;
   - functions that don't match yet (their code isn't proven);
   - names another symbol has, or that rejected_renames.tsv lists.
@@ -60,6 +63,7 @@ def scopes(code):
         if m[0] == "{":
             head = code[last:m.start()]
             k = re.search(r"\b(?:class|struct|union|namespace)\s+(?:__attribute__\s*\(\(.*?\)\)\s*)?(\w+)[^()]*$", head)
+            k = k or re.search(r"\b(extern)\s*$", head)  # extern "C": its functions keep their labels
             stack.append((m.start(), k[1] if k else None))
         elif m[0] == "}" and stack:
             a, n = stack.pop()
@@ -170,7 +174,7 @@ def main():
         if unit is None or not (ROOT / f"src/{unit}.cpp").exists():
             continue
         own = [d for d in ds if d.path.is_relative_to(ROOT / "include") or d.path == ROOT / f"src/{unit}.cpp"]
-        named = [d for d in own if not ADDRESS.match(d.name)]
+        named = [d for d in own if not ADDRESS.match(d.name) or d.classes[-1:] == [d.name]]
         if a.only and not any(a.only in s for d in ds for s in [func, d.name, *d.classes]):
             continue
         if not named:
@@ -226,7 +230,8 @@ def main():
         """Whether this declaration without its label gives the mangled name."""
         if not d.classes:
             return re.match(rf"{re.escape(d.name)}__F|{re.escape(d.name)}$", name) is not None
-        return f"{len(d.classes[-1])}{d.classes[-1]}" in name
+        owner = f"{len(d.classes[-1])}{d.classes[-1]}"  # not the class of a parameter
+        return re.match(rf"(?:{re.escape(d.name)}__|__|_\._)C?(?:Q\d\w*?)?{re.escape(owner)}", name) is not None
 
     changes, strip, relabel = collections.defaultdict(list), 0, 0
     for func, name in new.items():

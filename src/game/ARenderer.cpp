@@ -171,7 +171,7 @@ extern TINT lbl_8019585C __asm__("lbl_8019585C");
 // The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
 class TUnk7F0613D4 : public TViewport {
 public:
-    TUnk7F0613D4() __asm__("fn_7F0613D4");
+    TUnk7F0613D4() __asm__("__12TUnk7F0613D4");
     TUINT8 m_aUnk440[0x100];
 };
 

@@ -13,7 +13,7 @@
 // does not read its vector argument, but all three callers pass one.
 class TUnk7F1EE708 {
 public:
-    TUnk7F1EE708() __asm__("fn_7F1EE4F8");
+    TUnk7F1EE708();
     void Start(const TVector4 &a_rcVec);
     void Stop();
     void SetPosition(const TVector4 &a_rcVec);

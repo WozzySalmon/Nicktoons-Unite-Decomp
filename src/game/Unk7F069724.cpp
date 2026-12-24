@@ -12,7 +12,7 @@
 // the class that emits it; the base class's own vtable isn't in the game.
 class TUnk7F069724Filter : public TUnk7F1808E0Base {
 public:
-    TUnk7F069724Filter() __asm__("fn_7F069724");
+    TUnk7F069724Filter();
     virtual TBOOL PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle);
     virtual TBOOL PreFilterSweptSpherePoly(const TVector4 &a_rcNormal);
     virtual TBOOL PreFilterSpherePoly(const TVector4 &a_rcNormal);

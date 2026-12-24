@@ -9,7 +9,7 @@
 // adds slot 18, which starts or stops both pictures' animations.
 class TUnk7F203F38 : public TUnk7F20DA24 {
 public:
-    TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName) __asm__("fn_7F203F38");
+    TUnk7F203F38(TINT a_iUnk, const TCHAR *a_szName);
     virtual ~TUnk7F203F38();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();

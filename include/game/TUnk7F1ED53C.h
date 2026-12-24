@@ -12,7 +12,7 @@
 // raw-byte view without moving any field.
 class TUnk7F1ED53C {
 public:
-    TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk) __asm__("fn_7F1ED53C");
+    TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk);
     virtual ~TUnk7F1ED53C(); // slot 0: fn_7F1ED74C
 
     // AShieldDoomsday's slot-33 call passes the effect's position, a second

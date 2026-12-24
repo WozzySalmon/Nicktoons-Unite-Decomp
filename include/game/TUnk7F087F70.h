@@ -8,7 +8,7 @@
 // interactable props).
 class TUnk7F087F70 : public TUnk7F08861C {
 public:
-    TUnk7F087F70(ANTWorldEntity *a_pOwner) __asm__("fn_7F087F70");
+    TUnk7F087F70(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F087F70();
 
     virtual TINT GetMarkerSlot() { return 4; }

@@ -30,7 +30,7 @@ class TUnk80195DE0 : public TSingleton<TUnk80195DE0> {
 public:
     // 13 instructions off (the order of the member stores and the GUI
     // system's load), so it keeps its label.
-    TUnk80195DE0() __asm__("fn_7F205A24");
+    TUnk80195DE0();
     void Update(TFLOAT a_fDeltaTime);
     virtual ~TUnk80195DE0();
     // Fill the icon tables (not written yet).

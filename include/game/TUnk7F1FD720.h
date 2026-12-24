@@ -15,7 +15,7 @@ class ANTWorldEntity;
 // "enemy_spawn" particle effects. TUnk7F1FE320 keeps ten of them.
 class TUnk7F1FD720 : public TNodeList<TUnk7F1FD720>::TNode {
 public:
-    TUnk7F1FD720() __asm__("fn_7F1FD720");
+    TUnk7F1FD720();
     ~TUnk7F1FD720();
 
     // Starts the effect at a_pTarget's feet. a_iType 1 adds two particle

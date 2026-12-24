@@ -37,7 +37,7 @@ class TUnk7F05EF50 : public TUnk7F05EF50Base {
 public:
     typedef T2Map<TString8, TUnk7F05ABDC *, Unk7F05EF50Comparator> ModelMap;
 
-    TUnk7F05EF50() __asm__("fn_7F05EF50");
+    TUnk7F05EF50();
     ~TUnk7F05EF50(); // fn_7F05EFD4
 
     static TUnk7F05EF50 *ms_pUnk801958A0 __asm__("lbl_801958A0");

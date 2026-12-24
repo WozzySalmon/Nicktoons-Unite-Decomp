@@ -185,7 +185,7 @@ class TUnk7F20EFA4 {
 public:
     TUnk7F20EFA4(TINT a_iUnk0, T2GUIElement *a_pElement, TINT a_iUnk2, TINT a_iUnk3,
                  TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
-                 TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
+                 TFLOAT a_fWidth, TFLOAT a_fHeight);
     virtual ~TUnk7F20EFA4();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Turns a button event into a command for ProcessCommand (slot 2).

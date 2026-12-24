@@ -102,7 +102,7 @@ public:
 // four rows of four rings, and the pointers to the emitters in use.
 class TUnk7F1D9754 : public TSingleton<TUnk7F1D9754> {
 public:
-    TUnk7F1D9754() __asm__("fn_7F1D9754");
+    TUnk7F1D9754();
     virtual ~TUnk7F1D9754();
     void StartGlow(TINT a_iKey);
     // StartRing with row 2 (AGorillaBehaviour passes its owner).

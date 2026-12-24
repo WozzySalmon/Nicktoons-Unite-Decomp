@@ -10,7 +10,7 @@
 // older partial declaration of this class.
 class TUnk7F20A894 : public TUnk7F20DA24 {
 public:
-    TUnk7F20A894() __asm__("fn_7F20A894");
+    TUnk7F20A894();
     virtual ~TUnk7F20A894();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();

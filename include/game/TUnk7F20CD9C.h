@@ -9,7 +9,7 @@
 class TUnk7F20CD9C : public TUnk7F20DA24 {
 public:
     // a_pOwner has the weapon at 0x174 and the character at 0x318.
-    TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk) __asm__("fn_7F20CD9C");
+    TUnk7F20CD9C(void *a_pOwner, TFLOAT a_fUnk);
     virtual ~TUnk7F20CD9C();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void OnColourAnimationEnd();

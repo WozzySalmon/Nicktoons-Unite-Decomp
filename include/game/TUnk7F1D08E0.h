@@ -25,7 +25,7 @@ class TUnk7F1D08E0;
 // One entry of the list (0xBC bytes).
 class TUnk7F1D2778 : public T2GUIElement {
 public:
-    TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner) __asm__("fn_7F1D2778");
+    TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner);
     virtual ~TUnk7F1D2778();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual void Render();
