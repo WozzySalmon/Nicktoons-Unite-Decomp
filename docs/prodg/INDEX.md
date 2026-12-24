@@ -12,7 +12,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 |---|---:|---:|---:|---|
 | [`class_vtables_templates.md`](class_vtables_templates.md) | 32 | 372 | 23.8 KB | Class layout, vtables, mangling, and templates (`-frepo`) |
 | [`ctors_dtors_abi.md`](ctors_dtors_abi.md) | 91 | 758 | 45.5 KB | Constructors, destructors, and by-value ABI |
-| [`rodata_linker.md`](rodata_linker.md) | 90 | 756 | 46.3 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
+| [`rodata_linker.md`](rodata_linker.md) | 90 | 769 | 47.2 KB | Inlines, `.rodata`, constant pools, `TSTRIPPED`, and `ngcld` linker |
 | [`stack_frames_temps.md`](stack_frames_temps.md) | 50 | 534 | 36.3 KB | Stack frames, frame gaps, temporaries, and struct copies |
 | [`loops_branches_sched.md`](loops_branches_sched.md) | 101 | 1620 | 101.2 KB | Loops, branches, switches, and instruction scheduling |
 | [`floats_math.md`](floats_math.md) | 50 | 430 | 27.3 KB | Floating-point codegen, conversions, and arithmetic/bit idioms |
@@ -274,6 +274,8 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `rodata_linker.md:739` — a `.sdata` pointer to a unit string is a global defined in the unit (check_link `needs lbl_8009...` from the auto `.sdata` split)
 - `rodata_linker.md:751` — a named constant (`static const TFLOAT`) puts the positive value first where `-1e-5f` literals come later
 - `rodata_linker.md:754` — `memset` plus stores in a static initialiser: a brace-initialised table of a plain struct
+- `rodata_linker.md:757` — the constant pool's order shows between which two statements a line stood that left no code (`tools/poolmap.py` on a match with a guessed line)
+- `rodata_linker.md:765` — a struct with a class member declared inside a function emits its constructor (a 4-byte `blr`, `__Q3...`): declare it outside
 
 ### [`stack_frames_temps.md`](stack_frames_temps.md) — Stack frames, frame gaps, temporaries, and struct copies
 

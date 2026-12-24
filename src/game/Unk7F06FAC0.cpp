@@ -50,25 +50,6 @@ extern TFLOAT lbl_80195984;
 
 extern const TFLOAT lbl_801984F0;
 
-// The function-local statics of Unk7F070BCC, with their address names.
-extern TVector4 s_vUnk80126A50 __asm__("lbl_80126A50");
-
-extern TVector4 s_vUnk80126A60 __asm__("lbl_80126A60");
-
-extern TINT s_iGuard80197358 __asm__("lbl_80197358");
-
-extern TFLOAT s_fUnk8019735C __asm__("lbl_8019735C");
-
-extern TFLOAT s_fUnk80197360 __asm__("lbl_80197360");
-
-extern TFLOAT s_fUnk80197364 __asm__("lbl_80197364");
-
-extern TINT s_iGuard80197368 __asm__("lbl_80197368");
-
-extern TINT s_iUnk8019736C __asm__("lbl_8019736C");
-
-extern TINT s_iUnk80197370 __asm__("lbl_80197370");
-
 // The object in lbl_80195C50: only the word at 0x50 is written.
 class TUnk80195C50Local {
 public:
@@ -79,10 +60,6 @@ public:
 extern TUnk80195C50Local *lbl_80195C50;
 
 TINT Unk7F06BE74(TUnk7F06BDA4World *a_pWorld, TVector4 *a_pPosition) __asm__("Unk7F06BE74__12TUnk7F06A114RC8TVector4");
-
-extern TVector4 s_vUnk80126A70 __asm__("lbl_80126A70");
-
-extern TINT s_iGuard8019737C __asm__("lbl_8019737C");
 
 // What fn_7F05BBAC returns: a table of names at 0x3C (a length byte, then the
 // characters) and its entry count at 0x8.
@@ -386,16 +363,17 @@ void TUnk80195960::Unk7F070BCC(TFLOAT a_fDeltaTime)
 {
     if (m_pUnk164 == TNULL)
         return;
-    if (s_iGuard80197358 == 0) {
-        s_vUnk80126A50 = ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
-        s_iGuard80197358 = 1;
-    }
-    if (s_iGuard80197368 == 0)
-        s_iGuard80197368 = 1;
+    static TVector4 s_vPosition = ((ACamera *)m_pUnk164)->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
+    static TFLOAT s_fFOV;
+    static TFLOAT s_fUnk80197360;
+    static TFLOAT s_fUnk80197364;
+    static TVector4 s_vUnk80126A60;
+    static TINT s_iUnk8019736C;
+    static TINT s_iUnk80197370;
     TINT iResult = Unk7F073A44(a_fDeltaTime, &s_vUnk80126A60, &s_fUnk80197364);
     TINT iIndex = Unk7F06BE74(m_pUnk168, &s_vUnk80126A60);
     if (iIndex != -1) {
-        Unk7F073F6C(a_fDeltaTime, iIndex, &s_fUnk8019735C);
+        Unk7F073F6C(a_fDeltaTime, iIndex, &s_fFOV);
     } else {
         TINT *piFirst = &s_iUnk8019736C;
         TINT *piSecond = &s_iUnk80197370;
@@ -404,20 +382,20 @@ void TUnk80195960::Unk7F070BCC(TFLOAT a_fDeltaTime)
         m_iUnk514 = iIndex;
         TINT iKind = Unk7F071978(&m_vUnk1A0, piFirst, &s_fUnk80197360);
         if (iKind == 2)
-            Unk7F074348(a_fDeltaTime, s_fUnk80197364, *piFirst, *piSecond, iResult, &s_fUnk8019735C, s_fUnk80197360);
+            Unk7F074348(a_fDeltaTime, s_fUnk80197364, *piFirst, *piSecond, iResult, &s_fFOV, s_fUnk80197360);
         else if (iKind == 1)
-            Unk7F0740C4(a_fDeltaTime, s_fUnk80197364, *piFirst, iResult, &s_fUnk8019735C);
+            Unk7F0740C4(a_fDeltaTime, s_fUnk80197364, *piFirst, iResult, &s_fFOV);
     }
     if (m_iUnk178 == 0) {
-        Unk7F073CFC(a_fDeltaTime, &s_vUnk80126A50, &s_fUnk8019735C);
+        Unk7F073CFC(a_fDeltaTime, &s_vPosition, &s_fFOV);
     } else {
-        s_vUnk80126A50 = m_vUnk190;
+        s_vPosition = m_vUnk190;
         m_iUnk178 = 0;
         lbl_80195C50->m_iUnk50 = 0;
     }
     if (m_iUnk160 == 2) {
         ((ACamera *)m_pUnk164)->LookAtPoint(m_vUnk190, m_vUnk1A0);
-        ((ACamera *)m_pUnk164)->m_oMatrix.m_fFOV = s_fUnk8019735C;
+        ((ACamera *)m_pUnk164)->m_oMatrix.m_fFOV = s_fFOV;
     }
 }
 
@@ -1117,13 +1095,12 @@ TINT TUnk80195960::Unk7F073A44(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_
 
 void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOAT *a_pfFOV)
 {
-    if (s_iGuard8019737C == 0)
-        s_iGuard8019737C = 1;
+    static TVector4 s_vMove;
     {
         TVector4 vTemp = m_vUnk190 - *a_pPosition;
-        s_vUnk80126A70.Set(vTemp.AsVector3());
+        s_vMove.Set(vTemp.AsVector3());
     }
-    TFLOAT fLength = s_vUnk80126A70.Magnitude();
+    TFLOAT fLength = s_vMove.Magnitude();
     if (fLength > m_fUnk4E0 * a_fDeltaTime)
         m_fUnk4E0 = a_fDeltaTime * 0.75f + m_fUnk4E0;
     else if (fLength < m_fUnk4E0 * a_fDeltaTime)
@@ -1132,9 +1109,9 @@ void TUnk80195960::Unk7F073CFC(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TFLOA
         m_fUnk4E0 = 7.0f;
     else if (m_fUnk4E0 < 3.0f)
         m_fUnk4E0 = 3.0f;
-    s_vUnk80126A70.ClampLength(m_fUnk4E0 * a_fDeltaTime);
+    s_vMove.ClampLength(m_fUnk4E0 * a_fDeltaTime);
     {
-        TVector4 vTemp = *a_pPosition + s_vUnk80126A70;
+        TVector4 vTemp = *a_pPosition + s_vMove;
         m_vUnk190 = vTemp;
     }
     *a_pPosition = m_vUnk190;

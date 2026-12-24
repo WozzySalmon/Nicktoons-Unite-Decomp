@@ -2,6 +2,7 @@
 // the spatial hash of the world entities, as in OpenToshi (de Blob).
 
 #pragma implementation "AEntityHashCallback.h"
+#pragma implementation "TUnk7F076068.h"
 #include <new>
 #include "game/TUnk7F076068.h"
 #include "game/AEntityHash.h"
@@ -319,9 +320,4 @@ void AEntityHash::Unk7F075F0C(ANTEntityManager *a_pManager, TFLOAT a_fMinX, TFLO
         m_fXOffset = -a_fMinX;
     if (a_fMinY < 0.0f)
         m_fYOffset = -a_fMinY;
-}
-
-TBOOL TUnk7F076068::Unk1(ANTWorldEntity *a_pEntity)
-{
-    return m_pEntity != a_pEntity;
 }

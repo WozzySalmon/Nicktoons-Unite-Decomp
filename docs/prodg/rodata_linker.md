@@ -754,3 +754,16 @@ look at what is missing, extra, or in another order:
 - `memset` followed by field stores in a unit's static initialiser is a
   brace-initialised table of a plain struct with some fields left out
   (ACrocker's `s_aStrafeLines`).
+- **The pool's order dates a line that left no code of its own.** A constant
+  enters the function's pool when the first expression that uses it is
+  expanded, so its place shows between which two statements that expression
+  stood. AGUIDisplayContext's DrawTexturePie matched with `1.0f` written in the
+  wrong place too, but only a line between the size conversion (its
+  `0x43300000` double) and the first `0.5f` gives the original's order. fncmp
+  can't see this: run `tools/poolmap.py UNIT` on a function that matches with
+  a guessed line.
+- **A struct with a class member declared inside a function emits its
+  constructor.** GCC writes the implicit constructor of a function-local struct
+  that has, say, a `TVector3` in it as a 4-byte `blr` before the function
+  (`__Q3...` in `tools/fnorder.py`). Declare the struct outside the function
+  (TSkeleton's `TKeyframeLibraryInfo`).

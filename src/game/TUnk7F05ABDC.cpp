@@ -1,4 +1,4 @@
-// Unit 0x7F05ABDC-0x7F05B9F8: TUnk7F05ABDC.
+// Unit 0x7F05ABDC-0x7F05B9B0: TUnk7F05ABDC.
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AApplication.h"
@@ -83,8 +83,6 @@ inline TUnk7F2A40E0 *Unk7F2A498C(TManagedModel *a_pModel, const TString8 &a_rNam
 {
     return Unk7F2A498C(a_pModel, a_rName.m_pBuffer);
 }
-
-void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
 
 // The vtable-less base of the reference vector (0x14 + 0x14 is its vptr).
 TUnk7F05ABDC::TUnk7F05ABDC(TINT a_iFromFile, const TString8 &a_rPath, const TString8 &a_rName)
@@ -275,17 +273,4 @@ void TUnk7F05ABDC::Unk7F05B68C()
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it)
         ((TUnk7F2A40E0 *)it.Value()->m_pUnk04)->RenderIfVisible();
-}
-
-// The custom render callback the model instance sets on its TModelInstance:
-// which of the two render functions takes it depends on a flag of the model.
-void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
-{
-    TBOOL bFlag = TTRUE;
-    if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
-        bFlag = TFALSE;
-    if (bFlag)
-        Unk7F054400(a_pInstance, a_pObject);
-    else
-        Unk7F054764(a_pInstance, a_pObject);
 }

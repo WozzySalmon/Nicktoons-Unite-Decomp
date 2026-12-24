@@ -70,7 +70,7 @@ extern TINT lbl_801958E0 __asm__("lbl_801958E0");
 extern TFLOAT lbl_801958E4 __asm__("lbl_801958E4");
 
 // The texture region callback EndSKU replaces while it draws.
-extern void *lbl_80197354 __asm__("lbl_80197354");
+void *lbl_80197354;
 
 // The two texture objects of the screen's halves and their cache regions.
 extern TUINT8 lbl_80125740[2][0x20] __asm__("lbl_80125740");

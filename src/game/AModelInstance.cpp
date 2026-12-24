@@ -1,4 +1,4 @@
-// Unit 0x7F05B9F8-0x7F05DBBC: AModelInstance (with the static initialiser).
+// Unit 0x7F05B9B0-0x7F05DBBC: AModelInstance (with the static initialiser).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
@@ -86,6 +86,19 @@ TFLOAT Unk7F312518(TFLOAT a_fAngle) __asm__("fn_7F312518");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject) __asm__("fn_7F05B9B0");
+
+// The custom render callback the model instance sets on its TModelInstance:
+// which of the two render functions takes it depends on a flag of the model.
+void Unk7F05B9B0(TModelInstance *a_pInstance, TUnk7F054400 *a_pObject)
+{
+    TBOOL bFlag = TTRUE;
+    if (!(a_pObject->m_pModel->m_uiUnk14 & 8))
+        bFlag = TFALSE;
+    if (bFlag)
+        Unk7F054400(a_pInstance, a_pObject);
+    else
+        Unk7F054764(a_pInstance, a_pObject);
+}
 
 extern TINT lbl_80197338 __asm__("lbl_80197338");
 

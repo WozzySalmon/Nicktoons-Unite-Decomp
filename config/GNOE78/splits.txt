@@ -836,11 +836,11 @@ game/TUnk7F05A498.cpp:
 	.rodata     start:0x8004F1B8 end:0x8004F260
 
 game/TUnk7F05ABDC.cpp:
-	.vmtext     start:0x7F05ABDC end:0x7F05B9F8
+	.vmtext     start:0x7F05ABDC end:0x7F05B9B0
 	.rodata     start:0x8004F2D8 end:0x8004F3A0
 
 game/AModelInstance.cpp:
-	.vmtext     start:0x7F05B9F8 end:0x7F05DBBC
+	.vmtext     start:0x7F05B9B0 end:0x7F05DBBC
 	.ctors      start:0x7F314A34 end:0x7F314A38
 	.rodata     start:0x8004F3A0 end:0x8004F478
 	.bss        start:0x8010DA80 end:0x8010DB70
@@ -885,6 +885,7 @@ game/Unk7F060D94.cpp:
 game/Unk7F06139C.cpp:
 	.vmtext     start:0x7F06139C end:0x7F062284
 	.rodata     start:0x8004F840 end:0x8004F920
+	.sbss       start:0x80197354 end:0x80197358
 
 game/Unk7F062310.cpp:
 	.vmtext     start:0x7F062284 end:0x7F062634
@@ -971,6 +972,8 @@ game/Unk7F06FAC0.cpp:
 	.ctors      start:0x7F314A54 end:0x7F314A58
 	.dtors      start:0x7F31533C end:0x7F315340
 	.rodata     start:0x80052BA8 end:0x80053058
+	.bss        start:0x80126A50 end:0x80126A8C
+	.sbss       start:0x80197358 end:0x80197388
 
 game/Unk7F07496C.cpp:
 	.vmtext     start:0x7F07496C end:0x7F074A30
@@ -990,7 +993,7 @@ game/AEntityAnimUnitTest.cpp:
 	.ctors      start:0x7F314A58 end:0x7F314A5C
 	.dtors      start:0x7F315340 end:0x7F315344
 	.rodata     start:0x80053938 end:0x80053C50
-	.bss        start:0x80126A90 end:0x80126AE4
+	.bss        start:0x80126A90 end:0x80126AE4 align:4
 
 game/AEntityHash.cpp:
 	.vmtext     start:0x7F075134 end:0x7F076214
@@ -2971,6 +2974,8 @@ game/AWeaponGhostWail.cpp:
 	.ctors      start:0x7F314E74 end:0x7F314E78
 	.dtors      start:0x7F315754 end:0x7F315758
 	.rodata     start:0x8008DA28 end:0x8008DB48
+	.bss        start:0x8012BE50 end:0x8012BE80
+	.sdata2     start:0x80198158 end:0x80198188
 
 game/TUnk80195C40.cpp:
 	.vmtext     start:0x7F1948BC end:0x7F196DB0
