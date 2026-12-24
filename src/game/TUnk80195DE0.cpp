@@ -356,9 +356,13 @@ const TWCHAR *Unk7F20A504(TINT a_iPlayer)
 void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
 {
     TUnk7F20E260 *pPicture;
+    APlayerEntity *pPlayer;
+    // CONSTLOCAL: the function matches only when a 0 is already in a variable
+    // before the first loop; which one is a guess (the pictures' "loop").
+    TINT iLoop = 0;
     if (TUnk80195D14::IsSingletonCreated()) {
-        for (TUINT i = 0; i <= 3; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        for (TINT i = 0; i <= 3; i++) {
+            pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
             if (pPlayer->m_iUnk310) {
                 TUnk7F20CD9C *pBar = (TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310);
                 pPicture = pBar->m_pUnkB4;
@@ -383,16 +387,16 @@ void TUnk80195DE0::Update(TFLOAT a_fDeltaTime)
         } else {
             m_fUnk2C = TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk224;
             for (TINT i = 0; i <= 3; i++) {
-                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
                 if (pPlayer->m_iUnk310) {
                     pPicture = ((TUnk7F20CD9C *)Unk7F01D5C8(pPlayer->m_iUnk310))->m_pUnkB4;
                     TUnk7F20E260 *pPicture2 = ((TUnk7F20CD9C *)Unk7F01D5D4(pPlayer->m_iUnk310))->m_pUnkB8;
                     if (m_aiUnk30[i] == 1) {
-                        pPicture->Unk7F20DC08(1, 0);
-                        pPicture2->Unk7F20DC08(1, 0);
+                        pPicture->Unk7F20DC08(1, iLoop);
+                        pPicture2->Unk7F20DC08(1, iLoop);
                     } else {
-                        pPicture->Unk7F20DC08(0, 0);
-                        pPicture2->Unk7F20DC08(0, 0);
+                        pPicture->Unk7F20DC08(0, iLoop);
+                        pPicture2->Unk7F20DC08(0, iLoop);
                     }
                 }
             }

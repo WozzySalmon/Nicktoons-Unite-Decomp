@@ -140,7 +140,9 @@ inline TBOOL TUnk80195D14::IsSingletonCreated() { return ms_pSingleton != TNULL;
 
 inline APlayerEntity *TUnk80195D14::GetPlayer(TINT a_iIndex) const
 {
-    return (a_iIndex <= 3) ? m_apPlayers[a_iIndex] : TNULL;
+    if (a_iIndex <= 3)
+        return m_apPlayers[a_iIndex];
+    return TNULL;
 }
 
 inline TUINT8 TUnk80195D14::ClaimUnk2DC(TUINT8 a_uiPlayer)

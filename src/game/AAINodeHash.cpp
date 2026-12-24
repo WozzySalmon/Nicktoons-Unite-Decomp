@@ -55,7 +55,7 @@ void AAINodeHash::Hash(AAINode *a_pNode)
 
     HashRef *pRef = static_cast<HashRef *>(m_oFreeRefs.PopBack());
     pRef->m_pNode = a_pNode;
-    GetBucket(iX, iY).PushBack(pRef);
+    m_aBuckets[iX & (BUCKETS_DIV - 1)][iY & (BUCKETS_DIV - 1)].PushBack(pRef);
 }
 
 void AAINodeHash::Release(AAINode *a_pNode)

@@ -523,8 +523,10 @@ void AEnemy::Unk7F0BE5E0()
                 m_uiUnk3E0 != 5) {
                 TINT iPlayer = Unk7F076FD0(m_iUnk3BC);
                 APlayerEntity *pPlayer = TNULL;
-                if (iPlayer != 5)
-                    pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
+                if (iPlayer != 5) {
+                    APlayerEntity *pFound = TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer);
+                    pPlayer = pFound;
+                }
                 if (pPlayer != TNULL) {
                     if (pPlayer->m_iUnk180 <= pPlayer->m_iUnk2E4)
                         m_uiUnk3E0 = 1;
