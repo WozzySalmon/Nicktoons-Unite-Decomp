@@ -53,11 +53,11 @@ public:
     TFLOAT GetTextWidth(const TWCHAR *a_wszText, TFLOAT a_fScale);
     TFLOAT GetTextWidth(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fScale);
     // The height of the text broken into lines at most a_fMaxWidth wide.
-    TFLOAT GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
+    TFLOAT GetTextHeightWrapped(const TWCHAR *a_wszText, TFLOAT a_fMaxWidth, TFLOAT a_fScale);
     void DrawTextWrapped(const TWCHAR *a_wszText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
-                         TINT a_iColour, TFLOAT a_fScale, TINT a_iAlign, CharCallback a_fnCallback) __asm__("fn_7F2AD4A8");
+                         TINT a_iColour, TFLOAT a_fScale, TINT a_iAlign, CharCallback a_fnCallback);
     void DrawTextSingleLine(const TWCHAR *a_wszText, TINT a_iTextLength, TFLOAT a_fX, TFLOAT a_fY, TINT a_iColour,
-                            TFLOAT a_fScale, CharCallback a_fnCallback) __asm__("fn_7F2AD770");
+                            TFLOAT a_fScale, CharCallback a_fnCallback);
 
     T2GUIFontDef *m_pFontDef; // 0x0
     void *m_pMaterial;        // 0x4

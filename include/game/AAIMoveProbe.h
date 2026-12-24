@@ -77,8 +77,8 @@ public:
     // ABob's karate lunge passes the target, a distance, 2 and 1.0f.
     TBOOL IsStandablePosition(const TVector4 &a_rvPosition, TFLOAT a_fProbeDist, TINT a_iUnk, TFLOAT a_fUnk);
     // CheckJumpMove and CheckFlyMove don't match yet (src/game/AAIMoveProbe.cpp).
-    TINT CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BBC4C");
-    TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags) __asm__("fn_7F1BC054");
+    TINT CheckJumpMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
+    TINT CheckFlyMove(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TUINT a_uiFlags);
 
     // One step of a walk (OpenToshi's TestGroundStep): 1 fine, -1 no ground,
     // -2 the step can't be climbed, -3 blocked (the obstruction is set).
@@ -94,7 +94,7 @@ public:
 private:
     // Doesn't match yet (src/game/AAIMoveProbe.cpp).
     TINT SteppedGroundTest(const TVector4 &a_rvStart, TVector4 &a_rvGoal, TFLOAT a_fUnk, TFLOAT a_fStepHeight,
-                           TFLOAT a_fUnk2, TUINT a_uiFlags) __asm__("fn_7F1BADFC");
+                           TFLOAT a_fUnk2, TUINT a_uiFlags);
     void ResetObstruction();
 
 public:

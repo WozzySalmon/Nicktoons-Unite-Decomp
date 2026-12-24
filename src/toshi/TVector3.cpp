@@ -7,7 +7,7 @@
 // sqrtf, acosf and TMath::SinCos (not identified yet).
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F311134(TFLOAT a_fValue);
-void fn_7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::ONEOVER_SQRT_TWO (0.70710677f), with the other math constants in
 // .sdata2.
@@ -100,7 +100,7 @@ void TVector3::Lerp(const TVector3 &a_rcFinish, TFLOAT a_fT)
 void TVector3::RotateZ(TFLOAT a_fRotation)
 {
     TFLOAT fSin, fCos;
-    fn_7F28FE58(a_fRotation, fSin, fCos);
+    SinCos(a_fRotation, fSin, fCos);
     TFLOAT fNewX = x * fCos - y * fSin;
     y = x * fSin + y * fCos;
     x = fNewX;

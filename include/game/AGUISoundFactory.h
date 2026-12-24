@@ -15,7 +15,7 @@ public:
     AGUISoundFactory();
     virtual ~AGUISoundFactory();
 
-    virtual TINT16 GetSoundID(const PPropertyName &a_rcName) __asm__("fn_7F0356A0");
+    virtual TINT16 GetSoundID(const PPropertyName &a_rcName);
     virtual TINT16 Unknown_0x18(const PPropertyName &a_rcName) __asm__("fn_7F035914");
     virtual PPropertyName Unknown_0x1C();
 

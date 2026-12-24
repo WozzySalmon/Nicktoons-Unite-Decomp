@@ -112,7 +112,7 @@ public:
     virtual ~AAINetworkCreationState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent) __asm__("fn_7F1B222C");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
@@ -165,7 +165,7 @@ public:
     void OnPointerButtonHeld(TINT a_iButton);
     void OnPointerButtonUp(TINT a_iButton);
     // Finds the node or link under the pointer.
-    void UpdateHover() __asm__("fn_7F1B4050");
+    void UpdateHover();
 
     static TINT ms_iNumInstances __asm__("lbl_80195C88");
 

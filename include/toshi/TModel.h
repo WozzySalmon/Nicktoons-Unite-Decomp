@@ -48,7 +48,7 @@ public:
 
         // T2DynamicVector<T>::Clear for an element without a destructor,
         // the copy in AApplication.
-        void Clear() __asm__("fn_7F0061DC");
+        void Clear();
         struct Iterator {
             Iterator(TINT a_iIndex, S1Vector *a_pVector) : m_iIndex(a_iIndex), m_pVector(a_pVector) {}
             Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}
@@ -86,7 +86,7 @@ public:
 
         void Clear() __asm__("Clear__Q219TModelCollisionData15CollGroupVector");
         // T2DynamicVector<T>::Size, a copy in AApplication.
-        TINT Size() const __asm__("fn_7F0061FC");
+        TINT Size() const;
         struct Iterator {
             Iterator(TINT a_iIndex, CollGroupVector *a_pVector) : m_iIndex(a_iIndex), m_pVector(a_pVector) {}
             Iterator(const Iterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pVector(a_rOther.m_pVector) {}

@@ -35,7 +35,7 @@ public:
 
     // Updates the animations and sends their events (breakpoints, then the
     // emitter). Returns TTRUE.
-    TBOOL Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0206E8");
+    TBOOL Update(TFLOAT a_fDeltaTime);
     void UpdateAnimControllers(TFLOAT a_fDeltaTime);
     // Creates the object from a model name (its animation set is a new,
     // empty one called "default"). Returns whether it was created.
@@ -61,7 +61,7 @@ public:
     // Sets the speed of a named main animation; TFALSE if it doesn't play.
     TBOOL Unk7F021050(const TPString8 &a_rcName, TFLOAT a_fSpeed);
     // Stops every animation, sending their events.
-    void KillAllAnimations() __asm__("fn_7F0210AC");
+    void KillAllAnimations();
     // Passes a_iUnk on to the model's Unk7F05C010.
     void Unk7F021188(TINT a_iUnk);
     // GCC 2.95 would write these out of line in AAnimatableObject.cpp (it

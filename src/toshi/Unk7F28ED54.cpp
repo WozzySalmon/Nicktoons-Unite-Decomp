@@ -6,8 +6,8 @@
 #include "toshi/TMemory.h"
 
 // In game/Unk7F28F5D8.cpp: the point at a_fT, and the curve's length.
-void fn_7F28FEE8(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
-                 const TVector4 &a_rP3, TFLOAT a_fT) __asm__("fn_7F28FEE8");
+void HermitePosition(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
+                 const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");
 TFLOAT fn_7F29015C(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVector4 &a_rP2,
                    const TVector4 &a_rP3) __asm__("HermiteLength__5TMathRC8TVector4N31");
 
@@ -37,7 +37,7 @@ void TUnk7F28ED54::Set(const TVector4 &a_rP0, const TVector4 &a_rP1, const TVect
 TVector4 TUnk7F28ED54::GetPoint(TFLOAT a_fT) const
 {
     TVector4 vResult;
-    fn_7F28FEE8(vResult, m_oP0, m_oP1, m_oP2, m_oP3, a_fT);
+    HermitePosition(vResult, m_oP0, m_oP1, m_oP2, m_oP3, a_fT);
     return vResult;
 }
 

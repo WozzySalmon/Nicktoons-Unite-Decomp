@@ -22,8 +22,8 @@ public:
     TSceneObject();
     virtual ~TSceneObject();
 
-    virtual TBOOL Update(TScene &a_rScene) __asm__("fn_7F2B1C00");
-    virtual TBOOL Render(TScene &a_rScene) __asm__("fn_7F2B1C78");
+    virtual TBOOL Update(TScene &a_rScene);
+    virtual TBOOL Render(TScene &a_rScene);
     virtual TBOOL Unk7F2B1D08(TUnk7F2B1D08 *a_pUnk) __asm__("fn_7F2B1D08");
     virtual void Unk7F2B1D90(TMatrix44 *a_pMatrix);
 

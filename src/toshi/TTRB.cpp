@@ -13,8 +13,8 @@ static inline const TINT &MinRef(const TINT &a_rA, const TINT &a_rB)
 }
 
 // The default memory functions (static in OpenBarnyard).
-void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F2978D0");
-void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData) __asm__("fn_7F2978F8");
+void *TTRB_DefAllocator(TTRB::AllocType a_eType, TUINT32 a_uiSize, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
+void TTRB_DefDeallocator(TTRB::AllocType a_eType, void *a_pMem, TINT16 a_iAlignment, TUINT32 a_uiUnk, void *a_pUserData);
 
 TTRB::t_MemoryFuncAlloc TTRB::s_cbDefAllocator = TTRB_DefAllocator;
 TTRB::t_MemoryFuncDealloc TTRB::s_cbDefDeallocator = TTRB_DefDeallocator;

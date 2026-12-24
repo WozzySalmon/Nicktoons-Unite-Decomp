@@ -9,9 +9,9 @@
 
 // The font code (in game/T2GUIFont.cpp): the height of the text in the
 // width, and the drawing of it.
-TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
+TFLOAT Unk7F2AD2C0(void *a_pFont, void *a_pText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
 void Unk7F2AD4A8(void *a_pFont, void *a_pText, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fWidth, TFLOAT a_fHeight,
-                 TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("fn_7F2AD4A8");
+                 TINT a_iColour, TFLOAT a_fScale, TINT a_iUnk58, void *a_pUnk) __asm__("DrawTextWrapped__9T2GUIFontPCUsffffifiPFiPfPf_v");
 
 TUnk7F2AE940::TUnk7F2AE940() : m_pUnk4C(TNULL), m_iUnk50(0), m_fUnk54(1.0f), m_iUnk58(1), m_iUnk60(0)
 {

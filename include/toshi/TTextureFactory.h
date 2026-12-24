@@ -28,7 +28,7 @@ public:
     enum { NUM_LISTS = 1024 };
 
     virtual ~TTextureFactory();
-    virtual void Dump() const __asm__("fn_7F2A6FB0");
+    virtual void Dump() const;
     virtual TTextureResource *CreateTextureFromFile(const TCHAR *a_szFilePath, TUINT32 a_eTextureFlags) = 0;
     virtual TTextureResource *CreateTextureFromMemory(void *a_pData, TUINT a_uiDataSize, TUINT a_eTextureFlags, TUINT a_uiWidth, TUINT a_uiHeight) = 0;
     virtual TTextureResource *CreateEx(void *a_pData, TUINT a_uiDataSize, TUINT a_uiWidth, TUINT a_uiHeight, TUINT a_uiMipLevels, TUINT a_eFormat, TUINT a_uiMipMapFlags) = 0;

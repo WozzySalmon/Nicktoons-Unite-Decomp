@@ -17,28 +17,26 @@
 extern TPString8 lbl_80197534 __asm__("lbl_80197534");
 
 // Provided by other units; their owners aren't visible in this one.
-extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("fn_7F273224");
+extern void Unk7F273224(TGUIWidget *a_pWidget) __asm__("RemoveAllWidgets__10TGUIWidget");
 
-extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("fn_7F273E0C");
+extern TBOOL CanFocus__7TGUIWidget(TGUIWidget *a_pWidget) __asm__("CanFocus__10TGUIWidget");
 
 extern TGUIWidget *FindFocusNeighbour__10TGUIWindowP10TGUIWidgetQ210TGUIWidget18NeighbourDirection(
     TGUIWidget *a_pWidget, TGUIWidget *a_pFrom, TGUIWidget::NeighbourDirection a_eDirection);
 
-extern TINT Unk7F2743C8(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("fn_7F2743C8");
+extern TINT Unk7F2743C8(TGUIScreen *a_pScreen, TGUIInputContext *a_pContext, TINT a_iUnk) __asm__("Paint__10TGUIWidgetP18TGUIDisplayContextP10TGUIWidget");
 
-extern void Unk7F274908(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost)
-    __asm__("fn_7F274908");
+extern void Unk7F274908(void *a_pWidget, void *a_pManager, void *a_pPre, void *a_pPost) __asm__("WalkUpDownTree__10TGUIWidgetP10TGUIWidgetT1PFP10TGUIWidget_vT3");
 
-extern void Unk7F273CD0(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY)
-    __asm__("fn_7F273CD0");
+extern void Unk7F273CD0(TGUIWidget *a_pWidget, TINT a_iX, TINT a_iY, TINT *a_pX, TINT *a_pY) __asm__("TransformDeviceToWidget__C10TGUIWidgetiiRiT3");
 
-extern void Unk7F274C44(void) __asm__("fn_7F274C44");
+extern void Unk7F274C44(void) __asm__("PackChildren__10TGUIWidget");
 
 void Unk7F267EB4(TGUIWidget *a_pWidget);
 
 void Unk7F267EE8(TGUIWidget *a_pWidget);
 
-extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("fn_7F273F5C");
+extern void Unk7F273F5C(void *a_pUnk, TINT a_iA, TINT a_iB) __asm__("SetState__10TGUIWidgetUiUi");
 
 extern void *Unk7F0060D4(void *a_pUnk) __asm__("Top__t6TStack2ZP16TGUIInputManageri8");
 

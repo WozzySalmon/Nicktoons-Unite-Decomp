@@ -14,7 +14,7 @@ extern T2GlobalAllocator lbl_80197624;
 
 // The vector of block pointers inside a block stack (0x14 bytes). Its
 // destructor is not virtual and is inline in every function that destroys a
-// stack: fn_7F006264 is the template's Clear (the elements are pointers).
+// stack: TUnk7F1ACPtrVec::Clear is the template's Clear (the elements are pointers).
 class TUnk7F1ACPtrVec : public T2GenericDynamicVector {
 public:
     ~TUnk7F1ACPtrVec()
@@ -26,7 +26,7 @@ public:
             m_poElements = TNULL;
     }
 
-    void Clear() __asm__("fn_7F006264");
+    void Clear();
 };
 
 // A block stack (game/Unk7F299EC0.cpp's class, 0x24 bytes) of TString8s.
@@ -64,7 +64,7 @@ public:
     TUnk7F1ACA78() : m_oNames(&lbl_80197624, 0x40, 0xC) {}
 
     void Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
-              TINT a_iNumNames) __asm__("fn_7F1ACA78");
+              TINT a_iNumNames);
     TBOOL Unk7F1ACB20(const TVector3 *a_pPoint);
     TUnk7F1ACBStack *GetNames();
 

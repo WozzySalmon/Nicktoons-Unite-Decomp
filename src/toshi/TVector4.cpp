@@ -11,7 +11,7 @@ extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F311134(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
-void fn_7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // TMath::PI, with the other math constants in .sdata2.
 extern const TFLOAT lbl_801984C8;
@@ -228,7 +228,7 @@ void TVector4::Lerp3(const TVector4 &a_rcStart, const TVector4 &a_rcFinish, TFLO
 void TVector4::RotateX(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F28FE58(a_fAngle, fSin, fCos);
+    SinCos(a_fAngle, fSin, fCos);
     TFLOAT fNewY = y * fCos - z * fSin;
     z = z * fCos + y * fSin;
     y = fNewY;
@@ -237,7 +237,7 @@ void TVector4::RotateX(TFLOAT a_fAngle)
 void TVector4::RotateY(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F28FE58(a_fAngle, fSin, fCos);
+    SinCos(a_fAngle, fSin, fCos);
     TFLOAT fX = x;
     x = fX * fCos + z * fSin;
     z = z * fCos - fX * fSin;

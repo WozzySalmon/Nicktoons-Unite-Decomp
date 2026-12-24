@@ -374,7 +374,7 @@ struct TUnk80195910BoxData {
 
 void Unk7F2468BC(void *a_pBox, void *a_pUnk, TUnk80195910BoxData *a_pData, TUnk7F251EE0 *a_pMesh) __asm__("fn_7F2468BC");
 
-void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
+void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 TUnk7F0672DCTriangle *Unk7F0627AC(void *a_pPool, TINT a_iUnk) __asm__("Unk7F0627AC__12TUnk7F062758i");
 

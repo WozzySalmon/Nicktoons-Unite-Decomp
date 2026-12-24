@@ -15,10 +15,10 @@ public:
 };
 
 // The doubly linked player list at 0x24 of an AI behaviour. Its IsEmpty
-// copy is fn_7F00FC90, which tests the root node in place.
+// copy is TUnk7F0AEBDCNodeList::IsEmpty, which tests the root node in place.
 class TUnk7F0AEBDCNodeList : public T2DList<TUnk7F0AEBDCNode> {
 public:
-    bool IsEmpty() const __asm__("fn_7F00FC90");
+    bool IsEmpty() const;
 };
 
 #endif

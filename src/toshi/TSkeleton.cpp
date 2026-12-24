@@ -12,7 +12,7 @@
 #include "toshi/TKernelInterface.h"
 
 // TMath::FloorToInt.
-TINT fn_7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
+TINT FloorToInt(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 template <class T>
 static inline const T &AnimMax(const T &a_rA, const T &a_rB)
@@ -778,7 +778,7 @@ TBOOL TAnimation::UpdateTime(TFLOAT a_fDeltaTime)
         if (m_fSpeed < 0.0f && m_fSeqTime < 0.0f) {
             m_fSeqTime = pSequence->m_fDuration;
         } else if (m_fSeqTime >= pSequence->GetDuration()) {
-            m_fSeqTime -= fn_7F28FD88(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
+            m_fSeqTime -= FloorToInt(m_fSeqTime / pSequence->m_fDuration) * pSequence->m_fDuration;
             TINT iCount = m_pSkeletonInstance->m_pSkeleton->GetAutoBoneCount();
             for (TINT i = 0; i < iCount; i++)
                 GetBones()[i] = 0;
@@ -837,7 +837,7 @@ TSTRIPPED void TAnimation_ChangeToManaged(TAnimation *a_pAnimation, TFLOAT a_fBl
     TFLOAT fDuration = a_pAnimation->GetSequencePtr()->m_fDuration;
     a_pAnimation->m_eFlags |= TAnimation::Flags_Managed;
     a_pAnimation->m_fBlendOutSpeed = a_fBlendOutSpeed;
-    a_pAnimation->m_fSeqTime = a_pAnimation->m_fSeqTime - fn_7F28FD88(a_pAnimation->m_fSeqTime / fDuration) * fDuration;
+    a_pAnimation->m_fSeqTime = a_pAnimation->m_fSeqTime - FloorToInt(a_pAnimation->m_fSeqTime / fDuration) * fDuration;
     a_pAnimation->m_fTotalTime = a_pAnimation->m_fSeqTime;
 }
 
@@ -885,7 +885,7 @@ TFLOAT TAnimation::SetTime(TFLOAT a_fTime)
     m_fSeqTime = a_fTime;
 
     if (pSequence->m_eMode == 0 && !(m_eFlags & Flags_Managed)) {
-        m_fSeqTime -= fn_7F28FD88(a_fTime / pSequence->m_fDuration) * pSequence->m_fDuration;
+        m_fSeqTime -= FloorToInt(a_fTime / pSequence->m_fDuration) * pSequence->m_fDuration;
     } else if (m_fSeqTime < 0.0f) {
         m_fSeqTime = 0.0f;
     } else if (m_fSeqTime > pSequence->m_fDuration) {

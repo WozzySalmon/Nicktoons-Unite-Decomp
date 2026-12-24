@@ -48,7 +48,7 @@ class TUnk7F05A498 : public TSingleton<TUnk7F05A498> {
 public:
     TUnk7F05A498() __asm__("fn_7F05A498");
     ~TUnk7F05A498();
-    void Init() __asm__("fn_7F05A864");
+    void Init();
     void Unk7F05A8E0() __asm__("fn_7F05A8E0");
     TINT Unk7F05A5E4(const TCHAR *a_szName);
     // Unloads a library loaded by Unk7F05A5E4 (the handle is its record).
@@ -111,7 +111,7 @@ public:
 // TUnk7F2AE940 is in game/TUnk7F2AE940.h.
 
 void Unk7F06C644(void *a_pWorld) __asm__("Unk7F06C644__12TUnk7F06A114");
-void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
+void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 void Unk7F2AE640(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Unk7F2AE640__12TUnk7F2AE5C0ff");
 void Unk7F2AE710(void *a_pElement, void *a_pEntry) __asm__("Unk7F2AE710__12TUnk7F2AE5C0PC12TUnk7F2AECAC");
 void Unk7F2AE6CC(void *a_pElement, void *a_p0, void *a_p1, void *a_p2, void *a_p3) __asm__("Unk7F2AE6CC__12TUnk7F2AE5C0PC8TVector2N31");
@@ -133,7 +133,7 @@ public:
     virtual ~ALoadingScreenState();
 
     virtual TBOOL Unk5(const TInputInterface::InputEvent *a_pEvent);
-    virtual void OnInsertion() __asm__("fn_7F009388");
+    virtual void OnInsertion();
     virtual void OnRemoval();
     void Unk7F009B24(TFLOAT a_fDeltaTime) __asm__("fn_7F009B24");
     virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);

@@ -16,7 +16,7 @@
 #include "game/TUnk80195C20.h"
 
 // The floor-like helper in game/Unk7F28F5D8.cpp.
-TINT Unk7F28FD88(TFLOAT a_fValue) __asm__("fn_7F28FD88");
+TINT Unk7F28FD88(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");
 
 // The 16 pooled names in lbl_800B8230 (the weapons' names).
 extern const TCHAR *lbl_800B8230[16];

@@ -13,7 +13,7 @@
 // Functions and data defined in other files (some still the original's
 // code, so named by address).
 
-void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("fn_7F0124B0");
+void Unk7F0124B0(void *a_pOut, TINT a_i1, TINT a_i2, PPropertyValue *a_pValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 // The rats' shared particle emitter and how many rats use it.
 extern AParticleEmitter *lbl_80195DB0 __asm__("lbl_80195DB0");

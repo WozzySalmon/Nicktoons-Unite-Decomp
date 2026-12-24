@@ -18,7 +18,7 @@ public:
 
     TBOOL Init();
     void Shutdown();
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F0155D8");
+    void Update(TFLOAT a_fDeltaTime);
     bool IsReady();
     // AGameState.cpp's names for the two functions that attach and detach
     // one of its message boxes.

@@ -19,7 +19,7 @@ public:
     AParticleScale();
     virtual ~AParticleScale() {}
 
-    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22EC9C");
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TFLOAT m_fTargetSize; // 0x14

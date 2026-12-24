@@ -564,7 +564,7 @@ public:
 };
 
 // The normal of the triangle through three vertices.
-void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("fn_7F291824");
+void Unk7F291824(TVector4 *a_pOut, void **a_ppVertices) __asm__("TriangleUnscaledNormalCounterClockwise__5TMathR8TVector4PCPC8TVector3");
 
 // The three axes, for the side of the box a sweep hit.
 extern const TVector4 *const s_apUnk800B7FEC[3] __asm__("lbl_800B7FEC");

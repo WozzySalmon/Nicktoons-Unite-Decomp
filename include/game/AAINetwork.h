@@ -131,12 +131,11 @@ public:
 
     // The closest node within a_fRange that isn't one of a_ppIgnore. (One
     // register differs: it keeps its address's name.)
-    AAINode *GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, AAINode **a_ppIgnore, TINT a_iNumIgnore)
-        __asm__("fn_7F1AE040");
+    AAINode *GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRange, AAINode **a_ppIgnore, TINT a_iNumIgnore);
     // Adds the nodes within a_fRange to a_rNodes, sorted by distance (at
     // most a_iMaxNodes: then a nearer node replaces the farthest).
     void GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_rNodes, TINT a_iMaxNodes, TFLOAT a_fRange,
-                         TUINT8 a_uiNodeMaskFlags) __asm__("fn_7F1AE1A8");
+                         TUINT8 a_uiNodeMaskFlags);
     // GetClosestNodes into m_oClosestNodes (cleared first).
     ClosestNodes &GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange, TUINT8 a_uiNodeMaskFlags);
 

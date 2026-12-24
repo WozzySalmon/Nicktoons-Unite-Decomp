@@ -205,6 +205,6 @@ TFLOAT TUnk7F2029D8::Unk7F20303C(TINT a_iIndex)
     return m_apPicture[a_iIndex]->GetAlpha();
 }
 
-// Stand-in for a stripped function: its 0.0f sits after fn_7F202D54's
+// Stand-in for a stripped function: its 0.0f sits after TUnk7F2029D8::UpdatePicture's
 // constants, before the vtable.
 static TSTRIPPED void TUnk7F2029D8_Stripped01(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }

@@ -103,7 +103,7 @@ public:
 
     // Finds the two keys around a_fTime, starting at a_rCurrentKey, and
     // returns how far a_fTime is between them.
-    TFLOAT GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey, TINT &a_rLerpFromIndex, TINT &a_rLerpToIndex) __asm__("fn_7F2A35A4");
+    TFLOAT GetKeyPair(TFLOAT a_fTime, TUINT16 &a_rCurrentKey, TINT &a_rLerpFromIndex, TINT &a_rLerpToIndex);
     Key *GetKey(TINT a_iIndex) { return &m_aKeys[(TUINT16)a_iIndex]; }
 
     TUINT16 m_eFlags;  // 0x0: 1 = translate animated
@@ -154,7 +154,7 @@ public:
     // Turns the file offsets in the skeleton data into pointers.
     TBOOL Relocate(void *a_pOrigin);
     void Delete();
-    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose) __asm__("fn_7F2A21C8");
+    TSkeletonInstance *CreateInstance(TBOOL a_bSetBasePose);
     TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength);
     TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
     // Sets the translation scale from the library and decompresses every
@@ -196,7 +196,7 @@ public:
 
     TSkeletonSequence *GetSequencePtr() const;
 
-    TBOOL UpdateTime(TFLOAT a_fDeltaTime) __asm__("fn_7F2A3710");
+    TBOOL UpdateTime(TFLOAT a_fDeltaTime);
     TBOOL IsFinishing(TFLOAT a_fDeltaTime) const;
     TBOOL SetUpdateStateOnRemove(TBOOL a_bUpdateState);
     void RemoveAnimation(TFLOAT a_fBlendOutSpeed);
@@ -241,12 +241,12 @@ public:
 
     TAnimation *AddAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed);
     TAnimation *AddManagedAnimation(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed);
-    TAnimation *AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT32 a_uiFlags) __asm__("fn_7F2A2660");
+    TAnimation *AddAnimationFull(TINT16 a_iSequenceIndex, TFLOAT a_fDestWeight, TFLOAT a_fBlendInSpeed, TFLOAT a_fBlendOutSpeed, TUINT32 a_uiFlags);
     void RemoveAnimation(TAnimation *a_pAnimation, TFLOAT a_fBlendOutSpeed);
     void RemoveAllAnimations(TFLOAT a_fBlendOutSpeed);
     TAnimation *GetAnimation(TINT16 a_iSeqId);
     void UpdateTime(TFLOAT a_fDeltaTime);
-    void UpdateState() __asm__("fn_7F2A2D4C");
+    void UpdateState();
     void SetStateFromBasePose();
     TMatrix44 &GetBoneTransformCurrent(TINT a_iBone, TMatrix44 &a_rOutTransform);
     TINT GetBoneID(const TCHAR *a_szBoneName);

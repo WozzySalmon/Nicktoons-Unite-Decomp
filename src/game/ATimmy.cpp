@@ -44,7 +44,7 @@ void Unk7F09BD5C() __asm__("Unk7F08461C__13APlayerEntityi");
 TBOOL Unk7F074A30(TINT a_iIndex);
 TBOOL Unk7F074A60(TINT a_iIndex);
 /* fn_7F024B3C is TUnk7F0247A4::Unk7F024B3C, declared in TUnk7F0247A4.h. */
-void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("fn_7F0210AC");
+void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
 // Pooled animation names, defined at the end of this file in the order of
 // the original static initialiser.

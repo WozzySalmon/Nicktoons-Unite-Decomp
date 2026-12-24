@@ -26,7 +26,7 @@ public:
     TBOOL Create(TManagedModel *a_pModelRef);
     void DestroyModelInstance();
     void Update(TFLOAT a_fDeltaTime);
-    TBOOL RenderIfVisible() __asm__("fn_7F2A428C");
+    TBOOL RenderIfVisible();
     void Delete();
     // OpenToshi's TModelInstance::SetTextureStages and SetTextureAlphas.
     void SetTextureStages(TINT8 a_iStage0, TINT8 a_iStage1, TINT8 a_iStage2, TINT8 a_iStage3);

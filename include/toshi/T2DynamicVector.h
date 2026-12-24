@@ -4,9 +4,9 @@
 #include "toshi/T2Allocator.h"
 #include "toshi/TUtil.h"
 
-// fn_7F28FD20 turns a float difference into a comparison result (its own
+// TMath::Compare turns a float difference into a comparison result (its own
 // unit is still the original code; the name is unknown).
-TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("fn_7F28FD20");
+TINT Unk7F28FD20(TFLOAT a_fValue) __asm__("Compare__5TMathf");
 
 struct TUnk7F14E150;
 class TClass;

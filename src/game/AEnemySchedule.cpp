@@ -43,7 +43,7 @@ extern const TUnk7F1C2378Pair s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x2
 extern const TUnk7F1C2378Pair s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x27, 0.0f}, {0x26, 0.0f}, {0x29, 0.0f}};
 
 // Functions of other units.
-void Unk7F0210AC(void *) __asm__("fn_7F0210AC");
+void Unk7F0210AC(void *) __asm__("KillAllAnimations__17AAnimatableObject");
 
 TClass *AEnemySchedule::GetClass() const { return &ms_oClass; }
 TObject *AEnemySchedule::CreateTObject() { return new AEnemySchedule(); }

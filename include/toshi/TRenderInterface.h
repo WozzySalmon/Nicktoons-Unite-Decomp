@@ -152,8 +152,7 @@ public:
     TUnk7F046A64 *GetResources();
     // Makes a resource of a class, gives it a name and attaches it to a
     // parent (the root if a_pParent is TNULL).
-    TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent)
-        __asm__("fn_7F2B0F0C");
+    TResource *CreateResource(const TClass *a_pClass, const TCHAR *a_szName, TResource *a_pParent);
     // Marks the resource and its children as dying and invalidates them;
     // FlushDyingResources deletes them.
     void DestroyResource(TResource *a_pResource);

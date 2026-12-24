@@ -42,8 +42,8 @@ public:
     TGUITextureAnimation();
     TGUITextureAnimation(TINT16 a_iTexture, const TPString8 &a_rcName, TINT a_iNumFrames, TFLOAT a_fFrequency,
                          TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TINT a_iRotation,
-                         TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY) __asm__("fn_7F2848F4");
-    TGUITextureAnimation(const TGUITextureAnimation &a_rcOther) __asm__("fn_7F284A74");
+                         TBOOL a_bWrap, TBOOL a_bMirrorX, TBOOL a_bMirrorY);
+    TGUITextureAnimation(const TGUITextureAnimation &a_rcOther);
     virtual ~TGUITextureAnimation();
 
     virtual TGUITextureAnimation *Clone() const;

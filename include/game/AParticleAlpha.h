@@ -13,7 +13,7 @@ class AParticleAlpha : public AParticleAffector {
 public:
     virtual ~AParticleAlpha() {}
 
-    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22D4C4");
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TUINT8 m_uiInitAlpha; // 0x14

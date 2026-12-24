@@ -29,7 +29,7 @@ class TUnk7F1D7108 : public SaveLoadSKU {
 public:
     TUnk7F1D7108(AGoddardSaveState *a_pState, TUnk7F240314 *a_pMemory);
     virtual ~TUnk7F1D7108();
-    virtual void OnRemoval() __asm__("fn_7F1D715C");
+    virtual void OnRemoval();
 
     AGoddardSaveState *m_pUnkAC;
     TUnk7F240314 *m_pUnkB0;
@@ -76,10 +76,10 @@ public:
     AGoddardSaveState();
     virtual ~AGoddardSaveState();
 
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F1D778C");
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F1D74D8");
-    virtual void OnInsertion() __asm__("fn_7F1D7744");
-    virtual void OnRemoval() __asm__("fn_7F1D7764");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
     virtual void OnActivate();
     virtual void OnDeactivate();
 

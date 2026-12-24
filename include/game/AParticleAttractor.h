@@ -18,8 +18,8 @@ public:
     AParticleAttractor();
     virtual ~AParticleAttractor() {}
 
-    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22D894");
-    virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime) __asm__("fn_7F22D8F4");
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
+    virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TVector3 m_vUnk14;      // 0x14
     TVector4 m_vPosition;   // 0x20: (0, 0, 0, 1) at first

@@ -28,7 +28,7 @@ public:
     TUnk7F21A4EC(TINT a_iIconColour, TINT a_iGlowColour, TINT a_iUnk98, TINT a_iUnkA0,
                  const TCHAR **a_ppNames) __asm__("fn_7F21A4EC");
     virtual ~TUnk7F21A4EC();
-    virtual void Render() __asm__("fn_7F21AFE0");
+    virtual void Render();
 
     // Set the picture's two colours (0xRRGGBBAA).
     void SetColourA(TUINT32 a_uiColour);

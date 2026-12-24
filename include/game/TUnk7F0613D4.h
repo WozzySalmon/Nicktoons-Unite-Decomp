@@ -20,7 +20,7 @@ public:
 
     // Slot 2 (BeginSKU), 4, 5 and 6 are empty; slot 3 does the copy.
     virtual void BeginSKU();
-    virtual void EndSKU() __asm__("fn_7F0616E8");
+    virtual void EndSKU();
     virtual void ChangeSKU(ChangeEvent *a_pEvent);
     virtual void Unk05();
     virtual void Unk06();

@@ -116,7 +116,7 @@ public:
     virtual TFLOAT Unk17();
     virtual TFLOAT Unk18();
 
-    void Init(const TUnk7F2132F0Record *a_pRecord) __asm__("fn_7F2134AC");
+    void Init(const TUnk7F2132F0Record *a_pRecord);
     // Turns the picture by its speed (huddata) times a_fDeltaTime.
     void Unk7F213D78(TFLOAT a_fDeltaTime);
     // Stops the picture turning and puts it back upright.
@@ -209,7 +209,7 @@ public:
 
     // Sets the font and the text, and builds the frame and knobs.
     void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fMargin,
-                 TFLOAT a_fScale, TFLOAT a_fScaleSelected) __asm__("fn_7F21515C");
+                 TFLOAT a_fScale, TFLOAT a_fScaleSelected);
     // Sets the colour and whether it is fixed (then it is not dimmed).
     void Unk7F215634(TUINT32 a_uiColour, TINT a_iFixed);
 

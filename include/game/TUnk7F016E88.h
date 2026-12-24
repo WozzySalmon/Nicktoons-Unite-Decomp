@@ -41,7 +41,7 @@ public:
     TUnk7F016E88(void *a_pUnk);
     virtual ~TUnk7F016E88();
 
-    virtual TBOOL OnAttach() __asm__("fn_7F016F84");                   // slot 6
+    virtual TBOOL OnAttach();                   // slot 6
     virtual void OnDetach();                    // slot 7
     virtual TBOOL Show();                       // slot 8
     virtual void Hide();                        // slot 9

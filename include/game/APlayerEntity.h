@@ -20,7 +20,7 @@ class TUnk7F08861C;
 class TUnk7F21B410;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
-// constructor fn_7F09B190). Its own virtual functions, after
+// constructor __13APlayerEntityiRC9TPString8). Its own virtual functions, after
 // ANTCharEntity's 144, are declared in the order of its main vtable
 // (lbl_80058B28, slots 145-198), each under the name of the function in that
 // slot; its overrides of earlier slots are not declared. The types are
@@ -33,7 +33,7 @@ class APlayerEntity : public ANTCharEntity {
 public:
 
     // The first argument is stored at 0x318, the name goes to ANTCharEntity.
-    APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName) __asm__("fn_7F09B190");
+    APlayerEntity(TINT a_iPlayer, const TPString8 &a_rName);
     virtual ~APlayerEntity(); // slot 1 (symbols.txt: _._13APlayerEntity)
 
     // APlayerEntity's overrides of ANTCharEntity's slots (the argument lists

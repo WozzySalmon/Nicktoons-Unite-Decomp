@@ -49,7 +49,7 @@ public:
     void InsertThread(TThread *a_pThread);
     void RemoveThread(TThread *a_pThread);
     // Doesn't match yet (the loop's shape), so it keeps its address name.
-    TThread *FindThread(OSThread *a_hThreadHnd) __asm__("fn_7F2A1634");
+    TThread *FindThread(OSThread *a_hThreadHnd);
 
     static TThreadManager *ms_pSingleton;
 

@@ -44,7 +44,7 @@ public:
     virtual ~ANetworkEditState();
 
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pInputEvent);
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F1B562C");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual void OnInsertion();
     virtual void OnRemoval();
     virtual void OnActivate();

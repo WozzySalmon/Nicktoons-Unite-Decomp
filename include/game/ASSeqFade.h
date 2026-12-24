@@ -18,10 +18,10 @@ public:
 
     // Shows the overlay right away (a_bOpaque) or prepares fading in
     // from a clear screen.
-    void Reset(TBOOL a_bOpaque) __asm__("fn_7F23CAA8");
-    void FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk) __asm__("fn_7F23CB54");
-    void FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk) __asm__("fn_7F23CBC4");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F23CC68");
+    void Reset(TBOOL a_bOpaque);
+    void FadeIn(TFLOAT a_fDuration, TFLOAT a_fUnk);
+    void FadeOut(TBOOL a_bReset, TFLOAT a_fDuration, TFLOAT a_fUnk);
+    void Update(TFLOAT a_fDeltaTime);
     TBOOL Unk7F23CDAC() const;
 
     // OpenBarnyard's inline IsOver. Update's first test is made through

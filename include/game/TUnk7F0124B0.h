@@ -4,13 +4,13 @@
 #include "toshi/Defines.h"
 
 // The 0x80-byte property blocks the slot-select state fills through
-// fn_7F0124B0 and fn_7F012460. Named after the first function called on
+// FormatTags and FormatTags. Named after the first function called on
 // them.
 class PPropertyValue;
 class TUnk7F0124B0 {
 public:
-    // Sets the block from a property value (fn_7F0124B0).
-    void Unk7F0124B0(TINT a_iUnk1, TINT a_iUnk2, const PPropertyValue &a_rValue) __asm__("fn_7F0124B0");
+    // Sets the block from a property value (FormatTags).
+    void Unk7F0124B0(TINT a_iUnk1, TINT a_iUnk2, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
     TWCHAR m_wszText[0x80 / sizeof(TWCHAR)]; // String16Copy target in fn_7F012500
 };

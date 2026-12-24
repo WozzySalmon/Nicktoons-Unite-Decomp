@@ -13,7 +13,7 @@ class AParticleColour : public AParticleAffector {
 public:
     virtual ~AParticleColour() {}
 
-    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22DF4C");
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
     virtual void Unk5(TUINT32 a_uiColour);
 

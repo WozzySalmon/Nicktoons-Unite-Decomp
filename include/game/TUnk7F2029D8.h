@@ -15,11 +15,11 @@ public:
     virtual void Tick(TFLOAT a_fDeltaTime);
 
     // Makes the three pictures.
-    void Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive) __asm__("fn_7F202B1C");
+    void Init(const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
     // Deletes the pictures.
     void Clear();
     // Moves picture a_iIndex (0 gradient, 1 turning cloud, 2 scrolling cloud).
-    void UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime) __asm__("fn_7F202D54");
+    void UpdatePicture(TINT a_iIndex, TFLOAT a_fDeltaTime);
     void Unk7F202FE0(TFLOAT a_fAlpha);
     TFLOAT Unk7F20303C(TINT a_iIndex);
 

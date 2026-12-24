@@ -14,7 +14,7 @@
 // acosf, sinf and TMath::SinCos (not identified yet).
 extern "C" TFLOAT fn_7F311134(TFLOAT a_fValue);
 extern "C" TFLOAT fn_7F312518(TFLOAT a_fValue);
-void fn_7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 // Three globals built in the file's static initialiser. The first is
 // (0, 0, 0, 1), the identity, which the game uses as a quaternion; the
@@ -84,7 +84,7 @@ void TQuaternion::RotateAroundAxis(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F28FE58(a_fAngle * 0.5f, fSin, fCos);
+    SinCos(a_fAngle * 0.5f, fSin, fCos);
     TQuaternion qRotation;
     qRotation.x = a_rcAxis.x * fSin;
     qRotation.y = a_rcAxis.y * fSin;
@@ -97,7 +97,7 @@ void TQuaternion::Unk7F294BB0(const TVector4 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F28FE58(a_fAngle * 0.5f, fSin, fCos);
+    SinCos(a_fAngle * 0.5f, fSin, fCos);
     TQuaternion qRotation;
     qRotation.x = a_rcAxis.x * fSin;
     qRotation.y = a_rcAxis.y * fSin;
@@ -110,7 +110,7 @@ void TQuaternion::SetRotation(const TVector3 &a_rcAxis, TFLOAT a_fAngle)
 {
     TFLOAT fSin;
     TFLOAT fCos;
-    fn_7F28FE58(a_fAngle * 0.5f, fSin, fCos);
+    SinCos(a_fAngle * 0.5f, fSin, fCos);
     x = a_rcAxis.x * fSin;
     y = a_rcAxis.y * fSin;
     z = a_rcAxis.z * fSin;

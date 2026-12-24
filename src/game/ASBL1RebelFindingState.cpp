@@ -18,8 +18,7 @@
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
 // game/Unk7F0123BC.cpp: formats locale text a_iText with one argument.
-void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iText, const PPropertyValue &a_rcArg1)
-    __asm__("fn_7F0124B0");
+void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, TINT a_iText, const PPropertyValue &a_rcArg1) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 
 TDEFINE_CLASS(ASBL1RebelFindingState, AMiniGameState, 0x10000, 4);
 

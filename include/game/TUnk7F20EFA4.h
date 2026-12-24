@@ -187,7 +187,7 @@ public:
                  TUINT32 a_uiColour, TINT a_iUnk5, TFLOAT a_fUnk6,
                  TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("fn_7F20EFA4");
     virtual ~TUnk7F20EFA4();
-    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent) __asm__("fn_7F20FEFC");
+    virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     // Turns a button event into a command for ProcessCommand (slot 2).
     virtual TBOOL ProcessInput(const TInputInterface::InputEvent *a_pEvent);
 
@@ -284,9 +284,9 @@ struct TUnk7F1D7E78 {
 };
 
 // Writes text a_iText into a_wszOut (a_iSize characters), formatted with a_rValue.
-void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("fn_7F0124B0");
+void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 // Copies text a_iText into a_wszOut (a_iSize characters).
-void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("fn_7F012460");
+void Unk7F012460(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText) __asm__("FormatTags__FPUsii");
 // A level's name text and icon material name (game/Unk7F00E674.cpp).
 TINT Unk7F00F0B8(TINT a_iLevel);
 const TCHAR *Unk7F00F0F0(TINT a_iLevel);

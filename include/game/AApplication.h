@@ -283,10 +283,10 @@ public:
 class TUnk7F055728 : public TUnk7F055728Singleton { // 0x60 bytes, at AApplication+0x24; vtable at 0x5C
 public:
     TUnk7F055728();
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F055958"); // fn_7F055958
+    void Update(TFLOAT a_fDeltaTime); // fn_7F055958
     TBOOL Init();                     // fn_7F055C88
     TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
-    void Shutdown() __asm__("fn_7F055FC8");                  // fn_7F055FC8
+    void Shutdown();                  // fn_7F055FC8
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.
     TBOOL Unk7F056984(void *a_pCamera, TVector4 *a_pPoint, TVector4 *a_pDir) __asm__("fn_7F056984");

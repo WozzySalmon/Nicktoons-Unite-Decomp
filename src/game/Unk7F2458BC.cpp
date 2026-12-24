@@ -10,7 +10,7 @@
 #include "game/TUnk801956C0.h"
 
 // The font code (game/T2GUIFont.cpp): the height of the text in the width.
-TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("fn_7F2AD2C0");
+TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLOAT a_fScale) __asm__("GetTextHeightWrapped__9T2GUIFontPCUsff");
 
 // The longest texts the two lines show: the display is made this big.
 static const TWCHAR *s_wszFPSSize = TS16_LITERAL("\0009\0009\0009\0009\000.\0009\0009\000 \000f\000p\000s\000");

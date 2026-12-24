@@ -39,7 +39,7 @@ public:
     AAIWaypoint();
     virtual ~AAIWaypoint();         // the vtable pointer is at 0x2C
 
-    static AAIWaypoint *GetFreeWaypoint() __asm__("fn_7F1B72C4");
+    static AAIWaypoint *GetFreeWaypoint();
     // OpenToshi's global free list of waypoints.
     static AAIWaypointFreeList sm_FreeList __asm__("lbl_80197484");
 };

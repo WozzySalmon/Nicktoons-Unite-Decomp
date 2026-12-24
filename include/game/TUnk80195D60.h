@@ -18,10 +18,10 @@ public:
     TUnk7F1E0E88();
     ~TUnk7F1E0E88();
 
-    void Init(TINT a_iKind) __asm__("fn_7F1E0FB8");
+    void Init(TINT a_iKind);
     // Puts the splash at a_rPosition, facing a_rNormal, at a random turn.
     void Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale);
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F1E12E8");
+    void Update(TFLOAT a_fDeltaTime);
 
     TRef<AModelInstance> m_oModel; // 0x0
     TFLOAT m_fScale;               // 0x4

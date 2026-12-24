@@ -18,11 +18,11 @@ public:
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
     // Slot 14.
     virtual TBOOL Unk13();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F1C7A24");
-    virtual void OnInsertion() __asm__("fn_7F1C7C14");
-    virtual void OnRemoval() __asm__("fn_7F1C7C78");
-    virtual void OnActivate() __asm__("fn_7F1C7CC8");
-    virtual void OnDeactivate() __asm__("fn_7F1C7CE8");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnRemoval();
+    virtual void OnActivate();
+    virtual void OnDeactivate();
     // Two new empty slots; OnUpdate calls them when the fade out is over
     // and when the fade in starts.
     virtual void Unk28();

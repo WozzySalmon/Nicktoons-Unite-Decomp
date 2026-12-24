@@ -86,7 +86,7 @@ public:
     void Unk7F21DC90();
     void Unk7F21E78C();
     void Unk7F21FB20();
-    void Shutdown() __asm__("fn_7F21F254");
+    void Shutdown();
     AParticleSystemGeneric *Unk7F21D4E8(const TPString8 &a_rName, const TVector4 &a_rcPosition, const TVector4 &a_rcDirection, TBOOL a_bUnk) __asm__("fn_7F21D4E8");
     // APickupSolid looks up an effect by name and then a bone inside it.
     TUnkFxObjC *Unk7F21D3C0(const TCHAR *a_szName, const TCHAR *a_szPart) __asm__("fn_7F21D3C0");
@@ -162,7 +162,7 @@ public:
     AAnimationBreakpointParticles();
 
     virtual TBOOL Create(const PProperties *a_pProperties);
-    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime) __asm__("fn_7F026500");
+    virtual void Execute(AAnimatableObject *a_pObject, TFLOAT a_fTime);
 
     TUnk7F026294 m_oUnk08;             // 0x8
     TINT m_iMode;                      // 0x10

@@ -159,7 +159,7 @@ static inline TFLOAT DistanceSqXZ(const TVector4 &a_rcA, const TVector4 &a_rcB)
     return fX * fX + fZ * fZ;
 }
 
-void Unk7F28FBE8(TFLOAT *a_pValue) __asm__("fn_7F28FBE8");
+void Unk7F28FBE8(TFLOAT *a_pValue) __asm__("NormaliseAngle__5TMathRf");
 
 TINT Unk7F113A34(TINT a_iUnk);
 
@@ -177,7 +177,7 @@ static const TINT s_aiCalamitousSpawns[3][8] = {
 void Unk7F1EA844(void *a_pOut) __asm__("Unk7F1EA844__12TUnk7F1E939C");
 
 // The sign of a_fValue (-1, 0 or 1).
-TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("fn_7F28FCE8");
+TFLOAT Unk7F28FCE8(TFLOAT a_fValue) __asm__("Sign__5TMathf");
 
 // External helpers from units that are still original code. They keep the
 // names of their addresses.

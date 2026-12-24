@@ -19,7 +19,7 @@ public:
 // strings). Its callback slots are at +0x8 and +0xC.
 class TUnk7F2A2D4C {
 public:
-    void UpdateState() __asm__("fn_7F2A2D4C");
+    void UpdateState() __asm__("UpdateState__17TSkeletonInstance");
 
     TUnk7F04601C *m_pUnk00;                 // 0x0
     TUnk7F0674F8 *m_pUnk04;                // 0x4

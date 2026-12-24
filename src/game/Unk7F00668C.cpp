@@ -31,8 +31,8 @@ TINT g_iUnk8019562C __asm__("lbl_8019562C") = 1;
 TMemory::MemBlock *g_apPoolBlocks[3] __asm__("lbl_800E86D0") = { Unk7F29C820(), Unk7F29C820(), Unk7F29C820() };
 TUnk800AEA30 g_aPoolAllocators[3] __asm__("lbl_800E86DC");
 
-void CreatePool(TINT a_iPool) __asm__("fn_7F00668C");
-void DestroyPool(TINT a_iPool) __asm__("fn_7F006748");
+void CreatePool(TINT a_iPool);
+void DestroyPool(TINT a_iPool);
 
 void CreatePool(TINT a_iPool)
 {

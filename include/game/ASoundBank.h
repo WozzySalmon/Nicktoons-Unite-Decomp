@@ -31,14 +31,14 @@ public:
     virtual void Release(TINT a_iIndex) {}
     virtual ~ASoundBank();
 
-    static ASoundBank *LoadBank(const TString8 &a_rName, TINT a_iUnk) __asm__("fn_7F042E44");
+    static ASoundBank *LoadBank(const TString8 &a_rName, TINT a_iUnk);
     static ASoundBank *Find(const TPString8 &a_rName);
     static void DestroyAll();
     static void Destroy(ASoundBank *a_pBank);
     static ASoundBank *Create(const TPString8 &a_rName, const TPString8 &a_rLibrary, const TPString8 &a_rType, const TPString8 &a_rPath);
 
     TINT FindIndex(const TPString8 &a_rName);
-    void ReadEntries(PProperties *a_pProperties, TINT a_iUnk) __asm__("fn_7F043B1C");
+    void ReadEntries(PProperties *a_pProperties, TINT a_iUnk);
 
     ASoundBankEntry &GetEntry(TINT a_iIndex);
     // The handle, loaded through the virtual GetHandle when there is none.

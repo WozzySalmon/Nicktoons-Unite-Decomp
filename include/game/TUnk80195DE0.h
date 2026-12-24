@@ -31,7 +31,7 @@ public:
     // 13 instructions off (the order of the member stores and the GUI
     // system's load), so it keeps its label.
     TUnk80195DE0() __asm__("fn_7F205A24");
-    void Update(TFLOAT a_fDeltaTime) __asm__("fn_7F20A58C");
+    void Update(TFLOAT a_fDeltaTime);
     virtual ~TUnk80195DE0();
     // Fill the icon tables (not written yet).
     void Unk7F205DE8() __asm__("fn_7F205DE8");

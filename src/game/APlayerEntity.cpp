@@ -1,5 +1,5 @@
 // APlayerEntity: the player character base class (ADanny, ATimmy, ABob, ...
-// derive from it). Its constructor is fn_7F09B190.
+// derive from it). Its constructor is __13APlayerEntityiRC9TPString8.
 #pragma implementation "TUnk7F0A7C68.h"
 #pragma implementation "TUnk7F0A7CCCPlayer.h"
 #include <new>

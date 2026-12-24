@@ -109,7 +109,7 @@ public:
     virtual void SetFlag20(TBOOL a_bSet);                 // slot 26
     virtual void SetUnkC0(TFLOAT a_fUnk);                 // slot 27
 
-    void Spawn(TUINT a_uiFrom, TUINT a_uiTo) __asm__("fn_7F226A8C");
+    void Spawn(TUINT a_uiFrom, TUINT a_uiTo);
     // Inline in TUnk7F226548Inline.h; TSTRIPPED: the original has no copy.
     TBOOL IsFlagSet(TUINT16 a_usFlag) TSTRIPPED;
 

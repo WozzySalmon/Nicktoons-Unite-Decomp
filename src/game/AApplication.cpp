@@ -55,7 +55,6 @@ void fn_8003B4C8(TINT *, TINT);
 void fn_8003A67C(void);
 void fn_80041F0C(void);
 TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
-void fn_7F006748(TINT);
 }
 extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_14TUnkGUIElement.ms_pfnIsVisible");
 
@@ -74,8 +73,10 @@ class TUnk800E86DC;
 extern TUnk800E86DC lbl_800E86DC;
 
 // Used by AApplication::OnCreate.
+// The game's memory pools (game/Unk7F00668C.cpp).
+void CreatePool(TINT a_iPool);
+void DestroyPool(TINT a_iPool);
 extern "C" {
-void fn_7F00668C(TINT);
 void fn_7F263F70(void);
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
@@ -90,7 +91,7 @@ public:
     ~TUnk7F05A498();                                 // fn_7F05A4C8
     TINT Unk7F05A5E4(const TCHAR *a_szName) __asm__("Unk7F05A5E4__12TUnk7F05A498PCc");         // fn_7F05A5E4
     void Unk7F05A778(TINT a_iUnk);                                          // fn_7F05A778
-    void Init() __asm__("fn_7F05A864");                                     // fn_7F05A864
+    void Init() __asm__("Init__12TUnk7F05A498");                                     // fn_7F05A864
     static TUnk7F05A498 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F05A498.ms_pSingleton");
     TINT m_unk00[0x1C / 4];
 };
@@ -278,8 +279,8 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     ParseCommandLine(argc, argv);
     TDebug_FinalPrintf("Starting Nicktoons...\n");
     lbl_801958BC = 1;
-    fn_7F00668C(2);
-    fn_7F00668C(0);
+    CreatePool(2);
+    CreatePool(0);
     lbl_801960B0 = GetUnk800E86DC;
     lbl_801960A8 = GetUnk800E86DC;
 
@@ -322,7 +323,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
 // fn_7F004424
 void AApplication::InitApp()
 {
-    fn_7F00668C(1);
+    CreatePool(1);
     m_pUnk48 = new TUnk7F03AE80;
     if (!m_pUnk48->Init())
         return;
@@ -765,7 +766,7 @@ TBOOL AApplication::CallbackABC()
 // fn_7F005AF8
 void AApplication::CallbackAF8()
 {
-    fn_7F006748(1);
+    DestroyPool(1);
 }
 
 // fn_7F005B1C
@@ -892,8 +893,8 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 
 // Template instances. AApplication is the first unit in link order, so the
 // original link step (-frepo, see tools/prodg_cc.py) put here every template
-// instance that it offered and some other unit needed: fn_7F0060D4 to
-// fn_7F0062E4. AApplication's own code calls none of them, so the original got
+// instance that it offered and some other unit needed: 0x7F0060D4 to
+// 0x7F0062E4. AApplication's own code calls none of them, so the original got
 // them from inline functions in headers not found yet. They are written here
 // as explicit specializations so that ProDG emits each one in place, in the
 // original's address order (implicit instances would all go to the end of the

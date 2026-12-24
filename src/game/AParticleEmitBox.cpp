@@ -25,7 +25,7 @@ extern const TFLOAT lbl_801984D0;
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
 // Clamps a float into a range in place (game/Unk7F28F5D8.cpp).
-void Unk7F28FC74(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
+void Unk7F28FC74(TFLOAT &a_rValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 
 TDEFINE_CLASS(AParticleEmitBox, AParticleEmitStrategy, 0x10000, 4);
 

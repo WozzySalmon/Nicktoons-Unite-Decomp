@@ -49,7 +49,7 @@ public:
     const TVector4 &AsVector4() const { return *(const TVector4 *)this; }
 
     // Doesn't match yet: the same operations, scheduled in another order.
-    TQuaternion &operator*=(const TQuaternion &a_rcQuat) __asm__("fn_7F29499C");
+    TQuaternion &operator*=(const TQuaternion &a_rcQuat);
     TQuaternion &operator*=(TFLOAT a_fScalar);
     TQuaternion &operator/=(TFLOAT a_fScalar);
     TQuaternion operator*(const TQuaternion &a_rcQuat) const;
@@ -66,8 +66,8 @@ public:
     // src/toshi/TMatrix44.cpp, OpenToshi's MatToQuat).
     void Unk7F293890(const TMatrix44 &a_rMatrix) __asm__("fn_7F293890");
     // q * v * conjugate(q).
-    static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec) __asm__("fn_7F294E88");
-    static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec) __asm__("fn_7F294F84");
+    static void RotateVector(TVector3 &a_rOut, const TQuaternion &a_rcQuat, const TVector3 &a_rcVec);
+    static void RotateVector(TVector4 &a_rOut, const TQuaternion &a_rcQuat, const TVector4 &a_rcVec);
     // In place, as TMatrix44's (AProjectileGhostFist's sparks).
     void RotateVector(TVector4 &a_rVector) const { RotateVector(a_rVector, *this, a_rVector); }
 

@@ -115,156 +115,152 @@ public:
     typedef TBOOL (*t_RecurseCallback)(TGUIWidget *a_pWidget, void *a_pUserData);
     typedef void (*t_WalkCallback)(TGUIWidget *a_pWidget);
 
-    TGUIWidget() __asm__("fn_7F26E594");
-    TGUIWidget(const TGUIWidget &a_rOther) __asm__("fn_7F26E6A8");
+    TGUIWidget();
+    TGUIWidget(const TGUIWidget &a_rOther);
     virtual ~TGUIWidget();
     // From the GUI's pile (toshi/TGUIMemory.h); inlined, defined below.
     TSTRIPPED void operator delete(void *a_pThis);
 
-    virtual TBOOL Deserialise(const PProperties *a_pProperties) __asm__("fn_7F271FD4");
-    virtual TINT GetPropertyCount() const __asm__("fn_7F2737B4");
-    virtual const TGUIPropertySpec *FindPropertyInfo(const TPString8 &a_rName) const __asm__("fn_7F2734FC");
-    virtual const TGUIPropertySpec *GetPropertyInfo(TINT a_iIndex) const __asm__("fn_7F273838");
-    virtual TBOOL ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const __asm__("fn_7F27355C");
-    virtual TBOOL Serialise(PProperties *a_pProperties) __asm__("fn_7F272A88");
-    virtual PropertySet *GetPropertyInfoSet() const __asm__("fn_7F26D944");
+    virtual TBOOL Deserialise(const PProperties *a_pProperties);
+    virtual TINT GetPropertyCount() const;
+    virtual const TGUIPropertySpec *FindPropertyInfo(const TPString8 &a_rName) const;
+    virtual const TGUIPropertySpec *GetPropertyInfo(TINT a_iIndex) const;
+    virtual TBOOL ValidatePropertyInfo(const TGUIPropertySpec *a_pSpec) const;
+    virtual TBOOL Serialise(PProperties *a_pProperties);
+    virtual PropertySet *GetPropertyInfoSet() const;
     // Main had this as Unk7F082B5C(TFLOAT); the original's slot 11 is
     // fn_7F276674, a no-argument getter (lbl_80195FB4), so that signature
     // belongs to another class. TGUIWindow's vtable proves this one.
-    virtual PropertySet *GetPropertyInfoOrderedSet() const __asm__("fn_7F26D94C");
-    virtual void *GetWidgetInfo() __asm__("fn_7F276380"); // slot 12
+    virtual PropertySet *GetPropertyInfoOrderedSet() const;
+    virtual void *GetWidgetInfo(); // slot 12
 
     // Slots 13-43, from OpenBarnyard's TGUIWidget.h; the ones this game does
     // not name keep their addresses.
-    virtual void ResetParameters() __asm__("fn_7F26EC68");
+    virtual void ResetParameters();
     virtual TGUIWidget *Clone() const = 0; // slot 14, pure in this game
     // Sets the unknown flag at 0x90 of the widget and its descendants.
     virtual void Unknown_0x40() __asm__("fn_7F271FAC");
-    virtual TBOOL ManagesChildren() const __asm__("fn_7F27638C");
-    virtual TBOOL AllowsChildren() const __asm__("fn_7F276394");
-    virtual TBOOL AcceptsFocus() const __asm__("fn_7F27639C");
+    virtual TBOOL ManagesChildren() const;
+    virtual TBOOL AllowsChildren() const;
+    virtual TBOOL AcceptsFocus() const;
     // The original's code reads the widget argument in all four slots
-    // (fn_7F273D34, fn_7F273E64, fn_7F273EA4 and fn_7F273EE4).
-    virtual TGUIWidget *AllowsFocus(TGUIWidget *a_pWidget) __asm__("fn_7F273D34");
-    virtual void NotifyDescendantAddition(TGUIWidget *a_pWidget) __asm__("fn_7F273E64");
-    virtual void NotifyDescendantRemoval(TGUIWidget *a_pWidget) __asm__("fn_7F273EA4");
-    virtual void NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent)
-        __asm__("fn_7F273EE4");
-    virtual void NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F24");
-    virtual void NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus) __asm__("fn_7F273F58");
-    virtual void NotifySlaveStateChanged(TGUIWidget *a_pMaster, TUINT a_uiChangedMask) __asm__("fn_7F27412C");
+    // (TGUIWidget::AllowsFocus, TGUIWidget::NotifyDescendantAddition, TGUIWidget::NotifyDescendantRemoval and TGUIWidget::NotifyDescendantRemoved).
+    virtual TGUIWidget *AllowsFocus(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantAddition(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantRemoval(TGUIWidget *a_pWidget);
+    virtual void NotifyDescendantRemoved(TGUIWidget *a_pWidget, TGUIWidget *a_pOldParent);
+    virtual void NotifyFocusLost(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus);
+    virtual void NotifyFocusGained(TGUIWidget *a_pNewFocus, TGUIWidget *a_pOldFocus);
+    virtual void NotifySlaveStateChanged(TGUIWidget *a_pMaster, TUINT a_uiChangedMask);
     virtual TBOOL OnButtonPress(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
-    virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-        __asm__("fn_7F274218");
-    virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-        __asm__("fn_7F27426C");
-    virtual TBOOL OnButtonHit(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions) __asm__("fn_7F2742C0");
-    virtual TBOOL OnAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions)
-        __asm__("fn_7F274314");
-    virtual TBOOL OnPointerMove(TINT a_iX, TINT a_iY) __asm__("fn_7F274368");
-    virtual TBOOL OnPointerEnter() __asm__("fn_7F274370");
-    virtual TBOOL OnPointerExit() __asm__("fn_7F27439C");
-    virtual TBOOL OnPaint(TGUIDisplayContext *a_pDisplayContext) __asm__("fn_7F274650");
-    virtual void Pack() __asm__("fn_7F2763A4");
+    virtual TBOOL OnButtonRepeat(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnButtonRelease(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnButtonHit(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnAxisMove(TInputInterface::InputEvent *a_pEvent, TUINT a_uiActions);
+    virtual TBOOL OnPointerMove(TINT a_iX, TINT a_iY);
+    virtual TBOOL OnPointerEnter();
+    virtual TBOOL OnPointerExit();
+    virtual TBOOL OnPaint(TGUIDisplayContext *a_pDisplayContext);
+    virtual void Pack();
     // OpenBarnyard's parameters (ADialogHudElement passes -1, -1).
     virtual void Layout(TINT16 a_iMaxWidth, TINT16 a_iMaxHeight) = 0; // slot 36, pure in this game
-    virtual TBOOL DeserialiseState(const PProperties *a_pProperties) __asm__("fn_7F272474");
-    virtual TBOOL DeserialiseParameters(const PProperties *a_pProperties) __asm__("fn_7F2725B4");
+    virtual TBOOL DeserialiseState(const PProperties *a_pProperties);
+    virtual TBOOL DeserialiseParameters(const PProperties *a_pProperties);
     virtual TBOOL DeserialiseChildren(const PProperties *a_pProperties);
-    virtual TBOOL SerialiseState(PProperties *a_pProperties) __asm__("fn_7F272D28");
-    virtual TBOOL SerialiseParameters(PProperties *a_pProperties) __asm__("fn_7F272DEC");
-    virtual TBOOL SerialiseChildren(PProperties *a_pProperties) __asm__("fn_7F272EE4");
-    virtual void NotifyParentChange(TGUIWidget *a_pParent) __asm__("fn_7F2730CC");
+    virtual TBOOL SerialiseState(PProperties *a_pProperties);
+    virtual TBOOL SerialiseParameters(PProperties *a_pProperties);
+    virtual TBOOL SerialiseChildren(PProperties *a_pProperties);
+    virtual void NotifyParentChange(TGUIWidget *a_pParent);
 
     // Style and parameters.
-    void SetStyle(TGUIStyle *a_pStyle) __asm__("fn_7F273344");
-    void InitParameters(TINT a_iFirst, TINT a_iLast) __asm__("fn_7F273458");
-    void SetParameter(TINT a_iIndex, const TWCHAR *a_wszString) __asm__("fn_7F2735D8");
-    void SetParameter(TINT a_iIndex, TGUITextureSection *a_pTextureSection) __asm__("fn_7F273630");
-    void SetParameter(TINT a_iIndex, const PPropertyValue &a_rcValue) __asm__("fn_7F273688");
-    PPropertyValue GetParameter(TINT a_iIndex) const __asm__("fn_7F273708");
-    void InvalidateComponentCache(TBOOL a_bRecurse) __asm__("fn_7F274B04");
+    void SetStyle(TGUIStyle *a_pStyle);
+    void InitParameters(TINT a_iFirst, TINT a_iLast);
+    void SetParameter(TINT a_iIndex, const TWCHAR *a_wszString);
+    void SetParameter(TINT a_iIndex, TGUITextureSection *a_pTextureSection);
+    void SetParameter(TINT a_iIndex, const PPropertyValue &a_rcValue);
+    PPropertyValue GetParameter(TINT a_iIndex) const;
+    void InvalidateComponentCache(TBOOL a_bRecurse);
     // Updates a widget after one of the style's parameters or fixed
-    // properties changed (fn_7F274ED8).
-    void NotifyStyleChanged() __asm__("fn_7F274ED8");
+    // properties changed (TGUIWidget::NotifyStyleChanged).
+    void NotifyStyleChanged();
 
     // Children.
-    void AddWidget(TGUIWidget *a_pWidget, TBOOL a_bAtHead) __asm__("fn_7F272FB4");
-    void AddWidgetPrivate(TGUIWidget *a_pWidget) __asm__("fn_7F27305C");
-    void RemoveWidget(TGUIWidget *a_pWidget) __asm__("fn_7F273164");
-    void RemoveAllWidgets() __asm__("fn_7F273224");
-    void DeleteAllWidgets() __asm__("fn_7F2732A0");
-    TGUIWidget *FindNamedChild(const TPString8 &a_rName) const __asm__("fn_7F273BC4");
-    TBOOL IsAncestorOf(const TGUIWidget *a_pWidget) const __asm__("fn_7F273C54");
-    TBOOL IsDescendantOf(const TGUIWidget *a_pWidget) const __asm__("fn_7F273CA0");
-    TGUIWindow *GetWindow() __asm__("fn_7F273AE4");
-    TGUIScreen *GetScreen() __asm__("fn_7F273B54");
+    void AddWidget(TGUIWidget *a_pWidget, TBOOL a_bAtHead);
+    void AddWidgetPrivate(TGUIWidget *a_pWidget);
+    void RemoveWidget(TGUIWidget *a_pWidget);
+    void RemoveAllWidgets();
+    void DeleteAllWidgets();
+    TGUIWidget *FindNamedChild(const TPString8 &a_rName) const;
+    TBOOL IsAncestorOf(const TGUIWidget *a_pWidget) const;
+    TBOOL IsDescendantOf(const TGUIWidget *a_pWidget) const;
+    TGUIWindow *GetWindow();
+    TGUIScreen *GetScreen();
     void Unknown_0x40Children() __asm__("fn_7F274BD0");
     // Calls the callbacks on the widget and its descendants; the real
     // functions are plain ones (r3 the widget, r4 the user data).
     void RecurseTree(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
-                     void *a_pUserData) __asm__("fn_7F274CE4");
+                     void *a_pUserData);
     void RecurseTree2(t_RecurseCallback a_fnPre, t_RecurseCallback a_fnPost, t_RecurseCallback a_fnFilter,
-                      void *a_pUserData) __asm__("fn_7F274D7C");
-    static TGUIWidget *FindCommonAncestor(TGUIWidget *a_pWidget1, TGUIWidget *a_pWidget2) __asm__("fn_7F2749C0");
+                      void *a_pUserData);
+    static TGUIWidget *FindCommonAncestor(TGUIWidget *a_pWidget1, TGUIWidget *a_pWidget2);
     static void WalkUpDownTree(TGUIWidget *a_pFrom, TGUIWidget *a_pTo, t_WalkCallback a_fnUp,
-                               t_WalkCallback a_fnDown) __asm__("fn_7F274908");
+                               t_WalkCallback a_fnDown);
 
     // Layout.
-    void SetLayoutManager(TGUILayoutManager *a_pLayoutManager) __asm__("fn_7F27375C");
-    void PackChildren() __asm__("fn_7F274C44");
-    void SetPosition(TINT a_iX, TINT a_iY) __asm__("fn_7F273A7C");
-    void SetSize(TINT a_iWidth, TINT a_iHeight) __asm__("fn_7F273AA0");
-    void TransformDeviceToWidget(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY) const __asm__("fn_7F273CD0");
+    void SetLayoutManager(TGUILayoutManager *a_pLayoutManager);
+    void PackChildren();
+    void SetPosition(TINT a_iX, TINT a_iY);
+    void SetSize(TINT a_iWidth, TINT a_iHeight);
+    void TransformDeviceToWidget(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY) const;
 
     // State, focus, actions.
-    void SetState(TUINT a_uiMask, TUINT a_uiValue) __asm__("fn_7F273F5C");
-    TBOOL CanFocus() __asm__("fn_7F273E0C");
-    void RequestFocus() __asm__("fn_7F273DD4");
-    void RemoveFocus() __asm__("fn_7F274E60");
-    void AddStateSlave(TGUIWidget *a_pSlave, TUINT a_uiMask) __asm__("fn_7F274084");
+    void SetState(TUINT a_uiMask, TUINT a_uiValue);
+    TBOOL CanFocus();
+    void RequestFocus();
+    void RemoveFocus();
+    void AddStateSlave(TGUIWidget *a_pSlave, TUINT a_uiMask);
     TGUIWidgetAction *AddAction(TINT a_iDoodad, const TWCHAR *a_wszLabel, TINT a_iCommand);
 
     // Painting and hit tests.
-    TGUIWidget *Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pFrom) __asm__("fn_7F2743C8");
-    TBOOL HitTest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY) __asm__("fn_7F2746B0");
+    TGUIWidget *Paint(TGUIDisplayContext *a_pDisplayContext, TGUIWidget *a_pFrom);
+    TBOOL HitTest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY);
     TGUIWidget *HitTestDeepest(TINT a_iX, TINT a_iY, TINT &a_rX, TINT &a_rY, TUINT a_uiStateMask,
-                               TUINT a_uiStateValue) __asm__("fn_7F2746FC");
+                               TUINT a_uiStateValue);
 
     // Properties.
-    void Set_name_property(const PPropertyValue &a_rcValue) __asm__("fn_7F274FFC");
-    PPropertyValue Get_name_property() const __asm__("fn_7F275084");
-    void Set_xpos_property(const PPropertyValue &a_rcValue) __asm__("fn_7F2750B8");
-    PPropertyValue Get_xpos_property() const __asm__("fn_7F2750EC");
-    void Set_ypos_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275120");
-    PPropertyValue Get_ypos_property() const __asm__("fn_7F275154");
-    void Set_width_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275188");
-    PPropertyValue Get_width_property() const __asm__("fn_7F2751DC");
-    void Set_height_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275210");
-    PPropertyValue Get_height_property() const __asm__("fn_7F275264");
-    void Set_sizemode_horiz_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275298");
-    PPropertyValue Get_sizemode_horiz_property() const __asm__("fn_7F2752CC");
-    void Set_sizemode_vert_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275300");
-    PPropertyValue Get_sizemode_vert_property() const __asm__("fn_7F275334");
-    void Set_placemode_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275368");
-    PPropertyValue Get_placemode_property() const __asm__("fn_7F27539C");
-    void Set_animsync_property(const PPropertyValue &a_rcValue) __asm__("fn_7F275438");
-    PPropertyValue Get_animsync_property() const __asm__("fn_7F27546C");
-    void Set_alpha_property(const PPropertyValue &a_rcValue) __asm__("fn_7F2753D0");
-    PPropertyValue Get_alpha_property() const __asm__("fn_7F275404");
-    void Set_state_property(const PPropertyValue &a_rcValue, TUINT a_uiMask) __asm__("fn_7F2738EC");
-    PPropertyValue Get_state_property(TUINT a_uiMask) const __asm__("fn_7F273940");
+    void Set_name_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_name_property() const;
+    void Set_xpos_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_xpos_property() const;
+    void Set_ypos_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_ypos_property() const;
+    void Set_width_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_width_property() const;
+    void Set_height_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_height_property() const;
+    void Set_sizemode_horiz_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_sizemode_horiz_property() const;
+    void Set_sizemode_vert_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_sizemode_vert_property() const;
+    void Set_placemode_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_placemode_property() const;
+    void Set_animsync_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_animsync_property() const;
+    void Set_alpha_property(const PPropertyValue &a_rcValue);
+    PPropertyValue Get_alpha_property() const;
+    void Set_state_property(const PPropertyValue &a_rcValue, TUINT a_uiMask);
+    PPropertyValue Get_state_property(TUINT a_uiMask) const;
     // The setters/getters behind a style parameter's property spec
-    // (fn_7F273988 and fn_7F273A48).
-    void Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter) __asm__("fn_7F273988");
-    PPropertyValue Get_style_parameter(TGUIStyleParameterInfo *a_pParameter) const __asm__("fn_7F273A48");
+    // (TGUIWidget::Set_style_parameter and TGUIWidget::Get_style_parameter).
+    void Set_style_parameter(const PPropertyValue &a_rcValue, TGUIStyleParameterInfo *a_pParameter);
+    PPropertyValue Get_style_parameter(TGUIStyleParameterInfo *a_pParameter) const;
     static TBOOL serialise_stateslaves_callback(TGUIWidget *a_pWidget, void *a_pUserData)
         __asm__("serialise_stateslaves_callback__10TGUIWidgetPv");
     static void DeclareStateVar(const TClass *a_pClass, const TCHAR *a_szName, TUINT a_uiMask,
                                 const TPString8 &a_rcCategory, TINT &a_rSortHint, TGUIWidgetInfo *a_pWidgetInfo,
-                                PropertySet *a_pPropertySet, PropertySet *a_pOrderedSet) __asm__("fn_7F2754F0");
-    static NeighbourDirection GetDirectionEnum(const TPString8 &a_rName) __asm__("fn_7F2754B4");
-    static TPString8 *GetDirectionName(NeighbourDirection a_eDirection) __asm__("fn_7F2754A0");
+                                PropertySet *a_pPropertySet, PropertySet *a_pOrderedSet);
+    static NeighbourDirection GetDirectionEnum(const TPString8 &a_rName);
+    static TPString8 *GetDirectionName(NeighbourDirection a_eDirection);
 
     // Inline in the original; its linker dropped the copies.
     void SetName(const TPString8 &a_rName) TSTRIPPED;
@@ -323,18 +319,18 @@ public:
 struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     typedef TGUIDeserialisable::PropertySet PropertySet;
 
-    TGUIWidgetInfo() __asm__("fn_7F26D954");
+    TGUIWidgetInfo();
     ~TGUIWidgetInfo();
-    void Clear() __asm__("fn_7F26E130");
-    void SetWidgetName(const TPString8 &a_rName) __asm__("fn_7F26DEEC");
-    void SetWidgetLabel(const TPString8 &a_rLabel) __asm__("fn_7F26DF98");
-    void SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet) __asm__("fn_7F26DEE0");
-    void SetConcrete(TBOOL a_bConcrete) __asm__("fn_7F26E014");
+    void Clear();
+    void SetWidgetName(const TPString8 &a_rName);
+    void SetWidgetLabel(const TPString8 &a_rLabel);
+    void SetProperties(PropertySet *a_pSet, PropertySet *a_pOrderedSet);
+    void SetConcrete(TBOOL a_bConcrete);
     void AddStateVars(const TArray<TGUIStateVarInfo> &a_rStateVars);
     // Inlined into AddStateVars and TGUIWidget::DeclareStateVar: inserts the
     // variable after the ones with the same bit.
     void AddStateVar(const TGUIStateVarInfo &a_rVar);
-    const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3AC");
+    const TGUIStateVarInfo *GetStateVarInfo(const TPString8 &a_rName) const;
     // OpenBarnyard's; the original linker dropped it, its strings remain.
     TPString8 GetStateExpression(TUINT a_uiMask, TUINT a_uiValue) const TSTRIPPED;
 
@@ -347,7 +343,7 @@ struct TGUIWidgetInfo : public TNodeList<TGUIWidgetInfo>::TNode {
     const TPString8 &GetComponentName(TINT a_iIndex) const { return m_aComponentNames[a_iIndex]; }
         const TPString8 &GetWidgetName() const { return m_strWidgetName; }
     PropertySet *GetProperties() const { return m_pProperties; }
-    const TGUIPropertySpec *GetPropertyInfo(const TPString8 &a_rName) const __asm__("fn_7F26E3FC");
+    const TGUIPropertySpec *GetPropertyInfo(const TPString8 &a_rName) const;
     TINT GetStateVarCount() const { return m_aStateVars.Size(); }
     // OpenBarnyard's: through it the caller adds 0x28 to the info's address
     // instead of folding it into the symbol (TGUIScreen::InitialiseClass).

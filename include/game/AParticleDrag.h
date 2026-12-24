@@ -12,7 +12,7 @@ class AParticleDrag : public AParticleAffector {
 public:
     virtual ~AParticleDrag() {}
 
-    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType) __asm__("fn_7F22E5E4");
+    virtual void Create(const PProperties *a_pProperties, AParticleEmitterType *a_pEmitterType);
     virtual void Apply(AParticle *a_pParticle, TFLOAT a_fDeltaTime);
 
     TFLOAT m_fMaxSpeed; // 0x14

@@ -34,10 +34,10 @@ public:
         TINT m_iUnk4;
     };
 
-    AGUISystem() __asm__("fn_7F035CA8");
+    AGUISystem();
     virtual ~AGUISystem();
 
-    TBOOL Init() __asm__("fn_7F035F98");
+    TBOOL Init();
     void Destroy();
     void Update(TFLOAT a_fDeltaTime);
     // Gives a button press to the screen; tells if it was used when the

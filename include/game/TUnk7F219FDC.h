@@ -96,13 +96,13 @@ class TUnk7F219740 : public TUnk7F20DA24 {
 public:
     TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount) __asm__("fn_7F219740");
     virtual ~TUnk7F219740();
-    // Slot 1 (fn_7F21A2A8).
-    virtual void Tick(TFLOAT a_fDeltaTime) __asm__("fn_7F21A2A8");
+    // Slot 1 (TUnk7F219740::Tick).
+    virtual void Tick(TFLOAT a_fDeltaTime);
     // Slot 3 (fn_7F21A4CC): draws the children.
     virtual void Render();
 
     // Starts (1) or stops the front-end sound this element plays.
-    void SetSound(TINT a_iOn) __asm__("fn_7F21A460");
+    void SetSound(TINT a_iOn);
 
     TUnk7F20E4B0 *m_pUnkB4; // 0xB4: the name
     TUnk7F2AE5C0 *m_pUnkB8; // 0xB8: a frame around the name and the rest

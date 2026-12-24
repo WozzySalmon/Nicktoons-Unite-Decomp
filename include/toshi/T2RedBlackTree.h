@@ -38,8 +38,8 @@ public:
     T2GenericRedBlackTreeNode *DeleteNode(T2GenericRedBlackTreeNode *a_pNode);
 
     // How many nodes the tree has. The game has one copy per map type, the
-    // first one (at fn_7F0062E4) is called by every user in this game.
-    TINT GetNumElements() const __asm__("fn_7F0062E4");
+    // first one (at T2GenericRedBlackTree::GetNumElements) is called by every user in this game.
+    TINT GetNumElements() const;
 
     static T2GenericRedBlackTreeNode ms_oNil;
 

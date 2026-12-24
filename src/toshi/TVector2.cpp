@@ -6,7 +6,7 @@
 
 // sqrtf and TMath::SinCos (not identified yet).
 extern "C" TFLOAT fn_7F312088(TFLOAT a_fValue);
-void fn_7F28FE58(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("SinCos__5TMathfRfT2");
 
 const TVector2 TVector2::VEC_ZERO(0, 0);
 const TVector2 TVector2::VEC_POSX(1, 0);
@@ -67,7 +67,7 @@ void TVector2::Lerp(const TVector2 &a_rcStart, const TVector2 &a_rcEnd, TFLOAT a
 void TVector2::Rotate(TFLOAT a_fAngle)
 {
     TFLOAT fSin, fCos;
-    fn_7F28FE58(a_fAngle, fSin, fCos);
+    SinCos(a_fAngle, fSin, fCos);
     TFLOAT fNewX = x * fCos + y * fSin;
     y = y * fCos - x * fSin;
     x = fNewX;

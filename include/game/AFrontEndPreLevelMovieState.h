@@ -22,7 +22,7 @@ public:
     void SetLevel(TINT a_iLevel);
     TBOOL HasMoreMovies();
 
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F008154");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     void PlayMovie(TINT a_iIndex);
     virtual void OnActivate();
     virtual void OnDeactivate();

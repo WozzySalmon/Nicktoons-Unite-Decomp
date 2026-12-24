@@ -15,7 +15,7 @@ public:
     AMiniGameState();
     virtual ~AMiniGameState();
 
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F200AB4");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     virtual TBOOL Unk27(TFLOAT a_fDeltaTime) = 0;
 
     TBOOL m_bUnk58; // 0x58

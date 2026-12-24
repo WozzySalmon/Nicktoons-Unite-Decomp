@@ -19,7 +19,7 @@
 class TUnk7F214FF0 : public TUnk7F038B90 {
 public:
     TUnk7F214FF0() __asm__("__12TUnk7F214FF0");
-    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("fn_7F21515C");
+    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__12TUnk7F214FF0P12TUnk801956C0fPCUsfff");
 
     TUINT8 m_aUnk58[0xEC - 0x58];
 };

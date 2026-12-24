@@ -93,7 +93,7 @@ public:
     static void GetMemInfo(MemInfo &a_rMemInfo, MemBlock *a_pMemBlock);
     static void DumpMemInfo();
     static void DebugPrintHALMemInfo(const TCHAR *a_szText);
-    static TBOOL TestMemIntegrity(MemBlock *a_pMemBlock) __asm__("fn_7F29D2EC");
+    static TBOOL TestMemIntegrity(MemBlock *a_pMemBlock);
     MemBlock *SetGlobalBlock(MemBlock *a_pMemBlock);
     MemBlock *GetGlobalBlock() const { return m_pGlobalBlock; }
 
@@ -118,7 +118,7 @@ public:
 // `delete` in the game inlines a call to TMalloc or TFree.
 void *TMalloc(TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL, const TCHAR *a_szFileName = TNULL,
               TINT a_iLineNum = -1);
-void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock) __asm__("fn_7F29D604");
+void *TRealloc(void *a_pMem, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock);
 void *TMemalign(TUINT a_uiAlignment, TUINT a_uiSize, TMemory::MemBlock *a_pMemBlock = TNULL);
 void TFree(void *a_pMem);
 

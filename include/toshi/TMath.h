@@ -65,12 +65,11 @@ TBOOL LineVsLine2D(const TVector2 &a_rcStart1, const TVector2 &a_rcEnd1, const T
 // The squared distance from a_rcPoint to the line through a_rcStart and
 // a_rcEnd; a_rfT is the closest point's place along the line.
 TFLOAT DistancePointToLineSq(const TVector3 &a_rcPoint, const TVector3 &a_rcStart, const TVector3 &a_rcEnd,
-                             TFLOAT &a_rfT) __asm__("fn_7F28F824");
+                             TFLOAT &a_rfT);
 
 // How far along the segment from a_rcStart to a_rcEnd the point closest to
 // a_rcPoint is, clamped to the segment.
-TFLOAT DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd)
-    __asm__("fn_7F28F958");
+TFLOAT DistanceAlongSegment(const TVector4 &a_rcPoint, const TVector4 &a_rcStart, const TVector4 &a_rcEnd);
 
 // TTRUE if the segment from a_rcStart to a_rcEnd crosses the plane;
 // a_rOut is where.
@@ -78,31 +77,31 @@ TBOOL LineIntersectsPlane3D(const TPlane &a_rcPlane, const TVector3 &a_rcStart, 
                             TVector3 &a_rOut) __asm__("LineIntersectsPlane3D__5TMathRC6TPlaneRC8TVector3T2R8TVector3");
 
 // a_fA + (a_fB - a_fA) * a_fT.
-TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT) __asm__("fn_7F28FBDC");
+TFLOAT Lerp(TFLOAT a_fA, TFLOAT a_fB, TFLOAT a_fT);
 // Wraps an angle into [-PI, PI].
-void NormaliseAngle(TFLOAT &a_rfValue) __asm__("fn_7F28FBE8");
+void NormaliseAngle(TFLOAT &a_rfValue);
 // Clamps the value into [a_Min, a_Max] in place (OpenToshi's template
 // Clip<TFLOAT> and Clip<TINT>).
-void Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("fn_7F28FC74");
-void Clip(TINT &a_riValue, TINT a_iMin, TINT a_iMax) __asm__("fn_7F28FCA0");
+void Clip(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax);
+void Clip(TINT &a_riValue, TINT a_iMin, TINT a_iMax);
 // Above a_iMax becomes a_iMin, below a_iMin becomes a_iMax (Wrap<TINT>).
-void Wrap(TINT &a_riValue, TINT a_iMin, TINT a_iMax) __asm__("fn_7F28FCC4");
+void Wrap(TINT &a_riValue, TINT a_iMin, TINT a_iMax);
 // 1.0f, -1.0f or 0.0f.
-TFLOAT Sign(TFLOAT a_fVal) __asm__("fn_7F28FCE8");
+TFLOAT Sign(TFLOAT a_fVal);
 // 1, -1 or 0 (sorts by a float difference).
-TINT Compare(TFLOAT a_fVal) __asm__("fn_7F28FD20");
+TINT Compare(TFLOAT a_fVal);
 // Rounds to the nearest integer (adds 0.5 or -0.5, then truncates).
-TINT Round(TFLOAT a_fVal) __asm__("fn_7F28FD48");
-TINT FloorToInt(TFLOAT a_fVal) __asm__("fn_7F28FD88");
-TINT CeilToInt(TFLOAT a_fVal) __asm__("fn_7F28FDF0");
+TINT Round(TFLOAT a_fVal);
+TINT FloorToInt(TFLOAT a_fVal);
+TINT CeilToInt(TFLOAT a_fVal);
 // Writes the sine and the cosine of a_fAngle.
-void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos) __asm__("fn_7F28FE58");
+void SinCos(TFLOAT a_fAngle, TFLOAT &a_rfSin, TFLOAT &a_rfCos);
 // Signed angle in the XZ plane between two vectors.
-TFLOAT AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB) __asm__("fn_7F28FEA4");
+TFLOAT AngleBetweenXZ(const TVector4 &a_rcA, const TVector4 &a_rcB);
 
 // The point at a_fT (0 to 1) of the Hermite curve from a_rvStart to a_rvEnd.
 void HermitePosition(TVector4 &a_rvOut, const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent,
-                     const TVector4 &a_rvEnd, const TVector4 &a_rvEndTangent, TFLOAT a_fT) __asm__("fn_7F28FEE8");
+                     const TVector4 &a_rvEnd, const TVector4 &a_rvEndTangent, TFLOAT a_fT);
 // The length of that curve, from 11 points on it.
 TFLOAT HermiteLength(const TVector4 &a_rvStart, const TVector4 &a_rvStartTangent, const TVector4 &a_rvEnd,
                      const TVector4 &a_rvEndTangent) __asm__("HermiteLength__5TMathRC8TVector4N31");
@@ -123,12 +122,12 @@ TBOOL RayVsTriangle(const TVector4 &a_rcOrigin, const TVector4 &a_rcDirection, c
 TBOOL AABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, const TVector4 &a_rcCenter2,
                  const TVector4 &a_rcHalfExtents2, TBOOL *a_pCenter1Inside) __asm__("AABBVsAABB__5TMathRC8TVector4N31Pi");
 // The directions (normalised) of the triangle's three edges.
-void GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs) __asm__("fn_7F290E74");
+void GetSweptSegmentTriangleEdgeDirs(const TVector3 *const *a_ppVertices, TVector3 *a_pOutEdgeDirs);
 // The triangle's normal (counter-clockwise), normalised.
 void TriangleNormalCounterClockwise(TVector3 &a_rNormal, const TVector3 &a_rcVertex1, const TVector3 &a_rcVertex2,
-                                    const TVector3 &a_rcVertex3) __asm__("fn_7F291778");
+                                    const TVector3 &a_rcVertex3);
 // The same, not normalised.
-void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices) __asm__("fn_7F291824");
+void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 *const *a_ppVertices);
 
 // The box a_rcCenter1 +- a_rcHalfExtents1 moving along a_rcDirection
 // against the box a_rcCenter2 +- a_rcHalfExtents2: TTRUE if they meet
@@ -136,7 +135,7 @@ void TriangleUnscaledNormalCounterClockwise(TVector4 &a_rNormal, const TVector3 
 // before a_fMinExit; a_pOutNormal gets the axis of the hit.
 TBOOL SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHalfExtents1, const TVector4 &a_rcDirection,
                       const TVector4 &a_rcCenter2, const TVector4 &a_rcHalfExtents2, TFLOAT &a_rfDistance,
-                      TFLOAT a_fMinExit, TVector4 *a_pOutNormal) __asm__("fn_7F291528");
+                      TFLOAT a_fMinExit, TVector4 *a_pOutNormal);
 
 // TTRUE if a_rcPoint is inside the triangle (by its barycentric
 // coordinates).
@@ -148,12 +147,12 @@ TBOOL IsPointInTriangle(const TVector4 &a_rcVertex1, const TVector4 &a_rcVertex2
 // line).
 TBOOL SphereVsLine(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcLineStart,
                    const TVector4 &a_rcLineEnd, TINT *a_pNumHits, TFLOAT *a_pNearIntersection,
-                   TFLOAT *a_pFarIntersection) __asm__("fn_7F291AC4");
+                   TFLOAT *a_pFarIntersection);
 
 // The squared distance from a_rcPoint to the line through a_rcLineStart
 // and a_rcLineEnd; a_rClosestPoint gets the closest point of the line.
 TFLOAT DistancePointToLineSq(const TVector4 &a_rcPoint, const TVector4 &a_rcLineStart, const TVector4 &a_rcLineEnd,
-                             TVector4 &a_rClosestPoint) __asm__("fn_7F291C90");
+                             TVector4 &a_rClosestPoint);
 
 // The sphere at a_rcCenter moving along a_rcDirection against the triangle
 // (on a_rcPlane): non-zero if it hits it before a_rfDistance (then the
@@ -161,10 +160,10 @@ TFLOAT DistancePointToLineSq(const TVector4 &a_rcPoint, const TVector4 &a_rcLine
 // edge hit.
 TINT SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                            const TVector3 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
-                           TVector4 &a_rNormal) __asm__("fn_7F291E64");
+                           TVector4 &a_rNormal);
 TINT SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const TVector4 &a_rcDirection,
                            const TVector4 *const *a_ppVertices, TFLOAT &a_rfDistance, const TPlane &a_rcPlane,
-                           TVector4 &a_rNormal) __asm__("fn_7F291F40");
+                           TVector4 &a_rNormal);
 
 // The segment from a_rcStart to a_rcEnd (a_fLength long) moving along
 // a_rcDirection against the triangle (a_ppEdgeDirs are its edges'
@@ -172,15 +171,14 @@ TINT SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, const T
 // before a_rfDistance (then the distance).
 TBOOL SweptSegmentVsTriangle(const TVector4 &a_rcStart, const TVector4 &a_rcEnd, TFLOAT a_fLength,
                              const TVector4 &a_rcDirection, const TVector3 *const *a_ppVertices,
-                             const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance) __asm__("fn_7F290F14");
+                             const TVector3 *const *a_ppEdgeDirs, TFLOAT &a_rfDistance);
 
 // The box a_rcCenter +- a_rcHalfExtents moving along a_rcDirection against
 // the triangle: TTRUE if it hits it before a_rfDistance (then the
 // distance). a_pOutNormal (when given) gets the triangle's vertex that hit
 // the box.
 TBOOL SweptAABBVsTriangle(const TVector4 &a_rcCenter, const TVector4 &a_rcHalfExtents, const TVector4 &a_rcDirection,
-                          const TVector3 *const *a_ppVertices, TFLOAT &a_rfDistance, TVector4 *a_pOutNormal)
-    __asm__("fn_7F2905D0");
+                          const TVector3 *const *a_ppVertices, TFLOAT &a_rfDistance, TVector4 *a_pOutNormal);
 
 } // namespace TMath
 

@@ -21,8 +21,8 @@ public:
     TFLOAT SetFOV(TFLOAT a_fFOV);
     // These two don't match yet (one register), so they keep their
     // address names.
-    TFLOAT SetProjectionCentreX(TFLOAT a_fCentreX) __asm__("fn_7F2A3D7C");
-    TFLOAT SetProjectionCentreY(TFLOAT a_fCentreY) __asm__("fn_7F2A3DEC");
+    TFLOAT SetProjectionCentreX(TFLOAT a_fCentreX);
+    TFLOAT SetProjectionCentreY(TFLOAT a_fCentreY);
     TFLOAT GetNear();
     TFLOAT GetFar();
     // Not in OpenBarnyard; the name is unknown.

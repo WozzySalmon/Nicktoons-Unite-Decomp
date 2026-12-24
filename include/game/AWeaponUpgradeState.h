@@ -124,7 +124,7 @@ public:
 
 // Free helpers in other units, named after their addresses.
 void Unk7F0111E8() __asm__("Unk7F0111E8__10AGameState");
-void Unk7F28FBE8(TFLOAT *a_pfValue) __asm__("fn_7F28FBE8");
+void Unk7F28FBE8(TFLOAT *a_pfValue) __asm__("NormaliseAngle__5TMathRf");
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
 // The weapon-upgrade menu state (0x78 bytes), a Goddard game state. Its

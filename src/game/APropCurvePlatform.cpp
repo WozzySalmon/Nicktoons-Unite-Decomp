@@ -7,8 +7,7 @@
 #include "toshi/Unk7F28ED54.h"
 
 void Unk7F28FEE8(TVector4 &a_rOut, const TVector4 &a_rP0, const TVector4 &a_rP1,
-                 const TVector4 &a_rP2, const TVector4 &a_rP3, TFLOAT a_fT)
-    __asm__("fn_7F28FEE8");
+                 const TVector4 &a_rP2, const TVector4 &a_rP3, TFLOAT a_fT) __asm__("HermitePosition__5TMathR8TVector4RC8TVector4N32f");
 
 extern TINT g_iUnk80195BE0 __asm__("lbl_80195BE0");
 

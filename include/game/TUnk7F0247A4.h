@@ -29,9 +29,9 @@ public:
     ~TUnk7F022DFCList();
 
     // Returns the next free event (a template copy in AApplication's unit).
-    TUnk7F022DFC &Push() __asm__("fn_7F00620C");
+    TUnk7F022DFC &Push();
     // The number of events (a template copy in AApplication's unit).
-    TINT Size() __asm__("fn_7F006228");
+    TINT Size();
 
     TINT m_iNumEvents;           // 0x0
     TUnk7F022DFC m_aEvents[20];  // 0x4

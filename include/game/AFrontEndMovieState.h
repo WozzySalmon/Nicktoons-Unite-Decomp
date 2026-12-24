@@ -22,7 +22,7 @@ public:
     virtual void OnRemoval();
     // New in this class; does nothing.
     virtual void Unk26();
-    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime) __asm__("fn_7F00793C");
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
     // Adds the full-screen picture that shows the legal screen and the logos.
     virtual void OnActivate();
     virtual void OnDeactivate();

@@ -1026,7 +1026,7 @@ struct TThreadSleepAlarm {
     OSThread *m_pThread;
 };
 
-void TThreadSleepAlarmHandler(OSAlarm *a_pAlarm, void *a_pContext) __asm__("fn_7F2A150C");
+void TThreadSleepAlarmHandler(OSAlarm *a_pAlarm, void *a_pContext);
 
 void TThread::Sleep(TUINT a_uiMilliseconds)
 {
