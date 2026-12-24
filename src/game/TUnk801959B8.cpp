@@ -32,9 +32,9 @@ TUnk801959B8::TUnk801959B8()
     m_fUnk60 = 0.0f;
     m_iUnkE4 = 0;
     m_vUnkE8.x = 0.0f;
+    m_vUnkE8.y = 0.0f;
     m_iUnkF0 = 0;
     m_pUnk28 = TNULL;
-    m_vUnkE8.y = 0.0f;
     m_pUnk2C = TNULL;
     Unk7F0124B0(m_wszText, 0x40, 0x5E, PPropertyValue(0));
 }

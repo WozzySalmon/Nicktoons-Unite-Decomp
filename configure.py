@@ -1086,7 +1086,7 @@ config.libs = [
             Object(Matching, "game/AWeaponBubbleWand.cpp"),
             Object(Matching, "game/TUnk7F018898.cpp"),
             Object(Matching, "game/TUnk7F019BD4.cpp"),
-            Object(NonMatching, "game/TUnk801959B8.cpp"),
+            Object(Matching, "game/TUnk801959B8.cpp"),
             Object(Matching, "game/TUnk7F01B184.cpp"),
             Object(Matching, "game/TUnk7F01B398.cpp"),
             Object(NonMatching, "game/AFloatHudElement.cpp"),

@@ -1,6 +1,7 @@
 #ifndef GAME_TUNK801959B8_H
 #define GAME_TUNK801959B8_H
 
+#include "toshi/TColor.h"
 #include "game/AHudElement.h"
 #include "game/TUnkGUIElement.h"
 #include "toshi/TVector2.h"
@@ -44,14 +45,16 @@ public:
     // 0x30: the count's look (0x28 bytes). Its inline constructor sets the
     // members through its own pointer.
     struct TextStyle {
+        // Green: the colour function's 0.0f argument is loaded here and the
+        // element's constructor uses it again for its own zeros.
         TextStyle()
         {
-            m_iY = 2;
+            m_iUnk00 = 0;
             m_pFont = TNULL;
             m_pUnk08 = TNULL;
             m_iX = 2;
-            m_iUnk00 = 0;
-            m_uiColour = 0x00FF00FF;
+            m_iY = 2;
+            m_uiColour = Unk7F211480Colour(0.0f, 1.0f, 0.0f, 1.0f);
         }
 
         TINT m_iUnk00;            // 0x0 (0x30)
