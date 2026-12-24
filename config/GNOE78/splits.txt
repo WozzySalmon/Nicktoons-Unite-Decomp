@@ -5475,6 +5475,7 @@ game/LexerT.cpp:
 	.ctors      start:0x7F3151FC end:0x7F315200
 	.dtors      start:0x7F315A84 end:0x7F315A88
 	.rodata     start:0x800B1978 end:0x800B1CF0
+	.bss        start:0x80133A30 end:0x80134264
 
 toshi/TRenderGCInterface.cpp:
 	.vmtext     start:0x7F2B9E7C end:0x7F2BA68C

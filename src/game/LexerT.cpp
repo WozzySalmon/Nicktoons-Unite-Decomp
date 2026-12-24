@@ -78,12 +78,13 @@ TFileLexerUTF8::~TFileLexerUTF8()
     // The emitter's and the defines' own destructors do the rest.
 }
 
-// The value is built in place and then assigned: the original tests the
-// placement address for null, stores 0 and compares it with the new string.
+// The value is built in place from a null string and then assigned: the
+// original tests the placement address for null, stores 0 and compares it
+// with the new string.
 inline TFileLexerUTF8::Token::Token(TokenType a_eType, TINT a_iLine, const TPString8 &a_rcString)
     : m_eType(a_eType), m_iLine(a_iLine)
 {
-    new (&m_uValue.pString) TPString8();
+    new (&m_uValue.pString) TPString8(TNULL);
     *(TPString8 *)&m_uValue.pString = a_rcString;
 }
 
@@ -460,6 +461,26 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 }
 
 
+void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
+{
+    TPString8 strDefinition = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szDefinition);
+    TBOOL bFound;
+    DefineArray::Iterator it = m_aDefines.FindInsertIndex(strDefinition, bFound);
+    if (!bFound)
+        m_aDefines.InsertAt(it, strDefinition);
+}
+
+TBOOL TFileLexerUTF8::IfDef(const TCHAR *a_szDefinition)
+{
+    TArray<TPString8>::Iterator it = m_aDefines.Begin();
+    TArray<TPString8>::Iterator end = m_aDefines.End();
+    for (; it.Index() != end.Index(); ++it) {
+        if (TStringManager::String8Compare(a_szDefinition, (*it).GetString(), -1) == 0)
+            return TTRUE;
+    }
+    return TFALSE;
+}
+
 void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
 {
     *a_pbInclude = TFALSE;
@@ -640,26 +661,6 @@ void TFileLexerUTF8::skipWhiteSpace(TBOOL *a_pbInclude)
     }
 }
 
-void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
-{
-    TPString8 strDefinition = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szDefinition);
-    TBOOL bFound;
-    DefineArray::Iterator it = m_aDefines.FindInsertIndex(strDefinition, bFound);
-    if (!bFound)
-        m_aDefines.InsertAt(it, strDefinition);
-}
-
-TBOOL TFileLexerUTF8::IfDef(const TCHAR *a_szDefinition)
-{
-    TArray<TPString8>::Iterator it = m_aDefines.Begin();
-    TArray<TPString8>::Iterator end = m_aDefines.End();
-    for (; it.Index() != end.Index(); ++it) {
-        if (TStringManager::String8Compare(a_szDefinition, (*it).GetString(), -1) == 0)
-            return TTRUE;
-    }
-    return TFALSE;
-}
-
 void TFileLexerUTF8::fillLookAhead()
 {
     while (m_iCharLookaheadFront != m_iCharLookaheadBack) {
@@ -731,11 +732,11 @@ TString8 TFileLexerUTF8::Token::tostring() const
         case TFileLexer::TOKEN_IDENT:
             strToken = TString8("IDENT:") + GetString();
             break;
-        case TFileLexer::TOKEN_STRING:
-            strToken = TString8("STRING:") + GetString();
-            break;
         case TFileLexer::TOKEN_INCLUDE:
             strToken = TString8("INCLUDE:") + GetString();
+            break;
+        case TFileLexer::TOKEN_STRING:
+            strToken = TString8("STRING:") + GetString();
             break;
         case TFileLexer::TOKEN_INTEGER: {
             TString8 strPrefix = strToken;

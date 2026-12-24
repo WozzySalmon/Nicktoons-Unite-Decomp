@@ -262,9 +262,9 @@ public:
 
     Emitter *GetParseErrorEmitter() TSTRIPPED;
     // OpenBarnyard's; the property reader sets it from its own flag.
-    void SetOutputComments(TBOOL a_bOutputComments) { m_bOutputComments = a_bOutputComments; }
+    void SetOutputComments(TBOOL a_bOutputComments) TSTRIPPED;
     // PPropertyReader::Load sets FLAG_LOWERCASE through the bit field.
-    void SetFlag(FLAG a_eFlag, TBOOL a_bSet) { m_oFlags.Set(a_eFlag, a_bSet); }
+    void SetFlag(FLAG a_eFlag, TBOOL a_bSet) TSTRIPPED;
 
     static const TCHAR *tostring(TokenType a_eType) TSTRIPPED;
 
@@ -322,6 +322,8 @@ inline TPString8 &TFileLexerUTF8::Token::GetString() { return *(TPString8 *)&m_u
 // strings in .rodata.
 inline TFileLexerUTF8::TokenType TFileLexerUTF8::Token::GetType() const { return m_eType; }
 inline TINT TFileLexerUTF8::Token::GetLine() const { return m_iLine; }
+inline void TFileLexerUTF8::SetOutputComments(TBOOL a_bOutputComments) { m_bOutputComments = a_bOutputComments; }
+inline void TFileLexerUTF8::SetFlag(FLAG a_eFlag, TBOOL a_bSet) { m_oFlags.Set(a_eFlag, a_bSet); }
 inline TFileLexerUTF8::ParseError &TFileLexerUTF8::ParseError::operator=(const ParseError &a_rOther)
 {
     m_iLine = a_rOther.m_iLine;
