@@ -107,7 +107,11 @@ TBOOL AZombieSchedule::Unk7F1C0EC0(TINT a_iUnk)
         return m_pUnk20->Unk7F1B9C20(m_pUnk18->m_pUnk4 != TNULL ? m_pUnk18->m_iUnk8 : -1, a_iUnk);
     }
     case 0: {
-        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(m_pUnk20->Unk7F1B7858(3.5f), 0, 0.01f, 0);
+        // DEADLOCAL: the original's goal is at 0x18 in the frame and nothing
+        // touches the 16 bytes at 0x8 here; the type and name are guesses.
+        TVector4 vUnused;
+        TVector4 vGoal = m_pUnk20->Unk7F1B7858(3.5f);
+        return !((AAINavigator *)m_pUnk24)->Unk7F1BD1FC(vGoal, 0, 0.01f, 0);
     }
     case 4: {
         if (m_pUnk18->GetSchedule() == 0x80) {
