@@ -329,30 +329,35 @@ void APropPickupable::Unk7F084650(void *a_pObject, TINT a_iId, TVector4 *a_pOut)
                 goto done;
             }
         }
-        m_pUnk210 = TNULL;
-        m_iUnk20C = 0;
-        m_vUnk170 = m_pUnk194->Unk7F084050();
-        m_vUnk170.w = 1.0f;
-        m_vUnk170.NormaliseXZ();
-        if (a_iId == 0x89) {
-            m_vUnk170.x *= 1.5f;
-            m_vUnk170.z *= 1.5f;
-            m_vUnk170.y = -1.5f;
-        } else {
-            TFLOAT fX = s_vAPropPickupable.x / m_fUnk190;
-            TFLOAT fZ = s_vAPropPickupable.z / m_fUnk190;
-            m_vUnk170.y = s_vAPropPickupable.y / m_fUnk190;
-            m_vUnk170.x *= fX;
-            m_vUnk170.z *= fZ;
+        {
+            // DEADLOCAL: the holder's facing is at 0x28 in the original's frame and
+            // nothing touches the 16 bytes at 0x18 here; the type and name are guesses.
+            TVector4 vUnused;
+            m_iUnk20C = 0;
+            m_pUnk210 = TNULL;
+            m_vUnk170 = m_pUnk194->Unk7F084050();
+            m_vUnk170.w = 1.0f;
+            m_vUnk170.NormaliseXZ();
+            if (a_iId == 0x89) {
+                m_vUnk170.x *= 1.5f;
+                m_vUnk170.z *= 1.5f;
+                m_vUnk170.y = -1.5f;
+            } else {
+                TFLOAT fX = s_vAPropPickupable.x / m_fUnk190;
+                TFLOAT fZ = s_vAPropPickupable.z / m_fUnk190;
+                m_vUnk170.y = s_vAPropPickupable.y / m_fUnk190;
+                m_vUnk170.x *= fX;
+                m_vUnk170.z *= fZ;
+            }
         }
     done:
-        m_iUnk198 = 0;
         m_ucUnkB8 |= 0x40;
+        m_iUnk204 = 0;
         m_iUnk180 = a_iId == 0x8A;
         m_iUnk19C = 1;
-        m_iUnk1F0 = 1;
         m_fUnk1F4 = 5.0f;
-        m_iUnk204 = 0;
+        m_iUnk1F0 = 1;
+        m_iUnk198 = 0;
         return;
     }
     case 0x68:

@@ -995,7 +995,7 @@ config.libs = [
             Object(Matching, "game/APhaseSoldierSummon.cpp"),
             Object(Matching, "game/AControllerRemovedState.cpp"),
             Object(Matching, "game/APlayerSchedule.cpp"),
-            Object(NonMatching, "game/APropPickupable.cpp"),
+            Object(Matching, "game/APropPickupable.cpp"),
             Object(Matching, "game/APropStamper.cpp"),
             Object(Matching, "game/TUnk80195F10.cpp"),
             Object(Matching, "game/TUnk7F23FA40.cpp"),
