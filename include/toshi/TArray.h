@@ -22,6 +22,10 @@ public:
 
         TINT Index() const { return m_iIndex; }
 
+        // Empty, but declared, as in the other containers: a destroyed iterator
+        // leaves a zero in a register behind it (TUnk7F018898::OnDetach).
+        ~Iterator() {}
+
         // TNULL once the iteration has ended (index -1).
         T *operator->() const
         {

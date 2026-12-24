@@ -71,10 +71,6 @@ void TUnk7F018898::OnDetach()
         (*it)->RemoveFromParent();
         delete *it;
     }
-    // DUMMYLOCAL: verified with a file-local ResetArray(array, 0) helper
-    // (FreeData, then a dead `if (capacity > 0)` allocation) for both arrays:
-    // its 0 stays in a saved register across TFree (li r28,0 before the
-    // call; here li r9,0 after it). Rejected in review as a disguised dummy.
     m_oVector24.FreeData();
     m_pUnk20 = TNULL;
 

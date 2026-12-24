@@ -26,6 +26,9 @@ AAnimatableObject::AAnimatableObject()
 AAnimatableObject::~AAnimatableObject()
 {
     if (m_refModelInstance) {
+        // DUMMYLOCAL: matches with a test of a pointer known to be TNULL here
+        // (`T *pNull = TNULL; if (pNull) pNull->IncRefCount();`), as an inline
+        // called with TNULL would leave; what it was isn't known.
         AModelInstance *pInstance = m_refModelInstance;
         m_refModelInstance = TNULL;
         lbl_801958A0->Unk7F05F410(pInstance);
