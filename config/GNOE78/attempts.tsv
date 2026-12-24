@@ -3870,3 +3870,7 @@ __vc__8TString8i	toshi/TString	7F2A0CFC	gpt-6.3-astra	2026-12-24	closer	VERIFIED
 GetEventCommands__16AInputMapManagerPCQ215TInputInterface10InputEventR18AInputCommandArray	game/AInputMapManager	7F02D1B8	gpt-6.3-astra	2026-12-24	nochange	const reference to the loaded pointer, a generic node, separate names, return on nil: the two copies become one register; still 2
 Unk7F18BA0C__16AWeaponGhostWailf	game/AWeaponGhostWail		gpt-6.3-astra	2026-12-24	nochange	unsigned tests, bool forms, timer references: mr/cmpwi still combined; still 108
 fn_7F0729AC	game/Unk7F06FAC0	7F0729AC	claude	2026-12-24	nochange	all 314 legal orders of the clip branch's statements, with locals, references and pointers for the camera, the LOD object and the two fields: 4 at best
+DrawTexturePie__18AGUIDisplayContextPC18TGUITextureSectionRC10TGUIColouriiff	game/AGUIDisplayContext	7F030B6C	claude	2026-12-24	closer	the constant pool dates the line: 1.0f stands after fWidth's conversion and before fCentreU's 0.5f, so fU2 = 0.0f, fV2 = 1.0f there gives the code and the pool (file tested: links). Still values nothing reads: waits for the owner
+MakeUpper__8TString8	toshi/TString	7F2A0BB4	claude	2026-12-24	nochange	the file links with the pending patch (tested, taken back out): only the owner's decision is left
+fn_7F2A247C	toshi/TSkeleton	7F2A247C	claude	2026-12-24	nochange	the file links with the pending patch (tested, taken back out): only the owner's decision is left
+fn_7F21F6BC	game/Unk7F21C73C	7F21F6BC	claude	2026-12-24	nochange	the rest of the file links (6 bytes left, all here)
