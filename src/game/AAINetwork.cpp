@@ -37,6 +37,8 @@ static inline TBOOL HasPathFlag(ANTWorldEntity *a_pEntity, TINT a_iBit)
     return a_pEntity->m_oUnk84.IsSet(a_iBit);
 }
 
+template <> AAINetwork *TSingleton<AAINetwork>::ms_pSingleton = TNULL;
+
 // The highest cost Unk7F1AE83C goes on from.
 static TFLOAT s_fMaxReachCost = 10000.0f;
 
@@ -156,6 +158,14 @@ AAINode *AAINetwork::GetClosestNode(const TVector4 &a_rvPosition, TFLOAT a_fRang
     return pClosest;
 }
 
+AAINetwork::ClosestNodes &AAINetwork::GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange,
+                                                       TUINT8 a_uiNodeMaskFlags)
+{
+    m_oClosestNodes.Clear();
+    GetClosestNodes(a_rvPosition, m_oClosestNodes, a_iMaxNodes, a_fRange, a_uiNodeMaskFlags);
+    return m_oClosestNodes;
+}
+
 void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_rNodes, TINT a_iMaxNodes, TFLOAT a_fRange,
                                  TUINT8 a_uiNodeMaskFlags)
 {
@@ -183,14 +193,6 @@ void AAINetwork::GetClosestNodes(const TVector4 &a_rvPosition, ClosestNodes &a_r
             a_rNodes.Push(oRef);
         }
     }
-}
-
-AAINetwork::ClosestNodes &AAINetwork::GetClosestNodes2(const TVector4 &a_rvPosition, TINT a_iMaxNodes, TFLOAT a_fRange,
-                                                       TUINT8 a_uiNodeMaskFlags)
-{
-    m_oClosestNodes.Clear();
-    GetClosestNodes(a_rvPosition, m_oClosestNodes, a_iMaxNodes, a_fRange, a_uiNodeMaskFlags);
-    return m_oClosestNodes;
 }
 
 AAILink *AAINetwork::CreateLink(AAINode *a_pNodeA, AAINode *a_pNodeB)
@@ -251,6 +253,17 @@ AStarNode *AAINetwork::FindNodeInList(AAINode *a_pNode, T2SList<AStarNode> &a_rL
     T2SList<AStarNode>::Iterator it = a_rList.Begin();
     for (; it != end; it++) {
         if (it->node == a_pNode)
+            return it;
+    }
+    return TNULL;
+}
+
+T2SList<AStarNode>::Iterator AAINetwork::FindInList(AStarNode *a_pNode, T2SList<AStarNode> &a_rList)
+{
+    T2SList<AStarNode>::Iterator end = a_rList.End();
+    T2SList<AStarNode>::Iterator it = a_rList.Begin();
+    for (; it != end; it++) {
+        if (it == a_pNode)
             return it;
     }
     return TNULL;
@@ -569,17 +582,6 @@ TBOOL AAINetwork::FindPath(AAINode *a_pStart, AAINode *a_pGoal, T2DynamicVector<
     }
 
     return TFALSE;
-}
-
-T2SList<AStarNode>::Iterator AAINetwork::FindInList(AStarNode *a_pNode, T2SList<AStarNode> &a_rList)
-{
-    T2SList<AStarNode>::Iterator end = a_rList.End();
-    T2SList<AStarNode>::Iterator it = a_rList.Begin();
-    for (; it != end; it++) {
-        if (it == a_pNode)
-            return it;
-    }
-    return TNULL;
 }
 
 TFLOAT AAINetwork::AStarHeuristic(AStarNode *a_pNode, AAINode *a_pGoal)
@@ -938,6 +940,83 @@ void AAINetwork::Unk7F1B002C()
     oOpen.DeleteAll();
 }
 
+void AAINetwork::Unk7F1B059C(AAINode *a_pNode)
+{
+    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
+    // The original builds this iterator and doesn't use it.
+    T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
+
+    while (!rLinks.IsEmpty()) {
+        AAILink *pLink = rLinks.Back();
+        rLinks.PopBack();
+        DeleteLink(pLink);
+    }
+}
+
+void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
+{
+    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
+
+    if (!rLinks.IsEmpty()) {
+        // The original builds these two iterators and doesn't use them.
+        T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
+        T2DynamicVector<AAILink *>::Iterator itEnd;
+
+        for (TINT i = 0; i < rLinks.Size(); i++) {
+            AAILink *pLink = rLinks.At(i);
+            if (pLink->IsFlagged(1)) {
+                DeleteLink(pLink);
+                i--;
+            }
+        }
+    }
+}
+
+extern const TFLOAT g_fUnk801981C0 __asm__("lbl_801981C0");
+
+void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator end = m_pNodes->End();
+    for (; it != end; it++) {
+        AAINode *pNode = it;
+
+        if (pNode == a_pNode || pNode->IsFlagged(0x10))
+            continue;
+        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > g_fUnk801981C0)
+            continue;
+        if (a_pNode->GetLinkTo(pNode) != TNULL)
+            continue;
+
+        a_pNearby->ppNodes[a_pNearby->iNumNodes++] = pNode;
+    }
+}
+
+void AAINetwork::Unk7F1B0780()
+{
+    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
+    T2SList<AAINode>::Iterator itNode = TNULL;
+
+    while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
+        itNode = it;
+        AAINode *pNode = it;
+        it++;
+
+        if (pNode->m_oLinks.IsEmpty()) {
+            m_pNodes->Erase(itNode);
+            if (pNode)
+                delete pNode;
+        }
+
+        if (pNode->m_oLinks.Size() == 1) {
+            AAILink *pLink = pNode->m_oLinks.Begin().Value();
+            AAINode *pOther = (pNode == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
+            if (pOther->m_oLinks.Size() == 1)
+                DeleteNode(pNode);
+        }
+    }
+}
+
 // Unk7F1B0888's limits: the shortest edge (squared) and the biggest area.
 static TFLOAT s_fMinEdgeSq = 0.25f;
 static TFLOAT s_fMaxArea = 4.0f;
@@ -1044,10 +1123,13 @@ void AAINetwork::Unk7F1B0C34()
             continue;
 
         TINT iNumMeshes = pList->m_pSet->m_iNumMeshes88;
-        // FRAMEGAP: every instruction matches; the original's frame has 56 more
-        // bytes nothing touches: 0x24-0x4F after apVertices (0x18, first there)
-        // and 0x80-0x8F after avUnused (0x50), before mTransform (0x90).
+        TVector3 *apVertices[3];
+        // DEADLOCAL: nothing touches 0x24-0x4F and 0x80-0x8F of the original's
+        // frame, before and after avUnused; these types and names are guesses.
+        TVector4 vUnused1, vUnused2;
+        TVector2 vUnused3;
         TVector4 avUnused[3];
+        TVector4 vUnused4;
         avUnused[0].Set(0.0f, 0.0f, 0.0f, 1.0f);
         avUnused[1].Set(0.0f, 0.0f, 0.0f, 1.0f);
         avUnused[2].Set(0.0f, 0.0f, 0.0f, 1.0f);
@@ -1060,89 +1142,12 @@ void AAINetwork::Unk7F1B0C34()
 
             for (TINT j = 0; j < iNumTriangles; j++) {
                 TINT iGroup = pMesh->Unk7F2A4EE0(j);
-                if (pMesh->m_vecCollGroups[iGroup].uiUnk3 & 9) {
-                    TVector3 *apVertices[3];
+                TModelCollisionData::CollGroup *pGroup = &pMesh->m_vecCollGroups.Data()[iGroup];
+                if (pGroup->uiUnk3 & 9) {
                     pMesh->Unk7F2A4F5C(j, (void **)apVertices);
                     Unk7F1B0888(apVertices, mTransform, TFALSE);
                 }
             }
-        }
-    }
-}
-
-void AAINetwork::Unk7F1B059C(AAINode *a_pNode)
-{
-    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
-    // The original builds this iterator and doesn't use it.
-    T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
-
-    while (!rLinks.IsEmpty()) {
-        AAILink *pLink = rLinks.Back();
-        rLinks.PopBack();
-        DeleteLink(pLink);
-    }
-}
-
-void AAINetwork::Unk7F1B0608(AAINode *a_pNode)
-{
-    T2DynamicVector<AAILink *> &rLinks = a_pNode->m_oLinks;
-
-    if (!rLinks.IsEmpty()) {
-        // The original builds these two iterators and doesn't use them.
-        T2DynamicVector<AAILink *>::Iterator it = rLinks.Begin();
-        T2DynamicVector<AAILink *>::Iterator itEnd;
-
-        for (TINT i = 0; i < rLinks.Size(); i++) {
-            AAILink *pLink = rLinks.At(i);
-            if (pLink->IsFlagged(1)) {
-                DeleteLink(pLink);
-                i--;
-            }
-        }
-    }
-}
-
-extern const TFLOAT g_fUnk801981C0 __asm__("lbl_801981C0");
-
-void AAINetwork::Unk7F1B06A8(AAINode *a_pNode, NodeArray *a_pNearby)
-{
-    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
-    T2SList<AAINode>::Iterator end = m_pNodes->End();
-    for (; it != end; it++) {
-        AAINode *pNode = it;
-
-        if (pNode == a_pNode || pNode->IsFlagged(0x10))
-            continue;
-        if (TVector4::DistanceSq(pNode->m_vPosition, a_pNode->m_vPosition) > g_fUnk801981C0)
-            continue;
-        if (a_pNode->GetLinkTo(pNode) != TNULL)
-            continue;
-
-        a_pNearby->ppNodes[a_pNearby->iNumNodes++] = pNode;
-    }
-}
-
-void AAINetwork::Unk7F1B0780()
-{
-    T2SList<AAINode>::Iterator it = m_pNodes->Begin();
-    T2SList<AAINode>::Iterator itNode = TNULL;
-
-    while (it != T2SList<AAINode>::Iterator(m_pNodes->End())) {
-        itNode = it;
-        AAINode *pNode = it;
-        it++;
-
-        if (pNode->m_oLinks.IsEmpty()) {
-            m_pNodes->Erase(itNode);
-            if (pNode)
-                delete pNode;
-        }
-
-        if (pNode->m_oLinks.Size() == 1) {
-            AAILink *pLink = pNode->m_oLinks.Begin().Value();
-            AAINode *pOther = (pNode == pLink->m_pNodeA) ? pLink->m_pNodeB : pLink->m_pNodeA;
-            if (pOther->m_oLinks.Size() == 1)
-                DeleteNode(pNode);
         }
     }
 }

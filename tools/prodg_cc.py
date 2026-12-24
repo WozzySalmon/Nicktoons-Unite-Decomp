@@ -348,6 +348,61 @@ def clear_data_addends_and_text_size(data):
     return bytes(buf), text_size
 
 
+METHOD_RE = re.compile(r"^_\._|__C?(?:\d|Q\d|t\d)")
+
+
+def globalize_inline_methods(data, unit):
+    """Make the unit's inline methods global where symbols.txt has them global.
+
+    With -fno-weak, ProDG makes an inline virtual function local to each file
+    whose vtable needs it, when the class has no other file for them (all its
+    virtual functions are inline). The original linker kept the first copy for
+    every file. The unit that symbols.txt gives such a function to has that
+    copy, so the others must be able to link to it (game/AAINetwork's probe
+    entity, whose second vtable is in game/ANetworkEditState).
+    """
+    if unit is None or data[:4] != b"\x7fELF" or data[4] != 1 or data[5] != 2:
+        return data
+    wanted = unit_symbols(unit)
+    buf = bytearray(data)
+    shoff, = struct.unpack_from(">I", buf, 0x20)
+    shentsize, shnum = struct.unpack_from(">HH", buf, 0x2E)
+    sections = [struct.unpack_from(">10I", buf, shoff + i * shentsize) for i in range(shnum)]
+    for number, sh in enumerate(sections):
+        if sh[1] != 2:  # SHT_SYMTAB
+            continue
+        str_off = sections[sh[6]][4]
+        symbols = [bytes(buf[off : off + 16]) for off in range(sh[4], sh[4] + sh[5], 16)]
+        first_global = sh[7]  # sh_info: the local symbols come first
+        moved = []  # NgcAs also leaves local ones after them: those can stay
+        found = []
+        for index in range(1, len(symbols)):
+            st_name, _, _, info, _, shndx = struct.unpack(">IIIBBH", symbols[index])
+            if info >> 4 != 0 or not 0 < shndx < 0xFF00:
+                continue
+            name = buf[str_off + st_name : buf.index(b"\0", str_off + st_name)].decode("ascii", "replace")
+            if name in wanted and METHOD_RE.search(name):
+                found.append(index)
+                if index < first_global:
+                    moved.append(index)
+        if not found:
+            return data
+        for index in found:
+            symbols[index] = symbols[index][:12] + bytes([0x10 | symbols[index][12] & 0xF]) + symbols[index][13:]
+        order = [i for i in range(first_global) if i not in moved] + moved + list(range(first_global, len(symbols)))
+        new_index = {old: new for new, old in enumerate(order)}
+        for new, old in enumerate(order):
+            buf[sh[4] + new * 16 : sh[4] + new * 16 + 16] = symbols[old]
+        struct.pack_into(">I", buf, shoff + number * shentsize + 28, first_global - len(moved))
+        for rel in sections:
+            if rel[1] == 4 and rel[6] == number:  # SHT_RELA of this symbol table
+                for off in range(rel[4], rel[4] + rel[5], 12):
+                    r_info, = struct.unpack_from(">I", buf, off + 4)
+                    struct.pack_into(">I", buf, off + 4, new_index[r_info >> 8] << 8 | r_info & 0xFF)
+        return bytes(buf)
+    return data
+
+
 def clear_data_addends(obj):
     """In-place wrapper kept for external callers."""
     data = Path(obj).read_bytes()
@@ -657,7 +712,7 @@ def _compile_fast(info, unit, only, also, base_env, cwd=None, capture=False):
                 return rc, "".join(logs)
 
         # Stage 4: In-memory ELF post-processing & empty-code guard
-        obj_bytes, text_size = clear_data_addends_and_text_size(o_tmp.read_bytes())
+        obj_bytes, text_size = clear_data_addends_and_text_size(globalize_inline_methods(o_tmp.read_bytes(), unit))
         if unit is not None and unit_has_code(unit) and text_size == 0:
             if obj.exists():
                 obj.unlink()
@@ -723,7 +778,7 @@ def _compile_legacy(cmd, unit, only, also, base_env, cwd=None, capture=False):
                 else:
                     sys.exit("template repository did not settle after 20 compiles")
 
-                obj_bytes, text_size = clear_data_addends_and_text_size(obj.read_bytes())
+                obj_bytes, text_size = clear_data_addends_and_text_size(globalize_inline_methods(obj.read_bytes(), unit))
                 if unit is not None and unit_has_code(unit) and text_size == 0:
                     obj.unlink()
                     sys.exit(

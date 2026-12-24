@@ -3286,7 +3286,9 @@ game/AAIMoveSolver.cpp:
 game/AAINetwork.cpp:
 	.vmtext     start:0x7F1ADB7C end:0x7F1B1768
 	.rodata     start:0x80096488 end:0x80096918
-	.sdata      start:0x80195C58 end:0x80195C88
+	.bss        start:0x8012C9E0 end:0x8012CB00
+	.sdata      start:0x80195C58 end:0x80195C78
+	.sbss       start:0x80197470 end:0x80197478
 
 game/AAINetworkCreationState.cpp:
 	.vmtext     start:0x7F1B1768 end:0x7F1B4744
