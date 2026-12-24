@@ -176,7 +176,7 @@ TINT TNativeFile::ReadAligned(void *a_pBuffer, TINT a_iSize)
 
     while (DVDGetCommandBlockStatus(&m_oFileInfo.m_oInfo.cb) != 0) {
         if (pThread == TNULL) {
-            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TLoadingCallback::ms_pInstance->RunCallback();
             TResetMonitor::GetSingleton()->CheckReset(1);
         } else {
             if (TResetMonitor::GetSingleton()->IsReset(1))

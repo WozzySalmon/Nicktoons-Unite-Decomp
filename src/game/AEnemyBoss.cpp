@@ -10,7 +10,7 @@
 // The original's .rodata has TRenderName.h's message after "bad_alloc".
 #include "toshi/TRenderName.h"
 #include "game/AEnemyBoss.h"
-#include "game/TUnk7F0154C0.h"
+#include "game/AHudElementManager.h"
 #include "game/AEntityHash.h"
 #include "game/AMotorComponent.h"
 #include "toshi/TMemory.h"
@@ -28,7 +28,7 @@ AEnemyBoss::AEnemyBoss(const TPString8 &a_rName)
 AEnemyBoss::~AEnemyBoss()
 {
     if (m_pUnk404 != TNULL) {
-        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pUnk404);
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pUnk404);
         delete m_pUnk404;
     }
     if (m_pUnk408 != TNULL)
@@ -37,7 +37,7 @@ AEnemyBoss::~AEnemyBoss()
 
 void AEnemyBoss::CreateVoice()
 {
-    m_pUnk408 = new TUnk7F0873E0(this);
+    m_pUnk408 = new ACharacterVoice(this);
 }
 
 TFLOAT AEnemyBoss::GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius)
@@ -105,10 +105,10 @@ TBOOL AEnemyBoss::UpdateBar()
     return TTRUE;
 }
 
-void AEnemyBoss::SetHudElement(TUnk7F01C4FC *a_pElement)
+void AEnemyBoss::SetHudElement(AHarvesterWalkBar *a_pElement)
 {
     m_pUnk404 = a_pElement;
-    TUnk7F0154C0::ms_pSingleton->AddMessageBox(a_pElement);
+    AHudElementManager::ms_pSingleton->AddMessageBox(a_pElement);
     m_pUnk404->ShowElement(0);
 }
 
@@ -150,7 +150,7 @@ void AEnemyBoss::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 inline TINT AEnemyBoss::CanBeShrunk() { return 0; }
 inline TINT AEnemyBoss::CanBeFrozen() { return 0; }
 inline void AEnemyBoss::JumpAwayFrom(const TVector4 &a_rcFrom) {}
-inline void AEnemyBoss::SetLure(TUnk7F129738 *a_pUnk) {}
+inline void AEnemyBoss::SetLure(ADoodleLure *a_pUnk) {}
 inline TINT AEnemyBoss::HasLureStarted() { return 0; }
 inline void AEnemyBoss::SetLureStarted(TBOOL a_bOn) {}
 inline TINT AEnemyBoss::HasLureEnded() { return 0; }

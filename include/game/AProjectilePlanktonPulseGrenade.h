@@ -2,10 +2,10 @@
 #define GAME_APROJECTILEPLANKTONPULSEGRENADE_H
 
 #include "game/AProjectile.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 #include "game/AWeaponWaterSprayImpl.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 class TUnk7F021524;
 class TUnk7F177094;
 class AAnimatableObject;
@@ -41,12 +41,12 @@ public:
     TUnk7F177094 *m_pUnk40;     // 0x40: the entity the projectile belongs to
     TUnk7F021524 *m_pUnk44;     // 0x44
     AAnimatableObject *m_pUnk48; // 0x48: the animation whose bone the projectile follows
-    TUnk7F022F6C *m_pUnk4C;     // 0x4C
+    ANamedAnimation *m_pUnk4C;     // 0x4C
     TINT m_iUnk50;              // 0x50: the target-tracking flag
     TINT m_iUnk54;              // 0x54
     TFLOAT m_fUnk58;            // 0x58
     AParticleSystemGeneric *m_pUnk5C;  // 0x5C
-    TUnk7F1E16F0 m_oUnk60;      // 0x60
+    AProjectileShadow m_oUnk60;      // 0x60
     TFLOAT m_fUnk70;            // 0x70
     TUINT8 m_aUnk74[0xC];       // 0x74..0x7F
 };

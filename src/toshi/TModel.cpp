@@ -195,7 +195,7 @@ TBOOL TModel::LoadTRB()
         for (TINT k = 0; k < rHeader.m_uiNumCollTypes; k++) {
             TTMDCollisionGroup &rGroupHeader = rHeader.m_pCollGroups[k];
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].strName =
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), rGroupHeader.pszName);
+                TPString8::Create(TStringPools::GetTPString8Pool(), rGroupHeader.pszName);
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiUnk1 = rGroupHeader.iUnk3;
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].uiNumFaces = rGroupHeader.uiNumFaces;
             m_pCollisionMeshes[i].m_vecCollGroups.Data()[k].vecS1.SetSize(rGroupHeader.iSomeCount);

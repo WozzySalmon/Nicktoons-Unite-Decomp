@@ -2,8 +2,8 @@
 #define GAME_APICKUP_SPHERE_H
 
 #include "game/APickup2.h"
-#include "game/TUnk7F1E6C70.h"
-#include "game/TUnk7F1E8F14.h"
+#include "game/AOscillatingValue.h"
+#include "game/AGroundParticle.h"
 #include "game/AModelInstance.h"
 #include "toshi/TRef.h"
 
@@ -40,8 +40,8 @@ public:
     void UpdateSpherePosition(TFLOAT a_fUnk);
 
     TRef<AModelInstance> m_aUnk180[2]; // 0x180..0x187: the models by name
-    TUnk7F1E6C70 m_oUnk188;            // 0x188..0x19F: the glow controller
-    TUnk7F1E8F14 m_oUnk1A0;            // 0x1A0..0x20F: the scale controller
+    AOscillatingValue m_oUnk188;            // 0x188..0x19F: the glow controller
+    AGroundParticle m_oUnk1A0;            // 0x1A0..0x20F: the scale controller
     TVector4 m_vUnk210;                // 0x210..0x21F: the followed translation
     TFLOAT m_fUnk220;                  // 0x220: the effect's particle scale
     TFLOAT m_fUnk224;                  // 0x224: rotation speed

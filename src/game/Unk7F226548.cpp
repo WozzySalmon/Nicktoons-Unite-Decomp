@@ -5,7 +5,7 @@
 #include "game/TUnk7F226548Inline.h"
 #include "game/ARandom.h"
 
-TUnk7F226548::TUnk7F226548() : m_oVelocities(4, 10)
+ASplashParticles::ASplashParticles() : m_oVelocities(4, 10)
 {
     m_vDirection = TVector4::VEC_NEGY;
     m_fUnk90 = 20.0f;
@@ -13,9 +13,9 @@ TUnk7F226548::TUnk7F226548() : m_oVelocities(4, 10)
     m_fUnk98 = 1.0f;
 }
 
-TUnk7F226548::~TUnk7F226548() {}
+ASplashParticles::~ASplashParticles() {}
 
-void TUnk7F226548::InitParticles()
+void ASplashParticles::InitParticles()
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
 
@@ -32,7 +32,7 @@ void TUnk7F226548::InitParticles()
     }
 }
 
-void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
+void ASplashParticles::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
 {
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     for (TUINT i = a_uiFrom; i < a_uiTo; i++) {
@@ -77,9 +77,9 @@ void TUnk7F226548::Spawn(TUINT a_uiFrom, TUINT a_uiTo)
     }
 }
 
-void TUnk7F226548::Reset()
+void ASplashParticles::Reset()
 {
-    TUnk7F2220F8::Reset();
+    APagedParticles::Reset();
     m_oVelocities.Clear();
     m_usFlags = 0;
     m_vUnkF0 = TVector4::VEC_ZERO;
@@ -104,14 +104,14 @@ void TUnk7F226548::Reset()
     m_fUnk110 = 7.0f;
 }
 
-void TUnk7F226548::SetColourStart(const TVector4 &a_rColour) { m_vColourStart = a_rColour; }
+void ASplashParticles::SetColourStart(const TVector4 &a_rColour) { m_vColourStart = a_rColour; }
 
-void TUnk7F226548::SetColourEnd(const TVector4 &a_rColour) { m_vColourEnd = a_rColour; }
+void ASplashParticles::SetColourEnd(const TVector4 &a_rColour) { m_vColourEnd = a_rColour; }
 
-void TUnk7F226548::SetCapacity(TINT a_iCount)
+void ASplashParticles::SetCapacity(TINT a_iCount)
 {
     TUINT16 usOldCount = m_usCount;
-    TUnk7F2220F8::SetCapacity(a_iCount);
+    APagedParticles::SetCapacity(a_iCount);
     if (!m_oVelocities.SetCount(m_usCount))
         m_usCount = m_oVelocities.GetCapacity();
     if (m_usCount != a_iCount) {
@@ -130,7 +130,7 @@ void TUnk7F226548::SetCapacity(TINT a_iCount)
 }
 
 // Slot 13: the per-frame update. Returns TFALSE once every particle is gone.
-TBOOL TUnk7F226548::Update(TFLOAT a_fDelta)
+TBOOL ASplashParticles::Update(TFLOAT a_fDelta)
 {
     TUINT i;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
@@ -302,7 +302,7 @@ TBOOL TUnk7F226548::Update(TFLOAT a_fDelta)
     return bResult;
 }
 
-void TUnk7F226548::SetFlag(TUINT16 a_usFlag, TBOOL a_bSet)
+void ASplashParticles::SetFlag(TUINT16 a_usFlag, TBOOL a_bSet)
 {
     if (a_bSet)
         m_usFlags |= a_usFlag;

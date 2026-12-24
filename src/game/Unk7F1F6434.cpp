@@ -1,9 +1,9 @@
 #include <new>
 #include "toshi/TColor.h"
-#include "game/TUnk7F1F6434.h"
+#include "game/AScreenRingEffect.h"
 
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
+inline const TCHAR *AScreenRingEffect::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
+inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
 #include "game/AApplication.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticle.h"
@@ -27,18 +27,18 @@ public:
 TUnk80197500 s_oUnk80197500(0xFFFFFF00);
 TUnk80197500 s_oUnk80197504(0xFFFFFFFF);
 
-TUnk7F1F6434::TUnk7F1F6434()
+AScreenRingEffect::AScreenRingEffect()
 {
     m_pSystem = TNULL;
     m_pParticle = TNULL;
     m_fTime = -1.0f;
 }
 
-TUnk7F1F6434::~TUnk7F1F6434() {}
+AScreenRingEffect::~AScreenRingEffect() {}
 
-void TUnk7F1F6434::Start(const TVector4 &a_rPosition)
+void AScreenRingEffect::Start(const TVector4 &a_rPosition)
 {
-    m_pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    m_pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pSystem) {
         m_pParticle = m_pSystem->GetEmitter(lbl_80196F9C)->EmitOne();
         if (m_pParticle) {
@@ -56,7 +56,7 @@ void TUnk7F1F6434::Start(const TVector4 &a_rPosition)
     }
 }
 
-void TUnk7F1F6434::Stop()
+void AScreenRingEffect::Stop()
 {
     m_fTime = -1.0f;
     if (m_pParticle) {
@@ -69,7 +69,7 @@ void TUnk7F1F6434::Stop()
     }
 }
 
-void TUnk7F1F6434::Update(TFLOAT a_fDeltaTime)
+void AScreenRingEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fTime < 0.0f)
         return;
@@ -92,18 +92,18 @@ void TUnk7F1F6434::Update(TFLOAT a_fDeltaTime)
     m_pParticle->m_fUnk5C = fScale * GetScreenWidth();
 }
 
-TFLOAT TUnk7F1F6434::GetSize()
+TFLOAT AScreenRingEffect::GetSize()
 {
     return m_pParticle->m_fUnk5C * 0.75f;
 }
 
-TFLOAT TUnk7F1F6434::GetScreenWidth()
+TFLOAT AScreenRingEffect::GetScreenWidth()
 {
     ARenderer *pRender = ARenderer::ms_pSingleton;
     TFLOAT fWidth = 0.0f;
     TVector2 vScreenSize;
     pRender->GetScreenSize((TFLOAT *)&vScreenSize);
-    AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
     TVector2 vScreen;
     pRender->IsOnScreen(&m_pParticle->m_vUnk10, (TVector4 *)&vScreen);
     TFLOAT fHalf = vScreenSize.x * 0.25f;

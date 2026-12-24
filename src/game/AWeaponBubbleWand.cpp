@@ -8,7 +8,7 @@
 #include "game/AWeaponBubbleWand.h"
 #include "toshi/TString8.h"
 
-// The pooled-name global whose address TUnk7F21D4E8::StartEffect receives.
+// The pooled-name global whose address AParticleManager::StartEffect receives.
 extern TPString8 lbl_80196E9C __asm__("lbl_80196E9C");
 
 TDEFINE_CLASS(AWeaponBubbleWand, TObject, 0x10000, 4);
@@ -18,7 +18,7 @@ AWeaponBubbleWand::AWeaponBubbleWand()
     m_iUnk14 = 0;
     m_pUnk18 = TNULL;
     m_pUnk1C = TNULL;
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("bob_bubblewand", 0);
         m_pUnk04 = pManager->CreateInstance(oName);
@@ -30,7 +30,7 @@ AWeaponBubbleWand::AWeaponBubbleWand()
         TString8 oNozzle("nozzle", 0);
         m_iUnk10 = pModel2->FindBone(oNozzle);
     }
-    new TUnk7F1277E8;
+    new ABombManager;
 }
 
 AWeaponBubbleWand::~AWeaponBubbleWand()
@@ -40,7 +40,7 @@ AWeaponBubbleWand::~AWeaponBubbleWand()
         m_pUnk04 = TNULL;
         lbl_801958A0->DestroyInstance(pModel);
     }
-    TUnk7F1277E8 *pUnk = TUnk7F1277E8::ms_pSingleton;
+    ABombManager *pUnk = ABombManager::ms_pSingleton;
     if (pUnk)
         delete pUnk;
 }
@@ -54,12 +54,12 @@ void AWeaponBubbleWand::StartBubble(TINT a_iUnk)
     TVector4 vForward = static_cast<ANTWorldEntity *>(m_pEntity)->GetFacing();
     vForward.Normalise();
     vForward.w = 1.0f;
-    vForward.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk50);
+    vForward.Multiply(AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk50);
     TVector4 vPosition = oMatrix.GetTranslation() + vForward;
     vPosition.w = 1.0f;
     TVector4 vGround = vPosition;
     if (IsBlocked(vGround) == TFALSE) {
-        APropBomb *pBomb = TUnk7F1277E8::ms_pSingleton->TakeBomb();
+        APropBomb *pBomb = ABombManager::ms_pSingleton->TakeBomb();
         if (pBomb) {
             pBomb->m_iUnk25C = (TINT)m_pEntity;
             pBomb->SetCollisionEnabled(0);
@@ -115,7 +115,7 @@ void AWeaponBubbleWand::SetVisible(TBOOL a_bUnk)
     AWeapon::SetVisible(a_bUnk);
     if (a_bUnk) {
         if (!m_pUnk18)
-            m_pUnk18 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            m_pUnk18 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
                 lbl_80196E9C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 0));
     }
     else if (m_pUnk18) {
@@ -137,11 +137,11 @@ void AWeaponBubbleWand::SetWandMatrix(const TMatrix44 &a_rcTransform)
 
 TBOOL AWeaponBubbleWand::IsBlocked(TVector4 &a_rOut)
 {
-    a_rOut.w = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54;
+    a_rOut.w = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk54;
     TVector4 oNegY = TVector4::VEC_NEGY;
     return ACollisionManager2::ms_pSingleton->CollideSphere(
         &a_rOut,
-        &TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk54,
+        &AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk54,
         &oNegY,
         static_cast<ANTWorldEntity *>(m_pEntity)->m_pUnk20,
         TNULL, 0, 0xC1, 0x27) != TNULL;

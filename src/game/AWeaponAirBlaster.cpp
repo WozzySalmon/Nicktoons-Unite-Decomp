@@ -15,9 +15,9 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponFlareGunImpl.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
+#include "game/AGameplayData.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "toshi/TMatrix44.h"
@@ -47,7 +47,7 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     : AWeapon(), m_iState(0), m_pEffect(TNULL), m_iSound(-1), m_bSound(TFALSE), m_fSoundValue(0.0f)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_airgun", 0);
         m_pUnk04 = pManager->CreateInstance(oName);
     }
@@ -55,14 +55,14 @@ AWeaponAirBlaster::AWeaponAirBlaster()
     m_pUnk04->Unk7F05D0AC();
     m_iNozzle = m_pUnk04->GetBone(TString8("nozzle", 0));
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_wpnsphere", 0);
         m_pUnk10 = pManager->CreateInstance(oName);
     }
     m_pUnk10->SetVisible(0);
     m_pUnk10->SetBlendModeAlpha();
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("jimmy_weaponglow", 0);
         m_pUnk14 = pManager->CreateInstance(oName);
     }
@@ -108,7 +108,7 @@ void AWeaponAirBlaster::StartCharge()
     }
     m_pUnk10->SetVisible(1);
     m_pUnk14->SetVisible(1);
-    m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (m_pEffect) {
         AParticleEmitter *pObjects = m_pEffect->GetEmitter(lbl_80196E20);
@@ -148,12 +148,12 @@ void AWeaponAirBlaster::StopCharge()
         TVector4 vForward = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         TVector4 vPos = oMatrix.GetTranslation();
         vPos.Add(vForward * 0.2f);
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E24, vPos, vForward, 1);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196E24, vPos, vForward, 1);
     }
     m_iState = 0;
     m_pUnk10->SetVisible(0);
     m_pUnk14->SetVisible(0);
-    TUnk7F1E8F14 *pEffect = m_aEffects;
+    AGroundParticle *pEffect = m_aEffects;
     TINT iCount = 3;
     do {
         TBOOL bActive = TTRUE;
@@ -176,7 +176,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         m_iSound = -1;
     }
     if (m_iState != 0) {
-        TUnk7F1E8F14 *pEffect = m_aEffects;
+        AGroundParticle *pEffect = m_aEffects;
         TINT iCount = 3;
         do {
             TBOOL bActive = TTRUE;
@@ -205,7 +205,7 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
     oMatrix.RotateZ2(pRandom->GetFloatMax(lbl_801984D0));
     if (m_iState == 2)
         Rumble(1, 2, 4);
-    TBOOL bGrenade = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(8), 8) == 2;
+    TBOOL bGrenade = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(8), 8) == 2;
     if (m_iState == 2 && bGrenade == TTRUE) {
         TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
         vDir.NormaliseXZ();
@@ -213,16 +213,16 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         vDir.w = 1.0f;
         TMatrix44 oDirection;
         oDirection.LookAtDirection(vDir, TVector4::VEC_NEGY);
-        oDirection.RotateX2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
+        oDirection.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk44 * 0.017453294f);
         oDirection.GetBasisVector4(BASISVECTOR_FORWARD, vDir);
         // The motor at ANTWorldEntity+0x9C answers the damage query in slot 11.
         ANTWorldEntity *pEntity = static_cast<ANTWorldEntity *>(m_pEntity);
         TFLOAT fDamage = pEntity->m_oComponents.m_pMotor->GetCurrentSpeed();
         TVector4 vVelocity = vDir * (fDamage * 0.5f);
-        vVelocity += vDir * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk48;
+        vVelocity += vDir * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk48;
         vVelocity.w = 1.0f;
         AProjectileAirBlastGrenade *pProjectile = (AProjectileAirBlastGrenade *)
-            TUnk80195C20::ms_pSingleton->Fire(9, vPosition, vVelocity);
+            AProjectileManager::ms_pSingleton->Fire(9, vPosition, vVelocity);
         if (pProjectile)
             pProjectile->Start(pEntity, 3, m_fAngle);
     } else {
@@ -232,17 +232,17 @@ void AWeaponAirBlaster::FireCharged(const TVector4 *a_pVec)
         else
             bUnk = TFALSE;
         AProjectileAirBlast *pProjectile = (AProjectileAirBlast *)
-            TUnk80195C20::ms_pSingleton->Fire(8, vPosition, TVector4::VEC_ZERO);
+            AProjectileManager::ms_pSingleton->Fire(8, vPosition, TVector4::VEC_ZERO);
         if (pProjectile) {
             static_cast<ANTWorldEntity *>(m_pEntity)->m_oComponents.m_pMotor->GetCurrentSpeed();
             pProjectile->Start(static_cast<ANTWorldEntity *>(m_pEntity), bUnk, oMatrix);
         }
         static TFLOAT s_fUnk = Unk7F312390(
-            TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk50 * 0.017453294f);
+            AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk50 * 0.017453294f);
         TINT iMode = 1;
         if (m_iState == 2)
             iMode = 2;
-        HitEntitiesInFront(*a_pVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
+        HitEntitiesInFront(*a_pVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk4C, iMode, s_fUnk);
     }
     if (m_iState == 2)
         GetShotCost(1, 1);
@@ -301,7 +301,7 @@ void AWeaponAirBlaster::Update(TFLOAT a_fDeltaTime)
             }
         }
     }
-    m_fAngle += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
+    m_fAngle += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk24 * a_fDeltaTime;
     if (lbl_801984D0 <= m_fAngle)
         m_fAngle -= lbl_801984D0;
     oMatrix.RotateZ2(m_fAngle);

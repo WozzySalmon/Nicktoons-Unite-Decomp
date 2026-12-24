@@ -4,7 +4,7 @@
 #include <new>
 #include "game/AProjectile.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "toshi/TStringManager.h"
 
 // Tables of projectile names in the game's .data; their strings are the
@@ -138,6 +138,6 @@ void AProjectile::Finish()
     if (m_iUnk30 == 0)
         return;
 
-    TUnk80195C20::ms_pSingleton->Finish(this);
+    AProjectileManager::ms_pSingleton->Finish(this);
     m_iUnk30 = 0;
 }

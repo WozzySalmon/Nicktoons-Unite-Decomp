@@ -16,8 +16,8 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F1C2928.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAITargetRegistry.h"
+#include "game/AAIEnemyNode.h"
 #include "game/AEntityHash.h"
 #include "game/ARandom.h"
 #include "game/AEnemy.h"
@@ -25,7 +25,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TRef.h"
 
-#include "game/TUnk7F076068.h"
+#include "game/AExcludeEntityCallback.h"
 
 TClass *AGhostBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AGhostBehaviour::CreateTObject() { return new AGhostBehaviour(); }
@@ -39,7 +39,7 @@ AGhostBehaviour::AGhostBehaviour()
     m_fUnk18 = 0.0f;
 }
 
-extern TUnk7F1C2928 g_oAGhostBehaviourTasks;
+extern AAITargetRegistry g_oAGhostBehaviourTasks;
 
 void AGhostBehaviour::InitialiseClass() { g_oAGhostBehaviourTasks.CreatePool(); }
 void AGhostBehaviour::DeinitialiseClass() { g_oAGhostBehaviourTasks.DestroyPool(); }
@@ -48,7 +48,7 @@ TClass AGhostBehaviour::ms_oClass("AGhostBehaviour", &AEnemyBehaviour::ms_oClass
                                   AGhostBehaviour::CreateTObjectInPlace, AGhostBehaviour::InitialiseClass,
                                   AGhostBehaviour::DeinitialiseClass, 0x10000, sizeof(AGhostBehaviour), 16);
 
-TUnk7F1C2928 g_oAGhostBehaviourTasks;
+AAITargetRegistry g_oAGhostBehaviourTasks;
 
 AEnemy *AGhostBehaviour::GetGhostEnemy()
 {
@@ -212,7 +212,7 @@ TINT AGhostBehaviour::OnHitByAttack(TINT a_iArg1, TINT a_iArg2, TINT a_iArg3)
 
 TINT AGhostBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    TUnk7F0AEBDCNode *p = FindPlayerNode(a_iUnk2);
+    AAIEnemyNode *p = FindPlayerNode(a_iUnk2);
     if (p != TNULL && !g_oAGhostBehaviourTasks.IsTaken(p->m_pUnk08)) {
         SetSelectedEnemy(p);
         return TTRUE;
@@ -229,9 +229,9 @@ TBOOL AGhostBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
 
 void AGhostBehaviour::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector) { CancelPossession(); }
 
-void AGhostBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
+void AGhostBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
-    TUnk7F0AEBDCNode *pOld = m_pUnkC4;
+    AAIEnemyNode *pOld = m_pUnkC4;
     if (pOld != TNULL)
         g_oAGhostBehaviourTasks.RemoveRef(pOld->m_pUnk08);
     if (a_pTarget != TNULL)
@@ -251,7 +251,7 @@ TBOOL AGhostBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a
 {
     if (a_iUnk == -1)
         a_iUnk = ((ANTCharEntity *)m_pUnk0C)->m_iUnk174;
-    TUnk80195B28Inner *pOffsets = TUnk80195B28::ms_pSingleton->m_pUnk8;
+    TUnk80195B28Inner *pOffsets = AGhostData::ms_pSingleton->m_pUnk8;
     switch (a_iUnk) {
     case 0xD:
         *a_pf1 = pOffsets->m_fUnk0;
@@ -289,11 +289,11 @@ TINT AGhostBehaviour::GetNumPointsAroundTarget()
 {
     switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
     case 0xD:
-        return ((TINT *)TUnk80195B28::ms_pSingleton->m_pUnk4)[4];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[4];
     case 0xC:
-        return ((TINT *)TUnk80195B28::ms_pSingleton->m_pUnk4)[5];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[5];
     case 0xE:
-        return ((TINT *)TUnk80195B28::ms_pSingleton->m_pUnk4)[6];
+        return ((TINT *)AGhostData::ms_pSingleton->m_pUnk4)[6];
     default:
         return 6;
     }
@@ -306,7 +306,7 @@ TVector4 AGhostBehaviour::FindDashPosition()
     TVector4 vHit;
     TVector4 vDirection;
     TVector4 vStep = TVector4::GetPerpendicular(vFacing);
-    TFLOAT fDistance = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk10;
+    TFLOAT fDistance = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk10;
     vDirection = vStep;
     TINT iOut;
     vDirection.NormaliseXZ();
@@ -337,7 +337,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
     // time between them). When slot 48 gives more than 1 for id 0x31, 0xC
     // becomes 0xD, or 5 in 60% of cases.
     TINT i;
-    TUnk80195B28Inner *pRanges = TUnk80195B28::ms_pSingleton->m_pUnk8;
+    TUnk80195B28Inner *pRanges = AGhostData::ms_pSingleton->m_pUnk8;
     if (a_fDistance <= pRanges->m_fUnk10 * pRanges->m_fUnk10) {
         if (a_fDistance <= pRanges->m_fUnk20 * pRanges->m_fUnk20)
             i = 0xD;
@@ -357,7 +357,7 @@ TINT AGhostBehaviour::ChooseWeapon(TFLOAT a_fDistance)
 TINT AGhostBehaviour::FindPossessTarget()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F076068 oCallback(pOwner);
+    AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&pOwner->m_vTranslation, 5.0f, &uiCount,
                                                                           &oCallback, 0, 0x1F4, 0);

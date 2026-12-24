@@ -24,9 +24,9 @@
 
 static TMatrix44 s_aUnk800EF800 = TMatrix44::IDENTITY;
 
-static TUnk30 s_aUnk800EF8D0[0x500];
+static TGXMatrix s_aUnk800EF8D0[0x500];
 
-static TUnk30 s_aUnk800FE8D0[0x500];
+static TGXMatrix s_aUnk800FE8D0[0x500];
 
 extern TINT lbl_80195820 __asm__("lbl_80195820");
 
@@ -400,7 +400,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     // matrix below.
     union {
         GXLightObj oLight;
-        TUnk30 oInverse;
+        TGXMatrix oInverse;
     } oScratch;
     TVector3 vViewDir;
     // The original fills this vector and never reads it (the rotation below

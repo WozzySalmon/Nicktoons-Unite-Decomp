@@ -1,28 +1,28 @@
-// Unit 0x7F1E28BC-0x7F1E3154: TUnk7F1E28BC (include/game/TUnk7F1E28BC.h), the
+// Unit 0x7F1E28BC-0x7F1E3154: AShrinkRayEffect (include/game/AShrinkRayEffect.h), the
 // shrink ray's effect: beams from the ray's target to nearby characters.
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E28BC.h"
+#include "game/AShrinkRayEffect.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195D14.h"
+#include "game/ABossData.h"
+#include "game/APlayerManager.h"
 
 extern TPString8 lbl_8019711C __asm__("lbl_8019711C");
 
-TUnk7F1E28BC::TUnk7F1E28BC()
+AShrinkRayEffect::AShrinkRayEffect()
 {
     m_iState = 0;
 }
 
-TUnk7F1E28BC::~TUnk7F1E28BC()
+AShrinkRayEffect::~AShrinkRayEffect()
 {
 }
 
-void TUnk7F1E28BC::Start(const TVector4 &a_rTarget)
+void AShrinkRayEffect::Start(const TVector4 &a_rTarget)
 {
     if (m_iState != 1) {
         m_iCount = 0;
@@ -33,7 +33,7 @@ void TUnk7F1E28BC::Start(const TVector4 &a_rTarget)
     }
 }
 
-void TUnk7F1E28BC::Update(TFLOAT a_fDeltaTime)
+void AShrinkRayEffect::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iState) {
     case 0:
@@ -59,7 +59,7 @@ void TUnk7F1E28BC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E28BC::UpdateSpread(TFLOAT a_fDeltaTime)
+void AShrinkRayEffect::UpdateSpread(TFLOAT a_fDeltaTime)
 {
     m_fUnk2CC -= a_fDeltaTime;
     if (m_fUnk2CC <= 0.0f) {
@@ -71,7 +71,7 @@ void TUnk7F1E28BC::UpdateSpread(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F1E28BC::SpreadBeams(TINT a_iMax)
+TBOOL AShrinkRayEffect::SpreadBeams(TINT a_iMax)
 {
     TUnk7F1E28BCCandidate aoCandidates[4];
     TINT iFound = 0;
@@ -100,7 +100,7 @@ TBOOL TUnk7F1E28BC::SpreadBeams(TINT a_iMax)
 
     TINT iPlayers = 0xF;
     for (TINT k = 0; k <= 3; k++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(k);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(k);
         TBOOL bUsed = TFALSE;
         for (TINT j = 0; j < m_iCount; j++) {
             if (m_aoBeams[j].m_pUnkA4 == pPlayer)
@@ -116,7 +116,7 @@ TBOOL TUnk7F1E28BC::SpreadBeams(TINT a_iMax)
         for (TINT k = 0; k <= 3; k++) {
             TINT iBit = 1 << k;
             if (iPlayers & iBit) {
-                APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(k);
+                APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(k);
                 TVector4 vDelta = pPlayer->m_vTranslation - aoCandidates[e].m_vPos;
                 TFLOAT fDistanceSq = vDelta.MagnitudeSq();
                 TFLOAT fRadius = g_pUnk80195B1C->m_pUnk8->m_fUnk30;
@@ -141,12 +141,12 @@ TBOOL TUnk7F1E28BC::SpreadBeams(TINT a_iMax)
     return bStarted;
 }
 
-void TUnk7F1E28BC::ClearBeams()
+void AShrinkRayEffect::ClearBeams()
 {
     m_iCount = 0;
 }
 
-TVector4 TUnk7F1E28BC::GetBeamEnd(TINT a_iBeam)
+TVector4 AShrinkRayEffect::GetBeamEnd(TINT a_iBeam)
 {
     TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
     if (pBeam->m_iUnkA0 == -1)
@@ -159,7 +159,7 @@ TVector4 TUnk7F1E28BC::GetBeamEnd(TINT a_iBeam)
     return pTo->m_pUnkA4->m_vTranslation;
 }
 
-TVector4 TUnk7F1E28BC::GetBeamStart(TINT a_iBeam)
+TVector4 AShrinkRayEffect::GetBeamStart(TINT a_iBeam)
 {
     TUnk7F1E30B4 *pBeam = &m_aoBeams[a_iBeam];
     ANTWorldEntity *pEntity = pBeam->m_pUnkA4;

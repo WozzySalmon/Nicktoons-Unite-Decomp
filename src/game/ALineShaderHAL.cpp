@@ -47,7 +47,7 @@ TMesh *ALineShaderHAL::CreateMesh(const TCHAR *a_szName)
 void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
                                    TUINT32 a_uiEndColour)
 {
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
     Unk8003E4B8(&oModelView, 0);

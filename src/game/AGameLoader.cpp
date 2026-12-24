@@ -15,10 +15,10 @@
 #include "game/ALoadingScreenState.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/AShieldTimmy.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195C50.h"
+#include "game/AWeaponManager.h"
+#include "game/ALevelPieceManager.h"
 #include "game/TLevelEntry.h"
 
 TDEFINE_CLASS_NORUNTIME(AGameLoader, TObject, 0x10000, 1);
@@ -59,7 +59,7 @@ void AGameLoader::LoadLevel(const void *a_pLevel)
     AGameStateController::ms_pSingleton->Shutdown();
     g_oTheApp.IsUnkReady();
     CreateLevelPools();
-    TUnk80195C40::ms_pSingleton->LoadFromSave(g_oTheApp.m_pUnk6C);
+    AWeaponManager::ms_pSingleton->LoadFromSave(g_oTheApp.m_pUnk6C);
     ALoadingScreenState *pState = new ALoadingScreenState((void *)a_pLevel, 1, &ANickToonsWorldState::ms_oClass);
     TUnk801956D8::ms_pSingleton->m_pUnk38->ValidateAll();
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
@@ -90,16 +90,16 @@ void AGameLoader::DestroyLevelPools()
 
 void AGameLoader::EndLevel(TINT a_iLevel, TBOOL a_bUnk)
 {
-    TUnk80195F10 *pJobs = TUnk80195F10::ms_pSingleton;
+    AAssetStreaming *pJobs = AAssetStreaming::ms_pSingleton;
     pJobs->m_iUnk414 = 1;
     while (pJobs->HasJobs())
         pJobs->RunJobs();
 
-    TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pUnk801958A0;
+    AModelManager *pModels = AModelManager::ms_pUnk801958A0;
     while (pModels->UpdateLoading())
         ;
 
-    TUnk80195C50 *pUnk = TUnk80195C50::ms_pSingleton;
+    ALevelPieceManager *pUnk = ALevelPieceManager::ms_pSingleton;
     while (pUnk->UpdateLoading())
         ;
 

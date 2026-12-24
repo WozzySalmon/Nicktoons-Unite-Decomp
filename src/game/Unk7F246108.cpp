@@ -9,7 +9,7 @@
 #include "game/Unk7F28E5DC.h"
 #include "game/AMoviePlayer.h"
 #include "game/ABINKMoviePlayer.h"
-#include "game/TUnk7F02FA7C.h"
+#include "game/AVibratorManager.h"
 #include "game/TResetMonitor.h"
 
 // Nintendo's DVD library (main.dol): the drive's status, and whether the
@@ -60,13 +60,13 @@ void ADiscErrorScreen::CheckCallback()
 
 ADiscErrorScreen::ADiscErrorScreen()
 {
-    new TUnk7F28E5DC(CheckCallback);
+    new TLoadingCallback(CheckCallback);
 }
 
 ADiscErrorScreen::~ADiscErrorScreen()
 {
-    if (TUnk7F28E5DC::ms_pInstance)
-        delete TUnk7F28E5DC::ms_pInstance;
+    if (TLoadingCallback::ms_pInstance)
+        delete TLoadingCallback::ms_pInstance;
 }
 
 void ADiscErrorScreen::Check()
@@ -157,9 +157,9 @@ void ADiscErrorScreen::PauseEverything()
         m_bMoviePlaying = TFALSE;
     }
 
-    if (TUnk7F02FA7C::ms_pSingleton) {
-        m_iRumblePaused = (TUnk7F02FA7C::ms_pSingleton->m_iFlags >> 1) & 1;
-        TUnk7F02FA7C::ms_pSingleton->SetPaused(1);
+    if (AVibratorManager::ms_pSingleton) {
+        m_iRumblePaused = (AVibratorManager::ms_pSingleton->m_iFlags >> 1) & 1;
+        AVibratorManager::ms_pSingleton->SetPaused(1);
     }
 }
 
@@ -181,6 +181,6 @@ void ADiscErrorScreen::ResumeEverything()
         ((ABINKMoviePlayer *)AMoviePlayer::ms_pSingleton)->SoundOn();
     }
 
-    if (TUnk7F02FA7C::ms_pSingleton)
-        TUnk7F02FA7C::ms_pSingleton->SetPaused(m_iRumblePaused);
+    if (AVibratorManager::ms_pSingleton)
+        AVibratorManager::ms_pSingleton->SetPaused(m_iRumblePaused);
 }

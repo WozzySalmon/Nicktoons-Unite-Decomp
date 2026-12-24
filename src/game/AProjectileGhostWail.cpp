@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileGhostWail.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TMath.h"
@@ -19,7 +19,7 @@ AProjectileGhostWail::AProjectileGhostWail()
     : AProjectile(0xE), m_pUnk44(TNULL), m_oUnk48(0.0f)
 {
     m_iUnk9C = 0;
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("fx_ghostwail", 0);
         m_pUnk40 = pManager->CreateInstance(oName);
@@ -41,7 +41,7 @@ AProjectileGhostWail::~AProjectileGhostWail()
 
 void AProjectileGhostWail::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1E4F50 *pUnk = &m_oUnk48;
+    AKeyframedValue *pUnk = &m_oUnk48;
     pUnk->Update(a_fDeltaTime);
     TFLOAT fValue = pUnk->m_fUnk38;
     TMath::Clip(fValue, 0.0f, 1.0f);

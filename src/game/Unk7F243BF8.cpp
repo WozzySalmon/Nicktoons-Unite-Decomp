@@ -1,11 +1,11 @@
-// Unit 0x7F243BF8-0x7F2441E0: TUnk7F243BF8, the memory-card job that saves
-// (include/game/TUnk7F24187C.h).
+// Unit 0x7F243BF8-0x7F2441E0: GCSaveFileState, the memory-card job that saves
+// (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 
 extern "C" {
@@ -36,7 +36,7 @@ TINT fn_80035D54(TINT a_iChannel, TINT a_iFileNo, TUnk7F24187CStat *a_pStat, voi
 // The memory card file's name (game/SaveLoadSKU.cpp).
 extern const TCHAR *g_szSaveFileName __asm__("lbl_80195F24");
 
-TUnk7F243BF8::TUnk7F243BF8(TINT a_iUnk)
+GCSaveFileState::GCSaveFileState(TINT a_iUnk)
 {
     m_iStep = 0;
     m_iFileNo = -1;
@@ -48,7 +48,7 @@ TUnk7F243BF8::TUnk7F243BF8(TINT a_iUnk)
         m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3C8), 0.0f);
 }
 
-void TUnk7F243BF8::Cancel()
+void GCSaveFileState::Cancel()
 {
     switch (m_iStep) {
     case 2:
@@ -60,7 +60,7 @@ void TUnk7F243BF8::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F243BF8::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCSaveFileState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -106,21 +106,21 @@ GCSaveLoadState *TUnk7F243BF8::RunStep(TFLOAT a_fDeltaTime)
         case -5:
             m_pSKU->m_iResult = -1;
             delete this;
-            return new TUnk7F243808(0x3DE, 0, 0, 0);
+            return new GCMessageState(0x3DE, 0, 0, 0);
         case 0:
             m_pSKU->m_iResult = 1;
             delete this;
-            return new TUnk7F2441E0(1, m_iUnk100);
+            return new GCSaveFinishedState(1, m_iUnk100);
         default:
             m_pSKU->m_iResult = -6;
             delete this;
-            return new TUnk7F2441E0(0, 1);
+            return new GCSaveFinishedState(0, 1);
         }
     }
     return this;
 }
 
-void TUnk7F243BF8::SetStep(TINT a_iStep)
+void GCSaveFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {
@@ -173,6 +173,6 @@ void TUnk7F243BF8::SetStep(TINT a_iStep)
     }
 }
 
-TUnk7F243BF8::~TUnk7F243BF8()
+GCSaveFileState::~GCSaveFileState()
 {
 }

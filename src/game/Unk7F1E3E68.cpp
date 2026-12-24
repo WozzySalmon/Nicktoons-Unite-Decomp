@@ -6,16 +6,16 @@
 #include "game/AShield.h"
 #include "game/APlayerEntity.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk8019599C.h"
+#include "game/ABossData.h"
+#include "game/APlayerManager.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80198388;
 
 static TUnk7F1F6E64 s_oUnk7F1E3E68(0.0f, -0.5f);
@@ -41,22 +41,22 @@ void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iM
     m_pUnk50 = a_pOwner;
 
     if (!m_aModels[0]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_flearobotshockwave", 0);
         m_aModels[0] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[1]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossvolumelight", 0);
         m_aModels[1] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[2]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossshockwave", 0);
         m_aModels[2] = pManager->CreateInstance(oName);
     }
     if (!m_aModels[3]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_fleabossshockwaveadd", 0);
         m_aModels[3] = pManager->CreateInstance(oName);
     }
@@ -104,7 +104,7 @@ void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iM
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
 
                 TVector4 vPosition = vHit;
-                vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
+                vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
                 oMatrix.SetTranslation(vPosition);
                 vHit.y += -0.02f;
                 oMatrix.GetTranslation() = vHit;
@@ -210,7 +210,7 @@ void TUnk7F1E3E68::Update(TFLOAT a_fDeltaTime)
         fMin = TMath::Max(fMax - g_pUnk80195B1C->m_pUnk10->m_fUnk60, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
 

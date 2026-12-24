@@ -11,8 +11,8 @@
 #include "game/AGiantClamSchedule.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AGameplayData.h"
+#include "game/AAIEnemyNode.h"
 #include "game/AGiantClam.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
@@ -106,7 +106,7 @@ void AGiantClamBehaviour::SelectSchedule()
             && ((ANTCharEntity *)GetSelectedEnemy())->GetPhasedOut() != 0) {
             iSchedule = 0x3F;
         } else if (fHeight >= -0.5f && fHeight <= 1.0f
-                   && fDistance <= TUnk8019599C::ms_pSingleton->m_pUnk44->m_fUnk04) {
+                   && fDistance <= AGameplayData::ms_pSingleton->m_pUnk44->m_fUnk04) {
             iSchedule = 0x3C;
             GetEnemyPosition(&sDelta);
             sDelta -= ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
@@ -114,7 +114,7 @@ void AGiantClamBehaviour::SelectSchedule()
             sFacing = ((ANTWorldEntity *)m_pUnk0C)->GetFacing();
             sFacing.NormaliseXZ();
             TFLOAT fAngle = sFacing.GetAngleBetweenVector(sDelta);
-            TFLOAT fFov = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
+            TFLOAT fFov = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk9C * 0.5f;
             if (fAngle < fFov * 0.01745329424738884f)
                 iSchedule = 0x3D;
         } else {
@@ -125,22 +125,22 @@ void AGiantClamBehaviour::SelectSchedule()
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AGiantClamSchedule>()->StartSchedule(iSchedule);
 }
 
-TUnk7F0AEBDCNode *AGiantClamBehaviour::ChooseEnemy()
+AAIEnemyNode *AGiantClamBehaviour::ChooseEnemy()
 {
     if (m_pUnk24.IsEmpty() == 1)
         return TNULL;
-    return (TUnk7F0AEBDCNode *)FindBestEnemy();
+    return (AAIEnemyNode *)FindBestEnemy();
 }
 
 T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
 {
-    TUnk7F0AEBDCNode *pBest = TNULL;
-    TFLOAT fBest = TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
+    AAIEnemyNode *pBest = TNULL;
+    TFLOAT fBest = AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk04;
     TVector4 vFacing;
     TVector4 vDirection;
 
-    T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
-    T2DList<TUnk7F0AEBDCNode>::Iterator end = m_pUnk24.End();
+    T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
+    T2DList<AAIEnemyNode>::Iterator end = m_pUnk24.End();
     while (it != end) {
         TFLOAT fDistance = TVector4::DistanceXZ(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                 it->m_pUnk08->m_vTranslation);
@@ -150,7 +150,7 @@ T2GenericDList::Node *AGiantClamBehaviour::FindBestEnemy()
         vFacing.NormaliseXZ();
         TFLOAT fAngle = vFacing.GetAngleBetweenVector(vDirection);
         if (fDistance < fBest &&
-            fAngle < (180.0f - TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f) {
+            fAngle < (180.0f - AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA0 * 0.5f) * 0.01745329424738884f) {
             pBest = &*it;
             fBest = fDistance;
         }
@@ -164,7 +164,7 @@ TFLOAT AGiantClamBehaviour::UnkStrippedFloat() { return -1.0f; }
 
 inline TFLOAT AGiantClamBehaviour::GetSightRange()
 {
-    return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk04;
+    return AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk04;
 }
 
 inline void AGiantClamBehaviour::HandleMessage(TObject *, TINT, const TVector4 &) {}

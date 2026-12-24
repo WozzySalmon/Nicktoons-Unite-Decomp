@@ -20,7 +20,7 @@
 #include "game/APlayerInputComponent.h"
 #include "game/APropBomb.h"
 #include "game/AStaticMotor.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/APlayerBehaviour.h"
 
 // Pooled strings built by another unit.
@@ -230,7 +230,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 }
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 1;
             }
-            TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 0);
+            APlayerManager::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 0);
         } else {
             m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(0);
         }
@@ -260,7 +260,7 @@ void AGiantClam::GrabCharacter(ANTCharEntity *a_pTarget)
                 reinterpret_cast<ANTWorldEntity *>(m_pUnk430->m_pUnk2B8)->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
             else if (m_pUnk430->IsPlayer())
                 m_pUnk430->FindComponent<APlayerInputComponent>()->m_iUnk64 = 0;
-            TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 1);
+            APlayerManager::ms_pSingleton->m_Unk2B0.ShowFor(m_pUnk430, 1);
         } else {
             m_pUnk430->FindComponent<AAISchedule>()->SetUnk10(1);
         }

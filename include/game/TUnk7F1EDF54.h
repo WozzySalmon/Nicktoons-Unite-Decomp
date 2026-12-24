@@ -1,12 +1,12 @@
 #ifndef GAME_TUNK7F1EDF54_H
 #define GAME_TUNK7F1EDF54_H
 
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 // Jimmy's shield-impact effect (0x40 bytes), one of the three allocated by
 // AShieldJimmy's constructor. Its vtable is lbl_8009D0E0. The eight bytes
 // after the base make it the size the constructor's operator new allocates.
-class TUnk7F1EDF54 : public TUnk7F1ED53C {
+class TUnk7F1EDF54 : public AShieldEffect {
 public:
     TUnk7F1EDF54();
     virtual ~TUnk7F1EDF54(); // slot 0: fn_7F1EDFC8

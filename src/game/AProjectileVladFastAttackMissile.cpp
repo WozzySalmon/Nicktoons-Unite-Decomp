@@ -7,7 +7,7 @@
 #include "game/ACollisionManager2.h"
 #include "game/AProjectileVladFastAttackMissile.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F1DFF10.h"
+#include "game/AShockwave.h"
 
 
 extern TPString8 lbl_80196F4C;
@@ -40,7 +40,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
     m_iUnk40 = 0;
     m_fUnk140 = 1.6f;
 
-    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk4C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (!m_pUnk4C)
         return;
@@ -62,7 +62,7 @@ void AProjectileVladFastAttackMissile::FireFrom(const TVector4 &a_rUnk10, const 
 
     m_oUnk50.Start();
 
-    m_pUnk78 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk78 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801972A4, m_vUnk10, TVector4::VEC_POSY, TTRUE);
 }
 
@@ -89,7 +89,7 @@ void AProjectileVladFastAttackMissile::Update(TFLOAT a_fDeltaTime)
 
 void AProjectileVladFastAttackMissile::UpdateExplosion(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1E6BEC *pHelper80 = &m_oHelper80;
+    AMissileEffect *pHelper80 = &m_oHelper80;
     pHelper80->Update(a_fDeltaTime);
 
     TINT iFlag = 1;
@@ -147,7 +147,7 @@ void AProjectileVladFastAttackMissile::UpdateFlight(TFLOAT a_fDeltaTime)
 
     if (ACollisionManager2::ms_pSingleton->CollideRaySolidFast(vOld, vDelta, fLength, TNULL, TNULL, 0, -0xB1, 0x27)) {
         TVector4 vHit = vOld + vDelta * fLength;
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F74, vHit, TVector4::VEC_NEGY, TTRUE);
         m_oHelper80.StartShot(vHit, 0, 1.0f);
         if (m_iUnk144 != -1)
             ASoundManager::ms_pSingleton->PlayCue3D(m_iUnk144, vHit.AsVector3(), -1.0f);

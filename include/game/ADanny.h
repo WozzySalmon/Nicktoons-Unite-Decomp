@@ -12,9 +12,9 @@
 #include "game/AWeaponPhaseShift.h"
 #include "game/AShieldDanny.h"
 #include "game/AWeaponGhostWail.h"
-#include "game/TUnk7F1E5D34.h"
-#include "game/TUnk7F1E6BEC.h"
-#include "game/TUnk80195718.h"
+#include "game/ADizzyStars.h"
+#include "game/AMissileEffect.h"
+#include "game/AVoiceData.h"
 
 class AAnimationBreakpoint;
 
@@ -91,7 +91,7 @@ public:
     ANTWorldEntity *m_pUnk578; // 0x578: the enemy Danny goes for (UseSpecial)
     TFLOAT m_fUnk57C;
     TINT m_iUnk580;
-    TUnk7F1E6BEC *m_pUnk584;
+    AMissileEffect *m_pUnk584;
     TINT m_iUnk588;
     TINT m_iUnk58C; // 0x58C: the object is 0x590 bytes (CreateTObject)
 

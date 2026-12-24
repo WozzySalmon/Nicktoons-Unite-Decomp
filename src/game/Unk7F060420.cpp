@@ -2,9 +2,9 @@
 #include <new>
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRenderInterface.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F053798.h"
-#include "game/TUnk80195870.h"
+#include "game/AModelManager.h"
+#include "game/AModelLighting.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ALoadingScreenState.h"
 #include "toshi/TTRB.h"
 #include "toshi/TModel.h"
@@ -23,7 +23,7 @@
 #include "game/AGUITextureFactory.h"
 #include "game/AMaterialLibraryManagerList.h"
 #include "game/TUnk7F062634.h"
-#include "game/TUnk7F0613D4.h"
+#include "game/ALoadingScreenViewport.h"
 #include "toshi/TVertexFactoryResourceInterface.h"
 #include "toshi/TIndexFactoryResourceInterface.h"
 #include "toshi/TScene.h"
@@ -43,7 +43,7 @@ void AModelLoader::CreateMaterials()
     CreateSkinMaterial();
 }
 
-void TUnk7F05EF50::DestroyMaterials()
+void AModelManager::DestroyMaterials()
 {
     AModelLoader::DestroyTextures();
 }

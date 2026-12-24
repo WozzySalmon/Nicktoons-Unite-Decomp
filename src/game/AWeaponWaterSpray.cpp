@@ -80,7 +80,7 @@ void AWeaponWaterSpray::StartFiring(TBOOL a_bUnk)
 {
     m_iState = 1;
     m_iUnk50 = -1;
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972EC, TVector4::VEC_ZERO,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801972EC, TVector4::VEC_ZERO,
                                                          TVector4::VEC_NEGY, 1);
     if (pEffect) {
         AParticleSystemGeneric *pObject = (AParticleSystemGeneric *)pEffect;
@@ -113,7 +113,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         TVector4 vDirection = oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * 4.0f;
         FireDrop(oMatrix, vDirection, 1, TVector4::VEC_ZERO);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
+            AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
         m_qRotation.MatToQuat(oMatrix);
@@ -158,7 +158,7 @@ void AWeaponWaterSpray::Update(TFLOAT a_fDeltaTime)
         oRotation.GetTranslation() += vJitter;
         FireDrop(oRotation, vVelocity, i, vJitter * -6.67f);
         if (m_iUnk50 == 0) {
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
+            AParticleManager::ms_pSingleton->StartEffect(lbl_8019713C, oMatrix.GetTranslation(),
                                                      oMatrix.AsBasisVector4(BASISVECTOR_FORWARD), 1);
         }
     }
@@ -170,7 +170,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
 {
     if (m_pUnk10 == TNULL)
         return;
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(2,
+    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(2,
         *(const TVector4 *)&a_rMatrix.m_f41, a_rVector);
     if (pProjectile == TNULL)
         return;
@@ -185,7 +185,7 @@ void AWeaponWaterSpray::FireDrop(TMatrix44 &a_rMatrix, TVector4 &a_rVector, TINT
             pParticle, pEntity, a_iValue, m_iUnk50 == 0, a_rDirection, 0.2f);
     }
     else {
-        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
     }
 }
 

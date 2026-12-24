@@ -15,21 +15,21 @@
 #include "toshi/TVector4.h"
 
 // Globals built by other units.
-extern TUnk7F1C27E4Table<4> g_oUnk80129028;
+extern AAIScheduleTable<4> g_oUnk80129028;
 
 // The task tables, in the original's .rodata order. These are definitions:
 // GCC writes them before the strings of InitialiseClass.
-extern const TUnk7F1C2378Pair s_aPhaseSoldierSummonTasks[8] = {
+extern const AAITask s_aPhaseSoldierSummonTasks[8] = {
     {0x65, 0.0f}, {0x67, 1.82f}, {0x68, 0.0f}, {0x21, 0.0f},
     {0x64, 0.0f}, {0x69, 1.3f}, {0x6A, 2.0f}, {0x6B, 1.27f},
 };
-extern const TUnk7F1C2378Pair s_aPhaseSoldierTeleportTasks[3] = {
+extern const AAITask s_aPhaseSoldierTeleportTasks[3] = {
     {0x65, 0.0f}, {0x67, 1.82f}, {0x68, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aPhaseSoldierStrikeTasks[2] = {
+extern const AAITask s_aPhaseSoldierStrikeTasks[2] = {
     {0x1B, 0.0f}, {0x5, 2.0f},
 };
-extern const TUnk7F1C2378Pair s_aPhaseSoldierThirdTasks[3] = {
+extern const AAITask s_aPhaseSoldierThirdTasks[3] = {
     {0x1A, 5.0f}, {0x21, 0.0f}, {0x66, 0.67f},
 };
 // Named objects holding the three schedule names, so GCC loads each with
@@ -170,4 +170,4 @@ TClass APhaseSoldierSchedule::ms_oClass("APhaseSoldierSchedule", &AEnemySchedule
                                         APhaseSoldierSchedule::DeinitialiseClass,
                                         0x10000, sizeof(APhaseSoldierSchedule), 4);
 
-TUnk7F1C27E4Table<4> g_oUnk80129028;
+AAIScheduleTable<4> g_oUnk80129028;

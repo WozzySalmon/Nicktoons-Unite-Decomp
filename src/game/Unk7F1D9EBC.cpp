@@ -1,4 +1,4 @@
-// Unit 0x7F1D9EBC-0x7F1DA5E4: TUnk7F1D9EBC, a glow (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1D9EBC-0x7F1DA5E4: APhaseGlow, a glow (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -9,15 +9,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -33,7 +33,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -41,7 +41,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -53,7 +53,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1D9EBC::TUnk7F1D9EBC()
+APhaseGlow::APhaseGlow()
     : m_iKey(0)
     , m_fTimer(0.0f)
     , m_oUnk08(0.5f)
@@ -62,12 +62,12 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
     , m_oUnkD4(0.0f)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_phaseglow", 0);
         m_apModels[0] = pManager->CreateInstance(oName);
     }
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_phaseglowadd", 0);
         m_apModels[1] = pManager->CreateInstance(oName);
     }
@@ -92,7 +92,7 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
     m_oUnkD4.AddKey(-5.88f, 0.0f);
 }
 
-TUnk7F1D9EBC::~TUnk7F1D9EBC()
+APhaseGlow::~APhaseGlow()
 {
     for (TINT i = 0; i < 2; i++) {
         lbl_801958A0->DestroyInstance(m_apModels[i]);
@@ -100,13 +100,13 @@ TUnk7F1D9EBC::~TUnk7F1D9EBC()
     }
 }
 
-void TUnk7F1D9EBC::Start(TINT a_iKey)
+void APhaseGlow::Start(TINT a_iKey)
 {
-    TUnk7F1E4F50 *pFirst = &m_oUnk08;
+    AKeyframedValue *pFirst = &m_oUnk08;
     m_iKey = a_iKey;
     m_fTimer = 0.5f;
     pFirst->Reset();
-    TUnk7F1E4F50 *pSecond = &m_oUnk4C;
+    AKeyframedValue *pSecond = &m_oUnk4C;
     pSecond->Reset();
     m_oUnk90.Reset();
     m_oUnkD4.Reset();
@@ -124,7 +124,7 @@ void TUnk7F1D9EBC::Start(TINT a_iKey)
     m_apModels[1]->SetVisible(0);
 }
 
-void TUnk7F1D9EBC::Restart()
+void APhaseGlow::Restart()
 {
     m_fTimer = 0.5f;
     m_oUnk08.Reset();
@@ -138,7 +138,7 @@ void TUnk7F1D9EBC::Restart()
 // curves and fades out over the last 0.225 seconds; the second shows 0.066
 // seconds in (the timer starts at 0.5) and follows the last two curves.
 // Returns TFALSE once the glow has run out.
-TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
+TBOOL APhaseGlow::Update(TFLOAT a_fDeltaTime)
 {
     TFLOAT fOld = m_fTimer;
     if (fOld <= 0.0f) {
@@ -150,11 +150,11 @@ TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
         m_apModels[1]->SetVisible(0);
         return TFALSE;
     }
-    TUnk7F1E4F50 *pFirst = &m_oUnk08;
+    AKeyframedValue *pFirst = &m_oUnk08;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fFirst = pFirst->m_fUnk38;
     TMath::Clip(fFirst, 0.001f, 3.0f);
-    TUnk7F1E4F50 *pSecond = &m_oUnk4C;
+    AKeyframedValue *pSecond = &m_oUnk4C;
     pSecond->Update(a_fDeltaTime);
     TFLOAT fSecond = pSecond->m_fUnk38;
     TMath::Clip(fSecond, 0.001f, 3.0f);
@@ -170,8 +170,8 @@ TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
         if (fOld > 0.5f - 0.066f) {
             m_apModels[1]->SetVisible(1);
         }
-        TUnk7F1E4F50 *pThird = &m_oUnk90;
-        TUnk7F1E4F50 *pFourth = &m_oUnkD4;
+        AKeyframedValue *pThird = &m_oUnk90;
+        AKeyframedValue *pFourth = &m_oUnkD4;
         pThird->Update(a_fDeltaTime);
         TFLOAT fThird = pThird->m_fUnk38;
         TMath::Clip(fThird, 0.5f, 1.5f);
@@ -185,7 +185,7 @@ TBOOL TUnk7F1D9EBC::Update(TFLOAT a_fDeltaTime)
     return TTRUE;
 }
 
-void TUnk7F1D9EBC::UpdateBillboards()
+void APhaseGlow::UpdateBillboards()
 {
     if (m_fTimer > 0.0f) {
         TVector4 vColour;

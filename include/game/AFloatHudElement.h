@@ -9,12 +9,12 @@
 #include "game/ANTCharEntity.h"
 #include "game/AEnemy.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F018898.h"
-#include "game/TUnk7F016E88.h"
+#include "game/APictureHudElement.h"
+#include "game/ABossBarHudElement.h"
 #include "game/TUnk7F01B398.h"
-#include "game/TUnk801959B8.h"
+#include "game/ACounterHudElement.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk80195DE0.h"
+#include "game/AInGameHud.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TEvent.h"
 #include "toshi/TGUIColour.h"
@@ -60,7 +60,7 @@ void ProjectToScreen(void *a_pUnk, TFLOAT *a_pfValue) __asm__("ProjectToScreen__
 
 // The Vlad/Calamitous/Crocker/Plankton score popup element
 // (fn_7F019BD4, vtable lbl_80046810).
-class TUnk7F019BD4 : public TUnk7F017890 {
+class TUnk7F019BD4 : public AWalkBarHudElement {
 public:
     TUnk7F019BD4(void *a_pUnk);
     virtual ~TUnk7F019BD4();
@@ -81,15 +81,15 @@ public:
 };
 
 void SetTransform(void *a_pElement, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("SetTransform__12T2GUIElementfff");
-// Formats text a_iText of the locale into a_wszOut (as in TUnk7F20EFA4.h).
+// Formats text a_iText of the locale into a_wszOut (as in AGUIMenu.h).
 void Unk7F0124B0(TWCHAR *a_wszOut, TINT a_iSize, TINT a_iText, const PPropertyValue &a_rValue) __asm__("FormatTags__FPUsiiRC14PPropertyValue");
 void Unk7F209E5C(void *a_pElement, TFLOAT a_fValue) __asm__("SetAlpha__12T2GUIElementf");
 void Unk7F2AF1E8(TFLOAT *a_pf) __asm__("__14T2GUITransform");
 void Unk7F2AF228(void *a_pDst, TFLOAT *a_pf) __asm__("PreMultiply__14T2GUITransformRC14T2GUITransform");
 
 // Crocker's and FleeBot's walk bars (fn_7F01B184 and fn_7F01B398). They
-// only override the destructor of TUnk7F016E88.
-class TUnk7F01B184 : public TUnk7F016E88 {
+// only override the destructor of ABossBarHudElement.
+class TUnk7F01B184 : public ABossBarHudElement {
 public:
     TUnk7F01B184(ANTWorldEntity *a_pOwner);
     virtual ~TUnk7F01B184();

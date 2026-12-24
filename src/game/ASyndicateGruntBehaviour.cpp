@@ -17,8 +17,8 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ASyndicateGrunt.h"
 #include "game/ASyndicateGruntSchedule.h"
-#include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk7F1C2928.h"
+#include "game/AAIEnemyNode.h"
+#include "game/AAITargetRegistry.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk80195B7C.h"
 #include "toshi/T2DList.h"
@@ -166,7 +166,7 @@ TINT ASyndicateGruntBehaviour::OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_
 
 TINT ASyndicateGruntBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3)
 {
-    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindPlayerNode(a_iUnk2);
+    AAIEnemyNode *pNode = (AAIEnemyNode *)FindPlayerNode(a_iUnk2);
     if (pNode != TNULL) {
         if (CountAttackers((ANTCharEntity *)GetSelectedEnemy()) <= 1)
             static_cast<ASyndicateGrunt *>((AEnemy *)((TUINT8 *)m_pUnk0C - 0x10))->m_iUnk40C = 1;
@@ -188,7 +188,7 @@ TBOOL ASyndicateGruntBehaviour::GetRetreatPosition(TVector4 *a_pOut, TINT a_iUnk
     return 1;
 }
 
-void ASyndicateGruntBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode)
+void ASyndicateGruntBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pNode)
 {
     if (a_pNode == TNULL || IsTargetValid(a_pNode->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pNode) {
@@ -201,9 +201,9 @@ void ASyndicateGruntBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode)
     }
 }
 
-TUnk7F0AEBDCNode *ASyndicateGruntBehaviour::ChooseEnemy()
+AAIEnemyNode *ASyndicateGruntBehaviour::ChooseEnemy()
 {
-    for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         if (g_oUnk80128060.IsTaken(it->m_pUnk08) == 1) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation,
                                                     it->m_pUnk08->m_vTranslation);
@@ -333,7 +333,7 @@ void ASyndicateGruntBehaviour::GetUnstuck()
 
 TFLOAT ASyndicateGruntBehaviour::UnkStripped() { return -1.0f; }
 
-TUnk7F1C2928 g_oUnk80128060;
+AAITargetRegistry g_oUnk80128060;
 
 TClass ASyndicateGruntBehaviour::ms_oClass("ASyndicateGruntBehaviour", &AEnemyBehaviour::ms_oClass,
                                           ASyndicateGruntBehaviour::CreateTObject,

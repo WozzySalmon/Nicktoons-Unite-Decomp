@@ -4,7 +4,7 @@
 #include "game/AFrontEndState.h"
 #include "game/T2GUIElement.h"
 
-class TUnk7F214FF0;
+class AGUIFramedText;
 
 // The start screen (0x14C bytes): plays the intro movie, then shows the
 // start screen picture and a text for 30 seconds; command 7 there opens
@@ -30,11 +30,11 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TUnk7F214FF0 *m_pText;     // 0x58
+    AGUIFramedText *m_pText;     // 0x58
     TWCHAR m_wszText[0x40];    // 0x5C: string 0x40B
     TINT m_iStep;              // 0xDC: 0 start the movie, 1 movie, 2 start screen
     TFLOAT m_fTimer;           // 0xE0
-    TUnk7F03800C m_oPicture;   // 0xE4
+    AGUIBackdrop m_oPicture;   // 0xE4
 };
 
 #endif

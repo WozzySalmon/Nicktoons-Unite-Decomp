@@ -10,12 +10,12 @@
 #include "game/AGameState.h"
 #include "game/AControllerRemovedState.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk7F0154C0.h"
+#include "game/APlayerManager.h"
+#include "game/AHudElementManager.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F038C88.h"
+#include "game/AGUIPicture.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F215A70.h"
+#include "game/AMessageBoxHudElement.h"
 
 // The classes AGameState uses, named after their constructors or their
 // instance pointers, with only what it uses.
@@ -59,7 +59,7 @@ AGameState::~AGameState()
     m_ChildStates.DeleteAll();
 
     if (m_pMessageBox) {
-        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pMessageBox);
+        AHudElementManager::ms_pSingleton->RemoveMessageBox((AHudElement *)m_pMessageBox);
         delete m_pMessageBox;
         m_pMessageBox = TNULL;
     }
@@ -150,7 +150,7 @@ TBOOL AGameState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (!AreControllersPresent()) {
         AControllerRemovedState *pState = new AControllerRemovedState(1, PauseOnControllerReinserted());
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
 
         for (TINT i = 0; i < 4; i++) {
             if (pPlayers->m_apPlayers[i]->IsPlayerControlled())
@@ -233,7 +233,7 @@ void AGameState::OnInsertion()
     TFLOAT fHeight;
     lbl_80196140->m_pRootElement->GetDimensions(fWidth, fHeight);
 
-    m_pRectangle = new TUnk7F038C88();
+    m_pRectangle = new AGUIPicture();
     m_pRectangle->SetSize(fWidth, fHeight);
     // One expression: the original loads the pointer once for both.
     m_pRectangle->m_iUnk30 = m_pRectangle->m_iUnk2C = 4;
@@ -242,9 +242,9 @@ void AGameState::OnInsertion()
     m_pRectangle->m_uiFlags &= ~1;
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pRectangle);
 
-    if (TUnk7F0154C0::IsSingletonCreated()) {
-        m_pMessageBox = new TUnk7F215A70();
-        TUnk7F0154C0::ms_pSingleton->AddMessageBox((AHudElement *)m_pMessageBox);
+    if (AHudElementManager::IsSingletonCreated()) {
+        m_pMessageBox = new AMessageBoxHudElement();
+        AHudElementManager::ms_pSingleton->AddMessageBox((AHudElement *)m_pMessageBox);
         // An empty 16-bit string, written as in TS16_LITERAL
         // (include/toshi/TPString16.h).
         m_pMessageBox->Create((const TWCHAR *)"\0", (const TWCHAR *)"\0", 5);
@@ -261,7 +261,7 @@ void AGameState::OnRemoval()
     m_ChildStates.DeleteAll();
     m_HUDParams.Remove();
 
-    TUnk7F038C88 *pRectangle = m_pRectangle;
+    AGUIPicture *pRectangle = m_pRectangle;
 
     if (pRectangle) {
         pRectangle->RemoveFromParent();

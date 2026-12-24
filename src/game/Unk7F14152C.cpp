@@ -6,10 +6,10 @@
 #include "toshi/TMath.h"
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F14152C.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 
 // The beam state's destructor is inline here (out of line in
@@ -39,7 +39,7 @@ static const TCHAR *s_apszDoorBeamModels[3] = {"fx_doorbeam", "fx_doorbeam2", "f
 
 void TUnk7F1415D0::CreateBeam(TINT a_iIndex)
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName(s_apszDoorBeamModels[a_iIndex]);
         AModelInstance *pModel = pManager->CreateInstance(oName);

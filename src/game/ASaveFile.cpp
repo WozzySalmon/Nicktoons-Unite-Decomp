@@ -102,18 +102,18 @@ void AGameSettings::SetDefaults()
 void ApplyVolumes(AGameSettings *a_pThis)
 {
     if (ASoundManager::IsSingletonCreated()) {
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fUnk0, 0.0f);
-        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fUnk4, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "GUI", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "VO", TNULL), a_pThis->m_fUnk0, 0.0f);
+        ASoundManager::GetSingleton()->SetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", TNULL), a_pThis->m_fUnk4, 0.0f);
         if (Unk8001A008() == 0)
             a_pThis->m_iUnk8 = 2;
         else
             a_pThis->m_iUnk8 = 4;
         ASoundManager::GetSingleton()->SetSpeakerMode(a_pThis->GetSpeakerMode());
     }
-    if (TUnk7F02FA7C::ms_pSingleton)
-        TUnk7F02FA7C::ms_pSingleton->SetEnabled(a_pThis->m_bUnk9 == TTRUE);
+    if (AVibratorManager::ms_pSingleton)
+        AVibratorManager::ms_pSingleton->SetEnabled(a_pThis->m_bUnk9 == TTRUE);
 }
 
 TBOOL AGameSettings::IsValid()

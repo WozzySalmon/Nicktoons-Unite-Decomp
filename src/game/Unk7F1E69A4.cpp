@@ -1,19 +1,19 @@
 // game/Unk7F1E69A4.cpp (0x7F1E69A4-0x7F1E6C70): the missile's helper
-// TUnk7F1E6BEC (include/game/TUnk7F1E6BEC.h). The value animators after it
+// AMissileEffect (include/game/AMissileEffect.h). The value animators after it
 // are in game/Unk7F1E6C70.cpp.
 
-#pragma implementation "TUnk7F1E6BEC.h"
+#pragma implementation "AMissileEffect.h"
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AMissileEffect.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-TUnk7F1E6BEC::TUnk7F1E6BEC(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3,
+AMissileEffect::AMissileEffect(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a_pUnk2, TINT a_iUnk3,
                            TFLOAT a_fUnk)
     : m_oUnk00(a_iUnk3, *(const TPString8 *)a_pUnk2, a_fUnk)
 {
@@ -23,14 +23,14 @@ TUnk7F1E6BEC::TUnk7F1E6BEC(void *a_pEntity, TINT a_iUnk2, void *a_pUnk1, void *a
     m_pEffectAC = TNULL;
 }
 
-void TUnk7F1E6BEC::SetEffectOwner(TINT a_iFlags)
+void AMissileEffect::SetEffectOwner(TINT a_iFlags)
 {
     m_pOwnerA0 = (void *)a_iFlags;
 }
 
-void TUnk7F1E6BEC::StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk)
+void AMissileEffect::StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk)
 {
-    m_pEffectAC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
@@ -39,10 +39,10 @@ void TUnk7F1E6BEC::StartShot(const TVector4 &a_rPos, TINT a_iUnk, TFLOAT a_fUnk)
     }
 }
 
-void TUnk7F1E6BEC::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2)
+void AMissileEffect::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUnk1, TINT a_iUnk2)
 {
     m_iUnkA4 = a_iUnk1;
-    m_pEffectAC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pEffectAC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         m_strUnkA8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pEffectAC) {
         AParticle *pParticle = m_pEffectAC->GetEmitter(m_strUnkA8)->EmitOne();
@@ -51,7 +51,7 @@ void TUnk7F1E6BEC::StartRibbon(const TVector4 &a_rVec, TFLOAT a_fUnk, TINT a_iUn
     }
 }
 
-void TUnk7F1E6BEC::Update(TFLOAT a_fDeltaTime)
+void AMissileEffect::Update(TFLOAT a_fDeltaTime)
 {
     TBOOL bActive = m_oUnk00.Update(a_fDeltaTime);
     if (!bActive && m_pEffectAC) {
@@ -60,7 +60,7 @@ void TUnk7F1E6BEC::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnk7F1E6BEC::UnkStripped()
+TFLOAT AMissileEffect::UnkStripped()
 {
     return -1.0f;
 }

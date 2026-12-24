@@ -3,7 +3,7 @@
 
 #include "game/AFrontEndState.h"
 
-class TUnk7F2029D8;
+class APlasmaBackground;
 
 // Plays the movies before a level (0x70 bytes), then loads the level (or,
 // after the last one, opens the main menu). With a_bAskFirst, a dialog
@@ -47,7 +47,7 @@ public:
     TBOOL m_bSkip;                 // 0x60
     TBOOL m_bAskFirst;             // 0x64
     TINT m_iAnswer;                // 0x68: written by the dialog
-    TUnk7F2029D8 *m_pBackground;   // 0x6C
+    APlasmaBackground *m_pBackground;   // 0x6C
 };
 
 inline void AFrontEndPreLevelMovieState::Unk26() {}

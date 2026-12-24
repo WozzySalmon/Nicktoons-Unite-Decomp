@@ -8,7 +8,7 @@
 #include "toshi/T2SList.h"
 #include "toshi/TVector4.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A seesaw (0x1B0 bytes). The two steering nodes at 0x18C/0x190 are joined
 // to the manager at lbl_80195C58; the list at 0x1A0 holds the entities
@@ -58,7 +58,7 @@ public:
     TFLOAT m_fUnk178;             // 0x178
     TFLOAT m_fUnk17C;             // 0x17C
     TFLOAT m_fUnk180;             // 0x180
-    TUnk7F022F6C *m_pUnk184;      // 0x184
+    ANamedAnimation *m_pUnk184;      // 0x184
     AAvoidanceBarrier *m_pUnk188; // 0x188
     AAINode *m_pUnk18C;      // 0x18C
     AAINode *m_pUnk190;      // 0x190

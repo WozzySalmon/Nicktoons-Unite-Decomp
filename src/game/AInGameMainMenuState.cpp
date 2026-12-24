@@ -6,15 +6,15 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AInGameMainMenuState.h"
-#include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F1CAEC0.h"
-#include "game/TUnk7F1CBB30.h"
-#include "game/TUnk7F1CEA3C.h"
+#include "game/AGUIMenu.h"
+#include "game/AInGameMenuScreen.h"
+#include "game/AInGameOptionsScreen.h"
+#include "game/AInGameMessageScreen.h"
 #include "game/TUnk7F1C84DC.h"
-#include "game/TUnk7F2029D8.h"
+#include "game/APlasmaBackground.h"
 #include "game/T2GUIPolygon.h"
-#include "game/TUnk8019565C.h"
-#include "game/TUnk801956B4.h"
+#include "game/AHudData.h"
+#include "game/AJoinManager.h"
 #include "game/TUnk80195958.h"
 #include "game/AGUISystem.h"
 #include "game/AGameLoader.h"
@@ -45,7 +45,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind)
     m_pUnk9C = TNULL;
     m_fUnk94 = 0.0f;
     m_fUnkA0 = 0.0f;
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -54,7 +54,7 @@ AInGameMainMenuState::AInGameMainMenuState(TINT a_iKind, TUnk7F1CA0A4Command a_o
       m_iKind(a_iKind), m_oCommand(a_oCommand), m_iUnk88(0), m_iUnk8C(0), m_fUnk94(0.0f),
       m_pUnk98(TNULL), m_pUnk9C(TNULL), m_fUnkA0(0.0f)
 {
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -69,7 +69,7 @@ void AInGameMainMenuState::OnInsertion()
     switch (m_iKind) {
     case 0:
         StartBackgroundFade(0);
-        m_pMenu = new TUnk7F1CBB30(this, 0);
+        m_pMenu = new AInGameOptionsScreen(this, 0);
         break;
     case 2:
         StartBackgroundFade(1);
@@ -84,17 +84,17 @@ void AInGameMainMenuState::OnInsertion()
         m_pMenu = new TUnk7F1CD46C(this, 2);
         break;
     case 5:
-        m_pMenu = new TUnk7F1C9628(this, m_oCommand);
+        m_pMenu = new AControllerLostScreen(this, m_oCommand);
         break;
     case 6:
         CreateQuitPictures();
-        m_pMenu = new TUnk7F1C976C(this);
+        m_pMenu = new AInGameQuitScreen(this);
         break;
     case 7:
-        m_pMenu = new TUnk7F1CE4A4(this);
+        m_pMenu = new AInGameHintScreen(this);
         break;
     case 8:
-        m_pMenu = new TUnk7F1CE810(this);
+        m_pMenu = new AInGameCharacterScreen(this);
         break;
     case 1:
     default:
@@ -162,7 +162,7 @@ TBOOL AInGameMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
         } else if (m_iUnk90 == 0) {
             m_pUnk58->SetAlpha(1.0f);
         } else {
-            m_pUnk58->SetAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80);
+            m_pUnk58->SetAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80);
         }
     }
     if (m_pUnk9C) {
@@ -227,8 +227,8 @@ TBOOL AInGameMainMenuState::OnDeviceInserted(void *a_pInputEvent)
 
 TBOOL AInGameMainMenuState::OnDeviceRemoved(void *a_pUnk)
 {
-    if (m_pMenu && m_iKind == 5 && TUnk801956B4::IsSingletonCreated() == TTRUE &&
-        TUnk801956B4::ms_pSingleton->m_iUnkEC == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
+    if (m_pMenu && m_iKind == 5 && AJoinManager::IsSingletonCreated() == TTRUE &&
+        AJoinManager::ms_pSingleton->m_iUnkEC == 0 && HasFreePlayer(static_cast<TObject *>(a_pUnk)) == TTRUE)
         return m_pMenu->OnDeviceRemoved(a_pUnk);
     if (m_iKind != 0) {
         TryJoin(static_cast<TObject *>(a_pUnk), this);
@@ -244,7 +244,7 @@ TBOOL AInGameMainMenuState::OnPlayerDeviceRemoved(TInputDevice *a_pDevice)
     return ANTGameState::OnDeviceRemoved(a_pDevice);
 }
 
-void AInGameMainMenuState::SetMenu(TUnk7F1CAEC0 *a_pMenu)
+void AInGameMainMenuState::SetMenu(AInGameMenuScreen *a_pMenu)
 {
     if (a_pMenu)
         a_pMenu->Open();
@@ -277,7 +277,7 @@ void AInGameMainMenuState::StartBackgroundFade(TINT a_iFadeIn)
     m_iUnk8C = a_iFadeIn;
     m_iUnk90 = a_iFadeIn;
     if (a_iFadeIn == 1)
-        m_fUnk94 = TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk7C;
+        m_fUnk94 = AHudData::ms_pSingleton->m_pUnk2C->m_fUnk7C;
     else
         m_fUnk94 = 0.0f;
     CreateBackground();
@@ -288,7 +288,7 @@ void AInGameMainMenuState::CreateBackground()
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pUnk58 = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
+    m_pUnk58 = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
     m_pUnk58->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pUnk58);
     m_pUnk58->Tick(0.0f);
@@ -316,11 +316,11 @@ void AInGameMainMenuState::HideQuitPictures()
 void AInGameMainMenuState::UpdateBackgroundFade(TFLOAT a_fDeltaTime)
 {
     TBOOL bFading = TFALSE;
-    TFLOAT fAlpha = a_fDeltaTime * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->GetPictureAlpha(2);
+    TFLOAT fAlpha = a_fDeltaTime * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk78 + m_pUnk58->GetPictureAlpha(2);
     TMath::Clip(fAlpha, 0.0f, 1.0f);
-    if (fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80) {
+    if (fAlpha < AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80) {
         m_pUnk58->SetAlpha(fAlpha);
-        bFading = fAlpha < TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk80;
+        bFading = fAlpha < AHudData::ms_pSingleton->m_pUnk2C->m_fUnk80;
     }
     m_iUnk8C = bFading;
 }

@@ -3,7 +3,7 @@
 
 #include "game/ACalamitous.h"
 #include "game/AShieldVlad.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 // AShieldCalamitousVlad (0x1B0 bytes), a shield whose effect colours are
 // offset by the vector at 0x1A0. Its unit is game/Unk7F1F429C.cpp; its main

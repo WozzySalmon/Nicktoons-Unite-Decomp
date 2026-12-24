@@ -1,30 +1,30 @@
 // Unit 0x7F218EAC-0x7F219740: a column of one element per player,
-// TUnk7F218EAC (include/game/TUnk7F218EAC.h), and its T2Vector's template
+// AEndLevelScores (include/game/AEndLevelScores.h), and its T2Vector's template
 // copies.
 
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F218EAC.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D1C.h"
-#include "game/TUnk8019565C.h"
+#include "game/AEndLevelScores.h"
+#include "game/APlayerManager.h"
+#include "game/ATokenManager.h"
+#include "game/AHudData.h"
 #include "game/APlayerEntity.h"
 
 template <>
-TINT TUnk7F218EAC::ItemList::Size() const;
+TINT AEndLevelScores::ItemList::Size() const;
 template <>
-TUnk7F219740 *&TUnk7F218EAC::ItemList::Back();
+AEndLevelScoreRow *&AEndLevelScores::ItemList::Back();
 template <>
-void TUnk7F218EAC::ItemList::PopBack();
+void AEndLevelScores::ItemList::PopBack();
 template <>
-void TUnk7F218EAC::ItemList::PushBack(TUnk7F219740 *const &a_rItem);
+void AEndLevelScores::ItemList::PushBack(AEndLevelScoreRow *const &a_rItem);
 template <>
-TUnk7F218EAC::ItemList::Iterator TUnk7F218EAC::ItemList::Begin();
+AEndLevelScores::ItemList::Iterator AEndLevelScores::ItemList::Begin();
 template <>
-TUnk7F218EAC::ItemList::Iterator TUnk7F218EAC::ItemList::End();
+AEndLevelScores::ItemList::Iterator AEndLevelScores::ItemList::End();
 
-TUnk7F218EAC::TUnk7F218EAC(TFLOAT a_fSpacing)
+AEndLevelScores::AEndLevelScores(TFLOAT a_fSpacing)
     : m_fSpacing(a_fSpacing)
 {
     Entry *pEntry;
@@ -57,7 +57,7 @@ TUnk7F218EAC::TUnk7F218EAC(TFLOAT a_fSpacing)
     CreateItems();
 }
 
-TUnk7F218EAC::~TUnk7F218EAC()
+AEndLevelScores::~AEndLevelScores()
 {
     while (m_oItems.Size() != 0) {
         if (m_oItems.Back()) {
@@ -69,7 +69,7 @@ TUnk7F218EAC::~TUnk7F218EAC()
     }
 }
 
-void TUnk7F218EAC::CreateItems()
+void AEndLevelScores::CreateItems()
 {
     // The players with the highest value first.
     for (TINT i = 0; i < 3; i++) {
@@ -93,7 +93,7 @@ void TUnk7F218EAC::CreateItems()
 
     for (TINT k = 0; k < 4; k++) {
         if (m_aEntries[k].m_pPlayer) {
-            TUnk7F219740 *pItem = new TUnk7F219740(m_aEntries[k].m_pPlayer, m_aEntries[k].m_fUnk4, m_aEntries[k].m_iUnk8);
+            AEndLevelScoreRow *pItem = new AEndLevelScoreRow(m_aEntries[k].m_pPlayer, m_aEntries[k].m_fUnk4, m_aEntries[k].m_iUnk8);
             pItem->SetAttachment(6, 0);
             m_oItems.PushBack(pItem);
         }
@@ -131,17 +131,17 @@ void TUnk7F218EAC::CreateItems()
     Show();
 }
 
-TINT TUnk7F218EAC::GetTokens(TINT a_iCharacter)
+TINT AEndLevelScores::GetTokens(TINT a_iCharacter)
 {
     TINT iValue = 0;
-    if (TUnk80195D1C::IsSingletonCreated() == TTRUE && a_iCharacter != 4)
-        iValue = TUnk80195D1C::ms_pSingleton->GetTokens(a_iCharacter);
+    if (ATokenManager::IsSingletonCreated() == TTRUE && a_iCharacter != 4)
+        iValue = ATokenManager::ms_pSingleton->GetTokens(a_iCharacter);
     return iValue;
 }
 
-TFLOAT TUnk7F218EAC::GetScale(TINT a_iIndex)
+TFLOAT AEndLevelScores::GetScale(TINT a_iIndex)
 {
-    TUnk8019565C2C *pData = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TUnk8019565C2C *pData = AHudData::ms_pSingleton->m_pUnk2C;
     TFLOAT fValue = 1.0f;
     switch (a_iIndex) {
     case 0:
@@ -160,15 +160,15 @@ TFLOAT TUnk7F218EAC::GetScale(TINT a_iIndex)
     return fValue;
 }
 
-APlayerEntity *TUnk7F218EAC::GetPlayer(TINT a_iIndex)
+APlayerEntity *AEndLevelScores::GetPlayer(TINT a_iIndex)
 {
     APlayerEntity *pPlayer = TNULL;
-    if (TUnk80195D14::IsSingletonCreated() == TTRUE)
-        pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(a_iIndex);
+    if (APlayerManager::IsSingletonCreated() == TTRUE)
+        pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(a_iIndex);
     return pPlayer;
 }
 
-void TUnk7F218EAC::GetItemSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+void AEndLevelScores::GetItemSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 {
     ItemList::Iterator it = m_oItems.Begin();
     ItemList::Iterator itEnd = m_oItems.End();
@@ -177,39 +177,39 @@ void TUnk7F218EAC::GetItemSize(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
 }
 
 template <>
-TINT TUnk7F218EAC::ItemList::Size() const
+TINT AEndLevelScores::ItemList::Size() const
 {
     return m_iNumElements;
 }
 
 template <>
-TUnk7F219740 *&TUnk7F218EAC::ItemList::Back()
+AEndLevelScoreRow *&AEndLevelScores::ItemList::Back()
 {
     return m_aItems[m_iNumElements - 1];
 }
 
 template <>
-void TUnk7F218EAC::ItemList::PopBack()
+void AEndLevelScores::ItemList::PopBack()
 {
     m_iNumElements--;
     m_aItems[m_iNumElements] = TNULL;
 }
 
 template <>
-void TUnk7F218EAC::ItemList::PushBack(TUnk7F219740 *const &a_rItem)
+void AEndLevelScores::ItemList::PushBack(AEndLevelScoreRow *const &a_rItem)
 {
     m_aItems[m_iNumElements] = a_rItem;
     m_iNumElements++;
 }
 
 template <>
-TUnk7F218EAC::ItemList::Iterator TUnk7F218EAC::ItemList::Begin()
+AEndLevelScores::ItemList::Iterator AEndLevelScores::ItemList::Begin()
 {
     return Iterator(0, this);
 }
 
 template <>
-TUnk7F218EAC::ItemList::Iterator TUnk7F218EAC::ItemList::End()
+AEndLevelScores::ItemList::Iterator AEndLevelScores::ItemList::End()
 {
     return Iterator(m_iNumElements, this);
 }

@@ -12,7 +12,7 @@ class TString8;
 class TVector4;
 class TUnk7F05BBAC;
 class TUnk7F2A7624;
-class TUnk7F05ABDC; // the model cache that made the instance
+class AModel; // the model cache that made the instance
 class TSkeletonInstance;
 
 // A model instance (its unit, game/Unk7F055728.cpp, is not decompiled yet).
@@ -24,7 +24,7 @@ class TSkeletonInstance;
 // there with no offset (the constructor stores it at 0xB8).
 class AModelInstance : public TRefCounted {
 public:
-    AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
+    AModelInstance(AModel *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk);
     virtual ~AModelInstance();
 
     // What TRef<AModelInstance> calls when the count reaches 0.
@@ -39,12 +39,12 @@ public:
     // original's `rlwinm` (an unsigned byte gives `andi.`).
     TINT8 m_uiUnk14;
     TUINT8 m_aUnk15[0x3];  // 0x15..0x17
-    // 0x18: the model cache that made it (TUnk7F05ABDC::CreateInstance passes
+    // 0x18: the model cache that made it (AModel::CreateInstance passes
     // itself; its name at 0x8 and collision set at 0x44 are read through it).
-    TUnk7F05ABDC *m_pUnk18;
+    AModel *m_pUnk18;
     TUINT8 m_aUnk1C[0x4];   // 0x1C..0x1F
     // The original's TVector4 members are 16-aligned: the class is 0xC0
-    // bytes (TUnk7F05ABDC::CreateInstance allocates 0xC0), not 0xBC.
+    // bytes (AModel::CreateInstance allocates 0xC0), not 0xBC.
     TVector4 m_vUnk20 __attribute__((aligned(16))); // 0x20..0x2F: the four floats fn_7F1EDF00 writes
     TFLOAT m_fUnk30;       // 0x30: AProjectileVlad's charge spread
     TUINT8 m_aUnk34[0xC];  // 0x34..0x3F
@@ -100,11 +100,11 @@ public:
     // setters apply (AModelInstance::HasFXMaterial).
     TINT HasFXMaterial();
     void SetBoundingSphere(const TVector4 &a_rVec);
-    // Sets the vector at 0x20 (TUnk7F1D9EBC's glow scale goes through an
+    // Sets the vector at 0x20 (APhaseGlow's glow scale goes through an
     // inline like this: the copy reads the source from the frame).
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk50(const TVector4 &a_rVec) TSTRIPPED;
-    // The three lighting vectors (TUnk7F053798::LightInstance).
+    // The three lighting vectors (AModelLighting::LightInstance).
     void SetUnk60(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk70(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk80(const TVector4 &a_rVec) TSTRIPPED;

@@ -4,19 +4,19 @@
 #include "game/ANTCharEntity.h"
 #include "toshi/T2DynamicVector.h"
 
-struct TUnkHudPair;
+struct AHudPair;
 #include "game/TUnk7F0124B0.h"
-class TUnk7F1E6BEC;
+class AMissileEffect;
 class AShield;
-class TUnk7F1E5D34;
-class TUnk7F1E6BEC;
+class ADizzyStars;
+class AMissileEffect;
 class APropBomb;
 class AAbilityPod;
 struct TUnk7F09D4ECQuery;
 class AAnimationBreakpoint;
-class TUnk7F01DBCC;
+class APlayerMarkerHudElement;
 class AFollowPositions;
-class TUnk7F08861C;
+class ATargetMarkers;
 class ALocationIcon;
 
 // A player entity (0x540 bytes; its unit is game/Unk7F09B16C.cpp, its
@@ -83,7 +83,7 @@ public:
     TINT StartPossession(ANTCharEntity *a_pTarget);
     TINT GetPossessionCost();
 
-    void CreateHUD(TUnkHudPair a_oPos, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
+    void CreateHUD(AHudPair a_oPos, AHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1,
                      TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
     void AddEnergy(TINT a_iUnk);
     void ClearVoice();
@@ -103,9 +103,9 @@ public:
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
     TINT IsInsideObstacle();
     void ResetHeldPropLook();
-    // TUnk7F01D234's functions (game/ACamera.cpp), called on this object.
-    void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__12TUnk7F01D234");
-    void ReleaseWeaponPicture() __asm__("ReleaseWeaponPicture__12TUnk7F01D234");
+    // ACharacterHudElement's functions (game/ACamera.cpp), called on this object.
+    void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__20ACharacterHudElement");
+    void ReleaseWeaponPicture() __asm__("ReleaseWeaponPicture__20ACharacterHudElement");
     // Called by APlayerInputComponent when a controller event stops its repeats.
     void StruggleAgainstChains();
     void SetShielding(TINT a_iUnk);
@@ -119,7 +119,7 @@ public:
     void Respawn(ANTWorldEntity *a_pSender);
     void DropTokens(ANTWorldEntity *a_pSender);
     // Holds the walker's chains that caught this player (TNULL: freed).
-    void SetChains(class TUnk7F1EA950 *a_pChains);
+    void SetChains(class AWalkerChains *a_pChains);
     void SpawnAndPossess();
     void CommandAttackTarget();
     void CommandUseSeesaw(class APropSeesaw *a_pSeesaw);
@@ -159,7 +159,7 @@ public:
     void EndPossession();
 
     // fn_7F09B870: adds a component to the list at 0x510.
-    void AddComponent(TUnk7F08861C *a_pComponent);
+    void AddComponent(ATargetMarkers *a_pComponent);
 
     // The aiming direction (see APlayerEntity.cpp).
     static TVector4 GetAimDirection(APlayerEntity *a_pPlayer, const TVector4 &a_rcFrom);
@@ -255,12 +255,12 @@ public:
     TINT m_iUnk394;                  // 0x394
     TFLOAT m_fUnk398;                // 0x398
     TINT m_iUnk39C;                  // 0x39C
-    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (TUnk80195D14::HasChosen)
+    TINT m_iUnk3A0;                  // 0x3A0: compared with a controller slot (APlayerManager::HasChosen)
     TINT m_iUnk3A4;                  // 0x3A4
     AShield *m_pUnk3A8;              // 0x3A8: the player's shield
     AShield *m_pUnk3AC;              // 0x3AC: the invulnerability shield
-    TUnk7F1E6BEC *m_pUnk3B0;         // 0x3B0: a ribbon effect
-    TUnk7F1E5D34 *m_pUnk3B4;         // 0x3B4: the hand effect
+    AMissileEffect *m_pUnk3B0;         // 0x3B0: a ribbon effect
+    ADizzyStars *m_pUnk3B4;         // 0x3B4: the hand effect
     TINT m_iUnk3B8;                  // 0x3B8
     TINT m_iUnk3BC;                  // 0x3BC
     TUINT8 m_aUnk3C0[0x4];           // 0x3C0..0x3C3
@@ -287,13 +287,13 @@ public:
     ANTWorldEntity *m_pUnk434;       // 0x434: the lever being pulled (slot 138 tells it)
     TUINT8 m_aUnk438[0x43C - 0x438]; // 0x438..0x43B
     TFLOAT m_fUnk43C;                // 0x43C
-    TINT m_iUnk440;                  // 0x440: the effect slot (a TUnk7F1F8870 *)
+    TINT m_iUnk440;                  // 0x440: the effect slot (a APowerupEffect *)
     AWeapon *m_pUnk444;              // 0x444: the weapon in use (Danny stores his ghost fist)
     TINT m_iUnk448;                  // 0x448
     ANTCharEntity *m_pUnk44C;      // 0x44C: the character Danny possesses (ADannyBehaviour's slot 25)
     TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
     TINT m_iUnk454;                  // 0x454
-    TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
+    APlayerMarkerHudElement *m_pUnk458;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
     TUnk7F0124B0 m_oUnk45C;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads
@@ -308,7 +308,7 @@ public:
     TFLOAT m_fUnk504;                // 0x504
     TINT m_iUnk508;                  // 0x508
     TINT m_iUnk50C;                  // 0x50C
-    T2DynamicVector<TUnk7F08861C *> *m_pUnk510; // 0x510: the five target-finding components
+    T2DynamicVector<ATargetMarkers *> *m_pUnk510; // 0x510: the five target-finding components
     TINT m_iUnk514;                  // 0x514: the action button was held while possessing
     TFLOAT m_fUnk518;                // 0x518
     AFollowPositions *m_pUnk51C;         // 0x51C

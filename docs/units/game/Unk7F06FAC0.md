@@ -5,22 +5,22 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 <!-- archive: L1490-L1490 -->
 - Its `.rodata` is 0x80052AE0-0x80052BA8: the class name ends at 0x80052BA8 and the second `"bad_alloc"`, TRenderName's `[ERROR] ...` message, the two HAL names and the 1.0f at 0x80052C20 belong to `game/Unk7F06FAC0.cpp`. `lbl_80052B90` had to be split at 0x80052BA8. All of this unit's strings and constants are emitted by four `static TSTRIPPED` stand-ins for code the original linker removed: an empty name (the four zero bytes at 0x80052AEC), the floats 0.5/10.0/1.0, the four `"Touched ..."` strings, and -1.0f. The empty name is a parse-time string, so the stand-in must be declared before `GetClass`; making the stand-ins `static` keeps GCC's `_GLOBAL_.I/.D` names based on `GetClass`.
 
-## game/Unk7F06FAC0.cpp (0x7F06FAC0-0x7F07496C): TUnk80195960, the camera controller (NonMatching)
+## game/Unk7F06FAC0.cpp (0x7F06FAC0-0x7F07496C): ACameraController, the camera controller (NonMatching)
 
 <!-- archive: L12087-L12087 -->
-- The unit is one class: `TUnk80195960` (include/game/TUnk80195960.h), an `ANTWorldEntityAnimated` (0x560 bytes) whose pointer is in `lbl_80195960`. It follows the players with the game `ACamera` (`m_pUnk164`) in five modes (`m_iUnk160`: 0 follow, 1 average of the players, 2 free/scripted, 3 fly-through model "ss_cam_pr"/"ss_cam", 4 a second animated model). Its vtable is `lbl_80052D98` (86 slots; it overrides 1, 5, 6, 11 and adds 81-84). `TUnk7F06FAC0` (include/game/TUnk7F06FAC0.h) is the 0x30-byte timed shake entry; the constructor keeps ten of them at 0x1E0.
+- The unit is one class: `ACameraController` (include/game/ACameraController.h), an `ANTWorldEntityAnimated` (0x560 bytes) whose pointer is in `lbl_80195960`. It follows the players with the game `ACamera` (`m_pUnk164`) in five modes (`m_iUnk160`: 0 follow, 1 average of the players, 2 free/scripted, 3 fly-through model "ss_cam_pr"/"ss_cam", 4 a second animated model). Its vtable is `lbl_80052D98` (86 slots; it overrides 1, 5, 6, 11 and adds 81-84). `TUnk7F06FAC0` (include/game/TUnk7F06FAC0.h) is the 0x30-byte timed shake entry; the constructor keeps ten of them at 0x1E0.
 
 <!-- archive: L12088-L12088 -->
-- The singleton store/clear is an empty second base (`TUnk80195960Singleton`, as `TSingleton<T>` would be; it can't be that template because `ms_pSingleton` keeps its address name). It puts the store between `ANTWorldEntityAnimated`'s constructor and the vtable stores, and the clear after the members' destructors but before the base destructor: this is what made the destructor match.
+- The singleton store/clear is an empty second base (`ACameraControllerSingleton`, as `TSingleton<T>` would be; it can't be that template because `ms_pSingleton` keeps its address name). It puts the store between `ANTWorldEntityAnimated`'s constructor and the vtable stores, and the clear after the members' destructors but before the base destructor: this is what made the destructor match.
 
 <!-- archive: L12089-L12089 -->
-- Verified (26 of 60 by `fncmp.py --all`): fn_7F06FB10, 7F070DB4, 7F070F60, 7F070FF4, 7F0710C4, 7F071614, 7F071634, 7F071664, 7F07186C, 7F07196C/70/74, 7F071F60, 7F07293C, 7F0729A4, 7F073004, 7F07300C, 7F073074, 7F0730D4, 7F073500, 7F073538, 7F0736D4, 7F073968, 7F0748A0, 7F074914, 7F074940. fn_7F07169C (slot 6) has 0 differing instructions but is UNVERIFIED (its two function-local statics, `lbl_80197374` and its guard `lbl_80197378`, are not named yet). The destructor (`_._12TUnk80195960` = fn_7F070468) differs only in the vtable bytes ($$) until the vtable's other overrides exist.
+- Verified (26 of 60 by `fncmp.py --all`): fn_7F06FB10, 7F070DB4, 7F070F60, 7F070FF4, 7F0710C4, 7F071614, 7F071634, 7F071664, 7F07186C, 7F07196C/70/74, 7F071F60, 7F07293C, 7F0729A4, 7F073004, 7F07300C, 7F073074, 7F0730D4, 7F073500, 7F073538, 7F0736D4, 7F073968, 7F0748A0, 7F074914, 7F074940. fn_7F07169C (slot 6) has 0 differing instructions but is UNVERIFIED (its two function-local statics, `lbl_80197374` and its guard `lbl_80197378`, are not named yet). The destructor (`_._17ACameraController` = fn_7F070468) differs only in the vtable bytes ($$) until the vtable's other overrides exist.
 
 <!-- archive: L12090-L12090 -->
 - The list functions fn_7F074788, 7F0747B4, 7F0747C8, 7F0747FC, 7F07484C, 7F074854, 7F074864, 7F07486C are `T2DList<TUnk7F06FAC0Node>` template copies (`PushBack`, `IsEmpty`, `PopFront`, `DeleteAll`, `Iterator::operator*`, `Iterator(const T2DList *)`, `Iterator(Node *)`, `PopBack`). They compare equal when the compiled copies (`template class T2DList<TUnk7F06FAC0Node>;` added to a scratch copy of the source) are paired by hand with `fncmp.py SYM=TGT`. `DeleteAll` needs the node to have a user-declared destructor (`~TUnk7F06FAC0Node() {}`): without one `delete` skips the null check. A `T2DList` array of empty-constructor elements (`TUnk7F06FAC0() {}`, `TVector4() {}`) gives the empty `mtctr`/`bdnz` loops in the constructor.
 
 <!-- archive: L12091-L12091 -->
-- fn_7F06FB78 (constructor, `TUnk80195960(void *)`) has the same instruction count as the original (572) and the same call order; 186 words differ, mostly the order of the TRef acquire code for the model at 0xD0 (the original has two copies of it, one in each branch of the animation lookup, then a shared `Connect`) and `m_vUnk1B0`, which the original copies by words (`TVector2`'s copy constructor copies floats). Use `GetModelInstance()` for `TRef` temporaries: `GetModelRef()` returns a counted copy and adds 70 instructions per use.
+- fn_7F06FB78 (constructor, `ACameraController(void *)`) has the same instruction count as the original (572) and the same call order; 186 words differ, mostly the order of the TRef acquire code for the model at 0xD0 (the original has two copies of it, one in each branch of the animation lookup, then a shared `Connect`) and `m_vUnk1B0`, which the original copies by words (`TVector2`'s copy constructor copies floats). Use `GetModelInstance()` for `TRef` temporaries: `GetModelRef()` returns a counted copy and adds 70 instructions per use.
 
 <!-- archive: L12092-L12092 -->
 - Idioms that fixed matches: an inline bool as `x != TNULL ? 1 : 0` (fn_7F070DB4, `li r0,1 / bne / li r0,0`); `!(a <= b)` and `!(a >= b)` chains for float tests that branch past the body (fn_7F073968); an inline `Dot3(const TVector4 &, const TVector4 &)` takes its operands through pointers (`addi r10, r3, 0x1A0`); `TVector4 *p = array; ...; TVector4 *pDest = p + i; *pDest = v;` gives `addi r11, r3, 0x3F0` ... `add r9, r11, r6` (fn_7F0730D4); placing `lbl_80197380 = x` before the multiply swaps the float registers (fn_7F0748A0); `TPString8Static`'s constructor is called through a free function with the constructor's mangled name as its `__asm__` label (a placement `new` adds a null check); `oSet = ptr` on a default `TRef` (not `TRef oSet(ptr)`) puts the pointer load after the zero store.
@@ -43,7 +43,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## Small fixes from the one-instruction-longer list
 
 <!-- archive: L18016-L18021 -->
-- `TUnk80195960::MoveBack/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
+- `ACameraController::MoveBack/7F07123C/7F071384/7F0714CC` (game/Unk7F06FAC0.cpp,
   the free camera's move steps) build the new position in a local and
   store it with `SetTranslation(vNew)` through a reloaded `m_pUnk164`. The
   four pans and `GetForward` verify with an inline `CopyCameraAxis` that
@@ -67,7 +67,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   `_GLOBAL_.I/D.Init__12TUnk7F06FAC0RC8TVector4ffiff`.
 
 <!-- archive: L21447-L21448 -->
-- `TUnk80195960::GetUnk1A0` is `TSTRIPPED` and defined inline after the class
+- `ACameraController::GetUnk1A0` is `TSTRIPPED` and defined inline after the class
   (the unit writes every inline member; the original has no copy).
 
 <!-- archive: L21449-L21451 -->

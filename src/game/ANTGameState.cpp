@@ -4,12 +4,12 @@
 #include <new>
 #include "game/ANTGameState.h"
 #include "game/AInGameMainMenuState.h"
-#include "game/TUnk801956A0.h"
+#include "game/AInputDeviceManager.h"
 
-#include "game/TUnk801956B4.h"
+#include "game/AJoinManager.h"
 
 // The first function of game/Unk7F012F1C.cpp: a command 7 for any event.
-TUnkCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
+ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
 
 // The game state controller (as in src/game/AGameState.cpp).
 class AGameStateController {
@@ -35,15 +35,15 @@ TBOOL ANTGameState::OnDeviceRemoved(void *a_pUnk)
 
 TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
 {
-    if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
-        TUnkCommand oCommand = TUnk801956A0::ms_pSingleton->GetCommandFor(static_cast<TInputDevice *>(a_pInputEvent));
-        TUnk801956B4::ms_pSingleton->AddJoined(&oCommand);
+    if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iUnkEC) {
+        ADeviceCommand oCommand = AInputDeviceManager::ms_pSingleton->GetCommandFor(static_cast<TInputDevice *>(a_pInputEvent));
+        AJoinManager::ms_pSingleton->AddJoined(&oCommand);
     }
 
-    TUnkCommand oCommand = MakeNoDeviceCommand(a_pInputEvent);
+    ADeviceCommand oCommand = MakeNoDeviceCommand(a_pInputEvent);
 
     if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
-        if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {
+        if (AJoinManager::IsSingletonCreated() && !AJoinManager::ms_pSingleton->m_iUnkEC) {
             AInGameMainMenuState *pState = new AInGameMainMenuState(5, oCommand);
             pState->SetInputEvent(a_pInputEvent);
             AGameStateController::ms_pSingleton->PushState(pState);

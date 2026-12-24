@@ -7,7 +7,7 @@
 #include "game/AAINetwork.h"
 
 class ANTWorldEntity;
-class TUnk7F01FCE8;
+class ACameraManager;
 class AAINode;
 
 // The 0xFE0-byte object at APlayerBehaviour+0x130: the target search state.

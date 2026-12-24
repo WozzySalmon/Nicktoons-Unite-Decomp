@@ -2,7 +2,7 @@
 #define GAME_ASHIELDDANNY_H
 
 #include "game/AShield.h"
-#include "game/TUnk7F1F0768.h"
+#include "game/AShieldGhostEffect.h"
 
 // Danny's shield (0x1A0 bytes): it adds three small ghost effects at 0x180
 // and three impact effects in AShield's m_apUnk150 array. Its primary vtable
@@ -24,7 +24,7 @@ public:
     // "bad_alloc": the inline member that used it was removed by the linker.
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TUnk7F1F0768 m_aGhost[3]; // 0x180, 0x188, 0x190
+    AShieldGhostEffect m_aGhost[3]; // 0x180, 0x188, 0x190
     TUINT8 m_aUnk198[0x8];    // 0x198..0x19F
 };
 

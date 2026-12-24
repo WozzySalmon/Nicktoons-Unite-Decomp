@@ -69,7 +69,7 @@ public:
     virtual const TCHAR *GetCharacterName(); // slot 195
     virtual TINT GetNumIdleAnimations(); // slot 196
     virtual TINT PlayIdleAnimation(TINT a_iUnk); // slot 197
-    // Slot 199, Jimmy's own: TUnk80195C40::IsUnlocked for weapon 9 (slot
+    // Slot 199, Jimmy's own: AWeaponManager::IsUnlocked for weapon 9 (slot
     // 192 tests it).
     virtual TINT HasQuarterBackGear(); // slot 199
 

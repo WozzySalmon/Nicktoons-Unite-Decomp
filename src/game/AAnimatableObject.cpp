@@ -7,14 +7,14 @@
 #define AANIMATABLEOBJECT_CPP
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpoint.h"
-#include "game/TUnk7F021D50.h"
-#include "game/TUnk7F022F6C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AAnimatableObjectType.h"
+#include "game/ANamedAnimation.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F2A7624.h"
 #include "toshi/TStringManager.h"
 
 // The model manager (AApplication+0x40).
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS_NORUNTIME(AAnimatableObject, TObject, 0x10000, 1);
 
@@ -52,7 +52,7 @@ AAnimatableObject::~AAnimatableObject()
 // a register, not as r1 + 8 (docs/prodg/regs_loads_stores.md). What else the
 // type is isn't known.
 struct TUnk7F0206E8Events {
-    TUnk7F022DFCList m_oList;
+    AAnimationEventList m_oList;
 };
 
 TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
@@ -61,7 +61,7 @@ TBOOL AAnimatableObject::Update(TFLOAT a_fDeltaTime)
         TUnk7F0206E8Events oEvents;
         m_oUnk18.Update(a_fDeltaTime, oEvents.m_oList);
         UpdateAnimControllers(a_fDeltaTime);
-        TUnk7F022DFCList *pEvents = &oEvents.m_oList;
+        AAnimationEventList *pEvents = &oEvents.m_oList;
         TUnk7F022DFC *pEvent = pEvents->m_aEvents;
         TINT iNumEvents = pEvents->Size();
         if (iNumEvents > 0) {
@@ -83,7 +83,7 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
 {
     m_iUnk10 = a_iUnk10;
     m_pType = TNULL;
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     m_refModelInstance = pManager->CreateInstance(TString8(a_szName));
     if (m_refModelInstance) {
         TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
@@ -93,17 +93,17 @@ TBOOL AAnimatableObject::CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, T
         m_oUnk18.SetSkeletonInstance(m_refModelInstance->m_pUnk04->m_pModelInstance->m_pSkeletonInstance);
         m_refAnimationSet = new ANamedAnimationSet(&lbl_80197624);
         ANamedAnimationSet *pSet = m_refAnimationSet;
-        pSet->m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "default", TNULL);
+        pSet->m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), "default", TNULL);
         m_oUnk18.m_pNamedAnimationSet = m_refAnimationSet;
     }
     return m_bCreated;
 }
 
-TBOOL AAnimatableObject::CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk)
+TBOOL AAnimatableObject::CreateFromType(AAnimatableObjectType *a_pType, TINT a_iUnk10, TINT a_iUnk)
 {
     m_iUnk10 = a_iUnk10;
     m_pType = a_pType;
-    m_refModelInstance = lbl_801958A0->CreateInstanceOf((TUnk7F05ABDC *)a_pType->m_pUnk20);
+    m_refModelInstance = lbl_801958A0->CreateInstanceOf((AModel *)a_pType->m_pUnk20);
     if (m_refModelInstance) {
         TUnk7F2A7624 *pTransform = m_refModelInstance->m_pUnk04;
         pTransform->m_uiFlags70 |= 4;
@@ -117,18 +117,18 @@ TBOOL AAnimatableObject::CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TI
 
 TBOOL AAnimatableObject::HasAnimation(const TPString8 &a_rcName) const
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
+    ANamedAnimation *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     return pAnimation != TNULL;
 }
 
-TUnk7F02496C *AAnimatableObject::PlayAnimation(const TPString8 &a_rcName)
+AToshiAnimationRef *AAnimatableObject::PlayAnimation(const TPString8 &a_rcName)
 {
     return TryPlayAnimation(a_rcName);
 }
 
-TUnk7F02496C *AAnimatableObject::TryPlayAnimation(const TPString8 &a_rcName)
+AToshiAnimationRef *AAnimatableObject::TryPlayAnimation(const TPString8 &a_rcName)
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
+    ANamedAnimation *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     if (pAnimation == TNULL)
         return TNULL;
     return m_oUnk18.PlayAnim(a_rcName, -1.0f);
@@ -136,7 +136,7 @@ TUnk7F02496C *AAnimatableObject::TryPlayAnimation(const TPString8 &a_rcName)
 
 TBOOL AAnimatableObject::StopAnimation(const TPString8 &a_rcName)
 {
-    TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
+    AToshiAnimationRef *pRef = m_oUnk18.FindAnimationRef(a_rcName);
     if (pRef)
         return m_oUnk18.StopRef(pRef);
     return TFALSE;
@@ -154,7 +154,7 @@ TBOOL AAnimatableObject::IsAnimationDone(const TPString8 &a_rcName)
 
 TFLOAT AAnimatableObject::GetAnimationTime(const TPString8 &a_rcName)
 {
-    TUnk7F02496C *pRef = m_oUnk18.FindAnimationRef(a_rcName);
+    AToshiAnimationRef *pRef = m_oUnk18.FindAnimationRef(a_rcName);
     if (pRef)
         return m_oUnk18.GetRefTime(pRef);
     return 0.0f;
@@ -166,7 +166,7 @@ static TSTRIPPED TFLOAT AAnimatableObject_StrippedZero() { return 0.0f; }
 
 TFLOAT AAnimatableObject::GetAnimationDuration(const TPString8 &a_rcName)
 {
-    TUnk7F022F6C *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
+    ANamedAnimation *pAnimation = m_oUnk18.GetNamedAnimationSet()->GetAnimation(a_rcName);
     if (pAnimation)
         return pAnimation->m_fUnk28;
     return -1.0f;
@@ -174,7 +174,7 @@ TFLOAT AAnimatableObject::GetAnimationDuration(const TPString8 &a_rcName)
 
 TBOOL AAnimatableObject::SetAnimationSpeed(const TPString8 &a_rcName, TFLOAT a_fSpeed)
 {
-    TUnk7F02496C *pRef = m_oUnk18.FindRef(m_oUnk18.m_llAnimRefs, a_rcName);
+    AToshiAnimationRef *pRef = m_oUnk18.FindRef(m_oUnk18.m_llAnimRefs, a_rcName);
     if (pRef)
         return m_oUnk18.SetRefSpeed(pRef, a_fSpeed);
     return TFALSE;
@@ -184,7 +184,7 @@ void AAnimatableObject::KillAllAnimations()
 {
     TUnk7F0206E8Events oEvents;
     m_oUnk18.KillAllAnimations(oEvents.m_oList);
-    TUnk7F022DFCList *pEvents = &oEvents.m_oList;
+    AAnimationEventList *pEvents = &oEvents.m_oList;
     TUnk7F022DFC *pEvent = pEvents->m_aEvents;
     TINT iNumEvents = pEvents->Size();
     if (iNumEvents > 0) {
@@ -201,6 +201,6 @@ void AAnimatableObject::SetVisible(TINT a_iUnk)
     m_refModelInstance->SetVisible(a_iUnk);
 }
 
-inline TUnk7F022DFCList::~TUnk7F022DFCList()
+inline AAnimationEventList::~AAnimationEventList()
 {
 }

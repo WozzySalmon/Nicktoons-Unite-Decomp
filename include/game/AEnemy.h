@@ -6,7 +6,7 @@ class AAnimationBreakpoint;
 #include "game/ATriggerUtil.h"
 #include "toshi/TDList.h"
 #include "toshi/TBitField.h"
-#include "game/TUnk7F0958F0.h"
+#include "game/AAttackSlots.h"
 
 class TPString8;
 class AEnemyTrigger;
@@ -92,7 +92,7 @@ public:
     virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
     virtual TINT IsKnockedDown(); // slot 158: the schedules test its result
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom); // slot 159
-    virtual void SetLure(class TUnk7F129738 *a_pUnk); // slot 160
+    virtual void SetLure(class ADoodleLure *a_pUnk); // slot 160
     virtual TBOOL HasLureStarted(); // slot 161
     virtual void SetLureStarted(TBOOL a_bOn); // slot 162
     virtual TBOOL HasLureEnded(); // slot 163
@@ -129,14 +129,14 @@ public:
     // times of slot 157.
     TBitField<32> m_oUnk300;
     TUINT8 m_aUnk304[0xC];    // 0x304..0x30F
-    TUnk7F0958F0 m_oUnk310;   // 0x310..0x39F (0x90 bytes with its alignment)
+    AAttackSlots m_oUnk310;   // 0x310..0x39F (0x90 bytes with its alignment)
     TINT m_iUnk3A0;           // 0x3A0: slot 158 returns it
     TFLOAT m_fUnk3A4;         // 0x3A4
     TFLOAT m_fUnk3A8;         // 0x3A8: the stun time (slot 157)
     TFLOAT m_fUnk3AC;         // 0x3AC
     TFLOAT m_fUnk3B0;         // 0x3B0
-    class TUnk7F1E5D34 *m_pUnk3B4; // 0x3B4: Jack's hand effect; the grunt's destructor releases it
-    class APropBreakable *m_pUnk3B8; // 0x3B8: the toy the enemy carries, from TUnk7F0C8CD0's pool (slots 167/168)
+    class ADizzyStars *m_pUnk3B4; // 0x3B4: Jack's hand effect; the grunt's destructor releases it
+    class APropBreakable *m_pUnk3B8; // 0x3B8: the toy the enemy carries, from AToyPool's pool (slots 167/168)
     TINT m_iUnk3BC;           // 0x3BC: the last attack kind; cleared by Unk7F0C70A8
     // 0x3C0: slot 46 (AEnemy's and APlankton's) stores the model's forward
     // axis here, scaled. (ADeathZone and AGiantClamBehaviour reach 0x3C4 from
@@ -149,7 +149,7 @@ public:
     TINT m_iUnk3D8;           // 0x3D8: the fewest pickups dropped; cleared by AGhostRat's slot 46
     TINT m_iUnk3DC;           // 0x3DC: the most pickups dropped; cleared by AGhostRat's slot 46
     TUINT m_uiUnk3E0;         // 0x3E0: the kind of pickup dropped (the enemy pool's spawn function sets it)
-    class TUnk7F129738 *m_pUnk3E4; // 0x3E4 (slot 160)
+    class ADoodleLure *m_pUnk3E4; // 0x3E4 (slot 160)
     TFLOAT m_fUnk3E8;         // 0x3E8
     TFLOAT m_fUnk3EC;         // 0x3EC
     // The trigger that spawned this enemy (AEnemyTrigger's slot 11).

@@ -2,7 +2,7 @@
 #define GAME_AJELLYFISH_HARVESTER_BEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 // The jellyfish harvester's behaviour (0x140 bytes, alignment 16). Its
 // parent is AEnemyBehaviour; tools/vtdiff.py against that class's vtable
@@ -40,17 +40,17 @@ public:
 
 inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F0E7E58()
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
+    return ABossData::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
 }
 
 inline TFLOAT AJellyFishHarvesterBehaviour::Unk7F0E7E68()
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
+    return ABossData::ms_pUnk80195B1C->m_pUnk8->m_afUnk10[1];
 }
 
 inline TFLOAT AJellyFishHarvesterBehaviour::GetSightRange()
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnk4->m_fUnkC;
+    return ABossData::ms_pUnk80195B1C->m_pUnk4->m_fUnkC;
 }
 
 #endif

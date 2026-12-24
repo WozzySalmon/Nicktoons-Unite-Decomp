@@ -1,19 +1,19 @@
 // Unit 0x7F00DD40-0x7F00E174: TUnk7F00DD40, an on/off option screen of the
-// main menu (include/game/TUnk7F00B270.h).
+// main menu (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 
 // The option's value: TTRUE when the toggle shows 0.
 extern TINT lbl_80195920 __asm__("lbl_80195920");
 
 TUnk7F00DD40::TUnk7F00DD40(AFrontEndMainMenuState *a_pState)
-    : TUnk7F00B270(a_pState, 2)
+    : AMainMenuScreen(a_pState, 2)
 {
     m_pToggle = TNULL;
     m_iUnk08 = 2;
@@ -28,7 +28,7 @@ void TUnk7F00DD40::Open()
         m_aEntries[i].m_iIndex = i;
     }
 
-    TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
+    TUnk8019565C34 *pLook = AHudData::ms_pSingleton->m_pUnk34;
     TUnk7F20F818 oEntry;
     oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
     oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
@@ -50,7 +50,7 @@ void TUnk7F00DD40::Open()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), BobColourLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
 TUnk7F00DD40::~TUnk7F00DD40()

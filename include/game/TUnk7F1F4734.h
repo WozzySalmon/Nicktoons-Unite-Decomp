@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F1F4734_H
 #define GAME_TUNK7F1F4734_H
 
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 // One of the three small shield effects allocated by
 // AShieldCalamitousCrocker's constructor: 0x40 bytes from TMalloc, vtable
@@ -9,7 +9,7 @@
 // The eight bytes after the 0x38-byte base make sizeof(this) the size the
 // original allocates, so the ordinary operator new emits TMalloc(0x40,...).
 // Its two overrides only call the base.
-class TUnk7F1F4734 : public TUnk7F1ED53C {
+class TUnk7F1F4734 : public AShieldEffect {
 public:
     TUnk7F1F4734();
     virtual ~TUnk7F1F4734();

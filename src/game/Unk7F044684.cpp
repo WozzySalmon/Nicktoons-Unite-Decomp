@@ -61,7 +61,7 @@ extern TINT g_iNoSample __asm__("lbl_80197C78");
 // Gives the other threads and the loading screen their turn while FMOD works.
 #define SOUNDBANK_WAIT() \
     do { \
-        TUnk7F28E5DC::ms_pInstance->RunCallback(); \
+        TLoadingCallback::ms_pInstance->RunCallback(); \
         TResetMonitor::ms_pSingleton->CheckReset(1); \
         TThread::Sleep(5); \
     } while (0)
@@ -78,7 +78,7 @@ ASoundBankFile::~ASoundBankFile()
 TINT ASoundBankFile::LoadSounds()
 {
     TINT iResult = 0;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TFileManager *pFileManager = TFileManager::ms_pSingleton;
     TString8 strFile(*(const TString8 *)m_strPath, TNULL);
     strFile.Concat(".");
@@ -226,7 +226,7 @@ TINT ASoundBankSamples::LoadSounds()
         strExtension = ms_strExtension.m_pBuffer;
     else
         strExtension = *(const TString8 *)m_strExtension;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     ASoundFileSystem *pFileSystem = g_pSoundFileSystem;
     TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
     {
@@ -341,7 +341,7 @@ TINT ASoundBankDir::LoadSounds()
         strExtension = ms_strExtension.m_pBuffer;
     else
         strExtension = *(const TString8 *)m_strExtension;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     ASoundFileSystem *pFileSystem = g_pSoundFileSystem;
     TString8 strDirectory(*(const TString8 *)m_strPath, TNULL);
     TINT iCount = 0;

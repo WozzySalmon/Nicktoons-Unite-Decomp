@@ -4,8 +4,8 @@
 #include "game/ATimmyWeapon.h"
 
 class AAnimatableObject;
-class TUnk8019599CInner;
-class TUnk7F1E6BEC;
+class APlayerData;
+class AMissileEffect;
 class TUnk7F069724;
 
 // Timmy's Cleft the Boy Chin Wonder weapon (0x48 bytes, constructor
@@ -44,9 +44,9 @@ public:
 
     TINT m_bOut;                         // 0x10: SetFiring's argument
     AAnimatableObject *m_pChin;          // 0x14: "timmychin"
-    TUnk8019599CInner *m_pUnk18;         // 0x18: TUnk8019599C's 0x20
+    APlayerData *m_pUnk18;         // 0x18: AGameplayData's 0x20
     TINT m_iFingerBone;                  // 0x1C: "c_chin_finger02"
-    TUnk7F1E6BEC *m_pShot;               // 0x20
+    AMissileEffect *m_pShot;               // 0x20
     TRef<AModelInstance> m_aTrails[4];   // 0x24: "fx_ttchintrail"
     TFLOAT m_afTrailTimes[4];            // 0x34
     TUnk7F069724 *m_pUnk44;              // 0x44

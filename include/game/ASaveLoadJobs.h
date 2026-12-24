@@ -10,7 +10,7 @@
 class TKeyframeLibrary;
 
 // The classes are in the original's order (it sets the order of the
-// vtables and of the inline destructors in game/TUnk80195F10.cpp). The
+// vtables and of the inline destructors in game/AAssetStreaming.cpp). The
 // stream jobs that aren't OpenBarnyard's have no counterparts in the
 // available Toshi sources; they are named after their Process functions. Each is a
 // TTRBStreamJob that, once its file is read on the stream thread, queues one

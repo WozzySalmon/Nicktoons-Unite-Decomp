@@ -4,9 +4,9 @@
 #include "toshi/TRenderName.h"
 #include "game/AEnemyTrigger.h"
 #include "game/TUnk7F16C240.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
@@ -63,7 +63,7 @@ void AEnemyTrigger::Tick(TFLOAT a_fDeltaTime)
             if (m_aPairs[i].m_pEnemy != TNULL) {
                 if (m_aPairs[i].m_pEnemy->IsSpawned() != 1) {
                     m_aPairs[i].m_pWave->m_iUnk3C = 2;
-                    TUnk80195AE0::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
+                    AEnemyManager::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
                     m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
                     m_aPairs[i].m_pEnemy = TNULL;
                 } else {
@@ -99,7 +99,7 @@ void AEnemyTrigger::UpdateSpawning(TFLOAT a_fDeltaTime)
     if (fTime <= 0.0f) {
         TINT iCount = m_iUnk118;
         TFLOAT fDenom = (TFLOAT)(double)iCount;
-        m_fUnk114 = TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
+        m_fUnk114 = AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk04 / fDenom;
         m_iUnk118 = iCount + 1;
         TUnk7F0C84BC *pWave = &m_oWaves[m_iUnk11C];
         TINT iState = pWave->m_iUnk3C;
@@ -149,7 +149,7 @@ void AEnemyTrigger::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AEnemyTrigger::SpawnEnemy(TUnk7F0C7D64Pair *a_pPair, TUnk7F0C84BC *a_pWave)
 {
-    AEnemy *pEnemy = (AEnemy *)TUnk80195AE0::ms_pSingleton->SpawnEnemy(
+    AEnemy *pEnemy = (AEnemy *)AEnemyManager::ms_pSingleton->SpawnEnemy(
         a_pWave->m_iUnk00, a_pWave->m_vUnk10, a_pWave->m_qUnk20,
         a_pWave->m_ucUnk30, a_pWave->m_ucUnk31, a_pWave->m_pUnk40,
         a_pWave->m_ucUnk32, a_pWave->m_pUnk38, 1);
@@ -170,7 +170,7 @@ void AEnemyTrigger::RemoveEnemy(AEnemy *a_pEnemy)
     for (TINT i = 0; i < 20; i++) {
         if (m_aPairs[i].m_pEnemy == a_pEnemy) {
             m_aPairs[i].m_pWave->m_iUnk3C = 3;
-            TUnk80195AE0::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
+            AEnemyManager::ms_pSingleton->ReturnEnemy(m_aPairs[i].m_pEnemy);
             m_aPairs[i].m_pEnemy->m_pUnk3F0 = TNULL;
             m_aPairs[i].m_pEnemy = TNULL;
             return;
@@ -227,17 +227,17 @@ void AEnemyTrigger::PostCreate()
         // The wave's name, then the entity it names.
         if (m_oWaves.Data()[i].m_pUnk40 != TNULL)
             m_oWaves.Data()[i].m_pUnk40 = ANTWorldEntity::FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pUnk40, 0));
+                TPString8::Create(TStringPools::GetTPString8Pool(), (const TCHAR *)m_oWaves.Data()[i].m_pUnk40, 0));
         void *pEntity = m_oWaves.Data()[i].m_pUnk40;
         if (pEntity == TNULL && m_szUnk1C0 != 0) {
             ANTWorldEntity *pFound =
-                ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnk1C0, 0));
+                ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szUnk1C0, 0));
             if (pFound != TNULL)
                 m_oWaves.Data()[i].m_pUnk40 = pFound;
         }
         if (!((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->IsEmpty())
             m_oWaves.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(
-                TUnk80196050::GetTPString8Pool(), ((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->m_pBuffer, 0));
+                TStringPools::GetTPString8Pool(), ((const TString8 *)m_oWaves.Data()[i].m_strUnk34)->m_pBuffer, 0));
         else
             m_oWaves.Data()[i].m_pUnk38 = TNULL;
     }

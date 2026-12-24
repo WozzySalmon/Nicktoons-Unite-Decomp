@@ -10,17 +10,17 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AMusicManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D14.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
 #include "game/T2GUIPolygon.h"
-#include "game/TUnk7F1D0668.h"
+#include "game/AGUIElementStack.h"
 #include "toshi/TMath.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 
-#include "game/TUnk80195D1C.h"
+#include "game/ATokenManager.h"
 
 class AWeaponUpgradeState;
 
@@ -28,12 +28,12 @@ class AWeaponUpgradeState;
 
 // The 0xEC-byte elements the state puts at 0x60 (code in
 // game/Unk7F1CAEC0.cpp). Base T2GUIElement's virtuals are slots 1-11;
-// TUnk7F1CEFE4 adds slots 12-14, this class implements Unk11 and Unk13 and
+// AUpgradePanel adds slots 12-14, this class implements Unk11 and Unk13 and
 // adds a pure slot 15.
-class TUnk7F1CF054 : public TUnk7F1CEFE4 {
+class AUpgradeMenuPanel : public AUpgradePanel {
 public:
-    TUnk7F1CF054(AWeaponUpgradeState *a_pState);
-    virtual ~TUnk7F1CF054();
+    AUpgradeMenuPanel(AWeaponUpgradeState *a_pState);
+    virtual ~AUpgradeMenuPanel();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual void Layout();
@@ -58,7 +58,7 @@ public:
     TFLOAT m_fUnk84;            // 0x84: and height
     TINT m_iUnk88;              // 0x88
     T2GUIElement *m_pUnk8C;   // 0x8C
-    TUnk7F1D0668 m_oStack;      // 0x90
+    AGUIElementStack m_oStack;      // 0x90
     TFLOAT m_fUnkE4;            // 0xE4
     TFLOAT m_fUnkE8;            // 0xE8
 
@@ -72,14 +72,14 @@ public:
 // game/Unk7F1CAEC0.cpp). Their constructors are inlined where they are
 // used; TSTRIPPED keeps ProDG's out-of-line copies (written in the vtables'
 // unit) out of the code, as in the original.
-class TUnk7F1D06E4 : public TUnk7F1CF054 {
+class TUnk7F1D06E4 : public AUpgradeMenuPanel {
 public:
     TUnk7F1D06E4(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Layout();
     virtual TINT GetEntryAnswer(TINT a_iIndex);
 };
 
-class TUnk7F1D0704 : public TUnk7F1CF054 {
+class TUnk7F1D0704 : public AUpgradeMenuPanel {
 public:
     TUnk7F1D0704(AWeaponUpgradeState *a_pState) TSTRIPPED;
     virtual void Layout();
@@ -87,35 +87,35 @@ public:
 };
 
 inline TUnk7F1D06E4::TUnk7F1D06E4(AWeaponUpgradeState *a_pState)
-    : TUnk7F1CF054(a_pState)
+    : AUpgradeMenuPanel(a_pState)
 {
 }
 
 inline TUnk7F1D0704::TUnk7F1D0704(AWeaponUpgradeState *a_pState)
-    : TUnk7F1CF054(a_pState)
+    : AUpgradeMenuPanel(a_pState)
 {
 }
 
-class TUnk7F1D08E0;
-class TUnk7F203B2C;
+class AWeaponUpgradeList;
+class AButtonHint;
 class TUnk7F1D4F50;
 
 // The weapon upgrade screen's character selection (0x80 bytes, code in
 // game/Unk7F1D3A94.cpp; vtable lbl_80099FB0): a list of upgrades for each of
 // the four characters, a row of key prompts, and a hint. Its base is
-// TUnk7F1CEFE4 (not TUnk7F1CF054), as the constructor shows.
-class TUnk7F1D41B4 : public TUnk7F1CEFE4 {
+// AUpgradePanel (not AUpgradeMenuPanel), as the constructor shows.
+class AUpgradeListsPanel : public AUpgradePanel {
 public:
-    TUnk7F1D41B4(AWeaponUpgradeState *a_pState);
-    virtual ~TUnk7F1D41B4();
+    AUpgradeListsPanel(AWeaponUpgradeState *a_pState);
+    virtual ~AUpgradeListsPanel();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT GetAnswer();
 
     TBOOL MoveSelection(TINT a_iDirection, TINT a_iList);
 
-    TUnk7F1D08E0 *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
-    TUnk7F203B2C *m_apUnk60[4];   // 0x60: the prompts
+    AWeaponUpgradeList *m_apUnk50[4];   // 0x50: the lists (Danny, Bob, Timmy, Jimmy)
+    AButtonHint *m_apUnk60[4];   // 0x60: the prompts
     TUnk7F1D4F50 *m_pUnk70;       // 0x70: the hint
     T2GUIElement *m_pUnk74;     // 0x74: the row the prompts are in
     TINT m_iUnk78;                // 0x78: 13, or the result 0 or 1
@@ -162,7 +162,7 @@ public:
 
     T2GUIPolygon *m_pUnk58;   // 0x58
     T2GUIPolygon *m_pUnk5C;   // 0x5C
-    TUnk7F1CEFE4 *m_pUnk60;   // 0x60
+    AUpgradePanel *m_pUnk60;   // 0x60
     TINT m_iUnk64;            // 0x64
     TINT m_iUnk68;            // 0x68: current page
     TFLOAT m_fUnk6C;          // 0x6C: upgrade meter

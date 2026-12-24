@@ -1,5 +1,5 @@
 // Unit 0x7F08A78C-0x7F08ADB0: two player components derived from
-// TUnk7F08861C (include/game/TUnk7F08861C.h).
+// ATargetMarkers (include/game/ATargetMarkers.h).
 
 #include <new>
 #include "toshi/Defines.h"
@@ -9,15 +9,15 @@
 const char *Unk7F08A78CStripped() TSTRIPPED;
 const char *Unk7F08A78CStripped() { return ""; }
 
-#include "game/TUnk7F08A78C.h"
+#include "game/AShrinkMarkers.h"
 #include "toshi/TRenderName.h"
 #include "game/ANTEntityManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AEnemy.h"
 #include "game/AJellyFishHarvester.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk8019599C.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMemory.h"
 
 // ADanny::ms_oClass. Not through game/ADanny.h: its headers leave the
@@ -27,41 +27,41 @@ extern TClass g_oDannyClass __asm__("_6ADanny.ms_oClass");
 
 // The 0x50-byte object slot 4 allocates (constructor fn_7F089CDC, in the
 // next unit).
-class TUnk7F089CDC {
+class AShrinkMarker {
 public:
-    TUnk7F089CDC() __asm__("__12TUnk7F089CDC");
+    AShrinkMarker() __asm__("__13AShrinkMarker");
     TUINT8 m_aUnk00[0x50];
 };
 
-TUnk7F08A78C::TUnk7F08A78C(ANTWorldEntity *a_pOwner)
-    : TUnk7F08861C(a_pOwner)
+AShrinkMarkers::AShrinkMarkers(ANTWorldEntity *a_pOwner)
+    : ATargetMarkers(a_pOwner)
 {
 }
 
-TUnk7F08A78C::~TUnk7F08A78C() {}
+AShrinkMarkers::~AShrinkMarkers() {}
 
-TINT TUnk7F08A78C::GetMaxTargets()
+TINT AShrinkMarkers::GetMaxTargets()
 {
-    if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) != 0)
+    if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) != 0)
         return 5;
     return 1;
 }
 
-TFLOAT TUnk7F08A78C::GetRange()
+TFLOAT AShrinkMarkers::GetRange()
 {
-    TFLOAT fUnk = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98;
+    TFLOAT fUnk = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk98;
     return fUnk + GetOwner()->m_fUnk80;
 }
 
-void *TUnk7F08A78C::CreateMarker()
+void *AShrinkMarkers::CreateMarker()
 {
-    return new TUnk7F089CDC;
+    return new AShrinkMarker;
 }
 
-TINT TUnk7F08A78C::GetMode()
+TINT AShrinkMarkers::GetMode()
 {
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    if (pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(9), 9)) {
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
+    if (pManager->IsUnlocked(AWeaponManager::GetWeaponOwner(9), 9)) {
         ANTWorldEntity *pOwner = GetOwner();
         return pOwner == GetJimmy() ? 2 : 1;
     }
@@ -69,7 +69,7 @@ TINT TUnk7F08A78C::GetMode()
 }
 
 
-TINT TUnk7F08A78C::RateTarget(ANTWorldEntity &a_rTarget)
+TINT AShrinkMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&g_oDannyClass))
         return 0;
@@ -86,6 +86,6 @@ TINT TUnk7F08A78C::RateTarget(ANTWorldEntity &a_rTarget)
     return a_rTarget.CanBeShrunk() ? 2 : 0;
 }
 
-TINT TUnk7F08A78C::GetNumMarkers() { return 5; }
+TINT AShrinkMarkers::GetNumMarkers() { return 5; }
 
-TINT TUnk7F08A78C::GetMarkerSlot() { return 1; }
+TINT AShrinkMarkers::GetMarkerSlot() { return 1; }

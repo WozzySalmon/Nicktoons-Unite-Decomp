@@ -3,7 +3,7 @@
 
 #include "toshi/Defines.h"
 
-// The larger object at TUnk8019599C::m_pUnk4C. It is not the same object as
+// The larger object at AGameplayData::m_pUnk4C. It is not the same object as
 // the 0x38-byte TUnk7F039648 at AApplication+0x4C: AWeaponGhostFist reads
 // its eight floats at 0..0x1C, and AWeaponAirBlaster reads two more at 0x4C
 // and 0x50. Its constructor is not known, so the class is named after the pointer

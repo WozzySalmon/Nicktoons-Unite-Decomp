@@ -11,7 +11,7 @@
 #include "toshi/TMath.h"
 #include "game/APropShrinkable.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195870.h"
+#include "game/AStaticMeshManager.h"
 #include "game/AModelInstance.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ASoundManager.h"
@@ -42,7 +42,7 @@ APropShrinkable::~APropShrinkable()
     m_pUnk20 = m_pUnk144;
 
     if (m_oUnk110.Unk2C())
-        TUnk80195870::ms_pSingleton->RemoveMesh(&m_oUnk110);
+        AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oUnk110);
 
     if (m_pFilter->m_pList != TNULL)
         m_pFilter->m_pList->Destruct(3);
@@ -56,7 +56,7 @@ void APropShrinkable::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strModel;
     a_pProperties->GetValue(strModel, "ShrukenModel");
-    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    AStaticMeshManager *pManager = AStaticMeshManager::ms_pSingleton;
     {
         TString8 strName(strModel.GetString8().m_pBuffer);
         pManager->RegisterMesh(&strName, &m_oUnk110);

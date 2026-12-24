@@ -1,9 +1,9 @@
 #include <new>
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F221854.h"
+#include "game/AParticleSystemBase.h"
 
 
-TUnk7F221854::TUnk7F221854()
+AParticleSystemBase::AParticleSystemBase()
 {
     m_uiCount = 0;
     m_uiUnk2 = 0;
@@ -12,16 +12,16 @@ TUnk7F221854::TUnk7F221854()
     m_iUnk28 = 0;
 }
 
-TUnk7F221854::~TUnk7F221854() {}
+AParticleSystemBase::~AParticleSystemBase() {}
 
 
-void TUnk7F221854::SetUnk24(TINT a_iValue)
+void AParticleSystemBase::SetUnk24(TINT a_iValue)
 {
     m_iUnk24 = a_iValue;
     m_iUnk20 = 0;
 }
 
-void TUnk7F221854::SetCount(TINT a_iCount)
+void AParticleSystemBase::SetCount(TINT a_iCount)
 {
     TUINT16 uiCount = a_iCount;
     m_uiCount = uiCount;
@@ -32,7 +32,7 @@ void TUnk7F221854::SetCount(TINT a_iCount)
 // The corners are in the order (left, top), (right, top), (left, bottom),
 // (right, bottom) of the frame's rectangle in the sheet. Layout 2 (2x2)
 // numbers its frames top right, top left, bottom right, bottom left.
-void TUnk7F221854::GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout)
+void AParticleSystemBase::GetFrameUVs(TVector2 *a_pUV0, TVector2 *a_pUV1, TVector2 *a_pUV2, TVector2 *a_pUV3, TUINT a_uiFrame, TINT a_iLayout)
 {
     // One set of variables for the two grid layouts: the conversions are
     // then written straight into them (the original's registers), and the
@@ -193,11 +193,11 @@ void CutCorners(TUINT a_iMode, TFLOAT a_fT, TVector2 *a_pA, TVector2 *a_pB, TVec
 }
 
 
-void TUnk7F221854::Reset() { SetCount(0); }
+void AParticleSystemBase::Reset() { SetCount(0); }
 
-TBOOL TUnk7F221854::IsInView() { return IsVisible(&m_vUnk10, 7.0f); }
+TBOOL AParticleSystemBase::IsInView() { return IsVisible(&m_vUnk10, 7.0f); }
 
-TBOOL TUnk7F221854::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
+TBOOL AParticleSystemBase::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
 {
     TUnk7F221854View *pView = g_pUnk7F221854View;
     TUINT uiCount = pView->m_uiPlaneCount;
@@ -212,12 +212,12 @@ TBOOL TUnk7F221854::IsVisible(const TVector4 *a_pCentre, TFLOAT a_fRadius)
     return TTRUE;
 }
 
-inline TINT TUnk7F221854::GetDataSize(TINT a_iCount) { return a_iCount * 4; }
-inline TUINT16 TUnk7F221854::GetCount() { return m_uiCount; }
-inline TINT TUnk7F221854::Unk7F2220C4() { return 0; }
-inline void TUnk7F221854::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
-inline TFLOAT TUnk7F221854::Unk7F2220D4() { return 1.0f / 90000.0f; }
-inline void TUnk7F221854::Unk7F2220E0(TFLOAT, TFLOAT) {}
-inline TINT TUnk7F221854::Unk7F2220E4() { return 0; }
-inline void *TUnk7F221854::CreateSettings() { return TNULL; }
-inline void TUnk7F221854::ApplySettings() {}
+inline TINT AParticleSystemBase::GetDataSize(TINT a_iCount) { return a_iCount * 4; }
+inline TUINT16 AParticleSystemBase::GetCount() { return m_uiCount; }
+inline TINT AParticleSystemBase::Unk7F2220C4() { return 0; }
+inline void AParticleSystemBase::SetUnk2(TUINT16 a_uiValue) { m_uiUnk2 = a_uiValue; }
+inline TFLOAT AParticleSystemBase::Unk7F2220D4() { return 1.0f / 90000.0f; }
+inline void AParticleSystemBase::Unk7F2220E0(TFLOAT, TFLOAT) {}
+inline TINT AParticleSystemBase::Unk7F2220E4() { return 0; }
+inline void *AParticleSystemBase::CreateSettings() { return TNULL; }
+inline void AParticleSystemBase::ApplySettings() {}

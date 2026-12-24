@@ -7,14 +7,14 @@
 #include "game/AAnimatableObject.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AEnemy.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AParticle.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -31,7 +31,7 @@ TDEFINE_CLASS_NORUNTIME(APhaseSoldierSummon, ANTWorldEntityAnimated, 0x10000, 1)
 
 APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     : ANTWorldEntityAnimated(lbl_8019701C), m_iUnk150(0), m_fUnk154(0.0f), m_pUnk158(a_pOwner),
-      m_oUnk170(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
+      m_oUnk170(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk180, TVector4(1.0f, 0.0f, 0.804f, 1.0f), 0.0f),
       m_pUnk1E0(TNULL), m_pUnk1E4(TNULL), m_pUnk1E8(TNULL)
 {
     SetMatrix(TMatrix44::IDENTITY);
@@ -39,7 +39,7 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     oModel->SetBlendModeByClass();
     oModel->SetFXMaterialFlag(1);
     CreateAnimations();
-    m_refUnk15C = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_phasesoldierchargeglow", TNULL));
+    m_refUnk15C = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_phasesoldierchargeglow", TNULL));
     m_refUnk15C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk15C->m_uiUnk14 |= 0x10;
     m_refUnk15C->SetBlendModeAlpha();
@@ -53,7 +53,7 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
     if (m_refUnk15C) {
         AModelInstance *pModel = m_refUnk15C.Get();
         m_refUnk15C = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     {
         TRef<ANamedAnimationSet> oSet(m_pAnimD0->m_oUnk18.m_pNamedAnimationSet);
@@ -66,8 +66,8 @@ APhaseSoldierSummon::~APhaseSoldierSummon()
 void APhaseSoldierSummon::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk160 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk160 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk160->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk160);
@@ -78,27 +78,27 @@ void APhaseSoldierSummon::StartSummon()
     m_pAnimD0->PlayAnimation(lbl_80196E60);
     if (m_iUnk150 == 0) {
         m_iUnk150 = 1;
-        m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184;
+        m_fUnk154 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184;
         SetEffectOpacity(0.0f);
         SetVisible(1);
-        m_pUnk1E4 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
-        m_pUnk1E0 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pUnk1E4 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197154, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+        m_pUnk1E0 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (m_pUnk1E0) {
             AParticle *pParticle = ((AParticleSystemGeneric *)m_pUnk1E0)->GetEmitter(lbl_80196F40)->EmitOne();
             m_oUnk170.SetParticle(pParticle);
         }
         SetPosition(m_pUnk158->m_vTranslation);
     }
-    m_pUnk1E8 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197158, m_vTranslation,
+    m_pUnk1E8 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197158, m_vTranslation,
                                                           TVector4::VEC_NEGY, 1);
 }
 
 void APhaseSoldierSummon::StopSummon()
 {
     if (m_iUnk150 == 2) {
-        m_fUnk154 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188;
+        m_fUnk154 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk188;
     } else if (m_iUnk150 == 1) {
-        TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
         m_fUnk154 = pInner->m_fUnk188 * (1.0f - m_fUnk154 / pInner->m_fUnk184);
     }
     if (m_iUnk150 != 3 && m_pUnk1E8) {
@@ -134,7 +134,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
             m_iUnk150 = 2;
             SetEffectOpacity(1.0f);
         } else {
-            SetEffectOpacity(1.0f - fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk184);
+            SetEffectOpacity(1.0f - fTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk184);
         }
         break;
     }
@@ -144,7 +144,7 @@ void APhaseSoldierSummon::Tick(TFLOAT a_fDeltaTime)
         if (fTime <= 0.0f) {
             Stop();
         } else {
-            SetEffectOpacity(fTime / TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk188);
+            SetEffectOpacity(fTime / AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk188);
         }
         break;
     }

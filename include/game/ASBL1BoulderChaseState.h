@@ -2,10 +2,10 @@
 #define GAME_ASBL1BOULDERCHASESTATE_H
 
 #include "game/AMiniGameState.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
 #include "game/AWaypointEntity.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/TUnk80195670.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "toshi/T2DynamicVector.h"

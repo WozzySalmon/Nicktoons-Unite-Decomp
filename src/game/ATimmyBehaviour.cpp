@@ -10,7 +10,7 @@
 #include "game/AActorCarl.h"
 #include "game/ARandom.h"
 #include "game/ATimmyBehaviour.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 
 TDEFINE_CLASS(ATimmyBehaviour, APlayerBehaviour, 0x10000, 16);
 
@@ -37,15 +37,15 @@ TBOOL ATimmyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     switch (((ANTCharEntity *)m_pUnk0C)->m_iUnk174) {
     case 0:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk10;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk10;
         return TTRUE;
     case 2:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk18;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk18;
         return TTRUE;
     case 3:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk14;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk14;
         return TTRUE;
     default:
         return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);

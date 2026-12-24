@@ -1,17 +1,17 @@
-// Unit 0x7F00D43C-0x7F00DD40: TUnk7F00D59C, the main menu's save/load
-// screen (include/game/TUnk7F00B270.h), and the load object it opens.
+// Unit 0x7F00D43C-0x7F00DD40: ASaveLoadScreen, the main menu's save/load
+// screen (include/game/AMainMenuScreen.h), and the load object it opens.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TUtil.h"
-#include "game/TUnk7F00B270.h"
-#include "game/TUnk7F00BD3C.h"
+#include "game/AMainMenuScreen.h"
+#include "game/AMainMenuDialogState.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195D0C.h"
-#include "game/TUnk80195D1C.h"
+#include "game/ALivesManager.h"
+#include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
 
 // The object the load entry opens (0xB4 bytes). When the base is done:
@@ -19,15 +19,15 @@
 // says so, step 8); otherwise the screen goes back to its menu.
 class TUnk7F00D43C : public SaveLoadSKU {
 public:
-    TUnk7F00D43C(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory);
+    TUnk7F00D43C(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
     virtual ~TUnk7F00D43C() {}
     virtual void OnRemoval();
 
-    TUnk7F00D59C *m_pScreen;   // 0xAC
+    ASaveLoadScreen *m_pScreen;   // 0xAC
     ASaveFile *m_pMemory;   // 0xB0
 };
 
-TUnk7F00D43C::TUnk7F00D43C(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory)
+TUnk7F00D43C::TUnk7F00D43C(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
@@ -48,7 +48,7 @@ void TUnk7F00D43C::OnRemoval()
         }
 
         if (bFound) {
-            TUnk7F00AFB8 *pNext = new TUnk7F00AFB8(m_pScreen->m_pState, m_pMemory);
+            ALoadGameScreen *pNext = new ALoadGameScreen(m_pScreen->m_pState, m_pMemory);
             m_pScreen->SwitchTo(pNext);
         } else {
             m_pScreen->DeleteMemory();
@@ -60,8 +60,8 @@ void TUnk7F00D43C::OnRemoval()
     }
 }
 
-TUnk7F00D59C::TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
-    : TUnk7F00B270(a_pState, 2)
+ASaveLoadScreen::ASaveLoadScreen(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
+    : AMainMenuScreen(a_pState, 2)
 {
     m_pMemory = TNULL;
     m_iSaveAnswer = 0;
@@ -73,7 +73,7 @@ TUnk7F00D59C::TUnk7F00D59C(AFrontEndMainMenuState *a_pState, TBOOL a_bCheck)
 void SetSaveMenuStep2(void *a_pData);
 void SetSaveMenuStep4(void *a_pData);
 
-void TUnk7F00D59C::Open()
+void ASaveLoadScreen::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
@@ -84,23 +84,23 @@ void TUnk7F00D59C::Open()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
-TUnk7F00D59C::~TUnk7F00D59C()
+ASaveLoadScreen::~ASaveLoadScreen()
 {
 }
 
-void TUnk7F00D59C::Close()
+void ASaveLoadScreen::Close()
 {
 }
 
-TBOOL TUnk7F00D59C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL ASaveLoadScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00D59C::UseSlotZero()
+void ASaveLoadScreen::UseSlotZero()
 {
     TINT iSlot = 0;
 
@@ -113,16 +113,16 @@ void TUnk7F00D59C::UseSlotZero()
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
 
     TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(iSlot)->m_oData, sizeof(AGameProgress));
-    TUnk80195D1C::ms_pSingleton->LoadFromSave();
-    TUnk80195D0C::ms_pSingleton->LoadFromSave();
+    ATokenManager::ms_pSingleton->LoadFromSave();
+    ALivesManager::ms_pSingleton->LoadFromSave();
     g_oTheApp.m_unk70 = iSlot;
 }
 
-void TUnk7F00D59C::SetStep(TINT a_iStep)
+void ASaveLoadScreen::SetStep(TINT a_iStep)
 {
     switch (a_iStep) {
     case 9: {
-        TUnk7F00BD3C *pQuestion = new TUnk7F00BD3C(0x3CC, &m_iAnswer, 2, 1);
+        AMainMenuDialogState *pQuestion = new AMainMenuDialogState(0x3CC, &m_iAnswer, 2, 1);
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pQuestion);
         break;
@@ -142,21 +142,21 @@ void TUnk7F00D59C::SetStep(TINT a_iStep)
     m_iUnk08 = a_iStep;
 }
 
-void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
+void ASaveLoadScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
 
     switch (m_iUnk08) {
     case 8: {
-        TUnk7F00BD3C *pMessage = new TUnk7F00BD3C(0x3CB, TNULL, 1, 0);
+        AMainMenuDialogState *pMessage = new AMainMenuDialogState(0x3CB, TNULL, 1, 0);
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pMessage);
         m_iUnk08 = 0;
         break;
     }
     case 1:
-        SwitchTo(new TUnk7F00B874(m_pState));
+        SwitchTo(new AMainMenuStartScreen(m_pState));
         break;
     case 9:
         if (m_iAnswer == 0)
@@ -169,7 +169,7 @@ void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
         if (m_pMemory)
             delete m_pMemory;
         m_pMemory = TNULL;
-        TUnk7F00F70C *pSave = new TUnk7F00F70C(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
+        ASavePrompt *pSave = new ASavePrompt(&m_iSaveAnswer, g_oTheApp.m_pUnk68);
         pSave->SaveGame();
         m_pState->m_iUnk74 = 0;
         AGameStateController::ms_pSingleton->Unk7F011918(pSave);
@@ -216,20 +216,20 @@ void TUnk7F00D59C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00D59C::DeleteMemory()
+void ASaveLoadScreen::DeleteMemory()
 {
     if (m_pMemory)
         delete m_pMemory;
     m_pMemory = TNULL;
 }
 
-void TUnk7F00D59C::OnActivate()
+void ASaveLoadScreen::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00D59C::OnDeactivate()
+void ASaveLoadScreen::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
@@ -238,10 +238,10 @@ void TUnk7F00D59C::OnDeactivate()
 // The two entries' callbacks: a_pData is the screen's m_pSelf.
 void SetSaveMenuStep2(void *a_pData)
 {
-    (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 2;
+    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iUnk08 = 2;
 }
 
 void SetSaveMenuStep4(void *a_pData)
 {
-    (*static_cast<TUnk7F00D59C **>(a_pData))->m_iUnk08 = 4;
+    (*static_cast<ASaveLoadScreen **>(a_pData))->m_iUnk08 = 4;
 }

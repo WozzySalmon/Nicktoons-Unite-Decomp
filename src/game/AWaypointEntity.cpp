@@ -1,7 +1,7 @@
 // Unit 0x7F1AB5C4-0x7F1ABBCC: AWaypointEntity (include/game/AWaypointEntity.h).
 
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/AWaypointEntity.h"
 #include "game/AEntityParams.h"
 #include "toshi/TStringManager.h"
@@ -65,20 +65,20 @@ void AWaypointEntity::PostCreate()
 
     TStringManager::Unk80007FF0(acName + i, "%d", iNumber + 1);
 
-    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0)));
-    m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkD8, 0));
+    m_pUnkD0 = static_cast<AWaypointEntity *>(ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0)));
+    m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szUnkD8, 0));
 
     if (!m_pUnkD8) {
         if (m_pUnkD0) {
             m_pUnkD8 = m_pUnkD0;
         } else if (m_iUnkD4 == 1) {
             TStringManager::Unk80007FF0(acName + i, "1");
-            m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), acName, 0));
+            m_pUnkD8 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), acName, 0));
         }
     }
 
     SetInHash(0);
 
     if (m_pUnkDC)
-        m_pUnkDC = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szUnkDC, 0));
+        m_pUnkDC = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szUnkDC, 0));
 }

@@ -34,7 +34,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     ResetLifeTime();
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadewave", TNULL);
         m_pUnkA0 = pManager->CreateInstance(oName);
     }
@@ -47,7 +47,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnkA0->SetOpacity(0.0f);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenade", TNULL);
         m_pUnk90 = pManager->CreateInstance(oName);
     }
@@ -57,7 +57,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeglow", TNULL);
         m_pUnk94 = pManager->CreateInstance(oName);
     }
@@ -68,7 +68,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk94->m_uiUnk14 |= 0x10;
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosion", TNULL);
         m_pUnk98 = pManager->CreateInstance(oName);
     }
@@ -77,7 +77,7 @@ void AProjectileCrockerToyBlast::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_pUnk98->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_crockerbluegrenadeexplosionglow", TNULL);
         m_pUnk9C = pManager->CreateInstance(oName);
     }
@@ -103,7 +103,7 @@ void AProjectileCrockerToyBlast::Update(TFLOAT a_fDeltaTime)
         oDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(oTarget, m_vUnk10);
 
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionObject *pRayHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vUnk10, oDirection, fDistance, &oHits.m_iCount, (void *)m_pUnk44->m_iUnk30, TNULL, 0,
             -0x93, lbl_80198068);

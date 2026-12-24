@@ -47,8 +47,8 @@ public:
     // a -1.0f constant after that function's 0.0f.
     TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
-    TUnk7F022F6C *m_pAnimation1; // 0x1A0
-    TUnk7F022F6C *m_pAnimation2; // 0x1A4
+    ANamedAnimation *m_pAnimation1; // 0x1A0
+    ANamedAnimation *m_pAnimation2; // 0x1A4
     AAINode *m_pFound;      // 0x1A8
     TINT m_iUnk1AC;              // 0x1AC
 };

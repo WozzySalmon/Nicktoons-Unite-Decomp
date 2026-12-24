@@ -1,13 +1,13 @@
 // game/Unk7F1E6C70.cpp (0x7F1E6C70-0x7F1E6E18): the value animators
-// TUnk7F1E6C70 and TUnk7F1E6CA0 (include/game/TUnk7F1E6C70.h,
+// AOscillatingValue and TUnk7F1E6CA0 (include/game/AOscillatingValue.h,
 // include/game/TUnk7F1E6CA0.h): a spring that pulls a value back to rest,
 // advanced in fixed steps.
 
 #include <new>
-#include "game/TUnk7F1E6C70.h"
+#include "game/AOscillatingValue.h"
 #include "game/TUnk7F1E6CA0.h"
 
-TUnk7F1E6C70::TUnk7F1E6C70(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
+AOscillatingValue::AOscillatingValue(TFLOAT a_fMin, TFLOAT a_fChangeAcc, TFLOAT a_fDuration)
 {
     Init(a_fMin, a_fChangeAcc, a_fDuration);
 }
@@ -27,12 +27,12 @@ void TUnk7F1E6CA0::Init(TFLOAT a_fMinMax, TFLOAT a_fChangeAcc, TFLOAT a_fDuratio
     m_fUnk10 = 1.0f / a_fDuration;
 }
 
-void TUnk7F1E6C70::StartAtMaximum()
+void AOscillatingValue::StartAtMaximum()
 {
     StartAt(1, m_fUnk0);
 }
 
-void TUnk7F1E6C70::StartAt(TINT a_iMode, TFLOAT a_fValue)
+void AOscillatingValue::StartAt(TINT a_iMode, TFLOAT a_fValue)
 {
     m_fUnk8 = m_fUnk0;
     m_fUnkC = 0.0f;

@@ -143,7 +143,7 @@ void TGUIFont::BreakStringEuropean(const TString16 &a_rString, TGUIFormattedText
     TGUIFontGlyph *pSpaceGlyph = GetGlyph(' ');
     TUINT8 uiSpaceWidth = pSpaceGlyph->m_uiWidth;
     TINT iSpaceWidth = uiSpaceWidth + GetSpacing() + pSpaceGlyph->m_iKerningLeft + pSpaceGlyph->m_iKerningRight;
-    TPString16Pool *pPool = TUnk80196050::GetTPString16Pool();
+    TPString16Pool *pPool = TStringPools::GetTPString16Pool();
 
     while (iPos < a_rString.Length()) {
         // The spaces before the word: iswspace's, the C locale's below

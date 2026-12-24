@@ -4,7 +4,7 @@
 #include "game/AProjectile.h"
 #include "game/AProjectileAirBlastVortex.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TRef.h"
@@ -38,7 +38,7 @@ public:
     TFLOAT m_fUnk50;                  // 0x50: model scale
     TINT m_iUnk54;                    // 0x54: stage, 1 while flying, 2 after a hit
     TUINT8 m_aUnk58[0x8];             // 0x58..0x5F
-    TUnk7F1E6E18 m_oEffect;           // 0x60
+    AParticleBurst m_oEffect;           // 0x60
     TUINT8 m_aUnkB4[0xC];             // 0xB4..0xBF
     AProjectileAirBlastVortex *m_pUnkC0; // 0xC0: a vortex from the manager
     void *m_pUnkC4;                   // 0xC4: the particle effect

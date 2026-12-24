@@ -2,12 +2,12 @@
 // main menu to the screen it holds. Nothing in the game creates one: its
 // constructor isn't in the binary, and only its destructor uses the vtable.
 #include <new>
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 
-class TUnk7F00B204 : public TUnk7F00B270 {
+class TUnk7F00B204 : public AMainMenuScreen {
 public:
     // Declared only: the original's isn't in the binary.
-    TUnk7F00B204(AFrontEndMainMenuState *a_pState, TUnk7F00B270 *a_pNext);
+    TUnk7F00B204(AFrontEndMainMenuState *a_pState, AMainMenuScreen *a_pNext);
     virtual ~TUnk7F00B204();
     virtual void Update(TFLOAT a_fDeltaTime);
     virtual void Open();
@@ -16,7 +16,7 @@ public:
     virtual void OnDeactivate();
     virtual void Close();
 
-    TUnk7F00B270 *m_pNext; // 0x18
+    AMainMenuScreen *m_pNext; // 0x18
 };
 
 TUnk7F00B204::~TUnk7F00B204()

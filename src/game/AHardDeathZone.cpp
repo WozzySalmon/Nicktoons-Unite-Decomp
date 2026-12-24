@@ -9,7 +9,7 @@
 #include "game/APlayerEntity.h"
 #include "game/AApplication.h"
 #include "game/AGameState.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195F00.h"
 #include "toshi/TPString8.h"
 
@@ -103,10 +103,10 @@ void AHardDeathZone::RespawnPlayers()
     m_pEntity1D4->m_uiFlags528 = 0;
     m_pEntity1D4->m_iUnk24 = lbl_80197CFC | 0x108;
     TVector4 vPos = GetClosestRespawnPoint();
-    TUnk80195D14::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
-    TUnk80195D14::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
-    TUnk80195D14::ms_pSingleton->m_apPlayers[2]->SetPosition(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));
-    TUnk80195D14::ms_pSingleton->m_apPlayers[3]->SetPosition(vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f));
+    APlayerManager::ms_pSingleton->m_apPlayers[0]->SetPosition(vPos);
+    APlayerManager::ms_pSingleton->m_apPlayers[1]->SetPosition(vPos + TVector4(0.0f, 0.0f, 1.0f, 1.0f));
+    APlayerManager::ms_pSingleton->m_apPlayers[2]->SetPosition(vPos + TVector4(1.0f, 0.0f, 0.0f, 1.0f));
+    APlayerManager::ms_pSingleton->m_apPlayers[3]->SetPosition(vPos + TVector4(1.0f, 0.0f, 1.0f, 1.0f));
     while (!m_oList.IsEmpty())
         s_aADeathZoneFreeList80197404.PushBack(m_oList.PopFront());
     m_pEntity1D4 = TNULL;

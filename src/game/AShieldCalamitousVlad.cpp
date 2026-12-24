@@ -73,7 +73,7 @@ void AShieldCalamitousVlad::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a
         TObject *pObject = (TObject *)a_pUnk;
         const TClass *pClass = &ACalamitous::ms_oClass;
         if (!pObject->GetClass()->IsA(pClass) && !HasEffectFor(pObject)) {
-            TUnk7F1ED53C *pEffect = FindFreeEffect();
+            AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v = m_vTranslation;
                 v.Add(m_vecUnk1A0);

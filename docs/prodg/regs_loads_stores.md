@@ -31,13 +31,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   original shares one `lwz` for the stores, write `T *p = m_pText; p->a = x;
   p->b = y;`. A later group after a call uses a *new* local (`pText2`): reusing
   the first one changes the register numbers, because the original reloads
-  after the call. Menu code: `TUnk7F20EFA4::SetHint`.
+  after the call. Menu code: `AGUIMenu::SetHint`.
 
 <!-- archive: L438-L441 -->
 - **Brute-force store order:** when a block of 4 to 6 independent stores differs
   only in order, try every permutation with `tools/fncmp.py -q` (24 to 720
-  compiles). The match is often the natural order (`TUnk7F20EFA4::SetSubtitle`
-  and `TUnk7F20DA24::SetPulseScale`: matrix stores in index order).
+  compiles). The match is often the natural order (`AGUIMenu::SetSubtitle`
+  and `AGUIFader::SetPulseScale`: matrix stores in index order).
 
 <!-- archive: L470-L473 -->
 - **Results stored last:** When the original computes all of a vector
@@ -166,7 +166,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The integer form `MakeColour(0xFF, 0xFF, 0x00, 0xFF)` leaves no
   register; a direct call passing `0.0f` loads it into `f1` each time.
   The same goes for colour arguments that look like plain integers:
-  TUnk7F1D517C Create's `new AGUIFrame(-1, 0xFF, ...)` is
+  AUpgradeQuestionPanel Create's `new AGUIFrame(-1, 0xFF, ...)` is
   `Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f,
   0.0f, 0.0f, 1.0f)` (the pool starts `1.0f, 0.0f` and `0.0f` sits in
   `f31` from between `TMalloc` and the constructor call to the last
@@ -175,11 +175,11 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructors is `Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f)`: the pool
   starts `0.0f, 1.0f, 255.0f`, `255.0f` stays in a saved FPR for the
   later `Unk7F211480Colour(r, g, b, 1.0f)` colours and `1.0f`'s address
-  high half in a saved GPR (TUnk7F20A894, TUnk7F203F38, TUnk7F20B2E8).
+  high half in a saved GPR (AHudLivesCounter, AHudIcon, AHudCharacterIcon).
 - **The same constant reloaded half way through a long function with no
   branches:** CSE empties its table every 1,000 insns (notes not counted)
   of one block (`cse_basic_block`, `num_insns++ > 1000`), so a constant
-  loaded early is only reused by code within that count. TUnk7F211DF8
+  loaded early is only reused by code within that count. AGUISaveSlot
   `fn_7F2121AC` (one straight block of about 1,000 insns at CSE): here the
   `255.0f` of the first record's colour stays in a saved FPR to the last
   colour; the original loads it again at the third record, so its count
@@ -204,7 +204,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   else wrong:** a test of a parameter written through an inline function
   (`static inline TBOOL IsSecondIndex(TINT i) { return i == 1; }`, used in
   both `if`s) gives the inline's argument its own pseudo-register, which
-  changes the allocation priorities: TUnk7F203F38::SetFraction went from 9
+  changes the allocation priorities: AHudIcon::SetFraction went from 9
   differing instructions (three swapped `addi rN,r1,X` registers) to a
   match. A local copy (`TINT iMode = a_iUnk;`) or a `TBOOL` local does not
   do it. The permuter found this one (`inline_fn`).
@@ -237,7 +237,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Store order of a constructor follows the members' offsets:** the original
   source assigns members in declaration order (offset order). Writing the
   stores in any other order makes GCC's scheduler emit a different, hard to
-  predict order (`TUnk7F20DA24`'s 26 stores, `SetPulseLimits`'s three: only the
+  predict order (`AGUIFader`'s 26 stores, `SetPulseLimits`'s three: only the
   offset order matched; try it first before permuting). It is not a rule:
   `ASpriteShader`'s constructor only matched with OpenToshi-like grouping
   (counts, materials, limits, flags, render state...), found with a
@@ -263,7 +263,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   local and reloads it (APlayerEntity slot 11, `SetRespawnPoint`).
 
 <!-- archive: L991-L991 -->
-- **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`TUnk7F0882E4::m_vPos`); a padding member would move the vtable.
+- **Alignment 16 of a base class with a `TVector4` first member:** the derived class's data starts at the next 16 (0x30 for a 0x28-byte base), but the vtable pointer stays at 0x24. Use `__attribute__((aligned(16)))` on the member (`ATargetMarker::m_vPos`); a padding member would move the vtable.
 
 <!-- archive: L995-L995 -->
 - **A temporary `TVector4` copied into a model field (`m_vUnk20 = TVector4(...)`) is compiled differently in the original (direct frame loads and stores, no register for its address) than by this compiler (loads through a register or the last store through a register).** Not solved: named locals, `Set`, one shared local and per-block locals were tried (`Unk7F089CDC::Unk8`, `Unk7F087768`).
@@ -295,7 +295,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1022-L1029 -->
 - **Where that local is declared decides where the load goes.** When the
   original loads a constant into a saved FPR between two calls, before any
-  use there (`TUnk7F213EE8::Init`: `lfs f29` right after one call, used
+  use there (`AGUIMenuSlider::Init`: `lfs f29` right after one call, used
   only after two more), declare the local in that stretch:
   `TFLOAT fKnobStart = 0.0f;` just after the first call. As a literal at
   its first use, the load sat after the later calls (20 instructions off);
@@ -305,7 +305,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1032-L1032 -->
 - **An inline constructor keeps `&local` in a register:** a `TNativeFileInfo` (TString8 and two ints) with an inline constructor that zeroes the two ints (`ASoundFileInfo`) makes ProDG keep its address in a saved register for the constructor, the call and the destructor; the plain struct is addressed from `r1` each time. The constructor can be empty and belong to a member: a local `TRenderContext::PROJECTIONPARAMS` whose centre and scale were `TVector2`s (empty `TVector2() {}`) kept `addi r29, r1, 8` from its declaration to the call; with plain float pairs it is `addi r4, r1, 8` at the call (AGUIDisplayContext::BeginScene, ABINKMoviePlayer::BeginRender).
 
-- **A local reference keeps `&local` in a saved register and adds a frame slot:** when the original holds a local object's address in a saved register (`addi r20,r1,8`, set long before its last use) and passes it from there to the destructor, while ours uses `addi r3,r1,8` at each call, look for one read written through a reference: `TString8 &rString = oString; p->SetTexture(rString.m_pBuffer);`. The reference gets a pseudo that later address uses (the destructor's) share, and it also adds the original's unused 8-byte frame slot (and the extra saved register) that looked like a `FRAMEGAP` (ALoadingScreenState::OnInsertion; TUnk7F05ABDC `fn_7F05B4E8` with `TString8 &rShort = oShort;` before a `Format` read).
+- **A local reference keeps `&local` in a saved register and adds a frame slot:** when the original holds a local object's address in a saved register (`addi r20,r1,8`, set long before its last use) and passes it from there to the destructor, while ours uses `addi r3,r1,8` at each call, look for one read written through a reference: `TString8 &rString = oString; p->SetTexture(rString.m_pBuffer);`. The reference gets a pseudo that later address uses (the destructor's) share, and it also adds the original's unused 8-byte frame slot (and the extra saved register) that looked like a `FRAMEGAP` (ALoadingScreenState::OnInsertion; AModel `fn_7F05B4E8` with `TString8 &rShort = oShort;` before a `Format` read).
 
 <!-- archive: L1034-L1034 -->
 - **`v.Data()[i].f = Call(...)` vs `v.At(i).f = Call(...)`:** an inline accessor that returns the element pointer (`T *Data()`) puts the base in a pseudo before the call, and the index add (`add r9, r28, r29`) comes after the call at the store; with `At(i)` (or pointer arithmetic written out) the whole element address is computed before the call. If the original loads the base before a call and adds the index after it, use `Data()[i]` (APropShakable::PostCreate).
@@ -333,7 +333,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
 <!-- archive: L1102-L1102 -->
-- A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
+- A run of independent member stores in a reset function (28 default values in `ASplashParticles::Unk12`) has one source order that gives the original's schedule, and the original's `addi rN, r31, off` pointer registers show an inline `TVector4::Set(...)` of a member vector. Find the order by script: compile each swap of two statements with `tools/fncmp.py FILE SYM TARGET -q -- -fno-repo`, keep the swap if the differing count drops, repeat until it stops (about 2 rounds of 400 compiles, each 0.6 s).
 
 <!-- archive: L1103-L1103 -->
 - A block of independent local computations (positions from a rectangle and margins) has one source order whose register allocation matches: the scheduler hides the order, but the register numbers follow it (which value gets the volatile `r12` and which a saved register). Write every permutation as a whole file and run `tools/fncmp.py SRC SYM SYM --sweep FILES...` (720 orders of 6 statements compile in about 5 s; split more than ~2000 files into chunks, or the argument list is too long). Five GUI `Paint` functions went from about 40 to 2 differing instructions this way.
@@ -370,7 +370,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from ATimmy
 
 <!-- archive: L1133-L1133 -->
-- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
+- **A global's full address in a saved register (`lis r9; addi r30, r9, X@l`, then `mr r5, r30` and later `mr r4, r30`)** comes from passing the global by reference to an inline function that uses it twice or passes it on. Written directly at both calls, GCC shares only the `lis` and repeats the `addi` at each use. ATimmy slot 141: `static inline AToshiAnimationRef *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)`.
 
 <!-- archive: L1134-L1134 -->
 - **Global first in `==` gives `cmpw r0, r11`:** `g_strX.m_oString == pFrame->m_strName` loads the global into r0 and compares it first; the other order gives `cmpw r11, r0`.
@@ -589,7 +589,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`&member_struct` in a saved register before a loop:** when the original computes `addi rN,this,off` (a member object's address) just before a loop and uses it only after, the source reads the member's pointer through an inline getter of the member object (`m_oComponents.GetNavigator()`): the getter's `this` is the address, and the loop pass hoists it. Reading the pointer member directly folds the offset into the load (ANTCharEntity slots 6 and 11).
 
 <!-- archive: L1847-L1847 -->
-- **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`TUnk7F1E6C70::GetValue`, `TUnk7F1E50DC::IsFinished`/`GetValue`, `TUnk7F1E8F14::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
+- **A local pointer to a member object that the match seems to need (`T *p = &m_oX; p->Update(); f(p->m_fY);`) is usually an inline member function of that object's class:** the inline's `this` keeps `this + off` in its own register the same way. `m_oX.Update(); f(m_oX.GetY());` matched in APickupSphere and APickupInvulnerability (`AOscillatingValue::GetValue`, `AKeyframedSpeed::IsFinished`/`GetValue`, `AGroundParticle::HasParticle`). A new inline in a class whose vtable a Matching unit emits must be `TSTRIPPED` and defined after the class, or that unit gains an out-of-line copy.
 
 <!-- archive: L1855-L1855 -->
 - **A base class's inline virtual called by name** (`ANTWorldEntity::SetState(a_iState, a_fTime);`) gives the base's store order inside an override; writing the same stores out may schedule them differently (ANTCharEntity slots 25 and 61).
@@ -621,7 +621,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   ... calls ...`) lives across calls in the second loop, so the first loop
   also keeps it in a callee-saved register (`mr r30, r3` at the loop top,
   where `r3` held the comparison's load). A separate block-local pointer in
-  the first loop uses a scratch register and no copy (TUnk80195C20's
+  the first loop uses a scratch register and no copy (AProjectileManager's
   destructor).
 
 - **Two values of one type in one register: the source reused a variable.**
@@ -634,7 +634,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   registers in a different order (TGUIWidget `DeserialiseChildren`, 14 to
   0 differing). The same holds for sibling blocks and loops: one
   `TINT i` for a vertex index and two later material loops
-  (TUnk7F057970::Init, 17 to 0), one property pointer for five `if`
+  (ASkyDome::Init, 17 to 0), one property pointer for five `if`
   blocks (APropInteractable::ProcessParams, 155 to 2). `tools/varmerge.py`
   tries this for every name declared in several sibling blocks.
 
@@ -649,7 +649,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (TFLOAT)iA; ... (TINT)(fAlpha * 255.0f)`. The variable dies twice, so
   the global allocator places it after the block's locals (`f2`), and its
   loads' registers and a store order before the block change with it.
-  A separate `fA` local ties every product to `fAlpha` (TUnk7F1DFF10
+  A separate `fA` local ties every product to `fAlpha` (AShockwave
   `Update`, 34 to 13 differing). The same goes for a loaded value
   whose arithmetic result gets another register (`lfs f11,0(r5)`;
   `fsubs f0,f11,f13` where this build gives `lfs f0`; `fsubs f0,f0,f13`):
@@ -758,7 +758,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   constructor copies scalar members one at a time (load, store, load,
   store) but a plain struct member as a block (all its loads, then all its
   stores). Three loads in a row before their stores mean those fields are
-  one struct member (game/Unk7F1D9410.cpp's `TUnk7F1D8D04::m_oLink`).
+  one struct member (game/Unk7F1D9410.cpp's `AEntityShadow::m_oLink`).
 
 <!-- archive: L2299-L2310 -->
 - **`mr rS, r9` in every branch, then `rS` passed after the join: GCSE
@@ -766,7 +766,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   forms `r1+off` (an inline member's `this`) and the code after the join
   needs the same address, GCSE (`-fgcse`, on at `-O2`) copies it into one
   saved register in each branch. That only says the slot is the same, not
-  the variable: in TUnk7F1E939C's `fn_7F1E9F34` the original declares a
+  the variable: in AVladFistAttack's `fn_7F1E9F34` the original declares a
   separate `TVector4 vOffset` in each branch (one in an inner `{ }` block)
   and the camera point and the velocity after it are new locals
   (`TVector4 vCamera = ...;`, `TVector4 vVelocity = VEC_POSY * f;`) that
@@ -794,7 +794,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   four times, and a fresh `static_cast<ANTCharEntity *>(this)` for the last
   call's argument (reusing the earlier `pChar` there kept it alive and
   dropped the copy). A local used once also starts it: in AFleabotBoss
-  `PlayStateAnimation`, `ANTCharEntity *pChar = this; TUnk7F074AC0 &rComponents
+  `PlayStateAnimation`, `ANTCharEntity *pChar = this; AEntityComponentList &rComponents
   = pChar->m_oComponents;` at the top of a case, then plain `GetFacing()`
   calls on `this`, gives `addi r0,r31,0x10; ...; mr r28,r0` (all uses
   through `pChar` give one `addi r28`). When the later use is in the same
@@ -846,7 +846,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   its `.sbss` slot), its reads are read-only memory: CSE reuses the first
   load after later calls, so the value and its negation stay in saved FPRs
   (`lfs f31,s; fneg f30,f31` once, `stfd f30`/`f31` in the prologue).
-  Nicktoons Unite!'s TUnk7F1DFF10::Start (the frame grew to the
+  Nicktoons Unite!'s AShockwave::Start (the frame grew to the
   original's size); the loop form is "`const` file-scope globals hoist out
   of loops" in loops_branches_sched.md.
 
@@ -923,7 +923,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   register holding 0, `i < n` compares that register with `n` (`cmpw
   rSum,rN`); `n > i` folds the 0 and compares `n` with an immediate
   (`cmpwi rN,0; ble`). Use the form whose compare matches (APickupUnlimitedPower
-  `TUnk7F14A874::TakePickup`).
+  `ARewardPickups::TakePickup`).
 
 <!-- archive: L2606-L2616 -->
 - **Base-pointer local read early, virtual calls on `this`:** in a class
@@ -969,7 +969,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   the call site, `&m` gets hoisted into a saved register instead
   (`ASkinShaderHAL::Render`). A transposed 3x4 copy
   (`(k*16 + i*48) + base`) needs a 2D member, `s[i].m[k][j] = inv.m[j][k]`
-  (GX `Mtx`, `TUnk30`).
+  (GX `Mtx`, `TGXMatrix`).
 
 ## A value read again after a join, and range tests left as two compares
 
@@ -997,8 +997,8 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   registers (even reusing a copy loop's counter that ended at 0 for index
   0). Written with constant indices, every address folds into a
   displacement and the register allocation differs everywhere
-  (TUnk7F1D41B4's constructor: 519 differing instructions to 0).
-  TUnk7F2029D8's `Init` (three pictures, each `new`, a material lookup and
+  (AUpgradeListsPanel's constructor: 519 differing instructions to 0).
+  APlasmaBackground's `Init` (three pictures, each `new`, a material lookup and
   `AddChildTail(m_apPicture[i])`) needs the same running index, and also
   one local per material (`pGradient`, `pCloud`, `pCloudAdditive`): one
   reused `pElement` leaves the original's saved registers all one higher
@@ -1162,7 +1162,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   register (`r28` for the entry, `r29` for `pBlock`, the original the other
   way round). A second local for the second lookup
   (`T2GUITextureSection *pKeyEntry = ...`) gave the original's order
-  (TUnk7F20CD9C `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
+  (AHudWeaponIcon `fn_7F20CD9C`, 23 differing to 4; the last 4 were the
   owner's store, written before the black colour's).
 - **A permuter result that takes a local's address for nothing
   (`new_var = &pSection;`) means that local's pseudo should be numbered
@@ -1174,7 +1174,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   registers by one. Look for the natural source that makes the pseudo
   late: a second local for a later lookup (above), or an inline member
   call in place of a hand-expanded body on a reused local (each inlined
-  `this` is a new pseudo): TUnk7F017890 `OnAttach` (`fn_7F01795C`, every
+  `this` is a new pseudo): AWalkBarHudElement `OnAttach` (`fn_7F01795C`, every
   saved register one too low) matched with `m_pUnk94->RemoveFromParent();`
   for `pElement = m_pUnk94; pElement->Unk7F2AC218(); pElement->m_pParent =
   TNULL;` (four times) and the two "WalkerBar" lookups in their own
@@ -1199,7 +1199,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   second isn't removed. Call both through one reference local
   (`TNodeList<T> &rList = m_oList; while (!rList.IsEmpty())
   rList.RemoveHead();`): a reference is a user variable, so the inlines use
-  it directly and GCSE reuses the first load (`TUnk7F21D4E8::Shutdown`).
+  it directly and GCSE reuses the first load (`AParticleManager::Shutdown`).
 
 - **An offset-0 store through `base+K` (`stw r30,116(r28)`) where the
   original stores through the pointer's own register (`stw r30,0(r31)`):**
@@ -1264,7 +1264,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
     The permuter found the same thing with a dummy `int` holding 0.
   - A `!=` result's register (`li r29,1 ... li r29,0`) used for the
     material's `TPString8` and `TNULL` stores, and the texture pointer's
-    `li r26,0` kept separate (`TUnk7F21D4E8::ReadLibrary`): declare
+    `li r26,0` kept separate (`AParticleManager::ReadLibrary`): declare
     `pTexture = TNULL` after the other `TNULL` local, so the `!=` result
     is still the first register in the class when the stores are seen.
 - **A loop's list node kept in a saved register (`mr r30,r4` in the
@@ -1290,7 +1290,7 @@ set at start-up from a struct temporary (`static TINT g = TColor(0xFFC4007F)
   reads into one `HImode` value that several insns use, so combine can't
   fold the zero-extend into the load. A `TUINT16 usMax = m_usMax;` local
   gives one `lhz` straight into the tested register and no `clrlwi`
-  (TUnk7F226548 `Unk13`).
+  (ASplashParticles `Unk13`).
 - **A flag test (`cmpwi rX, 0; beq`) after an `if`/`else` that the
   original doesn't have:** the source left the loop with `continue` in
   the branch that set the flag (`if (!bRespawn) { ...; continue; }`), not

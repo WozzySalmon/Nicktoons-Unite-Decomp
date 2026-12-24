@@ -24,7 +24,7 @@
 #include "game/ATerrainInterface.h"
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TFile.h"
@@ -79,7 +79,7 @@ TBOOL ANetworkEditState::OnUpdate(TFLOAT a_fDeltaTime)
     // CONSTLOCAL: the function matches only with this constant in a local; the
     // name is a guess (the search's flags, as CollideSweptAABB's in ACollisionManager2.h).
     TINT iFlags = 1;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, iFlags, -0xB1, 0x27);
@@ -98,8 +98,8 @@ void ANetworkEditState::OnInsertion()
 
     TFile *pFile = TFile::Create(TString8("data/testpatch.trb"), 1);
     if (pFile) {
-        TUnk7F05EF50::ms_pSingleton->LoadModel(pFile, TString8("testpatch"));
-        m_pModel = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("testpatch"));
+        AModelManager::ms_pSingleton->LoadModel(pFile, TString8("testpatch"));
+        m_pModel = AModelManager::ms_pSingleton->CreateInstance(TString8("testpatch"));
         m_pModel->SetVisible(1);
         m_pModel->SetPositionAndDirection(TVector4::VEC_ZERO, TVector4::VEC_POSX);
         m_pSet = new ACollisionModelSet();
@@ -117,7 +117,7 @@ void ANetworkEditState::OnInsertion()
     new ATerrainInterface;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();
-    TUnk7F01FCE8::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
+    ACameraManager::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
@@ -134,9 +134,9 @@ void ANetworkEditState::OnRemoval()
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
     delete AMultiViewportManager::ms_pSingleton;
-    TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel);
+    AModelManager::ms_pSingleton->DestroyInstance(m_pModel);
     m_pModel = TNULL;
-    TUnk7F05EF50::ms_pSingleton->UnloadAll();
+    AModelManager::ms_pSingleton->UnloadAll();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     delete ACollisionManager2::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;

@@ -9,15 +9,15 @@
 #include "game/APlayerEntity.h"
 #include "game/AShield.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195D14.h"
+#include "game/ABossData.h"
+#include "game/APlayerManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TFLOAT lbl_80198388;
 
@@ -40,12 +40,12 @@ void TUnk7F1E7DC8::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEn
     m_vUnk30 = a_rPosition;
     m_pUnk40 = a_pEntity;
     if (!m_aoRefs[0]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_planktonbossshockwave", 0);
         m_aoRefs[0] = pManager->CreateInstance(oName);
     }
     if (!m_aoRefs[1]) {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_planktonbossshockwaveadd", 0);
         m_aoRefs[1] = pManager->CreateInstance(oName);
     }
@@ -132,7 +132,7 @@ void TUnk7F1E7DC8::Update(TFLOAT a_fDeltaTime)
         fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk60, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
         TFLOAT fDist = TVector4::DistanceXZ(pPlayer->m_vTranslation, m_vUnk30);

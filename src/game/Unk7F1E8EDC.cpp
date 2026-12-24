@@ -1,5 +1,5 @@
 // Unit 0x7F1E8EDC-0x7F1E939C: a particle laid on the ground under a point,
-// TUnk7F1E8F14 (include/game/TUnk7F1E8F14.h).
+// AGroundParticle (include/game/AGroundParticle.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
@@ -7,32 +7,32 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F1E8F14.h"
+#include "game/AGroundParticle.h"
 #include "game/AParticle.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
 
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
-TUnk7F1E8F14::TUnk7F1E8F14(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed)
+AGroundParticle::AGroundParticle(TFLOAT a_fRange, const TVector4 &a_rcColour, TFLOAT a_fSpinSpeed)
 {
     m_pParticle = TNULL;
     Init(a_fRange, a_fSpinSpeed, a_rcColour);
 }
 
-TUnk7F1E8F14::TUnk7F1E8F14()
+AGroundParticle::AGroundParticle()
 {
     m_pParticle = TNULL;
 }
 
-void TUnk7F1E8F14::Init(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour)
+void AGroundParticle::Init(TFLOAT a_fRange, TFLOAT a_fSpinSpeed, const TVector4 &a_rcColour)
 {
     m_fRange = a_fRange;
     m_fSpinSpeed = a_fSpinSpeed;
     m_vColour = a_rcColour;
 }
 
-void TUnk7F1E8F14::SetParticle(AParticle *a_pParticle)
+void AGroundParticle::SetParticle(AParticle *a_pParticle)
 {
     m_pParticle = a_pParticle;
     a_pParticle->m_pUnk6C = &m_oMatrix;
@@ -40,13 +40,13 @@ void TUnk7F1E8F14::SetParticle(AParticle *a_pParticle)
     m_fAngle = 0.0f;
 }
 
-void TUnk7F1E8F14::ReleaseParticle()
+void AGroundParticle::ReleaseParticle()
 {
     m_pParticle->Reset();
     m_pParticle = TNULL;
 }
 
-void TUnk7F1E8F14::Spin(TFLOAT a_fDeltaTime)
+void AGroundParticle::Spin(TFLOAT a_fDeltaTime)
 {
     m_fAngle = a_fDeltaTime * m_fSpinSpeed + m_fAngle;
     while (g_fTwoPi <= m_fAngle) {
@@ -57,29 +57,29 @@ void TUnk7F1E8F14::Spin(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E8F14::UpdateAt(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime)
+void AGroundParticle::UpdateAt(const TVector4 &a_rcPosition, TFLOAT a_fDeltaTime)
 {
     Spin(a_fDeltaTime);
     PlaceOnFloor(a_rcPosition);
 }
 
-void TUnk7F1E8F14::PlaceOnFloor(const TVector4 &a_rcPosition)
+void AGroundParticle::PlaceOnFloor(const TVector4 &a_rcPosition)
 {
     TFLOAT fAlpha = 0.0f;
     TFLOAT fDistance = m_fRange;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         a_rcPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
-        TUnk7F063540Hits *pHits = &oHits;
-        TUnk7F063540HitsIterator oCur = pHits->Begin();
-        TUnk7F063540HitsIterator oEnd = pHits->End();
+        ACollisionHitList *pHits = &oHits;
+        ACollisionHitListIterator oCur = pHits->Begin();
+        ACollisionHitListIterator oEnd = pHits->End();
         TBOOL bHit = oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits;
         if (bHit) {
             TVector4 vGround = a_rcPosition + TVector4::VEC_POSY * fDistance;
             vGround.y += -0.04f;
             m_pParticle->SetUnk10(vGround);
-            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
+            ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             TVector4 vNormal = GetHitNormal(pHitData);
             const TVector4 &rUp = TVector4::VEC_POSZ;
             if (TMath::Abs(vNormal.DotProduct3(rUp)) < 0.9f) {
@@ -93,18 +93,18 @@ void TUnk7F1E8F14::PlaceOnFloor(const TVector4 &a_rcPosition)
                               ((TINT)(m_vColour.z * 255.0f) << 8) | (TINT)(m_vColour.w * fAlpha * 255.0f);
 }
 
-void TUnk7F1E8F14::SetAlpha(TFLOAT a_fAlpha)
+void AGroundParticle::SetAlpha(TFLOAT a_fAlpha)
 {
     m_vColour.w = a_fAlpha;
 }
 
-TVector4 *TUnk7F1E8F14::GetParticlePosition()
+TVector4 *AGroundParticle::GetParticlePosition()
 {
     return &m_pParticle->m_vUnk10;
 }
 
 // Left out by the original linker: only its constant is left.
-TSTRIPPED TFLOAT TUnk7F1E8F14_UnkStripped()
+TSTRIPPED TFLOAT AGroundParticle_UnkStripped()
 {
     return -1.0f;
 }

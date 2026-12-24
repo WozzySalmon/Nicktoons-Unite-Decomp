@@ -1,4 +1,4 @@
-// Unit 0x7F06A114-0x7F06D3C0: the world that loads a level (TUnk7F06A114, lbl_80195918).
+// Unit 0x7F06A114-0x7F06D3C0: the world that loads a level (ALevelWorld, lbl_80195918).
 #include <new>
 #include "game/AAINetwork.h"
 #include "game/ACameraCollisionEdge.h"
@@ -8,22 +8,22 @@
 #include "game/ASkinShader.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D30.h"
+#include "game/AEnemyManager.h"
+#include "game/AProjectileManager.h"
+#include "game/ALevelPieceManager.h"
+#include "game/APlayerManager.h"
+#include "game/AEffectManagers.h"
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
-#include "game/TUnk7F06A114.h"
+#include "game/ALevelWorld.h"
 #include "toshi/TKernelInterface.h"
-#include "game/TUnk7F1FFB9C.h"
-#include "game/TUnk8019570C.h"
+#include "game/AWeatherManager.h"
+#include "game/ASoundBankLoader.h"
 #include "game/TUnk7F23FA40.h"
-#include "game/TUnk801956B4.h"
-#include "game/TUnk8019565C.h"
+#include "game/AJoinManager.h"
+#include "game/AHudData.h"
 #include "game/ACamera.h"
 #include "game/APlayerEntity.h"
 #include "game/ADanny.h"
@@ -31,14 +31,14 @@
 #include "game/ATimmy.h"
 #include "game/AJimmy.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F14A874.h"
+#include "game/ARewardPickups.h"
 #include "game/AGUISystem.h"
 #include "game/AKeyFrameLibraryManager.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195870.h"
+#include "game/AModelManager.h"
+#include "game/AStaticMeshManager.h"
 #include "game/TUnk7F015928.h"
-#include "game/TUnk7F14BA28.h"
-#include "game/TUnk80195D08.h"
+#include "game/APowerupData.h"
+#include "game/ASubquestItemManager.h"
 #include "game/AMultiViewportManager.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
@@ -137,7 +137,7 @@ struct TUnk7F06A114PhaseNames {
 
 extern const TUnk7F06A114PhaseNames lbl_800504A0[2] __asm__("lbl_800504A0");
 
-TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
+ALevelWorld::ALevelWorld(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     : m_pTerrain(TNULL), m_pUnk58(TNULL), m_pTRB(TNULL), m_uiNumCameras(0), m_pCameras(TNULL),
       m_uiNumRegions(0), m_pRegions(TNULL), m_iUnkD4(0), m_iUnk1E0(a_iUnk), m_iUnk20C(0),
       m_iUnk210(0), m_pLoader(TNULL)
@@ -146,7 +146,7 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     // Only the first 33 words: half the step table.
     TUtil::MemClear(m_aSteps, 33 * sizeof(TFLOAT));
     TUtil::MemClear(m_aPhases, sizeof(m_aPhases));
-    new TUnk80195C50();
+    new ALevelPieceManager();
     if (m_oParams.m_szUnk04 != TNULL) {
         m_pTRB = new TTRB();
         TString8 strFileName;
@@ -156,7 +156,7 @@ TUnk7F06A114::TUnk7F06A114(const TUnk7F06A114Params *a_pParams, TINT a_iUnk)
     }
 }
 
-void TUnk7F06A114::CreatePlayers()
+void ALevelWorld::CreatePlayers()
 {
     ANTEntityManager *pManager = ANTEntityManager::ms_pSingleton;
     APlayerEntity *pTimmy = TNULL;
@@ -198,37 +198,37 @@ void TUnk7F06A114::CreatePlayers()
         pDanny = (APlayerEntity *)pManager->CreateEntity(&ADanny::ms_oClass);
         pDanny->SetPosition(TVector4(3.0f, -2.5f, 0.0f, 1.0f));
     }
-    TUnk80195D14::ms_pSingleton->SetPlayers(pJimmy, pTimmy, pBob, pDanny);
-    TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
+    APlayerManager::ms_pSingleton->SetPlayers(pJimmy, pTimmy, pBob, pDanny);
+    TUnk8019565C00 *pHud = AHudData::ms_pSingleton->m_pUnk00;
     pJimmy->CreateMessageBox();
     pTimmy->CreateMessageBox();
     pDanny->CreateMessageBox();
     pBob->CreateMessageBox();
-    TUnkHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
-    TUnkHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
+    AHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
+    AHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
     pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);
-    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->SetWeaponAttachment(7, 7);
-    ((TUnk7F01D234 *)pJimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE4);
-    TUnkHudPair oPosTimmy(pHud->m_fUnk0C, pHud->m_fUnk10);
-    TUnkHudPair oSizeTimmy(pHud->m_fUnk238, pHud->m_fUnk23C);
+    ((ACharacterHudElement *)pJimmy->m_iUnk310)->SetWeaponAttachment(7, 7);
+    ((ACharacterHudElement *)pJimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE4);
+    AHudPair oPosTimmy(pHud->m_fUnk0C, pHud->m_fUnk10);
+    AHudPair oSizeTimmy(pHud->m_fUnk238, pHud->m_fUnk23C);
     pTimmy->CreateHUD(oPosTimmy, oSizeTimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk14, 2, 2, 0);
-    ((TUnk7F01D234 *)pTimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE8);
-    TUnkHudPair oPosDanny(pHud->m_fUnk18, pHud->m_fUnk1C);
-    TUnkHudPair oSizeDanny(pHud->m_fUnk240, pHud->m_fUnk244);
+    ((ACharacterHudElement *)pTimmy->m_iUnk310)->SetWeaponScale(pHud->m_fUnkE8);
+    AHudPair oPosDanny(pHud->m_fUnk18, pHud->m_fUnk1C);
+    AHudPair oSizeDanny(pHud->m_fUnk240, pHud->m_fUnk244);
     pDanny->CreateHUD(oPosDanny, oSizeDanny, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk20, 7, 7, 0);
-    ((TUnk7F01D234 *)pDanny->m_iUnk310)->SetWeaponScale(pHud->m_fUnkF0);
-    TUnkHudPair oPosBob(pHud->m_fUnk24, pHud->m_fUnk28);
-    TUnkHudPair oSizeBob(pHud->m_fUnk248, pHud->m_fUnk24C);
+    ((ACharacterHudElement *)pDanny->m_iUnk310)->SetWeaponScale(pHud->m_fUnkF0);
+    AHudPair oPosBob(pHud->m_fUnk24, pHud->m_fUnk28);
+    AHudPair oSizeBob(pHud->m_fUnk248, pHud->m_fUnk24C);
     pBob->CreateHUD(oPosBob, oSizeBob, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk2C, 5, 5, 1);
-    ((TUnk7F01D234 *)pBob->m_iUnk310)->SetWeaponScale(pHud->m_fUnkEC);
+    ((ACharacterHudElement *)pBob->m_iUnk310)->SetWeaponScale(pHud->m_fUnkEC);
     pJimmy->SetHumanControlled(0);
     pBob->SetHumanControlled(0);
     pDanny->SetHumanControlled(0);
     pTimmy->SetHumanControlled(0);
-    TUnk801956B4::ms_pSingleton->AssignPlayers();
+    AJoinManager::ms_pSingleton->AssignPlayers();
 }
 
-TUnk7F06A114::~TUnk7F06A114()
+ALevelWorld::~ALevelWorld()
 {
     if (m_pCameras != TNULL) {
         delete[] m_pCameras;
@@ -241,39 +241,39 @@ TUnk7F06A114::~TUnk7F06A114()
         m_uiNumRegions = 0;
     }
     UnloadTRB(&lbl_80195A50, &lbl_80195A54);
-    delete TUnk80195D14::ms_pSingleton;
-    TUnk7F14A874::ms_pSingleton->DestroyPickups();
-    delete TUnk7F14A874::ms_pSingleton;
+    delete APlayerManager::ms_pSingleton;
+    ARewardPickups::ms_pSingleton->DestroyPickups();
+    delete ARewardPickups::ms_pSingleton;
     ARenderer::ms_pSingleton->DestroyLoadingScreen();
-    delete TUnk80195D08::ms_pSingleton;
-    delete TUnk7F14BA28::ms_pSingleton;
+    delete ASubquestItemManager::ms_pSingleton;
+    delete APowerupData::ms_pSingleton;
     delete AMultiViewportManager::ms_pSingleton;
-    delete TUnk80195C20::ms_pSingleton;
-    delete TUnk80195AE0::ms_pSingleton;
+    delete AProjectileManager::ms_pSingleton;
+    delete AEnemyManager::ms_pSingleton;
     delete ASSeqController::ms_pSingleton;
     delete ANTEntityManager::ms_pSingleton;
     delete AAINetwork::ms_pSingleton;
     delete TUnk7F015928::ms_pSingleton;
-    delete TUnk80195D30::ms_pSingleton;
+    delete AEffectManagers::ms_pSingleton;
     ARenderer::UnloadLighting();
-    TUnk80195870::ms_pSingleton->ClearItems();
+    AStaticMeshManager::ms_pSingleton->ClearItems();
     DestroyPhaseMaterials();
     if (m_iUnk20C != 0) {
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk20C);
         m_iUnk20C = 0;
     }
-    TUnk7F21D4E8::ms_pSingleton->Clear();
-    TUnk80195C50::ms_pSingleton->UnloadPieces();
+    AParticleManager::ms_pSingleton->Clear();
+    ALevelPieceManager::ms_pSingleton->UnloadPieces();
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
         m_pTerrain = TNULL;
     }
-    TUnk7F02132C::ms_pSingleton->DeleteTypes();
+    AAnimatableObjectManager::ms_pSingleton->DeleteTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk00.Size(); i++)
-        TUnk7F05EF50::ms_pSingleton->UnloadModel(m_oLists.m_oUnk00[i]);
+        AModelManager::ms_pSingleton->UnloadModel(m_oLists.m_oUnk00[i]);
     m_oLists.m_oUnk00.Clear();
-    TUnk7F05EF50::ms_pSingleton->UnloadAll();
-    TUnk7F02132C::ms_pSingleton->RemoveAllTypes();
+    AModelManager::ms_pSingleton->UnloadAll();
+    AAnimatableObjectManager::ms_pSingleton->RemoveAllTypes();
     for (TINT i = 0; i < m_oLists.m_oUnk18.Size(); i++)
         AKeyFrameLibraryManager::ms_pSingleton->UnrefLibrary(m_oLists.m_oUnk18[i]);
     m_oLists.m_oUnk18.Clear();
@@ -281,8 +281,8 @@ TUnk7F06A114::~TUnk7F06A114()
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk210);
         m_iUnk210 = 0;
     }
-    TUnk80195C50::ms_pSingleton->UnloadPieceLibraries();
-    delete TUnk80195C50::ms_pSingleton;
+    ALevelPieceManager::ms_pSingleton->UnloadPieceLibraries();
+    delete ALevelPieceManager::ms_pSingleton;
     for (TINT i = 0; i < m_oLists.m_oUnk30.Size(); i++)
         ATextureLibraryManager::ms_pSingleton->UnloadLibrary((TINT)m_oLists.m_oUnk30.At(i));
     m_oLists.m_oUnk30.Clear();
@@ -296,20 +296,20 @@ TUnk7F06A114::~TUnk7F06A114()
     }
 }
 
-void TUnk7F06A114::Update(TFLOAT a_fDeltaTime)
+void ALevelWorld::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk80195C50 *pUnk80195C50 = TUnk80195C50::ms_pSingleton;
-    pUnk80195C50->Update(TUnk7F01FCE8::ms_pSingleton->GetUnk4());
+    ALevelPieceManager *pUnk80195C50 = ALevelPieceManager::ms_pSingleton;
+    pUnk80195C50->Update(ACameraManager::ms_pSingleton->GetUnk4());
     AAINetwork::ms_pSingleton->Unk7F1AFBB8(a_fDeltaTime);
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195D14::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195C20::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195AE0::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195D30::ms_pSingleton->UpdateManagers(a_fDeltaTime);
+    APlayerManager::ms_pSingleton->Update(a_fDeltaTime);
+    AProjectileManager::ms_pSingleton->Update(a_fDeltaTime);
+    AEnemyManager::ms_pSingleton->Update(a_fDeltaTime);
+    AEffectManagers::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     ASSeqController::ms_pSingleton->Update(a_fDeltaTime);
 }
 
-void TUnk7F06A114::RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
+void ALevelWorld::RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2DynamicVector<TString8> *a_pNames)
 {
     if (m_pTerrain != TNULL) {
         m_pTerrain->DestroyResource();
@@ -325,7 +325,7 @@ void TUnk7F06A114::RebuildTerrain(const TUnk7F06A114Params *a_pParams, T2Dynamic
     m_pTerrain->LoadSections(&oNames);
 }
 
-TBOOL TUnk7F06A114::LoadLevelInfo(const TString8 &a_rcFileName)
+TBOOL ALevelWorld::LoadLevelInfo(const TString8 &a_rcFileName)
 {
     // Unused, as in ASSeqController's loader: their constructors zero two
     // stack words.
@@ -351,7 +351,7 @@ TBOOL TUnk7F06A114::LoadLevelInfo(const TString8 &a_rcFileName)
     return TTRUE;
 }
 
-void TUnk7F06A114::LoadCameras(const PProperties *a_pCameras)
+void ALevelWorld::LoadCameras(const PProperties *a_pCameras)
 {
     TQList<PProperty>::Iterator it = a_pCameras->m_llProperties.Begin();
     TQList<PProperty>::Iterator itEnd = (PProperty *)a_pCameras->m_llProperties.End();
@@ -400,7 +400,7 @@ void TUnk7F06A114::LoadCameras(const PProperties *a_pCameras)
     }
 }
 
-void TUnk7F06A114::LoadRegions(const PProperties *a_pRegions)
+void ALevelWorld::LoadRegions(const PProperties *a_pRegions)
 {
     TQList<PProperty>::Iterator it = a_pRegions->m_llProperties.Begin();
     TQList<PProperty>::Iterator itEnd = (PProperty *)a_pRegions->m_llProperties.End();
@@ -612,7 +612,7 @@ TBOOL TUnk7F06A114Region::ContainsPoint(const TVector4 &a_rPoint) const
     return TTRUE;
 }
 
-TUINT TUnk7F06A114::FindRegion(const TVector4 &a_rPoint)
+TUINT ALevelWorld::FindRegion(const TVector4 &a_rPoint)
 {
     TUINT i = 0;
     for (; i < m_uiNumRegions; i++) {
@@ -622,7 +622,7 @@ TUINT TUnk7F06A114::FindRegion(const TVector4 &a_rPoint)
     return -1;
 }
 
-void TUnk7F06A114::FindNeighbours()
+void ALevelWorld::FindNeighbours()
 {
     for (TUINT i = 0; i < m_uiNumRegions; i++) {
         for (TUINT j = 0; j < m_uiNumRegions; j++) {
@@ -634,7 +634,7 @@ void TUnk7F06A114::FindNeighbours()
     }
 }
 
-TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
+TBOOL ALevelWorld::UpdateLoading(TFLOAT a_fDeltaTime)
 {
     TKernelInterface::ms_pSingleton->GetSystemTimer()->Update();
     TMemory::MemInfo oInfo;
@@ -699,7 +699,7 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         if (m_oParams.m_szUnk08 != TNULL)
             m_iUnk210 = ATextureLibraryManager::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk08);
         if (m_pUnk58 != TNULL)
-            TUnk80195C50::ms_pSingleton->LoadPieceNow(((const TCHAR **)m_pUnk58)[4]);
+            ALevelPieceManager::ms_pSingleton->LoadPieceNow(((const TCHAR **)m_pUnk58)[4]);
         PrintMemInfo("LOADINGSTATE_LoadWorld", TNULL);
         break;
     case LOADINGSTATE_LoadCameras:
@@ -707,25 +707,25 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_LoadCameras", TNULL);
         break;
     case LOADINGSTATE_Particles:
-        TUnk7F21D4E8::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk28);
+        AParticleManager::ms_pSingleton->LoadLibrary(m_oParams.m_szUnk28);
         PrintMemInfo("LOADINGSTATE_Particles", TNULL);
         break;
     case LOADINGSTATE_CommonSound:
         m_oUnk218.Unk7F02816C();
-        TUnk8019570C::ms_pSingleton->UnloadLevelBanks(1);
-        TUnk8019570C::ms_pSingleton->UnloadCommonBanks(1);
-        TUnk8019570C::ms_pSingleton->LoadLevelBanks(m_oParams.m_apszUnk30, m_oParams.m_iUnk34);
+        ASoundBankLoader::ms_pSingleton->UnloadLevelBanks(1);
+        ASoundBankLoader::ms_pSingleton->UnloadCommonBanks(1);
+        ASoundBankLoader::ms_pSingleton->LoadLevelBanks(m_oParams.m_apszUnk30, m_oParams.m_iUnk34);
         PrintMemInfo("LOADINGSTATE_CommonSound", TNULL);
         break;
     case LOADINGSTATE_LevelSound:
-        TUnk8019570C::ms_pSingleton->LoadCommonBanks(m_oParams.m_apszUnk38, m_oParams.m_iUnk3C);
+        ASoundBankLoader::ms_pSingleton->LoadCommonBanks(m_oParams.m_apszUnk38, m_oParams.m_iUnk3C);
         PrintMemInfo("LOADINGSTATE_LevelSound", TNULL);
         break;
     case LOADINGSTATE_EntityManager:
         m_oUnk218.Unk7F028164();
         new ANTEntityManager();
-        new TUnk80195D30();
-        TUnk7F1FFB9C::ms_pSingleton->SetWeather(m_oParams.m_iUnk00);
+        new AEffectManagers();
+        AWeatherManager::ms_pSingleton->SetWeather(m_oParams.m_iUnk00);
         PrintMemInfo("LOADINGSTATE_EntityManager", TNULL);
         break;
     case LOADINGSTATE_SS:
@@ -738,12 +738,12 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_PathFinding", TNULL);
         break;
     case LOADINGSTATE_Projectile:
-        new TUnk80195C20(m_oParams.m_piUnk48);
+        new AProjectileManager(m_oParams.m_piUnk48);
         PrintMemInfo("LOADINGSTATE_Projectile", TNULL);
         break;
     case LOADINGSTATE_EnemyFactory:
-        new TUnk80195AE0();
-        new TUnk7F14BA28();
+        new AEnemyManager();
+        new APowerupData();
         PrintMemInfo("LOADINGSTATE_EnemyFactory", TNULL);
         break;
     case LOADINGSTATE_CreateEntities:
@@ -751,15 +751,15 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
         PrintMemInfo("LOADINGSTATE_CreateEntities", TNULL);
         break;
     case LOADINGSTATE_Misc:
-        new TUnk80195D14();
+        new APlayerManager();
         new TUnk7F015928();
         if (m_iUnk1E0 != 0)
             CreatePlayers();
         new AMultiViewportManager();
-        new TUnk80195D08();
+        new ASubquestItemManager();
         ARenderer::ms_pSingleton->CreateLoadingScreen(m_oParams.m_szUnk2C);
         LoadTRB(&lbl_80195A50, &lbl_80195A54, lbl_80195A58);
-        (new TUnk7F14A874())->CreatePickups();
+        (new ARewardPickups())->CreatePickups();
         m_oUnk218.Unk7F02816C();
         PrintMemInfo("LOADINGSTATE_Misc", TNULL);
         break;
@@ -780,7 +780,7 @@ TBOOL TUnk7F06A114::UpdateLoading(TFLOAT a_fDeltaTime)
     TDebug_FinalPrintf("\t[%s] - time: %.2f, used mem: %d kbytes\n", a_szName, m_aSteps[a_i].m_fTime, \
                        m_aSteps[a_i].m_uiMem >> 10)
 
-void TUnk7F06A114::PrintLoadingTimes()
+void ALevelWorld::PrintLoadingTimes()
 {
     PRINT_STEP(0, "LOADINGSTATE_Collision");
     PRINT_STEP(1, "LOADINGSTATE_NTARead1a");
@@ -822,7 +822,7 @@ void TUnk7F06A114::PrintLoadingTimes()
     PrintMemInfo("IG", TNULL);
 }
 
-void TUnk7F06A114::CreatePhaseMaterials()
+void ALevelWorld::CreatePhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
         m_aPhases[i].m_pTexture08 = ATextureLibraryManager::ms_pSingleton->FindTexture(lbl_800504A0[i].m_szSkin);
@@ -850,7 +850,7 @@ void TUnk7F06A114::CreatePhaseMaterials()
     }
 }
 
-void TUnk7F06A114::DestroyPhaseMaterials()
+void ALevelWorld::DestroyPhaseMaterials()
 {
     for (TINT i = 0; i < 2; i++) {
         TMaterial *pMaterialA = m_aPhases[i].m_pMaterialA;
@@ -865,13 +865,13 @@ void TUnk7F06A114::DestroyPhaseMaterials()
             delete pMaterialB;
             m_aPhases[i].m_pMaterialB = TNULL;
         }
-        TUnk7F05A510 *pTexture08 = m_aPhases[i].m_pTexture08;
+        ATextureLibrary *pTexture08 = m_aPhases[i].m_pTexture08;
         if (pTexture08 != TNULL)
             pTexture08->m_iUnk18--;
-        TUnk7F05A510 *pTexture0C = m_aPhases[i].m_pTexture0C;
+        ATextureLibrary *pTexture0C = m_aPhases[i].m_pTexture0C;
         if (pTexture0C != TNULL)
             pTexture0C->m_iUnk18--;
-        TUnk7F05A510 *pTexture10 = m_aPhases[i].m_pTexture10;
+        ATextureLibrary *pTexture10 = m_aPhases[i].m_pTexture10;
         if (pTexture10 != TNULL)
             pTexture10->m_iUnk18--;
         m_aPhases[i].m_pTexture08 = TNULL;
@@ -880,12 +880,12 @@ void TUnk7F06A114::DestroyPhaseMaterials()
     }
 }
 
-TUnk7F06A114Phase *TUnk7F06A114::GetPhase(TINT a_iIndex)
+TUnk7F06A114Phase *ALevelWorld::GetPhase(TINT a_iIndex)
 {
     return &m_aPhases[a_iIndex];
 }
 
-TUnk7F06A114CameraBase *TUnk7F06A114::GetCamera(TINT a_iIndex, TINT a_iMode)
+TUnk7F06A114CameraBase *ALevelWorld::GetCamera(TINT a_iIndex, TINT a_iMode)
 {
     if (a_iMode == 1 && m_pCameras[a_iIndex].m_pChild != TNULL)
         return m_pCameras[a_iIndex].m_pChild;
@@ -893,7 +893,7 @@ TUnk7F06A114CameraBase *TUnk7F06A114::GetCamera(TINT a_iIndex, TINT a_iMode)
 }
 
 // The ptr list's size, which the world's destructor loops over (fn_7F06CDE4).
-template TINT T2DynamicVector<TUnk7F05A510 *>::Size() const;
+template TINT T2DynamicVector<ATextureLibrary *>::Size() const;
 
 inline TUnk7F06A114Camera::~TUnk7F06A114Camera()
 {

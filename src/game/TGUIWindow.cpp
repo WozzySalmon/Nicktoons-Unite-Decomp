@@ -56,11 +56,11 @@ void TGUIWindow::ResetParameters()
 void TGUIWindow::InitialiseClass()
 {
     TINT iSortHint = 0;
-    TPString8 strCategory = TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWindow");
+    TPString8 strCategory = TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIWindow");
     CreatePropertySets(ms_oPropertySet, ms_oPropertySetOrdered, *TGUIWidget::ms_oPropertySet);
 
     TGUIPropertySpec *pDefaultFocus = new TGUIPropertySpecSimple(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "default_focus"),
+        TPString8::Create(TStringPools::GetTPString8Pool(), "default_focus"),
         (TGUIPropertySpecSimple::t_Setter)&TGUIWindow::Set_default_focus_property,
         (TGUIPropertySpecSimple::t_Getter)&TGUIWindow::Get_default_focus_property,
         PPropertyValue::TYPE_TPSTRING8, strCategory, TFALSE, &ms_oClass, iSortHint++);
@@ -71,14 +71,14 @@ void TGUIWindow::InitialiseClass()
     // (the original loads the address again before each one).
     {
         TGUIWidgetInfo *pInfo = &ms_pWidgetInfo;
-        pInfo->AddComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "background"));
+        pInfo->AddComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "background"));
     }
     {
         TGUIWidgetInfo *pInfo = &ms_pWidgetInfo;
-        pInfo->AddComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "border"));
+        pInfo->AddComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "border"));
     }
-    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIWindow"));
-    ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Window"));
+    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIWindow"));
+    ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "Window"));
     ms_pWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
     ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.GetStateVarSet());
     ms_pWidgetInfo.SetConcrete(TFALSE);

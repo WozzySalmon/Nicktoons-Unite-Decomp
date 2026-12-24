@@ -10,9 +10,9 @@
 #include "game/ASanyEscortSchedule.h"
 
 // Tables in other units.
-extern TUnk7F1C27E4Table<12> lbl_8012CD70 __asm__("lbl_8012CD70");
-extern TUnk7F1C27E4Table<1> g_oUnk80127AB4;
-extern const TUnk7F1C2378Pair lbl_80197D70[1] __asm__("lbl_80197D70");
+extern AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+extern AAIScheduleTable<1> g_oUnk80127AB4;
+extern const AAITask lbl_80197D70[1] __asm__("lbl_80197D70");
 extern const TINT lbl_80197D68[2] __asm__("lbl_80197D68");
 
 // Stand-in for a removed inline member whose empty string stays in the
@@ -29,7 +29,7 @@ TObject *ASanyEscortSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a
 void ASanyEscortSchedule::InitialiseClass()
 {
     // The tasks of the schedule "Sandy_Escort_Flee".
-    static const TUnk7F1C2378Pair s_aTasks[6] = {
+    static const AAITask s_aTasks[6] = {
         {9, 1.0f}, {0x90, 0.0f}, {4, 0.0f}, {0x91, 0.0f}, {4, 0.0f}, {0x92, 0.0f},
     };
     g_oUnk80127AB4.m_iUnk0 = 0x79;
@@ -168,4 +168,4 @@ TClass ASanyEscortSchedule::ms_oClass("ASanyEscortSchedule", &AAISchedule::ms_oC
 
 // Its constructor initialises the schedule id to -1; defined after the
 // TClass so the static initialiser matches the original order.
-TUnk7F1C27E4Table<1> g_oUnk80127AB4;
+AAIScheduleTable<1> g_oUnk80127AB4;

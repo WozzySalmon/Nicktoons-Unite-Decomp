@@ -6,7 +6,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "toshi/TRef.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The fairy (0x190 bytes, 16-aligned): an animated world prop with a named
 // animation, a counted model, a bone index and a glow effect. Its code is in
@@ -28,7 +28,7 @@ public:
     TBOOL HasArrived(TFLOAT a_fDeltaTime);
 
     TINT m_iUnk170;                    // 0x170
-    TUnk7F022F6C *m_pAnim174;          // 0x174: the "anim_dest" animation
+    ANamedAnimation *m_pAnim174;          // 0x174: the "anim_dest" animation
     TRef<AModelInstance> m_pUnk178;    // 0x178: the counted "fx_fairyglow" model
     TINT m_iUnk17C;                    // 0x17C: the "c_spine" bone
     TFLOAT m_fUnk180;                  // 0x180: the fairy's animation time

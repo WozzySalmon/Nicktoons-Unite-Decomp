@@ -12,7 +12,7 @@ static TSTRIPPED TFLOAT Unk7F1F4734_StrippedZero()
 }
 
 TUnk7F1F4734::TUnk7F1F4734()
-    : TUnk7F1ED53C(TString8("fx_ttshieldimpact", TNULL), 1.0f)
+    : AShieldEffect(TString8("fx_ttshieldimpact", TNULL), 1.0f)
 {
 }
 
@@ -22,10 +22,10 @@ TUnk7F1F4734::~TUnk7F1F4734()
 
 void TUnk7F1F4734::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Start(a_rcPosition, a_pUnk, a_pUnk2);
+    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
 }
 
 void TUnk7F1F4734::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Update(a_fDeltaTime);
+    AShieldEffect::Update(a_fDeltaTime);
 }

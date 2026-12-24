@@ -8,14 +8,14 @@
 #include "game/AGiantClamSchedule.h"
 
 // Globals built by other units.
-extern const TUnk7F1C2378Pair lbl_80197E18[] __asm__("lbl_80197E18");
-extern const TUnk7F1C2378Pair lbl_80197E20[] __asm__("lbl_80197E20");
+extern const AAITask lbl_80197E18[] __asm__("lbl_80197E18");
+extern const AAITask lbl_80197E20[] __asm__("lbl_80197E20");
 
 // The constants the original holds in this unit's .rodata, in emission order.
-extern const TUnk7F1C2378Pair s_aSnapTasks[4] = {
+extern const AAITask s_aSnapTasks[4] = {
     {7, 0.0f}, {0x5C, 1.53f}, {0x5D, 2.1f}, {0x0F, 0.3f},
 };
-extern const TUnk7F1C2378Pair s_aTrampolineTasks[2] = {
+extern const AAITask s_aTrampolineTasks[2] = {
     {7, 0.0f}, {0x5E, 0.8f},
 };
 // The int table after the vtable and the class name.
@@ -101,5 +101,5 @@ TClass AGiantClamSchedule::ms_oClass("AGiantClamSchedule", &AEnemySchedule::ms_o
                                       AGiantClamSchedule::DeinitialiseClass,
                                       0x10000, sizeof(AGiantClamSchedule), 4);
 
-TUnk7F1C27E4Table<4> g_oUnk80128BBC;
+AAIScheduleTable<4> g_oUnk80128BBC;
 

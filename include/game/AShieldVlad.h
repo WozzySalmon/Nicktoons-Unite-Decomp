@@ -2,7 +2,7 @@
 #define GAME_ASHIELDVLAD_H
 
 #include "game/AShield.h"
-#include "game/TUnk7F1F0768.h"
+#include "game/AShieldGhostEffect.h"
 
 // AShieldVlad (0x1A0 bytes), the parent of AShieldCalamitousVlad. Its unit is
 // game/Unk7F1F1AF4.cpp and its main vtable is lbl_8009E3A0; the declarations
@@ -22,7 +22,7 @@ public:
     virtual void Lower(); // slot 82
     virtual void OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection); // slot 83
 
-    TUnk7F1F0768 m_aUnk180[3]; // 0x180, 0x188, 0x190 (8 bytes each)
+    AShieldGhostEffect m_aUnk180[3]; // 0x180, 0x188, 0x190 (8 bytes each)
     TUINT8 m_aUnk198[8];         // 0x198..0x19F
 
     // Stand-in for the empty string the original's .rodata keeps just after

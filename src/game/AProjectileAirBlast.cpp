@@ -11,7 +11,7 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectileAirBlast.h"
 
 // Pooled names filled in by a TPString8Initialiser table.
@@ -27,7 +27,7 @@ extern T2GlobalAllocator lbl_80197624;
 
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 
-extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(AProjectileAirBlast, AProjectile, 0x10000, 16);
 
@@ -93,9 +93,9 @@ void AProjectileAirBlast::Start(ANTWorldEntity *a_pEntity, TINT a_iUnk2, const T
     TFLOAT fTime = m_pUnk40->PlayAnimation(lbl_80196E60)->GetDuration();
     m_fUnk54 = m_fUnk58 = fTime;
     if (m_iUnk48 != 0) {
-        m_fUnk5C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk34;
+        m_fUnk5C = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk34;
         TVector4 vDirection = a_rcTransform.AsBasisVector4(BASISVECTOR_FORWARD) *
-                              -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk38;
+                              -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk38;
         m_vUnk20 = vDirection;
     } else {
         m_fUnk5C = 1.0f;
@@ -130,8 +130,8 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
         return;
     }
 
-    TFLOAT fRemaining = m_fUnk58 - (m_iUnk48 != 0 ? TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk30
-                                                  : TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk2C);
+    TFLOAT fRemaining = m_fUnk58 - (m_iUnk48 != 0 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk30
+                                                  : AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk2C);
     TFLOAT fOld = m_fUnk54;
     m_fUnk54 -= a_fDeltaTime;
     // The blast fires once, in the frame its timer passes fRemaining.
@@ -142,12 +142,12 @@ void AProjectileAirBlast::Update(TFLOAT a_fDeltaTime)
         vDirection.Negate3(vDirection);
         TVector4 vStart = oMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
         if (m_iUnk48 != 0)
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E34, vStart, vDirection, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E34, vStart, vDirection, TTRUE);
         else
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196E30, vStart, vDirection, TTRUE);
     }
 
-    TFLOAT fDuration = m_fUnk58 - TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk28;
+    TFLOAT fDuration = m_fUnk58 - AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk28;
     if (fDuration >= m_fUnk54) {
         TFLOAT fRatio = m_fUnk54 / fDuration;
         m_pUnk40->GetModelRef()->SetOpacity(fRatio);
@@ -198,9 +198,9 @@ void AProjectileAirBlast::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk40->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk44 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk44 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
     m_pUnk44->Create(&lbl_80196E60, m_pUnk40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk44);

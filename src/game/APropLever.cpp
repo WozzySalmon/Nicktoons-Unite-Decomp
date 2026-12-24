@@ -23,7 +23,7 @@ TDEFINE_CLASS(APropLever, APropSwitch, 0x10000, 16);
 static TPString8Static s_strPulled = "Pulled";
 
 APropLever::APropLever()
-    : APropSwitch(TPString8::Create(TUnk80196050::GetTPString8Pool(), "lever")),
+    : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "lever")),
       m_pUnk190(TNULL)
 {
     m_fUnk194 = 0.0f;
@@ -75,9 +75,9 @@ void APropLever::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk190->Create(&s_strPulled.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {

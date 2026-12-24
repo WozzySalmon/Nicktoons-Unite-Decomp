@@ -172,7 +172,7 @@ public:
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
                       TINT a_iMask) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pfi");
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
-                      struct TUnk7F063540Hits *a_pHits, TINT a_iMask) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP16TUnk7F063540Hitsi");
+                      struct ACollisionHitList *a_pHits, TINT a_iMask) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP17ACollisionHitListi");
     TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
 
     TVector4 m_vUnk00;       // the bounding sphere's centre
@@ -296,7 +296,7 @@ TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TV
 struct TUnk7F063950Hits {
     TUnk7F063950Hits() : m_iCount(0) {}
     TINT m_iCount;
-    TUnk7F0649Hit m_aHits[0x100];
+    ACollisionHitRecord m_aHits[0x100];
 };
 
 // How ACollisionModel::CollideRay sees the collision query object in lbl_80195910: the ray
@@ -396,8 +396,8 @@ ACollisionObject *ACollisionManager2::CollideAABB(const TVector4 &a_rcUnk, void 
     TUnk7F062DA0Filter *pFilter = (TUnk7F062DA0Filter *)a_pUnk3;
     ACollisionObject *pObject;
     if (!(a_iUnk & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pNode = (ACollisionObject *)itNode.m_pNode;
             pObject = pNode;
@@ -523,8 +523,8 @@ void *ACollisionManager2::CollideSweptAABB(const TVector4 &a_rStart, const TVect
         }
     }
     if (!(a_iFlags & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pObject = (ACollisionObject *)itNode.m_pNode;
             if (pIgnored == pObject)
@@ -608,8 +608,8 @@ ACollisionObject *ACollisionManager2::CollideRay(const TVector4 &a_rStart, const
         }
     }
     if (!(a_iUnk3 & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pObject = (ACollisionObject *)itNode.m_pNode;
             *pfDistance = fInitial;
@@ -664,9 +664,9 @@ TBOOL ACollisionManager2::CollideRayUp(const TFLOAT &a_rDistance, void *a_pFilte
         ACollisionObject *pHit = ms_pSingleton->CollideRay(*a_pStart, TVector4::VEC_POSY, a_rDistance, &oHits, a_pFilter, TNULL,
                                          1, -0xB1, 0x27);
         if (pHit) {
-            TUnk7F063540Hits *pHits = (TUnk7F063540Hits *)&oHits;
-            TUnk7F063540HitsIterator itBegin = pHits->Begin();
-            TUnk7F063540HitsIterator itEnd = pHits->End();
+            ACollisionHitList *pHits = (ACollisionHitList *)&oHits;
+            ACollisionHitListIterator itBegin = pHits->Begin();
+            ACollisionHitListIterator itEnd = pHits->End();
             if (itBegin != itEnd) {
                 *a_pHit = *a_pStart + TVector4::VEC_POSY * *pfDistance;
                 TVector4 vNormal = GetHitNormal(itBegin.operator->());
@@ -731,8 +731,8 @@ ACollisionObject *ACollisionManager2::CollideRaySolidFast(const TVector4 &a_rSta
         }
     }
     if (!(a_iFlags & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pObject = (ACollisionObject *)itNode.m_pNode;
             a_rDistance = fBest;
@@ -802,8 +802,8 @@ ACollisionObject *ACollisionManager2::CollideSweptSphere(const TVector4 &a_rStar
         }
     }
     if (!(a_iFlags & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pObject = (ACollisionObject *)itNode.m_pNode;
             if (pIgnored == pObject)
@@ -875,8 +875,8 @@ ACollisionObject *ACollisionManager2::CollideSphere(TVector4 *a_pQuery, TFLOAT *
         }
     }
     if (!(a_iUnk1 & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             ACollisionObject *pObject = (ACollisionObject *)itNode.m_pNode;
             if (pIgnored == pObject)
@@ -914,8 +914,8 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
     TVector4 *pExtents = &pQuery->m_vUnk20;
     ACollisionObject *pObject;
     if (!(pQuery->m_iUnk30 & 2)) {
-        TUnk7F068444List::Iterator itNode = m_oList.Begin();
-        TUnk7F068444List::Iterator itEnd = m_oList.End();
+        ACollisionObjectList::Iterator itNode = m_oList.Begin();
+        ACollisionObjectList::Iterator itEnd = m_oList.End();
         for (; itNode != itEnd; itNode++) {
             pObject = (ACollisionObject *)itNode.m_pNode;
             if (pQuery->m_pUnk3C == pObject)
@@ -970,12 +970,12 @@ void ACollisionManager2::CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUn
     }
 }
 
-TUnk7F068444List::Iterator TUnk7F068444List::Begin() const
+ACollisionObjectList::Iterator ACollisionObjectList::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
-TUnk7F068444List::Iterator TUnk7F068444List::End() const
+ACollisionObjectList::Iterator ACollisionObjectList::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
@@ -990,7 +990,7 @@ TUnk7F0649F4Iterator::TUnk7F0649F4Iterator(TUnk7F0649Node *a_pList)
 {
 }
 
-void TUnk7F068444List::PushBack(ACollisionObject *a_pItem)
+void ACollisionObjectList::PushBack(ACollisionObject *a_pItem)
 {
     a_pItem->m_oNode.InsertBefore(&m_oRoot);
 }

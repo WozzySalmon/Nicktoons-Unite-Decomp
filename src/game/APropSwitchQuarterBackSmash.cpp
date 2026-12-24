@@ -22,7 +22,7 @@ extern TINT lbl_8019727C;
 TDEFINE_CLASS(APropSwitchQuarterBackSmash, APropSwitch, 0x10000, 16);
 
 APropSwitchQuarterBackSmash::APropSwitchQuarterBackSmash()
-    : APropSwitch(TPString8::Create(TUnk80196050::GetTPString8Pool(), "wallslam")),
+    : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "wallslam")),
       m_pUnk190(TNULL),
       m_iUnk194(0)
 {
@@ -58,9 +58,9 @@ void APropSwitchQuarterBackSmash::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk190->Create(&lbl_80196C88, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {

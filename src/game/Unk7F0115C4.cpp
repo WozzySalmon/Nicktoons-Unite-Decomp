@@ -22,15 +22,15 @@ extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMap
 // inline function, its iterator would be reached through a register).
 #define THROW_EVENT(EVENT)                                                                       \
     {                                                                                            \
-        const TUnk7F0115C4Event &rEvent = EVENT;                                                 \
+        const AGameStateControllerEvent &rEvent = EVENT;                                                 \
         struct {                                                                                 \
-            TGenericGlobalListener<TUnk7F0115C4Event> *m_pCur;                                  \
-            TGenericGlobalListener<TUnk7F0115C4Event> *m_pNext;                                 \
-            TQList<TGenericGlobalListener<TUnk7F0115C4Event> >::TNode *m_pEnd;                  \
+            TGenericGlobalListener<AGameStateControllerEvent> *m_pCur;                                  \
+            TGenericGlobalListener<AGameStateControllerEvent> *m_pNext;                                 \
+            TQList<TGenericGlobalListener<AGameStateControllerEvent> >::TNode *m_pEnd;                  \
         } it;                                                                                    \
-        it.m_pCur = TGlobalEmitter<TUnk7F0115C4Event>::sm_oListeners.m_oRoot.Next();            \
+        it.m_pCur = TGlobalEmitter<AGameStateControllerEvent>::sm_oListeners.m_oRoot.Next();            \
         it.m_pNext = TNULL;                                                                      \
-        it.m_pEnd = &TGlobalEmitter<TUnk7F0115C4Event>::sm_oListeners.m_oRoot;                  \
+        it.m_pEnd = &TGlobalEmitter<AGameStateControllerEvent>::sm_oListeners.m_oRoot;                  \
         while (it.m_pCur != it.m_pEnd) {                                                         \
             it.m_pNext = it.m_pCur->Next();                                                      \
             it.m_pCur->Execute(rEvent);                                                          \
@@ -38,7 +38,7 @@ extern AInputMapManager *g_pInputMapManager __asm__("_t10TSingleton1Z16AInputMap
         }                                                                                        \
     }
 
-inline void TUnk7F0115C4Event::ThrowGlobal() const
+inline void AGameStateControllerEvent::ThrowGlobal() const
 {
     THROW_EVENT(*this);
     TGlobalEmitter<TGenericGlobalEvent>::Throw(*(const TGenericGlobalEvent *)this);
@@ -88,7 +88,7 @@ void AGameStateController::DestroyCurrentState()
     if (pState->m_bUnk50 & 1) {
         pState->OnDeactivate();
         pState->m_bUnk50 &= ~1;
-        THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+        THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
     }
 
     if (pState->m_bUnk50 & 2) {
@@ -111,7 +111,7 @@ void AGameStateController::PushState(AGameState *a_pState)
         if (m_oStates.Back()->m_bUnk50 & 1) {
             m_oStates.Back()->OnDeactivate();
             m_oStates.Back()->m_bUnk50 &= ~1;
-            THROW_EVENT(TUnk7F0115C4Event(m_oStates.Back(), TUnk7F0115C4Event::TYPE_DEACTIVATED));
+            THROW_EVENT(AGameStateControllerEvent(m_oStates.Back(), AGameStateControllerEvent::TYPE_DEACTIVATED));
         }
     }
 
@@ -126,7 +126,7 @@ void AGameStateController::PushState(AGameState *a_pState)
     if ((a_pState->m_bUnk50 & 1) == 0) {
         a_pState->OnActivate();
         a_pState->m_bUnk50 |= 1;
-        THROW_EVENT(TUnk7F0115C4Event(a_pState, TUnk7F0115C4Event::TYPE_ACTIVATED));
+        THROW_EVENT(AGameStateControllerEvent(a_pState, AGameStateControllerEvent::TYPE_ACTIVATED));
     }
 }
 
@@ -145,7 +145,7 @@ void AGameStateController::PopState(AGameState *a_pState)
     if (pState->m_bUnk50 & 1) {
         pState->OnDeactivate();
         pState->m_bUnk50 &= ~1;
-        THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+        THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
     }
 
     if (pState->m_bUnk50 & 2) {
@@ -161,10 +161,10 @@ void AGameStateController::PopState(AGameState *a_pState)
             m_oStates.Back()->m_bUnk50 &= ~4;
         }
         if ((m_oStates.Back()->m_bUnk50 & 1) == 0) {
-            TINT eType = TUnk7F0115C4Event::TYPE_ACTIVATED;
+            TINT eType = AGameStateControllerEvent::TYPE_ACTIVATED;
             m_oStates.Back()->OnActivate();
             m_oStates.Back()->m_bUnk50 |= 1;
-            THROW_EVENT(TUnk7F0115C4Event(m_oStates.Back(), eType));
+            THROW_EVENT(AGameStateControllerEvent(m_oStates.Back(), eType));
         }
     }
 
@@ -213,7 +213,7 @@ void AGameStateController::Shutdown()
             if (pState->m_bUnk50 & 1) {
                 pState->OnDeactivate();
                 pState->m_bUnk50 &= ~1;
-                THROW_EVENT(TUnk7F0115C4Event(pState, TUnk7F0115C4Event::TYPE_DEACTIVATED));
+                THROW_EVENT(AGameStateControllerEvent(pState, AGameStateControllerEvent::TYPE_DEACTIVATED));
             }
         }
 

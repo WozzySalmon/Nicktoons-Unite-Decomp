@@ -1,6 +1,6 @@
-// Unit 0x7F0768D4-0x7F0777E4: the AI state helpers before TUnkRecordArray (no constants).
+// Unit 0x7F0768D4-0x7F0777E4: the AI state helpers before ACharCollisionHits (no constants).
 #include <new>
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 
 // The character-state tests (other units call them by their addresses).
 TBOOL IsPlayerAttack(TINT a_iState);
@@ -27,7 +27,7 @@ TINT GetAttackKnockback(TINT a_iState);
 
 TINT GetAttackDamage(TINT a_iState)
 {
-    TINT *aiTable = TUnk8019599C::ms_pSingleton->m_piUnk04;
+    TINT *aiTable = AGameplayData::ms_pSingleton->m_piUnk04;
     switch (a_iState) {
     case 0x1:
         return aiTable[0x8 / 4];
@@ -310,7 +310,7 @@ TINT GetAttackPlayer(TINT a_iState)
 
 TINT GetAttackKnockback(TINT a_iState)
 {
-    TINT *aiTable = *reinterpret_cast<TINT **>(TUnk8019599C::ms_pSingleton->m_aUnk10);
+    TINT *aiTable = *reinterpret_cast<TINT **>(AGameplayData::ms_pSingleton->m_aUnk10);
     switch (a_iState) {
     case 0x1:
         return aiTable[0x4 / 4];

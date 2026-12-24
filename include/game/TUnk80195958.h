@@ -6,7 +6,7 @@
 #include "toshi/Defines.h"
 
 class TUnk80195958;
-class TUnk801959B8;
+class ACounterHudElement;
 
 // The end-of-level callback holder at TUnk80195958's 0x58. APropTriggerText
 // reaches ShowMessage through slot 12 of the vtable at 0, the slot
@@ -25,7 +25,7 @@ class TUnk80195958 : public AGameState {
 public:
     TUnk80195958Inner *m_pUnk58; // 0x58
     TUINT8 m_aUnk5C[4];          // 0x5C..0x5F
-    TUnk801959B8 *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
+    ACounterHudElement *m_pUnk60;      // 0x60: ATriggerCounter's counter HUD
     TUINT8 m_aUnk64[0x24];       // 0x64..0x87
     TINT m_iUnk88;               // 0x88
     TUINT8 m_aUnk8C[4];          // 0x8C..0x8F

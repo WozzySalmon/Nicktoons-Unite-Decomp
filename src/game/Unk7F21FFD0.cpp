@@ -2,7 +2,7 @@
 // AParticleSystemGeneric ("ParticleSystemType") and the list node that makes
 // one.
 #include <new>
-#include "game/TUnk7F226548.h"
+#include "game/ASplashParticles.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "toshi/TMemory.h"
@@ -10,7 +10,7 @@
 #include "toshi/TObject.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TString8.h"
-#include "game/TUnk7F220120.h"
+#include "game/AGenericParticles.h"
 
 void TUnk7F2203C0::Unused() { this->TUnk7F2203C0::~TUnk7F2203C0(); }
 
@@ -24,7 +24,7 @@ void TUnk7F220354::V2(TUINT32 a_uiColour)
     m_oType.m_oEmitterType.TintColours(a_uiColour);
 }
 
-void TUnk7F220120::ApplySettings(void *a_pNode)
+void AGenericParticles::ApplySettings(void *a_pNode)
 {
     TUnk7F220354 *pNode = (TUnk7F220354 *)a_pNode;
     TVector4 vA = TVector4::VEC_ZERO;
@@ -41,27 +41,27 @@ void TUnk7F220120::ApplySettings(void *a_pNode)
     pSystem->Start();
 }
 
-TUnk7F220120::TUnk7F220120()
+AGenericParticles::AGenericParticles()
 {
     m_pNode = TNULL;
 }
 
-TUnk7F220120::~TUnk7F220120()
+AGenericParticles::~AGenericParticles()
 {
     m_pNode = TNULL;
 }
 
-TBOOL TUnk7F220120::IsVisible()
+TBOOL AGenericParticles::IsVisible()
 {
     return m_oSystem.m_pEmitter->GetCount() > 0;
 }
 
-void TUnk7F220120::InitParticles()
+void AGenericParticles::InitParticles()
 {
     m_pNode = TNULL;
 }
 
-void TUnk7F220120::Reset()
+void AGenericParticles::Reset()
 {
     if (m_pNode) {
         m_pNode->V1(&m_oSystem);
@@ -75,14 +75,14 @@ void TUnk7F220120::Reset()
     m_iUnk20 = 0;
 }
 
-void TUnk7F220120::Render()
+void AGenericParticles::Render()
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->m_pEmitter->SetRenderCount(m_usUnk2);
     pSystem->Render();
 }
 
-TBOOL TUnk7F220120::Update(TFLOAT a_fDelta)
+TBOOL AGenericParticles::Update(TFLOAT a_fDelta)
 {
     AParticleSystemGeneric *pSystem = &m_oSystem;
     pSystem->Update(a_fDelta);

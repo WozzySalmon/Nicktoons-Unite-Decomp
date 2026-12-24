@@ -11,8 +11,8 @@
 #include "game/AParticle.h"
 #include "game/ARandom.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F1FBFBC.h"
+#include "game/AGameplayData.h"
+#include "game/ACrystalPool.h"
 #include "toshi/TRandom.h"
 
 extern TPString8 lbl_80196ED4;
@@ -67,7 +67,7 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
 
     TVector4 vHit;
     TVector4 vNormal;
-    TFLOAT fRange = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkD8;
+    TFLOAT fRange = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkD8;
     TBOOL bHit = TFALSE;
     if (ACollisionManager2::ms_pSingleton->CollideRayUp(fRange, m_pUnk40->m_pUnk20, &vStart, &vHit, &vNormal))
         bHit = lbl_80198468 <= vNormal.DotProduct3(TVector4::VEC_NEGY);
@@ -103,13 +103,13 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
                 do {
                     m_vUnk50.Add(vOffset * 0.8f * 0.8f);
                     fDistance -= 0.8f * 0.8f;
-                    TUnk7F1FBFBC::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
+                    ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
                 } while (fDistance > 0.8f * 0.8f);
             }
         } else {
             TVector4 vTarget = vHit + vDirection;
             m_vUnk50 = vTarget;
-            TUnk7F1FBFBC::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
+            ACrystalPool::ms_pSingleton->SpawnFireCrack(m_vUnk50, vNormal, vDelta);
             m_iUnk60 = 1;
         }
     }
@@ -118,11 +118,11 @@ void AProjectileCleft::Update(TFLOAT a_fDeltaTime)
     if (m_fUnk48 > 0.0f)
         return;
 
-    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE0, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnkE4);
+    m_fUnk48 = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE0, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnkE4);
 
     if (bHit == TTRUE) {
         vDelta.Negate3(vDelta);
-        TUnk7F1FBFBC::ms_pSingleton->SpawnFire(vHit, vNormal, vDelta);
+        ACrystalPool::ms_pSingleton->SpawnFire(vHit, vNormal, vDelta);
     } else {
         Finish();
     }
@@ -138,7 +138,7 @@ void AProjectileCleft::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_vUnk50 = a_rUnk10;
     m_fUnk48 = 0.0f;
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196ED4, a_rUnk10, TVector4::VEC_NEGY, TTRUE);
     if (pEffect != TNULL) {
         m_pUnk64 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196ED4);

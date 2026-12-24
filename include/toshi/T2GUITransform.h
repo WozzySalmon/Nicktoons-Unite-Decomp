@@ -29,7 +29,7 @@ public:
         a_rOut.x = m_aVectors[2].x;
         a_rOut.y = m_aVectors[2].y;
     }
-    // The same into two floats (TUnk7F215A70's frame layout reads the
+    // The same into two floats (AMessageBoxHudElement's frame layout reads the
     // title's position through this: one load each, straight into place).
     void GetTranslation(TFLOAT &a_rfX, TFLOAT &a_rfY) const
     {

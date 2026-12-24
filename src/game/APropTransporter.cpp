@@ -45,7 +45,7 @@ void APropTransporter::ProcessParams(AEntityParams *a_pProperties)
 void APropTransporter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 {
     ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     ATriggerUtil *pList = this;
 
     pList->SetTargetEntity(pSingleton->FindEntity(TPString8::Create(pPool, pList->GetTargetName(0))), 0);

@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The quarter-back-smash switch (0x1A0 bytes): a switch that fires when a
 // player or an enemy of a certain type touches it, playing "wallslam" once.
@@ -24,7 +24,7 @@ public:
     TBOOL IsJimmySmashing(TObject &a_rObject);
     TBOOL IsEnemyLaunched(TObject &a_rObject);
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194: already fired
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };

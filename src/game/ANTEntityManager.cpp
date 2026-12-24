@@ -14,12 +14,12 @@
 #include "game/APickup2.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F069A64.h"
-#include "game/TUnk7F053798.h"
+#include "game/AModelLighting.h"
 #include "game/ATriggerUtil.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AEnemyManager.h"
+#include "game/ALevelPieceManager.h"
+#include "game/AModelManager.h"
 #include "game/AModelInstance.h"
 #include "toshi/TModel.h"
 #include "toshi/TTRB.h"
@@ -27,11 +27,11 @@
 
 extern void *MallocPool2(TTRB::AllocType, TUINT32, TINT16, TUINT32, void *) __asm__("MallocPool2__FUcUlsUlPv");
 extern void FreePool2(TTRB::AllocType, void *, TINT16, TUINT32, void *) __asm__("FreePool2__FUcPvsUlT1");
-extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__16TUnk80195870ItemPCcRC9TMatrix44");
+extern void *Unk7F059AFC(void *a_pThis, const TCHAR *a_szName, const TMatrix44 &a_rTransform) __asm__("__15AStaticMeshItemPCcRC9TMatrix44");
 extern void ScaleBoundingRadius(AModelInstance *a_pModel, TFLOAT a_fUnk) __asm__("ScaleBoundingRadius__14AModelInstancef");
 extern void GetEnemyClass(TINT a_iKey);
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80197CF0[2] __asm__("lbl_80197CF0");
 
 TDEFINE_CLASS(ANTEntityManager, TObject, 0x10000, 4);
@@ -142,7 +142,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     TTRB trb;
     trb.SetMemoryFunctions(MallocPool2, FreePool2, TNULL);
     trb.Load(a_rName, 0);
-    TUnk7F053798::ms_pSingleton->ClearLights();
+    AModelLighting::ms_pSingleton->ClearLights();
     TUnk7F069A64List *pTable = (TUnk7F069A64List *)trb.GetSymbolAddress("Main");
 
     {
@@ -176,7 +176,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                     ppNames = pSections->m_pUnk10;
                     iCount = 1;
                 }
-                TUnk80195C50::ms_pSingleton->AddArea(vPosition, vDimensions, ppNames, iCount);
+                ALevelPieceManager::ms_pSingleton->AddArea(vPosition, vDimensions, ppNames, iCount);
                 i++;
             } else if (TStringManager::String8CompareNoCase("ALightAmbient", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vRadius;
@@ -187,7 +187,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 rEntry.GetValue(iGreen, "Green");
                 rEntry.GetValue(iBlue, "Blue");
                 vRadius.Abs4();
-                TUnk7F053798::ms_pSingleton->AddLight(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+                AModelLighting::ms_pSingleton->AddLight(0, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else if (TStringManager::String8CompareNoCase("ALightPointSource", rEntry.m_szClassName, -1) == 0) {
                 TVector4 vRadius;
                 rEntry.GetValue(vRadius, "Radius");
@@ -197,7 +197,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
                 rEntry.GetValue(iGreen, "Green");
                 rEntry.GetValue(iBlue, "Blue");
                 vRadius.Abs4();
-                TUnk7F053798::ms_pSingleton->AddLight(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
+                AModelLighting::ms_pSingleton->AddLight(1, vRadius.x, *rEntry.m_pVector, iRed, iGreen, iBlue);
             } else {
                 i++;
                 const TClass *pClass = TClass::Find(rEntry.m_szClassName, &ANTWorldEntity::ms_oClass);
@@ -228,7 +228,7 @@ void ANTEntityManager::LoadEntities(const TString8 &a_rName)
     // The models that get a value of their own.
     static const TCHAR *s_aszModels[2] = { "PowerupMega", "healthmega" };
     static TINT s_iNumModels = 2;
-    TUnk7F05EF50 *pModels = lbl_801958A0;
+    AModelManager *pModels = lbl_801958A0;
     for (TINT i = 0; i < s_iNumModels; i++) {
         if (pModels->HasModel(TString8(s_aszModels[i]))) {
             AModelInstance *pInstance = lbl_801958A0->CreateInstance(TString8(s_aszModels[i]));
@@ -269,7 +269,7 @@ void ANTEntityManager::LinkTargets()
             for (TINT i = 0; i <= 0x20; i++) {
                 strName = pList->GetTargetName(i);
                 if (strName.Length()) {
-                    ANTWorldEntity *pFound = FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName, TNULL));
+                    ANTWorldEntity *pFound = FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), strName, TNULL));
                     if (pFound)
                         pList->SetTargetEntity(pFound, i);
                 } else if (i > 0) {
@@ -343,7 +343,7 @@ void ANTEntityManager::CreateReservedEnemies()
 {
     TUnk7F0805A8Tree::Iterator it;
     TUnk7F0805A8Tree::Iterator end = m_oTree.End();
-    TUnk80195AE0 *pUnk = TUnk80195AE0::ms_pSingleton;
+    AEnemyManager *pUnk = AEnemyManager::ms_pSingleton;
     it = m_oTree.Begin();
     while (it != end) {
         GetEnemyClass(it->m_First);

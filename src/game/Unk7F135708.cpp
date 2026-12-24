@@ -14,8 +14,8 @@
 #include "game/AShieldCalamitousVlad.h"
 #include "game/AShieldCalamitousPlankton.h"
 #include "game/AShieldCalamitousCrocker.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195B1C.h"
+#include "game/AModelManager.h"
+#include "game/ABossData.h"
 #include "toshi/TEvent.h"
 #include "toshi/TStringManager.h"
 
@@ -47,32 +47,32 @@ APropShieldGenerator::~APropShieldGenerator()
     if (m_pUnk178) {
         AModelInstance *pModel = m_pUnk178.Get();
         m_pUnk178 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+        AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk17C) {
         AModelInstance *pModel = m_pUnk17C.Get();
         m_pUnk17C = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+        AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk180) {
         AModelInstance *pModel = m_pUnk180.Get();
         m_pUnk180 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+        AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     if (m_pUnk184) {
         AModelInstance *pModel = m_pUnk184.Get();
         m_pUnk184 = TNULL;
-        TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+        AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
     }
 
     for (TINT i = 0; i < 2; i++) {
         if (m_apUnk188[i]) {
             AModelInstance *pModel = m_apUnk188[i].Get();
             m_apUnk188[i] = TNULL;
-            TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+            AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
         }
     }
 
@@ -98,10 +98,10 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     TString8 strPulse = ("fx_" + strType) + "pulse";
     TString8 strPulseAdd = ("fx_" + strType) + "pulseadd";
 
-    TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound;
     {
-        TPString8 oTerminal = TPString8::Create(TUnk80196050::GetTPString8Pool(), strTerminal);
+        TPString8 oTerminal = TPString8::Create(TStringPools::GetTPString8Pool(), strTerminal);
         pFound = pTable->FindType(&oTerminal);
     }
     if (pFound == TNULL) {
@@ -119,21 +119,21 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
     SetVisible(1);
 
     if (!m_pUnk178) {
-        m_pUnk178 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strFx);
+        m_pUnk178 = AModelManager::ms_pUnk801958A0->CreateInstance(strFx);
         m_pUnk178->SetBlendModeAlpha();
         m_pUnk178->SetVisible(1);
         m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk178->SetUVWrap(0, 0);
     }
     if (!m_pUnk17C) {
-        m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strAdd);
+        m_pUnk17C = AModelManager::ms_pUnk801958A0->CreateInstance(strAdd);
         m_pUnk17C->SetBlendModeAlpha();
         m_pUnk17C->SetVisible(1);
         m_pUnk17C->SetMatrix(TMatrix44::IDENTITY);
         m_pUnk17C->SetUVWrap(0, 0);
     }
     if (!m_pUnk180) {
-        m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strGlow);
+        m_pUnk180 = AModelManager::ms_pUnk801958A0->CreateInstance(strGlow);
         m_pUnk180->SetBlendModeAlpha();
         m_pUnk180->SetVisible(1);
         m_pUnk180->SetMatrix(TMatrix44::IDENTITY);
@@ -141,14 +141,14 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk180->SetBillboardUp(TVector4::VEC_NEGY);
     }
     if (!m_pUnk184) {
-        m_pUnk184 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strPulse);
+        m_pUnk184 = AModelManager::ms_pUnk801958A0->CreateInstance(strPulse);
         m_pUnk184->SetBlendModeAlpha();
         m_pUnk184->SetVisible(1);
         m_pUnk184->SetMatrix(TMatrix44::IDENTITY);
     }
     for (TINT i = 0; i < 2; i++) {
         if (!m_apUnk188[i]) {
-            m_apUnk188[i] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strPulseAdd);
+            m_apUnk188[i] = AModelManager::ms_pUnk801958A0->CreateInstance(strPulseAdd);
             m_apUnk188[i]->SetBlendModeAlpha();
             m_apUnk188[i]->SetVisible(1);
             m_apUnk188[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -262,7 +262,7 @@ void APropShieldGenerator::Tick(TFLOAT a_fDeltaTime)
             break;
         }
         case 2:
-            if (TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
+            if (ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnk124 <= m_fUnk1C0) {
                 SwitchOn();
                 m_iUnk170 = 0;
                 m_fUnk1C0 = 0.0f;
@@ -397,26 +397,26 @@ void APropShieldGenerator::StartGeneratorEffects()
     switch (m_iUnk174) {
         case 2:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB8, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EBC, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 4:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB0, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EB4, vPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 3:
             if (!m_apUnk1B8[0])
-                m_apUnk1B8[0] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[0] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EA8, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (!m_apUnk1B8[1])
-                m_apUnk1B8[1] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apUnk1B8[1] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     ms_strUnk80196EAC, vOtherPosition, TVector4::VEC_POSY, TTRUE);
             break;
         case 1:

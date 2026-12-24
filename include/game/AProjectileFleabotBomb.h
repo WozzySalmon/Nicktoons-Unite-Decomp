@@ -6,7 +6,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 
 // A 0x70-byte projectile named by the unit's "AProjectileFleabotBomb" string:
 // an AProjectile with an owner, two particles at 0x48, a particle effect at
@@ -38,7 +38,7 @@ public:
     TINT m_iUnk54;                      // 0x54: the model's bone id
     TFLOAT m_fUnk58;                    // 0x58
     AParticleSystemGeneric *m_pUnk5C;          // 0x5C: another particle effect
-    TUnk7F1E16F0 m_oUnk60;              // 0x60..0x6F
+    AProjectileShadow m_oUnk60;              // 0x60..0x6F
 };
 
 inline TFLOAT AProjectileFleabotBomb::GetShadowHeight() { return m_fUnk58; }

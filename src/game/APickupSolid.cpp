@@ -15,7 +15,7 @@ inline const TCHAR *TUnk800A6170::UnkStripped1() { return "ribbon_particles"; }
 inline const TCHAR *TUnk800A6170::UnkStripped2() { return "interp_ribbon_particles"; }
 
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk80195D40.h"
 
 TDEFINE_CLASS(APickupSolid, APickup2, 0x10000, 16);
@@ -94,7 +94,7 @@ void APickupSolid::EndTrail()
 
 void APickupSolid::StartBlink()
 {
-    TUnk8019599CEntry *pUnk2C = TUnk8019599C::ms_pSingleton->m_pUnk2C;
+    TUnk8019599CEntry *pUnk2C = AGameplayData::ms_pSingleton->m_pUnk2C;
     TINT iUnk184 = 1;
     m_iUnk184 = iUnk184;
     TFLOAT fUnk08 = pUnk2C->m_fUnk08;
@@ -147,14 +147,14 @@ void APickupSolid::UpdateTrail()
 
 void APickupSolid::CreateTrail()
 {
-    TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
+    TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect("interp_ribbon_particles", TFALSE);
     if (pEffect == TNULL)
         return;
 
-    pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->FindDefinition("ghost_guard_batton"));
+    pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
     pEffect->Unk7F22A928(0x64);
     pEffect->Unk7F22B778(1, TTRUE);
-    TUnk8019599C *pSingleton = TUnk8019599C::ms_pSingleton;
+    AGameplayData *pSingleton = AGameplayData::ms_pSingleton;
     pEffect->m_fUnk60 = 1.0f / pSingleton->m_pUnk34->m_fUnk18C;
     UpdateRadius();
     TFLOAT fRadius = m_fUnk80 * 1.6f;

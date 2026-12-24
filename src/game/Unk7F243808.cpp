@@ -1,13 +1,13 @@
-// Unit 0x7F243808-0x7F243AB0: TUnk7F243808, the memory-card job that shows
-// a message with a menu (include/game/TUnk7F24187C.h).
+// Unit 0x7F243808-0x7F243AB0: GCMessageState, the memory-card job that shows
+// a message with a menu (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 
-TUnk7F243808::TUnk7F243808(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3)
+GCMessageState::GCMessageState(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_iUnk3)
 {
     m_iUnk78 = a_iUnk2;
     m_bCanQuit = a_bCanQuit;
@@ -21,11 +21,11 @@ TUnk7F243808::TUnk7F243808(TINT a_iText, TBOOL a_bCanQuit, TINT a_iUnk2, TINT a_
         Ask2(a_iText, 1, 1, 1, -1, a_iUnk2 ? 1 : 0x3BE, 0x3BF);
 }
 
-TUnk7F243808::~TUnk7F243808()
+GCMessageState::~GCMessageState()
 {
 }
 
-GCSaveLoadState *TUnk7F243808::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCMessageState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -47,14 +47,14 @@ GCSaveLoadState *TUnk7F243808::RunStep(TFLOAT a_fDeltaTime)
         }
         m_pSKU->UnmountIfNeeded();
         delete this;
-        return new TUnk7F24187C();
+        return new GCCheckCardState();
     case 3:
         if (m_bCanQuit) {
             g_oTheApp.Shutdown(TTRUE);
         } else if (m_iUnk80) {
             m_pSKU->UnmountIfNeeded();
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         }
         break;
     }

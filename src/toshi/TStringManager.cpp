@@ -1,4 +1,4 @@
-// Unit 0x7F295EE8-0x7F2965EC: TUnk80196050, which holds the string pools, and
+// Unit 0x7F295EE8-0x7F2965EC: TStringPools, which holds the string pools, and
 // TStringManager's string helpers (include/toshi/TStringManager.h).
 
 #include <new>
@@ -42,49 +42,49 @@ static inline TINT CharToString16(TWCHAR *a_wszString, TWCHAR a_wcChar)
     return TStringManager::String16Format(a_wszString, 2, (const TWCHAR *)"\000%\000c\000", a_wcChar);
 }
 
-TUnk80196050 *TUnk80196050::ms_pInstance = TNULL;
+TStringPools *TStringPools::ms_pInstance = TNULL;
 
-TUnk80196050::TUnk80196050()
+TStringPools::TStringPools()
 {
     ms_pInstance = this;
     m_pString8Pool = TNULL;
     m_pString16Pool = TNULL;
 }
 
-TUnk80196050::~TUnk80196050()
+TStringPools::~TStringPools()
 {
     ms_pInstance = TNULL;
 }
 
-TBOOL TUnk80196050::Create()
+TBOOL TStringPools::Create()
 {
-    new TUnk80196050;
+    new TStringPools;
     return TTRUE;
 }
 
-void TUnk80196050::Destroy()
+void TStringPools::Destroy()
 {
     delete ms_pInstance;
 }
 
-TPString8Pool *TUnk80196050::SetTPString8Pool(TPString8Pool *a_pPool)
+TPString8Pool *TStringPools::SetTPString8Pool(TPString8Pool *a_pPool)
 {
     m_pString8Pool = a_pPool;
     return a_pPool;
 }
 
-TPString16Pool *TUnk80196050::SetTPString16Pool(TPString16Pool *a_pPool)
+TPString16Pool *TStringPools::SetTPString16Pool(TPString16Pool *a_pPool)
 {
     m_pString16Pool = a_pPool;
     return a_pPool;
 }
 
-TPString8Pool *TUnk80196050::GetTPString8Pool()
+TPString8Pool *TStringPools::GetTPString8Pool()
 {
     return ms_pInstance->m_pString8Pool;
 }
 
-TPString16Pool *TUnk80196050::GetTPString16Pool()
+TPString16Pool *TStringPools::GetTPString16Pool()
 {
     return ms_pInstance->m_pString16Pool;
 }

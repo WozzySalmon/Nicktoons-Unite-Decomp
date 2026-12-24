@@ -3,13 +3,13 @@
 #include "game/AWeaponRemedy.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F1F9CB0.h"
+#include "game/APowerupEffectManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AWeaponFlareGunImpl.h"
@@ -25,7 +25,7 @@
 #include "toshi/T2GlobalAllocator.h"
 #include "game/TUnk7F16D5C4.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984CC __asm__("lbl_801984CC");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -46,14 +46,14 @@ void AWeaponRemedy::InitialiseClass() {}
 void AWeaponRemedy::DeinitialiseClass() {}
 
 AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
-    : m_oUnk10(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk114, TVector4(0.812f, 0.996f, 0.004f, 1.0f), 0.0f)
+    : m_oUnk10(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk114, TVector4(0.812f, 0.996f, 0.004f, 1.0f), 0.0f)
     , m_pUnk80(TNULL)
     , m_pUnk84(TNULL)
     , m_pUnk88(TNULL)
     , m_pUnk8C(TNULL)
     , m_oUnk90(
-          TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk130,
-          TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk134,
+          AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk130,
+          AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk134,
           30.0f)
     , m_pUnkA8(TNULL)
     , m_pUnkAC(TNULL)
@@ -80,7 +80,7 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
         pModel->Unk7F05D0AC();
     }
 
-    TUnk7F05EF50 *pModelManager = lbl_801958A0;
+    AModelManager *pModelManager = lbl_801958A0;
     {
         TString8 oName("fx_glowremedy", 0);
         m_pUnk8C = pModelManager->CreateInstance(oName);
@@ -93,9 +93,9 @@ AWeaponRemedy::AWeaponRemedy(TPString8 *a_pString)
 
     m_pUnk8C->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 
-    m_pUnk8C->SetUnk20(TVector4(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118,
-                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C,
-                                  TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
+    m_pUnk8C->SetUnk20(TVector4(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118,
+                                  AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C,
+                                  AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118, 1.0f));
 
     SetRemedyVisible(0);
     CreateAnimations();
@@ -121,7 +121,7 @@ void AWeaponRemedy::OnOpened()
     if (m_iUnkB8 == 2) {
         m_iUnkB8 = 1;
         m_fUnkC8 = 0.0f;
-        m_fUnkCC = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk124;
+        m_fUnkCC = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk124;
     }
 }
 
@@ -181,11 +181,11 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             m_oUnk10.UpdateAt(oMat.GetTranslation(), a_fDeltaTime);
 
         {
-            TUnk7F1E6C70 *pGlow = &m_oUnk90;
+            AOscillatingValue *pGlow = &m_oUnk90;
             pGlow->Update(a_fDeltaTime);
 
-            TFLOAT f118 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk118;
-            TFLOAT f11C = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk11C;
+            TFLOAT f118 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk118;
+            TFLOAT f11C = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk11C;
             TFLOAT fScale = (pGlow->m_fUnk8 + 1.0f) * f118;
             TVector4 vScale;
             vScale.x = fScale;
@@ -213,26 +213,26 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 TUINT32 uCount;
                 AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(
                     &((ANTWorldEntity *)m_pEntity)->m_vTranslation, 2.0f, &uCount, TNULL, 0, 500, 0);
-                TINT iLevel = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(13), 13);
+                TINT iLevel = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(13), 13);
                 for (TUINT32 i = 0; i < uCount; i++) {
                     if (pResults[i].m_pEntity->IsA(&APlayerEntity::ms_oClass)) {
                         APlayerEntity *pPlayer = (APlayerEntity *)pResults[i].m_pEntity;
-                        TUnk7F1F9CB0::ms_pSingleton->StartEffect(5, pPlayer);
+                        APowerupEffectManager::ms_pSingleton->StartEffect(5, pPlayer);
                         switch (iLevel) {
                         case 0:
-                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk6C * m_fUnkC4));
                             break;
                         case 1:
-                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk70 * m_fUnkC4));
                             break;
                         case 2:
-                            pPlayer->AddLife((TINT)(TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
+                            pPlayer->AddLife((TINT)(AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk74 * m_fUnkC4));
                             break;
                         }
                     }
                 }
                 ((APlayerEntity *)m_pEntity)
-                    ->AddEnergy(-(TINT)(TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1) * m_fUnkC4));
+                    ->AddEnergy(-(TINT)(AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1) * m_fUnkC4));
                 m_fUnkC4 = 0.0f;
             }
 
@@ -242,29 +242,29 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
                 // type and name are guesses.
                 TMatrix44 mUnused;
                 TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
-                m_fUnkC8 = pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk100,
-                                                   TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk104);
-                TFLOAT fRangeX = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk128;
-                TFLOAT fRangeZ = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk12C;
+                m_fUnkC8 = pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk100,
+                                                   AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk104);
+                TFLOAT fRangeX = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk128;
+                TFLOAT fRangeZ = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk12C;
                 TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
                 TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ);
                 TVector4 vStart(fX, 0.0f, fZ, 1.0f);
                 TMatrix44::TransformVector(vStart, oMat, vStart);
 
                 TVector4 vVelocity = TVector4::VEC_NEGY;
-                vVelocity *= pRandom->GetFloatMinMax(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10C,
-                                                     TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk110);
-                TFLOAT fSpread = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk108;
+                vVelocity *= pRandom->GetFloatMinMax(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk10C,
+                                                     AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk110);
+                TFLOAT fSpread = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk108;
                 vVelocity.RotateX(pRandom->GetFloatMinMax(-fSpread, fSpread));
                 TFLOAT fTwoPi = lbl_801984D0;
                 vVelocity.RotateY(fTwoPi * pRandom->GetFloat());
 
-                TUnk80195C20::ms_pSingleton->Fire(1, vStart, vVelocity);
+                AProjectileManager::ms_pSingleton->Fire(1, vStart, vVelocity);
             }
 
             if (m_pUnk88 == TNULL) {
                 AParticleSystemGeneric *pEff = static_cast<AParticleSystemGeneric *>(
-                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
+                    AParticleManager::ms_pSingleton->StartEffect(lbl_801971E4, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (pEff != TNULL)
                     m_pUnk88 = pEff->GetEmitter(lbl_801971E4);
             }
@@ -278,14 +278,14 @@ void AWeaponRemedy::Update(TFLOAT a_fDeltaTime)
             if (m_fUnkCC > 0.0f) {
                 m_fUnkCC -= a_fDeltaTime;
                 if (m_fUnkCC <= 0.0f)
-                    m_pUnk84 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                    m_pUnk84 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(
                         lbl_801971E0, TVector4::VEC_ZERO, TVector4::VEC_POSY, 1));
                 if (m_fUnkCC > 0.0f)
                     break;
             }
             if (m_pUnk84 != TNULL) {
                 TVector4 vEffect = oMat.GetTranslation();
-                vEffect.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk120;
+                vEffect.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk120;
                 m_pUnk84->SetPosition(vEffect);
             }
             break;
@@ -301,12 +301,12 @@ void AWeaponRemedy::SetRemedyActive(TINT a_iUnk)
     m_iUnkC0 = a_iUnk;
     if (a_iUnk == 1) {
         m_pUnkA8->PlayAnimation(lbl_80196E58);
-        m_fUnkC4 = -TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk124;
+        m_fUnkC4 = -AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk124;
         return;
     }
     SetRemedyVisible(0);
     if (m_pUnk80 != TNULL) {
-        TUnk7F1E8F14 *pUnk10 = &m_oUnk10;
+        AGroundParticle *pUnk10 = &m_oUnk10;
         TBOOL bUnk = (pUnk10->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk == TTRUE) {
             pUnk10->ReleaseParticle();
@@ -330,7 +330,7 @@ void AWeaponRemedy::StartHealBeam()
     m_pUnkA8->StopAnimation(lbl_80196E58);
     m_pUnkA8->PlayAnimation(lbl_80196E74);
     m_iUnkB8 = 2;
-    m_pUnk80 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
+    m_pUnk80 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1));
     if (m_pUnk80 != TNULL) {
         AParticle *pParticle = m_pUnk80->GetEmitter(lbl_80196F40)->EmitOne();
         if (pParticle != TNULL) {
@@ -353,18 +353,18 @@ void AWeaponRemedy::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnkA8->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnkB4 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oUnk;
+    m_pUnkB4 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oUnk;
     oUnk.m_iUnk10 = 0;
     m_pUnkB4->Create(&lbl_80196E58, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB4);
 
-    m_pUnkB0 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkB0 = new ANamedAnimation(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
     m_pUnkB0->Create(&lbl_80196E60, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkB0);
 
-    m_pUnkAC = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkAC = new ANamedAnimation(&lbl_80197624);
     oUnk.m_iUnk10 = 0;
     m_pUnkAC->Create(&lbl_80196E74, m_pUnkA8->GetModelRef()->GetSkeleton(), oUnk);
     pSet->AddAnimation(m_pUnkAC);

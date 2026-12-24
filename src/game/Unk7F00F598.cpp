@@ -1,10 +1,10 @@
 // Unit 0x7F00F598-0x7F00F70C: TUnk7F00F598, the save/load object a main
-// menu screen (TUnk7F00D59C) opens. Its .rodata has no "[ERROR]" string.
+// menu screen (ASaveLoadScreen) opens. Its .rodata has no "[ERROR]" string.
 #include <new>
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AGoddardSaveState.h"
 
-TUnk7F00F598::TUnk7F00F598(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory)
+TUnk7F00F598::TUnk7F00F598(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pScreen = a_pScreen;
@@ -17,7 +17,7 @@ void TUnk7F00F598::OnRemoval()
 
     switch (m_iResult) {
     case 1: {
-        TUnk7F00F7F0 *pNext = new TUnk7F00F7F0(m_pScreen->m_pState, m_pMemory);
+        ASaveGameScreen *pNext = new ASaveGameScreen(m_pScreen->m_pState, m_pMemory);
         m_pScreen->SwitchTo(pNext);
         break;
     }

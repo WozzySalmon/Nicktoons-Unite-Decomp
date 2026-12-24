@@ -17,7 +17,7 @@
 TDEFINE_CLASS_NORUNTIME(TGUITextureAnimationBlock, PPropertyBlock, 0x10000, 1);
 
 TGUITextureAnimationBlock::TGUITextureAnimationBlock()
-    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "textureanimations"), Priority(1))
+    : PPropertyBlock(TPString8::Create(TStringPools::GetTPString8Pool(), "textureanimations"), Priority(1))
 {
 }
 

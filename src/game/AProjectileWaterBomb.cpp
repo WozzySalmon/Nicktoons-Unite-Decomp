@@ -11,7 +11,7 @@
 #include "game/ASoundManager.h"
 #include "game/TUnk7F063540.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195D60.h"
+#include "game/AWaterSplashManager.h"
 
 // Pooled names (a TPString8Initialiser table fills them in).
 extern TPString8 lbl_80197070;
@@ -67,7 +67,7 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk44 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
         for (TINT i = 0; i <= 1; i++) {
@@ -86,7 +86,7 @@ void AProjectileWaterBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
         SetUnk30(m_pUnk48[1], 0.0f, 0.0f, -lbl_801984C8);
 
     m_oUnk54.Start();
-    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
 void AProjectileWaterBomb::Finish()
@@ -109,7 +109,7 @@ void AProjectileWaterBomb::Finish()
         m_pUnk50->StopEmitting(0, 1);
         m_pUnk50 = TNULL;
     }
-    TUnk80195D60::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
+    AWaterSplashManager::ms_pSingleton->StartSplash(m_vUnk10, TVector4::VEC_NEGY, 0, 2.0f);
     AProjectile::Finish();
 }
 
@@ -119,7 +119,7 @@ void AProjectileWaterBomb::OnLifeTimeEnd()
 }
 
 // The shadow is showing (it holds a particle).
-static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
     return a_rShadow.m_pUnk8 != TNULL;
 }
@@ -149,7 +149,7 @@ void AProjectileWaterBomb::Update(TFLOAT a_fDeltaTime)
         m_pUnk50->m_vPosition = m_vUnk10;
 
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, -0x93, lbl_80198068);

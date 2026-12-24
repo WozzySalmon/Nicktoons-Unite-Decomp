@@ -8,10 +8,10 @@
 #include "toshi/TArray.h"
 #include "toshi/TRefCounted.h"
 
-class TUnk7F05A510;
+class ATextureLibrary;
 class TTexture;
 
-class TUnk7F05A510 : public TRefCounted {
+class ATextureLibrary : public TRefCounted {
 public:
     TUINT8 m_aUnk04[0x14];      // 0x4..0x17
     TINT m_iUnk18;              // 0x18: the loading world counts its uses
@@ -19,7 +19,7 @@ public:
 
     // TRef calls Delete when the count reaches zero; fn_7F05AB6C is the
     // original's release of this object.
-    void Delete() __asm__("Release__16TUnk7F05A510Node");
+    void Delete() __asm__("Release__14AT2TextureNode");
 };
 
 // The renderer's material library manager (fn_7F036BD4+0x60). Its slot 6

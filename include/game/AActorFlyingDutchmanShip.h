@@ -31,7 +31,7 @@ public:
     AAnimatableObject *m_pUnk16C; // 0x16C: "DM_anchor"
     AAnimatableObject *m_pUnk170; // 0x170: "SB_FDM_Sails"
     ANTWorldEntity *m_pUnk174;    // 0x174: "Dutchmans_ship"
-    TUnk7F022F6C *m_pUnk178;      // 0x178: the named animation
+    ANamedAnimation *m_pUnk178;      // 0x178: the named animation
     TUINT8 m_aUnk17C[0x4];        // 0x17C..0x17F
 };
 

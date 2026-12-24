@@ -5,11 +5,11 @@
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 class ANTCharEntity;
 class ANTWorldEntity;
 class ACollisionObject;
@@ -38,7 +38,7 @@ public:
 
     TRef<AModelInstance> m_pUnk40; // 0x40
     AAnimatableObject *m_pUnk44;   // 0x44
-    TUnk7F022F6C *m_pUnk48;        // 0x48
+    ANamedAnimation *m_pUnk48;        // 0x48
     AParticleEmitter *m_pUnk4C;     // 0x4C
     TFLOAT m_fUnk50;               // 0x50
     TFLOAT m_fUnk54;               // 0x54
@@ -53,7 +53,7 @@ public:
     TINT m_iUnkC0;                 // 0xC0
     TINT m_iUnkC4;                 // 0xC4
     TINT m_iUnkC8;                 // 0xC8
-    TUnk7F1E16F0 m_oUnkCC;         // 0xCC
+    AProjectileShadow m_oUnkCC;         // 0xCC
     TUINT8 m_aUnkDC[4];            // 0xDC
 };
 

@@ -9,10 +9,10 @@ TDEFINE_CLASS_NORUNTIME(AShieldCrockerValve, AShield, 0x10000, 1);
 
 AShieldCrockerValve::~AShieldCrockerValve()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);

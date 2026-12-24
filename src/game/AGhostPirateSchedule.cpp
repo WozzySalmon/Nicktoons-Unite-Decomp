@@ -6,7 +6,7 @@
 #include "game/AGhostPirate.h"
 #include "toshi/TSkeleton.h"
 
-extern const TUnk7F1C2378Pair s_aAGhostPirateScheduleTasks[11] = {
+extern const AAITask s_aAGhostPirateScheduleTasks[11] = {
     {0x4B, 0.0f}, {0x1A, 3.0f}, {0x21, 0.0f}, {0x56, 0.77f}, {0x4A, 0.0f},
     {0x57, 4.24f}, {0x4B, 0.0f}, {0x58, 1.2f}, {0x59, 2.5f}, {0x5A, 0.1f},
     {0x1F, 0.0f},
@@ -27,7 +27,7 @@ TClass AGhostPirateSchedule::ms_oClass("AGhostPirateSchedule", &AGhostSchedule::
                                        AGhostPirateSchedule::DeinitialiseClass, 0x10000,
                                        sizeof(AGhostPirateSchedule), 16);
 
-static TUnk7F1C27E4Table<1> s_oAGhostPirateScheduleTable;
+static AAIScheduleTable<1> s_oAGhostPirateScheduleTable;
 
 AGhostPirateSchedule::AGhostPirateSchedule()
 {

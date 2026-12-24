@@ -23,7 +23,7 @@ public:
     // The original's fn_7F0C3618 stores its second argument at 0xC4, so
     // this slot takes the target pointer (AAIBehaviour's declaration had
     // no argument).
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual void OnLureStarted(); // slot 57
 
     // Stand-in for a function the original linker removed: its -1.0f is

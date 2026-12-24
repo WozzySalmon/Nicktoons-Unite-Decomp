@@ -9,7 +9,7 @@
 #include "toshi/TPString8Static.h"
 #include "game/ABoxGhost.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk80195D88.h"
+#include "game/AFollowerEffectManager.h"
 
 // The pooled name is this unit's own TPString8Static at 0x8012C444.
 static TPString8Static s_strActorBoxGhost = "actor_boxghost";
@@ -30,11 +30,11 @@ void ABoxGhost::Tick(TFLOAT a_fDeltaTime)
 
     if ((m_ucUnkB8 >> 4) & 1) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 1.75f);
+            AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 1.75f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
-        TUnk80195D88::ms_pSingleton->RemoveFollower(this);
+        AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
         m_iUnk4C0 = 0;
     }
 }

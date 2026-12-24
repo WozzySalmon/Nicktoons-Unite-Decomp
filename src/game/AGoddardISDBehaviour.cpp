@@ -11,8 +11,8 @@
 #include "game/AGoddardISDSchedule.h"
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk80195B28.h"
+#include "game/AAIEnemyNode.h"
+#include "game/AGhostData.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the empty
 // initialise/deinitialise functions before the constructor and the
@@ -120,7 +120,7 @@ TBOOL AGoddardISDBehaviour::NeedsNewEnemy()
     if (m_pUnk24.IsEmpty())
         return 0;
     if (GetSelectedEnemy() != 0) {
-        TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindBestEnemy();
+        AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
         pFloats = g_pUnk80195B4C->m_pUnk8;
         if (pNode != TNULL) {
             ANTCharEntity *pOwner = (ANTCharEntity *)m_pUnk0C;

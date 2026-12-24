@@ -16,7 +16,7 @@ extern TPString8Static s_strSkuFunction __asm__("lbl_8012E938");
 TDEFINE_CLASS_NORUNTIME(TGUIDialogBlock, PPropertyBlock, 0x10000, 1);
 
 TGUIDialogBlock::TGUIDialogBlock()
-    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "dialog"), Priority(3))
+    : PPropertyBlock(TPString8::Create(TStringPools::GetTPString8Pool(), "dialog"), Priority(3))
 {
 }
 

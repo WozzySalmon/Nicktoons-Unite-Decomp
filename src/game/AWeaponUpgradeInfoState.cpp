@@ -8,7 +8,7 @@
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponUpgradeInfoState.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 
 TDEFINE_CLASS(AWeaponUpgradeInfoState, ANTGameState, 0x0, 4);
 
@@ -16,7 +16,7 @@ AWeaponUpgradeInfoState::AWeaponUpgradeInfoState()
     : m_iUnk58(0), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_pUnk68(TNULL)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "GoddardInterfaceMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -69,9 +69,9 @@ void AWeaponUpgradeInfoState::OnInsertion()
     m_pUnk5C = new T2GUITextBox();
     TINT iIndex = m_iUnk2C4;
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     TINT iId, iName;
-    if (pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iIndex), iIndex) == 1) {
+    if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iIndex), iIndex) == 1) {
         iId = ms_aUpgradeText[m_iUnk2C4].m_iId2;
         iName = ms_aUpgradeText[m_iUnk2C4].m_iName2;
     } else {

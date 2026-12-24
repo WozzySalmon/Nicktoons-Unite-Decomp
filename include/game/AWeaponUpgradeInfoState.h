@@ -11,18 +11,18 @@
 #include "game/AGUIFrame.h"
 #include "toshi/TString8.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F203B2C.h"
-#include "game/TUnk7F1CEFE4.h"
+#include "game/AButtonHint.h"
+#include "game/AUpgradePanel.h"
 
 // T2GUITextBox, T2GUIRectangle and their GUI functions are declared in
 // include/game/ALoadingScreenState.h.
 
 // The save-or-load prompt over the weapon upgrade screen (0xA4 bytes; code in
-// game/TUnk7F1D0750.cpp). It holds a copy of the save slot's data.
-class TUnk7F1D0750 : public TUnk7F1CEFE4 {
+// game/AUpgradeSavePanel.cpp). It holds a copy of the save slot's data.
+class AUpgradeSavePanel : public AUpgradePanel {
 public:
-    TUnk7F1D0750(AWeaponUpgradeState *a_pState, TINT a_iUnk);
-    virtual ~TUnk7F1D0750();
+    AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk);
+    virtual ~AUpgradeSavePanel();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
     virtual TINT GetAnswer();
@@ -41,10 +41,10 @@ public:
     TINT m_iUnkA4;           // 0xA4: unknown (AWeaponUpgradeState allocates 0xA8)
 };
 
-class TUnk7F1D517C : public TUnk7F1CEFE4 {
+class AUpgradeQuestionPanel : public AUpgradePanel {
 public:
-    TUnk7F1D517C(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
-    virtual ~TUnk7F1D517C(); // fn_7F1D5448
+    AUpgradeQuestionPanel(void *a_pUnk, const TWCHAR *a_wszText, TINT a_iUnk1, TINT a_iUnk2);
+    virtual ~AUpgradeQuestionPanel(); // fn_7F1D5448
     virtual void Layout();
     virtual void Tick(TFLOAT a_fDeltaTime);
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent);
@@ -56,8 +56,8 @@ public:
     TINT m_iUnk54;             // 0x54: 13
     AGUIFrame *m_pUnk58;    // 0x58
     T2GUITextBox *m_pUnk5C;    // 0x5C
-    TUnk7F203B2C *m_pUnk60;    // 0x60
-    TUnk7F203B2C *m_pUnk64;    // 0x64
+    AButtonHint *m_pUnk60;    // 0x60
+    AButtonHint *m_pUnk64;    // 0x64
     TINT m_iUnk68;             // 0x68
     TINT m_iUnk6C;             // 0x6C
 };

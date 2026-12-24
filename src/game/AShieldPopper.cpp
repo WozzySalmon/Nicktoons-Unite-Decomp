@@ -25,10 +25,10 @@ AShieldPopper::AShieldPopper(void *a_pOwner)
 
 AShieldPopper::~AShieldPopper()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -71,7 +71,7 @@ void AShieldPopper::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     }
     if (HasEffectFor(a_pUnk) != 0)
         return;
-    TUnk7F1ED53C *pEffect = FindFreeEffect();
+    AShieldEffect *pEffect = FindFreeEffect();
     if (pEffect) {
         TVector4 oVec = m_vTranslation;
         oVec.y += lbl_80198384 * 1.4f;

@@ -1,17 +1,17 @@
-// Unit 0x7F00F70C-0x7F00F7F0: TUnk7F00F70C, the save/load object that asks
+// Unit 0x7F00F70C-0x7F00F7F0: ASavePrompt, the save/load object that asks
 // where to save (include/game/AGoddardSaveState.h). Its .rodata has no
 // "[ERROR]" string.
 #include <new>
 #include "game/AGoddardSaveState.h"
 
-TUnk7F00F70C::TUnk7F00F70C(TINT *a_pAnswer, ASaveFile *a_pMemory)
+ASavePrompt::ASavePrompt(TINT *a_pAnswer, ASaveFile *a_pMemory)
     : SaveLoadSKU(a_pMemory, 1)
 {
     m_pAnswerAC = a_pAnswer;
     m_pMemoryB0 = a_pMemory;
 }
 
-void TUnk7F00F70C::OnRemoval()
+void ASavePrompt::OnRemoval()
 {
     SaveLoadSKU::OnRemoval();
 
@@ -28,6 +28,6 @@ void TUnk7F00F70C::OnRemoval()
     }
 }
 
-TUnk7F00F70C::~TUnk7F00F70C()
+ASavePrompt::~ASavePrompt()
 {
 }

@@ -64,7 +64,7 @@ TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, T
 {
     void *pFound = FindPlayerNode(a_iUnk2);
     if (pFound) {
-        SetSelectedEnemy((TUnk7F0AEBDCNode *)pFound);
+        SetSelectedEnemy((AAIEnemyNode *)pFound);
         return 1;
     }
     return 0;
@@ -72,7 +72,7 @@ TINT ADoomsdayTrooperBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, T
 
 TBOOL ADoomsdayTrooperBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pUnk3) { return TTRUE; }
 
-void ADoomsdayTrooperBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
+void ADoomsdayTrooperBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     if (a_pTarget == TNULL || IsTargetValid(a_pTarget->m_pUnk08) != 0) {
         if (m_pUnkC4 != a_pTarget) {
@@ -85,10 +85,10 @@ void ADoomsdayTrooperBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
     }
 }
 
-TUnk7F0AEBDCNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
+AAIEnemyNode *ADoomsdayTrooperBehaviour::ChooseEnemy()
 {
     TFLOAT fBest = lbl_801984EC;
-    TUnk7F0AEBDCNode *pBest = TNULL;
+    AAIEnemyNode *pBest = TNULL;
     for (TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         TFLOAT fDist = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
         if (fDist < fBest && !g_oUnk801283F8.IsTaken(it->m_pUnk08)) {
@@ -108,7 +108,7 @@ TBOOL ADoomsdayTrooperBehaviour::NeedsNewEnemy()
     AEnemy *pEnemyBase = (AEnemy *)((TUINT8 *)m_pUnk0C - 0x10);
     ADoomsdayTrooper *pEnemy = static_cast<ADoomsdayTrooper *>(pEnemyBase);
     if (pEnemy->HasShield() != 0) {
-        TUnk7F0AEBDCNode *pTarget = (TUnk7F0AEBDCNode *)FindBestEnemy();
+        AAIEnemyNode *pTarget = (AAIEnemyNode *)FindBestEnemy();
         if (pTarget == TNULL)
             return m_pUnk24.IsEmpty() ^ 1;
         void *pId = GetSelectedEnemy();
@@ -244,7 +244,7 @@ void ADoomsdayTrooperBehaviour::OnScheduleFinished(TINT a_iUnk, void *a_pUnk)
 
 TSTRIPPED TFLOAT ADoomsdayTrooperBehaviour::UnkStripped() { return -1.0f; }
 
-TUnk7F1C2928 g_oUnk801283F8;
+AAITargetRegistry g_oUnk801283F8;
 
 TClass ADoomsdayTrooperBehaviour::ms_oClass("ADoomsdayTrooperBehaviour", &AEnemyBehaviour::ms_oClass,
                                             ADoomsdayTrooperBehaviour::CreateTObject,

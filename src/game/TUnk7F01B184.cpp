@@ -14,22 +14,22 @@
 #include "toshi/TScheduler.h"
 #include "game/ASSeqState.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F20E260.h"
-#include "game/TUnk7F038DD8.h"
+#include "game/AGUIFadingPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUITextBox.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk80195D08.h"
+#include "game/ASubquestItemManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
 
 TUnk7F01B184::TUnk7F01B184(ANTWorldEntity *a_pOwner)
-    : TUnk7F016E88(a_pOwner)
+    : ABossBarHudElement(a_pOwner)
 {
     TUnk24 oRecord;
-    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk14;
+    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk14;
     oRecord.m_p1C = pUnk->m_pUnk20;
     oRecord.m_p20 = pUnk->m_pUnk24;
     oRecord.m_p0C = pUnk->m_pUnk08;

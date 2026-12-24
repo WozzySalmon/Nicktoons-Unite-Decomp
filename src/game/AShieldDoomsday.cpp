@@ -13,7 +13,7 @@ TDEFINE_CLASS_NORUNTIME(AShieldDoomsday, AShield, 0x10000, 1);
 AShieldDoomsday::AShieldDoomsday(void *a_pUnk)
     : AShield(lbl_80197030, TString8("fx_vladshieldglow", TNULL), a_pUnk, 1.25f)
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     for (TINT i = 3; i != 0; i--) {
         *pp = new TUnk7F1F31EC;
         pp++;
@@ -25,10 +25,10 @@ AShieldDoomsday::~AShieldDoomsday()
 {
     AShieldDoomsday::Lower();
 
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -78,7 +78,7 @@ void AShieldDoomsday::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pUnk2
     }
     if (HasEffectFor(a_pUnk))
         return;
-    TUnk7F1ED53C *pEffect = FindFreeEffect();
+    AShieldEffect *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 vec = m_vTranslation;

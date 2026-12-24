@@ -1,11 +1,11 @@
 // Unit 0x7F2458BC-0x7F245D70: the frame rate and memory display
-// (include/game/TUnk7F2458BC.h).
+// (include/game/ADebugDisplay.h).
 
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F2458BC.h"
+#include "game/ADebugDisplay.h"
 #include "game/T2GUITextBox.h"
 #include "game/TUnk801956C0.h"
 
@@ -16,7 +16,7 @@ TFLOAT Unk7F2AD2C0(void *a_pFont, const TWCHAR *a_wszText, TFLOAT a_fWidth, TFLO
 static const TWCHAR *s_wszFPSSize = TS16_LITERAL("\0009\0009\0009\0009\000.\0009\0009\000 \000f\000p\000s\000");
 static const TWCHAR *s_wszMemSize = TS16_LITERAL("\0009\0009\0009\0009\0009\0009\0009\0009\0009\000 \000/\000 \0009\0009\0009\0009\0009\0009\0009\0009\0009\000 \000b\000y\000t\000e\000s\000,\000 \0009\0009\0009\0009\000|\0009\0009\0009\0009\0009\0009\0009\0009\0009\000|\0009\0009\0009\0009\0009\0009\0009\0009\0009\000");
 
-TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0), m_fFPSTime(1.0f), m_fMemTime(0.5f)
+ADebugDisplay::ADebugDisplay() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0), m_fFPSTime(1.0f), m_fMemTime(0.5f)
 {
     TFLOAT fWidth = 0.0f;
     TFLOAT fHeight = 0.0f;
@@ -46,7 +46,7 @@ TUnk7F2458BC::TUnk7F2458BC() : m_pFPSText(TNULL), m_pMemText(TNULL), m_iFrames(0
     T2GUIElement::SetDimensions(fWidth, fHeight);
 }
 
-TUnk7F2458BC::~TUnk7F2458BC()
+ADebugDisplay::~ADebugDisplay()
 {
     m_pFPSText->RemoveFromParent();
     delete m_pFPSText;
@@ -54,13 +54,13 @@ TUnk7F2458BC::~TUnk7F2458BC()
     delete m_pMemText;
 }
 
-void TUnk7F2458BC::Tick(TFLOAT a_fDeltaTime)
+void ADebugDisplay::Tick(TFLOAT a_fDeltaTime)
 {
     UpdateFPS(a_fDeltaTime);
     UpdateMemInfo(a_fDeltaTime);
 }
 
-void TUnk7F2458BC::UpdateFPS(TFLOAT a_fDeltaTime)
+void ADebugDisplay::UpdateFPS(TFLOAT a_fDeltaTime)
 {
     m_iFrames++;
     m_fFPSTime -= a_fDeltaTime;
@@ -75,7 +75,7 @@ void TUnk7F2458BC::UpdateFPS(TFLOAT a_fDeltaTime)
     m_fFPSTime = 1.0f;
 }
 
-void TUnk7F2458BC::UpdateMemInfo(TFLOAT a_fDeltaTime)
+void ADebugDisplay::UpdateMemInfo(TFLOAT a_fDeltaTime)
 {
     m_fMemTime -= a_fDeltaTime;
     if (m_fMemTime > 0.0f)

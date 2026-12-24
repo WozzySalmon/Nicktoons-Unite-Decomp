@@ -1,12 +1,12 @@
 // Unit 0x7F1E52B8-0x7F1E5474: two particle effects run together,
-// TUnk7F1E52B8 (include/game/TUnk7F1E52B8.h).
+// ATwinParticleEffect (include/game/ATwinParticleEffect.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E52B8.h"
+#include "game/ATwinParticleEffect.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleSystemGeneric.h"
 
@@ -14,7 +14,7 @@
 extern TPString8 lbl_80197048;
 extern TPString8 lbl_8019704C;
 
-TUnk7F1E52B8::TUnk7F1E52B8()
+ATwinParticleEffect::ATwinParticleEffect()
     : m_pEffect1(TNULL)
     , m_pEffect2(TNULL)
     , m_pName1(&lbl_8019704C)
@@ -22,7 +22,7 @@ TUnk7F1E52B8::TUnk7F1E52B8()
 {
 }
 
-TUnk7F1E52B8::TUnk7F1E52B8(const TPString8 *a_pName1, const TPString8 *a_pName2)
+ATwinParticleEffect::ATwinParticleEffect(const TPString8 *a_pName1, const TPString8 *a_pName2)
     : m_pEffect1(TNULL)
     , m_pEffect2(TNULL)
     , m_pName1(a_pName1)
@@ -30,19 +30,19 @@ TUnk7F1E52B8::TUnk7F1E52B8(const TPString8 *a_pName1, const TPString8 *a_pName2)
 {
 }
 
-TUnk7F1E52B8::~TUnk7F1E52B8()
+ATwinParticleEffect::~ATwinParticleEffect()
 {
 }
 
-void TUnk7F1E52B8::Start(const TVector4 &a_rPosition)
+void ATwinParticleEffect::Start(const TVector4 &a_rPosition)
 {
     if (m_pEffect1 || m_pEffect2)
         Stop();
-    m_pEffect1 = TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName1, a_rPosition, TVector4::VEC_NEGY, TTRUE);
-    m_pEffect2 = TUnk7F21D4E8::ms_pSingleton->StartEffect(*m_pName2, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+    m_pEffect1 = AParticleManager::ms_pSingleton->StartEffect(*m_pName1, a_rPosition, TVector4::VEC_NEGY, TTRUE);
+    m_pEffect2 = AParticleManager::ms_pSingleton->StartEffect(*m_pName2, a_rPosition, TVector4::VEC_NEGY, TTRUE);
 }
 
-void TUnk7F1E52B8::Stop()
+void ATwinParticleEffect::Stop()
 {
     if (m_pEffect1) {
         m_pEffect1->StopEmitting(0, 1);
@@ -54,7 +54,7 @@ void TUnk7F1E52B8::Stop()
     }
 }
 
-void TUnk7F1E52B8::SetPosition(const TVector4 &a_rPosition)
+void ATwinParticleEffect::SetPosition(const TVector4 &a_rPosition)
 {
     if (m_pEffect1)
         m_pEffect1->m_vPosition = a_rPosition;

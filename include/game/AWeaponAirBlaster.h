@@ -4,7 +4,7 @@
 #include "game/AWeapon.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
-#include "game/TUnk7F1E8F14.h"
+#include "game/AGroundParticle.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 
@@ -41,7 +41,7 @@ public:
     AParticleSystemGeneric *m_pEffect;    // 0x28
     TFLOAT m_afCharge[3];          // 0x2C
     TUINT8 m_aUnk38[8];            // 0x38
-    TUnk7F1E8F14 m_aEffects[3];    // 0x40, 0xB0, 0x120 (0x70 bytes each)
+    AGroundParticle m_aEffects[3];    // 0x40, 0xB0, 0x120 (0x70 bytes each)
     TINT m_iSound;                 // 0x190
     TBOOL m_bSound;                // 0x194
     TFLOAT m_fSoundValue;          // 0x198

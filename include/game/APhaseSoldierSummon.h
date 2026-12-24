@@ -3,7 +3,7 @@
 
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk7F1E8F14.h"
+#include "game/AGroundParticle.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
@@ -13,7 +13,7 @@
 // drives the summon phases; 0x158 is its owner. Only the fields and calls
 // APhaseSoldier needs are declared here.
 class ANTWorldEntity;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The world entity that summons the phase soldiers (0x1F0 bytes), built at
 // APhaseSoldier+0x410. The vtable at 0x8009C170 overrides parent slots
@@ -43,9 +43,9 @@ public:
     TFLOAT m_fUnk154;                 // 0x154
     ANTWorldEntity *m_pUnk158;        // 0x158: the summoning soldier
     TRef<AModelInstance> m_refUnk15C; // 0x15C
-    TUnk7F022F6C *m_pUnk160;          // 0x160
+    ANamedAnimation *m_pUnk160;          // 0x160
     TUINT8 m_aUnk164[0xC];            // 0x164..0x16F
-    TUnk7F1E8F14 m_oUnk170;           // 0x170
+    AGroundParticle m_oUnk170;           // 0x170
     void *m_pUnk1E0;                  // 0x1E0
     void *m_pUnk1E4;                  // 0x1E4
     void *m_pUnk1E8;                  // 0x1E8

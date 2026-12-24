@@ -5,8 +5,8 @@
 #include "game/AWalkerBehaviour.h"
 #include "game/AWalkerShield.h"
 #include "game/AWalkerShockwave.h"
-#include "game/TUnk7F1DB3D8.h"
-#include "game/TUnk7F1EA950.h"
+#include "game/AWalkerGrabBeam.h"
+#include "game/AWalkerChains.h"
 #include "game/TUnk7F1E37D8.h"
 #include "toshi/TVector4.h"
 
@@ -54,8 +54,8 @@ public:
     void FindPoints();
 
     AWalkerShockwave m_aShockwaves[2];       // 0x410
-    TUnk7F1DB3D8 m_oUnk6F0;                  // 0x6F0
-    TUnk7F1EA950 m_oUnk780;                  // 0x780
+    AWalkerGrabBeam m_oUnk6F0;                  // 0x6F0
+    AWalkerChains m_oUnk780;                  // 0x780
     AWalkerShield m_oShield890;              // 0x890
     TINT m_iUnkA50;                          // 0xA50
     TINT m_iUnkA54;                          // 0xA54

@@ -10,7 +10,7 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TStringManager.h"
@@ -114,7 +114,7 @@ void APropDoor::Open()
     if (m_bUnk188 == 0) {
         if (m_iUnk170 == 1) {
             m_iUnk170 = 2;
-            m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(lbl_80196E50);
+            m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E50);
         } else if (m_iUnk170 == 0) {
             m_iUnk170 = 2;
             PlayDoorAnimation(lbl_80196E50);
@@ -126,7 +126,7 @@ void APropDoor::Close()
 {
     if (m_iUnk170 == 3) {
         m_iUnk170 = 0;
-        m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(lbl_80196E74);
+        m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(lbl_80196E74);
     } else if (m_iUnk170 == 2) {
         m_iUnk170 = 0;
         PlayDoorAnimation(lbl_80196E74);
@@ -142,7 +142,7 @@ void APropDoor::CloseAtOnce()
 void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
 {
     AAnimatableObject *pObject = m_pAnimD0;
-    TUnk7F02496C *pAnimation = pObject->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = pObject->m_oUnk18.GetMainAnimation();
     TFLOAT fSpeed;
     if (pAnimation == TNULL) {
         fSpeed = 0.0f;
@@ -156,14 +156,14 @@ void APropDoor::PlayDoorAnimation(const TPString8 &a_rName)
     }
 
     pObject->KillAllAnimations();
-    m_pUnk194 = (TUnk7F02496C *)m_pAnimD0->PlayAnimation(a_rName);
+    m_pUnk194 = (AToshiAnimationRef *)m_pAnimD0->PlayAnimation(a_rName);
     m_pUnk194->SetTime(fSpeed);
     m_pUnk194->SetWeight(1.0f);
 }
 
 void APropDoor::FinishDoorAnimation()
 {
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     TFLOAT fTime;
     if (pAnimation == TNULL)
         fTime = 0.0f;
@@ -220,10 +220,10 @@ void APropDoor::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk18C = new TUnk7F022F6C(&lbl_80197624);
-    m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk18C = new ANamedAnimation(&lbl_80197624);
+    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
 
     if (m_pUnk18C->Create(&lbl_80196E74, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk18C);

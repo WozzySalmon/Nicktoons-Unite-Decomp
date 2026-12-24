@@ -4,19 +4,19 @@
 #include "game/T2GUIElement.h"
 
 class APlayerEntity;
-class TUnk7F20E4B0;
-class TUnk7F20E260;
+class AGUIFadingText;
+class AGUIFadingPicture;
 class T2GUIRectangle;
 
 // The front-end element class that the vtable lbl_800A4F00 belongs to (its
-// code is at the start of game/Unk7F21863C.cpp). Its base TUnk7F20DA24
-// (code in game/TUnk7F20DA24.cpp) is a colour and alpha animation: it fades
+// code is at the start of game/Unk7F21863C.cpp). Its base AGUIFader
+// (code in game/AGUIFader.cpp) is a colour and alpha animation: it fades
 // the colour from m_uiColourCurrent towards what Unk12 returns, and the
 // alpha up or down by a speed. It adds slots 11 to 17.
-class TUnk7F20DA24 : public T2GUIElement {
+class AGUIFader : public T2GUIElement {
 public:
-    TUnk7F20DA24();
-    virtual ~TUnk7F20DA24();
+    AGUIFader();
+    virtual ~AGUIFader();
     // Slot 1 (fn_7F20DB18): steps the colour and alpha animations.
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Sets the colour (0xRRGGBBAA).
@@ -69,11 +69,11 @@ public:
     TFLOAT m_fUnkA4;           // 0xA4
     TFLOAT m_fUnkA8;           // 0xA8
     TFLOAT m_fUnkAC;           // 0xAC
-    TUnk7F20DA24 *m_pUnkB0;    // 0xB0: the owner
+    AGUIFader *m_pUnkB0;    // 0xB0: the owner
 };
 
-// The counter at the end of two HUD elements (TUnk7F20E668 at 0xCC,
-// TUnk7F219740 at 0xDC; 0x54 bytes): a number that runs up to its target with
+// The counter at the end of two HUD elements (AHudCountIcon at 0xCC,
+// AEndLevelScoreRow at 0xDC; 0x54 bytes): a number that runs up to its target with
 // a sound. The class and its names are ours: both elements have the same six
 // fields, and both constructors match only with the target set through a call
 // that takes a TINT. It isn't a member of the elements, which would write out
@@ -92,11 +92,11 @@ struct TUnk7F20E668Counter {
 // A player's row in the end-of-level column (0x130 bytes, vtable
 // lbl_800A4F00): the player's name and character picture, and a counter
 // with token and star pictures. The code is in game/Unk7F219740.cpp.
-class TUnk7F219740 : public TUnk7F20DA24 {
+class AEndLevelScoreRow : public AGUIFader {
 public:
-    TUnk7F219740(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);
-    virtual ~TUnk7F219740();
-    // Slot 1 (TUnk7F219740::Tick).
+    AEndLevelScoreRow(APlayerEntity *a_pPlayer, TFLOAT a_fScale, TINT a_iCount);
+    virtual ~AEndLevelScoreRow();
+    // Slot 1 (AEndLevelScoreRow::Tick).
     virtual void Tick(TFLOAT a_fDeltaTime);
     // Slot 3 (fn_7F21A4CC): draws the children.
     virtual void Render();
@@ -104,14 +104,14 @@ public:
     // Starts (1) or stops the front-end sound this element plays.
     void SetSound(TINT a_iOn);
 
-    TUnk7F20E4B0 *m_pUnkB4; // 0xB4: the name
+    AGUIFadingText *m_pUnkB4; // 0xB4: the name
     T2GUIRectangle *m_pUnkB8; // 0xB8: a frame around the name and the rest
-    TUnk7F20E260 *m_pUnkBC; // 0xBC: the character picture
+    AGUIFadingPicture *m_pUnkBC; // 0xBC: the character picture
     T2GUIRectangle *m_pUnkC0; // 0xC0: a frame after the picture
     T2GUIRectangle *m_pUnkC4; // 0xC4: a frame after the counter
-    TUnk7F20E4B0 *m_pUnkC8; // 0xC8: the counter
-    TUnk7F20E260 *m_pUnkCC; // 0xCC: the token picture
-    TUnk7F20E260 *m_pUnkD0; // 0xD0: the star picture
+    AGUIFadingText *m_pUnkC8; // 0xC8: the counter
+    AGUIFadingPicture *m_pUnkCC; // 0xCC: the token picture
+    AGUIFadingPicture *m_pUnkD0; // 0xD0: the star picture
     T2GUIRectangle *m_pUnkD4; // 0xD4: a frame after the star
     APlayerEntity *m_pPlayer;  // 0xD8
     TUnk7F20E668Counter m_oCounter; // 0xDC

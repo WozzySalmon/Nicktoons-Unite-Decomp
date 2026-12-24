@@ -5,8 +5,8 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F0247A4.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationInterface.h"
+#include "game/AToshiAnimationRef.h"
 #include "toshi/T2DList.h"
 #include "toshi/T2SList.h"
 // Not used here, but the units that include this header
@@ -18,11 +18,11 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TRenderName.h"
 
-class TUnk7F021D50;
+class AAnimatableObjectType;
 
 // An object that plays animations (0x54 bytes), as in OpenBarnyard's
 // Animation/AAnimatableObject.h: a TObject in a T2DList and a T2SList, a
-// value given to Create, its type, the animation interface (TUnk7F0247A4) and the model
+// value given to Create, its type, the animation interface (AToshiAnimationInterface) and the model
 // instance. The code is in src/game/AAnimatableObject.cpp.
 class AAnimatableObject : public TObject,
                           public T2DList<AAnimatableObject>::Node,
@@ -42,12 +42,12 @@ public:
     // (Not matched yet: two loads in another order.)
     TBOOL CreateFromModel(const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk);
     // Creates the object from a type (the model and its animation sets).
-    TBOOL CreateFromType(TUnk7F021D50 *a_pType, TINT a_iUnk10, TINT a_iUnk);
+    TBOOL CreateFromType(AAnimatableObjectType *a_pType, TINT a_iUnk10, TINT a_iUnk);
     // Whether the animation set has the named animation.
     TBOOL HasAnimation(const TPString8 &a_rcName) const;
     // Plays the named animation; returns it or TNULL.
-    TUnk7F02496C *PlayAnimation(const TPString8 &a_rcName);
-    TUnk7F02496C *TryPlayAnimation(const TPString8 &a_rcName);
+    AToshiAnimationRef *PlayAnimation(const TPString8 &a_rcName);
+    AToshiAnimationRef *TryPlayAnimation(const TPString8 &a_rcName);
     // Blends the named animation out; TFALSE if it doesn't play.
     TBOOL StopAnimation(const TPString8 &a_rcName);
     // Whether the named animation plays.
@@ -78,8 +78,8 @@ public:
 #endif
 
     TINT m_iUnk10;                // 0x10: given to Create
-    TUnk7F021D50 *m_pType;        // 0x14
-    TUnk7F0247A4 m_oUnk18;        // 0x18..0x3B
+    AAnimatableObjectType *m_pType;        // 0x14
+    AToshiAnimationInterface m_oUnk18;        // 0x18..0x3B
 
 private:
     TRef<AModelInstance> m_refModelInstance; // 0x3C

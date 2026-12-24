@@ -227,7 +227,7 @@ game/AModelViewState.cpp:
 	.vmtext     start:0x7F014118 end:0x7F0147DC
 	.rodata     start:0x80045CD0 end:0x80045EB0
 
-game/TUnk7F0147DC.cpp:
+game/AQuestionDialogState.cpp:
 	.vmtext     start:0x7F0147DC end:0x7F014F30
 	.rodata     start:0x80045EB0 end:0x80046008
 
@@ -282,17 +282,17 @@ game/ABarHudElement.cpp:
 	.rodata     start:0x800462E8 end:0x80046470
 	.bss        start:0x800E8994 end:0x800E89C4
 
-game/TUnk7F016E88.cpp:
+game/ABossBarHudElement.cpp:
 	.vmtext     start:0x7F016E88 end:0x7F017890
 	.rodata     start:0x80046470 end:0x80046590
 
-game/TUnk7F017890.cpp:
+game/AWalkBarHudElement.cpp:
 	.vmtext     start:0x7F017890 end:0x7F018898
 	.ctors      start:0x7F314970 end:0x7F314974
 	.rodata     start:0x80046590 end:0x80046690
 	.sbss       start:0x80196B58 end:0x80196B64 align:4
 
-game/TUnk7F018898.cpp:
+game/APictureHudElement.cpp:
 	.vmtext     start:0x7F018898 end:0x7F019BD4
 	.rodata     start:0x80046690 end:0x80046778
 
@@ -300,7 +300,7 @@ game/TUnk7F019BD4.cpp:
 	.vmtext     start:0x7F019BD4 end:0x7F01A1A0
 	.rodata     start:0x80046778 end:0x80046888
 
-game/TUnk801959B8.cpp:
+game/ACounterHudElement.cpp:
 	.vmtext     start:0x7F01A1A0 end:0x7F01B184
 	.rodata     start:0x80046888 end:0x80046990
 
@@ -319,7 +319,7 @@ game/AFloatHudElement.cpp:
 	.rodata     start:0x80046B70 end:0x80046CA0
 	.bss        start:0x800E89C4 end:0x800E89F4
 
-game/TUnk7F01C4FC.cpp:
+game/AHarvesterWalkBar.cpp:
 	.vmtext     start:0x7F01C4FC end:0x7F01C644
 	.rodata     start:0x80046D38 end:0x80046E10
 
@@ -334,11 +334,11 @@ game/TUnk7F01CAE0.cpp:
 	.vmtext     start:0x7F01CAE0 end:0x7F01CC28
 	.rodata     start:0x80046EF0 end:0x80046FC0
 
-game/TUnk7F01CC28.cpp:
+game/AScrewHudElement.cpp:
 	.vmtext     start:0x7F01CC28 end:0x7F01D234
 	.rodata     start:0x80046FC0 end:0x80047048
 
-game/TUnk7F01D234.cpp:
+game/ACharacterHudElement.cpp:
 	.vmtext     start:0x7F01D234 end:0x7F01D5E0
 	.rodata     start:0x80047048 end:0x800470C0
 
@@ -350,7 +350,7 @@ game/TUnk7F01D9B8.cpp:
 	.vmtext     start:0x7F01D9B8 end:0x7F01DBCC
 	.rodata     start:0x80047180 end:0x80047270
 
-game/TUnk7F01DBCC.cpp:
+game/APlayerMarkerHudElement.cpp:
 	.vmtext     start:0x7F01DBCC end:0x7F01F00C
 	.rodata     start:0x80047270 end:0x80047418
 
@@ -472,12 +472,12 @@ game/AAnimationBreakpointSound.cpp:
 	.rodata     start:0x80047F38 end:0x80047FF8
 	.bss        start:0x800E8C44 end:0x800E8C74
 
-game/TUnk80195698.cpp:
+game/ACheatManager.cpp:
 	.vmtext     start:0x7F026E40 end:0x7F0274D8
 	.rodata     start:0x80047FF8 end:0x80048278
 	.sdata      start:0x80195698 end:0x8019569C align:4
 
-game/TUnk801956A0.cpp:
+game/AInputDeviceManager.cpp:
 	.vmtext     start:0x7F0274D8 end:0x7F028164
 	.rodata     start:0x80048278 end:0x800482B8
 	.sdata      start:0x801956A0 end:0x801956AC align:4
@@ -501,7 +501,7 @@ game/AInputMapManager.cpp:
 	.bss        start:0x800E8CA4 end:0x800E8CD4
 	.sdata      start:0x801956AC end:0x801956B4
 
-game/TUnk801956B4.cpp:
+game/AJoinManager.cpp:
 	.vmtext     start:0x7F02E34C end:0x7F02F338
 	.rodata     start:0x80048778 end:0x800487A0
 
@@ -582,11 +582,11 @@ game/AGUITextureFactory.cpp:
 	.rodata     start:0x80048FE8 end:0x80049108
 	.bss        start:0x800E8EB0 end:0x800E8EE0
 
-game/TUnk7F037D6C.cpp:
+game/AGUIAnimatedPicture.cpp:
 	.vmtext     start:0x7F037D6C end:0x7F03800C
 	.rodata     start:0x80049108 end:0x800491C8
 
-game/TUnk7F03800C.cpp:
+game/AGUIBackdrop.cpp:
 	.vmtext     start:0x7F03800C end:0x7F038698
 	.rodata     start:0x800491C8 end:0x80049308
 	.sdata2     start:0x80197C64 end:0x80197C6C
@@ -595,15 +595,15 @@ game/TUnk7F038698.cpp:
 	.vmtext     start:0x7F038698 end:0x7F038B90
 	.rodata     start:0x80049308 end:0x800493C8
 
-game/TUnk7F038B90.cpp:
+game/AGUIMenuEntry.cpp:
 	.vmtext     start:0x7F038B90 end:0x7F038C88
 	.rodata     start:0x800493C8 end:0x800494D0
 
-game/TUnk7F038C88.cpp:
+game/AGUIPicture.cpp:
 	.vmtext     start:0x7F038C88 end:0x7F038DD8
 	.rodata     start:0x800494D0 end:0x80049590
 
-game/TUnk7F038DD8.cpp:
+game/AGUIText.cpp:
 	.vmtext     start:0x7F038DD8 end:0x7F038FAC
 	.rodata     start:0x80049590 end:0x80049658
 
@@ -615,7 +615,7 @@ game/A2GUIRenderer.cpp:
 	.vmtext     start:0x7F038FFC end:0x7F039648
 	.rodata     start:0x80049708 end:0x80049820
 
-game/TUnk8019570C.cpp:
+game/ASoundBankLoader.cpp:
 	.vmtext     start:0x7F039648 end:0x7F039DC4
 	.rodata     start:0x80049820 end:0x80049860
 
@@ -798,7 +798,7 @@ game/AKeyFrameLibraryManager.cpp:
 	.bss        start:0x8010D960 end:0x8010D990
 	.sdata      start:0x80195840 end:0x80195844
 
-game/TUnk7F053798.cpp:
+game/AModelLighting.cpp:
 	.vmtext     start:0x7F053798 end:0x7F054400
 	.rodata     start:0x8004EA78 end:0x8004EB18
 	.sdata      start:0x80195844 end:0x8019584C
@@ -823,11 +823,11 @@ game/Unk7F0574E4.cpp:
 	.vmtext     start:0x7F0574E4 end:0x7F057970
 	.rodata     start:0x8004EE48 end:0x8004EEF0
 
-game/TUnk7F057970.cpp:
+game/ASkyDome.cpp:
 	.vmtext     start:0x7F057970 end:0x7F059C10
 	.rodata     start:0x8004EFE0 end:0x8004F160
 
-game/TUnk7F059C10.cpp:
+game/AStaticMesh.cpp:
 	.vmtext     start:0x7F059C10 end:0x7F05A498
 	.rodata     start:0x8004F160 end:0x8004F1B8
 
@@ -835,7 +835,7 @@ game/ATextureLibraryManager.cpp:
 	.vmtext     start:0x7F05A498 end:0x7F05ABDC
 	.rodata     start:0x8004F1B8 end:0x8004F260
 
-game/TUnk7F05ABDC.cpp:
+game/AModel.cpp:
 	.vmtext     start:0x7F05ABDC end:0x7F05B9B0
 	.rodata     start:0x8004F2D8 end:0x8004F3A0
 
@@ -1139,7 +1139,7 @@ game/ADanny.cpp:
 	.rodata     start:0x80056AE8 end:0x80057588
 	.bss        start:0x80126F50 end:0x8012713C
 
-game/TUnk7F0958F0.cpp:
+game/AAttackSlots.cpp:
 	.vmtext     start:0x7F0958F0 end:0x7F095BE0
 	.rodata     start:0x80057588 end:0x800575C8
 
@@ -1390,7 +1390,7 @@ game/AEnemyTrigger.cpp:
 game/Unk8005E2F0.cpp:
 	.rodata     start:0x8005E2F0 end:0x8005E348
 
-game/TUnk7F0C8CD0.cpp:
+game/AToyPool.cpp:
 	.vmtext     start:0x7F0C877C end:0x7F0C8FFC
 	.rodata     start:0x8005E348 end:0x8005E400
 
@@ -1932,7 +1932,7 @@ game/APropBomb.cpp:
 	.rodata     start:0x80074560 end:0x80074A40
 	.bss        start:0x8012A204 end:0x8012A234
 
-game/TUnk7F1277E8.cpp:
+game/ABombManager.cpp:
 	.vmtext     start:0x7F1277E8 end:0x7F127BD8
 	.rodata     start:0x80074A40 end:0x80074AA8
 
@@ -1954,7 +1954,7 @@ game/Unk7F129738.cpp:
 	.vmtext     start:0x7F129738 end:0x7F12AB84
 	.rodata     start:0x80075290 end:0x80075340
 
-game/TUnk7F12AB84.cpp:
+game/ADoodleBobPool.cpp:
 	.vmtext     start:0x7F12AB84 end:0x7F12ADAC
 	.rodata     start:0x80075340 end:0x80075368
 
@@ -2319,7 +2319,7 @@ game/APickupUnlimitedPower.cpp:
 	.rodata     start:0x8007FB98 end:0x8007FF78
 	.bss        start:0x8012AB90 end:0x8012ABC0
 
-game/TUnk7F14BA28.cpp:
+game/APowerupData.cpp:
 	.vmtext     start:0x7F14BA28 end:0x7F14C018
 	.rodata     start:0x8007FF78 end:0x8007FFB8
 	.sdata      start:0x80195BDC end:0x80195BE0
@@ -2977,7 +2977,7 @@ game/AWeaponGhostWail.cpp:
 	.bss        start:0x8012BE50 end:0x8012BE80
 	.sdata2     start:0x80198158 end:0x80198188
 
-game/TUnk80195C40.cpp:
+game/AWeaponManager.cpp:
 	.vmtext     start:0x7F1948BC end:0x7F196DB0
 	.rodata     start:0x8008DB48 end:0x8008DD18
 
@@ -3397,7 +3397,7 @@ game/AAIDefaultSchedules.cpp:
 	.bss        start:0x8012CD40 end:0x8012CE64
 	.sdata2     start:0x801981DC end:0x801981FC
 
-game/TUnk7F1C27E4Record.cpp:
+game/AAIScheduleRecord.cpp:
 	.vmtext     start:0x7F1C27E4 end:0x7F1C2810
 	.rodata     start:0x80098358 end:0x80098368
 
@@ -3405,24 +3405,24 @@ game/AAIScheduleManager.cpp:
 	.vmtext     start:0x7F1C2810 end:0x7F1C2928
 	.rodata     start:0x80098368 end:0x800983A0
 
-game/TUnk7F1C2928.cpp:
+game/AAITargetRegistry.cpp:
 	.vmtext     start:0x7F1C2928 end:0x7F1C2F6C
 	.rodata     start:0x800983A0 end:0x800983B0
 
-game/TUnk80195D08.cpp:
+game/ASubquestItemManager.cpp:
 	.vmtext     start:0x7F1C2F6C end:0x7F1C5420
 	.rodata     start:0x800983B0 end:0x800984F0
 	.data       start:0x800B8280 end:0x800B82A8
 
-game/TUnk80195D0C.cpp:
+game/ALivesManager.cpp:
 	.vmtext     start:0x7F1C5420 end:0x7F1C55BC
 	.rodata     start:0x800984F0 end:0x80098518
 
-game/TUnk80195D14.cpp:
+game/APlayerManager.cpp:
 	.vmtext     start:0x7F1C55BC end:0x7F1C76B4
 	.rodata     start:0x80098518 end:0x80098590
 
-game/TUnk80195D1C.cpp:
+game/ATokenManager.cpp:
 	.vmtext     start:0x7F1C76B4 end:0x7F1C7980
 	.rodata     start:0x80098590 end:0x800985C0
 
@@ -3467,11 +3467,11 @@ game/AInGameMainMenuState.cpp:
 	.rodata     start:0x80098CB0 end:0x80098E88
 	.bss        start:0x8012CEC4 end:0x8012CEF4
 
-game/TUnk7F1CAEC0.cpp:
+game/AInGameMenuScreen.cpp:
 	.vmtext     start:0x7F1CAEC0 end:0x7F1CBA30
 	.rodata     start:0x80098E88 end:0x80098F88
 
-game/TUnk7F1CBB30.cpp:
+game/AInGameOptionsScreen.cpp:
 	.vmtext     start:0x7F1CBA30 end:0x7F1CD46C
 	.rodata     start:0x80098F88 end:0x800991F8
 
@@ -3483,29 +3483,29 @@ game/TUnk7F1CDE44.cpp:
 	.vmtext     start:0x7F1CDE44 end:0x7F1CE4A4
 	.rodata     start:0x800992F0 end:0x800993D0
 
-game/TUnk7F1CE4A4.cpp:
+game/AInGameHintScreen.cpp:
 	.vmtext     start:0x7F1CE4A4 end:0x7F1CE810
 	.rodata     start:0x800993D0 end:0x800994A8
 
-game/TUnk7F1CE810.cpp:
+game/AInGameCharacterScreen.cpp:
 	.vmtext     start:0x7F1CE810 end:0x7F1CEA3C
 	.rodata     start:0x800994A8 end:0x80099538
 
-game/TUnk7F1CEA3C.cpp:
+game/AInGameMessageScreen.cpp:
 	.vmtext     start:0x7F1CEA3C end:0x7F1CEFE4
 	.rodata     start:0x80099538 end:0x80099620
 
-game/TUnk7F1CEFE4.cpp:
+game/AUpgradePanel.cpp:
 	.vmtext     start:0x7F1CEFE4 end:0x7F1CF054
 	.rodata     start:0x80099620 end:0x800996B0
 
-game/TUnk7F1CF054.cpp:
+game/AUpgradeMenuPanel.cpp:
 	.vmtext     start:0x7F1CF054 end:0x7F1D0750
 	.ctors      start:0x7F314F58 end:0x7F314F5C
 	.rodata     start:0x800996B0 end:0x80099968
 	.sbss       start:0x80197494 end:0x80197498
 
-game/TUnk7F1D0750.cpp:
+game/AUpgradeSavePanel.cpp:
 	.vmtext     start:0x7F1D0750 end:0x7F1D08E0
 	.rodata     start:0x80099968 end:0x800999F8
 
@@ -3527,7 +3527,7 @@ game/Unk7F1D41B4.cpp:
 	.bss        start:0x8012CEF4 end:0x8012CF10
 	.sdata      start:0x80195D28 end:0x80195D30
 
-game/TUnk7F1D517C.cpp:
+game/AUpgradeQuestionPanel.cpp:
 	.vmtext     start:0x7F1D517C end:0x7F1D56A0
 	.rodata     start:0x8009A0A8 end:0x8009A188
 
@@ -3821,7 +3821,7 @@ game/AShieldDanny.cpp:
 	.rodata     start:0x8009DA20 end:0x8009DDB0
 	.bss        start:0x8012D0F4 end:0x8012D124
 
-game/TUnk7F1F0768.cpp:
+game/AShieldGhostEffect.cpp:
 	.vmtext     start:0x7F1F0768 end:0x7F1F0CBC
 	.rodata     start:0x8009DDB0 end:0x8009DDF0
 
@@ -4026,7 +4026,7 @@ game/ACrystalIce.cpp:
 	.rodata     start:0x800A1B18 end:0x800A1DF8
 	.bss        start:0x8012D40C end:0x8012D43C
 
-game/TUnk7F1FBFBC.cpp:
+game/ACrystalPool.cpp:
 	.vmtext     start:0x7F1FBA84 end:0x7F1FBFF8
 	.rodata     start:0x800A1DF8 end:0x800A1EB8
 
@@ -4053,7 +4053,7 @@ game/TUnk7F1FE320.cpp:
 	.vmtext     start:0x7F1FE320 end:0x7F1FE5D0
 	.rodata     start:0x800A23B8 end:0x800A23E8 align:4
 
-game/TUnk7F1FE5D0.cpp:
+game/AExplosionEffect.cpp:
 	.vmtext     start:0x7F1FE5D0 end:0x7F1FF8A8
 	.rodata     start:0x800A23E8 end:0x800A2598
 	.data       start:0x800B82B4 end:0x800B82D4
@@ -4062,7 +4062,7 @@ game/TUnk80195DB8.cpp:
 	.vmtext     start:0x7F1FF8A8 end:0x7F1FFB9C
 	.rodata     start:0x800A2598 end:0x800A25C8
 
-game/TUnk7F1FFB9C.cpp:
+game/AWeatherManager.cpp:
 	.vmtext     start:0x7F1FFB9C end:0x7F20046C
 	.rodata     start:0x800A25C8 end:0x800A26A8
 
@@ -4102,119 +4102,119 @@ game/ASBL1SandyEscortState.cpp:
 	.rodata     start:0x800A2CA0 end:0x800A2E28
 	.bss        start:0x8012D538 end:0x8012D574
 
-game/TUnk7F202744.cpp:
+game/ACreditsLine.cpp:
 	.vmtext     start:0x7F202744 end:0x7F2029D8
 	.rodata     start:0x800A2E28 end:0x800A2EF0
 
-game/TUnk7F2029D8.cpp:
+game/APlasmaBackground.cpp:
 	.vmtext     start:0x7F2029D8 end:0x7F203068
 	.rodata     start:0x800A2EF0 end:0x800A2FE0
 
-game/TUnk7F203068.cpp:
+game/ADebugButton.cpp:
 	.vmtext     start:0x7F203068 end:0x7F2034D0
 	.rodata     start:0x800A2FE0 end:0x800A3110
 
-game/TUnk7F2034D0.cpp:
+game/AButtonHintRow.cpp:
 	.vmtext     start:0x7F2034D0 end:0x7F203B2C
 	.rodata     start:0x800A3110 end:0x800A3258
 
-game/TUnk7F203B2C.cpp:
+game/AButtonHint.cpp:
 	.vmtext     start:0x7F203B2C end:0x7F203F38
 	.rodata     start:0x800A3258 end:0x800A32E0
 
-game/TUnk7F203F38.cpp:
+game/AHudIcon.cpp:
 	.vmtext     start:0x7F203F38 end:0x7F204B5C
 	.rodata     start:0x800A32E0 end:0x800A33E8
 
-game/TUnk7F204B5C.cpp:
+game/AGUIMaterialPicture.cpp:
 	.vmtext     start:0x7F204B5C end:0x7F204C60
 	.rodata     start:0x800A33E8 end:0x800A34A0
 
-game/TUnk7F204C60.cpp:
+game/AHudHealthIcon.cpp:
 	.vmtext     start:0x7F204C60 end:0x7F204E20
 	.rodata     start:0x800A34A0 end:0x800A3568
 
-game/TUnk7F204E20.cpp:
+game/ACharacterHud.cpp:
 	.vmtext     start:0x7F204E20 end:0x7F205A24
 	.rodata     start:0x800A3568 end:0x800A3640
 
-game/TUnk80195DE0.cpp:
+game/AInGameHud.cpp:
 	.vmtext     start:0x7F205A24 end:0x7F20A894
 	.rodata     start:0x800A3640 end:0x800A3800
 
-game/TUnk7F20A894.cpp:
+game/AHudLivesCounter.cpp:
 	.vmtext     start:0x7F20A894 end:0x7F20B0CC
 	.rodata     start:0x800A3800 end:0x800A3930
 
-game/TUnk7F20B0CC.cpp:
+game/AHudEnergyIcon.cpp:
 	.vmtext     start:0x7F20B0CC end:0x7F20B2E8
 	.rodata     start:0x800A3930 end:0x800A39F8
 
-game/TUnk7F20B2E8.cpp:
+game/AHudCharacterIcon.cpp:
 	.vmtext     start:0x7F20B2E8 end:0x7F20BF94
 	.rodata     start:0x800A39F8 end:0x800A3B18
 
-game/TUnk7F20BF94.cpp:
+game/AHudPlayerIconRow.cpp:
 	.vmtext     start:0x7F20BF94 end:0x7F20C4B8
 	.rodata     start:0x800A3B18 end:0x800A3B98
 
-game/TUnk7F20C4B8.cpp:
+game/AHudPlayerIcon.cpp:
 	.vmtext     start:0x7F20C4B8 end:0x7F20CD9C
 	.rodata     start:0x800A3B98 end:0x800A3CA8
 
-game/TUnk7F20CD9C.cpp:
+game/AHudWeaponIcon.cpp:
 	.vmtext     start:0x7F20CD9C end:0x7F20D7D0
 	.rodata     start:0x800A3CA8 end:0x800A3DB8
 
-game/TUnk7F20D7D0.cpp:
+game/AGUIQuestionBox.cpp:
 	.vmtext     start:0x7F20D7D0 end:0x7F20DA24
 	.rodata     start:0x800A3DB8 end:0x800A3E98
 
-game/TUnk7F20DA24.cpp:
+game/AGUIFader.cpp:
 	.vmtext     start:0x7F20DA24 end:0x7F20E260
 	.rodata     start:0x800A3E98 end:0x800A3FB0
 
-game/TUnk7F20E260.cpp:
+game/AGUIFadingPicture.cpp:
 	.vmtext     start:0x7F20E260 end:0x7F20E4B0
 	.rodata     start:0x800A3FB0 end:0x800A4060
 
-game/TUnk7F20E4B0.cpp:
+game/AGUIFadingText.cpp:
 	.vmtext     start:0x7F20E4B0 end:0x7F20E668
 	.rodata     start:0x800A4060 end:0x800A4110
 
-game/TUnk7F20E668.cpp:
+game/AHudCountIcon.cpp:
 	.vmtext     start:0x7F20E668 end:0x7F20EFA4
 	.rodata     start:0x800A4110 end:0x800A4228
 
-game/TUnk7F20EFA4.cpp:
+game/AGUIMenu.cpp:
 	.vmtext     start:0x7F20EFA4 end:0x7F2107E0
 	.rodata     start:0x800A4228 end:0x800A4300
 
-game/TUnk7F2107E0.cpp:
+game/AGUIMenuToggle.cpp:
 	.vmtext     start:0x7F2107E0 end:0x7F211480
 	.rodata     start:0x800A4300 end:0x800A4418
 
-game/TUnk7F211480.cpp:
+game/AGUIPictureEntry.cpp:
 	.vmtext     start:0x7F211480 end:0x7F21171C
 	.rodata     start:0x800A4418 end:0x800A4518
 
-game/TUnk7F21171C.cpp:
+game/AGUIMenuButton.cpp:
 	.vmtext     start:0x7F21171C end:0x7F211D54
 	.rodata     start:0x800A4518 end:0x800A4638
 
-game/TUnk7F211DF8.cpp:
+game/AGUISaveSlot.cpp:
 	.vmtext     start:0x7F211D54 end:0x7F213E64
 	.rodata     start:0x800A4638 end:0x800A4860
 
-game/TUnk7F213EE8.cpp:
+game/AGUIMenuSlider.cpp:
 	.vmtext     start:0x7F213E64 end:0x7F214FF0
 	.rodata     start:0x800A4860 end:0x800A49A8
 
-game/TUnk7F214FF0.cpp:
+game/AGUIFramedText.cpp:
 	.vmtext     start:0x7F214FF0 end:0x7F215A70
 	.rodata     start:0x800A49A8 end:0x800A4B00
 
-game/TUnk7F215A70.cpp:
+game/AMessageBoxHudElement.cpp:
 	.vmtext     start:0x7F215A70 end:0x7F21863C
 	.ctors      start:0x7F31501C end:0x7F315020
 	.rodata     start:0x800A4B00 end:0x800A4C40
@@ -4224,7 +4224,7 @@ game/Unk7F21863C.cpp:
 	.vmtext     start:0x7F21863C end:0x7F218C84
 	.rodata     start:0x800A4C40 end:0x800A4D58
 
-game/TUnk7F218C84.cpp:
+game/AHudTimer.cpp:
 	.vmtext     start:0x7F218C84 end:0x7F218EAC
 	.rodata     start:0x800A4D58 end:0x800A4DE8
 
@@ -4291,15 +4291,15 @@ game/Unk7F226548.cpp:
 	.dtors      start:0x7F3158DC end:0x7F3158E0
 	.rodata     start:0x800A5D28 end:0x800A5F28
 
-game/TUnk7F229810.cpp:
+game/ABoneRibbonParticles.cpp:
 	.vmtext     start:0x7F229810 end:0x7F229A0C
 	.rodata     start:0x800A5F28 end:0x800A6098
 
-game/TUnk7F229A0C.cpp:
+game/AInterpRibbonParticles.cpp:
 	.vmtext     start:0x7F229A0C end:0x7F229F98
 	.rodata     start:0x800A6098 end:0x800A6228
 
-game/TUnk7F229F98.cpp:
+game/ARibbonParticles.cpp:
 	.vmtext     start:0x7F229F98 end:0x7F22C128
 	.ctors      start:0x7F315034 end:0x7F315038
 	.dtors      start:0x7F3158E0 end:0x7F3158E4
@@ -4481,7 +4481,7 @@ game/ASSeq.cpp:
 	.data       start:0x800B82D4 end:0x800B83D8
 	.bss        start:0x8012DA54 end:0x8012DA84
 
-game/TUnk7F23A0D8.cpp:
+game/ASSeqActor.cpp:
 	.vmtext     start:0x7F23A0D8 end:0x7F23A164
 	.rodata     start:0x800A7A10 end:0x800A7A80
 
@@ -4515,7 +4515,7 @@ game/ASSeqState.cpp:
 	.bss        start:0x8012DB38 end:0x8012DB68
 	.sdata      start:0x80195F08 end:0x80195F0C
 
-game/TUnk80195F10.cpp:
+game/AAssetStreaming.cpp:
 	.vmtext     start:0x7F23EF68 end:0x7F23FA40
 	.rodata     start:0x800A83F0 end:0x800A85E8
 

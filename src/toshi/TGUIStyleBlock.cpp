@@ -19,7 +19,7 @@ TDEFINE_CLASS_NORUNTIME(TGUIStyleBlock, PPropertyBlock, 0x10000, 1);
 static TPString8Static s_strStyle("TGUIStyle");
 
 TGUIStyleBlock::TGUIStyleBlock()
-    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "style"), Priority(2))
+    : PPropertyBlock(TPString8::Create(TStringPools::GetTPString8Pool(), "style"), Priority(2))
 {
 }
 

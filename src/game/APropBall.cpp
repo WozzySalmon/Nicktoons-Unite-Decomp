@@ -11,12 +11,12 @@
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk7F021524.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 
 extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
-extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern TINT lbl_80197CFC __asm__("lbl_80197CFC");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropBall, APropPickupable, 0x10000, 16);
 

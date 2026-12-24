@@ -4,7 +4,7 @@
 #include "game/AEnemyBehaviour.h"
 
 class ASyndicateGruntSchedule;
-class TUnk7F0AEBDCNode;
+class AAIEnemyNode;
 
 // The syndicate grunt's AI behaviour (0x130 bytes), in
 // src/game/ASyndicateGruntBehaviour.cpp. It chooses the grunt's next schedule
@@ -25,8 +25,8 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT GetSightRange(); // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pNode); // slot 40
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pNode); // slot 40
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TFLOAT GetPersonalSpaceFactor(); // slot 62
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63

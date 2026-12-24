@@ -5,11 +5,11 @@
 #include "game/AFlyThroughState.h"
 #include "game/APropInteractable.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "game/ARandom.h"
 #include "game/AApplication.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F0154C0.h"
+#include "game/AHudElementManager.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8.h"
 
@@ -32,12 +32,12 @@ APatrick::APatrick()
     SetFacingDirection(m_oComponents.m_pMotor->GetFacing());
     CreateHelper();
     Unk7F07678C(0x289);
-    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00,
-                TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk04,
-                TUnk80195718::ms_pSingleton->m_pUnk4->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk00,
+                AVoiceData::ms_pSingleton->m_pUnk4->m_fUnk04,
+                AVoiceData::ms_pSingleton->m_pUnk4->m_fUnk08);
 
     if (m_pHudElement) {
-        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pHudElement);
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
         delete m_pHudElement;
         m_pHudElement = TNULL;
     }
@@ -117,7 +117,7 @@ void APatrick::Unk149()
             SayMaybe(0x28A, 1);
             m_iUnk318 = 0;
         } else {
-            SayMaybe(0x28A, TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk10);
+            SayMaybe(0x28A, AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk10);
         }
     } else {
         m_iUnk318 = 1;

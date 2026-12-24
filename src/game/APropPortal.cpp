@@ -6,7 +6,7 @@
 #include "toshi/TRenderName.h"
 #include "game/APropPortal.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1337D8.h"
 #include "game/AAnimatableObject.h"
@@ -14,13 +14,13 @@
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0;
 
 TDEFINE_CLASS(APropPortal, AWorldPropAnimated, 0x10000, 16);
 
 APropPortal::APropPortal()
-    : AWorldPropAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "fx_portal")),
+    : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "fx_portal")),
       m_fUnk170(0.0f),
       m_iUnk174(0),
       m_oUnk178(-0.75f, 0.0f)
@@ -28,7 +28,7 @@ APropPortal::APropPortal()
     m_fUnk190 = 0.0f;
     m_iUnk194 = 2;
 
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 strModel("fx_portal_02");
         m_refUnk18C = pManager->CreateInstance(strModel);

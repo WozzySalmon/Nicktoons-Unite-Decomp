@@ -1,0 +1,156 @@
+// Unit 0x7F01CC28-0x7F01D234: AScrewHudElement, the "ScrewBit"/"WireBit" HUD
+// element (split out of game/ACamera.cpp).
+
+#include <new>
+#include "game/ACamera.h"
+#include "game/AApplication.h"
+#include "game/ANTCharEntity.h"
+#include "game/ALoadingScreenState.h"
+#include "toshi/TRenderInterface.h"
+#include "game/TUnk7F219FDC.h"
+#include "game/AGUIPictureEntry.h"
+
+AScrewHudElement::AScrewHudElement()
+    : AHudElement(2)
+{
+    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    for (TINT i = 0; i < 6; i++) {
+        m_apElements[i] = new AGUIMaterialPicture("ScrewBit");
+        m_apElements[i]->m_uiFlags &= ~1;
+    }
+    m_pElement = new AGUIMaterialPicture("WireBit");
+    m_apElements[0]->m_oTransform.SetTranslation(pUnk->m_fUnk1E0, pUnk->m_fUnk1E4);
+    m_apElements[1]->m_oTransform.SetTranslation(pUnk->m_fUnk1E8, pUnk->m_fUnk1EC);
+    m_apElements[2]->m_oTransform.SetTranslation(pUnk->m_fUnk1F0, pUnk->m_fUnk1F4);
+    m_apElements[3]->m_oTransform.SetTranslation(pUnk->m_fUnk1F8, pUnk->m_fUnk1FC);
+    m_apElements[4]->m_oTransform.SetTranslation(pUnk->m_fUnk200, pUnk->m_fUnk204);
+    m_apElements[5]->m_oTransform.SetTranslation(pUnk->m_fUnk208, pUnk->m_fUnk20C);
+    m_pElement->m_oTransform.SetTranslation(pUnk->m_fUnk210, pUnk->m_fUnk214);
+    AttachElements();
+    AttachText();
+}
+
+AScrewHudElement::~AScrewHudElement()
+{
+}
+
+TBOOL AScrewHudElement::OnAttach()
+{
+    return TTRUE;
+}
+
+void AScrewHudElement::OnDetach()
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL) {
+            m_apElements[i]->RemoveFromParent();
+            delete m_apElements[i];
+            m_apElements[i] = TNULL;
+        }
+    }
+    if (m_pElement != TNULL) {
+        m_pElement->RemoveFromParent();
+        delete m_pElement;
+        m_pElement = TNULL;
+    }
+}
+
+TBOOL AScrewHudElement::Show()
+{
+    m_oListener.Connect(&TUnk801956D8::ms_pSingleton->m_pUnk4->m_oUnkC0, this, (TGenericListener::t_Callback)&AScrewHudElement::Unk7F01D064, 0);
+    for (TINT i = 0; i < 6; i++)
+        m_apElements[i]->m_uiFlags |= 1;
+    m_pElement->m_uiFlags |= 1;
+    m_bCurrentlyVisible = TTRUE;
+    return TTRUE;
+}
+
+void AScrewHudElement::AttachElements()
+{
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    for (TINT i = 0; i < 6; i++) {
+        m_apElements[i]->RemoveFromParent();
+        pRoot->AddChildTail(m_apElements[i]);
+    }
+}
+
+void AScrewHudElement::AttachText()
+{
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    m_pElement->RemoveFromParent();
+    pRoot->AddChildTail(m_pElement);
+}
+
+void AScrewHudElement::Hide()
+{
+    m_oListener.Disconnect();
+    for (TINT i = 0; i < 6; i++)
+        m_apElements[i]->m_uiFlags &= ~1;
+    m_pElement->m_uiFlags &= ~1;
+    m_bCurrentlyVisible = TFALSE;
+}
+
+void AScrewHudElement::Unk7F01D064()
+{
+    Unk7F01D084();
+}
+
+TBOOL AScrewHudElement::Unk7F01D084()
+{
+    return TTRUE;
+}
+
+void AScrewHudElement::Update(TFLOAT)
+{
+}
+
+void AScrewHudElement::StartFades()
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL)
+            m_apElements[i]->StartFade();
+    }
+    if (m_pElement != TNULL)
+        m_pElement->StartFade();
+}
+
+void AScrewHudElement::SetFadesRunning(TINT a_iUnk)
+{
+    // The elements are TUnk7F20DA24s (slot 14: the alpha animation).
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL)
+            ((AGUIFader *)m_apElements[i])->SetAlphaAnimation(a_iUnk, 0, 1);
+    }
+    if (m_pElement != TNULL)
+        ((AGUIFader *)m_pElement)->SetAlphaAnimation(a_iUnk, 0, 1);
+}
+
+void AScrewHudElement::SetFadeSpeeds(TFLOAT a_fUnk)
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL)
+            m_apElements[i]->m_fUnk74 = a_fUnk;
+    }
+    if (m_pElement != TNULL)
+        m_pElement->m_fUnk74 = a_fUnk;
+}
+
+void AScrewHudElement::Unk7F01D1C4(TFLOAT a_fUnk)
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL)
+            m_apElements[i]->m_fUnk80 = a_fUnk;
+    }
+    if (m_pElement != TNULL)
+        m_pElement->m_fUnk80 = a_fUnk;
+}
+
+void AScrewHudElement::Unk7F01D1FC(TFLOAT a_fUnk)
+{
+    for (TINT i = 0; i < 6; i++) {
+        if (m_apElements[i] != TNULL)
+            m_apElements[i]->m_fUnk84 = a_fUnk;
+    }
+    if (m_pElement != TNULL)
+        m_pElement->m_fUnk84 = a_fUnk;
+}

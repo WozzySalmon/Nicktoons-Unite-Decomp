@@ -1,13 +1,13 @@
-// Unit 0x7F02132C-0x7F021D50: TUnk7F02132C, the animatable-object manager.
+// Unit 0x7F02132C-0x7F021D50: AAnimatableObjectManager, the animatable-object manager.
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/AAnimationBreakpoint.h"
 #include "game/AAnimationBreakpointSound.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F021D50.h"
+#include "game/AAnimatableObjectType.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ANamedAnimationSet.h"
 #include "toshi/PPropertyReader.h"
@@ -34,19 +34,19 @@ template <> T2DList<AAnimatableObject>::Iterator T2DList<AAnimatableObject>::End
 
 template <> void T2DList<AAnimatableObject>::PushBack(AAnimatableObject *);
 
-template <> TBOOL T2DList<TUnk7F021D50>::IsEmpty() const;
+template <> TBOOL T2DList<AAnimatableObjectType>::IsEmpty() const;
 
-template <> TUnk7F021D50 *T2DList<TUnk7F021D50>::PopFront();
+template <> AAnimatableObjectType *T2DList<AAnimatableObjectType>::PopFront();
 
-template <> void T2DList<TUnk7F021D50>::DeleteAll();
+template <> void T2DList<AAnimatableObjectType>::DeleteAll();
 
-template <> T2DList<TUnk7F021D50>::Iterator T2DList<TUnk7F021D50>::Begin() const;
+template <> T2DList<AAnimatableObjectType>::Iterator T2DList<AAnimatableObjectType>::Begin() const;
 
-template <> T2DList<TUnk7F021D50>::Iterator T2DList<TUnk7F021D50>::End() const;
+template <> T2DList<AAnimatableObjectType>::Iterator T2DList<AAnimatableObjectType>::End() const;
 
-template <> void T2DList<TUnk7F021D50>::PushBack(TUnk7F021D50 *);
+template <> void T2DList<AAnimatableObjectType>::PushBack(AAnimatableObjectType *);
 
-template <> TUnk7F021D50 *T2DList<TUnk7F021D50>::PopBack();
+template <> AAnimatableObjectType *T2DList<AAnimatableObjectType>::PopBack();
 
 // The pooled property names, filled in by TPString8Initialiser tables.
 extern TPString8 g_strInclude __asm__("lbl_80196C94");
@@ -57,14 +57,14 @@ extern TPString8 g_strSound __asm__("lbl_80196D6C");
 extern TPString8 g_strType __asm__("lbl_80196DD8");
 extern TPString8 g_strTime __asm__("lbl_80196DCC");
 
-TUnk7F02132C::TUnk7F02132C()
+AAnimatableObjectManager::AAnimatableObjectManager()
 {
     m_iUnk14 = 0;
     m_pTrb18 = TNULL;
     m_pMain1C = TNULL;
 }
 
-TUnk7F02132C::~TUnk7F02132C()
+AAnimatableObjectManager::~AAnimatableObjectManager()
 {
     m_oList04.DeleteAll();
     m_oList0C.DeleteAll();
@@ -73,12 +73,12 @@ TUnk7F02132C::~TUnk7F02132C()
 // The model types folder (nothing left in the code reads it).
 const TCHAR *g_szUnk8019567C __asm__("lbl_8019567C") = "data\\modeltypes\\";
 
-TBOOL TUnk7F02132C::Init(const TCHAR *a_szFile)
+TBOOL AAnimatableObjectManager::Init(const TCHAR *a_szFile)
 {
     if (a_szFile) {
         m_pTrb18 = new TTRB;
         if (m_pTrb18->Load(a_szFile, 0) == TTRB::ERROR_OK)
-            m_pMain1C = (TUnk7F02132C::Data *)m_pTrb18->GetSymbolAddress("Main");
+            m_pMain1C = (AAnimatableObjectManager::Data *)m_pTrb18->GetSymbolAddress("Main");
     }
     return TTRUE;
 }
@@ -96,7 +96,7 @@ static TSTRIPPED const TCHAR *Unk7F02132C_StrippedDumpString(TINT a_iIndex)
     return "=unknown=";
 }
 
-void TUnk7F02132C::Shutdown()
+void AAnimatableObjectManager::Shutdown()
 {
     if (m_pTrb18) {
         delete m_pTrb18;
@@ -105,21 +105,21 @@ void TUnk7F02132C::Shutdown()
     }
 }
 
-void TUnk7F02132C::DeleteTypes()
+void AAnimatableObjectManager::DeleteTypes()
 {
     m_oList0C.DeleteAll();
 }
 
-AAnimatableObject *TUnk7F02132C::CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2)
+AAnimatableObject *AAnimatableObjectManager::CreateObjectFromType(void *a_pFound, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
-    if (pObject->CreateFromType((TUnk7F021D50 *)a_pFound, a_iUnk1, a_iUnk2))
+    if (pObject->CreateFromType((AAnimatableObjectType *)a_pFound, a_iUnk1, a_iUnk2))
         AddBreakpoints(pObject);
     return pObject;
 }
 
-AAnimatableObject *TUnk7F02132C::CreateObjectFromModel(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2)
+AAnimatableObject *AAnimatableObjectManager::CreateObjectFromModel(const TCHAR *a_szName, TINT a_iUnk1, TINT a_iUnk2)
 {
     AAnimatableObject *pObject = new AAnimatableObject;
     m_oList04.PushBack(pObject);
@@ -128,7 +128,7 @@ AAnimatableObject *TUnk7F02132C::CreateObjectFromModel(const TCHAR *a_szName, TI
     return pObject;
 }
 
-void TUnk7F02132C::AddBreakpoints(AAnimatableObject *a_pObject)
+void AAnimatableObjectManager::AddBreakpoints(AAnimatableObject *a_pObject)
 {
     if (m_pMain1C == TNULL)
         return;
@@ -136,7 +136,7 @@ void TUnk7F02132C::AddBreakpoints(AAnimatableObject *a_pObject)
     for (TINT i = 0; i < m_pMain1C->m_iCount; i++) {
         if (pName->CompareNoCase(m_pMain1C->m_pEntries[i].m_szModel, -1) != 0)
             continue;
-        TUnk7F022F6C *pAnimation = a_pObject->m_oUnk18.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
+        ANamedAnimation *pAnimation = a_pObject->m_oUnk18.GetNamedAnimationSet()->FindByExportedName(m_pMain1C->m_pEntries[i].m_szAnimation);
         if (pAnimation == TNULL)
             continue;
         TBOOL bFound = TFALSE;
@@ -157,7 +157,7 @@ void TUnk7F02132C::AddBreakpoints(AAnimatableObject *a_pObject)
     }
 }
 
-void TUnk7F02132C::DestroyObject(void *a_pObject)
+void AAnimatableObjectManager::DestroyObject(void *a_pObject)
 {
     if (a_pObject) {
         static_cast<T2DList<AAnimatableObject>::Node *>((AAnimatableObject *)a_pObject)->Remove();
@@ -165,11 +165,11 @@ void TUnk7F02132C::DestroyObject(void *a_pObject)
     }
 }
 
-void *TUnk7F02132C::FindType(const TPString8 *a_pName)
+void *AAnimatableObjectManager::FindType(const TPString8 *a_pName)
 {
-    T2DList<TUnk7F021D50>::Iterator it = m_oList0C.Begin(), end = m_oList0C.End();
+    T2DList<AAnimatableObjectType>::Iterator it = m_oList0C.Begin(), end = m_oList0C.End();
     while (it != end) {
-        TUnk7F021D50 *pEntry = it;
+        AAnimatableObjectType *pEntry = it;
         if (pEntry->m_strName == *a_pName)
             return pEntry;
         ++it;
@@ -177,23 +177,23 @@ void *TUnk7F02132C::FindType(const TPString8 *a_pName)
     return TNULL;
 }
 
-void TUnk7F02132C::AddType(TFile *a_pFile, const TCHAR *a_szName)
+void AAnimatableObjectManager::AddType(TFile *a_pFile, const TCHAR *a_szName)
 {
-    TUnk7F021D50 *pEntry = new TUnk7F021D50;
+    AAnimatableObjectType *pEntry = new AAnimatableObjectType;
     m_oList0C.PushBack(pEntry);
     pEntry->Load(a_pFile, a_szName);
 }
 
-void TUnk7F02132C::RemoveAllTypes()
+void AAnimatableObjectManager::RemoveAllTypes()
 {
     while (!m_oList0C.IsEmpty()) {
-        TUnk7F021D50 *pEntry = m_oList0C.PopBack();
+        AAnimatableObjectType *pEntry = m_oList0C.PopBack();
         if (pEntry)
             delete pEntry;
     }
 }
 
-void TUnk7F02132C::Update(TFLOAT a_fDeltaTime)
+void AAnimatableObjectManager::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk14 != 0)
         return;
@@ -227,22 +227,22 @@ template <> void T2DList<AAnimatableObject>::DeleteAll()
     }
 }
 
-template <> TBOOL T2DList<TUnk7F021D50>::IsEmpty() const
+template <> TBOOL T2DList<AAnimatableObjectType>::IsEmpty() const
 {
     return m_oRoot.m_pNext == &m_oRoot;
 }
 
-template <> TUnk7F021D50 *T2DList<TUnk7F021D50>::PopFront()
+template <> AAnimatableObjectType *T2DList<AAnimatableObjectType>::PopFront()
 {
-    TUnk7F021D50 *pItem = static_cast<TUnk7F021D50 *>(m_oRoot.m_pNext);
+    AAnimatableObjectType *pItem = static_cast<AAnimatableObjectType *>(m_oRoot.m_pNext);
     pItem->Remove();
     return pItem;
 }
 
-template <> void T2DList<TUnk7F021D50>::DeleteAll()
+template <> void T2DList<AAnimatableObjectType>::DeleteAll()
 {
     while (!IsEmpty()) {
-        TUnk7F021D50 *pEntry = PopFront();
+        AAnimatableObjectType *pEntry = PopFront();
         if (pEntry)
             delete pEntry;
     }
@@ -254,24 +254,24 @@ template <> void T2DList<AAnimatableObject>::PushBack(AAnimatableObject *a_pItem
     a_pItem->InsertBefore(pRoot);
 }
 
-template <> T2DList<TUnk7F021D50>::Iterator T2DList<TUnk7F021D50>::Begin() const
+template <> T2DList<AAnimatableObjectType>::Iterator T2DList<AAnimatableObjectType>::Begin() const
 {
     return Iterator(m_oRoot.m_pNext);
 }
 
-template <> T2DList<TUnk7F021D50>::Iterator T2DList<TUnk7F021D50>::End() const
+template <> T2DList<AAnimatableObjectType>::Iterator T2DList<AAnimatableObjectType>::End() const
 {
     return Iterator(const_cast<T2GenericDList::Node *>(&m_oRoot));
 }
 
-template <> void T2DList<TUnk7F021D50>::PushBack(TUnk7F021D50 *a_pItem)
+template <> void T2DList<AAnimatableObjectType>::PushBack(AAnimatableObjectType *a_pItem)
 {
     a_pItem->InsertBefore(&m_oRoot);
 }
 
-template <> TUnk7F021D50 *T2DList<TUnk7F021D50>::PopBack()
+template <> AAnimatableObjectType *T2DList<AAnimatableObjectType>::PopBack()
 {
-    TUnk7F021D50 *pItem = static_cast<TUnk7F021D50 *>(m_oRoot.m_pPrev);
+    AAnimatableObjectType *pItem = static_cast<AAnimatableObjectType *>(m_oRoot.m_pPrev);
     pItem->Remove();
     return pItem;
 }

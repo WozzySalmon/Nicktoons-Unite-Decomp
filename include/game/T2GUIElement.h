@@ -73,7 +73,7 @@ public:
     void Show() TSTRIPPED;
 
     // The colour at 0x3C as 0 to 1 floats, and the same with one part
-    // replaced (game/TUnk80195DE0.cpp).
+    // replaced (game/AInGameHud.cpp).
     // OpenBarnyard's T2GUIElement::GetTransform.
     T2GUITransform &GetTransform() TSTRIPPED;
     void GetColour(TFLOAT *a_pfR, TFLOAT *a_pfG, TFLOAT *a_pfB, TFLOAT *a_pfA);
@@ -191,10 +191,10 @@ public:
 // A GUI element with 9 more slots (0x58 bytes, in game/Unk7F037D6C.cpp:
 // constructor fn_7F038B90, vtable lbl_80049418), the base of the text box
 // and of AGameState's rectangle. Its slots 11 to 14 do nothing here.
-class TUnk7F038B90 : public T2GUIElement {
+class AGUIMenuEntry : public T2GUIElement {
 public:
-    TUnk7F038B90();
-    virtual ~TUnk7F038B90();
+    AGUIMenuEntry();
+    virtual ~AGUIMenuEntry();
 
     virtual void Highlight();
     virtual void Unhighlight();
@@ -215,22 +215,22 @@ public:
     virtual void SetEntryWidth(TFLOAT a_fWidth) {}
 
     // Links the element into a_pOther's ring, after it.
-    void LinkAfter(TUnk7F038B90 *a_pOther);
+    void LinkAfter(AGUIMenuEntry *a_pOther);
 
-    TUnk7F038B90 *m_pUnk4C;  // 0x4C: the next in the ring (the element itself at first)
-    TUnk7F038B90 *m_pUnk50;  // 0x50: the previous one
+    AGUIMenuEntry *m_pUnk4C;  // 0x4C: the next in the ring (the element itself at first)
+    AGUIMenuEntry *m_pUnk50;  // 0x50: the previous one
     TBOOL m_bEnabled;  // 0x54: TTRUE at first
 };
 
 // A picture (0x68 bytes, code in game/Unk7F037D6C.cpp). Its destructor is
-// renamed _._12TUnk7F03800C: AFrontEndSplashState has one as a member, and
+// renamed _._12AGUIBackdrop: AFrontEndSplashState has one as a member, and
 // GCC can't destroy a member whose destructor has an __asm__ name.
 class T2GUIPolygon;
 
-class TUnk7F03800C : public T2GUIElement {
+class AGUIBackdrop : public T2GUIElement {
 public:
-    TUnk7F03800C();
-    virtual ~TUnk7F03800C();
+    AGUIBackdrop();
+    virtual ~AGUIBackdrop();
 
     void DestroyPictures();
     // Loads the texture library "data/matlibs/<a_szName>.ttl" into 0x4C

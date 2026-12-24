@@ -12,16 +12,16 @@
 #include "game/ARandom.h"
 #include "game/APlayerEntity.h"
 #include "game/AProjectileDrip.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F1D9410.h"
+#include "game/AShadowManager.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AMissileEffect.h"
 #include "game/TUnk7F1F53C4.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195718.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
+#include "game/AGameplayData.h"
+#include "game/AVoiceData.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/APropWater.h"
 #include "game/AWeaponBubbleWand.h"
@@ -39,7 +39,7 @@
 #include "game/TUnk7F2A7624.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ACollisionObject.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
 
@@ -181,7 +181,7 @@ ABob::ABob()
     , m_iUnk5AC(0)
     , m_iUnk5B0(-1)
 {
-    m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk0C;
+    m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk0C;
     m_iUnk180 = m_iUnk17C;
     m_pUnk548 = TNULL;
     CreateSoakedModel();
@@ -212,11 +212,11 @@ ABob::ABob()
     m_pUnk550 = new AWeaponFoamGloves;
     ((AWeapon *)m_pUnk550)->SetOwner(this);
     m_pUnk558 = new TUnk7F1F53C4(this);
-    m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x2B, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk3B4 = new TUnk7F1E5D34(this, -0.3f);
+    m_pUnk3B0 = new AMissileEffect(this, 0x2B, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk3B4 = new ADizzyStars(this, -0.3f);
     m_pUnk3A8 = new AShieldBob(this);
     ABob::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->SelectFirst(2);
+    AWeaponManager::ms_pSingleton->SelectFirst(2);
     ABob::SetVisible(1);
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
@@ -244,7 +244,7 @@ ABob::~ABob()
     if (m_pUnk560 != TNULL) {
         if (m_iUnk55C == 1)
             m_oListenerD4.Disconnect();
-        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pUnk560);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pUnk560);
     }
 }
 
@@ -327,7 +327,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             m_oComponents.m_pMotor->SetMovementLocked(1);
             bHandled = TTRUE;
         } else if (pFrame->m_strName == s_strBombhit.m_oString) {
-            TUnk80195960::ms_pSingleton->AddShake(2, 0.15f, 0.4f);
+            ACameraController::ms_pSingleton->AddShake(2, 0.15f, 0.4f);
             TMatrix44 oEmitter;
             {
                 TRef<AModelInstance> oModel(m_pUnk560->GetModelRef());
@@ -336,7 +336,7 @@ void ABob::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pU
             TVector4 vPosition = oEmitter.GetTranslation();
             vPosition.y = m_vTranslation.y;
             TFLOAT fScale = 3.0f;
-            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(5), 5) == 2)
+            if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(5), 5) == 2)
                 fScale = 5.0f;
             bHandled = TTRUE;
             m_pUnk558->Start(vPosition, fScale);
@@ -506,7 +506,7 @@ void ABob::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             m_fUnk15C = 3.0f;
             m_oComponents.m_pMotor->SetGravityDisabled(TFALSE);
             m_pAnimD0->KillAllAnimations();
-            TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(s_strWaterbombSwappose.m_oString);
+            AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(s_strWaterbombSwappose.m_oString);
             if (pAnim)
                 pAnim->SetWeight(1.0f);
             bHandled = TTRUE;
@@ -665,10 +665,10 @@ void ABob::Attack(TINT a_iUnk)
 
             const TFLOAT fDistance = 0.15f;
             TVector4 vDirection = GetAimDirection(this, m_vTranslation);
-            vDirection.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40);
+            vDirection.Multiply(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk40);
             TVector4 vTarget = GetCentre() + vDirection * fDistance;
             if (m_oComponents.GetMoveProbe()->IsStandablePosition(vTarget, GetGroundCheckRadius(), 2, 1.0f) == TTRUE) {
-                m_fUnk15C = TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk40;
+                m_fUnk15C = AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk40;
                 m_oComponents.m_pMotor->Push(vDirection, fDistance, -15.0f);
             }
             m_iUnk5A0 = iAnim;
@@ -699,7 +699,7 @@ TBOOL ABob::SetWeapon(TINT a_iUnk)
         ((AWeapon *)m_pUnk548)->SetVisible(TTRUE);
         ((AWeapon *)m_pUnk554)->SetVisible(TFALSE);
         m_pUnk444 = (AWeapon *)m_pUnk548;
-        QueueVoice(0x88, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk1C);
+        QueueVoice(0x88, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk1C);
         break;
     case 3:
         ((AWeapon *)m_pUnk550)->SetVisible(TFALSE);
@@ -781,14 +781,14 @@ void ABob::DripWater()
     }
     TVector4 vVelocity;
     m_oComponents.m_pMotor->GetVelocity(vVelocity);
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
+    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oMatrix.GetTranslation(), vVelocity);
     if (pProjectile == TNULL)
         return;
     AParticle *pParticle = m_pUnk594->EmitOne();
     if (pParticle != TNULL)
         ((AProjectileDrip *)pProjectile)->SetUp((TINT)m_pUnk20, pParticle, 9.8f, 1.0f, 0);
     else
-        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
 }
 
 void ABob::UpdateStateAnimation(TFLOAT a_fDeltaTime)
@@ -853,7 +853,7 @@ void ABob::UpdateAttackState()
 
 void ABob::CreateSoakedModel()
 {
-    TUnk7F02132C *pMgr = TUnk7F02132C::ms_pSingleton;
+    AAnimatableObjectManager *pMgr = AAnimatableObjectManager::ms_pSingleton;
     // Made from a null pointer (OpenBarnyard's TPString8(TPooledString8 *)):
     // the original's assignments reread the source, as they do when CSE
     // doesn't see the null.
@@ -962,7 +962,7 @@ void ABob::SetSoaked(TINT a_iSoaked)
         m_pUnk560->SetVisible(1);
         m_iUnk5AC = m_iUnk174;
         SetWeapon(2);
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             lbl_80196F3C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         m_pUnk594 = pSystem ? pSystem->GetEmitter(lbl_80196F3C) : TNULL;
         DripWater();
@@ -1156,8 +1156,8 @@ TBOOL ABob::CanSoak()
     TBOOL bResult = TFALSE;
     if ((IsAtWater() || lbl_801959E8 != 0) && m_oComponents.m_pMotor->IsOnGround() != 0
         && GetState() != 0x84) {
-        TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
-        if (pWeapons->IsUnlocked(TUnk80195C40::GetWeaponOwner(5), 5) == 1)
+        AWeaponManager *pWeapons = AWeaponManager::ms_pSingleton;
+        if (pWeapons->IsUnlocked(AWeaponManager::GetWeaponOwner(5), 5) == 1)
             bResult = TTRUE;
     }
     return bResult;
@@ -1176,7 +1176,7 @@ TINT ABob::GetTouchAttack(TINT a_iMode)
 
 TFLOAT ABob::GetEffectHeight()
 {
-    return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk17C;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk17C;
 }
 
 void ABob::UpdateScale(TFLOAT a_fDeltaTime)
@@ -1295,7 +1295,7 @@ void ABob::UseSpecial(TINT a_iUnk)
 
 TBOOL ABob::HasSoakUpgrade()
 {
-    TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
+    AWeaponManager *pWeapons = AWeaponManager::ms_pSingleton;
     TINT r = pWeapons->GetLevel(pWeapons->GetWeaponOwner(5), 5);
     return r == 1 || r == 2;
 }
@@ -1368,7 +1368,7 @@ void ABob::PlaySpecialSound()
 
 // The repository chose this unit for the projectile list's Clear
 // (game/Unk7F1D9410.cpp calls it).
-template void T2DynamicVector<TUnk7F1D8D04>::Clear();
+template void T2DynamicVector<AEntityShadow>::Clear();
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

@@ -20,10 +20,10 @@
 #include "toshi/PPropertyReader.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TModel.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F05ABDC.h"
-#include "game/TUnk7F221854Batch.h"
-#include "game/TUnk7F221854.h"
+#include "game/AModelManager.h"
+#include "game/AModel.h"
+#include "game/AParticleQuadBatch.h"
+#include "game/AParticleSystemBase.h"
 #include "toshi/TRenderInterface.h"
 
 // Pooled strings (a TPString8Initialiser table fills them in).
@@ -114,13 +114,13 @@ void AParticleEmitterType::Create(const PProperties *a_pProperties)
 
     TPString8 strMaterialName;
     if (a_pProperties->GetOptionalPropertyValue(strMaterialName, g_strMaterialName))
-        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
+        m_iUnk10 = AParticleManager::ms_pSingleton->FindDefinition(*(const TString8 *)strMaterialName);
     else
-        m_iUnk10 = TUnk7F21D4E8::ms_pSingleton->FindDefinition("null");
+        m_iUnk10 = AParticleManager::ms_pSingleton->FindDefinition("null");
 
     TPString8 strModel;
     if (a_pProperties->GetOptionalPropertyValue(strModel, g_strModel)) {
-        m_pUnkE0 = TUnk7F05EF50::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
+        m_pUnkE0 = AModelManager::ms_pSingleton->FindModel(*(const TString8 *)strModel)->m_pModel;
         m_pUnkE4 = m_pUnkE0->GetModel()->m_pSkeleton->CreateInstance(TTRUE);
     }
 
@@ -370,7 +370,7 @@ AParticleEmitter::~AParticleEmitter()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
+        AParticleManager::ms_pSingleton->ReturnParticle(pParticle);
     }
 }
 
@@ -394,7 +394,7 @@ void AParticleEmitter::ReturnAllParticles()
 {
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
+        AParticleManager::ms_pSingleton->ReturnParticle(pParticle);
     }
 }
 
@@ -486,7 +486,7 @@ void AParticleEmitter::Update(TFLOAT a_fDeltaTime)
 
         if (AgeParticle(pParticle, a_fDeltaTime) == TTRUE) {
             m_oParticleList.Remove(pParticle);
-            TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
+            AParticleManager::ms_pSingleton->ReturnParticle(pParticle);
             continue;
         }
 
@@ -622,11 +622,11 @@ void AParticleEmitter::Render()
 
     TINT iDone = 0;
     TINT iDrawn = 0;
-    TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(iCount);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(iCount);
     it = m_oParticleList.Begin();
     do {
-        TINT iVertices = ((TUnk7F221854 *)m_pUnkC->m_pUnk0->m_pOwner)->GetDataSize(1);
-        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
+        TINT iVertices = ((AParticleSystemBase *)m_pUnkC->m_pUnk0->m_pOwner)->GetDataSize(1);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iVertices, m_pUnkC->m_pUnk4->m_iUnk10);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -639,7 +639,7 @@ void AParticleEmitter::Render()
             iDone = 1;
         }
         TINT i = 0;
-        uiVerticesLeft -= TUnk7F221854Batch::GetQuadVertices(iQuads);
+        uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iQuads);
         while (i < iQuads && it != m_oParticleList.End()) {
             AParticle *pParticle = it;
             if (pParticle->m_fUnk5C == 0.0f || IsDead(pParticle) == TTRUE || (pParticle->m_uiUnk68 & 2)) {
@@ -689,7 +689,7 @@ void AParticleEmitter::Render()
         }
         if (it == m_oParticleList.End())
             iDone = 1;
-        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(i), pBatch->WriteQuadIndices(i));
+        pBatch->Advance(AParticleQuadBatch::GetQuadVertices(i), pBatch->WriteQuadIndices(i));
     } while (!iDone);
 }
 
@@ -721,7 +721,7 @@ void AParticleEmitter::Restart(AParticleSystemCreateData *a_pData)
 
     while (!m_oParticleList.IsEmpty()) {
         AParticle *pParticle = m_oParticleList.RemoveHead();
-        TUnk7F21D4E8::ms_pSingleton->ReturnParticle(pParticle);
+        AParticleManager::ms_pSingleton->ReturnParticle(pParticle);
     }
 
     m_pUnkC->m_iUnkC0 = 0;
@@ -769,7 +769,7 @@ static TSTRIPPED TFLOAT AParticleEmitter_StrippedConstant1() { return 1.0f; }
 
 AParticle *AParticleEmitter::NewParticle()
 {
-    AParticle *pParticle = TUnk7F21D4E8::ms_pSingleton->TakeParticle();
+    AParticle *pParticle = AParticleManager::ms_pSingleton->TakeParticle();
     if (!pParticle)
         return TNULL;
 
@@ -810,7 +810,7 @@ TBOOL AParticleEmitter::CanEmit()
 void AParticleEmitter::FaceCamera()
 {
     TNodeList<AParticle>::Iterator it = TNULL;
-    TVector4 vDown = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.x = -vDown.x;
     vDown.y = -vDown.y;
     vDown.z = -vDown.z;
@@ -829,12 +829,12 @@ void AParticleEmitter::FaceCamera()
         vDirection = it->m_vUnk20;
         vDirection.Normalise();
         TVector4 vToCamera;
-        vToCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vUnk10;
+        vToCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation() - it->m_vUnk10;
         vToCamera.Normalise();
 
         if (TMath::Abs(vDirection.DotProduct3(vToCamera)) > 0.99f) {
             TVector4 vRight;
-            TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
+            ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetBasisVector4(BASISVECTOR_RIGHT, vRight);
             vRight.w = 1.0f;
             pMatrix->LookAtDirection(vToCamera, vRight);
         } else {

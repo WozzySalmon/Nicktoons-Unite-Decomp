@@ -13,7 +13,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1004-L1005 -->
 - **Stack slot order:** aggregates get their frame slot when they are declared (first declared, lowest address); an address-taken scalar such as `TFLOAT fLength` passed by reference gets its slot at the end of the function, above everything else. A `TMatrix44 m = TMatrix44::IDENTITY; ... m.m_f41 = start` is how the translation row of such a matrix overlaps a separate-looking vector copy in the asm. The same holds for a by-value call result: `TVector4 vTry = Owner()->Get() + vDir * f;` gives `vTry` its slot before the call's temporary, while a named `TVector4 vCentre = Owner()->Get();` on the line before puts `vCentre` first. When the asm keeps several copies of one vector in separate slots (`0x28 -> 0x8 -> 0x18`), declaring the copies (`TVector4 vTest; TVector4 vPos;`) at the top of the function and assigning them later reproduces it; initialising each at its use lets GCC reuse dead inline temporaries' slots (AGndMotorComponent fn_7F0B6D54).
   - **An 8-byte plain struct or two-pointer array is not an "aggregate" here:** it fits a register pair, so like an address-taken scalar it gets its slot where its address is first taken as a whole (`h(ev)`, `&ev`; `ev[0] = p` doesn't count), and such objects are laid out in that order, lowest first, whatever the declaration order. A 12-byte struct, or an 8-byte one with a user-declared copy constructor or destructor, gets its slot at the declaration, below all of them. So when a two-word event sits below `TINT iX, iY` whose addresses go to a call before the event is filled, the event type has a user copy constructor (TGUIScreen's `TGUIRolloverEvent`). An empty default constructor or a two-argument one alone doesn't change the slot.
-  - **The store that fills an address-taken scalar stays where it is declared:** `TFLOAT fDistance = a_fDistance;` (passed by reference to a call) stores its slot at the declaration, so when the original stores it before an inline constructor's loop (`TUnk7F063540Hits oHits;` clearing 256 entries) and the build after it, declare the scalar before the object (TUnk7F1E16F0 `UpdateAt`, 36 to 20 differing).
+  - **The store that fills an address-taken scalar stays where it is declared:** `TFLOAT fDistance = a_fDistance;` (passed by reference to a call) stores its slot at the declaration, so when the original stores it before an inline constructor's loop (`ACollisionHitList oHits;` clearing 256 entries) and the build after it, declare the scalar before the object (AProjectileShadow `UpdateAt`, 36 to 20 differing).
 
 <!-- archive: L1011-L1011 -->
 - **Padding that the copies skip is alignment:** if the original's compiler-generated `operator=` copies only some words of a struct (gaps at 0x4-0xF before a vector), the gap is alignment, not a padding member (a `TUINT8 m_aUnk[0xC]` member is copied too). `TVector4 m_v __attribute__((aligned(16)));` reproduces it; ProDG doesn't align stack locals past 8, so frames don't change.
@@ -22,7 +22,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1094-L1094 -->
 - Two floats copied from one object to another are `dst->Set(src->x, src->y)`; a plain struct copy of an 8-byte class becomes two `lwz`/`stw`.
-- **Floats copied into a local one load and one store at a time** (`lfs f0,0x1c(r30)`; `stfs f0,8(r1)`; `lfs f13,0x20(r30)`; `stfs f13,0xc(r1)` ..., where this build loads each pair first) come from `TVector2`'s array constructor, `TVector2 v0(&pSection->m_fUnk1C)` (OpenJPOG's `TVector2(const TFLOAT[2])`): the stores go through the inline's `this` and the loads through its pointer parameter, so each load waits for the previous store. In TUnk7F1CE810 `fn_7F1CE928` (15 to 0) the material was also read into a local before the four pairs. The same rewrite made ASSeqState and Unk7F21A4EC worse, so check the order first.
+- **Floats copied into a local one load and one store at a time** (`lfs f0,0x1c(r30)`; `stfs f0,8(r1)`; `lfs f13,0x20(r30)`; `stfs f13,0xc(r1)` ..., where this build loads each pair first) come from `TVector2`'s array constructor, `TVector2 v0(&pSection->m_fUnk1C)` (OpenJPOG's `TVector2(const TFLOAT[2])`): the stores go through the inline's `this` and the loads through its pointer parameter, so each load waits for the previous store. In AInGameCharacterScreen `fn_7F1CE928` (15 to 0) the material was also read into a local before the four pairs. The same rewrite made ASSeqState and Unk7F21A4EC worse, so check the order first.
 
 ## Findings from AGhost
 
@@ -87,7 +87,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`fDistance`, `oHits`) declared in its own block it matched: the second
   buffer reuses the first one's slot, and the original's empty slot
   before the reference temporary appears. The same fix matched
-  TUnk7F1DF694 `fn_7F1DF8B0` and TUnk7F1D8D04 `fn_7F1D8D90` (the second
+  TUnk7F1DF694 `fn_7F1DF8B0` and AEntityShadow `fn_7F1D8D90` (the second
   probe in an `if (!bPlaced)` block), whose frames were also 0x10 short.
 
 ## Findings from the hidden-file splits (AFriendEntity, AAnimationBreakpoint, AFadeTransitionState)
@@ -128,7 +128,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   of an inline wrapper around the ray cast) takes a free 16-byte slot and
   no instruction touches it; it stays busy through the body's first
   statement, so a vector declared there gets a fresh slot and the next
-  local reuses the busy one. That is the layout of TUnk7F1DB3D8
+  local reuses the busy one. That is the layout of AWalkerGrabBeam
   `fn_7F1DBA54` and TUnk7F1DC898Beam `Update` (`vHit` after the hits
   buffer at 0x1438, the subtraction's slot 0x20 skipped, then reused by
   the next local). The wrapper form itself changes those functions'
@@ -141,7 +141,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   APropTramp `Tick`, AAIPathFinder `GetClosestReachableNode` and
   APlayerBehaviour `StartReturnSearch` (0 differ), AAISteer
   `AddMoveConstraints` (0, either loop `if`), AFleabotBoss `GetWantedFacing`
-  and Unk7F064A8C `fn_7F065F5C` (1), TUnk7F057970 `fn_7F0587AC` (4: the
+  and Unk7F064A8C `fn_7F065F5C` (1), ASkyDome `fn_7F0587AC` (4: the
   slot keeps `Multiply`'s freed inline frame from being reused),
   AGndMotorComponent `PushOutOfEntity` (5). It is a padding trick: never
   commit it; use it to know where to look for the real source.
@@ -266,7 +266,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - `L""` and `""` are separate `.rodata` constants (narrow strings are merged,
   the 4-byte wide one is not): a zero word between two strings, after an
   earlier `""`, is usually an `L""` from a header parsed between them
-  (`Unk7F00F128`: `TRenderName.h`, `TUnk7F20EFA4.h`, `TTextureFactory.h`).
+  (`Unk7F00F128`: `TRenderName.h`, `AGUIMenu.h`, `TTextureFactory.h`).
 
 <!-- archive: L2042-L2046 -->
 - Vtable `$$` on a constructor can mean wrongly named functions in
@@ -409,10 +409,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   early, pass the value through a reference-taking inline helper.
 
 
-## Struct copies that tell how a struct got there (TUnk801956B4's command queue)
+## Struct copies that tell how a struct got there (AJoinManager's command queue)
 
-- **A dead 16-byte stack copy after every struct assignment is an `operator=` that returns the struct by value.** When each copy stores the source words to the destination and then the same registers to a stack temporary nobody reads, the struct has `TUnkCommand operator=(const TUnkCommand &a) { ...; return *this; }` (TUnk801956B4's queue, `TUnk7F1C8B04::RejoinDevice`). A by-value *parameter* gives the other order (copy to the stack first, then reload it). A unit that copies the same struct with no temporary copy-constructs it instead: AInGameMainMenuState's constructor puts `m_oCommand(a_oCommand)` in its initialiser list (the other members there too keep the store order).
-- **How a stack copy is addressed shows where it came from.** A by-value argument copy stores its first word at a fixed offset and the rest through a pointer register (`addi r30,r1,8; stw r10,8(r1); stw r11,4(r30)`). A function's by-value return value (`x.GetCommand()`, `return *this;`) stores all words at fixed offsets. So a compare whose left copy uses fixed offsets and right copy a pointer is `a.GetCommand() == b` with `TBOOL operator==(TUnkCommand) const`.
+- **A dead 16-byte stack copy after every struct assignment is an `operator=` that returns the struct by value.** When each copy stores the source words to the destination and then the same registers to a stack temporary nobody reads, the struct has `ADeviceCommand operator=(const ADeviceCommand &a) { ...; return *this; }` (AJoinManager's queue, `AControllerMessageScreen::RejoinDevice`). A by-value *parameter* gives the other order (copy to the stack first, then reload it). A unit that copies the same struct with no temporary copy-constructs it instead: AInGameMainMenuState's constructor puts `m_oCommand(a_oCommand)` in its initialiser list (the other members there too keep the store order).
+- **How a stack copy is addressed shows where it came from.** A by-value argument copy stores its first word at a fixed offset and the rest through a pointer register (`addi r30,r1,8; stw r10,8(r1); stw r11,4(r30)`). A function's by-value return value (`x.GetCommand()`, `return *this;`) stores all words at fixed offsets. So a compare whose left copy uses fixed offsets and right copy a pointer is `a.GetCommand() == b` with `TBOOL operator==(ADeviceCommand) const`.
 - **A temporary bound to `this` or a reference keeps its slot to the end of the block**, so a later temporary (an `Iterator(it)` copy for `Erase`) takes the other freed slot. Use that to choose between a free `operator==(T, T)` and a member one. An inline accessor called on a by-value copy does the same (`x.GetSecond().GetIdString()` keeps the copy's slot to the end of the block), while reading the member directly (`x.GetSecond().m_strId.m_pBuffer`) frees it at the end of the statement (ASSeqController `RemoveUnusedActors`, whose original uses both forms).
 
 ## Frames larger than the original's (slots that should have been reused)
@@ -434,7 +434,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   each insert in a small inline helper with a named entry and the
   `bNotUnique` flag (`AddEntry(table, n, info) { TBOOL b = TFALSE; Entry
   e(n, info); table.Insert(table.FindInsertionPoint(e, b), e); }`), as
-  PPropertyReader::AddDefinitionBlock does (TUnk80195D08 `fn_7F1C305C`, 8 KB,
+  PPropertyReader::AddDefinitionBlock does (ASubquestItemManager `fn_7F1C305C`, 8 KB,
   frame 232 to 200).
 - **Copy order of a struct holding a struct:** when the original copies an
   element as `lwz w0; stw w0; lwz w1; lwz w2; stw w1; stw w2` (the nested
@@ -485,7 +485,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`e.m_pEntity->F()`). When every later use goes through a pointer copied
   out of it (`p = e.m_pEntity; p->F()`), the struct dies at the compare and
   is given an 8-byte slot instead (`stw r10,80(r1); stw r11,84(r1)`, then
-  `stfs f1,84(r1)`), which moves every register after it (TUnk7F08861C
+  `stfs f1,84(r1)`), which moves every register after it (ATargetMarkers
   `fn_7F0887D8`, 416 to 37 differing).
 - **A stack address used once after a loop sits in a saved register from
   the function's start (`addi r21,r1,0x58` at the top, `mr r4,r21` at the
@@ -512,7 +512,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **An object whose slot comes after variables declared later in the
   source is a local of an inline function.** Block variables get their
   slots when the block starts, in declaration order; an inline's locals
-  get theirs when the call is expanded, after them. TUnk80195DE0's icon
+  get theirs when the call is expanded, after them. AInGameHud's icon
   lookups have `itEnd` at 0x8, `it` at 0x10 and the key item at 0x18 (read
   through `addi r4,r1,0x18`), then `Find`'s returned iterator at 0x20: a
   named key declared first takes 0x8, a key temporary in the call is read

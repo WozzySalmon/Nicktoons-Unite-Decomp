@@ -29,7 +29,7 @@ void AAIScheduleManager::AdvanceTask()
     m_fUnkC = 0.0f;
 }
 
-void AAIScheduleManager::SetScheduleList(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8)
+void AAIScheduleManager::SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8)
 {
     m_pUnk4 = a_ppUnk4;
     m_iUnk8 = a_iUnk8;

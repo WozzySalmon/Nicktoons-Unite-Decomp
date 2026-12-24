@@ -19,7 +19,7 @@ public:
     virtual void SelectSchedule(); // slot 14
     virtual TFLOAT GetSightRange(); // slot 29: inline
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TBOOL FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk); // slot 49
     virtual TBOOL TurnsToAttacker(); // slot 59: inline
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60

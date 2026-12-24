@@ -14,7 +14,7 @@
 #include "game/ATriggerCounter.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1C9FA4.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "game/TUnk80195958.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195D40.h"
@@ -91,7 +91,7 @@ void AActorTokenMiniGame::PostCreate()
     for (TINT i = 0; i < 0x21; i++) {
         if (*pStr && pStr->Length()) {
             ANTEntityManager *pSingleton = ANTEntityManager::ms_pSingleton;
-            TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), *pStr, TNULL);
+            TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), *pStr, TNULL);
             *ppEntity = pSingleton->FindEntity(oName);
         } else {
             *ppEntity = TNULL;
@@ -280,7 +280,7 @@ void AActorTokenMiniGame::SetTalkingPlayer(TObject *a_pObject)
     if (a_pObject) {
         TClass *pClass = &APlayerEntity::ms_oClass;
         if (a_pObject->GetClass()->IsA(pClass)) {
-            TFLOAT fTime = TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58;
+            TFLOAT fTime = AHudData::ms_pSingleton->m_pUnk30->m_fUnk58;
             m_pUnk4A8 = static_cast<ANTWorldEntity *>(a_pObject);
             m_fUnk4AC = fTime;
             return;

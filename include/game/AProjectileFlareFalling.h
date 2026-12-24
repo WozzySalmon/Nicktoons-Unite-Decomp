@@ -5,8 +5,8 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E16F0.h"
-#include "game/TUnk7F1F6434.h"
+#include "game/AProjectileShadow.h"
+#include "game/AScreenRingEffect.h"
 
 // A 0x70-byte, 16-aligned projectile named by the unit's
 // "AProjectileFlareFalling" string: an AProjectile with a life at 0x58, a
@@ -39,7 +39,7 @@ public:
     AParticleSystemGeneric *m_pUnk48;     // 0x48: the effect the particle comes from
     TUnk7F1F6318 m_oUnk4C;      // 0x4C
     TFLOAT m_fUnk58;            // 0x58: 4 at FireFrom, counts down in Update
-    TUnk7F1E16F0 m_oUnk5C;      // 0x5C
+    AProjectileShadow m_oUnk5C;      // 0x5C
     TINT m_iUnk6C;              // 0x6C: toggled on each Update
 };
 

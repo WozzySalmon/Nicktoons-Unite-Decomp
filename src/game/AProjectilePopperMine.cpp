@@ -14,7 +14,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AShield.h"
 #include "game/AShieldPopper.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
@@ -118,7 +118,7 @@ void AProjectilePopperMine::Update(TFLOAT a_fDeltaTime)
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10) + 0.1f;
         TINT iMask = static_cast<ANTCharEntity *>(m_pUnk7C)->m_iUnk2B4 ? 0xC1 : -0x93;
 
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
 
         TVector4 vNormal;
         TVector4 vBox(0.2f, 0.2f, 0.2f, 1.0f);
@@ -267,14 +267,14 @@ void AProjectilePopperMine::UpdateBillboards()
 
 void AProjectilePopperMine::Finish()
 {
-    TUnk7F1E16F0 *pEmitter = &m_oUnk6C;
+    AProjectileShadow *pEmitter = &m_oUnk6C;
     TBOOL bUnk = TTRUE;
     if (pEmitter->m_pUnk8 == 0)
         bUnk = TFALSE;
     if (bUnk)
         pEmitter->Stop();
 
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_801971C4, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     TUnk80195DB8 *pExplosions = TUnk80195DB8::ms_pSingleton;
     pExplosions->StartExplosion(
@@ -375,7 +375,7 @@ void AProjectilePopperMine::StartFalling()
 
     TVector4 vVelocity = TVector4::VEC_NEGY * 8.0f;
     m_vUnk20 = vVelocity;
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F44, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 

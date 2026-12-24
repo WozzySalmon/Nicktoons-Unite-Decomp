@@ -4,7 +4,7 @@
 #include "game/APropSwitch.h"
 
 class TPString8;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The pressure switch (0x1B0 bytes, alignment 16), in
 // src/game/APropSwitchPressure.cpp. Slot 32 counts down a press, slot 11
@@ -25,8 +25,8 @@ public:
     virtual void PostCreate();                    // slot 35
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the two named animations
-    TUnk7F022F6C *m_pUnk194; // 0x194
+    ANamedAnimation *m_pUnk190; // 0x190: the two named animations
+    ANamedAnimation *m_pUnk194; // 0x194
     TINT m_iUnk198;          // 0x198: the press state
     TINT m_iUnk19C;          // 0x19C
     TFLOAT m_fUnk1A0;        // 0x1A0: the countdown

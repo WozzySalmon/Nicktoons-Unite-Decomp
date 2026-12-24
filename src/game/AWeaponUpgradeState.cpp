@@ -7,7 +7,7 @@
 // class header, then TTextureFactory.h's two HAL names.
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/TUnk7F211480.h"
+#include "game/AGUIPictureEntry.h"
 #include "game/TUnk7F1D4124.h"
 #include "game/AGameLoader.h"
 #include "game/AWeaponUpgradeInfoState.h"
@@ -19,15 +19,15 @@ AWeaponUpgradeState::AWeaponUpgradeState()
     : m_pUnk58(TNULL), m_pUnk5C(TNULL), m_pUnk60(TNULL), m_iUnk64(0), m_iUnk68(2), m_fUnk6C(0.0f), m_iUnk70(2), m_iUnk74(0)
 {
     TBOOL bCreated = TTRUE;
-    if (TUnk80195D14::ms_pSingleton == TNULL)
+    if (APlayerManager::ms_pSingleton == TNULL)
         bCreated = TFALSE;
     if (bCreated == TTRUE)
-        TUnk80195D14::ms_pSingleton->ReleaseAllButtons();
+        APlayerManager::ms_pSingleton->ReleaseAllButtons();
 
     TUnk801956AC *pInput = TUnk801956AC::ms_pSingleton;
     void *pMap;
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "GoddardInterfaceMap");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GoddardInterfaceMap");
         pMap = pInput->GetInputMap(oName);
     }
     m_pInputMap = pMap;
@@ -89,16 +89,16 @@ void AWeaponUpgradeState::OnInsertion()
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(0);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 0;
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 1);
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 1);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 1);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 1);
 
     if (TUnk80195678::IsSingletonCreated())
         TUnk80195678::ms_pSingleton->m_iUnk14 = 1;
 
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
-    TUnk80195C40::ms_pSingleton->SaveState();
+    AWeaponManager::ms_pSingleton->SaveState();
 
-    TUnk80195D1C::ms_pSingleton->m_aiNew = TUnk80195D1C::ms_pSingleton->m_aiOld;
+    ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;
 }
 
 void AWeaponUpgradeState::OnRemoval()
@@ -124,8 +124,8 @@ void AWeaponUpgradeState::OnRemoval()
     TUnk80195958::ms_pSingleton->m_HUDParams.SetFlags(m_iUnk74);
 
     AMusicManager::ms_pSingleton->m_iUnk44 = 1;
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame"), 0);
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame"), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"), 0);
 
     if (TUnk80195678::IsSingletonCreated())
         TUnk80195678::ms_pSingleton->m_iUnk14 = 0;
@@ -152,7 +152,7 @@ void AWeaponUpgradeState::ShowUpgradePage()
         delete m_pUnk60;
     }
 
-    m_pUnk60 = new TUnk7F1D41B4(this);
+    m_pUnk60 = new AUpgradeListsPanel(this);
 
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -170,7 +170,7 @@ void AWeaponUpgradeState::ShowUndoQuestion()
         delete m_pUnk60;
     }
 
-    m_pUnk60 = new TUnk7F1D517C(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
+    m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x152), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -187,7 +187,7 @@ void AWeaponUpgradeState::ShowKeepQuestion()
         delete m_pUnk60;
     }
 
-    m_pUnk60 = new TUnk7F1D517C(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
+    m_pUnk60 = new AUpgradeQuestionPanel(this, T2Locale::ms_pSingleton->GetString(0x153), 2, 0xA);
 
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -221,7 +221,7 @@ void AWeaponUpgradeState::ShowGoddardPage(TINT a_iUnk)
         m_pUnk60->RemoveFromParent();
         delete m_pUnk60;
     }
-    m_pUnk60 = new TUnk7F1D0750(this, a_iUnk);
+    m_pUnk60 = new AUpgradeSavePanel(this, a_iUnk);
 
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
@@ -247,12 +247,12 @@ void AWeaponUpgradeState::OnAnswer(TINT a_iUnk)
         break;
     case 10:
         if (m_iUnk70 == 1) {
-            TUnk80195C40::ms_pSingleton->RestoreState();
-            TUnk80195D1C::ms_pSingleton->m_aiOld = TUnk80195D1C::ms_pSingleton->m_aiNew;
-            TUnk80195D1C::ms_pSingleton->StoreToSave();
+            AWeaponManager::ms_pSingleton->RestoreState();
+            ATokenManager::ms_pSingleton->m_aiOld = ATokenManager::ms_pSingleton->m_aiNew;
+            ATokenManager::ms_pSingleton->StoreToSave();
         } else if (m_iUnk70 == 0) {
-            TUnk80195C40::ms_pSingleton->SaveState();
-            TUnk80195D1C::ms_pSingleton->m_aiNew = TUnk80195D1C::ms_pSingleton->m_aiOld;
+            AWeaponManager::ms_pSingleton->SaveState();
+            ATokenManager::ms_pSingleton->m_aiNew = ATokenManager::ms_pSingleton->m_aiOld;
         }
     case 7:
     case 8:

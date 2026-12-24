@@ -3,8 +3,8 @@
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F057970.h"
-#include "game/TUnk80195870.h"
+#include "game/ASkyDome.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ACamera.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"
@@ -17,7 +17,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F05ABDC.h"
+#include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
 #include "toshi/T2DList.h"
@@ -37,7 +37,7 @@
 #include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AFXShader.h"
 #include "game/ASkinShader.h"
 #include "game/AStaticInstanceShader.h"
@@ -45,7 +45,7 @@
 #include "game/AWorldShader.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
@@ -54,8 +54,8 @@
 #include "game/ASysShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F059C10.h"
-#include "game/TUnk80195864.h"
+#include "game/AStaticMesh.h"
+#include "game/ALightingData.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TViewport.h"
@@ -63,12 +63,12 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/ALevelArea.h"
 
 // A texture record of ATextureLibraryManager's lists (0x20 bytes).
-class TUnk7F05A510Node : public T2GenericDList::Node {
+class AT2TextureNode : public T2GenericDList::Node {
 public:
-    TUnk7F05A510Node() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
+    AT2TextureNode() : m_pUnk08(TNULL), m_iUnk18(0), m_iUnk1C(0) {}
 
     // Sets the record up from a library entry (fn_7F05AB00).
     void SetUp(const void *a_pEntry);
@@ -131,15 +131,15 @@ ATextureLibraryManager::~ATextureLibraryManager()
 }
 
 // Finds the record of the texture with a name (TNULL if there is none).
-TUnk7F05A510 *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
+ATextureLibrary *ATextureLibraryManager::FindTexture(const TCHAR *a_szName)
 {
     if (TStringManager::String8Length(a_szName) <= 0)
         return TNULL;
-    T2DList<TUnk7F05A510Node>::Iterator it;
-    T2DList<TUnk7F05A510Node>::Iterator itEnd;
+    T2DList<AT2TextureNode>::Iterator it;
+    T2DList<AT2TextureNode>::Iterator itEnd;
     for (it = m_oActive.Begin(), itEnd = m_oActive.End(); it != itEnd; ++it) {
         if (TStringManager::String8CompareNoCase(it->m_oName.m_pBuffer, a_szName, -1) == 0)
-            return (TUnk7F05A510 *)(TUnk7F05A510Node *)it;
+            return (ATextureLibrary *)(AT2TextureNode *)it;
     }
     return TNULL;
 }
@@ -163,7 +163,7 @@ void *ATextureLibraryManager::RegisterLibrary(TTRB *a_pTRB)
         if (FindTexture(pEntry->GetName()) == TNULL) {
             if (m_oFree.IsEmpty())
                 TDebug_FinalPrintf("out of ATextureLibraryManager::AT2TextureNodes\n");
-            TUnk7F05A510Node *pNode = m_oFree.PopBack();
+            AT2TextureNode *pNode = m_oFree.PopBack();
             pNode->SetUp(pEntry);
             m_oActive.PushBack(pNode);
             pLibrary->m_oRecords.PushItem(&pNode);
@@ -178,7 +178,7 @@ void ATextureLibraryManager::UnloadLibrary(TINT a_iLibrary)
 {
     TTextureLibrary *pLibrary = (TTextureLibrary *)a_iLibrary;
     for (TINT i = 0; i < pLibrary->m_oRecords.Size(); i++) {
-        TUnk7F05A510Node *pNode = *(TUnk7F05A510Node **)pLibrary->m_oRecords.At(i);
+        AT2TextureNode *pNode = *(AT2TextureNode **)pLibrary->m_oRecords.At(i);
         pNode->m_iUnk18--;
         pNode->Remove();
         pNode->Release();
@@ -195,7 +195,7 @@ void ATextureLibraryManager::UnloadLibrary(TINT a_iLibrary)
 void ATextureLibraryManager::Init()
 {
     for (TINT i = 0; i < 0x400; i++)
-        m_oFree.PushBack(new TUnk7F05A510Node);
+        m_oFree.PushBack(new AT2TextureNode);
 }
 
 void ATextureLibraryManager::DeleteFreeRecords()
@@ -203,7 +203,7 @@ void ATextureLibraryManager::DeleteFreeRecords()
     m_oFree.DeleteAll();
 }
 
-inline void TUnk7F05A510Node::SetUp(const void *a_pEntry)
+inline void AT2TextureNode::SetUp(const void *a_pEntry)
 {
     TUnk7F060D94 *pWrapper = new TUnk7F060D94;
     m_pUnk08 = pWrapper;
@@ -212,7 +212,7 @@ inline void TUnk7F05A510Node::SetUp(const void *a_pEntry)
     m_iUnk1C = ((TUnk7F060D94 *)m_pUnk08)->m_iUnk4;
 }
 
-inline void TUnk7F05A510Node::Release()
+inline void AT2TextureNode::Release()
 {
     m_iUnk1C = 0;
     ((TUnk7F060D94 *)m_pUnk08)->Destroy();

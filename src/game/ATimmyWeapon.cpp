@@ -11,11 +11,11 @@
 #include "game/ATimmyWeapon.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
-#include "game/TUnk7F0247A4.h"
+#include "game/AToshiAnimationInterface.h"
 
 extern T2GlobalAllocator lbl_80197624;
 
-extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+extern TUnk80195678 *s_pUnk __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 
 TDEFINE_CLASS(ATimmyWeapon, AWeapon, 0x10000, 4);
 
@@ -40,9 +40,9 @@ void ATimmyWeapon::AddNamedAnimation(AAnimatableObject *a_pData, TPString8 *a_pN
 {
     ANamedAnimationSet *pSet = a_pData->m_oUnk18.GetNamedAnimationSet();
 
-    TUnk7F022F6C *pObj = new TUnk7F022F6C(&lbl_80197624);
+    ANamedAnimation *pObj = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_bFlag;
     pObj->Create(a_pName, a_pData->GetModelRef()->GetSkeleton(), oVec);

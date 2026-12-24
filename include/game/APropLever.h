@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The pullable lever (0x1A0 bytes): a switch with a named animation played
 // when it is pulled. The code is in src/game/APropLever.cpp.
@@ -22,7 +22,7 @@ public:
     // Builds the named animation from the model's set (fn_7F15686C).
     void CreateAnimations();
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };

@@ -4,10 +4,10 @@
 #include "game/ANTWorldEntityAnimated.h"
 #include "toshi/TRef.h"
 
-class TUnk7F1ED53C;
+class AShieldEffect;
 class AAnimatableObject;
 class AModelInstance;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // AShield (0x180 bytes), the parent of the shields in this part of the
 // game. Its main vtable, lbl_8009CC90, differs from
@@ -48,7 +48,7 @@ public:
     // Looks for one of the three effects at 0x150, by a word at its 0x14 or
     // by its byte at 0x8 (fn_7F1ED224 and fn_7F1ED1F8).
     TBOOL HasEffectFor(void *a_pUnk);
-    TUnk7F1ED53C *FindFreeEffect();
+    AShieldEffect *FindFreeEffect();
 
     // The other functions defined in the unit, named after their addresses.
     void CreateAnimations();
@@ -56,7 +56,7 @@ public:
     void UpdateHumSound();
     void FollowOwner();
 
-    TUnk7F1ED53C *m_apUnk150[3]; // 0x150, 0x154, 0x158
+    AShieldEffect *m_apUnk150[3]; // 0x150, 0x154, 0x158
     TINT m_iUnk15C;              // 0x15C: 1 while a shield is up
     ANTWorldEntity *m_pUnk160;  // 0x160: translation copied for slot 14
     TINT m_iUnk164;              // 0x164
@@ -65,7 +65,7 @@ public:
     TINT m_iUnk170;              // 0x170: AShieldDoomsday sets it to 0xA0
     TFLOAT m_fUnk174;            // 0x174: set by the base constructor
     TUINT8 m_aUnk178[0x4];       // 0x178..0x17B
-    TUnk7F022F6C *m_pAnimation;  // 0x17C: the named animation
+    ANamedAnimation *m_pAnimation;  // 0x17C: the named animation
 };
 
 // Inline in the header: ADoomsdayTrooper's slot 20 calls slot 86 on its

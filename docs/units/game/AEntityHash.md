@@ -12,5 +12,5 @@ first variable, so an unused local before it doesn't work. A compiled-out call o
 11 or 12 argument words reproduces it (any such call, anywhere in the function);
 nothing shows which one it was, no string is left in `.rodata`.
 
-The unit's vtables: AEntityHash (0x80053C88), the pool, TUnk7F076068, then
+The unit's vtables: AEntityHash (0x80053C88), the pool, AExcludeEntityCallback, then
 AEntityHashCallback's (one `__pure_virtual` slot).

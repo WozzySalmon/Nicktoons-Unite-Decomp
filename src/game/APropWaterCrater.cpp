@@ -11,7 +11,7 @@
 #include "game/AModelInstance.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195870.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ANTEntityManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
@@ -45,7 +45,7 @@ void APropWaterCrater::Tick(TFLOAT a_fDeltaTime)
         if (m_pEffect == TNULL) {
             TMatrix44 oMatrix;
             m_oUnkD0.m_pUnk2C->GetBoneMatrix(m_iUnk118, oMatrix);
-            m_pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            m_pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 lbl_8019707C, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
         }
     } else if (m_pEffect != TNULL) {
@@ -93,7 +93,7 @@ void APropWaterCrater::Create(const TVector4 &a_rUnk1, const TVector4 &a_rColour
     SetHalfSize(a_rColour);
     UpdateRadius();
 
-    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    AStaticMeshManager *pManager = AStaticMeshManager::ms_pSingleton;
     {
         TString8 strWaterProp(strCreator.m_pBuffer);
         pManager->RegisterMesh(&strWaterProp, &m_oUnkD0);

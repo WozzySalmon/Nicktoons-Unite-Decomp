@@ -12,7 +12,7 @@
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/APropPlatform.h"
 #include "game/AShield.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
@@ -75,7 +75,7 @@ void AProjectileFleabotBossBomb::FireFrom(const TVector4 &a_rUnk10, const TVecto
     ResetLifeTime();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk44 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FD4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk44) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80196FD4);
@@ -102,7 +102,7 @@ void AProjectileFleabotBossBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
-    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk5C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FDC, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_fUnk58 = 1.0f;
     if (m_pUnk44)
@@ -146,7 +146,7 @@ void AProjectileFleabotBossBomb::OnLifeTimeEnd()
 }
 
 // The shadow is showing (it holds a particle).
-static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
     return a_rShadow.m_pUnk8 != TNULL;
 }
@@ -192,7 +192,7 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
         // A variable in the original, as in AProjectileGruntBomb (where the
         // mask depends on the owner): a literal loads in a different order.
         TINT iMask = -0x93;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
@@ -211,19 +211,19 @@ void AProjectileFleabotBossBomb::Update(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE8, vSound, TVector4::VEC_NEGY, TTRUE);
 
-            TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
-                TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+                ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
+                    AShockwaveManager::ms_pSingleton->StartShockwave(static_cast<ANTCharEntity *>(m_pUnk40), 0x56, &vSound, 2, 2.0f,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
-                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FD8, vSound, TVector4::VEC_NEGY, TTRUE);
+                    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FD8, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;

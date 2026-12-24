@@ -1,12 +1,12 @@
-// Unit 0x7F1E0AA8-0x7F1E0E88: the ground shockwaves, TUnk80195D50
-// (include/game/TUnk80195D50.h).
+// Unit 0x7F1E0AA8-0x7F1E0E88: the ground shockwaves, AShockwaveManager
+// (include/game/AShockwaveManager.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk80195D50.h"
+#include "game/AShockwaveManager.h"
 #include "game/ANTCharEntity.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
@@ -17,27 +17,27 @@ extern TPString8 lbl_80197210; // "shockwave"
 extern TPString8 lbl_80197214; // "shockwave_fleabot"
 extern TPString8 lbl_80197218; // "shockwave_phase_sholdier"
 
-template <> TUnk80195D50 *TSingleton<TUnk80195D50>::ms_pSingleton = TNULL;
+template <> AShockwaveManager *TSingleton<AShockwaveManager>::ms_pSingleton = TNULL;
 
-TUnk80195D50::TUnk80195D50()
+AShockwaveManager::AShockwaveManager()
 {
     for (TINT i = NUM_KINDS - 1; i >= 0; i--)
         m_apEmitters[i] = TNULL;
 }
 
-void TUnk80195D50::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
+void AShockwaveManager::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector4 *a_pPos, TINT a_iKind,
                                TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3, TFLOAT a_f4)
 {
     if (m_apEmitters[a_iKind] == TNULL) {
         TPString8 aNames[NUM_KINDS] = { lbl_80197210, lbl_80197218, lbl_80197214 };
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             aNames[a_iKind], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             m_apEmitters[a_iKind] = pSystem->GetEmitter(aNames[a_iKind]);
     }
     if (m_apEmitters[a_iKind] == TNULL)
         return;
-    TUnk7F1DFF10 *pShot = GetFreeShot();
+    AShockwave *pShot = GetFreeShot();
     if (pShot) {
         AParticle *pParticle = m_apEmitters[a_iKind]->EmitOne();
         if (pParticle)
@@ -46,7 +46,7 @@ void TUnk80195D50::StartShockwave(ANTCharEntity *a_pEntity, TINT a_iUnk, TVector
     }
 }
 
-void TUnk80195D50::Update(TFLOAT a_fDeltaTime)
+void AShockwaveManager::Update(TFLOAT a_fDeltaTime)
 {
     TBOOL bActive = TFALSE;
     for (TINT i = 0; i < NUM_SHOTS; i++) {
@@ -63,9 +63,9 @@ void TUnk80195D50::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TUnk7F1DFF10 *TUnk80195D50::GetFreeShot()
+AShockwave *AShockwaveManager::GetFreeShot()
 {
-    TUnk7F1DFF10 *pShot = m_aShots.GetArray();
+    AShockwave *pShot = m_aShots.GetArray();
     for (TINT i = 0; i < NUM_SHOTS; i++, pShot++) {
         if (pShot->m_fUnk0C <= 0.0f)
             return pShot;
@@ -74,11 +74,11 @@ TUnk7F1DFF10 *TUnk80195D50::GetFreeShot()
 }
 
 // Left out by the original linker: only its constant is left.
-TSTRIPPED TFLOAT TUnk80195D50_UnkStripped()
+TSTRIPPED TFLOAT AShockwaveManager_UnkStripped()
 {
     return -1.0f;
 }
 
-TUnk80195D50::~TUnk80195D50()
+AShockwaveManager::~AShockwaveManager()
 {
 }

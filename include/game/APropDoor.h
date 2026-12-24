@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropAnimated.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A door (0x1A0 bytes). Its unit is game/APropDoor.cpp. Its main vtable is
 // lbl_8007A940: the slots below are the ones whose function differs from
@@ -39,9 +39,9 @@ public:
     TFLOAT m_fUnk180;                       // 0x180: the time left to close
     TINT m_iUnk184;                         // 0x184: the close timer is running
     TBOOL m_bUnk188;                        // 0x188: read by "StayOpen"
-    TUnk7F022F6C *m_pUnk18C;                // 0x18C: the "open" named animation
-    TUnk7F022F6C *m_pUnk190;                // 0x190: the "close" named animation
-    class TUnk7F02496C *m_pUnk194;          // 0x194: the animation being played
+    ANamedAnimation *m_pUnk18C;                // 0x18C: the "open" named animation
+    ANamedAnimation *m_pUnk190;                // 0x190: the "close" named animation
+    class AToshiAnimationRef *m_pUnk194;          // 0x194: the animation being played
     TUINT8 m_aUnk198[0x1A0 - 0x198];        // 0x198..0x19F
 };
 

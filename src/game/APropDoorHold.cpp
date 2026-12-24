@@ -39,7 +39,7 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
         for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 1; i++) {
             ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
             {
-                TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pValues[i], 0);
+                TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pValues[i], 0);
                 m_apUnk1A8[i] = pMgr->FindEntity(strName);
             }
             if (!m_apUnk1A8[i]) {
@@ -51,7 +51,7 @@ void APropDoorHold::ProcessParams(AEntityParams *a_pProperties)
     } else {
         ANTEntityManager *pMgr = ANTEntityManager::ms_pSingleton;
         {
-            TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10, 0);
+            TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), (const char *)pProperty->m_pUnk10, 0);
             m_apUnk1A8[0] = pMgr->FindEntity(strName);
         }
         if (m_apUnk1A8[0])

@@ -1,10 +1,10 @@
-// Unit 0x7F00BD3C-0x7F00C614: TUnk7F00BD3C, the main menu's question
-// dialog (include/game/TUnk7F00BD3C.h).
+// Unit 0x7F00BD3C-0x7F00C614: AMainMenuDialogState, the main menu's question
+// dialog (include/game/AMainMenuDialogState.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk7F00BD3C.h"
+#include "game/AMainMenuDialogState.h"
 #include "game/AApplication.h"
 #include "game/AGoddardSaveState.h"
 #include "game/AGoddardSlotSelect.h"
@@ -13,13 +13,13 @@
 #include "toshi/T2Locale.h"
 #include "toshi/TTextureFactory.h"
 
-TUnk7F00BD3C::TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TBOOL a_bNoFirst)
+AMainMenuDialogState::AMainMenuDialogState(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TBOOL a_bNoFirst)
     : m_iAnswer(2), m_pMenu(TNULL), m_pElement(TNULL), m_iStyle(3), m_iNumAnswers(a_iNumAnswers),
       m_pAnswer(a_pAnswer), m_iText(a_iText), m_pPanel(TNULL), m_bNoFirst(a_bNoFirst)
 {
 
     void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 
     // The text and the answers.
@@ -37,12 +37,12 @@ TUnk7F00BD3C::TUnk7F00BD3C(TINT a_iText, TINT *a_pAnswer, TINT a_iNumAnswers, TB
         m_pElement->SetDimensions(fWidth, fHeight);
         pRoot->AddChildHead(m_pElement);
 
-        m_pMenu = new TUnk7F20EFA4(iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
+        m_pMenu = new AGUIMenu(iNumItems, m_pElement, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
         m_pMenu->SetMargins(0.9f, fScale);
     }
 }
 
-TUnk7F00BD3C::~TUnk7F00BD3C()
+AMainMenuDialogState::~AMainMenuDialogState()
 {
     if (m_pPanel) {
         m_pPanel->RemoveFromParent();
@@ -59,14 +59,14 @@ TUnk7F00BD3C::~TUnk7F00BD3C()
     }
 }
 
-void TUnk7F00BD3C::Unk7F00C014()
+void AMainMenuDialogState::Unk7F00C014()
 {
 }
 
 void QuestionAnswer0Callback(void *a_pData);
 void QuestionAnswer1Callback(void *a_pData);
 
-void TUnk7F00BD3C::OnInsertion()
+void AMainMenuDialogState::OnInsertion()
 {
     AFrontEndState::OnInsertion();
     Unk7F00C014();
@@ -110,20 +110,20 @@ void TUnk7F00BD3C::OnInsertion()
     m_pMenu->LayOut(-1, fOffset, fOffset, -1.0f, 50.0f);
 
     TUnk801956AC::ms_pSingleton->Unk7F02D464(m_pInputMap);
-    TUnk7F2103A4 oStyle;
-    TUnk7F2103A4 *pStyle = &oStyle;
+    AButtonHintTexts oStyle;
+    AButtonHintTexts *pStyle = &oStyle;
     GetMenuText(m_iStyle, pStyle);
-    TUnk7F2103A4 oCopy = *pStyle;
+    AButtonHintTexts oCopy = *pStyle;
     m_pMenu->SetScrollText(&oCopy);
     TUnk801956AC::ms_pSingleton->Unk7F02D4A8();
 }
 
-void TUnk7F00BD3C::OnRemoval()
+void AMainMenuDialogState::OnRemoval()
 {
     AFrontEndState::OnRemoval();
 }
 
-TBOOL TUnk7F00BD3C::OnUpdate(TFLOAT a_fDeltaTime)
+TBOOL AMainMenuDialogState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     m_pMenu->Update(a_fDeltaTime);
 
@@ -146,14 +146,14 @@ TBOOL TUnk7F00BD3C::OnUpdate(TFLOAT a_fDeltaTime)
     return AGameState::OnUpdate(a_fDeltaTime);
 }
 
-void TUnk7F00BD3C::OnDeactivate()
+void AMainMenuDialogState::OnDeactivate()
 {
     m_pElement->RemoveFromParent();
     m_pPanel->RemoveFromParent();
     AFrontEndState::OnDeactivate();
 }
 
-void TUnk7F00BD3C::OnActivate()
+void AMainMenuDialogState::OnActivate()
 {
     m_pPanel->RemoveFromParent();
     m_pElement->RemoveFromParent();
@@ -163,39 +163,39 @@ void TUnk7F00BD3C::OnActivate()
     AFrontEndState::OnActivate();
 }
 
-void TUnk7F00BD3C::OnSuspend()
+void AMainMenuDialogState::OnSuspend()
 {
 }
 
-void TUnk7F00BD3C::OnResume(AGameState *a_pPreviousState)
+void AMainMenuDialogState::OnResume(AGameState *a_pPreviousState)
 {
 }
 
-TBOOL TUnk7F00BD3C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
+TBOOL AMainMenuDialogState::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent)
 {
     if ((m_bUnk50 & 1) == 0 || m_pMenu == TNULL)
         return TFALSE;
     return m_pMenu->ProcessCommand(a_iCommand, a_pInputEvent);
 }
 
-TBOOL TUnk7F00BD3C::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
+TBOOL AMainMenuDialogState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
     if ((m_bUnk50 & 1) == 0 || m_pMenu == TNULL)
         return TFALSE;
     return m_pMenu->ProcessInput(a_pInputEvent);
 }
 
-void TUnk7F00BD3C::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
+void AMainMenuDialogState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent)
 {
 }
 
 // The answers' callbacks: a_pData is the dialog's m_pSelf.
 void QuestionAnswer0Callback(void *a_pData)
 {
-    (*static_cast<TUnk7F00BD3C **>(a_pData))->m_iAnswer = 0;
+    (*static_cast<AMainMenuDialogState **>(a_pData))->m_iAnswer = 0;
 }
 
 void QuestionAnswer1Callback(void *a_pData)
 {
-    (*static_cast<TUnk7F00BD3C **>(a_pData))->m_iAnswer = 1;
+    (*static_cast<AMainMenuDialogState **>(a_pData))->m_iAnswer = 1;
 }

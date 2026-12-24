@@ -94,7 +94,7 @@ void *AParticleEffectTrigger::StartEffect()
     TPString8 *pType = &m_strType;
 
     vPosition.y -= GetHalfSize()->y;
-    TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
+    AParticleManager *pManager = AParticleManager::ms_pSingleton;
     TVector4 vDirection = GetFacing();
     return pManager->StartEffect(*pType, vPosition, vDirection, 1);
 }

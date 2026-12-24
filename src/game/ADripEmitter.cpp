@@ -9,7 +9,7 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1E147C.h"
 
@@ -98,13 +98,13 @@ void ADripEmitter::EmitDrip()
     TVector4 oPosition;
     oPosition = m_vTranslation;
     oPosition.y -= 2.0f * ((TVector4 *)GetHalfSize())->y;
-    pProjectile = TUnk80195C20::ms_pSingleton->Fire(3, oPosition,
+    pProjectile = AProjectileManager::ms_pSingleton->Fire(3, oPosition,
         TVector4::VEC_POSY * m_fInitSpeed);
     if (!pProjectile)
         return;
 
     if (!m_pEffect) {
-        void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strType,
+        void *pEffect = AParticleManager::ms_pSingleton->StartEffect(m_strType,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         if (pEffect)
             m_pEffect = ((AParticleSystemGeneric *)pEffect)->GetEmitter(m_strType);
@@ -120,6 +120,6 @@ void ADripEmitter::EmitDrip()
         pObject->m_fUnk5C = fMinSize + (fMaxSize - fMinSize) * fRandom;
         ((AProjectileDrip *)pProjectile)->SetUp(0, (AParticle *)pObject, m_fGravity, m_fFriction, m_iType);
     } else {
-        TUnk80195C20::ms_pSingleton->Finish((AProjectile *)pProjectile);
+        AProjectileManager::ms_pSingleton->Finish((AProjectile *)pProjectile);
     }
 }

@@ -9,7 +9,7 @@
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AWeaponRemedy.h"
 #include "game/AWeaponCleftBoyWonder.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AMissileEffect.h"
 #include "toshi/TPString8.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"

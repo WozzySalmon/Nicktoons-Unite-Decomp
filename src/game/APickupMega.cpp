@@ -51,7 +51,7 @@ APickupMega::APickupMega(TINT a_iUnk04, const TString8 &a_rStr1, const TString8 
     for (TINT i = 0; i < 7; i++) {
         TString8 sLocator;
         sLocator.Format("locator_0%d", i + 1);
-        TUnk7F059C10 *pBones = &m_oUnkD0;
+        AStaticMesh *pBones = &m_oUnkD0;
         TINT iBone;
         {
             TString8 sName(sLocator.m_pBuffer, 0);
@@ -85,9 +85,9 @@ APickupMega::~APickupMega()
 void APickupMega::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk244 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk244->Create(&g_strIdle, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk244);

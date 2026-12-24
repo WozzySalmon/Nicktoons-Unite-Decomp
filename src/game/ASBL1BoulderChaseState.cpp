@@ -5,7 +5,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ASBL1BoulderChaseState.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -32,7 +32,7 @@ ASBL1BoulderChaseState::~ASBL1BoulderChaseState()
 
 void ASBL1BoulderChaseState::CreateCurves(const TCHAR *a_szName, T2DynamicVector<TUnk7F2015DC> *a_pCurves)
 {
-    TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
+    TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName);
     AWaypointEntity *pEntity = (AWaypointEntity *)ANTWorldEntity::FindEntity(oName);
 
     if (pEntity == TNULL)
@@ -77,13 +77,13 @@ void ASBL1BoulderChaseState::OnInsertion()
 {
     CreateCurves("BoulderCam0", &m_vecCameras);
     CreateCurves("BoulderCamTarget0", &m_vecTargets);
-    TUnk80195960::ms_pSingleton->SetMode(5);
+    ACameraController::ms_pSingleton->SetMode(5);
 
     // Each player's start and end entities are "Bstart<N>" and "Bend<N>".
     static const TCHAR *s_szStartPrefix = "Bstart";
     static const TCHAR *s_szTargetPrefix = "Bend";
 
-    TUnk80195D14 *pSingleton = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pSingleton = APlayerManager::ms_pSingleton;
     TString8 strStart, strTarget;
 
     for (TINT i = 0; i <= 3; i++) {
@@ -94,8 +94,8 @@ void ASBL1BoulderChaseState::OnInsertion()
         strStart.Format("%s%d", s_szStartPrefix, i + 1);
         strTarget.Format("%s%d", s_szTargetPrefix, i + 1);
 
-        ANTWorldEntity *pStart = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strStart.m_pBuffer));
-        ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget.m_pBuffer));
+        ANTWorldEntity *pStart = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), strStart.m_pBuffer));
+        ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), strTarget.m_pBuffer));
 
         if (pStart != TNULL && pTarget != TNULL) {
             if (!pPlayer->IsPlayerControlled()) {
@@ -110,11 +110,11 @@ void ASBL1BoulderChaseState::OnInsertion()
 
 void ASBL1BoulderChaseState::OnRemoval()
 {
-    TBOOL bUnk = TUnk80195960::ms_pSingleton != TNULL;
+    TBOOL bUnk = ACameraController::ms_pSingleton != TNULL;
     if (bUnk)
-        TUnk80195960::ms_pSingleton->SetMode(2);
+        ACameraController::ms_pSingleton->SetMode(2);
 
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
+    APlayerEntity **ppPlayer = APlayerManager::ms_pSingleton->m_apPlayers.GetArray();
     for (TUINT iCount = 4; iCount != 0; iCount--) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL)
@@ -165,7 +165,7 @@ TBOOL ASBL1BoulderChaseState::UpdateCameraCurve(TFLOAT a_fDeltaTime)
     m_fUnk94 -= a_fDeltaTime;
     if (m_fUnk94 > 0.0f) {
     } else {
-        TUnk80195960::ms_pSingleton->AddShake(0, 0.01f, 0.1f);
+        ACameraController::ms_pSingleton->AddShake(0, 0.01f, 0.1f);
         m_fUnk94 = 0.1f;
     }
     return TTRUE;

@@ -47,7 +47,7 @@ void TUnk7F1E34B0::Start()
     m_fSize = 0.0f;
     for (TINT i = 0; i < 2; i++) {
         TPString8 oName = (i == 0) ? lbl_80196EC8 : lbl_80196ECC;
-        m_apSystems[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_apSystems[i] = AParticleManager::ms_pSingleton->StartEffect(oName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (m_apSystems[i]) {
             m_apParticles[i] = m_apSystems[i]->GetEmitter(oName)->EmitOne();
             if (m_apParticles[i]) {

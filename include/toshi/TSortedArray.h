@@ -54,7 +54,7 @@ public:
         // The key is compared through its address, which the original keeps
         // in a register (`addi r4, r1, ...` then `lwz r10, 0(r4)`); using
         // a_rcValue directly lets the compiler fold the frame offset into
-        // the load instead (TUnk80195D08::GetIcon/Unk7F1C5268 only differ
+        // the load instead (ASubquestItemManager::GetIcon/Unk7F1C5268 only differ
         // by this).
         const T *pValue = &a_rcValue;
         TINT iStart = 0;
@@ -165,7 +165,7 @@ struct TKeyedItemSort {
 };
 
 // A TSortedArray of key/value items: the HUD's icon tables, the ability pod's
-// hints, the power-up table, the upgrade groups (TUnk80195C40), the GUI's
+// hints, the power-up table, the upgrade groups (AWeaponManager), the GUI's
 // action map and a window's focus map.
 template <class K, class V, class Sort = TKeyedItemSort<K, V> >
 class TKeyedArray : public TSortedArray<TKeyedItem<K, V>, Sort> {

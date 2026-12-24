@@ -37,7 +37,7 @@ void AProjectileFlareFalling::FireFrom(const TVector4 &a_rUnk10, const TVector4 
     ResetLifeTime();
 
     m_fUnk58 = 4.0f;
-    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk48 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94);

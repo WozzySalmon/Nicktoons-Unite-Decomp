@@ -12,7 +12,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
-#include "game/TUnk7F21863C.h"
+#include "game/AGUIMessagePrompt.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
@@ -21,7 +21,7 @@
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F218C84.h"
+#include "game/AHudTimer.h"
 #include "game/ACollisionManager2.h"
 #include "game/AFreeCamera.h"
 
@@ -177,9 +177,9 @@ void ALocationIcon::ShowWhenHidden(TFLOAT a_fDeltaTime)
     m_fUnk68 -= a_fDeltaTime;
     if (m_fUnk68 <= 0.0f) {
         m_fUnk68 = 0.1f;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionManager2 *pWorld = ACollisionManager2::ms_pSingleton;
-        const TVector4 &rCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+        const TVector4 &rCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
         const TVector4 &rPos = m_pOwner->GetEyePosition();
         TVector4 vDir = rPos - rCamera;
         TFLOAT fDistance = vDir.Magnitude();
@@ -191,7 +191,7 @@ void ALocationIcon::ShowWhenHidden(TFLOAT a_fDeltaTime)
         vDir.Divide(fDistance);
         pWorld->CollideRay(rCamera, vDir, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x20);
         TBOOL bHidden = TFALSE;
-        TUnk7F063540Hits *pHits = &oHits;
+        ACollisionHitList *pHits = &oHits;
         for (TINT i = 0; i < pHits->Size(); i++) {
             if (TVector4::DotProduct3(GetHitNormal(&pHits->m_aHits[i]), vDir) < 0.0f) {
                 bHidden = TTRUE;

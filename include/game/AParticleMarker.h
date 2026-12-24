@@ -1,0 +1,32 @@
+#ifndef GAME_APARTICLEMARKER_H
+#define GAME_APARTICLEMARKER_H
+
+#include "game/ATargetMarker.h"
+#include "game/TUnk7F1F6A24.h"
+#include "toshi/TPString8.h"
+
+class AModelInstance;
+
+// A 0x70-byte marker (constructor fn_7F08ADB0, vtable lbl_80055FB0): a model
+// whose size is the camera distance scale times an animated value (the curve
+// at 0x30 runs through `count` evenly spaced keys of 0). The "prop_wspray"
+// player component's sibling in game/Unk7F0873E0.cpp creates it.
+class AParticleMarker : public ATargetMarker {
+public:
+    AParticleMarker(TINT a_iKind, TPString8 a_oName, TINT a_iCount, TFLOAT a_fDuration, TFLOAT a_fUnk60);
+    virtual ~AParticleMarker();
+
+    virtual void Reset();
+    virtual void Update(TFLOAT a_fDeltaTime);
+    virtual void UpdateModel();
+    virtual void SetUnk18(TINT a_iUnk);
+
+    // AParticleMarker::CreateIconModel: creates the model.
+    void CreateIconModel(TPString8 a_oName);
+
+    TUnk7F1F6A24 m_oCurve;     // 0x30..0x5F
+    TFLOAT m_fUnk60;           // 0x60
+    AModelInstance *m_pUnk64;  // 0x64
+};
+
+#endif

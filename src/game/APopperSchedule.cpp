@@ -9,16 +9,16 @@
 #include "game/AAIBehaviour.h"
 #include "game/AEnemy.h"
 
-extern TUnk7F1C27E4Table<3> g_oUnk801296F8;
+extern AAIScheduleTable<3> g_oUnk801296F8;
 
 // The task lists, in the original's .rodata order.
-extern const TUnk7F1C2378Pair s_aFastMissileTasks[3] = {
+extern const AAITask s_aFastMissileTasks[3] = {
     {7, 0.0f}, {0x8e, 0.95f}, {0x0f, 2.15f},
 };
-extern const TUnk7F1C2378Pair s_aSlowMissileTasks[3] = {
+extern const AAITask s_aSlowMissileTasks[3] = {
     {7, 0.0f}, {0x8f, 2.45f}, {0x0f, 2.15f},
 };
-extern const TUnk7F1C2378Pair s_aTurnTasksPopper[2] = {
+extern const AAITask s_aTurnTasksPopper[2] = {
     {7, 0.0f}, {0x8d, 1.8f},
 };
 // The int table after the vtable and the class name.
@@ -140,4 +140,4 @@ TClass APopperSchedule::ms_oClass("APopperSchedule", &AEnemySchedule::ms_oClass,
                                   APopperSchedule::DeinitialiseClass,
                                   0x10000, sizeof(APopperSchedule), 4);
 
-TUnk7F1C27E4Table<3> g_oUnk801296F8;
+AAIScheduleTable<3> g_oUnk801296F8;

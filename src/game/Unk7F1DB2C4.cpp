@@ -1,4 +1,4 @@
-// Unit 0x7F1DB2C4-0x7F1DB3D8: TUnk7F1DB2C4, a TUnk7F1DAB10 particle effect
+// Unit 0x7F1DB2C4-0x7F1DB3D8: TUnk7F1DB2C4, a ATwinEffect particle effect
 // whose size wanders around the middle of its limits. Its constructor was
 // removed by the linker; its vtable (lbl_8009B060 + 8) is the base's with
 // this destructor and Update.
@@ -7,9 +7,9 @@
 #include "toshi/TMath.h"
 #include "game/AParticle.h"
 #include "game/TUnk7F1E20F8.h"
-#include "game/TUnk7F1D9410.h"
+#include "game/AShadowManager.h"
 
-class TUnk7F1DB2C4 : public TUnk7F1DAB10 {
+class TUnk7F1DB2C4 : public ATwinEffect {
 public:
     TUnk7F1DB2C4() TSTRIPPED;
     virtual ~TUnk7F1DB2C4() {}

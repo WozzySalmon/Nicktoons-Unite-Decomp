@@ -12,7 +12,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80195B58.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F1C2928.h"
+#include "game/AAITargetRegistry.h"
 
 TClass *AMiniFleabotBehaviour::GetClass() const { return &ms_oClass; }
 TObject *AMiniFleabotBehaviour::CreateTObject() { return new AMiniFleabotBehaviour(); }
@@ -26,7 +26,7 @@ void AMiniFleabotBehaviour::InitialiseClass() { g_oUnk801294E0.CreatePool(); }
 
 void AMiniFleabotBehaviour::DeinitialiseClass() { g_oUnk801294E0.DestroyPool(); }
 
-void AMiniFleabotBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
+void AMiniFleabotBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
     if (m_pUnkC4 != TNULL)
         g_oUnk801294E0.RemoveRef(m_pUnkC4->m_pUnk08);
@@ -101,4 +101,4 @@ TClass AMiniFleabotBehaviour::ms_oClass("AMiniFleabotBehaviour", &AEnemyBehaviou
                                         AMiniFleabotBehaviour::DeinitialiseClass, 0x10000,
                                         sizeof(AMiniFleabotBehaviour), 16);
 
-TUnk7F1C2928 g_oUnk801294E0;
+AAITargetRegistry g_oUnk801294E0;

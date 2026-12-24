@@ -26,7 +26,7 @@ TDEFINE_CLASS(APropValve, APropSwitch, 0x10000, 16);
 TPString8Static s_strAPropValveValveOpen = "valve_open";
 
 APropValve::APropValve()
-    : APropSwitch(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Valve")),
+    : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "Valve")),
       m_pUnk190(TNULL),
       m_fUnk194(0.0f)
 {
@@ -77,9 +77,9 @@ void APropValve::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk190->Create(&s_strAPropValveValveOpen.m_oString, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk190);
     } else {

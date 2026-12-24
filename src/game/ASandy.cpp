@@ -18,23 +18,23 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0154C0.h"
-#include "game/TUnk80195D14.h"
+#include "game/AHudElementManager.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195958.h"
 #include "game/AAINetwork.h"
 #include "game/ANTWorldEntityAnimated.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk8019565C.h"
+#include "game/AGameplayData.h"
+#include "game/AHudData.h"
 #include "game/TUnk7F01D9B8.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ALocationIcon.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TColor.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F20E260.h"
+#include "game/AGUIFadingPicture.h"
 
 #include "toshi/TTextureFactory.h"
 
@@ -74,7 +74,7 @@ static TPString8Static s_strIdleLp __asm__("lbl_80127578") = "idle_lp";
 static TINT s_iIconColour __asm__("lbl_801973A0") = TColor(0xFFC4007F).m_uiValue;
 
 ASandy::ASandy(const TCHAR *a_szName)
-    : AFriendEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, 0))
+    : AFriendEntity(TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, 0))
 {
     m_pUnk2F0 = TNULL;
     m_iUnk2F4 = 0;
@@ -95,20 +95,20 @@ ASandy::ASandy(const TCHAR *a_szName)
     m_fUnk15C = 2.5f;
     m_fUnk158 = 1.2f;
 
-    m_iUnk17C = m_iUnk180 = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk18;
+    m_iUnk17C = m_iUnk180 = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk18;
 
     SetHudElement(new TUnk7F01D9B8(this));
     m_pHudElement->ShowElement(0);
 
     TUnk7F01D9B8 *pHud = m_pHudElement;
-    TUINT32 uiColour = ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
-                       ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk20->m_fUnk30 * 255.0f) << 16) |
-                       ((TUINT32)(TINT)(TUnk8019565C::ms_pSingleton->m_pUnk20->m_fUnk34 * 255.0f) << 8) | 0xFF;
+    TUINT32 uiColour = ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk2C * 255.0f) << 24) |
+                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk30 * 255.0f) << 16) |
+                       ((TUINT32)(TINT)(AHudData::ms_pSingleton->m_pUnk20->m_fUnk34 * 255.0f) << 8) | 0xFF;
     pHud->m_pUnk20->m_uiUnk5C = uiColour;
     pHud->m_pUnk20->m_uiUnk58 = uiColour;
-    m_pHudElement->m_pUnk20->m_fUnk54 = TUnk8019565C::ms_pSingleton->m_pUnk20->m_fUnk28;
+    m_pHudElement->m_pUnk20->m_fUnk54 = AHudData::ms_pSingleton->m_pUnk20->m_fUnk28;
 
-    m_pUnk300 = new TUnk7F1E5D34(this, -0.6f);
+    m_pUnk300 = new ADizzyStars(this, -0.6f);
     m_strUnk8 = "sandy";
     m_ucUnkB8 |= 0x40;
 }
@@ -188,7 +188,7 @@ void ASandy::Tick(TFLOAT a_fDeltaTime)
 
     if (GetState() == 0x6C ||
         (GetState() == 2 && ASSeqController::ms_pSingleton->IsPlaying() == 0)) {
-        TVector4 vDiff = TUnk80195D14::ms_pSingleton->GetCentre() - GetTranslation();
+        TVector4 vDiff = APlayerManager::ms_pSingleton->GetCentre() - GetTranslation();
         vDiff.NormaliseXZ();
         m_oComponents.m_pMotor->SetFacing(vDiff);
     }
@@ -240,7 +240,7 @@ void ASandy::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             m_iUnk308 == 0) {
             if (m_pAnimD0->IsPlayingAnimation(s_strFollowMe.m_oString) == 0) {
                 m_pAnimD0->PlayAnimation(s_strFollowMe.m_oString);
-                TVector4 vDiff = TUnk80195D14::ms_pSingleton->GetCentre() - GetTranslation();
+                TVector4 vDiff = APlayerManager::ms_pSingleton->GetCentre() - GetTranslation();
                 vDiff.NormaliseXZ();
                 m_oComponents.m_pMotor->SetFacing(vDiff);
                 Unk149();
@@ -282,7 +282,7 @@ void ASandy::OnDeath()
     if (m_pUnk300->m_iUnk18 == 0)
         m_pUnk300->Start();
     AFriendEntity::OnDeath();
-    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->OnEscortFailed(TUnk801956A0::ms_pSingleton->GetFirstDevice());
+    ((ANickToonsWorldState *)TUnk80195958::ms_pSingleton)->OnEscortFailed(AInputDeviceManager::ms_pSingleton->GetFirstDevice());
 }
 
 TBOOL ASandy::IsPlayingFollowMe()
@@ -325,7 +325,7 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
     if (a_iUnk1 == TNULL) {
         const TCHAR *szName = a_pUnk2->GetName();
         if (TStringManager::String8CompareNoCase(szName, "L5_CS_TXT2") == 0) {
-            ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(),
+            ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(),
                                                           "NToons Entity Instance05", 0));
             m_iUnk22C = 1;
             SetVisible(0);
@@ -333,7 +333,7 @@ TBOOL ASandy::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
             HideHudElement();
             m_iUnk308 = 1;
             if (m_pHudElement != TNULL) {
-                TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pHudElement);
+                AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
                 if (m_pHudElement != TNULL)
                     delete m_pHudElement;
                 m_pHudElement = TNULL;

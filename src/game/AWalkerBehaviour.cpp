@@ -11,8 +11,8 @@
 #include "game/ARandom.h"
 #include "game/AWalkerSchedule.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F076068.h"
+#include "game/ABossData.h"
+#include "game/AExcludeEntityCallback.h"
 #include "game/TUnk7F0F5E48.h"
 #include "game/ACameraCollisionEdge.h"
 
@@ -181,7 +181,7 @@ TINT AWalkerBehaviour::CountGhostGuards()
 {
     TINT iCount = 0;
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F076068 oCallback(pOwner);
+    AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     const TVector4 *pPos = &pOwner->m_vTranslation;

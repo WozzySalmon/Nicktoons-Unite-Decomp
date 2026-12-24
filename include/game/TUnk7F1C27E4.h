@@ -9,7 +9,7 @@
 // records, indexed relative to that id. AAIDefaultSchedules has 12 records
 // (lbl_8012CD70), AEnemySchedule's derived schedules their own tables
 // (AGiantClamSchedule: 4 at 0x80128BBC).
-struct TUnk7F1C27E4Record {
+struct AAIScheduleRecord {
     TINT m_aiUnk[5];
 
     void SetSchedule(TINT a_iUnk, const void *a_pUnk0, TINT a_iUnk1,
@@ -18,17 +18,17 @@ struct TUnk7F1C27E4Record {
 };
 
 template <int N>
-struct TUnk7F1C27E4Table {
-    TUnk7F1C27E4Table() { m_iUnk0 = -1; }
+struct AAIScheduleTable {
+    AAIScheduleTable() { m_iUnk0 = -1; }
 
-    TUnk7F1C27E4Record *Get(TINT a_iId) { TUnk7F1C27E4Record *p = m_aRecords; return &p[a_iId - m_iUnk0]; }
+    AAIScheduleRecord *Get(TINT a_iId) { AAIScheduleRecord *p = m_aRecords; return &p[a_iId - m_iUnk0]; }
 
     TINT m_iUnk0;
-    TUnk7F1C27E4Record m_aRecords[N];
+    AAIScheduleRecord m_aRecords[N];
 };
 
 // A schedule's task list: pairs of a task id and a float (2.3f, 1.0f, ...).
-struct TUnk7F1C2378Pair {
+struct AAITask {
     TINT m_iUnk0;
     TFLOAT m_fUnk4;
 };
@@ -42,7 +42,7 @@ struct AAIScheduleManager {
     virtual void Update(TFLOAT a_fDelta);
 
     TINT m_iUnk0;                  // 0x0
-    const TUnk7F1C2378Pair **m_pUnk4; // 0x4: points to the task table
+    const AAITask **m_pUnk4; // 0x4: points to the task table
     TINT m_iUnk8;                  // 0x8
     TFLOAT m_fUnkC;                // 0xC
 
@@ -55,7 +55,7 @@ struct AAIScheduleManager {
     TINT GetCurrentTask() const TSTRIPPED;
     // The current schedule's id (-1 with none).
     TINT GetSchedule() const TSTRIPPED;
-    // The current schedule's record (TUnk7F1C27E4Record's layout).
+    // The current schedule's record (AAIScheduleRecord's layout).
     const TINT *GetRecord() const TSTRIPPED;
 
     // Updates the current task's time from the task-pair table.
@@ -66,7 +66,7 @@ struct AAIScheduleManager {
     // Moves on to the next task pair (unless the last is current).
     void AdvanceTask();
     // Sets the task table and its index, then resets the time.
-    void SetScheduleList(const TUnk7F1C2378Pair **a_ppUnk4, TINT a_iUnk8);
+    void SetScheduleList(const AAITask **a_ppUnk4, TINT a_iUnk8);
 };
 
 inline TFLOAT AAIScheduleManager::GetTaskTime() const

@@ -1,11 +1,11 @@
-// Unit 0x7F243160-0x7F24359C: TUnk7F243160, the memory-card job that loads
-// the save file (include/game/TUnk7F24187C.h).
+// Unit 0x7F243160-0x7F24359C: GCLoadFileState, the memory-card job that loads
+// the save file (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
 
@@ -26,14 +26,14 @@ void ApplyVolumes(AGameSettings *a_pThis);
 extern const TCHAR g_acSaveGameName[4] = { 'G', 'N', 'O', 'E' };
 extern const TCHAR g_acSaveCompany[3] = { '7', '8', '\0' };
 
-TUnk7F243160::TUnk7F243160()
+GCLoadFileState::GCLoadFileState()
 {
     m_iStep = 0;
     m_bWrongGame = TFALSE;
     m_pSKU->ShowText(T2Locale::ms_pSingleton->GetString(0x3D0), 5.0f);
 }
 
-void TUnk7F243160::Cancel()
+void GCLoadFileState::Cancel()
 {
     if (m_iStep == 1) {
         while (m_iStep != 3)
@@ -41,7 +41,7 @@ void TUnk7F243160::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F243160::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCLoadFileState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -91,26 +91,26 @@ GCSaveLoadState *TUnk7F243160::RunStep(TFLOAT a_fDeltaTime)
             if (m_pSKU->m_iUnmountResult == -5) {
                 m_pSKU->m_iResult = -1;
                 delete this;
-                return new TUnk7F243808(0x3DE, 0, 0, 0);
+                return new GCMessageState(0x3DE, 0, 0, 0);
             } else if (m_pSKU->m_iUnmountResult != 0) {
                 m_pSKU->m_iResult = -6;
                 delete this;
-                return new TUnk7F24359C(0);
+                return new GCFinishedState(0);
             } else if (m_pSKU->m_pSaveData->IsValid()) {
                 m_pSKU->m_iResult = 1;
                 if (m_pSKU->GetMode() == 0 || m_pSKU->GetMode() == 1)
                     ApplyVolumes(&m_pSKU->m_pSaveData->m_pUnkC->m_oUnkC0);
                 delete this;
-                return new TUnk7F24359C(1);
+                return new GCFinishedState(1);
             }
         }
         m_pSKU->m_iResult = -3;
         delete this;
-        return new TUnk7F24272C();
+        return new GCDeleteFileState();
     }
     return this;
 }
 
-TUnk7F243160::~TUnk7F243160()
+GCLoadFileState::~GCLoadFileState()
 {
 }

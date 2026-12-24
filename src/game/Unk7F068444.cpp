@@ -8,16 +8,16 @@
 #include "game/ASkinShader.h"
 #include "game/ANTEntityManager.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D30.h"
+#include "game/AEnemyManager.h"
+#include "game/AProjectileManager.h"
+#include "game/ALevelPieceManager.h"
+#include "game/APlayerManager.h"
+#include "game/AEffectManagers.h"
 #include "game/ANTCharEntity.h"
 #include "game/APropPlatform.h"
 #include "game/ATerrainInterface.h"
 #include "toshi/TRenderInterface.h"
-#include "game/TUnk7F06A114.h"
+#include "game/ALevelWorld.h"
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F069A64.h"
 #include "game/AEntityParams.h"
@@ -104,11 +104,11 @@ TBOOL ACollisionObject::CollideRay(const TVector4 &a_rOrigin, const TVector4 &a_
     if (m_pList != TNULL) {
         bResult = m_pList->CollideRay((TINT)&a_rOrigin, (TINT)&a_rDirection, (TINT)&a_rDistance, (TINT)a_pHits, a_iUnk);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((TUnk7F063540Hits *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+            ((ACollisionHitList *)a_pHits)->Back()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
     } else {
         bResult = TMath::RayVsAABB(a_rOrigin, a_rDirection, m_vUnk10, m_vUnk20, a_rDistance);
         if (bResult && (TUINT)(m_iUnk3C - 1) <= 1)
-            ((TUnk7F063540Hits *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
+            ((ACollisionHitList *)a_pHits)->PushBack()->m_iUnk10 = (TINT)(ANTWorldEntity *)m_pUnk34;
     }
     return bResult;
 }

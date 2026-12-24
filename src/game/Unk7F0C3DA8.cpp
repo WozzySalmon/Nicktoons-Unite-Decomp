@@ -1,15 +1,15 @@
-// Unit 0x7F0C3DA8-0x7F0C4D80: the enemy pool TUnk80195AE0
-// (include/game/TUnk80195AE0.h) and the list functions it uses (T2DList<> copies,
+// Unit 0x7F0C3DA8-0x7F0C4D80: the enemy pool AEnemyManager
+// (include/game/AEnemyManager.h) and the list functions it uses (T2DList<> copies,
 // include/toshi/T2DList.h). The old game/Unk7F0C3DA8.cpp also held the knock
 // animations (game/Unk7F0C4D80.cpp); each has its own "bad_alloc" in .rodata.
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "game/AEnemy.h"
 #include "game/AEnemyTrigger.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F0C4380.h"
-#include "game/TUnk7F0C8CD0.h"
+#include "game/AToyPool.h"
 #include "game/TUnk7F1FE320.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/ASyndicateGrunt.h"
@@ -104,22 +104,22 @@ void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("
 
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
-TUnk80195AE0::TUnk80195AE0()
+AEnemyManager::AEnemyManager()
 {
     m_iUnk1B4 = 0;
-    new TUnk80195D50();
-    new TUnk7F0C8CD0();
+    new AShockwaveManager();
+    new AToyPool();
     LoadEnemyData(-1);
 }
 
-TUnk80195AE0::~TUnk80195AE0()
+AEnemyManager::~AEnemyManager()
 {
     for (TINT i = 0; i < 27; i++)
         m_aoUnkDC[i].DeleteAll();
 
     for (TINT i = 0; i <= 26; i++) {
-        T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin();
-        T2DList<TUnk7F0C4D4C>::Iterator itEnd = m_aoUnk04[i].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin();
+        T2DList<AEnemyManagerNode>::Iterator itEnd = m_aoUnk04[i].End();
         for (; it != itEnd; ++it) {
             AEnemy *pEnemy = it->m_pUnk08;
             if (pEnemy)
@@ -129,20 +129,20 @@ TUnk80195AE0::~TUnk80195AE0()
     }
 
     UnloadEnemyData(-1);
-    if (TUnk80195D50::ms_pSingleton)
-        delete TUnk80195D50::ms_pSingleton;
-    if (TUnk7F0C8CD0::ms_pSingleton)
-        delete TUnk7F0C8CD0::ms_pSingleton;
+    if (AShockwaveManager::ms_pSingleton)
+        delete AShockwaveManager::ms_pSingleton;
+    if (AToyPool::ms_pSingleton)
+        delete AToyPool::ms_pSingleton;
     // ms_pSingleton is cleared by ~TSingleton.
 }
 
-void TUnk80195AE0::Update(TFLOAT a_fDeltaTime)
+void AEnemyManager::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk80195D50::ms_pSingleton->Update(a_fDeltaTime);
+    AShockwaveManager::ms_pSingleton->Update(a_fDeltaTime);
 }
 
 // Makes a_iCount enemies of a_iKey's type and lines them up waiting.
-void TUnk80195AE0::CreateEnemies(TINT a_iKey, TINT a_iCount)
+void AEnemyManager::CreateEnemies(TINT a_iKey, TINT a_iCount)
 {
     TClass *pClass = TNULL;
     switch (a_iKey) {
@@ -232,7 +232,7 @@ void TUnk80195AE0::CreateEnemies(TINT a_iKey, TINT a_iCount)
 
     if (pClass != TNULL) {
         for (TINT i = 0; i < a_iCount; i++) {
-            TUnk7F0C4D4C *pNode = new TUnk7F0C4D4C;
+            AEnemyManagerNode *pNode = new AEnemyManagerNode;
             // The cast is made once, with its null check, before the store.
             AEnemy *pEnemy = static_cast<AEnemy *>(ANTEntityManager::ms_pSingleton->CreateEntity(pClass));
             pNode->m_pUnk08 = pEnemy;
@@ -247,22 +247,22 @@ void TUnk80195AE0::CreateEnemies(TINT a_iKey, TINT a_iCount)
 
 // Spawns an enemy of a type (the first waiting one, or else the one that has
 // been out the longest and can be taken from its trigger).
-TUnk7F0C4380 *TUnk80195AE0::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
+TUnk7F0C4380 *AEnemyManager::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, const TQuaternion &a_rQuat,
                                         TINT a_iUnk30, TINT a_iUnk31, void *a_pUnk40, TINT a_iUnk32,
                                         void *a_pUnk38, TINT a_iUnk)
 {
     AEnemy *pEnemy = TNULL;
     if (!m_aoUnk04[a_iType].IsEmpty()) {
-        TUnk7F0C4D4C *pNode = m_aoUnk04[a_iType].PopBack();
+        AEnemyManagerNode *pNode = m_aoUnk04[a_iType].PopBack();
         ANTEntityManager::ms_pSingleton->AddEntity(pNode->m_pUnk08);
         m_aoUnkDC[a_iType].PushBack(pNode);
         pEnemy = pNode->m_pUnk08;
     }
 
     if (pEnemy == TNULL) {
-        T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[a_iType].Begin(), itEnd = m_aoUnkDC[a_iType].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnkDC[a_iType].Begin(), itEnd = m_aoUnkDC[a_iType].End();
         for (; it != itEnd; ++it) {
-            TUnk7F0C4D4C *pNode = it;
+            AEnemyManagerNode *pNode = it;
             if (pNode->m_pUnk08->m_oUnk3D4.IsSet(6) && pNode->m_pUnk08->m_pUnk3F0 != TNULL) {
                 pNode->m_pUnk08->m_pUnk3F0->RemoveEnemy(pNode->m_pUnk08);
                 pNode->Remove();
@@ -298,13 +298,13 @@ TUnk7F0C4380 *TUnk80195AE0::SpawnEnemy(TINT a_iType, const TVector4 &a_rVec, con
 }
 
 // Takes an enemy that was out in the level back into the waiting list of its type.
-void TUnk80195AE0::ReturnEnemy(AEnemy *a_pEnemy)
+void AEnemyManager::ReturnEnemy(AEnemy *a_pEnemy)
 {
-    TUnk7F0C4D4C *pFound = TNULL;
+    AEnemyManagerNode *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
         // The iterators are declared before the inner loop: with them in
         // its init, ProDG drops the pFound test after the outer loop.
-        T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End();
+        T2DList<AEnemyManagerNode>::Iterator it = m_aoUnkDC[i].Begin(), itEnd = m_aoUnkDC[i].End();
         for (; it != itEnd; ++it) {
             if (it->m_pUnk08 == a_pEnemy) {
                 pFound = it;
@@ -325,23 +325,23 @@ void TUnk80195AE0::ReturnEnemy(AEnemy *a_pEnemy)
     }
 }
 
-TINT TUnk80195AE0::GetNumOut(TINT a_iId)
+TINT AEnemyManager::GetNumOut(TINT a_iId)
 {
     return m_aoUnkDC[a_iId].Size();
 }
 
-TINT TUnk80195AE0::GetNumWaiting(TINT a_iId)
+TINT AEnemyManager::GetNumWaiting(TINT a_iId)
 {
     return m_aoUnk04[a_iId].Size();
 }
 
 // BLOCKED(header): slot 156 takes the value in the original (r4 = a_iValue);
 // AEnemy.h declares it without a parameter (see header_queue.jsonl).
-void TUnk80195AE0::SetAllFrozen(TINT a_iValue)
+void AEnemyManager::SetAllFrozen(TINT a_iValue)
 {
     if (m_iUnk1B4 != a_iValue) {
         for (TINT i = 0; i <= 26; i++) {
-            for (T2DList<TUnk7F0C4D4C>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
+            for (T2DList<AEnemyManagerNode>::Iterator it = ms_pSingleton->m_aoUnkDC[i].Begin(); it != ms_pSingleton->m_aoUnkDC[i].End(); ++it)
                 it->m_pUnk08->SetFrozen(a_iValue);
         }
         m_iUnk1B4 = a_iValue;
@@ -349,14 +349,14 @@ void TUnk80195AE0::SetAllFrozen(TINT a_iValue)
 }
 
 // Tells every enemy of a type out in the level to go.
-void TUnk80195AE0::RemoveAllOfType(TINT a_iIndex)
+void AEnemyManager::RemoveAllOfType(TINT a_iIndex)
 {
-    T2DList<TUnk7F0C4D4C> *pList = &m_aoUnkDC[a_iIndex];
+    T2DList<AEnemyManagerNode> *pList = &m_aoUnkDC[a_iIndex];
     while (!pList->IsEmpty())
         pList->Back()->m_pUnk08->NotifyRemoved();
 }
 
-void TUnk80195AE0::LoadEnemyData(TINT a_iUnk)
+void AEnemyManager::LoadEnemyData(TINT a_iUnk)
 {
     LoadTRB(&lbl_80195B78, &lbl_80195B7C, lbl_80195B80);
     LoadTRB(&lbl_80195B30, &lbl_80195B34, lbl_80195B38);
@@ -369,7 +369,7 @@ void TUnk80195AE0::LoadEnemyData(TINT a_iUnk)
     LoadTRB(&lbl_80195B6C, &lbl_80195B70, lbl_80195B74);
 }
 
-void TUnk80195AE0::UnloadEnemyData(TINT a_iUnk)
+void AEnemyManager::UnloadEnemyData(TINT a_iUnk)
 {
     UnloadTRB(&lbl_80195B78, &lbl_80195B7C);
     UnloadTRB(&lbl_80195B30, &lbl_80195B34);
@@ -382,11 +382,11 @@ void TUnk80195AE0::UnloadEnemyData(TINT a_iUnk)
     UnloadTRB(&lbl_80195B6C, &lbl_80195B70);
 }
 
-ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(TINT a_iId)
+ANTWorldEntity *AEnemyManager::FindWaitingEnemy(TINT a_iId)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
+        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
             ANTWorldEntity &rEntity = *it->m_pUnk08;
             if (rEntity.m_iUnk04 == a_iId) {
                 pFound = it->m_pUnk08;
@@ -399,11 +399,11 @@ ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(TINT a_iId)
     return pFound;
 }
 
-ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(const TString8 &a_rName)
+ANTWorldEntity *AEnemyManager::FindWaitingEnemy(const TString8 &a_rName)
 {
     ANTWorldEntity *pFound = TNULL;
     for (TINT i = 0; i <= 26; i++) {
-        for (T2DList<TUnk7F0C4D4C>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
+        for (T2DList<AEnemyManagerNode>::Iterator it = m_aoUnk04[i].Begin(), itEnd = m_aoUnk04[i].End(); it != itEnd; ++it) {
             if (it->m_pUnk08->GetActorName()->CompareNoCase(a_rName, -1) == 0) {
                 pFound = it->m_pUnk08;
                 break;
@@ -416,7 +416,7 @@ ANTWorldEntity *TUnk80195AE0::FindWaitingEnemy(const TString8 &a_rName)
 }
 
 // Inline, so it is written after the T2DList instances, as in the original.
-inline TUnk7F0C4D4C::~TUnk7F0C4D4C()
+inline AEnemyManagerNode::~AEnemyManagerNode()
 {
 }
 

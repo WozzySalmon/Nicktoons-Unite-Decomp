@@ -7,7 +7,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
 #include "game/TUnk800A6170.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TVector4.h"

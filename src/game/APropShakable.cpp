@@ -18,13 +18,13 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F0C4380.h"
-#include "game/TUnk7F14A874.h"
+#include "game/ARewardPickups.h"
 #include "game/AGhost.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F16B0DC.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195D14.h"
+#include "game/AEnemyManager.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80196F54.h"
 #include "game/APlayerEntity.h"
 #include "game/AModelInstance.h"
@@ -148,7 +148,7 @@ void APropShakable::PostCreate()
 {
     for (TINT i = 0; i < m_oVector.Size(); i++) {
         if (!m_oVector.At(i).m_strUnk34.IsEmpty()) {
-            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
+            m_oVector.Data()[i].m_pUnk38 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_oVector.At(i).m_strUnk34.GetString(), TNULL));
         } else {
             m_oVector.At(i).m_pUnk38 = TNULL;
         }
@@ -170,7 +170,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_pUnk170)
         m_pAnimD0->PlayAnimation(lbl_80196E78);
     if (m_iUnk17C == 0 && IsPlayerAttack(a_iUnk)) {
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         TVector4 vecDir = pPlayer->GetTranslation() - GetTranslation();
         vecDir.Normalise();
@@ -180,7 +180,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             TVector4 vecFrom = vecDir;
             GetRandomInBox(vecTo, &vecFrom, 2, 4, 4.0f, 10.0f);
             // The asm calls slot 74 on the pickup with this and the offset.
-            APickup2 *pSpawned = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->TakePickup(iType));
+            APickup2 *pSpawned = static_cast<APickup2 *>(ARewardPickups::ms_pSingleton->TakePickup(iType));
             if (pSpawned) {
                 pSpawned->SetPosition(m_vTranslation);
                 pSpawned->SetMatrix(GetTransform());
@@ -202,7 +202,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             itStart.m_iIndex++;
         }
         TUnk7F16B0DC *pRecord = &itStart.Value();
-        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(TUnk80195AE0::ms_pSingleton->SpawnEnemy(
+        m_apUnk19C[m_iUnk1AC] = reinterpret_cast<TUnk7F16A9E8 *>(AEnemyManager::ms_pSingleton->SpawnEnemy(
             pRecord->m_iUnk0, pRecord->m_vUnk10, pRecord->m_qUnk20, (TINT8)pRecord->m_ucUnk30,
             (TINT8)pRecord->m_ucUnk31, TNULL, (TINT8)pRecord->m_ucUnk32, pRecord->m_pUnk38, 0));
         if (m_apUnk19C[m_iUnk1AC]) {
@@ -211,7 +211,7 @@ void APropShakable::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             m_apUnk19C[m_iUnk1AC]->m_oUnk3D4.Set(7, TFALSE);
             m_apUnk19C[m_iUnk1AC]->ClearUnkB8Bit6();
             if (m_strUnk1B4.GetString8().Compare("", -1) != 0) {
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleManager::ms_pSingleton->StartEffect(
                     m_strUnk1B4, m_apUnk19C[m_iUnk1AC]->GetTranslation(),
                     TVector4::VEC_NEGY, 1);
             }
@@ -231,9 +231,9 @@ void APropShakable::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk170 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk170 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk170->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk170);
     } else {

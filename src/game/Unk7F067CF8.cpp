@@ -36,8 +36,8 @@ TSTRIPPED static TFLOAT ACollisionModelInstance_StrippedFloats2(TFLOAT a_fValue)
 
 // The three vertices of the triangle a hit record names: the list's mesh
 // at word 1 and the triangle at word 2 (GetHitVertices).
-void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices);
-void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices)
+void GetHitVertices(const ACollisionHitRecord *a_pHit, void **a_ppVertices);
+void GetHitVertices(const ACollisionHitRecord *a_pHit, void **a_ppVertices)
 {
     ((ACollisionModelInstance *)a_pHit->m_iUnk0)->GetCollisionData(a_pHit->m_iUnk4)->GetTriangleVertices(a_pHit->m_iUnk8, a_ppVertices);
 }
@@ -45,7 +45,7 @@ void GetHitVertices(const TUnk7F0649Hit *a_pHit, void **a_ppVertices)
 // The normal of the triangle a hit names, in world space.
 TVector4 GetHitNormal(void *a_pHit)
 {
-    const TUnk7F0649Hit *pHit = (const TUnk7F0649Hit *)a_pHit;
+    const ACollisionHitRecord *pHit = (const ACollisionHitRecord *)a_pHit;
     TVector3 *apVertices[3];
     GetHitVertices(pHit, (void **)apVertices);
     TVector4 vNormal;

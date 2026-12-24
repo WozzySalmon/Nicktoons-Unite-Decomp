@@ -17,18 +17,18 @@
 #include "game/ACollisionObject.h"
 #include "game/TUnk7F1808E0Base.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195D14.h"
+#include "game/AGameplayData.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D48.h"
 
 // The player index an event id belongs to (GetAttackPlayer), and the hit kind
 // the entity's slot 98 takes (GetAttackKnockback).
 TINT GetAttackPlayer(TINT a_iId) __asm__("GetAttackPlayer__Fi");
 TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
-// Functions of the players object (lbl_80195D14) not in TUnk80195D14.h.
-TBOOL IsAnyInChains(TUnk80195D14 *a_pPlayers) __asm__("IsAnyInChains__12TUnk80195D14");
-TBOOL AreAllControlledDead(TUnk80195D14 *a_pPlayers) __asm__("AreAllControlledDead__12TUnk80195D14");
-TBOOL IsOnlyDannyPossessing(TUnk80195D14 *a_pPlayers) __asm__("IsOnlyDannyPossessing__12TUnk80195D14");
+// Functions of the players object (lbl_80195D14) not in APlayerManager.h.
+TBOOL IsAnyInChains(APlayerManager *a_pPlayers) __asm__("IsAnyInChains__14APlayerManager");
+TBOOL AreAllControlledDead(APlayerManager *a_pPlayers) __asm__("AreAllControlledDead__14APlayerManager");
+TBOOL IsOnlyDannyPossessing(APlayerManager *a_pPlayers) __asm__("IsOnlyDannyPossessing__14APlayerManager");
 
 extern TINT g_iUnk80195CC4 __asm__("lbl_80195CC4");
 extern TFLOAT g_fUnk80195ADC __asm__("lbl_80195ADC");
@@ -67,7 +67,7 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
     if (a_pEntity->IsA(&AEnemy::ms_oClass))
         return !*(bool *)&static_cast<AEnemy *>(a_pEntity)->m_iUnk2B4;
     if (a_pEntity->IsA(&APlayerEntity::ms_oClass)) {
-        if (IsAnyInChains(TUnk80195D14::ms_pSingleton)) {
+        if (IsAnyInChains(APlayerManager::ms_pSingleton)) {
             bool bUnk = static_cast<APlayerEntity *>(a_pEntity)->m_pUnk4E0;
             return !bUnk;
         }
@@ -88,8 +88,8 @@ TINT AEnemyBehaviour::IsEnemy(ANTCharEntity *a_pEntity)
             }
         players:
             TBOOL bResult = TFALSE;
-            if (!AreAllControlledDead(TUnk80195D14::ms_pSingleton))
-                bResult = IsOnlyDannyPossessing(TUnk80195D14::ms_pSingleton) == 0;
+            if (!AreAllControlledDead(APlayerManager::ms_pSingleton))
+                bResult = IsOnlyDannyPossessing(APlayerManager::ms_pSingleton) == 0;
             return bResult;
         }
         if (a_pEntity->IsDead() == 0)
@@ -101,10 +101,10 @@ friends:
     return AAIBehaviour::IsEnemy(a_pEntity);
 }
 
-TUnk7F0AEBDCNode *AEnemyBehaviour::ChooseEnemy()
+AAIEnemyNode *AEnemyBehaviour::ChooseEnemy()
 {
-    TUnk7F0AEBDCNode *pFriend = TNULL;
-    TUnk7F0AEBDCNode *pPlayer = TNULL;
+    AAIEnemyNode *pFriend = TNULL;
+    AAIEnemyNode *pPlayer = TNULL;
     TFLOAT fPlayerDist = -1.0f;
     TFLOAT fFriendDist = fPlayerDist;
     TVector4 vPos = GetOwner()->m_vTranslation;
@@ -162,9 +162,9 @@ TINT AEnemyBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)
     return 0;
 }
 
-TUnk7F0AEBDCNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
+AAIEnemyNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
 {
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
     TUnk7F0AEBDCNodeList::Iterator it = m_pUnk24.Begin();
     TUnk7F0AEBDCNodeList::Iterator end = m_pUnk24.End();
@@ -177,7 +177,7 @@ TUnk7F0AEBDCNode *AEnemyBehaviour::FindPlayerNode(TINT a_iId)
 
 ANTCharEntity *AEnemyBehaviour::FindPlayerEntity(TINT a_iId)
 {
-    TUnk7F0AEBDCNode *pNode = FindPlayerNode(a_iId);
+    AAIEnemyNode *pNode = FindPlayerNode(a_iId);
     if (pNode != TNULL)
         return pNode->m_pUnk08;
     return TNULL;
@@ -275,7 +275,7 @@ TINT AEnemyBehaviour::CountFinishedTasks(TINT a_iId, TINT *a_piOut)
 TFLOAT AEnemyBehaviour::GetBestEnemyDistanceSq()
 {
     if (FindBestEnemy() != TNULL)
-        return GetDistanceSqTo(((TUnk7F0AEBDCNode *)FindBestEnemy())->m_pUnk08);
+        return GetDistanceSqTo(((AAIEnemyNode *)FindBestEnemy())->m_pUnk08);
     return -1.0f;
 }
 
@@ -309,7 +309,7 @@ void AEnemyBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVecto
         return;
     AEnemy *pEnemy = GetEnemy();
     if (TurnsToAttacker()) {
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iId));
         if (pPlayer != TNULL) {
             TVector4 vDir = pPlayer->m_vTranslation - GetOwner()->m_vTranslation;
@@ -354,8 +354,8 @@ TBOOL AEnemyBehaviour::OnHitFromPosition(TINT a_iUnk1, TINT a_iUnk2, const TVect
     TVector4 vFrom(a_pUnk3->x, 0.0f, a_pUnk3->z, 1.0f);
     TVector4 vDir = GetOwner()->m_vTranslation - vFrom;
     vDir.Normalise();
-    vDir.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
-    GetOwner()->m_oComponents.m_pMotor->Push(vDir, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    vDir.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
+    GetOwner()->m_oComponents.m_pMotor->Push(vDir, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
     GetOwner()->m_oComponents.m_pMotor->SetSteeringEnabled(0);
     ((ANTWorldEntity *)m_pUnk0C)->FindComponent<AEnemySchedule>()->StartSchedule(0x10);
     return TTRUE;
@@ -614,7 +614,7 @@ inline TFLOAT AEnemyBehaviour::GetPersonalSpaceFactor() { return 1.75f; }
 inline void *AEnemyBehaviour::GetLOSCollisionFunctor() { return ms_pLOSCallback; }
 inline TINT AEnemyBehaviour::Unk7F0C3608(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
 inline TINT AEnemyBehaviour::OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3) { return 0; }
-inline void AEnemyBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
+inline void AEnemyBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget) { m_pUnkC4 = a_pTarget; }
 
 // The original's last function constant, -1.0f, is read by no code: a
 // constant of a function the linker removed (TSTRIPPED). This stand-in gives it.

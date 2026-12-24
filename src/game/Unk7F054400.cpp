@@ -3,15 +3,15 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AMultiViewportManager.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk7F053798.h"
+#include "game/AModelLighting.h"
 #include "game/TUnk7F054400.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05ABDC.h"
+#include "game/AModel.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/AFXShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/ASkinMeshHAL.h"
-#include "game/TUnk80195864.h"
+#include "game/ALightingData.h"
 #include "game/TUnk7F055258.h"
 #include "game/AApplication.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -34,11 +34,11 @@ extern TINT lbl_80197304 __asm__("lbl_80197304");
 
 extern TINT lbl_80197308 __asm__("lbl_80197308");
 
-extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
-extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
 
 extern TMatrix44 lbl_8010D990 __asm__("lbl_8010D990");
 
@@ -50,7 +50,7 @@ extern TMaterial *lbl_801958B4 __asm__("lbl_801958B4");
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-void ForEachModel(void *, void (*)(TUnk7F05ABDC *)) __asm__("ForEachModel__12TUnk7F05EF50PFP12TUnk7F05ABDC_v");
+void ForEachModel(void *, void (*)(AModel *)) __asm__("ForEachModel__13AModelManagerPFP6AModel_v");
 
 extern TFLOAT lbl_80195848 __asm__("lbl_80195848");
 
@@ -151,7 +151,7 @@ void RenderWithSkin(TModelInstance *a_pInstance, TUnk7F054400 *a_pData)
     {
         TMatrix44 mColour = lbl_8012EE50;
         TVector4 vAmbient;
-        TUnk80195864 *pDefaults = lbl_80195864;
+        ALightingData *pDefaults = lbl_80195864;
         TUINT32 uiAmbient = pDefaults->m_uiDest1;
         TUINT32 uiSun = pDefaults->m_uiDest2;
         TINT iAmbientR = BlendChannel(uiAmbient, pDefaults->m_uiSource0, 24, 1.0f);

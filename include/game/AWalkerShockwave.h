@@ -7,7 +7,7 @@
 class AModelInstance;
 class AShield;
 class ANTWorldEntity;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A walking shockwave (0x170 bytes): it is made for a shield effect, keeps
 // the model at 0x15C and animates it while it searches the players for a
@@ -31,7 +31,7 @@ public:
     // Called while the wave is being placed: its owner, position and shield type.
     void StartWave(ANTWorldEntity *a_pOwner, const TVector4 &a_rVec, TINT a_iUnk);
 
-    TUnk7F022F6C *m_pAnim;       // 0x150: the named animation
+    ANamedAnimation *m_pAnim;       // 0x150: the named animation
     ANTWorldEntity *m_pOwner154; // 0x154: the entity the wave is aimed at
     TFLOAT m_fUnk158;            // 0x158: -1 while inactive
     TRef<AModelInstance> m_pModel; // 0x15C: "fx_walkershockwaveadd"

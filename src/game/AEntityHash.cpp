@@ -2,9 +2,9 @@
 // the spatial hash of the world entities, as in OpenToshi (de Blob).
 
 #pragma implementation "AEntityHashCallback.h"
-#pragma implementation "TUnk7F076068.h"
+#pragma implementation "AExcludeEntityCallback.h"
 #include <new>
-#include "game/TUnk7F076068.h"
+#include "game/AExcludeEntityCallback.h"
 #include "game/AEntityHash.h"
 #include "game/ANTEntityManager.h"
 

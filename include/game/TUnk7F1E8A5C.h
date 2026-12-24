@@ -2,7 +2,7 @@
 #define GAME_TUNK7F1E8A5C_H
 
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E50DC.h"
+#include "game/AKeyframedSpeed.h"
 
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
@@ -25,8 +25,8 @@ public:
     void Stop();
 
     TRef<AModelInstance> m_oModel; // 0x00
-    TUnk7F1E50DC m_oAlpha;         // 0x04..0x37
-    TUnk7F1E50DC m_oScale;         // 0x38..0x6B
+    AKeyframedSpeed m_oAlpha;         // 0x04..0x37
+    AKeyframedSpeed m_oScale;         // 0x38..0x6B
     TINT m_iUnk6C;                 // 0x6C: 1 while shown
 }; // 0x74
 

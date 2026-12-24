@@ -7,7 +7,7 @@
 #include "toshi/TArray.h"
 #include "game/AFadeTransitionState.h"
 #include "game/TUnk80195918.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/AApplication.h"
 
 TDEFINE_CLASS_NORUNTIME(AFadeTransitionState, ANTGameState, 0x10000, 1);
@@ -20,7 +20,7 @@ AFadeTransitionState::AFadeTransitionState()
 
 AFadeTransitionState::~AFadeTransitionState() {}
 
-// The world in lbl_80195918 (TUnk7F06A114): its vptr is at 0x560.
+// The world in lbl_80195918 (ALevelWorld): its vptr is at 0x560.
 class TUnk80195918World {
 public:
     virtual ~TUnk80195918World();
@@ -52,7 +52,7 @@ TBOOL AFadeTransitionState::OnUpdate(TFLOAT a_fDeltaTime)
         m_fUnk5C = 0.0f;
         g_oTheApp.SetUnk78(1);
         ((TUnk80195918World *)TUnk80195918::ms_pSingleton)->Unk2(a_fDeltaTime);
-        TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
+        ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
         m_iUnk58 = 3;
         break;
     case 3:

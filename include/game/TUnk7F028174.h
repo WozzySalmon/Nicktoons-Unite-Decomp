@@ -5,7 +5,7 @@
 #include "toshi/TDList.h"
 
 // A 0x32C-byte polymorphic list node. Its key function and virtual
-// functions are in game/AInputMap.cpp; the loading world (TUnk7F06A114)
+// functions are in game/AInputMap.cpp; the loading world (ALevelWorld)
 // inlines the node's constructor and this class's empty destructor around
 // its member at 0x218.
 class TUnk7F028174 : public TGenericDList::TNode {

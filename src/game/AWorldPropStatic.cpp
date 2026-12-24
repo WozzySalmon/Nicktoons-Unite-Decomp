@@ -49,7 +49,7 @@ AWorldPropStatic::~AWorldPropStatic()
 
 void AWorldPropStatic::ProcessParams(AEntityParams *a_pProperties)
 {
-    TUnk7F059C10 *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oUnkD0;
     ANTWorldEntityStaticMesh::ProcessParams(a_pProperties);
     ATriggerUtil::ProcessParams(a_pProperties);
 

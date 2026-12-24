@@ -5,12 +5,12 @@
 // "bad_alloc".
 #include "toshi/TRenderName.h"
 #include "game/SaveLoadSKU.h"
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/AApplication.h"
 #include "game/AGUISystem.h"
 #include "game/AInputMapManager.h"
 #include "game/T2GUIFont.h"
-#include "game/TUnk7F203B2C.h"
+#include "game/AButtonHint.h"
 #include "game/ATPLFile.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextBox.h"
@@ -83,10 +83,10 @@ SaveLoadSKU::SaveLoadSKU(ASaveFile *a_pSaveData, TBOOL a_bBackground) : SaveLoad
     }
 
     AInputMapManager *pInputMapManager = g_pInputMapManager;
-    AInputMap *pMap = pInputMapManager->FindMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "MemoryCardInputMap"));
+    AInputMap *pMap = pInputMapManager->FindMap(TPString8::Create(TStringPools::GetTPString8Pool(), "MemoryCardInputMap"));
     m_pInputMap = pMap;
     g_pInputMapManager->PushInputMap(pMap);
-    m_pUnkA8 = new TUnk7F203B2C(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
+    m_pUnkA8 = new AButtonHint(1, T2Locale::ms_pSingleton->GetString(0x60), 1.0f);
     m_pUnkA8->m_iUnk30 = m_pUnkA8->m_iUnk2C = 7;
     m_pUnkA8->UpdateIcon();
     m_pUnkA8->m_uiFlags &= ~1;
@@ -154,13 +154,13 @@ void SaveLoadSKU::CancelJob()
 void SaveLoadSKU::CheckCardAtStart()
 {
     m_iMode = 0;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::CheckCard()
 {
     m_iMode = 1;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::SaveOptions()
@@ -169,7 +169,7 @@ void SaveLoadSKU::SaveOptions()
     m_pSaveData->InitHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = 6;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::SaveGame()
@@ -178,25 +178,25 @@ void SaveLoadSKU::SaveGame()
     m_pSaveData->InitHeader();
     m_pSaveData->UpdateChecksum();
     m_iMode = 6;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::LoadGame()
 {
     m_iMode = 4;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::LoadForNewGame()
 {
     m_iMode = 2;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 void SaveLoadSKU::Unk32()
 {
     m_iMode = 3;
-    m_pJob = new TUnk7F24187C();
+    m_pJob = new GCCheckCardState();
 }
 
 TINT SaveLoadSKU::GetResult()

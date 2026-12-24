@@ -1,13 +1,13 @@
-// Unit 0x7F24359C-0x7F243808: TUnk7F24359C, the memory-card job that ends
-// an operation (include/game/TUnk7F24187C.h).
+// Unit 0x7F24359C-0x7F243808: GCFinishedState, the memory-card job that ends
+// an operation (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F24359C::TUnk7F24359C(TBOOL a_bSucceeded)
+GCFinishedState::GCFinishedState(TBOOL a_bSucceeded)
 {
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
@@ -26,18 +26,18 @@ TUnk7F24359C::TUnk7F24359C(TBOOL a_bSucceeded)
 // second 0.0f, 5.0f pair between the constructor's and Unk27's 1.5f. Its
 // body is a guess (the success message without the text) that uses the two
 // constants in that order.
-TUnk7F24359C::TUnk7F24359C()
+GCFinishedState::GCFinishedState()
 {
     m_fTime = 0.0f;
     m_bSucceeded = TTRUE;
     m_pSKU->ShowText(TNULL, 5.0f);
 }
 
-TUnk7F24359C::~TUnk7F24359C()
+GCFinishedState::~GCFinishedState()
 {
 }
 
-GCSaveLoadState *TUnk7F24359C::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCFinishedState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -54,7 +54,7 @@ GCSaveLoadState *TUnk7F24359C::RunStep(TFLOAT a_fDeltaTime)
     switch (m_iChoice) {
     case 1:
         delete this;
-        return new TUnk7F24187C();
+        return new GCCheckCardState();
     case 2:
         if (m_pSKU->m_iResult == -1 && m_pSKU->m_iMode == 2)
             m_pSKU->m_iResult = 0;

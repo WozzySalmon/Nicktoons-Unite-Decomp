@@ -85,7 +85,7 @@ TGUIScreen::TGUIScreen()
     Unk7F273F5C(this, TGUIWidget::State_Visible, TGUIWidget::State_Visible);
 
     TGUIManager *pManager = TGUIManager::GetSingleton();
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     m_iNavigateSound = pManager->GetSoundFactory()->GetSoundID(
         PPropertyName(TPString8::Create(pPool, "TGUIScreen", TNULL), TPString8::Create(pPool, "navigate", TNULL)));
     m_iNavigateFailSound = pManager->GetSoundFactory()->GetSoundID(
@@ -116,8 +116,8 @@ TGUIScreen::~TGUIScreen()
 void TGUIScreen::InitialiseClass()
 {
     TGUIDeserialisable::CreatePropertySets(ms_oPropertySet, ms_oPropertySetOrdered, *TGUIWidget::ms_oPropertySet);
-    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIScreen", TNULL));
-    ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Screen", TNULL));
+    ms_pWidgetInfo.SetWidgetName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIScreen", TNULL));
+    ms_pWidgetInfo.SetWidgetLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "Screen", TNULL));
     ms_pWidgetInfo.SetProperties(ms_oPropertySet, ms_oPropertySetOrdered);
     ms_pWidgetInfo.AddStateVars(TGUIWidget::ms_oWidgetInfo.GetStateVarSet());
     ms_pWidgetInfo.SetConcrete(TFALSE);

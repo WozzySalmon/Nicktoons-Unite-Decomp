@@ -9,12 +9,12 @@
 #include "game/AModelInstance.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "game/ACollisionObject.h"
 #include "game/AEntityParams.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk8019599C.h"
+#include "game/APlayerManager.h"
+#include "game/AGameplayData.h"
 #include "game/ANTCharEntity.h"
 #include "game/APlayerEntity.h"
 #include "toshi/TStringManager.h"
@@ -95,8 +95,8 @@ void AWorldPropAnimated::ProcessParams(AEntityParams *a_pProperties)
 void AWorldPropAnimated::Create(const TMatrix44 *a_pTransform, const TVector4 *a_pAABB, const TCHAR *a_szName)
 {
     TPString8 strName;
-    strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, TNULL);
-    TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
+    strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, TNULL);
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&strName);
     if (pFound == TNULL) {
         m_pAnimD0 = pTable->CreateObjectFromModel(a_szName, (TINT)this, 0);
@@ -167,16 +167,16 @@ TFLOAT AWorldPropAnimated::PlayNamedAnimation(const TPString8 &a_rName, TFLOAT a
     if (((const TString8 *)a_rName)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pUnkE8);
-        TUnk7F023748 oVec;
-        TUnk7F022F6C *pAnimation = m_pUnkE8;
+        ANamedAnimationSettings oVec;
+        ANamedAnimation *pAnimation = m_pUnkE8;
         oVec.m_iUnk10 = a_bLoop;
         oVec.m_oVec.w = a_fSpeed;
         TBOOL bResult = pAnimation->Create((TPString8 *)&a_rName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
             pSet->AddAnimation(m_pUnkE8);
-            TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+            AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
             m_pAnimD0->KillAllAnimations();
-            TUnk7F02496C *pRef = m_pAnimD0->PlayAnimation(a_rName);
+            AToshiAnimationRef *pRef = m_pAnimD0->PlayAnimation(a_rName);
             if (pRef)
                 return pRef->GetDuration();
         }
@@ -196,9 +196,9 @@ void AWorldPropAnimated::Tick(TFLOAT a_fDeltaTime)
     if (IsPhaseable() == TTRUE) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
-                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
+                if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
                     AWorldPropAnimated_DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation)) {
                     bNear = TTRUE;
                     break;
@@ -233,17 +233,17 @@ TINT AWorldPropAnimated::IsPhaseable()
     return m_bPhaseable;
 }
 
-TUnk7F022F6C *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
+ANamedAnimation *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop)
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_oVec.w = a_fSpeed;
     oVec.m_iUnk10 = a_bLoop;
     TBOOL bResult = pAnimation->Create(&a_strName, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     if (bResult == 1) {
         pSet->AddAnimation(pAnimation);
-        TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+        AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     } else {
         delete pAnimation;
         pAnimation = TNULL;
@@ -251,7 +251,7 @@ TUnk7F022F6C *AWorldPropAnimated::CreateNamedAnimation(TPString8 a_strName, TFLO
     return pAnimation;
 }
 
-TBOOL AWorldPropAnimated::DeleteNamedAnimation(TUnk7F022F6C *a_pAnimation)
+TBOOL AWorldPropAnimated::DeleteNamedAnimation(ANamedAnimation *a_pAnimation)
 {
     if (m_pAnimD0 && a_pAnimation) {
         m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(a_pAnimation);

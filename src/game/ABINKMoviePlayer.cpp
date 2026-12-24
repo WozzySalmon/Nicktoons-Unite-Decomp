@@ -264,7 +264,7 @@ TBOOL ABINKMoviePlayer::PlayMovie(const TCHAR *a_szName, PLAYFLAGS a_eFlags, TFL
         strcpy(m_szMovieName, a_szName);
         GetMovieFileName(szFileName);
         m_iFrame = 0;
-        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TLoadingCallback::ms_pInstance->RunCallback();
         TResetMonitor::ms_pSingleton->CheckReset(1);
 
         TFile *pFile = TFile::Create(TString8(szFileName, TNULL), TFILEMODE_READ);

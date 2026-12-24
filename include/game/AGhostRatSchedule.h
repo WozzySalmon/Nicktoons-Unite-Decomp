@@ -29,6 +29,6 @@ public:
     TFLOAT m_fUnk5C; // 0x5C
 };
 
-extern TUnk7F1C27E4Table<6> g_oUnk80129390;
+extern AAIScheduleTable<6> g_oUnk80129390;
 
 #endif

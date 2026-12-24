@@ -4,7 +4,7 @@
 #include "game/ANTGameState.h"
 
 class SaveLoadSKU;
-class TUnk7F20EFA4;
+class AGUIMenu;
 
 // A memory-card job state (game/GCSaveLoadState.cpp, 0x78 bytes): it runs
 // one step of a save or load operation; SaveLoadSKU::OnUpdate calls Unk27
@@ -68,7 +68,7 @@ public:
     TINT m_iCommand2;              // 0x64
     TINT m_iCommand3;              // 0x68
     TINT m_iCommand4;              // 0x6C
-    TUnk7F20EFA4 *m_pMenu;         // 0x70
+    AGUIMenu *m_pMenu;         // 0x70
     GCSaveLoadState *m_pSelf;      // 0x74
 };
 

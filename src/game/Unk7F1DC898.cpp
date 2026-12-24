@@ -1,4 +1,4 @@
-// Unit 0x7F1DC898-0x7F1DDAA8: TUnk7F1DC898Beam, the beam effect (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1DC898-0x7F1DDAA8: TUnk7F1DC898Beam, the beam effect (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -8,15 +8,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -32,7 +32,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -40,7 +40,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -70,12 +70,12 @@ void TUnk7F1DC898Beam::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3
     m_fUnk84 = a_f3;
     for (TINT i = 0; i < 3; i++) {
         {
-            TUnk7F05EF50 *pManager = lbl_801958A0;
+            AModelManager *pManager = lbl_801958A0;
             TString8 oName("fx_laserbeam", 0);
             m_aoModels[i][0] = pManager->CreateInstance(oName);
         }
         {
-            TUnk7F05EF50 *pManager = lbl_801958A0;
+            AModelManager *pManager = lbl_801958A0;
             TString8 oName("fx_laserbeamadd", 0);
             m_aoModels[i][1] = pManager->CreateInstance(oName);
         }
@@ -84,7 +84,7 @@ void TUnk7F1DC898Beam::Create(TINT a_iUnk, TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
             m_aoModels[i][j]->SetUVWrap(0, 0);
-            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
+            m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }
     m_pOwner = TNULL;
@@ -148,7 +148,7 @@ void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
     if (m_pOwner != TNULL)
         pFilter = ((ANTWorldEntity *)m_pOwner)->m_pUnk20;
     TVector4 vHitPosition;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     TUnk7F063540WaterBombResult *pHit = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_rStart, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U) {
@@ -166,9 +166,9 @@ void TUnk7F1DC898Beam::Update(const TVector4 &a_rStart, TFLOAT a_fDeltaTime)
             m_oEffect.Init(m_vUnkA0, TVector4::VEC_NEGY, 1);
             TVector4 vPosition = m_vUnkA0;
             vPosition.y += -0.02f;
-            m_pSystem74 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pSystem74 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197190, vPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_iUnkB0 == 1)
-                m_pSystem78 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197184, vPosition, TVector4::VEC_NEGY, TTRUE);
+                m_pSystem78 = AParticleManager::ms_pSingleton->StartEffect(lbl_80197184, vPosition, TVector4::VEC_NEGY, TTRUE);
             else
                 m_pSystem78 = TNULL;
         }

@@ -5,7 +5,7 @@
 #include "game/APropStamper.h"
 #include "game/AEntityParams.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/APropTransporter.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F2A7624.h"
@@ -144,10 +144,10 @@ void APropStamper::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk180 = new TUnk7F022F6C(&lbl_80197624);
-    m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk180 = new ANamedAnimation(&lbl_80197624);
+    m_pUnk184 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oUnk;
+    ANamedAnimationSettings oUnk;
 
     TBOOL bUnk = m_pUnk180->Create(&lbl_80196E58, m_pAnimD0->GetModelRef()->GetSkeleton(), oUnk);
     if (bUnk == 1) {
@@ -182,7 +182,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     TFLOAT fTime = m_fUnk230 + a_fDeltaTime;
     m_fUnk230 = 0.0f;
 
-    TUnk7F022F6C *pAnim = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.GetMainAnimation();
+    ANamedAnimation *pAnim = (ANamedAnimation *)m_pAnimD0->m_oUnk18.GetMainAnimation();
     TFLOAT fVar;
     if (pAnim != TNULL) {
         fVar = pAnim->GetDuration() - pAnim->GetTime();
@@ -200,7 +200,7 @@ void APropStamper::UpdateCycle(TFLOAT a_fDeltaTime)
     }
 
     m_pAnimD0->PlayAnimation(lbl_80196E7C);
-    TUnk7F022F6C *pAnim2 = (TUnk7F022F6C *)m_pAnimD0->m_oUnk18.GetMainAnimation();
+    ANamedAnimation *pAnim2 = (ANamedAnimation *)m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnim2 != TNULL) {
         pAnim2->SetSpeed(m_fUnk224);
     }

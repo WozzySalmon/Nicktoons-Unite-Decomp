@@ -2,8 +2,8 @@
 #define GAME_APLANKTON_H
 
 #include "game/AEnemyBoss.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/AShadowManager.h"
+#include "game/ADizzyStars.h"
 #include "game/TUnk7F1E7DC8.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRef.h"

@@ -14,24 +14,24 @@
 #include "game/AEnemy.h"
 #include "game/AWalkerBehaviour.h"
 #include "game/AAINavigator.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 extern TPString8Static s_strAWalkerScheduleL1CS2;
 
 // The task lists, in the order they appear in the original's .rodata.
-extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk524[3] = {
+extern const AAITask s_aAWalkerScheduleUnk524[3] = {
     {7, 0.0f}, {0x21, 0.0f}, {0x7D, 2.0f},
 };
-extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk53C[4] = {
+extern const AAITask s_aAWalkerScheduleUnk53C[4] = {
     {0x1B, 0.0f}, {4, 0.0f}, {0x7E, 1.5f}, {0x0F, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk55C[4] = {
+extern const AAITask s_aAWalkerScheduleUnk55C[4] = {
     {0x21, 0.0f}, {0x80, 0.45f}, {0x81, 0.75f}, {0x7F, 1.5f},
 };
-extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk57C[3] = {
+extern const AAITask s_aAWalkerScheduleUnk57C[3] = {
     {0x21, 0.0f}, {0x82, 2.48f}, {0x0F, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aAWalkerScheduleUnk594[3] = {
+extern const AAITask s_aAWalkerScheduleUnk594[3] = {
     {0x84, 0.64f}, {0x0F, 2.0f}, {0x83, 1.3f},
 };
 
@@ -241,4 +241,4 @@ TClass AWalkerSchedule::ms_oClass("AWalkerSchedule", &AEnemySchedule::ms_oClass,
 
 TPString8Static s_strAWalkerScheduleL1CS2("L1_CS2");
 
-TUnk7F1C27E4Table<5> g_oUnk80129240;
+AAIScheduleTable<5> g_oUnk80129240;

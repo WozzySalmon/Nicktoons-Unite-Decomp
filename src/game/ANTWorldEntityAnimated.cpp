@@ -17,7 +17,7 @@
 #include "game/ANTEntityManager.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/ASSeq.h"
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F2A7624.h"
 #include "toshi/TMatrix44.h"
@@ -28,8 +28,8 @@
 // declares it without the output vector).
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
-// The default parameters of a named animation (game/TUnk7F022F6C.h).
-extern TUnk7F023748 lbl_800E8B40;
+// The default parameters of a named animation (game/ANamedAnimation.h).
+extern ANamedAnimationSettings lbl_800E8B40;
 // The animation played when a sequence animation ends ("idle", pooled).
 extern TPString8 lbl_801970A8 __asm__("lbl_801970A8");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
@@ -44,7 +44,7 @@ void ANTWorldEntityAnimated::DeinitialiseClass() {}
 ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
     : m_pAnimD0(TNULL), m_pUnkE8(TNULL), m_iUnkF4(0), m_iNumAttachments(0), m_iNumParticles(0)
 {
-    TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
+    AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pTable->FindType(&a_rName);
     if (pFound == TNULL) {
         m_pAnimD0 = pTable->CreateObjectFromModel(a_rName.GetString(), (TINT)this, 0);
@@ -57,7 +57,7 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
         m_oListenerD4.Connect(&oModel->m_oEmitter8, this, ModelEventCallback, 0);
     }
-    m_pUnkF8 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkF8 = new ANamedAnimation(&lbl_80197624);
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_iBone = -1;
         m_aAttachments[i].m_pEntity = TNULL;
@@ -66,13 +66,13 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated(const TPString8 &a_rName)
         m_aParticles[j].m_iBone = -1;
         m_aParticles[j].m_pSystem = TNULL;
     }
-    m_pUnkE8 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkE8 = new ANamedAnimation(&lbl_80197624);
 }
 
 ANTWorldEntityAnimated::ANTWorldEntityAnimated()
     : m_pAnimD0(TNULL), m_pUnkE8(TNULL), m_iUnkF0(0), m_iUnkF4(0), m_iNumAttachments(0), m_iNumParticles(0)
 {
-    m_pUnkF8 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkF8 = new ANamedAnimation(&lbl_80197624);
     for (TINT i = 0; i < 2; i++) {
         m_aAttachments[i].m_iBone = -1;
         m_aAttachments[i].m_pEntity = TNULL;
@@ -81,7 +81,7 @@ ANTWorldEntityAnimated::ANTWorldEntityAnimated()
         m_aParticles[j].m_iBone = -1;
         m_aParticles[j].m_pSystem = TNULL;
     }
-    m_pUnkE8 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnkE8 = new ANamedAnimation(&lbl_80197624);
 }
 
 ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
@@ -91,7 +91,7 @@ ANTWorldEntityAnimated::~ANTWorldEntityAnimated()
         if (m_pUnkE8)
             m_pAnimD0->m_oUnk18.GetNamedAnimationSet()->RemoveAnimation(m_pUnkE8);
         m_oListenerD4.Disconnect();
-        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pAnimD0);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnimD0);
     }
     if (m_pUnkF8)
         delete m_pUnkF8;
@@ -161,7 +161,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
 {
     TPString8 strModel;
     if (a_pProperties->GetString(strModel, "Model") && ((const TString8 *)strModel)->Length() > 0 && m_pAnimD0 == TNULL) {
-        TUnk7F02132C *pTable = TUnk7F02132C::ms_pSingleton;
+        AAnimatableObjectManager *pTable = AAnimatableObjectManager::ms_pSingleton;
         void *pFound = pTable->FindType(&strModel);
         if (pFound == TNULL) {
             m_pAnimD0 = pTable->CreateObjectFromModel(strModel.GetString(), (TINT)this, 0);
@@ -179,14 +179,14 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->GetString(m_strUnkEC, "Animation") && ((const TString8 *)m_strUnkEC)->Length() != 0) {
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
         pSet->RemoveAnimation(m_pUnkE8);
-        TUnk7F023748 oParams;
+        ANamedAnimationSettings oParams;
         oParams.m_iUnk10 = 1;
         a_pProperties->GetFloat(oParams.m_oVec.w, "Speed");
         if (oParams.m_oVec.w < 0.0f)
             oParams.m_oVec.w = 1.0f;
         if (m_pUnkE8->Create(&m_strUnkEC, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams)) {
             pSet->AddAnimation(m_pUnkE8);
-            TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+            AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
             m_pAnimD0->PlayAnimation(m_strUnkEC);
         }
     }
@@ -196,7 +196,7 @@ void ANTWorldEntityAnimated::ProcessParams(AEntityParams *a_pProperties)
 void ANTWorldEntityAnimated::PostCreate()
 {
     if (m_pAnimD0)
-        TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+        AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
 }
 
 void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
@@ -229,7 +229,7 @@ void ANTWorldEntityAnimated::UpdateVisibility(void *a_pPlanes, TINT a_iCount)
     // On screen: detail 0; off screen: 1 near the camera, 2 far from it.
     if (bVisible)
         SetUnkCC(0);
-    else if (TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) < 2500.0f)
+    else if (TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre) < 2500.0f)
         SetUnkCC(1);
     else
         SetUnkCC(2);
@@ -275,7 +275,7 @@ TBOOL ANTWorldEntityAnimated::StartInstruction(TINT a_iEvent, void *a_pEvent)
     switch (a_iEvent) {
     case 4: {
         const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
-        TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
+        TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
         ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
         TBOOL bFound = TFALSE;
         TINT iCount = pSet->GetNumLoaded();
@@ -333,9 +333,9 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
 {
     const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pEvent;
     TBOOL bDone = TFALSE;
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
-        TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
+        AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {
@@ -343,14 +343,14 @@ TBOOL ANTWorldEntityAnimated::UpdateSequenceAnimation(void *a_pEvent)
                     pRef->SetTime(0.0f);
                 } else {
                     if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
-                        m_pAnimD0->PlayAnimation(TPString8::Create(TUnk80196050::GetTPString8Pool(), "idle"));
+                        m_pAnimD0->PlayAnimation(TPString8::Create(TStringPools::GetTPString8Pool(), "idle"));
                     bDone = TTRUE;
                 }
             } else {
                 if (m_iUnkF0 == 0) {
                     m_pAnimD0->StopAnimation(pRef->m_pNamedAnimation->m_oName);
                     if (!m_pAnimD0->PlayAnimation(lbl_801970A8))
-                        m_pAnimD0->PlayAnimation(TPString8::Create(TUnk80196050::GetTPString8Pool(), "idle"));
+                        m_pAnimD0->PlayAnimation(TPString8::Create(TStringPools::GetTPString8Pool(), "idle"));
                 }
                 bDone = TTRUE;
             }
@@ -441,8 +441,8 @@ TBOOL ANTWorldEntityAnimated::StartParticleEffect(const TCHAR *a_szName, const T
         mBone.GetTranslation(vPosition);
         mBone.GetBasisVector4(BASISVECTOR_UP, vDirection);
     }
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName);
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(strName, vPosition, vDirection, TTRUE);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName);
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(strName, vPosition, vDirection, TTRUE);
     if (pSystem) {
         for (TINT i = 0; i < 5; i++) {
             if (m_aParticles[i].m_pSystem == TNULL) {

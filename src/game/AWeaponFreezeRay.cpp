@@ -9,10 +9,10 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectileFreezeRayCharged.h"
 #include "game/AProjectileFreezeRay.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TString8.h"
@@ -34,7 +34,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_oUnk10->SetVisible(0);
     m_oUnk10->SetBlendModeAlpha();
     m_oUnk10->m_uiUnk14 = (TUINT8)(m_oUnk10->m_uiUnk14 | 0x10);
-    SetModelUnk20(m_oUnk10, TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88);
+    SetModelUnk20(m_oUnk10, AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88);
     m_oUnk14 = lbl_801958A0->CreateInstance(TString8("fx_glowwhite", 0));
     m_oUnk14->SetMatrix(TMatrix44::IDENTITY);
     m_oUnk14->SetVisible(0);
@@ -42,7 +42,7 @@ AWeaponFreezeRay::AWeaponFreezeRay()
     m_oUnk14->m_uiUnk14 = (TUINT8)(m_oUnk14->m_uiUnk14 | 0x10);
     m_oUnk14->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 1.0f));
     {
-        TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
         m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f);
     }
 }
@@ -82,7 +82,7 @@ void AWeaponFreezeRay::SetVisible(TBOOL a_bUnk)
     if (a_bUnk) {
         TMatrix44 oMatrix;
         m_pUnk18->GetModelRef()->GetBoneMatrix(m_iUnk1C, oMatrix);
-        m_pEffect20 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        m_pEffect20 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197068, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
     } else if (m_pEffect20) {
         m_pEffect20->StopEmitting(0, 1);
@@ -101,20 +101,20 @@ void AWeaponFreezeRay::UpdateAttachments()
     m_oUnk14->UpdateBillboard();
     TMatrix44 oModelMatrix;
     m_oUnk14->GetMatrix(oModelMatrix);
-    m_oUnk10->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk90));
+    m_oUnk10->SetPosition(vPosition - (oModelMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk90));
     m_oUnk10->UpdateBillboard();
 }
 
 void AWeaponFreezeRay::Update(TFLOAT a_fDeltaTime)
 {
-    m_oUnk10->AddTurn(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
+    m_oUnk10->AddTurn(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk84 * a_fDeltaTime);
 }
 
 void AWeaponFreezeRay::SetChargeScale(TFLOAT a_fValue)
 {
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
     m_oUnk14->m_vUnk20 = TVector4(pInner->m_fUnk8C, pInner->m_fUnk90, pInner->m_fUnk8C, 1.0f) * a_fValue;
-    TFLOAT fValue = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
+    TFLOAT fValue = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk88 * a_fValue;
     m_oUnk10->m_vUnk20.Set(fValue, fValue, fValue, 1.0f);
     m_pUnk18->GetModelRef()->m_vUnk20.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
@@ -135,13 +135,13 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         vDirection.NormaliseXZ();
         TMatrix44 oDirectionMatrix;
         oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
-        oDirectionMatrix.RotateX2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
+        oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk80 * 0.017453294f);
         oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
         TVector4 vFireDirection = vDirection * (fDamage * 0.5f);
-        TVector4 vExtra = vDirection * TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk7C;
+        TVector4 vExtra = vDirection * AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk7C;
         vFireDirection.Add(vExtra);
         vFireDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
+        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x11, vPosition, vFireDirection);
         if (pProjectile) {
             // Type 0x11 is the charged freeze-ray projectile.
             ((AProjectileFreezeRayCharged *)pProjectile)->StartCharging(static_cast<TUnk7F183518 *>(m_pEntity));
@@ -149,9 +149,9 @@ void AWeaponFreezeRay::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         }
     }
     else {
-        TVector4 vDirection = a_rVec * (fDamage * 0.5f + TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk78);
+        TVector4 vDirection = a_rVec * (fDamage * 0.5f + AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk78);
         vDirection.w = 1.0f;
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0x10, vPosition, vDirection);
+        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0x10, vPosition, vDirection);
         if (pProjectile)
             // Type 0x10 is the freeze-ray projectile.
             ((AProjectileFreezeRay *)pProjectile)->SetUp(static_cast<TUnk7F1820F8Obj *>(m_pEntity), 0);

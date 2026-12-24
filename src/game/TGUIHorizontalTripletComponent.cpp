@@ -50,11 +50,11 @@ TGUIHorizontalTripletComponent::~TGUIHorizontalTripletComponent()
 
 void TGUIHorizontalTripletComponent::InitialiseClass()
 {
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "left"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "middle"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "right"));
-    ms_component_info.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIHorizontalTripletComponent"));
-    ms_component_info.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "1x3 Horizontal Stretch"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "left"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "middle"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "right"));
+    ms_component_info.SetComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIHorizontalTripletComponent"));
+    ms_component_info.SetComponentLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "1x3 Horizontal Stretch"));
     TGUIManager::AddComponentClass(&ms_component_info);
 }
 

@@ -1,33 +1,33 @@
-// Unit 0x7F1C976C-0x7F1C9F80: TUnk7F1C976C (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C976C-0x7F1C9F80: AInGameQuitScreen (include/game/TUnk7F1C84DC.h),
 // the in-game menu's quit screen.
 
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AApplication.h"
 #include "game/ASoundManager.h"
 #include "game/T2GUITextureSectionManager.h"
-#include "game/TUnk7F20E668.h"
-#include "game/TUnk7F218EAC.h"
+#include "game/AHudCountIcon.h"
+#include "game/AEndLevelScores.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk80195D0C.h"
-#include "game/TUnk80195D14.h"
+#include "game/ALivesManager.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TMath.h"
 
-TUnk7F1C976C::TUnk7F1C976C(AInGameMainMenuState *a_pState)
-    : TUnk7F1CAEC0(a_pState, 1), m_pUnk124(TNULL), m_pUnk128(TNULL), m_fUnk12C(0.0f), m_pUnk130(TNULL)
+AInGameQuitScreen::AInGameQuitScreen(AInGameMainMenuState *a_pState)
+    : AInGameMenuScreen(a_pState, 1), m_pUnk124(TNULL), m_pUnk128(TNULL), m_fUnk12C(0.0f), m_pUnk130(TNULL)
 {
     m_iUnk08 = 1;
     m_pSelf = this;
 }
 
-TUnk7F1C976C::~TUnk7F1C976C()
+AInGameQuitScreen::~AInGameQuitScreen()
 {
     if (m_pState)
         m_pState->HideQuitPictures();
@@ -48,12 +48,12 @@ TUnk7F1C976C::~TUnk7F1C976C()
     }
 }
 
-void TUnk7F1C976C::Open()
+void AInGameQuitScreen::Open()
 {
-    TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x173));
     TUnk801956C0 *pFont = TUnk801956C0::ms_pUnk801956C8;
-    TUnk7F038B90 *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
+    AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x162),
                                                 (void (*)(void *))MessageOkCallback, &m_pSelf, pFont, -1.0f, -1.0f);
     m_pMenu->SetEntryColour(0,
                          (TINT)(pColours->m_afUnk128[0] * 255.0f) << 24 | (TINT)(pColours->m_afUnk128[1] * 255.0f) << 16 |
@@ -68,7 +68,7 @@ void TUnk7F1C976C::Open()
     m_pUnk128->m_iUnk30 = m_pUnk128->m_iUnk2C = 4;
     m_pUnk128->m_iUnk3C = uiBar;
 
-    m_pUnk124 = new TUnk7F218EAC(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk120);
+    m_pUnk124 = new AEndLevelScores(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk120);
     m_pUnk124->m_iUnk30 = m_pUnk124->m_iUnk2C = 1;
     TFLOAT fRowW, fRowH;
     m_pUnk124->GetDimensions(fRowW, fRowH);
@@ -76,18 +76,18 @@ void TUnk7F1C976C::Open()
     pEntry->GetDimensions(fEntryW, fEntryH);
     pEntry->m_uiFlags &= ~1;
     TINT iController = 0;
-    if (TUnk80195D0C::IsSingletonCreated() == TTRUE)
-        iController = TUnk80195D0C::ms_pSingleton->GetLives();
+    if (ALivesManager::IsSingletonCreated() == TTRUE)
+        iController = ALivesManager::ms_pSingleton->GetLives();
     TFLOAT fPicW, fPicH;
     m_pUnk124->GetItemSize(fPicW, fPicH);
-    m_pUnk130 = new TUnk7F20E668(iController, fPicW, fPicH);
+    m_pUnk130 = new AHudCountIcon(iController, fPicW, fPicH);
     m_pUnk130->SetAttachment(7, 1);
     m_pUnk124->AddChildTail(m_pUnk130);
 
     TFLOAT fMin = 0.0f;
-    TFLOAT fY = fRowH + TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkE0 - fEntryH + fPicH;
+    TFLOAT fY = fRowH + AHudData::ms_pSingleton->m_pUnk2C->m_fUnkE0 - fEntryH + fPicH;
     fY = TMath::Max(fMin, fY);
-    m_pMenu->LayOut(0, fMin, fY, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkE4, pColours->m_fUnk164);
+    m_pMenu->LayOut(0, fMin, fY, AHudData::ms_pSingleton->m_pUnk2C->m_fUnkE4, pColours->m_fUnk164);
     TFLOAT fMenuW, fMenuH;
     m_pMenu->m_pUnkC->GetDimensions(fMenuW, fMenuH);
     m_pUnk128->SetDimensions(fMenuW * pColours->m_fUnk144, fEntryH);
@@ -105,16 +105,16 @@ void TUnk7F1C976C::Open()
                       (TINT)(pColours->m_afUnk150[2] * 255.0f) << 8 | 0xFF;
     m_pMenu->SetSubtitle(T2Locale::ms_pSingleton->GetString(0x172), uiTitle, pColours->m_fUnk160);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
-    TUnk7F1CAEC0::Open();
+    AInGameMenuScreen::Open();
     if (m_pMenu->m_pUnk68)
         m_pMenu->m_pUnk68->SetAttachment(5, 2);
 }
 
-void TUnk7F1C976C::Close()
+void AInGameQuitScreen::Close()
 {
 }
 
-TBOOL TUnk7F1C976C::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AInGameQuitScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_iCommand == 1 && m_fUnk12C > 1.0f) {
         m_iUnk08 = 0;
@@ -123,7 +123,7 @@ TBOOL TUnk7F1C976C::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TTRUE;
 }
 
-void TUnk7F1C976C::Update(TFLOAT a_fDeltaTime)
+void AInGameQuitScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -139,21 +139,21 @@ void TUnk7F1C976C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C976C::OnActivate()
+void AInGameQuitScreen::OnActivate()
 {
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
-    if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
+    if (APlayerManager::IsSingletonCreated() == TTRUE) {
         pPlayers->ReleaseAllButtons();
         pPlayers->TickPlayers();
     }
     g_oTheApp.SetUnk78(1);
 }
 
-void TUnk7F1C976C::OnDeactivate()
+void AInGameQuitScreen::OnDeactivate()
 {
 }
 
-void TUnk7F1C976C::MessageOkCallback(TUnk7F1C976C **a_ppScreen)
+void AInGameQuitScreen::MessageOkCallback(AInGameQuitScreen **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 0;
 }

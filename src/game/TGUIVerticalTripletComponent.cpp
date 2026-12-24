@@ -52,23 +52,23 @@ TGUIVerticalTripletComponent::~TGUIVerticalTripletComponent()
 void TGUIVerticalTripletComponent::InitialiseClass()
 {
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "top", TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "top", TNULL);
         ms_component_info.AddElementName(oName);
     }
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "middle", TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "middle", TNULL);
         ms_component_info.AddElementName(oName);
     }
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "bottom", TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "bottom", TNULL);
         ms_component_info.AddElementName(oName);
     }
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIVerticalTripletComponent", TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIVerticalTripletComponent", TNULL);
         ms_component_info.SetComponentName(oName);
     }
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "3x1 Vertical Stretch", TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "3x1 Vertical Stretch", TNULL);
         ms_component_info.SetComponentLabel(oName);
     }
     TGUIManager::AddComponentClass(&ms_component_info);

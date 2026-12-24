@@ -3,14 +3,14 @@
 
 #include "game/AWeapon.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AWeaponManager.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F1F53C4.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AMissileEffect.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
@@ -60,8 +60,8 @@ public:
     TINT m_iUnk34;              // 0x34
     TINT m_iUnk38;              // 0x38
     TINT m_iUnk3C;              // 0x3C
-    TUnk7F1E6BEC *m_pUnk40;     // 0x40
-    TUnk7F1E6BEC *m_pUnk44;     // 0x44
+    AMissileEffect *m_pUnk40;     // 0x40
+    AMissileEffect *m_pUnk44;     // 0x44
     AParticleEmitter *m_pUnk48;  // 0x48
     TFLOAT m_fUnk4C;            // 0x4C
     TFLOAT m_fUnk50;            // 0x50

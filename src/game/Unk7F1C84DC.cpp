@@ -3,7 +3,7 @@
 
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/TUnk7F1C84DC.h"
 #include "game/AApplication.h"
 #include "game/TUnk801956C0.h"
@@ -22,7 +22,7 @@ void TUnk7F1C84DC::Open()
     SetMenuMusic(1);
     SetMenuPaused(1);
     m_iUnk118 = 3;
-    TUnk7F1CAEC0::Open();
+    AInGameMenuScreen::Open();
 }
 
 void TUnk7F1C84DC::Close()

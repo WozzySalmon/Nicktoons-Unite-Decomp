@@ -1,4 +1,4 @@
-// Unit 0x7F1DB3D8-0x7F1DC898: TUnk7F1DB3D8 (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1DB3D8-0x7F1DC898: AWalkerGrabBeam (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -8,15 +8,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -32,7 +32,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -40,7 +40,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -60,7 +60,7 @@ static inline TBOOL HitIsCharacter(TUnk7F063540WaterBombResult *a_pHit)
     return a_pHit->m_pUnk34->GetClass()->IsA(pClass);
 }
 
-TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
+AWalkerGrabBeam::AWalkerGrabBeam(const TString8 &a_rName1, const TString8 &a_rName2, const TPString8 &a_rEffectName,
                            TFLOAT a_f1, TFLOAT a_f2, TFLOAT a_f3)
     : m_pOwner(TNULL)
     , m_oEffect(a_rEffectName, a_f1, a_f2, (a_f3 + 0.25f + 0.25f) * 0.33333334f)
@@ -79,7 +79,7 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
         m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
     }
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_glowgreen", 0);
         m_oEnd = pManager->CreateInstance(oName);
     }
@@ -90,7 +90,7 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
     m_oEnd->m_vUnk20 = TVector4(1.0f, 0.4f, 1.0f, 1.0f);
 }
 
-TUnk7F1DB3D8::~TUnk7F1DB3D8()
+AWalkerGrabBeam::~AWalkerGrabBeam()
 {
     if (m_oEnd != TNULL) {
         AModelInstance *pModel = m_oEnd;
@@ -106,7 +106,7 @@ TUnk7F1DB3D8::~TUnk7F1DB3D8()
     }
 }
 
-void TUnk7F1DB3D8::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
+void AWalkerGrabBeam::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     {
@@ -127,7 +127,7 @@ void TUnk7F1DB3D8::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     // are guesses, from TUnk7F1DC898Beam::Update, which declares and
     // uses this vector in the same place.
     TVector4 vHitPosition;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     if (ACollisionManager2::ms_pSingleton->CollideRay(a_rStart, vDirection, fLength, &oHits, pFilter,
                                                  TNULL, 0, -0x93, 0x27) != TNULL) {
         m_vUnk40 = a_rStart + vDirection * fLength;
@@ -150,7 +150,7 @@ void TUnk7F1DB3D8::Fire(const TVector4 &a_rStart, ANTCharEntity *a_pOwner)
     m_iUnk84 = 0;
 }
 
-void TUnk7F1DB3D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
+void AWalkerGrabBeam::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
 {
     if (m_iUnk7C == 0)
         return;
@@ -218,7 +218,7 @@ void TUnk7F1DB3D8::Update(const TVector4 &a_rVec, TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1DB3D8::CheckCharactersOnLine(TVector4 a_vTarget)
+void AWalkerGrabBeam::CheckCharactersOnLine(TVector4 a_vTarget)
 {
     if (m_iUnk84 != 0)
         return;
@@ -239,7 +239,7 @@ void TUnk7F1DB3D8::CheckCharactersOnLine(TVector4 a_vTarget)
     void *pFilter = TNULL;
     if (m_pOwner != TNULL)
         pFilter = m_pOwner->m_pUnk20;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     TUnk7F063540WaterBombResult *pHitA = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
         a_vTarget, vDirection, fLength, &oHits, pFilter, TNULL, 0, -0x93, 0x27);
     fLength = vDirection.Magnitude() + 0.075f;
@@ -291,7 +291,7 @@ found:
 // one would also leave its initialiser in .rodata).
 static const TFLOAT s_afUnk7F1DB3D8Weights[2] = {0.5f, 1.0f};
 
-void TUnk7F1DB3D8::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
+void AWalkerGrabBeam::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
 {
     TVector4 vDirection = m_vUnk40 - a_rTarget;
     TFLOAT fLength = vDirection.Magnitude();
@@ -314,7 +314,7 @@ void TUnk7F1DB3D8::StretchModels(const TVector4 &a_rTarget, TFLOAT a_fDeltaTime)
     m_oEnd->SetPosition(a_rTarget);
 }
 
-void TUnk7F1DB3D8::UpdateBillboards()
+void AWalkerGrabBeam::UpdateBillboards()
 {
     for (TINT i = 0; i < 2; i++)
         m_aoModels[i]->UpdateBillboard();

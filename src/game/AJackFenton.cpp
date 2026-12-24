@@ -13,14 +13,14 @@
 #include "game/AEnemySchedule.h"
 #include "game/AGndMotorComponent.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/ANTEntityManager.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F076068.h"
+#include "game/AExcludeEntityCallback.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/AWeaponGhostFist.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
@@ -28,7 +28,7 @@
 
 extern TPString8 lbl_801970AC __asm__("lbl_801970AC");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern TPString8 lbl_80196F84 __asm__("lbl_80196F84");
 
@@ -73,17 +73,17 @@ AJackFenton::AJackFenton()
     pChar->m_fUnk158 = 1.0f;
     pChar->m_fUnk15C = 1.0f;
 
-    void *pGlobal = TUnk8019599C::ms_pSingleton->m_pUnk00->m_pUnk14;
+    void *pGlobal = AGameplayData::ms_pSingleton->m_pUnk00->m_pUnk14;
     pChar->m_iUnk17C = (TINT)pGlobal;
     m_iUnk180 = (TINT)pGlobal;
 
     FindComponent<AGndMotorComponent>()->SetGroundFriction(1.0f);
     pChar->m_iUnk22C = 1;
 
-    m_pUnk3B4 = new TUnk7F1E5D34(pEntity, -1.0f);
+    m_pUnk3B4 = new ADizzyStars(pEntity, -1.0f);
 
     ANTWorldEntity *pJack = ANTWorldEntity::FindEntity(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack01", TNULL), TNULL));
     ((AAIBehaviour *)m_oComponents.GetBehaviour())->SetPathNode(pJack);
 
     TUnk80195D40::ms_pSingleton->AddShadow(pEntity, 1.5f);
@@ -187,7 +187,7 @@ void AJackFenton::Tick(TFLOAT a_fDeltaTime)
     m_aGloves[1]->SetFXMeshValues(m_oUnk430.GetUnk0(), 0, m_oUnk430.GetUnk4(), 0);
 
     if (IsAttacking() != 0) {
-        TUnk7F076068 oCallback(this);
+        AExcludeEntityCallback oCallback(this);
         TUINT32 uiCount;
         AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, 1.0f, &uiCount,
                                                                               &oCallback, 0, 0x1F4, 0);
@@ -389,7 +389,7 @@ void AJackFenton::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pE
 void AJackFenton::SetFrozen(TINT a_iUnk)
 {
     AEnemy::SetFrozen(a_iUnk);
-    TUnk7F1E5D34 *pEffect = m_pUnk3B4;
+    ADizzyStars *pEffect = m_pUnk3B4;
     if (pEffect->m_iUnk18 != 0)
         pEffect->Stop();
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);

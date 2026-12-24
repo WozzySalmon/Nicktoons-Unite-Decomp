@@ -12,7 +12,7 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk80195B4C.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk80195D48.h"
 #include "game/ACollisionManager2.h"
@@ -326,7 +326,7 @@ void AGoddardISD::FireMissile(TINT a_iUnk)
     vDirection.y = 0.0f;
     vDirection.Multiply(g_pUnk80195B4C->m_pUnk0->m_afUnk04[4]);
     vDirection.w = 1.0f;
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
+    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(4, oMatrix.GetTranslation(), vDirection);
     if (pShot != TNULL)
         pShot->m_pUnkA4 = this;
 }

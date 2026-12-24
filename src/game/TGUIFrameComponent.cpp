@@ -56,17 +56,17 @@ TGUIFrameComponent::~TGUIFrameComponent()
 
 void TGUIFrameComponent::InitialiseClass()
 {
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "topleft", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "topright", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "bottomleft", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "bottomright", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "top", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "bottom", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "left", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "right", 0));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "middle", 0));
-    ms_component_info.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIFrameComponent", 0));
-    ms_component_info.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "3x3 Frame", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "topleft", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "topright", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "bottomleft", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "bottomright", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "top", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "bottom", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "left", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "right", 0));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "middle", 0));
+    ms_component_info.SetComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIFrameComponent", 0));
+    ms_component_info.SetComponentLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "3x3 Frame", 0));
 
     TGUIManager::AddComponentClass(&ms_component_info);
 }

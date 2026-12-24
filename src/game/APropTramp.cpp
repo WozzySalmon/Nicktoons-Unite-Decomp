@@ -12,7 +12,7 @@
 #include "game/AMotorComponent.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/ASoundManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TRef.h"
@@ -154,7 +154,7 @@ void APropTramp::OnTouched(TObject &a_rObject, TVector4 *a_pUnk,
         }
         if (m_pUnk194 != TNULL) {
             m_pAnimD0->PlayAnimation(lbl_80196E4C);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL)
                 pAnim->SetSpeed(m_fUnk190);
         }
@@ -195,8 +195,8 @@ void APropTramp::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 vec;
+    m_pUnk194 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings vec;
     if (m_pUnk194->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), vec) == 1) {
         pSet->AddAnimation(m_pUnk194);
     } else {

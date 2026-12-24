@@ -1,5 +1,5 @@
 // Unit 0x7F1E5D34-0x7F1E69A4: the dizzy stars over a character's head,
-// TUnk7F1E5D34 (include/game/TUnk7F1E5D34.h).
+// ADizzyStars (include/game/ADizzyStars.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
@@ -9,7 +9,7 @@
 #include "toshi/TMath.h"
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
@@ -30,7 +30,7 @@ extern TPString8 lbl_80197088;
 // four floats each. A class member: the original has it before the
 // constructor's strings, where GCC 2.95 puts a global (a file-static
 // constant would come after the functions' constants).
-const TFLOAT TUnk7F1E5D34::ms_afStarDirections[5 * 4] = {
+const TFLOAT ADizzyStars::ms_afStarDirections[5 * 4] = {
     0.0f, 0.0f, 1.0f, 1.0f,
     0.866f, 0.0f, -0.5f, 1.0f,
     -0.866f, 0.0f, -0.5f, 1.0f,
@@ -57,7 +57,7 @@ static inline TMatrix44 Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_r
     return oResult;
 }
 
-TUnk7F1E5D34::TUnk7F1E5D34(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
+ADizzyStars::ADizzyStars(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
     : m_pOwner(a_pOwner)
     , m_iUnk18(0)
     , m_fHeight(a_fHeight)
@@ -92,23 +92,23 @@ TUnk7F1E5D34::TUnk7F1E5D34(ANTWorldEntity *a_pOwner, TFLOAT a_fHeight)
     }
 }
 
-TUnk7F1E5D34::~TUnk7F1E5D34()
+ADizzyStars::~ADizzyStars()
 {
     lbl_80195D78 = 0;
     lbl_80195D74 = TNULL;
     lbl_80195D70 = TNULL;
 }
 
-void TUnk7F1E5D34::Start()
+void ADizzyStars::Start()
 {
     m_iUnk18 = 1;
     lbl_80195D78++;
     if (lbl_80195D70 == TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197084, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem) {
             lbl_80195D70 = pSystem->GetEmitter(lbl_80197084);
-            pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            pSystem = AParticleManager::ms_pSingleton->StartEffect(
                 lbl_80197088, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             if (pSystem) {
                 lbl_80195D74 = pSystem->GetEmitter(lbl_80197088);
@@ -140,7 +140,7 @@ void TUnk7F1E5D34::Start()
     }
 }
 
-void TUnk7F1E5D34::Stop()
+void ADizzyStars::Stop()
 {
     m_iUnk18 = 0;
     for (TINT i = 0; i < 5; i++) {
@@ -167,7 +167,7 @@ void TUnk7F1E5D34::Stop()
     }
 }
 
-void TUnk7F1E5D34::Update(TFLOAT a_fDeltaTime)
+void ADizzyStars::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk18 == 0)
         return;

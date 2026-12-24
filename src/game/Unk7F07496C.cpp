@@ -1,10 +1,10 @@
 // Unit 0x7F07496C-0x7F074A30: loads data/EntityData.trb at start-up and
-// resolves its "Main" symbol into TUnk8019599C::ms_pSingleton.
+// resolves its "Main" symbol into AGameplayData::ms_pSingleton.
 
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TTRB.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk80195998.h"
 
 TTRB *TUnk80195998::ms_pTRB = TNULL;
@@ -18,7 +18,7 @@ void LoadEntityData()
             delete TUnk80195998::ms_pTRB;
         TUnk80195998::ms_pTRB = TNULL;
     } else {
-        TUnk8019599C::ms_pSingleton = (TUnk8019599C *)TUnk80195998::ms_pTRB->GetSymbolAddress("Main");
+        AGameplayData::ms_pSingleton = (AGameplayData *)TUnk80195998::ms_pTRB->GetSymbolAddress("Main");
     }
 }
 
@@ -28,5 +28,5 @@ void UnloadEntityData()
     if (TUnk80195998::ms_pTRB)
         delete TUnk80195998::ms_pTRB;
     TUnk80195998::ms_pTRB = TNULL;
-    TUnk8019599C::ms_pSingleton = TNULL;
+    AGameplayData::ms_pSingleton = TNULL;
 }

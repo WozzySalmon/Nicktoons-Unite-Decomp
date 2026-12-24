@@ -7,9 +7,9 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F1277E8.h"
+#include "game/ABombManager.h"
 #include "game/APropBomb.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
 

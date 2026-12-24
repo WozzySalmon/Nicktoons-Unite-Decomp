@@ -5,15 +5,15 @@
 #include "game/AAIDefaultSchedules.h"
 
 // Each schedule's task list, in the original's .rodata order.
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesPatrolTasks[3] = {{1, 0.0f}, {4, 0.0f}, {15, 2.3f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesRecoilTasks[2] = {{7, 0.0f}, {9, 1.0f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesKnockbackTasks[2] = {{7, 0.0f}, {10, 1.0f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesKnockdownTasks[2] = {{7, 0.0f}, {11, 1.0f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesDeathTasks[2] = {{7, 0.0f}, {16, 2.0f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesFreezeTasks[2] = {{7, 0.0f}, {15, 5.0f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesSmashedNormalTasks[2] = {{7, 0.0f}, {12, 0.5f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesSmashedShortTasks[2] = {{7, 0.0f}, {13, 0.5f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesSmashedLongTasks[2] = {{7, 0.0f}, {14, 0.5f}};
+extern const AAITask s_aAAIDefaultSchedulesPatrolTasks[3] = {{1, 0.0f}, {4, 0.0f}, {15, 2.3f}};
+extern const AAITask s_aAAIDefaultSchedulesRecoilTasks[2] = {{7, 0.0f}, {9, 1.0f}};
+extern const AAITask s_aAAIDefaultSchedulesKnockbackTasks[2] = {{7, 0.0f}, {10, 1.0f}};
+extern const AAITask s_aAAIDefaultSchedulesKnockdownTasks[2] = {{7, 0.0f}, {11, 1.0f}};
+extern const AAITask s_aAAIDefaultSchedulesDeathTasks[2] = {{7, 0.0f}, {16, 2.0f}};
+extern const AAITask s_aAAIDefaultSchedulesFreezeTasks[2] = {{7, 0.0f}, {15, 5.0f}};
+extern const AAITask s_aAAIDefaultSchedulesSmashedNormalTasks[2] = {{7, 0.0f}, {12, 0.5f}};
+extern const AAITask s_aAAIDefaultSchedulesSmashedShortTasks[2] = {{7, 0.0f}, {13, 0.5f}};
+extern const AAITask s_aAAIDefaultSchedulesSmashedLongTasks[2] = {{7, 0.0f}, {14, 0.5f}};
 
 // The allowed interrupts. File-local, so the compiler writes them at the end
 // of the unit, after the class name, as in the original.
@@ -25,9 +25,9 @@ static const TINT s_aiAAIDefaultSchedulesHitInterrupts[4] = {7, 0x10, 0x38, 0x5E
 // InitialiseClass. The task lists are declared without a size
 // (InitialiseClass reaches them with lis/addi), the interrupt list with its
 // size (reached through r13).
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesIdleTasks[];
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesFollowPlayerTasks[];
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesMoveToGoalTasks[];
+extern const AAITask s_aAAIDefaultSchedulesIdleTasks[];
+extern const AAITask s_aAAIDefaultSchedulesFollowPlayerTasks[];
+extern const AAITask s_aAAIDefaultSchedulesMoveToGoalTasks[];
 extern const TINT s_aiAAIDefaultSchedulesFreezeInterrupts[2];
 
 TClass *AAIDefaultSchedules::GetClass() const { return &ms_oClass; }
@@ -58,9 +58,9 @@ void AAIDefaultSchedules::InitialiseClass()
     lbl_8012CD70.Get(11)->SetSchedule(11, s_aAAIDefaultSchedulesSmashedLongTasks, 2, pHit, 4, "Default_SmashedLong");
 }
 
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesIdleTasks[1] = {{0xF, 0.3f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesFollowPlayerTasks[1] = {{6, 2.5f}};
-extern const TUnk7F1C2378Pair s_aAAIDefaultSchedulesMoveToGoalTasks[1] = {{4, 0.0f}};
+extern const AAITask s_aAAIDefaultSchedulesIdleTasks[1] = {{0xF, 0.3f}};
+extern const AAITask s_aAAIDefaultSchedulesFollowPlayerTasks[1] = {{6, 2.5f}};
+extern const AAITask s_aAAIDefaultSchedulesMoveToGoalTasks[1] = {{4, 0.0f}};
 extern const TINT s_aiAAIDefaultSchedulesFreezeInterrupts[2] = {4, 7};
 
 void AAIDefaultSchedules::DeinitialiseClass() {}
@@ -72,4 +72,4 @@ TClass AAIDefaultSchedules::ms_oClass("AAIDefaultSchedules", &TObject::ms_oClass
                                       AAIDefaultSchedules::DeinitialiseClass,
                                       0x10000, sizeof(AAIDefaultSchedules), 4);
 
-TUnk7F1C27E4Table<12> lbl_8012CD70 __asm__("lbl_8012CD70");
+AAIScheduleTable<12> lbl_8012CD70 __asm__("lbl_8012CD70");

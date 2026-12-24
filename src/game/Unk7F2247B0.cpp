@@ -1,10 +1,10 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F2247B0.h"
+#include "game/ASmokeParticles.h"
 #include "game/ARandom.h"
 
-TUnk7F2247B0::TUnk7F2247B0()
+ASmokeParticles::ASmokeParticles()
     : m_oFrames(4, 10), m_oFrameTimes(4, 10)
 {
     m_fUnk60 = 0.2f;
@@ -12,11 +12,11 @@ TUnk7F2247B0::TUnk7F2247B0()
     m_fFrameRate = 0.5f;
 }
 
-TUnk7F2247B0::~TUnk7F2247B0() {}
+ASmokeParticles::~ASmokeParticles() {}
 
 // Gives every particle a random place round the emitter (lower the faster
 // they age), a random age, frame and frame time.
-void TUnk7F2247B0::InitParticles()
+void ASmokeParticles::InitParticles()
 {
     TFLOAT fLifeTime = 1.0f / m_fUnk60;
     TRandom &rRandom = ARandom::GetSingleton()->m_oRandom;
@@ -32,14 +32,14 @@ void TUnk7F2247B0::InitParticles()
     }
 }
 
-void TUnk7F2247B0::Reset()
+void ASmokeParticles::Reset()
 {
     SetCount(0);
 }
 
-void TUnk7F2247B0::SetCount(TINT a_iCount)
+void ASmokeParticles::SetCount(TINT a_iCount)
 {
-    TUnk7F2220F8::SetCount(a_iCount);
+    APagedParticles::SetCount(a_iCount);
     if (!m_oFrames.SetCount(m_uiCount))
         m_uiCount = m_oFrames.GetCapacity();
     if (!m_oFrameTimes.SetCount(m_uiCount))
@@ -50,7 +50,7 @@ void TUnk7F2247B0::SetCount(TINT a_iCount)
 
 // Writes one quad per particle into the render batches, its texture
 // coordinates blended towards the next corner's by the frame time.
-void TUnk7F2247B0::Render()
+void ASmokeParticles::Render()
 {
     if (m_uiUnk2 == 0)
         return;
@@ -59,7 +59,7 @@ void TUnk7F2247B0::Render()
     TUINT i = 0;
     do {
         TINT iSize = GetDataSize(1);
-        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiBytesLeft, iSize, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -111,7 +111,7 @@ void TUnk7F2247B0::Render()
 // Ages the particles (an old one starts again round the emitter), lifts them
 // and moves them sideways at random, greys and fades them with age and steps
 // their sprite frames. Always TTRUE.
-TBOOL TUnk7F2247B0::Update(TFLOAT a_fDeltaTime)
+TBOOL ASmokeParticles::Update(TFLOAT a_fDeltaTime)
 {
     // DEADSTORE: nothing reads this 0.0f. A guess: only the match shows it, and
     // fFrame or fRise starting at 0.0f instead matches as well.

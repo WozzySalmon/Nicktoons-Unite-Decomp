@@ -31,7 +31,7 @@ public:
     TBOOL IsActive() const TSTRIPPED; // inline below; no copy in the original
 
     TINT m_iUnk150;                  // 0x150
-    TUnk7F022F6C *m_pAnimation154;   // 0x154
+    ANamedAnimation *m_pAnimation154;   // 0x154
     TFLOAT m_fUnk158;                // 0x158
     TRef<AModelInstance> m_oModel15C; // 0x15C
     TUnk7F1F6E64 m_oValue160;        // 0x160

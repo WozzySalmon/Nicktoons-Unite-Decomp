@@ -10,8 +10,8 @@
 #include "game/ARandom.h"
 #include "game/ASandy.h"
 #include "game/TUnk7F1B93D4.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195D14.h"
+#include "game/AGameplayData.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D48.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
@@ -123,7 +123,7 @@ void ASandyBehaviourEscort::HandleMessage(TObject *a_pSender, TINT a_iId, const 
         if (pOwner->m_fUnk178 <= 0.0f) {
             TVector4 vec = a_rcUnk - pOwner->m_vTranslation;
             vec.NormaliseXZ();
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pOwner->GetCentre(), vec, TTRUE);
             TUnk80195D48::ms_pSingleton->StartStunRing(pOwner);
             pOwner->AddLife(-GetAttackDamage(a_iId));
         }
@@ -158,7 +158,7 @@ TBOOL ASandyBehaviourEscort::GetEscortGoal(TVector4 &a_rOut)
     TFLOAT fMin = -fMax;
     TVector4 dir = TVector4::VEC_POSX;
     dir.RotateY(fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat());
-    dir *= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk08;
+    dir *= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk08;
     a_rOut = vec + dir;
     return TTRUE;
 }
@@ -185,9 +185,9 @@ void ASandyBehaviourEscort::ResetPathProgress()
 
 TBOOL ASandyBehaviourEscort::IsPlayerTooFar()
 {
-    TFLOAT f = TUnk80195D14::ms_pSingleton->GetClosestPlayerDistanceSq(
+    TFLOAT f = APlayerManager::ms_pSingleton->GetClosestPlayerDistanceSq(
         ((ANTCharEntity *)m_pUnk0C)->m_vTranslation, 1);
-    return f >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk0C * 1.1f;
+    return f >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk0C * 1.1f;
 }
 
 TBOOL ASandyBehaviourEscort::Unk7F0B558C()

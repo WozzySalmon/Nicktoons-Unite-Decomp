@@ -12,10 +12,10 @@ class TPString16Pool;
 // AApplication::CreateUnk59C4 gives it the pools. Not in the other Toshi
 // games (OpenBarnyard keeps the 8-bit pool in TUtil): the names are unknown.
 // The code is at the start of src/toshi/TStringManager.cpp.
-class TUnk80196050 {
+class TStringPools {
 public:
-    TUnk80196050();
-    ~TUnk80196050();
+    TStringPools();
+    ~TStringPools();
 
     // Creates the instance (returns TTRUE) and destroys it.
     static TBOOL Create();
@@ -28,7 +28,7 @@ public:
     static TPString8Pool *GetTPString8Pool();
     static TPString16Pool *GetTPString16Pool();
 
-    static TUnk80196050 *ms_pInstance __asm__("lbl_80196050");
+    static TStringPools *ms_pInstance __asm__("lbl_80196050");
 
     TINT m_iUnk00;                   // 0x0: not used here
     TPString8Pool *m_pString8Pool;   // 0x4

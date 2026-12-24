@@ -5,10 +5,10 @@
 #include "game/TUnk7F01D9B8.h"
 #include "game/TUnk7F01F154.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TEvent.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TQuaternion.h"
@@ -108,55 +108,55 @@ extern TVector4 s_afCameraTuning;
 
 // The GUI elements the HUD elements below allocate. Their constructors are
 // in other units; the sizes are the ones those constructors allocate.
-class TUnk7F204B5C : public TUnk7F204B5CData {
+class AGUIMaterialPicture : public TUnk7F204B5CData {
 public:
-    TUnk7F204B5C(const TCHAR *a_szName) __asm__("__12TUnk7F204B5CPCc");
-    void StartFade() __asm__("StartFade__12TUnk7F20DA24");
+    AGUIMaterialPicture(const TCHAR *a_szName) __asm__("__19AGUIMaterialPicturePCc");
+    void StartFade() __asm__("StartFade__9AGUIFader");
     TUINT8 m_aUnk98[0x124 - 0x98];
 };
 // Two floats passed by value to the HUD element constructors below (a
 // position and a size; the callers copy it word by word, so it has no
 // constructors of its own).
-struct TUnkHudPair {
-    TUnkHudPair() {}
-    TUnkHudPair(TFLOAT a_fX, TFLOAT a_fY) : x(a_fX), y(a_fY) {}
-    TUnkHudPair(const TUnkHudPair &a_rcOther) { *this = a_rcOther; }
+struct AHudPair {
+    AHudPair() {}
+    AHudPair(TFLOAT a_fX, TFLOAT a_fY) : x(a_fX), y(a_fY) {}
+    AHudPair(const AHudPair &a_rcOther) { *this = a_rcOther; }
     TFLOAT x;
     TFLOAT y;
 };
 
-class TUnk7F204E20 : public T2GUIElement {
+class ACharacterHud : public T2GUIElement {
 public:
-    TUnk7F204E20(TINT a_i0, TUnkHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
-                 TINT a_i4, TINT a_i5, TINT a_i6) __asm__("__12TUnk7F204E20P13APlayerEntityG8TVector2fffiii");
-    void ShowWeapon() __asm__("ShowWeapon__12TUnk7F204E20");
-    void ShowWeaponHeld() __asm__("ShowWeaponHeld__12TUnk7F204E20");
-    void ReleaseWeapon() __asm__("ReleaseWeapon__12TUnk7F204E20");
-    void ShowCharacter() __asm__("ShowCharacter__12TUnk7F204E20");
-    void StartFades() __asm__("StartFades__12TUnk7F204E20");
-    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F204E20i");
-    void SetFadeSpeeds(TFLOAT a_fValue) __asm__("SetFadeSpeeds__12TUnk7F204E20f");
-    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot) __asm__("SetWeaponAttachment__12TUnk7F204E20ii");
-    void SetWeaponScale(TFLOAT a_fScale) __asm__("SetWeaponScale__12TUnk7F204E20f");
+    ACharacterHud(TINT a_i0, AHudPair a_oSize, TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2,
+                 TINT a_i4, TINT a_i5, TINT a_i6) __asm__("__13ACharacterHudP13APlayerEntityG8TVector2fffiii");
+    void ShowWeapon() __asm__("ShowWeapon__13ACharacterHud");
+    void ShowWeaponHeld() __asm__("ShowWeaponHeld__13ACharacterHud");
+    void ReleaseWeapon() __asm__("ReleaseWeapon__13ACharacterHud");
+    void ShowCharacter() __asm__("ShowCharacter__13ACharacterHud");
+    void StartFades() __asm__("StartFades__13ACharacterHud");
+    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__13ACharacterHudi");
+    void SetFadeSpeeds(TFLOAT a_fValue) __asm__("SetFadeSpeeds__13ACharacterHudf");
+    void SetWeaponAttachment(TINT a_iAnchor, TINT a_iPivot) __asm__("SetWeaponAttachment__13ACharacterHudii");
+    void SetWeaponScale(TFLOAT a_fScale) __asm__("SetWeaponScale__13ACharacterHudf");
     // Refreshes the element from its player's id (0x4C->0x314).
-    void UpdateName() __asm__("UpdateName__12TUnk7F204E20");
+    void UpdateName() __asm__("UpdateName__13ACharacterHud");
     TUINT8 m_aUnk4C[0xC];  // 0x4C..0x57
     TINT m_iUnk58;         // 0x58
     TUINT8 m_aUnk5C[0x8];  // 0x5C..0x63
     TINT m_iUnk64;         // 0x64
     TUINT8 m_aUnk68[0x80 - 0x68]; // 0x68..0x7F
 };
-class TUnk7F20A894 : public TUnk7F204B5CData {
+class AHudLivesCounter : public TUnk7F204B5CData {
 public:
-    TUnk7F20A894();
-    void StartFades() __asm__("StartFades__12TUnk7F20A894");
-    void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__12TUnk7F20A894Ul");
-    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__12TUnk7F20A894i");
-    void SetFadeSpeed(TFLOAT a_fValue) __asm__("SetFadeSpeed__12TUnk7F20A894f");
+    AHudLivesCounter();
+    void StartFades() __asm__("StartFades__16AHudLivesCounter");
+    void SetTextColour(TUINT32 a_uiColour) __asm__("SetTextColour__16AHudLivesCounterUl");
+    void SetFadesRunning(TINT a_iFlag) __asm__("SetFadesRunning__16AHudLivesCounteri");
+    void SetFadeSpeed(TFLOAT a_fValue) __asm__("SetFadeSpeed__16AHudLivesCounterf");
     TUINT8 m_aUnk98[0x118 - 0x98];
 };
 // The text object embedded at the overlay-shadow element's 0xB8 (0x64
-// bytes, T2GUITextBox in game/TUnk7F20E4B0.h); only the fields this unit
+// bytes, T2GUITextBox in game/AGUIFadingText.h); only the fields this unit
 // writes are declared.
 class TUnk7F20E4B0Text {
 public:
@@ -169,10 +169,10 @@ public:
     TUINT8 m_aUnk60[0x4];
 };
 
-class TUnk7F20E4B0 : public T2GUIElement {
+class AGUIFadingText : public T2GUIElement {
 public:
-    TUnk7F20E4B0() __asm__("__12TUnk7F20E4B0");
-    virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__12TUnk7F20E4B0RfT1");
+    AGUIFadingText() __asm__("__14AGUIFadingText");
+    virtual void GetDimensions(TFLOAT &a_rX, TFLOAT &a_rY) __asm__("GetDimensions__14AGUIFadingTextRfT1");
     // Sets the font, the text and the scale.
     void SetUpText(TINT a_iFont, const TWCHAR *a_wszText, TFLOAT a_fScale);
 
@@ -184,22 +184,22 @@ public:
     TUINT8 m_aUnk90[0x28];      // 0x90..0xB7
     TUnk7F20E4B0Text m_oText;   // 0xB8..0x11B
 };
-// A stand-in of the menu picture (game/TUnk7F038C88.h has the real class);
+// A stand-in of the menu picture (game/AGUIPicture.h has the real class);
 // left out when that header came first.
-#ifndef GAME_TUNK7F038C88_H
-class TUnk7F038C88 : public TUnk7F204B5CData {
+#ifndef GAME_AGUIPICTURE_H
+class AGUIPicture : public TUnk7F204B5CData {
 public:
-    TUnk7F038C88() __asm__("__12TUnk7F038C88");
+    AGUIPicture() __asm__("__11AGUIPicture");
     // Set the size and the texture section of the picture (fn_7F038D1C,
     // fn_7F038D40); the picture is the T2GUIRectangle member at 0x58.
-    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__12TUnk7F038C88ff");
-    void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__12TUnk7F038C88P19T2GUITextureSection");
+    void SetSize(TFLOAT a_fWidth, TFLOAT a_fHeight) __asm__("SetSize__11AGUIPictureff");
+    void SetSection(class T2GUITextureSection *a_pSection) __asm__("SetSection__11AGUIPictureP19T2GUITextureSection");
     class T2GUIRectangle *GetPicture() { return (class T2GUIRectangle *)((TUINT8 *)this + 0x58); }
     virtual void Highlight();
     virtual void Unhighlight();
     virtual void UpdateEntry();
     virtual void Unk14();
-    // Slot 16: TUnk7F038B90::SetEnabled.
+    // Slot 16: AGUIMenuEntry::SetEnabled.
     virtual void SetEnabled(TBOOL a_bEnabled);
     virtual void HasText(TINT a_iUnk);
     TUINT8 m_aUnk98[0xC8 - 0x98];
@@ -207,11 +207,11 @@ public:
 #endif
 
 // The GUI manager whose root element is at 0x24.
-#include "game/TUnk80195DE0.h"
+#include "game/AInGameHud.h"
 
 // "Plankton" (the string in this unit): the walk-bar derived class whose
 // constructor is fn_7F01CAE0. It changes only its destructor.
-class TUnk7F01CAE0 : public TUnk7F017890 {
+class TUnk7F01CAE0 : public AWalkBarHudElement {
 public:
     TUnk7F01CAE0(void *a_pUnk);
     virtual ~TUnk7F01CAE0();
@@ -219,10 +219,10 @@ public:
 
 // "ScrewBit"/"WireBit": the HUD element with seven GUI elements and a
 // listener, whose constructor is fn_7F01CC28.
-class TUnk7F01CC28 : public AHudElement {
+class AScrewHudElement : public AHudElement {
 public:
-    TUnk7F01CC28();
-    virtual ~TUnk7F01CC28();
+    AScrewHudElement();
+    virtual ~AScrewHudElement();
 
     virtual TBOOL OnAttach();
     virtual void OnDetach();
@@ -241,16 +241,16 @@ public:
     void Unk7F01D1FC(TFLOAT a_fUnk);
 
     TGenericListener m_oListener;   // 0x18
-    TUnk7F204B5C *m_apElements[6]; // 0x2C..0x40
-    TUnk7F204B5C *m_pElement;      // 0x44
+    AGUIMaterialPicture *m_apElements[6]; // 0x2C..0x40
+    AGUIMaterialPicture *m_pElement;      // 0x44
 };
 
 // The single-GUI-element HUD element built by fn_7F01D234.
-class TUnk7F01D234 : public AHudElement {
+class ACharacterHudElement : public AHudElement {
 public:
-    TUnk7F01D234(TINT a_i0, TUnkHudPair a_oPos, TUnkHudPair a_oSize,
+    ACharacterHudElement(TINT a_i0, AHudPair a_oPos, AHudPair a_oSize,
                  TFLOAT a_f0, TFLOAT a_f1, TFLOAT a_f2, TINT a_i4, TINT a_i5, TINT a_i6);
-    virtual ~TUnk7F01D234();
+    virtual ~ACharacterHudElement();
 
     virtual TBOOL OnAttach();
     virtual void OnDetach();
@@ -272,7 +272,7 @@ public:
     TINT Unk7F01D5C8();
     TINT Unk7F01D5D4();
 
-    TUnk7F204E20 *m_pElement; // 0x18
+    ACharacterHud *m_pElement; // 0x18
 };
 
 // The HUD element built by fn_7F01D5E0, with a listener and one GUI element.
@@ -294,7 +294,7 @@ public:
     void SetFadeSpeeds(TFLOAT a_fValue);
 
     TGenericListener m_oListener;   // 0x18
-    TUnk7F20A894 *m_pElement;       // 0x2C
+    AHudLivesCounter *m_pElement;       // 0x2C
 };
 
 // The rectangles the overlay-shadow element keeps its two parts inside
@@ -312,10 +312,10 @@ public:
 };
 
 // The overlay-shadow HUD element built by fn_7F01DBCC.
-class TUnk7F01DBCC : public AHudElement {
+class APlayerMarkerHudElement : public AHudElement {
 public:
-    TUnk7F01DBCC(TINT a_iUnk);
-    virtual ~TUnk7F01DBCC();
+    APlayerMarkerHudElement(TINT a_iUnk);
+    virtual ~APlayerMarkerHudElement();
 
     virtual TBOOL OnAttach();
     virtual void OnDetach();
@@ -333,7 +333,7 @@ public:
     void SetMarkerText(const TWCHAR *a_wszText);
     // The character's head position on screen, scaled to the GUI's size
     // (returned by value: r3 is the result, r4 this).
-    TUnkHudPair GetHeadScreenPosition();
+    AHudPair GetHeadScreenPosition();
     void FlashText();
     // Stand-in for a stripped member whose two element names and int-to-float
     // conversion constant stay in .rodata after FlashText's constants.
@@ -350,15 +350,15 @@ public:
     TFLOAT m_fUnk1C;              // 0x1C
     TFLOAT m_fUnk20;              // 0x20
     TINT m_iUnk24;                // 0x24
-    TUnk7F20E4B0 *m_pElement28;   // 0x28
+    AGUIFadingText *m_pElement28;   // 0x28
     TINT m_iUnk2C;                // 0x2C
     TINT m_iUnk30;                // 0x30
     TINT m_iUnk34;                // 0x34
     TINT m_iUnk38;                // 0x38
     TUnk7F01DBCCRect *m_pUnk3C;   // 0x3C: set by the owner
     TUnk7F01DBCCRect *m_pUnk40;   // 0x40
-    TUnk7F038C88 *m_pElement44;  // 0x44
-    TUnk7F038C88 *m_pElement48;  // 0x48
+    AGUIPicture *m_pElement44;  // 0x44
+    AGUIPicture *m_pElement48;  // 0x48
     const TINT *m_piUnk4C;        // 0x4C: [0] an offset, [2] the scroll limit
     TINT m_iUnk50;                // 0x50
     TINT m_iUnk54;                // 0x54
@@ -366,7 +366,7 @@ public:
 };
 
 // "Vlad": the walk-bar derived class built by fn_7F01F00C.
-class TUnk7F01F00C : public TUnk7F017890 {
+class TUnk7F01F00C : public AWalkBarHudElement {
 public:
     TUnk7F01F00C(void *a_pUnk);
     virtual ~TUnk7F01F00C();

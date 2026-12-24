@@ -13,7 +13,7 @@
 #include "game/APlayerEntity.h"
 #include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 #include "toshi/TPString8.h"
 #include "toshi/TMatrix44.h"
 
@@ -61,7 +61,7 @@ void AProjectileWaterCannon::Update(TFLOAT a_fDeltaTime)
         }
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, 0, 0, 0, 0x16C, 0x27);
         if (pResult) {
@@ -100,7 +100,7 @@ void AProjectileWaterCannon::HitPlayersNearby(const TVector4 &a_rPosition)
         m_pUnk44 = TNULL;
     }
 
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80197078, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 
     TVector4 vHit;
     TVector4 vNormal;
@@ -140,10 +140,10 @@ void AProjectileWaterCannon::FireFrom(const TVector4 &a_rUnk10, const TVector4 &
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
     m_pUnk44 = static_cast<AParticleSystemGeneric *>(
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197080, m_vUnk10, vDirection, TTRUE));
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80197080, m_vUnk10, vDirection, TTRUE));
 
     AModelInstance *pModel;
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("fx_bubblebombwave", 0);
         pModel = pManager->CreateInstance(oName);

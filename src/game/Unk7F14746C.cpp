@@ -18,7 +18,7 @@ TUnk7F14746C::~TUnk7F14746C()
     }
 }
 
-void TUnk7F14746C::CreateGlow(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
+void TUnk7F14746C::CreateGlow(const TString8 &a_rName, AStaticMesh *a_pUnk, TINT a_iBone, TFLOAT a_fUnk)
 {
     m_pUnk04 = a_pUnk;
     m_iUnk08 = a_iBone;

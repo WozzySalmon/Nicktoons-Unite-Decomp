@@ -9,9 +9,9 @@
 #include "game/AJellyFishHarvesterSchedule.h"
 
 // Task lists built by other units.
-extern const TUnk7F1C2378Pair lbl_80197E28[] __asm__("lbl_80197E28");
-extern const TUnk7F1C2378Pair lbl_80197E30[] __asm__("lbl_80197E30");
-extern const TUnk7F1C2378Pair lbl_80197E38[] __asm__("lbl_80197E38");
+extern const AAITask lbl_80197E28[] __asm__("lbl_80197E28");
+extern const AAITask lbl_80197E30[] __asm__("lbl_80197E30");
+extern const AAITask lbl_80197E38[] __asm__("lbl_80197E38");
 
 // The int table after the vtable and the class name.
 static const TINT s_aiUnkTasksJF[12] = {
@@ -107,4 +107,4 @@ TClass AJellyFishHarvesterSchedule::ms_oClass("AJellyFishHarvesterSchedule", &AE
                                               AJellyFishHarvesterSchedule::DeinitialiseClass,
                                               0x10000, sizeof(AJellyFishHarvesterSchedule), 4);
 
-TUnk7F1C27E4Table<3> g_oUnk80128CDC;
+AAIScheduleTable<3> g_oUnk80128CDC;

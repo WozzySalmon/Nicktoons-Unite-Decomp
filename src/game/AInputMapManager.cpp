@@ -143,7 +143,7 @@ TBOOL AInputMapManager::ReadControlsData()
 
 void AInputMapManager::InitGamepadDoodads()
 {
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     T2Locale *pStrings = T2Locale::ms_pSingleton;
     BindDoodad(0x10001, TPString8::Create(pPool, "DPadUp"), (TINT)pStrings->GetString(0x39D));
     BindDoodad(0x10002, TPString8::Create(pPool, "DPadRight"), (TINT)pStrings->GetString(0x39E));
@@ -176,7 +176,7 @@ void AInputMapManager::InitGamepadDoodads()
 
 void AInputMapManager::InitCommandMap()
 {
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     T2Locale *pStrings = T2Locale::ms_pSingleton;
     m_oCommandMap.Insert(-1, Command(TPString8::Create(pPool, "Unknown"), 0, 0x0));
     m_oCommandMap.Insert(0, Command(TPString8(TNULL), 0, 0x0));

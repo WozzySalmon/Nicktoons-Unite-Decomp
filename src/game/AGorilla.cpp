@@ -17,7 +17,7 @@
 #include "game/ARandom.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/AEntityHash.h"
 #include "game/AGorillaBehaviour.h"
 #include "game/AGorillaSchedule.h"
@@ -46,7 +46,7 @@ static TPString8Static s_strAGorillaShakeCamera = "ShakeCamera";
 static TPString8Static s_strAGorillaSmashImpact = "smashImpact";
 
 AGorilla::AGorilla()
-    : AFriendEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "gorilla"))
+    : AFriendEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "gorilla"))
 {
     m_fUnk2F0 = 0.0f;
     CreateBaseComponents();
@@ -214,7 +214,7 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
     if (pFrame->GetClass() == pClass) {
         if (pFrame->m_strName == s_strAGorillaShakeCamera.m_oString) {
             if (m_ucUnkB8 & 0x10)
-                TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
+                ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
             TMatrix44 oLeft;
             TMatrix44 oRight;
             {
@@ -228,8 +228,8 @@ void AGorilla::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TVector4 avHands[2];
             avHands[0] = oLeft.GetTranslation();
             avHands[1] = oRight.GetTranslation();
-            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
-            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
+            AShockwaveManager::ms_pSingleton->StartShockwave(this, 0x37, &avHands[0], 0, 1.0f, 16.0f, -90.0f, 0.35f);
+            AShockwaveManager::ms_pSingleton->StartShockwave(this, 0x37, &avHands[1], 0, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strAGorillaSmashImpact.m_oString) {
             SmashGround();
         }

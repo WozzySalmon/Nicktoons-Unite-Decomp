@@ -11,8 +11,8 @@
 #include "game/AEntityParams.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F14A874.h"
-#include "game/TUnk80195C20.h"
+#include "game/ARewardPickups.h"
+#include "game/AProjectileManager.h"
 #include "game/ANTEntityManager.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -155,13 +155,13 @@ void APropBreakable::Break()
     TVector4 vDir = TVector4::VEC_ZERO;
     TVector4 vPos = GetTranslation();
     if (m_str258.GetString8().Length() != 0)
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(m_str258, vPos, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(m_str258, vPos, TVector4::VEC_NEGY, TTRUE);
 
     if (m_iUnk25C != 0xC) {
         AProjectileDebris *aDebris[10];
         for (TINT i = 0; i < 10; i++) {
             vDir = GetRandomThrowVelocity(2, m_fUnk250, m_fUnk254, 4);
-            aDebris[i] = (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Fire(7, vPos, vDir);
+            aDebris[i] = (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, vPos, vDir);
             if (aDebris[i]) {
                 aDebris[i]->SetMaterial(m_iUnk25C, TVector4(1.0f, 1.0f, 1.0f, 1.0f));
                 aDebris[i]->m_pUnk40 = this;
@@ -190,7 +190,7 @@ void APropBreakable::HitOwner(ANTWorldEntity *a_pEntity, TINT a_iUnk)
 void APropBreakable::DropPickup()
 {
     TVector4 vUnk = GetRandomThrowVelocity(2, 3.0f, 6.0f, 4);
-    ANTWorldEntity *pPickup = TUnk7F14A874::ms_pSingleton->TakePickup(m_iUnk260);
+    ANTWorldEntity *pPickup = ARewardPickups::ms_pSingleton->TakePickup(m_iUnk260);
     if (pPickup) {
         // Slot 74 is the pickup's: it is passed this and the offset.
         APickup2 *pAnimated = static_cast<APickup2 *>(pPickup);
@@ -249,8 +249,8 @@ void APropBreakable::ResetPickupState()
 void APropBreakable::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk288 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk288 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     if (m_pUnk288->Create(&lbl_80196E78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1) {
         pSet->AddAnimation(m_pUnk288);
     } else {

@@ -8,7 +8,7 @@
 #include "game/APickupNickTokenSilver.h"
 #include "game/APickupNickTokenGold.h"
 #include "game/APickupSubquestToken.h"
-#include "game/TUnk7F14A874.h"
+#include "game/ARewardPickups.h"
 #include "game/ANTEntityManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -40,17 +40,17 @@ static ANTWorldEntity *CreateRewardPickup(TINT a_iIndex, TINT)
     }
 }
 
-TUnk7F14A874::TUnk7F14A874()
+ARewardPickups::ARewardPickups()
 {
     m_apPickups = TNULL;
     m_iCount = 0;
 }
 
-TUnk7F14A874::~TUnk7F14A874()
+ARewardPickups::~ARewardPickups()
 {
 }
 
-void TUnk7F14A874::CreatePickups()
+void ARewardPickups::CreatePickups()
 {
     m_iCount = 0;
     for (TINT i = 0; i < 9; i++)
@@ -70,14 +70,14 @@ void TUnk7F14A874::CreatePickups()
     }
 }
 
-void TUnk7F14A874::DestroyPickups()
+void ARewardPickups::DestroyPickups()
 {
     if (this->m_apPickups != TNULL)
         TFree(this->m_apPickups);
     this->m_apPickups = TNULL;
 }
 
-ANTWorldEntity *TUnk7F14A874::TakePickup(TINT a_iIndex)
+ANTWorldEntity *ARewardPickups::TakePickup(TINT a_iIndex)
 {
     if (a_iIndex == 10)
         return TNULL;
@@ -169,7 +169,7 @@ void APickupUnlimitedPower::OnVisibilityChanged(TBOOL a_bOn)
         if (a_bOn) {
             for (TINT i = 0; i < 2; i++) {
                 TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-                m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
             }
         } else {
@@ -205,7 +205,7 @@ void APickupUnlimitedPower::SetPickupFrozen(TINT a_iUnk)
             for (TINT i = 0; i < 2; i++) {
                 if (m_apEffects[i] == TNULL) {
                     TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-                    m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                    m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                         aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
                 }
             }
@@ -221,7 +221,7 @@ void APickupUnlimitedPower::Activate()
     if (m_ucUnkB8 & 0x10) {
         for (TINT i = 0; i < 2; i++) {
             TPString8 aNames[2] = { g_str8019716C, g_str80197170 };
-            m_apEffects[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            m_apEffects[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 aNames[i], m_vTranslation, i == 0 ? TVector4::VEC_NEGY : TVector4::VEC_POSY, 1);
         }
     }

@@ -6,7 +6,7 @@
 #include <new>
 #include "game/ACrystalIce.h"
 #include "game/ARandom.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
@@ -17,7 +17,7 @@ TDEFINE_CLASS(ACrystalIce, ACrystal, 0x10000, 16);
 ACrystalIce::ACrystalIce()
     : ACrystal()
 {
-    const TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    const APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fUnk18 = pInner->m_fUnk18;
     TFLOAT fUnk1C = pInner->m_fUnk1C;
 
@@ -46,7 +46,7 @@ void ACrystalIce::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection)
     TFLOAT fTwoPi = g_fTwoPi;
     oTransform.RotateY2(fTwoPi * pRandom->GetFloat());
 
-    TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pInner->m_fUnk20;
     TFLOAT fNeg = -fMin;
     oTransform.RotateX2(fNeg + (fMin - fNeg) * pRandom->GetFloat());

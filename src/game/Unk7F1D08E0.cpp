@@ -1,15 +1,15 @@
 // Unit 0x7F1D08E0-0x7F1D3A94: the weapon upgrade menu's lists (the class
 // declarations are in include/game/AWeaponUpgradeInfoState.h and
-// include/game/TUnk7F1D08E0.h).
+// include/game/AWeaponUpgradeList.h).
 #include <new>
 #include "toshi/TColor.h"
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F1D08E0.h"
+#include "game/AWeaponUpgradeList.h"
 #include "game/AWeaponUpgradeState.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D1C.h"
+#include "game/APlayerManager.h"
+#include "game/ATokenManager.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/ASoundManager.h"
 #include "toshi/TMath.h"
@@ -56,9 +56,9 @@ static inline TUINT32 PackColourBytes(TUINT8 a_uiR, TUINT8 a_uiG, TUINT8 a_uiB, 
     return (a_uiR << 24) | (a_uiG << 16) | (a_uiB << 8) | a_uiA;
 }
 
-// --- TUnk7F1D08E0 ---
+// --- AWeaponUpgradeList ---
 
-TUnk7F1D08E0::TUnk7F1D08E0(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
+AWeaponUpgradeList::AWeaponUpgradeList(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_iUnk60,
                            TFLOAT a_fWidth, TFLOAT a_fHeight)
     : m_ppItems(TNULL), m_iCount(0), m_iUnk5C(a_iUnk5C), m_iUnk60(a_iUnk60), m_fWidth(a_fWidth),
       m_fHeight(a_fHeight), m_iUnk6C(a_iUnk6C), m_iUnk70(a_iUnk70), m_pUnk74(TNULL), m_pUnk78(TNULL),
@@ -70,7 +70,7 @@ TUnk7F1D08E0::TUnk7F1D08E0(TINT a_iUnk6C, TINT a_iUnk70, TINT a_iUnk5C, TINT a_i
         m_apUnk90[i] = TNULL;
 }
 
-TUnk7F1D08E0::~TUnk7F1D08E0()
+AWeaponUpgradeList::~AWeaponUpgradeList()
 {
     m_oStack.Clear();
     for (TINT i = 0; i < m_iCount; i++) {
@@ -123,10 +123,10 @@ TUnk7F1D08E0::~TUnk7F1D08E0()
     }
 }
 
-void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
+void AWeaponUpgradeList::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
 {
     TINT iColourA = m_iUnk5C;
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     TINT iCharacter = pPlayers->GetPlayer(GetPlayerIndex())->m_iUnk314;
     TINT iColourB;
     if (iCharacter == 4) {
@@ -137,9 +137,9 @@ void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     } else {
         // A second pointer to the manager (reusing pPlayers gives the
         // array address its own register).
-        TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pManager = APlayerManager::ms_pSingleton;
         m_iUnkB0 = pManager->m_aiControllers[GetPlayerIndex()];
-        iColourB = TUnk80195D14::ms_pSingleton->GetColour(iCharacter);
+        iColourB = APlayerManager::ms_pSingleton->GetColour(iCharacter);
         m_iUnkB4 = 1;
         m_iUnk9C = 1;
     }
@@ -253,7 +253,7 @@ void TUnk7F1D08E0::CreatePanel(T2GUIElement *a_pParent, TBOOL a_bUnk)
     SetCaption(m_strUnkA4.GetString(0));
 }
 
-void TUnk7F1D08E0::SetTitle(const TWCHAR *a_wszText)
+void AWeaponUpgradeList::SetTitle(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pUnk88;
     pText->m_pUnk4C = (void *)a_wszText;
@@ -264,7 +264,7 @@ void TUnk7F1D08E0::SetTitle(const TWCHAR *a_wszText)
     pText2->m_iUnk5C = 1;
 }
 
-void TUnk7F1D08E0::SetHint(const TWCHAR *a_wszText)
+void AWeaponUpgradeList::SetHint(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pUnk8C;
     pText->m_pUnk4C = (void *)a_wszText;
@@ -275,7 +275,7 @@ void TUnk7F1D08E0::SetHint(const TWCHAR *a_wszText)
     pText2->m_iUnk5C = 1;
 }
 
-void TUnk7F1D08E0::SetCaption(const TWCHAR *a_wszText)
+void AWeaponUpgradeList::SetCaption(const TWCHAR *a_wszText)
 {
     T2GUITextBox *pText = m_pUnkA0;
     pText->m_pUnk4C = (void *)a_wszText;
@@ -286,14 +286,14 @@ void TUnk7F1D08E0::SetCaption(const TWCHAR *a_wszText)
     pText2->m_iUnk5C = 1;
 }
 
-TINT TUnk7F1D08E0::GetTokenCount()
+TINT AWeaponUpgradeList::GetTokenCount()
 {
     if (GetCharacter() != 4)
-        return TUnk80195D1C::ms_pSingleton->GetTokens(GetCharacter());
+        return ATokenManager::ms_pSingleton->GetTokens(GetCharacter());
     return 0;
 }
 
-void TUnk7F1D08E0::StartPanelFadeOut()
+void AWeaponUpgradeList::StartPanelFadeOut()
 {
     if (m_iUnkB8 == 5) {
         m_iUnkB8 = 3;
@@ -313,7 +313,7 @@ void TUnk7F1D1780::SetAlpha(TFLOAT a_fAlpha)
     m_uiValue = (uiR << 24) | (uiG << 16) | (uiB << 8) | iAlpha;
 }
 
-void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
+void AWeaponUpgradeList::Tick(TFLOAT a_fDeltaTime)
 {
     const TFLOAT fPulseBase = 0.9f;
     if (m_iUnk9C == 1) {
@@ -325,7 +325,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_pUnkA0->m_iUnk3C = MakeColour(0xFF, 0xFF, 0, (TINT)(m_fUnkC0 * 255.0f));
         }
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         SetPanelColours(-1, pPlayers->GetColour(GetCharacter()));
         for (TINT i = 0; i < 2; i++)
             m_apUnk90[i]->Show();
@@ -403,7 +403,7 @@ void TUnk7F1D08E0::Tick(TFLOAT a_fDeltaTime)
         ((T2GUIElement *)m_ppItems[i])->Tick(a_fDeltaTime);
 }
 
-void TUnk7F1D08E0::SetPanelAlpha(TFLOAT a_fAlpha)
+void AWeaponUpgradeList::SetPanelAlpha(TFLOAT a_fAlpha)
 {
     for (TINT i = 0; i < m_oStack.GetCount(); i++) {
         TUINT32 uiColour = (*m_oStack.At(i))->m_iUnk3C;
@@ -415,7 +415,7 @@ void TUnk7F1D08E0::SetPanelAlpha(TFLOAT a_fAlpha)
     }
 }
 
-void TUnk7F1D08E0::ScrollTo(TINT a_iSelected)
+void AWeaponUpgradeList::ScrollTo(TINT a_iSelected)
 {
     for (TINT i = 0; i < m_iCount; i++) {
         T2GUIElement *pItem = (T2GUIElement *)m_ppItems[i];
@@ -491,7 +491,7 @@ void TUnk7F1D08E0::ScrollTo(TINT a_iSelected)
     SelectItem(iSelected);
 }
 
-void TUnk7F1D08E0::SelectItem(TINT a_iIndex)
+void AWeaponUpgradeList::SelectItem(TINT a_iIndex)
 {
     TUINT32 uiColour = m_iUnk60;
     TUINT32 uiR = uiColour >> 24;
@@ -501,13 +501,13 @@ void TUnk7F1D08E0::SelectItem(TINT a_iIndex)
     m_ppItems[a_iIndex]->SetSelected(TTRUE, ((uiR + 20) << 24) | ((uiG + 20) << 16) | ((uiB + 20) << 8) | uiA);
 }
 
-TBOOL TUnk7F1D08E0::IsOwner(const TInputInterface::InputEvent *a_pEvent)
+TBOOL AWeaponUpgradeList::IsOwner(const TInputInterface::InputEvent *a_pEvent)
 {
     TINT iSource = (TINT)a_pEvent->m_pSource;
     return m_iUnkB0 == iSource;
 }
 
-TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AWeaponUpgradeList::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (IsOwner(a_pEvent)) {
         if (a_pEvent->m_eEventType == 0 || a_pEvent->m_eEventType == 2) {
@@ -577,10 +577,10 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
                     ASoundManager::ms_pSingleton->PlayCue(5);
                     return TTRUE;
                 case 0x3F: {
-                    TUnk7F1D2778 *pItem = m_ppItems[m_iUnkC4];
+                    AWeaponUpgradeItem *pItem = m_ppItems[m_iUnkC4];
                     TINT iWeapon = pItem->m_iUnk9C;
-                    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-                    if (pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) != 2) {
+                    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
+                    if (pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) != 2) {
                         AWeaponUpgradeInfoState *pInfo = new AWeaponUpgradeInfoState();
                         pInfo->SetWeapon(iWeapon, m_ppItems[m_iUnkC4]->m_strUnkA8.m_pBuffer);
                         AGameStateController::ms_pSingleton->Unk7F011918(pInfo);
@@ -595,7 +595,7 @@ TBOOL TUnk7F1D08E0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F1D08E0::ClearPlayer()
+void AWeaponUpgradeList::ClearPlayer()
 {
     m_pUnk74->SetColourA(g_uiUnk801974B8);
     m_pUnk74->SetColourB(g_uiUnk801974BC);
@@ -609,9 +609,9 @@ void TUnk7F1D08E0::ClearPlayer()
     }
 }
 
-void TUnk7F1D08E0::SetPlayer(TINT a_iController)
+void AWeaponUpgradeList::SetPlayer(TINT a_iController)
 {
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     m_iUnkB0 = a_iController;
     m_iUnkB4 = 1;
     m_iUnk9C = 1;
@@ -629,7 +629,7 @@ void TUnk7F1D08E0::SetPlayer(TINT a_iController)
     SetCaption(m_strUnkA4.GetString(0));
 }
 
-void TUnk7F1D08E0::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
+void AWeaponUpgradeList::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
 {
     m_iUnk60 = a_iColourB;
     m_iUnk5C = a_iColourA;
@@ -637,14 +637,14 @@ void TUnk7F1D08E0::SetPanelColours(TINT a_iColourA, TINT a_iColourB)
     m_pUnk74->SetColourB(m_iUnk60);
 }
 
-TINT TUnk7F1D08E0::GetCharacter()
+TINT AWeaponUpgradeList::GetCharacter()
 {
     if (m_iUnkB0 != 0)
-        return TUnk80195D14::ms_pSingleton->GetCharacterOfController(m_iUnkB0);
+        return APlayerManager::ms_pSingleton->GetCharacterOfController(m_iUnkB0);
     return 4;
 }
 
-const TWCHAR *TUnk7F1D08E0::GetCharacterTitle()
+const TWCHAR *AWeaponUpgradeList::GetCharacterTitle()
 {
     switch (GetCharacter()) {
     case 0:
@@ -661,21 +661,21 @@ const TWCHAR *TUnk7F1D08E0::GetCharacterTitle()
     }
 }
 
-TBOOL TUnk7F1D08E0::CanUpgradeSelected()
+TBOOL AWeaponUpgradeList::CanUpgradeSelected()
 {
     return m_ppItems[m_iUnkC4]->IsFullyUpgraded() == 0;
 }
 
-TFLOAT TUnk7F1D08E0::GetWantedAlpha()
+TFLOAT AWeaponUpgradeList::GetWantedAlpha()
 {
     if (m_iUnk9C == 1)
         return 1.0f;
     return 0.5f;
 }
 
-// --- TUnk7F1D2778 ---
+// --- AWeaponUpgradeItem ---
 
-TUnk7F1D2778::TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner)
+AWeaponUpgradeItem::AWeaponUpgradeItem(AWeaponUpgradeList *a_pOwner)
     : m_pUnk4C(TNULL), m_pUnk50(TNULL), m_pUnk54(TNULL), m_pUnk58(TNULL), m_fUnk8C(0.0f),
       m_iUnkA0(0), m_pUnkA4(a_pOwner), m_iUnkB4(0), m_iUnkB8(0)
 {
@@ -685,7 +685,7 @@ TUnk7F1D2778::TUnk7F1D2778(TUnk7F1D08E0 *a_pOwner)
     }
 }
 
-TUnk7F1D2778::~TUnk7F1D2778()
+AWeaponUpgradeItem::~AWeaponUpgradeItem()
 {
     if (m_pUnk4C) {
         m_pUnk4C->RemoveFromParent();
@@ -715,7 +715,7 @@ TUnk7F1D2778::~TUnk7F1D2778()
     }
 }
 
-TBOOL TUnk7F1D2778::IsFullyUpgraded()
+TBOOL AWeaponUpgradeItem::IsFullyUpgraded()
 {
     return m_iUnkB8 > 2;
 }
@@ -732,7 +732,7 @@ const TWCHAR *g_pwszUnk80195D24 __asm__("lbl_80195D24") = TS16_LITERAL("\000?\00
 // rest of its copy). It is file-local: the original has no out-of-line
 // copy (an inline member of a class whose vtable this unit writes gets
 // one after the static initialiser, with its 0.75f).
-static inline void UpdateLevelText(TUnk7F1D2778 *a_pThis)
+static inline void UpdateLevelText(AWeaponUpgradeItem *a_pThis)
 {
     const TWCHAR *pText = a_pThis->m_strUnk90.GetString(0);
     T2GUITextBox *pLabel = a_pThis->m_pUnk50;
@@ -744,7 +744,7 @@ static inline void UpdateLevelText(TUnk7F1D2778 *a_pThis)
     pLabel->m_iUnk5C = 1;
 }
 
-void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
+void AWeaponUpgradeItem::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TINT a_iUnkA0)
 {
     m_iUnkA0 = a_iUnkA0;
     m_iUnk9C = a_iUnk9C;
@@ -811,8 +811,8 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     AddChildTail(m_pUnk50);
 
     TINT iWeapon = m_iUnk9C;
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    m_iUnkB8 = m_iUnkB4 = pManager->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) + 1;
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
+    m_iUnkB8 = m_iUnkB4 = pManager->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) + 1;
     UpdateUpgradeBars();
 
     T2GUITextureSection *pHighlight = Unk7F2AECAC("HighlightBar");
@@ -827,27 +827,27 @@ void TUnk7F1D2778::Create(TINT a_iText, const TCHAR *a_szName, TINT a_iUnk9C, TI
     SetDimensions(fW, 48.0f);
 }
 
-TBOOL TUnk7F1D2778::AddUpgradeTokens(TINT a_iAmount)
+TBOOL AWeaponUpgradeItem::AddUpgradeTokens(TINT a_iAmount)
 {
     if (m_iUnkB8 <= 2) {
-        TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+        AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
         TINT iTotal = pManager->GetPhaseShiftValue(m_iUnk9C, m_iUnkB8);
         TINT iWeapon = m_iUnk9C;
-        TUnk80195C40 *pManager2 = TUnk80195C40::ms_pSingleton;
-        TINT iHave = pManager2->GetUses(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon);
+        AWeaponManager *pManager2 = AWeaponManager::ms_pSingleton;
+        TINT iHave = pManager2->GetUses(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon);
         TINT iAmount = TMath::Min(a_iAmount, iTotal - iHave);
         a_iAmount = iAmount;
         TINT iAvailable = m_pUnkA4->GetTokenCount();
         a_iAmount = TMath::Min(a_iAmount, iAvailable);
         if (a_iAmount > 0) {
-            TUnk80195C40 *pManager3 = TUnk80195C40::ms_pSingleton;
+            AWeaponManager *pManager3 = AWeaponManager::ms_pSingleton;
             TINT iNow = pManager3->AddUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, a_iAmount);
-            TUnk80195D1C *pCoins = TUnk80195D1C::ms_pSingleton;
+            ATokenManager *pCoins = ATokenManager::ms_pSingleton;
             pCoins->RemoveTokens(m_pUnkA4->GetCharacter(), a_iAmount);
             if (iNow >= iTotal) {
-                TUnk80195C40 *pManager4 = TUnk80195C40::ms_pSingleton;
+                AWeaponManager *pManager4 = AWeaponManager::ms_pSingleton;
                 pManager4->SetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, 0);
-                TUnk80195C40 *pManager5 = TUnk80195C40::ms_pSingleton;
+                AWeaponManager *pManager5 = AWeaponManager::ms_pSingleton;
                 pManager5->SetLevel(m_pUnkA4->GetPlayerIndex(), m_iUnk9C, m_iUnkB8);
                 m_iUnkB8 = m_iUnkB8 + 1;
                 ASoundManager::ms_pSingleton->PlayCue(0xAA);
@@ -862,7 +862,7 @@ TBOOL TUnk7F1D2778::AddUpgradeTokens(TINT a_iAmount)
     return TFALSE;
 }
 
-void TUnk7F1D2778::UpdateUpgradeBars()
+void AWeaponUpgradeItem::UpdateUpgradeBars()
 {
     if ((TUINT32)m_iUnkB8 <= 2) {
         TINT i = 0;
@@ -871,8 +871,8 @@ void TUnk7F1D2778::UpdateUpgradeBars()
             m_apUnk5C[i]->m_iUnk3C = g_uiUnk801974C4;
             m_apUnk68[i]->m_iUnk3C = g_uiUnk801974C8;
         }
-        TINT iTotal = TUnk80195C40::ms_pSingleton->GetPhaseShiftValue(m_iUnk9C, m_iUnkB8);
-        TINT iHave = TUnk80195C40::ms_pSingleton->GetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C);
+        TINT iTotal = AWeaponManager::ms_pSingleton->GetPhaseShiftValue(m_iUnk9C, m_iUnkB8);
+        TINT iHave = AWeaponManager::ms_pSingleton->GetUses(m_pUnkA4->GetPlayerIndex(), m_iUnk9C);
         TFLOAT fRatio = (TFLOAT)iHave / (TFLOAT)iTotal;
         if (i <= 2) {
             m_apUnk5C[i]->SetDimensions(m_aUnk74[i].x * fRatio, m_aUnk74[i].y);
@@ -900,7 +900,7 @@ void TUnk7F1D2778::UpdateUpgradeBars()
     }
 }
 
-void TUnk7F1D2778::SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour)
+void AWeaponUpgradeItem::SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour)
 {
     if (m_pUnk58) {
         TBOOL bShow = TFALSE;
@@ -919,7 +919,7 @@ void TUnk7F1D2778::SetSelected(TBOOL a_bSelected, TUINT32 a_uiColour)
     }
 }
 
-void TUnk7F1D2778::Render()
+void AWeaponUpgradeItem::Render()
 {
     TINT iR, iG, iB, iAlphaChild, iAlpha;
     TUINT32 uiColour = m_iUnk3C;
@@ -962,7 +962,7 @@ void TUnk7F1D2778::Render()
     T2GUIElement::Render();
 }
 
-void TUnk7F1D2778::Tick(TFLOAT a_fDeltaTime)
+void AWeaponUpgradeItem::Tick(TFLOAT a_fDeltaTime)
 {
     T2GUIRectangle *pElement = m_pUnk58;
     if (pElement->IsVisible() && m_iUnkA0 == 0) {
@@ -974,14 +974,14 @@ void TUnk7F1D2778::Tick(TFLOAT a_fDeltaTime)
     T2GUIElement::Tick(a_fDeltaTime);
 }
 
-TBOOL TUnk7F1D2778::IsWeaponUnlocked()
+TBOOL AWeaponUpgradeItem::IsWeaponUnlocked()
 {
     TINT iWeapon = m_iUnk9C;
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    return pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon);
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
+    return pManager->IsUnlocked(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon);
 }
 
-void TUnk7F1D0668::Clear()
+void AGUIElementStack::Clear()
 {
     m_iLast = -1;
 }

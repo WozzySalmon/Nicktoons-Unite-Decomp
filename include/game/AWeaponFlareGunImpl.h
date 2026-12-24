@@ -7,7 +7,7 @@
 
 #include "toshi/Defines.h"
 
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195C40.h"
+#include "game/AGameplayData.h"
+#include "game/AWeaponManager.h"
 
 #endif

@@ -5,7 +5,7 @@
 #include "game/TUnk7F062634.h"
 #include "toshi/T2DynamicVector.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 class APropStamper : public AWorldPropAnimated {
     TDECLARE_CLASS();
@@ -39,8 +39,8 @@ public:
     TINT m_iUnk174;                                        // 0x174
     TFLOAT m_fUnk178;                                      // 0x178
     TFLOAT m_fUnk17C;                                      // 0x17C
-    TUnk7F022F6C *m_pUnk180;                               // 0x180
-    TUnk7F022F6C *m_pUnk184;                               // 0x184
+    ANamedAnimation *m_pUnk180;                               // 0x180
+    ANamedAnimation *m_pUnk184;                               // 0x184
     TUINT8 m_aUnk188[0x8];                                 // 0x188
     TVector4 m_vUnk190;                                    // 0x190
     T2DynamicVector<ANTWorldEntity *> m_oUnk1A0;            // 0x1A0

@@ -18,10 +18,10 @@
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TRandom.h"
@@ -217,7 +217,7 @@ void APhaseSoldier::StartSummon()
     oQuat.MatToQuat(pChar->GetTransform());
     TINT iTarget = m_aiTargets604[ARandom::GetSingleton()->m_oRandom.GetInt(m_iTargetCount600)];
     APhaseSoldierBehaviour *pBehaviour = GetSoldierBehaviour();
-    TUnk7F0C4380 *pSummoned = TUnk80195AE0::GetSingleton()->SpawnEnemy(
+    TUnk7F0C4380 *pSummoned = AEnemyManager::GetSingleton()->SpawnEnemy(
         iTarget, GetTranslation() + vDir, oQuat, 0, 0, TNULL, 2, 0, 1);
     pBehaviour->AddClone(static_cast<APhaseSoldier *>(static_cast<void *>(pSummoned)));
 }
@@ -235,7 +235,7 @@ TBOOL APhaseSoldier::CanSummon()
     m_iTargetCount600 = 0;
     for (TUINT i = 0; i < 4; i++) {
         m_aiTargets604[i] = -1;
-        if (TUnk80195AE0::ms_pSingleton->GetNumWaiting(g_aiPhaseSoldierTargets[i]) > 0) {
+        if (AEnemyManager::ms_pSingleton->GetNumWaiting(g_aiPhaseSoldierTargets[i]) > 0) {
             m_aiTargets604[m_iTargetCount600] = g_aiPhaseSoldierTargets[i];
             m_iTargetCount600 = m_iTargetCount600 + 1;
         }
@@ -291,14 +291,14 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(-5.0f);
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
+            TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
             pChar->m_pAnimD0->GetModelRef()->GetBoneMatrix(m_iUnk404, oMatrix);
             oDir = oMatrix.AsBasisVector3(BASISVECTOR_RIGHT);
             oDir.NormaliseXZ();
             oDir.Multiply(5.0f);
-            pProjectile = TUnk80195C20::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
+            pProjectile = AProjectileManager::ms_pSingleton->Fire(5, oMatrix.GetTranslation(), oDir);
             if (pProjectile != TNULL)
                 pProjectile->m_pUnkA4 = pChar;
         }
@@ -307,7 +307,7 @@ void APhaseSoldier::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, v
         } else if (pFrame->m_strName == s_strImpactEnd.m_oString) {
             m_iUnk40C = 0;
         } else if (pFrame->m_strName == s_strShockwave.m_oString) {
-            TUnk80195D50::ms_pSingleton->StartShockwave(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
+            AShockwaveManager::ms_pSingleton->StartShockwave(this, 0x4E, &m_vTranslation, 1, 1.0f, 16.0f, -90.0f, 0.35f);
         } else if (pFrame->m_strName == s_strSoundImpactPS.m_oString) {
             PlayHitSound(-1);
         }

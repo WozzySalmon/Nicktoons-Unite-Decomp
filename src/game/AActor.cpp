@@ -8,8 +8,8 @@
 #include "game/ASoundManager.h"
 #include "game/AProjectileVlad.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195C20.h"
+#include "game/ABossData.h"
+#include "game/AProjectileManager.h"
 #include "game/TUnk7F19D954.h"
 #include "toshi/TStringManager.h"
 
@@ -40,7 +40,7 @@ TBOOL AActor::SetInSequence(TINT a_iUnk1, ASSeq *a_pUnk2, TINT a_iUnk3)
 
 TBOOL AActor::ConnectToModel(const TString8 &a_rString, TINT a_iId)
 {
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rString);
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound = pManager->FindType(&strName);
 
@@ -100,7 +100,7 @@ void AActor::OnHandBreakpoint(AAnimatableObject *a_pObject, AAnimationBreakpoint
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile = (AProjectileVlad *)
-        TUnk80195C20::ms_pSingleton->Fire(0x13, vPosition, vDirection);
+        AProjectileManager::ms_pSingleton->Fire(0x13, vPosition, vDirection);
     if (pProjectile)
         pProjectile->SetActor(this);
 }

@@ -14,10 +14,10 @@
 #include "game/APropPickupable.h"
 #include "game/APlayerInputComponent.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk8019599C.h"
+#include "game/ACameraController.h"
+#include "game/AGameplayData.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195F00.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/AWeaponShrinkGunTargets.h"
@@ -108,7 +108,7 @@ void ADeathZone::PostCreate()
             break;
         ANTWorldEntity *pFound;
         {
-            TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_astrUnkD0[i], 0);
+            TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), m_astrUnkD0[i], 0);
             pFound = ANTWorldEntity::FindEntity(oName);
         }
         if (pFound)
@@ -183,7 +183,7 @@ TVector4 ADeathZone::GetClosestRespawnPoint() const
     TFLOAT fBestSq = lbl_801984EC;
     for (TINT i = 0; i < 15; i++) {
         if (m_apUnk184[i]) {
-            TVector4 vRef = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+            TVector4 vRef = ACameraController::ms_pSingleton->m_vUnk1A0;
             TFLOAT fDistSq = TVector4::DistanceSq(vRef, m_apUnk184[i]->m_vTranslation);
             if (fDistSq < fBestSq) {
                 fBestSq = fDistSq;
@@ -286,7 +286,7 @@ void ADeathZone::UpdateVictim(ADeathZoneEntry *a_pEntry, TFLOAT a_fDeltaTime)
     TFLOAT fScale = -Unk7F312390(a_pEntry->m_fUnk10 * lbl_801984D0);
     TVector4 oVector = s_aADeathZoneUnk8012B260 * fScale;
     a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = oVector;
-    if (a_pEntry->m_fUnk10 >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk00 && fScale <= 0.1f && fScale >= -0.1f) {
+    if (a_pEntry->m_fUnk10 >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk00 && fScale <= 0.1f && fScale >= -0.1f) {
         a_pEntry->m_pUnk08->m_pAnimD0->GetModelRef()->m_vUnk50 = TVector4::VEC_ZERO;
         a_pEntry->m_pUnk08->m_iUnk22C = 0;
         a_pEntry->m_pUnk08->m_iUnk2CC = 0;

@@ -99,4 +99,4 @@ void AJellyFishBehaviour::HandleMessage(TObject *, TINT a_iId, const TVector4 &)
 // Stand-in for the stripped inline function that leaves -1.0f here.
 TFLOAT AJellyFishBehaviour::UnkStrippedFloat() { return -1.0f; }
 
-inline void AJellyFishBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *) {}
+inline void AJellyFishBehaviour::SetSelectedEnemy(AAIEnemyNode *) {}

@@ -22,7 +22,7 @@ TDEFINE_CLASS_NORUNTIME(AWeaponGhostPhaseable, AWeapon, 0x10000, 1);
 
 AWeaponGhostPhaseable::AWeaponGhostPhaseable(const TPString8 &a_rModelName)
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     m_iUnk14 = 0x41;
     {
         TString8 oName(a_rModelName.GetString8().m_pBuffer, 0);

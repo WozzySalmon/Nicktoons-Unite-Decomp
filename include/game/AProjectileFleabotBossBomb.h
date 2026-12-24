@@ -6,7 +6,7 @@
 #include "game/AProjectile.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 
 // A 0x70-byte projectile named by the unit's "AProjectileFleabotBossBomb"
 // string: an AProjectile with an owner at 0x40, a splash effect at 0x44, the
@@ -42,7 +42,7 @@ public:
     TINT m_iUnk54;                     // 0x54
     TFLOAT m_fUnk58;                   // 0x58
     AParticleSystemGeneric *m_pUnk5C;         // 0x5C
-    TUnk7F1E16F0 m_oUnk60;             // 0x60..0x6F
+    AProjectileShadow m_oUnk60;             // 0x60..0x6F
 };
 
 inline void AProjectileFleabotBossBomb::SetBone(TINT a_iBone)

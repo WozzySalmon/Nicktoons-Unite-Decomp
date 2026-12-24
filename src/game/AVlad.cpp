@@ -18,14 +18,14 @@
 #include "game/TUnk7F074AB4.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACamera.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195D14.h"
+#include "game/AEnemyManager.h"
+#include "game/ABossData.h"
+#include "game/AProjectileManager.h"
+#include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F0C4380.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "game/AEntityParams.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAIBehaviour.h"
@@ -105,15 +105,15 @@ AVlad::AVlad()
     TUnk80195D40::ms_pSingleton->AddShadow(static_cast<ANTCharEntity *>(this), 1.5f);
     m_iUnk420 = GetModel(this)->GetBone(TString8("c_r_hand"));
     m_iUnk424 = GetModel(this)->GetBone(TString8("c_l_hand"));
-    m_pUnk4AC = new TUnk7F1E5D34(this, -1.2f);
-    SetHudElement((TUnk7F01C4FC *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
+    m_pUnk4AC = new ADizzyStars(this, -1.2f);
+    SetHudElement((AHarvesterWalkBar *)new TUnk7F01F00C(static_cast<ANTCharEntity *>(this)));
     FindPoints();
-    if (TUnk80195AE0::ms_pSingleton->GetNumWaiting(0xF) <= 3)
-        TUnk80195AE0::ms_pSingleton->CreateEnemies(0xF, 4);
+    if (AEnemyManager::ms_pSingleton->GetNumWaiting(0xF) <= 3)
+        AEnemyManager::ms_pSingleton->CreateEnemies(0xF, 4);
     CreateVoice();
     Unk7F0C3BF4(0x265);
-    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk04,
-                TUnk80195718::ms_pSingleton->m_pUnk14->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk14->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnk14->m_fUnk04,
+                AVoiceData::ms_pSingleton->m_pUnk14->m_fUnk08);
 }
 
 AVlad::~AVlad()
@@ -131,26 +131,26 @@ void AVlad::FindPoints()
     TString8 oName;
     for (TINT i = 0; i < 4; i++) {
         oName.Format("Vlad_0%d", i);
-        ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), oName));
+        ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), oName));
         m_apUnk460[i] = pEntity;
     }
-    m_apSummonPoints[0] = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Summon_00"));
-    m_apSummonPoints[1] = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Summon_01"));
-    m_apSummonPoints[2] = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Summon_03"));
-    m_apSummonPoints[3] = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Summon_04"));
+    m_apSummonPoints[0] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_00"));
+    m_apSummonPoints[1] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_01"));
+    m_apSummonPoints[2] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_03"));
+    m_apSummonPoints[3] = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "Summon_04"));
 }
 
 void AVlad::Tick(TFLOAT a_fDeltaTime)
 {
     ANTCharEntity *pChar = static_cast<ANTCharEntity *>(this);
-    TUnk7F074AC0 *pComponents = &m_oComponents;
+    AEntityComponentList *pComponents = &m_oComponents;
     if (pComponents->m_pUnk14->m_iUnk10 != 0) {
         pChar->ANTCharEntity::Tick(a_fDeltaTime);
         return;
     }
 
     T2DynamicVector<ANTCharEntity *> *pNearby = &m_oVec480;
-    TUnk7F1E939C *pFists = &m_oUnk4B0;
+    AVladFistAttack *pFists = &m_oUnk4B0;
     void *pTarget = static_cast<AAIBehaviour *>((void *)pComponents->m_pBehaviour)->GetSelectedEnemy();
     if (IsDead() != 0 && GetState() != 0x83) {
         OnDeath();
@@ -209,11 +209,11 @@ void AVlad::Tick(TFLOAT a_fDeltaTime)
             break;
         }
     }
-    if (pNearby->Size() < (TINT)TUnk80195D14::ms_pSingleton->GetNumControlled()) {
+    if (pNearby->Size() < (TINT)APlayerManager::ms_pSingleton->GetNumControlled()) {
         for (TINT i = 0; i < 4; i++) {
-            if (TUnk80195D14::ms_pSingleton->FindByCharacter(i) &&
-                TUnk80195D14::ms_pSingleton->FindByCharacter(i)->IsPlayerControlled()) {
-                ANTCharEntity *pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(i);
+            if (APlayerManager::ms_pSingleton->FindByCharacter(i) &&
+                APlayerManager::ms_pSingleton->FindByCharacter(i)->IsPlayerControlled()) {
+                ANTCharEntity *pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(i);
                 pNearby->PushBack(pPlayer);
             }
         }
@@ -374,7 +374,7 @@ void AVlad::FireAtTarget()
     vDirection.Normalise();
     vDirection.Multiply(g_pUnk80195B1C->m_pUnk10->m_fUnk8);
     AProjectileVlad *pProjectile =
-        (AProjectileVlad *)TUnk80195C20::ms_pSingleton->Fire(0x13, vHand, vDirection);
+        (AProjectileVlad *)AProjectileManager::ms_pSingleton->Fire(0x13, vHand, vDirection);
     if (pProjectile)
         pProjectile->SetActor((AActor *)static_cast<ANTCharEntity *>(this));
     m_iUnk428++;
@@ -639,12 +639,12 @@ void AVlad::SummonMinions()
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
         ANTWorldEntity *pJack = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Jack04")));
-        TUnk7F0C4380 *pSummoned = TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(
+            TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Jack04")));
+        TUnk7F0C4380 *pSummoned = AEnemyManager::ms_pSingleton->Unk7F0C4380Default(
             0xF, m_apSummonPoints[iBest]->m_vTranslation, g_oIdentityQuat, pJack, iOne);
         pSummoned->m_oComponents.m_pUnk14->StartAlert();
     }
-    SayMaybe(0x266, TUnk80195718::ms_pSingleton->m_pUnk14->m_iUnk0C);
+    SayMaybe(0x266, AVoiceData::ms_pSingleton->m_pUnk14->m_iUnk0C);
 }
 
 void AVlad::ChoosePosition()
@@ -692,7 +692,7 @@ void AVlad::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 
 void AVlad::StopHelperEffect()
 {
-    TUnk7F1E939C *pHelper = &m_oUnk4B0;
+    AVladFistAttack *pHelper = &m_oUnk4B0;
     if (pHelper->m_iUnk3C != 0)
         pHelper->Cancel();
 }
@@ -726,7 +726,7 @@ void AVlad::SetFrozen(TINT a_iUnk)
     static_cast<ANTWorldEntity *>(this)->SetVisible(a_iUnk ^ 1);
     if (m_pShield410->IsUp() != 0)
         m_pShield410->Lower();
-    TUnk7F1E5D34 *pEffect = m_pUnk4AC;
+    ADizzyStars *pEffect = m_pUnk4AC;
     if (pEffect->m_iUnk18 != 0)
         pEffect->Stop();
     AEnemy::SetFrozen(a_iUnk);

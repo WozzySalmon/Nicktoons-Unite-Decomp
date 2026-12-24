@@ -20,8 +20,8 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/T2DataVector.h"
 #include "game/AGameLoader.h"
 #include "game/T2GUIFontManager.h"
-#include "game/TUnk801956B4.h"
-#include "game/TUnk80195D1C.h"
+#include "game/AJoinManager.h"
+#include "game/ATokenManager.h"
 #include "game/SaveLoadSKU.h"
 #include "game/TResetMonitor.h"
 #include "game/A2GUIRenderer.h"
@@ -32,9 +32,9 @@ template <> void T2DataVector<ASoundSample>::Clear();
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TThread.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195DE0.h"
+#include "game/AInGameHud.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "toshi/TRenderInterface.h"
 #include "game/ASoundManager.h"
@@ -56,14 +56,14 @@ void fn_8003A67C(void);
 void fn_80041F0C(void);
 TINT fn_7F245788(void) __asm__("Create__14ALocaleManager");
 }
-extern TBOOL (*g_pfnIsVisible)(TUnk7F2458BC *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
+extern TBOOL (*g_pfnIsVisible)(ADebugDisplay *) __asm__("_12T2GUIElement.ms_pfnIsVisible");
 
 class TUnk80195678 {
 public:
     TINT m_unk00[5];
     TINT m_unk14;
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }
-    static TUnk80195678 *ms_pSingleton __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+    static TUnk80195678 *ms_pSingleton __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 };
 
 // Globals from other files, not identified yet.
@@ -99,7 +99,7 @@ public:
 
 class TUnk7F2AC354 {
 public:
-    void Unk7F2AC354(TUnk7F2458BC *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
+    void Unk7F2AC354(ADebugDisplay *a_pUnk) __asm__("AddChildTail__12T2GUIElementP12T2GUIElement");
 };
 // TUnk7F2BA68C (made by fn_7F2BA7A4, kept in lbl_80196140) is declared in
 // game/T2GUIElement.h: a second definition here made ProDG write an empty
@@ -130,18 +130,18 @@ extern TUnk8019606C *lbl_8019606C __asm__("_t10TSingleton1Z16TKernelInterface.ms
     static NAME *GetSingleton() { return ms_pSingleton; }                 \
     static NAME *ms_pSingleton __asm__(LABEL)
 
-class TUnk80195F10 {
+class AAssetStreaming {
 public:
-    TUnk80195F10(); // fn_7F23EF68, 0x418 bytes
-    ~TUnk80195F10(); // fn_7F23EFE8
-    void Update() __asm__("RunJobs__12TUnk80195F10"); // fn_7F23F04C
-    UNK_SINGLETON_STATICS(TUnk80195F10, "_t10TSingleton1Z12TUnk80195F10.ms_pSingleton");
+    AAssetStreaming(); // fn_7F23EF68, 0x418 bytes
+    ~AAssetStreaming(); // fn_7F23EFE8
+    void Update() __asm__("RunJobs__15AAssetStreaming"); // fn_7F23F04C
+    UNK_SINGLETON_STATICS(AAssetStreaming, "_t10TSingleton1Z15AAssetStreaming.ms_pSingleton");
     TINT m_unk00[0x418 / 4];
 };
 class TUnk801958A0 {
 public:
-    void UnloadAll() __asm__("UnloadAll__12TUnk7F05EF50"); // fn_7F05F45C
-    void Update() __asm__("UpdateLoading__12TUnk7F05EF50");      // fn_7F05F9DC
+    void UnloadAll() __asm__("UnloadAll__13AModelManager"); // fn_7F05F45C
+    void Update() __asm__("UpdateLoading__13AModelManager");      // fn_7F05F9DC
     UNK_SINGLETON_STATICS(TUnk801958A0, "lbl_801958A0");
 };
 class AMusicManager {
@@ -152,19 +152,19 @@ public:
     UNK_SINGLETON_STATICS(AMusicManager, "lbl_80195710");
     TINT m_unk00[0x48 / 4];
 };
-class TUnk80195698 {
+class ACheatManager {
 public:
-    TUnk80195698(); // fn_7F026E40, 0x38 bytes
-    ~TUnk80195698(); // fn_7F026E88
-    UNK_SINGLETON_STATICS(TUnk80195698, "_12TUnk80195698.ms_pSingleton");
+    ACheatManager(); // fn_7F026E40, 0x38 bytes
+    ~ACheatManager(); // fn_7F026E88
+    UNK_SINGLETON_STATICS(ACheatManager, "_13ACheatManager.ms_pSingleton");
     TINT m_unk00[0x38 / 4];
 };
-class TUnk80195D0C { // vtable at 0x8
+class ALivesManager { // vtable at 0x8
 public:
-    TUnk80195D0C() __asm__("__12TUnk80195D0C"); // fn_7F1C5420, 0xC bytes
-    UNK_SINGLETON_STATICS(TUnk80195D0C, "lbl_80195D0C");
+    ALivesManager() __asm__("__13ALivesManager"); // fn_7F1C5420, 0xC bytes
+    UNK_SINGLETON_STATICS(ALivesManager, "lbl_80195D0C");
     TINT m_unk00[2];
-    virtual ~TUnk80195D0C();
+    virtual ~ALivesManager();
 };
 extern "C" {
 void FreeFonts() __asm__("FreeFonts__Fv");
@@ -316,7 +316,7 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
     ATextureLibraryManager::ms_pSingleton->Init();
     PrintMemInfo("9", TNULL);
 
-    m_pUnk20 = new TUnk7F013380;
+    m_pUnk20 = new ALoadingIcon;
     return TApplication::OnCreate(argc, argv);
 }
 
@@ -342,26 +342,26 @@ void AApplication::InitApp()
     m_pUnk48->SetMasterVolume(0xFF);
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "Music");
         pUnk->SetCategoryVolume(oName, m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk4, 0.0f);
     }
     TFLOAT fUnk = m_pUnk68->m_pUnkC->m_oUnkC0.m_fUnk0;
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "GUI");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "GUI");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "VO");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "VO");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
     {
         TUnk7F03AE80 *pUnk = m_pUnk48;
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "InGame");
         pUnk->SetCategoryVolume(oName, fUnk, 0.0f);
     }
-    new TUnk80195C40;
+    new AWeaponManager;
     PrintMemInfo("10", TNULL);
     m_pUnk20->Update(0.0f);
     if (!CallbackABC())
@@ -371,18 +371,18 @@ void AApplication::InitApp()
     m_pUnk20->Update(0.0f);
     LoadTRB(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
     LoadHudData();
-    new TUnk80195D0C;
-    new TUnk80195D1C;
+    new ALivesManager;
+    new ATokenManager;
     PrintMemInfo("12", TNULL);
     m_pUnk20->Update(0.0f);
-    new TUnk80195F10;
+    new AAssetStreaming;
     PrintMemInfo("13", TNULL);
-    m_pUnk60 = new TUnk801956A0;
+    m_pUnk60 = new AInputDeviceManager;
     if (!m_pUnk60->Init())
         return;
 
-    new TUnk801956B4;
-    new TUnk80195698;
+    new AJoinManager;
+    new ACheatManager;
     PrintMemInfo("14", TNULL);
     m_unkC4 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_fonts.ttl");
     m_unkC8 = ATextureLibraryManager::ms_pSingleton->LoadLibrary("data/matlibs/gui_dialogs.ttl");
@@ -394,22 +394,22 @@ void AApplication::InitApp()
     LoadFonts();
     PrintMemInfo("16", TNULL);
     m_pUnk20->Update(0.0f);
-    m_pUnkD0 = new TUnk7F2458BC;
+    m_pUnkD0 = new ADebugDisplay;
     ((TUnk7F2AC354 *)lbl_80196140->m_pRootElement)->Unk7F2AC354(m_pUnkD0);
     m_pUnkD0->SetAttachment(8, 8);
     m_pUnkD0->m_uiFlags &= ~1;
     m_pUnk3C = new TUnk7F028A38;
-    m_pUnk54 = new TUnk7F0154C0;
+    m_pUnk54 = new AHudElementManager;
     if (!m_pUnk54->Init())
         return;
 
-    new TUnk80195DE0;
-    m_pUnk34 = new TUnk7F01FCE8;
+    new AInGameHud;
+    m_pUnk34 = new ACameraManager;
     if (!m_pUnk34->Init())
         return;
 
     PrintMemInfo("17", TNULL);
-    m_pUnk28 = new TUnk7F02FA7C;
+    m_pUnk28 = new AVibratorManager;
     if (!m_pUnk28->CreateVibrators())
         return;
 
@@ -420,17 +420,17 @@ void AApplication::InitApp()
         return;
 
     PrintMemInfo("19", TNULL);
-    m_pUnk30 = new TUnk7F21D4E8;
+    m_pUnk30 = new AParticleManager;
     m_pUnk30->CreatePools();
     PrintMemInfo("20", TNULL);
     PrintMemInfo("21", TNULL);
     m_pUnk20->Update(0.0f);
     m_pRandom = new ARandom;
-    m_pUnk40 = new TUnk7F05EF50;
+    m_pUnk40 = new AModelManager;
     m_pUnk44 = new AEntityHash;
     TUnk801956AC::GetSingleton()->Unk7F028C7C();
     PrintMemInfo("23", TNULL);
-    m_pUnk50 = new TUnk7F02132C;
+    m_pUnk50 = new AAnimatableObjectManager;
     if (!m_pUnk50->Init("data/animBPs.trb"))
         return;
 
@@ -441,13 +441,13 @@ void AApplication::InitApp()
 
     TUnk7F043640 *pGui;
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "gui");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "gui");
         pGui = TUnk7F043640::Find(oName);
     }
     bool bGui = !pGui->Unk1();
     TUnk7F043640 *pMusic;
     {
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "music");
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), "music");
         pMusic = TUnk7F043640::Find(oName);
     }
     bool bMusic = !pMusic->Unk1();
@@ -469,7 +469,7 @@ void AApplication::InitApp()
     pUnk->CheckCardAtStart();
     AGameStateController::ms_pSingleton->Unk7F011918(pUnk);
     m_pUnk20->Update(0.0f);
-    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
     PrintMemInfo("END AApplication::InitApp", TNULL);
 }
@@ -505,7 +505,7 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
     // Limits the frame time to m_unk80 (0.25 seconds).
     if (a_fDeltaTime > m_unk80)
         a_fDeltaTime = m_unk80;
-    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
     m_fUnk84 = lbl_8019606C->m_pUnk10->m_TotalTime;
 
@@ -518,8 +518,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 m_unk1C = 1;
             }
         } else {
-            if (TUnk80195F10::IsSingletonCreated())
-                TUnk80195F10::GetSingleton()->Update();
+            if (AAssetStreaming::IsSingletonCreated())
+                AAssetStreaming::GetSingleton()->Update();
             if (TUnk801958A0::IsSingletonCreated())
                 TUnk801958A0::GetSingleton()->Update();
             if (m_pUnk60)
@@ -528,8 +528,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                 m_pUnk5C->Update(a_fDeltaTime);
             if (lbl_80196140)
                 lbl_80196140->Update(a_fDeltaTime);
-            if (TUnk801956B4::IsSingletonCreated())
-                TUnk801956B4::GetSingleton()->Update(a_fDeltaTime);
+            if (AJoinManager::IsSingletonCreated())
+                AJoinManager::GetSingleton()->Update(a_fDeltaTime);
 
             if (!m_unk78 && m_unk7C) {
                 if (m_pUnk58)
@@ -548,8 +548,8 @@ TBOOL AApplication::OnUpdate(TFLOAT a_fDeltaTime)
                     m_pUnk28->UpdateVibrators(a_fDeltaTime);
                 if (m_pUnk2C)
                     m_pUnk2C->Update(a_fDeltaTime);
-                if (TUnk80195DE0::IsSingletonCreated())
-                    TUnk80195DE0::GetSingleton()->Update(a_fDeltaTime);
+                if (AInGameHud::IsSingletonCreated())
+                    AInGameHud::GetSingleton()->Update(a_fDeltaTime);
                 if (m_pUnk30)
                     m_pUnk30->AddTime(a_fDeltaTime);
                 if (m_pUnk64)
@@ -604,7 +604,7 @@ TBOOL AApplication::OnDestroy()
             m_pUnk58 = TNULL;
         }
         delete lbl_80196140->GetUnk00();
-        delete TUnk80195DE0::ms_pSingleton;
+        delete AInGameHud::ms_pSingleton;
         if (m_pUnk5C) {
             m_pUnk5C->Shutdown();
             m_pUnk5C->Destroy();
@@ -657,13 +657,13 @@ TBOOL AApplication::OnDestroy()
             delete m_pUnk34;
             m_pUnk34 = TNULL;
         }
-        delete TUnk80195698::ms_pSingleton;
+        delete ACheatManager::ms_pSingleton;
         if (m_pUnk60) {
             m_pUnk60->Shutdown();
             delete m_pUnk60;
             m_pUnk60 = TNULL;
         }
-        delete TUnk801956B4::ms_pSingleton;
+        delete AJoinManager::ms_pSingleton;
         if (m_pUnk64) {
             m_pUnk64->Shutdown();
             delete m_pUnk64;
@@ -677,11 +677,11 @@ TBOOL AApplication::OnDestroy()
             delete m_pUnk24;
             m_pUnk24 = TNULL;
         }
-        delete TUnk80195F10::ms_pSingleton;
+        delete AAssetStreaming::ms_pSingleton;
         delete ATextureLibraryManager::ms_pSingleton;
-        delete TUnk80195C40::ms_pSingleton;
-        delete TUnk80195D0C::ms_pSingleton;
-        delete TUnk80195D1C::ms_pSingleton;
+        delete AWeaponManager::ms_pSingleton;
+        delete ALivesManager::ms_pSingleton;
+        delete ATokenManager::ms_pSingleton;
         delete m_pUnk68;
         m_pUnk68 = TNULL;
         delete m_pUnk6C;
@@ -730,9 +730,9 @@ void AApplication::SetUnk78(TINT a_iUnk)
 TBOOL AApplication::CreateUnk59C4()
 {
     TPString8Pool *pUnk = new TPString8Pool("data\\strpool.dat", 0x400, 0, &lbl_800E86DC, 0);
-    TUnk80196050::ms_pInstance->SetTPString8Pool(pUnk);
+    TStringPools::ms_pInstance->SetTPString8Pool(pUnk);
     TUnk7F29DA70 *pUnk2 = new TUnk7F29DA70(&lbl_800E86DC);
-    TUnk80196050::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
+    TStringPools::ms_pInstance->SetTPString16Pool((TPString16Pool *)pUnk2);
     pUnk->Unk7F29F190();
     return TTRUE;
 }
@@ -864,7 +864,7 @@ TBOOL AApplication::InitialiseClassCallback(TClass *a_pClass, void *a_pData)
 // fn_7F005FD8
 void AApplication::SetUnkD0Flag(TINT a_iEnable)
 {
-    TUnk7F2458BC *pUnk = m_pUnkD0;
+    ADebugDisplay *pUnk = m_pUnkD0;
     if (pUnk) {
         if (a_iEnable == 1)
             pUnk->m_uiFlags |= 1;
@@ -876,7 +876,7 @@ void AApplication::SetUnkD0Flag(TINT a_iEnable)
 // fn_7F00600C
 TBOOL AApplication::GetUnkD0Flag()
 {
-    TUnk7F2458BC *pUnk = m_pUnkD0;
+    ADebugDisplay *pUnk = m_pUnkD0;
     return (pUnk && (!g_pfnIsVisible || g_pfnIsVisible(pUnk))) ? (pUnk->m_uiFlags & 1) : TFALSE;
 }
 
@@ -907,10 +907,10 @@ void PrintMemInfo(const TCHAR *a_szName, TMemory::MemBlock *a_pMemBlock)
 #include "toshi/TGUIInputManager.h"
 #include "toshi/T2Vector.h"
 #include "toshi/T2RedBlackTree.h"
-#include "game/TUnk7F0247A4.h"
+#include "game/AToshiAnimationInterface.h"
 #include "game/TUnk7F02F0BCArray.h"
-#include "game/TUnk7F05ABDC.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/AModel.h"
+#include "game/ALevelArea.h"
 
 // The top of TGUIScreen's input-manager stack (game/TGUISystem.cpp and
 // game/TGUIScreen.cpp call it).
@@ -926,8 +926,8 @@ template <> void T2DynamicVector<TString8>::Clear()
     m_iNumElements = 0;
 }
 
-class TUnk7F05A510;
-template <> void T2DynamicVector<TUnk7F05A510 *>::Clear()
+class ATextureLibrary;
+template <> void T2DynamicVector<ATextureLibrary *>::Clear()
 {
     for (TINT i = 0; i < m_iNumElements; i++)
     {
@@ -986,17 +986,17 @@ template <> TINT T2DataVector<AAnimationBreakpoint *>::Size() const
 }
 
 // The animation events of an animated object (game/Unk7F024610.cpp calls them).
-TUnk7F022DFC &TUnk7F022DFCList::Push()
+TUnk7F022DFC &AAnimationEventList::Push()
 {
     return m_aEvents[m_iNumEvents++];
 }
 
-TINT TUnk7F022DFCList::Size()
+TINT AAnimationEventList::Size()
 {
     return m_iNumEvents;
 }
 
-// The named animation sets of a model (game/TUnk7F021D50.cpp calls Size).
+// The named animation sets of a model (game/AAnimatableObjectType.cpp calls Size).
 template <> TINT T2Vector<TRef<ANamedAnimationSet>, 4>::Size() const
 {
     return m_iNumElements;
@@ -1029,7 +1029,7 @@ void TUnk7F1ACPtrVec::Clear()
     m_iNumElements = 0;
 }
 
-// The texture records' stack (TUnk7F1ACA78.h): this unit holds the
+// The texture records' stack (ALevelArea.h): this unit holds the
 // template's PopBack and Clear.
 void TTextureStack::PopBack()
 {

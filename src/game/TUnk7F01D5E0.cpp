@@ -9,7 +9,7 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F211480.h"
+#include "game/AGUIPictureEntry.h"
 
 // A colour from its channels, as 0xRRGGBBAA (see game/Unk7F1D08E0.cpp).
 static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
@@ -20,16 +20,16 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
 TUnk7F01D5E0::TUnk7F01D5E0(TVector2 a_vPosition, TFLOAT a_fWidth, TFLOAT a_fHeight)
     : AHudElement(2), m_pElement(TNULL)
 {
-    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    T2GUIElement *pRoot = TUnk80195DE0::ms_pSingleton->m_pUnk24;
-    TUnk7F20A894 *pElement = new TUnk7F20A894();
+    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk00;
+    T2GUIElement *pRoot = AInGameHud::ms_pSingleton->m_pUnk24;
+    AHudLivesCounter *pElement = new AHudLivesCounter();
     m_pElement = pElement;
     pElement->m_iUnk2C = 0;
     pElement->m_iUnk30 = 0;
     pRoot->AddChildTail(m_pElement);
     m_pElement->m_uiFlags &= ~1;
     m_pElement->SetDimensions(a_fWidth, a_fHeight);
-    m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, TUnk8019565C::ms_pSingleton->m_pUnk00->m_fUnk188);
+    m_pElement->m_oTransform.Scale(pUnk->m_fUnk188, AHudData::ms_pSingleton->m_pUnk00->m_fUnk188);
     m_pElement->SetTextColour(MakeColour((TINT)(pUnk->m_fUnk198 * 255.0f), (TINT)(pUnk->m_fUnk19C * 255.0f),
                                        (TINT)(pUnk->m_fUnk1A0 * 255.0f), 0xFF));
     m_pElement->m_oTransform.SetTranslation(a_vPosition.x, a_vPosition.y);

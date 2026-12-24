@@ -1,13 +1,13 @@
-// Unit 0x7F2441E0-0x7F2443F8: TUnk7F2441E0, the memory-card job that ends
-// a save (include/game/TUnk7F24187C.h).
+// Unit 0x7F2441E0-0x7F2443F8: GCSaveFinishedState, the memory-card job that ends
+// a save (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F2441E0::TUnk7F2441E0(TBOOL a_bSucceeded, TINT a_iUnk)
+GCSaveFinishedState::GCSaveFinishedState(TBOOL a_bSucceeded, TINT a_iUnk)
 {
     m_fTime = 0.0f;
     m_bSucceeded = a_bSucceeded;
@@ -23,11 +23,11 @@ TUnk7F2441E0::TUnk7F2441E0(TBOOL a_bSucceeded, TINT a_iUnk)
     }
 }
 
-TUnk7F2441E0::~TUnk7F2441E0()
+GCSaveFinishedState::~GCSaveFinishedState()
 {
 }
 
-GCSaveLoadState *TUnk7F2441E0::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCSaveFinishedState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -44,7 +44,7 @@ GCSaveLoadState *TUnk7F2441E0::RunStep(TFLOAT a_fDeltaTime)
     switch (m_iChoice) {
     case 1:
         delete this;
-        return new TUnk7F24187C();
+        return new GCCheckCardState();
     case 2:
         delete this;
         return TNULL;

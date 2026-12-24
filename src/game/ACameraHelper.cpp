@@ -4,7 +4,7 @@
 
 #include "game/ACameraHelper.h"
 #include "game/AFreeCamera.h"
-#include "game/TUnk7F01FCE8.h"
+#include "game/ACameraManager.h"
 
 TDEFINE_CLASS_NORUNTIME(ACameraHelper, TObject, 0x10000, 1);
 
@@ -32,5 +32,5 @@ static inline void CopyPosition(TVector4 &a_rDst, const TVector4 &a_rcSrc)
 void ACameraHelper::GetCameraPosition(TVector4 &a_rPosition)
 {
     CopyPosition(a_rPosition,
-                 TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
+                 ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD));
 }

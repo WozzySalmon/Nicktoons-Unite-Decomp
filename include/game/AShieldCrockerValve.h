@@ -2,7 +2,7 @@
 #define GAME_ASHIELDCOCKERVALVE_H
 
 #include "game/AShield.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 // A shield that replaces four of AShield's virtual functions. Its primary
 // vtable is lbl_8009EE70 and its TObject vtable lbl_8009F130.

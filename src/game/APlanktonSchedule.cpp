@@ -11,14 +11,14 @@
 #include "game/AAnimatableObject.h"
 #include "game/ANTCharEntity.h"
 #include "game/APlankton.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195D14.h"
+#include "game/ABossData.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195F00.h"
 
 extern const TINT lbl_80197E5C __asm__("lbl_80197E5C");
 
 static TPString8Static s_strStunned = "stunned_flinch";
-extern TUnk7F1C27E4Table<5> g_oUnk80129924;
+extern AAIScheduleTable<5> g_oUnk80129924;
 
 TClass *APlanktonSchedule::GetClass() const { return &ms_oClass; }
 TObject *APlanktonSchedule::CreateTObject() { return new APlanktonSchedule(); }
@@ -27,19 +27,19 @@ TObject *APlanktonSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_p
 // The task pairs and interrupt list used by InitialiseClass, in emission
 // order. The first table starts at an 8-byte boundary; its pairs are 8 bytes,
 // so no extra alignment is needed here.
-extern const TUnk7F1C2378Pair s_aPlanktonBombardTasks[3] = {
+extern const AAITask s_aPlanktonBombardTasks[3] = {
     {0xB5, 3.17f}, {0x21, 0.0f}, {0xB4, 3.0f},
 };
-extern const TUnk7F1C2378Pair s_aPlanktonLaserTasks[2] = {
+extern const AAITask s_aPlanktonLaserTasks[2] = {
     {0xB3, 1.93f}, {0x1F, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aPlanktonDashTasks[6] = {
+extern const AAITask s_aPlanktonDashTasks[6] = {
     {0x21, 0.0f}, {0x1F, 0.0f}, {0xB7, 0.5f}, {0xB8, 0.0f}, {0xB9, 0.33f}, {0xBA, 1.67f},
 };
-extern const TUnk7F1C2378Pair s_aPlanktonFleeTasks[2] = {
+extern const AAITask s_aPlanktonFleeTasks[2] = {
     {0xB6, 2.33f}, {0x21, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aPlanktonStunnedTasks[4] = {
+extern const AAITask s_aPlanktonStunnedTasks[4] = {
     {7, 0.0f}, {0xBB, 2.47f}, {0x26, 0.0f}, {0x29, 2.53f},
 };
 void APlanktonSchedule::InitialiseClass()
@@ -80,7 +80,7 @@ TBOOL APlanktonSchedule::StartTask(TINT a_iUnk)
         // the enemy behaviour refuses it.
         if (GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)m_pUnk20->GetSelectedEnemy(), 0))
             return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
-        GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)TUnk80195D14::ms_pSingleton->GetFirstControlled(), 0);
+        GetEnemyBehaviour()->FaceTarget((ANTWorldEntity *)APlayerManager::ms_pSingleton->GetFirstControlled(), 0);
         return m_pUnk20->HandleTaskStart(m_pUnk18->m_pUnk4 ? m_pUnk18->m_iUnk8 : -1, 0x21);
     }
     return AEnemySchedule::StartTask(a_iUnk);
@@ -187,6 +187,6 @@ TClass APlanktonSchedule::ms_oClass("APlanktonSchedule", &AEnemySchedule::ms_oCl
                                      APlanktonSchedule::DeinitialiseClass,
                                      0x10000, sizeof(APlanktonSchedule), 4);
 
-TUnk7F1C27E4Table<5> g_oUnk80129924;
+AAIScheduleTable<5> g_oUnk80129924;
 // The table's base id is set in InitialiseClass; its constructor runs after
 // the TClass's.

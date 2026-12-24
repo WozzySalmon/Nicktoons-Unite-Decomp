@@ -137,7 +137,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   unit calls a local `fn_` that is byte-identical to an already-named
   `T2DynamicVector<A *>::Begin` elsewhere, its container holds some other type
   (often a base class of `A` at offset 0). ASSeqController's actor vector is
-  `T2DynamicVector<TUnk7F23A0D8 *>`, not `<ANTWorldEntity *>`.
+  `T2DynamicVector<ASSeqActor *>`, not `<ANTWorldEntity *>`.
 
 <!-- archive: L357-L366 -->
 - **A second copy of a template vtable, with the destructor elsewhere:** a
@@ -180,7 +180,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L367-L369 -->
 - **Mangling adds `_` after a class name that ends in a digit** when another
-  name follows it directly: `Erase__t15T2DynamicVector1ZP12TUnk7F23A0D8GQ2t15T2DynamicVector1ZP12TUnk7F23A0D8_8Iterator`.
+  name follows it directly: `Erase__t15T2DynamicVector1ZP10ASSeqActorGQ2t15T2DynamicVector1ZP10ASSeqActor8Iterator`.
   Check the object's symbol table (`powerpc-eabi-nm`) before renaming.
 
 <!-- archive: L370-L374 -->
@@ -208,7 +208,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   every unit including the header sets up the static. When the original
   units each set up only the statics they use, the classes with those inline
   members were templates too (Nicktoons Unite, the particle page arrays in
-  `include/game/TUnk7F226548.h`: three classes became `TUnkPages<T, Size>`).
+  `include/game/ASplashParticles.h`: three classes became `TUnkPages<T, Size>`).
 
 ## Out-of-line inline members and vtables of a unit's classes (Unk7F1D3A94)
 
@@ -225,10 +225,10 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - `TVector4::Negate3()` for a flipped direction and `T2GUIElement::SetFlag(flag, bool)` (the shared store with `cmpwi 1`) are what the original code used; a test written as a value first (`TBOOL b = TTRUE; if (x == 1) b = TFALSE; if (b) ...`) makes ProDG keep the pointer induction and drop the counter.
 
 <!-- archive: L1062-L1062 -->
-- **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `TUnk7F1F8870`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.
+- **A class whose first base is `TNodeList<T>::TNode` stores `this+4`, `this+8`, then 0 at `this+0` (before the member constructors).** That is the order the effect slot `APowerupEffect`'s constructor has; hand-written `m_pNext(this), ...` initialisers come out in declaration order instead.
 
 <!-- archive: L1063-L1063 -->
-- **A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree** (`cmpwi 5; beq; bgt ...`). An empty `case 0: break;` is a node: the 12-case start function of `TUnk7F1F8870` needs it to get the original's tree, and `case 0: break; case 1 ... 3: ...; case 4 ... 11: ...` gives `cmpwi 3; bgt; cmpwi 1; bge A; b end; cmpwi 11; bgt end; b B`.
+- **A `switch` with only a few case nodes is a linear chain of range tests; with enough nodes GCC builds a compare tree** (`cmpwi 5; beq; bgt ...`). An empty `case 0: break;` is a node: the 12-case start function of `APowerupEffect` needs it to get the original's tree, and `case 0: break; case 1 ... 3: ...; case 4 ... 11: ...` gives `cmpwi 3; bgt; cmpwi 1; bge A; b end; cmpwi 11; bgt end; b B`.
 
 <!-- archive: L1064-L1064 -->
 - **A static `const float` array walked by a loop is one `.sdata2` object** (`li r5, sym@sda21` then `addi r5,r5,4` and a compare with `sym+4`): a loop that reads two constants through a pointer means an array, not two literals. Give it a global name with `__asm__("lbl_...")` and make its symbol the full array size.
@@ -242,7 +242,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from the near-miss pass (TViewport, GetHitVertices, sound banks)
 
 <!-- archive: L1838-L1838 -->
-- **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/TUnk7F1CEFE4.cpp).
+- **An inline virtual used by another unit's vtable means `#pragma interface`:** if a derived class's vtable in unit B points at a base class's inline function (or compiler-written destructor) whose global copy is in unit A, the base class's header had `#pragma interface` and unit A `#pragma implementation`. Without it, A's copies are local and B can't link to them (game/AUpgradePanel.cpp).
 
 ## Findings from the platform units (APropPlatform)
 

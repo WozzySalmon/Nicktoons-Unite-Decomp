@@ -2,7 +2,7 @@
 #define GAME_AAIBEHAVIOURTARGET_H
 
 #include "game/AAIBehaviour.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 
 // AAIBehaviour::IsUnkC4AtZero, kept out of AAIBehaviour.h: as a stripped
 // inline it leaves a 0.0f in the .rodata of every unit that defines it.

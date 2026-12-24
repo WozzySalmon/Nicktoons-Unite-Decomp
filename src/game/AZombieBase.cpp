@@ -17,13 +17,13 @@
 #include "game/AEntityParams.h"
 #include "game/TUnk7F069A64.h"
 #include "game/TUnk7F16C240.h"
-#include "game/TUnk7F1E5D34.h"
-#include "game/TUnk80195AE0.h"
+#include "game/ADizzyStars.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnk80195B88.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195D88.h"
+#include "game/AFollowerEffectManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TQuaternion.h"
@@ -82,7 +82,7 @@ AZombieBase::AZombieBase(const TPString8 &a_rName)
     TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
     for (TINT i = 3; i >= 0; i--)
         m_apGhosts[i] = TNULL;
-    m_pUnk334 = new TUnk7F1E5D34(this, -0.7f);
+    m_pUnk334 = new ADizzyStars(this, -0.7f);
 }
 
 AZombieBase::~AZombieBase()
@@ -149,7 +149,7 @@ void AZombieBase::LoadSpawnParams(AEntityParams *a_pProperties)
         }
     }
     if (IsPossessed() == TTRUE)
-        TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
+        AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
     ANTEntityManager::ms_pSingleton->ReserveEnemyType(m_oSpawn.m_iType, 4, TTRUE);
 }
 
@@ -157,7 +157,7 @@ void AZombieBase::PostCreate()
 {
     if (!m_strTarget.IsEmpty()) {
         m_iUnk308 = 0;
-        TPString8 strTarget = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_strTarget.GetString(), 0);
+        TPString8 strTarget = TPString8::Create(TStringPools::GetTPString8Pool(), m_strTarget.GetString(), 0);
         m_pTarget = ANTWorldEntity::FindEntity(strTarget);
     }
     ANTWorldEntityAnimated::PostCreate();
@@ -227,7 +227,7 @@ void AZombieBase::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         } else {
             TQuaternion qRotation;
             qRotation.MatToQuat(GetTransform());
-            AGhost *pSpawned = (AGhost *)TUnk80195AE0::ms_pSingleton->SpawnEnemy(
+            AGhost *pSpawned = (AGhost *)AEnemyManager::ms_pSingleton->SpawnEnemy(
                 m_oSpawn.m_iType, m_vTranslation, qRotation, m_oSpawn.m_iMinPickups, m_oSpawn.m_iMinPickups,
                 TNULL, m_oSpawn.m_cPickupType, (void *)m_iUnk308, (TINT)pGhost);
             if (pSpawned != TNULL) {
@@ -264,7 +264,7 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
             ref->BlendToState(0, 0.0f);
         }
         FindComponent<AZombieSchedule>()->StartSchedule(0x7F);
-        TUnk80195D88::ms_pSingleton->AddFollower(this, GetFollowerSize());
+        AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetFollowerSize());
         return;
     }
     m_fUnk15C = TUnk80195B88::ms_pSingleton->m_fUnk08;
@@ -272,12 +272,12 @@ void AZombieBase::SetGhost(ANTCharEntity *a_pGhost)
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
         ref->BlendToState(1, 0.0f);
     }
-    TUnk80195D88::ms_pSingleton->RemoveFollower(this);
+    AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
 }
 
 TBOOL AZombieBase::StartStun(TINT a_iType)
 {
-    TUnk8019599CInner *pTimes = TUnk8019599C::ms_pSingleton->m_pUnk3C;
+    APlayerData *pTimes = AGameplayData::ms_pSingleton->m_pUnk3C;
     switch (a_iType) {
     case 0x28:
     case 0x29:
@@ -347,14 +347,14 @@ void AZombieBase::SummonGhosts()
     TVector4 vSide = TVector4::GetPerpendicular(vForward);
     vSide.Multiply(0.5f);
 
-    AGhost *pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->SpawnEnemy(
+    AGhost *pGhost = (AGhost *)AEnemyManager::GetSingleton()->SpawnEnemy(
         0x10, GetTranslation() + vForward + vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
     if (pGhost != TNULL) {
         pGhost->m_pUnk42C = this;
         AddGhost(pGhost);
     }
     if (HasRoomForGhosts()) {
-        pGhost = (AGhost *)TUnk80195AE0::GetSingleton()->SpawnEnemy(
+        pGhost = (AGhost *)AEnemyManager::GetSingleton()->SpawnEnemy(
             0x10, GetTranslation() + vForward - vSide, qRotation, 0, 0, TNULL, 2, TNULL, 1);
         if (pGhost != TNULL) {
             pGhost->m_pUnk42C = this;

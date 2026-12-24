@@ -115,9 +115,9 @@ When replacing a stub with real source:
   base, not a body statement (a body store comes after the members). A
   4-byte "unknown" member at the base's offset (0x0, or 0x4 after
   `TObject`) is the empty base. Converted so far: ANTEntityManager,
-  TUnk80195F10, TUnk80195C40, TUnk7F1FE320, TUnk80195DB8, TUnk7F02132C,
-  TUnk7F1F9CB0, TUnk801956B4/B8, TUnk7F14BA28, TUnk7F1FFB9C, TUnk7F1FBFBC,
-  TUnk7F0C8CD0, TUnk801956A0, ANickToonsWorldState, TUnk80195DE0. Rename the pointer's label to
+  AAssetStreaming, AWeaponManager, TUnk7F1FE320, TUnk80195DB8, AAnimatableObjectManager,
+  APowerupEffectManager, AJoinManager/B8, APowerupData, AWeatherManager, ACrystalPool,
+  AToyPool, AInputDeviceManager, ANickToonsWorldState, AInGameHud. Rename the pointer's label to
   `_t10TSingleton1Z<len><Class>.ms_pSingleton` and update every
   `__asm__` alias first: ngcld fails silently on a missing one.
 - **As a second base:** when the store comes right *after* the first base's
@@ -129,7 +129,7 @@ When replacing a stub with real source:
 - **Vtable after the data:** a class whose only virtual is its destructor
   and whose first base is the (vtable-less) `TSingleton` gets its vtable
   pointer after its own data (GCC 2.95 appends the vptr field), e.g.
-  TUnk7F1FBFBC at 0x288 and TUnk7F0C8CD0 at 0x5C.
+  ACrystalPool at 0x288 and AToyPool at 0x5C.
 
 ## `.rodata` boundaries and `"bad_alloc"`
 
@@ -293,7 +293,7 @@ PPropertyReader's definition blocks (`fn_7F28A854`, now
 `_._t12TSortedArray2Z...`), and two Push copies are inlined:
 PPropertyReader::AddDefinitionBlock (by pooled name, as OpenBarnyard's
 `-strName.Compare(...)`), AFloatHudElement::UpdateItems (by distance) and
-the ten inserts of TUnk80195D08's table fill `fn_7F1C305C` (by number) and
+the ten inserts of ASubquestItemManager's table fill `fn_7F1C305C` (by number) and
 the twelve hint inserts of AAbilityPod's constructor.
 - The search is T2SortedVector::FindInsertionPoint, but it calls
   `-SortResults()(stored, new)` (the comparators are written in natural
@@ -307,7 +307,7 @@ the twelve hint inserts of AAbilityPod's constructor.
   `SortResults()(key, stored)`, stepping back over equal items. Its callers
   build the key as a temporary in the call, `Iterator it =
   Find(T(id));`, so the iterator's slot comes first, then the key's, then
-  the returned iterator's (TUnk80195D08's lookups, AAbilityPod's hint).
+  the returned iterator's (ASubquestItemManager's lookups, AAbilityPod's hint).
 - Insert opens a gap: a full buffer is replaced by `new T[size +
   max(1, grow)]`, the items before the gap copied forward and the rest one
   place up, all three loops sharing one counter; otherwise the items move up
@@ -379,7 +379,7 @@ same order, most of them the same code (proof per class in Volcano Island's
 | `TGCBufferNode`, `TGCBuffer`, `TGCSingleBuffer`, `TGCDoubleBuffer`, `TGCImmediateBuffer` | `TUnk7F2B3908`, `TUnk7F2B38EC`, `TUnk7F2B39D4`, `TUnk7F2B3B28`, `TUnk7F2B3DA0` |
 | `TResetMonitor`, `TResetThread`, `TTextureFactoryHAL`, `TTextureResourceHAL` | `TUnk80196104`, `TUnk7F2AF838`, `TUnk7F2B5658`, `TUnk7F2B45F4` |
 
-Similar only in role, so they keep their address: `TUnk7F02132C` (the model
+Similar only in role, so they keep their address: `AAnimatableObjectManager` (the model
 factory there) and `TUnk7F062758` (the entity factory).
 
 ## Function names

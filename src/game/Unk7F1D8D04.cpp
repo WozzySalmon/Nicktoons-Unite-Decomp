@@ -1,5 +1,5 @@
 // game/Unk7F1D8D04.cpp (0x7F1D8D04-0x7F1D9410): the floor marker
-// TUnk7F1D8D04 (include/game/TUnk7F1D9410.h). Its .rodata starts with the
+// AEntityShadow (include/game/AShadowManager.h). Its .rodata starts with the
 // second "bad_alloc" of the old Unk7F1D8960 range (0x8009AA50).
 
 #include <new>
@@ -8,9 +8,9 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8.h"
-#include "game/TUnk80195D30.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1FFB9C.h"
+#include "game/AEffectManagers.h"
+#include "game/AShadowManager.h"
+#include "game/AWeatherManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
@@ -31,7 +31,7 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fMaxTilt = DegreesToRadians(50.0f);
 
-TUnk7F1D8D04::TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk)
+AEntityShadow::AEntityShadow(void *a_pOwner, TFLOAT a_fUnk)
 {
     m_pOwner = a_pOwner;
     m_oLink.m_pUnk4 = this;
@@ -40,13 +40,13 @@ TUnk7F1D8D04::TUnk7F1D8D04(void *a_pOwner, TFLOAT a_fUnk)
     m_pParticle = TNULL;
     m_fUnk14 = a_fUnk;
     if (lbl_80195D38 == TNULL) {
-        AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         lbl_80195D38 = pSystem->GetEmitter(lbl_801971F8);
     }
 }
 
-void TUnk7F1D8D04::ClearSharedModel()
+void AEntityShadow::ClearSharedModel()
 {
     lbl_80195D38 = TNULL;
 }
@@ -61,7 +61,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-void TUnk7F1D8D04::Update()
+void AEntityShadow::Update()
 {
     TBOOL bClear = TTRUE;
     if (((ANTWorldEntity *)m_pOwner)->IsVisible() == 1 && (((ANTWorldEntity *)m_pOwner)->m_ucUnkB8 & 0x10)) {
@@ -75,7 +75,7 @@ void TUnk7F1D8D04::Update()
             // (the second buffer reuses the first one's frame slot).
             {
                 TFLOAT fDistance = 3.0f;
-                TUnk7F063540Hits oHits;
+                ACollisionHitList oHits;
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 10, -0xB1, 0x27);
                 if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
@@ -99,12 +99,12 @@ void TUnk7F1D8D04::Update()
             }
             if (bClear == TTRUE) {
                 TFLOAT fDistance = 3.0f;
-                TUnk7F063540Hits oHits;
+                ACollisionHitList oHits;
                 ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                     vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)m_pOwner)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
                 if (pHit != TNULL) {
-                    TUnk7F063540HitsIterator oCur = oHits.Begin();
-                    TUnk7F063540HitsIterator oEnd = oHits.End();
+                    ACollisionHitListIterator oCur = oHits.Begin();
+                    ACollisionHitListIterator oEnd = oHits.End();
                     if (oCur != oEnd) {
                         bClear = TFALSE;
                         if (m_pParticle == TNULL) {
@@ -116,7 +116,7 @@ void TUnk7F1D8D04::Update()
                             TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                             vGround.y += -0.02f;
                             m_pParticle->SetUnk10(vGround);
-                            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
+                            ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                             TVector4 vNormal = GetHitNormal(pHitData);
                             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                             TMath::Clip(fAngleX, -s_fMaxTilt, s_fMaxTilt);

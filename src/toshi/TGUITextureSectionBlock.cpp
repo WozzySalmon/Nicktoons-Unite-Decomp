@@ -15,7 +15,7 @@
 TDEFINE_CLASS_NORUNTIME(TGUITextureSectionBlock, PPropertyBlock, 0x10000, 1);
 
 TGUITextureSectionBlock::TGUITextureSectionBlock()
-    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "texturesections"), Priority(1))
+    : PPropertyBlock(TPString8::Create(TStringPools::GetTPString8Pool(), "texturesections"), Priority(1))
 {
 }
 

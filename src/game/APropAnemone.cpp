@@ -95,7 +95,7 @@ void APropAnemone::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
             SetLinksOpen(1);
             m_iUnk1AC = 1;
 
-            TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
+            AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
             if (pAnimation)
                 pAnimation->SetSpeed(0.5f);
 
@@ -159,9 +159,9 @@ void APropAnemone::CreateAnimations()
     APropTramp::CreateAnimations();
 
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pAnimation1 = new TUnk7F022F6C(&lbl_80197624);
-    m_pAnimation2 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pAnimation1 = new ANamedAnimation(&lbl_80197624);
+    m_pAnimation2 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
 
     if (m_pAnimation1->Create(&lbl_80196E80, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec)) {
         pSet->AddAnimation(m_pAnimation1);
@@ -178,11 +178,11 @@ void APropAnemone::CreateAnimations()
     }
 
     if (m_iUnk1AC == 0) {
-        TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
+        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E80);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     } else {
-        TUnk7F02496C *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E4C);
+        AToshiAnimationRef *pAnimation = m_pAnimD0->PlayAnimation(lbl_80196E4C);
         if (pAnimation)
             pAnimation->SetSpeed(0.0f);
     }

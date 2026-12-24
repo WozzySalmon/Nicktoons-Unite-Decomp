@@ -14,7 +14,7 @@ TUnk7F038698::~TUnk7F038698()
 {
 }
 
-void TUnk7F038698::AddEntry(TUnk7F038B90 *a_pEntry)
+void TUnk7F038698::AddEntry(AGUIMenuEntry *a_pEntry)
 {
     if (m_pUnkB4 != TNULL)
         a_pEntry->LinkAfter(m_pUnkB4);
@@ -27,7 +27,7 @@ void TUnk7F038698::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 {
     TFLOAT fY = a_fTop;
     m_fUnk34 = 0.0f;
-    TUnk7F038B90 *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pUnkB4;
     m_fUnk38 = 0.0f;
     if (pEntry != TNULL) {
         do {
@@ -53,7 +53,7 @@ void TUnk7F038698::LayOut(TFLOAT a_fUnk, TFLOAT a_fTop, TFLOAT a_fWidth)
 
 TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
 {
-    TUnk7F038B90 *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pUnkB4;
     if (pEntry != TNULL) {
         do {
             pEntry->UpdateEntry(a_fDeltaTime);
@@ -78,8 +78,8 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
             iResult = m_pUnkB8->Unk14((const TUINT32 *)a_piButtons);
             if (iResult == 0) {
                 if (*a_piButtons & 1) {
-                    TUnk7F038B90 *pSelected = m_pUnkB8;
-                    TUnk7F038B90 *pNext = pSelected->m_pUnk4C;
+                    AGUIMenuEntry *pSelected = m_pUnkB8;
+                    AGUIMenuEntry *pNext = pSelected->m_pUnk4C;
                     while (pNext->m_pUnk4C != TNULL && !pNext->m_bEnabled) {
                         pNext = pNext->m_pUnk4C;
                         if (pNext == pSelected)
@@ -88,8 +88,8 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
                     if (pSelected != pNext)
                         SelectEntry(pNext);
                 } else if (*a_piButtons & 2) {
-                    TUnk7F038B90 *pSelected = m_pUnkB8;
-                    TUnk7F038B90 *pNext = pSelected->m_pUnk50;
+                    AGUIMenuEntry *pSelected = m_pUnkB8;
+                    AGUIMenuEntry *pNext = pSelected->m_pUnk50;
                     while (pNext->m_pUnk50 != TNULL && !pNext->m_bEnabled) {
                         pNext = pNext->m_pUnk50;
                         if (pNext == pSelected)
@@ -107,7 +107,7 @@ TINT TUnk7F038698::Update(TFLOAT a_fDeltaTime, TINT *a_piButtons)
     return 0;
 }
 
-void TUnk7F038698::SelectEntry(TUnk7F038B90 *a_pEntry)
+void TUnk7F038698::SelectEntry(AGUIMenuEntry *a_pEntry)
 {
     if (m_pUnkB8 != TNULL)
         m_pUnkB8->Unhighlight();
@@ -126,7 +126,7 @@ TINT TUnk7F038698::GetSelectedIndex()
     if (m_pUnkB8 == TNULL)
         return -1;
     TINT i = 0;
-    TUnk7F038B90 *pEntry = m_pUnkB4;
+    AGUIMenuEntry *pEntry = m_pUnkB4;
     do {
         if (m_pUnkB8 == pEntry)
             break;

@@ -1,14 +1,14 @@
 #ifndef GAME_TUNK7F1F4810_H
 #define GAME_TUNK7F1F4810_H
 
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 #include "game/AParticleEmitter.h"
 
 // One of the three small effects allocated by AShieldPopper (0x70 bytes,
 // allocated with TMalloc in its constructor). A burst of star particles: its
 // vtable is lbl_800A0090, and all five virtual functions differ from
-// TUnk7F1ED53C's. Its code is in game/Unk7F1F4810.cpp.
-class TUnk7F1F4810 : public TUnk7F1ED53C {
+// AShieldEffect's. Its code is in game/Unk7F1F4810.cpp.
+class TUnk7F1F4810 : public AShieldEffect {
 public:
     TUnk7F1F4810();
     virtual ~TUnk7F1F4810();

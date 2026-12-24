@@ -3,7 +3,7 @@
 
 // The class has no out-of-line virtual function: game/Unk7F1DF694.cpp writes
 // its vtable and destructor (#pragma implementation), as globals that
-// TUnk80195D14 uses.
+// APlayerManager uses.
 #pragma interface
 
 #include "toshi/Defines.h"
@@ -15,9 +15,9 @@ class ANTWorldEntity;
 
 // Four coloured particles that follow entities and can be switched on and
 // off (code in src/game/Unk7F1DF694.cpp; the players' copy is at 0x2B0 of
-// TUnk80195D14). The vtable holds only the destructor, which
+// APlayerManager). The vtable holds only the destructor, which
 // is inline: the copy at 0x7F1DFEB0 is the one the vtable needs, and
-// TUnk80195D14's destructor inlines it.
+// APlayerManager's destructor inlines it.
 class TUnk7F1DF694 {
 public:
     TUnk7F1DF694();

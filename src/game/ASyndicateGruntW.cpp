@@ -17,7 +17,7 @@ TDEFINE_CLASS(ASyndicateGruntW, ASyndicateGrunt, 0x10000, 16);
 ASyndicateGruntW::ASyndicateGruntW(TINT a_iUnk)
     : ASyndicateGrunt(1, a_iUnk)
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     // ANTCharEntity's 0x17C/0x180 are at 0x18C/0x190 in AEnemy's entity.
     m_iUnk180 = m_iUnk17C = g_pUnk80195B7C->m_pUnk0->m_iUnkC;
     {

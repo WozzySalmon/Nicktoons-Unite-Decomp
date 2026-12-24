@@ -3,10 +3,10 @@
 
 #include "game/AGameState.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk7F02FA7C.h"
+#include "game/APlayerManager.h"
+#include "game/AVibratorManager.h"
 #include "game/TUnk7F1C9FA4.h"
-#include "game/TUnk7F21863C.h"
+#include "game/AGUIMessagePrompt.h"
 #include "game/AInGameMainMenuState.h"
 #include "game/TUnk80195958.h"
 #include "game/APlayerEntity.h"
@@ -31,7 +31,7 @@ public:
     virtual ~TUnk7F013530();
 };
 
-// The device list node walked by fn_7F013228 (TUnk801956A0's
+// The device list node walked by fn_7F013228 (AInputDeviceManager's
 // m_oActiveDevices at 0xC).
 struct TUnk7F013228Node {
     TUnk7F013228Node *m_pNext; // 0x0
@@ -99,7 +99,7 @@ public:
     void OnControllersBack();
     TINT GetControllerPort(TInputDeviceController *a_pDevice);
 
-    TUnk7F21863C *m_pUnk58;       // 0x58
+    AGUIMessagePrompt *m_pUnk58;       // 0x58
     T2GUIRectangle *m_pUnk5C;       // 0x5C
     TINT m_iUnk60;                // 0x60
     TINT m_iUnk64;                // 0x64
@@ -118,10 +118,10 @@ inline TBOOL AControllerRemovedState::ProcessCommand(TINT a_iCommand, const TInp
 inline TBOOL AControllerRemovedState::Unk13() { return TTRUE; }
 
 // Helpers in this source file, named after their first address.
-TUnkCommand MakeNoDeviceCommand(void *a_pInputEvent);
+ADeviceCommand MakeNoDeviceCommand(void *a_pInputEvent);
 TBOOL HasFreePlayer(TObject *a_pDevice);
 TBOOL TryJoin(TObject *a_pDevice, AInGameMainMenuState *a_pState);
-TUnkCommand MakeCommand(TInputDevice *a_pDevice);
+ADeviceCommand MakeCommand(TInputDevice *a_pDevice);
 void RumbleAllDevices();
 void RumblePlayer(TINT a_iController);
 void RumbleDevice(TObject *a_pDevice);

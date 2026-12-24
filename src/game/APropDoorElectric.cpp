@@ -9,7 +9,7 @@
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/APropDoorElectric.h"
 
 TDEFINE_CLASS(APropDoorElectric, AWorldPropStatic, 0x10000, 16);

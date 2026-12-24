@@ -8,8 +8,8 @@
 #include "game/APropPlayerTeleport.h"
 #include "game/APlayerEntity.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195960.h"
+#include "game/APlayerManager.h"
+#include "game/ACameraController.h"
 #include "game/TUnk7F2913C4.h"
 #include "toshi/TRenderName.h"
 #include "toshi/TPString8.h"
@@ -112,7 +112,7 @@ void APropPlayerTeleport::PostCreate()
 
 void APropPlayerTeleport::AddPlayers()
 {
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     TUnk7F132398Entry *pEntries = m_oPlayers.m_aItems;
 
     for (TINT i = 0; i <= 3; i++) {
@@ -175,7 +175,7 @@ void APropPlayerTeleport::UpdateTeleports(TFLOAT a_fDelta, TINT a_iArg)
             pMotor->SetMovementLocked(0);
 
             m_oPlayers.Erase(m_oPlayers.GetIterator(i));
-            TUnk80195960::ms_pSingleton->m_iUnk178 = 1;
+            ACameraController::ms_pSingleton->m_iUnk178 = 1;
         } else {
             i++;
         }

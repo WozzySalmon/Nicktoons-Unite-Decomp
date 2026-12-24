@@ -1,21 +1,21 @@
-// Unit 0x7F1C9628-0x7F1C976C: TUnk7F1C9628 (include/game/TUnk7F1C84DC.h),
+// Unit 0x7F1C9628-0x7F1C976C: AControllerLostScreen (include/game/TUnk7F1C84DC.h),
 // the in-game menu's message screen for a command.
 
 #include <new>
 #include "game/TUnk7F1C84DC.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/PPropertyReader.h"
 
-TUnk7F1C9628::TUnk7F1C9628(AInGameMainMenuState *a_pState, TUnkCommand a_oCommand)
-    : TUnk7F1C8B04(a_pState, a_oCommand)
+AControllerLostScreen::AControllerLostScreen(AInGameMainMenuState *a_pState, ADeviceCommand a_oCommand)
+    : AControllerMessageScreen(a_pState, a_oCommand)
 {
     m_iUnk08 = 0;
     m_pSelf = this;
 }
 
-TUnk7F1C9628::~TUnk7F1C9628() {}
+AControllerLostScreen::~AControllerLostScreen() {}
 
-void TUnk7F1C9628::Open()
+void AControllerLostScreen::Open()
 {
     switch (m_oCommand.m_iCommand) {
     case 4:
@@ -27,5 +27,5 @@ void TUnk7F1C9628::Open()
     case 5:
         break;
     }
-    TUnk7F1C8B04::Open();
+    AControllerMessageScreen::Open();
 }

@@ -13,19 +13,19 @@
 #include "game/AFleabotBossSchedule.h"
 
 // The task lists, in the order they appear in the original's .rodata.
-extern const TUnk7F1C2378Pair s_aMissileTasks[2] = {
+extern const AAITask s_aMissileTasks[2] = {
     {7, 0.0f}, {0x89, 3.0f},
 };
-extern const TUnk7F1C2378Pair s_aJumpTasks[2] = {
+extern const AAITask s_aJumpTasks[2] = {
     {7, 0.0f}, {0x8C, 10.0f},
 };
-extern const TUnk7F1C2378Pair s_aRechargeTasks[2] = {
+extern const AAITask s_aRechargeTasks[2] = {
     {7, 0.0f}, {0x8A, 3.17f},
 };
-extern const TUnk7F1C2378Pair s_aTurnTasks[2] = {
+extern const AAITask s_aTurnTasks[2] = {
     {7, 0.0f}, {0x88, 1.0f},
 };
-extern const TUnk7F1C2378Pair s_aSummonTasks[2] = {
+extern const AAITask s_aSummonTasks[2] = {
     {7, 0.0f}, {0x8B, 1.0f},
 };
 
@@ -187,4 +187,4 @@ TFLOAT AFleabotBossSchedule::StrippedNegOne()
 }
 
 // The schedule definition table at 0x801295F4 (five records, ids 0x66-0x6A).
-TUnk7F1C27E4Table<5> g_oUnk801295F4;
+AAIScheduleTable<5> g_oUnk801295F4;

@@ -16,9 +16,9 @@
 #include "game/ASSeq.h"
 #include "game/ASSeqController.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F0882E4.h"
+#include "game/ATargetMarker.h"
 #include "game/TUnk7F28FEA4.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/ACollisionObject.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TStringManager.h"
@@ -34,8 +34,8 @@ TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
 // The base's constructor and destructor: inline here, as the original's (the
 // destructor's out-of-line copy is in game/ASSeqController.cpp).
-inline TUnk7F23A0D8::TUnk7F23A0D8() : m_iUnk00(0), m_iUnk04(-1), m_strUnk8("") {}
-inline TUnk7F23A0D8::~TUnk7F23A0D8() {}
+inline ASSeqActor::ASSeqActor() : m_iUnk00(0), m_iUnk04(-1), m_strUnk8("") {}
+inline ASSeqActor::~ASSeqActor() {}
 
 TClass *ANTWorldEntity::GetClass() const { return &ms_oClass; }
 TObject *ANTWorldEntity::CreateTObject() { return new ANTWorldEntity(); }
@@ -345,7 +345,7 @@ void ANTWorldEntity::UpdateVisibility(void *a_pUnk, TINT a_iCount)
 {
     TVector4 vCentre = GetCentre();
     TBOOL bVisible = IsInFrustum((const TVector4 *)a_pUnk, a_iCount);
-    TFLOAT fDistSq = TVector4::DistanceSq(TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre);
+    TFLOAT fDistSq = TVector4::DistanceSq(ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation(), vCentre);
     m_fUnk34 = fDistSq;
     if (bVisible)
         SetUnkCC(0);
@@ -391,11 +391,11 @@ void ANTWorldEntity::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a_pUn
 void ANTWorldEntity::GetIceCubeSize(TVector4 &a_rOut)
 {
     TVector4 v = *GetHalfSize() * 2.0f;
-    TFLOAT fScale = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk10;
+    TFLOAT fScale = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk10;
     a_rOut.Set(fScale * v.x, fScale * v.z, v.y, 1.0f);
 }
 
-TINT ANTWorldEntity::AddMarker(TUnk7F0882E4 *a_pMarker)
+TINT ANTWorldEntity::AddMarker(ATargetMarker *a_pMarker)
 {
     if (m_pMarker == TNULL) {
         m_pMarker = a_pMarker;
@@ -422,9 +422,9 @@ TBOOL ANTWorldEntity::HasMarker(TINT a_iKind)
     return bHas;
 }
 
-TUnk7F0882E4 *ANTWorldEntity::RemoveMarker(TINT a_iKind)
+ATargetMarker *ANTWorldEntity::RemoveMarker(TINT a_iKind)
 {
-    TUnk7F0882E4 *pMarker = m_pMarker;
+    ATargetMarker *pMarker = m_pMarker;
     if (pMarker && pMarker->m_iUnk20 == a_iKind) {
         if (m_pMarker2) {
             m_pMarker = m_pMarker2;
@@ -453,7 +453,7 @@ TVector4 ANTWorldEntity::GetMarkerPosition()
 
 TVector4 ANTWorldEntity::GetMarkerOffset()
 {
-    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().GetTranslation();
     TVector4 vToCamera = vCamera - GetTranslation();
     vToCamera.Normalise();
     TFLOAT fDot = TMath::Abs(vToCamera.DotProduct3(TVector4::VEC_POSX));

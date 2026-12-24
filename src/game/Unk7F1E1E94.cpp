@@ -42,7 +42,7 @@ void TUnk7F1E1E94::SetPosition(TVector4 &a_rVec)
 
 void TUnk7F1E1E94::Start()
 {
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80196E1C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
         m_pUnk00 = pSystem->GetEmitter(lbl_80196E1C);
     UpdateParticle();

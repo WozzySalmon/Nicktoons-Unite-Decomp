@@ -11,7 +11,7 @@
 #include "game/AVlad.h"
 #include "game/AVladSchedule.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F076068.h"
+#include "game/AExcludeEntityCallback.h"
 #include "game/TUnk80195D48.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the initialise
@@ -67,7 +67,7 @@ void AVladBehaviour::SelectSchedule()
 TINT AVladBehaviour::CountEnemiesNear()
 {
     ANTWorldEntity *pOwner = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F076068 oCallback(pOwner);
+    AExcludeEntityCallback oCallback(pOwner);
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
     TVector4 *pPosition = &pOwner->m_vTranslation;

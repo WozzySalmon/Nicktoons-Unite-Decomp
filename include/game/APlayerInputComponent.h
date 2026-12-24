@@ -57,7 +57,7 @@ public:
     TFLOAT m_fUnk98;                 // 0x98: remaining movement time
     TUINT8 m_aUnk9C[4];              // 0x9C..0x9F
 
-    // Inlined (TUnk80195D14::AssignDevice clears it through it).
+    // Inlined (APlayerManager::AssignDevice clears it through it).
     TSTRIPPED void SetUnk64(TINT a_iValue);
 };
 

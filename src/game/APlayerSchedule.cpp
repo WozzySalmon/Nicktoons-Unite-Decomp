@@ -10,8 +10,8 @@
 #include "game/AAINavigator.h"
 #include "game/AAIMoveProbe.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D14.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk7F0B475CList.h"
 #include "game/TUnk7F2913C4.h"
 #include "game/ANTCharEntity.h"
@@ -23,14 +23,14 @@ extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 // The game's square-in-a-box intersection test (game/Unk7F28F5D8.cpp).
 static const TINT s_aAPlayerScheduleInterruptIds[6] = {4, 5, 6, 9, 10, 11};
 
-extern TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
+extern AAIScheduleTable<6> g_oAPlayerScheduleDefinitions;
 
 // The two one-task tables are declared without a size here and defined
 // below: the original reaches them with lis/addi although they sit in
 // .sdata2.
-extern const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[];
+extern const AAITask s_aAPlayerScheduleShieldTasks[];
 
-extern const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[];
+extern const AAITask s_aAPlayerScheduleChainedStruggleTasks[];
 
 static const TINT s_aAPlayerScheduleEndInterrupts[1] = {0x74};
 
@@ -40,34 +40,34 @@ static const TINT s_aAPlayerScheduleDeathInterrupts[1] = {0x71};
 
 TClass *APlayerSchedule::GetClass() const { return &ms_oClass; }
 
-extern const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6];
+extern const AAITask s_aAPlayerScheduleAttackTasks[6];
 
-const TUnk7F1C2378Pair s_aAPlayerScheduleAttackTasks[6] = {
+const AAITask s_aAPlayerScheduleAttackTasks[6] = {
     {0x11, 0.0f}, {0x0F, 0.01f}, {0x12, 0.3f},
     {0x13, 0.1f}, {0x14, 0.1f}, {0x0F, 0.1f},
 };
 
-extern const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4];
+extern const AAITask s_aAPlayerScheduleSeeSawTasks[4];
 
-const TUnk7F1C2378Pair s_aAPlayerScheduleSeeSawTasks[4] = {
+const AAITask s_aAPlayerScheduleSeeSawTasks[4] = {
     {4, 0.0f}, {0xBD, 10.0f}, {0xBC, 0.0f}, {4, 0.0f},
 };
 
-extern const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2];
+extern const AAITask s_aAPlayerScheduleBoulderTasks[2];
 
-const TUnk7F1C2378Pair s_aAPlayerScheduleBoulderTasks[2] = {
+const AAITask s_aAPlayerScheduleBoulderTasks[2] = {
     {0x16, 0.0f}, {4, 0.0f},
 };
 
-extern const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2];
+extern const AAITask s_aAPlayerSchedulePlayerDeathTasks[2];
 
-const TUnk7F1C2378Pair s_aAPlayerSchedulePlayerDeathTasks[2] = {
+const AAITask s_aAPlayerSchedulePlayerDeathTasks[2] = {
     {7, 0.0f}, {0x10, 8.0f},
 };
 
-const TUnk7F1C2378Pair s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
+const AAITask s_aAPlayerScheduleChainedStruggleTasks[1] = {{0x15, 1.5f}};
 
-const TUnk7F1C2378Pair s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
+const AAITask s_aAPlayerScheduleShieldTasks[1] = {{0x17, 1.0f}};
 
 template <class T, TINT N>
 void TUnk7F0B475CList<T, N>::Add(const T &a_rItem)
@@ -90,7 +90,7 @@ TClass APlayerSchedule::ms_oClass("APlayerSchedule", &AAISchedule::ms_oClass,
                                   APlayerSchedule::DeinitialiseClass,
                                   0x10000, sizeof(APlayerSchedule), 16);
 
-TUnk7F1C27E4Table<6> g_oAPlayerScheduleDefinitions;
+AAIScheduleTable<6> g_oAPlayerScheduleDefinitions;
 
 
 TObject *APlayerSchedule::CreateTObject() { return new APlayerSchedule(); }
@@ -221,7 +221,7 @@ TBOOL APlayerSchedule::StartTask(TINT a_iUnk)
         APlayerEntity *pPlayer = static_cast<APlayerEntity *>(m_pUnk0C);
         if (pPlayer->m_iUnk174 != 0) {
             pPlayer->SetWeapon(0);
-            TUnk80195C40::ms_pSingleton->SelectFirst(pPlayer->m_pUnk318);
+            AWeaponManager::ms_pSingleton->SelectFirst(pPlayer->m_pUnk318);
         }
         pPlayer->TryAttack(0, static_cast<ANTWorldEntity *>(m_pUnk20->GetSelectedEnemy()));
         return TTRUE;
@@ -492,7 +492,7 @@ TBOOL APlayerSchedule::FindBlockingPlayer(TVector4 *a_pOut, ANTWorldEntity **a_p
     TVector4 vTest;
     TBOOL bFound = TFALSE;
     TUnk7F0B475CList<ANTWorldEntity *, 4> oItems;
-    TUnk80195D14 *pGame = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pGame = APlayerManager::ms_pSingleton;
     oItems.m_iCount = -1;
     for (TINT iPlayer = 0; iPlayer < 4; iPlayer++) {
         APlayerEntity *pPlayer = pGame->m_apPlayers[iPlayer];

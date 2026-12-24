@@ -2,9 +2,9 @@
 #define GAME_AVLAD_H
 
 #include "game/AEnemyBoss.h"
-#include "game/TUnk7F1E52B8.h"
-#include "game/TUnk7F1E939C.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ATwinParticleEffect.h"
+#include "game/AVladFistAttack.h"
+#include "game/ADizzyStars.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TVector4.h"
 
@@ -72,9 +72,9 @@ public:
     ANTWorldEntity *m_apSummonPoints[4]; // 0x470: "Summon_00", "_01", "_03" and "_04"
     T2DynamicVector<ANTCharEntity *> m_oVec480; // 0x480: the players (the targets)
     TINT m_iUnk498;                     // 0x498: current attack state
-    TUnk7F1E52B8 m_oUnk49C;             // 0x49C: the fist effects at the right hand
-    TUnk7F1E5D34 *m_pUnk4AC;            // 0x4AC: the dizzy stars (stunned)
-    TUnk7F1E939C m_oUnk4B0;             // 0x4B0: the fast fist attack
+    ATwinParticleEffect m_oUnk49C;             // 0x49C: the fist effects at the right hand
+    ADizzyStars *m_pUnk4AC;            // 0x4AC: the dizzy stars (stunned)
+    AVladFistAttack m_oUnk4B0;             // 0x4B0: the fast fist attack
     TUINT8 m_aUnk508[0x8];              // 0x508..0x50F: no code seen using it (ACalamitous also leaves 8 bytes after its copy)
 };
 

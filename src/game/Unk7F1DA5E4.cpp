@@ -1,4 +1,4 @@
-// Unit 0x7F1DA5E4-0x7F1DAB10: TUnk7F1DA5E4, a ring (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1DA5E4-0x7F1DAB10: TUnk7F1DA5E4, a ring (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -9,15 +9,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -33,7 +33,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -41,7 +41,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -127,8 +127,8 @@ TINT TUnk7F1DA5E4::Update(TFLOAT a_fDeltaTime)
     }
     m_fUnk18 = a_fDeltaTime * -4.2f + m_fUnk18;
     m_apUnk04[0]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
-    TUnk7F1E4F50 *pFirst = &m_oUnk1C;
-    TUnk7F1E4F50 *pSecond = &m_oUnk60;
+    AKeyframedValue *pFirst = &m_oUnk1C;
+    AKeyframedValue *pSecond = &m_oUnk60;
     m_apUnk04[1]->m_fUnk5C = m_fUnk18 * m_fUnkA4;
     pFirst->Update(a_fDeltaTime);
     TFLOAT fValue = pFirst->m_fUnk38;

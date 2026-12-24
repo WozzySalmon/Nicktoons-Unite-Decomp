@@ -71,13 +71,13 @@ void ACalamitousTurret::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk150 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk150 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 0;
     m_pUnk150->Create(&lbl_80196C68, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk150);
 
-    TUnk7F022F6C *pSecond = new TUnk7F022F6C(&lbl_80197624);
+    ANamedAnimation *pSecond = new ANamedAnimation(&lbl_80197624);
     oVec.m_iUnk10 = 1;
     m_pUnk154 = pSecond;
     pSecond->Create(&lbl_80196D78, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);

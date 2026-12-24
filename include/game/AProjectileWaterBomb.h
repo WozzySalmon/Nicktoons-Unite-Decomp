@@ -6,7 +6,7 @@
 #include "game/AProjectile.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 
 // A 0x70-byte projectile named by the unit's "AProjectileWaterBomb" string.
 // It derives from AProjectile, starts two water-spray particles and one
@@ -33,7 +33,7 @@ public:
     AParticleSystemGeneric *m_pUnk44;          // 0x44: the first splash effect
     AParticle *m_pUnk48[2];          // 0x48: the two spray particles
     AParticleSystemGeneric *m_pUnk50;       // 0x50: the second splash effect
-    TUnk7F1E16F0 m_oUnk54;           // 0x54, 0x10 bytes
+    AProjectileShadow m_oUnk54;           // 0x54, 0x10 bytes
     TFLOAT m_fUnk64;                 // 0x64: starts at 0, set to 2 by FireFrom
     TUINT8 m_aUnk68[8];              // 0x68
 };

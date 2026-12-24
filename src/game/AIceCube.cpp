@@ -11,12 +11,12 @@
 #include "game/AModelInstance.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk8019599C.h"
+#include "game/AModelManager.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk7F1FBFBC.h"
+#include "game/AProjectileManager.h"
+#include "game/ACrystalPool.h"
 #include "game/AProjectileDebris.h"
 #include "game/Unk7F1AA84C.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -26,13 +26,13 @@
 extern TPString8 lbl_80196ED0 __asm__("lbl_80196ED0");
 extern TPString8 lbl_8019700C __asm__("lbl_8019700C");
 extern TPString8 lbl_80197094 __asm__("lbl_80197094");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TINT IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 TINT IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
 // Its static initialiser is named after this, the file's first global.
-template <> TUnk7F1FBFBC *TSingleton<TUnk7F1FBFBC>::ms_pSingleton = TNULL;
+template <> ACrystalPool *TSingleton<ACrystalPool>::ms_pSingleton = TNULL;
 
 TDEFINE_CLASS(AIceCube, ANTWorldEntityStaticMesh, 0x10000, 16);
 
@@ -127,7 +127,7 @@ void AIceCube::Freeze(ANTWorldEntity *a_pEntity)
     else
         m_pUnk238->SetVisible(0);
 
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80197094, a_pEntity->GetCentre(), TVector4::VEC_NEGY, TTRUE);
 }
 
 void AIceCube::Shatter()
@@ -137,7 +137,7 @@ void AIceCube::Shatter()
     m_oUnk144.Reset();
     m_oUnk188.Reset();
     m_oUnk1CC.Reset();
-    TUnk7F21D4E8 *pParticles = TUnk7F21D4E8::ms_pSingleton;
+    AParticleManager *pParticles = AParticleManager::ms_pSingleton;
     TVector4 oPosition = m_pUnk210->GetCentre();
     pParticles->StartEffect(lbl_80197094, oPosition, TVector4::VEC_NEGY, TTRUE);
 }
@@ -176,7 +176,7 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
     case -1:
         break;
     case 0: {
-        TUnk7F1E4F50 *pUnk = &m_oUnk100;
+        AKeyframedValue *pUnk = &m_oUnk100;
         pUnk->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk->m_fUnk38;
         TMath::Clip(fGrow, 0.001f, 1.0f);
@@ -184,14 +184,14 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         m_oUnkD0.m_fUnk28 = 1.0f;
         if (fGrow >= 1.0f && pUnk->m_iCurrent > 1) {
             m_iUnk230 = 1;
-            m_fUnk234 = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk14;
+            m_fUnk234 = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk14;
         }
         break;
     }
     case 1: {
         m_fUnk234 -= a_fDeltaTime;
         if (m_fUnk234 <= 0.0f) {
-            TUnk7F1E4F50 *pUnk = &m_oUnk100;
+            AKeyframedValue *pUnk = &m_oUnk100;
             pUnk->m_fStart = 1.0f;
             pUnk->ClearKeys();
             pUnk->AddKey(0.1f, 1.0f);
@@ -203,8 +203,8 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 2: {
-        TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
-        TUnk7F1E4F50 *pUnk188 = &m_oUnk188;
+        AKeyframedValue *pUnk100 = &m_oUnk100;
+        AKeyframedValue *pUnk188 = &m_oUnk188;
         pUnk100->Update(a_fDeltaTime);
         TFLOAT fGrow = pUnk100->m_fUnk38;
         TMath::Clip(fGrow, 0.001f, 1.0f);
@@ -220,12 +220,12 @@ void AIceCube::Tick(TFLOAT a_fDeltaTime)
         TMath::Clip(fFade, 0.001f, 1.0f);
         m_pUnk238->SetUnk20(m_vUnk220 * fFade);
         if (fGrow < 0.7f) {
-            TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
+            AKeyframedValue *pUnk144 = &m_oUnk144;
             pUnk144->Update(a_fDeltaTime);
             m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;
         }
         if (fGrow < 0.3f) {
-            TUnk7F1E4F50 *pUnk1CC = &m_oUnk1CC;
+            AKeyframedValue *pUnk1CC = &m_oUnk1CC;
             pUnk1CC->Update(a_fDeltaTime);
             TFLOAT fAlpha = pUnk1CC->m_fUnk38;
             m_pUnk238->SetOpacity(fAlpha);
@@ -255,7 +255,7 @@ void AIceCube::ReleaseEntity()
 
 void AIceCube::Reset()
 {
-    TUnk7F1E4F50 *pUnk = &m_oUnk100;
+    AKeyframedValue *pUnk = &m_oUnk100;
     ReleaseEntity();
     SetVisible(0);
     m_iUnk230 = -1;
@@ -305,7 +305,7 @@ void AIceCube::SpawnShards()
         TFLOAT fScale = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(0.01f, 1.0f);
         oScale.Multiply(fScale);
 
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(7, oPosition, oVelocity);
+        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(7, oPosition, oVelocity);
         if (pProjectile) {
             TVector4 oProjectileScale = oScale;
             TVector4 oZero = TVector4::VEC_ZERO;

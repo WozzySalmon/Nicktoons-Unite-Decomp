@@ -6,13 +6,13 @@
 #include "game/AEnemyBehaviour.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk8019599C.h"
+#include "game/AAIEnemyNode.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk7F1C27E4.h"
-#include "game/TUnk7F1C2928.h"
+#include "game/AAITargetRegistry.h"
 #include "toshi/T2DList.h"
 
-extern TUnk7F1C2928 g_oUnk801283F8;
+extern AAITargetRegistry g_oUnk801283F8;
 
 class ADoomsdayTrooperBehaviour : public AEnemyBehaviour {
     TDECLARE_CLASS();
@@ -28,8 +28,8 @@ public:
     static TFLOAT UnkStripped() TSTRIPPED;
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL NeedsNewEnemy(); // slot 39
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT OnHitByAttack(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 63
     virtual TINT OnAttackedByPlayer(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3); // slot 65
@@ -51,7 +51,7 @@ public:
 
 inline TFLOAT ADoomsdayTrooperBehaviour::GetSightRange()
 {
-    return TUnk8019599C::ms_pSingleton->m_pUnk40->m_fUnk00;
+    return AGameplayData::ms_pSingleton->m_pUnk40->m_fUnk00;
 }
 
 #endif

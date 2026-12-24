@@ -11,9 +11,9 @@
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D14.h"
+#include "game/ACameraController.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
 #include "toshi/TInputDeviceController.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/TVector2.h"
@@ -69,7 +69,7 @@ void APlayerInputComponent::OnVisibilityChanged(TBOOL a_bVisible)
 
 void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
 {
-    if (!((TInputDevice *)TUnk80195D14::ms_pSingleton
+    if (!((TInputDevice *)APlayerManager::ms_pSingleton
               ->m_aiControllers[(TINT)((APlayerEntity *)m_pUnk0C)->m_pUnk318])
              ->IsEnabled())
         ReleaseAllButtons();
@@ -156,9 +156,9 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_fUnk90 = 0.3f;
             if (pPlayer->CanSwitchWeapon()) {
-                TUnk80195C40::ms_pSingleton->SelectNext(pPlayer->m_pUnk318);
-                TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
+                AWeaponManager::ms_pSingleton->SelectNext(pPlayer->m_pUnk318);
+                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
+                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
             }
         }
     }
@@ -168,9 +168,9 @@ void APlayerInputComponent::Tick(TFLOAT a_fDeltaTime)
         } else {
             m_fUnk94 = 0.3f;
             if (pPlayer->CanSwitchWeapon()) {
-                TUnk80195C40::ms_pSingleton->SelectPrevious(pPlayer->m_pUnk318);
-                TUnk80195D14::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
-                    ->SetWeapon(TUnk80195C40::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
+                AWeaponManager::ms_pSingleton->SelectPrevious(pPlayer->m_pUnk318);
+                APlayerManager::ms_pSingleton->GetPlayer(pPlayer->m_pUnk318)
+                    ->SetWeapon(AWeaponManager::ms_pSingleton->GetCurrentSlot(pPlayer->m_pUnk318));
             }
         }
     }
@@ -218,13 +218,13 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     TVector2 oAxes = TVector2::VEC_ZERO;
     TINT iResult = 1;
     TBOOL bRepeat = TFALSE;
-    TINT iPlayer = TUnk80195D14::ms_pSingleton->GetPlayerIndex(a_pEvent->m_pSource);
+    TINT iPlayer = APlayerManager::ms_pSingleton->GetPlayerIndex(a_pEvent->m_pSource);
 
     switch (a_iDoodad) {
     case 0xF: {
         if (m_iUnk68 == 1) {
-            m_vUnk70 = ((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->m_vecUnk30;
-            m_vUnk80 = ((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->m_vecUnk10;
+            m_vUnk70 = ((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk30;
+            m_vUnk80 = ((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->m_vecUnk10;
             m_vUnk70.y = 0.0f;
             m_vUnk80.y = 0.0f;
             m_vUnk70.Normalize();
@@ -248,7 +248,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
     }
 
     case 0x19: {
-        TUnk80195960 *pCamera = TUnk80195960::ms_pSingleton;
+        ACameraController *pCamera = ACameraController::ms_pSingleton;
         TVector2 oStick = GetStickAxes(a_pEvent, TInputDeviceController::STICK_RIGHT);
         pCamera->SetPan(oStick);
         break;
@@ -270,15 +270,15 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x3C:
         if (a_pEvent->m_eEventType == 0) {
-            TUnk80195C40::ms_pSingleton->SelectNext(iPlayer);
+            AWeaponManager::ms_pSingleton->SelectNext(iPlayer);
             m_fUnk90 = 0.3f;
-            TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk40 = 0;
-            TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             TUnk80195958::ms_pSingleton->ShowHUD();
@@ -287,15 +287,15 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
 
     case 0x3D:
         if (a_pEvent->m_eEventType == 0) {
-            TUnk80195C40::ms_pSingleton->SelectPrevious(iPlayer);
+            AWeaponManager::ms_pSingleton->SelectPrevious(iPlayer);
             m_fUnk94 = 0.3f;
-            TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ShowWeaponPictureHeld();
             TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk44 = 0;
-            TUnk7F01D234 *pHud = (TUnk7F01D234 *)TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
+            ACharacterHudElement *pHud = (ACharacterHudElement *)APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->m_iUnk310;
             if (pHud != TNULL)
                 pHud->ReleaseWeaponPicture();
             TUnk80195958::ms_pSingleton->ShowHUD();
@@ -310,16 +310,16 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
             if (m_iUnk3C != 0) {
                 switch (a_iDoodad) {
                 case 0x10:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(1);
+                    APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(1);
                     break;
                 case 0x12:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(3);
+                    APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(3);
                     break;
                 case 0x11:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(0);
+                    APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(0);
                     break;
                 case 0x13:
-                    TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(2);
+                    APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(2);
                     break;
                 }
             } else {
@@ -327,22 +327,22 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
                     return 0;
                 switch (a_iDoodad) {
                 case 0x10:
-                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 1);
+                    APlayerManager::ms_pSingleton->SwapPlayer(iPlayer, 1);
                     break;
                 case 0x12:
-                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 3);
+                    APlayerManager::ms_pSingleton->SwapPlayer(iPlayer, 3);
                     break;
                 case 0x11:
-                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 0);
+                    APlayerManager::ms_pSingleton->SwapPlayer(iPlayer, 0);
                     break;
                 case 0x13:
-                    TUnk80195D14::ms_pSingleton->SwapPlayer(iPlayer, 2);
+                    APlayerManager::ms_pSingleton->SwapPlayer(iPlayer, 2);
                     break;
                 }
                 return 0;
             }
         } else if (a_pEvent->m_eEventType == 1) {
-            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
+            APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
         }
         break;
 
@@ -363,7 +363,7 @@ TINT APlayerInputComponent::HandleDoodad(TINT a_iDoodad, TInputInterface::InputE
         } else if (a_pEvent->m_eEventType == 1) {
             m_iUnk38 = 1;
             m_iUnk3C = 0;
-            TUnk80195D14::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
+            APlayerManager::ms_pSingleton->GetPlayer(iPlayer)->SwitchToPlayer(5);
         }
         break;
 

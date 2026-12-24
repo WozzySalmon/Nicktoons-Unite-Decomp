@@ -14,27 +14,27 @@
 #include "game/TUnk80197DE8.h"
 
 // The task tables, in the original's .rodata order.
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleChargeTasks[7] = {
+extern const AAITask s_aADoomsdayTrooperScheduleChargeTasks[7] = {
     {0x34, 2.0f}, {0x1D, 0.0f}, {0x21, 0.0f}, {0x2C, 3.0f},
     {0x36, 0.1f}, {0x1F, 0.0f}, {0x34, 2.0f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleSpinTasks[4] = {
+extern const AAITask s_aADoomsdayTrooperScheduleSpinTasks[4] = {
     {0x34, 2.0f}, {0x2D, 1.27f}, {0x36, 0.1f}, {0x1F, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleJavelinTasks[10] = {
+extern const AAITask s_aADoomsdayTrooperScheduleJavelinTasks[10] = {
     {0x36, 1.0f}, {0x1A, 4.0f}, {0x2E, 1.2f}, {0x30, 0.7f}, {0x21, 0.0f},
     {0x30, 0.7f}, {0x21, 0.0f}, {0x30, 0.7f}, {0x31, 0.7f}, {0x1F, 0.7f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleRecoilTasks[2] = {
+extern const AAITask s_aADoomsdayTrooperScheduleRecoilTasks[2] = {
     {7, 0.0f}, {9, 0.53f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleKnockDownTasks[2] = {
+extern const AAITask s_aADoomsdayTrooperScheduleKnockDownTasks[2] = {
     {7, 0.0f}, {0xB, 3.0f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleRetaliateTasks[4] = {
+extern const AAITask s_aADoomsdayTrooperScheduleRetaliateTasks[4] = {
     {7, 0.0f}, {0x34, 2.0f}, {0x2D, 1.9f}, {0x36, 2.0f},
 };
-extern const TUnk7F1C2378Pair s_aADoomsdayTrooperScheduleBlockTasks[4] = {
+extern const AAITask s_aADoomsdayTrooperScheduleBlockTasks[4] = {
     {7, 0.0f}, {0x34, 0.5f}, {0x35, 0.0f}, {0x36, 0.7f},
 };
 
@@ -269,7 +269,7 @@ TFLOAT ADoomsdayTrooperSchedule::UnkStrippedNegOne()
 
 inline ADoomsdayTrooperSchedule::~ADoomsdayTrooperSchedule() {}
 
-TUnk7F1C27E4Table<8> g_oUnk80128438;
+AAIScheduleTable<8> g_oUnk80128438;
 
 TClass ADoomsdayTrooperSchedule::ms_oClass("ADoomsdayTrooperSchedule", &AEnemySchedule::ms_oClass,
                                            ADoomsdayTrooperSchedule::CreateTObject,

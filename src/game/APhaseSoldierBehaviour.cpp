@@ -9,8 +9,8 @@
 #include "game/APhaseSoldier.h"
 #include "game/APhaseSoldierSchedule.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F0AEBDCNode.h"
-#include "game/TUnk80195B28.h"
+#include "game/AAIEnemyNode.h"
+#include "game/AGhostData.h"
 #include "game/ARandom.h"
 #include "toshi/TVector4.h"
 
@@ -239,7 +239,7 @@ TVector4 *APhaseSoldierBehaviour::GetTeleportPosition(TVector4 *a_pOut, APhaseSo
 
 TBOOL APhaseSoldierBehaviour::IsEnemyClose()
 {
-    TUnk7F0AEBDCNode *pNode = (TUnk7F0AEBDCNode *)FindBestEnemy();
+    AAIEnemyNode *pNode = (AAIEnemyNode *)FindBestEnemy();
     if (APhaseSoldierBehaviour_ms_iDistanceSqReady == 0) {
         TFLOAT f = g_pUnk80195B64->m_pUnk4->m_fUnk8;
         APhaseSoldierBehaviour_ms_iDistanceSqReady = 1;

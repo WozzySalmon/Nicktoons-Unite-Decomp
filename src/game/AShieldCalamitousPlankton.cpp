@@ -9,7 +9,7 @@
 #include "game/ACalamitous.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/TUnk7F1F4734.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 TDEFINE_CLASS_NORUNTIME(AShieldCalamitousPlankton, AShield, 0x10000, 1);
 
@@ -28,10 +28,10 @@ AShieldCalamitousPlankton::AShieldCalamitousPlankton(void *a_pUnk, const TVector
 
 AShieldCalamitousPlankton::~AShieldCalamitousPlankton()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -71,7 +71,7 @@ void AShieldCalamitousPlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector
         return;
     if (HasEffectFor(a_pUnk))
         return;
-    TUnk7F1ED53C *p = FindFreeEffect();
+    AShieldEffect *p = FindFreeEffect();
     if (!p)
         return;
     TVector4 v = m_vTranslation;

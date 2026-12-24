@@ -7,7 +7,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TVector4.h"
 #include "game/ATimmy.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
@@ -16,13 +16,13 @@
 #include "game/APlayerSchedule.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APropValve.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195718.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AWeaponManager.h"
+#include "game/AGameplayData.h"
+#include "game/AVoiceData.h"
+#include "game/AModelManager.h"
+#include "game/AMissileEffect.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/AActorComponent.h"
 #include "game/ACamera.h"
@@ -43,7 +43,7 @@ extern TPString8 lbl_801971EC __asm__("lbl_801971EC");
 void Unk7F09BD5C() __asm__("SetVisible__13APlayerEntityi");
 TBOOL IsJumpState(TINT a_iIndex);
 TBOOL IsMoveState(TINT a_iIndex);
-/* fn_7F024B3C is TUnk7F0247A4::FindRef, declared in TUnk7F0247A4.h. */
+/* fn_7F024B3C is AToshiAnimationInterface::FindRef, declared in AToshiAnimationInterface.h. */
 void Unk7F0210AC(AAnimatableObject *a_pObject) __asm__("KillAllAnimations__17AAnimatableObject");
 
 // Pooled animation names, defined at the end of this file in the order of
@@ -107,7 +107,7 @@ ATimmy::ATimmy()
     , m_fUnk574(-1.0f)
     , m_iUnk594(0)
 {
-    m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk08;
+    m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk08;
     m_iUnk180 = m_iUnk17C;
     CreateBaseComponents();
     CreateInputComponent();
@@ -130,18 +130,18 @@ ATimmy::ATimmy()
     m_pWeapon55C->AttachTo(this);
     m_pRemedy560 = new AWeaponRemedy(&lbl_80196DD0);
     m_pRemedy560->SetOwner(this);
-    m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x29, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
+    m_pUnk3B0 = new AMissileEffect(this, 0x29, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk3B4 = new ADizzyStars(this, -0.6f);
     m_pUnk3A8 = new AShieldTimmy(this);
     ATimmy::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->SelectFirst(1);
+    AWeaponManager::ms_pSingleton->SelectFirst(1);
     ATimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "timmy";
     TUnk80195D40::ms_pSingleton->AddShadow(this, 0.85f);
-    m_aModel598[0] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("Timmy_Balloon"));
+    m_aModel598[0] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Balloon"));
     m_aModel598[0]->SetVisible(0);
-    m_aModel598[1] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));
+    m_aModel598[1] = AModelManager::ms_pSingleton->CreateInstance(TString8("Timmy_Comic"));
     m_aModel598[1]->SetVisible(0);
     m_iBone590 = ((AAnimatableObject *)m_pWeapon558->GetWeaponModel())->GetModelRef()->GetSkeletonInstance()->GetBoneID("ch_r_locator");
     m_iUnk3CC = 0x84;
@@ -162,16 +162,16 @@ ATimmy::~ATimmy()
     for (TINT i = 0; i < 2; i++) {
         AModelInstance *pModel = m_aModel598[i];
         m_aModel598[i] = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
-static inline TUnk7F02496C *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
+static inline AToshiAnimationRef *FindAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
     return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llAnimRefs, a_rName);
 }
 
-static inline TUnk7F02496C *FindOverlayAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
+static inline AToshiAnimationRef *FindOverlayAnim(AAnimatableObject *a_pAnim, const TPString8 &a_rName)
 {
     return a_pAnim->m_oUnk18.FindRef(a_pAnim->m_oUnk18.m_llOverlayAnimRefs, a_rName);
 }
@@ -225,7 +225,7 @@ void ATimmy::Tick(TFLOAT a_fDeltaTime)
             m_fUnk574 = -1.0f;
         } else if (m_fUnk574 >= 0.0f) {
             m_fUnk574 += a_fDeltaTime;
-            if (m_fUnk574 >= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk64)
+            if (m_fUnk574 >= AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk64)
                 StartRemedy();
         }
     }
@@ -288,7 +288,7 @@ void ATimmy::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             m_iUnk568 = bHandled;
             m_iUnk56C = 1;
             bHandled = TTRUE;
-            m_fUnk570 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk10;
+            m_fUnk570 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk10;
         } else if (pFrame->m_strName == g_strComboEnd.m_oString) {
             bHandled = TTRUE;
         } else if (pFrame->m_strName == g_strSlamFireAnim.m_oString) {
@@ -536,7 +536,7 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
     ClearQueuedVoice();
     if (m_iUnk174 == a_iState) {
         if (m_iUnk310)
-            ((TUnk7F01D234 *)m_iUnk310)->ShowWeaponPicture();
+            ((ACharacterHudElement *)m_iUnk310)->ShowWeaponPicture();
         return TFALSE;
     }
 
@@ -562,13 +562,13 @@ TBOOL ATimmy::SetWeapon(TINT a_iState)
         break;
     case 2:
         m_pActiveWeapon = m_pWeapon558;
-        QueueVoice(0x8A, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk18);
+        QueueVoice(0x8A, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk18);
         break;
     case 3:
         m_pActiveWeapon = m_pWeapon55C;
         break;
     case 1:
-        QueueVoice(0x89, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk14);
+        QueueVoice(0x89, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk14);
         break;
     }
 
@@ -825,7 +825,7 @@ TINT ATimmy::GetTouchAttack(TINT a_iState)
 
 TFLOAT ATimmy::GetEffectHeight()
 {
-    return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk174;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk174;
 }
 
 void ATimmy::UpdateScale(TFLOAT a_fDeltaTime)
@@ -1031,7 +1031,7 @@ TBOOL ATimmy::CanUseRemedy()
     if ((GetState() == 2 || IsMoveState(GetState())) && m_iUnk340 == 0) {
         TBOOL bEmpty = m_iUnk2E4 + m_iUnk2F4 <= 0;
         if (!bEmpty && m_iUnk578 == 0 && m_iUnk430 == 0 && m_iUnk40C == 0 &&
-            TUnk80195C40::ms_pSingleton->IsUnlocked(TUnk80195C40::GetWeaponOwner(0xD), 0xD) != 0)
+            AWeaponManager::ms_pSingleton->IsUnlocked(AWeaponManager::GetWeaponOwner(0xD), 0xD) != 0)
             return TTRUE;
     }
     return TFALSE;

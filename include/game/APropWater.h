@@ -4,8 +4,8 @@
 #include "game/AWorldPropStatic.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195870.h"
+#include "game/AModelManager.h"
+#include "game/AStaticMeshManager.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
@@ -13,10 +13,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
 
-class TUnk8019599CInner;
+class APlayerData;
 class TMatrix44;
 class TVector4;
-class TUnk7F059C10;
+class AStaticMesh;
 
 // A static water prop (0x1C0 bytes). The "WaterLevel", "WaterDepth" and
 // "InfiniteWater" properties set its rise/fall; "Model%d" names up to three

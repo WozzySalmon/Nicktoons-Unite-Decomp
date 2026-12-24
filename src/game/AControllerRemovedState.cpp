@@ -14,7 +14,7 @@
 // Other units' objects and functions, with only what this unit uses.
 
 
-extern TUnk7F013380 *lbl_80195FFC;
+extern ALoadingIcon *lbl_80195FFC;
 
 void SetTransform(void *, TFLOAT, TFLOAT, TFLOAT) __asm__("SetTransform__12T2GUIElementfff");
 void Unk7F012460(void *, TINT, TINT) __asm__("FormatTags__FPUsii");
@@ -80,7 +80,7 @@ TBOOL AControllerRemovedState::OnUpdate(TFLOAT a_fDeltaTime)
             ShowReinsertMessage(iValue, GetControllerPort(pDevice), iState);
         m_pUnk58->SetFlag(1, TTRUE);
     } else {
-        if (TUnk801956A0::ms_pSingleton->CountControllers() > 0) {
+        if (AInputDeviceManager::ms_pSingleton->CountControllers() > 0) {
             OnControllersBack();
             return TTRUE;
         }
@@ -95,7 +95,7 @@ void AControllerRemovedState::OnControllersBack()
     if (m_iUnk2C0 != 0) {
         AGameState::RemoveSelf();
         TUnk7F1C9FA4 *pUnk = new TUnk7F1C9FA4(1);
-        Unk7F1CAAEC(pUnk, (TINT)TUnk801956A0::ms_pSingleton->GetLastDevice());
+        Unk7F1CAAEC(pUnk, (TINT)AInputDeviceManager::ms_pSingleton->GetLastDevice());
         g_oTheApp.m_pUnk58->Unk7F011918(pUnk);
     } else {
         AGameState::RemoveSelf();
@@ -105,7 +105,7 @@ void AControllerRemovedState::OnControllersBack()
 void AControllerRemovedState::OnInsertion()
 {
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_pUnk58 = new TUnk7F21863C();
+    m_pUnk58 = new AGUIMessagePrompt();
     m_pUnk58->SetMessage((const TWCHAR *)L"", 0);
     m_pUnk58->SetFlag(1, TFALSE);
     TFLOAT f0, f1;
@@ -133,8 +133,8 @@ void AControllerRemovedState::OnRemoval()
     AGameState::OnRemoval();
     g_oTheApp.SetUnk74(m_iUnk64);
 
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame", 0), 0);
-    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music", 0), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame", 0), 0);
+    ASoundManager::ms_pSingleton->PauseCategory(TPString8::Create(TStringPools::GetTPString8Pool(), "Music", 0), 0);
     ASoundManager::ms_pSingleton->PauseAllCues(m_iUnk2C4);
 }
 

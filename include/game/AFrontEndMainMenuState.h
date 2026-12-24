@@ -2,8 +2,8 @@
 #define GAME_AFRONTENDMAINMENUSTATE_H
 
 #include "game/AFrontEndState.h"
-#include "game/TUnk7F00B270.h"
-#include "game/TUnk7F2029D8.h"
+#include "game/AMainMenuScreen.h"
+#include "game/APlasmaBackground.h"
 #include "game/T2GUIElement.h"
 
 // The Nicktoons main menu (0x78 bytes). The code is in
@@ -33,15 +33,15 @@ public:
     TBOOL LoadLevel(TINT a_iLevel);
     void SetPicture(const TCHAR *a_szName);
     void HideBackground();
-    void SetMenu(TUnk7F00B270 *a_pMenu);
+    void SetMenu(AMainMenuScreen *a_pMenu);
     void StartLevel(TINT a_iUnk);
 
-    TUnk7F00B270 *m_pUnk58;   // 0x58
+    AMainMenuScreen *m_pUnk58;   // 0x58
     TINT m_iUnk5C;            // 0x5C
     TINT m_iUnk60;            // 0x60: level
-    TUnk7F03800C *m_pPicture; // 0x64
+    AGUIBackdrop *m_pPicture; // 0x64
     TFLOAT m_fUnk68;          // 0x68: time
-    TUnk7F2029D8 *m_pUnk6C;   // 0x6C: plasma background
+    APlasmaBackground *m_pUnk6C;   // 0x6C: plasma background
     TBOOL m_bUnk70;           // 0x70
     TINT m_iUnk74;            // 0x74
 };

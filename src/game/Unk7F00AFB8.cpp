@@ -1,29 +1,29 @@
-// Unit 0x7F00AFB8-0x7F00B204: TUnk7F00AFB8, the main menu's load screen
-// (include/game/TUnk7F00B270.h).
+// Unit 0x7F00AFB8-0x7F00B204: ALoadGameScreen, the main menu's load screen
+// (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TUtil.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/AApplication.h"
-#include "game/TUnk80195D0C.h"
-#include "game/TUnk80195D1C.h"
+#include "game/ALivesManager.h"
+#include "game/ATokenManager.h"
 #include "toshi/T2Locale.h"
 
-TUnk7F00AFB8::TUnk7F00AFB8(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
-    : TUnk7F00E674(a_pState, a_pMemory, TTRUE)
+ALoadGameScreen::ALoadGameScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
+    : ASaveSlotScreen(a_pState, a_pMemory, TTRUE)
 {
     m_iUnk08 = 1;
 }
 
-TUnk7F00AFB8::~TUnk7F00AFB8()
+ALoadGameScreen::~ALoadGameScreen()
 {
 }
 
-void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
+void ALoadGameScreen::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F00E674::Update(a_fDeltaTime);
+    ASaveSlotScreen::Update(a_fDeltaTime);
 
     if (m_pMemory && m_iUnk08 == 0) {
         // Take the slots, but keep the options.
@@ -36,8 +36,8 @@ void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
             pSlot->m_oData.Init();
 
         TUtil::MemCopy(g_oTheApp.m_pUnk6C, &m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_oData, sizeof(AGameProgress));
-        TUnk80195D1C::ms_pSingleton->LoadFromSave();
-        TUnk80195D0C::ms_pSingleton->LoadFromSave();
+        ATokenManager::ms_pSingleton->LoadFromSave();
+        ALivesManager::ms_pSingleton->LoadFromSave();
         g_oTheApp.m_unk70 = m_iSlot;
 
         if (m_pMemory->m_pUnkC->GetSlot(m_iSlot)->m_iState == 0) {
@@ -46,18 +46,18 @@ void TUnk7F00AFB8::Update(TFLOAT a_fDeltaTime)
             m_pState->StartLevel(0xE);
             SwitchTo(TNULL);
         } else {
-            SwitchTo(new TUnk7F00C614(m_pState, m_pMemory));
+            SwitchTo(new ALevelSelectScreen(m_pState, m_pMemory));
         }
     }
 }
 
-void TUnk7F00AFB8::Open()
+void ALoadGameScreen::Open()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11C));
-    TUnk7F00E674::Open();
+    ASaveSlotScreen::Open();
 }
 
-void TUnk7F00AFB8::OnSlotChosen()
+void ALoadGameScreen::OnSlotChosen()
 {
     m_iUnk08 = 0;
 }

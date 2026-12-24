@@ -26,7 +26,7 @@ public:
     virtual void CreateAnimations(); // slot 90
 
     APropTramp *m_pUnk270;   // 0x270, the trampoline it carries
-    TUnk7F022F6C *m_pUnk274; // 0x274, the named animation it adds
+    ANamedAnimation *m_pUnk274; // 0x274, the named animation it adds
     TFLOAT m_fUnk278;        // 0x278
     TBOOL m_iUnk27C;         // 0x27C
     TPString8 m_strUnk280;   // 0x280, "Stopper"

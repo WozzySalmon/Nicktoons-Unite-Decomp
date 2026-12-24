@@ -2,7 +2,7 @@
 #define GAME_AFLEABOTBOSSBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 // Fleabot boss's AI behaviour (0x120 bytes, like its parent). It keeps the
 // schedules informed of the boss's current action and counts the mini

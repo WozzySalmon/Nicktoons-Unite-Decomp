@@ -275,7 +275,7 @@ TBOOL AAISchedule::StartSchedule(TINT a_iUnk)
 {
     if (m_iUnk1C && !CanScheduleInterrupt(a_iUnk))
         return TFALSE;
-    const TUnk7F1C2378Pair **pTasks = (const TUnk7F1C2378Pair **)GetScheduleData(a_iUnk);
+    const AAITask **pTasks = (const AAITask **)GetScheduleData(a_iUnk);
     m_pUnk18->SetScheduleList(pTasks, a_iUnk);
     m_iUnk1C = TTRUE;
     m_pUnk20->OnScheduleStarted(a_iUnk);

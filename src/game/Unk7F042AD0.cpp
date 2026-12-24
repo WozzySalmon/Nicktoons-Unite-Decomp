@@ -17,7 +17,7 @@ extern T2GlobalAllocator lbl_80197624;
 ASoundBank::ASoundBank(const TPString8 &a_rName, const TPString8 &a_rPath, TINT a_iStream)
     : m_strName(a_rName), m_iStream(a_iStream), m_pEntries(TNULL), m_iFSB(0), m_oNames(&g_aPoolAllocators[1])
 {
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TString8 strPath(g_szSoundPath, TNULL);
     strPath.Concat(*(const TString8 *)a_rPath);
     m_strPath = TPString8::Create(pPool, strPath);
@@ -39,7 +39,7 @@ ASoundBank::BankMap ASoundBank::ms_oBanks(&g_aPoolAllocators[1]);
 ASoundBank *ASoundBank::LoadBank(const TString8 &a_rName, TINT a_iUnk)
 {
     ASoundBank *pBank = TNULL;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TString8 strPath(g_szSoundPath, TNULL);
     strPath.Concat("Bank_");
     strPath.Concat(a_rName);
@@ -162,7 +162,7 @@ static TSTRIPPED const TCHAR *ASoundBank_StrippedString() { return ""; }
 ASoundBank *ASoundBank::Create(const TPString8 &a_rName, const TPString8 &a_rLibrary, const TPString8 &a_rType, const TPString8 &a_rPath)
 {
     ASoundBank *pBank = TNULL;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TPString8 strFMOD = TPString8::Create(pPool, "FMOD");
     TPString8 strDir = TPString8::Create(pPool, "Dir");
     TPString8 strFile = TPString8::Create(pPool, "File");
@@ -181,7 +181,7 @@ ASoundBank *ASoundBank::Create(const TPString8 &a_rName, const TPString8 &a_rLib
 void ASoundBank::ReadEntries(PProperties *a_pProperties, TINT a_iUnk)
 {
     TINT iCount = 0;
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     TPString8 strWave = TPString8::Create(pPool, "Wave");
     TPString8 strFlags = TPString8::Create(pPool, "flags");
     TPString8 strFrequency = TPString8::Create(pPool, "frequency");

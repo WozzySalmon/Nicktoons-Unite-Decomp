@@ -3,11 +3,11 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/ADPL1RatCatchingState.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "game/TUnk80195DB8.h"
-#include "game/TUnk801959B8.h"
+#include "game/ACounterHudElement.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195D08.h"
+#include "game/ASubquestItemManager.h"
 #include "game/AActorBoxGhost.h"
 
 // Functions and data defined in other files (some still the original's
@@ -37,15 +37,15 @@ ADPL1RatCatchingState::ADPL1RatCatchingState() : AMiniGameState()
     m_pUnk64 = TNULL;
     m_pUnk68 = TNULL;
     m_pUnk6C = TNULL;
-    m_pUnk64 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "RatRoomDoor"));
+    m_pUnk64 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "RatRoomDoor"));
     if (m_pUnk64 != TNULL)
         m_pUnk64->OnTriggered(TNULL, TNULL);
-    m_pUnk68 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "OvershadowBoxDoor"));
-    AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), "BoxGhost")));
+    m_pUnk68 = ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "OvershadowBoxDoor"));
+    AActorBoxGhost *pBoxGhost = static_cast<AActorBoxGhost *>(ANTEntityManager::ms_pSingleton->FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), "BoxGhost")));
     if (pBoxGhost != TNULL)
         m_pUnk6C = pBoxGhost;
-    TUnk80195D08::ms_pSingleton->m_iUnk14 = 0;
-    TUnk80195D08::ms_pSingleton->ClearTokens();
+    ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
+    ASubquestItemManager::ms_pSingleton->ClearTokens();
 }
 
 ADPL1RatCatchingState::~ADPL1RatCatchingState() {}
@@ -63,13 +63,13 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
     switch (m_iState5C) {
     case 0:
         TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
-        if (TUnk80195D08::ms_pSingleton->GetTokenTotal() > 9) {
+        if (ASubquestItemManager::ms_pSingleton->GetTokenTotal() > 9) {
             {
                 PPropertyValue value(10);
                 void *pVec = &m_vecUnk70;
                 Unk7F0124B0(pVec, 0x80, 0xAF, &value);
             }
-            ShowMessage((const TWCHAR *)&m_vecUnk70, TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+            ShowMessage((const TWCHAR *)&m_vecUnk70, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
             m_iState5C = 1;
             m_fTimer60 = 4.0f;
             if (m_pUnk68 != TNULL)
@@ -82,8 +82,8 @@ TBOOL ADPL1RatCatchingState::UpdateGame(TFLOAT a_fDeltaTime)
             if (m_pUnk6C != TNULL)
                 m_pUnk6C->OnGameWon();
             TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(0);
-            TUnk80195D08::ms_pSingleton->m_iUnk14 = 0xB;
-            TUnk80195D08::ms_pSingleton->ClearTokens();
+            ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0xB;
+            ASubquestItemManager::ms_pSingleton->ClearTokens();
             m_pOwnerState->RemoveChildState(this);
             return TFALSE;
         }

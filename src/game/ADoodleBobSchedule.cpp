@@ -8,7 +8,7 @@ extern const TINT lbl_80197D48 __asm__("lbl_80197D48");
 
 // Data of this unit at 0x8005AC30: three (id, float) pairs. External
 // linkage keeps the array before the unit's strings and vtable.
-extern const TUnk7F1C2378Pair s_aUnk[] = {
+extern const AAITask s_aUnk[] = {
     { 7, 0.0f },
     { 0x94, 1.0f },
     { 4, 0.0f },

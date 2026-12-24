@@ -8,8 +8,8 @@
 #endif
 #include "game/AHudElement.h"
 #include "toshi/TInputDeviceController.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk801956A0.h"
+#include "game/APlayerManager.h"
+#include "game/AInputDeviceManager.h"
 
 // The object at ANickToonsWorldState+0x64 (named after one of its
 // functions); its functions keep their addresses' names. Its 0x14-byte
@@ -39,12 +39,12 @@ public:
 
 class TUnk7F071634 : public TWorldStateUnk64VTable {
 public:
-    void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__12TUnk80195960f");
-    void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__12TUnk80195960f");
-    void MoveForward(TFLOAT a_fValue) __asm__("MoveForward__12TUnk80195960f");
-    void MoveRight(TFLOAT a_fValue) __asm__("MoveRight__12TUnk80195960f");
-    void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__12TUnk80195960f");
-    void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__12TUnk80195960f");
+    void TurnCamera(TFLOAT a_fValue) __asm__("TurnCamera__17ACameraControllerf");
+    void TiltCamera(TFLOAT a_fValue) __asm__("TiltCamera__17ACameraControllerf");
+    void MoveForward(TFLOAT a_fValue) __asm__("MoveForward__17ACameraControllerf");
+    void MoveRight(TFLOAT a_fValue) __asm__("MoveRight__17ACameraControllerf");
+    void MoveBack(TFLOAT a_fValue) __asm__("MoveBack__17ACameraControllerf");
+    void MoveLeft(TFLOAT a_fValue) __asm__("MoveLeft__17ACameraControllerf");
 
     TUINT8 m_aUnk18[0x148]; // 0x18
     TINT m_iUnk160;        // 0x160
@@ -72,7 +72,7 @@ public:
 };
 
 // Singletons the world state's command handler uses, with only what it
-// calls (TUnk801956A0 is in its own header).
+// calls (AInputDeviceManager is in its own header).
 
 class TPString8;
 class TUnk7F043640;

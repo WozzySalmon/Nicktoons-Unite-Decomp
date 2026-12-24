@@ -2,7 +2,7 @@
 #define GAME_ACRYSTAL_H
 
 #include "game/ANTWorldEntityStaticMesh.h"
-#include "game/TUnk7F1E4F50.h"
+#include "game/AKeyframedValue.h"
 #include "toshi/TString8.h"
 
 // A crystal (0x190 bytes). Its unit, game/Unk7F1F9CB0.cpp, is not
@@ -28,8 +28,8 @@ public:
     TFLOAT UnkStripped1() TSTRIPPED;
 
 
-    TUnk7F1E4F50 m_oUnk100; // 0x100
-    TUnk7F1E4F50 m_oUnk144; // 0x144
+    AKeyframedValue m_oUnk100; // 0x100
+    AKeyframedValue m_oUnk144; // 0x144
     TINT m_iUnk188;         // 0x188: whether the crystal is active
     TUINT8 m_aUnk18C[0x4];  // 0x18C
 };

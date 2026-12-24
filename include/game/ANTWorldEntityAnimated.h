@@ -9,7 +9,7 @@ class AAnimatableObject;
 
 class AConsoleVar;
 class AParticleSystemGeneric;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A world entity with an animated model (0x150 bytes). The actors
 // (AActorCarl...) and ANTCharEntity derive from it. Its main vtable is
@@ -95,11 +95,11 @@ public:
     // fn_7F020D04 and fn_7F020E64 on the object at 0xD0.
     AAnimatableObject *m_pAnimD0;   // 0xD0
     TGenericListener m_oListenerD4; // 0xD4..0xE7: the model's animation events
-    TUnk7F022F6C *m_pUnkE8;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)
+    ANamedAnimation *m_pUnkE8;         // 0xE8: the animation "Animation" names (AWorldPropAnimated plays it)
     TPString8 m_strUnkEC;           // 0xEC: "Animation"; APropGeneratorMain passes it to PlayAnimation
     TINT m_iUnkF0;                  // 0xF0: the sequence animation plays until stopped
     TINT m_iUnkF4;                  // 0xF4: the sequence animation's loops left
-    TUnk7F022F6C *m_pUnkF8;         // 0xF8: the sequence animation
+    ANamedAnimation *m_pUnkF8;         // 0xF8: the sequence animation
     TINT m_iNumAttachments;         // 0xFC
     Attachment m_aAttachments[2];   // 0x100
     TINT m_iNumParticles;           // 0x110

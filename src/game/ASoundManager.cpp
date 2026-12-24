@@ -11,11 +11,11 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "game/TUnk8019570C.h"
+#include "game/ASoundBankLoader.h"
 #include "game/ASoundBank.h"
-#include "game/TUnk7F037D6C.h"
-#include "game/TUnk7F038C88.h"
-#include "game/TUnk7F038DD8.h"
+#include "game/AGUIAnimatedPicture.h"
+#include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUIFont.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRenderInterface.h"
@@ -30,7 +30,7 @@
 #include "toshi/TTRB.h"
 #include "toshi/PBProperties.h"
 #include "toshi/TFile.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "game/Unk7F28E5DC.h"
 #include "game/T2GUIRectangle.h"
 
@@ -121,7 +121,7 @@ void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("
 
 void UnloadTRB(TTRB **a_ppTRB, void **a_ppSymbol) __asm__("UnloadTRB__FPP4TTRBPPv");
 
-// The TRB file whose "Main" symbol TUnk80195718::ms_pSingleton points to,
+// The TRB file whose "Main" symbol AVoiceData::ms_pSingleton points to,
 // and its name ("data/Sound/Sound..."; an `@sda21` load, so a single
 // pointer: the words after it are other objects).
 extern TTRB *g_pUnk80195714 __asm__("lbl_80195714");
@@ -315,8 +315,8 @@ TBOOL ASoundManager::OnUpdate(TFLOAT a_fDeltaTime)
                 FreeRuntimeSound(iSound, i);
         }
     }
-    if (TUnk7F01FCE8::IsSingletonCreated() == TTRUE && TUnk7F01FCE8::GetSingleton()->GetUnk4() != TNULL) {
-        AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    if (ACameraManager::IsSingletonCreated() == TTRUE && ACameraManager::GetSingleton()->GetUnk4() != TNULL) {
+        AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
         TVector4 &rUp = m_oCameraData.m_vUp;
         m_oCameraData.m_vPosition = pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
         CopyAxis(m_oCameraData.m_vForward, pCamera->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD));
@@ -397,7 +397,7 @@ void ASoundManager::LoadSoundBank(TTRB *a_pTRB)
 {
     TINT iSound = 0;
     PBProperties *pMain = (PBProperties *)a_pTRB->GetSymbolAddress("Main");
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     for (TINT i = 0; i < pMain->m_iCount; i++) {
         PBProperties *pGroup = pMain->m_pProperties[i].m_pValue->GetProperties();
         for (TINT j = 0; j < pGroup->m_iCount; j++) {
@@ -710,7 +710,7 @@ TINT ASoundManager::PlayCue3D(TINT a_iSound, const TVector3 &a_rcPosition, TFLOA
 
 TINT ASoundManager::PlayCue3DEx(TINT a_iSound, const TVector4 &a_rcPosition, TFLOAT a_fUnk1, TINT a_iUnk, TFLOAT a_fUnk2, TFLOAT a_fDistanceSq)
 {
-    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
     if (a_fDistanceSq != -1.0f && a_fDistanceSq < TVector4::DistanceSq(pCamera->GetMatrix().GetTranslation(), a_rcPosition))
         return -1;
     TINT iVoice = PlayCueEx(a_iSound, a_fUnk1, a_iUnk, a_fUnk2, -1, -2, -1);
@@ -1300,7 +1300,7 @@ TINT ASoundManager::UpdateStreamCue(ASoundStream *a_pStream, TINT a_iChannel)
             pSound->m_uiFlags |= 0x40;
         }
         TINT iState = fn_7F2E0AE0(iStream);
-        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TLoadingCallback::ms_pInstance->RunCallback();
         if (iState == -1) {
             pSound->m_uiFlags &= ~0x40;
             pVoice->Reset();
@@ -1980,12 +1980,12 @@ TINT ASoundManager::FindSample(ASoundDef *a_pSound, TINT a_iIndex)
 
 void ASoundManager::LoadSoundData()
 {
-    LoadTRB(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton, g_szUnk8019571C);
+    LoadTRB(&g_pUnk80195714, (void **)&AVoiceData::ms_pSingleton, g_szUnk8019571C);
 }
 
 void ASoundManager::UnloadSoundData()
 {
-    UnloadTRB(&g_pUnk80195714, (void **)&TUnk80195718::ms_pSingleton);
+    UnloadTRB(&g_pUnk80195714, (void **)&AVoiceData::ms_pSingleton);
 }
 
 TFLOAT ASoundManager::GetDelta()

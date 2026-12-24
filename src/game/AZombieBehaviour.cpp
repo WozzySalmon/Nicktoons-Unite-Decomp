@@ -136,9 +136,9 @@ TFLOAT AZombieBehaviour::UnkStripped()
     return 0.0f;
 }
 
-TUnk7F0AEBDCNode *AZombieBehaviour::ChooseEnemy()
+AAIEnemyNode *AZombieBehaviour::ChooseEnemy()
 {
-    return (TUnk7F0AEBDCNode *)FindBestEnemy();
+    return (AAIEnemyNode *)FindBestEnemy();
 }
 
 TINT AZombieBehaviour::IsTargetValid(ANTCharEntity *a_pEntity)

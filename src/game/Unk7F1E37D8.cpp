@@ -31,7 +31,7 @@ TUnk7F1E37D8::TUnk7F1E37D8(const TPString8 &a_rName, TFLOAT a_fStep)
 void TUnk7F1E37D8::Start(const TVector4 &a_rVec)
 {
     m_iUnk34 = 1;
-    AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
+    AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(m_strName, TVector4::VEC_ZERO, a_rVec, TTRUE);
     if (pSystem) {
         m_pEmitter = pSystem->GetEmitter(m_strName);
         m_pEmitter->m_pUnkC->m_vUnk90 = a_rVec;

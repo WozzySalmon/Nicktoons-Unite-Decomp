@@ -17,7 +17,7 @@
 #include "game/AMultiViewportManager.h"
 #include "game/ANTEntityManager.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -65,7 +65,7 @@ TBOOL AModelViewState::OnUpdate(TFLOAT a_fDeltaTime)
     TGUIScreen *pScreen = AGUISystem::GetSingleton()->m_pScreen;
     TVector2 vPointer((TFLOAT)pScreen->m_iPointerX, (TFLOAT)pScreen->m_iPointerY);
     TFLOAT fDistance = 100.0f;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     ACollisionObject *pResult = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL,
                                                                        TNULL, 1, -0xB1, 0x27);
@@ -84,7 +84,7 @@ void AModelViewState::OnInsertion()
 
     TFile *pFile = TFile::Create(TString8("data/worldmodel.trb"), 1);
     if (pFile) {
-        TUnk7F05EF50::ms_pSingleton->LoadModel(pFile, TString8("worldmodel"));
+        AModelManager::ms_pSingleton->LoadModel(pFile, TString8("worldmodel"));
         new ATerrainInterface;
         T2DynamicVector<TString8> oNames(&lbl_80197624, 2, 2);
         TUnk7F04616C oTerrain;
@@ -98,7 +98,7 @@ void AModelViewState::OnInsertion()
     new AMultiViewportManager;
     AGUISystem::GetSingleton()->m_pScreen->SetPointerVisible(TTRUE);
     AGameState::OnInsertion();
-    TUnk7F01FCE8::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
+    ACameraManager::GetSingleton()->GetUnk4()->LookAtPoint(TVector4(5.0f, -5.0f, 0.0f, 1.0f),
                                                          TVector4(0.0f, 0.0f, 0.0f, 1.0f));
 }
 
@@ -111,7 +111,7 @@ void AModelViewState::OnRemoval()
     ATerrainInterface::GetSingleton()->DestroyResource();
     delete ATerrainInterface::GetSingleton();
     delete AMultiViewportManager::ms_pSingleton;
-    TUnk7F05EF50::ms_pSingleton->UnloadAll();
+    AModelManager::ms_pSingleton->UnloadAll();
     AKeyFrameLibraryManager::GetSingleton()->UnloadAllLibraries();
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iMaterialLibrary);
     m_iMaterialLibrary = 0;
@@ -132,5 +132,5 @@ void AModelViewState::OnDeactivate()
 
 TBOOL AModelViewState::ProcessInput(const TInputInterface::InputEvent *a_pInputEvent)
 {
-    return TUnk7F01FCE8::GetSingleton()->GetUnk4()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
+    return ACameraManager::GetSingleton()->GetUnk4()->HandleSticks((TUnk7F01FFD8 *)a_pInputEvent);
 }

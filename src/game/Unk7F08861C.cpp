@@ -1,19 +1,19 @@
 // Unit 0x7F08861C-0x7F0895D8: the base of the player components
-// (include/game/TUnk7F08861C.h). The component that follows it, up to
+// (include/game/ATargetMarkers.h). The component that follows it, up to
 // 0x7F0899C0, is a separate source file (game/Unk7F0895D8.cpp).
 
 #include <new>
 #include "toshi/TSkeleton.h"
 // This unit defines the base class's small virtual functions in the class
 // body (see the header); other units only declare them.
-#define TUNK7F08861C_DEFINE_INLINES
-#include "game/TUnk7F08861C.h"
+#define ATARGETMARKERS_DEFINE_INLINES
+#include "game/ATargetMarkers.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/ASSeqController.h"
 #include "game/AEntityHash.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 
@@ -28,28 +28,28 @@ static TSTRIPPED TFLOAT Unk7F08861C_StrippedConstant()
     return 0.0f;
 }
 
-TUnk7F08861C::TUnk7F08861C(ANTWorldEntity *a_pOwner)
+ATargetMarkers::ATargetMarkers(ANTWorldEntity *a_pOwner)
     : m_pOwner(a_pOwner), m_oTargets(&lbl_80197624, 5, 1), m_iUnk34(0)
 {
 }
 
-TUnk7F08861C::~TUnk7F08861C()
+ATargetMarkers::~ATargetMarkers()
 {
     while (!m_oMarkers.IsEmpty()) {
-        TUnk7F0882E4 *pMarker = m_oMarkers.Pop();
+        ATargetMarker *pMarker = m_oMarkers.Pop();
         delete pMarker;
     }
 }
 
-void TUnk7F08861C::CreateMarkers()
+void ATargetMarkers::CreateMarkers()
 {
     for (TUINT i = 0; i < (TUINT)GetNumMarkers(); i++) {
-        TUnk7F0882E4 *pMarker = (TUnk7F0882E4 *)CreateMarker();
+        ATargetMarker *pMarker = (ATargetMarker *)CreateMarker();
         m_oMarkers.Push(pMarker);
     }
 }
 
-void TUnk7F08861C::UpdateTargets()
+void ATargetMarkers::UpdateTargets()
 {
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     TVector4 vPosition = GetOwner()->m_vTranslation;
@@ -61,14 +61,14 @@ void TUnk7F08861C::UpdateTargets()
     if (iMode != m_iUnk34 && m_iUnk34 != 0) {
         if (MarksOwner() != 0) {
             if (GetOwner()->HasMarker(GetMarkerSlot())) {
-                TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(GetMarkerSlot());
+                ATargetMarker *pMarker = GetOwner()->RemoveMarker(GetMarkerSlot());
                 pMarker->Reset();
                 ReturnMarker(pMarker);
             }
         }
         for (Vector::Iterator it = m_oTargets.Begin(); it != m_oTargets.End(); ++it) {
             TUnk7F08861CEntry oEntry = it.Value();
-            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
+            ATargetMarker *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
             ReturnMarker(pMarker);
         }
         m_oTargets.Clear();
@@ -84,7 +84,7 @@ void TUnk7F08861C::UpdateTargets()
         ANTWorldEntity *pEntity = oEntry.m_pEntity;
         oEntry.m_fDistance = TVector4::Distance(vPosition, pEntity->m_vTranslation) - pEntity->m_fUnk80;
         if (oEntry.m_fDistance > fRadius || !RateTarget(*pEntity) || !oEntry.m_pEntity->IsVisible()) {
-            TUnk7F0882E4 *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
+            ATargetMarker *pMarker = oEntry.m_pEntity->RemoveMarker(GetMarkerSlot());
             ReturnMarker(pMarker);
             m_oTargets.Erase(it);
         } else {
@@ -112,7 +112,7 @@ void TUnk7F08861C::UpdateTargets()
         if (MarksOwner() != 0) {
             if (GetOwner()->HasMarker(GetMarkerSlot()))
                 break;
-            TUnk7F0882E4 *pMarker = TakeMarker();
+            ATargetMarker *pMarker = TakeMarker();
             if (iRating == 1)
                 pMarker->SetOpacity(0.5f);
             GetOwner()->AddMarker(pMarker);
@@ -128,14 +128,14 @@ void TUnk7F08861C::UpdateTargets()
             if (oLast.m_fDistance < oNew.m_fDistance) {
                 m_oTargets.PushBack(oLast);
             } else {
-                TUnk7F0882E4 *pMarker = oLast.m_pEntity->RemoveMarker(GetMarkerSlot());
+                ATargetMarker *pMarker = oLast.m_pEntity->RemoveMarker(GetMarkerSlot());
                 if (iRating == 1)
                     pMarker->SetOpacity(0.5f);
                 pEntity->AddMarker(pMarker);
                 InsertTarget(oNew);
             }
         } else {
-            TUnk7F0882E4 *pMarker = TakeMarker();
+            ATargetMarker *pMarker = TakeMarker();
             if (iRating == 1)
                 pMarker->SetOpacity(0.5f);
             if (pEntity->AddMarker(pMarker) == 1)
@@ -146,27 +146,27 @@ void TUnk7F08861C::UpdateTargets()
     }
     if (iFound == 0 && MarksOwner() != 0) {
         if (GetOwner()->HasMarker(GetMarkerSlot())) {
-            TUnk7F0882E4 *pMarker = GetOwner()->RemoveMarker(GetMarkerSlot());
+            ATargetMarker *pMarker = GetOwner()->RemoveMarker(GetMarkerSlot());
             ReturnMarker(pMarker);
         }
     }
 }
 
-TUnk7F0882E4 *TUnk7F08861C::TakeMarker()
+ATargetMarker *ATargetMarkers::TakeMarker()
 {
-    TUnk7F0882E4 *pMarker = m_oMarkers.Pop();
+    ATargetMarker *pMarker = m_oMarkers.Pop();
     if (GetMode() == 1)
         pMarker->SetOpacity(0.5f);
     return pMarker;
 }
 
-void TUnk7F08861C::ReturnMarker(TUnk7F0882E4 *a_pMarker)
+void ATargetMarkers::ReturnMarker(ATargetMarker *a_pMarker)
 {
     a_pMarker->Reset();
     m_oMarkers.Push(a_pMarker);
 }
 
-void TUnk7F08861C::InsertTarget(TUnk7F08861CEntry a_oEntry)
+void ATargetMarkers::InsertTarget(TUnk7F08861CEntry a_oEntry)
 {
     typedef T2DynamicVector<TUnk7F08861CEntry> Vector;
     if (m_oTargets.Size() == 0) {
@@ -184,9 +184,9 @@ void TUnk7F08861C::InsertTarget(TUnk7F08861CEntry a_oEntry)
     m_oTargets.PushBack(a_oEntry);
 }
 
-ANTWorldEntity *TUnk7F08861C::GetTimmy() { return TUnk80195D14::ms_pSingleton->m_apPlayers[1]; }
-ANTWorldEntity *TUnk7F08861C::GetJimmy() { return TUnk80195D14::ms_pSingleton->m_apPlayers[0]; }
-ANTWorldEntity *TUnk7F08861C::GetBob() { return TUnk80195D14::ms_pSingleton->m_apPlayers[2]; }
-ANTWorldEntity *TUnk7F08861C::GetDanny() { return TUnk80195D14::ms_pSingleton->m_apPlayers[3]; }
+ANTWorldEntity *ATargetMarkers::GetTimmy() { return APlayerManager::ms_pSingleton->m_apPlayers[1]; }
+ANTWorldEntity *ATargetMarkers::GetJimmy() { return APlayerManager::ms_pSingleton->m_apPlayers[0]; }
+ANTWorldEntity *ATargetMarkers::GetBob() { return APlayerManager::ms_pSingleton->m_apPlayers[2]; }
+ANTWorldEntity *ATargetMarkers::GetDanny() { return APlayerManager::ms_pSingleton->m_apPlayers[3]; }
 
 

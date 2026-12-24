@@ -36,7 +36,7 @@ AProjectileGhostFist::~AProjectileGhostFist() {}
 // Creates the particle effect named a_szName (the name is a guess).
 static inline TUnk800A6170Effect *CreateEffect(const TCHAR *a_szName)
 {
-    return (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->TakeEffect(a_szName, TFALSE);
+    return (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect(a_szName, TFALSE);
 }
 
 // Sets an effect's rate from its duration (the name is a guess).
@@ -52,13 +52,13 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     m_iUnk30 = 1;
     m_fUnk40 = 0.0f;
     m_iUnk4C = a_iUnk2;
-    m_fUnk50 = a_iUnk2 ? TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk154 : 1.0f;
+    m_fUnk50 = a_iUnk2 ? AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk154 : 1.0f;
     m_vUnk20.Multiply(m_fUnk50 * 0.2f);
     ((ANTWorldEntity *)m_pUnk44)->GetPosition(m_vUnkC0);
 
     m_pUnkD0 = CreateEffect("ribbon_particles");
     if (m_pUnkD0) {
-        m_pUnkD0->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->FindDefinition("ghostfist_projectile"));
+        m_pUnkD0->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghostfist_projectile"));
         m_pUnkD0->Unk7F22A928(0x3C);
         m_pUnkD0->Unk7F22B778(1, TTRUE);
         m_pUnkD0->Unk7F22B778(4, TTRUE);
@@ -90,9 +90,9 @@ void AProjectileGhostFist::SetUp(void *a_pEntity, TINT a_iUnk1, TINT a_iUnk2)
     }
     AParticleSystemGeneric *pSystem;
     if (a_iUnk2 == 0)
-        pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
+        pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197050, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
     else
-        pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
+        pSystem = AParticleManager::ms_pSingleton->StartEffect(lbl_80197054, m_vUnkC0, TVector4::VEC_NEGY, TTRUE);
     if (pSystem)
         m_pUnkD4 = pSystem->GetEmitter(lbl_80197050);
 }

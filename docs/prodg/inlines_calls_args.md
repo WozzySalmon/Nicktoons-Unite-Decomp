@@ -34,7 +34,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`x = f(2, 3.0f);`, `TVector4 v = f(...)` for a new variable). The
   caller passes the temporary's address as a hidden first argument, which
   gives the original's argument order and frees the temporary's slot after
-  the statement. GetRandomInBox's `GetRandomThrowVelocity`: TUnk7F1FE5D0's debris loop
+  the statement. GetRandomInBox's `GetRandomThrowVelocity`: AExplosionEffect's debris loop
   went from 3 differing instructions to a match, APlayerEntity's
   fn_7F0A2940 from 36 to 8 and Unk7F1617F0's fn_7F1670AC from 12 to 9;
   the definition matches with `return oVec;`.
@@ -204,7 +204,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   The throwaway must be a member-style inline: a free
   `Copy(T &dst, const T &src)` takes the destination's address in the
   caller and can stay a few dozen instructions off where the member setter
-  matches (TUnk7F053798::LightInstance: 39 against 0). To sweep without
+  matches (AModelLighting::LightInstance: 39 against 0). To sweep without
   writing setters, `typedef __typeof__(*p) TP; TSetMem(p, &TP::m_vX, v);`
   with `template <class P, class C, class T> inline void TSetMem(P *p,
   T C::*m, const T &v) { p->*m = v; }` compiles like the member setter
@@ -260,7 +260,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## A float constant used several times in a constructor
 
 <!-- archive: L1030-L1030 -->
-- **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`). But `TDList<PProperty>::Iterator it(p->m_llProperties.Begin());` (direct initialisation) passed as `(void **)&it` got its slot at the declaration, where a `void *pState` passed as `&pState` got it at the first `&`, after the locals declared in between (`TUnk7F021D50::Load`).
+- **A local that needs a stack slot at its declaration:** an object whose class has a constructor gets its slot where it is declared. A plain struct (like `TDList<T>::Iterator`, a pointer) that is passed by reference later gets its slot where the address is first taken, after the locals of the loop body before it, and the usual tricks (a pointer to it, a helper struct with a constructor, `for` forms) didn't move it (`ASoundBank::ReadEntries`). But `TDList<PProperty>::Iterator it(p->m_llProperties.Begin());` (direct initialisation) passed as `(void **)&it` got its slot at the declaration, where a `void *pState` passed as `&pState` got it at the first `&`, after the locals declared in between (`AAnimatableObjectType::Load`).
 
 <!-- archive: L1033-L1033 -->
 - **An inline getter on a local keeps `&local` for a later call:** `oToken.GetType()` (inline, returns `m_eType`) instead of reading `oToken.m_eType` gives the inline call a `this`, so `&oToken` stays in a pseudo (`mr r19, r30` after the copy) and a later `Error(oToken, ...)` passes `mr r4, r19`; with the field reads that call recomputes `addi r4, r1, 8`, scheduled before `mr r3, r22` (PPropertyReader::GetValue, 2 off until every type test used `GetType()`, as OpenBarnyard writes it).
@@ -276,7 +276,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   scaled the alpha in place (`iA = iA * 0.75f`). Plain locals
   (`TINT iR = (c >> 24) & 0xFF; ...`) or one expression let combine merge
   the parts into `clrrwi`/`rlwinm` masks or use other registers
-  (TUnk7F20EFA4's constructor: 195 -> 63 differing with this, the
+  (AGUIMenu's constructor: 195 -> 63 differing with this, the
   vtable fix in `ctors_dtors_abi.md` and `SetAttachment`).
 
 ## Findings from the walk-bar and TGUIElement units
@@ -373,7 +373,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   files. If the original copies a float before an int, the float was
   declared first. The registers stay the same, so callers keep working;
   only the mangled name and the source order of arguments change.
-  (TUnk7F1E5474 `Update(TFLOAT, TVector4 *, TVector4 *, const
+  (APopperVacuum `Update(TFLOAT, TVector4 *, TVector4 *, const
   TVector4 &)`; AWeapon `HitEntitiesInFront(const TVector4 &, TFLOAT, TINT,
   TFLOAT)`, which also fixed the call in AWeaponCleftBoyWonder.)
 
@@ -390,7 +390,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`T2Array::operator[]`** (a member array behind an inline accessor)
   computes the array's address first (`addi rB,this,off; slwi; lwzx rD,rB,rI`)
   and doesn't fold `[n - 1]` into the displacement (`subi; slwi; lwzx`). A
-  plain member array gives `slwi; add; lwz off(r)`. `TUnk80195D14`'s player
+  plain member array gives `slwi; add; lwz off(r)`. `APlayerManager`'s player
   array is one (`GetPlayer`'s base/index register order). It also puts a
   short-lived index in `r9` (or the next free of `r11`, `r10`, `r8`, ...)
   where a plain member array puts it in `r0`: the inline's `this` is the
@@ -410,7 +410,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 <!-- archive: L1308-L1310 -->
 - **A singleton held in a local** before a call whose result indexes it
-  (`TUnk80195D14 *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
+  (`APlayerManager *p = ms_pSingleton; p->GetPlayer(F(x))`) is loaded before
   the call into a saved register; written inline, it is loaded after.
 
 <!-- archive: L1311-L1313 -->
@@ -471,7 +471,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   With several rows set one after another, the accessor also derives one
   row's address from another (`addi r9,r11,32`); `((TVector4 *)&m)[r].Set(...)`
   gives every row its own `addi rN,r30,off` and folds element 0 into
-  `stfs f0,off(r30)` (TUnk7F057970's constructor).
+  `stfs f0,off(r30)` (ASkyDome's constructor).
 - **A local struct's elements set through saved registers, element 0's first
   field through the frame** (`sth r9,0xc(r1)` but `stw r11,4(r25)`, with
   `addi r25..r28,r1,N` for each element and `&local` hoisted to the top, one
@@ -594,7 +594,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Inline members of a class with a vtable are emitted in that class's
   unit** even when only another unit calls them (`FollowBone` in the
   FleabotBomb header grew its unit by 0x10). A plain struct without a
-  vtable (`TUnk7F063540HitsIterator`) does not emit its inline operators.
+  vtable (`ACollisionHitListIterator`) does not emit its inline operators.
   Their float constants follow the vtable in `.rodata`, even when the
   function is `TSTRIPPED`. So an inline helper the original has no copy of
   belongs to a class whose vtable is in another unit: the TGUI components'
@@ -664,7 +664,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   APropGeneratorMain).
 - **`clrlwi rN,rN,16` repeated at each use of an index:** an inline's
   parameter is 32-bit and is cut again inside; the original's took `TUINT16`
-  (TUnk7F229F98's strip indices).
+  (ARibbonParticles's strip indices).
 - **A colour or sum built in one expression whose products come out in another
   order:** each channel has its own local (`TINT iRed = end + (((start - end) *
   t) >> 8);`), packed afterwards (Unk7F226548 0x7F228200).
@@ -1033,7 +1033,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   statement (`T2GUITextureSection *pZap2 = Unk7F2AECAC("zap2");
   m_pFrame->SetFramePicture(1, pZap2);`). With the call inside the argument
   list GCC loads `m_pFrame` first and keeps it in a saved register across
-  the call (TUnk7F214FF0 `SetText`, TUnk7F20E668's title string).
+  the call (AGUIFramedText `SetText`, AHudCountIcon's title string).
 - **The original reloads a model pointer before each call:** call the
   getter again for each call (`m_pAnimD0->GetModelRef()->A();
   m_pAnimD0->GetModelRef()->B();`) instead of keeping a `TRef` local. A
@@ -1055,12 +1055,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   parameter's zero-extension combines with the load. The same setter with a
   real add still gives `lwz; add; sth`, so the setter is safe for every
   caller. A `TUINT16` return type instead narrows the adds too (`lhz` +
-  `add`) (TUnk7F229F98::Unk15 `SetIndex(0, 0)`).
+  `add`) (ARibbonParticles::Unk15 `SetIndex(0, 0)`).
 - **Alpha of a packed colour in its own `TINT` local**
   (`TINT iAlpha = f * 255.0f; c = (r << 24) | (g << 16) | (b << 8) | iAlpha;`)
   lets the loop pass hoist `(r << 24) | (g << 16)` as one invariant; with
   the cast inline it hoists `r << 24` and `b << 8` separately
-  (TUnk7F229F98::Unk15).
+  (ARibbonParticles::Unk15).
 - **`v.Multiply(a, s)` vs `v = a * s`:** the inline `operator*` returns
   through a temporary that is then copied (four `lwz`/`stw` pairs); the
   original calling `Multiply` straight into the local has no copy.
@@ -1119,7 +1119,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   address (`lwz r9,0x4(r25)`, where `r25` also held the iterator's address
   as `End()`'s return slot). Written as two statements (`--it; e =
   it.Value();`) they are read from the frame (`lwz r9,36(r1)`), and the
-  load is scheduled earlier (TUnk7F08861C `fn_7F0887D8`).
+  load is scheduled earlier (ATargetMarkers `fn_7F0887D8`).
 - **An inline getter on the right of a compare is loaded first.** For `a <
   b`, GCC 2.95 expands calls inside an expression before the rest of it
   (`preexpand_calls`), and an inline getter counts as a call. So
@@ -1245,7 +1245,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`cmpwi crN,p,0; beq` around the `addi`, the test often kept in a CR
   field for the next cast). An original that also re-reads the element
   for every test (`lwz; lwzx` before each call) wrote `a[i]->` each time
-  instead of a local (TUnk7F129738::LureNearby, 86.8% to 100% with a
+  instead of a local (ADoodleLure::LureNearby, 86.8% to 100% with a
   constructor clearing the candidate list's count).
 - **A `clrlwi rX,rP,16` of a parameter kept apart from its
   one use means a 32-bit parameter cut into a 16-bit local.** ProDG
@@ -1284,7 +1284,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   reference (`static inline void CopyAxis(TVector4 &d, const TVector4 &a)
   { d = a; d.w = 1.0f; }`). Written in the caller (`v = a; v.w = 1.0f;`,
   or through `AsArray()[3]`) the constant loads after the first store.
-  Matched TUnk80195960's four camera pans and GetForward (Astra) and
+  Matched ACameraController's four camera pans and GetForward (Astra) and
   ASoundManager::OnUpdate's listener axes (17 -> 0); the same idea built
   A2GUIRenderer::SetTransform's matrix (`MakeGUITransformMatrix(TMatrix44 &,
   const T2GUITransform &)`). It is not general: at other `v = a; v.w = 1`
@@ -1304,7 +1304,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `CopyAxis(v, rMatrix.AsBasisVector4(2))` the copy of `&v` comes after the
   row's address, whatever the parameter order or type. This decides the
   order of the values the loop pass hoists (it moves them in insn order).
-  TUnk7F1FFB9C `SpawnNearCamera` hoists `&vForward` before the camera matrix's
+  AWeatherManager `SpawnNearCamera` hoists `&vForward` before the camera matrix's
   row addresses: the helper took the camera, not the row
   (`GetCameraAxis(pCamera, vForward, FORWARD)` reads
   `pCamera->GetMatrix().AsBasisVector4(axis)` in its body), so the
@@ -1322,7 +1322,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 
 ## A loop writing vertices: `for`, a colour setter, one count helper
 
-What finally matched the particle batch writers (TUnk7F2220F8::Unk15,
+What finally matched the particle batch writers (APagedParticles::Unk15,
 369 instructions; TUnk7F2204E4::Unk14, 478), each found from one clue:
 
 - **One element's address isn't strength-reduced (`slwi r8,counter,2` in
@@ -1400,7 +1400,7 @@ Check them before treating a swap as an allocation tie.
   (Unk7F064A8C 0x7F0650D0).
 - **A float among the integer parameters:** its place doesn't change any
   register, only the order the argument moves are issued in.
-  `SetText(font, width, text, margin, ...)` (TUnk7F20EFA4 0x7F20F5DC). Every
+  `SetText(font, width, text, margin, ...)` (AGUIMenu 0x7F20F5DC). Every
   other order of every such callee of the unfinished functions was tried on
   2026-12-22 (about 700 variants compiled): no further match.
 - **Calls repeated in the branches instead of a `goto` or shared tail:** jump2
@@ -1419,7 +1419,7 @@ Check them before treating a swap as an allocation tie.
   register holding it is known to be a pointer (the `pointer` flag in
   `rtlinspect.py --pass lreg --regs`); without it, later loads wait for
   every earlier stack store. A reference before the first use
-  (`TUnk7F074AC0 &rComponents = m_oComponents;`, then both `GetBehaviour()`
+  (`AEntityComponentList &rComponents = m_oComponents;`, then both `GetBehaviour()`
   calls through it: AWalker 0x7F0F4E30, AJellyFishHarvester 0x7F0E6BAC), or
   the reverse, an inline taking `this` before `ANTCharEntity *pChar = this;`
   (APopper's constructor). `mutate.py`'s `member` tries the first.
@@ -1459,7 +1459,7 @@ Check them before treating a swap as an allocation tie.
   use: if that alone matches, look for the real by-reference call.
 - **A holder class whose constructor stores 0 or TNULL, then set at once, is an
   unread starting value in disguise.** It matches the functions a plain
-  `T x = 0;` matches (AAnimatableObject's destructor, TUnk7F2247B0 slot 14) and
+  `T x = 0;` matches (AAnimatableObject's destructor, ASmokeParticles slot 14) and
   falls under the same rule: not written without the owner's decision.
 - Vectors built only for one call are often its arguments directly
   (`GetSingleton()->Cast(vFrom, vFrom + vDir * f, ...)`): named locals take

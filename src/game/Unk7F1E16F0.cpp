@@ -1,5 +1,5 @@
-// Unit 0x7F1E16F0-0x7F1E1E94: a projectile's shadow, TUnk7F1E16F0
-// (include/game/TUnk7F1E16F0.h).
+// Unit 0x7F1E16F0-0x7F1E1E94: a projectile's shadow, AProjectileShadow
+// (include/game/AProjectileShadow.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 #include "game/AProjectile.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
@@ -32,7 +32,7 @@ TINT lbl_80195D6C = 0;
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fShadowMaxTilt = DegreesToRadians(50.0f);
 
-TUnk7F1E16F0::TUnk7F1E16F0(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale)
+AProjectileShadow::AProjectileShadow(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_fScale)
 {
     m_pUnk0 = a_pOwner;
     m_uiUnk4 = a_uiColour;
@@ -40,17 +40,17 @@ TUnk7F1E16F0::TUnk7F1E16F0(AProjectile *a_pOwner, TUINT32 a_uiColour, TFLOAT a_f
     m_fUnkC = a_fScale;
 }
 
-TUnk7F1E16F0::~TUnk7F1E16F0()
+AProjectileShadow::~AProjectileShadow()
 {
     lbl_80195D6C = 0;
     lbl_80195D68 = TNULL;
 }
 
-void TUnk7F1E16F0::Start()
+void AProjectileShadow::Start()
 {
     lbl_80195D6C++;
     if (lbl_80195D68 == TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
             lbl_8019706C, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             lbl_80195D68 = pSystem->GetEmitter(lbl_8019706C);
@@ -73,7 +73,7 @@ void TUnk7F1E16F0::Start()
     }
 }
 
-void TUnk7F1E16F0::Stop()
+void AProjectileShadow::Stop()
 {
     if (m_pUnk8) {
         lbl_80195D6C--;
@@ -86,12 +86,12 @@ void TUnk7F1E16F0::Stop()
     }
 }
 
-void TUnk7F1E16F0::UpdateBelowOwner()
+void AProjectileShadow::UpdateBelowOwner()
 {
     UpdateAt(TVector4::VEC_ZERO, m_pUnk0->GetShadowHeight() * m_fUnkC);
 }
 
-void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
+void AProjectileShadow::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
 {
     TBOOL bHasParticle = m_pUnk8 != TNULL;
     if (!bHasParticle)
@@ -106,18 +106,18 @@ void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
         // Declared before oHits: its stack store comes before the hits
         // constructor's loop in the original.
         TFLOAT fDistance = a_fDistance;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             vPosition, TVector4::VEC_POSY, fDistance, &oHits, TNULL, TNULL, 1, -0xB1, 0x27);
         if (pHit != TNULL) {
-            TUnk7F063540HitsIterator oCur = oHits.Begin();
-            TUnk7F063540HitsIterator oEnd = oHits.End();
+            ACollisionHitListIterator oCur = oHits.Begin();
+            ACollisionHitListIterator oEnd = oHits.End();
             TBOOL bHit = oCur.m_iIndex != oEnd.m_iIndex || oCur.m_pHits != oEnd.m_pHits;
             if (bHit) {
                 TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                 vGround.y += -0.02f;
                 m_pUnk8->SetUnk10(vGround);
-                TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
+                ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                 TVector4 vNormal = GetHitNormal(pHitData);
                 TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                 TMath::Clip(fAngleX, -s_fShadowMaxTilt, s_fShadowMaxTilt);
@@ -132,7 +132,7 @@ void TUnk7F1E16F0::UpdateAt(const TVector4 &a_rOffset, TFLOAT a_fDistance)
     SetShadowAlpha(fAlpha);
 }
 
-void TUnk7F1E16F0::SetShadowAlpha(TFLOAT a_fAlpha)
+void AProjectileShadow::SetShadowAlpha(TFLOAT a_fAlpha)
 {
     TFLOAT fScale = m_pUnk0->GetShadowScale();
     TUINT32 uiColour = m_uiUnk4;
@@ -149,7 +149,7 @@ void TUnk7F1E16F0::SetShadowAlpha(TFLOAT a_fAlpha)
 }
 
 // Left out by the original linker: only its constant is left.
-TSTRIPPED TFLOAT TUnk7F1E16F0_UnkStripped()
+TSTRIPPED TFLOAT AProjectileShadow_UnkStripped()
 {
     return -1.0f;
 }

@@ -1,5 +1,5 @@
 // Unit 0x7F01CAE0-0x7F01CC28: TUnk7F01CAE0, the "Plankton" boss bar (a
-// TUnk7F017890). Split out of game/ACamera.cpp: each of these HUD
+// AWalkBarHudElement). Split out of game/ACamera.cpp: each of these HUD
 // elements has its own "bad_alloc" block in .rodata.
 
 #include <new>
@@ -10,13 +10,13 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F211480.h"
+#include "game/AGUIPictureEntry.h"
 
 TUnk7F01CAE0::TUnk7F01CAE0(void *a_pUnk)
-    : TUnk7F017890(a_pUnk)
+    : AWalkBarHudElement(a_pUnk)
 {
     TUnk24 oRecord;
-    TUnk8019565C00 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk10;
+    TUnk8019565C00 *pUnk = AHudData::ms_pSingleton->m_pUnk10;
     oRecord.m_p1C = pUnk->m_pUnk20;
     oRecord.m_p20 = pUnk->m_pUnk24;
     oRecord.m_p0C = pUnk->m_pUnk08;

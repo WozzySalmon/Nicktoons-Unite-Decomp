@@ -9,7 +9,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "toshi/TQuaternion.h"
 #include "toshi/TString8.h"
 
@@ -36,7 +36,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     ResetLifeTime();
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenade");
         m_pUnk90 = pManager->CreateInstance(sName);
     }
@@ -46,7 +46,7 @@ void AProjectileCrockerSpawnGrunt::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_pUnk90->SetMatrix(TMatrix44::IDENTITY);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 sName("fx_crockerspawngrenadeglow");
         m_pUnk94 = pManager->CreateInstance(sName);
     }
@@ -73,7 +73,7 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
     pPlanner->GetPosition(vPredict, 0.0f);
 
     if (pPlanner->m_fUnk30 > pPlanner->m_fUnk34) {
-        TUnk80195AE0::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
+        AEnemyManager::ms_pSingleton->SpawnEnemy(GetGruntType(m_pUnk40), vPredict, lbl_8012EEC0, 1, 1, TNULL, 1,
                                                  TNULL, 1);
         Finish();
     } else {
@@ -81,13 +81,13 @@ void AProjectileCrockerSpawnGrunt::Update(TFLOAT a_fDeltaTime)
         vDirection.Normalise();
         TFLOAT fDistance = TVector4::Distance(m_vUnk10, vPredict);
 
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             m_vUnk10, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk30, TNULL, 0, -0x93, lbl_80198068);
         if (pHit) {
             TINT iType = GetGruntType(m_pUnk40);
             if (!pHit->m_pUnk34->IsA(&ANTWorldEntity::ms_oClass))
-                TUnk80195AE0::ms_pSingleton->SpawnEnemy(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
+                AEnemyManager::ms_pSingleton->SpawnEnemy(iType, vPredict, lbl_8012EEC0, 1, 1, TNULL,
                                                          1, TNULL, 1);
             // The hit point and the surface normal: the original computes
             // both and uses neither.

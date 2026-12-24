@@ -2,7 +2,7 @@
 #include "toshi/TColor.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F2220F8.h"
+#include "game/APagedParticles.h"
 #include "toshi/TMath.h"
 
 
@@ -12,7 +12,7 @@ extern "C" TFLOAT fn_7F312390(TFLOAT a_fValue);
 
 // Makes the three arrays hold pages for m_uiCount particles; the count is cut
 // to what the pool could supply.
-inline void TUnk7F2220F8::AllocatePages()
+inline void APagedParticles::AllocatePages()
 {
     if (!m_oPositions.SetCount(m_uiCount))
         m_uiCount = m_oPositions.GetCapacity();
@@ -22,17 +22,17 @@ inline void TUnk7F2220F8::AllocatePages()
         m_uiCount = m_oColours.GetCapacity();
 }
 
-TUnk7F2220F8::TUnk7F2220F8()
+APagedParticles::APagedParticles()
     : m_oPositions(4, 10), m_oAges(4, 10), m_oColours(4, 10)
 {
     m_uiCount = 0;
-    TUnk7F2220F8::Reset();
+    APagedParticles::Reset();
 }
 
-TUnk7F2220F8::~TUnk7F2220F8() {}
+APagedParticles::~APagedParticles() {}
 
 
-void TUnk7F2220F8::SetCount(TINT a_iCount)
+void APagedParticles::SetCount(TINT a_iCount)
 {
     TUINT16 uiCount = a_iCount;
     m_uiCount = uiCount;
@@ -42,7 +42,7 @@ void TUnk7F2220F8::SetCount(TINT a_iCount)
 }
 
 // Places every particle on a spiral around the emitter.
-TBOOL TUnk7F2220F8::Update(TFLOAT a_fDeltaTime)
+TBOOL APagedParticles::Update(TFLOAT a_fDeltaTime)
 {
     for (TUINT i = 0; i < m_uiCount; i++) {
         m_oPositions[i] = m_vUnk10;
@@ -58,7 +58,7 @@ TBOOL TUnk7F2220F8::Update(TFLOAT a_fDeltaTime)
 
 
 // Gives every particle a random age, the emitter position and a white colour.
-void TUnk7F2220F8::InitParticles()
+void APagedParticles::InitParticles()
 {
     AllocatePages();
     TRandom &rRandom = ARandom::ms_pSingleton->m_oRandom;
@@ -70,7 +70,7 @@ void TUnk7F2220F8::InitParticles()
     }
 }
 
-void TUnk7F2220F8::Reset()
+void APagedParticles::Reset()
 {
     SetCount(0);
     m_uiUnk2 = 0;
@@ -81,17 +81,17 @@ void TUnk7F2220F8::Reset()
 }
 
 // Writes one quad per particle into the render batches.
-void TUnk7F2220F8::Render()
+void APagedParticles::Render()
 {
     if (m_uiUnk2 == 0)
         return;
     TINT iDone = 0;
-    TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(m_uiUnk2);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_uiUnk2);
     TUINT i = 0;
     TINT iFrame = 0;
     do {
         TINT iMin = GetDataSize(1);
-        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -103,7 +103,7 @@ void TUnk7F2220F8::Render()
             iSize = m_uiUnk2 - i;
             iDone = 1;
         }
-        uiVerticesLeft -= TUnk7F221854Batch::GetQuadVertices(iSize);
+        uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
         for (TINT j = 0; j < iSize; j++) {
             TINT iVertex = j * 4;
             TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
@@ -159,6 +159,6 @@ void TUnk7F2220F8::Render()
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
             pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
         }
-        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
+        pBatch->Advance(AParticleQuadBatch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }

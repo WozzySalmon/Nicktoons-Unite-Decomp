@@ -7,14 +7,14 @@
 // "bad_alloc" (TRenderName.h's "" and "[ERROR]" message, then the two HAL
 // names), so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/ALevelArea.h"
 #include "game/AAIJumpTrajectory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRenderContext.h"
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088");
 
-void TUnk7F1ACA78::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
+void ALevelArea::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtents, const TCHAR *const *a_ppNames,
                         TINT a_iNumNames)
 {
     m_oCentre = *a_pCentre;
@@ -26,7 +26,7 @@ void TUnk7F1ACA78::Init(const TVector3 *a_pCentre, const TVector3 *a_pHalfExtent
     }
 }
 
-TBOOL TUnk7F1ACA78::TouchesPoint(const TVector3 *a_pPoint)
+TBOOL ALevelArea::TouchesPoint(const TVector3 *a_pPoint)
 {
     TBOOL bResult = TFALSE;
     if (ContainsPoint(*a_pPoint) || IntersectsSphere(*(const TSphere *)a_pPoint))
@@ -34,7 +34,7 @@ TBOOL TUnk7F1ACA78::TouchesPoint(const TVector3 *a_pPoint)
     return bResult;
 }
 
-TUnk7F1ACBStack *TUnk7F1ACA78::GetNames()
+TUnk7F1ACBStack *ALevelArea::GetNames()
 {
     return &m_oNames;
 }

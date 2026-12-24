@@ -1,5 +1,5 @@
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AGndMotorComponent.h"
 #include "toshi/TMatrix44.h"

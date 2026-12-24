@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F1EE95C_H
 #define GAME_TUNK7F1EE95C_H
 
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 #include "toshi/T2DList.h"
 
 class AParticle;
@@ -25,7 +25,7 @@ public:
 // One of the three glow effects made by AShieldTimmy's constructor (0x70
 // bytes, vtable lbl_8009D600 at 0x34). Its code is in game/Unk7F1EE95C.cpp.
 // Slots 1 to 5 replace the base's five virtuals.
-class TUnk7F1EE95C : public TUnk7F1ED53C {
+class TUnk7F1EE95C : public AShieldEffect {
 public:
     TUnk7F1EE95C();
     virtual ~TUnk7F1EE95C(); // slot 0: fn_7F1EE9F0

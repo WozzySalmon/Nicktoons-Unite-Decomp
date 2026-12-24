@@ -5,7 +5,7 @@
 #include "game/AMiniGameState.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TVector3.h"
@@ -19,7 +19,7 @@ class TUnk7F01F518 {
 public:
     void Unk7F01F518(const TVector4 &a_rFrom, const TVector4 &a_rTo) __asm__("LookAtPoint__7ACameraRC8TVector4T1");
     // ACrockerBehaviour's waypoint search calls this on the object at
-    // TUnk80195960::m_pUnk164, passing a waypoint position.
+    // ACameraController::m_pUnk164, passing a waypoint position.
     TBOOL Unk7F01F974(const TVector4 &a_rcPosition) __asm__("IsPointInsideFrustum__7ACameraRC8TVector4");
     void Unk7F01F8B4(const TMatrix44 &a_rcTransform) __asm__("SetShakeMatrix__7ACameraRC9TMatrix44");
 

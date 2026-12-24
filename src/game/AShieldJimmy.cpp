@@ -11,13 +11,13 @@
 #include "game/AShieldJimmy.h"
 #include "game/ASoundManager.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AWeaponWaterSprayImpl.h"
 
 // The effect base's vtable also doubles as its empty model name.
 extern TPString8 lbl_80197014 __asm__("lbl_80197014");
 extern TPString8 lbl_80197204 __asm__("lbl_80197204");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
@@ -38,10 +38,10 @@ AShieldJimmy::AShieldJimmy(void *a_pUnk, TFLOAT a_fUnk)
 
 AShieldJimmy::~AShieldJimmy()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -86,7 +86,7 @@ void AShieldJimmy::SetPosition(const TVector4 &a_rcPosition)
 void AShieldJimmy::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197204, a_rcPosition,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197204, a_rcPosition,
                                                               a_rcDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197204);

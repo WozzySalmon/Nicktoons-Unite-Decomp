@@ -8,12 +8,12 @@
 #include "game/AProjectileWaterSpray.h"
 #include "game/ABob.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F059C10.h"
-#include "game/TUnk8019599C.h"
+#include "game/AStaticMesh.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMath.h"
 #include "toshi/TStringManager.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropWater, AWorldPropStatic, 0x10000, 16);
 
@@ -37,7 +37,7 @@ APropWater::APropWater()
     , m_iUnk15C(1)
     , m_iUnk160(0)
 {
-    TUnk8019599CInner *pSettings = TUnk8019599C::ms_pSingleton->m_pUnk24;
+    APlayerData *pSettings = AGameplayData::ms_pSingleton->m_pUnk24;
     m_fUnk14C = pSettings->m_fUnk00;
     m_fUnk150 = pSettings->m_fUnk04;
     m_iUnk154 = pSettings->m_iUnk08;
@@ -61,11 +61,11 @@ APropWater::~APropWater()
 void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour, const TCHAR *a_szName, TINT a_iLevel, TFLOAT a_f1, TINT a_iInfinite, TFLOAT a_f2, TFLOAT a_f3)
 {
     SetHalfSize(a_rcColour);
-    TUnk7F059C10 *pModel = &m_oUnkD0;
+    AStaticMesh *pModel = &m_oUnkD0;
     UpdateRadius();
     TString8 sName((T2Allocator *)TNULL);
     sName = a_szName;
-    TUnk80195870::ms_pSingleton->RegisterMesh(&sName, pModel);
+    AStaticMeshManager::ms_pSingleton->RegisterMesh(&sName, pModel);
     if (pModel->m_pUnk2C->HasFXMaterial() == 1)
         pModel->m_pUnk2C->SetUVWrap(0, 0);
     SetLevel(a_iLevel);
@@ -171,7 +171,7 @@ void APropWater::Tick(TFLOAT a_fDelta)
 void APropWater::ProcessParams(AEntityParams *a_pProperties)
 {
     AWorldPropStatic::ProcessParams(a_pProperties);
-    TUnk7F059C10 *pModel = &m_oUnkD0;
+    AStaticMesh *pModel = &m_oUnkD0;
     pModel->m_pUnk2C->SetBlendModeAlpha();
     pModel->m_pUnk2C->SetFXMaterialFlag(1);
     pModel->m_pUnk2C->SetVisible(1);

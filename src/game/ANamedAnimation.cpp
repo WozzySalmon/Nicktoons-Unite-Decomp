@@ -1,9 +1,9 @@
-// Unit 0x7F022F6C-0x7F0238EC: the named animation (include/game/TUnk7F022F6C.h),
+// Unit 0x7F022F6C-0x7F0238EC: the named animation (include/game/ANamedAnimation.h),
 // OpenBarnyard's ANamedAnimation: names, play settings and the breakpoints
 // sorted by time.
 
 #include <new>
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TSkeleton.h"
 #include "toshi/TMemory.h"
@@ -30,14 +30,14 @@ static inline TINT16 GetSequenceId(TSkeleton *a_pSkeleton, const TCHAR *a_szName
     return a_pSkeleton->GetSequenceID(a_szName, 0);
 }
 
-TUnk7F022F6C::TUnk7F022F6C(T2Allocator *a_pAllocator)
+ANamedAnimation::ANamedAnimation(T2Allocator *a_pAllocator)
     : m_iUnk8(-1), m_iUnkC(0), m_iUnk10(0), m_iUnk14(1), m_fUnk18(0.3f), m_fUnk1C(0.3f), m_fUnk20(1.0f),
       m_fUnk24(1.0f), m_pUnk2C(a_pAllocator), m_oBreakpoints(a_pAllocator, 2, 2)
 {
     m_iUnk44 = 0;
 }
 
-TUnk7F022F6C::~TUnk7F022F6C()
+ANamedAnimation::~ANamedAnimation()
 {
     TINT iCount = m_oBreakpoints.Size();
     for (TINT i = 0; i < iCount; i++)
@@ -45,7 +45,7 @@ TUnk7F022F6C::~TUnk7F022F6C()
     m_oBreakpoints.Clear();
 }
 
-TBOOL TUnk7F022F6C::CreateNull()
+TBOOL ANamedAnimation::CreateNull()
 {
     m_oName = g_strNull;
     m_oExportedName = g_strNull;
@@ -58,7 +58,7 @@ TBOOL TUnk7F022F6C::CreateNull()
     return TTRUE;
 }
 
-TBOOL TUnk7F022F6C::Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUnk7F023748 &a_rVec)
+TBOOL ANamedAnimation::Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const ANamedAnimationSettings &a_rVec)
 {
     TSkeleton *pSkeleton = (TSkeleton *)a_pObj;
     m_oName = *a_pString;
@@ -75,7 +75,7 @@ TBOOL TUnk7F022F6C::Create(TPString8 *a_pString, TUnk7F05BBAC *a_pObj, const TUn
     return TTRUE;
 }
 
-TBOOL TUnk7F022F6C::CreateFromProperties(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
+TBOOL ANamedAnimation::CreateFromProperties(const PProperties *a_pProperties, TSkeleton *a_pSkeleton)
 {
     a_pProperties->GetRequiredPropertyValue(m_oName, g_strName);
     a_pProperties->GetRequiredPropertyValue(m_oExportedName, g_strExportedName);
@@ -113,24 +113,24 @@ TBOOL TUnk7F022F6C::CreateFromProperties(const PProperties *a_pProperties, TSkel
     return TTRUE;
 }
 
-void TUnk7F022F6C::ReserveBreakpoints(TINT a_iCount)
+void ANamedAnimation::ReserveBreakpoints(TINT a_iCount)
 {
     m_oBreakpoints.Reserve(a_iCount);
 }
 
-void TUnk7F022F6C::GrowBreakpoints()
+void ANamedAnimation::GrowBreakpoints()
 {
     m_oBreakpoints.Grow(2);
 }
 
-void TUnk7F022F6C::AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused)
+void ANamedAnimation::AddBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_pUnused)
 {
     if (m_oBreakpoints.Size() == m_oBreakpoints.Capacity())
         GrowBreakpoints();
     m_oBreakpoints.Push(a_pBreakpoint);
 }
 
-TUnk7F023748::TUnk7F023748()
+ANamedAnimationSettings::ANamedAnimationSettings()
 {
     m_oVec.x = 0.3f;
     m_oVec.y = 0.3f;
@@ -139,7 +139,7 @@ TUnk7F023748::TUnk7F023748()
     m_iUnk10 = 0;
 }
 
-void TUnk7F022F6C::ListBreakpoints()
+void ANamedAnimation::ListBreakpoints()
 {
     for (TINT i = 0; i < m_oBreakpoints.Size(); i++) {
         // The sound breakpoint's sound number is at 0x8.
@@ -149,4 +149,4 @@ void TUnk7F022F6C::ListBreakpoints()
     }
 }
 
-TUnk7F023748 lbl_800E8B40;
+ANamedAnimationSettings lbl_800E8B40;

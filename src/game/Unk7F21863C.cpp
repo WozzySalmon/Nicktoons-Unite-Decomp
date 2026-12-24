@@ -3,8 +3,8 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TMath.h"
 #include "toshi/TColor.h"
-#include "game/TUnk7F038DD8.h"
-#include "game/TUnk8019565C.h"
+#include "game/AGUIText.h"
+#include "game/AHudData.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/T2GUITextBox.h"
 #include "toshi/TMemory.h"
@@ -12,7 +12,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALocationIcon.h"
-#include "game/TUnk7F21863C.h"
+#include "game/AGUIMessagePrompt.h"
 #include "game/TUnk7F219FDC.h"
 #include "game/ASoundManager.h"
 #include "game/AInputMapManager.h"
@@ -21,21 +21,21 @@
 #include "toshi/TString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F218C84.h"
+#include "game/AHudTimer.h"
 
-// ---- TUnk7F21863C: the button prompt ----
+// ---- AGUIMessagePrompt: the button prompt ----
 
 extern const TCHAR *lbl_800A5004[] __asm__("lbl_800A5004");
 
-TUnk7F21863C::TUnk7F21863C()
+AGUIMessagePrompt::AGUIMessagePrompt()
     : AGUIFrame(Unk7F211480Colour(1.0f, 1.0f, 1.0f, 1.0f), Unk7F211480Colour(0.0f, 0.0f, 0.0f, 0.75f), 1, 0, lbl_800A5004),
       m_iUnkBC(0), m_iEnabled(0), m_fTime(0.0f), m_iUnkD8(0)
 {
     m_pFont = TUnk801956C0::ms_pSingleton;
     TFLOAT fWidth, fHeight;
     TUnk801956D8::ms_pSingleton->GetRootElement()->GetDimensions(fWidth, fHeight);
-    TFLOAT fScale = fWidth * TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk28;
-    m_pUnkB8 = new TUnk7F038DD8();
+    TFLOAT fScale = fWidth * AHudData::ms_pSingleton->m_pUnk30->m_fUnk28;
+    m_pUnkB8 = new AGUIText();
     m_pUnkB8->SetUpText(m_pFont, (const TWCHAR *)L"", fScale);
     m_pUnkB8->SetEnabled(1);
     m_pUnkB8->SetAttachment(4, 4);
@@ -46,7 +46,7 @@ TUnk7F21863C::TUnk7F21863C()
     m_pUnkB8->AddChildTail(m_pText);
 }
 
-TUnk7F21863C::~TUnk7F21863C()
+AGUIMessagePrompt::~AGUIMessagePrompt()
 {
     if (m_pText) {
         m_pText->RemoveFromParent();
@@ -58,7 +58,7 @@ TUnk7F21863C::~TUnk7F21863C()
     }
 }
 
-void TUnk7F21863C::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
+void AGUIMessagePrompt::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 {
     T2GUITextBox *pBoxText = &m_pUnkB8->m_oText;
     pBoxText->m_pUnk4C = (void *)a_wszText;
@@ -84,14 +84,14 @@ void TUnk7F21863C::SetMessage(const TWCHAR *a_wszText, TINT a_iBlink)
 }
 
 // Puts the text of the first key bound to command 1 into the prompt.
-void TUnk7F21863C::UpdatePrompt()
+void AGUIMessagePrompt::UpdatePrompt()
 {
     m_pText->RemoveFromParent();
     m_pText->m_oTransform.SetIdentity();
     m_pUnkB8->AddChildTail(m_pText);
 
     AInputMap *pMap = AInputMapManager::ms_pSingleton->FindMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     AInputMapManager::ms_pSingleton->PushInputMap(pMap);
     TINT iDoodad = AInputMapManager::ms_pSingleton->GetCommandDoodad(1);
     AInputMapManager::ms_pSingleton->PopInputMap();
@@ -107,14 +107,14 @@ void TUnk7F21863C::UpdatePrompt()
     m_pText->SetText(m_strUnkC8.GetString(0));
 }
 
-void TUnk7F21863C::SetPromptEnabled(TINT a_iEnabled)
+void AGUIMessagePrompt::SetPromptEnabled(TINT a_iEnabled)
 {
     m_iEnabled = a_iEnabled;
     m_pText->SetFlag(1, a_iEnabled);
     m_fTime = 0.0f;
 }
 
-void TUnk7F21863C::Tick(TFLOAT a_fDeltaTime)
+void AGUIMessagePrompt::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnkBC == 0)
         return;

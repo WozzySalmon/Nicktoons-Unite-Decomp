@@ -1,0 +1,94 @@
+#ifndef GAME_ACROCKERWAYPOINTS_H
+#define GAME_ACROCKERWAYPOINTS_H
+
+#include "game/AFadeTransitionState.h"
+#include "toshi/Defines.h"
+#include "toshi/TVector4.h"
+
+class TPString8;
+class ACrocker;
+
+// The list of waypoint indices built by fn_7F111074. Its count is at +0x30.
+class TUnk7F111074 {
+public:
+    TUnk7F111074();
+    TINT *At(TINT a_iIndex) { return &m_aiUnk0[a_iIndex]; }
+    const TINT *At(TINT a_iIndex) const { return &m_aiUnk0[a_iIndex]; }
+    TINT Count() const { return m_iUnk30; }
+    void SetCount(TINT a_iCount) { m_iUnk30 = a_iCount; }
+
+    TINT m_aiUnk0[12];              // 0x0..0x2F
+    TINT m_iUnk30;                  // 0x30
+};
+
+// The test a waypoint search runs on each candidate position (vtable slot
+// 1). It has no data, so a derived object's vptr is at 0.
+class TUnk7F110B68Node {
+public:
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) = 0; // slot 1
+};
+
+// The test that accepts every position (vtable lbl_80070460; its function
+// is emitted after the unit's static initialiser, so it is inline).
+class TUnk80070460 : public TUnk7F110B68Node {
+public:
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition) { return TTRUE; }
+};
+
+// The waypoint record: a format string, the list of positions and the chosen
+// position. The helper functions are in game/ACrocker.cpp (Unk7F10AF08.cpp).
+class ACrockerWaypoints {
+public:
+    ACrockerWaypoints();
+    ~ACrockerWaypoints();
+
+    TINT m_iUnk0;                   // 0x0
+    TUnk7F110B68Node *m_pUnk4;      // 0x4: the nodes tested by the random search
+    TUnk7F111074 *m_pUnk8;          // 0x8: the indices
+    TUINT8 m_aUnkC[0x4];            // 0xC..0xF
+    TVector4 m_avUnk10[12];         // 0x10..0xCF: the positions
+    TINT m_iUnkD0;                  // 0xD0: number of waypoints
+    TUINT8 m_aUnkD4[0x8];            // 0xD4..0xDB
+    TUINT8 m_aUnkDC[0x4];            // 0xDC..0xDF
+};
+
+// The object constructed by fn_7F110AD4: two pointers and a position list.
+class TUnk7F110AD4 {
+public:
+    TUnk7F110AD4();
+
+    ACrockerWaypoints *m_pUnk0;          // 0x0: the waypoint record
+    TUnk7F110B68Node *m_pUnk4;      // 0x4: the nodes to test
+    TUnk7F111074 m_oUnk8;           // 0x8: the indices
+};
+
+// The strafe-point test built at fn_7F110C64 (vtable lbl_80070448).
+class TUnk7F110C64 : public TUnk7F110B68Node {
+public:
+    TUnk7F110C64(const TVector4 &a_r1, const TVector4 &a_r2, const TVector4 &a_r3);
+    virtual TBOOL IsPositionAllowed(const TVector4 &a_rcPosition);
+
+    TUINT8 m_aUnk4[0xC];            // 0x4..0xF
+    // 0x10..0x3F: the three comparison points (three members: the
+    // constructor has no array loop).
+    TVector4 m_vUnk10;
+    TVector4 m_vUnk20;
+    TVector4 m_vUnk30;
+};
+
+// The small cut-scene state built at fn_7F110EBC: an AFadeTransitionState
+// that keeps the boss (no TClass of its own: its vtable at 0x80070350 has
+// the base's GetClass).
+class TUnk7F110EBC : public AFadeTransitionState {
+public:
+    TUnk7F110EBC(ACrocker *a_pBoss);
+    virtual ~TUnk7F110EBC();
+    virtual TBOOL OnUpdate(TFLOAT a_fDeltaTime);
+    virtual void OnInsertion();
+    virtual void OnFadeOutDone();
+    virtual void OnFadeInStart();
+
+    ACrocker *m_pUnk64; // 0x64
+};
+
+#endif

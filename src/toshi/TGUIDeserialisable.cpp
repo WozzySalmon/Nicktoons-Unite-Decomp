@@ -115,7 +115,7 @@ TBOOL TGUIDeserialisable::Deserialise(const PProperties *a_pProperties)
 TBOOL TGUIDeserialisable::Serialise(PProperties *a_pProperties)
 {
     a_pProperties->AddProperty(ms_strType.m_oString,
-                               PPropertyValue(TPString8::Create(TUnk80196050::GetTPString8Pool(), GetClass()->GetName())));
+                               PPropertyValue(TPString8::Create(TStringPools::GetTPString8Pool(), GetClass()->GetName())));
 
     PropertySet::Iterator it = GetPropertyInfoOrderedSet()->Begin();
     PropertySet::Iterator end = GetPropertyInfoOrderedSet()->End();

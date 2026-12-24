@@ -1,12 +1,12 @@
-// Unit 0x7F021D50-0x7F022AB0: TUnk7F021D50 (split from game/Unk7F02132C.cpp).
+// Unit 0x7F021D50-0x7F022AB0: AAnimatableObjectType (split from game/Unk7F02132C.cpp).
 #include <new>
 #include "game/AAnimationBreakpoint.h"
 #include "game/AAnimationBreakpointSound.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F021D50.h"
+#include "game/AAnimatableObjectType.h"
 #include "game/AAnimatableObject.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ATimmyWeapon.h"
 #include "game/ANamedAnimationSet.h"
 #include "toshi/PPropertyReader.h"
@@ -30,12 +30,12 @@ extern TPString8 g_strAnimatableObjectType __asm__("lbl_80196BB0");
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::PushBack(const TRef<ANamedAnimationSet> &a_rItem);
 template <> void T2Vector<TRef<ANamedAnimationSet>, 4>::Clear();
 
-TUnk7F021D50::TUnk7F021D50()
+AAnimatableObjectType::AAnimatableObjectType()
 {
     m_pUnk20 = TNULL;
 }
 
-TUnk7F021D50::~TUnk7F021D50()
+AAnimatableObjectType::~AAnimatableObjectType()
 {
     ClearSets();
 }
@@ -44,7 +44,7 @@ TUnk7F021D50::~TUnk7F021D50()
 const TCHAR *g_szUnk80195688 __asm__("lbl_80195688") = "data\\models\\";
 const TCHAR *g_szUnk8019568C __asm__("lbl_8019568C") = "data\\modeltypes\\";
 
-TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
+TBOOL AAnimatableObjectType::Load(TFile *a_pFile, const TCHAR *a_szName)
 {
     TTRB oTrb;
     if (oTrb.Load(a_pFile, 0) != TTRB::ERROR_OK)
@@ -53,9 +53,9 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
     if (pSymbol == TNULL)
         return TFALSE;
     PProperties oProps;
-    TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pUnk801958A0;
+    AModelManager *pModels = AModelManager::ms_pUnk801958A0;
     if (((const TString8 *)m_strName)->Length() <= 0)
-        m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szName, 0);
+        m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_szName, 0);
     if (PProperties::LoadFromSymbol(pSymbol, oProps)) {
         PProperties *pType = oProps.GetPropertiesNamed(g_strAnimatableObjectType);
         TPString8 strName;
@@ -66,7 +66,7 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
             TString8 strPath;
             strPath.Format("%s", strModel.GetString8().m_pBuffer);
             TPString8 strPooled;
-            strPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), strPath, 0);
+            strPooled = TPString8::Create(TStringPools::GetTPString8Pool(), strPath, 0);
             m_pUnk20 = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
         }
         TBOOL bFound = TFALSE;
@@ -98,7 +98,7 @@ TBOOL TUnk7F021D50::Load(TFile *a_pFile, const TCHAR *a_szName)
         TString8 strPath;
         strPath.Format("%s%s", g_szUnk80195688, m_strName.GetString8().m_pBuffer);
         TPString8 strPooled;
-        strPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), strPath, 0);
+        strPooled = TPString8::Create(TStringPools::GetTPString8Pool(), strPath, 0);
         m_pUnk20 = pModels->FindModel(TString8(strPooled.GetString8().m_pBuffer, 0));
         CreateSet(TNULL);
     }
@@ -117,7 +117,7 @@ static TSTRIPPED TFLOAT Unk7F021D50_StrippedZero()
     return 0.0f;
 }
 
-TBOOL TUnk7F021D50::CreateSet(PProperties *a_pProperties)
+TBOOL AAnimatableObjectType::CreateSet(PProperties *a_pProperties)
 {
     TSkeleton *pSkeleton = m_pUnk20->m_pModel->GetModel()->m_pSkeleton;
     TRef<ANamedAnimationSet> oSet;
@@ -136,19 +136,19 @@ TBOOL TUnk7F021D50::CreateSet(PProperties *a_pProperties)
     return TTRUE;
 }
 
-void TUnk7F021D50::ClearSets()
+void AAnimatableObjectType::ClearSets()
 {
     for (TINT i = 0; i < m_oSets.Size(); i++) {
     }
     m_oSets.Clear();
 }
 
-TRef<ANamedAnimationSet> TUnk7F021D50::GetFirstSet()
+TRef<ANamedAnimationSet> AAnimatableObjectType::GetFirstSet()
 {
     return TRef<ANamedAnimationSet>(m_oSets.m_aItems[0]);
 }
 
-TUnk7F021D50::SetRef TUnk7F021D50::FindSet(const TPString8 *a_pName)
+AAnimatableObjectType::SetRef AAnimatableObjectType::FindSet(const TPString8 *a_pName)
 {
     // Never read: the original still stores its two zeros (index and
     // vector) on entry.

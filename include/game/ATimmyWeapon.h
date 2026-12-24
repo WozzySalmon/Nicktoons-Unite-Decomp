@@ -3,7 +3,7 @@
 
 #include "game/AWeapon.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "toshi/T2Allocator.h"
 #include "toshi/TRef.h"
 #include "toshi/TRefCounted.h"
@@ -19,7 +19,7 @@ class AAnimationBreakpointSound;
 // AApplication's animation-breakpoint database, whose singleton pointer is
 // lbl_80195678. The four methods below are the string-table calls made by
 // the powerup helpers.
-typedef TUnk7F02132C TUnk80195678;
+typedef AAnimatableObjectManager TUnk80195678;
 
 // Timmy's weapon (0x10 bytes, no data of its own): the base of the other
 // Timmy weapons, such as AWeaponFreezeRay. Its unit also holds the loading

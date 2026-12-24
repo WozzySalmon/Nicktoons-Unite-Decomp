@@ -6,7 +6,7 @@
 #include "game/AWeaponGhostFist.h"
 #include "game/ASoundManager.h"
 #include "game/ASSeq.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/AAnimatableObject.h"
 #include "game/AAIPathFinder.h"
 #include "game/APlanktonBehaviour.h"
@@ -17,7 +17,7 @@
 #include "game/APropBomb.h"
 #include "game/AAISteer.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectilePlanktonPulseGrenade.h"
 #include "game/ASSeqController.h"
 #include "game/ASSeqState.h"
@@ -30,15 +30,15 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk7F16D5C4.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195B1C.h"
+#include "game/AEnemyManager.h"
+#include "game/ABossData.h"
 #include "game/ACamera.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TSingleton.h"
 #include "toshi/TVector4.h"
@@ -108,7 +108,7 @@ APlankton::APlankton()
     , m_iUnk440(1)
     , m_iUnk444(1)
     , m_iUnk448(0)
-    , m_fUnk44C(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8)
+    , m_fUnk44C(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8)
     , m_iUnk450(0)
     , m_vUnk460(TVector4::VEC_ZERO)
     , m_v4D0(TVector4::VEC_ZERO)
@@ -134,18 +134,18 @@ APlankton::APlankton()
     pChar->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
     pChar->m_fUnk158 = 5.5f;
     pChar->m_fUnk15C = 5.5f;
-    TINT iHealth = TUnk80195B1C::ms_pUnk80195B1C->m_piUnk0[4];
+    TINT iHealth = ABossData::ms_pUnk80195B1C->m_piUnk0[4];
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     TUnk80195D40::ms_pSingleton->AddShadow(pChar, 5.0f);
-    SetHudElement((TUnk7F01C4FC *)new TUnk7F01CAE0(pChar));
+    SetHudElement((AHarvesterWalkBar *)new TUnk7F01CAE0(pChar));
     m_iUnk410 = GetModelRef(this)->GetBone(TString8("ch_l_locator"));
     m_iUnk414 = GetModelRef(this)->GetBone(TString8("ch_r_locator"));
     m_iUnk418 = GetModelRef(this)->GetBone(TString8("ch_l_eye"));
     m_iUnk41C = GetModelRef(this)->GetBone(TString8("ch_r_eye"));
     m_aiUnk420[0] = GetModelRef(this)->GetBone(TString8("mouthl"));
     m_aiUnk420[1] = GetModelRef(this)->GetBone(TString8("mouthr"));
-    m_pUnk3B4 = new TUnk7F1E5D34(pChar, 1.8f);
+    m_pUnk3B4 = new ADizzyStars(pChar, 1.8f);
     for (TINT i = 0; i < 4; i++)
         m_apUnk4E8[i] = TNULL;
     for (TINT i = 0; i < 2; i++) {
@@ -158,8 +158,8 @@ APlankton::APlankton()
     m_oComponents.m_pMotor->SetUnk10(0);
     CreateVoice();
     Unk7F0C3BF4(0x260);
-    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk04,
-                TUnk80195718::ms_pSingleton->m_pUnk10->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnk10->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnk10->m_fUnk04,
+                AVoiceData::ms_pSingleton->m_pUnk10->m_fUnk08);
     TModel *pModel;
     {
         TRef<AModelInstance> oRef(GetModelRef(this));
@@ -177,21 +177,21 @@ void APlankton::PostCreate()
 {
     TString8 oName((T2Allocator *)TNULL);
     ANTWorldEntity *pPoint;
-    TUnk80195AE0::ms_pSingleton->CreateEnemies(4, m_iUnk42C / 2);
-    TUnk80195AE0::ms_pSingleton->CreateEnemies(5, m_iUnk42C / 2);
+    AEnemyManager::ms_pSingleton->CreateEnemies(4, m_iUnk42C / 2);
+    AEnemyManager::ms_pSingleton->CreateEnemies(5, m_iUnk42C / 2);
     for (TINT i = 0; i < 6; i++) {
         oName.Format("floorway0%d", i + 1);
         pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         m_avUnk470[i].m_vPosition = pPoint->m_vTranslation;
         m_avUnk470[i].m_vPosition.w = 1.0f;
     }
     pPoint = ANTWorldEntity::FindEntity(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "centreway", (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "centreway", (TBOOL *)TNULL));
     m_v4D0 = pPoint->m_vTranslation;
     m_vUnk460 = m_v4D0;
     m_pUnk4E0 = ANTWorldEntity::FindEntity(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "alarmlight01", (TBOOL *)TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "alarmlight01", (TBOOL *)TNULL));
 }
 
 void APlankton::PreRenderUpdate()
@@ -277,7 +277,7 @@ void APlankton::SetState(TINT a_iState, TFLOAT a_fTime)
         break;
     case 0x14:
     case 0x74:
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, rcPosition, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, rcPosition, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x75:
         StopBeams();
@@ -298,9 +298,9 @@ TINT APlankton::ChooseDestination()
     case 0:
         m_vUnk460 = m_v4D0;
         if (TVector4::DistanceSq(m_vTranslation, m_vUnk460) > 0.25f) {
-            m_fUnk44C = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
+            m_fUnk44C = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkE8;
             if (ASSeqController::ms_pSingleton->IsPlaying() == 0)
-                SayMaybe(0x264, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk14);
+                SayMaybe(0x264, AVoiceData::ms_pSingleton->m_pUnk10->m_iUnk14);
             return 1;
         }
         break;
@@ -329,13 +329,13 @@ TFLOAT APlankton::GetChargeTime()
     TFLOAT fA = (TFLOAT)m_iUnk180;
     TFLOAT fB = (TFLOAT)m_iUnk17C * 0.5f;
     if (fA >= fB)
-        return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkEC;
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF0;
+        return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkEC;
+    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF0;
 }
 
 TFLOAT APlankton::GetMinionTime() const
 {
-    return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkFC;
+    return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkFC;
 }
 
 void APlankton::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
@@ -435,8 +435,8 @@ TINT APlankton::KnockBack(TObject &a_rObject, TVector4 *a_pPosition)
     TVector4 vPush = vAway;
     vPush.y = 0.0f;
     vPush.Normalise();
-    vPush.Multiply(TUnk8019599C::ms_pSingleton->m_pUnk14->m_fUnk00 / TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00);
-    m_oComponents.m_pMotor->Push(vPush, TUnk8019599C::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
+    vPush.Multiply(AGameplayData::ms_pSingleton->m_pUnk14->m_fUnk00 / AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00);
+    m_oComponents.m_pMotor->Push(vPush, AGameplayData::ms_pSingleton->m_pUnk18->m_fUnk00, -15.0f);
     m_oComponents.m_pMotor->SetSteeringEnabled(1);
     FindComponent<APlanktonSchedule>()->StartSchedule(0x8E);
     return 1;
@@ -505,7 +505,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     }
     case 0x78:
         if (MoveToDestination(a_fDeltaTime))
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         break;
     case 0x68:
         m_fUnk4F8 -= a_fDeltaTime;
@@ -547,7 +547,7 @@ void APlankton::Tick(TFLOAT a_fDeltaTime)
     if (m_iUnk438)
         UpdateMinionSpawning(a_fDeltaTime);
     if (m_iUnk428 == 0 && !ASSeqController::ms_pSingleton->IsPlaying())
-        SayMaybe(0x262, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk0C);
+        SayMaybe(0x262, AVoiceData::ms_pSingleton->m_pUnk10->m_iUnk0C);
 }
 
 void APlankton::Unk7F1080C8() {}
@@ -572,7 +572,7 @@ void APlankton::UpdateStateAnimation(TFLOAT a_fDeltaTime)
             if (!m_apUnk754[i]) {
                 TMatrix44 oMatrix;
                 GetAnimatable()->GetModelRef()->GetBoneMatrix(m_aiUnk420[i], oMatrix);
-                m_apUnk754[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019707C, oMatrix.GetTranslation(),
+                m_apUnk754[i] = AParticleManager::ms_pSingleton->StartEffect(lbl_8019707C, oMatrix.GetTranslation(),
                                                                          TVector4::VEC_NEGY, TTRUE);
             }
         }
@@ -630,7 +630,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
     if (!((TObject *)a_pUnk)->IsExactly(&AAnimationBreakpointFrame::ms_oClass))
         return;
     if (pFrame->m_strName == s_strPlanktonSlamLand.m_oString) {
-        TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
+        ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
         OnSlamLanded();
     } else if (pFrame->m_strName == s_strPlanktonSummon.m_oString) {
         StartMinions();
@@ -645,10 +645,10 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
     } else if (pFrame->m_strName == s_strPlanktonFleeDown.m_oString) {
         SetState(0x16, -1.0f);
         if (!ASSeqController::ms_pSingleton->IsPlaying())
-            SayMaybe(0x261, TUnk80195718::ms_pSingleton->m_pUnk10->m_iUnk10);
+            SayMaybe(0x261, AVoiceData::ms_pSingleton->m_pUnk10->m_iUnk10);
     } else if (pFrame->m_strName == s_strPlanktonFleeLand.m_oString) {
-        TUnk80195960::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        ACameraController::ms_pSingleton->AddShake(2, 0.1f, 0.4f);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         if (m_iUnk428 == 2)
             OnSlamLanded();
     } else if (pFrame->m_strName == s_strPlanktonBubbleBlow.m_oString) {
@@ -664,7 +664,7 @@ void APlankton::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void 
 void APlankton::OnSlamLanded()
 {
     ANTCharEntity *pChar = this;
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
     for (TINT i = 0; i < 2; i++) {
         if (!m_aUnk6B0[i].IsActive()) {
             m_aUnk6B0[i].Start(m_vTranslation, pChar->m_pUnk20, pChar);
@@ -687,7 +687,7 @@ void APlankton::StartEyeBeams()
         m_vUnk690 = m_oComponents.m_pMotor->GetFacing();
         m_vUnk690.Normalise();
         m_vUnk690.RotateY(lbl_801984CC * -0.3f);
-        m_vUnk690.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk78);
+        m_vUnk690.Multiply(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk78);
         const TVector4 &rcPosition = m_vTranslation;
         TVector4 vEnd = rcPosition;
         vEnd.Add(m_vUnk690);
@@ -711,7 +711,7 @@ void APlankton::FirePulseGrenades()
     ANTCharEntity *pChar = this;
     for (TINT i = 0; i < 4; i++) {
         TINT iEye = i % 2;
-        m_apUnk4E8[i] = (AProjectilePlanktonPulseGrenade *)TUnk80195C20::ms_pSingleton->Fire(
+        m_apUnk4E8[i] = (AProjectilePlanktonPulseGrenade *)AProjectileManager::ms_pSingleton->Fire(
             0x1F, avPositions[iEye], TVector4::VEC_ZERO);
         if (m_apUnk4E8[i]) {
             m_apUnk4E8[i]->m_pUnk40 = (TUnk7F177094 *)pChar;
@@ -782,10 +782,10 @@ void APlankton::UpdateMinionSpawning(TFLOAT a_fDeltaTime)
         m_fUnk760 = 1.5f / (TFLOAT)m_iUnk764++;
         TINT iRandom = ARandom::GetSingleton()->m_oRandom.GetInt(2);
         if ((m_iUnk43C & 1) == 0)
-            TUnk80195AE0::ms_pSingleton->SpawnEnemy(4, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            AEnemyManager::ms_pSingleton->SpawnEnemy(4, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         else
-            TUnk80195AE0::ms_pSingleton->SpawnEnemy(5, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
+            AEnemyManager::ms_pSingleton->SpawnEnemy(5, m_avUnk470[m_iUnk43C].m_vPosition, lbl_8012EEC0, 1, 1, TNULL, iRandom,
                                                      TNULL, 1);
         m_iUnk43C++;
         if (--m_iUnk430 <= 0) {
@@ -836,17 +836,17 @@ void APlankton::FireBeam()
     ANTCharEntity *pChar = this;
     vSide.CrossProduct(pChar->GetFacing(), vUp);
     vSide.Normalise();
-    vSide.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    vSide.Multiply(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
     TVector4 vForward = pChar->GetFacing();
-    vForward.Multiply(TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
+    vForward.Multiply(ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4);
     vSide.Add(vForward);
-    vSide.y -= TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
+    vSide.y -= ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkF4;
     MeleeAttack(pChar->GetFacing(), 5.0f, lbl_801973EC, 0x62, 0, vSide);
 }
 
 TINT APlankton::GetNumMinions()
 {
-    return TUnk80195AE0::ms_pSingleton->GetNumOut(5) + TUnk80195AE0::ms_pSingleton->GetNumOut(4);
+    return AEnemyManager::ms_pSingleton->GetNumOut(5) + AEnemyManager::ms_pSingleton->GetNumOut(4);
 }
 
 TFLOAT APlankton::GetBossHealthFraction()

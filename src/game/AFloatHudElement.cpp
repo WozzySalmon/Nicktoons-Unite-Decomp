@@ -1,6 +1,6 @@
 // Unit 0x7F01B5AC-0x7F01C4FC: AFloatHudElement, the floating score HUD
 // (include/game/AFloatHudElement.h). The elements it shows are their own
-// units before it (TUnk7F018898.cpp to TUnk7F01B398.cpp).
+// units before it (APictureHudElement.cpp to TUnk7F01B398.cpp).
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
@@ -16,12 +16,12 @@
 #include "toshi/TScheduler.h"
 #include "game/ASSeqState.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F20E260.h"
-#include "game/TUnk7F038DD8.h"
+#include "game/AGUIFadingPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUITextBox.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk80195D08.h"
+#include "game/ASubquestItemManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
@@ -55,7 +55,7 @@ TBOOL AFloatHudElement::OnAttach()
     m_oVector650.SetNumElements(64);
     for (TINT i = 0; i < 64; i++)
         m_oFree.InsertHead(new AFloatHudEntry);
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
     m_pFont = TGUIManager::ms_pSingleton->FindFont(TPString8::Create(pPool, "Speechfont_10pt"));
     return TTRUE;
 }
@@ -160,7 +160,7 @@ void AFloatHudElement::UpdateItems()
 
     ARenderer *pViewport = ARenderer::ms_pSingleton;
     TFLOAT fMaxDistanceSq = pViewport->m_fUnk14 * pViewport->m_fUnk14;
-    AFreeCamera *pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::GetSingleton()->GetUnk4();
     TVector3 vCameraPos = GetRow3(pCamera->GetMatrix(), BASISVECTOR_TRANSLATION);
     TVector3 vCameraDir = GetRow3(pCamera->GetMatrix(), BASISVECTOR_FORWARD);
 

@@ -186,7 +186,7 @@ TBOOL PPropertyReader::LoadPropertyName(TPString8 &a_rName, TPString8 &a_rSubNam
         if (oSubNameToken.GetType() == TFileLexer::TOKEN_IDENT || oSubNameToken.GetType() == TFileLexer::TOKEN_STRING) {
             a_rSubName = oSubNameToken.GetString();
         } else if (oSubNameToken.GetType() == TFileLexer::TOKEN_INTEGER) {
-            a_rSubName = TPString8::Create(TUnk80196050::GetTPString8Pool(), oSubNameToken.GetInteger());
+            a_rSubName = TPString8::Create(TStringPools::GetTPString8Pool(), oSubNameToken.GetInteger());
         } else {
             Error(oSubNameToken, "Expecting property subname to be identifier or integer");
             return TFALSE;

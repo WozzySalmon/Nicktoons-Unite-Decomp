@@ -14,20 +14,20 @@ class AAINode;
 class AAILink;
 class ANTWorldEntity;
 
-// The debug buttons' frame style (game/TUnk7F203068.cpp).
+// The debug buttons' frame style (game/ADebugButton.cpp).
 extern const AGUIFrameStyle g_oDebugButtonStyle __asm__("lbl_800A3048");
 
 // The debug button of the AI network editor (0xDC bytes, code in
-// game/TUnk7F203068.cpp): a GUI element with a
+// game/ADebugButton.cpp): a GUI element with a
 // label and a callback that it calls when it is clicked. Only the editor
 // uses it.
-class TUnk7F203068 : public AGUIFrame {
+class ADebugButton : public AGUIFrame {
 public:
-    typedef void (*t_Callback)(TUnk7F203068 *a_pButton, void *a_pUserData);
+    typedef void (*t_Callback)(ADebugButton *a_pButton, void *a_pUserData);
 
     // a_pStyle is g_oDebugButtonStyle, a_pFont the debug font.
-    TUnk7F203068(const void *a_pStyle, void *a_pFont);
-    virtual ~TUnk7F203068();
+    ADebugButton(const void *a_pStyle, void *a_pFont);
+    virtual ~ADebugButton();
     // Slot 1: follows the mouse and calls the callback.
     virtual void Tick(TFLOAT a_fDeltaTime);
 
@@ -45,7 +45,7 @@ public:
     TBOOL m_bPressed;           // 0xD8: the pointer holds the button down
 };
 
-inline void TUnk7F203068::SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
+inline void ADebugButton::SetCallback(t_Callback a_pfnCallback, void *a_pUserData)
 {
     m_pUserData = a_pUserData;
     m_pfnCallback = a_pfnCallback;
@@ -129,31 +129,31 @@ public:
 
     // The buttons. The static functions are the callbacks; most of them
     // call the member of the same name.
-    TBOOL OnQuit(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnDeleteLink(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnDeleteNode(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnNewNode(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnNewLink(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnSave(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    TBOOL OnWalkableLink(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnQuitButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnDeleteLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnDeleteNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnTeleportNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnNewNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnNewLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnSaveButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnAutoBuildButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnClearAutoLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnClearLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnDeleteAllNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnClearAutoNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnFloodCheckButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnAutoPlaceNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnToggleEntityVisButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnSnapToGridButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnAutoBuiltButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
-    static void OnWalkableLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData);
+    TBOOL OnQuit(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnDeleteLink(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnDeleteNode(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnNewNode(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnNewLink(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnSave(ADebugButton *a_pButton, CallbackData *a_pData);
+    TBOOL OnWalkableLink(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnQuitButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnDeleteLinkButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnDeleteNodeButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnTeleportNodeButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnNewNodeButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnNewLinkButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnSaveButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnAutoBuildButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnClearAutoLinksButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnClearLinksButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnDeleteAllNodesButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnClearAutoNodesButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnFloodCheckButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnAutoPlaceNodesButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnToggleEntityVisButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnSnapToGridButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnAutoBuiltButton(ADebugButton *a_pButton, CallbackData *a_pData);
+    static void OnWalkableLinkButton(ADebugButton *a_pButton, CallbackData *a_pData);
 
     // Shows the labels of the selected link (TNULL: hides them).
     void SelectLink(AAILink *a_pLink);
@@ -181,7 +181,7 @@ public:
     TBOOL m_bSnapToGrid;                       // 0x94
     TBOOL m_bFreeCamera;                       // 0x98: the camera takes the input
     AAINetworkCreationState *m_pSelf;          // 0x9C
-    TUnk7F203068 *m_apButtons[NUM_BUTTONS];    // 0xA0
+    ADebugButton *m_apButtons[NUM_BUTTONS];    // 0xA0
     TBOOL m_bEntitiesHidden;                   // 0xE8
     T2DynamicVector<HiddenEntity> m_oHiddenEntities; // 0xEC
     TBOOL m_bUnk104;                           // 0x104: cleared by the build buttons

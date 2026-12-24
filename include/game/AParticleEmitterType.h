@@ -62,7 +62,7 @@ public:
 
     // The emitter's class ("ClassName", from AParticleEmitter's subclasses).
     const TClass *m_pUnkC; // 0x0C
-    TINT m_iUnk10;     // 0x10: the "MaterialName" index from TUnk7F21D4E8::FindDefinition
+    TINT m_iUnk10;     // 0x10: the "MaterialName" index from AParticleManager::FindDefinition
     TFLOAT m_fUnk14;   // 0x14: "EmitStartTime"
     TFLOAT m_fUnk18;   // 0x18: "EmitEndTime"
     // The ranges read from the property arrays of the same names (a single

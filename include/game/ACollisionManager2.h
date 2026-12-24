@@ -56,7 +56,7 @@ class ANTWorldEntity;
 // The list of every collision object. The three functions are the template
 // copies the collision unit emits out of line (the iterator is a plain
 // 4-byte struct, returned through a hidden pointer).
-class TUnk7F068444List : public T2GenericDList {
+class ACollisionObjectList : public T2GenericDList {
 public:
     struct Iterator {
         Iterator() {}
@@ -90,7 +90,7 @@ public:
     // Collects the collision objects a query box touches (the query record's
     // layout is in game/Unk7F062D44.cpp).
     void CollectInBox(void *a_pCache, void *a_pQuery, TINT a_iUnk);
-    TUnk7F068444List m_oList;         // 0x4: every collision object; the vptr is at 0xC
+    ACollisionObjectList m_oList;         // 0x4: every collision object; the vptr is at 0xC
 
     // The collision search. r4 is the start, r5 the filter vector built by
     // the entity's slot 28 (AEntityAnimUnitTest passes its 0x10 vector), r6
@@ -149,8 +149,8 @@ inline TUnk801958E8Singleton::TUnk801958E8Singleton()
 
 // The trace returns a list of 0x14-byte records. Each record has a four-word
 // header before the hit data; the list iterators below point at the headers.
-struct TUnk7F0649Hit {
-    TUnk7F0649Hit() : m_iUnk0(0), m_iUnk4(-1), m_iUnk8(-1), m_fUnkC(-1.0f), m_iUnk10(0) {}
+struct ACollisionHitRecord {
+    ACollisionHitRecord() : m_iUnk0(0), m_iUnk4(-1), m_iUnk8(-1), m_fUnkC(-1.0f), m_iUnk10(0) {}
     TINT m_iUnk0;
     TINT m_iUnk4;
     TINT m_iUnk8;
@@ -160,7 +160,7 @@ struct TUnk7F0649Hit {
 
 struct TUnk7F0649Node {
     TINT m_iUnk0;
-    TUnk7F0649Hit m_oHit;
+    ACollisionHitRecord m_oHit;
 };
 
 struct TUnk7F0649Iterator {
@@ -175,11 +175,11 @@ struct TUnk7F0649List {
 // The count followed by 0x100 records passed to fn_7F063540 by the crocker
 // projectiles, the flare and the water cannon (constructed on the stack: the
 // records' constructor loop is inlined).
-struct TUnk7F063540Hits;
-struct TUnk7F063540HitsIterator {
-    TUnk7F063540HitsIterator(TINT a_iIndex, TUnk7F063540Hits *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
-    TUnk7F063540HitsIterator(const TUnk7F063540HitsIterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pHits(a_rOther.m_pHits) {}
-    TUnk7F063540HitsIterator &operator=(const TUnk7F063540HitsIterator &a_rOther)
+struct ACollisionHitList;
+struct ACollisionHitListIterator {
+    ACollisionHitListIterator(TINT a_iIndex, ACollisionHitList *a_pHits) : m_iIndex(a_iIndex), m_pHits(a_pHits) {}
+    ACollisionHitListIterator(const ACollisionHitListIterator &a_rOther) : m_iIndex(a_rOther.m_iIndex), m_pHits(a_rOther.m_pHits) {}
+    ACollisionHitListIterator &operator=(const ACollisionHitListIterator &a_rOther)
     {
         if (this != &a_rOther) {
             m_pHits = a_rOther.m_pHits;
@@ -187,42 +187,42 @@ struct TUnk7F063540HitsIterator {
         }
         return *this;
     }
-    TBOOL operator!=(const TUnk7F063540HitsIterator &a_rOther) const
+    TBOOL operator!=(const ACollisionHitListIterator &a_rOther) const
     {
         return m_iIndex != a_rOther.m_iIndex || m_pHits != a_rOther.m_pHits;
     }
-    TBOOL operator==(const TUnk7F063540HitsIterator &a_rOther) const
+    TBOOL operator==(const ACollisionHitListIterator &a_rOther) const
     {
         return m_iIndex == a_rOther.m_iIndex && m_pHits == a_rOther.m_pHits;
     }
-    // The record the iterator is at (defined after TUnk7F063540Hits).
-    TUnk7F0649Hit *operator->() const;
-    TUnk7F063540HitsIterator &operator++()
+    // The record the iterator is at (defined after ACollisionHitList).
+    ACollisionHitRecord *operator->() const;
+    ACollisionHitListIterator &operator++()
     {
         m_iIndex++;
         return *this;
     }
     TINT m_iIndex;
-    TUnk7F063540Hits *m_pHits;
+    ACollisionHitList *m_pHits;
 };
 
-struct TUnk7F063540Hits {
-    TUnk7F063540Hits() : m_iCount(0) {}
-    TUnk7F063540HitsIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
-    TUnk7F063540HitsIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
-    TUnk7F063540HitsIterator GetIterator(TINT i);
+struct ACollisionHitList {
+    ACollisionHitList() : m_iCount(0) {}
+    ACollisionHitListIterator Begin() __asm__("__20TUnk7F0649E0IteratorP14TUnk7F0649Node");
+    ACollisionHitListIterator End() __asm__("__20TUnk7F0649F4IteratorP14TUnk7F0649Node");
+    ACollisionHitListIterator GetIterator(TINT i);
     // Removes the record at the iterator and returns an iterator at the
     // record that followed it.
     TINT Size();
-    TUnk7F0649Hit *PushBack();
-    TUnk7F063540HitsIterator Erase(const TUnk7F063540HitsIterator &a_rIterator);
+    ACollisionHitRecord *PushBack();
+    ACollisionHitListIterator Erase(const ACollisionHitListIterator &a_rIterator);
     // The record added last (fn_7F069710).
-    TUnk7F0649Hit *Back();
+    ACollisionHitRecord *Back();
     TINT m_iCount;
-    TUnk7F0649Hit m_aHits[0x100];
+    ACollisionHitRecord m_aHits[0x100];
 };
 
-inline TUnk7F0649Hit *TUnk7F063540HitsIterator::operator->() const
+inline ACollisionHitRecord *ACollisionHitListIterator::operator->() const
 {
     return &m_pHits->m_aHits[m_iIndex];
 }

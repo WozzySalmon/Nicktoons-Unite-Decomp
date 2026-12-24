@@ -29,9 +29,9 @@ TGUIIconComponent::~TGUIIconComponent() {}
 
 void TGUIIconComponent::InitialiseClass()
 {
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "icon"));
-    ms_component_info.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIIconComponent"));
-    ms_component_info.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "1x1 Icon"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "icon"));
+    ms_component_info.SetComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIIconComponent"));
+    ms_component_info.SetComponentLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "1x1 Icon"));
     TGUIManager::AddComponentClass(&ms_component_info);
 }
 

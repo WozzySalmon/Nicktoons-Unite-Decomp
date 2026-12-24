@@ -196,7 +196,7 @@ void APropSeesaw::Tick(TFLOAT a_fDeltaTime)
         m_oList19C.List()->PushBack(pNode);
     }
 
-    TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnim)
         pAnim->SetTime(m_fUnk174 * m_fUnk178);
 }
@@ -265,7 +265,7 @@ void APropSeesaw::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropAnimated::ProcessParams(a_pProperties);
     CreateAnimations();
 
-    TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
+    AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(lbl_80196E68);
     m_fUnk178 = pAnim->GetDuration();
     pAnim->SetSpeed(0.0f);
     pAnim->SetTime(0.0f);
@@ -333,8 +333,8 @@ void APropSeesaw::PostCreate()
 void APropSeesaw::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk184 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oParams;
+    m_pUnk184 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oParams;
 
     if (m_pUnk184->Create(&lbl_80196E68, m_pAnimD0->GetModelRef()->GetSkeleton(), oParams) == TTRUE)
         pSet->AddAnimation(m_pUnk184);

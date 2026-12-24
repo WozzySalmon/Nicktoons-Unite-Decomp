@@ -3,7 +3,7 @@
 
 #include "game/AWeapon.h"
 #include "game/AProjectileDoodleBob.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "toshi/TVector4.h"
 
 // DoodleBob's paper-plane weapon (0x20 bytes). It holds a model, a timer,

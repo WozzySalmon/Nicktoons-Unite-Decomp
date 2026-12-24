@@ -1,8 +1,8 @@
 // Unit 0x7F2ABEBC-0x7F2AC190: TVibrator, the rumble of the GUI
-// (include/game/TUnk7F02FA7C.h).
+// (include/game/AVibratorManager.h).
 
 #include <new>
-#include "game/TUnk7F02FA7C.h"
+#include "game/AVibratorManager.h"
 #include "game/T2GUIElement.h"
 #include "toshi/T2GUITransform.h"
 #include "toshi/TVector2.h"

@@ -220,7 +220,7 @@ TINT AParticleEmitterQuad::GetParticleCorners(AParticle *a_pParticle, void *a_pU
     if (a_pParticle->m_uiUnk68 & 1) {
         TFLOAT fScale = TMath::Lerp(0.70710677f, 1.0f, 2.0f * TMath::Abs(a_fAngle - 0.5f)) *
                         a_pParticle->m_fUnk5C;
-        TUnk7F21D4E8 *pManager = TUnk7F21D4E8::ms_pSingleton;
+        AParticleManager *pManager = AParticleManager::ms_pSingleton;
         TVector4 v0, v1, v2, v3;
         v0.Multiply(pManager->m_vUnkF0, fScale);
         v2.Multiply(pManager->m_vUnk110, fScale);

@@ -2,7 +2,7 @@
 #define GAME_AVLADBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 // Vlad's enemy behaviour (0x120 bytes, like its parent). The code is in
 // src/game/AVladBehaviour.cpp: slot 14 picks a Vlad schedule, slot 35 passes

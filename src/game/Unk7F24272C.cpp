@@ -1,11 +1,11 @@
-// Unit 0x7F24272C-0x7F242B9C: TUnk7F24272C, the memory-card job that
-// deletes the save file (include/game/TUnk7F24187C.h).
+// Unit 0x7F24272C-0x7F242B9C: GCDeleteFileState, the memory-card job that
+// deletes the save file (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 #include "game/AApplication.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 
 extern "C" {
@@ -15,7 +15,7 @@ TINT fn_80031DF8(TINT a_iChannel);
 TINT fn_8003591C(TINT a_iChannel, TINT a_iFileNo, void *a_pCallback);
 }
 
-TUnk7F24272C::TUnk7F24272C()
+GCDeleteFileState::GCDeleteFileState()
 {
     m_iStep = 0;
     for (TINT i = 0; i < 3; i++) {
@@ -26,11 +26,11 @@ TUnk7F24272C::TUnk7F24272C()
     SetStep(1);
 }
 
-TUnk7F24272C::~TUnk7F24272C()
+GCDeleteFileState::~GCDeleteFileState()
 {
 }
 
-void TUnk7F24272C::Cancel()
+void GCDeleteFileState::Cancel()
 {
     if (m_iStep == 2) {
         while (m_iStep != 4)
@@ -38,7 +38,7 @@ void TUnk7F24272C::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F24272C::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCDeleteFileState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -53,7 +53,7 @@ GCSaveLoadState *TUnk7F24272C::RunStep(TFLOAT a_fDeltaTime)
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         case 3:
             if (m_pSKU->m_iMode == 2) {
                 m_pSKU->m_iResult = -7;
@@ -93,14 +93,14 @@ GCSaveLoadState *TUnk7F24272C::RunStep(TFLOAT a_fDeltaTime)
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         }
         break;
     }
     return this;
 }
 
-void TUnk7F24272C::SetStep(TINT a_iStep)
+void GCDeleteFileState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {

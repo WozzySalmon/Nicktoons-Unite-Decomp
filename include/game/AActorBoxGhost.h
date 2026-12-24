@@ -7,7 +7,7 @@
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The ghost in a box (0x180 bytes, 16-aligned). The code is in
 // src/game/AActorBoxGhost.cpp.
@@ -29,7 +29,7 @@ public:
 
     TINT m_iUnk170;           // 0x170
     TINT m_iUnk174;           // 0x174
-    TUnk7F022F6C *m_pUnk178;  // 0x178
+    ANamedAnimation *m_pUnk178;  // 0x178
     TUINT8 m_aUnk17C[0x4];    // 0x17C..0x17F
 };
 

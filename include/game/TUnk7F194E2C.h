@@ -11,9 +11,9 @@
 class T2Allocator;
 
 // The 0x24-byte weapon-slot descriptor filled by fn_7F1948BC.
-class TUnk7F1948BC {
+class AWeaponSlot {
 public:
-    TUnk7F1948BC() {}
+    AWeaponSlot() {}
     // Fills the slot (fn_7F1948BC): it assigns the name and returns nothing,
     // so it is not a constructor.
     void SetUp(TINT a_iUnk0, const TCHAR *a_szName, TINT a_iUnk10, TINT a_iUnk14, TINT a_iUnk20);
@@ -51,7 +51,7 @@ public:
         Iterator(const Iterator &a_rOther) : m_pNode(a_rOther.m_pNode) {}
         // Declared: the discarded iterator Insert returns then has a
         // destructor to run, and GCC keeps its slot's address in a saved
-        // register across TUnk80195C40::InitNames's sixteen calls.
+        // register across AWeaponManager::InitNames's sixteen calls.
         ~Iterator() {}
         T2GenericRedBlackTreeNode *GetNode() const { return m_pNode; }
         TBOOL operator==(const Iterator &a_rOther) const { return m_pNode == a_rOther.m_pNode; }
@@ -116,13 +116,13 @@ public:
     // loop for each; as T2Array members, the extra class layer is what gives
     // the original's register choice in it). Code that walks all sixteen
     // steps from one to the next.
-    T2Array<TUnk7F1948BC, 4> m_aGroup0;   // 0x0
-    T2Array<TUnk7F1948BC, 4> m_aGroup1;   // 0x90
-    T2Array<TUnk7F1948BC, 4> m_aGroup2;   // 0x120
-    T2Array<TUnk7F1948BC, 4> m_aGroup3;   // 0x1B0
-    TUnk7F1948BC *m_apUnk240[4]; // 0x240..0x250
+    T2Array<AWeaponSlot, 4> m_aGroup0;   // 0x0
+    T2Array<AWeaponSlot, 4> m_aGroup1;   // 0x90
+    T2Array<AWeaponSlot, 4> m_aGroup2;   // 0x120
+    T2Array<AWeaponSlot, 4> m_aGroup3;   // 0x1B0
+    AWeaponSlot *m_apUnk240[4]; // 0x240..0x250
     // 0x250: each group's first slot by its number (grows by 10).
-    TKeyedArray<TINT, TUnk7F1948BC *> m_oGroups;
+    TKeyedArray<TINT, AWeaponSlot *> m_oGroups;
     TUnk7F1969A8 m_oUnk260;      // 0x260..0x278
     TINT m_aiUnk278[4];          // 0x278..0x288: 8, 0xC, 7, 0
 };

@@ -79,7 +79,7 @@ public:
     TINT m_iUnk268; // 0x268
     TUnk7F1610D0 *m_pUnk26C; // 0x26C
     T2DynamicVector<TUnk7F1615ECEntry> m_oVec270; // 0x270
-    TUnk7F022F6C *m_pUnk288; // 0x288
+    ANamedAnimation *m_pUnk288; // 0x288
     TINT m_iUnk28C; // 0x28C
     TINT m_iUnk290; // 0x290
     TBOOL m_bUnk294; // 0x294

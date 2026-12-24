@@ -15,11 +15,11 @@
 // The classes AFrontEndSplashState uses, named after their constructors or
 // their instance pointers, with only what it uses.
 
-// A text box (0xEC bytes, in game/TUnk7F214FF0.cpp).
-class TUnk7F214FF0 : public TUnk7F038B90 {
+// A text box (0xEC bytes, in game/AGUIFramedText.cpp).
+class AGUIFramedText : public AGUIMenuEntry {
 public:
-    TUnk7F214FF0() __asm__("__12TUnk7F214FF0");
-    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__12TUnk7F214FF0P12TUnk801956C0fPCUsfff");
+    AGUIFramedText() __asm__("__14AGUIFramedText");
+    void SetText(TUnk801956C0 *a_pFont, TFLOAT a_fWidth, const TWCHAR *a_wszText, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3) __asm__("SetText__14AGUIFramedTextP12TUnk801956C0fPCUsfff");
 
     TUINT8 m_aUnk58[0xEC - 0x58];
 };
@@ -95,7 +95,7 @@ AFrontEndSplashState::AFrontEndSplashState()
     : m_pText(TNULL), m_iStep(0), m_fTimer(0.0f)
 {
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SplashStateMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -134,7 +134,7 @@ void AFrontEndSplashState::OnInsertion()
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     T2Locale::ms_pSingleton->GetString(m_wszText, 0x40, 0x40B);
 
-    m_pText = new TUnk7F214FF0();
+    m_pText = new AGUIFramedText();
     m_pText->SetText(pFont, pFont->GetWidth(m_wszText, 1.0f), m_wszText, 0.0f, 1.0f, 1.25f);
     m_pText->SetEnabled(TTRUE);
     m_pText->Highlight();
@@ -145,7 +145,7 @@ void AFrontEndSplashState::OnRemoval()
 {
     AFrontEndState::OnRemoval();
 
-    TUnk7F214FF0 *pText = m_pText;
+    AGUIFramedText *pText = m_pText;
 
     if (pText) {
         pText->RemoveFromParent();
@@ -164,7 +164,7 @@ TBOOL AFrontEndSplashState::OnUpdate(TFLOAT a_fDeltaTime)
 
     switch (m_iStep) {
     case 0:
-        AMoviePlayer::ms_pSingleton->PlayMovie("Intro_NTSC", 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie("Intro_NTSC", 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
         m_iStep = 1;
         break;
     case 1:

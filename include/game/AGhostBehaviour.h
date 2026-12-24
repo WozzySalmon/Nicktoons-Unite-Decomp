@@ -2,7 +2,7 @@
 #define GAME_AGHOSTBEHAVIOUR_H
 
 #include "game/AEnemyBehaviour.h"
-#include "game/TUnk80195B28.h"
+#include "game/AGhostData.h"
 #include "game/AZombieBase.h"
 
 class AEnemy;
@@ -11,7 +11,7 @@ class TVector4;
 class AZombieBehaviour;
 class TUnk80195B28Inner;
 class TUnk7F0DB188Target;
-class TUnk7F0AEBDCNode;
+class AAIEnemyNode;
 
 // The behaviour of the ghosts (0x130 bytes), in
 // src/game/AGhostBehaviour.cpp (was game/Unk7F0D9524.cpp). Its vtable is
@@ -31,7 +31,7 @@ public:
     virtual TFLOAT GetSightRange();                   // slot 29
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual TBOOL HandleTaskEnd(TINT a_iSchedule, TINT a_iTask, TBOOL a_bFailed); // slot 34
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
     virtual TBOOL GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk); // slot 60
     virtual TINT GetNumPointsAroundTarget();                     // slot 61
     virtual TFLOAT GetPersonalSpaceFactor();                  // slot 62
@@ -70,7 +70,7 @@ public:
 // The two inline slots and the inline destructor, emitted after the static
 // initialiser (like the original's fn_7F0DAD30/AD60/AD70).
 inline AGhostBehaviour::~AGhostBehaviour() {}
-inline TFLOAT AGhostBehaviour::GetSightRange() { return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC; }
+inline TFLOAT AGhostBehaviour::GetSightRange() { return AGhostData::ms_pSingleton->m_pUnk0->m_fUnkC; }
 inline TFLOAT AGhostBehaviour::GetPersonalSpaceFactor() { return 1.3f; }
 
 inline AGhost *AGhostBehaviour::GetGhost() const { return (AGhost *)((TUINT8 *)m_pUnk0C - 0x10); }

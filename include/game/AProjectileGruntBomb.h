@@ -4,7 +4,7 @@
 #include "game/AParticle.h"
 #include "game/AProjectile.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 
 class ANTCharEntity;
 class APlayerEntity;
@@ -44,7 +44,7 @@ public:
     TINT m_iUnk54;                 // 0x54: the model joint
     TFLOAT m_fUnk58;               // 0x58: the effect's phase
     AParticleSystemGeneric *m_pUnk5C;     // 0x5C: the impact effect
-    TUnk7F1E16F0 m_oUnk60;         // 0x60
+    AProjectileShadow m_oUnk60;         // 0x60
     TINT m_iUnk70;                 // 0x70: the looping sound
     TINT m_iUnk74;                 // 0x74: whether it is playing
     TFLOAT m_fUnk78;               // 0x78: its volume

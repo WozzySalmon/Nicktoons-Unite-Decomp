@@ -52,12 +52,12 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
 
 // The copy MakeGXMatrix makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a
 // TMatrix44. The skin shader's transposed copy indexes it by row and column.
-struct TUnk30 {
+struct TGXMatrix {
     TFLOAT m_af[3][4];
 };
 
-void MakeGXMatrix(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
-void Unk8003E4B8(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
+void MakeGXMatrix(TGXMatrix *a_pOut, const TMatrix44 *a_pMatrix);
+void Unk8003E4B8(const TGXMatrix *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
 void Unk8003972C() __asm__("fn_8003972C");
 void Unk80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");
 void Unk80039764(TINT a_iUnk0, TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4) __asm__("fn_80039764");
@@ -129,7 +129,7 @@ void Unk8003BC18(void *a_pOut, TFLOAT a_fX, TFLOAT a_fY, TFLOAT a_fZ) __asm__("f
 void Unk8003BC34(void *a_pOut, TINT a_iUnk) __asm__("fn_8003BC34");
 void Unk8001FA6C(void *a_pOut, const void *a_pData) __asm__("fn_8001FA6C");
 void Unk80015744(void *a_pData, TUINT a_uiSize) __asm__("fn_80015744");
-void Unk8003E508(const TUnk30 *a_pData, TINT a_iUnk) __asm__("fn_8003E508");
+void Unk8003E508(const TGXMatrix *a_pData, TINT a_iUnk) __asm__("fn_8003E508");
 
 void Unk800156E8(void *a_pData, TUINT a_uiSize) __asm__("fn_800156E8");
 void Unk8003C1F4(void *a_pTexture, void *a_pData, TUINT16 a_uiW, TUINT16 a_uiH, TUINT a_uiType, TUINT a_ui0, TUINT a_ui1, TUINT a_ui2) __asm__("fn_8003C1F4");

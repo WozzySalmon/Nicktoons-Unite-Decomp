@@ -7,8 +7,8 @@
 #include "game/SaveLoadSKU.h"
 #include "game/AGUISystem.h"
 #include "game/AInputMapManager.h"
-#include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F203B2C.h"
+#include "game/AGUIMenu.h"
+#include "game/AButtonHint.h"
 #include "game/TUnk801956C0.h"
 #include "game/TResetMonitor.h"
 #include "toshi/T2Locale.h"
@@ -54,7 +54,7 @@ void GCSaveLoadState::AskTwo(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_i
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
+    m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
@@ -108,7 +108,7 @@ void GCSaveLoadState::AskThree(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
+    m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {
@@ -174,7 +174,7 @@ void GCSaveLoadState::AskFour(const TWCHAR *a_wszText, TINT a_iCommand1, TINT a_
     TFLOAT fWidth, fHeight;
     T2GUIElement *pRoot = AGUISystem::ms_pSingleton->m_pRootElement;
     pRoot->GetDimensions(fWidth, fHeight);
-    m_pMenu = new TUnk7F20EFA4(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
+    m_pMenu = new AGUIMenu(iNumItems, pRoot, 4, 4, 0xFF, -1, 10.0f, MenuWidth(fWidth - 150.0f, 0.0f), fHeight);
     TUnk801956C0 *pFont = TUnk801956C0::ms_pSingleton;
     TINT iRow = 0;
     if (wszTitle) {

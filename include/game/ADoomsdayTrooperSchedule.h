@@ -71,6 +71,6 @@ public:
 };
 
 // The definitions filled by InitialiseClass.
-extern TUnk7F1C27E4Table<8> g_oUnk80128438;
+extern AAIScheduleTable<8> g_oUnk80128438;
 
 #endif

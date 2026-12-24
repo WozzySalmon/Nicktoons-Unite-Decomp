@@ -14,7 +14,7 @@
 #include "game/TUnk801956C8.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk801956D8.h"
-#include "game/TUnk80195C50.h"
+#include "game/ALevelPieceManager.h"
 #include "toshi/TGUIScreen.h"
 #include "toshi/TInputDeviceKeyboard.h"
 #include "toshi/TInputDeviceMouse.h"
@@ -62,7 +62,7 @@ AAINetworkCreationState::AAINetworkCreationState()
       m_bUnk104(TFALSE), m_bQuit(TFALSE)
 {
     ms_iNumInstances++;
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "ANetworkEditState"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "ANetworkEditState"));
     m_pInputMap = pInputMap;
     TUtil::MemClear(m_apButtons, sizeof(m_apButtons));
     m_pSelf = this;
@@ -78,7 +78,7 @@ TBOOL AAINetworkCreationState::OnUpdate(TFLOAT a_fDeltaTime)
     if (m_bQuit) {
         RemoveSelf();
     } else {
-        TUnk80195C50::ms_pSingleton->Update(TUnk7F01FCE8::GetSingleton()->GetUnk4());
+        ALevelPieceManager::ms_pSingleton->Update(ACameraManager::GetSingleton()->GetUnk4());
         if (m_iMode == MODE_SELECT || m_iMode == MODE_NEW_LINK) {
             if (!m_bFreeCamera)
                 UpdateHover();
@@ -108,7 +108,7 @@ void AAINetworkCreationState::CreateButtons()
 {
     static const struct {
         const TWCHAR *wszText;
-        void (*pfnCallback)(TUnk7F203068 *a_pButton, CallbackData *a_pData);
+        void (*pfnCallback)(ADebugButton *a_pButton, CallbackData *a_pData);
     } s_aButtons[NUM_BUTTONS] = {
         { TS16_LITERAL("\000Q\000u\000i\000t\000"), OnQuitButton },
         { TS16_LITERAL("\000D\000e\000l\000e\000t\000e\000 \000L\000i\000n\000k\000"), OnDeleteLinkButton },
@@ -134,10 +134,10 @@ void AAINetworkCreationState::CreateButtons()
     TFLOAT fY = 0.0f;
     TFLOAT fMaxWidth = 0.0f;
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        m_apButtons[i] = new TUnk7F203068(&g_oDebugButtonStyle, TUnk801956D0::ms_pSingleton);
+        m_apButtons[i] = new ADebugButton(&g_oDebugButtonStyle, TUnk801956D0::ms_pSingleton);
         m_apButtons[i]->SetVisible(TTRUE);
         m_apButtons[i]->SetText(s_aButtons[i].wszText);
-        m_apButtons[i]->SetCallback((TUnk7F203068::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
+        m_apButtons[i]->SetCallback((ADebugButton::t_Callback)s_aButtons[i].pfnCallback, &m_pSelf);
         m_apButtons[i]->SetAttachment(0, 0);
         m_apButtons[i]->SetTransform(fX, fY, 0.0f);
         TFLOAT fWidth, fHeight;
@@ -155,7 +155,7 @@ void AAINetworkCreationState::CreateButtons()
 void AAINetworkCreationState::DestroyButtons()
 {
     for (TINT i = 0; i < NUM_BUTTONS; i++) {
-        TUnk7F203068 *pButton = m_apButtons[i];
+        ADebugButton *pButton = m_apButtons[i];
         pButton->RemoveFromParent();
         delete m_apButtons[i];
         m_apButtons[i] = TNULL;
@@ -183,7 +183,7 @@ void AAINetworkCreationState::OnRemoval()
 void AAINetworkCreationState::OnActivate()
 {
     AGameState::OnActivate();
-    m_pCamera = TUnk7F01FCE8::GetSingleton()->GetUnk4();
+    m_pCamera = ACameraManager::GetSingleton()->GetUnk4();
     m_vCameraForward = m_pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     m_vCameraForward.NormaliseXZ();
     m_iOldNetworkShow = AAINetwork::GetSingleton()->m_oShow.GetInt();
@@ -418,13 +418,13 @@ void AAINetworkCreationState::SetMode(TINT a_iMode)
     m_iMode = a_iMode;
 }
 
-void AAINetworkCreationState::OnQuitButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnQuitButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnQuit(a_pButton, a_pData);
 }
 
 // Shows the entities that Toggle Entity Vis hid, and quits.
-TBOOL AAINetworkCreationState::OnQuit(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnQuit(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (m_bEntitiesHidden) {
         for (TINT i = 0; i < m_oHiddenEntities.Size(); i++) {
@@ -438,12 +438,12 @@ TBOOL AAINetworkCreationState::OnQuit(TUnk7F203068 *a_pButton, CallbackData *a_p
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnDeleteLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnDeleteLinkButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnDeleteLink(a_pButton, a_pData);
 }
 
-TBOOL AAINetworkCreationState::OnDeleteLink(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnDeleteLink(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (m_pSelectedLink) {
         AAINetwork::GetSingleton()->DeleteLink(m_pSelectedLink);
@@ -454,12 +454,12 @@ TBOOL AAINetworkCreationState::OnDeleteLink(TUnk7F203068 *a_pButton, CallbackDat
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnDeleteNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnDeleteNodeButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnDeleteNode(a_pButton, a_pData);
 }
 
-TBOOL AAINetworkCreationState::OnDeleteNode(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnDeleteNode(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (m_pSelectedNode) {
         AAINetwork::GetSingleton()->DeleteNode(m_pSelectedNode);
@@ -471,72 +471,72 @@ TBOOL AAINetworkCreationState::OnDeleteNode(TUnk7F203068 *a_pButton, CallbackDat
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnNewNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnNewNodeButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnNewNode(a_pButton, a_pData);
 }
 
-TBOOL AAINetworkCreationState::OnNewNode(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnNewNode(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (m_iMode == MODE_SELECT)
         SetMode(MODE_NEW_NODE);
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnNewLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnNewLinkButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnNewLink(a_pButton, a_pData);
 }
 
-TBOOL AAINetworkCreationState::OnNewLink(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnNewLink(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (m_iMode == MODE_SELECT)
         SetMode(MODE_NEW_LINK);
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnSaveButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnSaveButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnSave(a_pButton, a_pData);
 }
 
 // Saving does nothing.
-TBOOL AAINetworkCreationState::OnSave(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnSave(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     return TTRUE;
 }
 
-void AAINetworkCreationState::OnAutoBuildButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnAutoBuildButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->AutoBuildLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
-void AAINetworkCreationState::OnClearAutoLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnClearAutoLinksButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAutoLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
-void AAINetworkCreationState::OnClearLinksButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnClearLinksButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAllLinks();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
-void AAINetworkCreationState::OnDeleteAllNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnDeleteAllNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->Clear();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
-void AAINetworkCreationState::OnClearAutoNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnClearAutoNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->DeleteAutoNodes();
     (*a_pData)->m_bUnk104 = TFALSE;
 }
 
-void AAINetworkCreationState::OnSnapToGridButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnSnapToGridButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->m_bSnapToGrid ^= 1;
 }
@@ -548,7 +548,7 @@ static TSTRIPPED const TCHAR *AAINetworkCreationState_StrippedStrings(TBOOL a_bC
 }
 
 // Switches the selected link between auto and manual linked (its flag 1).
-void AAINetworkCreationState::OnAutoBuiltButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnAutoBuiltButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if ((*a_pData)->m_pSelectedLink) {
         if ((*a_pData)->m_pSelectedLink->IsFlagged(1)) {
@@ -561,25 +561,25 @@ void AAINetworkCreationState::OnAutoBuiltButton(TUnk7F203068 *a_pButton, Callbac
     }
 }
 
-void AAINetworkCreationState::OnAutoPlaceNodesButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnAutoPlaceNodesButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINetwork::GetSingleton()->AutoPlaceNodes();
     (*a_pData)->m_bUnk104 = TTRUE;
 }
 
-void AAINetworkCreationState::OnWalkableLinkButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnWalkableLinkButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->OnWalkableLink(a_pButton, a_pData);
 }
 
-void AAINetworkCreationState::OnFloodCheckButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnFloodCheckButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     (*a_pData)->SetMode(MODE_FLOOD_CHECK);
 }
 
 // Switches the selected node's flag 0x100 (teleport). The label says
 // the opposite of the flag.
-void AAINetworkCreationState::OnTeleportNodeButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnTeleportNodeButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     AAINode *pNode = (*a_pData)->m_pSelectedNode;
     if (pNode) {
@@ -593,7 +593,7 @@ void AAINetworkCreationState::OnTeleportNodeButton(TUnk7F203068 *a_pButton, Call
 }
 
 // Gives the selected link the next move type, and shows its name.
-TBOOL AAINetworkCreationState::OnWalkableLink(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+TBOOL AAINetworkCreationState::OnWalkableLink(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if (!m_pSelectedLink)
         return TFALSE;
@@ -614,7 +614,7 @@ TBOOL AAINetworkCreationState::OnWalkableLink(TUnk7F203068 *a_pButton, CallbackD
 }
 
 // Hides every entity, or shows those it hid.
-void AAINetworkCreationState::OnToggleEntityVisButton(TUnk7F203068 *a_pButton, CallbackData *a_pData)
+void AAINetworkCreationState::OnToggleEntityVisButton(ADebugButton *a_pButton, CallbackData *a_pData)
 {
     if ((*a_pData)->m_bEntitiesHidden) {
         for (TINT i = 0; i < (*a_pData)->m_oHiddenEntities.Size(); i++) {
@@ -678,7 +678,7 @@ TBOOL AAINetworkCreationState::PickGround(TVector4 &a_rOut, TVector4 *a_pRayStar
         *a_pRayDirection = vDirection;
 
     TFLOAT fDistance = 100.0f;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 1, 0x40, 0x2F);
     if (pHit && pHit->m_iUnk3C == 0) {
         a_rOut = vStart + vDirection * fDistance;

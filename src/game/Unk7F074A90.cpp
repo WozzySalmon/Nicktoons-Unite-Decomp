@@ -1,4 +1,4 @@
-// Unit 0x7F074A90-0x7F074BFC: TUnk7F074AC0, the list of an entity's
+// Unit 0x7F074A90-0x7F074BFC: AEntityComponentList, the list of an entity's
 // components by type (include/game/TUnk7F074AB4.h). Its .rodata holds only
 // "bad_alloc".
 
@@ -11,7 +11,7 @@
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F074AB4.h"
 
-TUnk7F074AC0::TUnk7F074AC0()
+AEntityComponentList::AEntityComponentList()
 {
     m_pMotor = TNULL;
     m_pBehaviour = TNULL;
@@ -21,7 +21,7 @@ TUnk7F074AC0::TUnk7F074AC0()
     m_pUnk14 = TNULL;
 }
 
-void TUnk7F074AC0::AddComponent(TObject *a_pOwner)
+void AEntityComponentList::AddComponent(TObject *a_pOwner)
 {
     // Each slot is filled through a TObject reference (one function serves
     // all six types).
@@ -34,7 +34,7 @@ void TUnk7F074AC0::AddComponent(TObject *a_pOwner)
     }
 }
 
-TBOOL TUnk7F074AC0::SetIfClass(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut)
+TBOOL AEntityComponentList::SetIfClass(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut)
 {
     if (a_pOwner->GetClass()->IsA(a_pClass)) {
         a_rpOut = a_pOwner;

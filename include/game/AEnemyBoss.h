@@ -3,7 +3,7 @@
 
 #include "game/AEnemy.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F0873E0.h"
+#include "game/ACharacterVoice.h"
 
 class TPString8;
 class TVector4;
@@ -31,7 +31,7 @@ public:
     virtual void Reset(TINT a_iUnk);                 // slot 147
     virtual TINT Stun(TINT a_iUnk1, TINT a_iUnk2, TINT a_iUnk3, TINT a_iUnk4); // slot 157
     virtual void JumpAwayFrom(const TVector4 &a_rcFrom);                 // slot 159
-    virtual void SetLure(class TUnk7F129738 *a_pUnk);                 // slot 160
+    virtual void SetLure(class ADoodleLure *a_pUnk);                 // slot 160
     virtual TINT HasLureStarted();                 // slot 161
     virtual void SetLureStarted(TBOOL a_bOn);                 // slot 162
     virtual TINT HasLureEnded();                 // slot 163
@@ -46,14 +46,14 @@ public:
     void CreateVoice();
     TFLOAT GetNearestCharacterDistanceSq(const TVector4 &a_rPosition, TFLOAT a_fRadius);
     TBOOL UpdateBar();
-    void SetHudElement(TUnk7F01C4FC *a_pElement);
+    void SetHudElement(AHarvesterWalkBar *a_pElement);
     void SayMaybe(TINT a_iUnk, TINT a_iRange);
     void Unk7F0C3BF4(TINT a_iUnk);
     void SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2);
 
     TFLOAT m_fUnk400;         // 0x400: starts at -1.0
-    TUnk7F01C4FC *m_pUnk404;  // 0x404
-    TUnk7F0873E0 *m_pUnk408;  // 0x408
+    AHarvesterWalkBar *m_pUnk404;  // 0x404
+    ACharacterVoice *m_pUnk408;  // 0x408
     TINT m_iUnk40C;           // 0x40C
 };
 

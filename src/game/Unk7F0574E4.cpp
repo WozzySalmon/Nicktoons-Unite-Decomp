@@ -3,8 +3,8 @@
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F057970.h"
-#include "game/TUnk80195870.h"
+#include "game/ASkyDome.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ACamera.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"
@@ -17,7 +17,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F05ABDC.h"
+#include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
 #include "toshi/T2DList.h"
@@ -37,7 +37,7 @@
 #include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AFXShader.h"
 #include "game/ASkinShader.h"
 #include "game/AStaticInstanceShader.h"
@@ -45,7 +45,7 @@
 #include "game/AWorldShader.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
@@ -54,8 +54,8 @@
 #include "game/ASysShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F059C10.h"
-#include "game/TUnk80195864.h"
+#include "game/AStaticMesh.h"
+#include "game/ALightingData.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TViewport.h"
@@ -63,9 +63,9 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/ALevelArea.h"
 
-extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
 
 extern TUINT8 lbl_800B7FA0[] __asm__("lbl_800B7FA0");
 
@@ -87,7 +87,7 @@ void ARenderer::LoadLighting(const TCHAR *a_szPath)
         SetAmbientColour();
         return;
     }
-    lbl_80195864 = (TUnk80195864 *)lbl_80195860->GetSymbolAddress("Main");
+    lbl_80195864 = (ALightingData *)lbl_80195860->GetSymbolAddress("Main");
     SetAmbientColour();
 }
 
@@ -130,7 +130,7 @@ void ARenderer::UnloadLighting()
     if (lbl_80195860)
         delete lbl_80195860;
     lbl_80195860 = TNULL;
-    lbl_80195864 = (TUnk80195864 *)lbl_800B7FA0;
+    lbl_80195864 = (ALightingData *)lbl_800B7FA0;
 }
 
 void BlendMatrices(TMatrix44 *a_pOut, const TMatrix44 *a_pStart, const TMatrix44 *a_pFinish, TFLOAT a_fT)

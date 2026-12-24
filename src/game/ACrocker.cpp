@@ -19,16 +19,16 @@
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/APropCrockerValve.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195AE0.h"
+#include "game/ABossData.h"
+#include "game/AProjectileManager.h"
+#include "game/AEnemyManager.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195960.h"
+#include "game/APlayerManager.h"
+#include "game/ACameraController.h"
 #include "game/TUnk7F111F98.h"
 #include "game/TUnk7F16D5C4.h"
 #include "game/TUnk7F10F500.h"
-#include "game/TUnk7F110914.h"
+#include "game/ACrockerWaypoints.h"
 #include "game/AApplication.h"
 #include "game/AAISteer.h"
 #include "game/APlayerBehaviour.h"
@@ -41,9 +41,9 @@
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk7F0958F0.h"
+#include "game/AAttackSlots.h"
 #include "game/AFloatHudElement.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "game/AWeaponShrinkGun.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/AParticleEmitter.h"
@@ -53,7 +53,7 @@
 #include "toshi/TMath.h"
 
 // Functions of other units that the code calls but whose class is not known.
-class TUnk7F01C4FC;
+class AHarvesterWalkBar;
 
 TFLOAT Unk7F312518(TFLOAT a_fValue) __asm__("fn_7F312518");
 
@@ -178,22 +178,22 @@ extern TPString8 lbl_80196EF0 __asm__("lbl_80196EF0");
 
 extern TPString8 lbl_80196EE4 __asm__("lbl_80196EE4");
 
-extern TUnk80195960 *lbl_80195960 __asm__("lbl_80195960");
+extern ACameraController *lbl_80195960 __asm__("lbl_80195960");
 
 
-void InitPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
 void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue);
 TBOOL PickRandomPoint(TUnk7F110AD4 *a_pRecord, TVector4 &a_rOut);
 
-void SetPickerList(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue);
+void SetPickerList(TUnk7F110AD4 *a_pRecord, ACrockerWaypoints *a_pValue);
 
 void ResetPicker(TUnk7F110AD4 *a_pRecord);
 
 // ---- waypoint-list helpers -----------------------------------------------
 
-static void ResetPointList(TUnk7F110914 *a_pRecord);
+static void ResetPointList(ACrockerWaypoints *a_pRecord);
 
-static void FillPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName);
+static void FillPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName);
 
 static void FillIndexList(TUnk7F111074 *a_pList, TINT a_iFirst, TINT a_iLast);
 
@@ -276,22 +276,22 @@ ACrocker::ACrocker()
     pChar->m_iUnk17C = iHealth;
     m_iUnk180 = iHealth;
     m_strUnk8 = "crocker";
-    SetHudElement((TUnk7F01C4FC *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
+    SetHudElement((AHarvesterWalkBar *)new TUnk7F01B184(static_cast<ANTCharEntity *>(this)));
     AEnemyBoss::Reset(1);
     GetAnim(this)->PlayAnimation(s_strCrockerIdle.m_oString);
     m_pUnk404->ShowElement(0);
     m_iUnk584 = GetModelRef(this)->GetBone(TString8("ch_locatorrfoot"));
     m_iUnk588 = GetModelRef(this)->GetBone(TString8("ch_locatorlfoot"));
-    m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
-    m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pUnk58C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+    m_pUnk590 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     UpdateShieldEffects();
     m_oComponents.m_pMotor->SetUnk10(0);
     GetModelRef(this)->SetCallback(UpdateAttachmentsCallback, this);
     m_oUnk5B0.Reset();
     CreateVoice();
     Unk7F0C3BF4(0x25B);
-    SetIdleSound(TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk00, TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk04,
-                TUnk80195718::ms_pSingleton->m_pUnkC->m_fUnk08);
+    SetIdleSound(AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk00, AVoiceData::ms_pSingleton->m_pUnkC->m_fUnk04,
+                AVoiceData::ms_pSingleton->m_pUnkC->m_fUnk08);
 }
 
 ACrocker::~ACrocker()
@@ -354,27 +354,27 @@ void ACrocker::PostCreate()
     for (TINT i = 0; i < m_iUnk450; i++) {
         oName.Format("Stage1spawn_0%d", i + 1);
         ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         m_aavUnk460[0][i] = pPoint->m_vTranslation;
     }
     for (TINT i = 0; i < m_iUnk454; i++) {
         oName.Format("Stage2spawn_0%d", i + 1);
         ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         m_aavUnk460[1][i] = pPoint->m_vTranslation;
     }
     for (TINT i = 0; i < m_iUnk458; i++) {
         oName.Format("Stage3spawn_0%d", i + 1);
         ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         m_aavUnk460[2][i] = pPoint->m_vTranslation;
     }
 
-    TUnk80195AE0::ms_pSingleton->CreateEnemies(0, 4);
-    TUnk80195AE0::ms_pSingleton->CreateEnemies(2, 8);
-    TUnk80195AE0::ms_pSingleton->CreateEnemies(1, 8);
+    AEnemyManager::ms_pSingleton->CreateEnemies(0, 4);
+    AEnemyManager::ms_pSingleton->CreateEnemies(2, 8);
+    AEnemyManager::ms_pSingleton->CreateEnemies(1, 8);
 
-    m_pUnk678 = new TUnk7F110914[3];
+    m_pUnk678 = new ACrockerWaypoints[3];
     for (TINT i = 0; i < 3; i++) {
         TString8 oFormat((T2Allocator *)TNULL);
         oFormat.Format("Stage%dspawn_%%.2d", i + 1);
@@ -530,7 +530,7 @@ void ACrocker::Tick(TFLOAT a_fDeltaTime)
     ANTCharEntity *pChar = this;
     if (pChar->m_iUnk294 != 0)
         pChar->UpdatePendingLife(a_fDeltaTime);
-    ((TUnk7F0958F0 *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
+    ((AAttackSlots *)&m_aUnk304[0xC])->UpdateSlots(a_fDeltaTime);
     m_pUnk404->Update(a_fDeltaTime);
     TVector4 vPosition = GetCentre();
     m_pUnk20->m_vUnk10 = vPosition;
@@ -587,9 +587,9 @@ void ACrocker::OnVisibilityChanged(TBOOL a_bOn)
     ANTCharEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn) {
         if (!m_pUnk58C)
-            m_pUnk58C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pUnk58C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
         if (!m_pUnk590)
-            m_pUnk590 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
+            m_pUnk590 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE4, TVector4::VEC_ZERO, TVector4::VEC_POSY, TTRUE);
     } else {
         if (m_pUnk58C) {
             m_pUnk58C->Kill();
@@ -671,7 +671,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             vDirection = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
             vDirection.Negate3();
             vDirection.Multiply(10.0f);
-            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
+            TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1A, vPosition, vDirection);
             if (pShot) {
                 pShot->m_iUnk54 = (TINT)FindClosestFreePlayer();
                 ANTWorldEntity *pEntity = this;
@@ -687,7 +687,7 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             FireMissile(1);
         } else if (pFrame->m_strName == s_strCrockerStrafebegincharge.m_oString) {
             m_iUnk664 = 1;
-            SayMaybe(0x25C, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk0C);
+            SayMaybe(0x25C, AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk0C);
         }
         break;
     case 0x99:
@@ -711,12 +711,12 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             }
             TVector4 vTarget;
             if (PickRandomPoint(m_pUnk67C, vTarget)) {
-                TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
+                TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1B, vPosition, TVector4::VEC_ZERO);
                 if (pShot) {
                     ((AProjectileCrockerSpawnGrunt *)pShot)->LaunchAt(vTarget);
                     pShot->m_pUnk40 = this;
                     StartWandEffect(3);
-                    SayMaybe(0x25D, TUnk80195718::ms_pSingleton->m_pUnkC->m_iUnk10);
+                    SayMaybe(0x25D, AVoiceData::ms_pSingleton->m_pUnkC->m_iUnk10);
                 }
             }
         }
@@ -728,10 +728,10 @@ void ACrocker::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *
             TMatrix44 oMatrix;
             GetModelRef(this)->GetBoneMatrix(m_iUnk418, oMatrix);
             vPosition = oMatrix.GetTranslation();
-            TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
+            TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1C, vPosition, TVector4::VEC_ZERO);
             if (pShot) {
                 ((AProjectileCrockerToyBlast *)pShot)->LaunchAt(
-                    TUnk80195D14::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
+                    APlayerManager::ms_pSingleton->GetClosestPlayer(m_vTranslation, 0)->m_vTranslation);
                 pShot->m_pUnk44 = this;
                 StartWandEffect(2);
             }
@@ -986,7 +986,7 @@ APlayerEntity *ACrocker::FindClosestFreePlayer()
                 break;
             }
         }
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (pPlayer && bTargeted != TTRUE) {
             const TVector4 &rcPosition = m_vTranslation;
             TFLOAT fX = pPlayer->m_vTranslation.x - rcPosition.x;
@@ -1058,13 +1058,13 @@ void ACrocker::StartWandEffect(TINT a_iEffect)
         m_iUnk558 = a_iEffect;
         switch (a_iEffect) {
         case 1:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EFC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 2:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F08, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F08, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         case 3:
-            m_pUnk554 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EF0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk554 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EF0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             break;
         default:
             return;
@@ -1120,7 +1120,7 @@ void ACrocker::FindStageValves(TINT *a_pCount, ANTWorldEntity **a_pEntities) con
     TINT iStage = m_iUnk410;
     for (TINT i = 0; i < 4; ++i) {
         sName.Format("Stage%dvalve_0%d", iStage + 1, i + 1);
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL);
         a_pEntities[i] = ANTWorldEntity::FindEntity(oName);
     }
     *a_pCount = 4;
@@ -1151,7 +1151,7 @@ void ACrocker::GetRechargePoint(TVector4 &a_rOut) const
     static TString8 s_strRechargeName;
     s_strRechargeName.Format("Stage%drecharge", m_iUnk410 + 1);
     ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), s_strRechargeName, TNULL));
+        TPString8::Create(TStringPools::GetTPString8Pool(), s_strRechargeName, TNULL));
     a_rOut = pEntity->m_vTranslation;
 }
 
@@ -1169,12 +1169,12 @@ void ACrocker::PickStrafeLine(TVector4 &a_rOut1, TVector4 &a_rOut2)
         TString8 sName;
         sName.Format("Stage%dstrafe_%.2d", m_iUnk410 + 1, s_aStrafeLines[i].m_iPoint + 1);
         ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
         avPoints[i] = pEntity->m_vTranslation;
     }
     TVector4 avPlayers[4];
     for (TINT j = 0; j < 4; j++)
-        avPlayers[j] = TUnk80195D14::ms_pSingleton->GetPlayer(j)->m_vTranslation;
+        avPlayers[j] = APlayerManager::ms_pSingleton->GetPlayer(j)->m_vTranslation;
     TFLOAT fBest = 0.0f;
     TVector4 vUp;
     vUp.Set(0.0f, 1.0f, 0.0f, 1.0f);
@@ -1226,7 +1226,7 @@ void ACrocker::FireMissile(TINT a_iHand)
     vDirection.y = 1.6f;
     vDirection.Normalise();
     vDirection.Multiply(7.5f);
-    TUnk7F16D7CC *pShot = TUnk80195C20::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
+    TUnk7F16D7CC *pShot = AProjectileManager::ms_pSingleton->Fire(0x1D, vPosition, vDirection);
     if (pShot) {
         TVector4 vVelocity;
         switch (a_iHand) {
@@ -1470,17 +1470,17 @@ static void StartNextStage(ACrocker *a_pBoss)
 {
     TString8 sName;
     TINT iOldStage = a_pBoss->m_iUnk410;
-    if (TUnk80195D14::ms_pSingleton->m_apPlayers[2]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->EndPossession();
-    if (TUnk80195D14::ms_pSingleton->m_apPlayers[3]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->EndPossession();
-    if (TUnk80195D14::ms_pSingleton->m_apPlayers[0]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->EndPossession();
-    if (TUnk80195D14::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
-        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->EndPossession();
-    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(0);
-    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(2);
-    TUnk80195AE0::ms_pSingleton->RemoveAllOfType(1);
+    if (APlayerManager::ms_pSingleton->m_apPlayers[2]->m_pUnk44C)
+        APlayerManager::ms_pSingleton->m_apPlayers[2]->EndPossession();
+    if (APlayerManager::ms_pSingleton->m_apPlayers[3]->m_pUnk44C)
+        APlayerManager::ms_pSingleton->m_apPlayers[3]->EndPossession();
+    if (APlayerManager::ms_pSingleton->m_apPlayers[0]->m_pUnk44C)
+        APlayerManager::ms_pSingleton->m_apPlayers[0]->EndPossession();
+    if (APlayerManager::ms_pSingleton->m_apPlayers[1]->m_pUnk44C)
+        APlayerManager::ms_pSingleton->m_apPlayers[1]->EndPossession();
+    AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
+    AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
+    AEnemyManager::ms_pSingleton->RemoveAllOfType(1);
     lbl_80195960->m_iUnk178 = 1;
     switch (a_pBoss->m_iUnk410) {
     case 0:
@@ -1488,17 +1488,17 @@ static void StartNextStage(ACrocker *a_pBoss)
         ANTWorldEntity *pSpawn;
         TINT iStage = a_pBoss->m_iUnk410;
         sName.Format("Stage%dbobspawn", iStage + 2);
-        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
-        TUnk80195D14::ms_pSingleton->m_apPlayers[2]->SetPosition(pSpawn->m_vTranslation);
+        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
+        APlayerManager::ms_pSingleton->m_apPlayers[2]->SetPosition(pSpawn->m_vTranslation);
         sName.Format("Stage%ddannyspawn", iStage + 2);
-        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
-        TUnk80195D14::ms_pSingleton->m_apPlayers[3]->SetPosition(pSpawn->m_vTranslation);
+        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
+        APlayerManager::ms_pSingleton->m_apPlayers[3]->SetPosition(pSpawn->m_vTranslation);
         sName.Format("Stage%djimmyspawn", iStage + 2);
-        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
-        TUnk80195D14::ms_pSingleton->m_apPlayers[0]->SetPosition(pSpawn->m_vTranslation);
+        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
+        APlayerManager::ms_pSingleton->m_apPlayers[0]->SetPosition(pSpawn->m_vTranslation);
         sName.Format("Stage%dtimmyspawn", iStage + 2);
-        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
-        TUnk80195D14::ms_pSingleton->m_apPlayers[1]->SetPosition(pSpawn->m_vTranslation);
+        pSpawn = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
+        APlayerManager::ms_pSingleton->m_apPlayers[1]->SetPosition(pSpawn->m_vTranslation);
         ((ACrockerBehaviour *)a_pBoss->m_oComponents.GetBehaviour())->SetStage(iStage + 1);
         a_pBoss->MoveToWaypoint();
         a_pBoss->RestoreLife();
@@ -1518,17 +1518,17 @@ TFLOAT GetStageHeight(const ACrocker *a_pBoss)
     }
 }
 
-TUnk7F110914::TUnk7F110914()
+ACrockerWaypoints::ACrockerWaypoints()
     : m_iUnk0(0)
 {
 }
 
-TUnk7F110914::~TUnk7F110914()
+ACrockerWaypoints::~ACrockerWaypoints()
 {
     ResetPointList(this);
 }
 
-void InitPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
+void InitPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szName)
 {
     if (a_pRecord->m_iUnk0 == 0) {
         a_pRecord->m_iUnkD0 = 0;
@@ -1537,28 +1537,28 @@ void InitPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szName)
     }
 }
 
-void ResetPointList(TUnk7F110914 *a_pRecord)
+void ResetPointList(ACrockerWaypoints *a_pRecord)
 {
     if (a_pRecord->m_iUnk0)
         a_pRecord->m_iUnk0 = 0;
 }
 
-TINT GetNumPoints(const TUnk7F110914 *a_pRecord) { return a_pRecord->m_iUnkD0; }
+TINT GetNumPoints(const ACrockerWaypoints *a_pRecord) { return a_pRecord->m_iUnkD0; }
 
-TVector4 *GetPoint(TUnk7F110914 *a_pList, TINT a_iIndex)
+TVector4 *GetPoint(ACrockerWaypoints *a_pList, TINT a_iIndex)
 {
     return &a_pList->m_avUnk10[a_iIndex];
 }
 
 // Reads the positions of the entities a_szFormat names (with 1, 2, ...)
 // until one is missing.
-void FillPointList(TUnk7F110914 *a_pRecord, const TCHAR *a_szFormat)
+void FillPointList(ACrockerWaypoints *a_pRecord, const TCHAR *a_szFormat)
 {
     a_pRecord->m_iUnkD0 = 0;
     TString8 sName;
     for (TINT i = 0;; i++) {
         sName.Format(a_szFormat, i + 1);
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL);
         ANTWorldEntity *pEntity = TNULL;
         if (oName.GetString8().Length() != 0) {
             ANTWorldEntity *pFound = ANTWorldEntity::FindEntity(oName);
@@ -1576,7 +1576,7 @@ TUnk7F110AD4::TUnk7F110AD4()
 {
 }
 
-void SetPickerList(TUnk7F110AD4 *a_pRecord, TUnk7F110914 *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
+void SetPickerList(TUnk7F110AD4 *a_pRecord, ACrockerWaypoints *a_pValue) { a_pRecord->m_pUnk0 = a_pValue; }
 
 void SetPickerTest(TUnk7F110AD4 *a_pRecord, TUnk7F110B68Node *a_pValue) { a_pRecord->m_pUnk4 = a_pValue; }
 
@@ -1656,7 +1656,7 @@ void TUnk7F110EBC::OnFadeOutDone()
 void TUnk7F110EBC::OnFadeInStart()
 {
     for (TINT i = 0; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Spawn(TUnk80195D14::ms_pSingleton->GetPlayer(i));
+        TUnk7F1FE320::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
 }
 
 void TUnk7F110EBC::OnInsertion()
@@ -1664,7 +1664,7 @@ void TUnk7F110EBC::OnInsertion()
     TINT i = 0;
     AFadeTransitionState::OnInsertion();
     for (; i < 4; ++i)
-        TUnk7F1FE320::ms_pSingleton->Spawn(TUnk80195D14::ms_pSingleton->GetPlayer(i));
+        TUnk7F1FE320::ms_pSingleton->Spawn(APlayerManager::ms_pSingleton->GetPlayer(i));
 }
 
 TBOOL TUnk7F110EBC::OnUpdate(TFLOAT a_fDeltaTime)

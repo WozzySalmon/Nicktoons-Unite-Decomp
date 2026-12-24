@@ -1,4 +1,4 @@
-// Unit 0x7F1DAB10-0x7F1DB0E0: TUnk7F1DAB10, the base of the 0x24-byte particle effects (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1DAB10-0x7F1DB0E0: ATwinEffect, the base of the 0x24-byte particle effects (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -7,15 +7,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -31,7 +31,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -39,7 +39,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -51,7 +51,7 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1DAB10::TUnk7F1DAB10(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName)
+ATwinEffect::ATwinEffect(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rName)
     : m_fMin(a_fMin)
     , m_fMax(a_fMax)
     , m_pParticle(TNULL)
@@ -62,19 +62,19 @@ TUnk7F1DAB10::TUnk7F1DAB10(TFLOAT a_fMin, TFLOAT a_fMax, const TPString8 &a_rNam
 {
 }
 
-TUnk7F1DAB10::TUnk7F1DAB10()
+ATwinEffect::ATwinEffect()
     : m_pParticle(TNULL)
     , m_pSystem(TNULL)
     , m_pSystem2(TNULL)
 {
 }
 
-void TUnk7F1DAB10::Set(const TPString8 &a_rName1, TFLOAT a_fMin, TFLOAT a_fMax)
+void ATwinEffect::Set(const TPString8 &a_rName1, TFLOAT a_fMin, TFLOAT a_fMax)
 {
     Set(a_rName1, lbl_80197118, a_fMin, a_fMax);
 }
 
-void TUnk7F1DAB10::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLOAT a_fMin, TFLOAT a_fMax)
+void ATwinEffect::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFLOAT a_fMin, TFLOAT a_fMax)
 {
     m_fMin = a_fMin;
     m_fMax = a_fMax;
@@ -82,7 +82,7 @@ void TUnk7F1DAB10::Set(const TPString8 &a_rName1, const TPString8 &a_rName2, TFL
     m_oName2 = a_rName2;
 }
 
-void TUnk7F1DAB10::SetPosition(const TVector4 &a_rPosition)
+void ATwinEffect::SetPosition(const TVector4 &a_rPosition)
 {
     if (m_pParticle != TNULL)
         m_pParticle->m_vUnk10 = a_rPosition;
@@ -90,15 +90,15 @@ void TUnk7F1DAB10::SetPosition(const TVector4 &a_rPosition)
         m_pSystem2->m_vPosition = a_rPosition;
 }
 
-void TUnk7F1DAB10::SetDirection(const TVector4 &a_rDirection)
+void ATwinEffect::SetDirection(const TVector4 &a_rDirection)
 {
     if (m_pSystem2 != TNULL)
         m_pSystem2->m_vDirection = a_rDirection;
 }
 
-void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
+void ATwinEffect::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirection, TINT a_iMode)
 {
-    m_pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pSystem = AParticleManager::ms_pSingleton->StartEffect(m_oName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pSystem != TNULL) {
         AParticleEmitter *pEmitter = m_pSystem->GetEmitter(m_oName1);
         if (a_iMode == 1) {
@@ -115,11 +115,11 @@ void TUnk7F1DAB10::Init(const TVector4 &a_rPosition, const TVector4 &a_rDirectio
             m_pParticle->m_fUnk5C = pRandom->GetFloatMinMax(fMin, fMax);
         }
     }
-    m_pSystem2 = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_oName2, a_rPosition, a_rDirection, TTRUE);
+    m_pSystem2 = AParticleManager::ms_pSingleton->StartEffect(m_oName2, a_rPosition, a_rDirection, TTRUE);
     m_iFlip = 0;
 }
 
-void TUnk7F1DAB10::Stop()
+void ATwinEffect::Stop()
 {
     if (m_pSystem != TNULL) {
         if (m_pParticle != TNULL) {
@@ -135,7 +135,7 @@ void TUnk7F1DAB10::Stop()
     }
 }
 
-void TUnk7F1DAB10::Update(TFLOAT a_fDeltaTime)
+void ATwinEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iFlip != 0 && m_pParticle != TNULL) {
         TFLOAT fMin = m_fMin;

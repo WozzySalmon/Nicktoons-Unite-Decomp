@@ -34,13 +34,13 @@ TGUIStretch5x1Component::~TGUIStretch5x1Component() {}
 
 void TGUIStretch5x1Component::InitialiseClass()
 {
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "top"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "upper"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "middle"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "lower"));
-    ms_component_info.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "bottom"));
-    ms_component_info.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUIStretch5x1Component"));
-    ms_component_info.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "5x1 Vertical Stretch"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "top"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "upper"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "middle"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "lower"));
+    ms_component_info.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "bottom"));
+    ms_component_info.SetComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUIStretch5x1Component"));
+    ms_component_info.SetComponentLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "5x1 Vertical Stretch"));
     TGUIManager::AddComponentClass(&ms_component_info);
 }
 

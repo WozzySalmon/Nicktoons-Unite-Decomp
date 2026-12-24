@@ -16,7 +16,7 @@ AShieldTimmy::AShieldTimmy(void *a_pOwner)
     : AShield(lbl_80197028, TString8("fx_ttshieldglow"), a_pOwner, 1.0f),
       m_pUnk180(TNULL)
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
         *pp = new TUnk7F1EE95C;
@@ -27,10 +27,10 @@ AShieldTimmy::AShieldTimmy(void *a_pOwner)
 
 AShieldTimmy::~AShieldTimmy()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -44,7 +44,7 @@ void AShieldTimmy::Raise()
     TFLOAT fMax = 0.45f;
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fUnk184 = fMin + (fMax - fMin) * pRandom->GetFloat();
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80197258, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pUnk180 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197258);
@@ -136,7 +136,7 @@ void AShieldTimmy::SetPosition(const TVector4 &a_rcPosition)
 void AShieldTimmy::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     AShield::OnShieldBroken(a_rPosition, a_rDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80197208, a_rPosition, a_rDirection, 1);
     AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197208);
     pObj->EmitCount(pObj->m_pUnkC->m_pUnk4->m_iUnkA8);

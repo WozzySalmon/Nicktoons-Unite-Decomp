@@ -5,7 +5,7 @@
 class TUnk7F1CE928;
 
 // Placeholder for AInGameMainMenuState (game/AInGameMainMenuState.h, 0xA4 bytes)
-// and the object at its 0x5C, which TUnk7F1CE810::ShowCharacterMessage fills with a message. Only
+// and the object at its 0x5C, which AInGameCharacterScreen::ShowCharacterMessage fills with a message. Only
 // the members these units need are declared.
 class TUnk7F1C9FA4 {
 public:
@@ -21,9 +21,9 @@ public:
 
 class TUnk7F1CE928 {
 public:
-    void ShowMessageWithHint(const TWCHAR *a_pText, const TWCHAR *a_pHint) __asm__("ShowMessageWithHint__12TUnk7F1CE4A4PCUsT1");
-    // TUnk7F1CE810::ShowCharacterMessage (a member function, not a constructor)
-    void ShowCharacterMessage(const TWCHAR *a_pText, TINT a_iUnk) __asm__("ShowCharacterMessage__12TUnk7F1CE810PCUsi");
+    void ShowMessageWithHint(const TWCHAR *a_pText, const TWCHAR *a_pHint) __asm__("ShowMessageWithHint__17AInGameHintScreenPCUsT1");
+    // AInGameCharacterScreen::ShowCharacterMessage (a member function, not a constructor)
+    void ShowCharacterMessage(const TWCHAR *a_pText, TINT a_iUnk) __asm__("ShowCharacterMessage__22AInGameCharacterScreenPCUsi");
 };
 
 #endif

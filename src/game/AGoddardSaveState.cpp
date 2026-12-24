@@ -19,7 +19,7 @@ AGoddardSaveState::AGoddardSaveState()
     m_iUnk68 = 2;
 
     void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -60,13 +60,13 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
 {
     if (m_iStep == 5) {
         if (m_iUnk64)
-            ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(1);
+            ((AUpgradeSavePanel *)m_iUnk64)->SetAnswer(1);
         RemoveSelf();
         return TTRUE;
     }
     if (m_iStep == 4) {
         if (m_iUnk64)
-            ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
+            ((AUpgradeSavePanel *)m_iUnk64)->SetAnswer(0);
         RemoveSelf();
         return TTRUE;
     }
@@ -83,7 +83,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     }
     case 6:
-        AddChildState(new TUnk7F0147DC(0x3CC, &m_iUnk68, 2, 0));
+        AddChildState(new AQuestionDialogState(0x3CC, &m_iUnk68, 2, 0));
         m_iStep = 7;
         break;
     case 7:
@@ -95,7 +95,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             delete m_pUnk5C;
             m_pUnk5C = TNULL;
             if (m_iUnk64)
-                ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
+                ((AUpgradeSavePanel *)m_iUnk64)->SetAnswer(0);
             RemoveSelf();
             return TTRUE;
         }
@@ -104,7 +104,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
         StartSave();
         delete m_pUnk5C;
         m_pUnk5C = TNULL;
-        TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iUnk60, g_oTheApp.m_pUnk68);
+        ASavePrompt *pMenu = new ASavePrompt(&m_iUnk60, g_oTheApp.m_pUnk68);
         pMenu->SaveGame();
         AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
         m_iStep = 3;
@@ -117,7 +117,7 @@ TBOOL AGoddardSaveState::OnUpdate(TFLOAT a_fDeltaTime)
             m_iStep = 0;
         } else {
             if (m_iUnk64)
-                ((TUnk7F1D0750 *)m_iUnk64)->SetAnswer(0);
+                ((AUpgradeSavePanel *)m_iUnk64)->SetAnswer(0);
             RemoveSelf();
             return TTRUE;
         }

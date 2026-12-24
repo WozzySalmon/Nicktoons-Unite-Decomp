@@ -16,14 +16,14 @@
 #include "game/AAnimatableObject.h"
 #include "game/APlankton.h"
 #include "game/AMotorComponent.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/ASoundManager.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk7F1277E8.h"
+#include "game/APlayerManager.h"
+#include "game/ABombManager.h"
 #include "game/TUnk80197CFC.h"
 #include "game/TUnk7F127678.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -36,7 +36,7 @@
 
 extern TPString8 g_strUnk80196BE4 __asm__("lbl_80196BE4");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
@@ -119,7 +119,7 @@ APropBomb::~APropBomb()
 void APropBomb::StartFuse(TINT a_iUnk)
 {
     m_iUnk278 = a_iUnk;
-    m_fUnk258 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk4C;
+    m_fUnk258 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk4C;
     if (a_iUnk == 1) {
         m_iUnk254 = 2;
         m_fUnk258 += 2.0f;
@@ -263,11 +263,11 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     case 6: {
         if (m_iUnk278 == 1) {
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
+            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E94, m_vTranslation + TVector4::VEC_NEGY * 1.8f * 0.2f,
                                                      TVector4::VEC_NEGY, 1);
         } else {
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(g_strUnk80196E98, m_vTranslation, TVector4::VEC_NEGY, 1);
         }
         TVector4 vPos;
         TVector4 vNormal;
@@ -309,8 +309,8 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         m_iUnk198 = 0;
         m_iUnk254 = 7;
         HitEntitiesInBlast();
-        if (TUnk80195D14::IsSingletonCreated() == TTRUE) {
-            TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+        if (APlayerManager::IsSingletonCreated() == TTRUE) {
+            APlayerManager *pManager = APlayerManager::ms_pSingleton;
             for (TINT i = 0; i < 4; i++) {
                 APlayerEntity *pPlayer = pManager->m_apPlayers[i];
                 if (pPlayer)
@@ -363,7 +363,7 @@ void APropBomb::Tick(TFLOAT a_fDeltaTime)
         break;
     }
     case 8:
-        TUnk7F1277E8Base::ms_pSingleton->ReturnBomb(this);
+        ABombManagerBase::ms_pSingleton->ReturnBomb(this);
         break;
     }
     UpdateFuseSpark();
@@ -376,7 +376,7 @@ void APropBomb::HitEntitiesInFlight()
     if (m_vUnk170.MagnitudeSq() <= 0.01f)
         return;
     TUINT32 iCount;
-    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk60,
+    AEntityHashResult *aResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vTranslation, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk60,
             &iCount, TNULL, 0, 500, 0);
     for (TUINT32 i = 0; i < iCount; i++) {
         ANTWorldEntity *pEntity = AEntityHashResultAt(aResults, i).m_pEntity;
@@ -470,11 +470,11 @@ void APropBomb::HitEntitiesInBlast()
     if (m_iUnk278 == 0) {
         iUnk = 0x20;
         iType = 0x6B;
-        fRadius = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk58;
+        fRadius = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk58;
     } else {
         iUnk = 0x21;
         iType = 0x6C;
-        fRadius = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk5C;
+        fRadius = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk5C;
     }
     TUnk7F127678 oCallback(this);
     TUINT32 iCount;

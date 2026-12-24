@@ -7,13 +7,13 @@
 #include "toshi/TTextureFactory.h"
 #include "game/AProjectileAirBlastVortex.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMath.h"
 #include "toshi/TString8.h"
 
 // Pooled names, filled in by another unit's TPString8Initialiser table.
 extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(AProjectileAirBlastVortex, AProjectile, 0x10000, 16);
 
@@ -27,12 +27,12 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
     m_pUnk160 = TNULL;
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vortexblowerpart01");
         m_aModels[0] = pManager->CreateInstance(oName);
     }
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vortexblowerpart02");
         m_aModels[1] = pManager->CreateInstance(oName);
     }
@@ -43,9 +43,9 @@ AProjectileAirBlastVortex::AProjectileAirBlastVortex()
         m_aModels[i]->SetBlendModeAlpha();
     }
 
-    TFLOAT fMinimum = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk5C;
+    TFLOAT fMinimum = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk5C;
     m_oUnk48.AddKey(1.0f / fMinimum, 1.0f);
-    m_oUnk48.AddKey(-1.0f / (TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
+    m_oUnk48.AddKey(-1.0f / (AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk60 - fMinimum), 0.0f);
     m_oUnk8C.AddKey(-0.5f, 2.0f);
 }
 
@@ -76,7 +76,7 @@ void AProjectileAirBlastVortex::StartAt(const TMatrix44 &a_rcTransform)
     m_iUnkC0 = 0;
     m_oUnkD0.Reset();
 
-    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    AParticleSystemGeneric *pEffect = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E40, m_vUnk10, a_rcTransform.AsBasisVector4(BASISVECTOR_RIGHT), 1);
     m_pUnk160 = pEffect ? pEffect->GetEmitter(lbl_80196E40) : TNULL;
 
@@ -107,7 +107,7 @@ void AProjectileAirBlastVortex::OnLifeTimeEnd()
 
 void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1E4F50 *pFade = &m_oUnk48;
+    AKeyframedValue *pFade = &m_oUnk48;
     pFade->Update(a_fDeltaTime);
     TFLOAT fValue = pFade->m_fUnk38;
     if (fValue <= 0.0f) {
@@ -117,7 +117,7 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
     if (fValue >= 1.0f)
         m_iUnkC0 = 1;
     TMath::Clip(fValue, 0.0f, 1.0f);
-    TUnk7F1E50DC *pColour = &m_oUnk8C;
+    AKeyframedSpeed *pColour = &m_oUnk8C;
     if (m_iUnkC0)
         pColour->Update(a_fDeltaTime);
 
@@ -134,14 +134,14 @@ void AProjectileAirBlastVortex::Update(TFLOAT a_fDeltaTime)
         m_aModels[i]->SetOpacity(fValue);
         m_aModels[i]->m_vUnk20 = oColour;
         m_aModels[i]->GetMatrix(oMatrix);
-        oMatrix.RotateY2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
+        oMatrix.RotateY2(AGameplayData::ms_pSingleton->m_pUnk34->m_afUnk54[i] * a_fDeltaTime);
         oMatrix.SetTranslation(oPosition);
         m_aModels[i]->SetMatrix(oMatrix);
     }
 
     if (m_pUnk160) {
         m_pUnk160->m_pUnkC->m_vUnk90 = oMatrix.AsBasisVector4(BASISVECTOR_RIGHT);
-        oPosition.y -= TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk64;
+        oPosition.y -= AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk64;
         m_pUnk160->m_pUnkC->m_pUnk0->SetPosition(oPosition);
     }
 }

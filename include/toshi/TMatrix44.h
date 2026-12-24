@@ -82,7 +82,7 @@ public:
     // this = a_rcLeft * a_rcRight.
     void Multiply(const TMatrix44 &a_rcLeft, const TMatrix44 &a_rcRight);
     // this = this * a_rcRight (OpenBarnyard's, out of line there; inline
-    // here: AModelInstance and TUnk7F059C10 copy the matrix inline).
+    // here: AModelInstance and AStaticMesh copy the matrix inline).
     void Multiply(const TMatrix44 &a_rcRight)
     {
         TMatrix44 matCopy = *this;

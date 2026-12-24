@@ -8,7 +8,7 @@
 #include "toshi/TRenderName.h"
 #include "game/APropGlowStatic.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F059C10.h"
+#include "game/AStaticMesh.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TMath.h"
 

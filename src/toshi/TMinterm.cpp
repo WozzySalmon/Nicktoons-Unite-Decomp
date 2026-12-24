@@ -44,7 +44,7 @@ TPString8 TSumOfMinterms::MakeFunctionString(const TCHAR *const *a_ppOpNames,
 {
     TString8 strFunction;
     MakeFunctionString(strFunction, a_ppOpNames, a_rcVarNames);
-    return TPString8::Create(TUnk80196050::GetTPString8Pool(), strFunction);
+    return TPString8::Create(TStringPools::GetTPString8Pool(), strFunction);
 }
 
 void TSumOfMinterms::MakeFunctionString(TString8 &a_rOutString, const TCHAR *const *a_ppOpNames,

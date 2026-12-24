@@ -23,7 +23,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
     first) comes from a `const TFLOAT` local declared earlier: its
     initialisation pools the constant at the declaration, the uses are
     folded to the same slot, and the code doesn't change. Declare the
-    local where the original's slot order puts it (`TUnk7F1D08E0::Tick`:
+    local where the original's slot order puts it (`AWeaponUpgradeList::Tick`:
     `fPulseBase = 0.9f` at the top, `fZero = 0.0f` before the selection
     test; `ProcessCommand`: `fDelay = 0.5f` at the top of its case). A
     non-`const` local changes the code; try a few positions with
@@ -137,12 +137,12 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus.exe`) the same
   mistake can instead make `cc1plus` segfault: the build stops with
   `ProDG 3.7 failed:` and no message (seen with two headers both defining
-  `TUnk7F221854`).
+  `AParticleSystemBase`).
   In `tools/prodg_cc.py`'s fast path (native `gcc -E`, then `cc1plus`), the
   same mistake can instead crash `cc1plus` with signal 11 (exit 245 or -11,
   no output) while a plain `ngccc` compile of the file still works:
   `include/game/TUnk7F21C30C.h` crashed `Unk7F21C30C.cpp` by including
-  `game/TUnk7F221854.h` next to `game/TUnk7F226548.h`, which declares the
+  `game/AParticleSystemBase.h` next to `game/ASplashParticles.h`, which declares the
   same class.
 
 <!-- archive: L859-L863 -->
@@ -298,7 +298,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   that includes it.** Define a stripped inline whose strings belong to one
   unit in that unit's `.cpp` (TUnk800A6170's two ribbon strings live in
   APickupSolid.cpp).
-  This includes a constructor's member initialisers: `TUnk7F23A0D8()
+  This includes a constructor's member initialisers: `ASSeqActor()
   : m_strUnk8("") {}` in `ANTWorldEntity.h` put an unused `""` into the
   `.rodata` of every includer and shifted four linked units by 8 bytes.
   Declare such a constructor in the class and define it `inline` in the one
@@ -320,7 +320,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   there too, as `__<len><Name>`. GCC 2.95 also doesn't inline a member into
   an inline function defined before it in the class: put `operator=` before
   a copy constructor written as `{ *this = o; }` to inline both (the message
-  box's pieces and background in game/TUnk7F215A70.cpp).
+  box's pieces and background in game/AMessageBoxHudElement.cpp).
 
 <!-- archive: L1517-L1522 -->
 - **Small effect classes with their own `"bad_alloc"` block are their own
@@ -358,7 +358,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   (`powerpc-eabi-nm OBJ | awk '$1=="U"'`); declare such a virtual `= 0`
   (`tools/vtcheck.py UNIT` shows the slot). A linked unit's own globals
   (an `.sbss` float) also need the unit's data range, or two objects
-  define the label (TUnk7F1CF054).
+  define the label (AUpgradeMenuPanel).
 
 ## Findings from the shield, weapon and GUI units
 
@@ -433,7 +433,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   Constants are pooled per function in order of first use.
 
 <!-- archive: L1841-L1841 -->
-- **A zero word before a unit whose compiled `.rodata` is only 4-aligned:** the original put game/Unk7F1D8D04's `"bad_alloc"` at 0x8009AA50 after 4 zero bytes, but its object (no doubles, no vtable) compiles 4-aligned, so linked it moved to 0x8009AA4C and every later address shifted. Shrink the previous unit's range to its compiled size (game/Unk7F1D8960: end 0x8009AA4C) and put `align:4` on the unit's `.rodata` line: dtk keeps the 4 bytes as a gap object. The same goes for `.sdata`: TUnk80195698's singleton is followed by an unused zero word, so its range ends at 0x8019569C and TUnk801956A0's `.sdata` line has `align:4`.
+- **A zero word before a unit whose compiled `.rodata` is only 4-aligned:** the original put game/Unk7F1D8D04's `"bad_alloc"` at 0x8009AA50 after 4 zero bytes, but its object (no doubles, no vtable) compiles 4-aligned, so linked it moved to 0x8009AA4C and every later address shifted. Shrink the previous unit's range to its compiled size (game/Unk7F1D8960: end 0x8009AA4C) and put `align:4` on the unit's `.rodata` line: dtk keeps the 4 bytes as a gap object. The same goes for `.sdata`: ACheatManager's singleton is followed by an unused zero word, so its range ends at 0x8019569C and AInputDeviceManager's `.sdata` line has `align:4`.
 - **Start a unit's `.rodata` range at its `"bad_alloc"`, not at the padding before it:** the string is 8-aligned, so when the unit before ends on a 4-byte boundary there are 4 bytes of padding first. A range that includes them still links byte for byte (the linker aligns the object to 8), but dtk's split of the original then starts 4 bytes earlier than the compiled `.rodata`, and objdiff's strict report pairs every constant 4 bytes off (`toshi/TScheduler.cpp`: the constructor and `Update` at 98-99% until the range moved from 0x800AE264 to 0x800AE268; split the label that crosses the new start with `link_unit.py`'s `split_labels`).
 
 ## Findings from the platform units (APropPlatform)
@@ -546,14 +546,14 @@ look at what is missing, extra, or in another order:
   float constants land at the end of `.rodata`, after the vtables. When the
   original has nothing there, the helper was not a member: a file-local
   `static inline` function taking the object gives the same inlined code and
-  no copy (game/TUnk7F1CF054.cpp's resize helper).
+  no copy (game/AUpgradeMenuPanel.cpp's resize helper).
 
 <!-- archive: L2675-L2679 -->
 - **A header's strings sit where it is included.** When a header's `L""` or
   `[ERROR]` text is in the original's `.rodata` after some functions'
   constants, include that header just before the first function that needs
   it (forward-declare its classes in the other headers if they only hold
-  pointers) (game/TUnk7F1CF054.cpp and `game/TUnk7F20EFA4.h`).
+  pointers) (game/AUpgradeMenuPanel.cpp and `game/AGUIMenu.h`).
 
 <!-- archive: L2680-L2682 -->
 - **An inline destructor in the `.cpp`** is emitted at the end of the
@@ -567,7 +567,7 @@ look at what is missing, extra, or in another order:
   expanded, before `1.0f * 255.0f` folds to a constant; a later use of the
   same value reuses that early entry. Opaque white with a computed alpha
   (`(TINT)(a * 255.0f) | 0xFFFFFF00`) is `Unk7F211480Colour(1.0f, 1.0f,
-  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, TUnk7F1F6434,
+  1.0f, a)` from `toshi/TColor.h` (AProjectileFlareFalling, AScreenRingEffect,
   whose register choice changed too).
 
 <!-- archive: L2691-L2695 -->
@@ -575,7 +575,7 @@ look at what is missing, extra, or in another order:
   `t.SetTranslation(t.m_aVectors[2].x, t.m_aVectors[2].y + d)`: the store of
   the unchanged x is dropped, and the register choice and store order of a
   preceding `SetIdentity` follow the original (GCSaveLoadState,
-  TUnk7F1C976C, TUnk7F1CD46C).
+  AInGameQuitScreen, TUnk7F1CD46C).
 
 <!-- archive: L2696-L2698 -->
 - **dtk can miss a relocation**: a `lis` whose paired `lfs` sits after a
@@ -622,12 +622,12 @@ look at what is missing, extra, or in another order:
   callbacks' `Unk1` before a class defined later (APlayerEntity).
 - **An implicit constructor counts from its first use.** GCC synthesizes a
   compiler-generated member where it is first needed, so one too big to
-  inline (TUnk7F215A70's 0x478-byte frame constructor, first used by the
+  inline (AMessageBoxHudElement's 0x478-byte frame constructor, first used by the
   class's own constructor) is written before an inline defined later in the
   file (the background's copy constructor). The original has them the other
   way round: the constructor was declared and defined `inline` after the
   copy constructor (`TUnk7F215A70Frame::TUnk7F215A70Frame() {}` at the end
-  of game/TUnk7F215A70.cpp); its code is the same.
+  of game/AMessageBoxHudElement.cpp); its code is the same.
 
 <!-- archive: L2724-L2726 -->
 - **Unreferenced -1.0f (or 0.0f, 1.0f) right before the vtables** is the

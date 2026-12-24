@@ -12,14 +12,14 @@
 #include "game/APropInteractable.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1F6E64.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk8019599C.h"
+#include "game/ACameraController.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk8019599CObject4C.h"
 #include "game/TUnk80195DB8.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
@@ -45,7 +45,7 @@ extern TPString8 lbl_8019703C __asm__("lbl_8019703C");
 TDEFINE_CLASS(APropGeneratorMain, AWorldPropAnimated, 0x10000, 16);
 
 APropGeneratorMain::APropGeneratorMain()
-    : AWorldPropAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "dw_gen_main"))
+    : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "dw_gen_main"))
     , m_iState1E0(2)
     , m_fTimer1E4(0.0f)
     , m_fTimer1E8(0.0f)
@@ -88,52 +88,52 @@ APropGeneratorMain::~APropGeneratorMain()
     if (m_pModel1B0) {
         AModelInstance *pModel = m_pModel1B0.Get();
         m_pModel1B0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1B4) {
         AModelInstance *pModel = m_pModel1B4.Get();
         m_pModel1B4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1B8) {
         AModelInstance *pModel = m_pModel1B8.Get();
         m_pModel1B8 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1BC) {
         AModelInstance *pModel = m_pModel1BC.Get();
         m_pModel1BC = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C0) {
         AModelInstance *pModel = m_pModel1C0.Get();
         m_pModel1C0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C4) {
         AModelInstance *pModel = m_pModel1C4.Get();
         m_pModel1C4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1C8) {
         AModelInstance *pModel = m_pModel1C8.Get();
         m_pModel1C8 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1CC) {
         AModelInstance *pModel = m_pModel1CC.Get();
         m_pModel1CC = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1D0) {
         AModelInstance *pModel = m_pModel1D0.Get();
         m_pModel1D0 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pModel1D4) {
         AModelInstance *pModel = m_pModel1D4.Get();
         m_pModel1D4 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
@@ -204,7 +204,7 @@ void APropGeneratorMain::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         TVector4 oVec(0.992157f, 0.55686f, 0.298039f, 1.0f);
         pMgr->StartExplosion(oPos, lbl_80196F18, lbl_80196F14, str1, str2, 0, oVec, 1, 1.0f);
     }
-    TUnk80195960::ms_pSingleton->AddShake(2, 0.05f, 2.0f);
+    ACameraController::ms_pSingleton->AddShake(2, 0.05f, 2.0f);
 }
 
 void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
@@ -215,11 +215,11 @@ void APropGeneratorMain::Tick(TFLOAT a_fDeltaTime)
     if (CanBeFrozen() && m_iState1E0 != 3) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer && pPlayer->IsPlayerControlled() == 1) {
                 TFLOAT fDx = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fDz = GetTranslation().z - pPlayer->m_vTranslation.z;
-                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >= fDx * fDx + fDz * fDz) {
+                if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA8 >= fDx * fDx + fDz * fDz) {
                     bNear = TTRUE;
                     break;
                 }
@@ -358,9 +358,9 @@ void APropGeneratorMain::PostCreate()
         if (strTarget.Length() == 0)
             break;
         APropInteractable *pTarget = static_cast<APropInteractable *>(ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), strTarget)));
+            TPString8::Create(TStringPools::GetTPString8Pool(), strTarget)));
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), strBarrier));
+            TPString8::Create(TStringPools::GetTPString8Pool(), strBarrier));
         if (pTarget) {
             pTarget->Unk92(TUnk7F16810C_1);
             SetTargetAt(pTarget, i);
@@ -373,7 +373,7 @@ void APropGeneratorMain::PostCreate()
 void APropGeneratorMain::CreateBeamModels()
 {
     if (!m_pModel1B0) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatordischarge");
             m_pModel1B0 = pManager->CreateInstance(str);
@@ -385,7 +385,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B0->SetFXMaterialFlag(0);
     }
     if (!m_pModel1B4) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatordischargeadd");
             m_pModel1B4 = pManager->CreateInstance(str);
@@ -397,7 +397,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B0->SetFXMaterialFlag(0);
     }
     if (!m_pModel1B8) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorglow");
             m_pModel1B8 = pManager->CreateInstance(str);
@@ -408,7 +408,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B8->m_uiUnk14 |= 0x10;
     }
     if (!m_pModel1BC) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorlightspot");
             m_pModel1BC = pManager->CreateInstance(str);
@@ -421,7 +421,7 @@ void APropGeneratorMain::CreateBeamModels()
         pModel->SetBoundingSphere(oVec);
     }
     if (!m_pModel1C0) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorlightspotsmall");
             m_pModel1C0 = pManager->CreateInstance(str);
@@ -433,7 +433,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1C0->SetBoundingSphere(oVec);
     }
     if (!m_pModel1C4) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorpillarcharge");
             m_pModel1C4 = pManager->CreateInstance(str);
@@ -444,7 +444,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1C4->SetUVWrap(0, 0);
     }
     if (!m_pModel1C8) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorspherecharge");
             m_pModel1C8 = pManager->CreateInstance(str);
@@ -455,7 +455,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1C8->SetUVWrap(0, 0);
     }
     if (!m_pModel1CC) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorspherecharge");
             m_pModel1CC = pManager->CreateInstance(str);
@@ -466,7 +466,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1CC->SetUVWrap(0, 0);
     }
     if (!m_pModel1D0) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorimpact");
             m_pModel1D0 = pManager->CreateInstance(str);
@@ -476,7 +476,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1D0->SetMatrix(TMatrix44::IDENTITY);
     }
     if (!m_pModel1D4) {
-        TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+        AModelManager *pManager = AModelManager::ms_pSingleton;
         {
             TString8 str("fx_generatorimpactsmall");
             m_pModel1D4 = pManager->CreateInstance(str);
@@ -599,7 +599,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1D8 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
+        m_pEffect1D8 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
     }
 
     mFrame.GetBasisVector4(BASISVECTOR_RIGHT, vRow);
@@ -630,7 +630,7 @@ void APropGeneratorMain::AimBeam()
         vPos.w = 1.0f;
         TVector4 vForward = mFrame.AsBasisVector4(BASISVECTOR_FORWARD);
         vForward.w = 1.0f;
-        m_pEffect1DC = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
+        m_pEffect1DC = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vPos, vForward, 1);
     }
     m_fTimer1EC = 0.0f;
     m_fTimer1F0 = 0.0f;

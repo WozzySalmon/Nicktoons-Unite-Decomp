@@ -9,7 +9,7 @@
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F1EE708.h"
 
 const TCHAR *TUnk7F1EE708::UnkStripped()
@@ -25,7 +25,7 @@ const TFLOAT TUnk7F1EE708::ms_aafDirections[3][2][4] = {
 
 TUnk7F1EE708::TUnk7F1EE708() : m_iUnk8(0)
 {
-    TUnk7F05EF50 *pModels = TUnk7F05EF50::ms_pSingleton;
+    AModelManager *pModels = AModelManager::ms_pSingleton;
     m_refModel = TNULL;
     m_refModel = pModels->CreateInstance(TString8("fx_jnshieldhexagon", TNULL));
     m_refModel->SetMatrix(TMatrix44::IDENTITY);
@@ -38,7 +38,7 @@ TUnk7F1EE708::~TUnk7F1EE708()
     AModelInstance *pModel = m_refModel;
     if (pModel != TNULL) {
         m_refModel = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 

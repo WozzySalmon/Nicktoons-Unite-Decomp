@@ -3,7 +3,7 @@
 
 #include "game/AWeapon.h"
 #include "game/TUnk7F1DDAA8.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 
 // The shrink gun (0x300 bytes): five aiming effects at 0x10, each 0x90
 // bytes, then a nozzle bone, the current target index and five target
@@ -39,6 +39,6 @@ inline TBOOL AWeaponShrinkGun::IsAiming() const { return m_aUnk10[0].IsAiming();
 inline TINT AWeaponShrinkGun::GetWeaponType() { return 9; }
 
 // lbl_801958A0 is a pointer to the model manager at AApplication+0x40.
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 #endif

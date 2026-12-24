@@ -22,8 +22,8 @@ class TUnkFxNodeC;
 class TUnkFxNodeD;
 class TUnkFxObjD;
 class TUnkFxObjC;
-class TUnk7F21D4E8;
-struct TUnk7F221854Batch;
+class AParticleManager;
+struct AParticleQuadBatch;
 
 // An int that starts at 0 when its owner is made.
 struct TUnkFxZero {
@@ -37,18 +37,18 @@ struct TUnkFxZero {
 // An empty first base: its constructor stores the object's address in the
 // singleton before the lists are built, and the destructor clears it after
 // they are gone.
-class TUnk7F21D4E8Singleton {
+class AParticleManagerSingleton {
 public:
-    inline TUnk7F21D4E8Singleton(TUnk7F21D4E8 *a_pManager);
-    inline ~TUnk7F21D4E8Singleton();
+    inline AParticleManagerSingleton(AParticleManager *a_pManager);
+    inline ~AParticleManagerSingleton();
 };
 
 // The manager of particle effects (0x160 bytes; AApplication's 0x30). Most of its unit is in
 // game/Unk7F21863C.cpp; the other functions keep their address names.
-class TUnk7F21D4E8 : public TUnk7F21D4E8Singleton {
+class AParticleManager : public AParticleManagerSingleton {
 public:
-    TUnk7F21D4E8();
-    ~TUnk7F21D4E8();
+    AParticleManager();
+    ~AParticleManager();
     // Look a list's entry up by name (TNULL: none).
     TUnkFxNodeB *FindLibraryEntry(const TCHAR *a_szName);
     // The object of the a_iIndex-th entry of the list at 0x68.
@@ -59,7 +59,7 @@ public:
     TINT FindDefinition(const TCHAR *a_szName);
     // Makes the material of a texture "NAME.tga" and returns the texture's
     // record (fn_7F21D2C8; it doesn't use the manager).
-    class TUnk7F05A510 *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
+    class ATextureLibrary *CreateTextureMaterial(class ASysMaterial **a_ppMaterial, const TCHAR *a_szName);
     // Adds a_fDelta to the time at 0x150 and returns 1 (fn_7F21F4C8).
     TINT AddTime(TFLOAT a_fDelta);
     // Steps the running effects by that time and clears it (returns 1).
@@ -73,14 +73,14 @@ public:
     void CreateMeshes();
     // A batch with room for a_uiVertices vertices of the effects drawn with
     // a_pMaterial (the particle systems' render functions).
-    TUnk7F221854Batch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
+    AParticleQuadBatch *GetBatch(TUINT a_uiMinVertices, TUINT a_uiVertices, TUnkFxObjD *a_pMaterial);
     // Start-up: fills the five block pools of the paged particle arrays
     // and makes the 1024 particles (AApplication calls it).
     TBOOL CreatePools();
     // Sets the four tuning words after the manager's singleton (fn_7F21F6BC).
     void SetLimits(TINT a_iUnk) __asm__("fn_7F21F6BC");
     // Loads an effect file and the library inside it (fn_7F21DF2C); the
-    // second reads the library from the properties (TUnk7F21D4E8::ReadLibrary).
+    // second reads the library from the properties (AParticleManager::ReadLibrary).
     TINT LoadLibrary(const TCHAR *a_szFile);
     TINT ReadLibrary(class PProperties &a_rProperties, TINT a_iUnk);
     void ClearLibrary();
@@ -126,17 +126,17 @@ public:
     TFLOAT m_fUnk150;    // 0x150
     TUINT8 m_aUnk154[0xC];
 
-    static TUnk7F21D4E8 *ms_pSingleton __asm__("lbl_80195DF0");
+    static AParticleManager *ms_pSingleton __asm__("lbl_80195DF0");
 };
 
-inline TUnk7F21D4E8Singleton::TUnk7F21D4E8Singleton(TUnk7F21D4E8 *a_pManager)
+inline AParticleManagerSingleton::AParticleManagerSingleton(AParticleManager *a_pManager)
 {
-    TUnk7F21D4E8::ms_pSingleton = a_pManager;
+    AParticleManager::ms_pSingleton = a_pManager;
 }
 
-inline TUnk7F21D4E8Singleton::~TUnk7F21D4E8Singleton()
+inline AParticleManagerSingleton::~AParticleManagerSingleton()
 {
-    TUnk7F21D4E8::ms_pSingleton = TNULL;
+    AParticleManager::ms_pSingleton = TNULL;
 }
 
 // The object at AAnimationBreakpointParticles+0x8. Its three functions only

@@ -35,7 +35,7 @@ public:
     void SetPosition(TVector4 a_vPosition) TSTRIPPED;
     // By reference: most callers' copies read the source from the frame, as
     // an inline with a reference parameter gives (AProjectileFreezeRay,
-    // TUnk7F1E16F0, TUnk7F1E5D34, TUnk7F1F53C4, TUnk7F1F8870).
+    // AProjectileShadow, ADizzyStars, TUnk7F1F53C4, APowerupEffect).
     // Stripped and defined after the class, like SetPosition.
     void SetUnk10(const TVector4 &a_rVec) TSTRIPPED;
     void SetUnk20(const TVector4 &a_rVec) TSTRIPPED;

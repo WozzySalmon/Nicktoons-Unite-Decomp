@@ -6,7 +6,7 @@
 // Nothing here uses it, but its two HAL names follow the "[ERROR]" text in
 // the original's .rodata.
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAINavigator.h"
 #include "game/AAIBehaviour.h"
@@ -20,14 +20,14 @@
 #include "game/APlayerEntity.h"
 #include "game/AAIPathFinder.h"
 #include "game/AShield.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk7F076068.h"
-#include "game/TUnk80195B1C.h"
+#include "game/AExcludeEntityCallback.h"
+#include "game/ABossData.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195D48.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "game/TUnk7F01F154.h"
 #include "game/TUnk7F0C4380.h"
 #include "game/TUnk7F0F5A7C.h"
@@ -139,7 +139,7 @@ AWalker::AWalker()
     }
     pChar->m_pUnk20->m_iUnk38 = 3;
     pChar->m_iUnk24 = lbl_80197CFC | 2;
-    SetHudElement((TUnk7F01C4FC *)new TUnk7F01F154(pChar));
+    SetHudElement((AHarvesterWalkBar *)new TUnk7F01F154(pChar));
 }
 
 AWalker::~AWalker()
@@ -305,7 +305,7 @@ void AWalker::GrabPlayerInHand()
     TVector4 vFace;
     TMatrix44 mHand;
     GetModel(this)->GetBoneMatrix(m_iBoneA60, mHand);
-    TUnk7F076068 oCallback(this);
+    AExcludeEntityCallback oCallback(this);
     TUINT32 uiCount;
     AEntityHashResult *pResults;
     {
@@ -605,7 +605,7 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
     }
 
     // The walk speed follows the turn towards the behaviour's target.
-    TUnk7F074AC0 &rComponents = m_oComponents;
+    AEntityComponentList &rComponents = m_oComponents;
     TFLOAT fSpeed;
     if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
         TVector4 vTarget;
@@ -643,7 +643,7 @@ void AWalker::UpdateStateAnimation(TFLOAT a_fDeltaTime)
         fSpeed = 1.0f;
     }
     AAnimatableObject *pAnim = m_pAnimD0;
-    TUnk7F02496C *pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pRef == TNULL)
         pRef = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
     pRef->SetWeight(fSpeed);
@@ -686,21 +686,21 @@ void AWalker::SummonMinions()
         ANTWorldEntity *pGhost;
         if (iBest == 0)
             pGhost = ANTWorldEntity::FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s09")));
+                TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossghost_s09")));
         else if (iBest == 1)
             pGhost = ANTWorldEntity::FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s03")));
+                TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossghost_s03")));
         else if (iBest == 2)
             pGhost = ANTWorldEntity::FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s04")));
+                TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossghost_s04")));
         else if (iBest == 3)
             pGhost = ANTWorldEntity::FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossghost_s05")));
+                TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossghost_s05")));
         else
             pGhost = TNULL;
         // CONSTLOCAL: The name is a guess.
         TINT iOne = 1;
-        TUnk80195AE0::ms_pSingleton->SpawnEnemy(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
+        AEnemyManager::ms_pSingleton->SpawnEnemy(0xF, vTarget, lbl_8012EEC0, 1, 1, pGhost, 1, TNULL, iOne)
             ->m_oComponents.m_pUnk14->StartAlert();
     }
 }
@@ -710,16 +710,16 @@ void AWalker::FindPoints()
     TString8 sName;
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Summon_0%d", i + 1);
-        ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        ANTWorldEntity *pTarget = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
         m_aTargetsA98[i] = pTarget;
     }
     for (TINT i = 0; i < 4; i++) {
         sName.Format("Bossnewpoint_s0%d", i + 1);
-        ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), sName, TNULL));
+        ANTWorldEntity *pPoint = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), sName, TNULL));
         m_aPointsAA8[i] = pPoint;
         m_aFlagsAB8[i] = 0;
     }
-    m_pTargetA94 = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
+    m_pTargetA94 = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), TString8("Bossroof_s05"), TNULL));
 }
 
 void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
@@ -728,7 +728,7 @@ void AWalker::UpdateVisibility(void *a_pUnk, TINT a_iCount)
     (void)a_iCount;
 
     AEnemyBoss::UpdateVisibility(a_pUnk, a_iCount);
-    TUnk7F1DB3D8 *pStates = &m_oUnk6F0;
+    AWalkerGrabBeam *pStates = &m_oUnk6F0;
     TINT iUnk = 1;
     if (pStates->m_iUnk7C == 0)
         iUnk = 0;
@@ -764,9 +764,9 @@ TBOOL AWalker::UpdateSequenceAnimation(void *a_pUnk)
 {
     const ASSeq::AnimationInstruction *pAnim = (const ASSeq::AnimationInstruction *)a_pUnk;
     TBOOL bDone = TFALSE;
-    TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), pAnim->m_szName);
+    TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), pAnim->m_szName);
     if (m_pAnimD0->IsPlayingAnimation(strName)) {
-        TUnk7F02496C *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
+        AToshiAnimationRef *pRef = m_pAnimD0->m_oUnk18.FindAnimationRef(strName);
         TFLOAT fEnd = pRef->GetDuration();
         if (pRef->GetTime() > fEnd - 0.1f) {
             if (m_iUnkF4 > 0) {

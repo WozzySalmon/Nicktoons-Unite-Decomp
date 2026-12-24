@@ -2,18 +2,18 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F20EFA4.h"
-#include "game/TUnk7F1CBB30.h"
-#include "game/TUnk7F1CEA3C.h"
+#include "game/AGUIMenu.h"
+#include "game/AInGameOptionsScreen.h"
+#include "game/AInGameMessageScreen.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk80195D0C.h"
-#include "game/TUnk7F20E4B0.h"
+#include "game/ALivesManager.h"
+#include "game/AGUIFadingText.h"
 #include "game/TUnk80195958.h"
 
 // --- TUnk7F1CD46C ---
 
 TUnk7F1CD46C::TUnk7F1CD46C(AInGameMainMenuState *a_pState, TINT a_iFlag)
-    : TUnk7F1CAEC0(a_pState, 0), m_iUnk124(0), m_pUnk128(TNULL), m_fUnk12C(0.0f),
+    : AInGameMenuScreen(a_pState, 0), m_iUnk124(0), m_pUnk128(TNULL), m_fUnk12C(0.0f),
       m_iUnk130(a_iFlag)
 {
     m_iUnk1B4 = 5;
@@ -36,7 +36,7 @@ TUnk7F1CD46C::~TUnk7F1CD46C()
 
 void TUnk7F1CD46C::Open()
 {
-    TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     TINT iSound = -1;
     AMusicManager::ms_pSingleton->FadeOut(1.0f);
 
@@ -108,7 +108,7 @@ void TUnk7F1CD46C::Open()
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x15B);
     T2GUIElement *pRoot = TUnk801956D8::ms_pSingleton->GetRootElement();
     TUnk801956C0 *pTextFont = TUnk801956C0::ms_pUnk801956CC;
-    m_pUnk128 = new TUnk7F20E4B0();
+    m_pUnk128 = new AGUIFadingText();
     m_pUnk128->SetUpText((TINT)pTextFont, wszText, pTextFont->GetWidth(wszText, 1.0f));
     m_pUnk128->SetBaseColour(Unk7F211480Colour(pColours->m_afUnk84[0], pColours->m_afUnk84[1], pColours->m_afUnk84[2], 1.0f));
     m_pUnk128->m_fUnk80 = pColours->m_fUnkAC;
@@ -122,7 +122,7 @@ void TUnk7F1CD46C::Open()
     }
     pRoot->AddChildTail(m_pUnk128);
     SetMenuPaused(1);
-    TUnk7F1CAEC0::Open();
+    AInGameMenuScreen::Open();
 }
 
 void TUnk7F1CD46C::Close()
@@ -144,7 +144,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
     switch (m_iUnk08) {
     case 0:
         AMusicManager::ms_pSingleton->FadeOut(1.0f);
-        TUnk80195D0C::ms_pSingleton->Reset();
+        ALivesManager::ms_pSingleton->Reset();
         m_pState->RequestQuit();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
@@ -153,7 +153,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
     case 1:
         AMusicManager::ms_pSingleton->FadeOut(1.0f);
         ANickToonsWorldState::ms_pSingleton->m_iUnk8C = 1;
-        TUnk80195D0C::ms_pSingleton->Reset();
+        ALivesManager::ms_pSingleton->Reset();
         m_pState->RequestClose();
         SwitchTo(TNULL);
         g_oTheApp.SetUnk78(0);
@@ -167,7 +167,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
                 m_pUnk128->m_uiFlags |= 1;
                 m_pUnk128->m_oText.SetAlpha(0.0f);
                 m_pUnk128->SetAlphaAnimation(1, 0, 0);
-                m_pUnk128->SetPulseScale(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA0);
+                m_pUnk128->SetPulseScale(AHudData::ms_pSingleton->m_pUnk2C->m_fUnkA0);
             }
             break;
         case 1:
@@ -179,7 +179,7 @@ void TUnk7F1CD46C::Update(TFLOAT a_fDeltaTime)
             UpdateScrollText();
             {
                 T2GUITransform &rTransform = m_pMenu->m_pUnk68->m_oTransform;
-                rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnkA4);
+                rTransform.SetTranslation(rTransform.m_aVectors[2].x, rTransform.m_aVectors[2].y - AHudData::ms_pSingleton->m_pUnk2C->m_fUnkA4);
             }
             m_iUnk124 = 4;
             break;

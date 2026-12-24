@@ -1,5 +1,5 @@
-// Unit 0x7F1EA950-0x7F1EB0BC: the walker's chains, TUnk7F1EA950
-// (include/game/TUnk7F1EA950.h).
+// Unit 0x7F1EA950-0x7F1EB0BC: the walker's chains, AWalkerChains
+// (include/game/AWalkerChains.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
@@ -8,7 +8,7 @@
 #include "toshi/TMemory.h"
 #include "toshi/TMath.h"
 #include "toshi/TColor.h"
-#include "game/TUnk7F1EA950.h"
+#include "game/AWalkerChains.h"
 #include "game/APlayerEntity.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
@@ -27,8 +27,8 @@ extern TPString8 lbl_801972D0;
 // The rings' spin directions and heights below the player's top. Class
 // members: the original has them before the functions' constants, where
 // GCC 2.95 puts a global (a file-static constant comes after them).
-const TFLOAT TUnk7F1EA950::ms_afSpeeds[3] = { -1.0f, 1.0f, -1.0f };
-const TFLOAT TUnk7F1EA950::ms_afHeights[3] = { -0.1f, -0.2f, 0.0f };
+const TFLOAT AWalkerChains::ms_afSpeeds[3] = { -1.0f, 1.0f, -1.0f };
+const TFLOAT AWalkerChains::ms_afHeights[3] = { -0.1f, -0.2f, 0.0f };
 
 // The emitter all chains share and the number of chains using it.
 AParticleEmitter *lbl_80195D80 = TNULL;
@@ -49,7 +49,7 @@ static inline void SetIdentity(TMatrix44 &a_rMatrix)
     a_rMatrix = TMatrix44::IDENTITY;
 }
 
-TUnk7F1EA950::TUnk7F1EA950()
+AWalkerChains::AWalkerChains()
     : m_pOwner(TNULL)
 {
     m_iUnkF4 = 0;
@@ -62,20 +62,20 @@ TUnk7F1EA950::TUnk7F1EA950()
     }
 }
 
-TUnk7F1EA950::~TUnk7F1EA950()
+AWalkerChains::~AWalkerChains()
 {
     lbl_80195D84 = 0;
     lbl_80195D80 = TNULL;
 }
 
-void TUnk7F1EA950::Catch(APlayerEntity *a_pOwner)
+void AWalkerChains::Catch(APlayerEntity *a_pOwner)
 {
     m_pOwner = a_pOwner;
     m_iUnkF4 = 1;
     m_fTimer = 1.0f;
 }
 
-void TUnk7F1EA950::Break()
+void AWalkerChains::Break()
 {
     if (m_iUnkF4 == 2)
         m_iUnkF4 = 3;
@@ -83,7 +83,7 @@ void TUnk7F1EA950::Break()
     Update(0.0f);
 }
 
-void TUnk7F1EA950::Update(TFLOAT a_fDeltaTime)
+void AWalkerChains::Update(TFLOAT a_fDeltaTime)
 {
     switch (m_iUnkF4) {
         case 1: {
@@ -94,7 +94,7 @@ void TUnk7F1EA950::Update(TFLOAT a_fDeltaTime)
             StartChains(0.5f, ms_afSpeeds);
             lbl_80195D84++;
             if (lbl_80195D80 == TNULL) {
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_801972D0, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem)
                     lbl_80195D80 = pSystem->GetEmitter(lbl_801972D0);
@@ -135,7 +135,7 @@ void TUnk7F1EA950::Update(TFLOAT a_fDeltaTime)
                 m_pOwner->SetChains(TNULL);
                 m_pOwner = TNULL;
                 m_iUnkF4 = 0;
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+                AParticleManager::ms_pSingleton->StartEffect(lbl_801972CC, m_aRings[0].GetTranslation(), TVector4::VEC_NEGY, TTRUE);
                 for (TINT i = 0; i < 3; i++) {
                     if (m_apChains[i]) {
                         m_apChains[i]->m_iUnk6C = 0;
@@ -156,7 +156,7 @@ void TUnk7F1EA950::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1EA950::MoveParticles(TFLOAT a_fDeltaTime)
+void AWalkerChains::MoveParticles(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 3; i++) {
         TMatrix44 oSpin;
@@ -174,7 +174,7 @@ void TUnk7F1EA950::MoveParticles(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1EA950::Struggle()
+void AWalkerChains::Struggle()
 {
     if (m_iUnkF4 == 3)
         m_fTimer -= 0.1f;

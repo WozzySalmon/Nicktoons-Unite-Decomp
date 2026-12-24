@@ -9,7 +9,7 @@
 // Stripped by the original linker; defined here, before the destructor, its
 // string and 1.0f come before the vtable.
 TUnk7F1F34B4::TUnk7F1F34B4()
-    : TUnk7F1ED53C(TString8("fx_ttshieldimpact"), 1.0f)
+    : AShieldEffect(TString8("fx_ttshieldimpact"), 1.0f)
 {
 }
 
@@ -19,10 +19,10 @@ TUnk7F1F34B4::~TUnk7F1F34B4()
 
 void TUnk7F1F34B4::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Start(a_rPosition, a_pUnk, a_pUnk2);
+    AShieldEffect::Start(a_rPosition, a_pUnk, a_pUnk2);
 }
 
 void TUnk7F1F34B4::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Update(a_fDeltaTime);
+    AShieldEffect::Update(a_fDeltaTime);
 }

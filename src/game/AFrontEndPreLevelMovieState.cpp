@@ -14,16 +14,16 @@
 #include "game/ANTGameState.h"
 #include "game/T2GUIElement.h"
 #include "game/TLevelEntry.h"
-#include "game/TUnk7F0147DC.h"
+#include "game/AQuestionDialogState.h"
 
 // The classes AFrontEndPreLevelMovieState uses, named after their
 // constructors or their instance pointers, with only what it uses.
 
-// The plasma background (0x64 bytes, game/TUnk7F2029D8.cpp): a material
+// The plasma background (0x64 bytes, game/APlasmaBackground.cpp): a material
 // library and three of its materials.
-class TUnk7F2029D8 : public T2GUIElement {
+class APlasmaBackground : public T2GUIElement {
 public:
-    TUnk7F2029D8(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
+    APlasmaBackground(const TCHAR *a_szMatLib, const TCHAR *a_szGradient, const TCHAR *a_szCloud, const TCHAR *a_szCloudAdditive);
 
     TUINT8 m_aUnk4C[0x18];
 };
@@ -140,7 +140,7 @@ AFrontEndPreLevelMovieState::AFrontEndPreLevelMovieState(TBOOL a_bAskFirst)
         m_bAskFirst = TFALSE;
     m_pBackground = TNULL;
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SplashStateMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -201,7 +201,7 @@ TBOOL AFrontEndPreLevelMovieState::OnUpdate(TFLOAT a_fDeltaTime)
             PlayMovie(m_iMovie++);
             m_bAskFirst = TFALSE;
 
-            TUnk7F2029D8 *pBackground = m_pBackground;
+            APlasmaBackground *pBackground = m_pBackground;
 
             if (pBackground) {
                 pBackground->RemoveFromParent();
@@ -221,7 +221,7 @@ void AFrontEndPreLevelMovieState::PlayMovie(TINT a_iIndex)
     const TCHAR *szRegion = "_NTSC";
     TString8 strName;
     strName.Format("%s%s", ms_aLevelMovies[m_iLevel].m_apszMovies[a_iIndex], szRegion);
-    AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+    AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
 }
 
 void AFrontEndPreLevelMovieState::OnActivate()
@@ -233,13 +233,13 @@ void AFrontEndPreLevelMovieState::OnActivate()
         return;
     }
 
-    AddChildState(new TUnk7F0147DC(0x125, &m_iAnswer, 2, 0));
+    AddChildState(new AQuestionDialogState(0x125, &m_iAnswer, 2, 0));
 
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pBackground = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
+    m_pBackground = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
     m_pBackground->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pBackground);
     m_pBackground->Tick(0.0f);
@@ -254,7 +254,7 @@ void AFrontEndPreLevelMovieState::OnDeactivate()
 
 void AFrontEndPreLevelMovieState::OnRemoval()
 {
-    TUnk7F2029D8 *pBackground = m_pBackground;
+    APlasmaBackground *pBackground = m_pBackground;
 
     if (pBackground) {
         pBackground->RemoveFromParent();

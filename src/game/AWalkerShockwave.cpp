@@ -10,8 +10,8 @@
 #include "game/AShield.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk80195D14.h"
+#include "game/ABossData.h"
+#include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
 #include "game/AMotorComponent.h"
 #include "toshi/T2Allocator.h"
@@ -66,9 +66,9 @@ void AWalkerShockwave::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pAnim = new TUnk7F022F6C(&lbl_80197624);
+    m_pAnim = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_oVec.x = 0.0f;
     oVec.m_oVec.y = 0.0f;
 
@@ -178,7 +178,7 @@ void AWalkerShockwave::Tick(TFLOAT a_fDeltaTime)
         fMin = TMath::Max(fRadius - g_pUnk80195B1C->m_pUnk10->m_fUnk00, 0.0f);
 
     for (TINT i = 0; i <= 3; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (!pPlayer->m_oComponents.m_pMotor->IsOnGround())
             continue;
 

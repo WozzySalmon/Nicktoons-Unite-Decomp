@@ -1,50 +1,50 @@
-// Unit 0x7F087F70-0x7F0882E4: a player component derived from TUnk7F08861C
-// (include/game/TUnk7F08861C.h).
+// Unit 0x7F087F70-0x7F0882E4: a player component derived from ATargetMarkers
+// (include/game/ATargetMarkers.h).
 
 #include <new>
 // The original's .rodata is "bad_alloc", "" and the error string.
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F087F70.h"
+#include "game/ACleftMarkers.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APropValve.h"
 #include "game/APropInteractable.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk7F08ADB0.h"
+#include "game/AWeaponManager.h"
+#include "game/AParticleMarker.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
 
 // The "prop_clef" name (the static at 0x80126CF8).
 static TPString8Static s_strPropClef = "prop_clef";
 
-TUnk7F087F70::TUnk7F087F70(ANTWorldEntity *a_pOwner)
-    : TUnk7F08861C(a_pOwner)
+ACleftMarkers::ACleftMarkers(ANTWorldEntity *a_pOwner)
+    : ATargetMarkers(a_pOwner)
 {
 }
 
-TUnk7F087F70::~TUnk7F087F70() {}
+ACleftMarkers::~ACleftMarkers() {}
 
-TFLOAT TUnk7F087F70::GetRange()
+TFLOAT ACleftMarkers::GetRange()
 {
     return GetOwner()->m_fUnk80 + 1.0f;
 }
 
-void *TUnk7F087F70::CreateMarker()
+void *ACleftMarkers::CreateMarker()
 {
-    return new TUnk7F08ADB0(4, s_strPropClef.m_oString, 2, 0.333f, 1.0f);
+    return new AParticleMarker(4, s_strPropClef.m_oString, 2, 0.333f, 1.0f);
 }
 
-TINT TUnk7F087F70::GetMode()
+TINT ACleftMarkers::GetMode()
 {
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
-    if (!pManager->IsUnlocked(TUnk80195C40::GetWeaponOwner(14), 14))
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
+    if (!pManager->IsUnlocked(AWeaponManager::GetWeaponOwner(14), 14))
         return 0;
     if (((ANTCharEntity *)GetTimmy())->m_iUnk174 != 2 || GetOwner() != GetTimmy())
         return 1;
     return 2;
 }
 
-TINT TUnk7F087F70::RateTarget(ANTWorldEntity &a_rTarget)
+TINT ACleftMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     if (a_rTarget.IsA(&APropValve::ms_oClass))
         return a_rTarget.CanInteract() ? 2 : 0;

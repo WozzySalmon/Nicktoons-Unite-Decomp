@@ -55,9 +55,9 @@ TGUIComponentInfo TGUITextComponent::ms_oComponentInfo;
 
 void TGUITextComponent::InitialiseClass()
 {
-    ms_oComponentInfo.AddElementName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "text"));
-    ms_oComponentInfo.SetComponentName(TPString8::Create(TUnk80196050::GetTPString8Pool(), "TGUITextComponent"));
-    ms_oComponentInfo.SetComponentLabel(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Multiline Text"));
+    ms_oComponentInfo.AddElementName(TPString8::Create(TStringPools::GetTPString8Pool(), "text"));
+    ms_oComponentInfo.SetComponentName(TPString8::Create(TStringPools::GetTPString8Pool(), "TGUITextComponent"));
+    ms_oComponentInfo.SetComponentLabel(TPString8::Create(TStringPools::GetTPString8Pool(), "Multiline Text"));
     TGUIManager::AddComponentClass(&ms_oComponentInfo);
 }
 

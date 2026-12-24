@@ -6,7 +6,7 @@ class ASSeq;
 #include "game/AHudElement.h"
 #include "game/ALocationIcon.h"
 #include "game/TUnk7F0A95CC.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
 
@@ -48,7 +48,7 @@ public:
     TINT m_iUnk2F4;              // 0x2F4
     TPString8 m_strUnk2F8;       // 0x2F8
     ANTWorldEntity *m_pUnk2FC;   // 0x2FC
-    TUnk7F1E5D34 *m_pUnk300;     // 0x300
+    ADizzyStars *m_pUnk300;     // 0x300
     TFLOAT m_fUnk304;            // 0x304
     TINT m_iUnk308;              // 0x308
     TUINT8 m_aUnk30C[0x4];       // 0x30C..0x30F

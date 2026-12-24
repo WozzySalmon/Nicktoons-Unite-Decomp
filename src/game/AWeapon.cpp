@@ -8,7 +8,7 @@
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 #include "game/AEntityHash.h"
 #include "game/AVibrationManager.h"
 
@@ -50,9 +50,9 @@ void AWeapon::SetVisible(TBOOL a_bUnk)
 
 TBOOL AWeapon::IsUnlocked()
 {
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     TINT iParam = GetWeaponType();
-    void *pEntity = (void *)TUnk80195C40::GetWeaponOwner(iParam);
+    void *pEntity = (void *)AWeaponManager::GetWeaponOwner(iParam);
     if (pManager->GetLevel((TINT)pEntity, iParam) == 0)
         return TFALSE;
     return TTRUE;
@@ -69,14 +69,14 @@ TINT AWeapon::GetShotCost(TBOOL a_bUnk1, TBOOL a_bUnk2)
         if (bUnk != 1) {
             void *pModel;
             TINT iFlags;
-            TUnk80195C40 *pManager;
+            AWeaponManager *pManager;
             if (a_bUnk1 == 1) {
-                pManager = TUnk80195C40::ms_pSingleton;
+                pManager = AWeaponManager::ms_pSingleton;
                 pModel = (void *)GetWeaponType();
                 iFlags = 2;
             }
             else {
-                pManager = TUnk80195C40::ms_pSingleton;
+                pManager = AWeaponManager::ms_pSingleton;
                 pModel = (void *)GetWeaponType();
                 iFlags = 0;
             }

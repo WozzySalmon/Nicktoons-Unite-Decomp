@@ -8,10 +8,10 @@
 #include "game/AModelInstance.h"
 #include "game/AProjectile.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F1E2298.h"
-#include "game/TUnk7F1E4F50.h"
-#include "game/TUnk7F1E50DC.h"
+#include "game/AKeyframedValue.h"
+#include "game/AKeyframedSpeed.h"
 
 // A 0x170-byte projectile that follows the player around in a vortex: two
 // models (the "fx_vortexblowerpart01"/"02" strings), two keyframed values, a
@@ -31,8 +31,8 @@ public:
     virtual void StartAt(const TMatrix44 &a_rcTransform);
 
     TRef<AModelInstance> m_aModels[2]; // 0x40
-    TUnk7F1E4F50 m_oUnk48;             // 0x48
-    TUnk7F1E50DC m_oUnk8C;              // 0x8C..0xBF
+    AKeyframedValue m_oUnk48;             // 0x48
+    AKeyframedSpeed m_oUnk8C;              // 0x8C..0xBF
     TINT m_iUnkC0;                     // 0xC0: the active stage
     TUINT8 m_aUnkC4[0xC];              // 0xC4..0xCF
     TUnk7F1E2298 m_oUnkD0;             // 0xD0

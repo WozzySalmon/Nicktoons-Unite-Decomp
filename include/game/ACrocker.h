@@ -14,7 +14,7 @@ class ACrockerBehaviour;
 class ACrockerSchedule;
 class APlayerEntity;
 class TUnk7F10F500;
-class TUnk7F110914;
+class ACrockerWaypoints;
 class TUnk7F110AD4;
 
 // A boss with a wand, whose stages switch between power drain, rapid
@@ -136,7 +136,7 @@ public:
     TFLOAT m_fUnk66C;                      // 0x66C
     TFLOAT m_fUnk670;                      // 0x670
     TUnk7F10F500 *m_pUnk674;               // 0x674
-    TUnk7F110914 *m_pUnk678;               // 0x678: waypoint records
+    ACrockerWaypoints *m_pUnk678;               // 0x678: waypoint records
     TUnk7F110AD4 *m_pUnk67C;               // 0x67C: the waypoint chooser
     TINT m_iUnk680;                        // 0x680: sound
     TUINT8 m_aUnk684[0xC];                 // 0x684..0x68F

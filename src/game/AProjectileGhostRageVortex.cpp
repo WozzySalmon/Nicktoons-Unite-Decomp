@@ -6,7 +6,7 @@
 #include "game/AProjectileGhostRageVortex.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ASoundManager.h"
 
 extern TPString8 lbl_80196E40 __asm__("lbl_80196E40");
@@ -20,8 +20,8 @@ AProjectileGhostRageVortex::AProjectileGhostRageVortex()
     m_fUnk60 = 0.0f;
     m_iUnk5C = -1;
     m_iUnk64 = -1;
-    m_aRefUnk40[0] = ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart01", 0));
-    m_aRefUnk40[1] = ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart02", 0));
+    m_aRefUnk40[0] = ((AModelManager *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart01", 0));
+    m_aRefUnk40[1] = ((AModelManager *)TUnk801958A0::ms_pSingleton)->CreateInstance(TString8("fx_vortexblowerpart02", 0));
 
     for (TINT i = 0; i < 2; i++) {
         m_aRefUnk40[i]->SetVisible(0);
@@ -40,7 +40,7 @@ AProjectileGhostRageVortex::~AProjectileGhostRageVortex()
         if (m_aRefUnk40[i]) {
             AModelInstance *pModel = m_aRefUnk40[i].Get();
             m_aRefUnk40[i] = TNULL;
-            ((TUnk7F05EF50 *)TUnk801958A0::ms_pSingleton)->DestroyInstance(pModel);
+            ((AModelManager *)TUnk801958A0::ms_pSingleton)->DestroyInstance(pModel);
         }
     }
 }
@@ -59,7 +59,7 @@ void AProjectileGhostRageVortex::StartRage(ANTWorldEntity *a_pEntity, TFLOAT a_f
         m_aRefUnk40[i]->SetPosition(m_pUnk4C->m_vTranslation);
     }
 
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E40, m_vUnk10, TVector4::VEC_POSX, 1);
     if (pEffect)
         m_pUnk48 = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196E40);

@@ -1,5 +1,5 @@
 // Unit 0x7F1D41B4-0x7F1D517C: the weapon upgrade screen's character
-// selection TUnk7F1D41B4 (include/game/AWeaponUpgradeState.h) and its hint.
+// selection AUpgradeListsPanel (include/game/AWeaponUpgradeState.h) and its hint.
 
 #include <new>
 // Both strings of TRenderName.h's inline function follow "bad_alloc" in the
@@ -7,7 +7,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AWeaponUpgradeState.h"
 #include "game/TUnk7F1D4124.h"
-#include "game/TUnk7F1D3A94.h"
+#include "game/AJimmyUpgradeList.h"
 #include "game/TUnk7F1E20F8.h"
 #include "game/T2GUITextBox.h"
 #include "game/ARandom.h"
@@ -46,7 +46,7 @@ public:
     }
 };
 
-// --- TUnk7F1D41B4 ---
+// --- AUpgradeListsPanel ---
 
 // Where a list goes: its place on the screen and the two colours it takes.
 struct TUnk7F1D41B4Slot {
@@ -56,7 +56,7 @@ struct TUnk7F1D41B4Slot {
     TINT m_iColourB;
 };
 
-TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pState)
+AUpgradeListsPanel::AUpgradeListsPanel(AWeaponUpgradeState *a_pState) : AUpgradePanel(a_pState)
 {
     m_iUnk78 = 13;
     m_iUnk7C = 0;
@@ -82,22 +82,22 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     // One running index for the four lists: the original addresses aSlots
     // and m_apUnk50 through registers holding i * 16 and i * 4.
     TINT i = 0;
-    m_apUnk50[i] = new TUnk7F1D3B0C(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i] = new ADannyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new TUnk7F1D3B48(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i] = new ABobUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new TUnk7F1D3AD0(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i] = new ATimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
     i++;
 
-    m_apUnk50[i] = new TUnk7F1D3A94(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
+    m_apUnk50[i] = new AJimmyUpgradeList(4, 4, aSlots[i].m_iColourA, aSlots[i].m_iColourB, fWidth, fHeight);
     m_apUnk50[i]->CreatePanel(pRoot, aSlots[i].m_fX < 0.0f);
     m_apUnk50[i]->m_pUnk78->SetTransform(aSlots[i].m_fX, aSlots[i].m_fY, 0.0f);
 
@@ -115,7 +115,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TFLOAT fPromptX;
     TFLOAT fPromptWidth, fPromptHeight;
 
-    m_apUnk60[0] = new TUnk7F203B2C(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
+    m_apUnk60[0] = new AButtonHint(10, T2Locale::ms_pSingleton->GetString(0x5F), fScale);
     m_apUnk60[0]->UpdateIcon();
     m_apUnk60[0]->SetAttachment(3, 0);
     m_apUnk60[0]->SetTransform(0.0f, 0.0f, 0.0f);
@@ -123,7 +123,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX = fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[0]);
 
-    m_apUnk60[1] = new TUnk7F203B2C(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
+    m_apUnk60[1] = new AButtonHint(0x3F, T2Locale::ms_pSingleton->GetString(0x12B), fScale);
     m_apUnk60[1]->UpdateIcon();
     m_apUnk60[1]->SetAttachment(3, 0);
     m_apUnk60[1]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -131,7 +131,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     fPromptX += fPromptWidth + fGap;
     m_pUnk74->AddChildTail(m_apUnk60[1]);
 
-    m_apUnk60[2] = new TUnk7F203B2C(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
+    m_apUnk60[2] = new AButtonHint(2, T2Locale::ms_pSingleton->GetString(0x61), fScale);
     m_apUnk60[2]->UpdateIcon();
     m_apUnk60[2]->SetAttachment(3, 0);
     m_apUnk60[2]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -140,7 +140,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     m_pUnk74->AddChildTail(m_apUnk60[2]);
 
     const TWCHAR *wszText = T2Locale::ms_pSingleton->GetString(0x3B8);
-    m_apUnk60[3] = new TUnk7F203B2C(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
+    m_apUnk60[3] = new AButtonHint(wszText, T2Locale::ms_pSingleton->GetString(0x7A), fScale);
     m_apUnk60[3]->UpdateIcon();
     m_apUnk60[3]->SetAttachment(3, 0);
     m_apUnk60[3]->SetTransform(fPromptX, 0.0f, 0.0f);
@@ -161,7 +161,7 @@ TUnk7F1D41B4::TUnk7F1D41B4(AWeaponUpgradeState *a_pState) : TUnk7F1CEFE4(a_pStat
     TUnk80195730::ms_pSingleton->PlayCue(0);
 }
 
-TUnk7F1D41B4::~TUnk7F1D41B4()
+AUpgradeListsPanel::~AUpgradeListsPanel()
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_apUnk50[i]) {
@@ -186,7 +186,7 @@ TUnk7F1D41B4::~TUnk7F1D41B4()
     }
 }
 
-void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
+void AUpgradeListsPanel::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk7C != 0) {
         m_iUnk78 = 1;
@@ -213,7 +213,7 @@ void TUnk7F1D41B4::Tick(TFLOAT a_fDeltaTime)
     }
 }
 
-TBOOL TUnk7F1D41B4::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AUpgradeListsPanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (m_iUnk7C != 0)
         return TTRUE;
@@ -278,7 +278,7 @@ static const TUnk7F1D4E3CTable s_aNeighbours[4] = {
     { 3, { 0, 3, 3, 2 } }, { 2, { 1, 2, 3, 2 } }, { 0, { 0, 3, 0, 1 } }, { 1, { 1, 2, 0, 1 } },
 };
 
-TBOOL TUnk7F1D41B4::MoveSelection(TINT a_iDirection, TINT a_iList)
+TBOOL AUpgradeListsPanel::MoveSelection(TINT a_iDirection, TINT a_iList)
 {
     for (TINT i = 0; i <= 3; i++) {
         if (s_aNeighbours[i].m_iList == a_iList) {
@@ -296,7 +296,7 @@ TBOOL TUnk7F1D41B4::MoveSelection(TINT a_iDirection, TINT a_iList)
     return TFALSE;
 }
 
-TINT TUnk7F1D41B4::GetAnswer()
+TINT AUpgradeListsPanel::GetAnswer()
 {
     return m_iUnk78;
 }

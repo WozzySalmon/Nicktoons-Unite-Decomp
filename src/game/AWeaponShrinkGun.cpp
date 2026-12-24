@@ -72,12 +72,12 @@ void AWeaponShrinkGun::Update(TFLOAT a_fDeltaTime)
         TUnk7F1DDAA8 &rEffect = m_aUnk10[m_iUnk2E4];
         TUINT uiState = (TUINT)(rEffect.m_iUnk6C - 2);
         if (uiState <= 1 && m_iUnk2E4 <= 3) {
-            if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) == 2) {
+            if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) == 2) {
                 ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
                 ANTWorldEntity *pCurrent = ppTargets[m_iUnk2E4];
                 TUnk7F0A7CCC oFilter(pCurrent, pEntity->m_oComponents.m_pBehaviour);
                 TUINT32 uiCount;
-                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnkA0,
+                AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pCurrent->m_vTranslation, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnkA0,
                         &uiCount, &oFilter, 0, 0x1F4, 0);
                 ANTWorldEntity *pBest = TNULL;
                 TFLOAT fBest = lbl_801984EC;
@@ -134,15 +134,15 @@ void AWeaponShrinkGun::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
 void AWeaponShrinkGun::GetMaxTargets()
 {
-    TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+    AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
     ANTCharEntity *pEntity = static_cast<ANTCharEntity *>(m_pEntity);
-    TINT iType = TUnk80195C40::GetWeaponOwner(9);
+    TINT iType = AWeaponManager::GetWeaponOwner(9);
     TBOOL bValue = pManager->GetLevel(iType, 9) == 0;
     TINT iValue = 5;
     if (bValue)
         iValue = 4;
-    TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)TUnk8019599C::ms_pSingleton->m_pUnk08;
-    TUnk80195D50::ms_pSingleton->StartShockwave(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
+    TUnk8019599CEntry *pArg08 = (TUnk8019599CEntry *)AGameplayData::ms_pSingleton->m_pUnk08;
+    AShockwaveManager::ms_pSingleton->StartShockwave(pEntity, iValue, &(static_cast<ANTCharEntity *>(m_pEntity))->m_vTranslation,
                 0, pArg08->m_fUnk90, 16.0f, -90.0f, 0.35f);
     GetShotCost(TTRUE, TTRUE);
 }

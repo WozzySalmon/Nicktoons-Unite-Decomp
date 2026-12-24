@@ -79,7 +79,7 @@ void APickupLife::CreateModel(const TString8 &a_rName)
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound;
     {
-        TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rName.m_pBuffer, 0);
+        TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rName.m_pBuffer, 0);
         pFound = pManager->FindType(&strName);
     }
     if (pFound == TNULL)
@@ -98,8 +98,8 @@ void APickupLife::CreateModel(const TString8 &a_rName)
 void APickupLife::CreateAnimations()
 {
     ANamedAnimationSet *pAnim = m_pUnk240->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk244 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk244 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk244->Create(&g_strUnk80196E60, m_pUnk240->GetModelRef()->GetSkeleton(), oVec);
     pAnim->AddAnimation(m_pUnk244);

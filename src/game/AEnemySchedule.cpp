@@ -21,26 +21,26 @@ static const TINT s_aiAEnemyScheduleStunInterrupts[4] = {
     0x13, 0x10, 0x17, 0x16,
 };
 
-extern TUnk7F1C27E4Table<11> g_oAEnemyScheduleSchedules;
+extern AAIScheduleTable<11> g_oAEnemyScheduleSchedules;
 
 // The one-entry tables in .sdata2, defined after InitialiseClass in the
 // original's order. The two task lists are declared without a size
 // (InitialiseClass passes them with lis/addi); the spawn interrupt list is
 // declared with its size (InitialiseClass reaches it through r13).
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleTasks[];
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityTasks[];
+extern const AAITask s_aAEnemyScheduleSurroundIdleTasks[];
+extern const AAITask s_aAEnemyScheduleLookAtEntityTasks[];
 extern const TINT s_aiAEnemyScheduleSpawnInterrupts[1];
 
 // The task lists, in the original's .rodata order.
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundTasks[2] = {{0x1B, 0.0f}, {5, 1.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemySchedulePatrolTasks[3] = {{1, 0.0f}, {5, 1.5f}, {0xF, 2.3f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleDeathTasks[3] = {{7, 0.0f}, {0x10, 2.5f}, {0x22, 1.5f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSpawnTasks[2] = {{7, 0.0f}, {0x1E, 0.5f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleRetreatTasks[2] = {{0x19, 0.0f}, {4, 0.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleRepositionTasks[2] = {{0, 0.0f}, {5, 1.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleGetEntityTasks[3] = {{0x24, 0.0f}, {4, 0.0f}, {0x25, 1.63f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x23, 0.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x27, 0.0f}, {0x26, 0.0f}, {0x29, 0.0f}};
+extern const AAITask s_aAEnemyScheduleSurroundTasks[2] = {{0x1B, 0.0f}, {5, 1.0f}};
+extern const AAITask s_aAEnemySchedulePatrolTasks[3] = {{1, 0.0f}, {5, 1.5f}, {0xF, 2.3f}};
+extern const AAITask s_aAEnemyScheduleDeathTasks[3] = {{7, 0.0f}, {0x10, 2.5f}, {0x22, 1.5f}};
+extern const AAITask s_aAEnemyScheduleSpawnTasks[2] = {{7, 0.0f}, {0x1E, 0.5f}};
+extern const AAITask s_aAEnemyScheduleRetreatTasks[2] = {{0x19, 0.0f}, {4, 0.0f}};
+extern const AAITask s_aAEnemyScheduleRepositionTasks[2] = {{0, 0.0f}, {5, 1.0f}};
+extern const AAITask s_aAEnemyScheduleGetEntityTasks[3] = {{0x24, 0.0f}, {4, 0.0f}, {0x25, 1.63f}};
+extern const AAITask s_aAEnemyScheduleFreezeTasks[2] = {{7, 0.0f}, {0x23, 0.0f}};
+extern const AAITask s_aAEnemyScheduleStunnedTasks[4] = {{7, 0.0f}, {0x27, 0.0f}, {0x26, 0.0f}, {0x29, 0.0f}};
 
 // Functions of other units.
 void Unk7F0210AC(void *) __asm__("KillAllAnimations__17AAnimatableObject");
@@ -79,8 +79,8 @@ void AEnemySchedule::InitialiseClass()
     g_oAEnemyScheduleSchedules.Get(0x17)->SetSchedule(0x17, s_aAEnemyScheduleStunnedTasks, 4, s_aiAEnemyScheduleStunInterrupts, 4, "EnemySchedule_Stunned");
 }
 
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleSurroundIdleTasks[1] = {{0x1C, 0.0f}};
-extern const TUnk7F1C2378Pair s_aAEnemyScheduleLookAtEntityTasks[1] = {{0x25, 1.0f}};
+extern const AAITask s_aAEnemyScheduleSurroundIdleTasks[1] = {{0x1C, 0.0f}};
+extern const AAITask s_aAEnemyScheduleLookAtEntityTasks[1] = {{0x25, 1.0f}};
 extern const TINT s_aiAEnemyScheduleSpawnInterrupts[1] = {0x10};
 
 void AEnemySchedule::DeinitialiseClass() {}
@@ -558,4 +558,4 @@ TClass AEnemySchedule::ms_oClass("AEnemySchedule", &AAISchedule::ms_oClass,
 
 // The schedule definitions built by InitialiseClass (its constructor sets
 // the first id to -1, after the TClass in the static initialiser).
-TUnk7F1C27E4Table<11> g_oAEnemyScheduleSchedules;
+AAIScheduleTable<11> g_oAEnemyScheduleSchedules;

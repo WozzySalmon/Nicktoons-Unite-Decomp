@@ -10,8 +10,8 @@
 #include "game/AMiniFleabot.h"
 #include "game/AMotorComponent.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F076068.h"
-#include "game/TUnk80195B1C.h"
+#include "game/AExcludeEntityCallback.h"
+#include "game/ABossData.h"
 #include "game/AEntityHash.h"
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
@@ -93,7 +93,7 @@ TINT AFleabotBossBehaviour::CountMiniFleabots()
 {
     TINT iCount = 0;
     ANTWorldEntity *pEntity = (ANTWorldEntity *)m_pUnk0C;
-    TUnk7F076068 oCallback(pEntity);
+    AExcludeEntityCallback oCallback(pEntity);
     TUINT32 uiCount;
     AEntityHash *pHash = AEntityHash::ms_pSingleton;
     const TVector4 *pPos = &pEntity->m_vTranslation;

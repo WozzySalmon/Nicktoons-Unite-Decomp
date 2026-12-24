@@ -23,8 +23,8 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
     if (a_pEvent->m_pSource->GetClass()->IsA(pClass)) {
         TInputDevice *pDevice = a_pEvent->m_pSource;
         if (a_iCommand == 0x39 && a_pEvent->m_eEventType == 0) {
-            if (TUnk80195D14::ms_pSingleton->AssignDevice(pDevice)) {
-                TUnk801956A0::ms_pSingleton->AddDevice(pDevice);
+            if (APlayerManager::ms_pSingleton->AssignDevice(pDevice)) {
+                AInputDeviceManager::ms_pSingleton->AddDevice(pDevice);
                 StartPlayerHudFades(5);
                 ShowHUD();
                 goto end;
@@ -39,7 +39,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
         if (bResult != 0)
             a_pEvent->StartRepeat();
     } else {
-        bResult = TUnk80195D14::ms_pSingleton->ProcessInput(a_iCommand, a_pEvent);
+        bResult = APlayerManager::ms_pSingleton->ProcessInput(a_iCommand, a_pEvent);
     }
     if (bResult != 0)
         goto end;

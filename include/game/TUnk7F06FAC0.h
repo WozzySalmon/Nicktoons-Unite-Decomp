@@ -3,7 +3,7 @@
 
 #include "toshi/TVector4.h"
 
-// A timed value the camera controller (TUnk80195960) keeps in a list of ten:
+// A timed value the camera controller (ACameraController) keeps in a list of ten:
 // it eases from a start value to zero over a duration (mode 1: linearly,
 // mode 2: squared). Its two functions are the first in game/Unk7F06FAC0.cpp.
 class TUnk7F06FAC0 {

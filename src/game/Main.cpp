@@ -103,10 +103,10 @@ int main(int argc, char **argv)
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, DeinitialiseClassCallback, TNULL);
     TPString8Static::DeinitialiseStatic();
     ALocaleManager::Destroy();
-    TUnk80196050 *pStrings = TUnk80196050::ms_pInstance;
-    delete TUnk80196050::GetTPString8Pool();
+    TStringPools *pStrings = TStringPools::ms_pInstance;
+    delete TStringPools::GetTPString8Pool();
     pStrings->SetTPString8Pool(TNULL);
-    delete TUnk80196050::GetTPString16Pool();
+    delete TStringPools::GetTPString16Pool();
     pStrings->SetTPString16Pool(TNULL);
     TFreeList::DeinitialiseAll();
     lbl_801960B0 = TString8::GetDefaultAllocatorCB;

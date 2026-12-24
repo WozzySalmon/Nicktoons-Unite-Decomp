@@ -7,10 +7,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
 #include "game/TUnk7F1E8A5C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 
 // The model manager (AApplication+0x40).
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 // Left out by the original linker: only its "" (before the model's name)
 // is left.
@@ -25,7 +25,7 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
     , m_iUnk6C(0)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("invulnerabilityripples", 0);
         m_oModel = pManager->CreateInstance(oName);
     }
@@ -61,7 +61,7 @@ void TUnk7F1E8A5C::Start(const TVector4 &a_rPosition)
 void TUnk7F1E8A5C::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk6C == 1) {
-        TUnk7F1E50DC *pAlpha = &m_oAlpha;
+        AKeyframedSpeed *pAlpha = &m_oAlpha;
         pAlpha->Update(a_fDeltaTime);
         TFLOAT fAlpha = pAlpha->m_fUnk24;
         if (fAlpha <= 0.0f) {
@@ -69,7 +69,7 @@ void TUnk7F1E8A5C::Update(TFLOAT a_fDeltaTime)
         } else {
             TMath::Clip(fAlpha, 0.0f, 1.0f);
             m_oModel->SetOpacity(fAlpha);
-            TUnk7F1E50DC *pScale = &m_oScale;
+            AKeyframedSpeed *pScale = &m_oScale;
             pScale->Update(a_fDeltaTime);
             TFLOAT fScale = pScale->m_fUnk24;
             AModelInstance *pModel = m_oModel;

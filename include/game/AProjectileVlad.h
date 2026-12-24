@@ -6,7 +6,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimatableObject.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 #include "toshi/TRef.h"
 
 // A 0x90-byte projectile named by the unit's "AProjectileVlad" string. It
@@ -36,14 +36,14 @@ public:
     AActor *m_pActor;                 // 0x40: the actor that fired it (slot 11)
     TINT m_iUnk44;                    // 0x44: 1 after FireFrom, 2 after a hit
     AAnimatableObject *m_pUnk48;      // 0x48: the charge effect (named animations + model)
-    TUnk7F022F6C *m_pUnk4C;           // 0x4C
+    ANamedAnimation *m_pUnk4C;           // 0x4C
     TRef<AModelInstance> m_aModel50[2]; // 0x50
     TUINT8 m_aUnk58[4];                 // 0x58
     TRef<AModelInstance> m_aModel5C[2]; // 0x5C
     TFLOAT m_afUnk64[2];              // 0x64
     TFLOAT m_afUnk6C[2];              // 0x6C
     AParticleSystemGeneric *m_pUnk74;        // 0x74: the spawn effect
-    TUnk7F1E16F0 m_oUnk78;            // 0x78
+    AProjectileShadow m_oUnk78;            // 0x78
     TFLOAT m_fUnk88;                  // 0x88: the charge time
     TUINT8 m_aUnk8C[4];               // 0x8C
 };

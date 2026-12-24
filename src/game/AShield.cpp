@@ -13,8 +13,8 @@
 #include "game/AModelInstance.h"
 #include "game/ASoundManager.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AGameplayData.h"
+#include "game/AShieldEffect.h"
 #include "toshi/T2GlobalAllocator.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRef.h"
@@ -92,8 +92,8 @@ AShield::~AShield()
 void AShield::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet().Get();
-    m_pAnimation = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pAnimation = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnimation->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation);
@@ -129,7 +129,7 @@ void AShield::Lower()
     SetVisible(0);
     m_pUnk20->m_iUnk38 = 0;
     m_pModel168->SetVisible(0);
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
         (*pp++)->Stop();
@@ -162,14 +162,14 @@ void AShield::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
     if (m_iUnk15C != 0) {
         TObject *pObject = static_cast<TObject *>(a_pUnk);
         if (!pObject->IsA(&APlayerEntity::ms_oClass) && !HasEffectFor(a_pUnk)) {
-            TUnk7F1ED53C *pEffect = FindFreeEffect();
+            AShieldEffect *pEffect = FindFreeEffect();
             if (pEffect) {
                 TVector4 v(m_vTranslation);
                 v.y += m_fUnk174 * -0.65f;
                 pEffect->Start(v, a_pOut, a_pUnk);
                 if (m_pUnk160->IsA(&APlayerEntity::ms_oClass)) {
                     if (IsEnemyAttack(a_iUnk) == 1) {
-                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk88);
+                        TINT iDamage = -(TINT)((TFLOAT)GetAttackDamage(a_iUnk) * AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk88);
                         static_cast<APlayerEntity *>(m_pUnk160)->AddEnergy(iDamage);
                     }
                     if (a_iUnk == 0x4A) {
@@ -212,10 +212,10 @@ void AShield::Tick(TFLOAT a_fDeltaTime)
         m_apUnk150[i]->Update(a_fDeltaTime);
 }
 
-TUnk7F1ED53C *AShield::FindFreeEffect()
+AShieldEffect *AShield::FindFreeEffect()
 {
     for (TINT i = 0; i < 3; i++) {
-        TUnk7F1ED53C *pEffect = m_apUnk150[i];
+        AShieldEffect *pEffect = m_apUnk150[i];
         if (pEffect->m_iUnk8 == 0)
             return pEffect;
     }
@@ -238,7 +238,7 @@ void AShield::SetPosition(const TVector4 &a_rcPosition)
     v.y += m_fUnk174 * -0.65f;
     m_pUnk20->m_vUnk10 = v;
     m_pModel168->SetPosition(v);
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
         if ((*pp)->m_iUnk8 != 0)

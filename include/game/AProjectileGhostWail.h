@@ -3,7 +3,7 @@
 
 #include "game/AProjectile.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E4F50.h"
+#include "game/AKeyframedValue.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 
@@ -32,7 +32,7 @@ public:
 
     TRef<AModelInstance> m_pUnk40; // 0x40: counted "fx_ghostwail" model
     ANTWorldEntity *m_pUnk44;  // 0x44: the entity that fired it
-    TUnk7F1E4F50 m_oUnk48;     // 0x48: keyframed effect value
+    AKeyframedValue m_oUnk48;     // 0x48: keyframed effect value
     TFLOAT m_fUnk8C;           // 0x8C
     TFLOAT m_fUnk90;           // 0x90
     TFLOAT m_fUnk94;           // 0x94

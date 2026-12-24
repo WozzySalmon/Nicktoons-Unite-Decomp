@@ -34,7 +34,7 @@ void Unk8001FBC0(void *a_pMatrix, TFLOAT a_fTop, TFLOAT a_fBottom, TFLOAT a_fLef
                  TFLOAT a_fFar) __asm__("fn_8001FBC0");
 void Unk8003E470(TFLOAT *a_pProjection) __asm__("fn_8003E470");
 void Unk8003E3E4(const TFLOAT *a_pProjection) __asm__("fn_8003E3E4");
-void Unk8001FA40(TUnk30 *a_pMatrix) __asm__("fn_8001FA40");
+void Unk8001FA40(TGXMatrix *a_pMatrix) __asm__("fn_8001FA40");
 
 void TViewport::InitialiseSKU()
 {
@@ -116,7 +116,7 @@ void TViewport::BeginSKU()
     GetBackgroundColor(r, g, b, a);
     TMatrix44 oProjection;
     TFLOAT afSavedProjection[8];
-    TUnk30 oIdentity;
+    TGXMatrix oIdentity;
 
     Unk8003AD0C(0);
     Unk8003E024((TUINT8)m_bAllowBackgroundClear);

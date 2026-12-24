@@ -1,10 +1,10 @@
 // Unit 0x7F1FD52C-0x7F1FD720: the ice cubes the freeze ray makes
-// (include/game/TUnk80195DA0.h): four AIceCube entities made up front and
+// (include/game/AIceCubeManager.h): four AIceCube entities made up front and
 // handed out to the entities it hits.
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk80195DA0.h"
+#include "game/AIceCubeManager.h"
 #include "game/AIceCube.h"
 
 // ANTEntityManager's creation function. ANTEntityManager.h is not included:
@@ -14,7 +14,7 @@ class ANTEntityManager;
 extern ANTEntityManager *g_pEntityManager __asm__("_t10TSingleton1Z16ANTEntityManager.ms_pSingleton");
 ANTWorldEntity *CreateEntity(ANTEntityManager *a_pManager, TClass *a_pClass) __asm__("CreateEntity__16ANTEntityManagerP6TClass");
 
-TUnk80195DA0::TUnk80195DA0()
+AIceCubeManager::AIceCubeManager()
 {
     for (TINT i = 0; i < 4; i++) {
         m_apCubes[i] = (AIceCube *)CreateEntity(g_pEntityManager, &AIceCube::ms_oClass);
@@ -22,7 +22,7 @@ TUnk80195DA0::TUnk80195DA0()
     }
 }
 
-void TUnk80195DA0::FreezeEntity(ANTWorldEntity *a_pEntity)
+void AIceCubeManager::FreezeEntity(ANTWorldEntity *a_pEntity)
 {
     AIceCube *pCube = FindCube(a_pEntity);
     if (pCube == TNULL) {
@@ -37,13 +37,13 @@ void TUnk80195DA0::FreezeEntity(ANTWorldEntity *a_pEntity)
     a_pEntity->m_pUnk38 = pCube;
 }
 
-void TUnk80195DA0::Update(TFLOAT a_fDeltaTime)
+void AIceCubeManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 4; i++)
         m_apCubes[i]->Tick(a_fDeltaTime);
 }
 
-AIceCube *TUnk80195DA0::FindFreeCube()
+AIceCube *AIceCubeManager::FindFreeCube()
 {
     for (TINT i = 0; i < 4; i++) {
         AIceCube *pCube = m_apCubes[i];
@@ -53,7 +53,7 @@ AIceCube *TUnk80195DA0::FindFreeCube()
     return TNULL;
 }
 
-AIceCube *TUnk80195DA0::FindCube(ANTWorldEntity *a_pEntity)
+AIceCube *AIceCubeManager::FindCube(ANTWorldEntity *a_pEntity)
 {
     for (TINT i = 0; i < 4; i++) {
         AIceCube *pCube = m_apCubes[i];
@@ -63,6 +63,6 @@ AIceCube *TUnk80195DA0::FindCube(ANTWorldEntity *a_pEntity)
     return TNULL;
 }
 
-TUnk80195DA0::~TUnk80195DA0()
+AIceCubeManager::~AIceCubeManager()
 {
 }

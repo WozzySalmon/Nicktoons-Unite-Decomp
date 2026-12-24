@@ -15,7 +15,7 @@
 #include "game/APropInteractable.h"
 #include "game/TUnk7F180558.h"
 #include "game/AEnemy.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AProjectileFlare.h"
 #include "game/TUnk7F1808E0.h"
 
@@ -51,7 +51,7 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
     m_vUnkA0 = a_rUnk20;
     m_fUnk80 = 0.5f;
 
-    m_pUnk48 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk48 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk48) {
         m_pUnk44 = (AParticle *)((AParticleSystemGeneric *)m_pUnk48)->GetEmitter(lbl_80196F94)->EmitOne();
@@ -63,9 +63,9 @@ void AProjectileFlare::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk
 
     TVector4 vDirection(a_rUnk20);
     vDirection.Normalise();
-    m_pUnk4C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk4C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FA4, m_vUnk10, vDirection, TTRUE);
-    m_pUnk50 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk50 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196FA0, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
     m_oUnk88.Start();
 }
@@ -135,7 +135,7 @@ void AProjectileFlare::Update(TFLOAT a_fDeltaTime)
 
         TUnk7F1808E0 oCallback;
         oCallback.m_pOwner = this;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         if (ACollisionManager2::ms_pSingleton->CollideRay(
                 vStart, vDirection, fDistance, &oHits, (void *)m_pUnk40->m_iUnk20,
                 &oCallback, 0x20, 0xC1, lbl_80198068) != 0) {
@@ -163,7 +163,7 @@ void AProjectileFlare::SpawnFallingFlares()
         aDirs[1].RotateY(lbl_801984CC * 0.5f);
         aDirs[2].RotateY(lbl_801984CC * -0.5f);
         for (TINT i = 0; i < 3; i++) {
-            TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0xB, m_vUnk10, aDirs[i]);
+            TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, m_vUnk10, aDirs[i]);
             if (pProjectile) {
                 pProjectile->SetUp(m_pUnk40, 0, (void *)m_iUnkB0);
             }
@@ -201,7 +201,7 @@ void AProjectileFlare::StopEffects()
 void AProjectileFlare::SpawnExplosion()
 {
     if ((m_iUnkB0 == 1 && m_iUnk84 != 0) || m_iUnkB0 == 2) {
-        TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(
+        TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(
             0xC, m_vUnk10, TVector4::VEC_ZERO);
         if (pProjectile)
             pProjectile->m_pUnk40 = m_pUnk40;

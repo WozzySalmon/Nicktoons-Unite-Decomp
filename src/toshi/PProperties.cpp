@@ -13,8 +13,8 @@ PProperties *TUnk7F284E8C::CreateProperties(void *a_pSymbol)
 
 PPropertyName *TUnk7F284E8C::CreateName(const TUnk7F284EE0 &a_rcName)
 {
-    return new PPropertyName(TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szName),
-                             TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcName.m_szSubName));
+    return new PPropertyName(TPString8::Create(TStringPools::GetTPString8Pool(), a_rcName.m_szName),
+                             TPString8::Create(TStringPools::GetTPString8Pool(), a_rcName.m_szSubName));
 }
 
 PPropertyValueArray *TUnk7F284E8C::CreateArray(const TUnk7F284FCC &a_rcValues)
@@ -30,7 +30,7 @@ PPropertyValueArray *TUnk7F284E8C::CreateArray(const TUnk7F284FCC &a_rcValues)
 
 TPString8 TUnk7F284E8C::CreateString(const TUnk7F285290 &a_rcString)
 {
-    return TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rcString.m_szString);
+    return TPString8::Create(TStringPools::GetTPString8Pool(), a_rcString.m_szString);
 }
 
 PPropertyValue *TUnk7F284E8C::CreateValue(const TUnk7F2852D8Value &a_rcValue)

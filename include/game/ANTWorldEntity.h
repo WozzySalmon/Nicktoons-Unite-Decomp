@@ -15,7 +15,7 @@
 #include "toshi/T2Map.h"
 
 class AAIBehaviour;
-class TUnk7F0247A4;
+class AToshiAnimationInterface;
 class AIceCube;
 class AAIMoveProbe;
 class AAISteer;
@@ -23,22 +23,22 @@ class AAINavigator;
 class AMotorComponent;
 class APlayerBehaviour;
 class ASSeq;
-class TUnk7F0882E4;
+class ATargetMarker;
 class AEntityParams;
 
 // ANTWorldEntity's first base: 0x14 bytes of data, then its vtable pointer
 // at 0x14 (GCC puts it after the data of the class that introduces virtual
 // functions). Its name is unknown: named after its destructor. Its vtable
-// (_vt.12TUnk7F23A0D8, 10 slots) and its functions are at the start of
+// (_vt.10ASSeqActor, 10 slots) and its functions are at the start of
 // game/ASSeqController.cpp. Only ANTWorldEntity derives from it: its
 // constructor and destructor are inlined there, so
 // src/game/ANTWorldEntity.cpp defines both inline for its own use. (Defined
 // in this header, the constructor's "" literal would be written into the
 // .rodata of every unit that includes it.)
-class TUnk7F23A0D8 {
+class ASSeqActor {
 public:
-    TUnk7F23A0D8();
-    virtual ~TUnk7F23A0D8(); // slot 1: fn_7F23A0D8
+    ASSeqActor();
+    virtual ~ASSeqActor(); // slot 1: fn_7F23A0D8
     // ANTEntityManager::FindByName calls this slot and passes the returned
     // pointer to TString8::CompareNoCase; fn_7F23A12C leaves that pointer in r3.
     virtual TString8 *GetActorName(); // slot 2
@@ -78,7 +78,7 @@ public:
 // slots 29, 25 and 31 last). Each slot keeps the name of ANTWorldEntity's
 // own function; a type is a guess unless a comment gives the code that
 // shows it.
-class ANTWorldEntity : public TUnk7F23A0D8, public TObject, public T2SList<ANTWorldEntity>::Node {
+class ANTWorldEntity : public ASSeqActor, public TObject, public T2SList<ANTWorldEntity>::Node {
     TDECLARE_CLASS();
 
 public:
@@ -218,9 +218,9 @@ public:
     // two). Slot 62 takes a marker and returns 1 when it kept it, slot 63
     // tells whether the entity has a marker of that kind and slot 64 hands
     // it back.
-    virtual TINT AddMarker(TUnk7F0882E4 *a_pMarker); // slot 62
+    virtual TINT AddMarker(ATargetMarker *a_pMarker); // slot 62
     virtual TBOOL HasMarker(TINT a_iKind); // slot 63
-    virtual TUnk7F0882E4 *RemoveMarker(TINT a_iKind); // slot 64
+    virtual ATargetMarker *RemoveMarker(TINT a_iKind); // slot 64
     // Slot 65: ANTWorldEntity's slot 20 calls it when the level of detail
     // at 0xCC changes (the old one in r4, the new one in r5); other callers
     // pass a vector (AFleabotBoss, APropDoorElectric) or a model and 0, so
@@ -284,8 +284,8 @@ public:
     TFLOAT m_fUnk34;               // 0x34: the squared distance to the camera
     // APropCrockerValve's fn_7F129380 calls Explode on this effect.
     AIceCube *m_pUnk38;           // 0x38
-    TUnk7F0882E4 *m_pMarker;       // 0x3C: the first marker (slot 62)
-    TUnk7F0882E4 *m_pMarker2;      // 0x40: the second marker
+    ATargetMarker *m_pMarker;       // 0x3C: the first marker (slot 62)
+    ATargetMarker *m_pMarker2;      // 0x40: the second marker
     TUINT8 m_aUnk44[0xC];          // 0x44..0x4F
     TQuaternion m_qRotation;       // 0x50
     TVector4 m_vTranslation;       // 0x60
@@ -302,7 +302,7 @@ public:
     TFLOAT m_fUnk90;               // 0x90: the state's time (slot 11 calls slot 67 when it runs out)
     TUINT m_uiUnk94;               // 0x94: AEntityHash's query stamp
     class AEntityHashRef *m_pHashRefs; // 0x98: the entity's hash links
-    TUnk7F074AC0 m_oComponents;   // 0x9C..0xB3: the motor, AI and actor components
+    AEntityComponentList m_oComponents;   // 0x9C..0xB3: the motor, AI and actor components
     // 0xB4: the "Name" property (the key in ms_oNameMap). APropDoorTrigger's
     // slot 43 copies it and compares it with the door's "PermanentTrigger".
     TPString8 m_strUnkB4;
@@ -316,7 +316,7 @@ public:
     // Clears bit 6 (0x40) of m_ucUnkB8. A member: called through a derived
     // pointer, the base adjustment is a separate `addi` (AZombieBase).
     void ClearUnkB8Bit6() TSTRIPPED;
-    // Sets the same bit (TUnk80195AE0's spawn: through the base address).
+    // Sets the same bit (AEnemyManager's spawn: through the base address).
     void SetUnkB8Bit6() TSTRIPPED;
     // TTRUE if a bit of m_ucUnkB8 is set (an inline call: the original
     // builds the TBOOL with a branch).
@@ -327,7 +327,7 @@ public:
     // Sets the level of detail at 0xCC, calling slot 65 when it changes.
     void SetUnkCC(TINT a_iDetail) TSTRIPPED;
     TUINT8 m_aUnkB9[0x3];           // 0xB9..0xBB
-    TUnk7F0247A4 *m_pUnkBCList;     // 0xBC: second effect list
+    AToshiAnimationInterface *m_pUnkBCList;     // 0xBC: second effect list
     TFLOAT m_fUnkC0;                // 0xC0: the time of the running turn
     TINT m_iUnkC4;                  // 0xC4: the "Knockback" index; the fleabot boss compares it with 0x61/0x62
     TINT m_iUnkC8;                  // 0xC8: "Damage"

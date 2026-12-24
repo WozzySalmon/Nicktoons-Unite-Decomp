@@ -19,10 +19,10 @@
 #include "game/AEntityParams.h"
 #include "game/TUnk7F1C9FA4.h"
 #include "game/ATimmyWeapon.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/TUnk7F1F6E64.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D14.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerManager.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -106,19 +106,19 @@ AAbilityPod::AAbilityPod()
 AAbilityPod::~AAbilityPod()
 {
     if (m_pAnim1BC) {
-        TUnk7F02132C::ms_pSingleton->DestroyObject(m_pAnim1BC);
+        AAnimatableObjectManager::ms_pSingleton->DestroyObject(m_pAnim1BC);
         m_pAnim1BC = TNULL;
     }
     if (m_pModel1C8) {
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C8);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C8);
         m_pModel1C8 = TNULL;
     }
     if (m_pModel1C4) {
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C4);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C4);
         m_pModel1C4 = TNULL;
     }
     if (m_pModel1C0) {
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pModel1C0);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pModel1C0);
         m_pModel1C4 = TNULL; // sic: the original clears 0x1C4 again
     }
 }
@@ -175,7 +175,7 @@ void AAbilityPod::CreateModels()
         m_pStr264 = s_strAbilityPodChargeSB;
         break;
     }
-    TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     AddPodAnimation(&s_strAnimOpen.m_oString, m_pAnimD0, 0);
     AddPodAnimation(&s_strAnimClose.m_oString, m_pAnimD0, 0);
     m_pUnk20 = new ACollisionObject(this, lbl_80197CF8);
@@ -214,9 +214,9 @@ void AAbilityPod::CreateModels()
 void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim, TINT a_iUnk)
 {
     ANamedAnimationSet *pSet = a_pAnim->m_oUnk18.GetNamedAnimationSet();
-    TUnk7F022F6C *pAnimation = new TUnk7F022F6C(&lbl_80197624);
+    ANamedAnimation *pAnimation = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_oVec.w = 1.0f;
     oVec.m_iUnk10 = a_iUnk;
 
@@ -226,7 +226,7 @@ void AAbilityPod::AddPodAnimation(TPString8 *a_pName, AAnimatableObject *a_pAnim
 
 AAnimatableObject *AAbilityPod::CreateAnimatedModel(TPString8 *a_pName)
 {
-    TUnk7F02132C *pManager = TUnk7F02132C::ms_pSingleton;
+    AAnimatableObjectManager *pManager = AAnimatableObjectManager::ms_pSingleton;
     void *pFound = pManager->FindType(a_pName);
     if (pFound == TNULL) {
         return pManager->CreateObjectFromModel(a_pName->GetString8().m_pBuffer, (TINT)this, 0);
@@ -236,7 +236,7 @@ AAnimatableObject *AAbilityPod::CreateAnimatedModel(TPString8 *a_pName)
 
 AModelInstance *AAbilityPod::CreatePlainModel(TPString8 *a_pName)
 {
-    TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
+    AModelManager *pManager = AModelManager::ms_pSingleton;
     const TString8 *pString = *a_pName;
     return pManager->CreateInstance(*pString);
 }
@@ -268,7 +268,7 @@ void AAbilityPod::SetPodState(TINT a_iState)
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -2.0f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleManager::ms_pSingleton->StartEffect(
                     m_pStr264, oMatrix.GetTranslation(), TVector4::VEC_POSY, 1);
             }
             break;
@@ -310,7 +310,7 @@ void AAbilityPod::ShowPodMessage()
         return;
 
     TUnk7F1C9FA4 *pState = new TUnk7F1C9FA4(7);
-    pState->Unk7F1CAAEC(TUnk80195D14::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
+    pState->Unk7F1CAAEC(APlayerManager::ms_pSingleton->m_aiControllers[m_pPlayer194->m_pUnk318]);
     AGameStateController::ms_pSingleton->Unk7F011918(pState);
 
     TUnk7F1CE928 *pUnk5C = pState->m_pUnk5C;
@@ -325,7 +325,7 @@ void AAbilityPod::ProcessParams(AEntityParams *a_pProperties)
     const char *pAbility;
     a_pProperties->GetValue(pAbility, "Ability");
     m_iUnk174 = GetSprayType(pAbility);
-    m_iUnk190 = TUnk80195C40::GetWeaponOwner(m_iUnk174);
+    m_iUnk190 = AWeaponManager::GetWeaponOwner(m_iUnk174);
 
     const char *pHint;
     a_pProperties->GetString(pHint, "HintID");
@@ -414,7 +414,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                 TMatrix44 oMatrix = GetTransform();
                 oMatrix.Translate(0.0f, -0.35f, 0.0f);
                 oMatrix.LookAtDirection(TVector4::VEC_NEGY, TVector4::VEC_NEGY);
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
+                AParticleManager::ms_pSingleton->StartEffect(m_pStr260, oMatrix.GetTranslation(), TVector4::VEC_NEGY, 1);
                 m_iUnk1B0 = 1;
             }
 
@@ -439,7 +439,7 @@ void AAbilityPod::Tick(TFLOAT a_fDeltaTime)
                         it->m_pUnk4->OnTriggered(this, TNULL);
                 }
                 ShowPodMessage();
-                TUnk80195C40::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
+                AWeaponManager::ms_pSingleton->SetUnlocked(m_iUnk174, m_iUnk190, 1);
                 SetPodState(1);
             }
             m_pModel1C0->SetFXMeshValues(m_oUnk27C.GetUnk0(), 0, m_oUnk27C.GetUnk4(), 0);
@@ -502,7 +502,7 @@ TINT AAbilityPod::IsForAnyPlayer()
 
 TBOOL AAbilityPod::IsPlayerNear()
 {
-    return (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
+    return (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 0, 0, m_fUnk80) != TNULL);
 }
 
 TVector4 AAbilityPod::GetReactionForce(const TVector4 &a_rcVec, AMotorComponent *a_pMotor)

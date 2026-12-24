@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The valve switch (0x1A0 bytes, alignment 16): a switch that plays its
 // "valve_open" named animation when Timmy uses it. Its code is in
@@ -21,7 +21,7 @@ public:
 
     void CreateAnimations();
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TFLOAT m_fUnk194;        // 0x194
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 

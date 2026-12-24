@@ -18,9 +18,9 @@
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TString8.h"
 
 // Pooled effect names (a TPString8Initialiser table fills them in).
@@ -45,8 +45,8 @@ TDEFINE_CLASS(AProjectileCrockerPowerDrain, AProjectile, 0x10000, 16);
 AProjectileCrockerPowerDrain::AProjectileCrockerPowerDrain()
     : AProjectile(0x1D), m_iState(0), m_pOwner(TNULL), m_pHitPlayer(TNULL), m_pUnk4C(TNULL), m_pUnk50(TNULL),
       m_pUnk54(TNULL), m_iStarBone(-1), m_fTime(0.0f),
-      m_oBurst(lbl_80196EDC, TUnk8019599C::ms_pSingleton->m_pUnk34->m_iUnk04,
-               TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk00)
+      m_oBurst(lbl_80196EDC, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
+               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
 {
     for (TINT i = 0; i < 2; i++) {
         m_aRings[i] = TNULL;
@@ -67,8 +67,8 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
 
     TVector4 oDirection(a_rUnk20);
     oDirection.Normalise();
-    m_pUnk50 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
-    m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+    m_pUnk50 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196ED8, m_vUnk10, oDirection, TFALSE);
+    m_pUnk4C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F94, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     if (m_pUnk4C) {
         m_pUnk54 = m_pUnk4C->GetEmitter(lbl_80196F94)->EmitOne();
         if (m_pUnk54) {
@@ -87,7 +87,7 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
     else
         oMatrix.LookAtDirection(rDirection, rDown);
 
-    m_oModel = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("crocker_missile", 0));
+    m_oModel = AModelManager::ms_pSingleton->CreateInstance(TString8("crocker_missile", 0));
     m_oModel->SetVisible(0);
     m_oModel->SetPosition(a_rUnk10);
     m_oModel->SetMatrix(oMatrix);
@@ -95,7 +95,7 @@ void AProjectileCrockerPowerDrain::FireFrom(const TVector4 &a_rUnk10, const TVec
     m_fTime = 0.0f;
     m_iState = 1;
     for (TINT i = 0; i < 2; i++) {
-        m_aRings[i] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_spawnring", 0));
+        m_aRings[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_spawnring", 0));
         m_aRings[i]->SetVisible(0);
         m_aRings[i]->SetBlendModeByClass();
         m_aRings[i]->SetMatrix(TMatrix44::IDENTITY);
@@ -130,7 +130,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
         AProjectile::Update(a_fDeltaTime);
 
         TFLOAT fDistance = TVector4::Distance(oPrevious, m_vUnk10);
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
 
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             oPrevious, oDirection, fDistance, &oHits, m_pOwner->m_pUnk20, TNULL, 0, -0x294, lbl_80198068);
@@ -161,7 +161,7 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
                 m_aRings[i]->SetVisible(1);
             }
 
-            m_pUnk4C = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
+            m_pUnk4C = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE0, oPosition, TVector4::VEC_NEGY, TTRUE);
             if (m_pUnk4C) {
                 AParticleEmitter *pEmitter = m_pUnk4C->GetEmitter(lbl_80196EE0);
                 m_oHitMatrix = TMatrix44::IDENTITY;
@@ -175,8 +175,8 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             }
 
             oPosition.y += -0.25f;
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EEC, oPosition, TVector4::VEC_NEGY, TTRUE);
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EEC, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
 
             TMatrix44 oBurst = TMatrix44::IDENTITY;
             oBurst.RotateX(lbl_801984C8 * 0.5f);
@@ -196,13 +196,13 @@ void AProjectileCrockerPowerDrain::Update(TFLOAT a_fDeltaTime)
             TVector4 oPosition;
             GetModelPosition(m_aRings[0], oPosition);
             oPosition.y += -0.25f;
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196EE8, oPosition, TVector4::VEC_NEGY, TTRUE);
             UpdateRing(a_fDeltaTime, 1);
         }
         m_oBurst.Update(a_fDeltaTime);
         break;
     case 3: {
-        TUnk7F1E6E18 *pBurst = &m_oBurst;
+        AParticleBurst *pBurst = &m_oBurst;
         UpdateRing(a_fDeltaTime, 0);
         UpdateRing(a_fDeltaTime, 1);
         pBurst->Update(a_fDeltaTime);
@@ -218,13 +218,13 @@ void AProjectileCrockerPowerDrain::Finish()
     AModelInstance *pModel = m_oModel.Get();
     if (pModel) {
         m_oModel = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     for (TINT i = 0; i < 2; i++) {
         if (m_aRings[i]) {
             AModelInstance *pRing = m_aRings[i];
             m_aRings[i] = TNULL;
-            TUnk7F05EF50::ms_pSingleton->DestroyInstance(pRing);
+            AModelManager::ms_pSingleton->DestroyInstance(pRing);
         }
     }
     StopEffects();

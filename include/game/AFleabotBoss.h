@@ -3,14 +3,14 @@
 
 #include "game/AEnemyBoss.h"
 #include "game/TUnk7F1E3E68.h"
-#include "game/TUnk7F1E8F14.h"
+#include "game/AGroundParticle.h"
 #include "toshi/TRef.h"
 #include "game/AModelInstance.h"
 
 class AFleabotBossBehaviour;
 class AFleabotBossSchedule;
 class AProjectileFleabotBossBomb;
-class TUnk7F1E5D34;
+class ADizzyStars;
 class ANTWorldEntity;
 class TPString8;
 class TUnk7F0BF9E4;
@@ -77,7 +77,7 @@ public:
     AProjectileFleabotBossBomb *m_pUnk510; // 0x510
     ANTWorldEntity *m_apWaypoints[5]; // 0x514..0x527
     ANTWorldEntity *m_apUnk528[2];    // 0x528, 0x52C
-    TUnk7F1E8F14 m_oUnk530; // 0x530
+    AGroundParticle m_oUnk530; // 0x530
     TRef<AModelInstance> m_oUnk5A0; // 0x5A0
     TRef<AModelInstance> m_oUnk5A4; // 0x5A4
     TINT m_iUnk5A8;          // 0x5A8

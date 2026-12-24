@@ -1,10 +1,10 @@
 // Unit 0x7F1F0D68-0x7F1F1AF4: AShieldBob (include/game/AShieldBob.h). The
-// shields' helper objects before it are their own units (TUnk7F1F0768.cpp,
+// shields' helper objects before it are their own units (AShieldGhostEffect.cpp,
 // TUnk7F1F0CBC.cpp), each with its own "bad_alloc".
 #include <new>
 #include "toshi/TRenderName.h" // its unused inline SetName writes "[ERROR] ..."
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1F0768.h"
+#include "game/AShieldGhostEffect.h"
 #include "game/TUnk7F1F0CBC.h"
 #include "toshi/TPString8.h"
 #include "game/TUnk7F1F1AF4.h"
@@ -17,7 +17,7 @@
 #include "game/AParticle.h"
 #include "game/AShieldDoomsday.h"
 
-extern TFLOAT GetOpacity(TUnk7F1ED53C *a_pUnk) __asm__("GetOpacity__12TUnk7F1ED53C");
+extern TFLOAT GetOpacity(AShieldEffect *a_pUnk) __asm__("GetOpacity__13AShieldEffect");
 extern TPString8 lbl_80196EA4 __asm__("lbl_80196EA4");
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
@@ -47,9 +47,9 @@ AShieldBob::AShieldBob(void *a_pUnk)
 
 AShieldBob::~AShieldBob()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     for (TINT i = 3; i != 0; i--) {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p != TNULL)
             delete p;
     }
@@ -73,7 +73,7 @@ void AShieldBob::Raise()
     TRandom *pRandom = &ARandom::GetSingleton()->m_oRandom;
     m_fUnk190 = pRandom->GetFloatMinMax(0.45f, 0.65f);
     m_pAnimD0->GetModelRef()->SetOpacity(0.2f);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80196EA4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect != TNULL)
         m_pUnk18C = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80196EA4);
 }
@@ -157,7 +157,7 @@ void AShieldBob::SetPosition(const TVector4 &a_rcPosition)
 void AShieldBob::OnShieldBroken(const TVector4 &a_rcPosition, const TVector4 &a_rcDirection)
 {
     AShield::OnShieldBroken(a_rcPosition, a_rcDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_801971FC, a_rcPosition, a_rcDirection, 1);
     if (pEffect != TNULL) {
         AParticleEmitter *pEmitter = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_801971FC);
         pEmitter->EmitCount(pEmitter->m_pUnkC->m_pUnk4->m_iUnkA8);

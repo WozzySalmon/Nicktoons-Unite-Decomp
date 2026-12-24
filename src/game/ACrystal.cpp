@@ -4,15 +4,15 @@
 
 #include <new>
 #include "game/ACrystal.h"
-#include "game/TUnk80195870.h"
+#include "game/AStaticMeshManager.h"
 #include "game/AModelInstance.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F1F9CB0.h"
+#include "game/APowerupEffectManager.h"
 
 // The manager's singleton pointer is defined here, the first global of this
 // file: its static initialisers are named after it.
-template <> TUnk7F1F9CB0 *TSingleton<TUnk7F1F9CB0>::ms_pSingleton = TNULL;
+template <> APowerupEffectManager *TSingleton<APowerupEffectManager>::ms_pSingleton = TNULL;
 
 
 
@@ -38,8 +38,8 @@ ACrystal::ACrystal(TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 // Slot 72: loads the model named a_rModelName into the crystal's mesh.
 void ACrystal::LoadModel(const TString8 &a_rModelName)
 {
-    TUnk7F059C10 *pMesh = &m_oUnkD0;
-    TUnk80195870::ms_pSingleton->RegisterMesh(&a_rModelName, pMesh);
+    AStaticMesh *pMesh = &m_oUnkD0;
+    AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rModelName, pMesh);
     pMesh->m_pUnk2C->SetBlendModeAlpha();
     pMesh->m_pUnk2C->SetFXMaterialFlag(1);
     SetMatrix(TMatrix44::IDENTITY);
@@ -60,14 +60,14 @@ void ACrystal::StartGrowing()
 void ACrystal::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
-        TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
+        AKeyframedValue *pUnk144 = &m_oUnk144;
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
         if (fValue <= 0.0f) {
             m_iUnk188 = 0;
             SetVisible(0);
         } else {
-            TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
+            AKeyframedValue *pUnk100 = &m_oUnk100;
             m_oUnkD0.m_fUnk28 = fValue;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fNew = pUnk100->m_fUnk38;

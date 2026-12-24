@@ -21,7 +21,7 @@
 #include "game/ATerrainInterface.h"
 #include "game/AModelInstance.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "toshi/TFile.h"

@@ -26,22 +26,22 @@
 #include "game/AWeaponGhostPhaseable.h"
 #include "game/ADanny.h"
 #include "game/AZombieBase.h"
-#include "game/TUnk80195B28.h"
-#include "game/TUnk80195D14.h"
+#include "game/AGhostData.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D40.h"
-#include "game/TUnk7F0247A4.h"
+#include "game/AToshiAnimationInterface.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk800A6170.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk7F076068.h"
+#include "game/AExcludeEntityCallback.h"
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEntityHash.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AAISchedule.h"
 #include "game/AGhostPirateSchedule.h"
 #include "game/TUnk80197CFC.h"
@@ -116,15 +116,15 @@ void AGhost::ResetGhost()
     GHOST_CHAR->SetVisible(1);
     pChar->SetPlayerControlled(0);
     SetGhostState(0);
-    pChar->m_fUnk158 = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk4;
-    pChar->m_fUnk15C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk8;
+    pChar->m_fUnk158 = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk4;
+    pChar->m_fUnk15C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
     GHOST_CHAR->SetHalfSize(TVector4(0.35f, 0.85f, 0.35f, 1.0f));
     m_fUnk418 = 0.3f;
     GHOST_CHAR->FindComponent<AAIPathFinder>()->m_iUnk1C = 4;
 
     ANTCharEntity *pOwner = GHOST_CHAR;
-    m_pUnk3B4 = new TUnk7F1E5D34(pOwner, -0.4f);
-    TINT iUnk = TUnk80195B28::ms_pSingleton->m_pUnk0->m_iUnk0;
+    m_pUnk3B4 = new ADizzyStars(pOwner, -0.4f);
+    TINT iUnk = AGhostData::ms_pSingleton->m_pUnk0->m_iUnk0;
     pOwner->m_iUnk17C = iUnk;
     GHOST_CHAR->m_iUnk180 = iUnk;
     m_vUnk450 = TVector4::VEC_ZERO;
@@ -325,8 +325,8 @@ void AGhost::OnShieldHit(TINT a_iUnk1, TINT a_iUnk2, const TVector4 *a_pVector)
         SetGhostState(3);
         GHOST_CHAR->SetVisible(1);
         for (TUINT i = 0; i <= 3; i++)
-            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
-        TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
+            APlayerManager::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
+        AEntityComponentList &rComponents = GHOST_CHAR->m_oComponents;
 
         AGhostBehaviour *pBehaviour =
             static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(rComponents.m_pBehaviour));
@@ -411,7 +411,7 @@ TFLOAT AGhost::GetFreeDistanceAhead()
     TFLOAT fDistance = 0.0f;
     TVector4 vDirection = GHOST_CHAR->GetFacing();
     vDirection.NormaliseXZ();
-    TUnk80195B28Inner *pTable = TUnk80195B28::ms_pSingleton->m_pUnk4;
+    TUnk80195B28Inner *pTable = AGhostData::ms_pSingleton->m_pUnk4;
     TINT iCount = pTable->m_iUnk1C;
     TFLOAT fStart = pTable->m_fUnk24;
     TFLOAT fStep = pTable->m_fUnk20;
@@ -502,7 +502,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
     case 5: {
         ANTCharEntity *pChar = GHOST_CHAR;
         ANTWorldEntity *pTarget = (ANTWorldEntity *)static_cast<AGhostBehaviour *>(static_cast<AAIBehaviour *>(GHOST_CHAR->m_oComponents.m_pBehaviour))->m_pUnk124;
-        TUnk7F074AC0 &rComponents = pTarget->m_oComponents;
+        AEntityComponentList &rComponents = pTarget->m_oComponents;
         rComponents.m_pMotor->SetMovementLocked(0);
         TClass *pClass = &AZombieBase::ms_oClass;
         if (pTarget->GetClass()->IsA(pClass)) {
@@ -530,7 +530,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
         if (m_pUnk400 != TNULL)
             m_pUnk400->SetVisible(0);
         for (TUINT i = 0; i <= 3; i++)
-            TUnk80195D14::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
+            APlayerManager::ms_pSingleton->GetPlayer(i)->m_oComponents.m_pBehaviour->ResetComponent();
         break;
     }
     case 7: {
@@ -548,7 +548,7 @@ void AGhost::SetGhostState(TINT a_iUnk)
 
 TBOOL AGhost::MatchTargetPhase()
 {
-    TUnk7F074AC0 &rComponents = GHOST_CHAR->m_oComponents;
+    AEntityComponentList &rComponents = GHOST_CHAR->m_oComponents;
 
     if (rComponents.m_pBehaviour->GetSelectedEnemy() != TNULL) {
         ANTCharEntity *pTarget = static_cast<ANTCharEntity *>(rComponents.m_pBehaviour->GetSelectedEnemy());
@@ -660,14 +660,14 @@ void AGhost::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     AAnimationBreakpointFrame *pFrame = static_cast<AAnimationBreakpointFrame *>(a_pEntry);
 
     if (pFrame->m_strName == s_strAGhostSwing.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
-        m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
+        m_fUnk43C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk14;
         GHOST_CHAR->m_oComponents.m_pMotor->SetMovementLocked(0);
         GHOST_CHAR->SetState(2, -1.0f);
     } else if (pFrame->m_strName == s_strAGhostCharge.m_oString && GHOST_CHAR->GetUnk2B4() == 1) {
         GHOST_CHAR->m_oComponents.m_pMotor->SetSteeringEnabled(1);
         ANTCharEntity *pChar = GHOST_CHAR;
         if (pChar->m_pAnimD0->m_oUnk18.GetMainAnimation() == TNULL) {
-            m_fUnk43C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk14;
+            m_fUnk43C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk14;
             GHOST_CHAR->SetState(2, -1.0f);
         }
     }
@@ -710,7 +710,7 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
         pMotor->m_fUnk64 = pMotor->m_vUnk30.MagnitudeXZ();
         ((TUnk7F0DB188Motor *)GHOST_CHAR->m_oComponents.m_pMotor)->m_iUnk180 = 1;
         fSpeed *= 1.1764705f;
-        TFLOAT fMax = TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk28;
+        TFLOAT fMax = AGhostData::ms_pSingleton->m_pUnk4->m_fUnk28;
         TFLOAT fCharge;
         if (fSpeed < fMax)
             fCharge = fSpeed;
@@ -734,8 +734,8 @@ void AGhost::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a_
             TINT iBone = 0x43;
             if (pChar->m_iUnk2B4 != 0)
                 iBone = 0x31;
-            MeleeAttack(pChar->GetFacing(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk4,
-                        Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
+            MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pUnk4->m_fUnk4,
+                        Unk7F312390(AGhostData::ms_pSingleton->m_pUnk4->m_fUnk0), iBone, 1, TVector4::VEC_ZERO);
         } else {
             MeleeSwing();
         }
@@ -749,7 +749,7 @@ void AGhost::MeleeSwing()
     if (pChar->m_iUnk2B4 != 0)
         iBone = 0x32;
 
-    MeleeAttack(pChar->GetFacing(), TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnkC, Unk7F312390(TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
+    MeleeAttack(pChar->GetFacing(), AGhostData::ms_pSingleton->m_pUnk4->m_fUnkC, Unk7F312390(AGhostData::ms_pSingleton->m_pUnk4->m_fUnk8), iBone, 1, TVector4::VEC_ZERO);
 
     if (pChar->m_iUnk2B4 == 0) {
         TFLOAT fDistance = 1.5f;
@@ -788,7 +788,7 @@ void AGhost::PossessedAttack()
     SetWeapon(0xD);
     SetState(0x32, -1.0f);
 
-    TUnk7F076068 oCallback(pChar);
+    AExcludeEntityCallback oCallback(pChar);
     TUINT32 uiCount;
     AEntityHashResult *pFound = AEntityHash::ms_pSingleton->FindInRadius(&pChar->m_vTranslation, 1.0f, &uiCount,
                                                                         &oCallback, 0, 0x1F4, 0);
@@ -826,8 +826,8 @@ void AGhost::StartRibbon()
 {
     if (m_pUnk460 == TNULL) {
         const TCHAR *szType = "bone_ribbon_particles";
-        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)TUnk7F21D4E8::ms_pSingleton->TakeEffect(szType, TNULL);
-        pEffect->Unk7F2218E0(TUnk7F21D4E8::ms_pSingleton->FindDefinition("ghost_guard_batton"));
+        TUnk800A6170Effect *pEffect = (TUnk800A6170Effect *)AParticleManager::ms_pSingleton->TakeEffect(szType, TNULL);
+        pEffect->Unk7F2218E0(AParticleManager::ms_pSingleton->FindDefinition("ghost_guard_batton"));
         m_pUnk460 = pEffect;
         pEffect->Unk7F22A928(0x64);
         m_pUnk460->Unk7F22B778(1, TTRUE);
@@ -888,7 +888,7 @@ inline void AGhost::StartHitCooldown()
 {
     ANTCharEntity *pChar = GHOST_CHAR;
 
-    pChar->m_fUnk178 = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk18;
+    pChar->m_fUnk178 = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk18;
 }
 
 inline TFLOAT AGhost::GetDeceleration()

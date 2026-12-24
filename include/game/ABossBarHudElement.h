@@ -1,0 +1,94 @@
+#ifndef GAME_ABOSSBARHUDELEMENT_H
+#define GAME_ABOSSBARHUDELEMENT_H
+
+#include "game/ALetterBoxHudElement.h"
+#include "game/APictureHudElement.h"
+#include "toshi/Defines.h"
+#include "toshi/TGUIRectangle.h"
+#include "toshi/TVector2.h"
+
+class ANTCharEntity;
+class AGUIPicture;
+
+// The rectangle the bar sits in (16 bytes): TGUIRectangle's fields, but the
+// original copies it as a plain structure.
+struct TUnk7F016E88Rect {
+    TUnk7F016E88Rect() {}
+    TUnk7F016E88Rect(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
+        : m_iX(a_iX), m_iY(a_iY), m_iWidth(a_iWidth), m_iHeight(a_iHeight)
+    {
+    }
+    void Set(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight)
+    {
+        m_iX = a_iX;
+        m_iY = a_iY;
+        m_iWidth = a_iWidth;
+        m_iHeight = a_iHeight;
+    }
+    TINT m_iX;
+    TINT m_iY;
+    TINT m_iWidth;
+    TINT m_iHeight;
+};
+
+// The two-bar boss walk-bar (0xB8 bytes, constructor fn_7F016E88, vtable
+// _vt.18ABossBarHudElement; code in game/ABossBarHudElement.cpp). It derives from
+// APictureHudElement (0x7C bytes, the score-label element) and shows a
+// background picture ("WalkerBackground") and a bar ("WalkerBar") that it
+// scales by the boss's health. Its child classes only change the destructor.
+class ABossBarHudElement : public APictureHudElement {
+public:
+    ABossBarHudElement(void *a_pUnk);
+    virtual ~ABossBarHudElement();
+
+    virtual TBOOL OnAttach();                   // slot 6
+    virtual void OnDetach();                    // slot 7
+    virtual TBOOL Show();                       // slot 8
+    virtual void Hide();                        // slot 9
+    virtual void Update(TFLOAT a_fDeltaTime);   // slot 10
+    // Slot 12 (the parent's ShowElement): shows or hides both pictures.
+    virtual void ShowElement(TINT a_iUnk);
+    // Slot 13 is the parent's IsElementShown.
+    // Slot 14: the parent's record setter, by value.
+    virtual void SetRecord(TUnk24 a_oRecord);
+    // Slots 15 and 16 set the colour index of the bar and the background.
+    virtual void SetBarColour(TINT a_iColour);
+    virtual void SetBackgroundColour(TINT a_iColour);
+    // Slot 17 sets the rectangle the bar sits in.
+    virtual void SetBarRect(const TUnk7F016E88Rect &a_rRect);
+
+    // The old name of slot 12 (AFriendEntity calls it).
+    void Unk7F017438(TINT a_iUnk) TSTRIPPED;
+
+    // Scales the bar to a_fFraction of its length (fn_7F017674).
+    void SetBarFraction(TFLOAT a_fFraction);
+
+    ANTCharEntity *m_pUnk7C;     // 0x7C
+    AGUIPicture *m_pUnk80;      // 0x80: the bar
+    AGUIPicture *m_pUnk84;      // 0x84: the background
+    TUINT32 m_uiUnk88;           // 0x88: the bar's colour index
+    TINT m_iUnk8C;              // 0x8C: the background's colour index
+    TVector2 m_vUnk90;           // 0x90
+    TFLOAT m_fUnk98;             // 0x98
+    TFLOAT m_fUnk9C;             // 0x9C
+    TFLOAT m_fUnkA0;             // 0xA0
+    TINT m_iUnkA4;               // 0xA4: not used here
+    TUnk7F016E88Rect m_oRectA8;     // 0xA8
+};
+
+inline void ABossBarHudElement::Unk7F017438(TINT a_iUnk) { ShowElement(a_iUnk); }
+
+// The child walk-bars' constructors pass the record and the rectangle through
+// by-value copies, as if through inline setters (game/AFloatHudElement.cpp,
+// game/ACamera.cpp).
+inline void SetRecord(ABossBarHudElement *a_pBar, TUnk24 a_oRecord)
+{
+    a_pBar->SetHudRecord(a_oRecord);
+}
+
+inline void SetRect(ABossBarHudElement *a_pBar, TUnk7F016E88Rect a_oRect)
+{
+    a_pBar->m_oRectA8 = a_oRect;
+}
+
+#endif

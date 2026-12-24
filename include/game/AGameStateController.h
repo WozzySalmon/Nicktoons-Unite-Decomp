@@ -58,19 +58,19 @@ public:
 // on as one, but it doesn't derive from it here: the base's constructor is
 // out of line (toshi/TGlobalEmitter.cpp), and the original builds the event
 // without a call.
-class TUnk7F0115C4EventBase {
+class AGameStateControllerEventBase {
 public:
     virtual void ThrowGlobal() const = 0;
 };
 
-class TUnk7F0115C4Event : public TUnk7F0115C4EventBase {
+class AGameStateControllerEvent : public AGameStateControllerEventBase {
 public:
     enum {
         TYPE_ACTIVATED = 1,
         TYPE_DEACTIVATED = 2,
     };
 
-    TUnk7F0115C4Event(AGameState *a_pState, TINT a_eType) : m_pState(a_pState), m_eType(a_eType) {}
+    AGameStateControllerEvent(AGameState *a_pState, TINT a_eType) : m_pState(a_pState), m_eType(a_eType) {}
 
     virtual void ThrowGlobal() const;
 

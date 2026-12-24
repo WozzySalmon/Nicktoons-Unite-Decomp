@@ -161,7 +161,7 @@ void ATerrainInterface::LoadSections(TUnk7F04616C *a_pArg)
         }
         ATerrainSection *pSection = CreateSection(pEntity, sName);
         pSection->m_pNode2950 = pNode;
-        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TLoadingCallback::ms_pInstance->RunCallback();
         TResetMonitor::ms_pSingleton->CheckReset(1);
         if ((*pEntity->m_ppModel)->m_iNumCollisionMeshes > 0) {
             pSection->m_pCollisionSet28E0 = new ACollisionModelSet();

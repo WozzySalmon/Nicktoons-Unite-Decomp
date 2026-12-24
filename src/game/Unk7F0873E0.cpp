@@ -1,15 +1,15 @@
 // Unit 0x7F0873E0-0x7F087768: a helper that plays a sound at an entity's
-// position from time to time (include/game/TUnk7F0873E0.h).
+// position from time to time (include/game/ACharacterVoice.h).
 
 #include <new>
-#include "game/TUnk7F0873E0.h"
+#include "game/ACharacterVoice.h"
 #include "game/ANTWorldEntity.h"
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/ASSeqController.h"
 #include "game/ASSeqState.h"
 #include "game/AApplication.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "toshi/TMemory.h"
 
 // The original's .rodata has a 0.0f before the constants of the constructor
@@ -17,7 +17,7 @@
 TFLOAT Unk7F0873E0Stripped() TSTRIPPED;
 TFLOAT Unk7F0873E0Stripped() { return 0.0f; }
 
-TUnk7F0873E0::TUnk7F0873E0(ANTCharEntity *a_pEntity)
+ACharacterVoice::ACharacterVoice(ANTCharEntity *a_pEntity)
 {
     m_pUnk00 = a_pEntity;
     m_iUnk04 = -1;
@@ -28,9 +28,9 @@ TUnk7F0873E0::TUnk7F0873E0(ANTCharEntity *a_pEntity)
     m_fUnk18 = 20.0f;
 }
 
-TUnk7F0873E0::~TUnk7F0873E0() {}
+ACharacterVoice::~ACharacterVoice() {}
 
-void TUnk7F0873E0::Update(TFLOAT a_fDeltaTime)
+void ACharacterVoice::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk04 != -1) {
         if (m_fUnk0C > 0.0f)
@@ -40,7 +40,7 @@ void TUnk7F0873E0::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F0873E0::SayMaybe(TINT a_iUnk, TINT a_iRange)
+void ACharacterVoice::SayMaybe(TINT a_iUnk, TINT a_iRange)
 {
     if (a_iUnk != -1) {
         if (ARandom::ms_pSingleton->m_oRandom.GetInt(a_iRange) == 0)
@@ -48,7 +48,7 @@ void TUnk7F0873E0::SayMaybe(TINT a_iUnk, TINT a_iRange)
     }
 }
 
-void TUnk7F0873E0::Say(TINT a_iUnk)
+void ACharacterVoice::Say(TINT a_iUnk)
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
     if (pSound->IsCueActive(m_iUnk08) == 0) {
@@ -59,35 +59,35 @@ void TUnk7F0873E0::Say(TINT a_iUnk)
     }
 }
 
-void TUnk7F0873E0::OnTimer()
+void ACharacterVoice::OnTimer()
 {
     if (ShouldSay() == 1)
         Say(m_iUnk04);
     m_fUnk0C = GetNextDelay();
 }
 
-TBOOL TUnk7F0873E0::ShouldSay()
+TBOOL ACharacterVoice::ShouldSay()
 {
     if (ASSeqController::IsSingletonCreated() == 1 && ASSeqController::ms_pSingleton->IsPlaying() == 1)
         return 0;
-    return ARandom::ms_pSingleton->m_oRandom.GetInt(TUnk80195718::ms_pSingleton->m_pUnk4->m_iUnk00) == 0;
+    return ARandom::ms_pSingleton->m_oRandom.GetInt(AVoiceData::ms_pSingleton->m_pUnk4->m_iUnk00) == 0;
 }
 
-TFLOAT TUnk7F0873E0::GetNextDelay()
+TFLOAT ACharacterVoice::GetNextDelay()
 {
     return ARandom::ms_pSingleton->m_oRandom.GetFloatMinMax(m_fUnk14, m_fUnk18);
 }
 
-void TUnk7F0873E0::SoundEndedCallback(void *, TINT a_iUnk, void *a_pData)
+void ACharacterVoice::SoundEndedCallback(void *, TINT a_iUnk, void *a_pData)
 {
-    TUnk7F0873E0 *pThis = (TUnk7F0873E0 *)a_pData;
+    ACharacterVoice *pThis = (ACharacterVoice *)a_pData;
     if (pThis->m_iUnk08 == a_iUnk) {
         if (pThis != TNULL)
             pThis->m_iUnk08 = -1;
     }
 }
 
-void TUnk7F0873E0::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
+void ACharacterVoice::SetIdleSound(TINT a_iUnk, TFLOAT a_fUnk1, TFLOAT a_fUnk2)
 {
     m_iUnk10 = a_iUnk;
     m_fUnk14 = a_fUnk1;

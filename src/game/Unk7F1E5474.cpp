@@ -1,36 +1,36 @@
-// Unit 0x7F1E5474-0x7F1E5D34: the popper's vacuum, TUnk7F1E5474
-// (include/game/TUnk7F1E5474.h).
+// Unit 0x7F1E5474-0x7F1E5D34: the popper's vacuum, APopperVacuum
+// (include/game/APopperVacuum.h).
 
 #include <new>
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F1E5474.h"
+#include "game/APopperVacuum.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1DFF10.h"
+#include "game/AModelManager.h"
+#include "game/AGameplayData.h"
+#include "game/ABossData.h"
+#include "game/AShockwave.h"
 
 // The model manager (AApplication+0x40).
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 // Left out by the original linker: only its constant (0.0f, before the
 // model names) is left.
-TSTRIPPED TFLOAT TUnk7F1E5474_UnkStripped()
+TSTRIPPED TFLOAT APopperVacuum_UnkStripped()
 {
     return 0.0f;
 }
 
-TUnk7F1E5474::TUnk7F1E5474()
+APopperVacuum::APopperVacuum()
     : m_iUnk00(0)
     , m_iUnk04(1)
     , m_fUnk08(0.0f)
-    , m_oBurst(TUnk7F1DFF10::ms_strDustRing, TUnk8019599C::ms_pSingleton->m_pUnk34->m_iUnk04,
-               TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk00)
+    , m_oBurst(AShockwave::ms_strDustRing, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04,
+               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_ppoppervacuum", 0);
         m_pModel1 = pManager->CreateInstance(oName);
     }
@@ -42,7 +42,7 @@ TUnk7F1E5474::TUnk7F1E5474()
     m_pModel1->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_ppoppervacuumadd", 0);
         m_pModel2 = pManager->CreateInstance(oName);
     }
@@ -54,11 +54,11 @@ TUnk7F1E5474::TUnk7F1E5474()
     m_pModel2->SetOpacity(1.0f);
     m_pModel2->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
 
-    m_aScales[0].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
-    m_aScales[1].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
+    m_aScales[1].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-TUnk7F1E5474::~TUnk7F1E5474()
+APopperVacuum::~APopperVacuum()
 {
     AModelInstance *pModel = m_pModel1;
     if (pModel) {
@@ -72,7 +72,7 @@ TUnk7F1E5474::~TUnk7F1E5474()
     }
 }
 
-void TUnk7F1E5474::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget)
+void APopperVacuum::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1)
         return;
@@ -94,28 +94,28 @@ void TUnk7F1E5474::Start(TVector4 *a_pPosition, TVector4 *a_pDirection, const TV
     m_fUnk08 = 0.0f;
 }
 
-void TUnk7F1E5474::Hide()
+void APopperVacuum::Hide()
 {
     m_iUnk00 = 0;
     m_pModel1->SetVisible(0);
     m_pModel2->SetVisible(0);
 }
 
-void TUnk7F1E5474::Grow()
+void APopperVacuum::Grow()
 {
     m_iUnk04 = 1;
-    m_aScales[0].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
-    m_aScales[1].Set(0.0f, TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
+    m_aScales[1].Set(0.0f, ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-void TUnk7F1E5474::Shrink()
+void APopperVacuum::Shrink()
 {
     m_iUnk04 = 0;
-    m_aScales[0].Set(0.0f, -TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
-    m_aScales[1].Set(0.0f, -TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
+    m_aScales[0].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk70 * 3.0f);
+    m_aScales[1].Set(0.0f, -ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk74 * 3.0f);
 }
 
-void TUnk7F1E5474::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
+void APopperVacuum::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *a_pDirection,
                                const TVector4 &a_rTarget)
 {
     if (m_iUnk00 == 1) {
@@ -133,7 +133,7 @@ void TUnk7F1E5474::Update(TFLOAT a_fDeltaTime, TVector4 *a_pPosition, TVector4 *
     }
 }
 
-void TUnk7F1E5474::UpdateBillboards()
+void APopperVacuum::UpdateBillboards()
 {
     if (m_pModel1)
         m_pModel1->UpdateBillboard();

@@ -7,7 +7,7 @@ class AAnimationBreakpoint;
 
 class AAnimationBreakpointFrame;
 class AGhost;
-class TUnk7F1E5D34;
+class ADizzyStars;
 
 // The enemy a zombie spawns when its ghost leaves, with its pickups (read
 // from the zombie's level properties).
@@ -18,7 +18,7 @@ struct AZombieBaseSpawn {
         m_iMaxPickups = m_iMinPickups = 1;
     }
 
-    TINT m_iType;        // 0x0: the class index (TUnk80195AE0), or -1 for none
+    TINT m_iType;        // 0x0: the class index (AEnemyManager), or -1 for none
     TINT m_iMinPickups;  // 0x4: "MinPickups"
     TINT m_iMaxPickups;  // 0x8: "MaxPickups"
     TINT8 m_cPickupType; // 0xC: "PickupType"
@@ -104,7 +104,7 @@ public:
     TINT m_iUnk328;           // 0x328: stunned (fn_7F1A5FAC)
     TFLOAT m_fUnk32C;         // 0x32C: the stun time
     TFLOAT m_fUnk330;         // 0x330: the stun time left
-    TUnk7F1E5D34 *m_pUnk334;  // 0x334: the stun effect
+    ADizzyStars *m_pUnk334;  // 0x334: the stun effect
     TUINT8 m_aUnk338[8];      // 0x338..0x33F: not used in this unit
 };
 

@@ -5,7 +5,7 @@
 #include "game/TUnk7F1EDF54.h"
 
 TUnk7F1EDF54::TUnk7F1EDF54()
-    : TUnk7F1ED53C(TString8("fx_jnshieldimpact", TNULL), 1.0f)
+    : AShieldEffect(TString8("fx_jnshieldimpact", TNULL), 1.0f)
 {
     m_iUnkC = 0x41;
 }

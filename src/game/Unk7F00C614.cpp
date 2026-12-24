@@ -1,22 +1,22 @@
-// Unit 0x7F00C614-0x7F00D43C: TUnk7F00C614, the main menu's level picker
-// (include/game/TUnk7F00B270.h), and the cheat that opens every level.
+// Unit 0x7F00C614-0x7F00D43C: ALevelSelectScreen, the main menu's level picker
+// (include/game/AMainMenuScreen.h), and the cheat that opens every level.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TInputDeviceController.h"
 #include "toshi/TInputDeviceKeyboard.h"
-#include "game/TUnk7F00B270.h"
-#include "game/TUnk7F20E260.h"
+#include "game/AMainMenuScreen.h"
+#include "game/AGUIFadingPicture.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk80195698.h"
-#include "game/TUnk8019565C.h"
+#include "game/ACheatManager.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TColor.h"
 
-TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
-    : TUnk7F00B270(a_pState, 4)
+ALevelSelectScreen::ALevelSelectScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory)
+    : AMainMenuScreen(a_pState, 4)
 {
     m_iSelected = 0;
     m_iFirst = 0;
@@ -29,42 +29,42 @@ TUnk7F00C614::TUnk7F00C614(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemor
         m_apArrows[i] = TNULL;
 }
 
-TUnk7F00C614::~TUnk7F00C614()
+ALevelSelectScreen::~ALevelSelectScreen()
 {
     DeleteArrows();
 }
 
-void TUnk7F00C614::Open()
+void ALevelSelectScreen::Open()
 {
     BuildPage();
-    TUnk80195698::ms_pSingleton->SetEnabled(1, 0);
+    ACheatManager::ms_pSingleton->SetEnabled(1, 0);
 }
 
-void TUnk7F00C614::Close()
+void ALevelSelectScreen::Close()
 {
-    TUnk80195698::ms_pSingleton->SetEnabled(0, 1);
+    ACheatManager::ms_pSingleton->SetEnabled(0, 1);
 }
 
-void TUnk7F00C614::OnDeactivate()
+void ALevelSelectScreen::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
 }
 
-void TUnk7F00C614::OnActivate()
+void ALevelSelectScreen::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00C614::Update(TFLOAT a_fDeltaTime)
+void ALevelSelectScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
 
     switch (m_iUnk08) {
     case 1:
-        SwitchTo(new TUnk7F00AFB8(m_pState, m_pMemory));
+        SwitchTo(new ALoadGameScreen(m_pState, m_pMemory));
         m_iUnk08 = 0;
         break;
     case 2:
@@ -83,8 +83,8 @@ void TUnk7F00C614::Update(TFLOAT a_fDeltaTime)
 }
 
 // While the left shoulder button or the ` key is held, the commands and
-// buttons go to the cheat-code reader (TUnk80195698) instead of the menu.
-TBOOL TUnk7F00C614::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+// buttons go to the cheat-code reader (ACheatManager) instead of the menu.
+TBOOL ALevelSelectScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE))
@@ -94,31 +94,31 @@ TBOOL TUnk7F00C614::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F00C614::OnInputEvent(const TInputInterface::InputEvent *a_pEvent)
+void ALevelSelectScreen::OnInputEvent(const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE)) {
         if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_GONE_DOWN)
-            TUnk80195698::ms_pSingleton->OnButton(*a_pEvent);
+            ACheatManager::ms_pSingleton->OnButton(*a_pEvent);
     }
 }
 
-TBOOL TUnk7F00C614::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
+TBOOL ALevelSelectScreen::ProcessInput(const TInputInterface::InputEvent *a_pEvent)
 {
     if (a_pEvent->m_pSource->IsDown(TInputDeviceController::BUTTON_SHOULDER_LEFT_1) == TTRUE ||
         a_pEvent->m_pSource->IsDown(TInputDeviceKeyboard::KEY_GRAVE))
         return TTRUE;
 
-    TINT iCommand = TUnk7F20EFA4::GetCommand(a_pEvent);
+    TINT iCommand = AGUIMenu::GetCommand(a_pEvent);
     TBOOL bPass = TFALSE;
     if (a_pEvent->m_eEventType == TInputInterface::EVENT_TYPE_REPEAT)
         bPass = HandleCommand(iCommand, a_pEvent);
     if (bPass == TTRUE)
-        return TUnk7F00B270::ProcessInput(a_pEvent);
+        return AMainMenuScreen::ProcessInput(a_pEvent);
     return TFALSE;
 }
 
-TBOOL TUnk7F00C614::HandleCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL ALevelSelectScreen::HandleCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TBOOL bResult = TTRUE;
 
@@ -140,7 +140,7 @@ TBOOL TUnk7F00C614::HandleCommand(TINT a_iCommand, const TInputInterface::InputE
 
 void LevelChosenCallback(void *a_pData);
 
-void TUnk7F00C614::BuildPage()
+void ALevelSelectScreen::BuildPage()
 {
     m_pMenu->SetHint(T2Locale::ms_pSingleton->GetString(0x11A));
 
@@ -155,9 +155,9 @@ void TUnk7F00C614::BuildPage()
 
         pEntry->m_iIndex = iLevel;
         pEntry->m_pScreen = this;
-        TUnk7F038B90 *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
+        AGUIMenuEntry *pItem = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(GetLevelText(iLevel)),
                                                    LevelChosenCallback, pEntry, TUnk801956C0::ms_pUnk801956C4,
-                                                   TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
+                                                   AHudData::ms_pSingleton->m_pUnk2C->m_fUnk68, -1.0f);
         if (pSave->GetLevel() >= pEntry->m_iIndex) {
             pItem->SetEnabled(TTRUE);
             m_iNumShown++;
@@ -166,24 +166,24 @@ void TUnk7F00C614::BuildPage()
         }
     }
 
-    TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     m_pMenu->LayOut(m_iSelected, pColours->m_fUnk60, pColours->m_fUnk64, pColours->m_fUnk70, 50.0f);
-    m_pMenu->m_pUnkC->SetGlowAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
-    m_pMenu->m_pUnkC->SetTextAlpha(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pUnkC->SetGlowAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
+    m_pMenu->m_pUnkC->SetTextAlpha(AHudData::ms_pSingleton->m_pUnk2C->m_fUnk74);
     m_pMenu->m_pUnkC->m_iUnkB0 = 1;
     CreateArrows();
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
 // The entries' callback: a_pData is the entry's Entry (screen, level).
 void LevelChosenCallback(void *a_pData)
 {
-    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
-    static_cast<TUnk7F00C614 *>(pEntry->m_pScreen)->m_iLevel = pEntry->m_iIndex;
+    AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
+    static_cast<ALevelSelectScreen *>(pEntry->m_pScreen)->m_iLevel = pEntry->m_iIndex;
     pEntry->m_pScreen->m_iUnk08 = 2;
 }
 
-TBOOL TUnk7F00C614::IsNextLevelOnPage()
+TBOOL ALevelSelectScreen::IsNextLevelOnPage()
 {
     AGameProgress *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst + 1;
@@ -203,7 +203,7 @@ TBOOL TUnk7F00C614::IsNextLevelOnPage()
     return bOnPage;
 }
 
-void TUnk7F00C614::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
+void ALevelSelectScreen::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
 {
     m_iFirst = a_iFirst;
     m_iUnk44 = 0;
@@ -219,7 +219,7 @@ void TUnk7F00C614::ShowPage(TINT a_iFirst, TBOOL a_bAtTop)
     BuildPage();
 }
 
-TBOOL TUnk7F00C614::IsPreviousLevelOnPage()
+TBOOL ALevelSelectScreen::IsPreviousLevelOnPage()
 {
     AGameProgress *pSave = g_oTheApp.m_pUnk6C;
     TINT iLevel = m_iSelected + m_iFirst - 1;
@@ -239,18 +239,18 @@ TBOOL TUnk7F00C614::IsPreviousLevelOnPage()
     return bOnPage;
 }
 
-void TUnk7F00C614::CreateArrows()
+void ALevelSelectScreen::CreateArrows()
 {
     TFLOAT fWidth, fHeight;
     TVector2 oUV0, oUV1, oUV2, oUV3;
 
-    TUnk8019565C2C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk2C;
+    TUnk8019565C2C *pColours = AHudData::ms_pSingleton->m_pUnk2C;
     TUINT32 uiColour = Unk7F211480Colour(pColours->m_afUnk48[0], pColours->m_afUnk48[1], pColours->m_afUnk48[2], 1.0f);
 
     T2GUITextureSection *pMaterial = Unk7F2AECAC("LocationIcon");
 
     // The up arrow: the picture upside down.
-    m_apArrows[0] = new TUnk7F20E260();
+    m_apArrows[0] = new AGUIFadingPicture();
     m_apArrows[0]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
                                (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
     m_apArrows[0]->SetPicture(pMaterial);
@@ -262,7 +262,7 @@ void TUnk7F00C614::CreateArrows()
     m_apArrows[0]->m_oPicture.SetUV(&oUV2, &oUV3, &oUV0, &oUV1);
 
     // The down arrow.
-    m_apArrows[1] = new TUnk7F20E260();
+    m_apArrows[1] = new AGUIFadingPicture();
     m_apArrows[1]->SetSize((TFLOAT)(pMaterial->m_iUnk10 - pMaterial->m_iUnk08),
                                (TFLOAT)(pMaterial->m_iUnk14 - pMaterial->m_iUnk0C));
     m_apArrows[1]->SetPicture(pMaterial);
@@ -293,16 +293,16 @@ void TUnk7F00C614::CreateArrows()
         m_apArrows[1]->m_uiFlags &= ~1;
     }
 
-    m_apArrows[0]->SetTransform(0.0f, -fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
-    m_apArrows[1]->SetTransform(0.0f, fHeight * TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
+    m_apArrows[0]->SetTransform(0.0f, -fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
+    m_apArrows[1]->SetTransform(0.0f, fHeight * AHudData::ms_pSingleton->m_pUnk2C->m_fUnk5C, 0.0f);
 
     // Both arrows scaled in height.
-    m_apArrows[0]->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C);
-    m_apArrows[1]->m_oTransform.Scale(1.0f, TUnk8019565C::ms_pSingleton->m_pUnk2C->m_fUnk6C);
+    m_apArrows[0]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk6C);
+    m_apArrows[1]->m_oTransform.Scale(1.0f, AHudData::ms_pSingleton->m_pUnk2C->m_fUnk6C);
 }
 
 
-void TUnk7F00C614::DeleteArrows()
+void ALevelSelectScreen::DeleteArrows()
 {
     for (TINT i = 0; i < 2; i++) {
         if (m_apArrows[i]) {
@@ -320,5 +320,5 @@ void OpenAllLevels()
     g_oTheApp.m_pUnk6C->m_aUnk00[2] = 0xF;
     AGameState *pState = AGameStateController::ms_pSingleton->GetCurrentState();
     if (pState->IsA(&AFrontEndMainMenuState::ms_oClass) == TTRUE)
-        static_cast<TUnk7F00C614 *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->ShowPage(0, TTRUE);
+        static_cast<ALevelSelectScreen *>(static_cast<AFrontEndMainMenuState *>(pState)->m_pUnk58)->ShowPage(0, TTRUE);
 }

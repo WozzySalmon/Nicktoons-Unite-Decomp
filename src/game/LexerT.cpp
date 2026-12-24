@@ -217,7 +217,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                     iChar = peek();
                 }
                 s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-                return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
+                return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TStringPools::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
             }
 
             if (peek(1) == '*') {
@@ -245,7 +245,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
                     }
                 } while (iDepth != 0);
                 s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-                return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
+                return Token(TFileLexer::TOKEN_COMMENT, m_iLine, TPString8::Create(TStringPools::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
             }
         }
     }
@@ -264,7 +264,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         }
 
         s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
-        return Token(TFileLexer::TOKEN_IDENT, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
+        return Token(TFileLexer::TOKEN_IDENT, m_iLine, TPString8::Create(TStringPools::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
     }
 
     if (LEXER_ISDIGIT(iChar) || iChar == '-' || (iChar == '.' && LEXER_ISDIGIT(peek(1)))) {
@@ -427,7 +427,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
         advance();
         s_acTFileLexerUTF8WordBuffer[iLength] = '\0';
         TokenType eType = bInclude ? TFileLexer::TOKEN_INCLUDE : TFileLexer::TOKEN_STRING;
-        return Token(eType, m_iLine, TPString8::Create(TUnk80196050::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
+        return Token(eType, m_iLine, TPString8::Create(TStringPools::GetTPString8Pool(), s_acTFileLexerUTF8WordBuffer));
     }
 
     switch (iChar) {
@@ -463,7 +463,7 @@ TFileLexerUTF8::Token TFileLexerUTF8::get_next_token()
 
 void TFileLexerUTF8::Define(const TCHAR *a_szDefinition)
 {
-    TPString8 strDefinition = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_szDefinition);
+    TPString8 strDefinition = TPString8::Create(TStringPools::GetTPString8Pool(), a_szDefinition);
     TBOOL bFound;
     DefineArray::Iterator it = m_aDefines.FindInsertIndex(strDefinition, bFound);
     if (!bFound)

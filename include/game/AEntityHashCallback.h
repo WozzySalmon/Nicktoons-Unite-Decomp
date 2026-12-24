@@ -3,7 +3,7 @@
 
 // The filter AEntityHash's searches call for each candidate. Its vtable
 // ({0, 0, 0, __pure_virtual, 0, 0}) is written only by game/AEntityHash.cpp
-// (#pragma implementation), after TUnk7F076068's, though no code stores it.
+// (#pragma implementation), after AExcludeEntityCallback's, though no code stores it.
 #pragma interface
 
 #include "toshi/Defines.h"

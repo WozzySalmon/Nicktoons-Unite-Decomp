@@ -10,10 +10,10 @@
 #include "game/ASBL1RebelFindingState.h"
 #include "game/ABikiniBottomRebelEntity.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195D08.h"
+#include "game/ASubquestItemManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk801959B8.h"
-#include "game/TUnk8019565C.h"
+#include "game/ACounterHudElement.h"
+#include "game/AHudData.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
@@ -35,8 +35,8 @@ ASBL1RebelFindingState::~ASBL1RebelFindingState()
 
 void ASBL1RebelFindingState::OnInsertion()
 {
-    TUnk80195D08::ms_pSingleton->m_iUnk14 = 0;
-    TUnk80195D08::ms_pSingleton->ClearTokens();
+    ASubquestItemManager::ms_pSingleton->m_iUnk14 = 0;
+    ASubquestItemManager::ms_pSingleton->ClearTokens();
     TUnk80195958::ms_pSingleton->m_pUnk60->Show();
     TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
     TUnk80195958::ms_pSingleton->m_pUnk60->ShowCounter(1);
@@ -53,7 +53,7 @@ void ASBL1RebelFindingState::OnInsertion()
     }
 
     FormatTags(m_wszText, 0x40, 0xBF, PPropertyValue(m_vecRebels.Size()));
-    ShowMessage(m_wszText, TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    ShowMessage(m_wszText, AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
     AMiniGameState::OnInsertion();
 }
 
@@ -106,7 +106,7 @@ void ASBL1RebelFindingState::StartGame()
 
 void ASBL1RebelFindingState::OnAllFound()
 {
-    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
+    ShowMessage(T2Locale::ms_pSingleton->GetString(0xC2), AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 400);
     m_iState = 3;
     m_fTimer = 4.0f;
 }

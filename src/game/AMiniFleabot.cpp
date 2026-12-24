@@ -24,17 +24,17 @@
 #include "game/AModelInstance.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/TUnk7F16D5C4.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AAIJumpTrajectory.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/TUnk7F1F6E64.h"
 #include "game/TUnk80195B58.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AAINetwork.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195DB8.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AProjectileFleabotBomb.h"
 #include "game/AProjectile.h"
 #include "game/AEntityHash.h"
@@ -59,7 +59,7 @@ extern TPString8 lbl_80196FCC __asm__("lbl_80196FCC");
 extern TPString8 lbl_80196F48;
 extern TPString8 lbl_80196F14 __asm__("lbl_80196F14");
 extern TPString8 lbl_80196F18 __asm__("lbl_80196F18");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern TPooledString8 *lbl_80197220 __asm__("lbl_80197220");
 extern TPooledString8 *lbl_80197244 __asm__("lbl_80197244");
 extern const TFLOAT lbl_801984C8;
@@ -74,7 +74,7 @@ AMiniFleabot::AMiniFleabot()
       m_fUnk48C(0.0f),
       // The effect's second argument is loaded as an integer, as in
       // AProjectileAirBlastGrenade and AProjectileFreezeRayCharged.
-      m_oUnk490(0.5f, 0.0f), m_oUnk4B0(lbl_80196F48, TUnk8019599C::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
+      m_oUnk490(0.5f, 0.0f), m_oUnk4B0(lbl_80196F48, AGameplayData::ms_pSingleton->m_pUnk34->m_iUnk04, 0.25f)
 {
     m_oModelRefs[0] = TNULL;
     m_oModelRefs[1] = TNULL;
@@ -188,7 +188,7 @@ void AMiniFleabot::UpdateJump(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(GetTranslation(), vTarget) + GetUnk80();
     TVector4 vStart = GetCentre() - GetFacing() * 0.3f;
 
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     ACollisionObject *pHit1 = ACollisionManager2::GetSingleton()->CollideRay(GetCentre(), vDirection, fDistance, &oHits,
                                                                    GetUnk20(), TNULL, TNULL, -0x93, 4);
@@ -314,7 +314,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         ANTCharEntity *pChar = this;
         oMatrix.GetTranslation(vGun);
         vDirection = pChar->GetFacing();
-        m_pUnk478 = (AProjectileFleabotBomb *)TUnk80195C20::ms_pSingleton->Fire(0x18, vGun, vDirection);
+        m_pUnk478 = (AProjectileFleabotBomb *)AProjectileManager::ms_pSingleton->Fire(0x18, vGun, vDirection);
         if (m_pUnk478 != TNULL) {
             m_fUnk470 = 0.0f;
             m_pUnk478->m_pOwner40 = pChar;
@@ -325,7 +325,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
     case 0x60:
         if (m_pAnimD0->IsPlayingAnimation(lbl_801970EC) == 0)
             m_pAnimD0->PlayAnimation(lbl_801970EC);
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         m_vUnk460 = m_vTranslation;
         m_iUnk408 = 0;
         PlanJump();
@@ -348,7 +348,7 @@ void AMiniFleabot::PlayStateAnimation(TINT a_iUnk)
         oMatrix.GetTranslation(vFoot);
         StartShockwave();
         m_oComponents.m_pMotor->SetVelocity(TVector4::VEC_ZERO);
-        TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
+        AParticleManager::ms_pSingleton->StartEffect(lbl_80196F44, m_vTranslation, TVector4::VEC_NEGY, TTRUE);
         return;
     }
     case 0x61:
@@ -401,7 +401,7 @@ void AMiniFleabot::PlanJump()
     } else {
         TFLOAT fDistance = 1.0f;
         vDirection = GetFacing();
-        TUnk7F074AC0 &rComponents = m_oComponents;
+        AEntityComponentList &rComponents = m_oComponents;
         AAINode *pBest = TNULL;
         if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
             rComponents.GetBehaviour()->GetEnemyPosition(&vDirection);
@@ -450,7 +450,7 @@ void AMiniFleabot::PlanJump()
             }
 
             TFLOAT fLength = 0.1f;
-            TUnk7F063540Hits oHits;
+            ACollisionHitList oHits;
             if (ACollisionManager2::GetSingleton()->CollideRay(pNode->m_vPosition + TVector4::VEC_NEGY * 0.05f,
                                                           TVector4::VEC_POSY, fLength, &oHits, TNULL, TNULL, 1, 0x40,
                                                           0x27) != TNULL)
@@ -478,7 +478,7 @@ void AMiniFleabot::PlanJump()
                 m_oUnk420.GetPosition(vNext, fTime);
                 fLength = TVector4::Distance(vStart, vNext);
                 fLength += GetUnk80();
-                TUnk7F063540Hits oPathHits;
+                ACollisionHitList oPathHits;
                 ACollisionObject *pHit = ACollisionManager2::GetSingleton()->CollideRay(
                     vStart, vNext - vStart, fLength, &oPathHits, TNULL, TNULL, 0x28, -0x93, 0x27);
                 if (pHit != TNULL) {
@@ -564,7 +564,7 @@ void AMiniFleabot::StartShockwave()
                 oMatrix.LookAtDirection(vNormal, TVector4::VEC_POSZ);
 
                 TVector4 vPosition = vHit;
-                vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
+                vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
                 oMatrix.SetTranslation(vPosition);
                 m_oUnk4B0.StartDelayed(oMatrix);
 

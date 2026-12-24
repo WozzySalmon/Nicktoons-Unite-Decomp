@@ -6,7 +6,7 @@
 #include "toshi/TMath.h"
 
 // The effect (constructor fn_7F2204E4, vtable lbl_800A57A8, 0x1C0 bytes).
-class TUnk7F2204E4 : public TUnk7F226548 {
+class TUnk7F2204E4 : public ASplashParticles {
 public:
     TUnk7F2204E4();
     virtual ~TUnk7F2204E4();
@@ -17,7 +17,7 @@ public:
     virtual TBOOL Update(TFLOAT a_fDelta);          // slot 13
     virtual void Render();                          // slot 14
     virtual TBOOL IsType(const TString8 &a_rName) { return a_rName.Compare("milk_particles") == 0; } // slot 15
-    virtual TUnk7F221854 *Create() { return new TUnk7F2204E4(); }          // slot 16
+    virtual AParticleSystemBase *Create() { return new TUnk7F2204E4(); }          // slot 16
     virtual TINT GetType() { return 10; }                                  // slot 17
 
     // Copies the view's four corner vectors and normalises them.
@@ -51,12 +51,12 @@ void TUnk7F2204E4::InitParticles()
     m_iUnk150 = 0;
     m_usUnkCC = m_usCount = 0;
     CopyViewCorners();
-    TUnk7F226548::InitParticles();
+    ASplashParticles::InitParticles();
 }
 
 void TUnk7F2204E4::Reset()
 {
-    TUnk7F226548::Reset();
+    ASplashParticles::Reset();
 }
 
 void TUnk7F2204E4::CopyViewCorners()
@@ -93,13 +93,13 @@ void TUnk7F2204E4::SetCapacity(TINT a_iCount)
     TUINT16 usCount = a_iCount;
     for (TINT i = 0; i < (TINT)m_oUnk1A4.GetCapacity(); i++)
         m_oUnk1A4[i] = 0.0f;
-    TUnk7F226548::SetCapacity(a_iCount);
+    ASplashParticles::SetCapacity(a_iCount);
     m_usUnkCC = usCount;
 }
 
 TBOOL TUnk7F2204E4::Update(TFLOAT a_fDelta)
 {
-    TBOOL bResult = TUnk7F226548::Update(a_fDelta);
+    TBOOL bResult = ASplashParticles::Update(a_fDelta);
     TINT iCount = m_usCount - m_iUnk150;
     for (TINT i = 0; i < iCount; i++)
         m_oUnk1A4[m_iUnk150 + i] = a_fDelta;
@@ -108,21 +108,21 @@ TBOOL TUnk7F2204E4::Update(TFLOAT a_fDelta)
 }
 
 
-// TUnk7F2220F8::Unk15 with the corners moved along the curve.
+// APagedParticles::Unk15 with the corners moved along the curve.
 void TUnk7F2204E4::Render()
 {
     if (m_usUnk2 == 0)
         return;
     TINT iSize;
     TINT iDone = 0;
-    TUINT16 uiVerticesLeft = TUnk7F221854Batch::GetQuadVertices(m_usUnk2);
+    TUINT16 uiVerticesLeft = AParticleQuadBatch::GetQuadVertices(m_usUnk2);
     TUINT i = 0;
     TINT iFrame = 0;
     TVector4 vCorner0, vCorner2, vCorner1, vCorner3;
     do {
         ASysMesh::LockBuffer oLock;
         TINT iMin = GetDataSize(1);
-        TUnk7F221854Batch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
+        AParticleQuadBatch *pBatch = GetBatch(g_pUnk7F221854View, uiVerticesLeft, iMin, m_iUnk24);
         if (!pBatch) {
             iDone = 1;
             continue;
@@ -134,7 +134,7 @@ void TUnk7F2204E4::Render()
             iSize = m_usUnk2 - i;
             iDone = 1;
         }
-        uiVerticesLeft -= TUnk7F221854Batch::GetQuadVertices(iSize);
+        uiVerticesLeft -= AParticleQuadBatch::GetQuadVertices(iSize);
         for (TINT j = 0; j < iSize; j++) {
             TINT iVertex = j * 4;
             TINT iVertex1 = iVertex + 1;
@@ -196,6 +196,6 @@ void TUnk7F2204E4::Render()
             pBatch->m_pPositions[iVertex2].Add(vCorner2.AsVector3(), rPos.AsVector3());
             pBatch->m_pPositions[iVertex3].Add(vCorner3.AsVector3(), rPos.AsVector3());
         }
-        pBatch->Advance(TUnk7F221854Batch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
+        pBatch->Advance(AParticleQuadBatch::GetQuadVertices(iSize), pBatch->WriteQuadIndices(iSize));
     } while (!iDone);
 }

@@ -10,7 +10,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   destructors before the base's `ms_pSingleton = TNULL`: list members that
   clear themselves (`T2SList`, `~T2SList() { Clear(); }`), not `Clear()`
   calls written in the body (those leave `li r0,0` next to the store).
-  (game/Unk7F055728.cpp `_._12TUnk80195870`, game/Unk7F037D6C.cpp.)
+  (game/Unk7F055728.cpp `_._18AStaticMeshManager`, game/Unk7F037D6C.cpp.)
 
 <!-- archive: L114-L119 -->
 - **Constructors return `this`:** `m_p = new T; if (!m_p->Init()) return;`
@@ -18,7 +18,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `r3` clobbered by a call (no `mr r3, rThis` before `blr`), or that assigns a
   member with `operator=` instead of constructing it, is a method, not a
   constructor (AWeaponPhaseShift's `fn_7F1948BC`, once misnamed
-  `__12TUnk7F1948BCiPCciii`).
+  `__11AWeaponSlotiPCciii`).
 
 <!-- archive: L120-L125 -->
 - **One destruction loop per member array:** a class with `T m_a[4]; T m_b[4];`
@@ -78,7 +78,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   its members are. When the original stores the vtable before calling the
   constructors of members (`TString16` at 0x3C-0x5C), those members belong
   to the class with the vtable, not to a base class without one
-  (TUnk7F20EFA4: a made-up base holding all the data stored the vtable
+  (AGUIMenu: a made-up base holding all the data stored the vtable
   after the strings).
 
 <!-- archive: L160-L162 -->
@@ -92,7 +92,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   join: after `m_p->RemoveFromParent(); delete m_p;` the 0 stored by the next
   `RemoveFromParent` is reused from a saved register, while the `if (m_p)`
   form loads it again with `li r0,0` (one extra instruction).
-  `TUnk7F20EFA4`'s destructor needs the plain form for its last two members
+  `AGUIMenu`'s destructor needs the plain form for its last two members
   and the `if` form for the members before them.
 
 <!-- archive: L170-L175 -->
@@ -160,7 +160,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   using it, give the element type (and the holder) a constructor instead of
   writing the loop. Units that only matched with a pointer alias to the local
   (`T *p = &oLocal;`) often match without it once the constructor is real
-  (TUnk7F0649Hit / TUnk7F063540Hits in 34 game units).
+  (ACollisionHitRecord / ACollisionHitList in 34 game units).
 
 <!-- archive: L217-L222 -->
 - **`delete[]` in an inline function:** A `delete[]` of a class array inside an
@@ -247,7 +247,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **Offering a template instance with an inline destructor:** a template function is emitted by the first unit whose code uses it, even in an inline function that is never emitted. Defining `inline Foo::~Foo() {}` in a unit's `.cpp` (when the header declares it out of line) makes that unit offer the member vector's `Clear` (`Unk7F087F70.cpp`, `Unk7F08ADB0.cpp`).
 
 <!-- archive: L1016-L1017 -->
-- **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~TUnk7F1DB3D8`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
+- **A member destructor inlined into another** (`~TUnk7F1DB0E0` into `~AWalkerGrabBeam`): define the base and derived destructors in the class body (`virtual ~X() {}`). Out of line they become calls. The class keeps its vtable store (the base's), which is the first store in the inlined body.
 
 ## A float constant used several times in a constructor
 
@@ -271,7 +271,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from the camera controller unit (Init)
 
 <!-- archive: L1085-L1085 -->
-- Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied). The same holds for a `T2SList` (inline `Begin`/`End`): `li r0,0; stw r0,0xc(r1); stw r0,0x8(r1)`, then the loop reads both iterators from the stack and tests the `TBOOL` that `operator!=` returns (`li r11,1; cmpw; bne; li r11,0; cmpwi r11,0`). That is `Iterator it; Iterator itEnd; for (it = l.Begin(), itEnd = l.End(); it != itEnd; it++)`. A following `while (l.Begin() != l.End()) delete PopFront();` whose test reads `Begin` through the list's address in a register (`addi r31,r28,0x328` ... `lwz r0,0(r31)`) is the list's inline `l.DeleteAll()` (TUnk80195870 `ClearItems`).
+- Loops over a `T2DList` with the original's `bl Begin; bl End` shape need `Iterator it; Iterator end;` declared first (their default constructor zero-stores both) and `it = list.Begin(); end = list.End();` (each result is built in a temporary, then copied). The same holds for a `T2SList` (inline `Begin`/`End`): `li r0,0; stw r0,0xc(r1); stw r0,0x8(r1)`, then the loop reads both iterators from the stack and tests the `TBOOL` that `operator!=` returns (`li r11,1; cmpw; bne; li r11,0; cmpwi r11,0`). That is `Iterator it; Iterator itEnd; for (it = l.Begin(), itEnd = l.End(); it != itEnd; it++)`. A following `while (l.Begin() != l.End()) delete PopFront();` whose test reads `Begin` through the list's address in a register (`addi r31,r28,0x328` ... `lwz r0,0(r31)`) is the list's inline `l.DeleteAll()` (AStaticMeshManager `ClearItems`).
 
 ## Idioms found in the Unk7F21863C pieces
 
@@ -358,8 +358,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   schedules the preceding copy differently from the one-argument `Negate3()`.
 
 <!-- archive: L1329-L1332 -->
-- **A class passed by value mangles with `G`:** `f(TUnkCommand)` is
-  `f__...G11TUnkCommand`, not `...11TUnkCommand`. The caller copies the
+- **A class passed by value mangles with `G`:** `f(ADeviceCommand)` is
+  `f__...G14ADeviceCommand`, not `...14ADeviceCommand`. The caller copies the
   object to a stack temporary and passes its address (a returned temporary
   is passed without the copy).
 
@@ -389,7 +389,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **TRef copy vs TRef from a pointer:** the copy constructor stores the
   null *before* it reads the source pointer; `TRef(T *)` reads the pointer
   first (an inline's argument is evaluated before its body). The order in
-  the original told that `TUnk7F0247A4::m_pNamedAnimationSet` is a
+  the original told that `AToshiAnimationInterface::m_pNamedAnimationSet` is a
   `TRef<ANamedAnimationSet>` member (its destructor's release is then the
   member's own: after jump threading it has the shape of `Release()`).
 
@@ -462,24 +462,24 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1826-L1831 -->
 - **A member array destroyed in a singleton destructor:** the original has
   two shapes. ACrystal (static `ms_pSingleton`) computes the array start in
-  `r0` and copies it (`addic. r0,this,off` ... `mr r29,r0`); TUnk80195D50 and
-  TUnk80195D60 (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
+  `r0` and copies it (`addic. r0,this,off` ... `mr r29,r0`); AShockwaveManager and
+  AWaterSplashManager (`TSingleton<T>`) use `addic. r30,r29,off` directly. ProDG
   3.5-3.8.1 give only the first shape for both.
 
 <!-- archive: L1834-L1834 -->
 - **Order of inline functions that only a vtable needs (end of a unit):** GCC 2.95 (`cp/decl2.c`, `finish_file`) writes saved inline functions in the order their bodies were finished (`mark_inline_for_output`), keeping those a written vtable references. A template class's in-class member is finished when it is first used, not when its vtable is written. So an inline constructor in a header can pull in a template's destructor early: in game/Unk7F0115C4.cpp, `AInputCommandArray`'s inline constructor in `AInputMapManager.h` finished `~T2DynamicVector<int>` before the event's `ThrowGlobal`, and the two came out swapped. Defining that constructor inline in the unit, after `ThrowGlobal`, fixed it. Vtables themselves come out in the reverse of their classes' declaration order.
 
 <!-- archive: L1835-L1835 -->
-- **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/AMusicManager.cpp, game/TUnk80195F10.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.
+- **A base class's vtable and destructor too late at the end of a unit:** when a base class has only inline virtuals and its derived classes' constructors are inlined into out-of-line functions, the inlined constructors only store the derived vtable, so nothing out of line uses the base vtable. GCC then writes the base vtable after the inline functions' constants and its destructor after every other inline function. The original usually has the base vtable with the others and its destructor first: an out-of-line function (removed by the linker) used it. A `TSTRIPPED` stand-in that calls the destructor directly, `p->TBase::~TBase();`, gives both (game/AMusicManager.cpp, game/AAssetStreaming.cpp). Declaring the destructor in the class and defining it in the .cpp gets the order right, but the derived destructors then call it instead of inlining it.
 
 <!-- archive: L1836-L1836 -->
-- **`__asm__` labels on class template members are ignored:** the instance gets the template-mangled name (`Pop__t14T2DynamicStack1Z...`) and the call goes unresolved. Put the functions that have fixed names (a non-template class's constructor, `Push`, `Pop`) in a non-template base class and derive the template from it (TUnk7F1ACA78.h).
+- **`__asm__` labels on class template members are ignored:** the instance gets the template-mangled name (`Pop__t14T2DynamicStack1Z...`) and the call goes unresolved. Put the functions that have fixed names (a non-template class's constructor, `Push`, `Pop`) in a non-template base class and derive the template from it (ALevelArea.h).
 
 <!-- archive: L1843-L1843 -->
 - **How many times a vector result is copied tells the form:** `(a - b).MagnitudeSq()` and `TVector4 v = a - b;` copy the operator's result once (into the temporary or the variable); `TVector4 v; v = a - b;` copies it twice (result, return temporary, then `operator=`), as in ANTCharEntity's trail sampler fn_7F07EC88.
 
 <!-- archive: L1856-L1856 -->
-- **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `TUnkHudPair`).
+- **Small structs passed by value:** a plain 8-byte struct passed by value is loaded into registers at the callee's entry (`lwz rA,0(r5); lwz rB,4(r5)`). The original keeps the pointer and copies the struct word by word into a new stack copy when passing it on, which needs a user copy constructor that copies the whole object (`T(const T &o) { *this = o; }`); a member-by-member float copy gives `lfs`/`stfs` (game/ACamera.cpp `AHudPair`).
 
 <!-- archive: L1903-L1906 -->
 - **A zeroing loop before a constructor's body can be the array's element
@@ -514,7 +514,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - With plain `TUINT32` fields in the mem-initialiser list, the same stores
   go through a base register (`addi r9, r1, 8; stw rX, 0xc(r9)`), so they
   are not seen as dead. The constants stay live and are hoisted into saved
-  registers, which grows the frame (`TUnk7F213EE8::Init`: 608 vs 600
+  registers, which grows the frame (`AGUIMenuSlider::Init`: 608 vs 600
   instructions, frame 224 vs 200).
 
 <!-- archive: L2232-L2237 -->
@@ -546,7 +546,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   scheduling pass, so each array's stores stay in order (count, grow size,
   allocated count, then data) and two arrays are not interleaved. Without
   the constructor the branch folds early and the scheduler mixes the two
-  arrays' stores. Nicktoons Unite!'s HUD manager (TUnk80195DE0: its
+  arrays' stores. Nicktoons Unite!'s HUD manager (AInGameHud: its
   destructor matched once the icon items had both).
 
 ## Struct copies into locals, and loop counters

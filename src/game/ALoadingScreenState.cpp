@@ -6,7 +6,7 @@
 #include "game/AApplication.h"
 #include "game/ALoadingScreenState.h"
 #include "game/AGUISystem.h"
-#include "game/TUnk7F06A114.h"
+#include "game/ALevelWorld.h"
 #include "game/TUnk801956C0.h"
 
 TDEFINE_CLASS(ALoadingScreenState, ANTGameState, 0x10000, 4);
@@ -61,12 +61,12 @@ void ALoadingScreenState::OnInsertion()
     m_iUnkD8 = g_oTheApp.GetUnkD0Flag();
     g_oTheApp.SetUnkD0Flag(iZero);
 
-    m_pUnk58 = new TUnk7F06A114((const TUnk7F06A114Params *)&m_oUnk5C, m_iUnkAC);
-    TUnk80195F10::ms_pSingleton->m_iUnk414 = iZero;
+    m_pUnk58 = new ALevelWorld((const TUnk7F06A114Params *)&m_oUnk5C, m_iUnkAC);
+    AAssetStreaming::ms_pSingleton->m_iUnk414 = iZero;
 
     pRoot = lbl_80196140->m_pRootElement;
 
-    TUnk7F03800C *pPicture = m_pPictureB4;
+    AGUIBackdrop *pPicture = m_pPictureB4;
     if (pPicture) {
         pPicture->Unk7F2AC218();
         pPicture->m_pParent = (T2GUIElement *)iZero;
@@ -74,7 +74,7 @@ void ALoadingScreenState::OnInsertion()
     }
 
     iGroup = 0;
-    m_pPictureB4 = new TUnk7F03800C();
+    m_pPictureB4 = new AGUIBackdrop();
     pRoot->AddChildHead(m_pPictureB4);
 
     TString8 oString((T2Allocator *)TNULL);
@@ -171,8 +171,8 @@ void ALoadingScreenState::OnInsertion()
     pParent->AddChildTail(m_pTextD4);
     m_pTextD4->m_iUnk3C = iColour;
 
-    m_iUnkDC = TUnk801956B4::ms_pSingleton->m_iUnkEC;
-    TUnk801956B4::ms_pSingleton->m_iUnkEC = 1;
+    m_iUnkDC = AJoinManager::ms_pSingleton->m_iUnkEC;
+    AJoinManager::ms_pSingleton->m_iUnkEC = 1;
 }
 
 void ALoadingScreenState::OnRemoval()
@@ -214,7 +214,7 @@ void ALoadingScreenState::OnRemoval()
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnkC4);
     m_iUnkC4 = 0;
     Unk7F2AEFB4();
-    TUnk801956B4::ms_pSingleton->m_iUnkEC = m_iUnkDC;
+    AJoinManager::ms_pSingleton->m_iUnkEC = m_iUnkDC;
 }
 
 void ALoadingScreenState::SetProgress(TFLOAT a_fDeltaTime)

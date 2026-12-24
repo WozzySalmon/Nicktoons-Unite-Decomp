@@ -53,8 +53,8 @@ public:
 // The singleton's lookup and unregister functions.
 class TUnk801958A0 {
 public:
-    TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__12TUnk7F05EF50RC8TString8");
-    void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__12TUnk7F05EF50P14AModelInstance");
+    TUnk7F05F25C *CreateInstance(const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
+    void DestroyInstance(TUnk7F05F25C *a_pObject) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
     static TUnk801958A0 *ms_pSingleton __asm__("lbl_801958A0");
 };
@@ -67,7 +67,7 @@ public:
     TModelCollisionData *GetCollisionData() __asm__("GetCollisionData__15ACollisionModel");
     // The searches of one mesh (OPCODE unit): the list is the one being
     // searched, then the caller's arguments.
-    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP16TUnk7F063540Hitsi");
+    TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2PfP17ACollisionHitListi");
     TBOOL CollideRay(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4) __asm__("CollideRay__15ACollisionModelP23ACollisionModelInstanceP8TVector4T2Pfi");
     TBOOL CollideSphere(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5) __asm__("CollideSphere__15ACollisionModelP23ACollisionModelInstanceP8TVector4PfT2iP18TUnk7F065644Filter");
     TBOOL CollideSweptBox(ACollisionModelInstance *a_pList, TINT a_i1, TINT a_i2, TINT a_i3, TINT a_i4, TINT a_i5, TFLOAT a_f1, TINT a_i6, TINT a_i7, TINT a_i8) __asm__("CollideSweptBox__15ACollisionModelP23ACollisionModelInstanceP8TVector4N22PfT2fT5iP18TUnk7F065644Filter");

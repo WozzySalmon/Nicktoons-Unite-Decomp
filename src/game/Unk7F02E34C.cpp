@@ -1,12 +1,12 @@
-// Unit 0x7F02F338-0x7F02FE88: AVibrationManager (the singleton at lbl_801956B8) and TUnk7F02FA7C.
+// Unit 0x7F02F338-0x7F02FE88: AVibrationManager (the singleton at lbl_801956B8) and AVibratorManager.
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/TObject.h"
-#include "game/TUnk801956B4.h"
+#include "game/AJoinManager.h"
 #include "game/AVibrationManager.h"
-#include "game/TUnk7F02FA7C.h"
+#include "game/AVibratorManager.h"
 #include "game/AGUIAudioContext.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk801956C0.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
@@ -18,7 +18,7 @@
 #include "toshi/TInputDeviceController.h"
 
 // Other units' functions and objects.
-TUnk7F02FA7C *TUnk7F02FA7C::ms_pSingleton = TNULL;
+AVibratorManager *AVibratorManager::ms_pSingleton = TNULL;
 
 // The ten controller-glyph tables in this unit's .data. The first has four
 // records, the others two; the values are the floats the game uses for the
@@ -151,9 +151,9 @@ void AVibrationManager::Update(TFLOAT a_fDeltaTime)
             }
         }
     }
-    if (TUnk801956A0::IsSingletonCreated() == TTRUE && TUnk80195D14::IsSingletonCreated() == TTRUE) {
-        TUnk801956A0 *pInput = TUnk801956A0::ms_pSingleton;
-        TUnk80195D14 *pManager = TUnk80195D14::ms_pSingleton;
+    if (AInputDeviceManager::IsSingletonCreated() == TTRUE && APlayerManager::IsSingletonCreated() == TTRUE) {
+        AInputDeviceManager *pInput = AInputDeviceManager::ms_pSingleton;
+        APlayerManager *pManager = APlayerManager::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
             TINT iIndex = ai00[i];
             APlayerEntity *pPlayer = pManager->GetPlayer(i);
@@ -298,13 +298,13 @@ TFLOAT AVibrationManager::GetEffectLength(TINT a_iIndex)
 
 TBOOL AVibrationManager::GetEffect(TINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
 {
-    TUnk7F02FA7C *pSingleton = TUnk7F02FA7C::ms_pSingleton;
+    AVibratorManager *pSingleton = AVibratorManager::ms_pSingleton;
     if (pSingleton != TNULL)
         return pSingleton->GetPattern(a_iIndex, a_ppSounds, a_pCount);
     return TFALSE;
 }
 
-TUnk7F02FA7C::TUnk7F02FA7C()
+AVibratorManager::AVibratorManager()
 {
     m_pEntries = TNULL;
     m_iCount = 0;
@@ -312,12 +312,12 @@ TUnk7F02FA7C::TUnk7F02FA7C()
     ms_pSingleton = this;
 }
 
-TUnk7F02FA7C::~TUnk7F02FA7C()
+AVibratorManager::~AVibratorManager()
 {
     ms_pSingleton = TNULL;
 }
 
-TBOOL TUnk7F02FA7C::CreateVibrators()
+TBOOL AVibratorManager::CreateVibrators()
 {
     m_pEntries = new TVibrator[4];
     m_iCount = 4;
@@ -326,15 +326,15 @@ TBOOL TUnk7F02FA7C::CreateVibrators()
     return TTRUE;
 }
 
-void TUnk7F02FA7C::UpdateVibrators(TFLOAT a_fValue)
+void AVibratorManager::UpdateVibrators(TFLOAT a_fValue)
 {
-    if (((m_iFlags & 1) || TUnk801956B4::ms_pSingleton->m_iUnkEC == 0) && !(m_iFlags & 2)) {
+    if (((m_iFlags & 1) || AJoinManager::ms_pSingleton->m_iUnkEC == 0) && !(m_iFlags & 2)) {
         for (TINT i = 0; i < m_iCount; i++)
             m_pEntries[i].Update(a_fValue);
     }
 }
 
-void TUnk7F02FA7C::DestroyVibrators()
+void AVibratorManager::DestroyVibrators()
 {
     if (m_pEntries != TNULL) {
         delete[] m_pEntries;
@@ -343,14 +343,14 @@ void TUnk7F02FA7C::DestroyVibrators()
     m_iCount = 0;
 }
 
-void TUnk7F02FA7C::SetPaused(TINT a_iValue)
+void AVibratorManager::SetPaused(TINT a_iValue)
 {
     for (TINT i = 0; i < m_iCount; i++)
         m_pEntries[i].Pause(a_iValue);
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 2) : (m_iFlags & ~2);
 }
 
-void TUnk7F02FA7C::SetEnabled(TINT a_iValue)
+void AVibratorManager::SetEnabled(TINT a_iValue)
 {
     g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0.SetFlag(a_iValue);
     for (TINT i = 0; i < m_iCount; i++) {
@@ -360,7 +360,7 @@ void TUnk7F02FA7C::SetEnabled(TINT a_iValue)
     m_iFlags = (a_iValue != 0) ? (m_iFlags | 1) : (m_iFlags & ~1);
 }
 
-TVibrator *TUnk7F02FA7C::TakeVibrator()
+TVibrator *AVibratorManager::TakeVibrator()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         if (m_pEntries[i].m_pController == TNULL) {
@@ -375,7 +375,7 @@ TVibrator *TUnk7F02FA7C::TakeVibrator()
     return TNULL;
 }
 
-TBOOL TUnk7F02FA7C::GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
+TBOOL AVibratorManager::GetPattern(TUINT a_iIndex, const TUnk800B7048Float **a_ppSounds, TINT *a_pCount)
 {
     if (a_iIndex <= 9) {
         *a_ppSounds = s_aUnk7F02FAC8Table[a_iIndex].m_pSounds;

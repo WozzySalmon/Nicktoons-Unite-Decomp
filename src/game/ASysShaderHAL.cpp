@@ -73,7 +73,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TRenderPacket *pPacket = (TRenderPacket *)a_pRenderPacket;
     ASysMesh *pMesh = static_cast<ASysMesh *>(pPacket->m_pMesh);
     TRenderInterface::GetSingleton()->GetCurrentContext();
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
 
     MakeGXMatrix(&oModelView, &pPacket->m_oModelViewMatrix);
     Unk8003E4B8(&oModelView, 0);

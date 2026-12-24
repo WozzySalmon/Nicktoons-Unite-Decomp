@@ -1,7 +1,7 @@
 #include <new>
 #include "toshi/TMemory.h"
 #include "game/TUnk7F1F5F20.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 
 TUnk7F1F5F20::TUnk7F1F5F20()
@@ -14,13 +14,13 @@ TUnk7F1F5F20::~TUnk7F1F5F20()
     if (m_oModel) {
         AModelInstance *pModel = m_oModel;
         m_oModel = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
 }
 
 void TUnk7F1F5F20::SetModel(const TString8 &a_rName)
 {
-    m_oModel = TUnk7F05EF50::ms_pSingleton->CreateInstance(a_rName);
+    m_oModel = AModelManager::ms_pSingleton->CreateInstance(a_rName);
     m_oModel->SetMatrix(TMatrix44::IDENTITY);
     m_oModel->SetVisible(0);
     m_oModel->SetBlendModeAlpha();

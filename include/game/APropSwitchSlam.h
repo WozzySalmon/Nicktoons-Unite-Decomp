@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The slam switch (0x1A0 bytes): a switch with a named animation played when
 // it is hit. The code is in src/game/APropSwitchSlam.cpp.
@@ -18,7 +18,7 @@ public:
     virtual void PostCreate();                                                                  // slot 35
     virtual TBOOL CanInteract() { return TFALSE; }                                               // slot 48
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TUINT8 m_aUnk194[0xC];   // 0x194..0x19F
 };
 

@@ -10,7 +10,7 @@
 #include "toshi/TUtil.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk7F2132F0.h"
+#include "game/AGUISpinEntry.h"
 
 
 TDEFINE_CLASS(AGoddardSlotSelect, ANTGameState, 0, 4);
@@ -28,7 +28,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_iUnk58 = 2;
 
     void *pMap = TUnk801956AC::ms_pSingleton->GetInputMap(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+        TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pMap;
 
     TFLOAT fWidth, fHeight;
@@ -43,7 +43,7 @@ AGoddardSlotSelect::AGoddardSlotSelect()
     m_pElement14C->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pElement14C);
 
-    m_pMenu148 = new TUnk7F20EFA4(3, m_pElement14C, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
+    m_pMenu148 = new AGUIMenu(3, m_pElement14C, 4, 4, 0xFF, -1, 10.0f, fWidth, fHeight);
     m_pMenu148->SetMargins(0.9f, fScale);
 }
 
@@ -88,12 +88,12 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
         break;
     case 1:
         m_pMenu148->Show(0);
-        AddChildState(new TUnk7F0147DC(0x3D8, &m_iUnk58, 2, 1));
+        AddChildState(new AQuestionDialogState(0x3D8, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 2:
         m_pMenu148->Show(0);
-        AddChildState(new TUnk7F0147DC(0x3D9, &m_iUnk58, 2, 1));
+        AddChildState(new AQuestionDialogState(0x3D9, &m_iUnk58, 2, 1));
         m_iStep144 = 5;
         break;
     case 3:
@@ -111,7 +111,7 @@ TBOOL AGoddardSlotSelect::OnUpdate(TFLOAT a_fDeltaTime)
             g_oTheApp.m_pUnk68->CopyFrom(m_pUnk60);
             g_oTheApp.m_pUnk68->m_pUnkC->m_oUnkC0 = oOptions;
             g_oTheApp.m_unk70 = m_iSlot64;
-            TUnk7F00F70C *pMenu = new TUnk7F00F70C(&m_iAnswer5C, g_oTheApp.m_pUnk68);
+            ASavePrompt *pMenu = new ASavePrompt(&m_iAnswer5C, g_oTheApp.m_pUnk68);
             pMenu->SaveGame();
             AGameStateController::ms_pSingleton->Unk7F011918(pMenu);
             m_iStep144 = 4;
@@ -144,10 +144,10 @@ void AGoddardSlotSelect::OnInsertion()
 {
     m_pMenu148->SetHint(T2Locale::ms_pSingleton->GetString(0x151));
 
-    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
 
-    // The same code as the main menu's save-slot screens' (TUnk7F00E674::Open).
+    // The same code as the main menu's save-slot screens' (ASaveSlotScreen::Open).
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
                         (TINT)(pColours->m_fUnk38 * 255.0f) << 16 |
                         (TINT)(pColours->m_fUnk3C * 255.0f) << 8 | 0xFF;
@@ -222,14 +222,14 @@ void AGoddardSlotSelect::OnInsertion()
     m_pMenu148->m_pUnkC->Unk7F21A84C(0);
 
     m_pMenu148->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
-                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
-                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
-                            (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
+                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
+                            (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
-    TUnk7F2103A4 oData;
+    AButtonHintTexts oData;
     GetMenuText(4, &oData);
 
-    TUnk7F2103A4 oCopy = oData;
+    AButtonHintTexts oCopy = oData;
     m_pMenu148->SetScrollText(&oCopy);
 
     AGameState::OnInsertion();
@@ -266,12 +266,12 @@ void AGoddardSlotSelect::UpdateEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pUnk60->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            TUnk7F211DF8 *pEntry = (TUnk7F211DF8 *)m_pMenu148->GetEntry(i);
+            AGUISaveSlot *pEntry = (AGUISaveSlot *)m_pMenu148->GetEntry(i);
             pEntry->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
-            ((TUnk7F211DF8 *)m_pMenu148->GetEntry(i))->SetUsed(0);
+            ((AGUISaveSlot *)m_pMenu148->GetEntry(i))->SetUsed(0);
         }
     }
-    m_pMenu148->LayOut(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu148->LayOut(0, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
 void SlotChosenCallback(TUnk7F1D8838Data *a_pData)

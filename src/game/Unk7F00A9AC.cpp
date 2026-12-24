@@ -1,15 +1,15 @@
 // Unit 0x7F00A9AC-0x7F00ACE8: TUnk7F00A9AC, a three-entry screen of the
-// main menu (include/game/TUnk7F00B270.h).
+// main menu (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "toshi/T2Locale.h"
 
 TUnk7F00A9AC::TUnk7F00A9AC(AFrontEndMainMenuState *a_pState)
-    : TUnk7F00B270(a_pState, 3)
+    : AMainMenuScreen(a_pState, 3)
 {
     m_iUnk08 = 4;
 }
@@ -32,7 +32,7 @@ void TUnk7F00A9AC::Open()
         m_aEntries[i].m_pScreen = this;
         m_aEntries[i].m_iIndex = i;
 
-        TUnk7F038B90 *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(aiTexts[i]), MainMenuEntryCallback, &m_aEntries[i], 0, -1.0f, -1.0f);
+        AGUIMenuEntry *pEntry = m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(aiTexts[i]), MainMenuEntryCallback, &m_aEntries[i], 0, -1.0f, -1.0f);
 
         if (i + 1 <= iNumEnabled)
             pEntry->SetEnabled(TTRUE);
@@ -41,7 +41,7 @@ void TUnk7F00A9AC::Open()
     }
 
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
 TUnk7F00A9AC::~TUnk7F00A9AC()
@@ -68,7 +68,7 @@ void TUnk7F00A9AC::Update(TFLOAT a_fDeltaTime)
         SwitchTo(new TUnk7F00E174(m_pState));
         break;
     case 3:
-        SwitchTo(new TUnk7F009F24(m_pState));
+        SwitchTo(new AOptionsScreen(m_pState));
         break;
     }
 }
@@ -89,6 +89,6 @@ TBOOL TUnk7F00A9AC::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 // The entries' callback: a_pData is one of the screen's m_aEntries.
 void MainMenuEntryCallback(void *a_pData)
 {
-    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
+    AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = pEntry->m_iIndex + 1;
 }

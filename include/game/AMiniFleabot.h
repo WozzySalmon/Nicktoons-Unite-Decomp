@@ -3,7 +3,7 @@
 
 #include "game/AEnemy.h"
 #include "game/AAIJumpTrajectory.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
@@ -77,7 +77,7 @@ public:
     TFLOAT m_fUnk48C; // 0x48C: the model's third scale
     TUnk7F1F6E64 m_oUnk490; // 0x490..0x4A3: two animated values
     TUINT8 m_aUnk4A4[0xC];  // 0x4A4..0x4AF
-    TUnk7F1E6E18 m_oUnk4B0; // 0x4B0..0x507: the shockwave effect
+    AParticleBurst m_oUnk4B0; // 0x4B0..0x507: the shockwave effect
     TUINT8 m_aUnk504[0xC];  // 0x504..0x50F
 };
 

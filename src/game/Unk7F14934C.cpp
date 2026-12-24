@@ -7,19 +7,19 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "game/TUnk7F14934C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "toshi/TString8.h"
 
 // The helper at fn_7F0D11F4 tests one pointer against the first word of the
 // argument; the code here passes 0 and the address of a model reference.
 TBOOL RefDiffers(TINT a_iUnk, TRef<class AModelInstance> *a_pRef);
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
 TUnk7F14934C::TUnk7F14934C()
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("powerupsmall", TNULL);
         m_oUnk8 = pManager->CreateInstance(oName);

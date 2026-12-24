@@ -1,14 +1,14 @@
 // game/Unk7F1DFF10.cpp (0x7F1DFF10-0x7F1E0AA8): the missile helper's shot
-// TUnk7F1DFF10 (include/game/TUnk7F1DFF10.h).
+// AShockwave (include/game/AShockwave.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
 // two HAL names after "bad_alloc".
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1DFF10.h"
+#include "game/AShockwave.h"
 #include "game/AParticle.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticleEmitter.h"
 #include "game/ACollisionManager2.h"
@@ -32,10 +32,10 @@ TFLOAT Unk7F311380(TFLOAT a_fValue) __asm__("fn_7F311380");
 static inline TFLOAT DegreesToRadians(TFLOAT a_fDegrees) { return a_fDegrees * 0.0174532942f; }
 static const TFLOAT s_fShotMaxTilt = DegreesToRadians(50.0f);
 
-TUnk7F1DFF10::TUnk7F1DFF10(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
+AShockwave::AShockwave(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk)
     : m_pParticle(TNULL), m_fUnk0C(0.0f), m_iUnk18(0), m_iMask1C(a_iMask),
-      m_oUnk20(a_rName, *(const TINT *)&TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk04,
-               TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk00)
+      m_oUnk20(a_rName, *(const TINT *)&AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk04,
+               AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk00)
 {
     m_fUnk84 = a_fUnk;
     m_fUnk88 = 0.01f;
@@ -44,11 +44,11 @@ TUnk7F1DFF10::TUnk7F1DFF10(TINT a_iMask, const TPString8 &a_rName, TFLOAT a_fUnk
     m_fUnk94 = 0.0f;
 }
 
-TUnk7F1DFF10::~TUnk7F1DFF10()
+AShockwave::~AShockwave()
 {
 }
 
-void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
+void AShockwave::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, const TVector4 &a_rPosition,
                                TINT a_iUnk2, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TFLOAT a_fUnk3, TFLOAT a_fUnk4)
 {
     m_iUnk04 = a_iUnk1;
@@ -70,14 +70,14 @@ void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, 
 
     TVector4 vNormal = TVector4::VEC_NEGY;
     TFLOAT fDistance = 3.0f;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         vPosition, TVector4::VEC_POSY, fDistance, &oHits, ((ANTWorldEntity *)a_pEntity)->m_pUnk20, TNULL, 1, -0xB1, 0x27);
     if (pHit != TNULL) {
-        TUnk7F063540HitsIterator oCur = oHits.Begin();
-        TUnk7F063540HitsIterator oEnd = oHits.End();
+        ACollisionHitListIterator oCur = oHits.Begin();
+        ACollisionHitListIterator oEnd = oHits.End();
         if (oCur != oEnd) {
-            TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
+            ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
             vNormal = GetHitNormal(pHitData);
             TFLOAT fAngleX = Unk7F311380(-vNormal.z);
             TMath::Clip(fAngleX, -s_fShotMaxTilt, s_fShotMaxTilt);
@@ -88,7 +88,7 @@ void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, 
     }
     m_pParticle->m_fUnk5C = m_fUnk84 * m_fUnk10;
     m_iUnk80 = m_pParticle->m_uiColour;
-    vPosition.y += TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk08;
+    vPosition.y += AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk08;
     TMatrix44 oMatrix;
     oMatrix.SetTranslation(vPosition);
     if (TMath::Abs(TVector4::DotProduct3(vNormal, TVector4::VEC_NEGY)) > 0.9f)
@@ -104,7 +104,7 @@ void TUnk7F1DFF10::Start(void *a_pEntity, AParticle *a_pParticle, TINT a_iUnk1, 
 // the shot's side standing on the ground, shields of that side (pushed out
 // from the centre), and interactable, breakable or ice-cube props. TFALSE once
 // the shot has ended.
-TBOOL TUnk7F1DFF10::Update(TFLOAT a_fDeltaTime)
+TBOOL AShockwave::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk0C <= 0.0f)
         return TFALSE;

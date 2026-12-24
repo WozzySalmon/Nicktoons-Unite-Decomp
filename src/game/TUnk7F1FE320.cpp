@@ -2,7 +2,7 @@
 #include <new>
 #include "game/AAnimationBreakpointSound.h"
 #include "game/TUnk7F1FE320.h"
-#include "game/TUnk7F1FE5D0.h"
+#include "game/AExplosionEffect.h"
 #include "game/TUnk80195670.h"
 
 TUnk7F1FE320::TUnk7F1FE320()
@@ -10,18 +10,18 @@ TUnk7F1FE320::TUnk7F1FE320()
     ReleaseAll();
 }
 
-TUnk7F1FD720 *TUnk7F1FE320::Spawn(void *a_pPlayer)
+ASpawnRingEffect *TUnk7F1FE320::Spawn(void *a_pPlayer)
 {
     ANTWorldEntity *pPlayer = static_cast<ANTWorldEntity *>(a_pPlayer);
-    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
     if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(pPlayer->m_vTranslation))
         return TNULL;
 
     TINT iNumType2 = 0;
     TINT iNumType1 = 0;
-    TUnk7F1FD720 *pFree = TNULL;
+    ASpawnRingEffect *pFree = TNULL;
     for (TINT i = 0; i < 10; i++) {
-        TUnk7F1FD720 *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aRat[i];
         if (pRat->m_iUnk10 == 0) {
             if (pFree == TNULL)
                 pFree = pRat;
@@ -55,7 +55,7 @@ TUnk7F1FD720 *TUnk7F1FE320::Spawn(void *a_pPlayer)
 void TUnk7F1FE320::Update(TFLOAT a_fUnk)
 {
     for (TINT i = 0; i < 10; i++) {
-        TUnk7F1FD720 *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aRat[i];
         if (pRat->m_iUnk10 != 0)
             pRat->Update(a_fUnk);
     }
@@ -64,7 +64,7 @@ void TUnk7F1FE320::Update(TFLOAT a_fUnk)
 void TUnk7F1FE320::ReleaseAll()
 {
     for (TINT i = 0; i < 10; i++) {
-        TUnk7F1FD720 *pRat = &m_aRat[i];
+        ASpawnRingEffect *pRat = &m_aRat[i];
         if (pRat->m_iUnk10 != 0)
             pRat->Stop(0);
     }

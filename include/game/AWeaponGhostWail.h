@@ -8,7 +8,7 @@
 // it is an AWeapon. While it is active, each of its two timers fires an
 // AProjectileGhostWail from the holder's head bone when it passes its
 // interval (the intervals and the starting values are in
-// TUnk8019599CInner). The code is in src/game/AWeaponGhostWail.cpp.
+// APlayerData). The code is in src/game/AWeaponGhostWail.cpp.
 class AWeaponGhostWail : public AWeapon {
     TDECLARE_CLASS();
 

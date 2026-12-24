@@ -1,20 +1,20 @@
-// Unit 0x7F1ED53C-0x7F1EDF54: TUnk7F1ED53C, the base of the shield effects
-// (include/game/TUnk7F1ED53C.h): two "fx_shieldflash" models that flash and
+// Unit 0x7F1ED53C-0x7F1EDF54: AShieldEffect, the base of the shield effects
+// (include/game/AShieldEffect.h): two "fx_shieldflash" models that flash and
 // grow around a point.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 
-TUnk7F1ED53C::TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk)
+AShieldEffect::AShieldEffect(const TString8 &a_rName, TFLOAT a_fUnk)
     : m_fUnk4(0.0f), m_iUnk8(0), m_iUnkC(-1), m_iUnk14(0), m_fUnk30(a_fUnk)
 {
     m_refModel0 = lbl_801958A0->CreateInstance(a_rName);
@@ -28,7 +28,7 @@ TUnk7F1ED53C::TUnk7F1ED53C(const TString8 &a_rName, TFLOAT a_fUnk)
     m_refModel10->SetBlendModeAlpha();
 }
 
-TUnk7F1ED53C::~TUnk7F1ED53C()
+AShieldEffect::~AShieldEffect()
 {
     AModelInstance *pModel10 = m_refModel10.Get();
     if (pModel10) {
@@ -42,13 +42,13 @@ TUnk7F1ED53C::~TUnk7F1ED53C()
     }
 }
 
-void TUnk7F1ED53C::SetPosition(const TVector4 &a_rcPosition)
+void AShieldEffect::SetPosition(const TVector4 &a_rcPosition)
 {
     m_refModel0->SetPosition(a_rcPosition);
     m_refModel10->SetPosition(a_rcPosition + m_vec20);
 }
 
-void TUnk7F1ED53C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
+void AShieldEffect::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rcPosition);
@@ -75,7 +75,7 @@ void TUnk7F1ED53C::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
         ASoundManager::ms_pSingleton->PlayCue3D(m_iUnkC, a_pUnk->AsVector3(), -1.0f);
 }
 
-void TUnk7F1ED53C::Stop()
+void AShieldEffect::Stop()
 {
     m_iUnk8 = 0;
     m_iUnk14 = 0;
@@ -84,12 +84,12 @@ void TUnk7F1ED53C::Stop()
     m_fUnk4 = 0.0f;
 }
 
-void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
+void AShieldEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnk4 > 0.0f) {
         m_fUnk4 -= a_fDeltaTime;
         if (m_fUnk4 <= 0.0f) {
-            TUnk7F1ED53C::Stop();
+            AShieldEffect::Stop();
             return;
         }
         TFLOAT fAlpha;
@@ -116,7 +116,7 @@ void TUnk7F1ED53C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-TFLOAT TUnk7F1ED53C::GetOpacity()
+TFLOAT AShieldEffect::GetOpacity()
 {
     TFLOAT fResult;
     if (m_fUnk4 <= 0.0f)
@@ -128,7 +128,7 @@ TFLOAT TUnk7F1ED53C::GetOpacity()
     return fResult;
 }
 
-void TUnk7F1ED53C::SetScale(TFLOAT a_fUnk)
+void AShieldEffect::SetScale(TFLOAT a_fUnk)
 {
     m_fUnk30 = a_fUnk;
     m_refModel0->m_vUnk20 = TVector4(a_fUnk, a_fUnk, a_fUnk, 1.0f);

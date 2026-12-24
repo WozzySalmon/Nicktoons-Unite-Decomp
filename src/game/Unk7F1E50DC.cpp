@@ -1,13 +1,13 @@
 // Unit 0x7F1E50DC-0x7F1E52B8: a value with a speed moved through keyframes,
-// TUnk7F1E50DC (include/game/TUnk7F1E50DC.h).
+// AKeyframedSpeed (include/game/AKeyframedSpeed.h).
 
-#pragma implementation "TUnk7F1E50DC.h"
+#pragma implementation "AKeyframedSpeed.h"
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E50DC.h"
+#include "game/AKeyframedSpeed.h"
 
-TUnk7F1E50DC::TUnk7F1E50DC(TFLOAT a_fStart, TFLOAT a_fStartSpeed)
+AKeyframedSpeed::AKeyframedSpeed(TFLOAT a_fStart, TFLOAT a_fStartSpeed)
     : m_iNumKeys(0)
     , m_fStart(a_fStart)
     , m_fStartSpeed(a_fStartSpeed)
@@ -15,7 +15,7 @@ TUnk7F1E50DC::TUnk7F1E50DC(TFLOAT a_fStart, TFLOAT a_fStartSpeed)
     Reset();
 }
 
-void TUnk7F1E50DC::AddKey(TFLOAT a_fAccel, TFLOAT a_fTarget)
+void AKeyframedSpeed::AddKey(TFLOAT a_fAccel, TFLOAT a_fTarget)
 {
     GetKey(m_iNumKeys)->m_fAccel = a_fAccel;
     GetKey(m_iNumKeys)->m_fTarget = a_fTarget;
@@ -26,14 +26,14 @@ void TUnk7F1E50DC::AddKey(TFLOAT a_fAccel, TFLOAT a_fTarget)
     m_iNumKeys++;
 }
 
-void TUnk7F1E50DC::Reset()
+void AKeyframedSpeed::Reset()
 {
     m_fUnk24 = m_fStart;
     m_fSpeed = m_fStartSpeed;
     m_iCurrent = 0;
 }
 
-void TUnk7F1E50DC::Update(TFLOAT a_fDelta)
+void AKeyframedSpeed::Update(TFLOAT a_fDelta)
 {
     TINT iCurrent = m_iCurrent;
     if (m_iNumKeys > iCurrent) {

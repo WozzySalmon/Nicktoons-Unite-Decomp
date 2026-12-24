@@ -21,7 +21,7 @@ extern T2GlobalAllocator lbl_80197624;
 TDEFINE_CLASS(APropSwitchPressure, APropSwitch, 0x10000, 16);
 
 APropSwitchPressure::APropSwitchPressure()
-    : APropSwitch(TPString8::Create(TUnk80196050::GetTPString8Pool(), "pressurebutton")),
+    : APropSwitch(TPString8::Create(TStringPools::GetTPString8Pool(), "pressurebutton")),
       m_pUnk190(TNULL),
       m_pUnk194(TNULL),
       m_iUnk198(3),
@@ -103,7 +103,7 @@ void APropSwitchPressure::Tick(TFLOAT a_fDeltaTime)
 
 void APropSwitchPressure::PlayAnimationFromSamePoint(const TPString8 &a_rName)
 {
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnimation) {
         TFLOAT fTime = pAnimation->GetDuration() - pAnimation->GetTime();
         m_pAnimD0->PlayAnimation(a_rName);
@@ -115,10 +115,10 @@ void APropSwitchPressure::PostCreate()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk190 = new TUnk7F022F6C(&lbl_80197624);
-    m_pUnk194 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk190 = new ANamedAnimation(&lbl_80197624);
+    m_pUnk194 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk190->Create(&lbl_80196E70, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk190);
     if (m_pUnk194->Create(&lbl_80196E6C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)

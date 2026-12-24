@@ -12,10 +12,10 @@
 #include "game/APlayerEntity.h"
 #include "game/AModelInstance.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk80195870.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195D14.h"
+#include "game/AGameplayData.h"
+#include "game/APlayerManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/ACameraCollisionEdge.h"
 
@@ -23,7 +23,7 @@ TDEFINE_CLASS_NORUNTIME(APickup2, AWorldPropStatic, 0x10000, 1);
 
 APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk110)
 {
-    TUnk7F059C10 *pUnk = &m_oUnkD0;
+    AStaticMesh *pUnk = &m_oUnkD0;
     m_fUnk110 = a_fUnk110;
     m_vUnk120 = TVector4::VEC_ZERO;
     m_iUnk130 = 0;
@@ -39,12 +39,12 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     m_pUnk170 = TNULL;
     m_iUnk160 = a_iUnk160;
 
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk2C;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk2C;
     TFLOAT fRadius = pInner->m_fUnk04;
     lbl_80195BC0 = fRadius * fRadius;
 
     m_pUnk20->m_iUnk38 = 0;
-    TUnk80195870::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
+    AStaticMeshManager::ms_pSingleton->RegisterMesh(&a_rName, pUnk);
 
     if (a_iUnk != 0)
         pUnk->m_pUnk2C->SetBlendModeAlpha();
@@ -130,7 +130,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
     default:
         if (m_pUnk164 == TNULL) {
             if ((m_ucUnkB8 & 0x10) != 0) {
-                m_pUnk164 = TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(
+                m_pUnk164 = APlayerManager::ms_pSingleton->GetClosestPlayerWithin(
                     m_vTranslation, TTRUE, TTRUE, lbl_80195BC0);
                 if (m_pUnk164 != TNULL)
                     m_iUnk16C = m_pUnk164->m_iUnk314;
@@ -153,7 +153,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
             } else {
                 TVector4 vNew = m_vTranslation + vMove;
                 APickup2::SetPosition(vNew);
-                m_fUnk168 += TUnk8019599C::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
+                m_fUnk168 += AGameplayData::ms_pSingleton->m_pUnk2C->m_fUnk00 * a_fDeltaTime;
             }
         }
     }
@@ -161,7 +161,7 @@ void APickup2::Tick(TFLOAT a_fDeltaTime)
 
 void APickup2::CollectByPlayer()
 {
-    APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->FindByCharacter(m_iUnk16C);
+    APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->FindByCharacter(m_iUnk16C);
     if (pPlayer != TNULL) {
         OnTouched(static_cast<TObject &>(*pPlayer), TNULL, TNULL, TNULL);
         if (pPlayer->IsPlayerControlled() != 0) {

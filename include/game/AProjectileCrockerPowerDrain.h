@@ -3,7 +3,7 @@
 
 #include "game/AProjectile.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 
@@ -57,7 +57,7 @@ public:
     TINT m_iStarBone;                // 0x5C: the model's "ch_locator_star"
     TFLOAT m_fTime;                  // 0x60
     TUINT8 m_aUnk64[0xC];            // 0x64..0x6F
-    TUnk7F1E6E18 m_oBurst;           // 0x70
+    AParticleBurst m_oBurst;           // 0x70
     TUINT8 m_aUnkC4[0xC];            // 0xC4..0xCF
     TMatrix44 m_oHitMatrix;          // 0xD0: the hit effect's particle reads it
     TRef<AModelInstance> m_aRings[2]; // 0x110: "fx_spawnring"

@@ -17,28 +17,28 @@ extern const TINT lbl_801981A4[2] __asm__("lbl_801981A4");
 extern const TINT lbl_801981AC __asm__("lbl_801981AC");
 
 // The task lists, in the order they appear in the original's .rodata.
-extern const TUnk7F1C2378Pair s_aAZombieScheduleWanderTasks[3] = {
+extern const AAITask s_aAZombieScheduleWanderTasks[3] = {
     {0, 0.0f}, {4, 0.0f}, {0xF, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleRecoilTasks[2] = {
+extern const AAITask s_aAZombieScheduleRecoilTasks[2] = {
     {7, 0.0f}, {9, 1.47f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleExorcisedTasks[5] = {
+extern const AAITask s_aAZombieScheduleExorcisedTasks[5] = {
     {7, 0.0f}, {9, 1.47f}, {0, 0.0f}, {4, 0.0f}, {0x97, 5.17f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleCowerTasks[3] = {
+extern const AAITask s_aAZombieScheduleCowerTasks[3] = {
     {0, 0.0f}, {4, 0.0f}, {0x97, 5.17f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleSummonTasks[5] = {
+extern const AAITask s_aAZombieScheduleSummonTasks[5] = {
     {0, 0.0f}, {4, 0.0f}, {0x21, 0.0f}, {0x98, 2.63f}, {0xF, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleRubEyesTasks[2] = {
+extern const AAITask s_aAZombieScheduleRubEyesTasks[2] = {
     {7, 0.0f}, {0x96, 2.98f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleScratchHeadTasks[2] = {
+extern const AAITask s_aAZombieScheduleScratchHeadTasks[2] = {
     {7, 0.0f}, {0x95, 3.17f},
 };
-extern const TUnk7F1C2378Pair s_aAZombieScheduleStunnedTasks[3] = {
+extern const AAITask s_aAZombieScheduleStunnedTasks[3] = {
     {7, 0.0f}, {9, 1.04f}, {0x26, 0.0f},
 };
 
@@ -192,4 +192,4 @@ TClass AZombieSchedule::ms_oClass("AZombieSchedule", &AAISchedule::ms_oClass,
                                   AZombieSchedule::DeinitialiseClass,
                                   0x10000, sizeof(AZombieSchedule), 4);
 
-TUnk7F1C27E4Table<8> g_oUnk8012C6D8;
+AAIScheduleTable<8> g_oUnk8012C6D8;

@@ -1,6 +1,6 @@
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AProjectileAirBlast.h"
 #include "game/AProjectileAirBlastGrenade.h"
 #include "game/AProjectileAirBlastVortex.h"
@@ -41,14 +41,14 @@ extern T2GlobalAllocator lbl_80197624;
 // unit's .rodata, after TRenderName.h's two strings.
 static TFLOAT UnkStrippedMinusOne() TSTRIPPED;
 
-TUnk80195C20::TUnk80195C20(const TINT *a_piCounts)
+AProjectileManager::AProjectileManager(const TINT *a_piCounts)
     : m_oFinished(&lbl_80197624, 32, 32)
 {
     for (TINT i = 0; i < NUM_TYPES; i++)
         AddProjectiles(i, a_piCounts[i]);
 }
 
-TUnk80195C20::~TUnk80195C20()
+AProjectileManager::~AProjectileManager()
 {
     AProjectile *pProjectile;
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
@@ -69,7 +69,7 @@ TUnk80195C20::~TUnk80195C20()
 }
 
 // The pool of each type; the cases are in the original's order.
-void TUnk80195C20::AddProjectiles(TINT a_iType, TINT a_iCount)
+void AProjectileManager::AddProjectiles(TINT a_iType, TINT a_iCount)
 {
     switch (a_iType) {
     case 0:
@@ -203,7 +203,7 @@ void TUnk80195C20::AddProjectiles(TINT a_iType, TINT a_iCount)
     }
 }
 
-void TUnk80195C20::Update(TFLOAT a_fDeltaTime)
+void AProjectileManager::Update(TFLOAT a_fDeltaTime)
 {
     while (!m_oFinished.IsEmpty()) {
         AProjectile *pProjectile = m_oFinished.Back();
@@ -221,7 +221,7 @@ void TUnk80195C20::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk80195C20::UpdateBillboards()
+void AProjectileManager::UpdateBillboards()
 {
     T2DList<AProjectile>::Iterator it = m_oActive.Begin();
     T2DList<AProjectile>::Iterator itEnd = m_oActive.End();
@@ -231,7 +231,7 @@ void TUnk80195C20::UpdateBillboards()
     }
 }
 
-TUnk7F16D7CC *TUnk80195C20::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
+TUnk7F16D7CC *AProjectileManager::Fire(TINT a_iType, const TVector4 &a_rPos, const TVector4 &a_rDirection)
 {
     T2DList<AProjectile> *pList = &m_aFree[a_iType];
     AProjectile *pProjectile = TNULL;
@@ -244,7 +244,7 @@ TUnk7F16D7CC *TUnk80195C20::Fire(TINT a_iType, const TVector4 &a_rPos, const TVe
     return (TUnk7F16D7CC *)pProjectile;
 }
 
-void TUnk80195C20::Finish(AProjectile *a_pProjectile)
+void AProjectileManager::Finish(AProjectile *a_pProjectile)
 {
     m_oFinished.PushBack(a_pProjectile);
 }

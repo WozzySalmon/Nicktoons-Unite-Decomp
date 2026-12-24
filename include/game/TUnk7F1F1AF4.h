@@ -1,7 +1,7 @@
 #ifndef GAME_TUNK7F1F1AF4_H
 #define GAME_TUNK7F1F1AF4_H
 
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 class AParticleEmitter;
 
@@ -18,7 +18,7 @@ public:
 // AShieldBob's large shield-impact effect (0x50 bytes, allocated by its
 // constructor with TMalloc). Its constructor, destructor and two overrides
 // are their own unit, game/TUnk7F1F1AF4.cpp, before game/AShieldVlad.cpp.
-class TUnk7F1F1AF4 : public TUnk7F1ED53C {
+class TUnk7F1F1AF4 : public AShieldEffect {
 public:
     TUnk7F1F1AF4();
     virtual ~TUnk7F1F1AF4(); // slot 0

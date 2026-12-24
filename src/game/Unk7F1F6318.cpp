@@ -1,8 +1,8 @@
 #include <new>
-#include "game/TUnk7F1F6434.h"
+#include "game/AScreenRingEffect.h"
 
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
-inline const TCHAR *TUnk7F1F6434::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
+inline const TCHAR *AScreenRingEffect::UnkStrippedHAL1() { return "TTextureFactoryHAL"; }
+inline const TCHAR *AScreenRingEffect::UnkStrippedHAL2() { return "TTextureResourceHAL"; }
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TPString8.h"
 #include "toshi/TVector4.h"
@@ -17,7 +17,7 @@ TUnk7F1F6318::~TUnk7F1F6318() {}
 void TUnk7F1F6318::Start(const TVector4 &a_rPosition)
 {
     m_oRing.Start(a_rPosition);
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F98, a_rPosition, TVector4::VEC_NEGY, 1);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80196F98, a_rPosition, TVector4::VEC_NEGY, 1);
 }
 
 void TUnk7F1F6318::Stop()

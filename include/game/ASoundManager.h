@@ -555,7 +555,7 @@ public:
     static class TFileSystem *ms_pFileSystem __asm__("lbl_80195734");
 
     // Load and free the TRB file whose "Main" symbol is
-    // TUnk80195718::ms_pSingleton.
+    // AVoiceData::ms_pSingleton.
     void LoadSoundData();
     void UnloadSoundData();
 

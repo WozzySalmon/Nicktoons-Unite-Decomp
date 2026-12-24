@@ -1,26 +1,26 @@
-// Unit 0x7F0777E4-0x7F078DBC: TUnkRecordArray, TUnkVectorArray and the record finders.
+// Unit 0x7F0777E4-0x7F078DBC: ACharCollisionHits, TUnkVectorArray and the record finders.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/ANTCharEntity.h"
 #include "game/AConsoleVar.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk7F19D954.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnkRecordArray.h"
+#include "game/ACharCollisionHits.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk80195D48.h"
-#include "game/TUnk80195D88.h"
+#include "game/AFollowerEffectManager.h"
 #include "game/AHudElement.h"
 #include "toshi/TKernelInterface.h"
 #include "toshi/TScheduler.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "toshi/TSkeleton.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk7F0154C0.h"
-#include "game/TUnk7F14BA28.h"
+#include "game/AHudElementManager.h"
+#include "game/APowerupData.h"
 #include "game/TUnk80197CFC.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TUtil.h"
@@ -46,7 +46,7 @@
 #include "game/ASSeqController.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/ABarHudElement.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/APlayerEntity.h"
 #include "game/APlayerBehaviour.h"
 #include "game/TUnk8004FF50Deleter.h"
@@ -106,7 +106,7 @@ extern TPString8 lbl_80196F44 __asm__("lbl_80196F44");
 
 // The array of plain vectors (up to 10) the ground search callback below
 // keeps (the vectors start at 0x10); the array of hit records is in
-// game/TUnkRecordArray.h.
+// game/ACharCollisionHits.h.
 class TUnkVectorArray {
 public:
     TUnkVectorArray() : m_iCount(0) {}
@@ -147,7 +147,7 @@ public:
     }
 
     TPString8 m_strGroup;     // 0x4
-    TUnkRecordArray *m_pHits; // 0x8
+    ACharCollisionHits *m_pHits; // 0x8
 };
 
 // Vtable lbl_80054388: only collects the hits.
@@ -161,7 +161,7 @@ public:
         return TFALSE;
     }
 
-    TUnkRecordArray *m_pHits; // 0x4
+    ACharCollisionHits *m_pHits; // 0x4
 };
 
 // The collision's skin and step constants.
@@ -173,7 +173,7 @@ extern TFLOAT g_fUnk801959A8 __asm__("lbl_801959A8");
 
 void CentreToFeet(ANTCharEntity *a_pEntity, const TVector4 &a_rcCentre, TVector4 &a_rOut);
 
-TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits)
+TVector4 ANTCharEntity::MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, ACharCollisionHits *a_pHits)
 {
     TVector4 vMove = a_vMove;
     TVector4 vStart = GetCentre();
@@ -278,10 +278,10 @@ public:
 
     TUnkVectorArray m_oNormals; // 0x10
     TPString8 m_strGroup;       // 0xC0
-    TUnkRecordArray *m_pHits;   // 0xC4
+    ACharCollisionHits *m_pHits;   // 0xC4
 };
 
-void TUnkRecordArray::AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
+void ACharCollisionHits::AddHit(ACollisionObject *a_pHit, const TVector4 &a_rcNormal, const TPString8 &a_rcGroup)
 {
     if (GetCount() < GetCapacity()) {
         for (TINT i = 0; i < GetCount(); i++) {
@@ -313,7 +313,7 @@ void PushOutOfSurface(TVector4 &a_rvMove, TVector4 a_vNormal, TFLOAT a_fScale)
     a_rvMove.Add(a_vNormal * fPush * a_fScale);
 }
 
-TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits)
+TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, ACharCollisionHits *a_pHits)
 {
     TVector4 vOriginal = a_rvMove;
     TUnk80054338 oFilter;
@@ -374,7 +374,7 @@ TBOOL ANTCharEntity::SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMo
                                                      m_pUnk20, &oFilter, 0, m_iUnk24, 4) == TNULL;
 }
 
-void TUnkRecordArray::Clear()
+void ACharCollisionHits::Clear()
 {
     for (TINT i = 0; i < m_iCount; i++) {
         TUnkRecord oEmpty;
@@ -383,11 +383,11 @@ void TUnkRecordArray::Clear()
     m_iCount = 0;
 }
 
-TINT TUnkRecordArray::GetCount() { return m_iCount; }
+TINT ACharCollisionHits::GetCount() { return m_iCount; }
 
-TINT TUnkRecordArray::GetCapacity() { return 5; }
+TINT ACharCollisionHits::GetCapacity() { return 5; }
 
-void TUnkRecordArray::Add(const TUnkRecord &a_rcRecord)
+void ACharCollisionHits::Add(const TUnkRecord &a_rcRecord)
 {
     m_aRecords[m_iCount] = a_rcRecord;
     m_iCount++;

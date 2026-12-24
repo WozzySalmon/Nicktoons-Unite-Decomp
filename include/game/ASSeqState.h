@@ -5,8 +5,8 @@
 #include "game/ALetterBoxHudElement.h"
 #include "game/ALoadingScreenState.h"
 #include "game/ANTGameState.h"
-#include "game/TUnk7F21863C.h"
-#include "game/TUnk7F218C84.h"
+#include "game/AGUIMessagePrompt.h"
+#include "game/AHudTimer.h"
 #include "game/T2GUIElement.h"
 #include "game/ASSeq.h"
 #include "toshi/TString8.h"
@@ -59,7 +59,7 @@ public:
     ASSeq *m_pUnkC4;                // 0xC4: the sequence being played
     TFLOAT m_fUnkC8;                // 0xC8
     TFLOAT m_fUnkCC;                // 0xCC
-    TUnk7F218C84 m_oUnkD0;          // 0xD0
+    AHudTimer m_oUnkD0;          // 0xD0
     TINT m_iUnk12C;                 // 0x12C: the sequence mode (0 or 1)
     T2GUIElement *m_pUnk130;      // 0x130
     T2GUIElement *m_pUnk134;      // 0x134
@@ -68,7 +68,7 @@ public:
     T2GUIRectangle m_aUnk158[4];      // 0x158
     T2GUIRectangle m_oUnk318;         // 0x318
     TINT m_iUnk388;                 // 0x388
-    TUnk7F21863C *m_pUnk38C;        // 0x38C
+    AGUIMessagePrompt *m_pUnk38C;        // 0x38C
     TINT m_iUnk390;                 // 0x390
     TINT m_iUnk394;                 // 0x394
     TINT m_iUnk398;                 // 0x398

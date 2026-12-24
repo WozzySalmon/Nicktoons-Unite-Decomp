@@ -1,0 +1,18 @@
+#ifndef GAME_AINTERACTIONMARKERS_H
+#define GAME_AINTERACTIONMARKERS_H
+
+#include "game/ATargetMarkers.h"
+
+// A player component (vtable lbl_80055B80, constructor fn_7F0895D8): it
+// marks the props the player can interact with.
+class AInteractionMarkers : public ATargetMarkers {
+public:
+    AInteractionMarkers(ANTWorldEntity *a_pOwner);
+    virtual ~AInteractionMarkers();
+
+    virtual TINT GetMarkerSlot() { return 2; }
+    virtual void *CreateMarker();
+    virtual TINT RateTarget(ANTWorldEntity &a_rTarget);
+};
+
+#endif

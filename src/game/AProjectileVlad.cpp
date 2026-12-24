@@ -17,11 +17,11 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANamedAnimationSet.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/TUnk7F063540.h"
 #include "game/ACollisionManager2.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -38,7 +38,7 @@ extern TPString8 lbl_801972B8;
 extern TPString8 lbl_801972BC;
 
 // The model manager.
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern T2GlobalAllocator lbl_80197624;
 
 TDEFINE_CLASS(AProjectileVlad, AProjectile, 0x10000, 16);
@@ -121,7 +121,7 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
         m_oUnk78.UpdateBelowOwner();
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, TNULL, TNULL, 0, -0x294, 0x27);
         if (pHit != TNULL) {
@@ -169,8 +169,8 @@ void AProjectileVlad::Update(TFLOAT a_fDeltaTime)
 void AProjectileVlad::StartImpactEffects(const TVector4 &a_rPosition)
 {
     TVector4 vPosition(a_rPosition);
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_801972B4, vPosition, TVector4::VEC_NEGY, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_801972B8, vPosition, TVector4::VEC_NEGY, TTRUE);
 
     vPosition += TVector4::VEC_NEGY * 0.02f;
     m_aModel5C[0]->SetPosition(vPosition);
@@ -272,7 +272,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
     vDirection.Normalise();
     m_vUnk10 = a_rUnk10;
 
-    m_pUnk74 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk74 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_801972BC, m_vUnk10, vDirection, TTRUE);
 
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
@@ -353,9 +353,9 @@ void AProjectileVlad::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk48->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk4C = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk4C->Create(&lbl_80196E60, m_pUnk48->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk4C);

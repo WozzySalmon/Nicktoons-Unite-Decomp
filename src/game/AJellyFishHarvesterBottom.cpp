@@ -9,7 +9,7 @@
 TDEFINE_CLASS(AJellyFishHarvesterBottom, ANTWorldEntityAnimated, 0x10000, 16);
 
 AJellyFishHarvesterBottom::AJellyFishHarvesterBottom()
-    : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jellyfishharvesterbase"))
+    : ANTWorldEntityAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "jellyfishharvesterbase"))
 {
 }
 

@@ -3,12 +3,12 @@
 
 #include "toshi/Defines.h"
 #include "toshi/T2Vector.h"
-#include "game/TUnk801956A0.h"
+#include "game/AInputDeviceManager.h"
 
 // A command plus the three fields the manager adds to it.
-struct TUnk7F02E34CEntry : public TUnkCommand {
+struct TUnk7F02E34CEntry : public ADeviceCommand {
     // By value: the copy is made before the assignment's.
-    void SetCommand(TUnkCommand a_oCommand) { TUnkCommand::operator=(a_oCommand); }
+    void SetCommand(ADeviceCommand a_oCommand) { ADeviceCommand::operator=(a_oCommand); }
     // The defaults: a command from no device, then 5, 4 and 0.
     TUnk7F02E34CEntry()
     {
@@ -31,7 +31,7 @@ struct TUnk7F02E34CEntry : public TUnkCommand {
 };
 
 // The command queue's arrays. Clear, PushBack, Begin, End and Erase are
-// game/TUnk801956B4.cpp's copies; IsEmpty and Back are game/AApplication.cpp's.
+// game/AJoinManager.cpp's copies; IsEmpty and Back are game/AApplication.cpp's.
 typedef T2Vector<TUnk7F02E34CEntry, 4> TUnk7F02F0BCArray;
 
 #endif

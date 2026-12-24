@@ -60,7 +60,7 @@ void APickupDamageBoost::Activate()
     for (TINT i = 0; i < 3; i++)
         m_aUnk250[i].SetVisible(1);
     if (m_ucUnkB8 & 0x10) {
-        m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+        m_pUnk410 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
             lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
     }
 }
@@ -103,7 +103,7 @@ void APickupDamageBoost::OnVisibilityChanged(TBOOL a_bOn)
     if (IsVisible()) {
         APickupSphere::OnVisibilityChanged(a_bOn);
         if (a_bOn) {
-            m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            m_pUnk410 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                 lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
         } else if (m_pUnk410) {
             m_pUnk410->StopEmitting(0, 1);
@@ -132,7 +132,7 @@ void APickupDamageBoost::SetPickupFrozen(TINT a_iUnk)
             for (TINT i = 0; i < 3; i++)
                 m_aUnk250[i].SetVisible(1);
             if (!m_pUnk410) {
-                m_pUnk410 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                m_pUnk410 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80197164, m_vTranslation, TVector4::VEC_NEGY, 1);
             }
         }

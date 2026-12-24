@@ -12,10 +12,10 @@
 #include "game/TUnk80195B58.h"
 
 // The constants the original holds in this unit's .rodata, in emission order.
-extern const TUnk7F1C2378Pair s_aMiniFleabotMissileTasks[3] = {
+extern const AAITask s_aMiniFleabotMissileTasks[3] = {
     {7, 0.0f}, {0x86, 5.0f}, {0xF, 0.0f},
 };
-extern const TUnk7F1C2378Pair s_aMiniFleabotMoveTasks[3] = {
+extern const AAITask s_aMiniFleabotMoveTasks[3] = {
     {7, 0.0f}, {0x87, 0.0f}, {0xF, 0.0f},
 };
 // The int table after the vtable and the class name.
@@ -147,4 +147,4 @@ TClass AMiniFleabotSchedule::ms_oClass("AMiniFleabotSchedule", &AEnemySchedule::
                                        AMiniFleabotSchedule::DeinitialiseClass,
                                        0x10000, sizeof(AMiniFleabotSchedule), 4);
 
-TUnk7F1C27E4Table<2> g_oUnk80129520;
+AAIScheduleTable<2> g_oUnk80129520;

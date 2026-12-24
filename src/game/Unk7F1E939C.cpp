@@ -1,5 +1,5 @@
-// Unit 0x7F1E939C-0x7F1EA950: Vlad's fast fist attack, TUnk7F1E939C
-// (include/game/TUnk7F1E939C.h).
+// Unit 0x7F1E939C-0x7F1EA950: Vlad's fast fist attack, AVladFistAttack
+// (include/game/AVladFistAttack.h).
 
 #include <new>
 // The original's .rodata has TRenderName.h's message after "bad_alloc".
@@ -8,10 +8,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRandom.h"
-#include "game/TUnk7F1E939C.h"
+#include "game/AVladFistAttack.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195B1C.h"
+#include "game/AModelManager.h"
+#include "game/ABossData.h"
 #include "game/ANTCharEntity.h"
 #include "game/AAnimatableObject.h"
 #include "game/AVlad.h"
@@ -20,26 +20,26 @@
 #include "game/APlayerBehaviour.h"
 #include "game/AMotorComponent.h"
 #include "game/TUnk7F074AB4.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk80195C20.h"
+#include "game/ACameraController.h"
+#include "game/AProjectileManager.h"
 #include "game/AProjectileVladFastAttackMissile.h"
 #include "game/ASoundManager.h"
 
 // The model manager (AApplication+0x40).
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
-TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
+AVladFistAttack::AVladFistAttack(ANTCharEntity *a_pOwner)
     : m_pOwner(a_pOwner)
     , m_iUnk3C(0)
     , m_fUnk48(-1.0f)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattack", 0);
         m_aFists[0] = pManager->CreateInstance(oName);
     }
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackadd", 0);
         m_aFists[1] = pManager->CreateInstance(oName);
     }
@@ -48,10 +48,10 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
         m_aFists[i]->SetBlendModeByClass();
         m_aFists[i]->SetFXMaterialFlag(1);
         m_aFists[i]->SetUVWrap(0, 0);
-        m_aScales[i].Set(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
+        m_aScales[i].Set(ABossData::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
     }
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackglow", 0);
         m_oGlow = pManager->CreateInstance(oName);
     }
@@ -60,7 +60,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     m_oGlow->SetFXMaterialFlag(1);
     m_oGlow->m_uiUnk14 |= 0x10;
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_vladfattackglowadd", 0);
         m_oGlowAdd = pManager->CreateInstance(oName);
     }
@@ -78,7 +78,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     }
 }
 
-TUnk7F1E939C::~TUnk7F1E939C()
+AVladFistAttack::~AVladFistAttack()
 {
     {
         AModelInstance *pModel = m_oGlowAdd;
@@ -103,7 +103,7 @@ TUnk7F1E939C::~TUnk7F1E939C()
     }
 }
 
-void TUnk7F1E939C::Start()
+void AVladFistAttack::Start()
 {
     m_iUnk3C = 1;
     TVector4 vPosition;
@@ -124,28 +124,28 @@ void TUnk7F1E939C::Start()
     }
     SetModelsPosition(vPosition);
     ShowModels(1);
-    TFLOAT fScale = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
+    TFLOAT fScale = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
     m_oGlow->m_vUnk20.Set(fScale, fScale, fScale, 1.0f);
     m_fGlowTime = 0.0f;
-    m_fMissileTime = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk24;
+    m_fMissileTime = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk24;
 }
 
-void TUnk7F1E939C::Cancel()
+void AVladFistAttack::Cancel()
 {
     Stop();
     m_fUnk48 = -1.0f;
 }
 
-void TUnk7F1E939C::Stop()
+void AVladFistAttack::Stop()
 {
     if (m_iUnk3C == 1) {
         m_iUnk3C = 0;
-        m_fUnk48 = TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkA4;
+        m_fUnk48 = ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkA4;
         ShowModels(0);
     }
 }
 
-void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
+void AVladFistAttack::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk3C == 0 && m_fUnk48 == -1.0f)
         return;
@@ -158,15 +158,15 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
     }
     // The glow grows and shrinks once per period.
     m_fGlowTime += a_fDeltaTime;
-    TFLOAT fPeriod = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk20;
+    TFLOAT fPeriod = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk20;
     if (fPeriod <= m_fGlowTime) {
         do
             m_fGlowTime -= fPeriod;
         while (fPeriod <= m_fGlowTime);
     }
     TFLOAT fHalf = fPeriod * 0.5f;
-    TFLOAT fLow = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
-    TFLOAT fHigh = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk1C;
+    TFLOAT fLow = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk18;
+    TFLOAT fHigh = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk1C;
     TFLOAT fScale;
     if (fHalf >= m_fGlowTime)
         fScale = (fHigh - fLow) * (m_fGlowTime / fHalf) + fLow;
@@ -179,8 +179,8 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
         return;
 
     TRandom *pRandom = &ARandom::ms_pSingleton->m_oRandom;
-    m_fMissileTime = pRandom->GetFloatMinMax(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk28,
-                                             TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk2C);
+    m_fMissileTime = pRandom->GetFloatMinMax(ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk28,
+                                             ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk2C);
 
     TVector4 vPosition = m_pOwner->m_vTranslation;
     ANTCharEntity *pTarget = TNULL;
@@ -199,7 +199,7 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
         // Around the target, ahead of it.
         TVector4 vOffset;
         TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
-        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+        TUnk80195B1CObject *pValues = ABossData::ms_pUnk80195B1C->m_pUnk10;
         TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
         vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
         vPosition = vOffset;
@@ -211,29 +211,29 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
         {
             TVector4 vOffset;
             TFLOAT fX = pRandom->GetFloatMinMax(-2.0f, 2.0f);
-            TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+            TUnk80195B1CObject *pValues = ABossData::ms_pUnk80195B1C->m_pUnk10;
             TFLOAT fZ = pRandom->GetFloatMinMax(-2.0f, 2.0f);
             vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
             vPosition = vOffset;
         }
-        TVector4 vCamera = TUnk80195960::ms_pSingleton->m_vUnk1A0;
+        TVector4 vCamera = ACameraController::ms_pSingleton->m_vUnk1A0;
         vPosition.Add(vCamera);
     } else {
         // In front of the owner.
-        TFLOAT fRangeX = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk30;
+        TFLOAT fRangeX = ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk30;
         TVector4 vOffset;
         TFLOAT fX = pRandom->GetFloatMinMax(-fRangeX, fRangeX);
-        TUnk80195B1CObject *pValues = TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10;
+        TUnk80195B1CObject *pValues = ABossData::ms_pUnk80195B1C->m_pUnk10;
         TFLOAT fRangeZ = pValues->m_fUnk34;
-        TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ) + TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk3C;
+        TFLOAT fZ = pRandom->GetFloatMinMax(-fRangeZ, fRangeZ) + ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk3C;
         vOffset.Set(fX, pValues->m_fUnk38, fZ, 1.0f);
         vPosition = vOffset;
         TMatrix44::TransformVector(vPosition, m_pOwner->GetTransform(), vPosition);
     }
 
-    TVector4 vVelocity = TVector4::VEC_POSY * TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;
+    TVector4 vVelocity = TVector4::VEC_POSY * ABossData::ms_pUnk80195B1C->m_pUnk10->m_fUnk40;
     AProjectileVladFastAttackMissile *pMissile =
-        (AProjectileVladFastAttackMissile *)TUnk80195C20::ms_pSingleton->Fire(0x14, vPosition, vVelocity);
+        (AProjectileVladFastAttackMissile *)AProjectileManager::ms_pSingleton->Fire(0x14, vPosition, vVelocity);
     if (pMissile) {
         pMissile->SetUp((TINT)m_pOwner, 0x26F);
         // A reference cast: AsVector3() keeps &vPosition in a saved register.
@@ -241,7 +241,7 @@ void TUnk7F1E939C::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E939C::UpdateBillboards()
+void AVladFistAttack::UpdateBillboards()
 {
     if (m_oGlow->m_uiUnk14 & 1) {
         m_oGlow->UpdateBillboard();
@@ -249,7 +249,7 @@ void TUnk7F1E939C::UpdateBillboards()
     }
 }
 
-void TUnk7F1E939C::SetModelsPosition(const TVector4 &a_rcPosition)
+void AVladFistAttack::SetModelsPosition(const TVector4 &a_rcPosition)
 {
     for (TINT i = 0; i < 2; i++)
         m_aFists[i]->SetPosition(a_rcPosition);
@@ -257,7 +257,7 @@ void TUnk7F1E939C::SetModelsPosition(const TVector4 &a_rcPosition)
     m_oGlowAdd->SetPosition(a_rcPosition);
 }
 
-void TUnk7F1E939C::ShowModels(TINT a_iVisible)
+void AVladFistAttack::ShowModels(TINT a_iVisible)
 {
     for (TINT i = 0; i < 2; i++)
         m_aFists[i]->SetVisible(a_iVisible);

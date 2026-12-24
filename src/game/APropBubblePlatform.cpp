@@ -10,7 +10,7 @@
 #include "toshi/TVector4.h"
 #include "toshi/TRef.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F14BA28.h"
+#include "game/APowerupData.h"
 #include "game/APropBubblePlatform.h"
 #include "game/APropTramp.h"
 #include "game/AModelInstance.h"
@@ -76,7 +76,7 @@ void APropBubblePlatform::ProcessParams(AEntityParams *a_pProperties)
 {
     APropPlatform::ProcessParams(a_pProperties);
 
-    m_pUnk260 = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
+    m_pUnk260 = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
     m_pUnk260->m_fUnk190 = 1.0f;
     m_pUnk260->SetVisible(0);
     SetHalfSize(s_vAPropBubblePlatformUnk);

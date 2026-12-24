@@ -14,8 +14,8 @@
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
 #include "game/ASBL1SandyEscortState.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ACameraController.h"
+#include "game/ABossData.h"
 #include "toshi/TStringManager.h"
 
 // Written out instead of TDEFINE_CLASS: the original has the constructor and
@@ -131,8 +131,8 @@ void ACrockerBehaviour::PickNextWaypoint(TVector4 *a_pUnk)
     while (TTRUE) {
         iWaypoint = m_pUnk128->PickNeighbour();
         TUnk7F111F98Waypoint *pWaypoint = m_pUnk128->GetWaypoint(iWaypoint);
-        if (TVector4::DistanceSq(TUnk80195960::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
-            if (((TUnk7F01F518 *)TUnk80195960::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
+        if (TVector4::DistanceSq(ACameraController::ms_pSingleton->m_vTranslation, pWaypoint->m_vecPosition) > 100.0f) {
+            if (((TUnk7F01F518 *)ACameraController::ms_pSingleton->m_pUnk164)->Unk7F01F974(pWaypoint->m_vecPosition) == 1)
                 bFound = TTRUE;
         }
         iTry++;
@@ -198,9 +198,9 @@ void ACrockerBehaviour::CreateWaypoints()
 TFLOAT ACrockerBehaviour::GetStageTime(TINT a_iStage)
 {
     switch (a_iStage) {
-    case 0: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkD4;
-    case 1: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkD8;
-    case 2: return TUnk80195B1C::ms_pUnk80195B1C->m_pUnkC->m_fUnkDC;
+    case 0: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkD4;
+    case 1: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkD8;
+    case 2: return ABossData::ms_pUnk80195B1C->m_pUnkC->m_fUnkDC;
     default: return 10.0f;
     }
 }
@@ -231,7 +231,7 @@ void TUnk7F111F98::LoadStage(TINT a_iStage)
 
     for (TINT iWaypoint = 0;; iWaypoint++) {
         sName.Format("Stage%dwaypoint_%.2d", a_iStage + 1, iWaypoint + 1);
-        TPString8 oName = TPString8::Create(TUnk80196050::GetTPString8Pool(), sName);
+        TPString8 oName = TPString8::Create(TStringPools::GetTPString8Pool(), sName);
         ANTWorldEntity *pEntity = TNULL;
         if (oName.GetString8().Length() != 0) {
             ANTWorldEntity *pFound = ANTWorldEntity::FindEntity(oName);

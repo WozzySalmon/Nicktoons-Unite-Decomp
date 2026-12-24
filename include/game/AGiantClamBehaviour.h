@@ -21,7 +21,7 @@ public:
     virtual TINT IsTargetValid(ANTCharEntity *a_pEntity); // slot 27
     virtual TFLOAT GetSightRange(); // slot 29: inline, after the static initialiser
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35: inline, empty
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
 
     // Stand-ins for inline functions whose data the original linker left in

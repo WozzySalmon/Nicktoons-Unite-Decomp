@@ -73,14 +73,14 @@ public:
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     // The node of the character list at 0x24 whose entity is the player
     // a_iId belongs to (GetAttackPlayer gives the player's index).
-    TUnk7F0AEBDCNode *FindPlayerNode(TINT a_iId);
+    AAIEnemyNode *FindPlayerNode(TINT a_iId);
     // The entity of that node, or TNULL.
     ANTCharEntity *FindPlayerEntity(TINT a_iId);
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual TBOOL NeedsNewEnemy(); // slot 39
     TBOOL NeedsNewTarget() TSTRIPPED;
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     virtual void *GetLOSCollisionFunctor(); // slot 46: the collision callback
     virtual void ResetTaskHistory(); // slot 47

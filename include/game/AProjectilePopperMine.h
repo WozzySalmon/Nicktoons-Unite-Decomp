@@ -3,7 +3,7 @@
 
 #include "game/AProjectile.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E16F0.h"
+#include "game/AProjectileShadow.h"
 #include "toshi/TRef.h"
 
 class ANTWorldEntity;
@@ -46,7 +46,7 @@ public:
     TFLOAT m_fUnk60;                // 0x60: the arming/explosion timer
     TFLOAT m_fUnk64;                // 0x64: the pulse timer
     TFLOAT m_fUnk68;                // 0x68: the glow size
-    TUnk7F1E16F0 m_oUnk6C;          // 0x6C
+    AProjectileShadow m_oUnk6C;          // 0x6C
     ANTWorldEntity *m_pUnk7C;       // 0x7C: the owner, set by slot 11
 };
 

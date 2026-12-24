@@ -6,13 +6,13 @@
 // states by testing its bounding sphere against a list of planes.
 
 #include <new>
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/ANTWorldEntityStaticMesh.h"
 #include "game/AEntityParams.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F2A7624.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk80195870.h"
+#include "game/AStaticMeshManager.h"
 
 TDEFINE_CLASS(ANTWorldEntityStaticMesh, ANTWorldEntity, 0x10000, 16);
 
@@ -24,13 +24,13 @@ ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh()
 ANTWorldEntityStaticMesh::~ANTWorldEntityStaticMesh()
 {
     if (m_oUnkD0.Unk2C())
-        TUnk80195870::ms_pSingleton->RemoveMesh(&m_oUnkD0);
+        AStaticMeshManager::ms_pSingleton->RemoveMesh(&m_oUnkD0);
 }
 
 ANTWorldEntityStaticMesh::ANTWorldEntityStaticMesh(const TPString8 &a_rName)
     : m_oUnkD0(&m_qRotation, &m_vTranslation)
 {
-    TUnk80195870 *pManager = TUnk80195870::ms_pSingleton;
+    AStaticMeshManager *pManager = AStaticMeshManager::ms_pSingleton;
     const TString8 *pName = a_rName.GetPtr() ? &a_rName.GetPtr()->m_oString : &TPString8::ms_sEmpty;
     pManager->RegisterMesh(pName, &m_oUnkD0);
     ANTWorldEntityStaticMesh::SetVisible(1);
@@ -44,7 +44,7 @@ void ANTWorldEntityStaticMesh::ProcessParams(AEntityParams *a_pProperties)
     if (a_pProperties->GetString(oModel, "Model")) {
         const TString8 *pName = oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty;
         if (pName->Length() > 0) {
-            TUnk80195870::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
+            AStaticMeshManager::ms_pSingleton->RegisterMesh(oModel.GetPtr() ? &oModel.GetPtr()->m_oString : &TPString8::ms_sEmpty, &m_oUnkD0);
             SetVisible(1);
         }
     }
@@ -131,7 +131,7 @@ void ANTWorldEntityStaticMesh::SetOpacity(TFLOAT a_fUnk)
 void ANTWorldEntityStaticMesh::PreRenderUpdate()
 {
     ANTWorldEntity::PreRenderUpdate();
-    TUnk7F059C10 *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oUnkD0;
     if (pMesh->Unk2C())
         pMesh->m_pUnk2C->UpdateBillboard();
 }

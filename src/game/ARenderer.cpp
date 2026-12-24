@@ -3,8 +3,8 @@
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F057970.h"
-#include "game/TUnk80195870.h"
+#include "game/ASkyDome.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ACamera.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"
@@ -17,7 +17,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F05ABDC.h"
+#include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
 #include "toshi/T2DList.h"
@@ -37,7 +37,7 @@
 #include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AFXShader.h"
 #include "game/ASkinShader.h"
 #include "game/AStaticInstanceShader.h"
@@ -45,7 +45,7 @@
 #include "game/AWorldShader.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
@@ -54,8 +54,8 @@
 #include "game/ASysShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F059C10.h"
-#include "game/TUnk80195864.h"
+#include "game/AStaticMesh.h"
+#include "game/ALightingData.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TViewport.h"
@@ -63,7 +63,7 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/ALevelArea.h"
 
 TBOOL CreateRenderer(ARenderer *) __asm__("CreateRenderer__12TUnk7F062284");
 
@@ -85,7 +85,7 @@ public:
     static AMoviePlayerSlots *ms_pSingleton __asm__("_t10TSingleton1Z12AMoviePlayer.ms_pSingleton");
 };
 
-extern TUnk80195864 *lbl_80195864 __asm__("lbl_80195864");
+extern ALightingData *lbl_80195864 __asm__("lbl_80195864");
 
 // The renderer's slots as the update uses them (slot 5 takes the frame time).
 class TRenderInterfaceSlots {
@@ -109,16 +109,16 @@ void Unk7F2B2580(TViewport *a_pViewport, TINT a_iUnk) __asm__("AllowDepthClear__
 
 void Unk7F2BA864(TUnk7F2BA68C *a_pGUI) __asm__("fn_7F2BA864");
 
-void Update(TUnk7F05EF50 *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__12TUnk7F05EF50f");
+void Update(AModelManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Update__13AModelManagerf");
 
 // The viewport manager's update, which the original calls with the frame time in f1.
 void Render(AMultiViewportManager *a_pManager, TFLOAT a_fDeltaTime) __asm__("Render__21AMultiViewportManager");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TFLOAT lbl_8004F1B0 __asm__("lbl_8004F1B0");
 
-void DestroyMaterials() __asm__("DestroyMaterials__12TUnk7F05EF50");
+void DestroyMaterials() __asm__("DestroyMaterials__13AModelManager");
 
 template <class T>
 static inline void DestroyShader(T *a_pShader)
@@ -152,15 +152,15 @@ void PaintGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("PaintGUI__
 
 void EndGUI(TUnk7F03534C *a_pThis, TViewport *a_pViewport) __asm__("EndGUI__12TUnk7F03534C");
 
-void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__12TUnk80195D30");
+void UpdateManagerBillboards(void *a_pThis) __asm__("UpdateManagerBillboards__15AEffectManagers");
 
-void Render(TUnk7F05EF50 *a_pThis) __asm__("Render__12TUnk7F05EF50");
+void Render(AModelManager *a_pThis) __asm__("Render__13AModelManager");
 
-void Update(void *a_pThis) __asm__("Update__12TUnk7F21D4E8");
+void Update(void *a_pThis) __asm__("Update__16AParticleManager");
 
-void UpdateMeshes(TUnk80195870 *a_pThis) __asm__("UpdateMeshes__12TUnk80195870");
+void UpdateMeshes(AStaticMeshManager *a_pThis) __asm__("UpdateMeshes__18AStaticMeshManager");
 
-void Render(TUnk7F057970 *a_pThis) __asm__("Render__12TUnk7F057970");
+void Render(ASkyDome *a_pThis) __asm__("Render__8ASkyDome");
 
 extern void *lbl_80195D30 __asm__("lbl_80195D30");
 
@@ -169,9 +169,9 @@ extern void *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern TINT lbl_8019585C __asm__("lbl_8019585C");
 
 // The second viewport (the GUI's): the 0x540-byte object made by fn_7F0613D4.
-class TUnk7F0613D4 : public TViewport {
+class ALoadingScreenViewport : public TViewport {
 public:
-    TUnk7F0613D4() __asm__("__12TUnk7F0613D4");
+    ALoadingScreenViewport() __asm__("__22ALoadingScreenViewport");
     TUINT8 m_aUnk440[0x100];
 };
 
@@ -216,10 +216,10 @@ void ARenderer::UpdateFrustumPlanes()
     if (ANTEntityManager::ms_iUnk04 != 0)
         ANTEntityManager::ms_pSingleton->UpdateVisibility(aPlanes, 6);
     TBOOL bModels = TTRUE;
-    if (TUnk80195870::ms_pSingleton == TNULL)
+    if (AStaticMeshManager::ms_pSingleton == TNULL)
         bModels = TFALSE;
     if (bModels)
-        TUnk80195870::ms_pSingleton->CullItems(aPlanes, 6);
+        AStaticMeshManager::ms_pSingleton->CullItems(aPlanes, 6);
 }
 
 // The per-frame update: renders the world through the camera (or the
@@ -262,7 +262,7 @@ void ARenderer::Update(TFLOAT a_fDeltaTime)
             }
             Render(AMultiViewportManager::ms_pSingleton, a_fDeltaTime);
         } else {
-            AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+            AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
             TMatrix44 mView = ((ACamera *)pCamera)->GetMatrix();
             mView.Multiply(((ACamera *)pCamera)->m_oMatrix.m_mShakeMatrix);
             SetCameraObject(&mView, (ACamera *)pCamera);
@@ -314,7 +314,7 @@ TBOOL ARenderer::CreateShaders()
     new AModelLoader;
     AModelLoader::CreateMaterials();
     new AKeyFrameLibraryManager;
-    TUnk80195864 *pLight = lbl_80195864;
+    ALightingData *pLight = lbl_80195864;
     TINT iR = pLight->m_aucUnk18[0];
     TINT iG = pLight->m_aucUnk18[1];
     TINT iB = pLight->m_aucUnk18[2];
@@ -334,7 +334,7 @@ TBOOL ARenderer::CreateShaders()
 
 void ARenderer::CreateLoadingScreen(const TCHAR *a_szUnk)
 {
-    m_pUnk4C = new TUnk7F057970;
+    m_pUnk4C = new ASkyDome;
     m_pUnk4C->Init(a_szUnk);
 }
 
@@ -421,9 +421,9 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
     pContext->SetModelViewMatrix(pContext->m_oWorldViewMatrix);
     TPlane aPlanes[6];
     pContext->GetWorldPlanes(aPlanes, 6);
-    TUnk7F01FCE8::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
+    ACameraManager::ms_pSingleton->GetUnk4()->SetViewPlanes(aPlanes, 6);
     if (iUnk74 != 0) {
-        TUnk80195864 *pLight = lbl_80195864;
+        ALightingData *pLight = lbl_80195864;
         TINT iR = pLight->m_aucUnk18[0];
         TINT iG = pLight->m_aucUnk18[1];
         TINT iB = pLight->m_aucUnk18[2];
@@ -449,10 +449,10 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
         m_pUnk8->SetBackgroundColor(pLight->m_aucSource1[0], pLight->m_aucSource1[1], pLight->m_aucSource1[2], 0x80);
         UpdateFrustumPlanes();
         TBOOL bUnk1 = TTRUE;
-        if (TUnk80195C20::ms_pSingleton == TNULL)
+        if (AProjectileManager::ms_pSingleton == TNULL)
             bUnk1 = TFALSE;
         if (bUnk1)
-            TUnk80195C20::ms_pSingleton->UpdateBillboards();
+            AProjectileManager::ms_pSingleton->UpdateBillboards();
         TBOOL bUnk2 = TTRUE;
         if (lbl_80195D30 == TNULL)
             bUnk2 = TFALSE;
@@ -460,10 +460,10 @@ void ARenderer::RenderMainScene(TFLOAT a_fDeltaTime)
             UpdateManagerBillboards(lbl_80195D30);
         Render(lbl_801958A0);
         TBOOL bModels = TTRUE;
-        if (TUnk80195870::ms_pSingleton == TNULL)
+        if (AStaticMeshManager::ms_pSingleton == TNULL)
             bModels = TFALSE;
         if (bModels)
-            UpdateMeshes(TUnk80195870::ms_pSingleton);
+            UpdateMeshes(AStaticMeshManager::ms_pSingleton);
         ATerrainInterface::ms_pSingleton->UpdateSections();
         if (m_pUnk4C != TNULL && lbl_80195864->m_ucUnk31 != 0) {
             m_pUnk4C->Update(a_fDeltaTime);
@@ -614,10 +614,10 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
     TFLOAT fWidth = rParams.fWidth;
     TFLOAT fHeight = rParams.fHeight;
 
-    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
-    TVector4 vForward = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_TRANSLATION);
+    TVector4 vForward = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_FORWARD);
     vForward.w = 1.0f;
-    TVector4 vDown = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
+    TVector4 vDown = ACameraManager::ms_pSingleton->GetUnk4()->GetMatrix().AsBasisVector4(BASISVECTOR_UP);
     vDown.Negate3();
     vDown.w = 1.0f;
     TVector4 vDelta;
@@ -632,7 +632,7 @@ TINT ARenderer::ConvertWorldToScreenClipped(TVector4 *a_pPoint, TVector4 *a_pScr
     TBOOL bInY;
     TBOOL bLeft = TFALSE;
     TBOOL bTop = TFALSE;
-    TFLOAT fHalfFOV = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_oMatrix.m_fFOV * 0.5f;
+    TFLOAT fHalfFOV = ACameraManager::ms_pSingleton->GetUnk4()->m_oMatrix.m_fFOV * 0.5f;
     TFLOAT fHalfFOVY = fHalfFOV * fHeight / fWidth;
     TFLOAT fHalfHeight = fHeight * 0.5f;
     TFLOAT fHalfWidth = fWidth * 0.5f;
@@ -757,7 +757,7 @@ void ARenderer::CreateMainViewport()
     m_pUnk8->m_aUnk18 = TTRUE;
     m_pUnk8->EnableDefaultBeginRender(TTRUE);
     m_pUnkC = new TCameraObject;
-    m_pUnk10 = new TUnk7F0613D4;
+    m_pUnk10 = new ALoadingScreenViewport;
     m_pUnk10->SetX(0.0f);
     m_pUnk10->SetY(0.0f);
     m_pUnk10->SetWidth((TFLOAT)((TINT *)pMode)[0]);

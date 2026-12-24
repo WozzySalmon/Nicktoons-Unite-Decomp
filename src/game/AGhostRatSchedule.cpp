@@ -14,7 +14,7 @@
 #include "toshi/TVector4.h"
 
 extern const TINT lbl_80197E4C __asm__("lbl_80197E4C");
-extern const TUnk7F1C2378Pair lbl_80197E44[] __asm__("lbl_80197E44");
+extern const AAITask lbl_80197E44[] __asm__("lbl_80197E44");
 
 TClass *AGhostRatSchedule::GetClass() const { return &ms_oClass; }
 TObject *AGhostRatSchedule::CreateTObject() { return new AGhostRatSchedule(); }
@@ -35,16 +35,16 @@ void *AGhostRatSchedule::GetRat()
 void AGhostRatSchedule::InitialiseClass()
 {
     // The task lists, in the original's .rodata order.
-    static const TUnk7F1C2378Pair s_aIdleTasks[3] = {
+    static const AAITask s_aIdleTasks[3] = {
         {0x6F, 0.0f}, {4, 0.0f}, {0x0F, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aWanderTasks[2] = {
+    static const AAITask s_aWanderTasks[2] = {
         {0x6C, 0.0f}, {4, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aDeathTasks[3] = {
+    static const AAITask s_aDeathTasks[3] = {
         {7, 0.0f}, {0x10, 1.33f}, {0x22, 1.5f},
     };
-    static const TUnk7F1C2378Pair s_aHideTasks[3] = {
+    static const AAITask s_aHideTasks[3] = {
         {0x6D, 0.0f}, {4, 0.0f}, {0x6E, 0.0f},
     };
     g_oUnk80129390.m_iUnk0 = 0x5B;
@@ -155,7 +155,7 @@ TClass AGhostRatSchedule::ms_oClass("AGhostRatSchedule", &AEnemySchedule::ms_oCl
                                      AGhostRatSchedule::DeinitialiseClass, 0x10000,
                                      sizeof(AGhostRatSchedule), 4);
 
-TUnk7F1C27E4Table<6> g_oUnk80129390;
+AAIScheduleTable<6> g_oUnk80129390;
 
 // Stand-in for an inline member removed by the original linker: it leaves
 // the -1.0f after UpdateTask's 0.01f in this unit's .rodata (TSTRIPPED).

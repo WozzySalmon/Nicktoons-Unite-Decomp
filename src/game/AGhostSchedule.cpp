@@ -5,7 +5,7 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk80195B28.h"
+#include "game/AGhostData.h"
 #include "game/AGhostSchedule.h"
 #include "game/AGhost.h"
 #include "game/AAINavigator.h"
@@ -28,15 +28,15 @@ extern const TPString8 lbl_80197044 __asm__("lbl_80197044");
 // The schedules' task tables have external linkage and are first declared
 // without a size: InitialiseClass reaches the 8-byte one (in .sdata2) with
 // lis/addi, and they are written to .rodata before the code's data.
-extern const TUnk7F1C2378Pair s_aAGhostScheduleSwingAttackTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleChargeAttackTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleSideStepTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostSchedulePossessEntityTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleHideInPropTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleInitExorcisedTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleHitShieldTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleRetreatTasks[];
-extern const TUnk7F1C2378Pair s_aAGhostScheduleDeathTasks[];
+extern const AAITask s_aAGhostScheduleSwingAttackTasks[];
+extern const AAITask s_aAGhostScheduleChargeAttackTasks[];
+extern const AAITask s_aAGhostScheduleSideStepTasks[];
+extern const AAITask s_aAGhostSchedulePossessEntityTasks[];
+extern const AAITask s_aAGhostScheduleHideInPropTasks[];
+extern const AAITask s_aAGhostScheduleInitExorcisedTasks[];
+extern const AAITask s_aAGhostScheduleHitShieldTasks[];
+extern const AAITask s_aAGhostScheduleRetreatTasks[];
+extern const AAITask s_aAGhostScheduleDeathTasks[];
 
 // Task lists (unit's own data), written out as literals.
 static const TINT s_aiUnkTasksGhost[11] = {
@@ -51,31 +51,31 @@ static const TINT s_aiHitShieldTasks[10] = {
 static const TINT s_iGhostTask = 56;
 static const TINT s_iInitExorcisedTask = 53;
 
-const TUnk7F1C2378Pair s_aAGhostScheduleSwingAttackTasks[5] = {
+const AAITask s_aAGhostScheduleSwingAttackTasks[5] = {
     {26, 3.0f}, {32, 0.0f}, {73, 0.0f}, {76, 1.1f}, {31, 0.0f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleChargeAttackTasks[3] = {
+const AAITask s_aAGhostScheduleChargeAttackTasks[3] = {
     {26, 3.0f}, {79, 3.33f}, {31, 0.0f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleSideStepTasks[2] = {
+const AAITask s_aAGhostScheduleSideStepTasks[2] = {
     {75, 0.0f}, {84, 0.0f},
 };
-const TUnk7F1C2378Pair s_aAGhostSchedulePossessEntityTasks[4] = {
+const AAITask s_aAGhostSchedulePossessEntityTasks[4] = {
     {70, 0.0f}, {72, 1.2f}, {81, 0.0f}, {83, 1.17f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleHideInPropTasks[4] = {
+const AAITask s_aAGhostScheduleHideInPropTasks[4] = {
     {70, 2.5f}, {72, 1.2f}, {82, 0.0f}, {83, 1.17f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleInitExorcisedTasks[1] = {
+const AAITask s_aAGhostScheduleInitExorcisedTasks[1] = {
     {83, 1.17f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleHitShieldTasks[2] = {
+const AAITask s_aAGhostScheduleHitShieldTasks[2] = {
     {7, 0.0f}, {85, 0.7f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleRetreatTasks[3] = {
+const AAITask s_aAGhostScheduleRetreatTasks[3] = {
     {7, 0.0f}, {15, 4.0f}, {34, 1.3f},
 };
-const TUnk7F1C2378Pair s_aAGhostScheduleDeathTasks[3] = {
+const AAITask s_aAGhostScheduleDeathTasks[3] = {
     {7, 0.0f}, {16, 1.21f}, {34, 1.02f},
 };
 
@@ -358,7 +358,7 @@ void AGhostSchedule::OnTaskFinished(TINT a_iUnk, TBOOL a_bUnk)
             TINT iBone = refModel->GetBone(TString8("c_tail6"));
             TMatrix44 mBone;
             refModel->GetBoneMatrix(iBone, mBone);
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80197044, mBone.GetTranslation(), TVector4::VEC_NEGY, TTRUE);
         }
         break;
     }
@@ -375,9 +375,9 @@ TFLOAT AGhostSchedule::GetAttackWaitTime()
     TINT iState = GetGhost()->m_iUnk174;
     switch (iState) {
     case 13:
-        return TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk2C;
+        return AGhostData::ms_pSingleton->m_pUnk4->m_fUnk2C;
     case 12:
-        return TUnk80195B28::ms_pSingleton->m_pUnk4->m_fUnk30;
+        return AGhostData::ms_pSingleton->m_pUnk4->m_fUnk30;
     default:
         return 0.5f;
     }
@@ -403,4 +403,4 @@ TClass AGhostSchedule::ms_oClass("AGhostSchedule", &AEnemySchedule::ms_oClass,
                                   AGhostSchedule::DeinitialiseClass,
                                   0x10000, sizeof(AGhostSchedule), 16);
 
-TUnk7F1C27E4Table<10> g_oUnk801288B0;
+AAIScheduleTable<10> g_oUnk801288B0;

@@ -7,7 +7,7 @@
 #include "game/ARandom.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk7F1F6A24.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "toshi/TStringManager.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
@@ -69,8 +69,8 @@ AWalkerShield::~AWalkerShield()
 void AWalkerShield::BuildAnimation()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
-    m_pAnimation154 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pAnimation154 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnimation154->Create(&lbl_80196E60, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnimation154);

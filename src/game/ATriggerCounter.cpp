@@ -7,11 +7,11 @@
 #include "toshi/TRenderName.h"
 #include "game/ATriggerCounter.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk801959B8.h"
+#include "game/ACounterHudElement.h"
 #include "game/TUnk80195958.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195D08.h"
-#include "game/TUnk80195D14.h"
+#include "game/ASubquestItemManager.h"
+#include "game/APlayerManager.h"
 #include "toshi/TStringManager.h"
 
 TDEFINE_CLASS(ATriggerCounter, ANTWorldEntity, 0x10000, 16);
@@ -65,7 +65,7 @@ void ATriggerCounter::PostCreate()
     for (i = 0; i < 0x21; i++) {
         if (m_aStartTargets[i] && m_aStartTargets[i].Length()) {
             pSingleton = ANTEntityManager::ms_pSingleton;
-            TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), m_aStartTargets[i]);
+            TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), m_aStartTargets[i]);
             m_apTargets[i] = pSingleton->FindEntity(strName);
         } else {
             m_apTargets[i] = TNULL;
@@ -81,8 +81,8 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
     if (a_pUnk == m_pActivator) {
         if (m_iUnk1B0 == 0) {
             m_iUnk1B0 = 1;
-            TUnk80195D08::ms_pSingleton->m_iUnk14 = m_iCounterType;
-            TUnk80195D08::ms_pSingleton->ClearTokens();
+            ASubquestItemManager::ms_pSingleton->m_iUnk14 = m_iCounterType;
+            ASubquestItemManager::ms_pSingleton->ClearTokens();
             if (m_bShowCounterHud) {
                 TUnk80195958::ms_pSingleton->m_pUnk60->ShowComplete(0);
                 ShowCounterHud(1);
@@ -109,7 +109,7 @@ void ATriggerCounter::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
         if (i < 16)
             m_aUnkE8[i] = TPString8(a_pUnk->m_strUnkB4).GetString();
         m_iCounter--;
-        TUnk80195D14::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
+        APlayerManager::ms_pSingleton->GetPlayer(0)->m_iUnk4DC++;
         if (m_bShowCounterHud)
             TUnk80195958::ms_pSingleton->m_pUnk60->UpdateCounter();
         if (m_iCounter == 0) {
@@ -142,12 +142,12 @@ TBOOL ATriggerCounter::HasHud()
 void ATriggerCounter::ShowCounterHud(TBOOL a_bShow)
 {
     m_bShowCounterHud = a_bShow;
-    TUnk801959B8 *pHud = TUnk80195958::ms_pSingleton->m_pUnk60;
+    ACounterHudElement *pHud = TUnk80195958::ms_pSingleton->m_pUnk60;
     if (a_bShow) {
         pHud->UpdateCounter();
         pHud->ShowCounter(1);
     } else {
         pHud->StartFadeOut(1);
-        TUnk80195D08::ms_pSingleton->ClearTokens();
+        ASubquestItemManager::ms_pSingleton->ClearTokens();
     }
 }

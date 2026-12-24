@@ -1,30 +1,30 @@
-// Unit 0x7F009F24-0x7F00A4E0: TUnk7F009F24, the main menu's options screen
-// (include/game/TUnk7F00B270.h).
+// Unit 0x7F009F24-0x7F00A4E0: AOptionsScreen, the main menu's options screen
+// (include/game/AMainMenuScreen.h).
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk8019565C.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk80195D0C.h"
+#include "game/AHudData.h"
+#include "game/AWeaponManager.h"
+#include "game/ALivesManager.h"
 #include "toshi/T2Locale.h"
 
 // The fourth option.
 extern TINT lbl_80195A14 __asm__("lbl_80195A14");
 
-TUnk7F009F24::TUnk7F009F24(AFrontEndMainMenuState *a_pState)
-    : TUnk7F00B270(a_pState, 5)
+AOptionsScreen::AOptionsScreen(AFrontEndMainMenuState *a_pState)
+    : AMainMenuScreen(a_pState, 5)
 {
     m_iUnk08 = 2;
 }
 
 void CheatScreenLeaveCallback(void *a_pData);
 
-void TUnk7F009F24::Open()
+void AOptionsScreen::Open()
 {
-    TUnk8019565C34 *pLook = TUnk8019565C::ms_pSingleton->m_pUnk34;
+    TUnk8019565C34 *pLook = AHudData::ms_pSingleton->m_pUnk34;
     TUnk7F20F818 oEntry;
     oEntry.m_pFont = TUnk801956C0::ms_pUnk801956C4;
     oEntry.m_pMaterial = Unk7F2AECAC("HighlightBarMenu");
@@ -52,16 +52,16 @@ void TUnk7F009F24::Open()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x167), CheatScreenLeaveCallback, &m_pSelf, 0, -1.0f, -1.0f);
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
-TUnk7F009F24::~TUnk7F009F24()
+AOptionsScreen::~AOptionsScreen()
 {
 }
 
-void TUnk7F009F24::ShowValues()
+void AOptionsScreen::ShowValues()
 {
-    if (TUnk80195D0C::ms_bUnk80195D10) {
+    if (ALivesManager::ms_bUnk80195D10) {
         m_apToggles[0]->SetValue(0, 0);
         m_aiOldValues[0] = 0;
     } else {
@@ -75,7 +75,7 @@ void TUnk7F009F24::ShowValues()
         m_apToggles[1]->SetValue(1, 0);
         m_aiOldValues[1] = 1;
     }
-    if (TUnk80195C40::ms_pSingleton->m_iUnk518) {
+    if (AWeaponManager::ms_pSingleton->m_iUnk518) {
         m_apToggles[2]->SetValue(0, 0);
         m_aiOldValues[2] = 0;
     } else {
@@ -91,19 +91,19 @@ void TUnk7F009F24::ShowValues()
     }
 }
 
-void TUnk7F009F24::StoreValues()
+void AOptionsScreen::StoreValues()
 {
-    TUnk80195D0C::SetInfiniteLives(m_apToggles[0]->m_iValue == 0);
+    ALivesManager::SetInfiniteLives(m_apToggles[0]->m_iValue == 0);
     lbl_80195A0C = m_apToggles[1]->m_iValue == 0;
-    TUnk80195C40::ms_pSingleton->SetUnlockAllCheat(m_apToggles[2]->m_iValue == 0);
+    AWeaponManager::ms_pSingleton->SetUnlockAllCheat(m_apToggles[2]->m_iValue == 0);
     lbl_80195A14 = m_apToggles[3]->m_iValue == 0;
 }
 
-void TUnk7F009F24::Close()
+void AOptionsScreen::Close()
 {
 }
 
-void TUnk7F009F24::Update(TFLOAT a_fDeltaTime)
+void AOptionsScreen::Update(TFLOAT a_fDeltaTime)
 {
     StoreValues();
 
@@ -125,15 +125,15 @@ void TUnk7F009F24::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F009F24::OnDeactivate()
+void AOptionsScreen::OnDeactivate()
 {
 }
 
-void TUnk7F009F24::OnActivate()
+void AOptionsScreen::OnActivate()
 {
 }
 
-TBOOL TUnk7F009F24::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AOptionsScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
@@ -141,5 +141,5 @@ TBOOL TUnk7F009F24::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 // The leave entry's callback: a_pData is the screen's m_pSelf.
 void CheatScreenLeaveCallback(void *a_pData)
 {
-    (*static_cast<TUnk7F009F24 **>(a_pData))->m_iUnk08 = 1;
+    (*static_cast<AOptionsScreen **>(a_pData))->m_iUnk08 = 1;
 }

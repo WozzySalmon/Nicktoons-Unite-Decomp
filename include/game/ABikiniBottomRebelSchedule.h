@@ -7,7 +7,7 @@
 // a pair of (int, float) to 4, so the table's element is a union that keeps
 // the same eight bytes and the observed alignment.
 union TUnk7F1C2378PairAligned {
-    TUnk7F1C2378Pair m_oPair;
+    AAITask m_oPair;
     double m_dAlignment;
 };
 

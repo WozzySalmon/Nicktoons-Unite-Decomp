@@ -1,5 +1,5 @@
-// Unit 0x7F1E0E88-0x7F1E14E0: a water splash, TUnk7F1E0E88
-// (include/game/TUnk80195D60.h), and the drip name lookup.
+// Unit 0x7F1E0E88-0x7F1E14E0: a water splash, AWaterSplash
+// (include/game/AWaterSplashManager.h), and the drip name lookup.
 
 #include <new>
 // The original's .rodata has TRenderName.h's message and TTextureFactory.h's
@@ -10,24 +10,24 @@
 #include "toshi/TStringManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
-#include "game/TUnk80195D60.h"
+#include "game/AWaterSplashManager.h"
 #include "game/TUnk7F1E147C.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ARandom.h"
 
 // The model manager at AApplication+0x40.
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern const TFLOAT lbl_801984CC;
 extern const TFLOAT lbl_801984D0;
 
-TUnk7F1E0E88::TUnk7F1E0E88()
+AWaterSplash::AWaterSplash()
 {
     m_fScale = -1.0f;
     m_fTimer = -1.0f;
 }
 
-TUnk7F1E0E88::~TUnk7F1E0E88()
+AWaterSplash::~AWaterSplash()
 {
     AModelInstance *pModel = m_oModel;
     if (pModel) {
@@ -36,7 +36,7 @@ TUnk7F1E0E88::~TUnk7F1E0E88()
     }
 }
 
-void TUnk7F1E0E88::Init(TINT a_iKind)
+void AWaterSplash::Init(TINT a_iKind)
 {
     m_iKind = a_iKind;
     switch (a_iKind) {
@@ -54,7 +54,7 @@ void TUnk7F1E0E88::Init(TINT a_iKind)
     m_oModel->SetBlendModeAlpha();
 }
 
-void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale)
+void AWaterSplash::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal, TFLOAT a_fScale)
 {
     m_fScale = a_fScale;
     m_fTimer = 0.6f;
@@ -68,7 +68,7 @@ void TUnk7F1E0E88::Start(const TVector4 &a_rPosition, const TVector4 &a_rNormal,
     m_oModel->SetMatrix(oMatrix);
 }
 
-void TUnk7F1E0E88::Update(TFLOAT a_fDeltaTime)
+void AWaterSplash::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fTimer <= 0.0f)
         return;

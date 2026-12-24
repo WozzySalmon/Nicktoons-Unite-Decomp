@@ -8,7 +8,7 @@
 #include "toshi/TClass.h"
 #include "toshi/TSingleton.h"
 #include "game/ARandom.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "toshi/TInputInterface.h"
 #include "toshi/T2DList.h"
@@ -22,7 +22,7 @@ class AGameState;
 // "vtable at 0xNN" means GCC 2.95 puts the vtable pointer there, after the data.
 
 
-#include "game/TUnk7F2458BC.h" // at AApplication+0xD0
+#include "game/ADebugDisplay.h" // at AApplication+0xD0
 #include "game/AGUISystem.h"   // at AApplication+0x5C
 
 class TPString8;
@@ -92,13 +92,13 @@ public:
     virtual ~AGameStateController();
 };
 
-#include "game/TUnk7F0154C0.h"
-#include "game/TUnk7F02FA7C.h"  // at AApplication+0x28
+#include "game/AHudElementManager.h"
+#include "game/AVibratorManager.h"  // at AApplication+0x28
 #include "game/AVibrationManager.h"  // at AApplication+0x2C
 // The particle effect manager (0x160 bytes, at AApplication+0x30), in
 // AAnimationBreakpointParticles.h.
-class TUnk7F21D4E8;
-#include "game/TUnk7F01FCE8.h"
+class AParticleManager;
+#include "game/ACameraManager.h"
 class TUnk7F028A38Base { // vtable at 0, so the data is in the derived class
 public:
     virtual void Unk1();
@@ -113,7 +113,7 @@ public:
 class AEntityHash; // 0x16030 bytes, at AApplication+0x44 (game/AEntityHash.h)
 class TUnk7F039648 { // 0x38 bytes, at AApplication+0x4C; vtable at 0x34
 public:
-    TUnk7F039648() __asm__("__12TUnk8019570C");
+    TUnk7F039648() __asm__("__16ASoundBankLoader");
     // AWeaponGhostFist reads the first eight words as floats.
     TFLOAT m_fUnk00, m_fUnk04, m_fUnk08, m_fUnk0C;
     TFLOAT m_fUnk10, m_fUnk14, m_fUnk18, m_fUnk1C;
@@ -121,13 +121,13 @@ public:
     virtual ~TUnk7F039648();
 };
 class AAnimatableObject;
-class TUnk7F021D50;
+class AAnimatableObjectType;
 
 // The 0x10-byte model entries in the "Main" TRB symbol.
 class TFile;
 
 // A TSingleton (pointer at lbl_80195678).
-class TUnk7F02132C : public TSingleton<TUnk7F02132C> { // 0x20 bytes, at AApplication+0x50
+class AAnimatableObjectManager : public TSingleton<AAnimatableObjectManager> { // 0x20 bytes, at AApplication+0x50
 public:
     struct Entry {
         const TCHAR *m_szModel;    // 0x0
@@ -139,8 +139,8 @@ public:
         TINT m_iCount;             // 0x0
         Entry *m_pEntries;         // 0x4, 0x10 bytes each
     };
-    TUnk7F02132C();
-    ~TUnk7F02132C();                  // fn_7F021360
+    AAnimatableObjectManager();
+    ~AAnimatableObjectManager();                  // fn_7F021360
     TBOOL Init(const TCHAR *a_szFile); // fn_7F0213B4
     void Shutdown();                  // fn_7F021430
     void Update(TFLOAT a_fDeltaTime); // fn_7F021A80
@@ -156,7 +156,7 @@ public:
 
     // 0x0: the empty TSingleton base still takes 4 bytes
     T2DList<AAnimatableObject> m_oList04; // 0x4: the object's node is at +4
-    T2DList<TUnk7F021D50> m_oList0C;      // 0xC
+    T2DList<AAnimatableObjectType> m_oList0C;      // 0xC
     TINT m_iUnk14;            // 0x14, set from AApplication::SetUnk78
     TTRB *m_pTrb18;           // 0x18
     Data *m_pMain1C; // 0x1C, the TRB symbol "Main"
@@ -263,7 +263,7 @@ public:
 };
 
 class ARenderer;
-class TUnk7F057970;
+class ASkyDome;
 class TViewport;
 class TCameraObject;
 class ACamera;
@@ -330,7 +330,7 @@ public:
     TGenericEmitter m_oEmitter; // 0x34
     TGenericDList m_oList;      // 0x40
     void *m_pUnk48; // 0x48: a block freed at shutdown
-    TUnk7F057970 *m_pUnk4C; // 0x4C: the 0x1B0-byte object
+    ASkyDome *m_pUnk4C; // 0x4C: the 0x1B0-byte object
     TBOOL m_bUnk50; // 0x50: TFALSE while a movie plays (the front end's movie states)
     TINT m_iUnk54;
     TINT m_iUnk58; // 0x58: the front end's question dialog sets it to 1 when answered
@@ -344,16 +344,16 @@ inline ARendererSingleton::~ARendererSingleton() { ARenderer::ms_pSingleton = TN
 // The loading icon (code in game/Unk7F013380.cpp): a black picture over the
 // whole screen and a spinning "LoadIcon.tga" picture in the corner.
 class T2GUIRectangle;
-class TUnk7F013380 { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
+class ALoadingIcon { // 0x18 bytes, at AApplication+0x20 until InitApp has run; vtable at 0x14
 public:
-    TUnk7F013380();
+    ALoadingIcon();
     TBOOL Update(TFLOAT a_fDeltaTime); // fn_7F01361C
     T2GUIRectangle *m_pBackground; // 0x0
     T2GUIRectangle *m_pIcon;       // 0x4
     TINT m_iFrame;               // 0x8: Update's frame count
     TINT m_iUnk0C;               // 0xC: the "LoadIcon.ttl" texture library
     void *m_pMaterial;           // 0x10: the "LoadIcon.tga" material
-    virtual ~TUnk7F013380();
+    virtual ~ALoadingIcon();
 };
 
 // The game's application class. The one instance is g_oTheApp (0x800E85B8).
@@ -385,23 +385,23 @@ public:
     static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pData);
 
     TINT m_unk1C;
-    TUnk7F013380 *m_pUnk20;
+    ALoadingIcon *m_pUnk20;
     ARenderer *m_pUnk24;
-    TUnk7F02FA7C *m_pUnk28;
+    AVibratorManager *m_pUnk28;
     AVibrationManager *m_pUnk2C;
-    TUnk7F21D4E8 *m_pUnk30;
-    TUnk7F01FCE8 *m_pUnk34;
+    AParticleManager *m_pUnk30;
+    ACameraManager *m_pUnk34;
     ARandom *m_pRandom;
     TUnk7F028A38 *m_pUnk3C;
-    TUnk7F05EF50 *m_pUnk40;
+    AModelManager *m_pUnk40;
     AEntityHash *m_pUnk44;
     TUnk7F03AE80 *m_pUnk48;
     TUnk7F039648 *m_pUnk4C;
-    TUnk7F02132C *m_pUnk50;
-    TUnk7F0154C0 *m_pUnk54;
+    AAnimatableObjectManager *m_pUnk50;
+    AHudElementManager *m_pUnk54;
     AGameStateController *m_pUnk58;
     AGUISystem *m_pUnk5C;
-    TUnk801956A0 *m_pUnk60;
+    AInputDeviceManager *m_pUnk60;
     TUnk7F0516D4 *m_pUnk64;
     ASaveFile *m_pUnk68;
     AGameProgress *m_pUnk6C;
@@ -413,7 +413,7 @@ public:
     TString8 m_strUnkA4; // set by -script: the script path without its first character
     TString8 m_strUnkB0; // set by -script: the script's file name without folder and extension
     TINT m_unkBC, m_unkC0, m_unkC4, m_unkC8, m_unkCC;
-    TUnk7F2458BC *m_pUnkD0;
+    ADebugDisplay *m_pUnkD0;
     TGenericListener m_unkD4;
 };
 

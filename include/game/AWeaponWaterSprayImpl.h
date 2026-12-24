@@ -13,7 +13,7 @@
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 
 // The floor-like helper in game/Unk7F28F5D8.cpp.
 TINT Unk7F28FD88(TFLOAT a_fValue) __asm__("FloorToInt__5TMathf");

@@ -31,7 +31,7 @@ void ACrystalFireCrack::LoadModel(const TString8 &a_rModelName)
 
 void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection, const TVector4 &a_rcUp)
 {
-    TUnk7F059C10 *pMesh = &m_oUnkD0;
+    AStaticMesh *pMesh = &m_oUnkD0;
     TVector4 vPosition(a_rcVec);
     TMatrix44 oTransform;
 
@@ -49,8 +49,8 @@ void ACrystalFireCrack::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirec
 void ACrystalFireCrack::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
-        TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
-        TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
+        AKeyframedValue *pUnk144 = &m_oUnk144;
+        AKeyframedValue *pUnk100 = &m_oUnk100;
 
         pUnk144->Update(a_fDeltaTime);
         m_oUnkD0.m_fUnk28 = pUnk144->m_fUnk38;

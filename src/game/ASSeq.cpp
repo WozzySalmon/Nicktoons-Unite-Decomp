@@ -16,7 +16,7 @@
 #include "game/AGameState.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195F00.h"
 #include "game/ALocaleEnumMap.h"
@@ -374,13 +374,13 @@ void ASSeq::StartCommand(TINT a_iTrack)
     if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "changeFOV", -1) == 0) {
         TFLOAT fValue = TStringManager::String8ToFloat(pInst->m_szArg1);
         if (!(fValue >= 180.0f || fValue <= 0.0f))
-            TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = fValue * 0.017453294f;
+            ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98 = fValue * 0.017453294f;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "endLevel", -1) == 0) {
         m_bUnk48 = TTRUE;
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "camShake", -1) == 0) {
         TFLOAT f1 = TStringManager::String8ToFloat(pInst->m_szArg1);
         TFLOAT f2 = TStringManager::String8ToFloat(pInst->m_szArg2);
-        TUnk80195960::ms_pSingleton->AddShake(1, f1, f2);
+        ACameraController::ms_pSingleton->AddShake(1, f1, f2);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "popUp", -1) == 0) {
         ((ASSeqState *)AGameStateController::ms_pSingleton->GetCurrentState())->SetMode(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "fog", -1) == 0) {
@@ -394,7 +394,7 @@ void ASSeq::StartCommand(TINT a_iTrack)
         ANTEntityManager::ms_pSingleton->SetPickupsFrozen(1);
     } else if (TStringManager::String8CompareNoCase(pInst->m_szCommand, "TriggerProp", -1) == 0) {
         ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), pInst->m_szArg1, TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), pInst->m_szArg1, TNULL));
         if (pEntity)
             pEntity->OnTriggered(TNULL, TNULL);
     } else {

@@ -12,11 +12,11 @@
 #include "game/APlayerEntity.h"
 #include "game/APropInteractable.h"
 #include "game/AShield.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk8019599C.h"
+#include "game/AModelManager.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 
 // Pooled names and the debug globals the collision query takes.
 extern TPString8 lbl_80196E38;
@@ -31,13 +31,13 @@ extern const TFLOAT lbl_801984CC;
 
 extern const TFLOAT lbl_801984D0;
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 // The vortex's model matrix, returned by value (the other unit declares the
 // same function with no result, but the caller here supplies r4).
 void GetVortexPosition(AProjectileAirBlastVortex *a_pObject, TVector4 &a_rOut);
 
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 
 TDEFINE_CLASS(AProjectileAirBlastGrenade, AProjectile, 0x10000, 16);
 
@@ -81,7 +81,7 @@ void AProjectileAirBlastGrenade::FireFrom(const TVector4 &a_rUnk10, const TVecto
     m_iUnk30 = 1;
     ResetLifeTime();
 
-    m_pUnkC4 = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnkC4 = AParticleManager::ms_pSingleton->StartEffect(
         lbl_80196E3C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -153,12 +153,12 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
     }
 
     TINT iFlags = m_iUnkC8 == 100 ? 0x42 : 0xC1;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
         vPrev, vDelta, fDistance, &oHits, m_pUnk48->m_pUnk20, TNULL, 0x28, iFlags, lbl_80198068);
     if (pHit != TNULL) {
-        TUnk7F063540HitsIterator oCur = oHits.Begin();
+        ACollisionHitListIterator oCur = oHits.Begin();
         if (oCur != oHits.End()) {
             TVector4 vHit = vPrev + vDelta * fDistance;
             TVector4 vNormal;
@@ -189,7 +189,7 @@ void AProjectileAirBlastGrenade::UpdateFlight(TFLOAT a_fDeltaTime)
                 vBurst.y += lbl_8019599C->m_pUnk34->m_fUnk08;
                 oDirection.SetTranslation(vBurst);
                 m_oEffect.StartDelayed(oDirection);
-                m_pUnkC0 = (AProjectileAirBlastVortex *)TUnk80195C20::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
+                m_pUnkC0 = (AProjectileAirBlastVortex *)AProjectileManager::ms_pSingleton->Fire(10, vHit, TVector4::VEC_ZERO);
                 if (m_pUnkC0) {
                     oDirection.RotateX2(-lbl_801984CC);
                     oDirection.SetTranslation(vHit);

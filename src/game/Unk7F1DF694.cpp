@@ -1,4 +1,4 @@
-// Unit 0x7F1DF694-0x7F1DFF10: TUnk7F1DF694, the four-slot particle holder (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1DF694-0x7F1DFF10: TUnk7F1DF694, the four-slot particle holder (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #pragma implementation "TUnk7F1DF694.h"
@@ -8,15 +8,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -32,7 +32,7 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern const TFLOAT lbl_8009AC5C;
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
@@ -40,7 +40,7 @@ extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -74,7 +74,7 @@ void TUnk7F1DF694::SetParticleCharacter(AParticle *a_pParticle, TINT a_iCharacte
         a_pParticle->m_uiColour = 0xFFFFFF00;
         return;
     }
-    a_pParticle->m_uiColour = TUnk80195D14::ms_pSingleton->GetColour(a_iCharacter - 1);
+    a_pParticle->m_uiColour = APlayerManager::ms_pSingleton->GetColour(a_iCharacter - 1);
     a_pParticle->SetAlpha(m_iOn != 0 ? 1.0f : 0.0f);
 }
 
@@ -84,7 +84,7 @@ void TUnk7F1DF694::SetFollowed(TINT a_iSlot, ANTWorldEntity *a_pEntity, TINT a_i
     AParticle *pParticle = pSlot->m_pParticle;
     if (pParticle == TNULL) {
         if (m_pEmitter == TNULL) {
-            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                 lbl_801971F4, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
             m_pEmitter = pSystem->GetEmitter(lbl_801971F4);
         }
@@ -127,7 +127,7 @@ void TUnk7F1DF694::Update()
         // (the second buffer reuses the first one's frame slot).
         {
             TFLOAT fDistance = 10.0f;
-            TUnk7F063540Hits oHits;
+            ACollisionHitList oHits;
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 2, -0xB1, 0x27);
             if (pHit != TNULL && (TUINT)(pHit->m_iUnk3C - 1) <= 1U && fDistance >= 0.0f) {
@@ -142,17 +142,17 @@ void TUnk7F1DF694::Update()
         }
         if (!bPlaced) {
             TFLOAT fDistance = 10.0f;
-            TUnk7F063540Hits oHits;
+            ACollisionHitList oHits;
             ACollisionObject *pHit = ACollisionManager2::ms_pSingleton->CollideRay(
                 vPosition, TVector4::VEC_POSY, fDistance, &oHits, pEntity->m_pUnk20, TNULL, 1, -0xB1, 0x27);
-            TUnk7F063540HitsIterator oCur = oHits.Begin();
+            ACollisionHitListIterator oCur = oHits.Begin();
             if (pHit != TNULL) {
-                TUnk7F063540HitsIterator oEnd = oHits.End();
+                ACollisionHitListIterator oEnd = oHits.End();
                 if (oCur != oEnd) {
                     TVector4 vGround = vPosition + TVector4::VEC_POSY * fDistance;
                     vGround.y += -0.02f;
                     pParticle->SetUnk10(vGround);
-                    TUnk7F0649Hit *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
+                    ACollisionHitRecord *pHitData = &oCur.m_pHits->m_aHits[oCur.m_iIndex];
                     TVector4 vNormal = GetHitNormal(pHitData);
                     TFLOAT fAngleX = Unk7F311380(-vNormal.z);
                     TMath::Clip(fAngleX, -s_fMaxTilt7F1D9410, s_fMaxTilt7F1D9410);

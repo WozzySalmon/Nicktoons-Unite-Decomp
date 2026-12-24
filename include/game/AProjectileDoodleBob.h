@@ -4,10 +4,10 @@
 #include "game/AProjectile.h"
 #include "game/AAnimatableObject.h"
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F129738.h"
+#include "game/ADoodleLure.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TBitField.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 
 // A 0xC0-byte projectile named by the unit's "AProjectileDoodleBob" string.
 // It flies towards DoodleBob, turns towards a pressure switch when it finds
@@ -40,9 +40,9 @@ public:
     void ApplyGravity(TFLOAT a_fDeltaTime);
 
     AAnimatableObject *m_pAnim40; // 0x40
-    TUnk7F022F6C *m_pAnim44; // 0x44
-    TUnk7F022F6C *m_pAnim48; // 0x48
-    TUnk7F022F6C *m_pAnim4C; // 0x4C
+    ANamedAnimation *m_pAnim44; // 0x44
+    ANamedAnimation *m_pAnim48; // 0x48
+    ANamedAnimation *m_pAnim4C; // 0x4C
     void *m_pUnk50;          // 0x50: the entity that threw it (SetThrower)
     TFLOAT m_fUnk54;         // 0x54
     TUINT8 m_aUnk58[8];      // 0x58
@@ -50,7 +50,7 @@ public:
     TVector4 m_vUnk70;       // 0x70
     TFLOAT m_fUnk80;         // 0x80
     TINT m_iUnk84;           // 0x84
-    TUnk7F129738 *m_pUnk88;  // 0x88
+    ADoodleLure *m_pUnk88;  // 0x88
     TUINT8 m_aUnk8C[4];      // 0x8C
     TVector4 m_vUnk90;       // 0x90
     TVector4 m_vUnkA0;       // 0xA0

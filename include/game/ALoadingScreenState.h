@@ -6,8 +6,8 @@
 #include "toshi/T2DList.h"
 #include "game/ANTGameState.h"
 #include "game/ALetterBoxHudElement.h"
-#include "game/TUnk801956B4.h"
-class TUnk7F06A114;
+#include "game/AJoinManager.h"
+class ALevelWorld;
 #include "toshi/T2Locale.h"
 #include "game/T2GUIElement.h"
 #include "game/T2GUIRectangle.h"
@@ -26,14 +26,14 @@ struct TUnk5C {
     TUINT32 m_aWords[0x14];
 };
 
-// The 0x568-byte world (TUnk7F06A114) is in game/TUnk7F06A114.h.
+// The 0x568-byte world (ALevelWorld) is in game/ALevelWorld.h.
 
 // The state created from the class at ALoadingScreenState+0xB0: its
 // constructor leaves +0x58 clear, and OnUpdate puts the old world there.
 class TUnk7F009CF8 : public TObject {
 public:
     TUINT8 m_aUnk04[0x54];
-    TUnk7F06A114 *m_pUnk58; // 0x58
+    ALevelWorld *m_pUnk58; // 0x58
 };
 
 // The GUI system is ALetterBoxHudElement.h's TUnk801956D8.
@@ -41,8 +41,8 @@ public:
 // The texture record manager (AApplication.cpp's ATextureLibraryManager, 0x1C bytes).
 // TSingleton is its base (the empty base takes the first 4 bytes): the
 // constructor stores the singleton before the lists are set up.
-class TUnk7F05A510;
-class TUnk7F05A510Node;
+class ATextureLibrary;
+class AT2TextureNode;
 class TTextureLibrary;
 class ATextureLibraryManager : public TSingleton<ATextureLibraryManager> {
 public:
@@ -54,12 +54,12 @@ public:
     // Unloads a library loaded by LoadLibrary (the handle is its record).
     void UnloadLibrary(TINT a_iLibrary);
     // Looks a name up in its tables (ATextureLibraryManager::FindTexture), used by AGUITextureFactory.
-    TUnk7F05A510 *FindTexture(const TCHAR *a_szName);
-    TUnk7F05A510 *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
+    ATextureLibrary *FindTexture(const TCHAR *a_szName);
+    ATextureLibrary *FindTexture(const TString8 &a_rName) { return FindTexture(a_rName.m_pBuffer); }
     void *RegisterLibrary(TTRB *a_pTRB);
 
-    T2DList<TUnk7F05A510Node> m_oActive;  // 0x4: the texture records in use
-    T2DList<TUnk7F05A510Node> m_oFree;    // 0xC: unused records (0x400 are made by Init)
+    T2DList<AT2TextureNode> m_oActive;  // 0x4: the texture records in use
+    T2DList<AT2TextureNode> m_oFree;    // 0xC: unused records (0x400 are made by Init)
     T2DList<TTextureLibrary> m_oLibraries; // 0x14: the loaded texture libraries
 };
 
@@ -67,7 +67,7 @@ public:
 class TUnk801956CC {
 public:
     TFLOAT GetWidth(const void *a_pString, TFLOAT a_fScale) __asm__("GetTextWidth__9T2GUIFontPCUsf");
-    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__12TUnk7F20E4B0iPCUsf");
+    void SetUpText(const void *a_pUnk, TFLOAT a_fUnk) __asm__("SetUpText__14AGUIFadingTextiPCUsf");
 
     static TUnk801956CC *ms_pSingleton __asm__("lbl_801956CC");
 };
@@ -77,12 +77,12 @@ public:
 class AMainThreadJob;
 
 // The main-thread job queue and its file stream (AApplication.cpp's
-// TUnk80195F10). A TSingleton: the constructor stores the pointer
+// AAssetStreaming). A TSingleton: the constructor stores the pointer
 // (lbl_80195F10) first, the destructor clears it after the members.
-class TUnk80195F10 : public TSingleton<TUnk80195F10> {
+class AAssetStreaming : public TSingleton<AAssetStreaming> {
 public:
-    TUnk80195F10();
-    ~TUnk80195F10();
+    AAssetStreaming();
+    ~AAssetStreaming();
     void RunJobs();
     TBOOL HasJobs();
     void AddActiveJob(T2GenericDList::Node *a_pNode);
@@ -101,7 +101,7 @@ public:
     TINT m_iUnk414;
 };
 
-// TUnk801956B4 is declared in include/game/TUnk801956B4.h.
+// AJoinManager is declared in include/game/AJoinManager.h.
 
 // The state controller is AApplication.h's AGameStateController.
 
@@ -110,7 +110,7 @@ public:
 
 // T2GUITextBox is in game/T2GUITextBox.h.
 
-void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__12TUnk7F06A114");
+void PrintLoadingTimes(void *a_pWorld) __asm__("PrintLoadingTimes__11ALevelWorld");
 void Unk7F28FC74(TFLOAT &a_rfValue, TFLOAT a_fMin, TFLOAT a_fMax) __asm__("Clip__5TMathRfff");
 void Create(void *a_pElement, TFLOAT a_f0, TFLOAT a_f1) __asm__("Create__14T2GUIRectangleff");
 void SetMaterial(void *a_pElement, void *a_pEntry) __asm__("SetMaterial__14T2GUIRectanglePC19T2GUITextureSection");
@@ -140,11 +140,11 @@ public:
     virtual void OnActivate();
     virtual void OnDeactivate();
 
-    TUnk7F06A114 *m_pUnk58;         // 0x58
+    ALevelWorld *m_pUnk58;         // 0x58
     TUnk5C m_oUnk5C;           // 0x5C
     TINT m_iUnkAC;                      // 0xAC
     TClass *m_pClassB0;                 // 0xB0
-    TUnk7F03800C *m_pPictureB4;         // 0xB4
+    AGUIBackdrop *m_pPictureB4;         // 0xB4
     T2GUIRectangle *m_pIconB8;         // 0xB8
     T2GUIRectangle *m_pIconBC;         // 0xBC
     T2GUIRectangle *m_pIconC0;         // 0xC0

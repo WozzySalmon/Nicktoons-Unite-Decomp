@@ -10,12 +10,12 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "game/AParticle.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 #include "game/TUnk7F1F1AF4.h"
 #include "game/AAnimationBreakpointParticles.h"
 
 TUnk7F1F1AF4::TUnk7F1F1AF4()
-    : TUnk7F1ED53C(TString8("fx_sbshieldimpact", TNULL), 1.0f)
+    : AShieldEffect(TString8("fx_sbshieldimpact", TNULL), 1.0f)
 {
     m_pUnk40 = TNULL;
     m_iUnk48 = 0;
@@ -39,14 +39,14 @@ TUnk7F1F1AF4::~TUnk7F1F1AF4()
 
 void TUnk7F1F1AF4::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Start(a_rPosition, a_pUnk, a_pUnk2);
+    AShieldEffect::Start(a_rPosition, a_pUnk, a_pUnk2);
     m_iUnk48 = 1;
     TVector4 vDir = *a_pUnk;
     vDir.Substract(a_rPosition);
     vDir.Normalise();
     vDir.w = 1.0f;
     TVector4 vPos = a_rPosition + vDir * lbl_80198388;
-    AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019724C, vPos, vDir, 1);
+    AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_8019724C, vPos, vDir, 1);
     if (pEffect != TNULL) {
         m_pUnk40 = pEffect->GetEmitter(lbl_8019724C);
         m_pUnk40->EmitCount(0xF);
@@ -61,7 +61,7 @@ void TUnk7F1F1AF4::Start(const TVector4 &a_rPosition, TVector4 *a_pUnk, void *a_
 
 void TUnk7F1F1AF4::Update(TFLOAT a_fDeltaTime)
 {
-    TUnk7F1ED53C::Update(a_fDeltaTime);
+    AShieldEffect::Update(a_fDeltaTime);
     if (m_pUnk40 != TNULL) {
         AParticleSystemGeneric *pEffect = m_pUnk40->m_pUnkC->m_pUnk0;
         if (m_iUnk48 == 0 && pEffect->m_pEmitter->GetNumParticles() == 0) {

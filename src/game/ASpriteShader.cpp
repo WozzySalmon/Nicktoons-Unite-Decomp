@@ -108,7 +108,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
                                  const TFLOAT a_fZ, const TFLOAT a_fU1, const TFLOAT a_fV1, const TFLOAT a_fU2, const TFLOAT a_fV2, const TFLOAT a_fU3,
                                  const TFLOAT a_fV3)
 {
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 
@@ -182,7 +182,7 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
                                  TFLOAT a_fZ, const TFLOAT a_fU1, const TFLOAT a_fV1, const TFLOAT a_fU2,
                                  const TFLOAT a_fV2)
 {
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
     // The quad is always drawn at depth -10: the original never reads the
@@ -257,7 +257,7 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
 
 void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 *a_pUVs, TINT a_iNumVertices)
 {
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 
@@ -364,7 +364,7 @@ void ASpriteShader::RenderFilledRectangle(const TVector2 &a_rMin, const TVector2
 
 void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFLOAT a_fY2, TFLOAT a_fZ)
 {
-    TUnk30 oModelView;
+    TGXMatrix oModelView;
     TMatrix44 oTransform;
     TUINT32 uiColour = m_uiColour;
 

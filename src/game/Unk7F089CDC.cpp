@@ -1,5 +1,5 @@
 // Unit 0x7F089CDC-0x7F08A78C: the marker object of a player component
-// (include/game/TUnk7F089CDC.h).
+// (include/game/AShrinkMarker.h).
 
 #include <new>
 // The original's .rodata is "bad_alloc", the error string, "" and
@@ -8,10 +8,10 @@
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TPString8Static.h"
-#include "game/TUnk7F089CDC.h"
+#include "game/AShrinkMarker.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 #include "game/ANTWorldEntity.h"
@@ -24,8 +24,8 @@
 // The "prop_shrink" model name (the static at 0x80126D40).
 static TPString8Static s_strPropShrink = "prop_shrink";
 
-TUnk7F089CDC::TUnk7F089CDC()
-    : TUnk7F0882E4(1)
+AShrinkMarker::AShrinkMarker()
+    : ATargetMarker(1)
 {
     m_fUnk3C = 0.0f;
     m_fUnk40 = 0.0f;
@@ -35,40 +35,40 @@ TUnk7F089CDC::TUnk7F089CDC()
     CreateModels();
 }
 
-TUnk7F089CDC::~TUnk7F089CDC()
+AShrinkMarker::~AShrinkMarker()
 {
     if (m_pUnk30)
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk30);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk30);
     if (m_pUnk34)
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk34);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk34);
     if (m_pUnk38)
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(m_pUnk38);
+        AModelManager::ms_pSingleton->DestroyInstance(m_pUnk38);
 }
 
-void TUnk7F089CDC::CreateModels()
+void AShrinkMarker::CreateModels()
 {
-    m_pUnk30 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pUnk30 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk30->SetBlendModeAlpha();
     m_pUnk30->m_uiUnk14 |= 0x10;
     m_pUnk30->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk34 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pUnk34 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk34->SetBlendModeAlpha();
     m_pUnk34->m_uiUnk14 |= 0x10;
     m_pUnk34->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk38 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
+    m_pUnk38 = AModelManager::ms_pSingleton->CreateInstance(*s_strPropShrink.m_oString);
     m_pUnk38->SetBlendModeAlpha();
     m_pUnk38->m_uiUnk14 |= 0x10;
     m_pUnk38->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-void TUnk7F089CDC::Reset()
+void AShrinkMarker::Reset()
 {
     SetUnk18(0);
     m_iUnk4C = 0;
-    TUnk7F0882E4::Reset();
+    ATargetMarker::Reset();
 }
 
-void TUnk7F089CDC::Update(TFLOAT a_fDeltaTime)
+void AShrinkMarker::Update(TFLOAT a_fDeltaTime)
 {
     m_fUnk48 += a_fDeltaTime;
     if (m_fUnk48 > 1.33f)
@@ -111,7 +111,7 @@ inline void GetRotation(TQuaternion &a_rResult, const TMatrix44 &a_rMatrix)
     TMatrix44::MatToQuat(a_rResult, a_rMatrix);
 }
 
-void TUnk7F089CDC::UpdateModel()
+void AShrinkMarker::UpdateModel()
 {
     TVector2 vScreen;
     TVector4 vPos;
@@ -127,7 +127,7 @@ void TUnk7F089CDC::UpdateModel()
     if (iResult == 0) {
         vPos = m_vPos;
     } else if (iResult != 9) {
-        AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vCamera = pCamera->GetMatrix().GetTranslation();
         TQuaternion qCamera;
         TVector3 vOrigin;
@@ -181,7 +181,7 @@ void TUnk7F089CDC::UpdateModel()
     }
 }
 
-void TUnk7F089CDC::SetUnk18(TINT a_iUnk)
+void AShrinkMarker::SetUnk18(TINT a_iUnk)
 {
     m_pUnk30->SetVisible(a_iUnk);
     m_pUnk34->SetVisible(a_iUnk);

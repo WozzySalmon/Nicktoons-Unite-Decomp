@@ -7,7 +7,7 @@
 
 class ANTWorldEntity;
 class TPString8Static;
-class TUnk7F129738;
+class ADoodleLure;
 
 // A jellyfish (0x280 bytes, aligned to 16): a platform prop that swims
 // between the entries of a table at 0x230. Its main vtable is
@@ -26,7 +26,7 @@ public:
     TBOOL PlayLoopingAnimation(const class TPString8 &a_rName);
     TINT ChooseDestination();
     void EndMove(TINT a_iUnk);
-    void ClearLure(TUnk7F129738 *a_pUnk);
+    void ClearLure(ADoodleLure *a_pUnk);
 
     virtual void Tick(TFLOAT a_fDeltaTime); // slot 11
     virtual void SetState(TINT a_iUnk1, TFLOAT a_fUnk); // slot 25
@@ -39,13 +39,13 @@ public:
     virtual void CreateSchedule(); // slot 92
     virtual void CreateNavigator(); // slot 93
     virtual void CreateMotor(); // slot 94
-    virtual void SetLure(TUnk7F129738 *a_pUnk); // slot 95
+    virtual void SetLure(ADoodleLure *a_pUnk); // slot 95
     virtual void StartMove(const TVector4 &a_rFrom, const TVector4 &a_rTo, TVector4 &a_rOut); // slot 96
     virtual void UpdateFacing(TFLOAT a_fDeltaTime); // slot 97
     virtual void PlayStateAnimation(TINT a_iUnk); // slot 98
     virtual void UpdateIdleAnimation(TFLOAT a_fDeltaTime); // slot 99
 
-    TUnk7F129738 *m_pUnk260;   // 0x260: the DoodleBob state being used, TNULL when none
+    ADoodleLure *m_pUnk260;   // 0x260: the DoodleBob state being used, TNULL when none
     TINT m_iUnk264;            // 0x264: the jellyfish's state (0..5)
     TINT m_iUnk268;            // 0x268: the current waypoint, -1 when none
     class APropTramp *m_pTramp; // 0x26C

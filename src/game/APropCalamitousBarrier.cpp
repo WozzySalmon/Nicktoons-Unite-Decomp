@@ -7,10 +7,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F1277E8.h"
+#include "game/ABombManager.h"
 #include "game/APropBomb.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AAnimatableObject.h"
 #include "game/AEntityParams.h"
 #include "game/APropCalamitousBarrier.h"
@@ -20,7 +20,7 @@ extern TFLOAT Unk7F312518(TFLOAT a_fUnk) __asm__("fn_7F312518");
 
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropCalamitousBarrier, AWorldPropAnimated, 0x10000, 16);
 

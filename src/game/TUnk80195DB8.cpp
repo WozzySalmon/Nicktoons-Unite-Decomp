@@ -3,7 +3,7 @@
 #include "game/AAnimationBreakpointSound.h"
 #include "game/TUnk80195DB8.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk801959B8.h"
+#include "game/ACounterHudElement.h"
 #include "game/ASoundManager.h"
 
 // Functions and data defined in other files (some still the original's
@@ -30,17 +30,17 @@ TUnk80195DB8::TUnk80195DB8()
     StopAll();
 }
 
-TUnk7F1FE5D0 *TUnk80195DB8::StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
+AExplosionEffect *TUnk80195DB8::StartExplosion(const TVector4 &a_rUnk1, const TPString8 &a_rUnk2,
                                const TPString8 &a_rUnk3, const TString8 &a_rUnk4,
                                const TString8 &a_rUnk5, TINT a_iUnk6,
                                const TVector4 &a_rUnk7, TINT a_iUnk8,
                                TFLOAT a_fUnk9)
 {
-    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
     if (pCamera == TNULL || !pCamera->IsPointInsideFrustum(a_rUnk1))
         return TNULL;
 
-    TUnk7F1FE5D0 *pFree = TNULL;
+    AExplosionEffect *pFree = TNULL;
     for (TINT i = 0; i < 8; i++) {
         if (m_aRat[i].IsDone() && pFree == TNULL) {
             pFree = &m_aRat[i];

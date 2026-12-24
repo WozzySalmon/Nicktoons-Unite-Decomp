@@ -1,0 +1,85 @@
+// Unit 0x7F211480-0x7F21171C: AGUIPictureEntry.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/ALoadingScreenState.h"
+#include "game/AGUIPictureEntry.h"
+
+// ---- AGUIPictureEntry: a menu entry with a picture ----
+
+AGUIPictureEntry::AGUIPictureEntry()
+{
+    m_pPicture = TNULL;
+    m_iUnk5C = 0;
+    m_fUnk60 = 0.0f;
+}
+
+AGUIPictureEntry::~AGUIPictureEntry()
+{
+    if (m_pPicture) {
+        m_pPicture->RemoveFromParent();
+        if (m_pPicture)
+            delete m_pPicture;
+        m_pPicture = TNULL;
+    }
+}
+
+void AGUIPictureEntry::CreatePicture(const TUnk7F211560Record *a_pRecord)
+{
+    m_fUnk60 = a_pRecord->m_fUnkC;
+    m_pPicture = new T2GUIRectangle();
+    m_pPicture->Create(a_pRecord->m_fWidth, a_pRecord->m_fHeight);
+    SetMaterial(m_pPicture, a_pRecord->m_pMaterial);
+    m_pPicture->m_iUnk3C = a_pRecord->m_uiColour;
+    m_pPicture->m_iUnk30 = m_pPicture->m_iUnk2C = 4;
+    m_pPicture->m_uiFlags |= 1;
+}
+
+void AGUIPictureEntry::Highlight()
+{
+    T2GUIRectangle *pPicture = m_pPicture;
+    pPicture->RemoveFromParent();
+    AddChildTail(m_pPicture);
+    m_iUnk5C = 1;
+}
+
+void AGUIPictureEntry::Unhighlight()
+{
+    T2GUIRectangle *pPicture = m_pPicture;
+    pPicture->RemoveFromParent();
+    m_iUnk5C = 0;
+}
+
+void AGUIPictureEntry::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+}
+
+void AGUIPictureEntry::Render()
+{
+    T2GUIElement::Render();
+}
+
+TFLOAT AGUIPictureEntry::Unk17()
+{
+    return m_fUnk60;
+}
+
+TFLOAT AGUIPictureEntry::Unk18()
+{
+    return m_fUnk60;
+}
+
+void AGUIPictureEntry::GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight)
+{
+    m_pPicture->GetDimensions(a_rfWidth, a_rfHeight);
+}
+
+void AGUIPictureEntry::UpdateEntry(TFLOAT a_fUnk)
+{
+    AGUIMenuEntry::UpdateEntry(a_fUnk);
+}
+
+TINT AGUIPictureEntry::HasText()
+{
+    return 0;
+}

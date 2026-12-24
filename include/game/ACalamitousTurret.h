@@ -4,7 +4,7 @@
 #include "game/ANTWorldEntityAnimated.h"
 #include "game/ANamedAnimationSet.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A world entity (0x160 bytes) that fires Calamitous' turret projectiles. It
 // builds two named animations at 0x150 and 0x154 when constructed with a
@@ -31,8 +31,8 @@ public:
     // constant stays in .rodata before the vtable.
     TSTRIPPED TFLOAT StrippedNegOne();
 
-    TUnk7F022F6C *m_pUnk150; // 0x150
-    TUnk7F022F6C *m_pUnk154; // 0x154
+    ANamedAnimation *m_pUnk150; // 0x150
+    ANamedAnimation *m_pUnk154; // 0x154
     TFLOAT m_fUnk158;        // 0x158
     TINT m_iUnk15C;          // 0x15C
 };

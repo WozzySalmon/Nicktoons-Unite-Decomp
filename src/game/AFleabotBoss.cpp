@@ -27,17 +27,17 @@
 #include "game/AFleabotBossBehaviour.h"
 #include "game/AFleabotBossSchedule.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/TUnk7F01B398.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "game/AProjectileFleabotBossBomb.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F05EF50.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195D14.h"
+#include "game/ABossData.h"
+#include "game/AModelManager.h"
+#include "game/AProjectileManager.h"
+#include "game/APlayerManager.h"
 #include "game/APlayerEntity.h"
 #include "game/APlayerSchedule.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/ARandom.h"
 #include "toshi/TRandom.h"
@@ -48,7 +48,7 @@
 extern TPString8 lbl_80196BE0 __asm__("lbl_80196BE0");
 extern const TFLOAT g_fPi __asm__("lbl_801984C8");
 extern TPString8 lbl_80196FD0 __asm__("lbl_80196FD0");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 extern TPString8 lbl_80196FE0 __asm__("lbl_80196FE0");
 extern TPString8 lbl_80196FE4 __asm__("lbl_80196FE4");
 extern TPString8 lbl_80196FEC __asm__("lbl_80196FEC");
@@ -116,7 +116,7 @@ AFleabotBoss::AFleabotBoss()
     }
     m_oUnk530.Init(g_pUnk80195B1C->m_pUnkC->m_fUnk54, 0.0f, TVector4::VEC_ZERO);
     m_oUnk530.SetAlpha(1.0f);
-    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
+    m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
     m_pUnk510 = TNULL;
     SetPhase(0);
     m_iUnk414 = 0;
@@ -134,7 +134,7 @@ AFleabotBoss::AFleabotBoss()
     m_oUnk5A4->SetBlendModeAlpha();
     m_oUnk5A4->SetVisible(0);
 
-    SetHudElement((TUnk7F01C4FC *)new TUnk7F01B398(pChar));
+    SetHudElement((AHarvesterWalkBar *)new TUnk7F01B398(pChar));
     FindWaypoints();
     Reset(0);
 }
@@ -161,10 +161,10 @@ void AFleabotBoss::FindWaypoints()
     TString8 oName((T2Allocator *)TNULL);
     for (TINT i = 0; i <= 4; i++) {
         oName.Format("waypoint0%d", i + 1);
-        TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL);
+        TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL);
         m_apWaypoints[i] = ANTWorldEntity::FindEntity(oPooled);
     }
-    TPString8 oPooled = TPString8::Create(TUnk80196050::GetTPString8Pool(), "recharge", (TBOOL *)TNULL);
+    TPString8 oPooled = TPString8::Create(TStringPools::GetTPString8Pool(), "recharge", (TBOOL *)TNULL);
     m_apUnk528[0] = ANTWorldEntity::FindEntity(oPooled);
 }
 TVector4 AFleabotBoss::GetWantedPosition()
@@ -199,7 +199,7 @@ TVector4 AFleabotBoss::GetWantedFacing()
     // behaviour's target, towards the prop trigger, or straight ahead.
     TVector4 vDirection;
     if (GetUnk410() == 1 || GetUnk410() == 2 || GetUnk410() == 6 || GetUnk410() == 5) {
-        TUnk7F074AC0 &rComponents = m_oComponents;
+        AEntityComponentList &rComponents = m_oComponents;
         ANTCharEntity *pChar = this;
         if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
             rComponents.GetBehaviour()->GetEnemyPosition(&vDirection);
@@ -217,7 +217,7 @@ TVector4 AFleabotBoss::GetWantedFacing()
         TVector4 vUnused;
         oName.Format("FleabBossPropTrigger");
         ANTWorldEntity *pTrigger = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         vDirection = pTrigger->GetTranslation() - GetTranslation();
         vDirection.NormaliseXZ();
         return vDirection;
@@ -252,7 +252,7 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
         m_fUnk438 += a_fDeltaTime;
         if (m_fUnk438 > 2.2f)
             RemoveLaser();
-        TUnk7F074AC0 &rComponents = m_oComponents;
+        AEntityComponentList &rComponents = m_oComponents;
         if (rComponents.GetBehaviour()->GetSelectedEnemy() != TNULL) {
             TVector4 vTarget;
             TVector4 vForward;
@@ -301,8 +301,8 @@ void AFleabotBoss::Tick(TFLOAT a_fDeltaTime)
                         break;
                     }
                 }
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
-                TUnk80195960::ms_pSingleton->AddShake(2, 0.08f, 0.5f);
+                AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE0, m_vTranslation, TVector4::VEC_NEGY, 1);
+                ACameraController::ms_pSingleton->AddShake(2, 0.08f, 0.5f);
             }
         }
     }
@@ -458,7 +458,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
                     m_iUnk414 = 0;
                     m_fUnk44C = 0.0f;
                     for (TINT i = 0; i <= 3; i++) {
-                        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+                        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
                         if (pPlayer->IsPlayerControlled())
                             pPlayer->SetState(0xB, -1.0f);
                         else
@@ -475,7 +475,7 @@ void AFleabotBoss::UpdateLaserSweep(TFLOAT a_fDeltaTime)
         oShake.RotateX2(-TMath::Abs(fAngle) * g_pUnk80195B1C->m_pUnkC->m_fUnk94);
         oShake.RotateY2(fAngle * g_pUnk80195B1C->m_pUnkC->m_fUnk90);
         oShake.RotateZ2(fAngle);
-        TUnk80195960::ms_pSingleton->m_pUnk164->Unk7F01F8B4(oShake);
+        ACameraController::ms_pSingleton->m_pUnk164->Unk7F01F8B4(oShake);
         m_fUnk44C += a_fDeltaTime;
     } else {
         m_iUnk414 = 0;
@@ -539,7 +539,7 @@ void AFleabotBoss::SpawnMinions()
                 iBest = i;
             }
         }
-        TUnk80195AE0::ms_pSingleton->Unk7F0C4380Default(0x15, m_apWaypoints[iBest]->m_vTranslation,
+        AEnemyManager::ms_pSingleton->Unk7F0C4380Default(0x15, m_apWaypoints[iBest]->m_vTranslation,
                                                         lbl_8012EEC0, TNULL);
     }
 }
@@ -598,7 +598,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
         vVelocity *= fSpeed * 1.2f;
         vVelocity.y = -5.0f;
         if (m_pUnk510 == TNULL) {
-            m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vVelocity);
+            m_pUnk510 = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
             if (m_pUnk510 != TNULL) {
                 m_fUnk438 = 0.0f;
                 m_pUnk510->m_pUnk40 = this;
@@ -617,7 +617,7 @@ void AFleabotBoss::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, vo
                 fAngle = -fAngle;
             vSide.RotateY(fAngle);
             AProjectileFleabotBossBomb *pBomb =
-                (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vSide);
+                (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vSide);
             if (pBomb != TNULL) {
                 pBomb->m_pUnk40 = this;
                 pBomb->SetBone(m_iUnk424);
@@ -636,7 +636,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         // Turn towards the behaviour's target (or keep facing ahead): the
         // turn animation depends on the side the target is on.
         ANTCharEntity *pChar = this;
-        TUnk7F074AC0 &rComponents = pChar->m_oComponents;
+        AEntityComponentList &rComponents = pChar->m_oComponents;
         TVector4 vToTarget;
         TVector4 vTarget;
         TVector4 vForward;
@@ -676,7 +676,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         vVelocity.NormaliseXZ();
         vVelocity.y = -2.0f;
         vVelocity.Multiply(3.5f);
-        m_pUnk510 = (AProjectileFleabotBossBomb *)TUnk80195C20::ms_pSingleton->Fire(0x19, vGun, vVelocity);
+        m_pUnk510 = (AProjectileFleabotBossBomb *)AProjectileManager::ms_pSingleton->Fire(0x19, vGun, vVelocity);
         if (m_pUnk510 != TNULL) {
             m_fUnk438 = 0.0f;
             m_pUnk510->m_pUnk40 = this;
@@ -693,7 +693,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
         if (!m_pAnimD0->IsPlayingAnimation(lbl_801970EC))
             m_pAnimD0->PlayAnimation(lbl_801970EC);
         if (m_iUnk410 != 5)
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196FE4, m_vTranslation, TVector4::VEC_NEGY, 1);
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.w = 1.0f;
         vVelocity.y = -50.0f;
@@ -712,7 +712,7 @@ void AFleabotBoss::PlayStateAnimation(TINT a_iUnk)
                 SetPhase(2);
         }
         ANTCharEntity *pChar = this;
-        TUnk7F074AC0 &rComponents = pChar->m_oComponents;
+        AEntityComponentList &rComponents = pChar->m_oComponents;
         TVector4 vPosition = GetWantedPosition();
         rComponents.GetMotor()->SetVelocity(TVector4::VEC_ZERO);
         vPosition.y = -g_pUnk80195B1C->m_pUnkC->m_fUnk54;
@@ -805,7 +805,7 @@ void AFleabotBoss::OnTriggered(ANTWorldEntity *a_pUnk, void *a_pUnk2)
 
 void AFleabotBoss::OnDeath()
 {
-    TUnk7F1E8F14 *pEffect = &m_oUnk530;
+    AGroundParticle *pEffect = &m_oUnk530;
     TBOOL bActive = 1;
     if (pEffect->m_pParticle == 0)
         bActive = 0;
@@ -815,7 +815,7 @@ void AFleabotBoss::OnDeath()
 
 void AFleabotBoss::NotifyRemoved()
 {
-    TUnk80195AE0::ms_pSingleton->ReturnEnemy(this);
+    AEnemyManager::ms_pSingleton->ReturnEnemy(this);
 }
 
 
@@ -831,7 +831,7 @@ void AFleabotBoss::Reset(TINT a_iUnk)
         AFleabotBossSchedule *pSchedule = ((ANTWorldEntity *)this)->FindComponent<AFleabotBossSchedule>();
         pSchedule->StartSchedule(0x13);
         if (!m_oUnk530.HasParticle()) {
-            AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+            AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                 lbl_801971F8, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
             AParticle *pParticle = pSystem->GetEmitter(lbl_801971F8)->EmitOne();
             if (pParticle != TNULL) {

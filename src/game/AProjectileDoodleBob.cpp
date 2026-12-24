@@ -15,9 +15,9 @@
 #include "game/ANTCharEntity.h"
 #include "game/ARandom.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
-#include "game/TUnk7F12AB84.h"
+#include "game/ADoodleBobPool.h"
 #include "game/TUnk80195670.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
@@ -67,7 +67,7 @@ AProjectileDoodleBob::~AProjectileDoodleBob()
         m_pAnim40 = TNULL;
     }
     if (m_pUnk88) {
-        TUnk7F12AB84::ms_pSingleton->ReturnDoodle(m_pUnk88);
+        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pUnk88);
         m_pUnk88 = TNULL;
     }
 }
@@ -79,18 +79,18 @@ void AProjectileDoodleBob::CreateAnimations()
         TRef<ANamedAnimationSet> oSet = m_pAnim40->m_oUnk18.GetNamedAnimationSet();
         pSet = oSet.Get();
     }
-    m_pAnim44 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pAnim44 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pAnim44->Create(&lbl_8019709C, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim44);
 
-    m_pAnim48 = new TUnk7F022F6C(&lbl_80197624);
+    m_pAnim48 = new ANamedAnimation(&lbl_80197624);
     oVec.m_iUnk10 = 0;
     m_pAnim48->Create(&lbl_80196CC0, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pAnim48);
 
-    m_pAnim4C = new TUnk7F022F6C(&lbl_80197624);
+    m_pAnim4C = new ANamedAnimation(&lbl_80197624);
     oVec.m_oVec.y = 0.13f;
     oVec.m_iUnk10 = 0;
     m_pAnim4C->Create(&lbl_80197144, m_pAnim40->GetModelRef()->GetSkeleton(), oVec);
@@ -107,7 +107,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
     if (m_iUnk30 == 0)
         return;
 
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
     if (m_oFlagsB4.IsSet(0) == TTRUE) {
         ResetLifeTime();
         if (m_pUnk88 == TNULL) {
@@ -152,7 +152,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
                 else
                     m_oFlagsB4.Set(3, TFALSE);
             }
-            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk98)
+            if (m_oFlagsB4.IsSet(3) == TTRUE && m_vUnk20.y > -AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk98)
                 AimVelocityAt(m_vUnk20, m_vUnkA0);
         }
 
@@ -181,7 +181,7 @@ void AProjectileDoodleBob::Update(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vPrev, m_vUnk10);
         ACollisionObject *pHit = TNULL;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
         pHit = ACollisionManager2::ms_pSingleton->CollideRay(vPrev, vDirection, fDistance, &oHits, TNULL, TNULL, 0, 0xC1,
                                                         0x27);
         if (pHit) {
@@ -231,7 +231,7 @@ void AProjectileDoodleBob::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     m_vUnk20 = a_rUnk20;
     m_iUnk30 = 1;
     ResetLifeTime();
-    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C));
+    m_oFlagsB4.Set(3, FindSwitchBelow(m_vUnkA0, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk3C));
     m_oFlagsB4.Set(4, TFALSE);
     m_oFlagsB4.Set(5, TFALSE);
     m_oFlagsB4.Set(6, TFALSE);
@@ -246,7 +246,7 @@ void AProjectileDoodleBob::Finish()
         oModel->SetVisible(0);
     }
     if (m_pUnk88)
-        TUnk7F12AB84::ms_pSingleton->ReturnDoodle(m_pUnk88);
+        ADoodleBobPool::ms_pSingleton->ReturnDoodle(m_pUnk88);
     m_pUnk88 = TNULL;
     AProjectile::Finish();
 }
@@ -278,7 +278,7 @@ void AProjectileDoodleBob::AddGravity(TVector4 &a_rVelocity, TFLOAT a_fAccelerat
 
 void AProjectileDoodleBob::SpawnDoodle()
 {
-    m_pUnk88 = TUnk7F12AB84::ms_pSingleton->TakeDoodle();
+    m_pUnk88 = ADoodleBobPool::ms_pSingleton->TakeDoodle();
     m_pUnk88->m_pOwner = this;
     m_pUnk88->SetDoodlePosition(m_vUnk90);
     m_pUnk88->Start();
@@ -301,7 +301,7 @@ void AProjectileDoodleBob::AimVelocityAt(TVector4 &a_rVelocity, const TVector4 &
 TBOOL AProjectileDoodleBob::FindSwitchBelow(TVector4 &a_rOut, TFLOAT a_fUnk)
 {
     TUINT32 iCount;
-    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk3C,
+    AEntityHashResult *pResults = AEntityHash::ms_pSingleton->FindInRadius(&m_vUnk10, AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk3C,
             &iCount, TNULL, 0, 0x1E, 0);
     TArray<ANTWorldEntity *> oEntities(iCount, iCount);
     oEntities.SetNumElements(iCount);
@@ -356,7 +356,7 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
             pBest = it.Value();
         fBestAngle = fAngle;
     }
-    if (fBestAngle <= TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk38)
+    if (fBestAngle <= AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk38)
         return pBest;
     return TNULL;
 }
@@ -364,7 +364,7 @@ ANTWorldEntity *AProjectileDoodleBob::PickMostInLine(T2DynamicVector<ANTWorldEnt
 void AProjectileDoodleBob::StartUnfold()
 {
     m_oFlagsB4.Set(0, TTRUE);
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
     m_fUnk54 = pInner->m_fUnk28;
     m_pAnim40->PlayAnimation(lbl_80197144);
 
@@ -397,7 +397,7 @@ void AProjectileDoodleBob::RequestEnd()
 
 void AProjectileDoodleBob::ApplyGravity(TFLOAT a_fDeltaTime)
 {
-    TUnk8019599CEntry *pInner = TUnk8019599C::ms_pSingleton->m_pUnk08;
+    TUnk8019599CEntry *pInner = AGameplayData::ms_pSingleton->m_pUnk08;
     AddGravity(m_vUnk20, pInner->m_fUnk2C, a_fDeltaTime);
 }
 

@@ -5,15 +5,15 @@
 #include "toshi/TClass.h"
 #include "toshi/TVector4.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk8019599C.h"
+#include "game/AWeaponManager.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AEnemyBoss.h"
 #include "game/AModelInstance.h"
 #include "game/AJellyFishHarvesterBottom.h"
-#include "game/TUnk7F1E5474.h"
-#include "game/TUnk80195D50.h"
+#include "game/APopperVacuum.h"
+#include "game/AShockwaveManager.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TRef.h"
 
@@ -102,7 +102,7 @@ public:
     TFLOAT m_afUnk498[4];       // 0x498..0x4A7: their timers
     APropWaterCrater *m_pCrater; // 0x4A8
     TINT m_iUnk4AC;             // 0x4AC
-    TUnk7F1E5474 m_oUnk4B0;     // 0x4B0
+    APopperVacuum m_oUnk4B0;     // 0x4B0
     TRef<AModelInstance> m_pModel550; // 0x550: the cannon base
     TRef<AModelInstance> m_pModel554; // 0x554: the cannon barrel
     TRef<AModelInstance> m_pModel558; // 0x558: the bubble

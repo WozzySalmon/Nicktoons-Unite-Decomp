@@ -2,7 +2,7 @@
 #define GAME_ANTWORLDENTITYSTATICMESH_H
 
 #include "game/ANTWorldEntity.h"
-#include "game/TUnk7F059C10.h"
+#include "game/AStaticMesh.h"
 #include "toshi/TPString8.h"
 
 class AEntityParams;
@@ -33,7 +33,7 @@ public:
     virtual void UpdateVisibility(void *a_pUnk, TINT a_iCount); // slot 20
     virtual void SetOpacity(TFLOAT a_fUnk); // slot 23
 
-    TUnk7F059C10 m_oUnkD0; // 0xD0..0xFF
+    AStaticMesh m_oUnkD0; // 0xD0..0xFF
 };
 
 #endif

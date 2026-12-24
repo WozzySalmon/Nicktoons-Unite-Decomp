@@ -10,7 +10,7 @@
 #include "game/TUnk80195670.h"
 #include "game/AAnimatableObject.h"
 #include "game/TUnk7F021524.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/AEntityParams.h"
 #include "game/ATriggerUtil.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -21,7 +21,7 @@
 
 extern TPString8 lbl_80196F90 __asm__("lbl_80196F90");
 extern TPString8 lbl_80197230 __asm__("lbl_80197230");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TDEFINE_CLASS(APropIgnitableBreakable, APropBreakable, 0x10000, 16);
 
@@ -269,7 +269,7 @@ void APropIgnitableBreakable::StartFire()
         m_pUnk2C8->SetPosition(vPos);
         m_pUnk2C8->SetVisible(1);
     }
-    m_pUnk2C0 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
+    m_pUnk2C0 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B0, vPos, TVector4::VEC_NEGY, 1);
 }
 
 void APropIgnitableBreakable::UpdateFirePosition()
@@ -326,10 +326,10 @@ void APropIgnitableBreakable::StartFlameEffect(TBOOL a_bUnk)
         vPos.y -= GetHalfSize()->y;
     }
     if (a_bUnk != 0) {
-        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B8, vPos, TVector4::VEC_NEGY, 1);
     } else {
         vPos.y -= m_fUnk2BC;
-        m_pUnk2C4 = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
+        m_pUnk2C4 = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(m_strUnk2B4, vPos, TVector4::VEC_NEGY, 1);
     }
 }
 

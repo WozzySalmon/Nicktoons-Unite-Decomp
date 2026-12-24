@@ -21,7 +21,7 @@ AGorillaSchedule::AGorillaSchedule()
 void AGorillaSchedule::InitialiseClass()
 {
     // A local static is emitted here, before the string.
-    static const TUnk7F1C2378Pair s_aRecoilTasks[5] = {
+    static const AAITask s_aRecoilTasks[5] = {
         {7, 0.0f}, {9, 0.8f}, {0x99, 1.67f}, {0, 0.0f}, {5, 3.0f},
     };
     g_oUnk8012C884.m_iUnk0 = 0x88;
@@ -102,4 +102,4 @@ TClass AGorillaSchedule::ms_oClass("AGorillaSchedule", &AAISchedule::ms_oClass,
                                    AGorillaSchedule::DeinitialiseClass,
                                    0x10000, sizeof(AGorillaSchedule), 4);
 
-TUnk7F1C27E4Table<1> g_oUnk8012C884;
+AAIScheduleTable<1> g_oUnk8012C884;

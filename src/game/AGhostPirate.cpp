@@ -24,7 +24,7 @@ void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 #include "game/ATriggerCounter.h"
 #include "game/AEntityParams.h"
 #include "game/TUnk80195B34.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/ACameraCollisionEdge.h"
 
 // The pooled strings of this unit, in the order of the static initialiser.
@@ -145,7 +145,7 @@ void AGhostPirate::Tick(TFLOAT a_fDeltaTime)
         if (m_pUnk47C == TNULL) {
             if (m_bUnk478) {
                 m_bUnk478 = TFALSE;
-                m_pUnk47C = (AProjectile *)TUnk80195C20::ms_pSingleton->Fire(
+                m_pUnk47C = (AProjectile *)AProjectileManager::ms_pSingleton->Fire(
                     0x17, pChar->m_vTranslation, TVector4::VEC_ZERO);
                 if (m_pUnk47C != TNULL)
                     ((AProjectileGhostRageVortex *)m_pUnk47C)->StartRage(
@@ -227,7 +227,7 @@ void AGhostPirate::OnHitBy(ANTWorldEntity *a_pEntity, TINT a_iUnk)
     }
 
     if (m_iUnk4A0 == 0) {
-        TUnk7F074AC0 *pComponents = &pChar->m_oComponents;
+        AEntityComponentList *pComponents = &pChar->m_oComponents;
 
         if (a_pEntity == ((AAIBehaviour *)pComponents->m_pBehaviour)->GetSelectedEnemy()) {
             m_iUnk4A0 = 1;

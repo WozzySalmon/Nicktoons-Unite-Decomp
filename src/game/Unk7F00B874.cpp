@@ -1,8 +1,8 @@
-// Unit 0x7F00B874-0x7F00BD3C: TUnk7F00B874, the main menu's first screen
-// (include/game/TUnk7F00B270.h), and the save/load menu object it opens.
+// Unit 0x7F00B874-0x7F00BD3C: AMainMenuStartScreen, the main menu's first screen
+// (include/game/AMainMenuScreen.h), and the save/load menu object it opens.
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSaveState.h"
@@ -16,7 +16,7 @@
 // of line, after the screen's code.
 class TUnk7F00BC4C : public SaveLoadSKU {
 public:
-    TUnk7F00BC4C(TUnk7F00B874 *a_pScreen)
+    TUnk7F00BC4C(AMainMenuStartScreen *a_pScreen)
         : SaveLoadSKU(g_oTheApp.m_pUnk68, 1)
     {
         m_pScreen = a_pScreen;
@@ -50,11 +50,11 @@ public:
         AGameStateController::ms_pSingleton->Unk7F011918(pState);
     }
 
-    TUnk7F00B874 *m_pScreen; // 0xAC
+    AMainMenuStartScreen *m_pScreen; // 0xAC
 };
 
-TUnk7F00B874::TUnk7F00B874(AFrontEndMainMenuState *a_pState)
-    : TUnk7F00B270(a_pState, 3)
+AMainMenuStartScreen::AMainMenuStartScreen(AFrontEndMainMenuState *a_pState)
+    : AMainMenuScreen(a_pState, 3)
 {
     m_iUnk08 = 6;
     m_pSelf = this;
@@ -64,7 +64,7 @@ void SetMainMenuStep1(void *a_pData);
 void SetMainMenuStep3(void *a_pData);
 void SetMainMenuStep5(void *a_pData);
 
-void TUnk7F00B874::Open()
+void AMainMenuStartScreen::Open()
 {
     ASoundManager::ms_pSingleton->SetMuted(TFALSE);
 
@@ -76,31 +76,31 @@ void TUnk7F00B874::Open()
     m_pMenu->LayOut(-1, 0.0f, 0.0f, -1.0f, 50.0f);
 
     m_iUnk10 = 3;
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
     SetMenuMusic(1);
 }
 
-TUnk7F00B874::~TUnk7F00B874()
+AMainMenuStartScreen::~AMainMenuStartScreen()
 {
 }
 
-void TUnk7F00B874::Close()
+void AMainMenuStartScreen::Close()
 {
 }
 
-TBOOL TUnk7F00B874::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AMainMenuStartScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00B874::Update(TFLOAT a_fDeltaTime)
+void AMainMenuStartScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
 
     switch (m_iUnk08) {
     case 1:
-        SwitchTo(new TUnk7F00D59C(m_pState, 0));
+        SwitchTo(new ASaveLoadScreen(m_pState, 0));
         break;
     case 3: {
         TUnk7F00BC4C *pSaveLoad = new TUnk7F00BC4C(this);
@@ -118,13 +118,13 @@ void TUnk7F00B874::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00B874::OnActivate()
+void AMainMenuStartScreen::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-void TUnk7F00B874::OnDeactivate()
+void AMainMenuStartScreen::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
@@ -133,15 +133,15 @@ void TUnk7F00B874::OnDeactivate()
 // The three entries' callbacks: a_pData is the screen's m_pSelf.
 void SetMainMenuStep1(void *a_pData)
 {
-    (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 1;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 1;
 }
 
 void SetMainMenuStep3(void *a_pData)
 {
-    (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 3;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 3;
 }
 
 void SetMainMenuStep5(void *a_pData)
 {
-    (*static_cast<TUnk7F00B874 **>(a_pData))->m_iUnk08 = 5;
+    (*static_cast<AMainMenuStartScreen **>(a_pData))->m_iUnk08 = 5;
 }

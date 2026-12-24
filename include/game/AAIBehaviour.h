@@ -4,7 +4,7 @@
 #include "game/ANTEntityComponent.h"
 #include "toshi/T2ObjectPool.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "toshi/T2SortedList.h"
 #include "toshi/TVector4.h"
 #include "toshi/TBitField.h"
@@ -21,7 +21,7 @@ public:
 
     // The enemy list is sorted by threat, the highest first.
     struct SortResults {
-        TINT operator()(const TUnk7F0AEBDCNode &a_rcVal1, const TUnk7F0AEBDCNode &a_rcVal2) const
+        TINT operator()(const AAIEnemyNode &a_rcVal1, const AAIEnemyNode &a_rcVal2) const
         {
             const AAIBehaviourEnemy &rcEnemy1 = (const AAIBehaviourEnemy &)a_rcVal1;
             const AAIBehaviourEnemy &rcEnemy2 = (const AAIBehaviourEnemy &)a_rcVal2;
@@ -141,8 +141,8 @@ public:
     virtual TBOOL NeedsNewEnemy(); // slot 39
     // fn_7F0C3618 stores its second argument at 0xC4; fn_7F0C0F74
     // returns that node pointer (AGiantClamBehaviour passes it on).
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     // fn_7F0C0CBC tests the entity in r4 and returns a value in r3.
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     // Slot 43: a threat weight for an enemy (r4: APlayerBehaviour's override
@@ -176,7 +176,7 @@ public:
     TUINT8 m_aUnk2C[0x4];             // 0x2C..0x2F
     T2ObjectPool<AAIBehaviourEnemy, 5> m_oEnemyPool; // 0x30..0xBF: the enemy list's nodes (16-aligned objects)
     TFLOAT m_fUnkC0;                  // 0xC0
-    TUnk7F0AEBDCNode *m_pUnkC4;       // 0xC4
+    AAIEnemyNode *m_pUnkC4;       // 0xC4
     // The next target in ASandyBehaviourEscort's escort chain.
     ANTWorldEntity *m_pUnkC8;        // 0xC8
     TFLOAT m_fUnkCC; // 0xCC: set to 4 by AJackFentonBehaviour's constructor

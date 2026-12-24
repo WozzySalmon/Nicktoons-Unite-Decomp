@@ -4,7 +4,7 @@
 #include "toshi/TRenderName.h"
 #include "game/AFriendEntity.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F0154C0.h"
+#include "game/AHudElementManager.h"
 #include "toshi/TMath.h"
 #include "toshi/T2DynamicVector.h"
 #include "toshi/TMemory.h"
@@ -23,7 +23,7 @@ AFriendEntity::AFriendEntity(const TPString8 &a_rName)
 AFriendEntity::~AFriendEntity()
 {
     if (m_pHudElement != TNULL) {
-        TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(m_pHudElement);
+        AHudElementManager::ms_pSingleton->RemoveMessageBox(m_pHudElement);
         delete m_pHudElement;
     }
     delete m_pHelper;
@@ -31,7 +31,7 @@ AFriendEntity::~AFriendEntity()
 
 void AFriendEntity::CreateHelper()
 {
-    m_pHelper = new TUnk7F0873E0(this);
+    m_pHelper = new ACharacterVoice(this);
 }
 
 TBOOL AFriendEntity::PlayIfNotPlaying(const TPString8 &a_rName)
@@ -55,7 +55,7 @@ void AFriendEntity::Tick(TFLOAT a_fDeltaTime)
 void AFriendEntity::SetHudElement(TUnk7F01D9B8 *a_pHudElement)
 {
     m_pHudElement = a_pHudElement;
-    TUnk7F0154C0::ms_pSingleton->AddMessageBox(a_pHudElement);
+    AHudElementManager::ms_pSingleton->AddMessageBox(a_pHudElement);
     m_pHudElement->Unk7F017438(0);
 }
 

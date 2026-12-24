@@ -9,12 +9,12 @@
 #include "game/AJellyFishSchedule.h"
 #include "game/AJellyFish.h"
 #include "game/AAIBehaviour.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TVector4.h"
 
 // A task list built by another unit, used as the task override list of two
 // of this unit's schedules.
-extern const TUnk7F1C2378Pair lbl_80197DF0 __asm__("lbl_80197DF0");
+extern const AAITask lbl_80197DF0 __asm__("lbl_80197DF0");
 
 // The int tables after the class name: the schedule lists of the first two
 // schedules, then the five-entry list (the constructor's and
@@ -40,16 +40,16 @@ void AJellyFishSchedule::ResetComponent()
 
 void AJellyFishSchedule::InitialiseClass()
 {
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleZapTasks[2] = { {7, 0.0f}, {0x3D, 0.4f} };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleRecoilTasks[2] = { {7, 0.0f}, {9, 0.7f} };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleStunTasks[6] = {
+    static const AAITask s_aAJellyFishScheduleZapTasks[2] = { {7, 0.0f}, {0x3D, 0.4f} };
+    static const AAITask s_aAJellyFishScheduleRecoilTasks[2] = { {7, 0.0f}, {9, 0.7f} };
+    static const AAITask s_aAJellyFishScheduleStunTasks[6] = {
         {7, 0.0f}, {0x3E, 2.3f}, {0x3F, 8.0f}, {0x40, 1.5f}, {0x41, 1.5f}, {0x45, 0.2f},
     };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleTrampolineTasks[6] = {
+    static const AAITask s_aAJellyFishScheduleTrampolineTasks[6] = {
         {7, 0.0f}, {0x44, 0.2f}, {0x3F, 3.0f}, {0x40, 1.5f}, {0x41, 1.5f}, {0x45, 0.2f},
     };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleMoveTasks[2] = { {0x42, 0.0f}, {0x43, 0.0f} };
-    static const TUnk7F1C2378Pair s_aAJellyFishScheduleMoveEntityTasks[3] = {
+    static const AAITask s_aAJellyFishScheduleMoveTasks[2] = { {0x42, 0.0f}, {0x43, 0.0f} };
+    static const AAITask s_aAJellyFishScheduleMoveEntityTasks[3] = {
         {0x42, 0.0f}, {0x43, 0.0f}, {0x0F, 10.0f},
     };
 
@@ -143,7 +143,7 @@ void AJellyFishSchedule::UpdateTask(TINT a_iUnk, TFLOAT a_fDeltaTime)
         OnTaskFinished(a_iUnk, TFALSE);
         break;
     case 0x0F:
-        if (m_pUnk18->m_fUnkC >= TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk94)
+        if (m_pUnk18->m_fUnkC >= AGameplayData::ms_pSingleton->m_pUnk20->m_fUnk94)
             OnTaskFinished(0x0F, TFALSE);
         break;
     case 0x43:
@@ -209,4 +209,4 @@ TClass AJellyFishSchedule::ms_oClass("AJellyFishSchedule", &AAISchedule::ms_oCla
                                      AJellyFishSchedule::DeinitialiseClass,
                                      0x10000, sizeof(AJellyFishSchedule), 4);
 
-TUnk7F1C27E4Table<6> g_oUnk801286BC;
+AAIScheduleTable<6> g_oUnk801286BC;

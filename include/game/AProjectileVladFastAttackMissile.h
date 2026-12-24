@@ -5,12 +5,12 @@
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1E16F0.h"
-#include "game/TUnk7F1E6C70.h"
+#include "game/ABossData.h"
+#include "game/AProjectileShadow.h"
+#include "game/AOscillatingValue.h"
 #include "game/TUnk7F1E6CA0.h"
 #include "toshi/TPString8.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/AMissileEffect.h"
 
 // A 0x150-byte projectile named by the unit's "AProjectileVladFastAttackMissile"
 // string. It owns an effect and its particle at 0x48/0x4C, two helpers at
@@ -42,11 +42,11 @@ public:
     TINT m_iUnk44;                  // 0x44
     AParticle *m_pUnk48;            // 0x48
     AParticleSystemGeneric *m_pUnk4C;         // 0x4C
-    TUnk7F1E16F0 m_oUnk50;          // 0x50
-    TUnk7F1E6C70 m_oUnk60;          // 0x60 (0x18 bytes)
+    AProjectileShadow m_oUnk50;          // 0x50
+    AOscillatingValue m_oUnk60;          // 0x60 (0x18 bytes)
     AParticleSystemGeneric *m_pUnk78;      // 0x78
     TUINT8 m_aUnk7C[4];             // 0x7C
-    TUnk7F1E6BEC m_oHelper80;       // 0x80
+    AMissileEffect m_oHelper80;       // 0x80
     TFLOAT m_fUnk140;               // 0x140
     TINT m_iUnk144;                 // 0x144
     TUINT8 m_aUnk148[8];            // 0x148

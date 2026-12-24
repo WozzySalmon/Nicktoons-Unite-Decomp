@@ -2,7 +2,7 @@
 #define GAME_AICECUBE_H
 
 #include "game/ANTWorldEntityStaticMesh.h"
-#include "game/TUnk7F1E4F50.h"
+#include "game/AKeyframedValue.h"
 #include "toshi/TRef.h"
 
 class AModelInstance;
@@ -33,10 +33,10 @@ public:
     void SpawnShards();
     TBOOL IsInUse() TSTRIPPED;
 
-    TUnk7F1E4F50 m_oUnk100; // 0x100
-    TUnk7F1E4F50 m_oUnk144; // 0x144
-    TUnk7F1E4F50 m_oUnk188; // 0x188
-    TUnk7F1E4F50 m_oUnk1CC; // 0x1CC
+    AKeyframedValue m_oUnk100; // 0x100
+    AKeyframedValue m_oUnk144; // 0x144
+    AKeyframedValue m_oUnk188; // 0x188
+    AKeyframedValue m_oUnk1CC; // 0x1CC
     ANTWorldEntity *m_pUnk210; // 0x210
     TUINT8 m_aUnk214[0xC];    // 0x214..0x21F
     TVector4 m_vUnk220;       // 0x220

@@ -1,17 +1,17 @@
-// Unit 0x7F00F128-0x7F00F598: TUnk7F00F128, the main menu's movies screen
-// (include/game/TUnk7F00B270.h).
+// Unit 0x7F00F128-0x7F00F598: AMoviesScreen, the main menu's movies screen
+// (include/game/AMainMenuScreen.h).
 #include <new>
 // Nothing here uses these, but the .rodata after "bad_alloc" has
 // TRenderName.h's "" and "[ERROR]" text, then a 4-byte L"" (GCC's wchar_t,
-// from TUnk7F20EFA4.h's inline constructors), then TTextureFactory.h's two
+// from AGUIMenu.h's inline constructors), then TTextureFactory.h's two
 // HAL class names, in that order.
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TPString8.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TString8.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AApplication.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
@@ -23,15 +23,15 @@
 // The movies, by entry number (entry 0, "xsave", isn't on this screen).
 static const TCHAR *s_apszMovies[5] = { "xsave", "tak", "byard", "sb_lcp", "nickp1" };
 
-TUnk7F00F128::TUnk7F00F128(AFrontEndMainMenuState *a_pState)
-    : TUnk7F00B270(a_pState, 4)
+AMoviesScreen::AMoviesScreen(AFrontEndMainMenuState *a_pState)
+    : AMainMenuScreen(a_pState, 4)
 {
     m_iUnk08 = 3;
 }
 
 void MovieChosenCallback(void *a_pData);
 
-void TUnk7F00F128::Open()
+void AMoviesScreen::Open()
 {
     // pScale is declared first and set just before the call: initialised
     // at its declaration, GCC schedules its address one place earlier.
@@ -59,18 +59,18 @@ void TUnk7F00F128::Open()
     pScale = af;
     Unk7F2AF228(pTransform, pScale);
 
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
-TUnk7F00F128::~TUnk7F00F128()
+AMoviesScreen::~AMoviesScreen()
 {
 }
 
-void TUnk7F00F128::Close()
+void AMoviesScreen::Close()
 {
 }
 
-void TUnk7F00F128::Update(TFLOAT a_fDeltaTime)
+void AMoviesScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 0;
@@ -87,7 +87,7 @@ void TUnk7F00F128::Update(TFLOAT a_fDeltaTime)
         const TCHAR *szRegion = "_NTSC";
         TString8 strName;
         strName.Format("%s%s", s_apszMovies[m_iMovie], szRegion);
-        AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(strName.m_pBuffer, 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
         m_iUnk08 = 2;
         break;
     }
@@ -101,15 +101,15 @@ void TUnk7F00F128::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F00F128::OnDeactivate()
+void AMoviesScreen::OnDeactivate()
 {
 }
 
-void TUnk7F00F128::OnActivate()
+void AMoviesScreen::OnActivate()
 {
 }
 
-TBOOL TUnk7F00F128::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL AMoviesScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     switch (m_iUnk08) {
     case 3:
@@ -134,7 +134,7 @@ TBOOL TUnk7F00F128::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
 // The entries' callback: a_pData is one of the screen's m_aEntries.
 void MovieChosenCallback(void *a_pData)
 {
-    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
+    AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
     pEntry->m_pScreen->m_iUnk08 = 1;
-    static_cast<TUnk7F00F128 *>(pEntry->m_pScreen)->m_iMovie = pEntry->m_iIndex;
+    static_cast<AMoviesScreen *>(pEntry->m_pScreen)->m_iMovie = pEntry->m_iIndex;
 }

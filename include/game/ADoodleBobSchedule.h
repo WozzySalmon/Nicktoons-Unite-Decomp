@@ -11,7 +11,7 @@ struct TUnk801278F0 {
     TUnk801278F0() { m_iUnk0 = -1; }
 
     TINT m_iUnk0;
-    TUnk7F1C27E4Record m_oRecord;
+    AAIScheduleRecord m_oRecord;
 };
 
 // DoodleBob's AI schedule (0x40 bytes). tools/vtdecl.py against

@@ -9,7 +9,7 @@
 #include "game/ASoundManager.h"
 #include "game/ACollisionManager2.h"
 #include "game/TUnk7F063540.h"
-#include "game/TUnk80195D60.h"
+#include "game/AWaterSplashManager.h"
 #include "game/AProjectileDrip.h"
 
 TDEFINE_CLASS(AProjectileDrip, AProjectile, 0x10000, 16);
@@ -44,20 +44,20 @@ void AProjectileDrip::Update(TFLOAT a_fDeltaTime)
     vDirection.Normalise();
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
 
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     if (ACollisionManager2::ms_pSingleton->CollideRay(vStart, vDirection, fDistance, &oHits, (void *)m_iUnk40, TNULL, 0, -0xB1, 0x27)) {
         ASoundManager::ms_pSingleton->PlayCue3D(100, m_vUnk10.AsVector3(), -1.0f);
 
-        TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+        ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
         oIt = oHits.Begin();
         while (oIt != oHits.End()) {
-            TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+            ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
             if (rHit.m_iUnk10 == 0) {
                 TVector4 vNormal = GetHitNormal(&rHit);
                 if (TMath::Abs(vNormal.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
                     TVector4 vPosition = vStart + vDirection * fDistance;
-                    TUnk80195D60::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
+                    AWaterSplashManager::ms_pSingleton->StartSplash(vPosition, vNormal, m_iUnk50, m_pUnk44->m_fUnk5C * 2.0f);
                     break;
                 }
             }

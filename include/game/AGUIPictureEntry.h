@@ -1,0 +1,56 @@
+#ifndef GAME_AGUIPICTUREENTRY_H
+#define GAME_AGUIPICTUREENTRY_H
+
+#include "game/T2GUIElement.h"
+#include "toshi/TColor.h"
+
+class T2GUIRectangle;
+
+
+// What fn_7F211560 builds a picture entry from (0x14 bytes). The default
+// colour is built with the colour helper (opaque black, 0xFF): it names
+// 1.0 and 255.0 in the constant pool, and fn_7F2109F4 keeps that 255.0 load
+// for its own colours.
+struct TUnk7F211560Record {
+    TUnk7F211560Record()
+    {
+        m_pMaterial = TNULL;
+        m_fWidth = 0.0f;
+        m_fHeight = 0.0f;
+        m_fUnkC = 0.0f;
+        m_uiColour = Unk7F211480Colour(0.0f, 0.0f, 0.0f, 1.0f);
+    }
+
+    void *m_pMaterial;   // 0x0
+    TFLOAT m_fWidth;     // 0x4
+    TFLOAT m_fHeight;    // 0x8
+    TFLOAT m_fUnkC;      // 0xC
+    TUINT32 m_uiColour;  // 0x10
+};
+
+// A menu entry with a picture (0x64 bytes, constructor fn_7F211480, code in
+// game/AGUIPictureEntry.cpp; vtable lbl_800A4468). The on/off entry
+// AGUIMenuToggle derives from it.
+class AGUIPictureEntry : public AGUIMenuEntry {
+public:
+    AGUIPictureEntry();
+    virtual ~AGUIPictureEntry();
+    virtual void Render();
+    virtual void GetDimensions(TFLOAT &a_rfWidth, TFLOAT &a_rfHeight);
+    // Puts the picture in the entry, and takes it out (Unhighlight).
+    virtual void Highlight();
+    virtual void Unhighlight();
+    virtual void UpdateEntry(TFLOAT a_fUnk);
+    virtual void SetEnabled(TBOOL a_bEnabled);
+    virtual TINT HasText();
+    virtual TFLOAT Unk17();
+    virtual TFLOAT Unk18();
+
+    void CreatePicture(const TUnk7F211560Record *a_pRecord);
+
+    T2GUIRectangle *m_pPicture; // 0x58
+    TINT m_iUnk5C;            // 0x5C
+    TFLOAT m_fUnk60;          // 0x60
+};
+
+#endif

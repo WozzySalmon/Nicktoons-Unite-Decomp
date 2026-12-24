@@ -109,7 +109,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("barrier%.2d", iIndex);
         ANTWorldEntity *pBarrier = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         if (pBarrier != TNULL)
             pBarrier->OnTriggered((ANTWorldEntity *)m_pUnk0C, TNULL);
     }
@@ -133,7 +133,7 @@ void ACalamitousBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const T
         TString8 oName((T2Allocator *)TNULL);
         oName.Format("generator_%.2d", iIndex);
         ANTWorldEntity *pGenerator = ANTWorldEntity::FindEntity(
-            TPString8::Create(TUnk80196050::GetTPString8Pool(), oName, (TBOOL *)TNULL));
+            TPString8::Create(TStringPools::GetTPString8Pool(), oName, (TBOOL *)TNULL));
         ((APropShieldGenerator *)pGenerator)->Overload();
     }
 

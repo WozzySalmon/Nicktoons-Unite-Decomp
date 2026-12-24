@@ -28,7 +28,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **A loop index in its own variable:** `for (TINT i = 0; ...)` per loop, not
   one `TINT i` shared by all loops, gives the original's register numbers for
   the index and the byte-offset induction variable (`r28`/`r29`).
-  The reverse happens too: `TUnk80195960::FindCameras` (fn_7F071978) matched
+  The reverse happens too: `ACameraController::FindCameras` (fn_7F071978) matched
   only with `TINT n;` declared at the top of the block, next to `TINT j;`, and
   used by two `for (n = 0; ...)` loops. With `for (TINT n = 0; ...)` the
   copy of `n + 1` and the area pointer computed in the loop body swapped
@@ -43,7 +43,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L432-L434 -->
 - **`switch` over `if`/`else if` on small constants:** `cmpwi; beq; cmpwi; beq;
   b` is a `switch` (also when the cases leave a variable unassigned); `if`
-  chains lay the blocks out differently (`TUnk7F213EE8::Step`).
+  chains lay the blocks out differently (`AGUIMenuSlider::Step`).
 
 <!-- archive: L442-L447 -->
 - **Cross-jumping (tail merging):** Identical exits are merged *after*
@@ -87,7 +87,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   whose branch lands in the default's code anyway (`cmpwi r29, -0x7d0;
   b .L_default`), those cases had their own body, identical to the
   default's; cross-jumping merges the two bodies afterwards, but the compares
-  stay (the message box's `SetText` in game/TUnk7F215A70.cpp).
+  stay (the message box's `SetText` in game/AMessageBoxHudElement.cpp).
 
 <!-- archive: L515-L522 -->
 - **Float tests in `&&`/`||` chains:** a test that branches *to the body*
@@ -116,8 +116,8 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   test (`cmplwi 1; bgt`) and `case 0: case 1:` a two-sided one (`cmpwi 1;
   bgt; cmpwi 0; blt`). The original's `cmpwi 0; beq A; cmpwi 1; bne end`
   with one body came from two cases each with its own copy of the body:
-  cross-jumping merges them (`TUnk7F0147DC::OnUpdate`, as in
-  `TUnk7F00BD3C::OnUpdate`).
+  cross-jumping merges them (`AQuestionDialogState::OnUpdate`, as in
+  `AMainMenuDialogState::OnUpdate`).
 
 <!-- archive: L588-L591 -->
 - **`const` file-scope globals hoist out of loops:** a global made `const` (it
@@ -131,7 +131,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   falls into `default` changes the tree (`GetCharacterTitle`: values 0..3 plus 4
   compile to `cmpwi 2; beq; bgt; cmpwi 0; cmpwi 1`, not a tree rooted at 1).
   The case bodies are emitted in source order, so reorder them to match the
-  original's address order (`TUnk7F1D08E0::Tick`: 0, 2, 5, 3, 1, then `case 4:
+  original's address order (`AWeaponUpgradeList::Tick`: 0, 2, 5, 3, 1, then `case 4:
   break;`).
 
 <!-- archive: L605-L611 -->
@@ -225,7 +225,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **An implicit float-to-int conversion of an argument is one more insn
   in the loop than a `(TINT)` cast.** Passing `m_iHeight * 0.5f` straight
   to a `TINT` parameter converts through an extra RTL insn that is gone by
-  the end; with `(TINT)(m_iHeight * 0.5f)` it isn't there. TUnk7F0613D4's
+  the end; with `(TINT)(m_iHeight * 0.5f)` it isn't there. ALoadingScreenViewport's
   `EndSKU` (`fn_7F0616E8`) has three such arguments in a loop: with the
   casts the loop pass counts 71 insns in pass 2 and moves a texture
   array's full address out of the loop; without them it counts 74 and
@@ -255,7 +255,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   moving the alpha parameter after the two floats changes only that order
   (EndSKU's last 4 differing; the helpers' own code is the same). When
   several callers of one unnamed function all show the float setup before
-  a pointer's, declare the floats first: TUnk7F1E8F14::Init as
+  a pointer's, declare the floats first: AGroundParticle::Init as
   `(range, spin, const TVector4 &colour)` matched AWeaponAirBlaster's
   constructor and Unk7F1F8870's `fn_7F1F9978` (2 differing each) and kept
   its five other callers matching. The unnamed function's own prologue
@@ -286,7 +286,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   order** (`mr r31,r27` before `mr r29,r27` in the original): reading the
   array through an inline accessor (`T2Array<T, N>::operator[]`) instead of
   indexing the plain member array gave the original's order
-  (TUnk7F059C10 `fn_7F05A23C`, after pointer locals, walks and loop forms
+  (AStaticMesh `fn_7F05A23C`, after pointer locals, walks and loop forms
   had all failed). Try it when the givs of a member-array loop swap.
   It also merged a struct copy's destination giv into the element's
   pointer (Unk7F1E28BC `fn_7F1E29F0`: `TUnk7F1DE9D0 &rBeam =
@@ -319,7 +319,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   change found so far adds that much there. A natural source that does:
   small inline accessors (`GetValue()`, `SetValue(f)`, `GetEntity()`) used
   instead of the fields. They give the same instructions, but six calls
-  took `TUnk80195960::UpdateSeeThroughEntities`'s fade loop from about 79 to over 100
+  took `ACameraController::UpdateSeeThroughEntities`'s fade loop from about 79 to over 100
   and it matched; the original moved nothing in its two loops with float
   work, while its smaller loops kept their interblock motion. Likewise
   `TTextureFactory::Dump` (75 to over 100 with OpenBarnyard's
@@ -376,7 +376,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - **`if (f(x) == -2) { while (f(x) == -2) ... }`:** the original's shape for a wait loop that starts with a test and then `b .L_test` into the loop; a plain `while` has no first test.
 
 <!-- archive: L1046-L1046 -->
-- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`TUnk7F1E28BC::SpreadBeams`).
+- **`x & (1 << k)` as a test becomes `sraw; andi. 1` unless the 1 is hoisted into a register by the loop** (the original has `li rN,1; slw r0,rN,k; and.`): not reproduced yet (`AShrinkRayEffect::SpreadBeams`).
 
 ## Findings from the walk-bar and TGUIElement units
 
@@ -406,7 +406,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 - A loop `for (i = 0; i < 4; i++) v[i].Rotate(a)` is strength-reduced to a pointer that is compared with the end pointer using a signed `cmpw ... ble` (Unk7F21B410's corners); a pointer loop written with `<=` gives `cmplw`.
 
 <!-- archive: L1095-L1095 -->
-- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (TUnk7F21D4E8's `TakeEffect` and `StartEffect`).
+- Functions that return a pointer or `0` can differ in where the `li r3,0` goes (before the `beq` or in a block after the success path); it was not reproduced by early return, an extra result variable or an else branch (AParticleManager's `TakeEffect` and `StartEffect`).
 
 ## Switch on an unsigned value, struct copy forms, and statement-order hill climbs (particle units)
 
@@ -473,14 +473,14 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 <!-- archive: L1365-L1367 -->
 - **A zero test before a `switch`:** `cmpwi 0; beq end` followed by the
   compare tree of the other values is `if (x == 0) break; switch (x) {...}`;
-  `case 0: break;` puts 0 inside the tree instead (TUnk7F24272C::Unk27).
+  `case 0: break;` puts 0 inside the tree instead (GCDeleteFileState::Unk27).
 
 <!-- archive: L1371-L1378 -->
 - **Which copy cross-jumping keeps:** when whole `case` blocks are
   identical, GCC keeps the last one in source order and turns the earlier
   copies into jumps to it. So when a switch's early cases jump forward into
   another case's block, write every case in full, in the order of the blocks
-  that survive (`TUnk7F24187C::Unk27`: four nested switches, each `case 0`,
+  that survive (`GCCheckCardState::Unk27`: four nested switches, each `case 0`,
   `case -13: case -6`, `case -5`, `case -2`, `default`). A copy that differs
   only in the register holding a pointer stays, and jumps into the later block
   after its first differing store.
@@ -541,7 +541,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   `blt` at the bottom and the reuse, which none of these forms gives.
 
 <!-- archive: L1851-L1851 -->
-- **An empty case can leave no compare and still shape the tree:** `case 5: break;` at the top of a switch whose cases are 0-5 gets its `cmpwi 5; beq end` removed by jump optimisation (the branch goes where the fall-through goes), but it is still a node when the tree is built. With it, the upper half [3, 4, 5] splits at 4 (`cmpwi 4; beq case4; blt case3`); without it, [3, 4] gives `cmpwi 3; beq; cmpwi 4; beq` (`TUnk7F1CF054::Tick`). When the original uses a `blt`/`bgt` straight to a case, look for such a missing empty case.
+- **An empty case can leave no compare and still shape the tree:** `case 5: break;` at the top of a switch whose cases are 0-5 gets its `cmpwi 5; beq end` removed by jump optimisation (the branch goes where the fall-through goes), but it is still a node when the tree is built. With it, the upper half [3, 4, 5] splits at 4 (`cmpwi 4; beq case4; blt case3`); without it, [3, 4] gives `cmpwi 3; beq; cmpwi 4; beq` (`AUpgradeMenuPanel::Tick`). When the original uses a `blt`/`bgt` straight to a case, look for such a missing empty case.
 
 <!-- archive: L1852-L1852 -->
 - **A case with its own copy of another case's body is its own tree node:** `case 1: case 2: case 3: X; break;` is one range node (1-3), but `case 1: X; break;` written apart from `case 2: case 3: X; break;` is two nodes, though cross-jumping later leaves one copy of `X`. The node count moves the root of the balanced compare tree, so a root or a `cmpwi 1; beq` the original has and the build lacks can mean a split case (ANTCharEntity slot 25, `fn_7F07AF30`).
@@ -631,7 +631,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pointer and `i * sizeof(Entry)` as two registers, each stepped by `addi`.
   Writing `pEntry = &m_aEntries[i];` (or using `m_aEntries[i]` directly)
   instead computes the pointer with `add rP, rThis, rOffset` in each pass.
-  (`TUnk7F0958F0::TakeSlot` in game/AJimmy.cpp.)
+  (`AAttackSlots::TakeSlot` in game/AJimmy.cpp.)
 
 - **`addi rS, rThis, 0x10` in a loop's preheader and `lfs f, 4(rS)` in the body (one field of a member vector):** a reference local declared inside the loop (`const TVector4 &rcPos = m_vUnk10;`); loop.c hoists its init. Where it is declared moves the `addi` within the preheader: in AProjectileDoodleBob::FindSwitchBelow it had to sit in a nested `if` after the other tests (declared at the top of the body, the `addi` came before the class address `lis`).
 - **A loop's test load that keeps the field offset (`lfs f0,0x14(r4)`
@@ -641,7 +641,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   pointer (`addi r11,r3,0x704` ... `lfs f0,0(r4)`). With `GetTimer() <=
   0.0f` (`TFLOAT GetTimer() const { return m_fTimer; }`) the getter's
   `this` is the element's base, so the test pointer starts at the element
-  and the load keeps 0x14 (TUnk7F1D9754 `fn_7F1D9D18`, 7 -> 0, unit
+  and the load keeps 0x14 (AGlowManager `fn_7F1D9D18`, 7 -> 0, unit
   linked). A sibling that reads two fields of the element gets the same
   shape without a getter.
 
@@ -666,7 +666,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## Findings from AWalkerShield, AWeaponShrinkGun and APhaseSoldierSummon
 
 <!-- archive: L2115-L2117 -->
-- **Reading a singleton per branch:** a `TUnk8019599CInner *p =
+- **Reading a singleton per branch:** a `APlayerData *p =
   Singleton->m_pUnk34;` hoisted above an `if`/`switch` loads it before the
   test; the original reads `ms_pSingleton->m_pUnk34->m_f...` inside each branch.
 
@@ -692,7 +692,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   before the loop, indexed loads after). The same loop in an inline member
   that `return`s instead of `break`ing compiles as one plain loop
   (`lbzx` from index 0), as the original has (Nicktoons Unite!
-  `TUnk80195D14::ReplaceUnk2DC`).
+  `APlayerManager::ReplaceUnk2DC`).
 
 <!-- archive: L2161-L2165 -->
 - **A counted fill loop written forwards comes out backwards.**
@@ -729,7 +729,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   loop after a flag set to 0 (`lwzx r9,rBase,rFlag` here, `lwz r9,0x184(r29)`
   in the original): reading the array through a local pointer
   (`ACrystalFire **ppFires = m_apUnk184; ... ppFires[i]`) folds it
-  (TUnk7F1FBFBC::Update).
+  (ACrystalPool::Update).
 
 <!-- archive: L2410-L2416 -->
 - **A `mr r3,rX` hoisted above a loop's exit `beq` means the function returns `void`:**
@@ -853,7 +853,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   after register allocation shares the `ori`/`stw` tail, so both arms use
   `r0`. A colour picked into a local first (`c = b ? 0xFF0000 : 0x7F0000;
   p->m = c | 0xFF;`) is merged before allocation: the `lis` is scheduled
-  above the compare and gets another register (TUnk7F214FF0 fn_7F215554).
+  above the compare and gets another register (AGUIFramedText fn_7F215554).
 
 - **A ternary store vs an if/else of stores moves the next load:** with
   `p->m = f() == 0 ? 2 : 4;` the two constants merge into one store, and a
@@ -885,7 +885,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   of the time (`MIN_PROBABILITY` in haifa-sched.c), and an `else if` arm is
   two tests down (25%). Both arms using one pointer local (`AParticle
   *pShadow = m_pUnk8;`) kept one base register for all the stores
-  (TUnk7F1E16F0 `UpdateAt`).
+  (AProjectileShadow `UpdateAt`).
 
 <!-- archive: L2768-L2773 -->
 - **A constant's place in the pool follows where its value is first
@@ -959,7 +959,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   and start values in list order (the scheduler may still move the one the
   exit test reads first). `-dL` lists them as found ("Insn N: giv reg
   ...") and then as reduced ("giv at N reduced to"). An element pointer
-  local at the top of the body (`TUnk7F1E8F14 *pEffect = &m_aEffects[i];`)
+  local at the top of the body (`AGroundParticle *pEffect = &m_aEffects[i];`)
   put the element's `addi` after the `m_afCharge[i]` index's; indexing the
   element at each use and testing its field through the class's inline
   accessor (`if (m_aEffects[i].HasParticle())`,
@@ -989,7 +989,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   counting `for (i = 0; i < N; i++)`: GCC reverses it in the loop pass and
   emits the new counter's start after the constants it moved out. A
   hand-written `do { } while (--n)` keeps the `li` first
-  (TUnk7F1CF054::Unk11, `for (i = 0; i < 1; i++) Update(fDt);`).
+  (AUpgradeMenuPanel::Unk11, `for (i = 0; i < 1; i++) Update(fDt);`).
 - **A counter that stays a count-up `cmpwi rI,N-1; ble` where the original
   counts down (`subic.`/`bne`), in a loop whose call takes both a value
   computed from the counter and a `?:` argument:** with the `?:` written in
@@ -1080,7 +1080,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   constructor that computes its default colours into locals first
   (`TUINT32 uiRed = Colour(1, 0, 0, 1); ... m_ui1C = uiRed;`) gives the
   longer lifetime, the hoist, and the original's frame size
-  (TUnk7F1D7E78's constructor in TUnk7F00E674::Unk01 and
+  (TUnk7F1D7E78's constructor in ASaveSlotScreen::Unk01 and
   AGoddardSlotSelect::OnInsertion).
 - **The same for a global read in a loop** (`lwz r18, g@sda21` before
   the loop in the original, `lwz r0, g` before each store here): a
@@ -1126,7 +1126,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   same block), and the join's stores use the call's `r3` directly (no
   `mr r0,r3`). With one copy after the join, `sched1` moves the next call's
   `r3` setup above the join's store of the result, so the result needs
-  another register. TUnk7F1D2778 `fn_7F1D3274` (24 -> 0): an inline
+  another register. AWeaponUpgradeItem `fn_7F1D3274` (24 -> 0): an inline
   `UpdateLevelText()` (set the label's text, then its width) called at the
   end of both branches. Same with one store: AGhost `SetFloating` had
   `x = a ? f | 0x108 : f | 0xA; p->m_iUnk24 = x;` where the original stores
@@ -1168,7 +1168,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   dependents), so the earlier insn wins: the `or`. The original loads the
   alpha first: `TINT iR = ...; TINT iG = ...; TINT iB = ...; TINT iA = ...;
   colour = iR << 24 | iG << 16 | iB << 8 | iA;` puts all four conversions
-  before the `or`s (TUnk7F00E674::Unk01 and AGoddardSlotSelect::OnInsertion,
+  before the `or`s (ASaveSlotScreen::Unk01 and AGoddardSlotSelect::OnInsertion,
   2 off each, both matched and linked). To find such a tie, run
   `tools/schedrank.py SRC FUNC A B` with the two insns' UIDs: it reads
   the compiler's own dependence table (`-fsched-verbose-5`: priority,
@@ -1262,7 +1262,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   member's register above stack stores and yours keeps it behind them, the
   original had the address in a flagged register first. ADoomsdayTrooper::
   UpdateCharge calls `GetMotor()` and `GetNavigator()` on `m_oComponents`;
-  with `TUnk7F074AC0 &rComponents = m_oComponents;` used for both (and for
+  with `AEntityComponentList &rComponents = m_oComponents;` used for both (and for
   `m_pMotor`) the navigator load goes before the goal's stores as in the
   original (5 -> 0).
   The member can also be the argument of an inline: `VEC_ZERO == m_oX`
@@ -1441,7 +1441,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
 - **Two count-down loops (one after each side of a test) where you wrote
   one loop with an `if` on a loop-invariant value inside:** ProDG doesn't
   unswitch loops, so the source had the `if` outside two loops. In
-  `TUnk7F1F8870::fn_7F1F97E4` the original loads three models in one loop
+  `APowerupEffect::fn_7F1F97E4` the original loads three models in one loop
   when the name isn't empty and clears them in another;
   `if (!a_rModel.IsEmpty()) { for ... } else { for ... m_aoModels[i] = TNULL; }`
   verifies (80% to 100%). A sign of it: the else loop tests the `TRef`'s
@@ -1546,7 +1546,7 @@ entry: `GetFloatMinMax(3.0f, 5.0f)` loads 3.0 first, where
   function (2026-12-19, about 180 functions) matched six exactly
   (ANTCharEntity `fn_7F07C2F0`, TGUIDeserialisable::Deserialise,
   APropDoorHold `Tick`, APropWaterCrater `ProcessParams`, ACalamitous
-  `UpdateMoveStates`, TUnk7F05ABDC `fn_7F05B290`) and improved 77, several of
+  `UpdateMoveStates`, AModel `fn_7F05B290`) and improved 77, several of
   them from dead code after a `return` (`tools/emptyloop.py SRC "DEF("
   NAME` repeats this for one function).
 - **Why it is not used:** OpenBarnyard's release macros

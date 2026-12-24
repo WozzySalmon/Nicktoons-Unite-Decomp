@@ -20,7 +20,7 @@ void APropTriggerWaypoint::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void 
 {
     if (AcceptsObject(a_rObject)) {
         ANTWorldEntity *pWaypoint =
-            ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szWaypoint));
+            ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szWaypoint));
         static_cast<ANTWorldEntity &>(a_rObject).m_oComponents.GetBehaviour()->SetPathNode(pWaypoint);
     }
 }

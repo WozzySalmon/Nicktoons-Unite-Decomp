@@ -1,13 +1,13 @@
 // Unit 0x7F1FD720-0x7F1FE320: the spawn ring effect
-// (include/game/TUnk7F1FD720.h).
+// (include/game/ASpawnRingEffect.h).
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TPString8Static.h"
-#include "game/TUnk7F1FD720.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/ASpawnRingEffect.h"
+#include "game/AModelManager.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/AAnimationBreakpointParticles.h"
@@ -21,22 +21,22 @@ void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetMo
 
 TPString8Static s_strUnk8012D46C("anim_up");
 
-TUnk7F1FD720::TUnk7F1FD720() : m_pTarget(TNULL), m_iUnk10(0)
+ASpawnRingEffect::ASpawnRingEffect() : m_pTarget(TNULL), m_iUnk10(0)
 {
     m_iUnk94 = 0;
     for (TINT i = 0; i < 7; i++)
-        m_aModels[i] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_spawnring", TNULL));
-    m_aModels[7] = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_pickupvolumelightpower", TNULL));
+        m_aModels[i] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_spawnring", TNULL));
+    m_aModels[7] = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_pickupvolumelightpower", TNULL));
     for (TINT j = 4; j >= 0; j--)
         m_apEffects[j] = TNULL;
 }
 
-TUnk7F1FD720::~TUnk7F1FD720()
+ASpawnRingEffect::~ASpawnRingEffect()
 {
     Stop(TTRUE);
 }
 
-void TUnk7F1FD720::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
+void ASpawnRingEffect::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 {
     m_pTarget = a_pTarget;
     TINT iEffects = 0;
@@ -54,7 +54,7 @@ void TUnk7F1FD720::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
 
     TVector4 vPos = a_pTarget->GetTranslation() + TVector4::VEC_NEGY * 0.1f;
     for (TINT i = 0; i < iEffects; i++)
-        m_apEffects[i] = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
+        m_apEffects[i] = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F58, vPos, TVector4::VEC_NEGY, TTRUE);
 
     for (TINT j = 0; j < 7; j++) {
         m_aModels[j]->SetVisible(1);
@@ -81,7 +81,7 @@ void TUnk7F1FD720::Start(ANTWorldEntity *a_pTarget, TINT a_iType)
     ASoundManager::ms_pSingleton->PlayCue3D(0x73, a_pTarget->GetTranslation().AsVector3(), -1.0f);
 }
 
-void TUnk7F1FD720::Update(TFLOAT a_fDeltaTime)
+void ASpawnRingEffect::Update(TFLOAT a_fDeltaTime)
 {
     if (m_afLife[0] == 0.0f && m_afLife[1] == 0.0f && m_afLife[2] == 0.0f && m_afLife[3] == 0.0f &&
         m_afLife[4] == 0.0f) {
@@ -128,14 +128,14 @@ void TUnk7F1FD720::Update(TFLOAT a_fDeltaTime)
     m_fTime += a_fDeltaTime;
 }
 
-void TUnk7F1FD720::Stop(TINT a_bRelease)
+void ASpawnRingEffect::Stop(TINT a_bRelease)
 {
     if (a_bRelease) {
         for (TINT i = 0; i < 8; i++) {
             if (m_aModels[i] != TNULL) {
                 AModelInstance *pModel = m_aModels[i];
                 m_aModels[i] = TNULL;
-                TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+                AModelManager::ms_pSingleton->DestroyInstance(pModel);
             }
         }
     }
@@ -148,7 +148,7 @@ void TUnk7F1FD720::Stop(TINT a_bRelease)
     m_iUnk10 = 0;
 }
 
-void TUnk7F1FD720::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)
+void ASpawnRingEffect::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     TVector4 vPos;
     GetModelPosition(m_aModels[a_iRing], vPos);
@@ -175,7 +175,7 @@ void TUnk7F1FD720::RaiseRing(TFLOAT a_fDeltaTime, TINT a_iRing)
         m_aModels[a_iRing]->SetOpacity(fFade + fFade);
 }
 
-void TUnk7F1FD720::GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing)
+void ASpawnRingEffect::GrowRing(TFLOAT a_fDeltaTime, TINT a_iRing)
 {
     m_afScale[a_iRing - 5] += a_fDeltaTime * 1.5f;
     TFLOAT fScale = m_afScale[a_iRing - 5];

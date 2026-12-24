@@ -6,7 +6,7 @@
 // "bad_alloc", so the file includes it or a header that does.
 #include "toshi/TTextureFactory.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponFlareGun.h"
 #include "toshi/TString8.h"
@@ -16,14 +16,14 @@ TDEFINE_CLASS(AWeaponFlareGun, AWeapon, 0x10000, 4);
 AWeaponFlareGun::AWeaponFlareGun()
     : m_iUnk10(0)
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregun", 0);
         m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
-    TUnk7F05EF50 *pManager2 = lbl_801958A0;
+    AModelManager *pManager2 = lbl_801958A0;
     {
         TString8 oName("jimmy_flaregoggles", 0);
         m_pUnk18 = pManager2->CreateInstance(oName);
@@ -63,13 +63,13 @@ void AWeaponFlareGun::FireFlare(const TVector4 &a_rDirection, const TVector4 *a_
     TMatrix44 oDirectionMatrix;
     oDirectionMatrix.LookAtDirection(vDirection, TVector4::VEC_NEGY);
     // 0.017453294f (pi/180) is the float at lbl_8008D1A0 in the original.
-    oDirectionMatrix.RotateX2(TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk68 * 0.017453294f);
+    oDirectionMatrix.RotateX2(AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk68 * 0.017453294f);
     oDirectionMatrix.GetTranslation() = vPosition;
     oDirectionMatrix.GetBasisVector4(BASISVECTOR_FORWARD, vDirection);
 
-    TUnk7F16D7CC *pProjectile = TUnk80195C20::ms_pSingleton->Fire(0xB, vPosition, vDirection);
+    TUnk7F16D7CC *pProjectile = AProjectileManager::ms_pSingleton->Fire(0xB, vPosition, vDirection);
     if (pProjectile != TNULL) {
-        void *pEffect = (void *)TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xA), 0xA);
+        void *pEffect = (void *)AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xA), 0xA);
         pProjectile->SetUp(m_pEntity, m_iUnk10, pEffect);
         if (a_pOffset) {
             pProjectile->m_vUnkC0 = *a_pOffset;

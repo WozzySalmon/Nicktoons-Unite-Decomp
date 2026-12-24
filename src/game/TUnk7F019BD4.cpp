@@ -14,19 +14,19 @@
 #include "toshi/TScheduler.h"
 #include "game/ASSeqState.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F20E260.h"
-#include "game/TUnk7F038DD8.h"
+#include "game/AGUIFadingPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUITextBox.h"
 #include "game/T2GUIRectangle.h"
 #include "game/T2GUITextureSection.h"
-#include "game/TUnk80195D08.h"
+#include "game/ASubquestItemManager.h"
 #include "game/T2GUITextureSectionManager.h"
 #include "game/T2GUIFont.h"
 #include "game/ACalamitous.h"
 #include "game/AFreeCamera.h"
 
 TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
-    : TUnk7F017890(a_pUnk)
+    : AWalkBarHudElement(a_pUnk)
 {
     m_iUnkD0 = 1;
     m_iUnkD4 = 1;
@@ -34,7 +34,7 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
 
     // The record is passed on before its members are set, so OnAttach makes
     // nothing: the loops below make the four pictures and texts.
-    TUnk8019565C00 *pBlock = TUnk8019565C::ms_pSingleton->m_pUnk18;
+    TUnk8019565C00 *pBlock = AHudData::ms_pSingleton->m_pUnk18;
     TUnk24 oRecord;
     oRecord.m_p1C = TNULL;
     oRecord.m_p20 = TNULL;
@@ -54,9 +54,9 @@ TUnk7F019BD4::TUnk7F019BD4(void *a_pUnk)
     oRecord.m_p08 = TUnk801956C4::ms_pValue;
     oRecord.m_p00 = T2Locale::ms_pSingleton->GetString(0xEF);
 
-    TUnk8019565C00 *pCrocker = TUnk8019565C::ms_pSingleton->m_pUnk14;
-    TUnk8019565C00 *pVlad = TUnk8019565C::ms_pSingleton->m_pUnk08;
-    TUnk8019565C00 *pPlankton = TUnk8019565C::ms_pSingleton->m_pUnk10;
+    TUnk8019565C00 *pCrocker = AHudData::ms_pSingleton->m_pUnk14;
+    TUnk8019565C00 *pVlad = AHudData::ms_pSingleton->m_pUnk08;
+    TUnk8019565C00 *pPlankton = AHudData::ms_pSingleton->m_pUnk10;
     for (TINT i = 0; i <= 3; i++) {
         const TCHAR *szName = TNULL;
         TINT iX = 0;
@@ -215,7 +215,7 @@ void TUnk7F019BD4::Update(TFLOAT a_fDeltaTime)
         break;
     }
     SetFrame(m_iUnkD8);
-    TUnk7F017890::Update(a_fDeltaTime);
+    AWalkBarHudElement::Update(a_fDeltaTime);
 }
 
 void TUnk7F019BD4::Unk7F01A118()

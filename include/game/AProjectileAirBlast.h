@@ -28,7 +28,7 @@ public:
     void CreateAnimations();
 
     AAnimatableObject *m_pUnk40;       // 0x40: the animated model
-    TUnk7F022F6C *m_pUnk44;            // 0x44: the named animation
+    ANamedAnimation *m_pUnk44;            // 0x44: the named animation
     TINT m_iUnk48;                     // 0x48: whether the blast follows a target
     ANTWorldEntity *m_pUnk4C;          // 0x4C: the entity holding the weapon
     TINT m_iUnk50;                     // 0x50: bone index of the muzzle

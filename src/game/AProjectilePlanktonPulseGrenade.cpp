@@ -14,7 +14,7 @@
 #include "game/TUnk7F021524.h"
 #include "game/TUnk7F177094.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 #include "game/AWeaponShrinkGunTargets.h"
 #include "game/APropPlatform.h"
 #include "game/AShield.h"
@@ -26,7 +26,7 @@ extern TPString8 lbl_80197018 __asm__("lbl_80197018");
 extern TPString8 lbl_80197178 __asm__("lbl_80197178");
 extern TPString8 lbl_8019717C __asm__("lbl_8019717C");
 extern TPString8 lbl_80197180 __asm__("lbl_80197180");
-extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z12TUnk7F02132C.ms_pSingleton");
+extern TUnk80195678 *lbl_80195678 __asm__("_t10TSingleton1Z24AAnimatableObjectManager.ms_pSingleton");
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TINT lbl_80198068 __asm__("lbl_80198068");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -113,7 +113,7 @@ void AProjectilePlanktonPulseGrenade::Launch(const TVector4 &a_rUnk20)
         pVec->z = 1.0f;
         pVec->w = 1.0f;
     }
-    m_pUnk5C = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(
+    m_pUnk5C = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(
         lbl_8019717C, m_vUnk10, TVector4::VEC_NEGY, TTRUE);
 }
 
@@ -156,7 +156,7 @@ static inline void SetScale(TVector4 &a_rScale, TFLOAT a_fValue)
     a_rScale.Set(a_fValue, a_fValue, a_fValue, 1.0f);
 }
 
-static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
     return a_rShadow.m_pUnk8 != TNULL;
 }
@@ -195,7 +195,7 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
 
         TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
         TINT iMask = -0x294;
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
@@ -214,19 +214,19 @@ void AProjectilePlanktonPulseGrenade::Update(TFLOAT a_fDeltaTime)
                 rEntity.HandleMessage(m_pUnk40 ? static_cast<TObject *>(m_pUnk40) : TNULL, 0x56, &vSound);
             }
 
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80197180, vSound, TVector4::VEC_NEGY, TTRUE);
 
-            TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
-                TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+                ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->StartShockwave((ANTCharEntity *)m_pUnk40, 0x56, &vSound, 2, 2.0f,
+                    AShockwaveManager::ms_pSingleton->StartShockwave((ANTCharEntity *)m_pUnk40, 0x56, &vSound, 2, 2.0f,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk64,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk68,
                                               g_pUnk80195B1C->m_pUnk10->m_fUnk6C);
-                    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
+                    AParticleManager::ms_pSingleton->StartEffect(lbl_80197178, vSound, TVector4::VEC_NEGY, TTRUE);
                     break;
                 }
                 ++oIt;
@@ -253,8 +253,8 @@ void AProjectilePlanktonPulseGrenade::UpdateBillboards()
 void AProjectilePlanktonPulseGrenade::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pUnk44->GetNamedRef();
-    m_pUnk4C = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk4C = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk4C->Create(&lbl_80196E60, ((AAnimatableObject *)m_pUnk44)->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk4C);

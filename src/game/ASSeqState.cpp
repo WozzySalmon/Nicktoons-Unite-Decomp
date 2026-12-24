@@ -16,13 +16,13 @@
 #include "game/TUnk80195670.h"
 #include "game/AVibrationManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk80195AE0.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C50.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195D30.h"
+#include "game/AEnemyManager.h"
+#include "game/AProjectileManager.h"
+#include "game/ALevelPieceManager.h"
+#include "game/APlayerManager.h"
+#include "game/AEffectManagers.h"
 #include "game/TUnk80195F00.h"
 #include "game/AMusicManager.h"
 #include "toshi/TMemory.h"
@@ -38,7 +38,7 @@ ASSeqState::ASSeqState(const TString8 &a_rName, TINT a_iUnk)
       m_iUnk12C(0), m_iUnk388(a_iUnk), m_iUnk390(0), m_iUnk394(0), m_iUnk398(0), m_fUnk39C(0.0f),
       m_iUnk3A0(0), m_iUnk3A4(1), m_fUnk3A8(0.0f)
 {
-    TUnk80195D14::ms_pSingleton->RespawnDead();
+    APlayerManager::ms_pSingleton->RespawnDead();
     m_pUnk134 = TNULL;
     m_pUnk130 = TNULL;
     for (TINT i = 0; i < 4; i++) {
@@ -127,29 +127,29 @@ void ASSeqState::OnInsertion()
     if (m_pUnkC4 && m_iUnk388)
         m_pUnkC4->m_bUnk48 = m_iUnk388;
 
-    m_fUnkC8 = TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98;
+    m_fUnkC8 = ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98;
     m_pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(lbl_80196C1C);
     m_fUnkCC = 0.0f;
-    TUnk80195AE0::ms_pSingleton->SetAllFrozen(1);
+    AEnemyManager::ms_pSingleton->SetAllFrozen(1);
     m_iUnkC0 = 1;
     AMusicManager::ms_pSingleton->SetPausedOverTime(1, 1.0f);
     AGameState::OnInsertion();
 
-    m_pUnk38C = new TUnk7F21863C;
+    m_pUnk38C = new AGUIMessagePrompt;
     TUnk801956D8::ms_pSingleton->GetRootElement()->AddChildTail(m_pUnk38C);
     m_pUnk38C->m_uiFlags &= ~1u;
     m_pUnk38C->GetTransform().SetTranslation(0.0f, 64.0f);
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
+    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(0);
 
-    TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
+    TPString8 sName = TPString8::Create(TStringPools::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
+    sName = TPString8::Create(TStringPools::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
+    sName = TPString8::Create(TStringPools::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(0);
@@ -167,26 +167,26 @@ void ASSeqState::OnRemoval()
     }
     m_HUDParams.SetFlags(m_iUnk3A0);
 
-    TPString8 sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "Godray");
+    TPString8 sName = TPString8::Create(TStringPools::GetTPString8Pool(), "Godray");
     ANTWorldEntity *pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NPC Sandy");
+    sName = TPString8::Create(TStringPools::GetTPString8Pool(), "NPC Sandy");
     pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
-    sName = TPString8::Create(TUnk80196050::GetTPString8Pool(), "NToons Entity Instance31");
+    sName = TPString8::Create(TStringPools::GetTPString8Pool(), "NToons Entity Instance31");
     pEntity = ANTEntityManager::ms_pSingleton->FindEntity(sName);
     if (pEntity)
         pEntity->SetVisible(1);
 
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(1);
-    TUnk7F218C84 *pOverlay = &m_oUnkD0;
+    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(1);
+    AHudTimer *pOverlay = &m_oUnkD0;
     pOverlay->Unk7F2AC218();
     pOverlay->m_pParent = TNULL;
-    TUnk80195AE0::ms_pSingleton->SetAllFrozen(0);
-    TUnk80195960::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
-    TUnk7F0154C0::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
+    AEnemyManager::ms_pSingleton->SetAllFrozen(0);
+    ACameraController::ms_pSingleton->m_pUnk164->m_fUnk98 = m_fUnkC8;
+    AHudElementManager::ms_pSingleton->RemoveMessageBox(&m_oLetterBox);
     AMusicManager::ms_pSingleton->SetPausedOverTime(0, 1.0f);
     SetVibrationDisabled(0);
     AGameState::OnRemoval();
@@ -208,37 +208,37 @@ void ASSeqState::OnDeactivate()
 
 TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
 {
-    TUnk80195D14::ms_pSingleton->m_Unk2B0.ShowAll(0);
+    APlayerManager::ms_pSingleton->m_Unk2B0.ShowAll(0);
     if (m_fUnk39C > 0.0f)
         m_fUnk39C -= a_fDeltaTime;
     if (m_iUnk388 && !m_iUnk390) {
         m_iUnk390 = 1;
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(0);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(1);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(2);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(3);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(4);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(5);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(6);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(7);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(8);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(9);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(10);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(11);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(12);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(13);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(14);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(15);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(16);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(19);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(21);
-        TUnk80195AE0::ms_pSingleton->RemoveAllOfType(23);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(0);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(1);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(2);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(3);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(4);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(5);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(6);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(7);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(8);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(9);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(10);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(11);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(12);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(13);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(14);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(15);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(16);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(19);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(21);
+        AEnemyManager::ms_pSingleton->RemoveAllOfType(23);
     }
     if (!m_pUnkC4) {
         RemoveSelf();
         return TTRUE;
     }
-    if (TUnk80195F10::ms_pSingleton->HasJobs()) {
+    if (AAssetStreaming::ms_pSingleton->HasJobs()) {
         m_iUnk3A4 = 1;
         return TFALSE;
     }
@@ -262,15 +262,15 @@ TBOOL ASSeqState::OnUpdate(TFLOAT a_fDeltaTime)
             }
             m_iUnkC0 = 0;
             m_HUDParams.SetFlags(0x20);
-            TUnk7F0154C0::ms_pSingleton->AddMessageBox(&m_oLetterBox);
+            AHudElementManager::ms_pSingleton->AddMessageBox(&m_oLetterBox);
         }
     }
     ANTEntityManager::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195C20::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195D30::ms_pSingleton->UpdateManagers(a_fDeltaTime);
+    AProjectileManager::ms_pSingleton->Update(a_fDeltaTime);
+    AEffectManagers::ms_pSingleton->UpdateManagers(a_fDeltaTime);
     TUnk80195F00::ms_pSingleton->Update(a_fDeltaTime);
-    TUnk80195960::ms_pSingleton->Tick(a_fDeltaTime);
-    TUnk80195C50::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
+    ACameraController::ms_pSingleton->Tick(a_fDeltaTime);
+    ALevelPieceManager::ms_pSingleton->Update(TUnk80195670::ms_pSingleton->GetUnk4());
 
     if (m_pUnkC4->m_bPlaying == 0) {
         RemoveSelf();
@@ -365,7 +365,7 @@ void ASSeqState::AddCharacter(TINT a_iCharacter, TINT a_iUnk)
     T2GUITextureSection *pEntry = GetPortrait(a_iCharacter);
     pIcon->Create((TFLOAT)(TINT)(pEntry->m_iUnk10 - pEntry->m_iUnk08),
                 (TFLOAT)(TINT)(pEntry->m_iUnk14 - pEntry->m_iUnk0C));
-    // As in TUnk7F1CE810::ShowCharacterMessage: the material is read first and each
+    // As in AInGameCharacterScreen::ShowCharacterMessage: the material is read first and each
     // UV pair is copied with TVector2's array constructor (a load and a
     // store per float).
     if (a_iUnk == 0) {

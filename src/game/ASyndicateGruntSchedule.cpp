@@ -14,7 +14,7 @@
 #include "game/TUnk80195B7C.h"
 
 // The follow schedule uses a task list built by another unit.
-extern const TUnk7F1C2378Pair lbl_80197DE0[] __asm__("lbl_80197DE0");
+extern const AAITask lbl_80197DE0[] __asm__("lbl_80197DE0");
 
 // The two interrupt lists after the class name.
 static const TINT s_aiASyndicateGruntScheduleFollowTasks[11] = {
@@ -38,19 +38,19 @@ ASyndicateGruntSchedule::ASyndicateGruntSchedule()
 
 void ASyndicateGruntSchedule::InitialiseClass()
 {
-    static const TUnk7F1C2378Pair s_aASyndicateGruntScheduleFleeTasks[5] = {
+    static const AAITask s_aASyndicateGruntScheduleFleeTasks[5] = {
         {0x38, 0.0f}, {0x39, 2.0f}, {0x3A, 0.0f}, {0x21, 0.0f}, {0x0F, 1.0f},
     };
-    static const TUnk7F1C2378Pair s_aASyndicateGruntScheduleShockTasks[4] = {
+    static const AAITask s_aASyndicateGruntScheduleShockTasks[4] = {
         {0x1A, 2.0f}, {0x21, 0.0f}, {0x3B, 1.47f}, {0x1F, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aASyndicateGruntScheduleSparkTasks[4] = {
+    static const AAITask s_aASyndicateGruntScheduleSparkTasks[4] = {
         {0x1A, 2.0f}, {0x21, 0.0f}, {0x3C, 2.0f}, {0x1F, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aASyndicateGruntScheduleRecoilTasks[2] = {
+    static const AAITask s_aASyndicateGruntScheduleRecoilTasks[2] = {
         {7, 0.0f}, {9, 0.2f},
     };
-    static const TUnk7F1C2378Pair s_aASyndicateGruntScheduleKnockDownTasks[2] = {
+    static const AAITask s_aASyndicateGruntScheduleKnockDownTasks[2] = {
         {7, 0.0f}, {0xB, 1.0f},
     };
 
@@ -214,7 +214,7 @@ void *ASyndicateGruntSchedule::GetScheduleData(TINT a_iUnk)
 
 TFLOAT ASyndicateGruntSchedule::StrippedNegOne() { return -1.0f; }
 
-TUnk7F1C27E4Table<6> g_oUnk80128100;
+AAIScheduleTable<6> g_oUnk80128100;
 
 TClass ASyndicateGruntSchedule::ms_oClass("ASyndicateGruntSchedule", &AEnemySchedule::ms_oClass,
                                           ASyndicateGruntSchedule::CreateTObject,

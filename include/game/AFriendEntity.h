@@ -3,7 +3,7 @@
 
 #include "game/ANTCharEntity.h"
 #include "game/TUnk7F01D9B8.h"
-#include "game/TUnk7F0873E0.h"
+#include "game/ACharacterVoice.h"
 
 class TPString8;
 
@@ -57,7 +57,7 @@ public:
 
     TUnk7F01D9B8 *m_pHudElement;  // 0x2E0
     TINT m_iUnk2E4;               // 0x2E4
-    TUnk7F0873E0 *m_pHelper;      // 0x2E8
+    ACharacterVoice *m_pHelper;      // 0x2E8
     TUINT8 m_aUnk2EC[0x4];        // 0x2EC..0x2EF
 };
 

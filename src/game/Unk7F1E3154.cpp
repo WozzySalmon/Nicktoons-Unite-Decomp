@@ -3,12 +3,12 @@
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/TUnk7F1E3154.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TString8.h"
 #include "toshi/TRandom.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 TUnk7F1E3154::~TUnk7F1E3154()
 {

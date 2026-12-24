@@ -5,8 +5,8 @@
 #include "toshi/T2DList.h"
 #include "toshi/TInputInterface.h"
 
-class TUnk7F215A70;
-class TUnk7F038C88;
+class AMessageBoxHudElement;
+class AGUIPicture;
 
 // OpenBarnyard's AGameState::HUDParams with one word less (0x24 bytes). Its
 // code is a source file of its own (game/Unk7F034AE8.cpp, which isn't
@@ -95,14 +95,14 @@ public:
 
     TUnk7F034AE8 m_HUDParams;             // 0xC
     T2DList<AGameState> m_ChildStates;    // 0x30
-    TUnk7F215A70 *m_pMessageBox;          // 0x38
+    AMessageBoxHudElement *m_pMessageBox;          // 0x38
     TFLOAT m_fMessageTime;                // 0x3C
     TINT m_iColourIndex;                  // 0x40
     void *m_pInputMap;                    // 0x44
     AGameState *m_pOwnerState;            // 0x48
     TINT m_iMessagePriority;              // 0x4C: -2000 when none
     TUINT8 m_bUnk50;                      // 0x50
-    TUnk7F038C88 *m_pRectangle;           // 0x54
+    AGUIPicture *m_pRectangle;           // 0x54
 };
 
 inline void AGameState::OnInputEvent(const TInputInterface::InputEvent *a_pInputEvent) {}

@@ -81,7 +81,7 @@ void AAINetwork::Clear()
 {
     if (m_iUnk0C == 0) {
         while (!m_pLinks->IsEmpty()) {
-            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TLoadingCallback::ms_pInstance->RunCallback();
             TResetMonitor::ms_pSingleton->CheckReset(1);
             AAILink *pLink = (AAILink *)m_pLinks->PopBack();
             if (pLink)
@@ -609,7 +609,7 @@ TFLOAT AAINetwork::MoveCost(AAINode *a_pFrom, AAINode *a_pTo, ANTWorldEntity *a_
 
 TBOOL AAINetwork::Load(const TString8 &a_rFileName)
 {
-    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
 
     Clear();
@@ -630,11 +630,11 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
         TUtil::MemClear(ppNodes, MAX_FILE_NODES * sizeof(AAINode *));
 
         LoadNodes(pHeader->pNodes, pHeader->iNodeCount, ppNodes, MAX_FILE_NODES, uiVersion);
-        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TLoadingCallback::ms_pInstance->RunCallback();
         TResetMonitor::ms_pSingleton->CheckReset(1);
 
         LoadLinks(pHeader->pLinks, pHeader->iLinkCount, ppNodes, MAX_FILE_NODES, uiVersion);
-        TUnk7F28E5DC::ms_pInstance->RunCallback();
+        TLoadingCallback::ms_pInstance->RunCallback();
         TResetMonitor::ms_pSingleton->CheckReset(1);
 
         if (ppNodes)
@@ -643,7 +643,7 @@ TBOOL AAINetwork::Load(const TString8 &a_rFileName)
         bLoaded = TFALSE;
     }
 
-    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
 
     if (bLoaded) {
@@ -676,7 +676,7 @@ void AAINetwork::LoadLinks(LinkData *a_pLinks, TINT a_iCount, AAINode **a_ppNode
 {
     for (TINT i = 0; i < a_iCount; i++) {
         if (i == 5000) {
-            TUnk7F28E5DC::ms_pInstance->RunCallback();
+            TLoadingCallback::ms_pInstance->RunCallback();
             TResetMonitor::ms_pSingleton->CheckReset(1);
         }
 

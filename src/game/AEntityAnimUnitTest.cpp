@@ -1,6 +1,6 @@
 // Unit 0x7F074BFC-0x7F075134: AEntityAnimUnitTest
 // (include/game/AEntityAnimUnitTest.h). The code before it (the EntityData.trb
-// loader, the activity predicates and TUnk7F074AC0) is three other files, each
+// loader, the activity predicates and AEntityComponentList) is three other files, each
 // with its own "bad_alloc" in .rodata.
 
 #include <new>

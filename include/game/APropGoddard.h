@@ -3,7 +3,7 @@
 
 #include "game/AWorldPropAnimated.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // Goddard's animated world prop (0x190 bytes, 16-aligned). It builds six
 // named animations (six pointers at 0x170) and cycles through seven states
@@ -25,7 +25,7 @@ public:
 
     void SetGoddardState(TINT a_iState);
 
-    TUnk7F022F6C *m_apAnimation170[6]; // 0x170
+    ANamedAnimation *m_apAnimation170[6]; // 0x170
     TINT m_iState188;                  // 0x188
     TFLOAT m_fTimer18C;                // 0x18C
 };

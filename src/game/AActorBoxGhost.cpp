@@ -9,7 +9,7 @@
 #include "game/ADPL1RatCatchingState.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TStringManager.h"
 #include "toshi/TPString8Static.h"
@@ -32,7 +32,7 @@ extern TPString8Static s_strTalkBL6BoxGhost;
 extern TPString8Static s_strIdleBoxGhost;
 
 AActorBoxGhost::AActorBoxGhost()
-    : AWorldPropAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "BoxGhost"))
+    : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "BoxGhost"))
 {
     m_iUnk170 = 0;
     m_iUnk174 = 0;
@@ -64,13 +64,13 @@ void AActorBoxGhost::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         } else {
             TUnk80195958::ms_pSingleton->ShowMessage(
                 T2Locale::ms_pSingleton->GetString(0xAE),
-                TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
+                AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
         }
     } else {
         m_pAnimD0->PlayAnimation(s_strTalkBL6BoxGhost.m_oString);
         TUnk80195958::ms_pSingleton->ShowMessage(
             T2Locale::ms_pSingleton->GetString(0xB0),
-            TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
+            AHudData::ms_pSingleton->m_pUnk30->m_fUnk58, 0x190);
     }
 }
 

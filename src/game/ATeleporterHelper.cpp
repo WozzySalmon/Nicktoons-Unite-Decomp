@@ -38,9 +38,9 @@ void ATeleporterHelper::PostCreate()
     SetInHash(TFALSE);
 
     ANTWorldEntity *pUnk;
-    pUnk = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szDestinationEntity));
+    pUnk = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szDestinationEntity));
     m_pDestinationEntity = pUnk;
-    pUnk = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_szTargetEntity));
+    pUnk = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), m_szTargetEntity));
     m_pTargetEntity = pUnk;
 }
 

@@ -62,7 +62,7 @@ void APropTrampPlatform::OnTouched(TObject &a_rObject, TVector4 *a_pUnk, void *a
 void APropTrampPlatform::Bounce()
 {
     m_pAnimD0->PlayAnimation(lbl_80196E4C);
-    TUnk7F02496C *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
+    AToshiAnimationRef *pAnimation = m_pAnimD0->m_oUnk18.GetMainAnimation();
     if (pAnimation != TNULL)
         pAnimation->SetSpeed(m_fUnk278);
 }
@@ -72,7 +72,7 @@ void APropTrampPlatform::ProcessParams(AEntityParams *a_pProperties)
     APropLift::ProcessParams(a_pProperties);
 
     m_pUnk270 = new APropTramp(
-        TPString8::Create(TUnk80196050::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
+        TPString8::Create(TStringPools::GetTPString8Pool(), *m_pAnimD0->GetModelRef()->GetModelName(), TNULL), this);
 
     CreateAnimations();
 
@@ -116,9 +116,9 @@ void APropTrampPlatform::CreateAnimations()
 {
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
 
-    m_pUnk274 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk274 = new ANamedAnimation(&lbl_80197624);
 
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
     if (m_pUnk274->Create(&lbl_80196E4C, m_pAnimD0->GetModelRef()->GetSkeleton(), oVec) == 1)
         pSet->AddAnimation(m_pUnk274);
 }

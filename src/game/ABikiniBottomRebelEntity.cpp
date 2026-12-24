@@ -18,7 +18,7 @@
 #include "game/ALocaleEnumMap.h"
 #include "game/ANTEntityManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/TPString8Static.h"
 #include "toshi/TStringManager.h"
 
@@ -127,7 +127,7 @@ void ABikiniBottomRebelEntity::PostCreate()
         TString8 &rString = m_aUnk33C[i];
         if (rString != TNULL && (TUINT)rString.m_iStrLen > 0) {
             m_apUnk2FC[i] = ANTEntityManager::ms_pSingleton->FindEntity(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), rString, TNULL));
+                TPString8::Create(TStringPools::GetTPString8Pool(), rString, TNULL));
         } else {
             m_apUnk2FC[i] = TNULL;
         }
@@ -265,6 +265,6 @@ void ABikiniBottomRebelEntity::ShowBumpMessage()
 
     TUnk80195958::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(iUnk),
-        TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk58,
+        AHudData::ms_pSingleton->m_pUnk30->m_fUnk58,
         400);
 }

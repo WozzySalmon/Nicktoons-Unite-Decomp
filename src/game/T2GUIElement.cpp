@@ -1,7 +1,7 @@
 // Unit 0x7F2AC190-0x7F2AD0B0: T2GUIElementNode and T2GUIElement, the GUI
 // element tree (include/game/T2GUIElement.h).
 #include <new>
-#include "game/TUnk7F02FA7C.h"
+#include "game/AVibratorManager.h"
 #include "game/T2GUIElement.h"
 #include "toshi/T2GUITransform.h"
 #include "toshi/TVector2.h"

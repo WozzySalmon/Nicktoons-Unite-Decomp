@@ -3,7 +3,7 @@
 
 #include "game/AFrontEndState.h"
 
-class TUnk7F03800C;
+class AGUIBackdrop;
 
 // The front end's first state (0x68 bytes). It shows the legal screen for
 // five seconds, plays the Nick and THQ movies, shows the Blue Tongue, Bink
@@ -28,7 +28,7 @@ public:
     virtual void OnDeactivate();
     virtual TBOOL ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pInputEvent);
 
-    TUnk7F03800C *m_pPicture; // 0x58
+    AGUIBackdrop *m_pPicture; // 0x58
     TFLOAT m_fTimer;          // 0x5C
     TINT m_iStep;             // 0x60: 0 legal screen, 1-2 movies, 3-5 logos
     TBOOL m_bSkip;            // 0x64

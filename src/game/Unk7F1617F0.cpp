@@ -17,17 +17,17 @@
 #include "game/ATimmy.h"
 #include "game/APropSnapTo.h"
 #include "game/APickup2.h"
-#include "game/TUnk7F14A874.h"
+#include "game/ARewardPickups.h"
 #include "game/TUnk80197CFC.h"
 #include "game/ARandom.h"
 #include "game/TUnk80195DB8.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AEntityParams.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionObject.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195D14.h"
+#include "game/AProjectileManager.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk7F1FE320.h"
 #include "game/AEntityHash.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -39,14 +39,14 @@
 #include "game/TUnk7F16C240.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AApplication.h"
-#include "game/TUnk7F022F6C.h"
+#include "game/ANamedAnimation.h"
 #include "game/ANamedAnimationSet.h"
 #include "game/AProjectileDebris.h"
 #include "game/AIceCube.h"
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 
 extern const TQuaternion lbl_8012EEC0 __asm__("lbl_8012EEC0");
 
@@ -473,11 +473,11 @@ void APropInteractable::ProcessParams(AEntityParams *a_pProperties)
         if (pProperty->m_iUnk08 == 7) {
             const char **pNames = pProperty->m_pUnk10;
             for (TINT i = 0; i < pProperty->m_iUnk0C && i <= 4; i++) {
-                m_aAnimations2DC[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), pNames[i]);
+                m_aAnimations2DC[i] = TPString8::Create(TStringPools::GetTPString8Pool(), pNames[i]);
                 m_iUnk2BC++;
             }
         } else {
-            m_aAnimations2DC[0] = TPString8::Create(TUnk80196050::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
+            m_aAnimations2DC[0] = TPString8::Create(TStringPools::GetTPString8Pool(), (const char *)pProperty->m_pUnk10);
             m_iUnk2BC++;
         }
     }
@@ -516,9 +516,9 @@ void APropInteractable::Tick(TFLOAT a_fDeltaTime)
     if (CanBeFrozen() != 0 && m_iUnk1A0 != 10) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i <= 3; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
-                if (TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
+                if (AGameplayData::ms_pSingleton->m_pUnk20->m_fUnkA8 >=
                     TVector4::DistanceSqXZ(GetTranslation(), pPlayer->m_vTranslation)) {
                     bNear = TTRUE;
                     break;
@@ -765,13 +765,13 @@ void APropInteractable::UpdateRandomAnimation(TFLOAT a_fDeltaTime)
     if (m_strUnk2C0.Length() == 0) {
         TINT iIndex = GetRandomInt(0, m_iUnk2BC);
         if (m_pAnimD0->HasAnimation(
-                TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
+                TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex]))) {
             if (m_pAnimD0->PlayAnimation(
-                    TPString8::Create(TUnk80196050::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
+                    TPString8::Create(TStringPools::GetTPString8Pool(), *(const TString8 *)m_aAnimations2DC[iIndex])))
                 m_strUnk2C0 = *(const TString8 *)m_aAnimations2DC[iIndex];
         }
     } else {
-        if (!m_pAnimD0->IsAnimationDone(TPString8::Create(TUnk80196050::GetTPString8Pool(), m_strUnk2C0)))
+        if (!m_pAnimD0->IsAnimationDone(TPString8::Create(TStringPools::GetTPString8Pool(), m_strUnk2C0)))
             return;
         m_strUnk2C0 = "";
         TFLOAT fDelay = m_fUnk2D0;
@@ -998,7 +998,7 @@ TBOOL APropInteractable::IsHitBy(TObject *a_pObject)
 void APropInteractable::ThrowPickups(TINT a_iUnk)
 {
     if (m_iUnk244 > 0) {
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         APlayerEntity *pPlayer = pPlayers->GetPlayer(GetAttackPlayer(a_iUnk));
         if (pPlayer) {
             TVector4 vDir = pPlayer->m_vTranslation - GetTranslation();
@@ -1008,7 +1008,7 @@ void APropInteractable::ThrowPickups(TINT a_iUnk)
                 TVector4 vTo;
                 TVector4 vFrom = vDir;
                 GetRandomInBox(vTo, &vFrom, 2, 4, 4.0f, 10.0f);
-                APickup2 *pPickup = static_cast<APickup2 *>(TUnk7F14A874::ms_pSingleton->TakePickup(iType));
+                APickup2 *pPickup = static_cast<APickup2 *>(ARewardPickups::ms_pSingleton->TakePickup(iType));
                 if (pPickup) {
                     if (((const TString8 *)m_strPickupTarget24C)->Length() > 0) {
                         m_pUnk250 = ANTWorldEntity::FindEntity(m_strPickupTarget24C);
@@ -1070,7 +1070,7 @@ void APropInteractable::TriggerPropTargets()
     if (!GetFirstTarget()) {
         TString8 strName = GetTargetName(0);
         if (strName.Length() != 0) {
-            ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TUnk80196050::GetTPString8Pool(), strName));
+            ANTWorldEntity *pEntity = ANTWorldEntity::FindEntity(TPString8::Create(TStringPools::GetTPString8Pool(), strName));
             if (pEntity)
                 SetTargetEntity(pEntity, 0);
         }
@@ -1137,8 +1137,8 @@ void APropInteractable::PostCreate()
     m_vUnk190 = m_vTranslation;
     ANamedAnimationSet *pSet = m_pAnimD0->m_oUnk18.GetNamedAnimationSet();
     for (TINT i = 0; i < m_iUnk2BC; i++) {
-        m_apAnimations2F0[i] = new TUnk7F022F6C(&lbl_80197624);
-        TUnk7F023748 oVec;
+        m_apAnimations2F0[i] = new ANamedAnimation(&lbl_80197624);
+        ANamedAnimationSettings oVec;
         TBOOL bResult = m_apAnimations2F0[i]->Create(&m_aAnimations2DC[i],
                                                          m_pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         if (bResult) {
@@ -1151,7 +1151,7 @@ void APropInteractable::PostCreate()
     m_pAnimation304 = CreateNamedAnimation(lbl_80196E78, 1.0f, 0);
     if (m_strUnk338.GetString8().Length() > 0)
         m_pAnimation33C = CreateNamedAnimation(m_strUnk338, 1.0f, 0);
-    TUnk7F02132C::ms_pSingleton->AddBreakpoints(m_pAnimD0);
+    AAnimatableObjectManager::ms_pSingleton->AddBreakpoints(m_pAnimD0);
     m_qUnk320.MatToQuat(GetTransform());
     m_qUnk310.MatToQuat(GetTransform());
 }
@@ -1349,10 +1349,10 @@ void APropInteractable::StartBreakEffects()
     for (TINT i = 0; i < m_iUnk35C; i++) {
         switch (m_iUnk348) {
         case 1:
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 5:
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F64, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         case 8:
             {
@@ -1363,7 +1363,7 @@ void APropInteractable::StartBreakEffects()
             }
             break;
         default:
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F5C, avPositions[i], TVector4::VEC_NEGY, 1);
             break;
         }
     }
@@ -1412,7 +1412,7 @@ void APropInteractable::ThrowDebris()
         for (TLoopIndex it(0); it.Index() < s_aaiAPropInteractableDebrisCounts[m_iUnk348][iKind]; it++) {
             vDir = GetRandomThrowVelocity(2, 4.0f, 7.0f, 4);
             AProjectileDebris *pDebris =
-                (AProjectileDebris *)TUnk80195C20::ms_pSingleton->Fire(7, pPositions[iPosition], vDir);
+                (AProjectileDebris *)AProjectileManager::ms_pSingleton->Fire(7, pPositions[iPosition], vDir);
             if (pDebris) {
                 fScaleX = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetHalfSize()->x, GetHalfSize()->x * 1.5f);
                 fScaleY = ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(GetHalfSize()->y, GetHalfSize()->y * 1.5f);

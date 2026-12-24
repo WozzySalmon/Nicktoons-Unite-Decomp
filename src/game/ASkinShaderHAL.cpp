@@ -20,9 +20,9 @@
 // .sdata (sda21), not a literal: .rodata would give a lis/lfs pair.
 extern TFLOAT lbl_801957BC __asm__("lbl_801957BC");
 
-extern TUnk30 s_aSkinMatrices[] __asm__("lbl_800E9260");
+extern TGXMatrix s_aSkinMatrices[] __asm__("lbl_800E9260");
 
-extern TUnk30 s_aSkinEndMatrices[] __asm__("lbl_800EC230");
+extern TGXMatrix s_aSkinEndMatrices[] __asm__("lbl_800EC230");
 
 TMatrix44 s_oSkinMatrix = TMatrix44::IDENTITY;
 
@@ -492,7 +492,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
 
     for (TINT i = 0; i < iNum; i++) {
         TUnk7F049C5CEntry *pEntry = &pEntries[i];
-        TUnk30 oInverse;
+        TGXMatrix oInverse;
         TMatrix44 oMatrix;
         TINT iCount = pEntry->m_uiNumBones;
 

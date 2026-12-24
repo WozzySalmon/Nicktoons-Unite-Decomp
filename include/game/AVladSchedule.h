@@ -28,7 +28,7 @@ public:
 };
 
 // The schedule-definition table at lbl_8012913C (five records, ids 0x4F-0x53).
-extern TUnk7F1C27E4Table<5> g_oUnk8012913C;
+extern AAIScheduleTable<5> g_oUnk8012913C;
 extern const TINT lbl_80197E40 __asm__("lbl_80197E40");
 
 #endif

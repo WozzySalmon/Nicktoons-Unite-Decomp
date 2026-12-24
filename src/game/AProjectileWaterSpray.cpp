@@ -10,7 +10,7 @@
 #include "game/TUnk8008C780.h"
 #include "game/TUnk7F063540.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195D60.h"
+#include "game/AWaterSplashManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "toshi/TMath.h"
 
@@ -50,7 +50,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
     TFLOAT fDistance = TVector4::Distance(vStart, m_vUnk10);
     TUnk8008C780Obj oCallback;
     oCallback.m_pUnk04 = this;
-    TUnk7F063540Hits oHits;
+    ACollisionHitList oHits;
 
     ACollisionManager2 *pManager = ACollisionManager2::GetSingleton();
     TObject *pIgnore = TNULL;
@@ -63,14 +63,14 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
         TVector4 vHit = vStart + vDir * fDistance;
         if (m_iUnk64 != 0) {
             TBOOL bFound = TFALSE;
-            TUnk7F063540HitsIterator it(0, (TUnk7F063540Hits *)TNULL);
+            ACollisionHitListIterator it(0, (ACollisionHitList *)TNULL);
             it = oHits.Begin();
             for (; it != oHits.End(); ++it) {
-                TUnk7F0649Hit *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
+                ACollisionHitRecord *pHit = &it.m_pHits->m_aHits[it.m_iIndex];
                 if (pHit->m_iUnk10 == 0) {
                     TVector4 vSurface = GetHitNormal(pHit);
                     if (TMath::Abs(vSurface.DotProduct3(TVector4::VEC_NEGY)) >= 0.75f) {
-                        TUnk80195D60::ms_pSingleton->StartSplash(vHit, vSurface, 0, 0.5f);
+                        AWaterSplashManager::ms_pSingleton->StartSplash(vHit, vSurface, 0, 0.5f);
                         bFound = TTRUE;
                         break;
                     }
@@ -79,7 +79,7 @@ void AProjectileWaterSpray::Update(TFLOAT a_fDeltaTime)
             if (!bFound) {
                 TVector4 vBack = vDir;
                 vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-                TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F78, vHit, vBack, TTRUE);
+                AParticleManager::ms_pSingleton->StartEffect(lbl_80196F78, vHit, vBack, TTRUE);
             }
         }
 

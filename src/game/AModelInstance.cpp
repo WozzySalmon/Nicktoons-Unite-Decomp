@@ -3,8 +3,8 @@
 #include "toshi/TRenderName.h"
 #include "game/AApplication.h"
 #include "game/ANTEntityManager.h"
-#include "game/TUnk7F057970.h"
-#include "game/TUnk80195870.h"
+#include "game/ASkyDome.h"
+#include "game/AStaticMeshManager.h"
 #include "game/ACamera.h"
 #include "game/AFXMaterial.h"
 #include "game/AFXMesh.h"
@@ -17,7 +17,7 @@
 #include "toshi/TSkeleton.h"
 #include "game/TUnk7F054400.h"
 #include "game/TUnk7F2A7624.h"
-#include "game/TUnk7F05ABDC.h"
+#include "game/AModel.h"
 #include "toshi/TManagedModel.h"
 #include "toshi/TDebug.h"
 #include "toshi/T2DList.h"
@@ -37,7 +37,7 @@
 #include "toshi/TTRB.h"
 #include "game/ASSeqController.h"
 #include "game/ATerrainInterface.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/AFXShader.h"
 #include "game/ASkinShader.h"
 #include "game/AStaticInstanceShader.h"
@@ -45,7 +45,7 @@
 #include "game/AWorldShader.h"
 #include "game/ALetterBoxHudElement.h"
 #include "game/AMultiViewportManager.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/T2GUIElement.h"
 #include "game/AKeyFrameLibraryManager.h"
 #include "game/AModelLoader.h"
@@ -54,8 +54,8 @@
 #include "game/ASysShaderHAL.h"
 #include "game/AWorldShaderHAL.h"
 #include "game/AModelInstance.h"
-#include "game/TUnk7F059C10.h"
-#include "game/TUnk80195864.h"
+#include "game/AStaticMesh.h"
+#include "game/ALightingData.h"
 #include "toshi/TCameraObject.h"
 #include "toshi/TPlane.h"
 #include "toshi/TViewport.h"
@@ -63,7 +63,7 @@
 #include "toshi/TOrderTable.h"
 #include "toshi/TRenderInterface.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1ACA78.h"
+#include "game/ALevelArea.h"
 
 // Finds the slot with a key (or TNULL).
 // The model an instance draws.
@@ -132,7 +132,7 @@ TMatrix44 lbl_8010DB30(-1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, -1.0f, 0.0f, 0.0f, -
 // Sets the two words at 0x98 from the entry the manager at lbl_80195918 gives.
 class TUnk80195918 {
 public:
-    TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__12TUnk7F06A114i");
+    TINT *GetPhase(TINT a_iIndex) __asm__("GetPhase__11ALevelWorldi");
     static TUnk80195918 *ms_pSingleton __asm__("lbl_80195918");
 };
 
@@ -160,7 +160,7 @@ static TSTRIPPED void AModelInstance_StrippedUnitA(TFLOAT *a_pValues)
 
 // The model instance's constructor: the defaults of its transform state and
 // the hook it leaves in the transform object.
-AModelInstance::AModelInstance(TUnk7F05ABDC *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
+AModelInstance::AModelInstance(AModel *a_pModel, TUnk7F2A7624 *a_pTransform, TINT a_iUnk)
     : m_pUnk04(a_pTransform), m_oEmitter8(this), m_uiUnk14(0), m_pUnk18(a_pModel),
       m_vUnk20(1.0f, 1.0f, 1.0f, 1.0f), m_fUnk30(0.0f), m_vUnk40(0.0f, 0.0f, 0.0f, 0.0f),
       m_vUnk50(0.0f, 0.0f, 0.0f, 1.0f), m_vUnk60(0.0f, 0.0f, 0.0f, 1.0f),
@@ -700,7 +700,7 @@ void AModelInstance::SetBillboardUp(const TVector4 &a_rVec)
 // it is (nearly) along the view direction.
 void AModelInstance::FaceCamera()
 {
-    ACamera *pCamera = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    ACamera *pCamera = (ACamera *)ACameraManager::ms_pSingleton->GetUnk4();
     TVector4 vCamera = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vDirection = vCamera;
     TVector4 vPosition;
@@ -713,7 +713,7 @@ void AModelInstance::FaceCamera()
     // The camera-up case is written twice; GCC merges the copies, but the
     // first one's 1.0f comes before 0.99f in the pool.
     if (m_vUnk40.MagnitudeSq() < 0.01f) {
-        ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
         vForward.y = -vForward.y;
@@ -721,7 +721,7 @@ void AModelInstance::FaceCamera()
         vForward.w = 1.0f;
         mTurn.LookAtDirection(vDirection, vForward);
     } else if (__builtin_fabsf(TVector4::DotProduct3(m_vUnk40, vDirection)) > 0.99f) {
-        ACamera *pCamera2 = (ACamera *)TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+        ACamera *pCamera2 = (ACamera *)ACameraManager::ms_pSingleton->GetUnk4();
         TVector4 vForward = pCamera2->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_UP);
         vForward.x = -vForward.x;
         vForward.y = -vForward.y;

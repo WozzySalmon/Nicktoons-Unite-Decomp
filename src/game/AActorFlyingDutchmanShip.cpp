@@ -24,7 +24,7 @@ extern TPString8Static s_strL6CS2;
 extern TPString8Static s_strSails;
 
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
-extern TUnk7F023748 lbl_800E8B40;
+extern ANamedAnimationSettings lbl_800E8B40;
 
 TDEFINE_CLASS(AActorFlyingDutchmanShip, ANTWorldEntityAnimated, 0x10000, 16);
 
@@ -47,7 +47,7 @@ AActorFlyingDutchmanShip::AActorFlyingDutchmanShip()
     else
         m_pUnk16C = (AAnimatableObject *)pManager->CreateObjectFromType(pFound, (TINT)this, 0);
 
-    m_pUnk178 = new TUnk7F022F6C(&lbl_80197624);
+    m_pUnk178 = new ANamedAnimation(&lbl_80197624);
     ANamedAnimationSet *pSet = m_pUnk16C->m_oUnk18.GetNamedAnimationSet();
 
     pFound = pManager->FindType(&s_strSails.m_oString);

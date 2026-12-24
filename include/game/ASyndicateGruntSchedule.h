@@ -27,6 +27,6 @@ public:
     static TSTRIPPED TFLOAT StrippedNegOne();
 };
 
-extern TUnk7F1C27E4Table<6> g_oUnk80128100;
+extern AAIScheduleTable<6> g_oUnk80128100;
 
 #endif

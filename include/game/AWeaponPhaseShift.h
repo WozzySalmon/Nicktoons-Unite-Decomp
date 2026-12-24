@@ -2,7 +2,7 @@
 #define GAME_AWEAPONPHASESHIFT_H
 
 #include "game/AWeapon.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 
 // Danny's phase shift (0x2C bytes). The manager at lbl_80195C40 holds the
 // four players' weapon slots and their per-player state; this weapon's
@@ -34,7 +34,7 @@ public:
     // the last constant in AWeaponPhaseShift.cpp's .rodata.
     static TFLOAT UnkStripped2() TSTRIPPED;
 
-    // Stand-in: TUnk80195C40.cpp's original has four zero bytes after
+    // Stand-in: AWeaponManager.cpp's original has four zero bytes after
     // "bad_alloc" before the first weapon name (an unused inline member
     // returning "").
     const TCHAR *UnkStripped() TSTRIPPED;

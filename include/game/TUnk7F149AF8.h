@@ -2,7 +2,7 @@
 #define GAME_TUNK7F149AF8_H
 
 #include "game/AModelInstance.h"
-#include "game/TUnk7F1E6C70.h"
+#include "game/AOscillatingValue.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRef.h"
 
@@ -26,7 +26,7 @@ public:
     TRef<AModelInstance> m_oUnk8;    // 0x8
     TINT m_iUnkC;                    // 0xC
     TMatrix44 m_oMatrix;             // 0x10
-    TUnk7F1E6C70 m_oUnk50;          // 0x50..0x67
+    AOscillatingValue m_oUnk50;          // 0x50..0x67
     TFLOAT m_fUnk68;                 // 0x68: the two models' scales
     TFLOAT m_fUnk6C;                 // 0x6C
 

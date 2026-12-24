@@ -13,9 +13,9 @@
 #include "game/APlayerEntity.h"
 #include "game/AGhost.h"
 #include "game/TUnk7F0DE3C8.h"
-#include "game/TUnk80195B28.h"
+#include "game/AGhostData.h"
 #include "game/TUnk80195B34.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "toshi/T2DList.h"
 #include "toshi/TVector4.h"
 
@@ -30,7 +30,7 @@ void AGhostPirateBehaviour::OnScheduleFinished(TINT a_iUnk, void *)
     if (a_iUnk != 0x3A)
         return;
 
-    ((TUnk7F0DE3C8 *)m_pUnk0C)->m_fUnk15C = TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnk8;
+    ((TUnk7F0DE3C8 *)m_pUnk0C)->m_fUnk15C = AGhostData::ms_pSingleton->m_pUnk0->m_fUnk8;
     TUnk7F0DE3C8 *pEntity = (TUnk7F0DE3C8 *)m_pUnk0C;
     pEntity->m_oComponents.m_pMotor->SetMaxSpeed(pEntity->m_fUnk15C * pEntity->m_fUnk160 + pEntity->m_fUnk15C);
 }
@@ -112,11 +112,11 @@ TBOOL AGhostPirateBehaviour::GetPreferredRange(TFLOAT *a_pfUnk1, TFLOAT *a_pfUnk
 void AGhostPirateBehaviour::SwitchEnemy()
 {
     // The players list at 0x24, as ADannyBehaviour's slot 22 reads it.
-    T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)&m_pUnk24;
-    TUnk7F0AEBDCNode *pBest = TNULL;
-    T2DList<TUnk7F0AEBDCNode>::Iterator it;
+    T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)&m_pUnk24;
+    AAIEnemyNode *pBest = TNULL;
+    T2DList<AAIEnemyNode>::Iterator it;
     TFLOAT fBest = lbl_801984EC;
-    T2DList<TUnk7F0AEBDCNode>::Iterator end = pList->End();
+    T2DList<AAIEnemyNode>::Iterator end = pList->End();
     for (it = pList->Begin(); it != end; ++it) {
         if ((void *)it->m_pUnk08 != GetSelectedEnemy()) {
             TFLOAT fDistance = TVector4::DistanceSq(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, it->m_pUnk08->m_vTranslation);
@@ -135,5 +135,5 @@ void AGhostPirateBehaviour::SwitchEnemy()
 // Inline: emitted after the static initialiser.
 inline TFLOAT AGhostPirateBehaviour::GetSightRange()
 {
-    return TUnk80195B28::ms_pSingleton->m_pUnk0->m_fUnkC;
+    return AGhostData::ms_pSingleton->m_pUnk0->m_fUnkC;
 }

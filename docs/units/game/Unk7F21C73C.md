@@ -5,7 +5,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## Functions named from their vtable slots (2026-12-05)
 
 <!-- archive: L15297-L15297 -->
-- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 TUnk7F1CD46C's ProcessCommand, Unk09, Unk10, TUnk7F1CDE44's Unk05, Unk09, Unk10, TUnk7F1CEA3C's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of TUnk7F1CBA30 and TUnk7F1CF054; `_._12TUnk80195DA0` (Unk7F1FD52C, now 6/6); `_._11TUnkFxNodeE` and `V2__11TUnkFxNodeE` (GetEffectKind).
+- `tools/vtcheck.py` now also compares a compiled vtable whose original still has a `lbl_` name: it finds a function of the unit that loads the table, and reads the label the original loads at the same offset. Run over every unit, it lists slots where our source has a named function and the original slot holds an unnamed `fn_`. The ones fncmp matched (0 differ) were renamed: `_._18ACollisionModelSet` (Unk7F064A8C); in Unk7F1CAEC0 TUnk7F1CD46C's ProcessCommand, Unk09, Unk10, TUnk7F1CDE44's Unk05, Unk09, Unk10, AInGameMessageScreen's ProcessCommand, Unk01, Unk02, Unk08, Unk09, Unk10, and the destructors of TUnk7F1CBA30 and AUpgradeMenuPanel; `_._15AIceCubeManager` (Unk7F1FD52C, now 6/6); `_._11TUnkFxNodeE` and `V2__11TUnkFxNodeE` (GetEffectKind).
 
 ## APropInteractable (game/Unk7F1617F0.cpp): statics, debris spawner, two more matches
 
@@ -117,7 +117,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   the array base first), `Update` (per-frame update; the timer test is
   an early `return` when `m_fUnk2E4 > 0.2f`, an `if (<= 0.2f)` block gives
   `cror`), `IsAnyControlled` (any player's `IsPlayerControlled`, no null check; the
-  world state now calls it as a member). Near miss: the `TUnk80195D1C`
+  world state now calls it as a member). Near miss: the `ATokenManager`
   constructor (`li r4` and `addi r3` for `MemClear` in the other order).
   `StoreToSave` (was `fn_7F1C7934`, the 16-bit sum of the counters) matches
   with `TUINT16 uiValue = GetOld(i); iTotal += uiValue;` through an inline
@@ -125,8 +125,8 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   inlining, as `docs/prodg_notes.md` describes for `u16 = u16 + u32`.
 
 <!-- archive: L16880-L16893 -->
-- Player manager destructor (`_._12TUnk80195D14`, was `fn_7F1C5968`) and
-  `JoinPlayer` match. Layout facts behind them: `TUnk80195D14` derives
+- Player manager destructor (`_._14APlayerManager`, was `fn_7F1C5968`) and
+  `JoinPlayer` match. Layout facts behind them: `APlayerManager` derives
   from `TUnkSingletonBaseD` (the singleton is cleared after the members'
   destructors) and has a virtual destructor, vtable pointer at 0x310, size
   0x320; 0x300 is a `TArray<TINT>` (the characters' colours, was
@@ -134,9 +134,9 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
   inline empty destructor, slot id typed as the `ANTWorldEntity *` it holds,
   `ShowFor` renamed to take the entity); 0x2DC is a `T2Array<TUINT8, 4>`
   searched by the inline `FindUnk2DC` (the original truncates its result
-  once after the loop). `TUnk7F0958F0`'s entry vectors are 16-byte aligned,
+  once after the loop). `AAttackSlots`'s entry vectors are 16-byte aligned,
   so the class is 0x90 bytes: the players' 0x60 array is
-  `T2Array<TUnk7F0958F0, 4>` (the destructor calls each element's
+  `T2Array<AAttackSlots, 4>` (the destructor calls each element's
   destructor through its vtable) and AEnemy's 0xC padding member after
   0x310 is gone.
 
@@ -171,10 +171,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L19848-L19854 -->
 - AApplication.h's stand-in `TUnk7F21C7A0` (the object at AApplication+0x30)
-  is gone: it is the particle effect manager `TUnk7F21D4E8`
+  is gone: it is the particle effect manager `AParticleManager`
   (AAnimationBreakpointParticles.h), now used by AApplication.cpp and
   ACrocker.cpp (its update is `AddTime`). The destructor's symbol was
-  named after the stand-in; it is now `_._12TUnk7F21D4E8` and verifies in
+  named after the stand-in; it is now `_._16AParticleManager` and verifies in
   game/Unk7F21C73C.cpp (208/208). AApplication and ACrocker compile the same.
 
 ## game/Unk7F21C73C: the effect library loader fn_7F21E01C (98.5%)
@@ -194,13 +194,13 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L19867-L19870 -->
 - `TUnkFxNodeD`'s `m_pObj`/`m_pRef` are really the `ASysMaterial` and the
-  `TUnk7F05A510` texture record (the loader casts; the destructor's calls
+  `ATextureLibrary` texture record (the loader casts; the destructor's calls
   fit both). `TUnkFxNodeE::V1` takes the properties (as in
   Unk7F21FFD0.cpp's copy of the class).
 
 <!-- archive: L19871-L19877 -->
 - New inline constructors: `TUnkFxNodeB` (`m_iObjects` starts at 1),
-  `TUnkFxNodeD`, `TUnk7F221854Batch` (now a `TNodeList` node: its first
+  `TUnkFxNodeD`, `AParticleQuadBatch` (now a `TNodeList` node: its first
   0xC bytes are a self-linked node) and `ASysMesh::LockBuffer` (the
   pointer loop, then `pBuffer` before `uiOffset`, as in
   `ASpriteMeshLockBuffer`). The sky dome fill in Unk7F055728 now uses that
@@ -219,7 +219,7 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 
 <!-- archive: L21389-L21391 -->
 - "ParticleSystemType" comes first in the pool from the inline `IsType` of
-  `TUnk7F220120`, now in `include/game/TUnk7F220120.h` (shared with
+  `AGenericParticles`, now in `include/game/AGenericParticles.h` (shared with
   game/Unk7F21FFD0.cpp, which pools it the same way).
 
 <!-- archive: L21392-L21395 -->
@@ -231,10 +231,10 @@ Extracted verbatim from [`docs/archive/unit_notes.md`](../../archive/unit_notes.
 ## game/Unk7F21C73C (particle effect manager) `.rodata`
 
 <!-- archive: L21396-L21399 -->
-- Two headers defined `TUnk7F221854` (`game/TUnk7F221854.h` and
-  `game/TUnk7F226548.h`, with different method names). Including both makes
+- Two headers defined `AParticleSystemBase` (`game/AParticleSystemBase.h` and
+  `game/ASplashParticles.h`, with different method names). Including both makes
   cc1plus segfault with no message; this unit now uses the
-  `TUnk7F226548.h` one (`Unk18` is `Unk7F2220EC`).
+  `ASplashParticles.h` one (`Unk18` is `Unk7F2220EC`).
 
 <!-- archive: L21400-L21403 -->
 - Left: three template functions from `ASoundManager.h` (`T2DataVector::Clear`,

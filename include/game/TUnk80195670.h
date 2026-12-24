@@ -6,6 +6,6 @@
 #include "game/AApplication.h"
 #include "game/AFreeCamera.h"
 
-typedef TUnk7F01FCE8 TUnk80195670;
+typedef ACameraManager TUnk80195670;
 
 #endif

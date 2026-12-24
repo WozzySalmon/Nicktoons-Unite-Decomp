@@ -5,9 +5,9 @@
 #include "game/AWeapon.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AProjectileGhostFist.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
-#include "game/TUnk7F1E52B8.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
+#include "game/ATwinParticleEffect.h"
 #include "toshi/TVector4.h"
 
 class TVector4;
@@ -60,14 +60,14 @@ public:
     void SetCollisionMask(TINT a_iUnk);
     void SetStrike(TINT a_iUnk);
 
-    TUnk7F1E52B8 m_unk10;
-    TUnk7F1E52B8 m_unk20;
+    ATwinParticleEffect m_unk10;
+    ATwinParticleEffect m_unk20;
     TFLOAT m_fUnk30; // -1.0f
     TINT m_iUnk34;
     TUINT8 m_aUnk38[8];
     TVector4 m_vec40;
     TINT m_iUnk50; // 0xC1, or 0x10
-    AProjectileGhostFist *m_pHit; // 0x54, from TUnk80195C20::Fire
+    AProjectileGhostFist *m_pHit; // 0x54, from AProjectileManager::Fire
     TINT m_iUnk58;
     TUINT8 m_aUnk5C[4];
 };

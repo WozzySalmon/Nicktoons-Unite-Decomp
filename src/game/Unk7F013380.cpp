@@ -1,5 +1,5 @@
 // game/Unk7F013380.cpp (0x7F013380-0x7F0136F8): the loading icon
-// (TUnk7F013380 in include/game/AApplication.h). The input helpers before it
+// (ALoadingIcon in include/game/AApplication.h). The input helpers before it
 // are in game/Unk7F012F1C.cpp.
 
 #include <new>
@@ -17,7 +17,7 @@
 #include "game/Unk7F28E5DC.h"
 #include "game/T2GUIElement.h"
 
-TUnk7F013380::TUnk7F013380()
+ALoadingIcon::ALoadingIcon()
 {
     m_iFrame = 0;
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
@@ -42,7 +42,7 @@ TUnk7F013380::TUnk7F013380()
     pRoot->AddChildTail(m_pIcon);
 }
 
-TUnk7F013380::~TUnk7F013380()
+ALoadingIcon::~ALoadingIcon()
 {
     m_pIcon->RemoveFromParent();
     if (m_pIcon)
@@ -54,10 +54,10 @@ TUnk7F013380::~TUnk7F013380()
     ATextureLibraryManager::ms_pSingleton->UnloadLibrary(m_iUnk0C);
 }
 
-TBOOL TUnk7F013380::Update(TFLOAT a_fDeltaTime)
+TBOOL ALoadingIcon::Update(TFLOAT a_fDeltaTime)
 {
     ARenderer *pApp = g_oTheApp.m_pUnk24;
-    TUnk7F28E5DC::ms_pInstance->RunCallback();
+    TLoadingCallback::ms_pInstance->RunCallback();
     TResetMonitor::ms_pSingleton->CheckReset(1);
     m_iFrame++;
     if (m_iFrame == 5) {

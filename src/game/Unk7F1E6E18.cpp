@@ -1,22 +1,22 @@
-// Unit 0x7F1E6E18-0x7F1E715C: TUnk7F1E6E18 (include/game/TUnk7F1E6E18.h), a
+// Unit 0x7F1E6E18-0x7F1E715C: AParticleBurst (include/game/AParticleBurst.h), a
 // burst of particles at a transform that starts after a delay. Its inline
 // virtual destructor and vtable are emitted here (#pragma implementation).
-#pragma implementation "TUnk7F1E6E18.h"
+#pragma implementation "AParticleBurst.h"
 
 #include <new>
 // The original has these strings after "bad_alloc" (TRenderName.h's "" and
 // message, then the two HAL names), and no code here uses them.
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticle.h"
 
-extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
 
-TUnk7F1E6E18::TUnk7F1E6E18(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
+AParticleBurst::AParticleBurst(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
 {
     m_strUnk00 = a_rName;
     m_iUnk4 = a_iUnk;
@@ -24,7 +24,7 @@ TUnk7F1E6E18::TUnk7F1E6E18(const TPString8 &a_rName, TINT a_iUnk, TFLOAT a_fUnk)
     m_fUnkC = -1.0f;
 }
 
-void TUnk7F1E6E18::StartDelayed(const TMatrix44 &a_rMatrix)
+void AParticleBurst::StartDelayed(const TMatrix44 &a_rMatrix)
 {
     m_oUnk10 = a_rMatrix;
     if (m_fUnk8 == 0.0f)
@@ -33,7 +33,7 @@ void TUnk7F1E6E18::StartDelayed(const TMatrix44 &a_rMatrix)
         m_fUnkC = m_fUnk8;
 }
 
-void TUnk7F1E6E18::Burst()
+void AParticleBurst::Burst()
 {
     AParticleSystemGeneric *pSystem = lbl_80195DF0->StartEffect(
         m_strUnk00, *(const TVector4 *)&m_oUnk10.m_f41, TVector4::VEC_NEGY, TTRUE);
@@ -54,7 +54,7 @@ void TUnk7F1E6E18::Burst()
     }
 }
 
-void TUnk7F1E6E18::Update(TFLOAT a_fDeltaTime)
+void AParticleBurst::Update(TFLOAT a_fDeltaTime)
 {
     if (m_fUnkC != -1.0f) {
         m_fUnkC -= a_fDeltaTime;
@@ -65,7 +65,7 @@ void TUnk7F1E6E18::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1E6E18::Cancel()
+void AParticleBurst::Cancel()
 {
     m_fUnkC = -1.0f;
 }

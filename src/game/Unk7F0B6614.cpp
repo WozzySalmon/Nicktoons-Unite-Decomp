@@ -19,9 +19,9 @@
 #include "game/APropTramp.h"
 #include "game/ACollisionObject.h"
 #include "toshi/TMath.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/TUnk7F1808E0Base.h"
-#include "game/TUnkRecordArray.h"
+#include "game/ACharCollisionHits.h"
 #include "game/ACollisionManager2.h"
 
 // A small float (.sdata2); AAIMoveProbe.cpp names it the same way.
@@ -102,7 +102,7 @@ AGndMotorComponent::AGndMotorComponent()
       m_bUnk140(TTRUE), m_iUnk144(0), m_fUnk148(0.0f), m_vUnk150(TVector4::VEC_ZERO), m_fUnk160(0.0f),
       m_iUnk164(0), m_iUnk168(0), m_iUnk180(0)
 {
-    TUnk8019599CInner *pData = TUnk8019599C::ms_pSingleton->m_pUnk30;
+    APlayerData *pData = AGameplayData::ms_pSingleton->m_pUnk30;
     m_fUnk68 = pData->m_fUnk00;
     m_fUnk74 = pData->m_fUnk04;
     m_fUnk6C = pData->m_fUnk08;
@@ -375,7 +375,7 @@ void AGndMotorComponent::UpdatePlayerVelocity(TFLOAT a_fDeltaTime)
     }
     m_vUnk40 = TVector4::VEC_ZERO;
     TVector4 vPosition;
-    TUnkRecordArray oHits;
+    ACharCollisionHits oHits;
     TVector4 vMove = vCarry + m_vUnk120;
     if (m_iUnk100 == 0)
         vMove.Add(m_vVelocity);
@@ -520,7 +520,7 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
     }
     m_vUnk40 = TVector4::VEC_ZERO;
     TVector4 vPosition;
-    TUnkRecordArray oHits;
+    ACharCollisionHits oHits;
     TVector4 vMove = vCarry + m_vUnk120;
     if (m_iUnk100 == 0)
         vMove.Add(m_vVelocity);
@@ -538,7 +538,7 @@ void AGndMotorComponent::UpdateAIVelocity(TFLOAT a_fDeltaTime)
 
 void AGndMotorComponent::MoveOwner(TFLOAT a_fDeltaTime)
 {
-    TUnkRecordArray oHits;
+    ACharCollisionHits oHits;
     TVector4 vPosition;
     ANTCharEntity *pOwner = GetOwner();
     TVector4 vMove = pOwner->MoveAndCollide(m_vVelocity * a_fDeltaTime, vPosition, &oHits);
@@ -998,7 +998,7 @@ inline TBOOL AGndMotorEntityFilter::HitIgnorableObject(ANTWorldEntity *a_pEntity
     return bIgnore;
 }
 
-inline TUnkRecordArray::~TUnkRecordArray() {}
+inline ACharCollisionHits::~ACharCollisionHits() {}
 
 inline TBOOL AGndMotorGroundFilter::PreFilterSweptAABBPoly(const TVector4 &a_rcNormal, const TVector4 *a_pTriangle)
 {

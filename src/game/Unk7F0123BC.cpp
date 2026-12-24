@@ -95,7 +95,7 @@ void FormatTags(TWCHAR *a_wszOutString, TINT a_iOutSize, const TWCHAR *a_wszStri
             if (astrTokens8[0].Compare("command", -1) == 0) {
                 // %{command:NAME}
                 TBOOL bFound;
-                TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+                TPString8Pool *pPool = TStringPools::GetTPString8Pool();
                 TINT iCommand = g_pInputMapManager->GetCommandCode(TPString8::Create(pPool, astrTokens8[1], &bFound));
                 const TWCHAR *wszName;
                 TBOOL bHasName = g_pInputMapManager->GetCommandLocalisedName(iCommand, wszName);

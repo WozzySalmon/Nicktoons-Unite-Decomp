@@ -5,7 +5,7 @@
 // collision set's Size.
 #include "toshi/T2DList.h"
 #include "game/AAIWaypoint.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "game/ACollisionManager2.h"
 #include "game/ACameraCollisionEdge.h"
 
@@ -37,12 +37,12 @@ bool TUnk7F0AEBDCNodeList::IsEmpty() const
     return m_oRoot.m_pNext == &m_oRoot;
 }
 
-TINT TUnk7F063540Hits::Size()
+TINT ACollisionHitList::Size()
 {
     return m_iCount;
 }
 
-TUnk7F0649Hit *TUnk7F063540Hits::PushBack()
+ACollisionHitRecord *ACollisionHitList::PushBack()
 {
     return &m_aHits[m_iCount++];
 }

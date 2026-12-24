@@ -12,7 +12,7 @@
 #include "game/ANTWorldEntity.h"
 #include "game/ANTCharEntity.h"
 #include "game/TUnk80195F00.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "toshi/T2DList.h"
 #include "toshi/TMath.h"
 
@@ -105,15 +105,15 @@ TBOOL APlanktonBehaviour::FaceTarget(ANTWorldEntity *a_pTarget, TINT a_iUnk)
     return bResult;
 }
 
-TUnk7F0AEBDCNode *APlanktonBehaviour::ChooseEnemy()
+AAIEnemyNode *APlanktonBehaviour::ChooseEnemy()
 {
     TVector4 oPosition = ((ANTWorldEntity *)m_pUnk0C)->m_vTranslation;
-    TUnk7F0AEBDCNode *pBest = TNULL;
-    TUnk7F0AEBDCNode *pAlternate = TNULL;
+    AAIEnemyNode *pBest = TNULL;
+    AAIEnemyNode *pAlternate = TNULL;
     TFLOAT fBest = -1.0f;
     TFLOAT fAlternate = fBest;
 
-    for (T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
+    for (T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin(); it != m_pUnk24.End(); it++) {
         ANTCharEntity *pEntity = it->m_pUnk08;
         if (pEntity->IsDead())
             continue;
@@ -137,7 +137,7 @@ TUnk7F0AEBDCNode *APlanktonBehaviour::ChooseEnemy()
     if (pAlternate != TNULL)
         return pAlternate;
     Unk7F0C35D4();
-    return (TUnk7F0AEBDCNode *)FindBestEnemy();
+    return (AAIEnemyNode *)FindBestEnemy();
 }
 
 TBOOL APlanktonBehaviour::GetPreferredRange(TFLOAT *a_pf1, TFLOAT *a_pf2, TFLOAT *a_pf3, TINT a_iUnk)

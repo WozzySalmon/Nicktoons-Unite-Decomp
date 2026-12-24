@@ -11,11 +11,11 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TUtil.h"
 #include "toshi/T2GlobalAllocator.h"
-#include "game/TUnk8019570C.h"
+#include "game/ASoundBankLoader.h"
 #include "game/ASoundBank.h"
-#include "game/TUnk7F037D6C.h"
-#include "game/TUnk7F038C88.h"
-#include "game/TUnk7F038DD8.h"
+#include "game/AGUIAnimatedPicture.h"
+#include "game/AGUIPicture.h"
+#include "game/AGUIText.h"
 #include "game/T2GUIFont.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TRenderInterface.h"
@@ -24,14 +24,14 @@
 #include "game/T2GUIPolygon.h"
 #include "game/ASpriteShader.h"
 #include "game/AGUIDisplayContext.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/AFreeCamera.h"
 #include "game/AGUITextureFactory.h"
 #include "toshi/TMath.h"
 #include "toshi/TTRB.h"
 #include "toshi/PBProperties.h"
 #include "toshi/TFile.h"
-#include "game/TUnk80195718.h"
+#include "game/AVoiceData.h"
 #include "game/Unk7F28E5DC.h"
 #include "game/T2GUIRectangle.h"
 
@@ -72,7 +72,7 @@ void A2GUIRenderer::DestroyMaterial(void *a_pMaterial)
 
 void *A2GUIRenderer::GetTexture(const TCHAR *a_szName)
 {
-    TUnk7F05A510 *pRecord = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szName);
+    ATextureLibrary *pRecord = ATextureLibraryManager::ms_pSingleton->FindTexture(a_szName);
     if (pRecord)
         return pRecord->m_pTexture;
     return TNULL;

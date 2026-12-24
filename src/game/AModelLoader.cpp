@@ -213,10 +213,10 @@ TMaterial *AModelLoader::GetMaterial(TShader *a_pShader, const TCHAR *a_szName, 
             const TCHAR *szTex2 = pEntry->m_aNames[2];
             const TCHAR *szTex3 = pEntry->m_aNames[3];
             ASpriteTexture *pTex2 = TNULL, *pTex3 = TNULL;
-            TUnk7F05A510 *pMain = pTextures->FindTexture(szTexName);
+            ATextureLibrary *pMain = pTextures->FindTexture(szTexName);
             TTexture *pTex = TNULL;
-            TUnk7F05A510 *pRef3 = TNULL;
-            TUnk7F05A510 *pRef2 = TNULL;
+            ATextureLibrary *pRef3 = TNULL;
+            ATextureLibrary *pRef2 = TNULL;
             if (pMain) {
                 pMain->m_iUnk18++;
                 pTex = (TTexture *)pMain->m_pTexture;

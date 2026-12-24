@@ -13,7 +13,7 @@
 #include "game/ARandom.h"
 #include "game/ATimmyWeapon.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "game/ACollisionManager2.h"
 
 extern TPString8 lbl_80196E60 __asm__("lbl_80196E60");
@@ -64,7 +64,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_vUnkB0 = a_rUnk10;
 
     {
-        TUnk7F05EF50 *pMgr = lbl_801958A0;
+        AModelManager *pMgr = lbl_801958A0;
         TString8 sName("fx_ddaytroopermissileadd");
         m_pUnk40 = pMgr->CreateInstance(sName);
     }
@@ -92,7 +92,7 @@ void AProjectileDoomsdayLaser::FireFrom(const TVector4 &a_rUnk10, const TVector4
     m_pUnk44->SetVisible(1);
 
     {
-        AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
+        AParticleSystemGeneric *pEffect = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80196F20, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE));
         if (pEffect) {
             m_pUnk4C = pEffect->GetEmitter(lbl_80196F20);
         }
@@ -308,8 +308,8 @@ void AProjectileDoomsdayLaser::Finish()
 
 void AProjectileDoomsdayLaser::CreateAnimations()
 {
-    m_pUnk48 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk48 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk48->Create(&lbl_80196E60, m_pUnk44->GetModelRef()->GetSkeleton(), oVec);
     m_pUnk44->m_oUnk18.GetNamedAnimationSet()->AddAnimation(m_pUnk48);

@@ -1,0 +1,61 @@
+// Unit 0x7F1D0750-0x7F1D08E0: the upgrade prompt AUpgradeSavePanel.
+#include <new>
+#include "game/AWeaponUpgradeList.h"
+#include "game/AWeaponUpgradeState.h"
+#include "game/AWeaponManager.h"
+#include "game/APlayerEntity.h"
+#include "game/APlayerManager.h"
+#include "game/ATokenManager.h"
+#include "game/AWeaponGhostFist.h"
+#include "game/ASoundManager.h"
+#include "toshi/TMath.h"
+
+// --- AUpgradeSavePanel ---
+
+AUpgradeSavePanel::AUpgradeSavePanel(AWeaponUpgradeState *a_pState, TINT a_iUnk)
+    : AUpgradePanel(a_pState), m_iUnk50(13), m_iUnk90(g_oTheApp.m_unk70), m_iUnk94(0), m_iUnk98(a_iUnk),
+      m_pUnk9C(TNULL), m_iUnkA0(0)
+{
+    OpenSaveState();
+}
+
+AUpgradeSavePanel::~AUpgradeSavePanel()
+{
+}
+
+void AUpgradeSavePanel::SetAnswer(TINT a_iUnk)
+{
+    if (a_iUnk != 0)
+        m_iUnkA0 = 1;
+    else
+        m_iUnkA0 = 2;
+}
+
+void AUpgradeSavePanel::Tick(TFLOAT a_fDeltaTime)
+{
+    if (m_iUnkA0 != 0) {
+        if (m_iUnkA0 == 1) {
+            m_pUnk4C->OnAnswer(7);
+        } else {
+            m_pUnk4C->OnAnswer(m_iUnk98 != 0 ? 6 : 7);
+        }
+    }
+}
+
+void AUpgradeSavePanel::OpenSaveState()
+{
+    AGoddardSaveState *pState = new AGoddardSaveState();
+    m_pUnk9C = pState;
+    pState->SetOpener((TINT)this);
+    AGameStateController::ms_pSingleton->Unk7F011918(m_pUnk9C);
+}
+
+TBOOL AUpgradeSavePanel::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+{
+    return TFALSE;
+}
+
+TINT AUpgradeSavePanel::GetAnswer()
+{
+    return m_iUnk50;
+}

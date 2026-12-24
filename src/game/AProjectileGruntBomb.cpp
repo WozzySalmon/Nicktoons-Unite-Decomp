@@ -78,7 +78,7 @@ void AProjectileGruntBomb::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_
     ResetLifeTime();
 
     m_fUnk58 = 0.0f;
-    m_pUnk44 = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO,
+    m_pUnk44 = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80197070, TVector4::VEC_ZERO,
                                                         TVector4::VEC_NEGY, TTRUE));
     if (m_pUnk44) {
         AParticleEmitter *pEffect = ((AParticleSystemGeneric *)m_pUnk44)->GetEmitter(lbl_80197070);
@@ -106,7 +106,7 @@ void AProjectileGruntBomb::Launch(const TVector4 &a_rUnk20)
 {
     m_vUnk20 = a_rUnk20;
     m_iUnk50 = 0;
-    m_pUnk5C = static_cast<AParticleSystemGeneric *>(TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10,
+    m_pUnk5C = static_cast<AParticleSystemGeneric *>(AParticleManager::ms_pSingleton->StartEffect(lbl_80197074, m_vUnk10,
                                                         TVector4::VEC_NEGY, TTRUE));
     SetFuseSound(TFALSE);
 }
@@ -144,7 +144,7 @@ void AProjectileGruntBomb::Finish()
 }
 
 // The shadow is showing (it holds a particle).
-static inline TBOOL HasParticle(const TUnk7F1E16F0 &a_rShadow)
+static inline TBOOL HasParticle(const AProjectileShadow &a_rShadow)
 {
     return a_rShadow.m_pUnk8 != TNULL;
 }
@@ -195,7 +195,7 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
             iCode = 0x3B;
         }
 
-        TUnk7F063540Hits oHits;
+        ACollisionHitList oHits;
 
         TUnk7F063540WaterBombResult *pResult = (TUnk7F063540WaterBombResult *)ACollisionManager2::ms_pSingleton->CollideRay(
             vStart, vDirection, fDistance, &oHits, m_pUnk40->m_pUnk20, TNULL, 0, iMask, lbl_80198068);
@@ -216,15 +216,15 @@ void AProjectileGruntBomb::Update(TFLOAT a_fDeltaTime)
 
             TVector4 vBack = vDirection;
             vBack.Set(-vBack.x, -vBack.y, -vBack.z, vBack.w);
-            TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F68, vSound, vBack, TTRUE);
+            AParticleManager::ms_pSingleton->StartEffect(lbl_80196F68, vSound, vBack, TTRUE);
 
-            TUnk7F063540HitsIterator oIt(0, (TUnk7F063540Hits *)TNULL);
+            ACollisionHitListIterator oIt(0, (ACollisionHitList *)TNULL);
             oIt = oHits.Begin();
             while (oIt != oHits.End()) {
-                TUnk7F0649Hit &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
+                ACollisionHitRecord &rHit = oIt.m_pHits->m_aHits[oIt.m_iIndex];
                 ANTWorldEntity *pEntity = (ANTWorldEntity *)rHit.m_iUnk10;
                 if (pEntity == TNULL || pEntity->IsA(&APropPlatform::ms_oClass)) {
-                    TUnk80195D50::ms_pSingleton->StartShockwave(m_pUnk40, iCode, &vSound, 0,
+                    AShockwaveManager::ms_pSingleton->StartShockwave(m_pUnk40, iCode, &vSound, 0,
                                                              1.0f, 16.0f, -90.0f, 0.35f);
                     break;
                 }

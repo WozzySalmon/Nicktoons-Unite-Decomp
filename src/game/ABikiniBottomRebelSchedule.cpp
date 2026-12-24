@@ -15,7 +15,7 @@ extern const TUnk7F1C2378PairAligned s_aSaluteTasks[2] = {
 };
 
 // Defined after the TClass so its constructor runs after the class's one.
-extern TUnk7F1C27E4Table<1> g_oUnk80127818;
+extern AAIScheduleTable<1> g_oUnk80127818;
 
 TClass *ABikiniBottomRebelSchedule::GetClass() const { return &ms_oClass; }
 TObject *ABikiniBottomRebelSchedule::CreateTObject() { return new ABikiniBottomRebelSchedule(); }
@@ -81,4 +81,4 @@ TClass ABikiniBottomRebelSchedule::ms_oClass("ABikiniBottomRebelSchedule", &AAIS
                                              0x10000, sizeof(ABikiniBottomRebelSchedule), 4);
 
 // The schedule definition table at lbl_80127818 (one record, id 0x7B).
-TUnk7F1C27E4Table<1> g_oUnk80127818;
+AAIScheduleTable<1> g_oUnk80127818;

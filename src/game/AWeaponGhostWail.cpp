@@ -10,10 +10,10 @@
 #include "game/AProjectileGhostWail.h"
 #include "game/APlayerEntity.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195960.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
+#include "game/AGameplayData.h"
+#include "game/ACameraController.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
 
 extern const TFLOAT lbl_801984CC;
 
@@ -60,7 +60,7 @@ void AWeaponGhostWail::StartWail()
     if (!m_bActive) {
         m_bActive = TTRUE;
         for (TINT i = 0; i < 2; i++)
-            m_afTimers[i] = -TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk15C[i];
+            m_afTimers[i] = -AGameplayData::ms_pSingleton->m_pUnk34->m_afUnk15C[i];
     }
 }
 
@@ -90,7 +90,7 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
         const AWeaponGhostWailKeys *pKeys = s_aAWeaponGhostWailKeys;
         for (TINT i = 0; i < 2; pKeys++, i++) {
             m_afTimers[i] += a_fDeltaTime;
-            TFLOAT fInterval = TUnk8019599C::ms_pSingleton->m_pUnk34->m_afUnk164[i];
+            TFLOAT fInterval = AGameplayData::ms_pSingleton->m_pUnk34->m_afUnk164[i];
             if (fInterval < m_afTimers[i]) {
                 m_afTimers[i] -= fInterval;
 
@@ -102,12 +102,12 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                 oMatrix.RotateX2(-lbl_801984CC);
                 const TVector4 &rPosition = oMatrix.GetTranslation();
 
-                TINT iUpgraded = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(3), 3);
+                TINT iUpgraded = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(3), 3);
                 // Left: the original tests this in a block of its own (mr r28;
                 // cmpwi), as if a test that GCC finds certain only in its combine
                 // pass stood between. `if ((iUpgraded & 511) < 0)` here gives
                 // every instruction but one swapped pair; what it was isn't known.
-                AProjectileGhostWail *pWail = (AProjectileGhostWail *)TUnk80195C20::ms_pSingleton->Fire(
+                AProjectileGhostWail *pWail = (AProjectileGhostWail *)AProjectileManager::ms_pSingleton->Fire(
                     0xE, rPosition,
                     oMatrix.AsBasisVector4(BASISVECTOR_FORWARD) * (iUpgraded == 0 ? s_afSpeed[i] : s_afSpeedUpgraded[i]));
                 if (pWail) {
@@ -116,12 +116,12 @@ void AWeaponGhostWail::Update(TFLOAT a_fDeltaTime)
                                        pKeys->fTime2, s_afUnk180[i], iUpgraded);
                     Rumble(1, 2, 2);
                 }
-                TUnk80195960::ms_pSingleton->AddShake(2, 0.06f, fInterval * 0.5f);
+                ACameraController::ms_pSingleton->AddShake(2, 0.06f, fInterval * 0.5f);
             }
         }
 
         m_fUnk24 += a_fDeltaTime;
-        TFLOAT fDrain = m_fUnk24 * TUnk80195C40::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
+        TFLOAT fDrain = m_fUnk24 * AWeaponManager::ms_pSingleton->GetEnergyCost(GetWeaponType(), 1);
         if (fDrain >= 1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy(-(TINT)fDrain);
             m_fUnk24 = 0.0f;

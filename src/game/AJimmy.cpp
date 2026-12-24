@@ -1,5 +1,5 @@
 // Unit 0x7F095BE0-0x7F09A928: AJimmy (include/game/AJimmy.h). The four-entry
-// holder before it is game/TUnk7F0958F0.cpp.
+// holder before it is game/AAttackSlots.cpp.
 #include <new>
 #include "toshi/TTextureFactory.h"
 #include "game/ACameraCollisionEdge.h"
@@ -7,15 +7,15 @@
 #include "toshi/TPString8.h"
 #include "game/AJimmy.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/AConsoleVar.h"
 #include "game/ASoundManager.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AWeaponQuarterBackGear.h"
 #include "game/AWeapon.h"
 #include "game/AShield.h"
-#include "game/TUnk7F1E5D34.h"
-#include "game/TUnk7F1E6BEC.h"
+#include "game/ADizzyStars.h"
+#include "game/AMissileEffect.h"
 #include "toshi/TPString8Static.h"
 #include "game/AWeaponAirBlaster.h"
 #include "game/AWeaponShrinkGun.h"
@@ -27,13 +27,13 @@
 #include "game/AAnimationBreakpointFrame.h"
 #include "game/APlayerInputComponent.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/AActorComponent.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk80195718.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AVoiceData.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/TUnk7F1DDAA8.h"
 #include "game/TUnk7F2A7624.h"
 
@@ -132,7 +132,7 @@ AJimmy::AJimmy()
     , m_iUnk560(0)
     , m_fUnk564(0.0f)
 {
-    m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk00;
+    m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk00;
     m_iUnk180 = m_iUnk17C;
     CreateBaseComponents();
     CreateInputComponent();
@@ -154,11 +154,11 @@ AJimmy::AJimmy()
     m_pUnk554->SetOwner(this);
     m_iUnk540 = m_pAnimD0->GetModelRef()->GetBone(TString8("ch_r_locator"));
     m_iUnk544 = m_pAnimD0->GetModelRef()->GetBone(TString8("c_head"));
-    m_pUnk3B0 = new TUnk7F1E6BEC(this, 0x28, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk3B4 = new TUnk7F1E5D34(this, -0.6f);
+    m_pUnk3B0 = new AMissileEffect(this, 0x28, &lbl_801970F8, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk3B4 = new ADizzyStars(this, -0.6f);
     m_pUnk3A8 = new AShieldJimmy(this, 1.0f);
     AJimmy::SetWeapon(0);
-    TUnk80195C40::ms_pSingleton->SelectFirst(0);
+    AWeaponManager::ms_pSingleton->SelectFirst(0);
     AJimmy::SetVisible(1);
     m_pAnimD0->GetModelRef()->SetCallback(ANTWorldEntity::UpdateAttachmentsCallback, this);
     m_strUnk8 = "jimmy";
@@ -311,7 +311,7 @@ void AJimmy::UpdateJumpStates(TFLOAT a_fDeltaTime)
 TBOOL AJimmy::SetWeapon(TINT a_iState)
 {
     if (a_iState == 1)
-        m_fUnk564 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk8C + 5.0f;
+        m_fUnk564 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk8C + 5.0f;
     else
         m_fUnk564 = 0.0f;
     ClearQueuedVoice();
@@ -346,7 +346,7 @@ TBOOL AJimmy::SetWeapon(TINT a_iState)
     case 1:
         m_pUnk444 = m_pUnk550;
         UpdateWeaponAttachments();
-        QueueVoice(0x87, TUnk80195718::ms_pSingleton->m_pUnk0->m_fUnk10);
+        QueueVoice(0x87, AVoiceData::ms_pSingleton->m_pUnk0->m_fUnk10);
         break;
     case 3:
         m_pUnk444 = m_pUnk54C;
@@ -431,7 +431,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
     if (GetState() == 0x17) {
         if (pFrame->m_strName == lbl_801970E0) {
             ReturnToIdle(1);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL) {
                 pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(2, 1.0f);
@@ -439,7 +439,7 @@ void AJimmy::OnAnimationEnd(AAnimationBreakpoint *a_pBreakpoint, void *a_pEntry)
             }
         } else if (pFrame->m_strName == lbl_801970D8) {
             SetState(1, -1.0f);
-            TUnk7F02496C *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
+            AToshiAnimationRef *pAnim = m_pAnimD0->m_oUnk18.GetMainAnimation();
             if (pAnim != TNULL) {
                 pAnim->SetWeight(1.0f);
                 PlayWeaponAnimation(1, 1.0f);
@@ -587,7 +587,7 @@ void AJimmy::OnWeaponCharged()
 {
     switch (m_iUnk174) {
     case 0: {
-        TUnk7F02496C *pAnim = m_pAnimD0->PlayAnimation(g_strAirBlastCharged.m_oString);
+        AToshiAnimationRef *pAnim = m_pAnimD0->PlayAnimation(g_strAirBlastCharged.m_oString);
         if (pAnim != TNULL)
             pAnim->SetWeight(1.0f);
         break;
@@ -597,7 +597,7 @@ void AJimmy::OnWeaponCharged()
         m_pUnk54C->m_iUnk10 = 1;
         break;
     case 1:
-        m_fUnk55C = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk8C;
+        m_fUnk55C = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk8C;
         m_pAnimD0->PlayAnimation(g_strShrinkerCharged.m_oString);
         if (m_iUnk558 == 2)
             StartGear();
@@ -680,7 +680,7 @@ void AJimmy::PlayBlasterAnimation(TINT a_iState, TFLOAT a_fTime)
         m_pAnimD0->IsPlayingAnimation(g_strAirBlastFire.m_oString) ||
         m_pAnimD0->IsPlayingAnimation(g_strAirBlastFireCharged.m_oString))
         return;
-    TUnk7F02496C *pRef = TNULL;
+    AToshiAnimationRef *pRef = TNULL;
     TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
@@ -773,7 +773,7 @@ void AJimmy::PlayFlareGunAnimation(TINT a_iState, TFLOAT a_fTime)
         m_pAnimD0->IsPlayingAnimation(g_strFlareGunCharging.m_oString) ||
         m_pAnimD0->IsPlayingAnimation(g_strFlareGunFire.m_oString))
         return;
-    TUnk7F02496C *pRef = TNULL;
+    AToshiAnimationRef *pRef = TNULL;
     TFLOAT fSpeed = m_oComponents.m_pMotor->GetCurrentSpeed();
     switch (a_iState) {
     case 1:
@@ -1204,7 +1204,7 @@ void AJimmy::OnKilledEnemy()
 
 TFLOAT AJimmy::GetEffectHeight()
 {
-    return TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk170;
+    return AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk170;
 }
 
 void AJimmy::UpdateVisibility(void *a_pUnk, TINT a_iCount)
@@ -1310,7 +1310,7 @@ void AJimmy::EndGearCharge(TINT a_iUnk)
 void AJimmy::GetTurnSettings(TINT a_iUnk, TVector4 &a_rOut)
 {
     if (m_iUnk174 == 2 && a_iUnk == 0x88 && m_pUnk554->m_bUnk14) {
-        TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk20;
+        APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk20;
         TFLOAT fX = pInner->m_fUnk4C;
         TFLOAT fY = pInner->m_fUnk50;
         TFLOAT fZ = pInner->m_afUnk54[0];
@@ -1336,23 +1336,23 @@ TFLOAT AJimmy::GetEyeHeight()
 
 TINT AJimmy::HasQuarterBackGear()
 {
-    TUnk80195C40 *pCounters = TUnk80195C40::ms_pSingleton;
-    return pCounters->IsUnlocked(TUnk80195C40::GetWeaponOwner(9), 9);
+    AWeaponManager *pCounters = AWeaponManager::ms_pSingleton;
+    return pCounters->IsUnlocked(AWeaponManager::GetWeaponOwner(9), 9);
 }
 
 TBOOL AJimmy::CanUseSpecial()
 {
     if (!HasQuarterBackGear() || m_iUnk31C != 0 || (GetState() != 2 && !IsMoveState(GetState())))
         return TFALSE;
-    if (TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(9), 9) > 0) {
+    if (AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(9), 9) > 0) {
         TINT iEnergy = m_iUnk2E4;
-        if (iEnergy >= TUnk80195C40::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 2))
+        if (iEnergy >= AWeaponManager::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 2))
             return TTRUE;
         SayOutOfEnergy();
         return TFALSE;
     }
     TINT iEnergy = m_iUnk2E4;
-    if (iEnergy < TUnk80195C40::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 0)) {
+    if (iEnergy < AWeaponManager::ms_pSingleton->GetEnergyCost(m_pUnk550->GetWeaponType(), 0)) {
         SayOutOfEnergy();
         return TFALSE;
     }

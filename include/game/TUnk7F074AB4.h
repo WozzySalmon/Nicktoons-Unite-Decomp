@@ -46,9 +46,9 @@ class AAIBehaviour;
 // (AMotorComponent, AAIBehaviour, AAIMoveProbe, AAINavigator, AAISteer,
 // AActorComponent). The functions keep the names of their addresses: no
 // Toshi decomp has them.
-class TUnk7F074AC0 {
+class AEntityComponentList {
 public:
-    TUnk7F074AC0();
+    AEntityComponentList();
 
     void AddComponent(TObject *a_pOwner);
     TBOOL SetIfClass(const TClass *a_pClass, TObject *a_pOwner, TObject *&a_rpOut);

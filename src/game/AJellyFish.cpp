@@ -14,7 +14,7 @@
 #include "game/AModelInstance.h"
 #include "game/APlayerBehaviour.h"
 #include "game/AJellyFish.h"
-#include "game/TUnk7F129738.h"
+#include "game/ADoodleLure.h"
 #include "game/AJellyFishBehaviour.h"
 #include "game/AJellyFishSchedule.h"
 #include "game/AStaticMotor.h"
@@ -54,7 +54,7 @@ AJellyFish::AJellyFish()
     m_fUnk190 = 0.9f;
     SetStage(0);
 
-    m_pTramp = new APropTramp(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jellyfish_giant", TNULL), 0);
+    m_pTramp = new APropTramp(TPString8::Create(TStringPools::GetTPString8Pool(), "jellyfish_giant", TNULL), 0);
     m_pTramp->m_fUnk190 = 3.5f;
     m_pTramp->SetVisible(0);
     m_pTramp->SetInHash(0);
@@ -351,7 +351,7 @@ void AJellyFish::EndMove(TINT a_iUnk)
     SetState(2, -1.0f);
 }
 
-void AJellyFish::SetLure(TUnk7F129738 *a_pUnk)
+void AJellyFish::SetLure(ADoodleLure *a_pUnk)
 {
     if (m_pUnk260 == TNULL) {
         m_pUnk260 = a_pUnk;
@@ -376,7 +376,7 @@ void AJellyFish::SetLure(TUnk7F129738 *a_pUnk)
     ((AJellyFishSchedule *)pComponent)->StartSchedule(0x2E);
 }
 
-void AJellyFish::ClearLure(TUnk7F129738 *a_pUnk)
+void AJellyFish::ClearLure(ADoodleLure *a_pUnk)
 {
     if (m_pUnk260 == a_pUnk)
         m_pUnk260 = TNULL;

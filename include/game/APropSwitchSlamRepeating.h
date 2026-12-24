@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The repeating slam switch (0x1A0 bytes): it plays the slam animation again
 // from its update while no player is in range. The code is in
@@ -23,7 +23,7 @@ public:
     // Whether a player entity is inside the search radius.
     TBOOL IsPlayerInRange();
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194: the repeating state
     TUINT8 m_aUnk198[0x8];   // 0x198..0x19F
 };

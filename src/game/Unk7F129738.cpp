@@ -1,5 +1,5 @@
 // Unit 0x7F129738-0x7F12AB84: the DoodleBob state objects APropEndLevel
-// uses (include/game/TUnk7F129738.h). Split off APropEndLevel's unit in main
+// uses (include/game/ADoodleLure.h). Split off APropEndLevel's unit in main
 // 9a0e50c2. Still NonMatching.
 
 #include <new>
@@ -9,10 +9,10 @@
 #include "game/ANamedAnimationSet.h"
 #include "game/AEntityParams.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk7F129738.h"
-#include "game/TUnk7F12AB84.h"
+#include "game/ADoodleLure.h"
+#include "game/ADoodleBobPool.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AEntityHash.h"
 #include "game/TUnk7F12A46C.h"
 #include "game/AEnemy.h"
@@ -29,9 +29,9 @@ extern TPString8 lbl_80197298 __asm__("lbl_80197298");
 extern T2GlobalAllocator lbl_80197624;
 
 // Stand-in for an inline member the original linker removed.
-TSTRIPPED const TCHAR *TUnk7F129738::UnkStripped() { return "centreway"; }
+TSTRIPPED const TCHAR *ADoodleLure::UnkStripped() { return "centreway"; }
 
-TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec)
+ADoodleLure::ADoodleLure(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, const TVector4 &a_rVec)
 {
     m_pOwner = a_pOwner;
     m_pUnk04 = TNULL;
@@ -48,7 +48,7 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
     m_fUnk80 = 1.0f;
     m_iUnk84 = 0;
 
-    TUnk7F02132C *pSingleton = TUnk80195678::ms_pSingleton;
+    AAnimatableObjectManager *pSingleton = TUnk80195678::ms_pSingleton;
     void *pFound = pSingleton->FindType(a_pName);
     if (pFound == TNULL) {
         m_pUnk04 = pSingleton->CreateObjectFromModel(a_pName->GetString(), 0, 0);
@@ -67,11 +67,11 @@ TUnk7F129738::TUnk7F129738(TPString8 *a_pName, AProjectileDoodleBob *a_pOwner, c
 
     CreateAnimations();
     TUnk80195678::ms_pSingleton->AddBreakpoints(m_pUnk04);
-    m_pUnk60 = TUnk8019599C::ms_pSingleton->m_pUnk20;
+    m_pUnk60 = AGameplayData::ms_pSingleton->m_pUnk20;
     SetDoodlePosition(a_rVec);
 }
 
-TUnk7F129738::~TUnk7F129738()
+ADoodleLure::~ADoodleLure()
 {
     AAnimatableObject *pModel = m_pUnk04;
     if (pModel != TNULL) {
@@ -80,12 +80,12 @@ TUnk7F129738::~TUnk7F129738()
     }
 }
 
-void TUnk7F129738::CreateAnimations()
+void ADoodleLure::CreateAnimations()
 {
     ANamedAnimationSet *pNamedSet = m_pUnk04->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk0C = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
-    TUnk7F022F6C *pFirst = m_pUnk0C;
+    m_pUnk0C = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
+    ANamedAnimation *pFirst = m_pUnk0C;
     oVec.m_iUnk10 = 0;
 
     {
@@ -94,7 +94,7 @@ void TUnk7F129738::CreateAnimations()
     }
     pNamedSet->AddAnimation(m_pUnk0C);
 
-    TUnk7F022F6C *pAnim = new TUnk7F022F6C(&lbl_80197624);
+    ANamedAnimation *pAnim = new ANamedAnimation(&lbl_80197624);
     m_pUnk10 = pAnim;
     oVec.m_iUnk10 = 1;
     {
@@ -104,7 +104,7 @@ void TUnk7F129738::CreateAnimations()
     pNamedSet->AddAnimation(m_pUnk10);
 }
 
-void TUnk7F129738::Start()
+void ADoodleLure::Start()
 {
     if (m_iUnk08 == 0) {
         m_iUnk08 = 1;
@@ -127,7 +127,7 @@ void TUnk7F129738::Start()
     }
 }
 
-void TUnk7F129738::Stop()
+void ADoodleLure::Stop()
 {
     if (m_iUnk08 == 1) {
         m_iUnk6C = 1;
@@ -140,13 +140,13 @@ void TUnk7F129738::Stop()
     }
 }
 
-void TUnk7F129738::Update(TFLOAT a_fDelta)
+void ADoodleLure::Update(TFLOAT a_fDelta)
 {
     if (m_pOwner == TNULL || m_iUnk08 != 1)
         return;
 
     if (m_iUnk78 == 1) {
-        m_fUnk7C -= a_fDelta / TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk40;
+        m_fUnk7C -= a_fDelta / AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk40;
         if (m_fUnk7C >= 0.0f) {
             TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
             oRef.Get()->SetOpacity(m_fUnk7C);
@@ -181,7 +181,7 @@ void TUnk7F129738::Update(TFLOAT a_fDelta)
     }
 }
 
-void TUnk7F129738::UpdateModel()
+void ADoodleLure::UpdateModel()
 {
     if (m_pUnk04 != TNULL) {
         TRef<AModelInstance> oRef = m_pUnk04->GetModelRef();
@@ -191,7 +191,7 @@ void TUnk7F129738::UpdateModel()
     }
 }
 
-TVector4 TUnk7F129738::GetDoodlePosition() const
+TVector4 ADoodleLure::GetDoodlePosition() const
 {
     if (m_pOwner != TNULL)
         return m_oMatrix20.GetTranslation();
@@ -199,7 +199,7 @@ TVector4 TUnk7F129738::GetDoodlePosition() const
     return vZero;
 }
 
-void TUnk7F129738::SetDoodlePosition(const TVector4 &a_rVec)
+void ADoodleLure::SetDoodlePosition(const TVector4 &a_rVec)
 {
     TVector4 v = a_rVec + TVector4(0.0f, -0.0f, 0.0f);
     if (m_pUnk04 != TNULL) {
@@ -214,13 +214,13 @@ void TUnk7F129738::SetDoodlePosition(const TVector4 &a_rVec)
     }
 }
 
-void TUnk7F129738::ShowModel(TINT a_iUnk)
+void ADoodleLure::ShowModel(TINT a_iUnk)
 {
     if (m_pUnk04 != TNULL)
         m_pUnk04->SetVisible(a_iUnk);
 }
 
-void TUnk7F129738::LureNearby()
+void ADoodleLure::LureNearby()
 {
     TUINT32 uiCount;
     AEntityHash *pSingleton = AEntityHash::ms_pSingleton;
@@ -270,12 +270,12 @@ void TUnk7F129738::LureNearby()
     }
 }
 
-TVector4 TUnk7F129738::GetLurePoint() const
+TVector4 ADoodleLure::GetLurePoint() const
 {
     return GetDoodlePosition() + TVector4(0.0f, -0.5f, 0.0f);
 }
 
-ANTWorldEntity *TUnk7F129738::GetClosestTo(TUnk7F12AA80 *a_pList)
+ANTWorldEntity *ADoodleLure::GetClosestTo(TUnk7F12AA80 *a_pList)
 {
     ANTWorldEntity *pResult = TNULL;
     TFLOAT fBest = 3.402823466e+38f;
@@ -293,11 +293,11 @@ ANTWorldEntity *TUnk7F129738::GetClosestTo(TUnk7F12AA80 *a_pList)
     return pResult;
 }
 
-void TUnk7F129738::SetBig(TINT a_iFlag)
+void ADoodleLure::SetBig(TINT a_iFlag)
 {
     m_iUnk84 = a_iFlag;
     if (a_iFlag == 1)
-        m_fUnk80 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk44;
+        m_fUnk80 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk44;
     else
         m_fUnk80 = 1.0f;
 }

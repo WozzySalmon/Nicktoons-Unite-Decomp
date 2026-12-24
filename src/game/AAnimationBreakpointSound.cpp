@@ -33,7 +33,7 @@ TBOOL AAnimationBreakpointSound::SetSound(const TPString8 &a_rName)
     const TString8 *pString = a_rName;
     TString8 strUpper(*pString);
     strUpper.MakeUpper();
-    TPString8 strSound = TPString8::Create(TUnk80196050::GetTPString8Pool(), strUpper);
+    TPString8 strSound = TPString8::Create(TStringPools::GetTPString8Pool(), strUpper);
     m_iSoundId = ASoundManager::ms_pSingleton->FindSound(strSound);
     if (m_iSoundId == -1)
         return TFALSE;

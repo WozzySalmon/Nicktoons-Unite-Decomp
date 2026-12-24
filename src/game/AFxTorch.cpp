@@ -54,7 +54,7 @@ void AFxTorch::ProcessParams(AEntityParams *a_pProperties)
 
     TPString8 strGlowModel;
     a_pProperties->GetValue(strGlowModel, "GlowModel");
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     const TString8 *pName = strGlowModel;
     AModelInstance *pModel = pManager->CreateInstance(*pName);
     if (m_pModel.Get() != pModel)
@@ -92,9 +92,9 @@ void AFxTorch::StartEffects()
 {
     TVector4 oPosition = m_vTranslation;
     oPosition.y -= GetHalfSize()->y;
-    m_pFireEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
+    m_pFireEffect = AParticleManager::ms_pSingleton->StartEffect(m_strFireType, oPosition, TVector4::VEC_NEGY, 1);
     oPosition.y -= m_fSmokeOffset;
-    m_pSmokeEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
+    m_pSmokeEffect = AParticleManager::ms_pSingleton->StartEffect(m_strSmokeType, oPosition, TVector4::VEC_NEGY, 1);
     SetFireSound(1);
 }
 

@@ -2,7 +2,7 @@
 #define GAME_APROPSHRINKABLE_H
 
 #include "game/AWorldPropStatic.h"
-#include "game/TUnk7F059C10.h"
+#include "game/AStaticMesh.h"
 #include "game/ACameraCollisionEdge.h"
 #include "toshi/TVector4.h"
 
@@ -40,7 +40,7 @@ public:
     // original's .rodata right after "bad_alloc".
     const TCHAR *UnkStripped() TSTRIPPED;
 
-    TUnk7F059C10 m_oUnk110;      // 0x110
+    AStaticMesh m_oUnk110;      // 0x110
     ACollisionObject *m_pFilter;     // 0x140
     ACollisionObject *m_pUnk144;     // 0x144: the entity's original filter
     TUINT8 m_aUnk148[0x8];       // 0x148..0x14F

@@ -76,7 +76,7 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
   inside an inline getter that returns `TFLOAT` (`TFLOAT GetWidth() const
   { return m_iX2 - m_iX1; }`, OpenBarnyard's `T2GUITextureSection`). Writing
   the subtraction or the `short` read at the use site creates the registers
-  in another order. Three message box functions in game/TUnk7F215A70.cpp
+  in another order. Three message box functions in game/AMessageBoxHudElement.cpp
   matched this way.
 
 <!-- archive: L810-L816 -->
@@ -109,13 +109,13 @@ Split verbatim from [`docs/archive/prodg_notes.md`](../archive/prodg_notes.md). 
 ## A float constant used several times in a constructor
 
 <!-- archive: L1019-L1021 -->
-When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`TUnk7F203F38`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
+When the original keeps 255.0f (or 0.0f) in a float register for a whole constructor (`lfs f30, lbl_...` before the first call), writing the constant as a literal in each expression makes GCC load it just before its first use and changes the whole register allocation. Declaring `TFLOAT fScale = 255.0f;` at the top of the function and using `fScale` everywhere reproduces the hoisted load (`AHudIcon`'s constructor went from 83 to 11 differing instructions). The same holds for `0.0f`. A local `1.0f` does the opposite: it hoists the `lfs` as well, while the original only hoists the `lis`.
 
 <!-- archive: L1036-L1036 -->
 - **`v *= f` vs `v.Multiply(f)` (and `/=` vs `Divide`):** the operators are inlines over the same out-of-line call, but the extra inline level changes which registers and stack-slot addresses GCC keeps around the call. A tree-wide `tools/trysub.py` run (OpenBarnyard's `operator*=` / `operator/=`) matched Unk7F0B6614 fn_7F0B856C and TUnk7F053E80::BlendWithGlobal outright and brought TMath fn_7F290F14 from 267 to 19 differing instructions. When a near miss calls `Multiply(f)`, `Divide(f)` or `DotProduct3(v)` directly, try the operator or `DotProduct3` form.
 
 <!-- archive: L1040-L1040 -->
-- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, TUnk7F1F8380's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
+- **Two consecutive stores of one kind come out in reverse source order:** `a = TNULL; b = TNULL;` emits `b` first when both are plain members (TUnk7F1E1E94's stop, AEntityFollowParticle's constructor); `Set(index, value)` needs the float assigned first to get the `stw` before the `stfs`. A chain `a = b = c = 0.0f` doesn't give a different order than three statements.
 
 <!-- archive: L1044-L1044 -->
 - **`!(a < b)` in an early return gives the `blt`-to-the-next-test form** (`if (!(-lim < pos)) return GetFloat();`), which `a >= b` does not: the second form branches the other way with a `cror`. `TRandom::GetFloatMinMax(-1.0f, 1.0f)` is the `fadds f0,f0,f0` doubling plus a -1.0f loaded in each branch; `GetFloat() + fMinusOne` hoists the constant into a register.
@@ -252,7 +252,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
 <!-- archive: L1845-L1845 -->
 - **A vector built from another's x, y and z then negated:** `v.Set(o.AsVector3()); v.Negate3(); v.w = 1.0f;` gives `stfs x; fneg; stfs y; fneg; ...` with the w store last; without the `w` assignment after `Negate3()` (Set's own `w = 1.0f`) the w store is scheduled first.
 
-- **A sum made a point, w stored through the same pointer as y and z:** when the original stores `w = 1.0f` between the y and z results of a vector add, through the register that holds the vector's address (`stfs f6,0xc(r7)`, not `0x14(r1)`), and adds `sphere + centre` in that operand order, write `vCentre.Add(vSphere, vCentre); vCentre.Set(vCentre.AsVector3());` (OpenBarnyard's `Set(const TVector3 &)` writes `w = 1.0f`). A plain `vCentre.w = 1.0f;` after the add stores w through the stack pointer, and `Set` with four floats or a sum temporary is further off (TUnk80195870 `CullItems`).
+- **A sum made a point, w stored through the same pointer as y and z:** when the original stores `w = 1.0f` between the y and z results of a vector add, through the register that holds the vector's address (`stfs f6,0xc(r7)`, not `0x14(r1)`), and adds `sphere + centre` in that operand order, write `vCentre.Add(vSphere, vCentre); vCentre.Set(vCentre.AsVector3());` (OpenBarnyard's `Set(const TVector3 &)` writes `w = 1.0f`). A plain `vCentre.w = 1.0f;` after the add stores w through the stack pointer, and `Set` with four floats or a sum temporary is further off (AStaticMeshManager `CullItems`).
 
 - **A constant w stored through the stack pointer, x/y/z through the vector's address register:** in a `TVector4(x, y, z, 1.0f)` built where it is used, each component goes through the vector's address register except x (offset 0) and any value computed outside (`stfs f12,0xc(r9)` for a literal w). When the original stores the literal w as `0x6c(r1)` (and the arguments still through `r9`), the 1.0f was set inside an inline function whose parameters were x, y and z: `static inline void TranslateLocal(TMatrix44 &m, TFLOAT x, TFLOAT y, TFLOAT z) { TMatrix44::TransformVector(m.GetTranslation(), m, TVector4(x, y, z, 1.0f)); }` (AAbilityPod `Tick`, `SetPodState`). A 3-argument `TVector4` constructor that sets w itself gives the same code, but 8 matched functions elsewhere need the default-argument form, so it can't go in `TVector4.h`. A helper with only y as a parameter (x and z constants inside) is far off.
 
@@ -297,7 +297,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   `fctiwz`... sequence), assign the whole expression to one local in each arm
   (`if (c) uiColour = PACK(a); else uiColour = PACK(b); f(uiColour);`).
   Picking the inputs first gives one sequence after the join; calling `f` in
-  both arms isn't merged (`TUnk7F1CEA3C::ShowMessage`).
+  both arms isn't merged (`AInGameMessageScreen::ShowMessage`).
 
 ## A float constant kept in a saved register from the top of a function
 
@@ -324,7 +324,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   conversion: an earlier int-to-float conversion whose result is unused or
   folded. Every `floatsidf` makes its own two constant pseudos; CSE gives
   the first one's to the later conversions, so they stay where the first
-  conversion was. In TUnk7F0613D4's constructor (`fn_7F0613D4`) an unused
+  conversion was. In ALoadingScreenViewport's constructor (`fn_7F0613D4`) an unused
   `TFLOAT fAspect = (TFLOAT)m_iWidth / (TFLOAT)m_iHeight;` after the size
   stores verifies; `m_iHeight = m_iWidth * 0.7f` (folds to 448) gets it to
   2 differing. A folded `x * 0.5f` doesn't fit: its `0.5f` would be shared
@@ -402,7 +402,7 @@ When the original keeps 255.0f (or 0.0f) in a float register for a whole constru
   blocks is a global pseudo, so it keeps one register in every case, and
   the float-to-double extend that `(TINT)` goes through is not tied to the
   product's register, which leaves the `fmr`. A case with its own
-  block-local variable (or no variable) gets no `fmr` (TUnk7F226548
+  block-local variable (or no variable) gets no `fmr` (ASplashParticles
   `Unk13`'s easing switch: 1162 -> 71 differing with the rest).
 
 ## A skipped float register: a value negated twice
@@ -424,7 +424,7 @@ When a constructor converts an integer argument (`xoris`, `stw`, `lfd`,
 `fsub`, `frsp`) ahead of a row of zero stores and `li rN, 0` comes before the
 base constructor's call, the value goes through an inline that takes the
 integer: `void SetTarget(TINT i) { m_fTarget = (TFLOAT)i; }`. Written directly
-the conversion is scheduled after the stores (TUnk7F20E668 39 off,
-TUnk7F219740 533 off; both match with the setter). Put such a setter in a
+the conversion is scheduled after the stores (AHudCountIcon 39 off,
+AEndLevelScoreRow 533 off; both match with the setter). Put such a setter in a
 class without a vtable: a class's own unit writes a `TSTRIPPED` copy whose
 conversion constant stays in `.rodata` (8 bytes too many).

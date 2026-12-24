@@ -1,5 +1,5 @@
 // Unit 0x7F087768-0x7F087F70: the marker object that shows an animated
-// model (include/game/TUnk7F087768.h).
+// model (include/game/AModelMarker.h).
 
 #include <new>
 // The original's .rodata is "bad_alloc", the error string, "" and
@@ -7,7 +7,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F087768.h"
+#include "game/AModelMarker.h"
 #include "game/AAnimatableObject.h"
 #include "game/AApplication.h"
 #include "game/AModelInstance.h"
@@ -19,14 +19,14 @@
 extern T2GlobalAllocator lbl_80197624 __asm__("lbl_80197624");
 extern TPString8 lbl_80196E54 __asm__("lbl_80196E54");
 
-TUnk7F087768::TUnk7F087768(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
-    : TUnk7F0882E4(a_iKind)
+AModelMarker::AModelMarker(TINT a_iKind, TPString8 a_oName, TFLOAT a_fUnk30)
+    : ATargetMarker(a_iKind)
 {
     m_fUnk30 = a_fUnk30;
     CreateModel(a_oName);
 }
 
-TUnk7F087768::~TUnk7F087768()
+AModelMarker::~AModelMarker()
 {
     if (m_pUnk34) {
         TUnk80195678::ms_pSingleton->DestroyObject(m_pUnk34);
@@ -34,7 +34,7 @@ TUnk7F087768::~TUnk7F087768()
     }
 }
 
-void TUnk7F087768::CreateModel(TPString8 a_oName)
+void AModelMarker::CreateModel(TPString8 a_oName)
 {
     TUnk80195678 *pManager = TUnk80195678::ms_pSingleton;
     void *pFound = pManager->FindType(&a_oName);
@@ -51,23 +51,23 @@ void TUnk7F087768::CreateModel(TPString8 a_oName)
     CreateAnimation();
 }
 
-void TUnk7F087768::CreateAnimation()
+void AModelMarker::CreateAnimation()
 {
     ANamedAnimationSet *pSet = m_pUnk34->m_oUnk18.GetNamedAnimationSet();
-    m_pUnk38 = new TUnk7F022F6C(&lbl_80197624);
-    TUnk7F023748 oVec;
+    m_pUnk38 = new ANamedAnimation(&lbl_80197624);
+    ANamedAnimationSettings oVec;
     oVec.m_iUnk10 = 1;
     m_pUnk38->Create(&lbl_80196E54, m_pUnk34->GetModelRef()->GetSkeleton(), oVec);
     pSet->AddAnimation(m_pUnk38);
 }
 
-void TUnk7F087768::Reset()
+void AModelMarker::Reset()
 {
     SetUnk18(0);
-    TUnk7F0882E4::Reset();
+    ATargetMarker::Reset();
 }
 
-void TUnk7F087768::UpdateModel()
+void AModelMarker::UpdateModel()
 {
     TRef<AModelInstance> oModel(m_pUnk34->GetModelRef());
     oModel->SetPosition(m_vPos);
@@ -80,7 +80,7 @@ void TUnk7F087768::UpdateModel()
     oModel->UpdateBillboard();
 }
 
-void TUnk7F087768::SetUnk18(TINT a_iUnk)
+void AModelMarker::SetUnk18(TINT a_iUnk)
 {
     m_pUnk34->SetVisible(a_iUnk);
     if (a_iUnk == 1)

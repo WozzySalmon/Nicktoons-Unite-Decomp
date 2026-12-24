@@ -11,14 +11,14 @@
 
 extern void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
 
-extern TUnk7F21D4E8 *lbl_80195DF0 __asm__("lbl_80195DF0");
+extern AParticleManager *lbl_80195DF0 __asm__("lbl_80195DF0");
 
 extern const TFLOAT lbl_80198388 __asm__("lbl_80198388");
 
 static TPString8Static s_strStarsShieldImpact = "stars_shield_impact";
 
 TUnk7F1F4810::TUnk7F1F4810()
-    : TUnk7F1ED53C(TString8("fx_dpshieldimpact", TNULL), 1.4f)
+    : AShieldEffect(TString8("fx_dpshieldimpact", TNULL), 1.4f)
 {
     m_fUnk40 = 0.0f;
     m_pUnk44 = TNULL;
@@ -31,7 +31,7 @@ TUnk7F1F4810::~TUnk7F1F4810()
 
 void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a_pUnk2)
 {
-    TUnk7F1ED53C::Start(a_rcPosition, a_pUnk, a_pUnk2);
+    AShieldEffect::Start(a_rcPosition, a_pUnk, a_pUnk2);
     m_fUnk40 = 3.0f;
     m_vUnk50 = *a_pUnk - a_rcPosition;
     m_vUnk50.Normalise();
@@ -45,7 +45,7 @@ void TUnk7F1F4810::Start(const TVector4 &a_rcPosition, TVector4 *a_pUnk, void *a
 
 void TUnk7F1F4810::Stop()
 {
-    TUnk7F1ED53C::Stop();
+    AShieldEffect::Stop();
     StopStars();
 }
 
@@ -61,7 +61,7 @@ void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk8 == 0)
         return;
-    TUnk7F1ED53C::Update(a_fDeltaTime);
+    AShieldEffect::Update(a_fDeltaTime);
     m_fUnk40 -= a_fDeltaTime;
     m_iUnk8 = m_fUnk40 > 0.0f;
     if (m_iUnk8 == 0) {
@@ -96,7 +96,7 @@ void TUnk7F1F4810::Update(TFLOAT a_fDeltaTime)
 
 void TUnk7F1F4810::SetPosition(const TVector4 &a_rcPosition)
 {
-    TUnk7F1ED53C::SetPosition(a_rcPosition);
+    AShieldEffect::SetPosition(a_rcPosition);
     TVector4 vBase;
     GetModelPosition(m_refModel0, vBase);
 }

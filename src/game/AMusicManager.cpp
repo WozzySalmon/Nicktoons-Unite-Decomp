@@ -382,7 +382,7 @@ void AMusicManager::StartTrack(TINT a_iTrack)
 TFLOAT AMusicManager::GetMusicVolume()
 {
     ASoundManager *pSound = ASoundManager::ms_pSingleton;
-    return pSound->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "Music"));
+    return pSound->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "Music"));
 }
 
 void AMusicManager::SetTrackVolume(TFLOAT a_fVolume)

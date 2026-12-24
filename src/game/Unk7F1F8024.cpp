@@ -6,12 +6,12 @@
 #include "game/AModelInstance.h"
 #include "game/ANTWorldEntity.h"
 #include "game/AParticle.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 #include "toshi/TMemory.h"
 #include "toshi/TRef.h"
 #include "toshi/TString8.h"
 
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 // Three colour words the constructor stores each time it runs.
 extern TUINT32 lbl_800B82A8[3] __asm__("lbl_800B82A8");
 
@@ -19,7 +19,7 @@ TUnk7F1F8024::TUnk7F1F8024()
     : m_pModel(TNULL)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("fx_walkershieldflame", 0);
         m_pModel = pManager->CreateInstance(oName);
     }

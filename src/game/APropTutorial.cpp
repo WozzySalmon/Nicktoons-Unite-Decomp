@@ -18,7 +18,7 @@
 #include "game/ANickToonsWorldState.h"
 #include "game/ALocaleEnumMap.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "game/TUnk80195958.h"
 #include "game/AEntityParams.h"
 #include "game/ACameraCollisionEdge.h"
@@ -32,7 +32,7 @@ extern TPString8 lbl_80196F40 __asm__("lbl_80196F40");
 TDEFINE_CLASS(APropTutorial, AWorldPropAnimated, 0x10000, 16);
 
 APropTutorial::APropTutorial()
-    : AWorldPropAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "QuestionMark")),
+    : AWorldPropAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "QuestionMark")),
       m_oUnk1F0(0.1f, 0.016f, 30.0f)
 {
     m_fUnk220 = 0.0f;
@@ -59,12 +59,12 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
         ANTWorldEntity::OnVisibilityChanged(a_bOn);
 
         if (a_bOn != 0) {
-            m_pUnk228 = TUnk80195D88::ms_pSingleton->AddFollower(this, 1.75f);
+            m_pUnk228 = AFollowerEffectManager::ms_pSingleton->AddFollower(this, 1.75f);
             if (m_pUnk228)
                 m_pUnk228->SetAlpha(0.15f);
 
             if (!ms_pUnk80195BB8) {
-                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect)
                     ms_pUnk80195BB8 = pEffect->GetEmitter(lbl_80196F40);
@@ -80,11 +80,11 @@ void APropTutorial::OnVisibilityChanged(TBOOL a_bOn)
                 }
             }
         } else {
-            TUnk80195D88::ms_pSingleton->RemoveFollower(this);
-            m_pUnk228 = (TUnk7F1F8380 *)a_bOn;
+            AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
+            m_pUnk228 = (AEntityFollowParticle *)a_bOn;
 
             if (ms_pUnk80195BB8) {
-                TUnk7F1E8F14 *pObj = &m_oUnk180;
+                AGroundParticle *pObj = &m_oUnk180;
                 TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
                 if (bUnk)
                     pObj->ReleaseParticle();
@@ -103,10 +103,10 @@ void APropTutorial::Tick(TFLOAT a_fDeltaTime)
 {
     AWorldPropAnimated::Tick(a_fDeltaTime);
 
-    TUnk7F1E8F14 *pObj = &m_oUnk180;
+    AGroundParticle *pObj = &m_oUnk180;
     TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
     if (bUnk) {
-        TUnk7F1E6C70 *pGlow = &m_oUnk1F0;
+        AOscillatingValue *pGlow = &m_oUnk1F0;
         pGlow->Update(a_fDeltaTime);
 
         TVector4 v = m_vUnk210;
@@ -144,7 +144,7 @@ void APropTutorial::UpdateGlow()
     TFLOAT fMinDistSq = 25.0f;
 
     for (TINT i = 0; i < 4; i++) {
-        APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+        APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
         if (pPlayer && pPlayer->IsPlayerControlled() == TTRUE) {
             TFLOAT fDistSq = DistanceSqXZ(m_vTranslation, pPlayer->m_vTranslation);
             if (fMinDistSq >= fDistSq)
@@ -191,10 +191,10 @@ void APropTutorial::ShowHint()
 {
     TUnk80195958::ms_pSingleton->ShowMessage(
         T2Locale::ms_pSingleton->GetString(m_iUnk174),
-        TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64, 0);
+        AHudData::ms_pSingleton->m_pUnk30->m_fUnk64, 0);
 
     TUnk80195730::ms_pSingleton->PlayCue(5);
-    m_fUnk220 = TUnk8019565C::ms_pSingleton->m_pUnk30->m_fUnk64;
+    m_fUnk220 = AHudData::ms_pSingleton->m_pUnk30->m_fUnk64;
 }
 
 void APropTutorial::ProcessParams(AEntityParams *a_pProperties)

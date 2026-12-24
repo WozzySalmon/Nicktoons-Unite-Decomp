@@ -8,9 +8,9 @@
 #include "game/APlayerEntity.h"
 #include "game/ARandom.h"
 #include "game/APlayerBehaviour.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "toshi/T2DList.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 
 // The largest distance accepted by the search in slot 22.
 extern const TFLOAT lbl_801984EC __asm__("lbl_801984EC");
@@ -46,15 +46,15 @@ TBOOL ADannyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
     switch (pOwner->m_iUnk174) {
     case 0:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk1C;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk1C;
         return TTRUE;
     case 2:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk24;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk24;
         return TTRUE;
     case 3:
         *a_pf1 = 0.0f;
-        *a_pf2 = TUnk8019599C::ms_pSingleton->m_pUnk48->m_fUnk20;
+        *a_pf2 = AGameplayData::ms_pSingleton->m_pUnk48->m_fUnk20;
         return TTRUE;
     default:
         return AAIBehaviour::GetAttackRange(a_pf1, a_pf2);
@@ -63,22 +63,22 @@ TBOOL ADannyBehaviour::GetAttackRange(TFLOAT *a_pf1, TFLOAT *a_pf2)
 
 T2GenericDList::Node *ADannyBehaviour::FindBestEnemy()
 {
-    T2DList<TUnk7F0AEBDCNode> *pList = (T2DList<TUnk7F0AEBDCNode> *)((TUINT8 *)this + 0x24);
-    TUnk7F0AEBDCNode *pBest = TNULL;
+    T2DList<AAIEnemyNode> *pList = (T2DList<AAIEnemyNode> *)((TUINT8 *)this + 0x24);
+    AAIEnemyNode *pBest = TNULL;
     TFLOAT fMin = lbl_801984EC;
 
-    T2DList<TUnk7F0AEBDCNode>::Iterator it = pList->Begin();
-    T2DList<TUnk7F0AEBDCNode>::Iterator end = pList->End();
+    T2DList<AAIEnemyNode>::Iterator it = pList->Begin();
+    T2DList<AAIEnemyNode>::Iterator end = pList->End();
     while (it != end) {
         TClass *pClass = &ANTCharEntity::ms_oClass;
         if (((ANTCharEntity *)m_pUnk0C)->GetClass()->IsA(pClass)
-            && ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->GetClass()->IsA(pClass)
-            && (((ANTCharEntity *)m_pUnk0C)->GetPhasedOut() == ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->GetPhasedOut()
+            && ((AAIEnemyNode *)it.m_pNode)->m_pUnk08->GetClass()->IsA(pClass)
+            && (((ANTCharEntity *)m_pUnk0C)->GetPhasedOut() == ((AAIEnemyNode *)it.m_pNode)->m_pUnk08->GetPhasedOut()
                 || ((ANTCharEntity *)m_pUnk0C)->m_iUnk174 == 3)) {
             TFLOAT fDist = TVector4::DistanceSq(((ANTCharEntity *)m_pUnk0C)->m_vTranslation,
-                                                ((TUnk7F0AEBDCNode *)it.m_pNode)->m_pUnk08->m_vTranslation);
+                                                ((AAIEnemyNode *)it.m_pNode)->m_pUnk08->m_vTranslation);
             if (fDist < fMin) {
-                pBest = (TUnk7F0AEBDCNode *)it.m_pNode;
+                pBest = (AAIEnemyNode *)it.m_pNode;
                 fMin = fDist;
             }
         }

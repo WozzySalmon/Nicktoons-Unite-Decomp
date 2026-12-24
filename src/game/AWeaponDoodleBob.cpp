@@ -5,9 +5,9 @@
 #include "toshi/TRenderName.h"
 #include "toshi/TRef.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F12AB84.h"
+#include "game/AProjectileManager.h"
+#include "game/AGameplayData.h"
+#include "game/ADoodleBobPool.h"
 #include "game/AWeaponDoodleBob.h"
 #include "game/ARandom.h"
 #include "game/AAnimatableObject.h"
@@ -26,14 +26,14 @@ TClass AWeaponDoodleBob::ms_oClass("AWeaponDoodleBob", &TObject::ms_oClass, AWea
 AWeaponDoodleBob::AWeaponDoodleBob()
     : m_fUnk10(0.0f), m_iUnk18(-1), m_pUnk1C(TNULL), m_iUnk14(0)
 {
-    TUnk7F05EF50 *pManager = lbl_801958A0;
+    AModelManager *pManager = lbl_801958A0;
     {
         TString8 oName("bob_paperplane", TNULL);
         m_pUnk04 = pManager->CreateInstance(oName);
     }
     m_pUnk04->SetVisible(0);
     m_pUnk04->Unk7F05D0AC();
-    new TUnk7F12AB84();
+    new ADoodleBobPool();
 }
 
 AWeaponDoodleBob::~AWeaponDoodleBob()
@@ -41,8 +41,8 @@ AWeaponDoodleBob::~AWeaponDoodleBob()
     AModelInstance *pModel = m_pUnk04;
     m_pUnk04 = TNULL;
     lbl_801958A0->DestroyInstance(pModel);
-    if (TUnk7F12AB84::ms_pSingleton)
-        delete TUnk7F12AB84::ms_pSingleton;
+    if (ADoodleBobPool::ms_pSingleton)
+        delete ADoodleBobPool::ms_pSingleton;
 }
 
 void AWeaponDoodleBob::SetOwner(void *a_pEntity)
@@ -69,15 +69,15 @@ void AWeaponDoodleBob::Fire(const TVector4 &a_rDirection, TBOOL a_bUnk)
         TVector4 vStart = vPosition.GetTranslation();
         TVector4 vVelocity = TVector4::VEC_ZERO;
         vVelocity.Set(a_rDirection.AsVector3());
-        vVelocity.y = -TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk1C;
+        vVelocity.y = -AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk1C;
         vVelocity.Normalise();
-        TFLOAT fLow = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk20;
-        TFLOAT fHigh = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk24;
+        TFLOAT fLow = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk20;
+        TFLOAT fHigh = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk24;
         vVelocity.Multiply(ARandom::GetSingleton()->m_oRandom.GetFloatMinMax(fLow, fHigh));
         if (m_pUnk1C)
             m_pUnk1C->RequestEnd();
         // The pool hands out the plane as its placeholder element type.
-        m_pUnk1C = (AProjectileDoodleBob *)TUnk80195C20::ms_pSingleton->Fire(0x12, vStart, vVelocity);
+        m_pUnk1C = (AProjectileDoodleBob *)AProjectileManager::ms_pSingleton->Fire(0x12, vStart, vVelocity);
         if (m_pUnk1C) {
             if (a_bUnk == 1)
                 m_pUnk1C->m_oFlagsB4.Set(5, TTRUE);

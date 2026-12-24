@@ -7,7 +7,7 @@
 #include "toshi/TTextureFactory.h"
 #include "game/ACrystalFire.h"
 #include "game/ARandom.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "toshi/TMatrix44.h"
 
 extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
@@ -55,7 +55,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
     m_oUnk190.GetTranslation() = vPosition;
     m_pUnk1D0->m_pUnk6C = &m_oUnk190;
 
-    TUnk8019599CInner *pUnk34 = TUnk8019599C::ms_pSingleton->m_pUnk34;
+    APlayerData *pUnk34 = AGameplayData::ms_pSingleton->m_pUnk34;
     TFLOAT fMin = pUnk34->m_fUnkEC;
     TFLOAT fMax = pUnk34->m_fUnkF0;
     m_fUnk1D4 = fMin + (fMax - fMin) * ARandom::GetSingleton()->m_oRandom.GetFloat();
@@ -64,7 +64,7 @@ void ACrystalFire::Spawn(const TVector4 &a_rcVec, const TVector4 &a_rcDirection,
 void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
 {
     if (m_iUnk188) {
-        TUnk7F1E4F50 *pUnk144 = &m_oUnk144;
+        AKeyframedValue *pUnk144 = &m_oUnk144;
 
         pUnk144->Update(a_fDeltaTime);
         TFLOAT fValue = pUnk144->m_fUnk38;
@@ -85,7 +85,7 @@ void ACrystalFire::Tick(TFLOAT a_fDeltaTime)
             pParticle->m_uiColour = ((TINT)(fR * 255.0f) << 24) | ((TINT)(fG * 255.0f) << 16) |
                                     ((TINT)(fB * 255.0f) << 8) | (TINT)(fValue * 255.0f);
 
-            TUnk7F1E4F50 *pUnk100 = &m_oUnk100;
+            AKeyframedValue *pUnk100 = &m_oUnk100;
             pUnk100->Update(a_fDeltaTime);
             TFLOAT fColour = pUnk100->m_fUnk38 * m_fUnk1D4;
             if (g_fUnk0 > fColour)

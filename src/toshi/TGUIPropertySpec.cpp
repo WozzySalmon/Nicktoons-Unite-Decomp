@@ -53,7 +53,7 @@ TGUIPropertySpec::TGUIPropertySpec(const TPString8 &a_rName, const TClass *a_pTy
     m_iEnumCount = a_iEnumCount;
     m_pEnumNames = new TPString8[a_iEnumCount];
     for (TINT i = 0; i < m_iEnumCount; i++)
-        m_pEnumNames[i] = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_ppEnumNames[i], TNULL);
+        m_pEnumNames[i] = TPString8::Create(TStringPools::GetTPString8Pool(), a_ppEnumNames[i], TNULL);
 }
 
 TGUIPropertySpec::TGUIPropertySpec(const TGUIPropertySpec &a_rcOther)

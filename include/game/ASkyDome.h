@@ -1,0 +1,78 @@
+#ifndef GAME_ASKYDOME_H
+#define GAME_ASKYDOME_H
+
+#include "toshi/Defines.h"
+#include "toshi/TMatrix44.h"
+#include "toshi/TString8.h"
+#include "toshi/TVector3.h"
+#include "toshi/TVector4.h"
+
+class TResource;
+class TShader;
+class TTRB;
+
+// The sky file's "Main" record: two texture names, the dome's two sizes,
+// its rows and columns and eight packed colours.
+class TUnk7F057970File {
+public:
+    const TCHAR *m_szName0; // 0x0
+    const TCHAR *m_szName1; // 0x4
+    TFLOAT m_fUnk08;        // 0x8
+    TFLOAT m_fUnk0C;        // 0xC
+    TUINT8 m_ucUnk10;       // 0x10: columns
+    TUINT8 m_ucUnk11;       // 0x11: rows
+    TUINT8 m_aucColours[8][4]; // 0x12
+};
+class ASysMaterial;
+class ATextureLibrary;
+
+// The sky (0x1B0 bytes) the render manager (ARenderer) owns at 0x4C; its
+// four texture names are "data/sky/skysunny.ppm", "skylrain.ppm",
+// "skyhrain.ppm" and "skyheat.ppm". vtable at 0x1A8. The constructor is
+// fn_7F057970 and the destructor fn_7F057C4C (game/Unk7F055728.cpp); the
+// object is 8-aligned (its size is 0x1B0).
+class ASkyDome {
+public:
+    ASkyDome();
+    void FreeResources();
+    TBOOL Update(TFLOAT a_fDeltaTime);
+    // a_fUnk is never read (the draw passes 1.0f).
+    void FillDome(const TVector4 *a_pRow0, const TVector4 *a_pRow1, const TVector4 *a_pRow2,
+                     const TVector4 *a_pRow3, TFLOAT a_fUnk, TINT a_iMaterial);
+    void SetSkyMaterial(TINT a_iMaterial);
+    void Render();
+    void CreateSecondMesh();
+    void CreateDomeMesh();
+    void StartBlend(TFLOAT a_fTime, const TMatrix44 *a_pTarget0, const TMatrix44 *a_pTarget1, TINT a_iState);
+    void Init(const TCHAR *a_szPath);
+
+    TINT m_iUnk00; // the number of resources in m_ppUnk120
+    TINT m_iUnk04;
+    TINT m_iUnk08;
+    TINT m_iUnk0C;
+    TFLOAT m_fUnk10;
+    TFLOAT m_fUnk14;
+    TINT m_iUnk18;
+    TINT m_iUnk1C;
+    TMatrix44 m_oUnk20;  // 0x20: every element 0.0f at first
+    TMatrix44 m_oUnk60;  // 0x60: a copy of 0x20
+    TMatrix44 m_oUnkA0;  // 0xA0: a copy of 0x60
+    TMatrix44 m_oUnkE0;  // 0xE0: a copy of 0xA0
+    TResource **m_ppUnk120; // 0x120: m_iUnk00 resources, freed in the destructor
+    TResource *m_pUnk124;
+    ASysMaterial *m_pUnk128;
+    ASysMaterial *m_apUnk12C[4];
+    ATextureLibrary *m_apUnk13C[4]; // reference counted
+    TINT m_aiUnk14C[4];
+    TString8 m_astrSky[4]; // 0x15C
+    TVector3 *m_pUnk18C; // 0x18C: the dome's vertices (rows * columns, 0xC bytes each)
+    TFLOAT m_fUnk190;
+    TFLOAT m_fUnk194;
+    TINT m_iUnk198;
+    TINT m_iUnk19C;
+    TTRB *m_pUnk1A0;
+    TUnk7F057970File *m_pUnk1A4; // 0x1A4: the "Main" symbol of the sky file
+    virtual ~ASkyDome();
+} __attribute__((aligned(8)));
+
+#endif

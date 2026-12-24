@@ -11,9 +11,9 @@
 #include "game/TUnk7F01FFD8.h"
 #include "game/AFreeCamera.h"
 
-template <> TUnk7F01FCE8 *TSingleton<TUnk7F01FCE8>::ms_pSingleton = TNULL;
+template <> ACameraManager *TSingleton<ACameraManager>::ms_pSingleton = TNULL;
 
-TUnk7F01FCE8::TUnk7F01FCE8()
+ACameraManager::ACameraManager()
 {
     for (TINT i = 0; i < 4; i++) {
         m_apCameras[i] = new AFreeCamera();
@@ -24,7 +24,7 @@ TUnk7F01FCE8::TUnk7F01FCE8()
     m_pUnk4 = m_apCameras[0];
 }
 
-TUnk7F01FCE8::~TUnk7F01FCE8()
+ACameraManager::~ACameraManager()
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_pUnk4 == m_apCameras[i])
@@ -36,16 +36,16 @@ TUnk7F01FCE8::~TUnk7F01FCE8()
         delete m_pUnk4;
 }
 
-TBOOL TUnk7F01FCE8::Init()
+TBOOL ACameraManager::Init()
 {
     return TTRUE;
 }
 
-void TUnk7F01FCE8::Shutdown()
+void ACameraManager::Shutdown()
 {
 }
 
-void TUnk7F01FCE8::Update(TFLOAT a_fDeltaTime)
+void ACameraManager::Update(TFLOAT a_fDeltaTime)
 {
     TINT iCount = 0;
 
@@ -60,12 +60,12 @@ void TUnk7F01FCE8::Update(TFLOAT a_fDeltaTime)
         m_pUnk18->Unk80012EBC_1(a_fDeltaTime);
 }
 
-AFreeCamera *TUnk7F01FCE8::GetUnk4()
+AFreeCamera *ACameraManager::GetUnk4()
 {
     return m_pUnk4;
 }
 
-AFreeCamera *TUnk7F01FCE8::GetCamera(TINT a_iIndex)
+AFreeCamera *ACameraManager::GetCamera(TINT a_iIndex)
 {
     return m_apCameras[a_iIndex];
 }

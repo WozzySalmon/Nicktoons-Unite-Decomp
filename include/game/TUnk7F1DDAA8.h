@@ -5,10 +5,10 @@
 #include "toshi/TString8.h"
 #include "toshi/TVector4.h"
 #include "game/AWeaponShrinkGunTargets.h"
-#include "game/TUnk7F1D9410.h"
+#include "game/AShadowManager.h"
 
 // One of the five aiming effects (0x90 bytes) of AWeaponShrinkGun: the class
-// TUnk7F1DDAA8Aim in include/game/TUnk7F1D9410.h (game/Unk7F1DDAA8.cpp).
+// TUnk7F1DDAA8Aim in include/game/AShadowManager.h (game/Unk7F1DDAA8.cpp).
 typedef TUnk7F1DDAA8Aim TUnk7F1DDAA8;
 
 #endif

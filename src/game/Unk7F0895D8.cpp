@@ -1,9 +1,9 @@
-// Unit 0x7F0895D8-0x7F0899C0: a player component derived from TUnk7F08861C
-// (include/game/TUnk7F08861C.h).
+// Unit 0x7F0895D8-0x7F0899C0: a player component derived from ATargetMarkers
+// (include/game/ATargetMarkers.h).
 
 #include <new>
 #include "toshi/TSkeleton.h"
-#include "game/TUnk7F0895D8.h"
+#include "game/AInteractionMarkers.h"
 #include "game/ANTWorldEntity.h"
 #include "game/APlayerEntity.h"
 #include "game/APropInteractable.h"
@@ -15,28 +15,28 @@
 
 // The 0x40-byte object slot 4 allocates (constructor fn_7F087768, in
 // game/Unk7F0873E0.cpp).
-class TUnk7F087768 {
+class AModelMarker {
 public:
-    TUnk7F087768(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12TUnk7F087768iG9TPString8f");
+    AModelMarker(TINT a_iUnk, TFLOAT a_fUnk, TPString8 a_oName) __asm__("__12AModelMarkeriG9TPString8f");
     TUINT8 m_aUnk00[0x40];
 };
 
 // The "Interaction_gc" name (the static at 0x80126D34).
 static TPString8Static s_strInteractionGc = "Interaction_gc";
 
-TUnk7F0895D8::TUnk7F0895D8(ANTWorldEntity *a_pOwner)
-    : TUnk7F08861C(a_pOwner)
+AInteractionMarkers::AInteractionMarkers(ANTWorldEntity *a_pOwner)
+    : ATargetMarkers(a_pOwner)
 {
 }
 
-TUnk7F0895D8::~TUnk7F0895D8() {}
+AInteractionMarkers::~AInteractionMarkers() {}
 
-void *TUnk7F0895D8::CreateMarker()
+void *AInteractionMarkers::CreateMarker()
 {
-    return new TUnk7F087768(2, 1.0f, s_strInteractionGc.m_oString);
+    return new AModelMarker(2, 1.0f, s_strInteractionGc.m_oString);
 }
 
-TINT TUnk7F0895D8::RateTarget(ANTWorldEntity &a_rTarget)
+TINT AInteractionMarkers::RateTarget(ANTWorldEntity &a_rTarget)
 {
     TClass *pInteractable = &APropInteractable::ms_oClass;
     if (a_rTarget.GetClass()->IsA(pInteractable))

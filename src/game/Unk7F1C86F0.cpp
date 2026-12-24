@@ -1,41 +1,41 @@
-// Unit 0x7F1C86F0-0x7F1C8B04: TUnk7F1C86F0 (include/game/TUnk7F1C84DC.h), a
+// Unit 0x7F1C86F0-0x7F1C8B04: ADropOutScreen (include/game/TUnk7F1C84DC.h), a
 // screen of the in-game menu.
 
 #include <new>
 #include "toshi/TRenderName.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "game/TUnk7F1C84DC.h"
-#include "game/TUnk7F1CBB30.h"
+#include "game/AInGameOptionsScreen.h"
 #include "game/AApplication.h"
 #include "game/AFloatHudElement.h"
 #include "game/AMusicManager.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TInputGCDeviceController.h"
 
-// The player's name (game/TUnk80195DE0.cpp).
+// The player's name (game/AInGameHud.cpp).
 const TWCHAR *GetPlayerName(TINT a_iPlayer) __asm__("GetPlayerName__Fi");
 
-TUnk7F1C86F0::TUnk7F1C86F0(AInGameMainMenuState *a_pState) : TUnk7F1CAEC0(a_pState, 3)
+ADropOutScreen::ADropOutScreen(AInGameMainMenuState *a_pState) : AInGameMenuScreen(a_pState, 3)
 {
     m_iUnk08 = 2;
     m_pSelf = this;
 }
 
-TUnk7F1C86F0::~TUnk7F1C86F0() {}
+ADropOutScreen::~ADropOutScreen() {}
 
-void TUnk7F1C86F0::Open()
+void ADropOutScreen::Open()
 {
     TINT iPlayer = 4;
     if (m_pDevice != TNULL && m_pDevice->IsA(&TInputDeviceController::ms_oClass))
-        iPlayer = TUnk80195D14::ms_pSingleton->GetCharacterOfController((TINT)m_pDevice);
+        iPlayer = APlayerManager::ms_pSingleton->GetCharacterOfController((TINT)m_pDevice);
     TINT iColour = -1;
     if (iPlayer == 4) {
         m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x154), TNULL, &m_pSelf, TNULL, -1.0f, -1.0f);
     } else {
         Unk7F0124B0(m_wszUnk124, 0x40, 0x155, PPropertyValue((TWCHAR *)GetPlayerName(iPlayer), TFALSE));
-        iColour = TUnk80195D14::ms_pSingleton->GetColour(iPlayer);
+        iColour = APlayerManager::ms_pSingleton->GetColour(iPlayer);
         m_pMenu->AddTextEntry(m_wszUnk124, TNULL, TNULL, TNULL, -1.0f, -1.0f);
     }
     m_pMenu->SetEntryColour(0, iColour, 1);
@@ -44,14 +44,14 @@ void TUnk7F1C86F0::Open()
     m_pMenu->AddTextEntry(T2Locale::ms_pSingleton->GetString(0x157), (void (*)(void *))QuitYesCallback, &m_pSelf, TNULL,
                          -1.0f, -1.0f);
     m_pMenu->LayOut(2, 0.0f, 0.0f, -1.0f, 50.0f);
-    TUnk7F1CAEC0::Open();
+    AInGameMenuScreen::Open();
 }
 
-void TUnk7F1C86F0::Close()
+void ADropOutScreen::Close()
 {
 }
 
-TBOOL TUnk7F1C86F0::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL ADropOutScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     TInputDevice *pSource = a_pEvent->m_pSource;
     if (m_pDevice == pSource)
@@ -59,14 +59,14 @@ TBOOL TUnk7F1C86F0::ProcessCommand(TINT a_iCommand, const TInputInterface::Input
     return TFALSE;
 }
 
-void TUnk7F1C86F0::Update(TFLOAT a_fDeltaTime)
+void ADropOutScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2)
         m_iUnk08 = 1;
     switch (m_iUnk08) {
     case 0:
-        if (TUnk80195D14::ms_pSingleton->GetNumControlled() > 1) {
-            TUnk80195D14::ms_pSingleton->OnDeviceRemoved((TInputDeviceController *)m_pDevice);
+        if (APlayerManager::ms_pSingleton->GetNumControlled() > 1) {
+            APlayerManager::ms_pSingleton->OnDeviceRemoved((TInputDeviceController *)m_pDevice);
             SetMenuMusic(0);
             SetMenuPaused(0);
             AMusicManager::ms_pSingleton->Unk7F03A5C8();
@@ -89,20 +89,20 @@ void TUnk7F1C86F0::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1C86F0::OnActivate()
+void ADropOutScreen::OnActivate()
 {
 }
 
-void TUnk7F1C86F0::OnDeactivate()
+void ADropOutScreen::OnDeactivate()
 {
 }
 
-void TUnk7F1C86F0::QuitNoCallback(TUnk7F1C86F0 **a_ppScreen)
+void ADropOutScreen::QuitNoCallback(ADropOutScreen **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 0;
 }
 
-void TUnk7F1C86F0::QuitYesCallback(TUnk7F1C86F0 **a_ppScreen)
+void ADropOutScreen::QuitYesCallback(ADropOutScreen **a_ppScreen)
 {
     (*a_ppScreen)->m_iUnk08 = 1;
 }

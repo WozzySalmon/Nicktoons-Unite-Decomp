@@ -151,7 +151,7 @@ TBOOL AEntityParams::GetString(TPString8 &a_rString, const char *a_pName) const
     TINT iLength = TStringManager::String8Length(a_pName);
     for (TINT i = 0; i < m_iUnk4; i++) {
         if (MATCHES(i)) {
-            a_rString = TPString8::Create(TUnk80196050::GetTPString8Pool(), ENTRY(i).m_szValue, TNULL);
+            a_rString = TPString8::Create(TStringPools::GetTPString8Pool(), ENTRY(i).m_szValue, TNULL);
             return TTRUE;
         }
     }

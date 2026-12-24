@@ -110,8 +110,8 @@ void AWeaponFoamGloves::SetOwner(void *a_pEntity)
     }
     m_iUnk10 = m_pUnk2C->GetBone(TString8("karateglove_r_locator", 0));
     m_iUnk14 = m_pUnk28->GetBone(TString8("karateglove_l_locator", 0));
-    m_pUnk40 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
-    m_pUnk44 = new TUnk7F1E6BEC(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk40 = new AMissileEffect(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
+    m_pUnk44 = new AMissileEffect(a_pEntity, 0x26, &lbl_801970FC, &lbl_80196F48, -0xB1, 1.0f);
     m_pEntity = a_pEntity;
 }
 
@@ -149,12 +149,12 @@ void AWeaponFoamGloves::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 {
     // The aim limit: fn_7F312390 of the tuning angle (degrees to radians), worked out once.
     if (s_iFoamGlovesAimInitialised == 0) {
-        s_fFoamGlovesAimCache = Unk7F312390(TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk3C * 0.017453294f);
+        s_fFoamGlovesAimCache = Unk7F312390(AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk3C * 0.017453294f);
         s_iFoamGlovesAimInitialised = 1;
     }
-    TINT iEquipped = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(7), 7);
+    TINT iEquipped = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(7), 7);
     TINT iKind = iEquipped == 2 ? 0x25 : 0x24;
-    HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
+    HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk38, iKind, s_fFoamGlovesAimCache);
     ReleaseGloves();
     m_iUnk24 = 0;
 }
@@ -314,18 +314,18 @@ void AWeaponFoamGloves::ReleaseGloves()
     if (m_iUnk24 == 0)
         return;
 
-    TUnk80195C40 *pWeapons = TUnk80195C40::ms_pSingleton;
+    AWeaponManager *pWeapons = AWeaponManager::ms_pSingleton;
     TINT iWeapon = GetWeaponType();
     TINT iType;
     TFLOAT fSpeed;
-    if (pWeapons->GetLevel(TUnk80195C40::GetWeaponOwner(iWeapon), iWeapon) == 2) {
+    if (pWeapons->GetLevel(AWeaponManager::GetWeaponOwner(iWeapon), iWeapon) == 2) {
         iType = 0x27;
-        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk7C;
+        fSpeed = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk7C;
     } else {
         iType = 0x26;
-        fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk78;
+        fSpeed = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk78;
     }
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197234, TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
     if (pEffect)
         m_pUnk48 = (static_cast<AParticleSystemGeneric *>(pEffect))->GetEmitter(lbl_80197234);
 

@@ -1,4 +1,4 @@
-// Unit 0x7F1D9754-0x7F1D9EBC: TUnk7F1D9754, the glow and ring manager (lbl_80195D48) (include/game/TUnk7F1D9410.h).
+// Unit 0x7F1D9754-0x7F1D9EBC: AGlowManager, the glow and ring manager (lbl_80195D48) (include/game/AShadowManager.h).
 // Split from the old game/Unk7F1D9410.cpp, which held this file and its
 // neighbours: each had its own "bad_alloc" in .rodata.
 #include <new>
@@ -7,15 +7,15 @@
 #include "toshi/TPString8.h"
 #include "game/AParticle.h"
 #include "game/AAnimationBreakpointParticles.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AGameplayData.h"
+#include "game/AModelManager.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TMath.h"
 #include "game/ARandom.h"
-#include "game/TUnk80195D14.h"
-#include "game/TUnk80195B1C.h"
-#include "game/TUnk7F1D9410.h"
-#include "game/TUnk7F1DB3D8.h"
+#include "game/APlayerManager.h"
+#include "game/ABossData.h"
+#include "game/AShadowManager.h"
+#include "game/AWalkerGrabBeam.h"
 #include "game/ANTCharEntity.h"
 #include "game/AWalker.h"
 #include "game/AWalkerSchedule.h"
@@ -31,14 +31,14 @@ extern TPString8 lbl_80196FB0 __asm__("lbl_80196FB0");
 extern TPString8 lbl_80196FB4 __asm__("lbl_80196FB4");
 extern TPString8 lbl_80196FB8 __asm__("lbl_80196FB8");
 extern TPString8 lbl_80196FBC __asm__("lbl_80196FBC");
-extern TUnk8019599C *lbl_8019599C __asm__("lbl_8019599C");
+extern AGameplayData *lbl_8019599C __asm__("lbl_8019599C");
 extern TPString8 lbl_80197118 __asm__("lbl_80197118");
 extern TPString8 lbl_80197184 __asm__("lbl_80197184");
 extern TPString8 lbl_80197188 __asm__("lbl_80197188");
 extern TPString8 lbl_8019718C __asm__("lbl_8019718C");
 extern TPString8 lbl_80197190 __asm__("lbl_80197190");
 extern TPString8 lbl_801971F4 __asm__("lbl_801971F4");
-extern TUnk7F05EF50 *lbl_801958A0 __asm__("lbl_801958A0");
+extern AModelManager *lbl_801958A0 __asm__("lbl_801958A0");
 void SetMaterialFlag8(AModelInstance *a_pModel) __asm__("SetMaterialFlag8__14AModelInstance");
 extern const TFLOAT lbl_801984D0;
 extern const TFLOAT lbl_801984C8;
@@ -50,16 +50,16 @@ static inline TUINT32 MakeColour(TINT a_iR, TINT a_iG, TINT a_iB, TINT a_iA)
     return (a_iR << 24) | (a_iG << 16) | (a_iB << 8) | a_iA;
 }
 
-TUnk7F1D9754::TUnk7F1D9754()
+AGlowManager::AGlowManager()
     : m_pUnk14(TNULL)
 {
     for (TINT i = 4; i > 0; i--)
         m_apUnk04[i - 1] = TNULL;
 }
 
-void TUnk7F1D9754::StartGlow(TINT a_iKey)
+void AGlowManager::StartGlow(TINT a_iKey)
 {
-    TUnk7F1D9EBC *pGlow = FindGlow(a_iKey);
+    APhaseGlow *pGlow = FindGlow(a_iKey);
     if (pGlow == TNULL) {
         pGlow = FindFreeGlow();
         if (pGlow != TNULL)
@@ -69,12 +69,12 @@ void TUnk7F1D9754::StartGlow(TINT a_iKey)
     }
 }
 
-void TUnk7F1D9754::StartStunRing(TINT a_iKey)
+void AGlowManager::StartStunRing(TINT a_iKey)
 {
     StartRing(a_iKey, 2, 0);
 }
 
-void TUnk7F1D9754::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
+void AGlowManager::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
 {
     TUnk7F1DA5E4 *pRing = FindRing(a_iKey, a_iRow);
     if (pRing == TNULL) {
@@ -82,13 +82,13 @@ void TUnk7F1D9754::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
         if (pRing != TNULL) {
             if (m_apUnk04[a_iRow] == TNULL) {
                 TPString8 aNames[4] = {lbl_80196FB8, lbl_80196FB0, lbl_80196FBC, lbl_80196FB4};
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     aNames[a_iRow], TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
                     m_apUnk04[a_iRow] = pSystem->GetEmitter(aNames[a_iRow]);
             }
             if (m_pUnk14 == TNULL) {
-                AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196FAC, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pSystem != TNULL)
                     m_pUnk14 = pSystem->GetEmitter(lbl_80196FAC);
@@ -118,7 +118,7 @@ void TUnk7F1D9754::StartRing(TINT a_iKey, TINT a_iRow, TINT a_bUnk)
     }
 }
 
-void TUnk7F1D9754::Update(TFLOAT a_fDeltaTime)
+void AGlowManager::Update(TFLOAT a_fDeltaTime)
 {
     for (TINT i = 0; i < 6; i++)
         m_aGlows[i].Update(a_fDeltaTime);
@@ -148,7 +148,7 @@ void TUnk7F1D9754::Update(TFLOAT a_fDeltaTime)
     }
 }
 
-void TUnk7F1D9754::UpdateBillboards()
+void AGlowManager::UpdateBillboards()
 {
     for (TINT i = 0; i < 6; i++)
         m_aGlows[i].UpdateBillboards();
@@ -158,9 +158,9 @@ void TUnk7F1D9754::UpdateBillboards()
     }
 }
 
-TUnk7F1D9EBC *TUnk7F1D9754::FindFreeGlow()
+APhaseGlow *AGlowManager::FindFreeGlow()
 {
-    TUnk7F1D9EBC *pGlow = m_aGlows;
+    APhaseGlow *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
         if (pGlow->m_fTimer <= 0.0f)
             return pGlow;
@@ -168,7 +168,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::FindFreeGlow()
     return TNULL;
 }
 
-TUnk7F1DA5E4 *TUnk7F1D9754::FindFreeRing(TINT a_iRow)
+TUnk7F1DA5E4 *AGlowManager::FindFreeRing(TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].GetTimer() <= 0.0f)
@@ -177,9 +177,9 @@ TUnk7F1DA5E4 *TUnk7F1D9754::FindFreeRing(TINT a_iRow)
     return TNULL;
 }
 
-TUnk7F1D9EBC *TUnk7F1D9754::FindGlow(TINT a_iKey)
+APhaseGlow *AGlowManager::FindGlow(TINT a_iKey)
 {
-    TUnk7F1D9EBC *pGlow = m_aGlows;
+    APhaseGlow *pGlow = m_aGlows;
     for (TINT i = 0; i < 6; i++, pGlow++) {
         if (pGlow->m_fTimer > 0.0f && a_iKey == pGlow->m_iKey)
             return pGlow;
@@ -187,7 +187,7 @@ TUnk7F1D9EBC *TUnk7F1D9754::FindGlow(TINT a_iKey)
     return TNULL;
 }
 
-TUnk7F1DA5E4 *TUnk7F1D9754::FindRing(TINT a_iKey, TINT a_iRow)
+TUnk7F1DA5E4 *AGlowManager::FindRing(TINT a_iKey, TINT a_iRow)
 {
     for (TINT i = 0; i < 4; i++) {
         if (m_aRings[a_iRow][i].m_fTimer > 0.0f && a_iKey == m_aRings[a_iRow][i].m_iKey)
@@ -196,7 +196,7 @@ TUnk7F1DA5E4 *TUnk7F1D9754::FindRing(TINT a_iKey, TINT a_iRow)
     return TNULL;
 }
 
-TUnk7F1D9754::~TUnk7F1D9754() {}
+AGlowManager::~AGlowManager() {}
 
 // Stand-in for the constant of a function stripped from the retail build.
 static TSTRIPPED TFLOAT Unk7F1D9754_StrippedMinusOne() { return -1.0f; }

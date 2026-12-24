@@ -10,15 +10,15 @@
 #include "game/AShieldPopper.h"
 #include "game/AProjectilePopperMine.h"
 #include "game/AAnimationBreakpointFrame.h"
-#include "game/TUnk80195C20.h"
+#include "game/AProjectileManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195B70.h"
 #include "game/TUnk80195DB8.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/TUnk7F0A0CE8.h"
 #include "game/TUnk7F074AB4.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F02496C.h"
+#include "game/AToshiAnimationRef.h"
 #include "game/AAnimatableObject.h"
 #include "toshi/TString8.h"
 #include "toshi/TPString8.h"
@@ -107,7 +107,7 @@ APopper::APopper()
     FindComponent<AMotorComponent>()->SetMaxSpeed(0.6f);
     m_oUnk84.Set(2, TFALSE);
     ANTCharEntity *pSelf = this;
-    m_pUnk3B4 = new TUnk7F1E5D34(pSelf, -0.5f);
+    m_pUnk3B4 = new ADizzyStars(pSelf, -0.5f);
     TUnk80195D40::ms_pSingleton->AddShadow(pSelf, 2.5f);
     FindGunBones();
 }
@@ -213,7 +213,7 @@ void APopper::UpdateTurnAnimation()
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 0)
         m_pAnimD0->PlayAnimation(lbl_80196F7C);
     AAnimatableObject *pAnim = m_pAnimD0;
-    TUnk7F02496C *pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
+    AToshiAnimationRef *pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llAnimRefs, lbl_80196F7C);
     if (pNode == TNULL)
         pNode = pAnim->m_oUnk18.FindRef(pAnim->m_oUnk18.m_llOverlayAnimRefs, lbl_80196F7C);
     if (vCross.y <= 0.0f) {
@@ -310,7 +310,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
         vVelocity.y -= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk18 * fDistance;
         vVelocity.w = 1.0f;
         AProjectilePopperMine *pMine =
-            (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Fire(0xF, vStart, vVelocity);
+            (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
         if (pMine != TNULL) {
             pMine->SetMineOwner(this);
             pMine->m_iUnk58 = 1;
@@ -331,7 +331,7 @@ void APopper::OnAnimationBreakpoint(AAnimationBreakpoint *a_pBreakpoint, void *a
             else if (pFrame->m_strName.GetPtr() == lbl_80197224)
                 vVelocity *= TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14 + TUnk80195B70::ms_pSingleton->m_pUnk0->m_fUnk14;
             AProjectilePopperMine *pMine =
-                (AProjectilePopperMine *)TUnk80195C20::ms_pSingleton->Fire(0xF, vStart, vVelocity);
+                (AProjectilePopperMine *)AProjectileManager::ms_pSingleton->Fire(0xF, vStart, vVelocity);
             if (pMine != TNULL) {
                 pMine->SetMineOwner(this);
                 pMine->m_iUnk58 = 0;
@@ -441,7 +441,7 @@ void APopper::PlayStateAnimation(TINT a_iUnk)
     }
     // The gun animation stops in state 0x68 and runs otherwise.
     if (m_pAnimD0->IsPlayingAnimation(lbl_80196F7C) == 1) {
-        TUnk7F02496C *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
+        AToshiAnimationRef *pNode = m_pAnimD0->m_oUnk18.FindAnimationRef(lbl_80196F7C);
         if (a_iUnk == 0x68) {
             if (pNode != TNULL)
                 pNode->SetWeight(0.0f);

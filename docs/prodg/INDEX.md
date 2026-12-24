@@ -553,7 +553,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `floats_math.md:294` (L2213-L2220) — A value picked in an if/else and passed on once
 - `floats_math.md:305` (L2250-L2257) — When the original loads a pool constant (`lfs f31, 255.0`) at the very
 - `floats_math.md:315` (L2258-L2263) — Written without that earlier use, the load sits right before its first
-- `floats_math.md:321` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in TUnk7F0613D4's constructor).
+- `floats_math.md:321` — The int-to-float constants (`lfd f31` magic, `lis r30,0x4330`) loaded before calls: an earlier unused or folded conversion (`// DUMMYLOCAL:` in ALoadingScreenViewport's constructor).
 - `floats_math.md:337` (L2374-L2379) — **`mulli rD,rA,255` means the factor was not a literal when the multiply
 - `floats_math.md:347` (L2505-L2509) — `if (!(a < b)) { X } else { Y }`
 - `floats_math.md:356` (L2560-L2563) — A float constant one unit off in the last place
@@ -797,7 +797,7 @@ Compact 1-line-per-rule lookup across all split ProDG topic files (every rule pr
 - `regs_loads_stores.md:324` (L1083-L1083) — A local that must live on the stack (floats the original stores and reloads around calls) is best de
 - `regs_loads_stores.md:329` (L1093-L1093) — A virtual call through `((T *)((TUINT8 *)base + 0xB8))->F()` folds the offset into the vtable load (
 - `regs_loads_stores.md:331` — A base-class `addi` before a call in the original, after it here: a `const Base &r = *p;` taken before the call (a pointer conversion adds a null check)
-- `regs_loads_stores.md:336` (L1102-L1102) — A run of independent member stores in a reset function (28 default values in `TUnk7F226548::Unk12`)
+- `regs_loads_stores.md:336` (L1102-L1102) — A run of independent member stores in a reset function (28 default values in `ASplashParticles::Unk12`)
 - `regs_loads_stores.md:339` (L1103-L1103) — A block of independent local computations (positions from a rectangle and margins) has one source or
 - `regs_loads_stores.md:342` (L1104-L1105) — A field read through an inline accessor (`oOffset.GetWidth()`) uses the object's address register (`
 - `regs_loads_stores.md:347` (L1126-L1126) — Order of locals decides which saved register each loop constant gets.

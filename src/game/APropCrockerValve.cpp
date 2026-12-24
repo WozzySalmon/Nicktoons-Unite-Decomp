@@ -9,8 +9,8 @@
 #include "game/APropCrockerValve.h"
 #include "game/ACameraCollisionEdge.h"
 #include "game/AAnimatableObject.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195D14.h"
+#include "game/AGameplayData.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195DB8.h"
 #include "game/APlayerEntity.h"
 #include "toshi/TPString8Static.h"
@@ -68,9 +68,9 @@ void APropCrockerValve::Tick(TFLOAT a_fDeltaTime)
     if (CanBeFrozen() != 0 && m_iUnk180 == 0) {
         TBOOL bNear = TFALSE;
         for (TINT i = 0; i < 4; i++) {
-            APlayerEntity *pPlayer = TUnk80195D14::ms_pSingleton->GetPlayer(i);
+            APlayerEntity *pPlayer = APlayerManager::ms_pSingleton->GetPlayer(i);
             if (pPlayer != TNULL && pPlayer->IsPlayerControlled() == 1) {
-                TUnk8019599CInner *pInner = TUnk8019599C::ms_pSingleton->m_pUnk20;
+                APlayerData *pInner = AGameplayData::ms_pSingleton->m_pUnk20;
                 TVector4 *pTranslation = &m_vTranslation;
                 TFLOAT fX = m_vTranslation.x - pPlayer->m_vTranslation.x;
                 TFLOAT fZ = pTranslation->z - pPlayer->m_vTranslation.z;

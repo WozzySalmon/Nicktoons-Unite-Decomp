@@ -9,7 +9,7 @@
 TDEFINE_CLASS(AActorCarl, ANTWorldEntityAnimated, 0x10000, 16);
 
 AActorCarl::AActorCarl()
-    : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SS_Carl"))
+    : ANTWorldEntityAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "SS_Carl"))
 {
     SetVisible(1);
 }

@@ -105,7 +105,7 @@ ANTWorldEntity *GetHitEntity(void *a_pResult)
     TObject &rObject = *((ACollisionObject *)a_pResult)->m_pUnk34;
     return &static_cast<ANTWorldEntity &>(rObject);
 }
-TUnk7F0649Hit *TUnk7F063540Hits::Back()
+ACollisionHitRecord *ACollisionHitList::Back()
 {
     return &m_aHits[m_iCount - 1];
 }

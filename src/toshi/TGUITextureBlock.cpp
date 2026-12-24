@@ -15,7 +15,7 @@ static TPString8Static s_strTexture("texture");
 static TPString8Static s_strAllowTransparent("allow_transparent");
 
 TGUITextureBlock::TGUITextureBlock()
-    : PPropertyBlock(TPString8::Create(TUnk80196050::GetTPString8Pool(), "textures"), Priority(1))
+    : PPropertyBlock(TPString8::Create(TStringPools::GetTPString8Pool(), "textures"), Priority(1))
 {
 }
 

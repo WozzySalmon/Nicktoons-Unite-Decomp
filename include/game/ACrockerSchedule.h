@@ -29,6 +29,6 @@ public:
 };
 
 // The schedule definitions built by InitialiseClass.
-extern TUnk7F1C27E4Table<14> g_oUnkCrockerScheduleTable;
+extern AAIScheduleTable<14> g_oUnkCrockerScheduleTable;
 
 #endif

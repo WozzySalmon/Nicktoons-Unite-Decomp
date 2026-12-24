@@ -84,7 +84,7 @@ void APickupSphere::Activate()
         TBOOL bUnk = (m_oUnk1A0.m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
-                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL) {
                     m_iUnk234 = 0;
@@ -116,7 +116,7 @@ void APickupSphere::Deactivate()
         m_aUnk180[1]->SetVisible(0);
         m_aUnk180[1]->SetPosition(m_vUnk140);
     }
-    TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+    AGroundParticle *pObj = &m_oUnk1A0;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk != 0)
         pObj->ReleaseParticle();
@@ -165,7 +165,7 @@ void APickupSphere::Tick(TFLOAT a_fDeltaTime)
 void APickupSphere::UpdateSpherePosition(TFLOAT a_fUnk)
 {
     TVector4 vPos = m_vTranslation;
-    TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+    AGroundParticle *pObj = &m_oUnk1A0;
     TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
     if (bUnk)
         pObj->UpdateAt(vPos, a_fUnk);
@@ -202,11 +202,11 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
 
     ANTWorldEntity::OnVisibilityChanged(a_bOn);
     if (a_bOn != 0) {
-        TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+        AGroundParticle *pObj = &m_oUnk1A0;
         TBOOL bUnk = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk == 0) {
             if (lbl_80195BC8 == TNULL) {
-                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;
@@ -224,7 +224,7 @@ void APickupSphere::OnVisibilityChanged(TBOOL a_bOn)
     }
 
     if (lbl_80195BC8 != TNULL) {
-        TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+        AGroundParticle *pObj = &m_oUnk1A0;
         TBOOL bUnk2 = (pObj->m_pParticle != TNULL) ? TTRUE : TFALSE;
         if (bUnk2 != 0)
             pObj->ReleaseParticle();
@@ -246,7 +246,7 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
 
     if (a_iUnk != 0) {
         if ((m_ucUnkB8 & 0x10) != 0 && lbl_80195BC8 != TNULL) {
-            TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+            AGroundParticle *pObj = &m_oUnk1A0;
             TBOOL bUnk = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
             if (bUnk != 0) {
                 pObj->ReleaseParticle();
@@ -265,11 +265,11 @@ void APickupSphere::SetPickupFrozen(TINT a_iUnk)
     }
 
     if ((m_ucUnkB8 & 0x10) != 0) {
-        TUnk7F1E8F14 *pObj = &m_oUnk1A0;
+        AGroundParticle *pObj = &m_oUnk1A0;
         TBOOL bUnk2 = (pObj->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bUnk2 == 0) {
             if (lbl_80195BC8 == TNULL) {
-                AParticleSystemGeneric *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(
+                AParticleSystemGeneric *pEffect = AParticleManager::ms_pSingleton->StartEffect(
                     lbl_80196F40, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
                 if (pEffect == TNULL)
                     return;

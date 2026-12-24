@@ -9,7 +9,7 @@
 
 class AEntityParams;
 class TUnk7F16A9E8;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // A shakable world prop (0x1D0 bytes, 16-aligned). It builds pickups from the
 // "Target" property when a player reaches it and hands them the player's
@@ -37,7 +37,7 @@ public:
     const TCHAR *UnkStripped() TSTRIPPED;
     void LoadTargets(AEntityParams *a_pProperties); // fn_7F16A690
 
-    TUnk7F022F6C *m_pUnk170;            // 0x170: the named animation
+    ANamedAnimation *m_pUnk170;            // 0x170: the named animation
     TPString8 m_strUnk174;              // 0x174: "Type"
     TINT m_iUnk178;                     // 0x178: "NoOfPickups"
     TINT m_iUnk17C;                     // 0x17C

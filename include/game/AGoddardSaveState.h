@@ -5,7 +5,7 @@
 #include "game/ANTGameState.h"
 #include "toshi/TPString8.h"
 #include "toshi/TString16.h"
-#include "game/TUnk7F0147DC.h"
+#include "game/AQuestionDialogState.h"
 #include "game/SaveLoadSKU.h"
 
 class AGoddardSaveState;
@@ -38,31 +38,31 @@ public:
 // The menu that asks where to save (0xB4 bytes, constructor fn_7F00F70C).
 // 0xB4 bytes: the slot-select state's TMalloc(0xB4) before fn_7F00F70C
 // proves this size; the members beyond the parent are not read here.
-class TUnk7F00F70C : public SaveLoadSKU {
+class ASavePrompt : public SaveLoadSKU {
 public:
     // Code in game/Unk7F00F70C.cpp: *a_pAnswer becomes 1, 2 (result -8) or
     // 0 when the base is done.
-    TUnk7F00F70C(TINT *a_pAnswer, ASaveFile *a_pMemory);
-    virtual ~TUnk7F00F70C();
+    ASavePrompt(TINT *a_pAnswer, ASaveFile *a_pMemory);
+    virtual ~ASavePrompt();
     virtual void OnRemoval();
 
     TINT *m_pAnswerAC;        // 0xAC
     ASaveFile *m_pMemoryB0;// 0xB0
 };
 
-class TUnk7F00D59C;
+class ASaveLoadScreen;
 
-// The object the main menu's save/load screen (TUnk7F00D59C) opens for
+// The object the main menu's save/load screen (ASaveLoadScreen) opens for
 // its save entry (0xB4 bytes, game/Unk7F00F598.cpp): when the base is
 // done, the screen goes to the step for its result, or (result 1) to the
-// save screen TUnk7F00F7F0.
+// save screen ASaveGameScreen.
 class TUnk7F00F598 : public SaveLoadSKU {
 public:
-    TUnk7F00F598(TUnk7F00D59C *a_pScreen, ASaveFile *a_pMemory);
+    TUnk7F00F598(ASaveLoadScreen *a_pScreen, ASaveFile *a_pMemory);
     virtual void OnRemoval();
     virtual ~TUnk7F00F598();
 
-    TUnk7F00D59C *m_pScreen;   // 0xAC
+    ASaveLoadScreen *m_pScreen;   // 0xAC
     ASaveFile *m_pMemory;   // 0xB0
 };
 

@@ -1,4 +1,4 @@
-// Unit 0x7F1F8870-0x7F1F9CB0: TUnk7F1F8870 (include/game/TUnk7F1F8870.h), the
+// Unit 0x7F1F8870-0x7F1F9CB0: APowerupEffect (include/game/APowerupEffect.h), the
 // effect slots of the special-effect manager: the three orbiting models of the
 // damage boost, unlimited power and invulnerability power-ups, and the light
 // columns of the health and power pick-ups. The unit owns the .ctors and
@@ -8,13 +8,13 @@
 #include "toshi/TPString8Static.h"
 #include "toshi/TMath.h"
 #include "toshi/TMatrix44.h"
-#include "game/TUnk7F1F8870.h"
+#include "game/APowerupEffect.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AParticle.h"
 #include "game/AParticleEmitter.h"
 #include "game/AParticleSystemGeneric.h"
 #include "game/ANTCharEntity.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 
 extern const TFLOAT lbl_801984C8 __asm__("lbl_801984C8");
 extern const TFLOAT lbl_801984D0 __asm__("lbl_801984D0");
@@ -33,7 +33,7 @@ extern TPString8 lbl_801971A8;
 // in the unit reads it.
 TPString8Static g_strUnk8012D340 __asm__("lbl_8012D340") = "anim_up";
 
-TUnk7F1F8870::TUnk7F1F8870()
+APowerupEffect::APowerupEffect()
     : m_pOwner(TNULL)
     , m_uiUnk10(0)
 {
@@ -44,12 +44,12 @@ TUnk7F1F8870::TUnk7F1F8870()
         m_apSystems[i] = TNULL;
 }
 
-TUnk7F1F8870::~TUnk7F1F8870()
+APowerupEffect::~APowerupEffect()
 {
     Stop();
 }
 
-void TUnk7F1F8870::Start(TINT a_iType, void *a_pUnk)
+void APowerupEffect::Start(TINT a_iType, void *a_pUnk)
 {
     m_pOwner = (ANTCharEntity *)a_pUnk;
     m_uiUnk10 = a_iType;
@@ -113,12 +113,12 @@ void TUnk7F1F8870::Start(TINT a_iType, void *a_pUnk)
 }
 
 // Whether an effect has its particle (the name is a guess).
-static inline TBOOL IsRunning(const TUnk7F1E8F14 &a_rcEffect)
+static inline TBOOL IsRunning(const AGroundParticle &a_rcEffect)
 {
     return a_rcEffect.m_pParticle != TNULL;
 }
 
-void TUnk7F1F8870::Update(TFLOAT a_fDeltaTime)
+void APowerupEffect::Update(TFLOAT a_fDeltaTime)
 {
     TINT i;
     switch ((TINT)m_uiUnk10) {
@@ -231,16 +231,16 @@ void TUnk7F1F8870::Update(TFLOAT a_fDeltaTime)
     }
     }
 }
-void TUnk7F1F8870::Stop()
+void APowerupEffect::Stop()
 {
     for (TINT i = 0; i < 3; i++) {
         if (m_aoModels[i]) {
             AModelInstance *pModel = m_aoModels[i].Get();
             m_aoModels[i] = (AModelInstance *)TNULL;
-            TUnk7F05EF50::ms_pUnk801958A0->DestroyInstance(pModel);
+            AModelManager::ms_pUnk801958A0->DestroyInstance(pModel);
         }
     }
-    TUnk7F1E8F14 *pEffect = &m_aoEffects[0];
+    AGroundParticle *pEffect = &m_aoEffects[0];
     for (TINT i = 0; i < 2; i++, pEffect++) {
         TBOOL bEffect = (pEffect->m_pParticle != 0) ? TTRUE : TFALSE;
         if (bEffect == 1)
@@ -265,15 +265,15 @@ void TUnk7F1F8870::Stop()
     m_uiUnk10 = 0;
 }
 
-void TUnk7F1F8870::CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel)
+void APowerupEffect::CreateOrbitModels(const TPString8 *a_pName, const TString8 &a_rModel)
 {
     if (a_pName != TNULL)
-        m_apSystems[0] = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        m_apSystems[0] = AParticleManager::ms_pSingleton->StartEffect(*a_pName, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
     else
         m_apSystems[0] = TNULL;
     if (!a_rModel.IsEmpty()) {
         for (TINT i = 0; i < 3; i++) {
-            m_aoModels[i] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(a_rModel);
+            m_aoModels[i] = AModelManager::ms_pUnk801958A0->CreateInstance(a_rModel);
             m_aoModels[i]->SetVisible(1);
             m_aoModels[i]->SetBlendModeAlpha();
         }
@@ -283,19 +283,19 @@ void TUnk7F1F8870::CreateOrbitModels(const TPString8 *a_pName, const TString8 &a
     }
 }
 
-void TUnk7F1F8870::CreateEffects(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
+void APowerupEffect::CreateEffects(const TPString8 *a_pName1, const TPString8 *a_pName2, const TVector4 *a_pColour,
                                const TPString8 *a_pName3, const TCHAR *a_szModel)
 {
     AParticle *pParticle;
-    TUnk7F1E8F14 *pEffect;
+    AGroundParticle *pEffect;
     AParticleEmitter *pEmitter = TNULL;
     if (a_pName1 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(*a_pName1, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             m_pEmitter = pSystem->GetEmitter(*a_pName1);
     }
     if (a_pName2 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName2, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(*a_pName2, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName2);
         if (pEmitter) {
@@ -310,7 +310,7 @@ void TUnk7F1F8870::CreateEffects(const TPString8 *a_pName1, const TPString8 *a_p
     }
     pEmitter = TNULL;
     if (a_pName3 != TNULL) {
-        AParticleSystemGeneric *pSystem = TUnk7F21D4E8::ms_pSingleton->StartEffect(*a_pName3, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
+        AParticleSystemGeneric *pSystem = AParticleManager::ms_pSingleton->StartEffect(*a_pName3, TVector4::VEC_ZERO, TVector4::VEC_NEGY, TTRUE);
         if (pSystem)
             pEmitter = pSystem->GetEmitter(*a_pName3);
         if (pEmitter) {
@@ -324,7 +324,7 @@ void TUnk7F1F8870::CreateEffects(const TPString8 *a_pName1, const TPString8 *a_p
         }
     }
     if (a_szModel != TNULL) {
-        m_aoModels[0] = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(TString8(a_szModel, 0));
+        m_aoModels[0] = AModelManager::ms_pUnk801958A0->CreateInstance(TString8(a_szModel, 0));
         m_aoModels[0]->SetVisible(1);
         m_aoModels[0]->SetBlendModeAlpha();
     }

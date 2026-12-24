@@ -3,9 +3,9 @@
 
 #include "game/AHudElement.h"
 #include "game/TUnk24.h"
-#include "game/TUnk7F018898.h"
+#include "game/APictureHudElement.h"
 #include "game/T2GUIElement.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
 #include "toshi/TEvent.h"
 #include "toshi/TGUIDisplayContext.h"
@@ -96,16 +96,16 @@ public:
     static void *ms_pValue __asm__("lbl_801956C4");
 };
 
-// The walk-bar's parent (game/TUnk7F017890.cpp): a TUnk7F018898-derived
+// The walk-bar's parent (game/AWalkBarHudElement.cpp): a APictureHudElement-derived
 // class (0xC4 bytes) whose constructor is fn_7F017890 and whose destructor
 // is fn_7F01792C. Its vtable (lbl_80046618) overrides slots 6-10 and 12 of
-// TUnk7F018898's. It shows a background ("WalkerBackground") and a bar
+// APictureHudElement's. It shows a background ("WalkerBackground") and a bar
 // ("WalkerBar") as four pictures.
-class TUnk7F038C88;
-class TUnk7F017890 : public TUnk7F018898 {
+class AGUIPicture;
+class AWalkBarHudElement : public APictureHudElement {
 public:
-    TUnk7F017890(void *a_pUnk);
-    virtual ~TUnk7F017890();
+    AWalkBarHudElement(void *a_pUnk);
+    virtual ~AWalkBarHudElement();
 
     virtual TBOOL OnAttach();                  // slot 6
     virtual void OnDetach();                   // slot 7
@@ -124,11 +124,11 @@ public:
     ANTCharEntity *m_pUnk88;      // 0x88
     void *m_p8C;                  // 0x8C
     void *m_p90;                  // 0x90
-    TUnk7F038C88 *m_pUnk94;       // 0x94
-    TUnk7F038C88 *m_pUnk98;       // 0x98
+    AGUIPicture *m_pUnk94;       // 0x94
+    AGUIPicture *m_pUnk98;       // 0x98
     TINT m_iUnk9C;                // 0x9C: not set here
-    TUnk7F038C88 *m_pUnkA0;       // 0xA0
-    TUnk7F038C88 *m_pUnkA4;       // 0xA4
+    AGUIPicture *m_pUnkA0;       // 0xA0
+    AGUIPicture *m_pUnkA4;       // 0xA4
     TVector2 m_vUnkA8;            // 0xA8
     TFLOAT m_fUnkB0;              // 0xB0
     TFLOAT m_fUnkB4;              // 0xB4
@@ -137,13 +137,13 @@ public:
     TFLOAT m_fUnkC0;              // 0xC0
 };
 
-// The JellyFishHarvester's walk-bar (game/TUnk7F01C4FC.cpp, vtable
-// _vt.12TUnk7F01C4FC). AEnemyBoss keeps one as its HUD element and calls slot 12
+// The JellyFishHarvester's walk-bar (game/AHarvesterWalkBar.cpp, vtable
+// _vt.17AHarvesterWalkBar). AEnemyBoss keeps one as its HUD element and calls slot 12
 // with 0 (attached) and 1 (damaged).
-class TUnk7F01C4FC : public TUnk7F017890 {
+class AHarvesterWalkBar : public AWalkBarHudElement {
 public:
-    TUnk7F01C4FC(void *a_pUnk);
-    virtual ~TUnk7F01C4FC();
+    AHarvesterWalkBar(void *a_pUnk);
+    virtual ~AHarvesterWalkBar();
 
     // Ignores its object: tests whether the current sequence state is an
     // ASSeqState (the object pointer is in r3 at the call).

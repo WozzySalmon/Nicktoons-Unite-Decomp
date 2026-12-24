@@ -9,7 +9,7 @@ class TPString8;
 class TUnk7F0BF9E4;
 class TVector4;
 class AEntityParams;
-class TUnkRecordArray;
+class ACharCollisionHits;
 // The state block of a trail (0x30 bytes, cleared when made).
 struct TUnkTrailState {
     TINT m_iOn;          // 0x0
@@ -144,10 +144,10 @@ public:
     // Moves by a_rcMove against the world: returns the move made, writes the
     // new position to a_rvPosition and the hits to a_pHits when it is not
     // TNULL (AGndMotorComponent's AGndMotorComponent::UpdatePlayerVelocity passes TNULL once).
-    TVector4 MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, TUnkRecordArray *a_pHits);
+    TVector4 MoveAndCollide(TVector4 a_vMove, TVector4 &a_rvPosition, ACharCollisionHits *a_pHits);
     // The slide along the walls hit by a_rvMove from a_rcStart (up to 10
     // normals); returns whether a move is left.
-    TBOOL SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, TUnkRecordArray *a_pHits);
+    TBOOL SlideAlongWalls(const TVector4 &a_rcStart, TVector4 &a_rvMove, ACharCollisionHits *a_pHits);
     TINT CanGrow();
     // Returns the state it settles on.
     TINT ChooseKnockbackState(TINT a_iState, TINT a_iSet, const TVector4 *a_pTarget);

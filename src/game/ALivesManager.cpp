@@ -1,0 +1,82 @@
+// Unit 0x7F1C5420-0x7F1C55BC: ALivesManager.
+#include <new>
+#include "toshi/TObject.h"
+#include "toshi/TArray.h"
+#include "game/TUnk80195918.h"
+#include "game/ACameraController.h"
+#include "game/AApplication.h"
+#include "game/TUnk7F1C27E4.h"
+#include "game/AAITargetRegistry.h"
+#include "game/ASubquestItemManager.h"
+#include "game/APlayerEntity.h"
+#include "game/APlayerBehaviour.h"
+#include "game/APlayerManager.h"
+#include "game/AAINetwork.h"
+#include "game/AJoinManager.h"
+#include "game/ASoundManager.h"
+#include "game/AAISchedule.h"
+#include "game/AHudData.h"
+#include "game/APlayerInputComponent.h"
+#include "game/ALivesManager.h"
+#include "game/AGameplayData.h"
+#include "toshi/TStringManager.h"
+#include "game/ATokenManager.h"
+#include "toshi/TUtil.h"
+#include "game/AInputDeviceManager.h"
+#include "toshi/TMath.h"
+
+ALivesManager::ALivesManager()
+{
+    LoadFromSave();
+}
+
+ALivesManager::~ALivesManager()
+{
+    ms_pSingleton = TNULL;
+}
+
+void ALivesManager::AddLives(TINT a_iValue)
+{
+    m_iUnk4 += a_iValue;
+    StoreToSave();
+}
+
+void ALivesManager::RemoveLives(TINT a_iValue)
+{
+    if (ms_bUnk80195D10 == 0) {
+        m_iUnk4 -= a_iValue;
+        StoreToSave();
+    }
+}
+
+void ALivesManager::LoadFromSave()
+{
+    m_iUnk4 = g_oTheApp.m_pUnk6C->m_aUnk00[1];
+}
+
+void ALivesManager::Reset()
+{
+    m_iUnk4 = AGameplayData::ms_pSingleton->m_pUnk20->m_iUnk64;
+    StoreToSave();
+}
+
+TBOOL ALivesManager::IsOut()
+{
+    return m_iUnk4 < 0;
+}
+
+TINT ALivesManager::GetLives()
+{
+    return ms_bUnk80195D10 != 0 ? 99 : m_iUnk4;
+}
+
+void ALivesManager::SetInfiniteLives(TBOOL a_bValue)
+{
+    ms_bUnk80195D10 = a_bValue;
+}
+
+void ALivesManager::StoreToSave()
+{
+    AGameProgress *pData = g_oTheApp.m_pUnk6C;
+    pData->m_aUnk00[1] = TArray<TINT>::TArrayMax(0, m_iUnk4);
+}

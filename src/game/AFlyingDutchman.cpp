@@ -12,7 +12,7 @@
 #include "game/AModelInstance.h"
 #include "game/AAnimatableObject.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk80195D88.h"
+#include "game/AFollowerEffectManager.h"
 #include "game/AApplication.h"
 #include "game/ASSeqState.h"
 
@@ -45,11 +45,11 @@ void AFlyingDutchman::Tick(TFLOAT a_fDeltaTime)
     TBOOL bLit = (m_ucUnkB8 & 0x10) >> 4;
     if (bLit) {
         if (m_iUnk4C0 == 0) {
-            TUnk80195D88::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 3.0f);
+            AFollowerEffectManager::ms_pSingleton->AddFollower(this, GetHalfSize()->y * 3.0f);
             m_iUnk4C0 = 1;
         }
     } else if (m_iUnk4C0 == 1) {
-        TUnk80195D88::ms_pSingleton->RemoveFollower(this);
+        AFollowerEffectManager::ms_pSingleton->RemoveFollower(this);
         m_iUnk4C0 = bLit;
     }
 }

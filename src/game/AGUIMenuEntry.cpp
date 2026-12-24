@@ -1,0 +1,44 @@
+// Unit 0x7F038B90-0x7F038C88: AGUIMenuEntry.
+#include <new>
+#include "toshi/TRenderName.h"
+#include "game/AApplication.h"
+
+// ---- AGUIMenuEntry: the base of the menu elements ----
+
+AGUIMenuEntry::AGUIMenuEntry()
+{
+    m_bEnabled = TTRUE;
+    m_pUnk4C = this;
+    m_pUnk50 = this;
+}
+
+AGUIMenuEntry::~AGUIMenuEntry() {}
+
+void AGUIMenuEntry::Highlight() {}
+
+void AGUIMenuEntry::Unhighlight() {}
+
+void AGUIMenuEntry::UpdateEntry(TFLOAT a_fUnk) {}
+
+TINT AGUIMenuEntry::Unk14(const TUINT32 *a_puiFlags)
+{
+    TUINT32 uiFlags = *a_puiFlags;
+    if (uiFlags & 0x20)
+        return 2;
+    if (uiFlags & 0x10)
+        return 1;
+    return 0;
+}
+
+void AGUIMenuEntry::LinkAfter(AGUIMenuEntry *a_pOther)
+{
+    m_pUnk50 = a_pOther;
+    m_pUnk4C = a_pOther->m_pUnk4C;
+    a_pOther->m_pUnk4C = this;
+    m_pUnk4C->m_pUnk50 = this;
+}
+
+void AGUIMenuEntry::SetEnabled(TBOOL a_bEnabled)
+{
+    m_bEnabled = a_bEnabled;
+}

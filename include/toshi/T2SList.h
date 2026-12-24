@@ -63,7 +63,7 @@ public:
     };
 
     // By value, as in OpenToshi: the iterator End() returns is destroyed in a
-    // loop's test, which leaves a zero there (TUnk7F05EF50's job loop).
+    // loop's test, which leaves a zero there (AModelManager's job loop).
     Iterator Begin() const { return Iterator(T2GenericSList::Begin()); }
     Iterator End() const { return Iterator(T2GenericSList::End()); }
     // Typed, as in OpenToshi (AAINetwork's path searches need them: through

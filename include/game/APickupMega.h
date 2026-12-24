@@ -9,7 +9,7 @@
 
 class TPString8;
 class TUnk7F18AF44;
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The 0x2E0-byte parent of APickupMegaHealth. Its unit,
 // game/Unk7F14562C.cpp, is not decompiled yet; its constructor is
@@ -43,7 +43,7 @@ public:
     // APickupUnlimitedPower reads the counted model through it (lwz 0x240,
     // then lwz 0x3C): a pointer, not an embedded object.
     AAnimatableObject *m_pUnk240;    // 0x240
-    TUnk7F022F6C *m_pUnk244; // 0x244: its named animation
+    ANamedAnimation *m_pUnk244; // 0x244: its named animation
     TUnk7F14746C m_aUnk248[7]; // 0x248..0x2D3
     TFLOAT m_fUnk2D4;          // 0x2D4
     TUINT8 m_aUnk2D8[8];       // 0x2D8..0x2DF

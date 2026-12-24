@@ -3,7 +3,7 @@
 
 #include "game/AAIBehaviour.h"
 class ANTCharEntity;
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAIEnemyNode.h"
 #include "game/ATeleportSearch.h"
 
 class TUnk80195B28Inner;
@@ -32,8 +32,8 @@ public:
     virtual TBOOL HandleTaskStart(TINT a_iArg1, TINT a_iArg2); // slot 33
     virtual void HandleMessage(TObject *a_pSender, TINT a_iId, const TVector4 &a_rcUnk); // slot 35
     virtual void UpdateEnvironment(); // slot 36
-    virtual void SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget); // slot 40
-    virtual TUnk7F0AEBDCNode *ChooseEnemy(); // slot 41
+    virtual void SetSelectedEnemy(AAIEnemyNode *a_pTarget); // slot 40
+    virtual AAIEnemyNode *ChooseEnemy(); // slot 41
     virtual TINT IsEnemy(ANTCharEntity *a_pEntity); // slot 42
     virtual TFLOAT GetThreatWeight(ANTWorldEntity *a_pEnemy); // slot 43
     virtual TFLOAT GetCombatFollowDistance(); // slot 44

@@ -23,7 +23,7 @@ public:
         TINT Index() const { return m_iIndex; }
 
         // Empty, but declared, as in the other containers: a destroyed iterator
-        // leaves a zero in a register behind it (TUnk7F018898::OnDetach).
+        // leaves a zero in a register behind it (APictureHudElement::OnDetach).
         ~Iterator() {}
 
         // TNULL once the iteration has ended (index -1).
@@ -38,7 +38,7 @@ public:
         // Written through ==, as OpenBarnyard has it: a loop on `it != end`
         // then keeps its test at the bottom without a materialised TBOOL
         // (PProperties::Sort, TGUIWindow::DeserialiseStateSlaves). Both
-        // return a real bool: TUnk7F018898::OnDetach materialises the
+        // return a real bool: APictureHudElement::OnDetach materialises the
         // test with xori (the negation of a bool).
         bool operator!=(const Iterator &a_rIt) const { return !(*this == a_rIt); }
         bool operator==(const Iterator &a_rIt) const { return m_iIndex == a_rIt.m_iIndex; }
@@ -196,7 +196,7 @@ public:
     T &Pop() { return m_pData[--m_iNumElements]; }
 
     // The element is stored through operator[] after the count has grown
-    // (TUnk7F018898::AddPicture).
+    // (APictureHudElement::AddPicture).
     void Push(const T &a_rElement)
     {
         GrowBy(1);

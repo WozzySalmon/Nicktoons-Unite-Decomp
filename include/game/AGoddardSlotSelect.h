@@ -9,15 +9,15 @@
 #include "toshi/T2Locale.h"
 #include "game/ALoadingScreenState.h"
 #include "game/TUnk7F0124B0.h"
-#include "game/TUnk8019565C.h"
-#include "game/TUnk7F20EFA4.h"
+#include "game/AHudData.h"
+#include "game/AGUIMenu.h"
 #include "game/AApplication.h"
 
 class PPropertyValue;
 class T2GUITextureSection;
-class TUnk7F00F70C;
+class ASavePrompt;
 
-class TUnk7F0147DC;
+class AQuestionDialogState;
 class ASaveFile;
 
 // The callback record written by fn_7F1D8838 and passed to fn_7F20F8C4.
@@ -28,7 +28,7 @@ public:
 };
 
 typedef void (*TUnk7F1D8838CallbackFn)(TUnk7F1D8838Data *);
-void AddSaveSlotEntry(TUnk7F20EFA4 *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("AddSaveSlotEntry__12TUnk7F20EFA4PC12TUnk7F1D7E78PFPv_vPv");
+void AddSaveSlotEntry(AGUIMenu *a_pMenu, void *a_p0, TUnk7F1D8838CallbackFn a_pCallback, TUnk7F1D8838Data *a_pData) __asm__("AddSaveSlotEntry__8AGUIMenuPC12TUnk7F1D7E78PFPv_vPv");
 
 // The save-slot selection state of a Goddard game (0x354 bytes). Its code is
 // in src/game/AGoddardSlotSelect.cpp. The overrides take their names from
@@ -59,7 +59,7 @@ public:
     TUnk7F1D8838Data m_aCallback[3];      // 0x128
     AGoddardSaveState *m_pState140;   // 0x140
     TINT m_iStep144;                  // 0x144
-    TUnk7F20EFA4 *m_pMenu148;         // 0x148
+    AGUIMenu *m_pMenu148;         // 0x148
     T2GUIElement *m_pElement14C;    // 0x14C
     TUnk7F0124B0 m_oProp150;          // 0x150
     TUnk7F0124B0 m_oProp1D0;          // 0x1D0

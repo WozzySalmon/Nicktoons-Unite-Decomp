@@ -4,7 +4,7 @@
 #include "game/SaveLoad.h"
 #include "game/GCSaveLoadState.h"
 
-class TUnk7F203B2C;
+class AButtonHint;
 class ASaveFile;
 class T2GUIRectangle;
 class T2GUITextBox;
@@ -83,7 +83,7 @@ public:
     TINT m_iUnk9C;                 // 0x9C
     TINT m_iUnkA0;                 // 0xA0
     T2GUIRectangle *m_pBackground;   // 0xA4
-    TUnk7F203B2C *m_pUnkA8;        // 0xA8
+    AButtonHint *m_pUnkA8;        // 0xA8
 
     static SaveLoadSKU *ms_pSingleton;
 };

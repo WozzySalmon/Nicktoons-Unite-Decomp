@@ -12,7 +12,7 @@
 
 // The task table at 0x80197ECC is built by another unit; these two small
 // constants are defined here, as the original's sda21 accesses show.
-extern const TUnk7F1C2378Pair lbl_80197ECC[] __asm__("lbl_80197ECC");
+extern const AAITask lbl_80197ECC[] __asm__("lbl_80197ECC");
 extern const TINT lbl_80197ED4[2] __asm__("lbl_80197ED4");
 extern const TINT lbl_80197EDC[1] __asm__("lbl_80197EDC");
 
@@ -28,50 +28,50 @@ TObject *ACrockerSchedule::CreateTObjectInPlace(void *a_pPtr) { return new (a_pP
 void ACrockerSchedule::InitialiseClass()
 {
     // The task tables of the fourteen schedules, in .rodata order.
-    static const TUnk7F1C2378Pair s_aCrockerFallTasks[5] = {
+    static const AAITask s_aCrockerFallTasks[5] = {
         {0x9A, 0.0f}, {0x9B, 1.0f}, {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerFallTasks2[3] = {
+    static const AAITask s_aCrockerFallTasks2[3] = {
         {0xA4, 0.0f}, {0xA5, 0.0f}, {0xA6, 4.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerSpawnTasks[2] = {
+    static const AAITask s_aCrockerSpawnTasks[2] = {
         {0x9D, 0.0f}, {0xA2, 2.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerPattern3Tasks[2] = {
+    static const AAITask s_aCrockerPattern3Tasks[2] = {
         {0x9D, 0.0f}, {0xA0, 2.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerPattern1Tasks[8] = {
+    static const AAITask s_aCrockerPattern1Tasks[8] = {
         {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA9, 0.0f}, {0xA7, 0.0f},
         {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f}, {0x9E, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks[8] = {
+    static const AAITask s_aCrockerStage1Tasks[8] = {
         {0xA4, 0.0f}, {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f},
         {0xA7, 0.0f}, {0xA2, 2.0f}, {0xA9, 0.0f}, {0xA8, 0.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerRecoilTasks[2] = {
+    static const AAITask s_aCrockerRecoilTasks[2] = {
         {7, 0.0f}, {9, 1.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks2[2] = {
+    static const AAITask s_aCrockerStage1Tasks2[2] = {
         {0x9D, 0.0f}, {0xA0, 2.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage1Tasks3[6] = {
+    static const AAITask s_aCrockerStage1Tasks3[6] = {
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
         {0x9D, 0.0f}, {0x9F, 3.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage2Tasks[6] = {
+    static const AAITask s_aCrockerStage2Tasks[6] = {
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
         {0x9D, 0.0f}, {0xA1, 2.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage2Tasks2[12] = {
+    static const AAITask s_aCrockerStage2Tasks2[12] = {
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
         {0x9D, 0.0f}, {0x9F, 3.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA1, 2.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage3Tasks[8] = {
+    static const AAITask s_aCrockerStage3Tasks[8] = {
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0xA0, 2.0f},
         {0x9D, 0.0f}, {0xA0, 2.0f}, {0x9D, 0.0f}, {0x9F, 3.0f},
     };
-    static const TUnk7F1C2378Pair s_aCrockerStage3Tasks2[2] = {
+    static const AAITask s_aCrockerStage3Tasks2[2] = {
         {0x9D, 0.0f}, {0xA0, 2.0f},
     };
 
@@ -323,4 +323,4 @@ TClass ACrockerSchedule::ms_oClass("ACrockerSchedule", &AEnemySchedule::ms_oClas
                                     ACrockerSchedule::DeinitialiseClass,
                                     0x10000, sizeof(ACrockerSchedule), 4);
 
-TUnk7F1C27E4Table<14> g_oUnkCrockerScheduleTable;
+AAIScheduleTable<14> g_oUnkCrockerScheduleTable;

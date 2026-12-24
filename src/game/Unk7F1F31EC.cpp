@@ -5,7 +5,7 @@
 #include "game/TUnk7F1F31EC.h"
 
 TUnk7F1F31EC::TUnk7F1F31EC()
-    : TUnk7F1ED53C(TString8("fx_dpshieldimpact"), 1.25f)
+    : AShieldEffect(TString8("fx_dpshieldimpact"), 1.25f)
 {
 }
 

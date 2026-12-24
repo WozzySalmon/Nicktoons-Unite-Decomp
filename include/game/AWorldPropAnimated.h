@@ -6,7 +6,7 @@
 
 #include "toshi/TPString8.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // An animated world prop (0x170 bytes), with ATriggerUtil at 0x150: the doors
 // derive from it. Its source is src/game/AWorldPropAnimated.cpp. Its main
@@ -25,9 +25,9 @@ public:
     // Builds the named animation and returns it (AActorBoxGhost keeps it at
     // 0x178). The name is passed by value: the caller adds the reference and
     // the callee releases it.
-    TUnk7F022F6C *CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop);
+    ANamedAnimation *CreateNamedAnimation(TPString8 a_strName, TFLOAT a_fSpeed, TINT a_bLoop);
     // Removes an animation CreateNamedAnimation built from the set and deletes it.
-    TBOOL DeleteNamedAnimation(TUnk7F022F6C *a_pAnimation);
+    TBOOL DeleteNamedAnimation(ANamedAnimation *a_pAnimation);
 
     // Glows (the model's colour at 0x50) while it is phaseable and a player
     // that is phasing is near.

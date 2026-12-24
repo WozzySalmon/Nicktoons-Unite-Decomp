@@ -11,9 +11,9 @@
 #include "game/AAnimatableObject.h"
 #include "game/AProjectile.h"
 #include "game/AProjectilePocketPoofer.h"
-#include "game/TUnk8019599C.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk80195C40.h"
+#include "game/AGameplayData.h"
+#include "game/AProjectileManager.h"
+#include "game/AWeaponManager.h"
 #include "game/AWeaponFlareGunImpl.h"
 #include "game/AWeaponGhostFist.h"
 #include "game/ANTWorldEntity.h"
@@ -115,11 +115,11 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     TMatrix44 oMatrix;
     m_pUnk1C->GetModelRef()->GetBoneMatrix(m_iUnk30, oMatrix);
     oPos = oMatrix.GetTranslation();
-    TFLOAT fSpeed = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk6C;
+    TFLOAT fSpeed = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk6C;
     TVector4 oDirection = a_rVec * fSpeed;
     oDirection.w = 1.0f;
 
-    TUnk7F16D7CC *pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
+    TUnk7F16D7CC *pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
     if (pOwner != TNULL) {
         ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
         if (a_bUnk == 1)
@@ -128,9 +128,9 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
 
     // The guard and the value are the unit's two words at 0x80197458.
     static TFLOAT s_fSin = Unk7F312390(
-        TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk48 * 0.017453294f);
+        AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk48 * 0.017453294f);
 
-    TINT iType = TUnk80195C40::ms_pSingleton->GetLevel(TUnk80195C40::GetWeaponOwner(0xC), 0xC);
+    TINT iType = AWeaponManager::ms_pSingleton->GetLevel(AWeaponManager::GetWeaponOwner(0xC), 0xC);
     TINT iMode;
     if (iType == 2 && a_bUnk == 1)
         iMode = 0x10;
@@ -139,7 +139,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     else
         iMode = 0xE;
 
-    if (HitEntitiesInFront(a_rVec, TUnk8019599C::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
+    if (HitEntitiesInFront(a_rVec, AGameplayData::ms_pSingleton->m_pUnk4C->m_fUnk44, iMode, s_fSin) != 0) {
         ((AProjectilePocketPoofer *)pOwner)->Finish();
         SetFlingerState(2);
         GetShotCost(a_bUnk, 1);
@@ -147,7 +147,7 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
     }
 
     if ((a_bUnk != 0 && iType == 1) || (iType == 2 && a_bUnk == 0)) {
-        TFLOAT fAngle = TUnk8019599C::ms_pSingleton->m_pUnk34->m_fUnk70;
+        TFLOAT fAngle = AGameplayData::ms_pSingleton->m_pUnk34->m_fUnk70;
         fAngle *= 0.017453294f;
         TMatrix44 oMatrix2 = ((ANTWorldEntity *)m_pEntity)->GetTransform();
         oMatrix2.LookAtDirection(a_rVec, TVector4::VEC_NEGY);
@@ -157,14 +157,14 @@ void AWeaponStarFlinger::Fire(const TVector4 &a_rVec, TBOOL a_bUnk)
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
 
-        pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
+        pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
 
         oQuat.RotateAroundAxis(TVector4::VEC_POSY, -fAngle);
         oDirection.Set(0.0f, 0.0f, fSpeed, 1.0f);
         TQuaternion::RotateVector(oDirection, oQuat, oDirection);
-        pOwner = TUnk80195C20::ms_pSingleton->Fire(6, oPos, oDirection);
+        pOwner = AProjectileManager::ms_pSingleton->Fire(6, oPos, oDirection);
         if (pOwner != TNULL)
             ((AProjectilePocketPoofer *)pOwner)->SetUp(static_cast<TUnk7F16D5C4 *>(m_pEntity), a_bUnk);
     }

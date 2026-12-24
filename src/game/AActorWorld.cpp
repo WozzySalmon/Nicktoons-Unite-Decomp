@@ -9,7 +9,7 @@
 TDEFINE_CLASS(AActorWorld, ANTWorldEntityAnimated, 0x10000, 16);
 
 AActorWorld::AActorWorld()
-    : ANTWorldEntityAnimated(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SS_combo_world"))
+    : ANTWorldEntityAnimated(TPString8::Create(TStringPools::GetTPString8Pool(), "SS_combo_world"))
 {
     SetVisible(1);
 }

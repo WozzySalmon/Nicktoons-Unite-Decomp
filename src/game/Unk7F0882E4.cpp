@@ -1,5 +1,5 @@
 // Unit 0x7F0882E4-0x7F08861C: a small position/scale object and its icon
-// scale console variables (include/game/TUnk7F0882E4.h).
+// scale console variables (include/game/ATargetMarker.h).
 
 #include <new>
 // The original's .rodata (0x80055920) is "bad_alloc", "[ERROR] %s is to
@@ -9,7 +9,7 @@
 #include "toshi/TSkeleton.h"
 #include "toshi/TTextureFactory.h"
 #include "toshi/TMemory.h"
-#include "game/TUnk7F0882E4.h"
+#include "game/ATargetMarker.h"
 #include "toshi/TSingleton.h"
 
 // The unit declares only what it uses of the camera manager: the camera manager's current camera, whose world position is the
@@ -19,17 +19,17 @@ struct TUnk7F0882E4Camera {
     TVector4 m_vTranslation; // 0x40
 };
 
-class TUnk7F01FCE8 : public TSingleton<TUnk7F01FCE8> {
+class ACameraManager : public TSingleton<ACameraManager> {
 public:
     TUnk7F0882E4Camera *GetUnk4();
 };
 
-AConsoleVar TUnk7F0882E4::cvIconMaxScale("icon_maxscale", 1.167f);
-AConsoleVar TUnk7F0882E4::cvIconMaxRange("icon_maxrange", 20.0f);
-AConsoleVar TUnk7F0882E4::cvIconMinScale("icon_minscale", 0.7f);
-AConsoleVar TUnk7F0882E4::cvIconMinRange("icon_minrange", 5.0f);
+AConsoleVar ATargetMarker::cvIconMaxScale("icon_maxscale", 1.167f);
+AConsoleVar ATargetMarker::cvIconMaxRange("icon_maxrange", 20.0f);
+AConsoleVar ATargetMarker::cvIconMinScale("icon_minscale", 0.7f);
+AConsoleVar ATargetMarker::cvIconMinRange("icon_minrange", 5.0f);
 
-TUnk7F0882E4::TUnk7F0882E4(TINT a_iKind)
+ATargetMarker::ATargetMarker(TINT a_iKind)
 {
     m_vPos.Set(0.0f, 0.0f, 0.0f, 1.0f);
     m_fUnk10 = 1.0f;
@@ -38,9 +38,9 @@ TUnk7F0882E4::TUnk7F0882E4(TINT a_iKind)
     m_iUnk20 = a_iKind;
 }
 
-TUnk7F0882E4::~TUnk7F0882E4() {}
+ATargetMarker::~ATargetMarker() {}
 
-void TUnk7F0882E4::Reset()
+void ATargetMarker::Reset()
 {
     m_vPos = TVector4::VEC_ZERO;
     m_fUnk10 = 1.0f;
@@ -49,9 +49,9 @@ void TUnk7F0882E4::Reset()
     m_iUnk1C = 0;
 }
 
-TFLOAT TUnk7F0882E4::GetDistanceScale()
+TFLOAT ATargetMarker::GetDistanceScale()
 {
-    TVector4 vCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4()->m_vTranslation;
+    TVector4 vCamera = ACameraManager::ms_pSingleton->GetUnk4()->m_vTranslation;
     TFLOAT fDistance = TVector4::Distance(vCamera, m_vPos);
     TFLOAT fScale;
     if (fDistance < cvIconMinRange.m_fValue) {

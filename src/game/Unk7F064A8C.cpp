@@ -252,7 +252,7 @@ public:
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
                       TINT a_iMask);
     TBOOL CollideRay(class ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection, TFLOAT *a_pfDistance,
-                      struct TUnk7F063540Hits *a_pHits, TINT a_iMask);
+                      struct ACollisionHitList *a_pHits, TINT a_iMask);
     TBOOL CollideSphere(class ACollisionModelInstance *a_pList, TVector4 *a_pSphere, TFLOAT *a_pfDepth, TVector4 *a_pNormal,
                       TINT a_iMask, class TUnk7F065644Filter *a_pFilter);
     TBOOL CollideSweptBox(class ACollisionModelInstance *a_pList, TVector4 *a_pCentre, TVector4 *a_pExtents, TVector4 *a_pDirection,
@@ -521,7 +521,7 @@ TBOOL CollideRay(ACollisionObject *a_pObject, const TVector4 &a_rStart, const TV
 struct TUnk7F063950Hits {
     TUnk7F063950Hits() : m_iCount(0) {}
     TINT m_iCount;
-    TUnk7F0649Hit m_aHits[0x100];
+    ACollisionHitRecord m_aHits[0x100];
 };
 
 // How ACollisionModel::CollideRay sees the collision query object in lbl_80195910: the ray
@@ -731,7 +731,7 @@ void ACollisionModel::Reset()
 }
 
 TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_pStart, TVector4 *a_pDirection,
-                                TFLOAT *a_pfDistance, TUnk7F063540Hits *a_pHits, TINT a_iMask)
+                                TFLOAT *a_pfDistance, ACollisionHitList *a_pHits, TINT a_iMask)
 {
     TMatrix44 oMatrix;
     TModelCollisionData *pCollision = &m_pUnk14->m_pCollisionMeshes[m_iUnk18];
@@ -805,7 +805,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
                 TModelCollisionData::CollGroupVector &rGroups = pGroupData->m_vecCollGroups;
                 TModelCollisionData::CollGroup *pGroup = &((TModelCollisionData::CollGroup *)rGroups.m_poElements)[iGroup];
                 if (pGroup->uiUnk3 & a_iMask) {
-                    TUnk7F0649Hit *pRecord = a_pHits->PushBack();
+                    ACollisionHitRecord *pRecord = a_pHits->PushBack();
                     pRecord->m_iUnk0 = (TINT)a_pList;
                     pRecord->m_iUnk4 = m_iUnk18;
                     pRecord->m_iUnk8 = pHit->m_iUnk0;
@@ -813,7 +813,7 @@ TBOOL ACollisionModel::CollideRay(ACollisionModelInstance *a_pList, TVector4 *a_
                 }
             }
             if (bFound) {
-                TUnk7F0649Hit *pRecord = a_pHits->PushBack();
+                ACollisionHitRecord *pRecord = a_pHits->PushBack();
                 pRecord->m_iUnk0 = (TINT)a_pList;
                 pRecord->m_iUnk4 = m_iUnk18;
                 pRecord->m_iUnk8 = iBest;
@@ -1456,19 +1456,19 @@ TBOOL ACollisionModelSet::Create(TModel *a_pSource)
     return bResult;
 }
 
-TUnk7F063540HitsIterator TUnk7F063540Hits::GetIterator(TINT i)
+ACollisionHitListIterator ACollisionHitList::GetIterator(TINT i)
 {
-    return TUnk7F063540HitsIterator(i, this);
+    return ACollisionHitListIterator(i, this);
 }
 
-TUnk7F063540HitsIterator TUnk7F063540Hits::Erase(const TUnk7F063540HitsIterator &a_rIterator)
+ACollisionHitListIterator ACollisionHitList::Erase(const ACollisionHitListIterator &a_rIterator)
 {
     for (TINT i = a_rIterator.m_iIndex; i < m_iCount - 1; i++)
         m_aHits[i] = m_aHits[i + 1];
-    TUnk7F0649Hit oEmpty;
+    ACollisionHitRecord oEmpty;
     m_aHits[m_iCount - 1] = oEmpty;
     m_iCount--;
-    return TUnk7F063540HitsIterator(a_rIterator.m_iIndex, this);
+    return ACollisionHitListIterator(a_rIterator.m_iIndex, this);
 }
 
 template <>

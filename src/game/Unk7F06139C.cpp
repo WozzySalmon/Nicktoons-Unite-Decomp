@@ -1,8 +1,8 @@
-// Unit 0x7F06139C-0x7F062310: TUnk7F0613D4.
+// Unit 0x7F06139C-0x7F062310: ALoadingScreenViewport.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "game/AWorldShaderHAL.h"
-#include "game/TUnk7F0613D4.h"
+#include "game/ALoadingScreenViewport.h"
 
 // --- The copy-out viewport (the loading screen's) and the renderer's resources.
 
@@ -87,14 +87,14 @@ void Unk8003C60C(void *a_pTexture, void *a_pRegion, TINT a_iUnk) __asm__("fn_800
 
 void Unk8003CA5C(TUINT8 *a_pRegion) __asm__("fn_8003CA5C");
 
-TUINT8 *TUnk7F0613D4::ResetTextureRegions()
+TUINT8 *ALoadingScreenViewport::ResetTextureRegions()
 {
     TUINT8 *pRegion = lbl_80125780;
     Unk8003CA5C(pRegion);
     return pRegion;
 }
 
-TUnk7F0613D4::TUnk7F0613D4()
+ALoadingScreenViewport::ALoadingScreenViewport()
     : TViewport(TTRUE)
 {
     for (TINT i = 0; i <= 5; i++)
@@ -131,21 +131,21 @@ TUnk7F0613D4::TUnk7F0613D4()
 
 // The empty overrides are in the order of the vtable slots they fill
 // (Unk05, Unk06, BeginSKU; ChangeSKU after EndSKU).
-void TUnk7F0613D4::InitialiseSKU()
+void ALoadingScreenViewport::InitialiseSKU()
 {
 }
 
-void TUnk7F0613D4::DeinitialiseSKU()
+void ALoadingScreenViewport::DeinitialiseSKU()
 {
 }
 
-void TUnk7F0613D4::BeginSKU()
+void ALoadingScreenViewport::BeginSKU()
 {
 }
 
 // Slot 3: copies the screen out in two halves, blurs it in up to four
 // smaller passes and draws it back.
-void TUnk7F0613D4::EndSKU()
+void ALoadingScreenViewport::EndSKU()
 {
     if (lbl_801958C0 != 0) {
         m_iUnk530 = ((TINT)TOrderTable::TakePacketMemory(0x3C020) + 0x1F) & ~0x1F;
@@ -212,11 +212,11 @@ void TUnk7F0613D4::EndSKU()
     }
 }
 
-void TUnk7F0613D4::ChangeSKU(ChangeEvent *a_pEvent)
+void ALoadingScreenViewport::ChangeSKU(ChangeEvent *a_pEvent)
 {
 }
 
-void TUnk7F0613D4::SetUpPieceDrawing()
+void ALoadingScreenViewport::SetUpPieceDrawing()
 {
     TINT iWidth = 640;
     Unk8003AD0C(0);
@@ -235,7 +235,7 @@ void TUnk7F0613D4::SetUpPieceDrawing()
     Unk8003E340(aProjection, 1);
     Unk8001FA40(aIdentity);
     Unk8003E508(aIdentity, 0);
-    Unk8003E4B8(reinterpret_cast<TUnk30 *>(aIdentity), 0);
+    Unk8003E4B8(reinterpret_cast<TGXMatrix *>(aIdentity), 0);
     Unk80039764(1, 9, 1, 3, 0);
     Unk80039764(1, 0xD, 1, 4, 0);
     Unk80039764(1, 0xB, 1, 5, 0);
@@ -252,12 +252,12 @@ void TUnk7F0613D4::SetUpPieceDrawing()
     Unk80038EA4(0xD, 1);
 }
 
-void TUnk7F0613D4::DrawPiece(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
+void ALoadingScreenViewport::DrawPiece(TINT a_iIndex, TFLOAT a_fU, TFLOAT a_fV, TUINT8 a_ucAlpha)
 {
     DrawQuad(m_aiX[a_iIndex], m_aiY[a_iIndex], m_aiWidth[a_iIndex], m_aiHeight[a_iIndex], a_fU, a_fV, a_ucAlpha);
 }
 
-void TUnk7F0613D4::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
+void ALoadingScreenViewport::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight, TFLOAT a_fU, TFLOAT a_fV, TINT a_iAlpha)
 {
     TINT16 iLeft = a_iX - 1;
     TINT16 iRight = (a_iX + a_iWidth) - 1;
@@ -288,7 +288,7 @@ void TUnk7F0613D4::DrawQuad(TINT a_iX, TINT a_iY, TINT a_iWidth, TINT a_iHeight,
 #undef GX_VERTEX
 }
 
-void TUnk7F0613D4::CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMode)
+void ALoadingScreenViewport::CopyPiece(TINT a_iIndex, TINT a_iObject, TINT a_iMode)
 {
     TINT iFormat = 5;
     TINT iWidth;

@@ -199,7 +199,7 @@ TBOOL TGUIComponent::Deserialise(const PProperties *a_pProperties, TGUIStyle *a_
 
 TBOOL TGUIComponent::Serialise(PProperties *a_pProperties, TGUIStyle *a_pStyle)
 {
-    TPString8Pool *pPool = TUnk80196050::GetTPString8Pool();
+    TPString8Pool *pPool = TStringPools::GetTPString8Pool();
 
     a_pProperties->AddProperty(str_type.m_oString, PPropertyValue(GetComponentInfo()->GetComponentName()));
 

@@ -1,17 +1,17 @@
-// Unit 0x7F00E674-0x7F00F128: TUnk7F00E674, the main menu's save-slot
-// screens' base (include/game/TUnk7F00B270.h), and the level table the slot
+// Unit 0x7F00E674-0x7F00F128: ASaveSlotScreen, the main menu's save-slot
+// screens' base (include/game/AMainMenuScreen.h), and the level table the slot
 // entries take their level's name and icon from.
 #include <new>
 #include "toshi/TRenderName.h"
 #include "toshi/PPropertyReader.h"
-#include "game/TUnk7F00B270.h"
+#include "game/AMainMenuScreen.h"
 #include "game/AFrontEndMainMenuState.h"
 #include "game/AGoddardSlotSelect.h"
 #include "game/AApplication.h"
 #include "game/TUnk801956C0.h"
-#include "game/TUnk8019565C.h"
+#include "game/AHudData.h"
 #include "toshi/T2Locale.h"
-#include "game/TUnk7F2132F0.h"
+#include "game/AGUISpinEntry.h"
 
 // A level: its name text, its number in the save data (-1: none) and its
 // icon material.
@@ -42,8 +42,8 @@ const TUnk80045010 g_aUnk80045010[16] = {
     { 0xA8, 12, "JN2" },
 };
 
-TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory, TBOOL a_bDisableEmpty)
-    : TUnk7F00B270(a_pState, 3)
+ASaveSlotScreen::ASaveSlotScreen(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemory, TBOOL a_bDisableEmpty)
+    : AMainMenuScreen(a_pState, 3)
 {
     m_pMemory = a_pMemory;
     m_iSlot = 0;
@@ -52,9 +52,9 @@ TUnk7F00E674::TUnk7F00E674(AFrontEndMainMenuState *a_pState, ASaveFile *a_pMemor
 
 void SaveSlotChosenCallback(void *a_pData);
 
-void TUnk7F00E674::Open()
+void ASaveSlotScreen::Open()
 {
-    TUnk8019565C3C *pColours = TUnk8019565C::ms_pSingleton->m_pUnk3C;
+    TUnk8019565C3C *pColours = AHudData::ms_pSingleton->m_pUnk3C;
     TUnk7F1D7E78 oRecord;
 
     TUINT32 uiColour0 = (TINT)(pColours->m_fUnk34 * 255.0f) << 24 |
@@ -130,70 +130,70 @@ void TUnk7F00E674::Open()
     m_pMenu->m_pUnkC->Unk7F21A84C(0);
 
     m_pMenu->SetTitle(T2Locale::ms_pSingleton->GetString(0x118),
-                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
-                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
-                         (TINT)(TUnk8019565C::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
+                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[0] * 255.0f) << 24 |
+                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[1] * 255.0f) << 16 |
+                         (TINT)(AHudData::ms_pSingleton->m_pUnk2C->m_afUnk20[2] * 255.0f) << 8 | 0xFF);
 
     m_iUnk10 = 4;
-    TUnk7F00B270::Open();
+    AMainMenuScreen::Open();
 }
 
-TUnk7F00E674::~TUnk7F00E674()
+ASaveSlotScreen::~ASaveSlotScreen()
 {
 }
 
-void TUnk7F00E674::Close()
+void ASaveSlotScreen::Close()
 {
 }
 
-void TUnk7F00E674::Update(TFLOAT a_fDeltaTime)
+void ASaveSlotScreen::Update(TFLOAT a_fDeltaTime)
 {
     if (m_pMenu->Update(a_fDeltaTime) == 2) {
         if (m_pMemory)
             delete m_pMemory;
         m_pMemory = TNULL;
-        SwitchTo(new TUnk7F00D59C(m_pState, 0));
+        SwitchTo(new ASaveLoadScreen(m_pState, 0));
     }
 }
 
-void TUnk7F00E674::OnDeactivate()
+void ASaveSlotScreen::OnDeactivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TFALSE);
 }
 
-void TUnk7F00E674::OnActivate()
+void ASaveSlotScreen::OnActivate()
 {
     if (m_pMenu)
         m_pMenu->Show(TTRUE);
 }
 
-TBOOL TUnk7F00E674::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
+TBOOL ASaveSlotScreen::ProcessCommand(TINT a_iCommand, const TInputInterface::InputEvent *a_pEvent)
 {
     return m_pMenu->ProcessCommand(a_iCommand, a_pEvent);
 }
 
-void TUnk7F00E674::MarkEmptySlots()
+void ASaveSlotScreen::MarkEmptySlots()
 {
     for (TINT i = 0; i <= 2; i++) {
         if (m_pMemory->m_pUnkC->GetSlot(i)->m_iState == 0) {
-            ((TUnk7F211DF8 *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
-            ((TUnk7F211DF8 *)m_pMenu->GetEntry(i))->SetUsed(0);
+            ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetSecondText(T2Locale::ms_pSingleton->GetString(0x95));
+            ((AGUISaveSlot *)m_pMenu->GetEntry(i))->SetUsed(0);
             if (m_bDisableEmpty)
                 m_pMenu->GetEntry(i)->SetEnabled(TFALSE);
         }
     }
-    m_pMenu->LayOut(0, TUnk8019565C::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
+    m_pMenu->LayOut(0, AHudData::ms_pSingleton->m_pUnk3C->m_fUnk60, 0.0f, -1.0f, 50.0f);
 }
 
-// The entries' callback: a_pData is the entry's TUnk7F00B270::Entry.
+// The entries' callback: a_pData is the entry's AMainMenuScreen::Entry.
 void SaveSlotChosenCallback(void *a_pData)
 {
-    TUnk7F00B270::Entry *pEntry = static_cast<TUnk7F00B270::Entry *>(a_pData);
+    AMainMenuScreen::Entry *pEntry = static_cast<AMainMenuScreen::Entry *>(a_pData);
     TINT iSlot = pEntry->m_iIndex;
-    static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->m_iSlot = iSlot;
+    static_cast<ASaveSlotScreen *>(pEntry->m_pScreen)->m_iSlot = iSlot;
     if (iSlot <= 2)
-        static_cast<TUnk7F00E674 *>(pEntry->m_pScreen)->OnSlotChosen();
+        static_cast<ASaveSlotScreen *>(pEntry->m_pScreen)->OnSlotChosen();
 }
 
 TINT GetLevelText(TINT a_iLevel)

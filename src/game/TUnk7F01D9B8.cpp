@@ -9,13 +9,13 @@
 #include "game/ALoadingScreenState.h"
 #include "toshi/TRenderInterface.h"
 #include "game/TUnk7F219FDC.h"
-#include "game/TUnk7F211480.h"
+#include "game/AGUIPictureEntry.h"
 
 TUnk7F01D9B8::TUnk7F01D9B8(void *a_pUnk)
-    : TUnk7F016E88(a_pUnk)
+    : ABossBarHudElement(a_pUnk)
 {
     TUnk24 oRecord;
-    TUnk8019565C20 *pUnk = TUnk8019565C::ms_pSingleton->m_pUnk20;
+    TUnk8019565C20 *pUnk = AHudData::ms_pSingleton->m_pUnk20;
     oRecord.m_p1C = pUnk->m_pUnk20;
     oRecord.m_p20 = pUnk->m_pUnk24;
     oRecord.m_p0C = pUnk->m_pUnk08;

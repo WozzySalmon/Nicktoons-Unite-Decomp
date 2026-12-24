@@ -9,36 +9,36 @@
 #include "game/AAIBehaviour.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F11BAB0.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 // The task pairs of the schedules, in emission order.
-extern const TUnk7F1C2378Pair s_aStage1Tasks[5] = {
+extern const AAITask s_aStage1Tasks[5] = {
     {0xAD, 4.2f}, {0xAB, 2.0f}, {0xAB, 2.0f}, {0xAB, 2.0f}, {0xAC, 10.0f},
 };
-extern const TUnk7F1C2378Pair s_aStage2Tasks[4] = {
+extern const AAITask s_aStage2Tasks[4] = {
     {0xAD, 4.2f}, {0xAB, 2.0f}, {0xAB, 2.0f}, {0xAC, 4.0f},
 };
-extern const TUnk7F1C2378Pair s_aStage3Tasks[3] = {
+extern const AAITask s_aStage3Tasks[3] = {
     {0xAD, 4.2f}, {0xAB, 2.0f}, {0xAC, 4.0f},
 };
-extern const TUnk7F1C2378Pair s_aStage4ATasks[3] = {
+extern const AAITask s_aStage4ATasks[3] = {
     {0xAD, 4.2f}, {0xAB, 2.0f}, {0xAB, 2.0f},
 };
-extern const TUnk7F1C2378Pair s_aStage4BTasks[2] = {
+extern const AAITask s_aStage4BTasks[2] = {
     {0xAD, 4.2f}, {0xAC, 4.0f},
 };
-extern const TUnk7F1C2378Pair s_aStunnedTasks[3] = {
+extern const AAITask s_aStunnedTasks[3] = {
     {0xB1, 0.0f}, {0xAE, 0.0f}, {0xAF, 0.0f},
 };
 
-extern const TUnk7F1C2378Pair lbl_80197EE0[] __asm__("lbl_80197EE0");
-extern const TUnk7F1C2378Pair lbl_80197EE8[] __asm__("lbl_80197EE8");
+extern const AAITask lbl_80197EE0[] __asm__("lbl_80197EE0");
+extern const AAITask lbl_80197EE8[] __asm__("lbl_80197EE8");
 
 // The interrupts the stages and the summon can be interrupted by.
 static const TINT s_aiCalamitousTasks[3] = {0xA4, 0xA5, 0xA6};
 
 // The table of schedule definitions at 0x80129E44.
-extern TUnk7F1C27E4Table<8> g_oUnk80129E44;
+extern AAIScheduleTable<8> g_oUnk80129E44;
 
 TClass *ACalamitousSchedule::GetClass() const { return &ms_oClass; }
 TObject *ACalamitousSchedule::CreateTObject() { return new ACalamitousSchedule(); }
@@ -194,4 +194,4 @@ TClass ACalamitousSchedule::ms_oClass("ACalamitousSchedule", &AEnemySchedule::ms
                                       0x10000, sizeof(ACalamitousSchedule), 4);
 
 // The schedule definition table at 0x80129E44 (eight records).
-TUnk7F1C27E4Table<8> g_oUnk80129E44;
+AAIScheduleTable<8> g_oUnk80129E44;

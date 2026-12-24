@@ -22,12 +22,12 @@
 #include "game/AIceCube.h"
 #include "game/AEnemyBehaviour.h"
 #include "game/AProjectileDoomsdayLaser.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AProjectileManager.h"
+#include "game/AModelManager.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/TUnk80195AFC.h"
 #include "game/ACameraCollisionEdge.h"
-#include "game/TUnk7F1E5D34.h"
+#include "game/ADizzyStars.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195DB8.h"
@@ -116,9 +116,9 @@ static TPString8Static s_strStunnedFlinch __asm__("lbl_801283B0") = "stunnedFlin
 static TPString8Static s_strIdle __asm__("lbl_801283BC") = "idle_lp";
 
 // Entry points in units that are still the original's code, named by address.
-void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__12TUnk7F05EF50P14AModelInstance");
+void DestroyInstance(void *a_pUnk, void *a_pModel) __asm__("DestroyInstance__13AModelManagerP14AModelInstance");
 
-void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__12TUnk7F05EF50RC8TString8");
+void *CreateInstance(void *a_pUnk, const TString8 &a_rName) __asm__("CreateInstance__13AModelManagerRC8TString8");
 
 TFLOAT Unk7F312390(TFLOAT a_fValue) __asm__("fn_7F312390");
 
@@ -193,7 +193,7 @@ ADoomsdayTrooper::ADoomsdayTrooper(TINT a_iUnk)
     }
     m_oUnk84.Set(2, TFALSE);
     TUnk80195D40::ms_pSingleton->AddShadow(pChar, 1.0f);
-    m_pUnk3B4 = new TUnk7F1E5D34(pChar, -0.4f);
+    m_pUnk3B4 = new ADizzyStars(pChar, -0.4f);
 }
 
 ADoomsdayTrooper::~ADoomsdayTrooper()
@@ -201,7 +201,7 @@ ADoomsdayTrooper::~ADoomsdayTrooper()
     if (m_pModel428) {
         AModelInstance *pModel = m_pModel428;
         m_pModel428 = TNULL;
-        TUnk7F05EF50::ms_pSingleton->DestroyInstance(pModel);
+        AModelManager::ms_pSingleton->DestroyInstance(pModel);
     }
     if (m_pUnk3B4 != TNULL)
         delete m_pUnk3B4;
@@ -545,7 +545,7 @@ void ADoomsdayTrooper::PlayStateAnimation(TINT a_iUnk)
             if (pChar->m_iUnk2B4 == 0)
                 vVelocity.y = vTarget.y - m_vTranslation.y;
             AProjectileDoomsdayLaser *pShot =
-                (AProjectileDoomsdayLaser *)TUnk80195C20::ms_pSingleton->Fire(4, vStart, vVelocity);
+                (AProjectileDoomsdayLaser *)AProjectileManager::ms_pSingleton->Fire(4, vStart, vVelocity);
             if (pShot != TNULL) {
                 pShot->Unk12((TINT)GetPhasedOut());
                 pShot->m_pUnkA4 = pChar;
@@ -721,14 +721,14 @@ void ADoomsdayTrooper::StartMissileEffect()
     // Starts the missile effect (once) and its first particle, loads the
     // missile glow model the first time, and picks the next flicker time.
     if (m_pUnk424 == 0) {
-        m_pUnk424 = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196F1C,
+        m_pUnk424 = AParticleManager::ms_pSingleton->StartEffect(lbl_80196F1C,
             TVector4::VEC_ZERO, TVector4::VEC_NEGY, 1);
         UpdateMissileEffect(0.0f);
     }
     if (m_pUnk424 != 0)
         static_cast<AParticleSystemGeneric *>(m_pUnk424)->GetEmitter(lbl_80196F1C)->EmitOne();
     if (m_pModel428 == TNULL) {
-        m_pModel428 = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
+        m_pModel428 = AModelManager::ms_pSingleton->CreateInstance(TString8("fx_ddaytroopermissileadd"));
         m_pModel428->SetVisible(1);
         m_pModel428->SetBlendModeAlpha();
         m_pModel428->m_uiUnk14 |= 0x10;
@@ -810,7 +810,7 @@ void ADoomsdayTrooper::UpdateCharge(TFLOAT a_fDeltaTime)
     // A reference: the components' address is then a pointer to the alias
     // analysis, so the navigator load is not held behind the vGoal stores
     // (an inline called on m_oComponents itself would make it a plain copy).
-    TUnk7F074AC0 &rComponents = m_oComponents;
+    AEntityComponentList &rComponents = m_oComponents;
     TVector4 vVelocity;
     rComponents.GetMotor()->GetVelocity(vVelocity);
     vVelocity.z = rDir.z * m_fUnk5F0;

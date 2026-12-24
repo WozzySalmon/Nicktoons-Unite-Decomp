@@ -10,7 +10,7 @@
 #include "game/AWeaponUpgradeState.h"
 #include "game/ATimmyWeapon.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 #include "game/TUnk80195D40.h"
 #include "game/TUnk80195F00.h"
 #include "toshi/T2GlobalAllocator.h"
@@ -66,7 +66,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 0:
         if (m_fTimer18C > 0.0f)
             break;
-        if (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) != TNULL)
+        if (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) != TNULL)
             SetGoddardState(1);
         else
             m_fTimer18C = 0.2f;
@@ -74,7 +74,7 @@ void APropGoddard::Tick(TFLOAT a_fDeltaTime)
     case 2:
         if (m_fTimer18C > 0.0f)
             break;
-        if (TUnk80195D14::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) == TNULL) {
+        if (APlayerManager::ms_pSingleton->GetClosestPlayerWithin(m_vTranslation, 1, 0, 25.0f) == TNULL) {
             SetGoddardState(6);
             break;
         }
@@ -157,16 +157,16 @@ void APropGoddard::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
 void APropGoddard::PostCreate()
 {
     AAnimatableObject *pAnimD0 = m_pAnimD0;
-    TUnk7F023748 oVec;
+    ANamedAnimationSettings oVec;
 
     for (TINT i = 0; i < 6; i++) {
-        m_apAnimation170[i] = new TUnk7F022F6C(&lbl_80197624);
+        m_apAnimation170[i] = new ANamedAnimation(&lbl_80197624);
         oVec.m_iUnk10 = (i == 0 || i == 2);
 
-        TUnk7F022F6C *pAnimation = m_apAnimation170[i];
+        ANamedAnimation *pAnimation = m_apAnimation170[i];
         TBOOL bResult;
         {
-            TPString8 strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), s_aAPropGoddardAnimations[i]);
+            TPString8 strName = TPString8::Create(TStringPools::GetTPString8Pool(), s_aAPropGoddardAnimations[i]);
             bResult = pAnimation->Create(&strName, pAnimD0->GetModelRef()->GetSkeleton(), oVec);
         }
         if (bResult)

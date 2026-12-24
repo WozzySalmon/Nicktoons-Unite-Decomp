@@ -91,7 +91,7 @@ AFrontEndMovieState::AFrontEndMovieState()
     m_bSkip = TFALSE;
     m_fTimer = 5.0f;
     // Stored after the string is released: a local.
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "SplashStateMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "SplashStateMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -127,7 +127,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
         m_iStep = 1;
         m_pPicture->m_uiFlags &= ~1;
         ARenderer::ms_pSingleton->m_bUnk50 = TFALSE;
-        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[1], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
         break;
     case 1:
         if (!m_bSkip && AMoviePlayer::ms_pSingleton->IsMoviePlaying())
@@ -138,7 +138,7 @@ TBOOL AFrontEndMovieState::OnUpdate(TFLOAT a_fDeltaTime)
 
         m_iStep = 2;
         m_bSkip = TFALSE;
-        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[2], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TUnk80196050::GetTPString8Pool(), "InGame")));
+        AMoviePlayer::ms_pSingleton->PlayMovie(s_apszNames[2], 0, ASoundManager::ms_pSingleton->GetCategoryVolume(TPString8::Create(TStringPools::GetTPString8Pool(), "InGame")));
         break;
     case 2:
         if (!m_bSkip && AMoviePlayer::ms_pSingleton->IsMoviePlaying())
@@ -196,7 +196,7 @@ void AFrontEndMovieState::OnActivate()
     AFrontEndState::OnActivate();
 
     T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-    m_pPicture = new TUnk7F03800C();
+    m_pPicture = new AGUIBackdrop();
     pRoot->AddChildHead(m_pPicture);
     m_pPicture->SetTexture(s_apszNames[0]);
 
@@ -212,7 +212,7 @@ void AFrontEndMovieState::OnDeactivate()
     ARenderer::ms_pSingleton->m_bUnk50 = TTRUE;
     AMoviePlayer::ms_pSingleton->StopMovie();
 
-    TUnk7F03800C *pPicture = m_pPicture;
+    AGUIBackdrop *pPicture = m_pPicture;
 
     if (pPicture) {
         pPicture->RemoveFromParent();

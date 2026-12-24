@@ -5,7 +5,7 @@
 #include "game/AWorldPropAnimated.h"
 #include "game/AModelInstance.h"
 #include "game/TUnk7F1E1E94.h"
-#include "game/TUnk7F1E6E18.h"
+#include "game/AParticleBurst.h"
 #include "game/TUnk7F1F6E64.h"
 #include "toshi/TSortedArray.h"
 #include "toshi/T2Locale.h"
@@ -20,7 +20,7 @@ class AEntityParams;
 // localised text, sorted by id.
 typedef TKeyedArray<TINT, TWCHAR *> AAbilityPodHints;
 
-class TUnk7F023748;
+class ANamedAnimationSettings;
 
 // A 0x290-byte animated world prop that turns an ability pickup into a
 // character-specific effect (ring, volume light or tube), then gives the
@@ -85,7 +85,7 @@ public:
     TUINT8 m_aUnk1CC[4];             // 0x1CC..0x1CF
     TUnk7F1E1E94 m_oUnk1D0;          // 0x1D0..0x1F7
     TUINT8 m_aPad1F8[8];             // 0x1F8..0x1FF
-    TUnk7F1E6E18 m_oUnk200;          // 0x200..0x257
+    AParticleBurst m_oUnk200;          // 0x200..0x257
     TUINT8 m_aPad254[0xC];           // 0x254..0x25F
     TPString8 m_pStr260;             // 0x260
     TPString8 m_pStr264;             // 0x264

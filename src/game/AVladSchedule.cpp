@@ -15,17 +15,17 @@
 #include "game/AVladSchedule.h"
 
 // The task lists, in the order they appear in .rodata. A pair is 8 bytes
-// (TUnk7F1C2378Pair), as in ABikiniBottomRebelSchedule.
-extern const TUnk7F1C2378Pair s_aVladSummonTasks[2] = {
+// (AAITask), as in ABikiniBottomRebelSchedule.
+extern const AAITask s_aVladSummonTasks[2] = {
     {7, 0.0f}, {0x77, 2.67f},
 };
-extern const TUnk7F1C2378Pair s_aVladShieldTasks[2] = {
+extern const AAITask s_aVladShieldTasks[2] = {
     {7, 0.0f}, {0x78, 2.07f},
 };
-extern const TUnk7F1C2378Pair s_aVladMissileTasks[3] = {
+extern const AAITask s_aVladMissileTasks[3] = {
     {7, 0.0f}, {0x79, 3.4f}, {0x0F, 1.0f},
 };
-extern const TUnk7F1C2378Pair s_aVladClusterTasks[3] = {
+extern const AAITask s_aVladClusterTasks[3] = {
     {7, 0.0f}, {0x7A, 3.8f}, {0x0F, 1.0f},
 };
 
@@ -33,13 +33,13 @@ extern const TUnk7F1C2378Pair s_aVladClusterTasks[3] = {
 // removed the member but left its constants in this unit's .rodata.
 void AVladSchedule::StrippedTasks()
 {
-    static const TUnk7F1C2378Pair s_aUnkTasks[2] = {
+    static const AAITask s_aUnkTasks[2] = {
         {0x7B, 1.9f}, {0x7C, 2.9f},
     };
     (void)s_aUnkTasks;
 }
 
-extern const TUnk7F1C2378Pair s_aVladTeleportTasks[3] = {
+extern const AAITask s_aVladTeleportTasks[3] = {
     {7, 0.0f}, {0x7B, 1.9f}, {0x7C, 2.9f},
 };
 
@@ -196,4 +196,4 @@ TClass AVladSchedule::ms_oClass("AVladSchedule", &AEnemySchedule::ms_oClass,
 
 TPString8Static s_strL4CS2 = "L4_CS2";
 
-TUnk7F1C27E4Table<5> g_oUnk8012913C;
+AAIScheduleTable<5> g_oUnk8012913C;

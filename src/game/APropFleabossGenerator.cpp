@@ -9,14 +9,14 @@
 #include "game/ARandom.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AWeaponGhostPhaseableImpl.h"
-#include "game/TUnk7F05EF50.h"
+#include "game/AModelManager.h"
 
 extern TPString8 lbl_8019703C __asm__("lbl_8019703C");
 
 TDEFINE_CLASS(APropFleabossGenerator, AWorldPropStatic, 0x10000, 16);
 
 APropFleabossGenerator::APropFleabossGenerator()
-    : AWorldPropStatic(TPString8::Create(TUnk80196050::GetTPString8Pool(), "jw_fleabossgenerator"))
+    : AWorldPropStatic(TPString8::Create(TStringPools::GetTPString8Pool(), "jw_fleabossgenerator"))
     , m_iUnk138(-1)
     , m_oUnk13C(-0.5f, 0.0f)
     , m_oUnk150(-1.0f, 0.0f)
@@ -26,7 +26,7 @@ APropFleabossGenerator::APropFleabossGenerator()
     TString8 strName;
     for (TINT i = 0; i < 4; i++) {
         strName.Format("dummy0%d", i + 1);
-        TUnk7F059C10 *pD0 = &m_oUnkD0;
+        AStaticMesh *pD0 = &m_oUnkD0;
         m_aiUnk178[i] = pD0->m_pUnk2C->GetBone(strName);
     }
 
@@ -130,7 +130,7 @@ void APropFleabossGenerator::PostCreate()
     }
     TMatrix44 oMatrix = TMatrix44::IDENTITY;
     i = 0;
-    TUnk7F059C10 *pD0 = &m_oUnkD0;
+    AStaticMesh *pD0 = &m_oUnkD0;
 
     for (; i < 3; i++) {
         if (m_aUnk118[i]) {
@@ -208,7 +208,7 @@ void APropFleabossGenerator::OnVisibilityChanged(TBOOL a_bOn)
                 TVector4 vDir = oMatrix.AsBasisVector4(BASISVECTOR_UP);
                 vDir.Negate3();
                 vDir.w = 1.0f;
-                m_apUnk12C[i] = (AParticleSystemGeneric *)TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_8019703C, vUnk, vDir, 1);
+                m_apUnk12C[i] = (AParticleSystemGeneric *)AParticleManager::ms_pSingleton->StartEffect(lbl_8019703C, vUnk, vDir, 1);
             }
         }
         return;

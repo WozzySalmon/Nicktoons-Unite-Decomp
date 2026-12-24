@@ -33,7 +33,7 @@ public:
 };
 
 // The schedule's own definition table.
-extern TUnk7F1C27E4Table<5> g_oUnk80129240;
+extern AAIScheduleTable<5> g_oUnk80129240;
 
 inline const TCHAR *AWalkerSchedule::UnkStripped() { return ""; }
 

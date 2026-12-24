@@ -1,19 +1,19 @@
-// Unit 0x7F1E4F50-0x7F1E50DC: a value moved through keyframes, TUnk7F1E4F50
-// (include/game/TUnk7F1E4F50.h).
+// Unit 0x7F1E4F50-0x7F1E50DC: a value moved through keyframes, AKeyframedValue
+// (include/game/AKeyframedValue.h).
 
-#pragma implementation "TUnk7F1E4F50.h"
+#pragma implementation "AKeyframedValue.h"
 
 #include <new>
 #include "toshi/TMemory.h"
-#include "game/TUnk7F1E4F50.h"
+#include "game/AKeyframedValue.h"
 
-TUnk7F1E4F50::TUnk7F1E4F50(TFLOAT a_fStart)
+AKeyframedValue::AKeyframedValue(TFLOAT a_fStart)
     : m_fStart(a_fStart)
 {
     ClearKeys();
 }
 
-void TUnk7F1E4F50::AddKey(TFLOAT a_fRate, TFLOAT a_fTarget)
+void AKeyframedValue::AddKey(TFLOAT a_fRate, TFLOAT a_fTarget)
 {
     GetKey(m_iNumKeys)->m_fRate = a_fRate;
     GetKey(m_iNumKeys)->m_fTarget = a_fTarget;
@@ -24,19 +24,19 @@ void TUnk7F1E4F50::AddKey(TFLOAT a_fRate, TFLOAT a_fTarget)
     m_iNumKeys++;
 }
 
-void TUnk7F1E4F50::ClearKeys()
+void AKeyframedValue::ClearKeys()
 {
     m_iNumKeys = 0;
     Reset();
 }
 
-void TUnk7F1E4F50::Reset()
+void AKeyframedValue::Reset()
 {
     m_iCurrent = 0;
     m_fUnk38 = m_fStart;
 }
 
-void TUnk7F1E4F50::Update(TFLOAT a_fDelta)
+void AKeyframedValue::Update(TFLOAT a_fDelta)
 {
     TINT iCurrent = m_iCurrent;
     if (m_iNumKeys > iCurrent) {

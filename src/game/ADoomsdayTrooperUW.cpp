@@ -5,14 +5,14 @@
 // inline SetName string after "bad_alloc".
 #include "toshi/TRenderName.h"
 #include "game/ADoomsdayTrooperUW.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 
 TDEFINE_CLASS(ADoomsdayTrooperUW, ADoomsdayTrooper, 0x10000, 16);
 
 ADoomsdayTrooperUW::ADoomsdayTrooperUW()
     : ADoomsdayTrooper(1)
 {
-    m_iUnk180 = m_iUnk17C = TUnk8019599C::ms_pSingleton->m_pUnk00->m_iUnk10;
+    m_iUnk180 = m_iUnk17C = AGameplayData::ms_pSingleton->m_pUnk00->m_iUnk10;
 }
 
 inline ADoomsdayTrooperUW::~ADoomsdayTrooperUW() {}

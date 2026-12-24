@@ -12,7 +12,7 @@
 #include "toshi/T2Array.h"
 #include "toshi/TQuaternion.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 class AEntityParams;
 class ACollisionObject;
 class AModelInstance;
@@ -97,7 +97,7 @@ public:
     virtual TBOOL CanBeThrown(); // slot 85, inline
     virtual TBOOL IsHeld(); // slot 86, inline
     virtual void OnReleased(); // slot 87
-    virtual TINT CanBePickedUp(); // slot 88 (TUnk7F0895D8 tests the result)
+    virtual TINT CanBePickedUp(); // slot 88 (AInteractionMarkers tests the result)
     virtual TBOOL IsPickupHitAttack(TINT a_iAttack); // slot 89
     virtual TBOOL Unk90(); // slot 90, inline
     virtual void Unk91(TUnk7F16810C a_eUnk); // slot 91, inline
@@ -202,8 +202,8 @@ public:
     // differs (the flag stores lose their base register).
     TINT m_iUnk2D8;
     T2Array<TPString8, 5> m_aAnimations2DC; // 0x2DC..0x2EF, "RandomAnimations"
-    TUnk7F022F6C *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
-    TUnk7F022F6C *m_pAnimation304; // 0x304
+    ANamedAnimation *m_apAnimations2F0[5]; // 0x2F0..0x303: built from m_aAnimations2DC
+    ANamedAnimation *m_pAnimation304; // 0x304
     TFLOAT m_fUnk308; // 0x308: ghost alpha timer
     ANTWorldEntity *m_pUnk30C; // 0x30C: an entity the prop is moving to (cleared on arrival)
     TQuaternion m_qUnk310; // 0x310: a rotation read from the transform (PostCreate)
@@ -211,7 +211,7 @@ public:
     TFLOAT m_fUnk330; // 0x330
     TFLOAT m_fUnk334; // 0x334
     TPString8 m_strUnk338; // 0x338
-    TUnk7F022F6C *m_pAnimation33C; // 0x33C
+    ANamedAnimation *m_pAnimation33C; // 0x33C
     TINT m_iUnk340; // 0x340, "AnimationOnTouch"
     TINT m_iUnk344; // 0x344, "AnimationOnTrigger"
     TINT m_iUnk348; // 0x348: the material (SetMaterialByName); picks the explosion effect

@@ -5,7 +5,7 @@
 #include "game/TUnk7F1F0CBC.h"
 
 TUnk7F1F0CBC::TUnk7F1F0CBC(TFLOAT a_fUnk)
-    : TUnk7F1ED53C(TString8("fx_dpshieldimpact"), a_fUnk)
+    : AShieldEffect(TString8("fx_dpshieldimpact"), a_fUnk)
 {
     m_iUnkC = 0x44;
 }

@@ -6,8 +6,8 @@
 #include "toshi/TRef.h"
 #include "toshi/TMatrix44.h"
 #include "toshi/TVector4.h"
-#include "game/TUnk7F1E939C.h"
-#include "game/TUnk7F1E28BC.h"
+#include "game/AVladFistAttack.h"
+#include "game/AShrinkRayEffect.h"
 
 class ASSeq;
 
@@ -15,7 +15,7 @@ class ACalamitousBehaviour;
 class ACalamitousSchedule;
 class APropDoor;
 class APropDoorManual;
-class TUnk7F01C4FC;
+class AHarvesterWalkBar;
 class ACalamitousTurret;
 class AShield;
 class ACalamitousCollisionEntity;
@@ -119,9 +119,9 @@ public:
     ACalamitousTurret *m_apTurret[4]; // 0x4D0..0x4DF
     AShield *m_apShield[4]; // 0x4E0..0x4EF: one shield per character
     TINT m_aiUnk4F0[4]; // 0x4F0..0x4FF: spawn offsets
-    TUnk7F1E939C m_oUnk500; // 0x500..0x557: the Vlad fists attack
+    AVladFistAttack m_oUnk500; // 0x500..0x557: the Vlad fists attack
     TUINT8 m_aUnk558[0x8]; // 0x558..0x55F
-    TUnk7F1E28BC m_oUnk560; // 0x560..0x847: the shrink ray
+    AShrinkRayEffect m_oUnk560; // 0x560..0x847: the shrink ray
     TUINT8 m_aUnk848[0x8]; // 0x848..0x84F
     APropDoorManual *m_pUnk850; // 0x850: the arena door
     ACalamitousCollisionEntity *m_pCollision854; // 0x854

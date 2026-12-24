@@ -29,6 +29,6 @@ public:
 };
 
 // The schedule definitions filled by InitialiseClass.
-extern TUnk7F1C27E4Table<2> g_oUnk80129520;
+extern AAIScheduleTable<2> g_oUnk80129520;
 
 #endif

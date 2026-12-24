@@ -6,11 +6,11 @@
 #include "toshi/T2RedBlackTree.h"
 #include "game/AWeaponPhaseShift.h"
 #include "game/TUnk7F194E2C.h"
-#include "game/TUnk80195C40.h"
+#include "game/AWeaponManager.h"
 #include "game/APlayerEntity.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195958.h"
-#include "game/TUnk8019599C.h"
+#include "game/AGameplayData.h"
 #include "game/AApplication.h"
 #include "game/ADanny.h"
 #include "game/TUnk7F1972ACObject.h"
@@ -48,7 +48,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     if (m_fUnk28 > 0.0f) {
         m_fUnk28 -= a_fDeltaTime;
     } else {
-        TUnk80195C40 *pManager = TUnk80195C40::ms_pSingleton;
+        AWeaponManager *pManager = AWeaponManager::ms_pSingleton;
         m_fUnk18 += a_fDeltaTime;
         TFLOAT fAmount = m_fUnk18 * (TFLOAT)pManager->GetEnergyCost(GetWeaponType(), 1);
         if (fAmount >= 1.0f) {
@@ -57,7 +57,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
         }
         if (((APlayerEntity *)m_pEntity)->IsEmpty() == TTRUE) {
             m_fUnk18 = 0.0f;
-            TUnk80195C40::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
+            AWeaponManager::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
             TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
@@ -66,10 +66,10 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
     }
     if (m_iUnk1C == 1) {
         m_fUnk24 += a_fDeltaTime;
-        if (m_fUnk24 > TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04)
+        if (m_fUnk24 > AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk04)
             SetHovering(0);
         m_fUnk20 += a_fDeltaTime;
-        TFLOAT fAmount = m_fUnk20 * -(TFLOAT)TUnk8019599C::ms_pSingleton->m_pUnk08->m_iUnk0C;
+        TFLOAT fAmount = m_fUnk20 * -(TFLOAT)AGameplayData::ms_pSingleton->m_pUnk08->m_iUnk0C;
         if (fAmount < -1.0f) {
             ((APlayerEntity *)m_pEntity)->AddEnergy((TINT)fAmount);
             m_fUnk20 = 0.0f;
@@ -88,7 +88,7 @@ TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
         SetPhasedCollision(1);
         SetPhasedFist(1);
         m_fUnk18 = 0.0f;
-        m_fUnk28 = TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk08;
+        m_fUnk28 = AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk08;
         ASoundManager::ms_pSingleton->PlayCue3D(0x74, ((APlayerEntity *)m_pEntity)->m_vTranslation.AsVector3(), -1.0f);
     } else {
         SetPhasedCollision(0);
@@ -122,7 +122,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 {
     m_iUnk1C = a_iMode;
     if (a_iMode == 1) {
-        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk00);
+        ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk00);
     } else {
         ((ANTWorldEntity *)m_pEntity)->m_oComponents.m_pMotor->SetGravityScale(1.0f);
         m_fUnk20 = 0.0f;
@@ -131,7 +131,7 @@ void AWeaponPhaseShift::SetHovering(TINT a_iMode)
 
 TBOOL AWeaponPhaseShift::HasHoveredLongEnough()
 {
-    return m_fUnk24 > TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk04;
+    return m_fUnk24 > AGameplayData::ms_pSingleton->m_pUnk08->m_fUnk04;
 }
 
 void AWeaponPhaseShift::ResetHoverTime()

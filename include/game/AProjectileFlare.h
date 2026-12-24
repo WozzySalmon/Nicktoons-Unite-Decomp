@@ -5,9 +5,9 @@
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/AParticle.h"
-#include "game/TUnk80195C20.h"
-#include "game/TUnk7F1E16F0.h"
-#include "game/TUnk7F1F6434.h"
+#include "game/AProjectileManager.h"
+#include "game/AProjectileShadow.h"
+#include "game/AScreenRingEffect.h"
 #include "game/ACollisionManager2.h"
 
 class TVector4;
@@ -46,7 +46,7 @@ public:
     TINT m_iUnk7C;                    // 0x7C
     TFLOAT m_fUnk80;                  // 0x80
     TINT m_iUnk84;                    // 0x84
-    TUnk7F1E16F0 m_oUnk88;            // 0x88
+    AProjectileShadow m_oUnk88;            // 0x88
     TUINT8 m_aUnk98[8];               // 0x98..0x9F
     TVector4 m_vUnkA0;                // 0xA0
     TINT m_iUnkB0;                    // 0xB0

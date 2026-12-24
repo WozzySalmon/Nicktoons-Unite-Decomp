@@ -10,7 +10,7 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/AShield.h"
 #include "game/AShieldCalamitous.h"
-#include "game/TUnk7F1ED53C.h"
+#include "game/AShieldEffect.h"
 
 extern const TFLOAT lbl_80198384 __asm__("lbl_80198384");
 
@@ -76,7 +76,7 @@ void AShieldCalamitous::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOu
         return;
     if (HasEffectFor((TObject *)a_pUnk))
         return;
-    TUnk7F1ED53C *pEffect = FindFreeEffect();
+    AShieldEffect *pEffect = FindFreeEffect();
     if (!pEffect)
         return;
     TVector4 v = m_vTranslation;

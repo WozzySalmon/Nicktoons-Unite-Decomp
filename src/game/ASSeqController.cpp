@@ -11,13 +11,13 @@
 #include "game/ANTWorldEntity.h"
 #include "game/AApplication.h"
 #include "game/ASSeqController.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/ANTEntityManager.h"
 #include "game/AActor.h"
 #include "game/ASSeqState.h"
 #include "toshi/PPropertyReader.h"
 #include "toshi/TFile.h"
-#include "game/TUnk80195AE0.h"
+#include "game/AEnemyManager.h"
 #include "game/ACalamitous.h"
 #include "game/ACalamitousTurret.h"
 #include "game/APropPortal.h"
@@ -114,8 +114,8 @@ void ASSeqController::DeleteScripts()
     m_vecUnk08.Clear();
 
     while (!m_vecUnk44.IsEmpty()) {
-        T2DynamicVector<TUnk7F23A0D8 *>::Iterator itActor = m_vecUnk44.Begin();
-        TUnk7F23A0D8 *pActor = itActor.Value();
+        T2DynamicVector<ASSeqActor *>::Iterator itActor = m_vecUnk44.Begin();
+        ASSeqActor *pActor = itActor.Value();
         m_vecUnk44.Erase(itActor);
         delete pActor;
     }
@@ -236,7 +236,7 @@ ASSeq *ASSeqController::FindScriptByFile(T2DynamicVector<ASSeq *> &a_rScripts, c
 void ASSeqController::CreateActors(TINT a_iCount)
 {
     m_iNumActors = a_iCount;
-    m_apActors = (TUnk7F23A0D8 **)TMalloc(a_iCount * 4);
+    m_apActors = (ASSeqActor **)TMalloc(a_iCount * 4);
     for (TINT i = 0; i < m_iNumActors; i++)
         m_apActors[i] = TNULL;
     m_apUnk40 = (TUINT *)TMalloc(m_iNumActors * 4);
@@ -256,8 +256,8 @@ void ASSeqController::SetActor(TINT a_iIndex, ANTWorldEntity *a_pActor, TBOOL a_
 {
     m_apActors[a_iIndex] = a_pActor;
     if (a_bUpdate) {
-        T2DynamicVector<TUnk7F23A0D8 *>::Iterator it = m_vecUnk44.Begin();
-        T2DynamicVector<TUnk7F23A0D8 *>::Iterator itEnd = m_vecUnk44.End();
+        T2DynamicVector<ASSeqActor *>::Iterator it = m_vecUnk44.Begin();
+        T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecUnk44.End();
         TBOOL bFound = TFALSE;
         for (; it != itEnd; ++it) {
             if (it.Value() == m_apActors[a_iIndex]) {
@@ -293,8 +293,8 @@ void ASSeqController::SetActorFlag(TINT a_iIndex, TINT a_iFlag)
 
 void ASSeqController::TakeActor(TINT a_iActor, TINT a_iUnk)
 {
-    T2DynamicVector<TUnk7F23A0D8 *>::Iterator it = m_vecUnk44.Begin();
-    T2DynamicVector<TUnk7F23A0D8 *>::Iterator itEnd = m_vecUnk44.End();
+    T2DynamicVector<ASSeqActor *>::Iterator it = m_vecUnk44.Begin();
+    T2DynamicVector<ASSeqActor *>::Iterator itEnd = m_vecUnk44.End();
     for (; it != itEnd; ++it) {
         if (it.Value() == m_apActors[a_iActor])
             SetActorFlag(a_iActor, 1);
@@ -305,7 +305,7 @@ void ASSeqController::FindActors()
 {
     for (TINT i = 0; i < m_iNumActors; i++) {
         if (i >= m_iUnk74 && i <= m_iUnk78) {
-            SetActor(i, static_cast<ANTWorldEntity *>(TUnk80195960::ms_pSingleton), 0);
+            SetActor(i, static_cast<ANTWorldEntity *>(ACameraController::ms_pSingleton), 0);
         } else if (i == 0) {
             SetActor(i, TNULL, 0);
         } else {
@@ -383,9 +383,9 @@ void ASSeqController::RemoveUnusedActors()
 
             pEntity = ANTEntityManager::ms_pSingleton->FindByName(itActor->GetSecond().m_strId);
             if (pEntity == TNULL) {
-                if (TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(iActor) != TNULL)
+                if (AEnemyManager::ms_pSingleton->FindWaitingEnemy(iActor) != TNULL)
                     continue;
-                pEntity = TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(itActor->GetSecond().m_strId);
+                pEntity = AEnemyManager::ms_pSingleton->FindWaitingEnemy(itActor->GetSecond().m_strId);
             }
             if (pEntity != TNULL) {
                 pEntity->m_iUnk04 = iActor;
@@ -399,7 +399,7 @@ void ASSeqController::RemoveUnusedActors()
                 continue;
             }
             if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB1", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(AEnemyManager::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(3);
@@ -407,7 +407,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB2", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(AEnemyManager::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(0);
@@ -415,7 +415,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB3", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(AEnemyManager::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(2);
@@ -423,7 +423,7 @@ void ASSeqController::RemoveUnusedActors()
                 SetActor(iActor, pTurret, 0);
                 continue;
             } else if (TStringManager::String8CompareNoCase(itActor->GetSecond().GetIdString(), "CalamitousB4", -1) == 0) {
-                ACalamitous *pBoss = static_cast<ACalamitous *>(TUnk80195AE0::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
+                ACalamitous *pBoss = static_cast<ACalamitous *>(AEnemyManager::ms_pSingleton->FindWaitingEnemy(TString8("CalamitousBoss")));
                 if (pBoss == TNULL)
                     pBoss = static_cast<ACalamitous *>(ANTEntityManager::ms_pSingleton->FindByName(TString8("CalamitousBoss")));
                 ACalamitousTurret *pTurret = pBoss->GetTurret(1);

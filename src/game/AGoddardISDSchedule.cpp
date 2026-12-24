@@ -24,16 +24,16 @@ AGoddardISDSchedule::AGoddardISDSchedule()
 
 void AGoddardISDSchedule::InitialiseClass()
 {
-    static const TUnk7F1C2378Pair s_aPulseTasks[4] = {
+    static const AAITask s_aPulseTasks[4] = {
     {0x1A, 3.0f}, {0x21, 0.0f}, {0x71, 1.19f}, {0x1F, 0.0f},
 };
-    static const TUnk7F1C2378Pair s_aBeamTasks[4] = {
+    static const AAITask s_aBeamTasks[4] = {
     {0x1A, 3.0f}, {0x21, 0.0f}, {0x72, 2.93f}, {0x1F, 0.0f},
 };
-    static const TUnk7F1C2378Pair s_aClawTasks[4] = {
+    static const AAITask s_aClawTasks[4] = {
     {0x1A, 3.0f}, {0x21, 0.0f}, {0x73, 0.87f}, {0x1F, 0.0f},
 };
-    static const TUnk7F1C2378Pair s_aSpawnTasks[3] = {
+    static const AAITask s_aSpawnTasks[3] = {
     {7, 0.0f}, {0x74, 0.01f}, {0x75, 1.5f},
 };
 
@@ -149,4 +149,4 @@ TClass AGoddardISDSchedule::ms_oClass("AGoddardISDSchedule", &AEnemySchedule::ms
                                        AGoddardISDSchedule::DeinitialiseClass,
                                        0x10000, sizeof(AGoddardISDSchedule), 4);
 
-TUnk7F1C27E4Table<4> g_oUnk80128E84;
+AAIScheduleTable<4> g_oUnk80128E84;

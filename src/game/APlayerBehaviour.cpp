@@ -21,11 +21,11 @@
 #include "game/AGhostGuard.h"
 #include "game/APlayerSchedule.h"
 #include "game/APlayerEntity.h"
-#include "game/TUnk80195D14.h"
+#include "game/APlayerManager.h"
 
-#include "game/TUnk7F1C2928.h"
-#include "game/TUnk80195B28.h"
-#include "game/TUnk7F0AEBDCNode.h"
+#include "game/AAITargetRegistry.h"
+#include "game/AGhostData.h"
+#include "game/AAIEnemyNode.h"
 
 #include "game/APropDoor.h"
 #include "game/APropSeesaw.h"
@@ -35,7 +35,7 @@
 #include "game/ARandom.h"
 #include "game/AAnimationBreakpointParticles.h"
 #include "game/ACollisionManager2.h"
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "game/ASBL1SandyEscortState.h"
 #include "game/AAINetwork.h"
 #include "game/AFreeCamera.h"
@@ -102,7 +102,7 @@ extern TPString8 lbl_80196FC0 __asm__("lbl_80196FC0");
 
 // The 0x10-byte root of the player-target list, in this unit's .bss after
 // ms_oClass (defined there, so it is constructed after the class).
-extern TUnk7F1C2928 s_aAPlayerBehaviourList;
+extern AAITargetRegistry s_aAPlayerBehaviourList;
 
 // The three enemy classes whose attributes modify the behaviour's speed,
 // followed by the pointer to the matching values. The original's table has
@@ -205,7 +205,7 @@ TINT APlayerBehaviour::CheckOffScreen()
         return 0;
     if (((ANTWorldEntity *)m_pUnk0C)->TestUnkB8(0x10) || m_fUnk120 > 0.0f)
         return 0;
-    const TVector4 *pPlanes = TUnk80195960::ms_pSingleton->m_pUnk164->m_aBoxes;
+    const TVector4 *pPlanes = ACameraController::ms_pSingleton->m_pUnk164->m_aBoxes;
     TFLOAT fBest = 0.0f;
     for (TINT i = 0; i < 4; i++) {
         const TVector4 &rPlane = pPlanes[i];
@@ -245,7 +245,7 @@ void APlayerBehaviour::Tick(TFLOAT a_fDeltaTime)
 void APlayerBehaviour::UpdateEnvironment()
 {
     TBOOL bFound = TFALSE;
-    APlayerEntity **ppPlayer = TUnk80195D14::ms_pSingleton->m_apPlayers.GetArray();
+    APlayerEntity **ppPlayer = APlayerManager::ms_pSingleton->m_apPlayers.GetArray();
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = *ppPlayer++;
         if (pPlayer != TNULL && pPlayer->IsPlayerControlled() && pPlayer->m_pUnk16C != TNULL &&
@@ -369,7 +369,7 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     pChar->StartHitFlash();
     TVector4 vDir = a_rcUnk - pChar->m_vTranslation;
     vDir.NormaliseXZ();
-    TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80196FC0, pChar->GetCentre(), vDir, TTRUE);
+    AParticleManager::ms_pSingleton->StartEffect(lbl_80196FC0, pChar->GetCentre(), vDir, TTRUE);
     TUnk80195D48::ms_pSingleton->StartStunRing(pChar);
     if (!((ANTCharEntity *)m_pUnk0C)->IsInvulnerable()) {
         switch (GetHitEffectKind(a_iId)) {
@@ -395,9 +395,9 @@ void APlayerBehaviour::HandleMessage(TObject *a_pSender, TINT a_iId, const TVect
     }
 }
 
-void APlayerBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
+void APlayerBehaviour::SetSelectedEnemy(AAIEnemyNode *a_pTarget)
 {
-    TUnk7F0AEBDCNode *pOld = m_pUnkC4;
+    AAIEnemyNode *pOld = m_pUnkC4;
     if (pOld != a_pTarget) {
         if (pOld != TNULL)
             s_aAPlayerBehaviourList.RemoveRef(pOld->m_pUnk08);
@@ -407,12 +407,12 @@ void APlayerBehaviour::SetSelectedEnemy(TUnk7F0AEBDCNode *a_pTarget)
     m_pUnkC4 = a_pTarget;
 }
 
-TUnk7F0AEBDCNode *APlayerBehaviour::ChooseEnemy()
+AAIEnemyNode *APlayerBehaviour::ChooseEnemy()
 {
     if (m_iUnkF0 == 0) {
-        T2DList<TUnk7F0AEBDCNode>::Iterator it = m_pUnk24.Begin();
+        T2DList<AAIEnemyNode>::Iterator it = m_pUnk24.Begin();
         while (it != m_pUnk24.End()) {
-            TUnk7F0AEBDCNode *pItem = it;
+            AAIEnemyNode *pItem = it;
             ++it;
             if (pItem == TNULL)
                 break;
@@ -489,7 +489,7 @@ TINT APlayerBehaviour::ShouldFollow(TBOOL a_bUnk)
         bFree = TTRUE;
     TBOOL bResult = TFALSE;
     if (bFree || m_oFlags1C.IsSet(1) || IsFarFromPlayers() == 0) {
-        if (TUnk80195D14::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
+        if (APlayerManager::ms_pSingleton->GetClosestPlayer(((ANTWorldEntity *)m_pUnk0C)->m_vTranslation, 1) != 0)
             bResult = TTRUE;
     }
     return bResult;
@@ -551,7 +551,7 @@ void APlayerBehaviour::ChooseSchedule()
         iSchedule = 0;
     } else if (ShouldFollow(0)) {
         iSchedule = 2;
-    } else if (TUnk80195D14::ms_pSingleton->GetNumControlled()) {
+    } else if (APlayerManager::ms_pSingleton->GetNumControlled()) {
         iSchedule = ChooseNearbySchedule();
     } else {
         iSchedule = 0;
@@ -561,7 +561,7 @@ void APlayerBehaviour::ChooseSchedule()
 
 TBOOL APlayerBehaviour::IsFarFromPlayers()
 {
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
         if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer &&
@@ -583,7 +583,7 @@ TINT APlayerBehaviour::ChooseNearbySchedule()
         return 2;
     }
     if (IsFarFromPlayers() == 0) {
-        TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+        APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
         for (TINT i = 0; i < 4; i++) {
             APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
             if (pPlayer != TNULL && (APlayerEntity *)m_pUnk0C != pPlayer &&
@@ -632,8 +632,8 @@ TINT APlayerBehaviour::StartReturnSearch()
         // type and name are guesses.
         TVector4 vUnused;
         ATeleportSearch *pSearch = &m_oUnk130;
-        const TVector4 *pPosition = TUnk80195960::ms_pSingleton->GetLookAt();
-        TFLOAT fRange = TUnk80195960::ms_pSingleton->GetViewRadius();
+        const TVector4 *pPosition = ACameraController::ms_pSingleton->GetLookAt();
+        TFLOAT fRange = ACameraController::ms_pSingleton->GetViewRadius();
         pSearch->StartSearch(pPosition, lbl_80195A70, pTarget, fRange, m_pUnk0C);
     }
     return 0;
@@ -643,7 +643,7 @@ TVector4 APlayerBehaviour::GetFollowPosition(APlayerEntity **a_ppPlayer, TFLOAT 
 {
     APlayerEntity *pBest = TNULL;
     TINT iBest = lbl_801984F8;
-    TUnk80195D14 *pPlayers = TUnk80195D14::ms_pSingleton;
+    APlayerManager *pPlayers = APlayerManager::ms_pSingleton;
     for (TINT i = 0; i < 4; i++) {
         APlayerEntity *pPlayer = pPlayers->m_apPlayers[i];
         if (pPlayer != TNULL && pPlayer->IsPlayerControlled() != 0 && pPlayer->GetNumFollowers() < iBest) {
@@ -667,7 +667,7 @@ TFLOAT APlayerBehaviour::GetFollowDistance()
 {
     if (m_iUnkD4 == -1)
         return 1.5f;
-    TVector4 vSize = *TUnk80195D14::ms_pSingleton->GetPlayer(m_iUnkD4)->GetHalfSize();
+    TVector4 vSize = *APlayerManager::ms_pSingleton->GetPlayer(m_iUnkD4)->GetHalfSize();
     TFLOAT fSize = TMath::Max(vSize.x, vSize.z);
     if (fSize > 0.15f)
         return fSize + 3.0f;
@@ -713,7 +713,7 @@ void ATeleportSearch::StartSearch(const TVector4 *a_pPosition, TINT a_iMaxNodes,
     AAINetwork::GetSingleton()->GetClosestNodes(*a_pPosition, m_oNodes, a_iMaxNodes, a_fRange, 0x80);
     m_pUnkFAC = AAINetwork::GetSingleton()->GetClosestNode(a_pOwner->m_vTranslation, s_fAPlayerBehaviourSearchRange, TNULL, 0);
     if (m_pUnkFAC != TNULL) {
-        if (!TUnk7F01FCE8::ms_pSingleton->GetUnk4()->IsPointInsideFrustum(m_pUnkFAC->m_vPosition))
+        if (!ACameraManager::ms_pSingleton->GetUnk4()->IsPointInsideFrustum(m_pUnkFAC->m_vPosition))
             m_pUnkFAC = TNULL;
         else if (m_pUnkFAC->IsFlagged(0x100))
             m_pUnkFAC = TNULL;
@@ -745,7 +745,7 @@ TBOOL ATeleportSearch::UpdateSearch()
         return TFALSE;
     }
     AAINetwork::ClosestNodes::Iterator itEnd = m_oNodes.End();
-    AFreeCamera *pCamera = TUnk7F01FCE8::ms_pSingleton->GetUnk4();
+    AFreeCamera *pCamera = ACameraManager::ms_pSingleton->GetUnk4();
     TVector4 vCameraUnk40 = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_TRANSLATION);
     TVector4 vCameraPosition = pCamera->m_oMatrix.m_mMatrix.AsBasisVector4(BASISVECTOR_FORWARD);
     T2DynamicVector<AAINode *> oPath(&lbl_80197624, 0x20, 0x20);
@@ -796,7 +796,7 @@ TBOOL ATeleportSearch::UpdateSearch()
 TClass APlayerBehaviour::ms_oClass("APlayerBehaviour", &AAIBehaviour::ms_oClass, APlayerBehaviour::CreateTObject, APlayerBehaviour::CreateTObjectInPlace,
                                    APlayerBehaviour::InitialiseClass, APlayerBehaviour::DeinitialiseClass, 0x10000,
                                    sizeof(APlayerBehaviour), 16);
-TUnk7F1C2928 s_aAPlayerBehaviourList;
+AAITargetRegistry s_aAPlayerBehaviourList;
 
 // Inline (only the vtable needs it), so GCC writes it after the static
 // initialiser, as in the original unit.

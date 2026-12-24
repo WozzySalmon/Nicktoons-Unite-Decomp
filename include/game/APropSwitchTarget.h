@@ -3,7 +3,7 @@
 
 #include "game/APropSwitch.h"
 
-class TUnk7F022F6C;
+class ANamedAnimation;
 
 // The missile switch (0x1A0 bytes): a switch with a named animation played
 // when it is hit. The code is in src/game/APropSwitchTarget.cpp.
@@ -21,7 +21,7 @@ public:
     virtual TINT IsDead() { return APropSwitch::CanInteract() ^ 1; } // slot 45
     virtual TBOOL CanInteract() { return TFALSE; } // slot 48
 
-    TUnk7F022F6C *m_pUnk190; // 0x190: the named animation
+    ANamedAnimation *m_pUnk190; // 0x190: the named animation
     TINT m_iUnk194;          // 0x194
     TFLOAT m_fUnk198;        // 0x198: 17.0f
     TUINT8 m_aUnk19C[4];     // 0x19C..0x19F

@@ -34,12 +34,12 @@ void PPropertyName::Split(const TPString8 &a_rString)
         return;
     }
 
-    m_strName = TPString8::Create(TUnk80196050::GetTPString8Pool(), a_rString.GetString8().Mid(0, iOpenPos));
+    m_strName = TPString8::Create(TStringPools::GetTPString8Pool(), a_rString.GetString8().Mid(0, iOpenPos));
 
     TINT iClosePos = a_rString.GetString8().Find(']', iOpenPos);
 
     if (iClosePos != -1)
-        m_strSubName = TPString8::Create(TUnk80196050::GetTPString8Pool(),
+        m_strSubName = TPString8::Create(TStringPools::GetTPString8Pool(),
                                          a_rString.GetString8().Mid(iOpenPos + 1, iClosePos - iOpenPos - 1));
 }
 
@@ -50,7 +50,7 @@ TPString8 PPropertyName::GetString() const
     if (m_strSubName.GetString8().Length() != 0)
         strResult += TString8("[") + m_strSubName + "]";
 
-    return TPString8::Create(TUnk80196050::GetTPString8Pool(), strResult);
+    return TPString8::Create(TStringPools::GetTPString8Pool(), strResult);
 }
 
 PPropertyName &PPropertyName::operator=(const PPropertyName &a_rOther)

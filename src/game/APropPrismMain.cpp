@@ -13,19 +13,19 @@
 #include "game/ACameraCollisionEdge.h"
 #include "game/ASoundManager.h"
 #include "game/TUnk80195670.h"
-#include "game/TUnk7F059C10.h"
+#include "game/AStaticMesh.h"
 
 extern const TFLOAT g_fTwoPi __asm__("lbl_801984D0");
 
 TDEFINE_CLASS(APropPrismMain, AWorldPropStatic, 0x10000, 16);
 
 APropPrismMain::APropPrismMain()
-    : AWorldPropStatic(TPString8::Create(TUnk80196050::GetTPString8Pool(), "tt_clpriswll")),
+    : AWorldPropStatic(TPString8::Create(TStringPools::GetTPString8Pool(), "tt_clpriswll")),
       m_pModel110(TNULL), m_pModel114(TNULL), m_fUnk118(0.0f),
       m_oUnk11C(0.13333f, 0.13333f), m_oUnk130(0.13333f, 0.0f), m_iSound144(-1)
 {
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("tt_clprisin", 0);
         TString8 *pName = &oName;
         m_pModel110 = pManager->CreateInstance(*pName);
@@ -36,7 +36,7 @@ APropPrismMain::APropPrismMain()
     m_pModel110->SetFXMaterialFlag(1);
 
     {
-        TUnk7F05EF50 *pManager = lbl_801958A0;
+        AModelManager *pManager = lbl_801958A0;
         TString8 oName("tt_clprisfl", 0);
         TString8 *pName = &oName;
         m_pModel114 = pManager->CreateInstance(*pName);
@@ -75,7 +75,7 @@ void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
     if (m_pUnk20)
         m_pUnk20->m_vUnk20 = vUnk;
 
-    TUnk7F059C10 *pUnk = &m_oUnkD0;
+    AStaticMesh *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->SetBlendModeAlpha();
     pUnk->m_pUnk2C->SetUVWrap(0, 0);
     pUnk->m_pUnk2C->SetFXMaterialFlag(0);
@@ -108,7 +108,7 @@ void APropPrismMain::Tick(TFLOAT a_fDelta)
     TUnk7F1F6E64 *pUnk130 = &m_oUnk130;
     pUnk130->TUnk7F1F6E64::Update(a_fDelta);
 
-    TUnk7F059C10 *pUnk = &m_oUnkD0;
+    AStaticMesh *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->SetFXMeshValues(pUnk130->m_fUnk0, 0, pUnk130->m_fUnk4, 0);
     m_fUnk118 += a_fDelta;
     TFLOAT fT = m_fUnk118 * 0.066666f;

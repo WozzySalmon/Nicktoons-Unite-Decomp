@@ -7,7 +7,7 @@
 #include "game/AWeaponWaterSprayImpl.h"
 #include "game/ANTWorldEntity.h"
 #include "game/TUnk7F16D5C4.h"
-#include "game/TUnk80195B1C.h"
+#include "game/ABossData.h"
 
 class AProjectileCrockerSeekerMissile;
 

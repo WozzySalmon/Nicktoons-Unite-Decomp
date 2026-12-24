@@ -26,6 +26,6 @@ public:
 };
 
 // The schedule's own definition table.
-extern TUnk7F1C27E4Table<5> g_oUnk801295F4;
+extern AAIScheduleTable<5> g_oUnk801295F4;
 
 #endif

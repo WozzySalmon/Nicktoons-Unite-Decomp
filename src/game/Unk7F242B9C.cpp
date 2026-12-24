@@ -1,10 +1,10 @@
-// Unit 0x7F242B9C-0x7F243160: TUnk7F242B9C, the memory-card job that
-// formats the card (include/game/TUnk7F24187C.h).
+// Unit 0x7F242B9C-0x7F243160: GCFormatCardState, the memory-card job that
+// formats the card (include/game/GCCheckCardState.h).
 #include <new>
-#include "game/TUnk7F24187C.h"
+#include "game/GCCheckCardState.h"
 #include "game/SaveLoadSKU.h"
 // The menu header's L"" is the 4 bytes after "bad_alloc" in the .rodata.
-#include "game/TUnk7F20EFA4.h"
+#include "game/AGUIMenu.h"
 #include "toshi/T2Locale.h"
 
 extern "C" {
@@ -14,18 +14,18 @@ TINT fn_80031DF8(TINT a_iChannel);
 TINT fn_800347E0(TINT a_iChannel, void *a_pCallback);
 }
 
-TUnk7F242B9C::TUnk7F242B9C(TINT a_iUnk)
+GCFormatCardState::GCFormatCardState(TINT a_iUnk)
 {
     m_iUnk7C = a_iUnk;
     m_iStep = 0;
     SetStep(1);
 }
 
-TUnk7F242B9C::~TUnk7F242B9C()
+GCFormatCardState::~GCFormatCardState()
 {
 }
 
-void TUnk7F242B9C::Cancel()
+void GCFormatCardState::Cancel()
 {
     if (m_iStep == 3) {
         while (m_iStep != 5)
@@ -33,7 +33,7 @@ void TUnk7F242B9C::Cancel()
     }
 }
 
-GCSaveLoadState *TUnk7F242B9C::RunStep(TFLOAT a_fDeltaTime)
+GCSaveLoadState *GCFormatCardState::RunStep(TFLOAT a_fDeltaTime)
 {
     GCSaveLoadState::RunStep(a_fDeltaTime);
 
@@ -51,7 +51,7 @@ GCSaveLoadState *TUnk7F242B9C::RunStep(TFLOAT a_fDeltaTime)
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         case 3:
             if (m_pSKU->m_iMode == 2) {
                 m_pSKU->m_iResult = -7;
@@ -69,7 +69,7 @@ GCSaveLoadState *TUnk7F242B9C::RunStep(TFLOAT a_fDeltaTime)
         switch (m_iChoice) {
         case 2:
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         case 1:
             SetStep(3);
             break;
@@ -95,12 +95,12 @@ GCSaveLoadState *TUnk7F242B9C::RunStep(TFLOAT a_fDeltaTime)
                 return TNULL;
             } else {
                 delete this;
-                return new TUnk7F243BF8(1);
+                return new GCSaveFileState(1);
             }
         case -5:
             m_pSKU->m_iResult = -1;
             delete this;
-            return new TUnk7F243808(0x3DE, 0, 0, 0);
+            return new GCMessageState(0x3DE, 0, 0, 0);
         default:
             SetStep(4);
             break;
@@ -116,14 +116,14 @@ GCSaveLoadState *TUnk7F242B9C::RunStep(TFLOAT a_fDeltaTime)
             return TNULL;
         case 2:
             delete this;
-            return new TUnk7F24187C();
+            return new GCCheckCardState();
         }
         break;
     }
     return this;
 }
 
-void TUnk7F242B9C::SetStep(TINT a_iStep)
+void GCFormatCardState::SetStep(TINT a_iStep)
 {
     m_iStep = a_iStep;
     switch (a_iStep) {

@@ -7,7 +7,7 @@
 #include "game/AGameLoader.h"
 inline void ASBL1SandyEscortState::UnkStripped() { UnkPrint("Sandy"); }
 inline void ASBL1SandyEscortState::UnkPrint(const TCHAR *) {}
-#include "game/TUnk80195960.h"
+#include "game/ACameraController.h"
 #include "toshi/TMath.h"
 
 // Unknown functions keep their addresses as names.
@@ -43,7 +43,7 @@ static inline void SetFadeAlpha(TFLOAT a_fAlpha)
 
 TBOOL ASBL1SandyEscortState::UpdateGame(TFLOAT a_fDeltaTime)
 {
-    TUnk80195960 *pController = TUnk80195960::ms_pSingleton;
+    ACameraController *pController = ACameraController::ms_pSingleton;
 
     switch (m_iState60) {
     case 0: {

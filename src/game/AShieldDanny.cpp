@@ -23,11 +23,11 @@ TDEFINE_CLASS_NORUNTIME(AShieldDanny, AShield, 0x10000, 1);
 AShieldDanny::AShieldDanny(void *a_pUnk)
     : AShield(lbl_80197008, TString8("fx_dpshieldglow", TNULL), a_pUnk, 1.0f)
 {
-    TUnk7F1F0768 *p0 = &m_aGhost[0];
-    TUnk7F1F0768 *p1 = &m_aGhost[1];
-    TUnk7F1F0768 *p2 = &m_aGhost[2];
-    TUnk7F1ED53C **pp = m_apUnk150;
-    TUnk7F1ED53C **ppEnd = pp + 2;
+    AShieldGhostEffect *p0 = &m_aGhost[0];
+    AShieldGhostEffect *p1 = &m_aGhost[1];
+    AShieldGhostEffect *p2 = &m_aGhost[2];
+    AShieldEffect **pp = m_apUnk150;
+    AShieldEffect **ppEnd = pp + 2;
     do {
         *pp = new TUnk7F1F0CBC(1.0f);
         pp++;
@@ -49,10 +49,10 @@ AShieldDanny::AShieldDanny(void *a_pUnk)
 
 AShieldDanny::~AShieldDanny()
 {
-    TUnk7F1ED53C **pp = m_apUnk150;
+    AShieldEffect **pp = m_apUnk150;
     TINT i = 3;
     do {
-        TUnk7F1ED53C *p = *pp++;
+        AShieldEffect *p = *pp++;
         if (p)
             delete p;
     } while (--i);
@@ -97,7 +97,7 @@ void AShieldDanny::SetPosition(const TVector4 &a_rcPosition)
 void AShieldDanny::OnShieldBroken(const TVector4 &a_rPosition, const TVector4 &a_rDirection)
 {
     AShield::OnShieldBroken(a_rPosition, a_rDirection);
-    void *pEffect = TUnk7F21D4E8::ms_pSingleton->StartEffect(lbl_80197200, a_rPosition,
+    void *pEffect = AParticleManager::ms_pSingleton->StartEffect(lbl_80197200, a_rPosition,
                                                               a_rDirection, TTRUE);
     if (pEffect) {
         AParticleEmitter *pObj = ((AParticleSystemGeneric *)pEffect)->GetEmitter(lbl_80197200);

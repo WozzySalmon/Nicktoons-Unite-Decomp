@@ -15,7 +15,7 @@
 #include "game/AFrontEndSplashState.h"
 #include "game/AGoddardSaveState.h"
 #include "game/TUnk801956D8.h"
-#include "game/TUnk801956B4.h"
+#include "game/AJoinManager.h"
 #include "game/AMusicManager.h"
 #include "game/ANickToonsWorldState.h"
 #include "game/TLevelEntry.h"
@@ -46,7 +46,7 @@ AFrontEndMainMenuState::AFrontEndMainMenuState(TBOOL a_bUnk)
     m_fUnk68 = 0.0f;
     m_iUnk74 = 1;
     AGameLoader::Unk7F00FCF4();
-    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TUnk80196050::GetTPString8Pool(), "FrontEndInputMap"));
+    void *pInputMap = TUnk801956AC::ms_pSingleton->GetInputMap(TPString8::Create(TStringPools::GetTPString8Pool(), "FrontEndInputMap"));
     m_pInputMap = pInputMap;
 }
 
@@ -62,18 +62,18 @@ void AFrontEndMainMenuState::OnInsertion()
     AFrontEndState::OnInsertion();
     Unk7F006DFC();
     if (m_bUnk70) {
-        m_pUnk58 = new TUnk7F00A524(this, 1);
+        m_pUnk58 = new ACreditsScreen(this, 1);
         m_pUnk58->Open();
     } else {
-        m_pUnk58 = new TUnk7F00B874(this);
+        m_pUnk58 = new AMainMenuStartScreen(this);
         m_pUnk58->Open();
     }
-    TUnk801956B4::ms_pSingleton->ClearJoined();
+    AJoinManager::ms_pSingleton->ClearJoined();
 }
 
 void AFrontEndMainMenuState::OnRemoval()
 {
-    TUnk7F03800C *pPicture = m_pPicture;
+    AGUIBackdrop *pPicture = m_pPicture;
 
     if (pPicture) {
         pPicture->RemoveFromParent();
@@ -81,7 +81,7 @@ void AFrontEndMainMenuState::OnRemoval()
         m_pPicture = TNULL;
     }
 
-    TUnk7F00B270 *pMenu = m_pUnk58;
+    AMainMenuScreen *pMenu = m_pUnk58;
 
     if (pMenu) {
         pMenu->Close();
@@ -126,7 +126,7 @@ TBOOL AFrontEndMainMenuState::OnUpdate(TFLOAT a_fDeltaTime)
     }
 
     if (m_iUnk5C != TFALSE) {
-        TUnk801956B4::ms_pSingleton->ClearJoined();
+        AJoinManager::ms_pSingleton->ClearJoined();
         if (m_iUnk60 == 14 || m_iUnk60 == 4 || m_iUnk60 == 17) {
             AFrontEndPreLevelMovieState *pPre = new AFrontEndPreLevelMovieState(TFALSE);
             pPre->SetLevel(m_iUnk60);
@@ -158,7 +158,7 @@ void AFrontEndMainMenuState::OnActivate()
     TFLOAT fWidth, fHeight;
     pRoot->GetDimensions(fWidth, fHeight);
 
-    m_pUnk6C = new TUnk7F2029D8("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
+    m_pUnk6C = new APlasmaBackground("data/matlibs/gui_plasma.ttl", "GradientBg", "PlasmaCloud", "PlasmaCloudAdditive");
     m_pUnk6C->SetDimensions(fWidth, fHeight);
     pRoot->AddChildHead(m_pUnk6C);
     m_pUnk6C->Tick(0.0f);
@@ -195,7 +195,7 @@ void AFrontEndMainMenuState::OnDeactivate()
 void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
 {
     if (a_szName == TNULL) {
-        TUnk7F03800C *pPicture = m_pPicture;
+        AGUIBackdrop *pPicture = m_pPicture;
 
         if (pPicture) {
             pPicture->RemoveFromParent();
@@ -207,7 +207,7 @@ void AFrontEndMainMenuState::SetPicture(const TCHAR *a_szName)
 
     if (m_pPicture == TNULL) {
         T2GUIElement *pRoot = lbl_80196140->m_pRootElement;
-        m_pPicture = new TUnk7F03800C();
+        m_pPicture = new AGUIBackdrop();
         pRoot->AddChildHead(m_pPicture);
         TFLOAT fWidth, fHeight;
         pRoot->GetDimensions(fWidth, fHeight);
@@ -250,7 +250,7 @@ void AFrontEndMainMenuState::OnInputEvent(const TInputInterface::InputEvent *a_p
         m_pUnk58->OnInputEvent(a_pInputEvent);
 }
 
-void AFrontEndMainMenuState::SetMenu(TUnk7F00B270 *a_pMenu)
+void AFrontEndMainMenuState::SetMenu(AMainMenuScreen *a_pMenu)
 {
     if (a_pMenu)
         a_pMenu->Open();
