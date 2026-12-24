@@ -696,7 +696,8 @@ TBOOL TMath::SweptAABBVsAABB(const TVector4 &a_rcCenter1, const TVector4 &a_rcHa
             afEnter[i] = (fOffset - fExtents) * (1.0f / fDir);
             afExit[i] = (fOffset + fExtents) * (1.0f / fDir);
         } else {
-            if (fOffset - fExtents >= -0.0001f || fOffset + fExtents <= 0.0001f)
+            const TFLOAT fEpsilon = 0.0001f;
+            if (fOffset - fExtents >= -fEpsilon || fOffset + fExtents <= fEpsilon)
                 return TFALSE;
 
             afEnter[i] = -1.0e10f;
@@ -1031,6 +1032,15 @@ TINT TMath::SweptSphereVsTriangle(const TVector4 &a_rcCenter, TFLOAT a_fRadius, 
 static TSTRIPPED void TMath_Stripped41(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 0.01f; a_pOut[2] = 1e+04f; }
 static TSTRIPPED void TMath_Stripped42(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; }
 static TSTRIPPED void TMath_Stripped43(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1e+04f; }
+// 0x50 bytes of .bss before s_mHermite that nothing left in the game reads:
+// static locals of functions the original's linker removed (OpenToshi's
+// SphereVsPolygon versions here keep their vertices in one). The type and the
+// count are guesses.
+static TSTRIPPED void TMath_StrippedStatics(const TVector4 &a_rcVector)
+{
+    static TVector4 s_aUnk[5];
+    s_aUnk[0] = a_rcVector;
+}
 static TSTRIPPED void TMath_Stripped44(TFLOAT *a_pOut) { a_pOut[0] = 0.0f; a_pOut[1] = 1.0f; a_pOut[2] = 0.1f; a_pOut[3] = 0.004f; }
 static TSTRIPPED void TMath_Stripped45(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; a_pOut[1] = 0.0f; }
 static TSTRIPPED void TMath_Stripped46(TFLOAT *a_pOut) { a_pOut[0] = 1.0f; a_pOut[1] = 0.0f; }

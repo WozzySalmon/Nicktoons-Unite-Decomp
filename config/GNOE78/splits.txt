@@ -4982,6 +4982,9 @@ toshi/TMath.cpp:
 	.vmtext     start:0x7F28F5D8 end:0x7F292AE8
 	.ctors      start:0x7F315158 end:0x7F31515C
 	.rodata     start:0x800ADA50 end:0x800ADF30
+	.bss        start:0x8012ED50 end:0x8012EE10
+	.sdata      start:0x80196014 end:0x80196018
+	.sbss       start:0x801975C8 end:0x801975E0
 
 toshi/TMatrix44.cpp:
 	.vmtext     start:0x7F292AE8 end:0x7F293CE8

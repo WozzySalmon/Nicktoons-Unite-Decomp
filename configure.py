@@ -1236,7 +1236,7 @@ config.libs = [
             Object(Matching, "toshi/TManagedModel.cpp"),
             Object(Matching, "toshi/TModel.cpp"),
             Object(Matching, "toshi/TManagedPtr.cpp"),
-            Object(NonMatching, "toshi/TMath.cpp"),
+            Object(Matching, "toshi/TMath.cpp"),
             Object(Matching, "toshi/TMemory.cpp"),
             Object(Matching, "toshi/TMutexLock.cpp"),
             Object(Matching, "toshi/TPile.cpp"),
