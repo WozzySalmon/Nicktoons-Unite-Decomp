@@ -123,14 +123,14 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_pUnk178->SetBlendModeAlpha();
         m_pUnk178->SetVisible(1);
         m_pUnk178->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk178->Unk7F05CEC8(0, 0);
+        m_pUnk178->SetUVWrap(0, 0);
     }
     if (!m_pUnk17C) {
         m_pUnk17C = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strAdd);
         m_pUnk17C->SetBlendModeAlpha();
         m_pUnk17C->SetVisible(1);
         m_pUnk17C->SetMatrix(TMatrix44::IDENTITY);
-        m_pUnk17C->Unk7F05CEC8(0, 0);
+        m_pUnk17C->SetUVWrap(0, 0);
     }
     if (!m_pUnk180) {
         m_pUnk180 = TUnk7F05EF50::ms_pUnk801958A0->CreateInstance(strGlow);
@@ -169,7 +169,7 @@ void APropShieldGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oUnk190.Set(1.0f, 0.0f);
         m_oUnk1A4.Set(1.5f, 0.0f);
         if (m_pUnk17C)
-            m_pUnk17C->Unk7F05CD80(1);
+            m_pUnk17C->SetFXMaterialFlag(1);
         m_pUnk1C8 = new AShieldCalamitousVlad((TINT)this, vShieldPosition);
         break;
     case 2:

@@ -285,7 +285,7 @@ public:
     ARenderer();
     void Update(TFLOAT a_fDeltaTime); // fn_7F055958
     TBOOL Init();                     // fn_7F055C88
-    TBOOL Unk55CD0() __asm__("fn_7F055CD0");                 // fn_7F055CD0
+    TBOOL CreateShaders();                 // fn_7F055CD0
     void Shutdown();                  // fn_7F055FC8
     void Unk7F057484();
     // Projects a world point from the given camera object to a screen point.

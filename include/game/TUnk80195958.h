@@ -43,7 +43,7 @@ public:
 
     void FinishLevel(TINT a_iUnk);
     TBOOL OpenPauseMenu(class TInputDevice *a_pDevice);
-    void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
+    void StartPlayerHudFades(TINT a_iValue);
     void ShowHUD();
 
     static TBOOL IsSingletonCreated() { return ms_pSingleton != TNULL; }

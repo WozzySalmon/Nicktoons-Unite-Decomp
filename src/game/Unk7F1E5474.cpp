@@ -35,8 +35,8 @@ TUnk7F1E5474::TUnk7F1E5474()
         m_pModel1 = pManager->CreateInstance(oName);
     }
     m_pModel1->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel1->Unk7F05CD80(1);
-    m_pModel1->Unk7F05CEC8(0, 0);
+    m_pModel1->SetFXMaterialFlag(1);
+    m_pModel1->SetUVWrap(0, 0);
     m_pModel1->SetVisible(0);
     m_pModel1->SetOpacity(1.0f);
     m_pModel1->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);
@@ -48,8 +48,8 @@ TUnk7F1E5474::TUnk7F1E5474()
     }
     m_pModel2->SetMatrix(TMatrix44::IDENTITY);
     m_pModel2->SetBlendModeAlpha();
-    m_pModel2->Unk7F05CD80(1);
-    m_pModel2->Unk7F05CEC8(0, 0);
+    m_pModel2->SetFXMaterialFlag(1);
+    m_pModel2->SetUVWrap(0, 0);
     m_pModel2->SetVisible(0);
     m_pModel2->SetOpacity(1.0f);
     m_pModel2->m_vUnk20.Set(1.0f, 1.0f, 1.0f, 1.0f);

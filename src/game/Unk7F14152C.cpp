@@ -48,7 +48,7 @@ void TUnk7F1415D0::CreateBeam(TINT a_iIndex)
 
     m_oModel->SetBlendModeAlpha();
     m_oModel->m_uiUnk14 |= 0x10;
-    m_oModel->Unk7F05CEC8(0, 0);
+    m_oModel->SetUVWrap(0, 0);
     m_oModel->SetVisible(1);
     TUnk7F1F6C94 *pState = &m_oState;
     pState->SetIndex(a_iIndex);

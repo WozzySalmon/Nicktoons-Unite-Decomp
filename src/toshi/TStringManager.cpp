@@ -24,9 +24,9 @@ extern const TCHAR lbl_800B6591[];
 
 // In src/toshi/Unk7F2A178C.cpp: the case-insensitive wcsncmp and wcscmp, and the
 // integer to text conversion.
-TINT fn_7F2A178C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("fn_7F2A178C");
-TINT fn_7F2A183C(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F2A183C");
-TCHAR *fn_7F2A18BC(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("fn_7F2A18BC");
+TINT CompareWideNoCaseN(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength) __asm__("CompareWideNoCaseN__FPCUsT0Ui");
+TINT CompareWideNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("CompareWideNoCase__FPCUsT0");
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix) __asm__("IntToString__FiPci");
 
 // The file's .rodata has three strings after "bad_alloc" that none of its
 // functions use (and nothing else in the game has them): "True", "False" and
@@ -128,7 +128,7 @@ TINT TStringManager::String8FormatV(TCHAR *a_szString, TINT a_iSize, const TCHAR
 
 TCHAR *TStringManager::String8IntToString(TINT a_iValue, TCHAR *a_szString, TINT a_iRadix)
 {
-    return fn_7F2A18BC(a_iValue, a_szString, a_iRadix);
+    return IntToString(a_iValue, a_szString, a_iRadix);
 }
 
 TINT TStringManager::String8Hash(const TCHAR *a_szString)
@@ -165,7 +165,7 @@ TINT TStringManager::String16Compare(const TWCHAR *a_wszA, const TWCHAR *a_wszB,
 
 TINT TStringManager::String16CompareNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TINT a_iLength)
 {
-    return a_iLength != -1 ? fn_7F2A178C(a_wszA, a_wszB, a_iLength) : fn_7F2A183C(a_wszA, a_wszB);
+    return a_iLength != -1 ? CompareWideNoCaseN(a_wszA, a_wszB, a_iLength) : CompareWideNoCase(a_wszA, a_wszB);
 }
 
 TWCHAR *TStringManager::String16Copy(TWCHAR *a_wszDst, const TWCHAR *a_wszSrc, TINT a_iLength)

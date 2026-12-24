@@ -70,7 +70,7 @@ void TUnk7F1DE9D0::Create(const TString8 &a_rName1, const TString8 &a_rName2, co
             m_aoModels[i][j]->SetVisible(0);
             m_aoModels[i][j]->m_uiUnk14 |= 0x10;
             m_aoModels[i][j]->SetBlendModeAlpha();
-            m_aoModels[i][j]->Unk7F05CEC8(0, 0);
+            m_aoModels[i][j]->SetUVWrap(0, 0);
             m_aoModels[i][j]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, TUnk8019599C::ms_pSingleton->m_pUnk08->m_fUnk98));
         }
     }

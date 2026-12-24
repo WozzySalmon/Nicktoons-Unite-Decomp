@@ -32,7 +32,7 @@ AWalkerShield::AWalkerShield()
 
     m_oModel15C = lbl_801958A0->CreateInstance(TString8("fx_walkershieldadd", TNULL));
     m_oModel15C->SetBlendModeByClass();
-    m_oModel15C->Unk7F05CEC8(0, 0);
+    m_oModel15C->SetUVWrap(0, 0);
 
     m_oModel178 = lbl_801958A0->CreateInstance(TString8("fx_walkershieldglow", TNULL));
     m_oModel178->SetBlendModeAlpha();

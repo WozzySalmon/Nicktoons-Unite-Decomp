@@ -303,7 +303,7 @@ static inline void SetFogColour(TRenderContext *a_pContext, TINT a_iR, TINT a_iG
 
 // Creates the shaders, the model loader and the keyframe library manager,
 // then sets the fog and the ambient colour from the lighting object.
-TBOOL ARenderer::Unk55CD0()
+TBOOL ARenderer::CreateShaders()
 {
     (new AWorldShaderHAL)->Create();
     (new ASkinShaderHAL)->Create();

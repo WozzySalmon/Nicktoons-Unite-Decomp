@@ -399,7 +399,7 @@ TBOOL ANickToonsWorldState::OnOutOfLives(TInputDevice *a_pDevice)
     return TTRUE;
 }
 
-void TUnk80195958::Unk7F06E690(TINT a_iPlayer)
+void TUnk80195958::StartPlayerHudFades(TINT a_iPlayer)
 {
     if (a_iPlayer == 5) {
         for (TUINT i = 0; i <= 3; ++i) {

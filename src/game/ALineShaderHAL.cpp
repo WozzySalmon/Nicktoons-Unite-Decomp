@@ -41,7 +41,7 @@ TMesh *ALineShaderHAL::CreateMesh(const TCHAR *a_szName)
     return TNULL;
 }
 
-// fn_7F2BA4B0 copies the renderer's 3x4 model-view matrix, negating part of
+// MakeGXMatrix copies the renderer's 3x4 model-view matrix, negating part of
 // it. The rest sets up GX's fixed-function pipeline for one coloured line
 // and writes its two vertices straight into the FIFO.
 void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_rcEnd, TUINT32 a_uiStartColour,
@@ -49,7 +49,7 @@ void ALineShaderHAL::AddLineDirect(const TVector3 &a_rcStart, const TVector3 &a_
 {
     TUnk30 oModelView;
 
-    Unk7F2BA4B0(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
+    MakeGXMatrix(&oModelView, &TRenderInterface::GetSingleton()->GetCurrentContext()->m_oModelViewMatrix);
     Unk8003E4B8(&oModelView, 0);
     Unk8003972C();
     Unk80038EA4(9, 1);

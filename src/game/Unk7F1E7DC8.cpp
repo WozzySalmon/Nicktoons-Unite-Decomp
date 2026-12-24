@@ -53,7 +53,7 @@ void TUnk7F1E7DC8::Start(const TVector4 &a_rPosition, void *a_pFilter, ANTCharEn
         m_aoRefs[0]->SetVisible(1);
         m_aoRefs[0]->SetBlendModeByClass();
         m_aoRefs[0]->SetOpacity(0.0f);
-        m_aoRefs[0]->Unk7F05CEC8(0, 0);
+        m_aoRefs[0]->SetUVWrap(0, 0);
         m_aoRefs[0]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
         m_aoRefs[1]->SetVisible(1);
         m_aoRefs[1]->SetBlendModeByClass();

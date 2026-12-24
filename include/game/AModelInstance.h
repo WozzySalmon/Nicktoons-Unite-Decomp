@@ -67,8 +67,7 @@ public:
     // Reads a float property from the model (AProjectileAirBlastGrenade).
     TFLOAT GetOpacity();
     // Writes the world transform from a matrix (AModelInstance::SetMatrix).
-    // Writes the world transform (the name and arguments are unknown).
-    void GetMatrix(TMatrix44 &a_rMatrix) __asm__("fn_7F05BDBC");
+    void GetMatrix(TMatrix44 &a_rMatrix);
     // Writes the model's transform into the argument; the vortex's helper
     // calls it with just the model, leaving the caller's r4 in place.
     void GetModelPosition() __asm__("GetModelPosition__FP14AModelInstanceR8TVector4");
@@ -127,9 +126,9 @@ public:
     void SetCulled(TINT a_iUnk);
     void RunCallback();
     void BlendToState(TINT a_iState, TFLOAT a_fTime);
-    void Unk7F05CA5C() __asm__("fn_7F05CA5C");
+    void SetUVMode1();
     // Called by APropLever's slot 34 through the animatable object's model.
-    void Unk7F05CB24() __asm__("fn_7F05CB24");
+    void SetUVMode0();
     // Three pointers deep from 0x4: the skeleton instance. fn_7F05BBAC reads
     // one more level; ATimmyWeapon.h declares it on TUnk7F18AF44, the
     // "PowerupData" object, which may be a model instance too (open).
@@ -142,7 +141,7 @@ public:
     // Sets the model's transform from a_rcTransform (r3 is the model, r4
     // the matrix, which is only read).
     void SetMatrix(const TMatrix44 &a_rcTransform);
-    // Returns fn_7F05C16C()'s result; on -1 it calls fn_7F2A247C with a_rName.
+    // Returns fn_7F05C16C()'s result; on -1 it calls TSkeleton::DecompressKeys with a_rName.
     TINT GetBone(const TString8 &a_rName);
     // Writes the transform of a bone into a_rMatrix (the bone index comes
     // from GetBone).
@@ -154,8 +153,8 @@ public:
     void SetFXMeshValues(TFLOAT a_fUnk1, TINT a_iUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);
     // APropPrismMain's constructor and slot 34 call these three on its
     // two models; their arguments and return types come from those calls.
-    void Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2) __asm__("fn_7F05CEC8");
-    void Unk7F05CD80(TINT a_iUnk) __asm__("fn_7F05CD80");
+    void SetUVWrap(TINT a_iUnk1, TINT a_iUnk2);
+    void SetFXMaterialFlag(TINT a_iUnk);
     // Scales the model's size (called by the two pickup helpers).
     void AddTurn(TFLOAT a_fUnk);
 };

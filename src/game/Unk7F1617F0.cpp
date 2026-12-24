@@ -93,7 +93,7 @@ TBOOL IsAttack(TINT a_iUnk) __asm__("IsAttack__Fi");
 
 TBOOL IsPropAttack(TINT a_iUnk) __asm__("IsPropAttack__Fi");
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4"); // an attack's damage
+TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi"); // an attack's damage
 
 TFLOAT Unk7F312088(TFLOAT a_fValue) __asm__("fn_7F312088"); // sqrt
 

@@ -24,7 +24,7 @@ public:
 
     virtual TBOOL Update(TScene &a_rScene);
     virtual TBOOL Render(TScene &a_rScene);
-    virtual TBOOL Unk7F2B1D08(TUnk7F2B1D08 *a_pUnk) __asm__("fn_7F2B1D08");
+    virtual TBOOL CountResources(TUnk7F2B1D08 *a_pUnk);
     virtual void Unk7F2B1D90(TMatrix44 *a_pMatrix);
 
     TUINT32 m_uiFlags; // 0x2c, FLAGS_UNK2 in OpenJPOG

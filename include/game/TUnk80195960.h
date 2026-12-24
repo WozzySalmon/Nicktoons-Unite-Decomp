@@ -177,7 +177,7 @@ public:
     void UpdateAverageMode(TFLOAT a_fDeltaTime);
     void UpdateFollowMode(TFLOAT a_fDeltaTime);
     // The camera-follow helpers of UpdateFollowMode (names of their results are guesses).
-    TINT GetPlayersCentre(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut) __asm__("fn_7F073A44");
+    TINT GetPlayersCentre(TFLOAT a_fDeltaTime, TVector4 *a_pOut, TFLOAT *a_pfOut);
     void UpdateAreaBlend(TFLOAT a_fDeltaTime, TINT a_iIndex, TFLOAT *a_pfOut);
     TINT FindCameras(const TVector4 *a_pPosition, TINT *a_piOut, TFLOAT *a_pfOut);
     void UpdateBetweenPaths(TFLOAT a_fDeltaTime, TFLOAT a_fDistance, TINT a_iA, TINT a_iB, TINT a_iOther, TFLOAT *a_pfOut, TFLOAT a_fBlend);

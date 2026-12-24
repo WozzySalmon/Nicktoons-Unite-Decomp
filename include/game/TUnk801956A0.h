@@ -42,7 +42,7 @@ struct TUnkCommand {
     }
 };
 
-// A command from no device (as Unk7F012F1C returns). Callers store the
+// A command from no device (as MakeNoDeviceCommand returns). Callers store the
 // words through the command's address (the first through its base).
 inline void ClearCommand(TUnkCommand *a_pCommand)
 {

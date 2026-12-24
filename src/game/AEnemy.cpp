@@ -41,7 +41,7 @@
 // The attack-kind tests (game/ANTCharEntity.cpp and its neighbours).
 TINT GetAttackPlayer(TINT a_iKind) __asm__("GetAttackPlayer__Fi");
 TINT GetAttackKnockback(TINT a_iKind) __asm__("GetAttackKnockback__Fi");
-TINT GetAttackDamage(TINT a_iKind) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iKind) __asm__("GetAttackDamage__Fi");
 TBOOL IsPlayerAttack(TINT a_iState) __asm__("IsPlayerAttack__Fi");
 TBOOL IsEnemyAttack(TINT a_iState) __asm__("IsEnemyAttack__Fi");
 TBOOL IsPropAttack(TINT a_iState) __asm__("IsPropAttack__Fi");

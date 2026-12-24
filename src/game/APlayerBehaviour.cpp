@@ -58,7 +58,7 @@ extern const TINT lbl_801984F8 __asm__("lbl_801984F8");
 // Functions of other units, named after their addresses.
 
 
-TINT GetAttackDamage(TINT a_iId) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iId) __asm__("GetAttackDamage__Fi");
 TBOOL IsEnemyAttack(TINT a_iId) __asm__("IsEnemyAttack__Fi");
 TINT GetAttackKnockback(TINT a_iId) __asm__("GetAttackKnockback__Fi");
 TINT GetHitEffectKind(TINT a_iId) __asm__("GetHitEffectKind__Fi");

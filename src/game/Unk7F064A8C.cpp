@@ -304,7 +304,7 @@ struct TUnk7F064A34 {
 
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
-void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
+void DebugPrintf(const TCHAR *a_szFormat, ...) __asm__("DebugPrintf__FPCce");
 
 // A triangle the sphere test (ACollisionModel::CollideSphere) touches: its collision group,
 // its plane's normal and its three vertices. 0x30 bytes and 16-aligned, so

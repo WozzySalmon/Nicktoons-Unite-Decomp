@@ -48,7 +48,7 @@ APickupSphere::APickupSphere(TINT a_iUnk160, const TString8 &a_rName, const TStr
             m_aUnk180[i]->m_uiUnk14 |= 0x10;
             m_aUnk180[i]->SetVisible(1);
             m_aUnk180[i]->SetBlendModeAlpha();
-            m_aUnk180[i]->Unk7F05CD80(1);
+            m_aUnk180[i]->SetFXMaterialFlag(1);
         }
     }
     m_oUnk1A0.Init(1.4f, 0.67f, a_rVector);

@@ -70,7 +70,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
             m_arefUnk110[i]->SetVisible(0);
             m_arefUnk110[i]->SetBlendModeAlpha();
             m_arefUnk110[i]->SetMatrix(TMatrix44::IDENTITY);
-            m_arefUnk110[i]->Unk7F05CEC8(0, 0);
+            m_arefUnk110[i]->SetUVWrap(0, 0);
             m_arefUnk110[i]->m_uiUnk14 |= 0x10;
             TVector4 oGlow(1.0f, 0.938719213f, 1.0f, 1.0f);
             m_arefUnk110[i]->SetUnk20(oGlow);
@@ -91,7 +91,7 @@ void APropPrism::ProcessParams(AEntityParams *a_pProperties)
         m_refUnk13C = lbl_801958A0->CreateInstance(strOnName);
         m_refUnk13C->SetVisible(1);
         m_refUnk13C->SetMatrix(TMatrix44::IDENTITY);
-        m_refUnk13C->Unk7F05CEC8(0, 0);
+        m_refUnk13C->SetUVWrap(0, 0);
     }
 }
 

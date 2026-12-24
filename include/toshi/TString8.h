@@ -43,7 +43,7 @@ public:
     // Removes a_iCount characters from a_iFirst. Not in OpenBarnyard's TString8.
     TString8 &Remove(TINT a_iFirst, TINT a_iCount); // fn_7F2A097C
 
-    // fn_7F2A0A54, between Remove and Find, is an empty function. The game calls
+    // DebugPrintString, between Remove and Find, is an empty function. The game calls
     // it with a TString8 right after Format (a debug print compiled out?). Its
     // name and arguments are unknown: TString.cpp defines it as a free
     // function under its address name.

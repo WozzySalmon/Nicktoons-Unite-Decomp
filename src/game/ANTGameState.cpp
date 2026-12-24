@@ -9,7 +9,7 @@
 #include "game/TUnk801956B4.h"
 
 // The first function of game/Unk7F012F1C.cpp: a command 7 for any event.
-TUnkCommand Unk7F012F1C(void *a_pInputEvent) __asm__("fn_7F012F1C");
+TUnkCommand MakeNoDeviceCommand(void *a_pInputEvent) __asm__("MakeNoDeviceCommand__FPv");
 
 // The game state controller (as in src/game/AGameState.cpp).
 class AGameStateController {
@@ -40,7 +40,7 @@ TBOOL ANTGameState::OnDeviceInserted(void *a_pInputEvent)
         TUnk801956B4::ms_pSingleton->AddJoined(&oCommand);
     }
 
-    TUnkCommand oCommand = Unk7F012F1C(a_pInputEvent);
+    TUnkCommand oCommand = MakeNoDeviceCommand(a_pInputEvent);
 
     if (oCommand.m_pUnk0C == TNULL && oCommand.m_iCommand == 6) {
         if (TUnk801956B4::IsSingletonCreated() && !TUnk801956B4::ms_pSingleton->m_iUnkEC) {

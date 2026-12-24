@@ -15,7 +15,7 @@ static inline void InitNoDevice(TUnkCommand *a_pCommand)
     a_pCommand->m_pUnk0C = TNULL;
 }
 
-TUnkCommand Unk7F012F1C(void *a_pInputEvent)
+TUnkCommand MakeNoDeviceCommand(void *a_pInputEvent)
 {
     TUnkCommand oCommand;
     oCommand.m_iUnk00 = -1;

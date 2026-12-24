@@ -49,7 +49,7 @@ APickup2::APickup2(TINT a_iUnk160, const TString8 &a_rName, TINT a_iUnk, TFLOAT 
     if (a_iUnk != 0)
         pUnk->m_pUnk2C->SetBlendModeAlpha();
     if (pUnk->m_pUnk2C->HasFXMaterial() != TFALSE)
-        pUnk->m_pUnk2C->Unk7F05CD80(1);
+        pUnk->m_pUnk2C->SetFXMaterialFlag(1);
 
     AWorldPropStatic::SetMatrix(TMatrix44::IDENTITY);
 

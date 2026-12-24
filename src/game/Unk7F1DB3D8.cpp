@@ -75,7 +75,7 @@ TUnk7F1DB3D8::TUnk7F1DB3D8(const TString8 &a_rName1, const TString8 &a_rName2, c
         m_aoModels[i]->SetVisible(0);
         m_aoModels[i]->m_uiUnk14 |= 0x10;
         m_aoModels[i]->SetBlendModeAlpha();
-        m_aoModels[i]->Unk7F05CEC8(0, 0);
+        m_aoModels[i]->SetUVWrap(0, 0);
         m_aoModels[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, g_pUnk80195B1C->m_pUnk8->m_fUnk00));
     }
     {

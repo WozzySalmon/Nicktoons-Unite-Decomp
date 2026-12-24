@@ -124,7 +124,7 @@ AFleabotBoss::AFleabotBoss()
     m_oUnk5A0 = lbl_801958A0->CreateInstance(TString8("fx_fleabossbodychargeup", TNULL));
     m_oUnk5A0->SetBlendModeAlpha();
     m_oUnk5A0->SetVisible(0);
-    m_oUnk5A0->Unk7F05CEC8(0, 0);
+    m_oUnk5A0->SetUVWrap(0, 0);
     m_iUnk5A8 = m_oUnk5A0->GetBone(TString8("dummy01", TNULL));
     {
         TRef<AModelInstance> oModel(pChar->m_pAnimD0->GetModelRef());

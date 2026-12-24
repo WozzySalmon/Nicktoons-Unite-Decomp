@@ -39,7 +39,7 @@ AShieldBob::AShieldBob(void *a_pUnk)
         m_aModel[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aModel[i]->SetVisible(0);
         m_aModel[i]->SetBlendModeAlpha();
-        m_aModel[i]->Unk7F05CD80(1);
+        m_aModel[i]->SetFXMaterialFlag(1);
     }
     m_iUnk170 = 0x4A;
 }

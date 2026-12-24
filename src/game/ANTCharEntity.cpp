@@ -59,7 +59,7 @@ TBOOL IsPickupMessage(TINT a_iState) __asm__("IsPickupMessage__Fi");
 TBOOL IsAttack(TINT a_iState) __asm__("IsAttack__Fi");
 TBOOL ShowsHitEffect(TINT a_iState) __asm__("ShowsHitEffect__Fi");
 TINT GetHitEffectKind(TINT a_iState) __asm__("GetHitEffectKind__Fi");
-TINT GetAttackDamage(TINT a_iState) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iState) __asm__("GetAttackDamage__Fi");
 TINT GetAttackPlayer(TINT a_iState) __asm__("GetAttackPlayer__Fi");
 TINT GetAttackKnockback(TINT a_iState) __asm__("GetAttackKnockback__Fi");
 

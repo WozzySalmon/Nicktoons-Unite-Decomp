@@ -679,8 +679,8 @@ TString8 &TString8::Remove(TINT a_iFirst, TINT a_iCount)
 
 // An empty function. The game calls it with a TString8 right after Format (a
 // debug print compiled out?); its name and arguments are unknown.
-void Unk7F2A0A54(const TString8 &a_rString) __asm__("fn_7F2A0A54");
-void Unk7F2A0A54(const TString8 &a_rString)
+void DebugPrintString(const TString8 &a_rString);
+void DebugPrintString(const TString8 &a_rString)
 {
 }
 

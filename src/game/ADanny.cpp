@@ -1040,7 +1040,7 @@ TINT ADanny::TrySetPhased(TINT a_iUnk)
 TBOOL ADanny::CanSwitchWeapon()
 {
     TBOOL bPhased = TFALSE;
-    if (m_iUnk174 == 1 && Unk7F0A34A8() != 0)
+    if (m_iUnk174 == 1 && IsInsideObstacle() != 0)
         bPhased = TTRUE;
     TBOOL bResult = TFALSE;
     if (APlayerEntity::CanSwitchWeapon() && !bPhased)

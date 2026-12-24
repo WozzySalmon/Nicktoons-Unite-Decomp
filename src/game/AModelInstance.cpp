@@ -466,7 +466,7 @@ void AModelInstance::SetFXBlendMode2()
 }
 
 // Calls SetUVMode(1) on every FX mesh's materials (CA5C) or (0) (CB24).
-void AModelInstance::Unk7F05CA5C()
+void AModelInstance::SetUVMode1()
 {
     if (HasFXMaterial() == 1) {
         TModel *pModel = ModelOf(this);
@@ -484,7 +484,7 @@ void AModelInstance::Unk7F05CA5C()
     }
 }
 
-void AModelInstance::Unk7F05CB24()
+void AModelInstance::SetUVMode0()
 {
     if (HasFXMaterial() == 1) {
         TModel *pModel = ModelOf(this);
@@ -523,7 +523,7 @@ void AModelInstance::SetBlendModeByClass()
 }
 
 // Stores a value in every FX material (the other classes' checks do nothing).
-void AModelInstance::Unk7F05CD80(TINT a_iUnk)
+void AModelInstance::SetFXMaterialFlag(TINT a_iUnk)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {
@@ -541,7 +541,7 @@ void AModelInstance::Unk7F05CD80(TINT a_iUnk)
 }
 
 // Calls SetUVWrap / SetUVOffset on the FX materials of the meshes.
-void AModelInstance::Unk7F05CEC8(TINT a_iUnk1, TINT a_iUnk2)
+void AModelInstance::SetUVWrap(TINT a_iUnk1, TINT a_iUnk2)
 {
     TModel *pModel = ModelOf(this);
     for (TINT iLOD = 0; iLOD < pModel->m_iNumLODs; iLOD++) {

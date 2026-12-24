@@ -26,7 +26,7 @@ void TUnk7F14746C::CreateGlow(const TString8 &a_rName, TUnk7F059C10 *a_pUnk, TIN
     m_refModel = lbl_801958A0->CreateInstance(a_rName);
     m_refModel->SetVisible(1);
     m_refModel->SetBlendModeAlpha();
-    m_refModel->Unk7F05CD80(1);
+    m_refModel->SetFXMaterialFlag(1);
     FollowBone();
 }
 

@@ -46,8 +46,8 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     for (TINT i = 0; i < 2; i++) {
         m_aFists[i]->SetMatrix(TMatrix44::IDENTITY);
         m_aFists[i]->SetBlendModeByClass();
-        m_aFists[i]->Unk7F05CD80(1);
-        m_aFists[i]->Unk7F05CEC8(0, 0);
+        m_aFists[i]->SetFXMaterialFlag(1);
+        m_aFists[i]->SetUVWrap(0, 0);
         m_aScales[i].Set(TUnk80195B1C::ms_pUnk80195B1C->m_pUnk10->m_afUnk10[i], 0.0f);
     }
     {
@@ -57,7 +57,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     }
     m_oGlow->SetMatrix(TMatrix44::IDENTITY);
     m_oGlow->SetBlendModeAlpha();
-    m_oGlow->Unk7F05CD80(1);
+    m_oGlow->SetFXMaterialFlag(1);
     m_oGlow->m_uiUnk14 |= 0x10;
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
@@ -66,7 +66,7 @@ TUnk7F1E939C::TUnk7F1E939C(ANTCharEntity *a_pOwner)
     }
     m_oGlowAdd->SetMatrix(TMatrix44::IDENTITY);
     m_oGlowAdd->SetBlendModeAlpha();
-    m_oGlowAdd->Unk7F05CD80(1);
+    m_oGlowAdd->SetFXMaterialFlag(1);
     m_oGlowAdd->m_uiUnk14 |= 0x10;
     m_oGlowAdd->SetBillboardUp(TVector4::VEC_NEGY);
     ShowModels(0);

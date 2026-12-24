@@ -77,7 +77,7 @@ extern TUnk800E86DC lbl_800E86DC;
 void CreatePool(TINT a_iPool);
 void DestroyPool(TINT a_iPool);
 extern "C" {
-void fn_7F263F70(void);
+void CreateTGUIManager(void) __asm__("CreateTGUIManager__Fv");
 void fn_7F2BA7A4(TINT);
 TBOOL fn_7F2ADC30(void);
 }
@@ -170,9 +170,9 @@ extern "C" {
 void FreeFonts() __asm__("FreeFonts__Fv");
 void fn_7F2ADC38(void);
 void fn_7F2BA7F0(void);
-void fn_7F263FA4(void);
+void DestroyTGUIManager(void) __asm__("DestroyTGUIManager__Fv");
 void UnloadTRB(TINT *, TINT *) __asm__("UnloadTRB__FPP4TTRBPPv");
-void fn_7F0152AC(void);
+void FreeHudData(void);
 }
 void DestroyHitBlocks();
 extern TINT lbl_80195B18;
@@ -198,8 +198,8 @@ void UnloadEntityData();
 extern TMemory::MemBlock *lbl_800E86D0[];
 extern TINT lbl_80195B20;
 extern "C" {
-void fn_7F006B28(TINT *, TINT *, TINT);
-void fn_7F015224(void);
+void LoadTRB(TINT *, TINT *, TINT) __asm__("LoadTRB__FPP4TTRBPPvPCc");
+void LoadHudData(void);
 void LoadFonts() __asm__("LoadFonts__Fv");
 }
 
@@ -300,10 +300,10 @@ TBOOL AApplication::OnCreate(TINT argc, TCHAR **argv)
         return TFALSE;
     new TUnk80195F48;
     TObject::ms_oClass.RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
-    fn_7F263F70();
+    CreateTGUIManager();
     fn_7F2BA7A4(0x20);
     fn_7F2ADC30();
-    if (!m_pUnk24->Unk55CD0())
+    if (!m_pUnk24->CreateShaders())
         return TFALSE;
     PrintMemInfo("7", TNULL);
 
@@ -369,8 +369,8 @@ void AApplication::InitApp()
 
     PrintMemInfo("11", TNULL);
     m_pUnk20->Update(0.0f);
-    fn_7F006B28(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
-    fn_7F015224();
+    LoadTRB(&lbl_80195B18, &lbl_80195B1C, lbl_80195B20);
+    LoadHudData();
     new TUnk80195D0C;
     new TUnk80195D1C;
     PrintMemInfo("12", TNULL);
@@ -671,7 +671,7 @@ TBOOL AApplication::OnDestroy()
         }
         lbl_8019606C->m_pUnk10->DestroyAllTasks();
         fn_7F2BA7F0();
-        fn_7F263FA4();
+        DestroyTGUIManager();
         if (m_pUnk24) {
             m_pUnk24->Shutdown();
             delete m_pUnk24;
@@ -688,7 +688,7 @@ TBOOL AApplication::OnDestroy()
         m_pUnk6C = TNULL;
         UnloadEntityData();
         UnloadTRB(&lbl_80195B18, &lbl_80195B1C);
-        fn_7F0152AC();
+        FreeHudData();
         DestroyHitBlocks();
         CallbackAF8();
         return TTRUE;

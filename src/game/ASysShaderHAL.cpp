@@ -75,7 +75,7 @@ void ASysShaderHAL::Render(void *a_pRenderPacket)
     TRenderInterface::GetSingleton()->GetCurrentContext();
     TUnk30 oModelView;
 
-    Unk7F2BA4B0(&oModelView, &pPacket->m_oModelViewMatrix);
+    MakeGXMatrix(&oModelView, &pPacket->m_oModelViewMatrix);
     Unk8003E4B8(&oModelView, 0);
 
     TVertexPoolResourceInterface *pVertexPool = pMesh->GetVertexPool();

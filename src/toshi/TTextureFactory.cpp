@@ -8,10 +8,10 @@
 
 // An empty function the game calls with each formatted string (in
 // toshi/TString.cpp).
-void Unk7F2A0A54(const TString8 &a_rString) __asm__("fn_7F2A0A54");
+void DebugPrintString(const TString8 &a_rString) __asm__("DebugPrintString__FRC8TString8");
 
 // The debug print (OpenBarnyard's TTRACE) as an inline wrapper.
-static inline void TDebugPrint(const TString8 &a_rString) { Unk7F2A0A54(a_rString); }
+static inline void TDebugPrint(const TString8 &a_rString) { DebugPrintString(a_rString); }
 
 TDEFINE_CLASS_NORUNTIME(TTextureFactory, TResource, 0x10000, 1);
 

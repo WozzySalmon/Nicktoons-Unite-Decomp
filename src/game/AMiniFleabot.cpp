@@ -549,8 +549,8 @@ void AMiniFleabot::StartShockwave()
         m_oModelRefs[1]->SetVisible(1);
         m_oModelRefs[1]->SetBlendModeAlpha();
         m_oModelRefs[1]->SetOpacity(0.0f);
-        m_oModelRefs[1]->Unk7F05CD80(0);
-        m_oModelRefs[1]->Unk7F05CEC8(0, 0);
+        m_oModelRefs[1]->SetFXMaterialFlag(0);
+        m_oModelRefs[1]->SetUVWrap(0, 0);
 
         TVector4 vHit;
         TVector4 vNormal;

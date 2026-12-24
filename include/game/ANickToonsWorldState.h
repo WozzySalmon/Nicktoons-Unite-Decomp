@@ -131,7 +131,7 @@ public:
 
     // Non-virtual members, named after their addresses.
     TBOOL OpenPauseMenu(TInputDevice *a_pDevice) __asm__("OpenPauseMenu__12TUnk80195958P12TInputDevice");
-    void Unk7F06E690(TINT a_iValue) __asm__("fn_7F06E690");
+    void StartPlayerHudFades(TINT a_iValue) __asm__("StartPlayerHudFades__12TUnk80195958i");
     void ShowHUD() __asm__("ShowHUD__12TUnk80195958");
     TBOOL HandleCameraSticks(const TInputInterface::InputEvent *a_pEvent);
     TBOOL HandleCameraCommand(TINT a_iCommand);

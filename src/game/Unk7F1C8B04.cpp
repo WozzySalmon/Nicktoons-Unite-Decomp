@@ -135,7 +135,7 @@ void TUnk7F1C8B04::ClosePauseCallback(TUnk7F1C8B04 **a_ppScreen)
 TBOOL TUnk7F1C8B04::OnDeviceInserted(void *a_pUnk)
 {
     TInputDevice *pDevice = static_cast<TInputDevice *>(a_pUnk);
-    TUnkCommand oCommand = Unk7F012F1C(pDevice);
+    TUnkCommand oCommand = MakeNoDeviceCommand(pDevice);
     TBOOL bClose;
     if (TUnk801956B4::ms_pSingleton->m_iUnkEC == 0)
         bClose = RejoinDevice(TUnk801956A0::ms_pSingleton->GetCommandFor(pDevice)) == TTRUE;

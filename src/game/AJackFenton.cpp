@@ -92,8 +92,8 @@ AJackFenton::AJackFenton()
     m_aGloves[0]->SetVisible(0);
     m_aGloves[0]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[0]->SetBlendModeAlpha();
-    m_aGloves[0]->Unk7F05CEC8(0, 0);
-    m_aGloves[0]->Unk7F05CD80(1);
+    m_aGloves[0]->SetUVWrap(0, 0);
+    m_aGloves[0]->SetFXMaterialFlag(1);
     m_afGloveTimes[0] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();
@@ -103,8 +103,8 @@ AJackFenton::AJackFenton()
     m_aGloves[1]->SetVisible(0);
     m_aGloves[1]->SetMatrix(TMatrix44::IDENTITY);
     m_aGloves[1]->SetBlendModeAlpha();
-    m_aGloves[1]->Unk7F05CEC8(0, 0);
-    m_aGloves[1]->Unk7F05CD80(1);
+    m_aGloves[1]->SetUVWrap(0, 0);
+    m_aGloves[1]->SetFXMaterialFlag(1);
     m_afGloveTimes[1] = 0.0f;
     {
         TRef<AModelInstance> ref = pChar->m_pAnimD0->GetModelRef();

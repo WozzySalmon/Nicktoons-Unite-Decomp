@@ -27,7 +27,7 @@ AProjectileGhostWail::AProjectileGhostWail()
     m_pUnk40->SetMatrix(TMatrix44::IDENTITY);
     m_pUnk40->SetVisible(0);
     m_pUnk40->SetBlendModeByClass();
-    m_pUnk40->Unk7F05CD80(0);
+    m_pUnk40->SetFXMaterialFlag(0);
 }
 
 AProjectileGhostWail::~AProjectileGhostWail()

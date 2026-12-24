@@ -51,7 +51,7 @@ AWeaponFoamGloves::AWeaponFoamGloves()
         m_apUnk58[i] = lbl_801958A0->CreateInstance(TString8("fx_sbtrail", 0));
         if (m_apUnk58[i] != TNULL) {
             m_apUnk58[i]->SetBlendModeAlpha();
-            m_apUnk58[i]->Unk7F05CD80(0);
+            m_apUnk58[i]->SetFXMaterialFlag(0);
             m_apUnk58[i]->SetOpacity(0.0f);
             m_apUnk58[i]->SetVisible(0);
         }

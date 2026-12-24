@@ -162,7 +162,7 @@ void TRenderGCInterface::CreateDebugText() {}
 
 void TRenderGCInterface::DestroyDebugText() {}
 
-void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
+void MakeGXMatrix(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix)
 {
     for (TINT i = 0; i <= 2; i++) {
         for (TINT j = 0; j < 4; j++)

@@ -50,13 +50,13 @@ static inline void GXTexCoord2f32(const TFLOAT a_fS, const TFLOAT a_fT)
     pFIFO->m_oData.m_fValue = a_fT;
 }
 
-// The copy fn_7F2BA4B0 makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a
+// The copy MakeGXMatrix makes is a 3x4 matrix (0x30 bytes, GX's Mtx), not a
 // TMatrix44. The skin shader's transposed copy indexes it by row and column.
 struct TUnk30 {
     TFLOAT m_af[3][4];
 };
 
-void Unk7F2BA4B0(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix) __asm__("fn_7F2BA4B0");
+void MakeGXMatrix(TUnk30 *a_pOut, const TMatrix44 *a_pMatrix);
 void Unk8003E4B8(const TUnk30 *a_pMatrix, TINT a_iType) __asm__("fn_8003E4B8");
 void Unk8003972C() __asm__("fn_8003972C");
 void Unk80038EA4(TINT a_iUnk0, TINT a_iUnk1) __asm__("fn_80038EA4");

@@ -109,7 +109,7 @@ void GetModelPosition(AModelInstance *a_pModel, TVector4 &a_rOut) __asm__("GetMo
 
 TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 
 extern "C" void *memset(void *a_pDst, int a_iValue, unsigned int a_uiSize, ...);
 

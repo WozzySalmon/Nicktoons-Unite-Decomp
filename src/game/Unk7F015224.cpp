@@ -10,7 +10,7 @@
 TTRB *lbl_80195658 = TNULL;
 void *lbl_8019565C = TNULL;
 
-extern "C" void fn_7F015224()
+extern "C" void LoadHudData()
 {
     lbl_80195658 = new TTRB;
     if (lbl_80195658->Load("data/huddata.trb", 0) != TTRB::ERROR_OK) {
@@ -22,7 +22,7 @@ extern "C" void fn_7F015224()
     }
 }
 
-extern "C" void fn_7F0152AC()
+extern "C" void FreeHudData()
 {
     if (lbl_80195658)
         delete lbl_80195658;

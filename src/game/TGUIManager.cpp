@@ -105,22 +105,22 @@ TGUIManager::~TGUIManager()
 }
 
 // Makes the manager (AApplication::OnCreate).
-void CreateTGUIManager() __asm__("fn_7F263F70");
+void CreateTGUIManager() __asm__("CreateTGUIManager__Fv");
 void CreateTGUIManager()
 {
     new TGUIManager;
 }
 
 // Deletes the manager (AApplication's shutdown).
-void DestroyTGUIManager() __asm__("fn_7F263FA4");
+void DestroyTGUIManager() __asm__("DestroyTGUIManager__Fv");
 void DestroyTGUIManager()
 {
     delete TGUIManager::GetSingleton();
 }
 
 // (AApplication.cpp has callbacks with the same names: these keep their labels.)
-static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("fn_7F263FE8");
-static TBOOL InitialiseClassCallback(TClass *a_pClass, void *a_pUserData)
+static TBOOL InitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("InitialiseGUIClassCallback__FP6TClassPv");
+static TBOOL InitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData)
 {
     if (!a_pClass->IsInitialized())
         a_pClass->Initialize();
@@ -134,14 +134,14 @@ void TGUIManager::InitialiseClass()
 
     Unk7F27AE28();
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
-        ->RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
+        ->RecurseTree(TNULL, TNULL, InitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIComponent", TNULL))
-        ->RecurseTree(TNULL, TNULL, InitialiseClassCallback, TNULL);
+        ->RecurseTree(TNULL, TNULL, InitialiseGUIClassCallback, TNULL);
     s_bStaticsInitialised = TTRUE;
 }
 
-static TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("fn_7F2640B0");
-static TBOOL DeinitialiseClassCallback(TClass *a_pClass, void *a_pUserData)
+static TBOOL DeinitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData) __asm__("DeinitialiseGUIClassCallback__FP6TClassPv");
+static TBOOL DeinitialiseGUIClassCallback(TClass *a_pClass, void *a_pUserData)
 {
     if (a_pClass->IsInitialized())
         a_pClass->Deinitialize();
@@ -154,9 +154,9 @@ void TGUIManager::DeinitialiseClass()
         return;
 
     const_cast<TClass *>(TClass::Find("TGUIComponent", TNULL))
-        ->RecurseTree(TNULL, TNULL, DeinitialiseClassCallback, TNULL);
+        ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
     const_cast<TClass *>(TClass::Find("TGUIDeserialisable", TNULL))
-        ->RecurseTree(TNULL, TNULL, DeinitialiseClassCallback, TNULL);
+        ->RecurseTree(TNULL, TNULL, DeinitialiseGUIClassCallback, TNULL);
     Unk7F27AE2C();
     s_bStaticsInitialised = TFALSE;
 }
@@ -335,7 +335,7 @@ struct FindReferencesData {
 };
 
 // Adds the widget to the list when it uses the style.
-static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData) __asm__("fn_7F26499C");
+static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData) __asm__("FindStyleReferencesCallback__FP10TGUIWidgetPv");
 static TBOOL FindStyleReferencesCallback(TGUIWidget *a_pWidget, void *a_pUserData)
 {
     FindReferencesData *pData = (FindReferencesData *)a_pUserData;

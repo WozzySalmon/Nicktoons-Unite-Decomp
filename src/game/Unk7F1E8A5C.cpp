@@ -31,7 +31,7 @@ TUnk7F1E8A5C::TUnk7F1E8A5C()
     }
     m_oModel->SetMatrix(TMatrix44::IDENTITY);
     m_oModel->SetBlendModeAlpha();
-    m_oModel->Unk7F05CD80(1);
+    m_oModel->SetFXMaterialFlag(1);
     m_oModel->SetVisible(0);
     m_oAlpha.AddKey(0.0f, 1.0f);
     m_oAlpha.AddKey(-4.0f, 0.0f);

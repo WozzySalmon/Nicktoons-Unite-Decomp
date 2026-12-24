@@ -54,7 +54,7 @@ public:
     }
 
     // The scale of the compressed translations (lbl_800B8680, 1/256 at
-    // first): fn_7F2A247C sets it from the skeleton's library.
+    // first): TSkeleton::DecompressKeys sets it from the skeleton's library.
     static TVector4 ms_vTranslationScale __asm__("lbl_800B8680");
 
     TUINT8 m_iNameLength;           // 0x8
@@ -158,8 +158,8 @@ public:
     TINT GetBoneID(const TCHAR *a_szBoneName, TINT a_iLength);
     TINT GetSequenceID(const TCHAR *a_szSequenceName, TINT a_iLength);
     // Sets the translation scale from the library and decompresses every
-    // key (the results aren't kept). The name is unknown.
-    void DecompressKeys(TBOOL a_bDecompress) __asm__("fn_7F2A247C");
+    // key (the results aren't kept). The name is ours.
+    void DecompressKeys(TBOOL a_bDecompress);
 
     TINT m_iUnk00;                                  // 0x0
     TINT16 m_iBoneCount;                            // 0x4

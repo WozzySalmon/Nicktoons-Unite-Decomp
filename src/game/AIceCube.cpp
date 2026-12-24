@@ -55,7 +55,7 @@ AIceCube::AIceCube()
     // takes the same stack slot in the original.
     {
         m_oUnkD0.GetModel()->SetBlendModeAlpha();
-        m_oUnkD0.GetModel()->Unk7F05CD80(1);
+        m_oUnkD0.GetModel()->SetFXMaterialFlag(1);
         TVector4 oVec(0.0f, 0.0f, 0.5f, 1.0f);
         m_oUnkD0.GetModel()->SetBoundingSphere(oVec);
         oVec.Set(1.0f, 1.0f, 1.0f, 1.0f);

@@ -211,7 +211,7 @@ struct TUnk7F064A34 {
 
 // A logging stub: it does nothing, but a function with `...` still saves the
 // argument registers.
-void Unk7F064A40(const TCHAR *a_szFormat, ...) __asm__("fn_7F064A40");
+void DebugPrintf(const TCHAR *a_szFormat, ...);
 
 // Iterators and counters of the other arrays the unit uses (template copies
 // for other element types; each keeps an index and the array).
@@ -1000,7 +1000,7 @@ TINT TUnk7F064A34::Size()
     return m_iUnk0 + 1;
 }
 
-void Unk7F064A40(const TCHAR *a_szFormat, ...)
+void DebugPrintf(const TCHAR *a_szFormat, ...)
 {
 }
 

@@ -411,7 +411,7 @@ void AWorldShaderHAL::Render(void *a_pRenderPacket)
     Unk80039F8C();
 
     TUnk30 oModelView;
-    Unk7F2BA4B0(&oModelView, pMatrix);
+    MakeGXMatrix(&oModelView, pMatrix);
     Unk8003E4B8(&oModelView, 0);
     ((AWorldShaderHAL *)pUnk)->ApplyLight();
 }

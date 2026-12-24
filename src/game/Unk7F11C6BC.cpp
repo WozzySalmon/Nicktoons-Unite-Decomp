@@ -196,13 +196,13 @@ void AAbilityPod::CreateModels()
     m_pModel1C4->SetBlendModeAlpha();
     m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
     m_pModel1C4->SetVisible(1);
-    m_pModel1C4->Unk7F05CEC8(0, 0);
+    m_pModel1C4->SetUVWrap(0, 0);
     m_pModel1C0->SetMatrix(TMatrix44::IDENTITY);
     m_pModel1C0->SetBlendModeAlpha();
     m_pModel1C0->SetVisible(0);
     m_pAnim1BC->GetModelRef()->SetBlendModeAlpha();
     m_pAnim1BC->GetModelRef()->SetMatrix(TMatrix44::IDENTITY);
-    m_pAnim1BC->GetModelRef()->Unk7F05CD80(1);
+    m_pAnim1BC->GetModelRef()->SetFXMaterialFlag(1);
     m_pAnim1BC->GetModelRef()->SetBlendModeByClass();
     AddPodAnimation(&s_strAnimLoop.m_oString, m_pAnim1BC, 1);
     TVector4 vColour = s_avAbilityPodColours[m_iUnk190];

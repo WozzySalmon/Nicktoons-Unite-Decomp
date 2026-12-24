@@ -28,7 +28,7 @@ TINT PickRandomPickup(TINT iType) __asm__("PickRandomPickup__Fi");
 TINT GetPickupKind(const TCHAR *a_szName) __asm__("GetPickupKind__FPCc");
 TINT GetMaterialKind(const TCHAR *a_szName) __asm__("GetMaterialKind__FPCc");
 TINT GetPieceCount(TINT a_iUnk) __asm__("GetPieceCount__Fi");
-TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 // The random-vector helper (game/Unk7F1AA84C.cpp) returns the vector by
 // value: the caller passes the result's address as a hidden first argument.
 TVector4 GetRandomThrowVelocity(TINT a_iUnk1, TFLOAT a_fUnk1, TFLOAT a_fUnk2, TINT a_iUnk2);

@@ -75,7 +75,7 @@ TUnk7F1D9EBC::TUnk7F1D9EBC()
         m_apModels[i]->SetMatrix(TMatrix44::IDENTITY);
         m_apModels[i]->m_uiUnk14 |= 0x10;
         m_apModels[i]->SetBlendModeAlpha();
-        m_apModels[i]->Unk7F05CD80(1);
+        m_apModels[i]->SetFXMaterialFlag(1);
         m_apModels[i]->SetVisible(0);
         SetMaterialFlag8(m_apModels[i]);
     }

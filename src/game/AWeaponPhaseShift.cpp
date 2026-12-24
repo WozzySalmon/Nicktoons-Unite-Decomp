@@ -60,7 +60,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
             TUnk80195C40::ms_pSingleton->SelectFirst(((APlayerEntity *)m_pEntity)->m_pUnk318);
             ((APlayerEntity *)m_pEntity)->SetWeapon(0);
             ((APlayerEntity *)m_pEntity)->ResetHeldPropLook();
-            TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
             TUnk80195958::ms_pSingleton->ShowHUD();
         }
     }
@@ -79,7 +79,7 @@ void AWeaponPhaseShift::Update(TFLOAT a_fDeltaTime)
 
 TINT AWeaponPhaseShift::SetPhased(TINT a_iMode)
 {
-    if (a_iMode == 0 && ((APlayerEntity *)m_pEntity)->Unk7F0A34A8() == 1)
+    if (a_iMode == 0 && ((APlayerEntity *)m_pEntity)->IsInsideObstacle() == 1)
         return 0;
 
     m_iUnk10 = a_iMode;

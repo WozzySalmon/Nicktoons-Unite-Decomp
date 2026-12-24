@@ -91,16 +91,16 @@ void APropFleabossGenerator::ProcessParams(AEntityParams *a_pProperties)
         m_oUnk110->SetVisible(1);
         m_oUnk110->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk110->SetBlendModeAlpha();
-        m_oUnk110->Unk7F05CEC8(0, 0);
-        m_oUnk110->Unk7F05CD80(0);
+        m_oUnk110->SetUVWrap(0, 0);
+        m_oUnk110->SetFXMaterialFlag(0);
     }
     if (!m_oUnk114) {
         m_oUnk114 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenchargeadd"));
         m_oUnk114->SetVisible(1);
         m_oUnk114->SetMatrix(TMatrix44::IDENTITY);
         m_oUnk114->SetBlendModeAlpha();
-        m_oUnk114->Unk7F05CEC8(0, 0);
-        m_oUnk114->Unk7F05CD80(0);
+        m_oUnk114->SetUVWrap(0, 0);
+        m_oUnk114->SetFXMaterialFlag(0);
     }
     if (!m_oUnk124) {
         m_oUnk124 = lbl_801958A0->CreateInstance(TString8("fx_fleabossgenglow"));

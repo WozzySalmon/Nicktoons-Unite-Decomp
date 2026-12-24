@@ -36,7 +36,7 @@ APropPortal::APropPortal()
     m_refUnk18C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk18C->SetBlendModeAlpha();
     m_refUnk18C->SetVisible(1);
-    m_refUnk18C->Unk7F05CD80(1);
+    m_refUnk18C->SetFXMaterialFlag(1);
 
     m_strUnk8 = "portal";
 }
@@ -97,10 +97,10 @@ void APropPortal::PostCreate()
     }
     if (m_iUnk174 == 1) {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05CEC8(0, 1);
+        ref->SetUVWrap(0, 1);
     } else {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05CEC8(0, 0);
+        ref->SetUVWrap(0, 0);
     }
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
@@ -108,7 +108,7 @@ void APropPortal::PostCreate()
     }
     {
         TRef<AModelInstance> ref(m_pAnimD0->GetModelRef());
-        ref->Unk7F05CD80(1);
+        ref->SetFXMaterialFlag(1);
     }
     if (m_refUnk18C.Get())
         m_refUnk18C->SetMatrix(GetTransform());

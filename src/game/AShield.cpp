@@ -20,7 +20,7 @@
 #include "toshi/TRef.h"
 #include "toshi/TVector4.h"
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 TBOOL IsEnemyAttack(TINT a_iUnk) __asm__("IsEnemyAttack__Fi");
 
 extern TPString8 lbl_80196E60;
@@ -54,7 +54,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     SetHalfSize(TVector4(lbl_80198388, lbl_80198388, lbl_80198388, 1.0f));
     ANTWorldEntityAnimated::SetVisible(0);
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
-    m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
+    m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
     TVector4 vUnk(a_fUnk, a_fUnk, a_fUnk, 1.0f);
     m_pAnimD0->GetModelRef()->SetUnk20(vUnk);
 
@@ -65,7 +65,7 @@ AShield::AShield(const TPString8 &a_rName, const TString8 &a_rGlowName, void *a_
     m_pModel168->m_uiUnk14 |= 0x10;
     m_pModel168->SetVisible(0);
     m_pModel168->SetBlendModeAlpha();
-    m_pModel168->Unk7F05CD80(1);
+    m_pModel168->SetFXMaterialFlag(1);
     m_pModel168->SetUnk20(vUnk);
     SetInHash(0);
 }

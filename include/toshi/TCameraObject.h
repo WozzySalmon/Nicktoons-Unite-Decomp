@@ -25,8 +25,8 @@ public:
     TFLOAT SetProjectionCentreY(TFLOAT a_fCentreY);
     TFLOAT GetNear();
     TFLOAT GetFar();
-    // Not in OpenBarnyard; the name is unknown.
-    TINT GetScaling() __asm__("fn_7F2A3E6C");
+    // Not in OpenBarnyard; the name is ours.
+    TINT GetScaling();
     TFLOAT GetFOV();
     TFLOAT GetProjectionCentreX();
     TFLOAT GetProjectionCentreY();

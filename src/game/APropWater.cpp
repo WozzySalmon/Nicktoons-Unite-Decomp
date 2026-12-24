@@ -67,7 +67,7 @@ void APropWater::Create(const TVector4 &a_rcPosition, const TVector4 &a_rcColour
     sName = a_szName;
     TUnk80195870::ms_pSingleton->RegisterMesh(&sName, pModel);
     if (pModel->m_pUnk2C->HasFXMaterial() == 1)
-        pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
+        pModel->m_pUnk2C->SetUVWrap(0, 0);
     SetLevel(a_iLevel);
     m_fUnk128 = a_f1;
     m_fUnk114 = m_fUnk118;
@@ -173,10 +173,10 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
     AWorldPropStatic::ProcessParams(a_pProperties);
     TUnk7F059C10 *pModel = &m_oUnkD0;
     pModel->m_pUnk2C->SetBlendModeAlpha();
-    pModel->m_pUnk2C->Unk7F05CD80(1);
+    pModel->m_pUnk2C->SetFXMaterialFlag(1);
     pModel->m_pUnk2C->SetVisible(1);
     if (pModel->m_pUnk2C->HasFXMaterial() == 1)
-        pModel->m_pUnk2C->Unk7F05CEC8(0, 0);
+        pModel->m_pUnk2C->SetUVWrap(0, 0);
 
     TFLOAT fDefault = 0.0f;
     TFLOAT fV = fDefault;
@@ -192,10 +192,10 @@ void APropWater::ProcessParams(AEntityParams *a_pProperties)
             m_aRef178[i] = lbl_801958A0->CreateInstance(sModel.GetString8());
             m_aRef178[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aRef178[i]->SetBlendModeAlpha();
-            m_aRef178[i]->Unk7F05CD80(1);
+            m_aRef178[i]->SetFXMaterialFlag(1);
             m_aRef178[i]->SetVisible(1);
             if (m_aRef178[i]->HasFXMaterial() == 1)
-                m_aRef178[i]->Unk7F05CEC8(0, 0);
+                m_aRef178[i]->SetUVWrap(0, 0);
             m_aRef178[i]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, m_fUnk80));
         }
         fDefault = 0.0f;

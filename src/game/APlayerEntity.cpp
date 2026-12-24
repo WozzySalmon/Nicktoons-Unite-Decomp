@@ -1164,7 +1164,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
     if (IsDead() && GetState() != 0x83) {
         if (m_iUnk310 != 0)
             ((TUnk7F01D234 *)m_iUnk310)->ShowCharacterPicture();
-        TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+        TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
         TUnk80195958::ms_pSingleton->ShowHUD();
         FindComponent<AAISchedule>()->SetUnk10(1);
         FindComponent<AAIBehaviour>()->SetUnk10(1);
@@ -1247,7 +1247,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
                 m_fUnk3E0 = 0.0f;
                 AVibrationManager::ms_pSingleton->PlayByStrength(m_pUnk318, 2, 2, 3, 0);
             }
-            Unk7F0A428C();
+            PlayVoiceCue();
         } else {
             m_iUnk3DC = 1;
             m_fUnk3E0 = 0.0f;
@@ -1365,7 +1365,7 @@ void APlayerEntity::Tick(TFLOAT a_fDeltaTime)
         m_fUnk3C4 -= a_fDeltaTime;
     } else {
         if (ShouldPlayIdleAnimation() == TTRUE && !ASSeqController::ms_pSingleton->IsPlaying())
-            Unk7F0A3F30();
+            OnIdleAnimation();
         m_fUnk3C4 = GetIdleDelay();
     }
     if (m_fUnk168 > TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk70)
@@ -1545,7 +1545,7 @@ void APlayerEntity::SetPosition(const TVector4 &a_rcPosition)
     }
 }
 
-void APlayerEntity::Unk7F09F8C8()
+void APlayerEntity::CreateMessageBox()
 {
     m_pUnk458 = new TUnk7F01DBCC((TINT)this);
     TUnk7F0154C0::ms_pSingleton->AddMessageBox(m_pUnk458);
@@ -1615,7 +1615,7 @@ void APlayerEntity::SetHumanControlled(TINT a_iUnk)
     }
     if (a_iUnk == 1) {
         if (TUnk80195958::IsSingletonCreated() == TTRUE) {
-            TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+            TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
             TUnk80195958::ms_pSingleton->ShowHUD();
         }
         if ((TINT)GetPhasedOut() == 1) {
@@ -2428,7 +2428,7 @@ void APlayerEntity::HandleMessage(void *a_pUnk, TINT a_iUnk, TVector4 *a_pOut)
         break;
     }
     if (Unk7F0777D0Event(a_iUnk) != 0) {
-        TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+        TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
         TUnk80195958::ms_pSingleton->ShowHUD();
     }
     if (Unk7F077700Event(a_iUnk) != 0) {
@@ -2668,7 +2668,7 @@ void APlayerEntity::Respawn(ANTWorldEntity *a_pSender)
         m_pUnk3B4->Stop();
     TINT iHealth = m_iUnk17C * TUnk8019599C::ms_pSingleton->m_pUnk20->m_fUnk68;
     AddLife(iHealth - (m_iUnk180 + m_iUnk294));
-    TUnk80195958::ms_pSingleton->Unk7F06E690(5);
+    TUnk80195958::ms_pSingleton->StartPlayerHudFades(5);
     TUnk80195958::ms_pSingleton->ShowHUD();
     m_pAnimD0->PlayAnimation(s_strAPlayerEntityRestart.m_oString);
     TUnk7F1FE5D0 *pEffect;
@@ -2893,7 +2893,7 @@ void APlayerEntity::ResetPlayerState()
     }
 }
 
-TINT APlayerEntity::Unk7F0A34A8()
+TINT APlayerEntity::IsInsideObstacle()
 {
     ANTWorldEntity *pEntity = FindTarget(3, 1);
     if (pEntity != TNULL) {
@@ -3034,7 +3034,7 @@ TFLOAT APlayerEntity::GetIdleDelay()
 }
 
 // Slot 181.
-void APlayerEntity::Unk7F0A3F30()
+void APlayerEntity::OnIdleAnimation()
 {
     if (m_iUnk3BC != -1) {
         TBOOL bCreated = 1;
@@ -3088,7 +3088,7 @@ void APlayerEntity::SayOutOfEnergy()
 }
 
 // Slot 186.
-void APlayerEntity::Unk7F0A428C()
+void APlayerEntity::PlayVoiceCue()
 {
     if (RollVoiceChance() == 1 && m_iUnk3D0 != -1) {
         ASoundManager *pSounds = ASoundManager::ms_pSingleton;
@@ -3286,7 +3286,7 @@ void APlayerEntity::UpdatePodUse()
 // ahead of the player and resting on the ground, hits nothing.
 TINT APlayerEntity::CanPlaceBomb(TVector4 *a_pDirection)
 {
-    if (GetPhasedOut() == (void *)1 && Unk7F0A34A8() == 1) {
+    if (GetPhasedOut() == (void *)1 && IsInsideObstacle() == 1) {
         return 0;
     }
     TVector4 vBox = *m_pUnk320->GetHalfSize() + TVector4(0.15f, 0.3f, 0.15f, 1.0f);

@@ -77,7 +77,7 @@ void AProjectilePlanktonPulseGrenade::FireFrom(const TVector4 &a_rUnk10, const T
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());
-            oRef->Unk7F05CD80(1);
+            oRef->SetFXMaterialFlag(1);
         }
         {
             TRef<AModelInstance> oRef(((AAnimatableObject *)m_pUnk44)->GetModelRef());

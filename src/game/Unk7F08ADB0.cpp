@@ -32,7 +32,7 @@ void TUnk7F08ADB0::CreateIconModel(TPString8 a_oName)
     m_pUnk64 = TUnk7F05EF50::ms_pSingleton->CreateInstance(*a_oName);
     m_pUnk64->m_uiUnk14 |= 0x10;
     m_pUnk64->m_vUnk50 = TVector4(1.0f, 1.0f, 1.0f, 1.0f);
-    m_pUnk64->Unk7F05CEC8(0, 0);
+    m_pUnk64->SetUVWrap(0, 0);
 }
 
 void TUnk7F08ADB0::Reset()

@@ -198,7 +198,7 @@ TRef<AModelInstance> TUnk7F05ABDC::CreateInstance()
 }
 
 // Takes one instance out of the list of references.
-void TUnk7F05ABDC::Unk7F05B290(AModelInstance *a_pInstance)
+void TUnk7F05ABDC::RemoveInstance(AModelInstance *a_pInstance)
 {
     RefVector::Iterator itEnd = m_oRefs.End();
     for (RefVector::Iterator it = m_oRefs.Begin(); it != itEnd; ++it) {

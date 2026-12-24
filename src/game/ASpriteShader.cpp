@@ -114,7 +114,7 @@ void ASpriteShader::RenderTriangle(const TFLOAT a_fX1, const TFLOAT a_fY1, const
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    Unk7F2BA4B0(&oModelView, &oTransform);
+    MakeGXMatrix(&oModelView, &oTransform);
     Unk8003E4B8(&oModelView, 0);
     Unk8003E558(0);
     Unk8003AD0C(0);
@@ -193,7 +193,7 @@ void ASpriteShader::RenderRectangle(const TFLOAT a_fX1, const TFLOAT a_fY1, cons
     GXColor oWhite = { 0xFF, 0xFF, 0xFF, 0xFF };
     Unk8003BCB0(4, oWhite);
     Unk8003BD98(5, oWhite);
-    Unk7F2BA4B0(&oModelView, &oTransform);
+    MakeGXMatrix(&oModelView, &oTransform);
     Unk8003E4B8(&oModelView, 0);
     Unk8003E558(0);
     Unk8003AD0C(0);
@@ -263,7 +263,7 @@ void ASpriteShader::RenderTriStrip(const TVector2 *a_pPositions, const TVector2 
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    Unk7F2BA4B0(&oModelView, &oTransform);
+    MakeGXMatrix(&oModelView, &oTransform);
     Unk8003E4B8(&oModelView, 0);
     Unk8003E558(0);
     Unk8003AD0C(0);
@@ -370,7 +370,7 @@ void ASpriteShader::RenderLineImpl(TFLOAT a_fX1, TFLOAT a_fY1, TFLOAT a_fX2, TFL
 
     TRenderInterface::GetSingleton()->GetCurrentContext();
     oTransform = m_mTransform;
-    Unk7F2BA4B0(&oModelView, &oTransform);
+    MakeGXMatrix(&oModelView, &oTransform);
     Unk8003E4B8(&oModelView, 0);
     Unk8003E558(0);
     Unk8003AD0C(0);

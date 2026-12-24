@@ -48,9 +48,9 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
 
     m_pAnimD0->GetModelRef()->SetBlendModeAlpha();
     m_pAnimD0->GetModelRef()->SetVisible(1);
-    m_pAnimD0->GetModelRef()->Unk7F05CD80(1);
+    m_pAnimD0->GetModelRef()->SetFXMaterialFlag(1);
     if (m_pAnimD0->GetModelRef()->HasFXMaterial() == 1)
-        m_pAnimD0->GetModelRef()->Unk7F05CEC8(0, 0);
+        m_pAnimD0->GetModelRef()->SetUVWrap(0, 0);
 
     m_fUnk178 = 1.0f;
     a_pProperties->GetFloat(m_fUnk178, "FadeCycleTime");
@@ -75,9 +75,9 @@ void APropCalamitousBarrier::ProcessParams(AEntityParams *a_pProperties)
             m_aModels19C[i]->SetMatrix(TMatrix44::IDENTITY);
             m_aModels19C[i]->SetBlendModeAlpha();
             m_aModels19C[i]->SetVisible(1);
-            m_aModels19C[i]->Unk7F05CD80(1);
+            m_aModels19C[i]->SetFXMaterialFlag(1);
             if (m_aModels19C[i]->HasFXMaterial() == 1)
-                m_aModels19C[i]->Unk7F05CEC8(0, 0);
+                m_aModels19C[i]->SetUVWrap(0, 0);
         }
         fU = 0.0f;
         fV = 0.0f;

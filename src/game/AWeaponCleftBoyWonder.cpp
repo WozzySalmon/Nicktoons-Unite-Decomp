@@ -64,7 +64,7 @@ AWeaponCleftBoyWonder::AWeaponCleftBoyWonder()
         m_aTrails[i] = lbl_801958A0->CreateInstance(TString8("fx_ttchintrail", 0));
         if (m_aTrails[i]) {
             m_aTrails[i]->SetBlendModeAlpha();
-            m_aTrails[i]->Unk7F05CD80(0);
+            m_aTrails[i]->SetFXMaterialFlag(0);
             m_aTrails[i]->SetOpacity(1.0f);
             m_aTrails[i]->SetVisible(0);
         }

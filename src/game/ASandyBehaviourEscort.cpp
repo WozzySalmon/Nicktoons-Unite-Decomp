@@ -24,7 +24,7 @@ inline TINT ASandyBehaviourEscort::UnkStripped6() { return 0; }
 
 // Free helpers in other units.
 TBOOL IsEnemyAttack(TINT a_iType) __asm__("IsEnemyAttack__Fi");
-TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 void Unk7F28F824(const TVector4 &a_rcA, const TVector4 &a_rcB, const TVector4 &a_rcC, TFLOAT *a_pfOut) __asm__("DistancePointToLineSq__5TMathRC8TVector3N21Rf");
 extern const TFLOAT lbl_801984C8;
 extern TFLOAT lbl_80195A90 __asm__("lbl_80195A90");

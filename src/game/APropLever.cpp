@@ -66,7 +66,7 @@ void APropLever::ProcessParams(AEntityParams *a_pProperties)
     APropSwitch::ProcessParams(a_pProperties);
     {
         TRef<AModelInstance> oRef(m_pAnimD0->GetModelRef());
-        oRef->Unk7F05CB24();
+        oRef->SetUVMode0();
     }
     CreateAnimations();
 }

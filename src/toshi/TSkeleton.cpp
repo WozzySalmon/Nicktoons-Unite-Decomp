@@ -35,8 +35,8 @@ static inline const T &AnimMin(const T &a_rA, const T &a_rB)
 TMatrix44 g_aForwardMatrices[250] __asm__("lbl_8012F2D0");
 
 // Decompress a key.
-void fn_7F2A1A50(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut) __asm__("fn_7F2A1A50");
-void fn_7F2A1A50(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut)
+void DecompressQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut);
+void DecompressQuaternion(const TAnimQuaternionKey *a_pKey, TQuaternion *a_pOut)
 {
     a_pOut->x = a_pKey->x * (1.0f / 32767);
     a_pOut->y = a_pKey->y * (1.0f / 32767);
@@ -58,8 +58,8 @@ TSTRIPPED void fn_7F2A1A50_Compress(TAnimQuaternionKey *a_pOut, const TQuaternio
     a_pOut->x = (TINT16)(a_pQuat->x * 32767.0f);
 }
 
-void fn_7F2A1B0C(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut) __asm__("fn_7F2A1B0C");
-void fn_7F2A1B0C(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut)
+void DecompressTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut);
+void DecompressTranslation(const TAnimTranslationKey *a_pKey, TVector4 *a_pOut)
 {
     a_pOut->x = a_pKey->x * TKeyframeLibrary::ms_vTranslationScale.x;
     a_pOut->y = a_pKey->y * TKeyframeLibrary::ms_vTranslationScale.y;
@@ -303,9 +303,9 @@ void TSkeleton::DecompressKeys(TBOOL a_bDecompress)
                     TQuaternion oQuat;
                     TVector4 oTranslation;
                     TVector4 *pTranslation = &oTranslation;
-                    fn_7F2A1A50(&pLibraryInstance->m_pQuaternions[pKey->m_uiQuaternion], &oQuat);
+                    DecompressQuaternion(&pLibraryInstance->m_pQuaternions[pKey->m_uiQuaternion], &oQuat);
                     if (pBone->m_eFlags & 1)
-                        fn_7F2A1B0C(&pLibraryInstance->m_pTranslations[pKey->m_uiTranslation], pTranslation);
+                        DecompressTranslation(&pLibraryInstance->m_pTranslations[pKey->m_uiTranslation], pTranslation);
                     else
                         pTranslation = TNULL; // DEADSTORE: nothing reads it. A guess: only the match shows it.
                 }
@@ -591,29 +591,29 @@ void TSkeletonInstance::UpdateState()
 
                 if (it == itBaseBegin) {
                     fWeightTotalRatio = fWeightRatio;
-                    fn_7F2A1A50(pFromQuat, &quatFrom);
-                    fn_7F2A1A50(pToQuat, &quatTo);
+                    DecompressQuaternion(pFromQuat, &quatFrom);
+                    DecompressQuaternion(pToQuat, &quatTo);
                     TQuaternion::Slerp(rBoneState.m_Rotation, quatFrom, quatTo, fLerpProgress);
 
                     if (pSeqBone->m_eFlags & 1) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey->m_uiTranslation];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey->m_uiTranslation];
-                        fn_7F2A1B0C(pFromTrans, &transFrom);
-                        fn_7F2A1B0C(pToTrans, &transTo);
+                        DecompressTranslation(pFromTrans, &transFrom);
+                        DecompressTranslation(pToTrans, &transTo);
                         rBoneState.m_Position.Lerp(transFrom.AsVector3(), transTo.AsVector3(), fLerpProgress);
                     } else {
                         rBoneState.m_Position = pBone->m_Position;
                     }
                 } else {
-                    fn_7F2A1A50(pFromQuat, &quatFrom);
-                    fn_7F2A1A50(pToQuat, &quatTo);
+                    DecompressQuaternion(pFromQuat, &quatFrom);
+                    DecompressQuaternion(pToQuat, &quatTo);
                     TQuaternion::Slerp(rotation, quatFrom, quatTo, fLerpProgress);
 
                     if (pSeqBone->m_eFlags & 1) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey->m_uiTranslation];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey->m_uiTranslation];
-                        fn_7F2A1B0C(pFromTrans, &transFrom);
-                        fn_7F2A1B0C(pToTrans, &transTo);
+                        DecompressTranslation(pFromTrans, &transFrom);
+                        DecompressTranslation(pToTrans, &transTo);
                         position.Lerp3(transFrom, transTo, fLerpProgress);
                     }
 
@@ -642,16 +642,16 @@ void TSkeletonInstance::UpdateState()
                     pFromQuat = &rKeyLibrary.m_pQuaternions[pFromKey->m_uiQuaternion];
                     pToQuat = &rKeyLibrary.m_pQuaternions[pToKey->m_uiQuaternion];
 
-                    fn_7F2A1A50(pFromQuat, &quatFrom);
-                    fn_7F2A1A50(pToQuat, &quatTo);
+                    DecompressQuaternion(pFromQuat, &quatFrom);
+                    DecompressQuaternion(pToQuat, &quatTo);
                     TQuaternion::Slerp(rotation, quatFrom, quatTo, fLerpProgress);
                     TQuaternion::Slerp(rBoneState.m_Rotation, rBoneState.m_Rotation, rotation, pAnim->m_fWeight);
 
                     if (pSeqBone->m_eFlags & 1) {
                         pFromTrans = &rKeyLibrary.m_pTranslations[pFromKey->m_uiTranslation];
                         pToTrans = &rKeyLibrary.m_pTranslations[pToKey->m_uiTranslation];
-                        fn_7F2A1B0C(pFromTrans, &transFrom);
-                        fn_7F2A1B0C(pToTrans, &transTo);
+                        DecompressTranslation(pFromTrans, &transFrom);
+                        DecompressTranslation(pToTrans, &transTo);
                         position.Lerp3(transFrom, transTo, fLerpProgress);
                         rBoneState.m_Position.Lerp(position.AsVector3(), pAnim->m_fWeight);
                     } else {

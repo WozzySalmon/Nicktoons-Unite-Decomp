@@ -23,8 +23,8 @@ extern void *(*lbl_801968A0)(TUINT a_uiSize);
 extern void (*lbl_801968A4)(void *a_pMem);
 
 // Makes one OS heap of the whole arena and makes it the current heap.
-void fn_7F2A1950() __asm__("fn_7F2A1950");
-void fn_7F2A1950()
+void GCInitHeap();
+void GCInitHeap()
 {
     fn_800153FC();
     fn_800153F4();
@@ -38,20 +38,20 @@ void fn_7F2A1950()
     fn_8001540C(uiArenaHi);
 }
 
-void *fn_7F2A19C4(TUINT a_uiSize) __asm__("fn_7F2A19C4");
-void *fn_7F2A19C4(TUINT a_uiSize)
+void *GCAlloc(TUINT a_uiSize);
+void *GCAlloc(TUINT a_uiSize)
 {
     return TMalloc(a_uiSize, TNULL, TNULL, -1);
 }
 
-void fn_7F2A19F0() __asm__("fn_7F2A19F0");
-void fn_7F2A19F0()
+void GCInit();
+void GCInit()
 {
     fn_800163A8("\nGCInit...\n====================\n");
     fn_80026D18();
     fn_80031BF0();
-    fn_7F2A1950();
-    lbl_801968A0 = fn_7F2A19C4;
+    GCInitHeap();
+    lbl_801968A0 = GCAlloc;
     lbl_801968A4 = TFree;
     fn_800163A8("\nGCInit Done...\n====================\n");
 }

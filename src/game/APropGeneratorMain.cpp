@@ -381,8 +381,8 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B0->SetVisible(0);
         m_pModel1B0->SetBlendModeAlpha();
         m_pModel1B0->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1B0->Unk7F05CEC8(0, 0);
-        m_pModel1B0->Unk7F05CD80(0);
+        m_pModel1B0->SetUVWrap(0, 0);
+        m_pModel1B0->SetFXMaterialFlag(0);
     }
     if (!m_pModel1B4) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -393,8 +393,8 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1B4->SetVisible(0);
         m_pModel1B4->SetBlendModeAlpha();
         m_pModel1B4->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1B4->Unk7F05CEC8(0, 0);
-        m_pModel1B0->Unk7F05CD80(0);
+        m_pModel1B4->SetUVWrap(0, 0);
+        m_pModel1B0->SetFXMaterialFlag(0);
     }
     if (!m_pModel1B8) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -441,7 +441,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1C4->SetVisible(0);
         m_pModel1C4->SetBlendModeAlpha();
         m_pModel1C4->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1C4->Unk7F05CEC8(0, 0);
+        m_pModel1C4->SetUVWrap(0, 0);
     }
     if (!m_pModel1C8) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -452,7 +452,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1C8->SetVisible(0);
         m_pModel1C8->SetBlendModeAlpha();
         m_pModel1C8->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1C8->Unk7F05CEC8(0, 0);
+        m_pModel1C8->SetUVWrap(0, 0);
     }
     if (!m_pModel1CC) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;
@@ -463,7 +463,7 @@ void APropGeneratorMain::CreateBeamModels()
         m_pModel1CC->SetVisible(0);
         m_pModel1CC->SetBlendModeAlpha();
         m_pModel1CC->SetMatrix(TMatrix44::IDENTITY);
-        m_pModel1CC->Unk7F05CEC8(0, 0);
+        m_pModel1CC->SetUVWrap(0, 0);
     }
     if (!m_pModel1D0) {
         TUnk7F05EF50 *pManager = TUnk7F05EF50::ms_pSingleton;

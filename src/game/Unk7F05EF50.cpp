@@ -80,7 +80,7 @@ AModelInstance *TUnk7F05EF50::CreateInstanceOf(TUnk7F05ABDC *a_pEntry)
 void TUnk7F05EF50::DestroyInstance(AModelInstance *a_pModel)
 {
     ModelMap::Iterator it = FindByModel(&m_oModels, a_pModel->m_pUnk18);
-    it->m_Second->Unk7F05B290(a_pModel);
+    it->m_Second->RemoveInstance(a_pModel);
 }
 
 void TUnk7F05EF50::UnloadAll()

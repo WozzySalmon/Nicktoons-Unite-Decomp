@@ -115,7 +115,7 @@ void APropAnemone::ProcessParams(AEntityParams *a_pProperties)
         m_pAnimD0->GetModelRef()->BlendToState(0, 0.0f);
     else
         m_pAnimD0->GetModelRef()->BlendToState(1, 0.0f);
-    m_pAnimD0->GetModelRef()->Unk7F05CA5C();
+    m_pAnimD0->GetModelRef()->SetUVMode1();
 }
 
 void APropAnemone::Unk03()

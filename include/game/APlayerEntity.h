@@ -97,11 +97,11 @@ public:
     void CommandFollow();
     void ResetCommandButton();
     void SetChargeRumble(TINT a_iOn);
-    void Unk7F09F8C8() __asm__("fn_7F09F8C8");
+    void CreateMessageBox();
     void UpdatePendingEnergy(TFLOAT a_fDeltaTime);
     void MoveCarriedBomb();
     // AWeaponPhaseShift reads the weapon state and clears the collision mask.
-    TINT Unk7F0A34A8() __asm__("fn_7F0A34A8");
+    TINT IsInsideObstacle();
     void ResetHeldPropLook();
     // TUnk7F01D234's functions (game/ACamera.cpp), called on this object.
     void ShowWeaponPictureHeld() __asm__("ShowWeaponPictureHeld__12TUnk7F01D234");
@@ -203,12 +203,12 @@ public:
     virtual void StartJumpAttack(); // slot 178
     virtual TBOOL ShouldPlayIdleAnimation(); // slot 179
     virtual TFLOAT GetIdleDelay(); // slot 180
-    virtual void Unk7F0A3F30() __asm__("fn_7F0A3F30"); // slot 181
+    virtual void OnIdleAnimation(); // slot 181
     virtual TBOOL ShouldSayOutOfEnergy(); // slot 182
     virtual TBOOL RollVoiceChance(); // slot 183
     virtual TBOOL RollQueuedVoiceChance(); // slot 184
     virtual void SayOutOfEnergy(); // slot 185
-    virtual void Unk7F0A428C() __asm__("fn_7F0A428C"); // slot 186
+    virtual void PlayVoiceCue(); // slot 186
     virtual void QueueVoice(TINT a_iUnk, TFLOAT a_fUnk); // slot 187: reads r4 and f1
     virtual void PlaySpecialSound(); // slot 188
     virtual void WalkTo(const TVector4 *a_pPosition, const TVector4 *a_pDirection); // slot 189: walk to a position
@@ -293,7 +293,7 @@ public:
     ANTCharEntity *m_pUnk44C;      // 0x44C: the character Danny possesses (ADannyBehaviour's slot 25)
     TFLOAT m_fUnk450;                // 0x450: Danny's damage scale
     TINT m_iUnk454;                  // 0x454
-    TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by fn_7F09F8C8
+    TUnk7F01DBCC *m_pUnk458;         // 0x458: the HUD element built by APlayerEntity::CreateMessageBox
     TUnk7F0124B0 m_oUnk45C;          // 0x45C..0x4DB: the HUD message's property block
     TINT m_iUnk4DC;                // 0x4DC: ATriggerCounter's slot 43
     void *m_pUnk4E0;               // 0x4E0: the entity whose slot 24 APlayerInputComponent reads

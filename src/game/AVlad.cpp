@@ -51,7 +51,7 @@ extern const TFLOAT g_fHalfPi __asm__("lbl_801984CC");
 
 // The damage of a hit of type a_iType (from the tuning values at
 // lbl_8019599C).
-TINT GetAttackDamage(TINT a_iType) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iType) __asm__("GetAttackDamage__Fi");
 
 // Whether a hit type is one of the attacks (1 to 0x38).
 TBOOL IsPlayerAttack(TINT a_iType) __asm__("IsPlayerAttack__Fi");

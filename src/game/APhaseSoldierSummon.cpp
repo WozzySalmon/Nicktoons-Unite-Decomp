@@ -37,13 +37,13 @@ APhaseSoldierSummon::APhaseSoldierSummon(ANTWorldEntity *a_pOwner)
     SetMatrix(TMatrix44::IDENTITY);
     TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
     oModel->SetBlendModeByClass();
-    oModel->Unk7F05CD80(1);
+    oModel->SetFXMaterialFlag(1);
     CreateAnimations();
     m_refUnk15C = TUnk7F05EF50::ms_pSingleton->CreateInstance(TString8("fx_phasesoldierchargeglow", TNULL));
     m_refUnk15C->SetMatrix(TMatrix44::IDENTITY);
     m_refUnk15C->m_uiUnk14 |= 0x10;
     m_refUnk15C->SetBlendModeAlpha();
-    m_refUnk15C->Unk7F05CD80(1);
+    m_refUnk15C->SetFXMaterialFlag(1);
     SetVisible(0);
     SetInHash(0);
 }

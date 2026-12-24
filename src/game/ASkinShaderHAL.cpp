@@ -509,7 +509,7 @@ void ASkinShaderHAL::Render(void *a_pRenderPacket)
             oMatrix.Multiply(rModelView, oWeighted);
         }
 
-        Unk7F2BA4B0(&s_aSkinMatrices[i], &oMatrix);
+        MakeGXMatrix(&s_aSkinMatrices[i], &oMatrix);
         Unk8001FA6C(&s_aSkinMatrices[i], &oInverse);
         for (TINT k = 0; k < 3; k++)
             for (TINT m = 0; m < 3; m++)

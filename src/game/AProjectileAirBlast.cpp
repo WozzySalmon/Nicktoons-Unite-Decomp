@@ -55,7 +55,7 @@ AProjectileAirBlast::AProjectileAirBlast()
     }
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());
-        oModel->Unk7F05CD80(0);
+        oModel->SetFXMaterialFlag(0);
     }
     {
         TRef<AModelInstance> oModel(m_pUnk40->GetModelRef());

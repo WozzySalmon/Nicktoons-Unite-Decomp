@@ -295,7 +295,7 @@ void AProjectileVlad::FireFrom(const TVector4 &a_rUnk10, const TVector4 &a_rUnk2
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());
-            oModel->Unk7F05CD80(1);
+            oModel->SetFXMaterialFlag(1);
         }
         {
             TRef<AModelInstance> oModel(m_pUnk48->GetModelRef());

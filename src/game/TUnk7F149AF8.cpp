@@ -28,7 +28,7 @@ TUnk7F149AF8::TUnk7F149AF8()
     m_oUnk8->SetUnk20(TVector4(0.33f, 0.33f, 0.33f, 1.0f));
     m_oUnk8->SetVisible(1);
     m_oUnk8->SetBlendModeAlpha();
-    m_oUnk8->Unk7F05CD80(1);
+    m_oUnk8->SetFXMaterialFlag(1);
     m_oUnk8->SetMatrix(TMatrix44::IDENTITY);
     m_oMatrix = TMatrix44::IDENTITY;
 }
@@ -65,7 +65,7 @@ void TUnk7F149AF8::Create(const TString8 &a_rName1, const TString8 &a_rName2, TF
             m_aUnk0[i]->m_uiUnk14 |= 0x10;
             m_aUnk0[i]->SetVisible(1);
             m_aUnk0[i]->SetBlendModeAlpha();
-            m_aUnk0[i]->Unk7F05CD80(1);
+            m_aUnk0[i]->SetFXMaterialFlag(1);
             m_aUnk0[i]->m_vUnk20 = TVector4(0.33f, 0.33f, 0.33f, 1.0f);
         }
     }

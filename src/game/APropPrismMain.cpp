@@ -32,8 +32,8 @@ APropPrismMain::APropPrismMain()
     }
     m_pModel110->SetVisible(0);
     m_pModel110->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel110->Unk7F05CEC8(0, 0);
-    m_pModel110->Unk7F05CD80(1);
+    m_pModel110->SetUVWrap(0, 0);
+    m_pModel110->SetFXMaterialFlag(1);
 
     {
         TUnk7F05EF50 *pManager = lbl_801958A0;
@@ -43,7 +43,7 @@ APropPrismMain::APropPrismMain()
     }
     m_pModel114->SetVisible(0);
     m_pModel114->SetMatrix(TMatrix44::IDENTITY);
-    m_pModel114->Unk7F05CD80(0);
+    m_pModel114->SetFXMaterialFlag(0);
     m_pModel114->SetBlendModeAlpha();
 }
 
@@ -77,8 +77,8 @@ void APropPrismMain::ProcessParams(AEntityParams *a_pProperties)
 
     TUnk7F059C10 *pUnk = &m_oUnkD0;
     pUnk->m_pUnk2C->SetBlendModeAlpha();
-    pUnk->m_pUnk2C->Unk7F05CEC8(0, 0);
-    pUnk->m_pUnk2C->Unk7F05CD80(0);
+    pUnk->m_pUnk2C->SetUVWrap(0, 0);
+    pUnk->m_pUnk2C->SetFXMaterialFlag(0);
 }
 
 void APropPrismMain::PostCreate()

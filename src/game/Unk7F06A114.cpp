@@ -112,8 +112,8 @@ void OpenPack(TUnk7F23FA40 *a_pLoader, const TCHAR *a_szFileName, TUnk7F06A114Li
 
 TBOOL UpdatePack(void *a_pLoader);
 
-// Loads the global TRB and its symbol (fn_7F006B28, game/Unk7F006B28.cpp).
-void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("fn_7F006B28");
+// Loads the global TRB and its symbol (LoadTRB, game/Unk7F006B28.cpp).
+void LoadTRB(TTRB **a_ppTRB, void **a_ppSymbol, const TCHAR *a_szName) __asm__("LoadTRB__FPP4TTRBPPvPCc");
 
 extern TTRB *lbl_80195A50 __asm__("lbl_80195A50");
 
@@ -200,10 +200,10 @@ void TUnk7F06A114::CreatePlayers()
     }
     TUnk80195D14::ms_pSingleton->SetPlayers(pJimmy, pTimmy, pBob, pDanny);
     TUnk8019565C00 *pHud = TUnk8019565C::ms_pSingleton->m_pUnk00;
-    pJimmy->Unk7F09F8C8();
-    pTimmy->Unk7F09F8C8();
-    pDanny->Unk7F09F8C8();
-    pBob->Unk7F09F8C8();
+    pJimmy->CreateMessageBox();
+    pTimmy->CreateMessageBox();
+    pDanny->CreateMessageBox();
+    pBob->CreateMessageBox();
     TUnkHudPair oPosJimmy(pHud->m_fUnk00, pHud->m_fUnk04);
     TUnkHudPair oSizeJimmy(pHud->m_fUnk230, pHud->m_fUnk234);
     pJimmy->CreateHUD(oPosJimmy, oSizeJimmy, pHud->m_fUnk34, pHud->m_fUnk38, pHud->m_fUnk08, 8, 8, 1);

@@ -40,7 +40,7 @@ APropBubblePlatform::APropBubblePlatform()
     m_iUnk174 = 0;
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());
-        oModel->Unk7F05CD80(1);
+        oModel->SetFXMaterialFlag(1);
     }
     {
         TRef<AModelInstance> oModel(m_pAnimD0->GetModelRef());

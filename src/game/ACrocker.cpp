@@ -207,7 +207,7 @@ static void StartNextStage(ACrocker *a_pBoss);
 
 TBOOL IsPlayerAttack(TINT a_iUnk) __asm__("IsPlayerAttack__Fi");
 
-TINT GetAttackDamage(TINT a_iUnk) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iUnk) __asm__("GetAttackDamage__Fi");
 
 // AProjectileCrockerPowerDrain::SetVelocity (sets the missile's velocity).
 void SetVelocity(TUnk7F16D7CC *a_pShot, const TVector4 &a_rVelocity) __asm__("SetVelocity__28AProjectileCrockerPowerDrainRC8TVector4");
@@ -269,7 +269,7 @@ ACrocker::ACrocker()
     m_oRecharge564->m_uiUnk14 |= 0x10;
     m_oRecharge564->SetOpacity(0.0f);
     m_oRecharge564->SetBillboardUp(TVector4::VEC_NEGY);
-    m_oRecharge564->Unk7F05CEC8(0, 0);
+    m_oRecharge564->SetUVWrap(0, 0);
     m_iUnk428 = m_oWand55C->GetBone(TString8("ch_locator_missile"));
 
     TINT iHealth = g_pUnk80195B1C->m_piUnk0[5];

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Give functions the names the source already has: fn_7F0124D8 -> Stop__12TUnk801350BC.
 
-Usage: tools/unlabel.py [--apply] [--only TEXT] [-j N] [-v]
+Usage: tools/unlabel.py [--apply] [--only TEXT] [--guessed] [-j N] [-v]
 
 A function is often written and named in the source while its declaration still
 carries the address, `void Stop() __asm__("fn_7F0124D8");`, and symbols.txt only
@@ -18,7 +18,8 @@ parameters: give that declaration the new name as its label.
 Left alone, with the reason listed by -v:
   - names that are an address (Unk7F0124D8, fn_...), except constructors: they
     are called like their class, whatever that is;
-  - names whose comment says that they are guessed, made up or unknown;
+  - names whose comment says that they are guessed, made up or unknown (--guessed
+    takes them too: for a name that says what the code does);
   - functions that don't match yet (their code isn't proven);
   - names another symbol has, or that rejected_renames.tsv lists.
 """
@@ -149,6 +150,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--only", help="only functions whose address, name or class contains this")
+    ap.add_argument("--guessed", action="store_true", help="also names whose comment says that they are guesses")
     ap.add_argument("-j", type=int, default=16)
     ap.add_argument("-v", action="store_true", help="list what is left alone and why")
     a = ap.parse_args()
@@ -179,7 +181,7 @@ def main():
             continue
         if not named:
             continue
-        if any(GUESS.search(d.comment) for d in named):
+        if not a.guessed and any(GUESS.search(d.comment) for d in named):
             left["the comment says the name is a guess"].append(f"{func} {named[0].name}")
         elif func not in matched:
             left["doesn't match yet"].append(f"{func} {named[0].name}")

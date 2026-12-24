@@ -441,7 +441,7 @@ void AFXShaderHAL::Render(void *a_pRenderPacket)
     for (TINT i = 0; i < iNumBones; i++) {
         TMatrix44 oMatrix;
         oMatrix.Multiply(rModelView, pSkeleton->m_pBones[i].m_Transform);
-        Unk7F2BA4B0(&s_aUnk800EF8D0[i], &oMatrix);
+        MakeGXMatrix(&s_aUnk800EF8D0[i], &oMatrix);
         Unk8001FA6C(&s_aUnk800EF8D0[i], &oScratch.oInverse);
         for (TINT j = 0; j < 3; j++)
             for (TINT k = 0; k < 3; k++)

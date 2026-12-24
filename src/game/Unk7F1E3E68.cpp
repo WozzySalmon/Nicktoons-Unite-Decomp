@@ -78,14 +78,14 @@ void TUnk7F1E3E68::Start(const TVector4 &a_rPosition, void *a_pFilter, TINT a_iM
 
         m_aModels[1]->SetBlendModeAlpha();
         m_aModels[1]->SetOpacity(0.0f);
-        m_aModels[1]->Unk7F05CD80(0);
-        m_aModels[1]->Unk7F05CEC8(0, 0);
+        m_aModels[1]->SetFXMaterialFlag(0);
+        m_aModels[1]->SetUVWrap(0, 0);
         m_aModels[1]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         m_aModels[2]->SetVisible(1);
         m_aModels[2]->SetBlendModeByClass();
         m_aModels[2]->SetOpacity(0.0f);
-        m_aModels[2]->Unk7F05CEC8(0, 0);
+        m_aModels[2]->SetUVWrap(0, 0);
         m_aModels[2]->SetBoundingSphere(TVector4(0.0f, 0.0f, 0.0f, 10.0f));
 
         m_aModels[3]->SetVisible(1);

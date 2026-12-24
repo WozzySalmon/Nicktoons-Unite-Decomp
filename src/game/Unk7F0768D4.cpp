@@ -19,7 +19,7 @@ TINT GetHitEffectKind(TINT a_iState);
 
 // The tuning-table lookup: a character state's id selects a word of the
 // table at +4 of the tuning-data singleton (the table's layout is unknown).
-TINT GetAttackDamage(TINT a_iState) __asm__("fn_7F0768D4");
+TINT GetAttackDamage(TINT a_iState);
 
 TINT GetAttackPlayer(TINT a_iState);
 

@@ -18,8 +18,8 @@ static inline TWCHAR ToLower16(TWCHAR a_wcChar)
 // _wcsnicmp: compares at most a_uiCount characters without case. The first
 // characters are compared twice (the pointers are only moved after the
 // second read), which changes nothing in the result.
-TINT fn_7F2A178C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount) __asm__("fn_7F2A178C");
-TINT fn_7F2A178C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
+TINT CompareWideNoCaseN(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount);
+TINT CompareWideNoCaseN(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
 {
     TWCHAR wcA = ToLower16(*a_wszA);
     TWCHAR wcB = ToLower16(*a_wszB);
@@ -35,8 +35,8 @@ TINT fn_7F2A178C(const TWCHAR *a_wszA, const TWCHAR *a_wszB, TUINT a_uiCount)
 }
 
 // _wcsicmp: compares two strings without case.
-TINT fn_7F2A183C(const TWCHAR *a_wszA, const TWCHAR *a_wszB) __asm__("fn_7F2A183C");
-TINT fn_7F2A183C(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
+TINT CompareWideNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB);
+TINT CompareWideNoCase(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
 {
     TWCHAR wcA = ToLower16(*a_wszA);
     TWCHAR wcB = ToLower16(*a_wszB);
@@ -49,8 +49,8 @@ TINT fn_7F2A183C(const TWCHAR *a_wszA, const TWCHAR *a_wszB)
 
 // _itoa: writes a_iValue into a_szBuffer in base 8, 10 or 16 (any other
 // base leaves the buffer as it is) and returns a_szBuffer.
-TCHAR *fn_7F2A18BC(TINT a_iValue, TCHAR *a_szBuffer, TINT a_iRadix) __asm__("fn_7F2A18BC");
-TCHAR *fn_7F2A18BC(TINT a_iValue, TCHAR *a_szBuffer, TINT a_iRadix)
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szBuffer, TINT a_iRadix);
+TCHAR *IntToString(TINT a_iValue, TCHAR *a_szBuffer, TINT a_iRadix)
 {
     switch (a_iRadix) {
     case 8:

@@ -44,7 +44,7 @@ void APropSwitch::ProcessParams(AEntityParams *a_pProperties)
     a_pProperties->GetIntAsBool(m_iUnk18C, "Activated");
     AWorldPropAnimated::ProcessParams(a_pProperties);
 
-    m_pAnimD0->GetModelRef()->Unk7F05CA5C();
+    m_pAnimD0->GetModelRef()->SetUVMode1();
 }
 
 TBOOL APropSwitch::CanInteract()

@@ -25,7 +25,7 @@ TBOOL ANickToonsWorldState::ProcessCommand(TINT a_iCommand, const TInputInterfac
         if (a_iCommand == 0x39 && a_pEvent->m_eEventType == 0) {
             if (TUnk80195D14::ms_pSingleton->AssignDevice(pDevice)) {
                 TUnk801956A0::ms_pSingleton->AddDevice(pDevice);
-                Unk7F06E690(5);
+                StartPlayerHudFades(5);
                 ShowHUD();
                 goto end;
             }
